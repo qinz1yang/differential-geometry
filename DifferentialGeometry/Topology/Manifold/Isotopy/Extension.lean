@@ -3,6 +3,8 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyFlow
 public import DifferentialGeometry.Topology.Manifold.Isotopy.VelocityField
+public import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
+public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
 
 @[expose] public section
 
@@ -82,5 +84,31 @@ theorem exists_ambient_isotopy_of_smooth_families [T2Space M] [SigmaCompactSpace
       (hF i) (hKU i hx) W (fun s hs => hWF i s hs x hx) τ) s t
   simpa [DifferentialGeometry.RicciFlow.LongTime.timeReparam_eq_self hδ hs,
     DifferentialGeometry.RicciFlow.LongTime.timeReparam_eq_self hδ ht] using this.symm
+
+theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M]
+    {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
+    (hU : ∀ i, IsOpen (U i))
+    {K : ∀ i, Set (N i)} (hK : ∀ i, IsCompact (K i)) (hKU : ∀ i, K i ⊆ U i) {a b : ℝ}
+    (hab : a ≤ b) (hJab : Icc a b ⊆ J)
+    (hF : ∀ i, ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (F i) (J ×ˢ U i))
+    (himm : ∀ i, ∀ t ∈ J, ∀ x ∈ U i, Function.Injective (mfderiv I I (fun y => F i (t, y)) x))
+    (hinj : ∀ i, ∀ t ∈ J, InjOn (fun y => F i (t, y)) (K i))
+    (hdisj : ∀ i j, i ≠ j → ∀ t ∈ J, ∀ x ∈ K i, ∀ x' ∈ K j, F i (t, x) ≠ F j (t, x'))
+    {Ys Yt : Type*} [TopologicalSpace Ys] [TopologicalSpace Yt] [T2Space Ys]
+    {ιs : M → Ys} {ιt : M → Yt} (hιs : Topology.IsOpenEmbedding ιs) (e : Ys ≃ₜ Yt)
+    (he : ∀ p, e (ιs p) = ιt p) (fs : ∀ i, N i → Ys) (ft : ∀ i, N i → Yt) {s t : ℝ}
+    (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
+    (hfs : ∀ i, ∀ x ∈ K i, fs i x = ιs (F i (s, x)))
+    (hft : ∀ i, ∀ x ∈ K i, ft i x = ιt (F i (t, x))) :
+    ∃ Φ : Ys ≃ₜ Yt, ∀ i, ∀ x ∈ K i, Φ (fs i x) = ft i x := by
+  obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
+    DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_families
+      hJ hU hK hKU hab hJab hF himm hinj hdisj
+  let ψ : M ≃ₜ M := DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo Ψ hsm.continuous hself hcoc s t
+  obtain ⟨ψ', hψ', -⟩ := DifferentialGeometry.Topology.Homeomorph.exists_extension_of_isOpenEmbedding hιs hCc ψ (fun x hx => hsupp s t x hx)
+  refine ⟨ψ'.trans e, fun i x hx => ?_⟩
+  change e (ψ' (fs i x)) = ft i x
+  rw [hfs i x hx, hψ', he, hft i x hx]
+  exact congrArg ιt (hmap i s hs t ht x hx)
 
 end DifferentialGeometry.Topology.Manifold.Isotopy

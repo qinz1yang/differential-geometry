@@ -27,9 +27,6 @@ private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
 private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : MeasurableSpace V := borel V
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : BorelSpace V := ⟨rfl⟩
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 variable [SigmaCompactSpace N]
 

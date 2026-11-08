@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckConstruction
 public import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -17,10 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
@@ -350,10 +348,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem selected_backward_neck_of_growing_source_traces_and_buffers
     (H : ℕ → ObservedHistory.{u}) (event : ∀ i, Fin (H i).eventCount)

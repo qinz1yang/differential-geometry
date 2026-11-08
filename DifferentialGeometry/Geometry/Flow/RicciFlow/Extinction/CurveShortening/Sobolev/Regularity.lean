@@ -43,7 +43,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_eq_of_inclusion
     {ι : Type*} [Fintype ι]
@@ -119,7 +118,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Geometry.Curvature
 variable {ι : Type*} [Fintype ι]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiff_and_continuousOn_iteratedDeriv_of_sobolev_lift
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -311,7 +309,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
 variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_sobolev_coefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -689,7 +686,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmers
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem firstJetHs_successor_normalization
     {n : ℕ}
@@ -727,7 +723,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation (TensorHs tensor
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem circleHsPi_successor_normalization
     {ι : Type*} [Fintype ι]
@@ -777,7 +772,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
 variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem scalarVectorTimeCoefficients_reindex
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1122,7 +1116,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem circle_firstJetHs_coefficients_of_projection
     {n : ℕ}
@@ -2119,7 +2112,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_h2_coefficients_of_weak_equation
     {n : ℕ}
@@ -2591,7 +2583,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem circle_firstJet_h3_normalization
     {ι : Type*} [Fintype ι]
@@ -2683,7 +2674,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.norm_parameterPrincipalLow
     {n : ℕ} (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -2740,7 +2730,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 variable (c₀ : SmoothImmersion (I := I) (M := M))
 variable (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -3142,7 +3131,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 variable (c₀ : SmoothImmersion (I := I) (M := M))
 variable (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -3262,7 +3250,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_lifts_of_successor
     {ι : Type*} [Fintype ι]
@@ -3414,7 +3401,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 variable (c₀ : SmoothImmersion (I := I) (M := M))
 variable (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)

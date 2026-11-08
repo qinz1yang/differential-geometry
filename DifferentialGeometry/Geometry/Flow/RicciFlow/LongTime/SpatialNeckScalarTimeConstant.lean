@@ -28,10 +28,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 universe u
 
-private local instance neckBufferSigma (O : TopologicalSpace.Opens NeckCylinder) :
-    SigmaCompactSpace O :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel O.isOpen)
 
 private theorem exists_spatial_neck_curvature_constants_CXSP :
     ∃ B0 B2 : ℝ, 0 < B0 ∧ 0 < B2 ∧

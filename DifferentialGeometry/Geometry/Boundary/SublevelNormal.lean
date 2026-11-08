@@ -17,6 +17,7 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace 
   [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
+omit [T2Space M] in
 theorem mfderiv_outwardNormal_sublevelMetric (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
@@ -59,6 +60,7 @@ theorem mfderiv_outwardNormal_sublevelMetric (g : SmoothRiemannianMetric I M)
     (fun y => (mfderiv_manifoldSublevelEuclideanInclusion_bijective I f a hf hreg y).injective)
     f x.1 hfd hbij.surjective
 
+omit [T2Space M] in
 theorem sublevelMetric_outwardNormal_inner (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :

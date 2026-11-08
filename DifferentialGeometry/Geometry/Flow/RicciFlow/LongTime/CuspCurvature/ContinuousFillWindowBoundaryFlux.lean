@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 @[expose] public section
 

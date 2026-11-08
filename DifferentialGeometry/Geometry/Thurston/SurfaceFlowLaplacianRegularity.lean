@@ -102,7 +102,7 @@ theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
       chartVossWeylLaplacian_def, chartDensityOnE,
       (extChartAt I α).left_inv (mem_extChartAt_source α)]
 
-theorem normSq0S_tracelessHessAt_eq [NeZero (Module.finrank ℝ E)] (hdim : Module.finrank ℝ E = 2)
+theorem normSq0S_tracelessHessAt_eq (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) :
     normSq0S g x 2 (tracelessHessAt g f x) =
       laplacian (LeviCivita g) g

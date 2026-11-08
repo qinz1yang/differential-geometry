@@ -11,13 +11,13 @@ noncomputable section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
 universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T) (b : T.Boundary)

@@ -21,6 +21,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -36,7 +37,6 @@ abbrev SphereTangentialExtension.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SphereTangentialExtension.S2 := Metric.sphere (0 : SphereTangentialExtension.E3) 1
 abbrev SphereTangentialExtension.Cylinder := SphereTangentialExtension.S2 × ℝ
 abbrev SphereTangentialExtension.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ SphereTangentialExtension.E3 = 2 + 1) := ⟨by simp⟩
 
 def sphereAxialSuspension
     (J : ℝ → SphereTangentialExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTangentialExtension.S2)

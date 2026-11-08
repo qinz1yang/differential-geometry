@@ -58,6 +58,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -72,8 +73,6 @@ abbrev StereographicDoubleCap.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StereographicDoubleCap.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StereographicDoubleCap.S2 := Metric.sphere (0 : StereographicDoubleCap.E3) 1
 abbrev StereographicDoubleCap.S3 := Metric.sphere (0 : StereographicDoubleCap.E4) 1
-private local instance : Fact (Module.finrank ℝ StereographicDoubleCap.E3 = 2 + 1) := ⟨by simp⟩
-local instance StereographicDoubleCap.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ StereographicDoubleCap.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem stereographic_double_cap_complement (P : StereographicDoubleCap.S3) {a b : ℝ} (hb : 0 < b) :
     (((stereographic' 3 P).symm '' Metric.ball 0 a) ∪

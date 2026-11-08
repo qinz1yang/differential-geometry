@@ -16,10 +16,6 @@ namespace exteriorPower
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private instance alternatingFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ E)).finiteDimensional_of_finite
 
 def musicalInverse (k : ℕ) :
     (E [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] ⋀[ℝ]^k E := by

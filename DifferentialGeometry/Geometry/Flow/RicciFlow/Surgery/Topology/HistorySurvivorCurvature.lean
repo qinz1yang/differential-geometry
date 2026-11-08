@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -125,23 +126,8 @@ private theorem rmNorm_footprint_of_closed_stage_bounds
     · exact htj
     · exact hct
 
-private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorTerminalFace first i hle).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorFootprintInterior first i hle K).isOpen)
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))

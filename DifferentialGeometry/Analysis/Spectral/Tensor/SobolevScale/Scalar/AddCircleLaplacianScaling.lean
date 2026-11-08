@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Ra
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Operator.Scaling
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Nat.Defs

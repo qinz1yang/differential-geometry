@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 abbrev SphereDegreeReflection.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SphereDegreeReflection.S2 := Metric.sphere (0 : SphereDegreeReflection.E3) 1
-private local instance : Fact (Module.finrank ℝ SphereDegreeReflection.E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem radialExtension_post_antipodal
     (η : SphereDegreeReflection.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereDegreeReflection.S2) :

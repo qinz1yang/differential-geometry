@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
 public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -83,9 +84,7 @@ theorem restricted_parabolic_closeness (B : IncomingBackwardNeck H i N r)
   simpa only [tensor02CovDerivNormWith, A, g, SmoothRiemannianMetric.restrictOpen_flat,
     cylinderTensorCovDeriv_eq_tensor02CovDeriv] using hrestricted
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def IncomingBackwardNeck.monoDelta (B : IncomingBackwardNeck H i N r)
     (h : δ ≤ δ') (h' : δ' < 1) : IncomingBackwardNeck H i (N.monoDelta h h') r := by

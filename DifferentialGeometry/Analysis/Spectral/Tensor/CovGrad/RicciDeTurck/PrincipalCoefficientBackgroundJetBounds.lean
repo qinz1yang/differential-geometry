@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Order.Monoid.Defs

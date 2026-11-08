@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
 public import DifferentialGeometry.Geometry.Metric.Distance.FirstExit
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -23,8 +26,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

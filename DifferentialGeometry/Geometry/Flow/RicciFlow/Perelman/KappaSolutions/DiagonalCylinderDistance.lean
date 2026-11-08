@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCoverScalarNormalization
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -21,17 +22,10 @@ open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
-private local instance sphereTwoDimension :
-    Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 private local instance sphereTwoC1 : IsManifold SphereModel 1 (Sphere 2) :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance cylinderC1 : IsManifold CylinderModel 1 Cylinder :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance sphereTwoConnected : ConnectedSpace (Sphere 2) := by
-  apply Subtype.connectedSpace
-  apply isConnected_sphere
-  · exact Module.one_lt_rank_of_one_lt_finrank (by simp)
-  · norm_num
 
 variable {P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval}
 private local instance sourceC1 : IsManifold ThreeSpaceModel 1 P.M :=

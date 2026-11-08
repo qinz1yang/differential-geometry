@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DerivativeIsometry
 public import DifferentialGeometry.Geometry.Metric.CompactDouble
 public import DifferentialGeometry.Geometry.Curvature.DerivativeBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoubleCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoubleCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoubleCurvature.S3 := Metric.sphere (0 : CompactDoubleCurvature.E4) 1
-local instance CompactDoubleCurvature.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ CompactDoubleCurvature.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem normSq_iterCov_compactDoubleMetric_capMap (north : CompactDoubleCurvature.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (x : CompactDoubleCurvature.E3) (hx : x ∈ Metric.ball 0 (R + 1)) :

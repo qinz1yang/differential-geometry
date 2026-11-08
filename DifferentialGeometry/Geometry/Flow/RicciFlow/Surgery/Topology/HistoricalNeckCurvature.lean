@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Clos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.QuadraticForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -20,9 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem abs_metric_deriv_le_riemannNorm
     (j : Fin H.eventCount) {t : ℝ} (ht : t ∈ Ioo (H.time j.castSucc) (H.time j.succ))

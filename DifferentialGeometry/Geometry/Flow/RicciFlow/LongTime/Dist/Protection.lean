@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 
 @[expose] public section
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_capWindow_scalar_lower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧

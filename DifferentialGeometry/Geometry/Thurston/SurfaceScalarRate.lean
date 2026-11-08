@@ -26,14 +26,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance a5EvolutionMeasurable : MeasurableSpace M := borel M
 private local instance a5EvolutionBorel : BorelSpace M := ⟨rfl⟩
 
-def tracelessHessField [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M)
+def tracelessHessField (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
   covStep g 1 (duSec f f.contMDiff) -
     tensor0SFieldSmulByFun ∞ (fun y => ΔG g f y / 2) ((Δ_g_contMDiff g f).div_const 2)
       (metricTensorField g)
 
-theorem tracelessHessField_apply [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M)
+theorem tracelessHessField_apply (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) : tracelessHessField g f x = tracelessHessAt g f x := by
   refine tensor0SSpace_ext 2 x fun v => ?_
   have hv : v = ![v 0, v 1] := by funext i; fin_cases i <;> rfl

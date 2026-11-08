@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -41,13 +43,8 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-private local instance terminalSigmaCompactC12A {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem localPull_extendedMetric_ident {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric)

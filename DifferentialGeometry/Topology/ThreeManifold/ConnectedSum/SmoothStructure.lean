@@ -21,6 +21,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Topology TopologicalSpace
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 universe u v w
 
@@ -59,7 +60,6 @@ theorem seamShellChart_target : seamShellChart.target = SeamShell := by
   · intro hx
     exact ⟨⟨x, hx⟩, rfl⟩
 
-private local instance : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
 
 theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     ContMDiffAt 𝓘(ℝ, csModel) (𝓡 2) ∞ (fun y : csModel => unitVecFun y) x := by

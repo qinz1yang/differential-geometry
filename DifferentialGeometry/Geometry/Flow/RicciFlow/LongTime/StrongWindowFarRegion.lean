@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,7 +21,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 abbrev StrongWindowFarRegion.E3 := EuclideanSpace ℝ (Fin 3)
 
-local instance s16j_sphereDim : Fact (Module.finrank ℝ StrongWindowFarRegion.E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b < 1) :
     metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) a) -

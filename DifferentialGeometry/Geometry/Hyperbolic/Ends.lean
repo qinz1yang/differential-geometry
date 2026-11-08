@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
@@ -22,7 +23,6 @@ open DifferentialGeometry.Geometry.Topology (endCount endCount_homeomorph)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

@@ -112,11 +112,7 @@ theorem bufferedOpenLimit_geodesicFlow_domain
   rw [hjFun, DifferentialGeometry.mfderiv_subtype_val_apply] at heq
   exact heq
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realOpenUnit_geodesicFlow_domain :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-10) 10, isOpen_Ioo⟩

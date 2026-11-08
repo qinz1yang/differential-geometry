@@ -46,6 +46,8 @@ import all Mathlib.Topology.NhdsWithin
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Filter Set
@@ -62,12 +64,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance backwardComparisonC1
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-private local instance backwardComparisonSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem ancientMetricTensor_contDiffOn
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)

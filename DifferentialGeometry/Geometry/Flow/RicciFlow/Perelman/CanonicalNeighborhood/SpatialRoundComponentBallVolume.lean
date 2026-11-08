@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwis
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section
 
@@ -21,7 +23,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem sqrt_scalarAt_mul_le_three_of_rm_le {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)

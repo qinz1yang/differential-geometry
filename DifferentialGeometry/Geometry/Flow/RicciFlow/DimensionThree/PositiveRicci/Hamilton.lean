@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+public import DifferentialGeometry.Topology.ThreeManifold.Closed
 
 @[expose] public section
 
@@ -16,8 +18,8 @@ namespace HamiltonPositiveRicci
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology.ThreeManifold
 open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]

@@ -21,6 +21,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -33,7 +34,6 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemanni
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Curvature
 abbrev SectionE3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ SectionE3) := ⟨by simp⟩
 variable {S T : Type*} [TopologicalSpace S] [ChartedSpace SectionE3 S] [IsManifold (𝓡 3) ∞ S] [T2Space S]
   [TopologicalSpace T] [ChartedSpace SectionE3 T] [IsManifold (𝓡 3) ∞ T] [T2Space T]
   [SigmaCompactSpace S]

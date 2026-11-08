@@ -18,6 +18,7 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -33,7 +34,6 @@ abbrev ToCollarS2 := Metric.sphere (0 : ToCollarE3) 1
 abbrev ToCollarIH := ModelProd ToCollarE2 (EuclideanHalfSpace 1)
 abbrev ToCollarIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev ToCollarIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ ToCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

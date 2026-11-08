@@ -18,6 +18,7 @@ import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -31,7 +32,6 @@ abbrev PosE3 := EuclideanSpace ℝ (Fin 3)
 abbrev PosS2 := Metric.sphere (0 : PosE3) 1
 abbrev PosIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev PosIR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ PosE3 = 2 + 1) := ⟨by simp⟩
 
 def positiveCuttingCollarInclusion (B : ℝ) : positiveCuttingCylinder B → PosS2 × Ico (0 : ℝ) B :=
   fun q => (q.val.1, ⟨q.val.2, q.property.1.le, q.property.2⟩)

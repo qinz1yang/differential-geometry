@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSphericalSpaceFormReduction
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ universe u
 
 abbrev SphericalSpaceFormOrientationClosure.W4 := EuclideanSpace ℝ (Fin 4)
 abbrev SphericalSpaceFormOrientationClosure.S3 := Metric.sphere (0 : SphericalSpaceFormOrientationClosure.W4) 1
-local instance instFact : Fact (Module.finrank ℝ SphericalSpaceFormOrientationClosure.W4 = 3 + 1) := ⟨by simp⟩
 
 noncomputable def conjSphericalSpaceFormGroupSubgroup (G : SphericalSpaceFormGroup)
     (φ : SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) : Subgroup (SphericalSpaceFormOrientationClosure.W4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.W4) :=

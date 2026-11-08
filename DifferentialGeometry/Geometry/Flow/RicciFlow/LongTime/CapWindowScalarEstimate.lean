@@ -25,9 +25,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-private local instance sigmaCompactWindow_S58 (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 theorem cap_scalar_lower {M : Type} {N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]

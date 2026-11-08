@@ -12,6 +12,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
@@ -20,8 +21,6 @@ open DifferentialGeometry.Tensor0SBundle
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private instance strongNeckConversionSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : s ≤ 0) :
     strongNeckBackgroundMetric epsilon s =

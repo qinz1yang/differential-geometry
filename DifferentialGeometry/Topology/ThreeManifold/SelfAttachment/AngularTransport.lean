@@ -8,6 +8,7 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.SelfAttachment
 
 abbrev AngularTransport.E3 := EuclideanSpace ℝ (Fin 3)
-local instance instFactAngularTransport : Fact (Module.finrank ℝ AngularTransport.E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace AngularTransport.E3 M]
   (c d c' d' : BallChart 3 (𝓡 3) M)

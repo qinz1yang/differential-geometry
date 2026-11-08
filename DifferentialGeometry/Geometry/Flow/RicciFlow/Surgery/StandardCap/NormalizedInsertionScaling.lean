@@ -26,6 +26,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -38,13 +39,10 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 abbrev NormalizedInsertionScaling.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ NormalizedInsertionScaling.E3 = 2 + 1) := ⟨by simp⟩
 local instance quotientChartedSpaceInsertionScaling {B : ℝ} {hB : 0 < B} :
     ChartedSpace NormalizedInsertionScaling.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance quotientIsManifoldInsertionScaling {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2SpaceInsertionScaling {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

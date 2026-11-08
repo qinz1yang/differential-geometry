@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): further `omit ... in` lines (theorems lose instance arguments they do not use); statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. Integration repairs 2026-11-07 (compiled): `[Fintype …]` instance arguments the statement does not use replaced by `[Finite …]` (`Fintype.ofFinite` in the proof); `hV` added to an `omit … in` line. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoUnfold
@@ -40,11 +42,15 @@ variable {G H : Type u} [Group G] [Group H]
 
 /-! ### A quotient-class test for a vertex away from the fold pair -/
 
-theorem foldVertexMk_eq_of_not_eq {a b x y : V}
+omit [Fintype V] hV [∀ a b : V, Fintype (a ⟶ b)] in
+theorem foldVertexMk_eq_of_not_eq [Finite V] [∀ x y : V, Finite (x ⟶ y)]
+    {a b x y : V}
     (hxy : foldVertexMk (a := a) (b := b) x =
       foldVertexMk (a := a) (b := b) y)
     (hya : y ≠ a) (hyb : y ≠ b) :
     x = y := by
+  cases nonempty_fintype V
+  have : ∀ x y : V, Fintype (x ⟶ y) := fun x y => Fintype.ofFinite (x ⟶ y)
   have hcode : foldCode a b x = foldCode a b y := by
     have h := congrArg (foldCodeQuotient a b) hxy
     change foldCode a b x = foldCode a b y at h
@@ -73,7 +79,9 @@ theorem foldVertexMk_eq_of_not_eq {a b x y : V}
 endpoint.  This lets the contraction choose its anchor from the graph's
 actual connectivity, rather than from a special edge of the unfold. -/
 
+omit [Fintype V] [∀ a b : V, Fintype (a ⟶ b)] in
 theorem exists_nonloop_incident_of_symm_path
+    [Finite V] [∀ x y : V, Finite (x ⟶ y)]
     {a b : Symmetrify V}
     (p : @Quiver.Path (Symmetrify V) (@Quiver.symmetrifyQuiver V qV) a b)
     (hab : (show V from a) ≠ (show V from b)) :
@@ -81,6 +89,8 @@ theorem exists_nonloop_incident_of_symm_path
       (allArrowSource e = (show V from b) ∨
         allArrowTarget e = (show V from b)) ∧
       allArrowSource e ≠ allArrowTarget e := by
+  cases nonempty_fintype V
+  have : ∀ x y : V, Fintype (x ⟶ y) := fun x y => Fintype.ofFinite (x ⟶ y)
   revert hab
   induction p with
   | nil =>
@@ -108,37 +118,32 @@ theorem exists_nonloop_incident_of_symm_path
         rcases hinc with hs | ht
         · exact Or.inl (hs.trans hac)
         · exact Or.inr (ht.trans hac)
-      · refine ⟨e', Or.inr (by simpa [e'] using
-          (symmOrientedArrow_target e)), hloop⟩
+      · refine ⟨e', Or.inr (by simp [e']), hloop⟩
 
 def HasRemovedMarkedGraph {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     {v : V} (hbase : M.base ≠ v) (color : Bool)
-    (hmono : MonochromaticVertex M.labeling v color)
-    (hgen : M.IsGenerating) (hconn : M.WeaklyConnected)
-    (hfree : ReverseFree (V := V))
-    (hEuler : Fintype.card (AllArrow (V := V)) ≤
-      2 * (n + Fintype.card V - 1)) : Prop :=
+    (hmono : MonochromaticVertex M.labeling v color) : Prop :=
   ∃ e₀ : AllArrow (V := V),
     ∃ ha : allArrowSource e₀ = v,
       ∃ hn : allArrowTarget e₀ ≠ v,
         letI : Fintype (RemovedVertex v) := removedVertexFintype v
-        letI : Quiver (RemovedVertex v) := removeQuiver e₀ ha hn
+        letI : Quiver (RemovedVertex v) := removeQuiver e₀ hn
         letI : HasInvolutiveReverse (RemovedVertex v) :=
-          removeHasReverse e₀ ha hn
+          removeHasReverse e₀ hn
         letI (x y : RemovedVertex v) :
             Fintype (@Quiver.Hom (RemovedVertex v)
-              (removeQuiver e₀ ha hn) x y) :=
-          removeQuiverHomFintype e₀ ha hn x y
+              (removeQuiver e₀ hn) x y) :=
+          removeQuiverHomFintype e₀ hn x y
         @MarkedBinaryGraph.IsGenerating n G H (RemovedVertex v) _ _
-            (removeQuiver e₀ ha hn) (removeHasReverse e₀ ha hn)
+            (removeQuiver e₀ hn) (removeHasReverse e₀ hn)
             (removedMarkedGraph M hbase e₀ ha hn color hmono) ∧
           @MarkedBinaryGraph.WeaklyConnected n G H (RemovedVertex v) _ _
-            (removeQuiver e₀ ha hn) (removeHasReverse e₀ ha hn)
+            (removeQuiver e₀ hn) (removeHasReverse e₀ hn)
             (removedMarkedGraph M hbase e₀ ha hn color hmono) ∧
           ReverseFree (V := RemovedVertex v) ∧
           Fintype.card (@AllArrow (RemovedVertex v)
-            (removeQuiver e₀ ha hn)) ≤
+            (removeQuiver e₀ hn)) ≤
             2 * (n + Fintype.card (RemovedVertex v) - 1) ∧
           Fintype.card (RemovedVertex v) < Fintype.card V
 
@@ -150,7 +155,7 @@ theorem exists_removed_marked_graph_of_connected {n : ℕ}
     (hfree : ReverseFree (V := V))
     (hEuler : Fintype.card (AllArrow (V := V)) ≤
       2 * (n + Fintype.card V - 1)) :
-    HasRemovedMarkedGraph M hbase color hmono hgen hconn hfree hEuler := by
+    HasRemovedMarkedGraph M hbase color hmono := by
   unfold HasRemovedMarkedGraph
   obtain ⟨p⟩ := hconn v
   obtain ⟨e₀, hinc, hne⟩ :=
@@ -175,22 +180,21 @@ theorem exists_removed_marked_graph_of_connected {n : ℕ}
           _ = allArrowTarget e₀ := by simp
   obtain ⟨eₐ, ha, hn⟩ := hexanchor
   refine ⟨eₐ, ha, hn, ?_⟩
-  letI : Fintype (RemovedVertex v) := removedVertexFintype v
-  letI : Quiver (RemovedVertex v) := removeQuiver eₐ ha hn
-  letI : HasInvolutiveReverse (RemovedVertex v) :=
-    removeHasReverse eₐ ha hn
-  letI (x y : RemovedVertex v) :
+  let : Fintype (RemovedVertex v) := removedVertexFintype v
+  let : Quiver (RemovedVertex v) := removeQuiver eₐ hn
+  let : HasInvolutiveReverse (RemovedVertex v) :=
+    removeHasReverse eₐ hn
+  let (x y : RemovedVertex v) :
       Fintype (@Quiver.Hom (RemovedVertex v)
-        (removeQuiver eₐ ha hn) x y) :=
-    removeQuiverHomFintype eₐ ha hn x y
+        (removeQuiver eₐ hn) x y) :=
+    removeQuiverHomFintype eₐ hn x y
   have hgen' := removedMarkedGraph_isGenerating
     M hbase eₐ ha hn color hmono hgen
   have hconn' := removedMarkedGraph_weaklyConnected
     M hbase eₐ ha hn color hmono hconn
   have hfree' : ReverseFree (V := RemovedVertex v) :=
-    removeReverseFree eₐ ha hn hfree
-  have hEuler' := removedMarkedGraph_euler_bound
-    M hbase eₐ ha hn hfree hEuler
+    removeReverseFree eₐ hn hfree
+  have hEuler' := removedMarkedGraph_euler_bound eₐ hn hfree hEuler
   have hcard' : Fintype.card (RemovedVertex v) < Fintype.card V := by
     have hcard := removedVertex_card_add_one v
     omega
@@ -198,7 +202,8 @@ theorem exists_removed_marked_graph_of_connected {n : ℕ}
 
 /-! ### The old unfolded source stays monochromatic after a fold -/
 
-theorem foldedUnfoldOld_incident_color {n : ℕ}
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
+theorem foldedUnfoldOld_incident_color [Finite V] [∀ a b : V, Finite (a ⟶ b)] {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
     (ha : allArrowSource e₀ = M.base)
@@ -229,11 +234,13 @@ theorem foldedUnfoldOld_incident_color {n : ℕ}
             (foldLabelling
               (unfoldedMarkedGraphNew M e₀ ha).labeling e₁) e) =
         unfoldEdgeColor M.labeling e₀ := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Fintype V := Fintype.ofFinite V
+  let : ∀ a b : V, Fintype (a ⟶ b) := fun a b => Fintype.ofFinite (a ⟶ b)
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
-  letI (x y : UnfoldVertex (allArrowSource e₀)) :
+  let (x y : UnfoldVertex (allArrowSource e₀)) :
       Fintype (x ⟶ y) :=
     unfoldQuiverHomFintype M.labeling e₀ x y
   intro e hinc
@@ -306,11 +313,6 @@ theorem exists_removed_of_unfold_fold {n : ℕ}
     (hb : (show V from b) ≠ allArrowSource e₀)
     (e₁ : @AllArrow (UnfoldVertex (allArrowSource e₀))
       (unfoldQuiver M.labeling e₀))
-    (hcard₁ :
-      Fintype.card (foldVertex (unfoldNew (allArrowSource e₀))
-        (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
-          (show V from b) (unfoldEdgeColor M.labeling e₀))) <
-        Fintype.card (UnfoldVertex (allArrowSource e₀)))
     (hfree : ReverseFree (V := V))
     (hEuler : Fintype.card (AllArrow (V := V)) ≤
       2 * (n + Fintype.card V - 1)) :
@@ -361,10 +363,6 @@ theorem exists_removed_of_unfold_fold {n : ℕ}
             (show V from b) (unfoldEdgeColor M.labeling e₀))) n :=
       foldedMarkedGraphSymm
         (unfoldedMarkedGraphNew M e₀ ha) e₁ ha₁ q₁ hq₁
-    let hab : unfoldNew (allArrowSource e₀) ≠
-        unfoldVertexAt M.labeling (allArrowSource e₀) e₀
-          (show V from b) (unfoldEdgeColor M.labeling e₀) :=
-      unfoldNew_ne_vertexAt_of_ne_source M.labeling e₀ hb
     let holdb : unfoldOld (allArrowSource e₀) ≠
         unfoldVertexAt M.labeling (allArrowSource e₀) e₀
           (show V from b) (unfoldEdgeColor M.labeling e₀) := by
@@ -384,67 +382,44 @@ theorem exists_removed_of_unfold_fold {n : ℕ}
       intro e he
       dsimp [N]
       exact foldedUnfoldOld_incident_color M e₀ ha hb e₁ e he
-    let hfreeU : ∀ e : @AllArrow (UnfoldVertex (allArrowSource e₀))
-        (unfoldQuiver M.labeling e₀), allArrowReverse e ≠ e :=
-      unfold_allArrow_reverse_ne M.labeling e₀ hfree
-    let hfreeN : ReverseFree (V :=
-        foldVertex (unfoldNew (allArrowSource e₀))
-          (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
-            (show V from b) (unfoldEdgeColor M.labeling e₀))) :=
-      fold_allArrow_reverse_ne e₁ hfreeU
-    let hEulerU :
-        Fintype.card (@AllArrow (UnfoldVertex (allArrowSource e₀))
-          (unfoldQuiver M.labeling e₀)) ≤
-          2 * (n + Fintype.card (UnfoldVertex (allArrowSource e₀)) - 1) :=
-      unfold_euler_bound M.labeling e₀ hEuler
-    let hEulerN :
-        Fintype.card (@AllArrow
-          (foldVertex (unfoldNew (allArrowSource e₀))
-            (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
-              (show V from b) (unfoldEdgeColor M.labeling e₀)))
-          (foldQuiver e₁)) ≤
-          2 * (n + Fintype.card (foldVertex (unfoldNew (allArrowSource e₀))
-            (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
-              (show V from b) (unfoldEdgeColor M.labeling e₀)) ) - 1) :=
-      foldAllArrow_card_le_euler e₁ hab hfreeU hEulerU
-    ∀ (hgen₁ :
+    ∀ (_hgen₁ :
       @MarkedBinaryGraph.IsGenerating n G H
         (foldVertex (unfoldNew (allArrowSource e₀))
           (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
             (show V from b) (unfoldEdgeColor M.labeling e₀))) _ _
         (foldQuiver e₁) (foldHasReverse e₁) N)
-    (hconn₁ :
+    (_hconn₁ :
       @MarkedBinaryGraph.WeaklyConnected n G H
         (foldVertex (unfoldNew (allArrowSource e₀))
           (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
             (show V from b) (unfoldEdgeColor M.labeling e₀))) _ _
         (foldQuiver e₁) (foldHasReverse e₁) N),
       HasRemovedMarkedGraph N hbaseN (unfoldEdgeColor M.labeling e₀)
-        hmonoN hgen₁ hconn₁ hfreeN hEulerN := by
-  letI : Fintype (UnfoldVertex (allArrowSource e₀)) :=
+        hmonoN := by
+  let : Fintype (UnfoldVertex (allArrowSource e₀)) :=
     unfoldVertexFintype (allArrowSource e₀)
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
-  letI (x y : UnfoldVertex (allArrowSource e₀)) :
+  let (x y : UnfoldVertex (allArrowSource e₀)) :
       Fintype (x ⟶ y) :=
     unfoldQuiverHomFintype M.labeling e₀ x y
-  letI : Fintype (foldVertex (unfoldNew (allArrowSource e₀))
+  let : Fintype (foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
         (show V from b) (unfoldEdgeColor M.labeling e₀))) :=
     foldVertexFintype (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
         (show V from b) (unfoldEdgeColor M.labeling e₀))
-  letI : Quiver (foldVertex (unfoldNew (allArrowSource e₀))
+  let : Quiver (foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
         (show V from b) (unfoldEdgeColor M.labeling e₀))) :=
     foldQuiver e₁
-  letI : HasInvolutiveReverse (foldVertex (unfoldNew (allArrowSource e₀))
+  let : HasInvolutiveReverse (foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
         (show V from b) (unfoldEdgeColor M.labeling e₀))) :=
     foldHasReverse e₁
-  letI (x y : foldVertex (unfoldNew (allArrowSource e₀))
+  let (x y : foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
         (show V from b) (unfoldEdgeColor M.labeling e₀))) :
       Fintype (x ⟶ y) :=

@@ -56,7 +56,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 variable (m : ℕ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_diffeomorph_halfBall_flat_cap
     {X : Type*} {e f g : X → EuclideanSpace ℝ (Fin ((m + 1) + 1))}

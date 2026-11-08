@@ -198,7 +198,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
     (N : ℕ) (D r eps : ℝ) (C : ℝ≥0)

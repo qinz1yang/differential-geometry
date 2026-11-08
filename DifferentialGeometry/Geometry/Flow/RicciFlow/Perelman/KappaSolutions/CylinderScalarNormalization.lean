@@ -28,10 +28,6 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
-local instance scalarCylinderSphereC1 : IsManifold (𝓡 2) 1 SphereTwo :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance scalarCylinderC1 : IsManifold CylinderI 1 Cylinder :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem roundSphereTwo_metricScalarAt (x : SphereTwo) :
     metricScalarAt (I := 𝓡 2) sphereMetric x = 2 := by

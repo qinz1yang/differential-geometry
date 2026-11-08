@@ -141,15 +141,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private local instance terminalSigmaCompact : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance terminalOpenSigmaCompact
-    (V : TopologicalSpace.Opens G.terminalRegularOpen) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 
 theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_difference
@@ -182,13 +175,15 @@ theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_differe
         (scaleMetric (Q' n) (hQ' n)
           (Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))) gRef < ε := by
   intro gSource hclose ε hε
+  let : SecondCountableTopology G.terminalRegularOpen :=
+    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace G.terminalRegularOpen
+  let : LocallyCompactSpace G.terminalRegularOpen :=
+    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
   let : SigmaCompactSpace X := (Φ 0).toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
   let gSeq : ℕ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
     fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
-  let : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   have hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
       metricDerivNorm j (gSeq n) L.metric L.metric y < δ := by

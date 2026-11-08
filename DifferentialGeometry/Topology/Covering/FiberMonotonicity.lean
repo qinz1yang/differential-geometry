@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.Covering
 theorem exists_embedding_fiber_of_radial_length_lower_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
     [(x : M) → ENorm (TangentSpace I x)]
     [(x : M) → ENormSMulClass ℝ (TangentSpace I x)]
     {F : E → M} {p q : M} {R r s : ℝ}

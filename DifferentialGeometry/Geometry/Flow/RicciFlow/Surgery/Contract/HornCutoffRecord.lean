@@ -33,7 +33,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 universe u
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private theorem exists_buffered_chart_geometry
     {M : Type*} [TopologicalSpace M] {ι : Type} [Fintype ι] {δ : ι → ℝ}
     (hδ : ∀ j, 0 < δ j) (hδ1 : ∀ j, δ j < 1)
@@ -521,8 +520,6 @@ section
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 section Static
 
@@ -554,10 +551,7 @@ private theorem orientedRotatedNeck_eq_datum_chart
 
 end Static
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def IncomingBackwardNeck.orientedRotatedNeck
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ₀ δ r : ℝ} {k l : ℕ}
@@ -713,10 +707,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_data_transport)
 
 universe v
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem original_neck_data_of_terminal_heq
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
@@ -2201,10 +2192,7 @@ section
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_original_backward_transfer
     {P Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {i : Fin H.eventCount}

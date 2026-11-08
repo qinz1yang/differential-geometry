@@ -44,8 +44,7 @@ protected theorem ModelAtlas.refl (g : SmoothRiemannianMetric I M) : ModelAtlas 
   rfl
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
-
-theorem ModelAtlas.pullback [T2Space M] [T2Space N]
+theorem ModelAtlas.pullback [T2Space M]
     {g : SmoothRiemannianMetric J N} {h : SmoothRiemannianMetric K P}
     (hg : ModelAtlas g h) (f : M ≃ₘ⟮I, J⟯ N) :
     ModelAtlas (Diffeomorph.pullbackMetricCross g f) h := by

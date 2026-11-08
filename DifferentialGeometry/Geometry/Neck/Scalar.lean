@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 public import DifferentialGeometry.Geometry.Curvature.Curvature
 public import DifferentialGeometry.Geometry.Metric.RadialFrame
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ open scoped Manifold InnerProductSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev Scalar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Scalar.E4 := EuclideanSpace ℝ (Fin 4)
-private local instance : Fact (Module.finrank ℝ Scalar.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem metricScalarAt_tip (p : Metric.sphere (0 : Scalar.E4) 1) {x : Scalar.E3}
     (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < transitionStart) :

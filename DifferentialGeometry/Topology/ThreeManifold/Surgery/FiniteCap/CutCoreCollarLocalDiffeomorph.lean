@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LiftedChartLocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ private abbrev LocalCollarS2 := Metric.sphere (0 : LocalCollarE3) 1
 abbrev LocalCollarIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev LocalCollarIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev LocalCollarIH := ModelProd LocalCollarE2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ LocalCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

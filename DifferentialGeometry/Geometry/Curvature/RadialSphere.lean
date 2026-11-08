@@ -30,6 +30,7 @@ import all Mathlib.Topology.Metrizable.Basic
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -39,7 +40,6 @@ abbrev I2 := 𝓡 2
 abbrev I3 := 𝓡 3
 abbrev RadialSphere.IC := I2.prod 𝓘(ℝ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem isSmoothEmbedding_cylinder_slice
     (F : PartialDiffeomorph RadialSphere.IC I3 (Sphere2 × ℝ) RadialSphere.E3 ∞)

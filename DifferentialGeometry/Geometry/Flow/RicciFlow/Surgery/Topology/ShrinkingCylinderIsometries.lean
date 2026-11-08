@@ -20,8 +20,6 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) :=
-  ⟨by simp⟩
 
 theorem shrinkingCylinderMetric_eq_flow (t : Set.Iio (1 : ℝ)) :
     shrinkingCylinderMetric t =

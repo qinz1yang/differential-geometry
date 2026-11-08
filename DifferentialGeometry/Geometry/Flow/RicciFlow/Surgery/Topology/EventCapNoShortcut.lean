@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
 @[expose] public section
 
@@ -417,8 +418,6 @@ private theorem window_radial_change_le_length
         (Real.sqrt_nonneg S.neck.scale)))
   exact hlower.trans hlength
 
-private local instance sphereDimension : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
-  ⟨by simp [ThreeSpace]⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

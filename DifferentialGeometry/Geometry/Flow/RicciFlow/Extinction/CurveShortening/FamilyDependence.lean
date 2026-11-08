@@ -688,7 +688,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
 
 private theorem ambient_reference_solutions_on_initial_time_neighborhood
@@ -818,7 +817,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private theorem reference_exists_normalized_principal_coefficients_timeShift
@@ -1181,7 +1179,6 @@ open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (sobolev_curve_contDiffOn_and_continuousOn_jets)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (sobolev_curve_hasDerivWithinAt_curveShorteningParametricChartRhs)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem reference_selected_retraction_and_ambient_jets
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1823,7 +1820,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem curveShorteningLocalUniformDependence_of_compact

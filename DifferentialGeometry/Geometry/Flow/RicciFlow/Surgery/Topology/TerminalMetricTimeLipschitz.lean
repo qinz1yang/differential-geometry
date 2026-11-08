@@ -40,8 +40,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-private local instance : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold ThreeModel 2 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 theorem IncomingSlab.exists_terminalRegular_metric_time_lipschitz
     (G : P.IncomingSlab a s) {x : P.Carrier} (hx : x ∈ G.terminalRegularRegion) (N : ℕ) :

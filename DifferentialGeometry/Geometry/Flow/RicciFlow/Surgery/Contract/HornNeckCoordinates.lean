@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Char
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.Connected.FiniteCover
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -19,10 +20,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : ConnectedSpace (Sphere 2) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
 
 theorem isPreconnected_neckCentralDomain (δ : ℝ) : IsPreconnected (neckCentralDomain δ) := by
   apply (_root_.Topology.IsInducing.subtypeVal.isPreconnected_image).mp

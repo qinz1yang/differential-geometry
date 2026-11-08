@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompositio
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusCoordinates
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev RadialAnnulusOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : RadialAnnulusOrientation.E3) 1
 abbrev RadialAnnulusOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ RadialAnnulusOrientation.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem cuttingAnnulusCollar_contMDiff {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)

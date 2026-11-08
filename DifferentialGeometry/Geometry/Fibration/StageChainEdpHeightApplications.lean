@@ -72,9 +72,7 @@ theorem trace_compact
   intro jF η t H₀ A Tq gq Y
   have hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
-      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := by
-    cases C
-    assumption
+      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := C.conditions.std
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := hstd
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
@@ -184,9 +182,7 @@ theorem eventually_rim_points_mem_stratum_and_near_circle {Λ₀ : ℝ} (hΛ₀ 
     hβ2 hγ L Kj Ξ Γ S eg cA cw C hcw hSΞ hc hϑ hε0 hε j hj x hx hη ht hg hT4
   have hstd2 : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
-      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := by
-    cases C
-    assumption
+      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := C.conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd2
   obtain ⟨hhs, -, -⟩ := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
   have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj 1 ⟨zero_le_one, le_rfl⟩ x hx hη ht _ hg

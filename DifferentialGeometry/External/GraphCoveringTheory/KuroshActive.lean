@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: current names for deprecated lemmas; `let`/`have` for `letI`/`haveI` in proofs. See MODIFICATIONS.md. Integration repairs 2026-11-07 (compiled): an empty line inside a command removed. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshKernel
@@ -218,7 +220,7 @@ theorem test_activeProductToTree_comp_treeProductToActive {ι : Type v}
   cases q with
   | inl a =>
       by_cases htriv : treeVertexStabilizer G H a = ⊥
-      · letI : Subsingleton (treeVertexStabilizer G H a) := by
+      · let : Subsingleton (treeVertexStabilizer G H a) := by
           rw [show treeVertexStabilizer G H a = ⊥ from htriv]
           infer_instance
         have hx : x.down = (1 : treeVertexStabilizer G H a) :=
@@ -245,7 +247,6 @@ theorem test_activeProductToTree_comp_treeProductToActive {ι : Type v}
           Monoid.CoprodI.of x
         rw [hinner, Monoid.CoprodI.lift_of]
         rfl
-
   | inr q =>
       change (Monoid.CoprodI.lift (activeComponentToTree G H))
           (Monoid.CoprodI.of
@@ -278,7 +279,7 @@ theorem test_treeProductToActive_comp_activeProductToTree {ι : Type v}
           (show TreeKuroshComponent G H (Sum.inl j.1) from
             ULift.up x.down) = Monoid.CoprodI.of x
       unfold treeVertexComponentToActive
-      rw [dif_neg j.2]
+      rw [dite_eq_right j.2]
       dsimp
       have hj : (⟨j.1, j.2⟩ : KuroshActiveVertexIndex G H) = j :=
         Subtype.ext rfl

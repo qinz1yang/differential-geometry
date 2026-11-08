@@ -9,10 +9,9 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance endDiskCoord_rank3 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem endDiskCap_target (w : ClosedCell 2) : (w.val,(0 : ℝ)) ∈ capTarget := by
   constructor

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderMinimizingLine
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,8 +19,6 @@ abbrev CylinderCalibratedRay.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (F
 abbrev CylinderCalibratedRay.Cyl3 := CylinderCalibratedRay.Sphere3 × ℝ
 abbrev CylinderCalibratedRay.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-private local instance : NeZero
-    (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

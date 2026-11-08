@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

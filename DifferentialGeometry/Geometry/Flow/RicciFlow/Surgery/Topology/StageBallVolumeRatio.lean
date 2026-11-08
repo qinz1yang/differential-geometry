@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -18,7 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem exists_riemannianVolumeMeasure_ball_ge_of_rm_le :
     ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier) {r R : ℝ},

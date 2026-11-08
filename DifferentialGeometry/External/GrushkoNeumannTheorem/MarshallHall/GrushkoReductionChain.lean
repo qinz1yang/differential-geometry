@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; unused proof-local names prefixed with `_`. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): the unscoped `maxHeartbeats` option removed (the proofs run within the default limit); proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoInvariant
@@ -11,8 +13,6 @@ public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.G
 set_option autoImplicit true
 -- GC revision198 compatibility: restore legacy definitional transparency on Lean4.33.1.
 set_option backward.isDefEq.respectTransparency false
-
-set_option maxHeartbeats 1000000
 
 /-!
 ## Auxiliary safe-fold interface
@@ -44,8 +44,8 @@ null path whose first edge can be folded without reusing either orientation
 in the complementary path. -/
 def HasSafeNullFold : Prop :=
   ∀ (n : ℕ) (V : Type) [Fintype V] [qV : Quiver.{0, 0} V]
-    [hV : HasInvolutiveReverse V]
-    [hHom : ∀ a b : V, Fintype (a ⟶ b)]
+    [_hV : HasInvolutiveReverse V]
+    [_hHom : ∀ a b : V, Fintype (a ⟶ b)]
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n),
     ReverseFree (V := V) → M.IsGenerating → M.WeaklyConnected →
       Fintype.card (AllArrow (V := V)) ≤
@@ -74,8 +74,8 @@ of the selected global reduction, whose certified sequence is source unfold,
 safe fold, and monochromatic-vertex contraction. -/
 def HasGeometricallySimpleNullPath : Prop :=
   ∀ (n : ℕ) (V : Type) [Fintype V] [qV : Quiver.{0, 0} V]
-    [hV : HasInvolutiveReverse V]
-    [hHom : ∀ a b : V, Fintype (a ⟶ b)]
+    [_hV : HasInvolutiveReverse V]
+    [_hHom : ∀ a b : V, Fintype (a ⟶ b)]
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n),
     M.IsGenerating → M.WeaklyConnected →
       1 < Fintype.card V →
@@ -210,12 +210,12 @@ theorem separated_generators_of_hasSafeNullFold
             (G := G) (H := H) (V := V) (qV := qV) (v := v)
             M hfree hgen hconn hEuler
             hv p hp hdecomp
-          letI : Fintype (foldVertex M.base v) := foldVertexFintype _ _
-          letI : Quiver.{0, 0} (foldVertex M.base v) :=
+          let : Fintype (foldVertex M.base v) := foldVertexFintype _ _
+          let : Quiver.{0, 0} (foldVertex M.base v) :=
             foldQuiver (a := M.base) (b := v) e₀
-          letI : HasInvolutiveReverse (foldVertex M.base v) :=
+          let : HasInvolutiveReverse (foldVertex M.base v) :=
             foldHasReverse (a := M.base) (b := v) e₀
-          letI (x y : foldVertex M.base v) : Fintype (x ⟶ y) :=
+          let (x y : foldVertex M.base v) : Fintype (x ⟶ y) :=
             foldQuiverHomFintype e₀ x y
           have hcard'' : Fintype.card (foldVertex M.base v) < k := by
             simpa [hcard] using hcard'
@@ -226,18 +226,18 @@ theorem separated_generators_of_hasSafeNullFold
   intro n x hx
   let V : Type := RoseVertex (fun i =>
     binaryReducedLetters (G := G) (H := H) (x i))
-  letI : Fintype V := by
+  let : Fintype V := by
     dsimp [V]
     infer_instance
-  letI : Quiver V := by
+  let : Quiver V := by
     dsimp [V]
     exact roseQuiver (fun i =>
       binaryReducedLetters (G := G) (H := H) (x i))
-  letI : HasInvolutiveReverse V := by
+  let : HasInvolutiveReverse V := by
     dsimp [V]
     exact roseHasReverse (fun i =>
       binaryReducedLetters (G := G) (H := H) (x i))
-  letI (a b : V) : Fintype (a ⟶ b) := by
+  let (a b : V) : Fintype (a ⟶ b) := by
     dsimp [V]
     exact roseHomFintype _ _ _
   let M : MarkedBinaryGraph (G := G) (H := H) (V := V) n :=

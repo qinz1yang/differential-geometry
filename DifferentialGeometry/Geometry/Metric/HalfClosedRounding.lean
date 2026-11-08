@@ -26,6 +26,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,7 +40,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev HalfClosedRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev HalfClosedRounding.S2 := Metric.sphere (0 : HalfClosedRounding.E3) 1
-local instance HalfClosedRounding.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ HalfClosedRounding.E3 = 2 + 1) := ⟨by simp⟩
 abbrev HalfClosedRounding.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev HalfClosedRounding.cylinder := roundCylinderMetric (E := HalfClosedRounding.E3) (n := 2)
 abbrev D (A : ℝ) := (univ : Set HalfClosedRounding.S2) ×ˢ Ioc (-A) 0

@@ -93,7 +93,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.c
   exact h
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] [I.Boundaryless] in
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
     (cut : ParabolicCutoffSequence (I := I) G T) (n p : Nat)

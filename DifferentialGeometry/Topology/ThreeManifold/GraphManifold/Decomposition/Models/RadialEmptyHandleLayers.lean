@@ -20,7 +20,7 @@ def radialHandleEnds : HandleEndLayer carrier radialVertices radialEdgeLayer rad
   handleEnd_face := fun h => Fin.elim0 h
   endDisk_disjoint := fun h => Fin.elim0 h
 
-def radialRimRegions : RimRegionLayer carrier radialVertices radialEdgeLayer
+theorem radial_rimRegionLayer : RimRegionLayer carrier radialVertices radialEdgeLayer
     radialCircleRegion radialHandleEnds radialRims where
   rim_vertex := fun h => Fin.elim0 h
   rim_handle := fun h => Fin.elim0 h

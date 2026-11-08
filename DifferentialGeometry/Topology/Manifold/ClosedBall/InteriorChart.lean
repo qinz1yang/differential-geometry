@@ -34,8 +34,7 @@ private local instance closedCellSmoothInj (m : ℕ) :
     IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
-private local instance sphereDimInj (m : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private local instance halfChartsInj :
     ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (1 / 2)) :=

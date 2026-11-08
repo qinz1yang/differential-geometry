@@ -92,7 +92,7 @@ theorem exists_fixed_history_for_bounded_event_queries
     (Tmax : ℝ) :
     ∃ N : ℕ, Tmax < (N : ℝ) ∧
       ∀ (n : ℕ) (hNn : N ≤ n),
-        let I := rawPrefixOfLE F step N n hNn;
+        let I := rawPrefix_of_le F step N n hNn;
         ∀ (j : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time j.succ ≤ Tmax →
           ∃! i : Fin (F.tower.history N).eventCount, i.castLE I.count_le = j := by

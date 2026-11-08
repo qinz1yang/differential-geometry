@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
 
 @[expose] public section
 

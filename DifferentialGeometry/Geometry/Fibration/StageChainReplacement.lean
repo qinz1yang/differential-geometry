@@ -80,7 +80,7 @@ theorem edge_block_window (C : StageChain P Kj Ξ Γ S eg c cw)
         (.inr (.inr (.inl j)))
         (C.E q)‖ <
       (|P.edge.coord j.1 q| + 5 / 4 * c 2) * ρ j.1 := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.1
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.conditions.std
   have hrj := hρ j.1
   have hrq := hρ q
   have hρq : ρ q < 5 / 4 * ρ j.1 := by
@@ -201,8 +201,8 @@ theorem chain_replacement {Δ β₂ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β�
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X mX _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     Kj Ξ Γ S eg c cw C hb hs hβ1 hLmax hμ hτ hσc hμΔ i hi hstr hns q hq hηq htq
-  obtain ⟨hΛ, -, -, -, hLΛ, -⟩ := C.1
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.2
+  obtain ⟨hΛ, -, -, -, hLΛ, -⟩ := C.conditions.std
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.conditions.numbers
   have h1 := hrep X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ i hi hstr hns q hq hηq htq
   obtain ⟨j, hj, hlist, hqj, hηj, hζ⟩ := h1

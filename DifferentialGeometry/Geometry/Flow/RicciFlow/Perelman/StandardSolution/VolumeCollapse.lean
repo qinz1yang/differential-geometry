@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformVolumeCollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -93,7 +94,6 @@ theorem exists_standard_high_scalar_small_volume
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp
   exact hnorm.trans_eq (by ac_rfl)
 
-private local instance : NeZero (Module.finrank ℝ VolumeCollapse.E3) := ⟨by simp⟩
 
 theorem standard_fixed_radius_volume_tendsto_zero_of_scalar_tendsto_top
     {ι : Type*} {l : Filter ι}

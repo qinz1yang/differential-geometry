@@ -30,7 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1PiToContinuous_fixedAmbientSobolev
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)

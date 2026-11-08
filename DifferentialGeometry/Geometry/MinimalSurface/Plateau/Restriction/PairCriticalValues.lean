@@ -36,7 +36,7 @@ theorem riemannianDiskArea_pullback_eq_iff
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
-    [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
+    [IsManifold 𝓘(ℝ, E) ∞ M]
     [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
     {g : SmoothRiemannianMetric 𝓘(ℝ, F) N} {p : M → N}
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)

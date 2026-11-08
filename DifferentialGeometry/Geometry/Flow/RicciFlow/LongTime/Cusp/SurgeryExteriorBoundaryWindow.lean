@@ -77,9 +77,9 @@ theorem exists_boundaryWindow (cores : PersistentHyperbolicCores F K)
     refine ⟨(cores.start_pos.trans_le ht.1).le, ?_⟩
     rw [F.observation.horizon_eq]; exact (hJV t ht).1.le
   let Fk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).first
+    embIdx (HistEmb.tower F.observation (pk k).n N (hN k)).le (pk k).first
   let Lk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).last
+    embIdx (HistEmb.tower F.observation (pk k).n N (hN k)).le (pk k).last
   let Fs := Finset.univ.sup Fk
   let Ls := Finset.univ.inf Lk
   have hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →

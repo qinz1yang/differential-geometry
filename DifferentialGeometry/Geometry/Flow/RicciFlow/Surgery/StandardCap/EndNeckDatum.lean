@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Polar
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev EndNeckDatum.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev EndNeckDatum.S2 := Metric.sphere (0 : EndNeckDatum.E3) 1
 abbrev EndNeckDatum.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ EndNeckDatum.E3 = 2 + 1) := ⟨by simp⟩
 local instance EndNeckDatum.instFactEqNatFinrankRealE3OfNat : Fact (Module.finrank ℝ EndNeckDatum.E3 = 3) := ⟨by simp⟩
 
 def shift (r δ : ℝ) : bufferedCylinder δ → EndNeckDatum.S2 × ℝ :=

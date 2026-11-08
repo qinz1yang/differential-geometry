@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainMetri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyDiskProfileConfinement
 public import DifferentialGeometry.Topology.LoopSpace.OpenSubsetDiskExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 
 @[expose] public section
 

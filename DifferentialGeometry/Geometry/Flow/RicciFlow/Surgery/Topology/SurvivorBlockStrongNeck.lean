@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckSurvivorSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -43,9 +44,6 @@ private local instance (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activ
     SigmaCompactSpace (H.backwardSurvivorDomain first (H.activeStage t) hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel
     (H.backwardSurvivorDomain first (H.activeStage t) hle).isOpen)
-
-private local instance (W : Opens (H.stageAt t).Carrier) : SigmaCompactSpace W :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
 
 theorem exists_survivor_flow_of_block {R : ℝ} (hR : 0 < R) {s : ℝ}
     (G : (H.stage (H.activeStage t)).IncomingSlab (H.time (H.activeStage t)) s) (hts : (t : ℝ) < s)

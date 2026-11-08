@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedMetricBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalCompactFlows
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev StandardTerminalCompactMetricBounds.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardTerminalCompactMetricBounds.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardTerminalCompactMetricBounds.S3 := Metric.sphere (0 : StandardTerminalCompactMetricBounds.E4) 1
-private local instance : Fact (Module.finrank ℝ StandardTerminalCompactMetricBounds.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem standard_uniform_terminal_compact_metric_bounds :
     ∃ α : ℝ, 0 < α ∧ ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L D A : ℕ → ℝ,

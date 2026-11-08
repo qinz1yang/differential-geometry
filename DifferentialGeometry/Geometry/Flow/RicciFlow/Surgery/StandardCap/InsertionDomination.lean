@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InsertionDomination.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionDomination.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance InsertionDomination.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionDomination.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exp_two_conformalFactor_le_one (z : ℝ) :
     Real.exp (2 * conformalFactor z) ≤ 1 := by

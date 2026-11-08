@@ -1,6 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
@@ -22,7 +23,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.t2TangentBundle
 
 abbrev StandardCompleteLimit.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ StandardCompleteLimit.E3) := ⟨by simp⟩
 
 open DifferentialGeometry.RicciFlow (nonempty_standard_tangent_orientation)
 
@@ -181,7 +181,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance : NeZero (Module.finrank ℝ StandardCompleteLimit.E3) := ⟨by simp⟩
 
 theorem PartialStandardSolution.scalar_time_mul_le_of_complete_terminal_limit
     (S : PartialStandardSolution) (time : ℕ → ℝ) (p : StandardCompleteLimit.E3)

@@ -4,7 +4,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
 public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 public import DifferentialGeometry.Geometry.Metric.RadialDistanceComparison
+public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -25,10 +27,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 abbrev StandardFarRegion.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : StandardFarRegion.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ StandardFarRegion.E3 = 2 + 1) := ⟨by simp⟩
-private local instance (δ : ℝ) : SigmaCompactSpace (bufferedCylinder δ) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC (bufferedCylinder δ).isOpen)
 
 private theorem scale_pullback_shrinkingCylinderMetric {s : ℝ} (hs : s < 1) :
     scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -17,9 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem NormalizedNeck.exists_backwardPointTrace_of_mem_chart_image
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
@@ -227,9 +226,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_chart_image
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)

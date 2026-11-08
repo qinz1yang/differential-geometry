@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,8 +17,6 @@ open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev StaticPinchingInsertionOrder.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ StaticPinchingInsertionOrder.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ StaticPinchingInsertionOrder.E3) := ⟨by simp⟩
 local instance StaticPinchingInsertionOrder.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace StaticPinchingInsertionOrder.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance StaticPinchingInsertionOrder.quotientIsManifold {B : ℝ} {hB : 0 < B} :

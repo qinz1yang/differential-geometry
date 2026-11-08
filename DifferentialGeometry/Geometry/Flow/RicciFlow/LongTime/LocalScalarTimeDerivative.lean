@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalScalarDifferentialBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -20,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
 
 theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)

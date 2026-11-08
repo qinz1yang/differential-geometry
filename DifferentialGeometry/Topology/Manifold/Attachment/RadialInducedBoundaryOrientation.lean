@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialBoundaryOrientation
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import all Mathlib.Algebra.Group.Action.Pi
@@ -21,6 +22,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.LinearAlgebra.Ray
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -35,9 +37,6 @@ abbrev RadialInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RadialInducedBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev RadialInducedBoundaryOrientation.S2 := Metric.sphere (0 : RadialInducedBoundaryOrientation.E3) 1
 private abbrev Ball (L : ℝ) := {x : RadialInducedBoundaryOrientation.E3 // ‖x‖ ≤ L}
-private local instance : Fact (Module.finrank ℝ RadialInducedBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty RadialInducedBoundaryOrientation.E2 from inferInstance
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace RadialInducedBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)

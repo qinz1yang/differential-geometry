@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ConformalLeastImprovement
 public import DifferentialGeometry.Geometry.Curvature.CompatibleEnd
 public import DifferentialGeometry.Geometry.Neck.ScalarRounding
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CurvatureRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CurvatureRounding.S2 := Metric.sphere (0 : CurvatureRounding.E3) 1
-private local instance : Fact (Module.finrank ℝ CurvatureRounding.E3 = 2 + 1) := ⟨by simp⟩
 abbrev CurvatureRounding.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem exists_curvature_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : η ≤ 1 / 10000) :

@@ -14,6 +14,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
+instance instFiniteDimensionalTangentSpace [FiniteDimensional 𝕜 E] (x : M) :
+    FiniteDimensional 𝕜 (TangentSpace I x) :=
+  inferInstanceAs (FiniteDimensional 𝕜 E)
+
 def tangentSpaceModelContinuousLinearEquiv (x : M) : TangentSpace I x ≃L[𝕜] E := by
   unfold TangentSpace
   exact ContinuousLinearEquiv.refl 𝕜 E

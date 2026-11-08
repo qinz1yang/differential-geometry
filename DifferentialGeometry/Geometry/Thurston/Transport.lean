@@ -33,7 +33,7 @@ theorem CoordinateModelAtlas.pullback {g : SmoothRiemannianMetric J N}
   exact (coordinateModelAtlas_iff_modelAtlas (Diffeomorph.pullbackMetricCross g f) k
     (coordinateModelMetric k) (coordinateModelMetric_inner k)).mpr hmodel
 
-omit [FiniteDimensional ℝ F] in
+omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem HasThurstonAtlas.pullback {g : SmoothRiemannianMetric J N}
     {k : ThurstonModel} (hg : HasThurstonAtlas g k) (f : M ≃ₘ⟮I, J⟯ N) :
     HasThurstonAtlas (Diffeomorph.pullbackMetricCross g f) k := by

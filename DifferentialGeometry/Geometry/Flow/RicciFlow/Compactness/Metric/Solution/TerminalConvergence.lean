@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs

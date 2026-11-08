@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.N
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionCurvature
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
 public import DifferentialGeometry.Geometry.Neck.ScalarControl
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,8 +22,6 @@ abbrev NormalizedInsertionPinching.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : NormalizedInsertionPinching.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ NormalizedInsertionPinching.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ NormalizedInsertionPinching.E3) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ EC) := ⟨by simp⟩
 private abbrev NormalizedInsertionPinching.cyl := roundCylinderMetric (E := NormalizedInsertionPinching.E3) (n := 2)
 private local instance (U : Opens (S2 × ℝ)) : SigmaCompactSpace U :=

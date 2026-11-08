@@ -196,8 +196,6 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_right_e
   rw [hfun]
   exact hinv
 
-private instance twoFormModelFiniteDimensional : FiniteDimensional ℝ (E [⋀^Fin 2]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2) (Module.finBasis ℝ E)).finiteDimensional_of_finite
 
 theorem curvatureOperatorKernelAt_parallel_at_right_endpoint
     [ConnectedSpace M]

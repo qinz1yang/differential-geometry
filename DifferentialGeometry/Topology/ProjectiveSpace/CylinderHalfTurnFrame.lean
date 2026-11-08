@@ -9,6 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Module
@@ -18,8 +20,6 @@ local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-private local instance cylinderHalfTurnDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def cylinderAntipodalProductDiffeomorph : (S × ℝ) ≃ₘ⟮CI, CI⟯ (S × ℝ) :=
   sphereAntipodalDiffeomorph.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Metric.InterpolationNorm
 public import DifferentialGeometry.Geometry.Metric.ReferenceNormComparison
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,7 +22,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev InsertionNorm.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionNorm.E3) 1
 abbrev InsertionNorm.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance InsertionNorm.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionNorm.E3 = 2 + 1) := ⟨by simp⟩
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen InsertionNorm.IC O.isOpen)

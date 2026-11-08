@@ -41,6 +41,8 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.Bundle
@@ -50,8 +52,6 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
 
 variable {δ : ℕ → ℝ}
 

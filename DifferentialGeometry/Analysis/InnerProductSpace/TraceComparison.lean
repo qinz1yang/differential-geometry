@@ -235,7 +235,7 @@ private theorem sum_bilinear_eq_trace
   simp [Matrix.trace]
 
 private noncomputable def pushforwardBilinear
-    {W W' : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    {W W' : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     [NormedAddCommGroup W'] [NormedSpace ℝ W'] [FiniteDimensional ℝ W']
     (e : W ≃L[ℝ] W') (D : W →L[ℝ] W →L[ℝ] ℝ) : W' →L[ℝ] W' →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap

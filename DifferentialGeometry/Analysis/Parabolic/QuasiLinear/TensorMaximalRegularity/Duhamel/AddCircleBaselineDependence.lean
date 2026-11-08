@@ -16,7 +16,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private def parameterDerivativeBaselineCoefficientL
     {ι : Type*} [Fintype ι]

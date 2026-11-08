@@ -38,7 +38,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Geometry.Curvature
 
 variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_diffusion_h2
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -511,7 +510,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Geometry.Curvature
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_coefficients_h2
@@ -796,7 +794,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Geometry.Curvature
 
 variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_diffusion_h2_norm_le
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1040,7 +1037,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet_exists_compact_range_on_closedBall
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1141,7 +1137,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_exists_timeL2_diffusion_h2_norm_le_of_small_state
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1210,7 +1205,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Geometry.Curvature
 
 variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_timeL2_piLp_lift_norm_le
     {α X Y : Type*} [Fintype α]
@@ -1565,7 +1559,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_exists_timeL2_h2_norm_le_of_small_state
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1645,7 +1638,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_diffusion_sub_laplacianPrincipalCoefficient_norm_le
     (c₀ : SmoothImmersion (I := I) (M := M))

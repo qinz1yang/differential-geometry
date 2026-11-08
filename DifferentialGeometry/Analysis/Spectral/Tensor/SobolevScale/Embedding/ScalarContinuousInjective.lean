@@ -137,7 +137,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem scalarH1ToContinuous_injective
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) : Function.Injective (scalarH1ToContinuous g) := by

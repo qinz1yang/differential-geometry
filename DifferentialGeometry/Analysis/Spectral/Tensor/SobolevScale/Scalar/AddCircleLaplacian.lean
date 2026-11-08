@@ -109,7 +109,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem parameterSecondDerivativeHsPi_eq_of_core
     {ι : Type*}

@@ -23,9 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u uE uH uM
 
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 private theorem window_inclusion_isSmoothEmbedding_S54 {D D' : ℝ} (hDD : D ≤ D') :
     IsSmoothEmbedding ThreeModel ThreeModel ∞

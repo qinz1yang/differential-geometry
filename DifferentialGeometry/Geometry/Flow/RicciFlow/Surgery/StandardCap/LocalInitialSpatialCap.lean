@@ -17,9 +17,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private local instance (V : Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 private theorem initial_reference_comparison_parameters
     (N : ℕ) {ε : ℝ} (hε : 0 < ε) :

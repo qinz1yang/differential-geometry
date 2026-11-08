@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Q
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
 public import DifferentialGeometry.Topology.Manifold.LocalCompactness
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,8 +19,6 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck Dif
 open scoped Manifold ContDiff BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev NormalizedInsertionDerivativeBounds.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ NormalizedInsertionDerivativeBounds.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ NormalizedInsertionDerivativeBounds.E3) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∀ (A : ℝ) (hA : 0 < A) (m : ℕ),

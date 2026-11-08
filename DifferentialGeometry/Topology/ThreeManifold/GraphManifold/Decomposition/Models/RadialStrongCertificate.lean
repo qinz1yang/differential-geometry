@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 def radialStrongCertificate : StrongCertificate carrier boundary :=
   strongCertificateOfLayersWithCorners radialPrepared radialSafe radialAdapted radialVertices
     radialVertexLink radialPorts radialSeams radialFaces radialSeamFaceLink
-    radialHandleEnds radialRimRegions radialLoopLayer
+    radialHandleEnds radial_rimRegionLayer radialLoopLayer
 
 theorem radialStrongCertificate_rimProduct : radialStrongCertificate.val.RimProduct :=
   radialStrongCertificate.property

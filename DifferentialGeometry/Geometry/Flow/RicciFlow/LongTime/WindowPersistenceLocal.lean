@@ -23,9 +23,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_eve
 
 universe u uE uH uM
 
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 theorem tube_comp {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {α β : Type*} {J : α → (H.stage first).Carrier} (f : β → α)

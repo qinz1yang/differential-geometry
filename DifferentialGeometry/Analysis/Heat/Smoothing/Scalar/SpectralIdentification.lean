@@ -31,6 +31,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Algebra.UniformMulAction
+public import DifferentialGeometry.Geometry.TensorField.RankZero
 
 @[expose] public section
 

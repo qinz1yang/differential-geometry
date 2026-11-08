@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: unused simp arguments removed; `let`/`have` for `letI`/`haveI` in proofs. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshFreeCorollary
@@ -147,10 +149,6 @@ noncomputable def coverVertexMap {ι : Type v} (G : ι → Type u)
         intro p q hpq
         rcases hpq with ⟨k, hk⟩
         rcases k.property with ⟨x, hx⟩
-        change (treeKuroshProductToH G H p).1 •
-            rawTreeRepresentative G H a =
-          (treeKuroshProductToH G H q).1 •
-            rawTreeRepresentative G H a
         rw [← hk, map_mul, ← hx, treeKuroshProductToH_vertex]
         change (treeKuroshProductToH G H p).1 •
             rawTreeRepresentative G H a =
@@ -514,13 +512,13 @@ theorem coverQuotientTreePathHom_root {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G)) :
     quotientTreePathHom G H (rawBassSerreOrbitRoot G H) = 𝟙 _ := by
   rw [quotientTreePathHom_eq_rawTreePathAtRoot]
-  letI : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
+  let : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) (rawBassSerreOrbitRoot G H)
       (rawBassSerreOrbitRoot G H)) := by
     exact @Quiver.Arborescence.uniquePath
       (RawBassSerreOrbitVertex G H) (rawTreeQuiver G H)
       (rawTreeQuiver_arborescence G H) (rawBassSerreOrbitRoot G H)
-  letI : Quiver (RawBassSerreOrbitVertex G H) := rawTreeQuiver G H
+  let : Quiver (RawBassSerreOrbitVertex G H) := rawTreeQuiver G H
   have hp : rawTreePathAtRoot G H (rawBassSerreOrbitRoot G H) =
       Quiver.Path.nil := by
     exact Subsingleton.elim _ _
@@ -548,8 +546,9 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
       coverPathValue G H p =
         (treeKuroshFreeInclusion G H (coverPathFreeLoop G H p))⁻¹)
     ?_ ?_ _ p
-  · simp [coverPathValue, coverPathFreeLoop, coverFreeGroupoidPathHom,
-      coverQuotientTreePathHom_root]
+  · simp only [coverPathValue, coverPathFreeLoop, coverFreeGroupoidPathHom,
+      coverQuotientTreePathHom_root, Groupoid.inv_eq_inv, IsIso.inv_id,
+      Category.comp_id, one_eq_inv]
     exact (treeKuroshFreeInclusion G H).map_one
   · intro b c p e ih
     change RawBassSerreOrbitVertex G H at b c
@@ -560,7 +559,7 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
             quotientEdgeLoop G H f * coverPathFreeLoop G H p := by
         unfold coverPathFreeLoop
         rw [coverFreeGroupoidPathHom_cons]
-        simp only [Sum.rec]
+        simp only
         rw [quotientEdgeLoop, CategoryTheory.End.mul_def]
         change
           (coverFreeGroupoidPathHom G H p ≫
@@ -574,7 +573,7 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
                   (RawBassSerreOrbitVertex G H)).map f ≫
                   Groupoid.inv (quotientTreePathHom G H c))))
         simp only [Groupoid.inv_eq_inv, Category.assoc,
-          IsIso.inv_hom_id_assoc, Category.comp_id, Category.id_comp]
+          IsIso.inv_hom_id_assoc]
       dsimp [coverPathValue]
       rw [hloop, map_mul, mul_inv_rev, ih]
       rfl
@@ -599,8 +598,7 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
                     (RawBassSerreOrbitVertex G H)).map f ≫
                   Groupoid.inv (quotientTreePathHom G H b)))
         simp only [Groupoid.inv_eq_inv, IsIso.inv_comp, IsIso.inv_inv,
-          IsIso.inv_hom_id_assoc, Category.assoc, Groupoid.inv_comp,
-          Category.comp_id, Category.id_comp]
+          IsIso.inv_hom_id_assoc, Category.assoc]
       dsimp [coverPathValue]
       rw [hloop, map_mul, map_inv, mul_inv_rev, ih]
       simp [coverEdgeLetter, coverBaseEdge]

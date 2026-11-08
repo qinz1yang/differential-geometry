@@ -819,8 +819,6 @@ section Assembly
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-
 omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem core_subset_puncturedCore : T.core ⊆ T.puncturedCore := by
   intro x hx

@@ -11,13 +11,11 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance positiveGeometryRank2 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩
+open scoped EuclideanSpace
 
-private local instance positiveGeometryRank3 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2+1) := ⟨by simp⟩
 
 private def handlePositiveCoefficient (s t : ℝ) : ℝ :=
   Real.smoothTransition (8*(5/4-s)) *

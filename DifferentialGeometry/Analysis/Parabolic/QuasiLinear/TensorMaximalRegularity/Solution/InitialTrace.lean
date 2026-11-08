@@ -56,7 +56,6 @@ open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem initial_realization_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}

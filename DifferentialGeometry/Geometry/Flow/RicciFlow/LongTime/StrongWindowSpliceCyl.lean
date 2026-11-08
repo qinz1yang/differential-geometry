@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 
 @[expose] public section
 
@@ -23,10 +24,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
 
-private local instance s16h_bufferSigma2 (ε : ℝ) : SigmaCompactSpace (spatialNeckBuffer ε) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
-      (spatialNeckBuffer ε).isOpen)
+
 
 def cylFam (σ : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
   _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric

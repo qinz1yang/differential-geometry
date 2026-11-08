@@ -1,6 +1,7 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): Integration repairs 2026-11-07 (compiled): `simp` followed by `exact h` replaced by the equivalent `simpa using h`. See MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshCoverAction
@@ -37,8 +38,7 @@ theorem test_coverFreeFactorLoopPath {ι : Type v}
     unfold coverPathFreeLoop
     rw [coverQuotientTreePathHom_root]
     simp only [Groupoid.inv_eq_inv]
-    simp
-    exact hq
+    simpa using hq
   have hvalue : coverPathValue G H q =
       treeKuroshFreeInclusion G H x := by
     calc

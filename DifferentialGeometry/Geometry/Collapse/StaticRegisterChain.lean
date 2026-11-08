@@ -317,22 +317,24 @@ theorem exists_chainStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSha
           BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)))
   let planeF : Fin 3 → Plane := ![plane₀, plane₁, plane₂]
   refine ⟨({
-    std := by
-      exact ⟨hΛ, hΔ1, hμ, hτ, h4, h5, he₀, hT₀, R.later.qs_pos.le,
-        R.later.qs_le_hundredth,
-        ⟨R.later.qe_pos.le, R.later.qe_lt_one.le⟩, ⟨R.later.γc_pos.le, hγc1⟩,
-        ⟨hεr0, hεr1⟩⟩
-    numbers := by
-      exact R.stage.chain_numbers
     sel := by
       exact sel
-    hsel := by
-      exact hsel
     plane := by
       exact planeF
-    test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
-    test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
-    test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    conditions := {
+      std := by
+        exact ⟨hΛ, hΔ1, hμ, hτ, h4, h5, he₀, hT₀, R.later.qs_pos.le,
+          R.later.qs_le_hundredth,
+          ⟨R.later.qe_pos.le, R.later.qe_lt_one.le⟩, ⟨R.later.γc_pos.le, hγc1⟩,
+          ⟨hεr0, hεr1⟩⟩
+      numbers := by
+        exact R.stage.chain_numbers
+      hsel := by
+        exact hsel
+      test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
+      test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
+      test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    }
     slot := by
       exact fun st => match st with
         | ⟨0, _⟩ => .active O₀

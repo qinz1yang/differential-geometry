@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientat
 public import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
 public import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 public import DifferentialGeometry.Topology.Manifold.OrientationNormal
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -22,7 +23,6 @@ abbrev RoundCylinderBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev RoundCylinderBoundaryOrientation.S2 := Metric.sphere (0 : RoundCylinderBoundaryOrientation.E3) 1
 abbrev RoundCylinderBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 private def b3 : Basis (Fin 3) ℝ RoundCylinderBoundaryOrientation.E3 := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-local instance RoundCylinderBoundaryOrientation.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ RoundCylinderBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem normalFirstOrientation_radialSphereNormalFrame_one
     (z : RoundCylinderBoundaryOrientation.S2) (b : Basis (Fin 2) ℝ RoundCylinderBoundaryOrientation.E2) :

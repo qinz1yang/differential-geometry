@@ -47,7 +47,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 variable {ι : Type*} [Fintype ι]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem contDiff_and_continuousOn_iteratedDeriv_duhamel_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

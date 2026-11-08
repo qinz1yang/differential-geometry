@@ -68,6 +68,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -332,7 +333,6 @@ private theorem fderiv_radial_eq_of_orthogonal {y v : csModel} (hy : y ≠ 0)
     exact (mul_eq_zero.mp hv).resolve_left (inv_ne_zero (norm_ne_zero_iff.mpr hy))
   rw [hyv, zero_smul, smul_zero, sub_zero]
 
-private local instance : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
 
 private theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     ContMDiffAt 𝓘(ℝ, csModel) (𝓡 2) ∞ (fun y : csModel => unitVecFun y) x := by

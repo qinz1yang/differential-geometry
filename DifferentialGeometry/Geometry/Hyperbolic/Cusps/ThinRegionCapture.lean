@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.ApproximationThinness
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
 public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
@@ -21,7 +22,6 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 private theorem isConnected_union_balls_of_isConnected_range
     {E Y A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 public import DifferentialGeometry.Geometry.Metric.Euclidean
@@ -23,8 +24,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace
 
-private instance halfDimension_OX124 :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
 
 def halfMetric_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
   (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))).pullback

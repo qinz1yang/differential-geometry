@@ -62,7 +62,6 @@ open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def iteratedDerivativeFieldMap
     {ι : Type*}
@@ -384,7 +383,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 local instance AddCircleIteratedDerivativeContinuity.vectorTensorHsNormedSpace
     {ι : Type*} [Fintype ι]
@@ -742,7 +740,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem tendsto_duhamel_zero
     {ι P : Type*} [Fintype ι] {l : Filter P}

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.In
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 public import Mathlib.Algebra.Module.Torsion.Prod
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -68,6 +69,7 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -76,17 +78,9 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-private local instance s16h_sphereDim :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private local instance s16h_cylFinrank :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  ⟨ne_of_gt (Module.finrank_pos (R := ℝ) (M := EuclideanSpace ℝ (Fin 2) × ℝ))⟩
 
-private local instance s16h_bufferSigma (ε : ℝ) : SigmaCompactSpace (spatialNeckBuffer ε) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
-      (spatialNeckBuffer ε).isOpen)
+
 
 theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := strongNeckBackgroundMetric ε } :

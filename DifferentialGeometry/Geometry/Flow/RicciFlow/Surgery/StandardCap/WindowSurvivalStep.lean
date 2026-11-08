@@ -16,9 +16,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     (Θ Kpast C₀ : ℝ) (C : ℝ≥0) (hΘ : 0 ≤ Θ) (hΘ1 : Θ < 1) (hC₀ : 0 < C₀) :

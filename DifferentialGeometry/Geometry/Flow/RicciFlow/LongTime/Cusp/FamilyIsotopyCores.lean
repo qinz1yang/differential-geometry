@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorIsotopy
-public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 
 @[expose] public section
 
@@ -49,7 +49,7 @@ theorem exists_ambient_of_smooth_cores {L : LateCutFamily F K slices}
   classical
   have hK : ∀ i, IsCompact (range (E.truncation i).inclusion) := fun i =>
     isCompact_range (E.truncation i).inclusion.continuous
-  obtain ⟨Φ, hΦ⟩ := exists_ambient_homeo_of_smooth_families (I := 𝓡 3) hJ hU hK hKU hab hJab
+  obtain ⟨Φ, hΦ⟩ := DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_homeo_of_smooth_families (I := 𝓡 3) hJ hU hK hKU hab hJab
     hF himm hinj hdisj hιs e he
     (fs := fun i x => ιs (Fam i (s, x)))
     (ft := fun i x => ιt (Fam i (t, x))) hs' ht' (fun i x _ => rfl) (fun i x _ => rfl)

@@ -13,6 +13,7 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -70,7 +71,6 @@ theorem rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 
   exact hsquare
 end Restrict
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 theorem rmNormSq_roundCylinder (y : NeckCylinder) :
     normSq0S roundCylinderMetric y 4 (metricRm04At roundCylinderMetric y) = 1 := by

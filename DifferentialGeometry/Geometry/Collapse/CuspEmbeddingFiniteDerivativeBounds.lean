@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalDerivatives
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
@@ -27,9 +28,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-private local instance : SigmaCompactSpace (EuclideanHalfSpace 1) :=
-  IsClosed.sigmaCompactSpace
-    (isClosed_Ici.preimage (EuclideanSpace.proj (𝕜 := ℝ) 0).continuous)
 
 private abbrev fixedCuspInterior : Opens CuspHalfSpace :=
   Manifold.intrinsicInterior halfCollarModel ∞ (by simp)

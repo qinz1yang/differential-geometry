@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ abbrev NormalizedInsertion.S2 := Metric.sphere (0 : NormalizedInsertion.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev NormalizedInsertion.Retained (δ : ℝ) := NormalizedInsertion.S2 × Ico (0 : ℝ) δ⁻¹
-private local instance : Fact (Module.finrank ℝ NormalizedInsertion.E3 = 2 + 1) := ⟨by simp⟩
 
 local instance NormalizedInsertion.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace NormalizedInsertion.E3 (InsertionQuotient hB) :=

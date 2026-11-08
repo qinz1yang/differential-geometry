@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapForwardTransition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapHomogeneousTransitions
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapReverseTransition
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCapSmoothManifold.SmoothE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapSmoothManifold.SmoothIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ FiniteCapSmoothManifold.SmoothE3 = 2 + 1) := ⟨by simp⟩
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]

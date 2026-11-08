@@ -20,7 +20,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem exists_continuousOn_scalar_composition_of_order
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -144,7 +143,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tendstoUniformlyOn_scalarHs_composition_of_isCompact_image
     {ι X A : Type*} [Fintype ι] {l : Filter X} {s : Set A}

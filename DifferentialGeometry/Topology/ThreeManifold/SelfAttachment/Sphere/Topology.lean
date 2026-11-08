@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderMappingTorus
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.DoublePunctured
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -26,8 +27,6 @@ abbrev SphereGluing.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SphereGluing.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev SphereGluing.S2 := Metric.sphere (0 : SphereGluing.E3) 1
 abbrev SphereGluing.S3 := Metric.sphere (0 : SphereGluing.E4) 1
-local instance SphereGluing.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ SphereGluing.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ SphereGluing.E4 = 3 + 1) := ⟨by simp⟩
 
 def sphereSelfAttachmentMonodromy (a : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2) : SphereGluing.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereGluing.S2 :=
   (sphereAntipodalDiffeomorph (E := SphereGluing.E3) (n := 2)).trans a.symm

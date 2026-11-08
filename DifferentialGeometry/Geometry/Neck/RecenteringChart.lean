@@ -33,6 +33,7 @@ import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -47,7 +48,6 @@ namespace DifferentialGeometry.Geometry.Neck
 abbrev RecenteringChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RecenteringChart.S2 := Metric.sphere (0 : RecenteringChart.E3) 1
 abbrev RecenteringChart.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ RecenteringChart.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem cylinderAxialImage_bufferedCylinder_le {ε δ σ : ℝ}
     (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :

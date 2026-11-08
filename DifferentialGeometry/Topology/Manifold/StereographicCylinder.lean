@@ -25,6 +25,7 @@ import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,8 +40,6 @@ abbrev StereographicCylinder.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StereographicCylinder.S2 := Metric.sphere (0 : StereographicCylinder.E3) 1
 abbrev StereographicCylinder.S3 := Metric.sphere (0 : StereographicCylinder.E4) 1
 abbrev StereographicCylinder.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ StereographicCylinder.E3 = 2 + 1) := ⟨by simp⟩
-local instance StereographicCylinder.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ StereographicCylinder.E4 = 3 + 1) := ⟨by simp⟩
 
 def stereographicCylinderMap (v : StereographicCylinder.S3) (q : StereographicCylinder.S2 × ℝ) : StereographicCylinder.S3 :=
   (stereographic' 3 v).symm (exponentialPolarMap q)

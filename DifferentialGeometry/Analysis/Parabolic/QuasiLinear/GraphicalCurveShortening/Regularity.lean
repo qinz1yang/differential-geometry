@@ -24,7 +24,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X]
@@ -88,7 +87,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem graph_h3_inclusion_comp
     {ι : Type*}

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
 public import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev CompactCapFlows.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactCapFlows.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactCapFlows.S3 := Metric.sphere (0 : CompactCapFlows.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactCapFlows.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem exists_uniform_compact_cap_flows :
     ∃ τ : ℝ, ∃ hτ : 0 < τ, ∃ B : ℕ → ℝ, (∀ N, 0 ≤ B N) ∧

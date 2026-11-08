@@ -24,9 +24,7 @@ universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_scale_threshold_full_neck_in_horn
     (c : ConnectedComponents D.slab.terminalRegularOpen) (hc : c ∈ P.component)

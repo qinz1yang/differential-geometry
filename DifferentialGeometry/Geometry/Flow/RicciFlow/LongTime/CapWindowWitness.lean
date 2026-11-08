@@ -24,10 +24,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-private local instance capWindowSigmaCompact_P6CW (D : ℝ) :
-    SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet {Q : OrientedThreeStage.{u}}
     (g : Q.Metric) {q B c : ℝ} (hq : 0 < q) (hc : 0 < c) (x : Q.Carrier)

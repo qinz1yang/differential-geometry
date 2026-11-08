@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.Manifold
 theorem contMDiffOn_openEmbedding_chart_trans
     {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace M]
     [TopologicalSpace X]
     (e : OpenPartialHomeomorph M X) (hsrc : e.source = univ)
     (f g : OpenPartialHomeomorph M H)

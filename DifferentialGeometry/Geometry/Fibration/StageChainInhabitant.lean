@@ -126,20 +126,23 @@ theorem exists_inactive_chain (Kj : ℕ) (cw : Fin 3 → ℝ) :
       dihedralTinyStdBase.zero st := fun st x => by
     rw [dihedralTinyStd_cloud st]; exact notMem_empty x
   let C : StageChain dihedralTinyStdBase Kj (fun j => Ξ j (Γ j)) Γ S eg c cw :=
-    { std := dihedralTinyStd_std
-      numbers := hnum
+    {
       sel := fun _ _ => dihedralTinyBase
-      hsel := fun st x hx => by
-        rw [dihedralTinyStd_cloudEnlarged st] at hx
-        exact absurd hx (notMem_empty x)
       plane := fun _ _ => ⊥
-      test0 := ⟨fun x hx => absurd hx (hc 0 x), fun _ _ x hx => absurd hx (hc 0 x),
-        fun x hx => absurd hx (hc 0 x), fun x hx => absurd hx (hc 0 x),
-        fun x hx => absurd hx (hc 0 x)⟩
-      test1 := ⟨fun x hx => absurd hx (hc 1 x), fun _ _ x hx => absurd hx (hc 1 x),
-        fun x hx => absurd hx (hc 1 x), fun x hx => absurd hx (hc 1 x)⟩
-      test2 := ⟨fun x hx => absurd hx (hc 2 x), fun _ _ x hx => absurd hx (hc 2 x),
-        fun x hx => absurd hx (hc 2 x), fun x hx => absurd hx (hc 2 x)⟩
+      conditions := {
+        std := dihedralTinyStd_std
+        numbers := hnum
+        hsel := fun st x hx => by
+          rw [dihedralTinyStd_cloudEnlarged st] at hx
+          exact absurd hx (notMem_empty x)
+        test0 := ⟨fun x hx => absurd hx (hc 0 x), fun _ _ x hx => absurd hx (hc 0 x),
+          fun x hx => absurd hx (hc 0 x), fun x hx => absurd hx (hc 0 x),
+          fun x hx => absurd hx (hc 0 x)⟩
+        test1 := ⟨fun x hx => absurd hx (hc 1 x), fun _ _ x hx => absurd hx (hc 1 x),
+          fun x hx => absurd hx (hc 1 x), fun x hx => absurd hx (hc 1 x)⟩
+        test2 := ⟨fun x hx => absurd hx (hc 2 x), fun _ _ x hx => absurd hx (hc 2 x),
+          fun x hx => absurd hx (hc 2 x), fun x hx => absurd hx (hc 2 x)⟩
+      }
       slot := fun st => .inactive (dihedralTinyStd_stageCentres st) }
   have hid := C.inactive_stage_id
   have hE : C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily
@@ -216,20 +219,23 @@ theorem exists_active_chain (Kj : ℕ) :
       dihedralTinyStdBase.zero st := fun st x => by
     rw [dihedralTinyStd_cloud st]; exact notMem_empty x
   let C : StageChain dihedralTinyStdBase Kj (fun j => Ξ j (Γ j)) Γ S eg c cw :=
-    { std := dihedralTinyStd_std
-      numbers := hnum
+    {
       sel := fun _ _ => dihedralTinyBase
-      hsel := fun st x hx => by
-        rw [dihedralTinyStd_cloudEnlarged st] at hx
-        exact absurd hx (notMem_empty x)
       plane := fun _ _ => ⊥
-      test0 := ⟨fun x hx => absurd hx (hc 0 x), fun _ _ x hx => absurd hx (hc 0 x),
-        fun x hx => absurd hx (hc 0 x), fun x hx => absurd hx (hc 0 x),
-        fun x hx => absurd hx (hc 0 x)⟩
-      test1 := ⟨fun x hx => absurd hx (hc 1 x), fun _ _ x hx => absurd hx (hc 1 x),
-        fun x hx => absurd hx (hc 1 x), fun x hx => absurd hx (hc 1 x)⟩
-      test2 := ⟨fun x hx => absurd hx (hc 2 x), fun _ _ x hx => absurd hx (hc 2 x),
-        fun x hx => absurd hx (hc 2 x), fun x hx => absurd hx (hc 2 x)⟩
+      conditions := {
+        std := dihedralTinyStd_std
+        numbers := hnum
+        hsel := fun st x hx => by
+          rw [dihedralTinyStd_cloudEnlarged st] at hx
+          exact absurd hx (notMem_empty x)
+        test0 := ⟨fun x hx => absurd hx (hc 0 x), fun _ _ x hx => absurd hx (hc 0 x),
+          fun x hx => absurd hx (hc 0 x), fun x hx => absurd hx (hc 0 x),
+          fun x hx => absurd hx (hc 0 x)⟩
+        test1 := ⟨fun x hx => absurd hx (hc 1 x), fun _ _ x hx => absurd hx (hc 1 x),
+          fun x hx => absurd hx (hc 1 x), fun x hx => absurd hx (hc 1 x)⟩
+        test2 := ⟨fun x hx => absurd hx (hc 2 x), fun _ _ x hx => absurd hx (hc 2 x),
+          fun x hx => absurd hx (hc 2 x), fun x hx => absurd hx (hc 2 x)⟩
+      }
       slot := fun st => .active (hout st (fun _ => dihedralTinyBase) (fun _ => ⊥) (S st)).some }
   have hid := C.empty_family_stage_id
   have hE : C.E = cgpGlobalMap dihedralTinyStdBase.toLocalChartFamily

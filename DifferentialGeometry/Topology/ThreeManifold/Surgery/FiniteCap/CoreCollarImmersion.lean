@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Core
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
 public import Mathlib.Algebra.Order.PUnit
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,7 +22,6 @@ abbrev ImmCollarIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev ImmCollarIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev ImmCollarIH := ModelProd ImmCollarE2 (EuclideanHalfSpace 1)
 private abbrev ImmCollarH := ModelProd ImmCollarE2 ℝ
-private local instance : Fact (Module.finrank ℝ ImmCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

@@ -12,6 +12,7 @@ public import DifferentialGeometry.Topology.FiberBundle.QuadraticLevel
 public import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
 public import Mathlib.Algebra.Module.Torsion.Prod
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
 @[expose] public section

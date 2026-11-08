@@ -1,11 +1,13 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckParabolicTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckPullbackTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckExtendHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckPrefix
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckPrefix
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -32,15 +34,6 @@ namespace ObservedHistory
 section Survivor
 
 variable (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
-
-private local instance s16b_sigmaSurvivor (first : Fin (H.eventCount + 1))
-    (hle : first ≤ H.activeStage t) :
-    SigmaCompactSpace (H.backwardSurvivorDomain first (H.activeStage t) hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel
-    (H.backwardSurvivorDomain first (H.activeStage t) hle).isOpen)
-
-private local instance s16b_sigmaOpens (W : Opens (H.stageAt t).Carrier) : SigmaCompactSpace W :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
 
 theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier) {R : ℝ}
     (hR : 0 < R) (hscal : metricScalarAt (H.stageMetric (H.activeStage t) t) y = R) {s : ℝ}

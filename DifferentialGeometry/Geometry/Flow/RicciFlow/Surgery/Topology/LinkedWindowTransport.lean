@@ -27,7 +27,6 @@ namespace MetricCutCapEvent.PresentedStaticCap
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ} {b : E.RetainedBoundaryIndex}
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem hasLinkedCanonicalWindow_of_family_heq
     {P' Q' : OrientedThreeStage.{u}} {a' s' : ℝ} {E' : MetricCutCapEvent P' Q' a' s'}
@@ -116,7 +115,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe v
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 private def TerminalStaticPresentation.Linked
     {P Q D₀ N₀ : OrientedThreeStage.{v}} {X : SmoothCutCapTransition P Q D₀ N₀}

@@ -52,7 +52,8 @@ theorem height_lt_of_low (C : StageChain P Kj Ξ Γ S eg c cw) {p : X}
     EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
       C.scale p < 4 * Δ := by
   let C' := C
-  obtain ⟨hstd, hnumbers, -, -, -, -, -, -, -⟩ := C'
+  have hstd := C'.conditions.std
+  have hnumbers := C'.conditions.numbers
   obtain ⟨-, hΔ, -⟩ := hstd
   obtain ⟨-, -, hc0, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnumbers
   have hrp := hρ p
@@ -72,7 +73,7 @@ theorem vertical_eq (C : StageChain P Kj Ξ Γ S eg c cw) :
     {p | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ} := by
   let C' := C
-  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  have hstd := C'.conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd
   ext p
   simp only [mem_union, mem_ofPred_eq]
@@ -125,7 +126,8 @@ theorem edge_vector_lt (C : StageChain P Kj Ξ Γ S eg c cw)
     ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q)‖ < (|P.edge.coord j.1 q| + 10001 / 5120000) * ρ j.1 := by
   let C' := C
-  obtain ⟨hstd, hnumbers, -, -, -, -, -, -, -⟩ := C'
+  have hstd := C'.conditions.std
+  have hnumbers := C'.conditions.numbers
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := hstd
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnumbers
   have hc2pos : 0 < c 2 := by
@@ -189,7 +191,7 @@ theorem isOpen_edgeCandidate (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
   obtain ⟨hball, hη, ht, -⟩ := C.toChain.limit_point k hv hu.le
     (Or.inr ⟨(C.toChain.scale_pos x).2, hxT'.le⟩)
   let C' := C.toChain
-  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  have hstd := C'.conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd
   refine ⟨{y | y ∈ ball k.1 (100 * Δ * ρ k.1) ∧ |P.edge.coord k.1 y| < 6 * Δ ∧
       -1 < P.edge.smoothing y / ρ y ∧ P.edge.smoothing y / ρ y < 6 * Δ} ∩
@@ -219,7 +221,7 @@ theorem smaller_set_interior (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) := by
   let C' := C.toChain
-  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  have hstd := C'.conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -247,7 +249,7 @@ theorem coverage_by_zero_circle_slim_or_interior (C : StageChainWithPlanes P Kj 
         ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) := by
   let C' := C.toChain
-  obtain ⟨hstd, -, -, -, -, -, -, -, -⟩ := C'
+  have hstd := C'.conditions.std
   obtain ⟨hΛ, hΔ, hμ, -, hLΛ, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith

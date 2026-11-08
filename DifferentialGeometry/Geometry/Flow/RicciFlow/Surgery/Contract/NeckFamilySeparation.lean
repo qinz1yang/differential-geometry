@@ -16,9 +16,7 @@ universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem closure_chart_subset_horn
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -25,11 +26,11 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.Geometry.Metric
 

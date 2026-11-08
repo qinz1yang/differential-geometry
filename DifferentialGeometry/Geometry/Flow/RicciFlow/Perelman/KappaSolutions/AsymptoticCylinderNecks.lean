@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardMetricComparisonNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarFromConnection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylindricalComparisonRestriction
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
@@ -58,15 +59,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
-private local instance asymptoticCylinderSourceC1
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-private local instance asymptoticCylinderBufferSigma (epsilon : ℝ) :
-    SigmaCompactSpace (spatialNeckBuffer epsilon) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
 theorem backwardCylinderLimit_eventually_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)

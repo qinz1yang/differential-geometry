@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSegmentLocalization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

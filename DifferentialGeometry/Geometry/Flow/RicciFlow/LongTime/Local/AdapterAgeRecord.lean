@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeStatic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -55,9 +56,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 private local instance stageSecondCountable_P6M : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-private local instance opensLocallyCompact_P6M (U : TopologicalSpace.Opens P.Carrier) :
-    LocallyCompactSpace U :=
-  ChartedSpace.locallyCompactSpace ThreeSpace U
 
 theorem rescale_preserves_unbounded_curvature (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 0 < μ)
     (hG : G.SingularEndpoint) : (G.rescale μ hμ).SingularEndpoint := by

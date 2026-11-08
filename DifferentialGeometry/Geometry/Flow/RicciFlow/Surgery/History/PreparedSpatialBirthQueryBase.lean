@@ -20,7 +20,6 @@ open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem PreparedSpatialChain.tracedPhysicalWeightedMinimum_bounds_antitoneOn_and_tendsto_at_birth
     (P : OrientedThreeStage.{u}) (g : P.Metric)

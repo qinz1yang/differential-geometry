@@ -31,7 +31,7 @@ protected noncomputable def PartialDiffeomorphMetricApproximationBounds.trans
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
     [T2Space N] [SigmaCompactSpace N] [T2Space P] [SigmaCompactSpace P]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
+    [IsManifold I 1 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
     [IsManifold I 1 P] [IsManifold I 2 P] [IsManifold I ((∞ : WithTop ℕ∞) + 1) P]
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞))
     (Φ' : PartialDiffeomorph I I N P (∞ : WithTop ℕ∞))

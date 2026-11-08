@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CollapseMapDistance.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CollapseMapDistance.IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-local instance CollapseMapDistance.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CollapseMapDistance.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem collapseMap_riemannianCurveLength_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)

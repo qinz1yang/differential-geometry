@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
@@ -37,6 +38,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -51,13 +53,10 @@ namespace DifferentialGeometry.Topology.Manifold
 
 abbrev ScaledClosedBall.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScaledClosedBall.S2 := Metric.sphere (0 : ScaledClosedBall.E3) 1
-private local instance : Fact (Module.finrank ℝ ScaledClosedBall.E3 = 2 + 1) := ⟨by simp⟩
 local instance instChartedSpaceScaledClosedBall : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   closedCellChartedSpaceSucc 2
 local instance instIsManifoldScaledClosedBall : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := closedCellIsManifold 2
 
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
 local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] :

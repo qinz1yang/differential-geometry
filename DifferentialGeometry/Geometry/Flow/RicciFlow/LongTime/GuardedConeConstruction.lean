@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPuncturedConeExclusion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -332,10 +333,6 @@ private local instance pointedOpensCharted_C11KX {L : PointedRiemannianManifold.
 private local instance pointedOpensManifold_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens L.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) :
-    RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
 
 theorem
     RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded

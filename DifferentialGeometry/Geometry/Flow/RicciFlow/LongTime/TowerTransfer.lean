@@ -56,7 +56,7 @@ theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((T.history N).activeStage r') hr'.1 hr'.2 (φ' p))
             ((T.history n).backwardSurvivorMap first last ordered
               ((T.history n).activeStage r) hr.1 hr.2 (φ p)) := by
-  let E := towerEmb T n N hnN
+  let E := HistEmb.tower T n N hnN
   refine ⟨embIdx E.le first, embIdx E.le last, embIdx_le E.le ordered,
     fun x => E.domMap first last ordered (φ x), ?_, ?_⟩
   · exact (contMDiff_domMap E first last ordered).comp_contMDiffOn hφ

@@ -16,7 +16,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Integral.L2
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem graph_initial_derivative_eval
     {ι : Type*}

@@ -20,8 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private instance euclideanFourFinrankFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem solitonModelCovering_roundThreeSphere_isQuotientCoveringMap
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}

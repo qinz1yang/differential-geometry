@@ -136,9 +136,6 @@ theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
     (heq ▸ j.map_source hxs)
 
 
-instance BufferedGeodesicEquation.realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realInverse_isGeodesicAt (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q) (t : ℝ) :
     let g := euclideanMetric (E := ℝ)

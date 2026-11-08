@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs. See MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshPathRelationInvariant
@@ -77,10 +79,10 @@ theorem testRawFreeGroupoid_hom_subsingleton {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)]
     {x y : Quiver.FreeGroupoid (RawBassSerreVertex G)} :
     Subsingleton (x ⟶ y) := by
-  letI : Quiver.RootedConnected
+  let : Quiver.RootedConnected
       (show Quiver.Symmetrify (RawBassSerreVertex G) from
         RawBassSerreVertex.central 1) := rawBassSerre_rootedConnected G
-  letI : IsConnected (Quiver.FreeGroupoid (RawBassSerreVertex G)) :=
+  let : IsConnected (Quiver.FreeGroupoid (RawBassSerreVertex G)) :=
     testFreeGroupoid_isConnected_of_rootedConnected
       (RawBassSerreVertex.central 1)
   obtain ⟨p⟩ := CategoryTheory.nonempty_hom_of_preconnected_groupoid

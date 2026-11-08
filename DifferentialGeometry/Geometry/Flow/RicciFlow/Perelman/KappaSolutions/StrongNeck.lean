@@ -13,6 +13,8 @@ public import DifferentialGeometry.Topology.Order.Interval
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Set
@@ -22,8 +24,6 @@ open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
-private local instance strongNeckSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def strongNeckBackgroundMetric (epsilon s : ℝ) :
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=

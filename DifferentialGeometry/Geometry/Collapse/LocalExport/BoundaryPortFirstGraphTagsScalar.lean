@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTags
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

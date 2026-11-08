@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 import all Mathlib.Algebra.MonoidAlgebra.Defs
 
 @[expose] public section
@@ -29,9 +31,6 @@ section Bridge
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance mixedTimeThreeSpaceNeZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 omit [SigmaCompactSpace M] in
 private theorem mixedTime_curv_apply_iterCov (g : SmoothRiemannianMetric ThreeSpaceModel M) :

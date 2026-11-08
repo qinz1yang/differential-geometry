@@ -28,7 +28,6 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 

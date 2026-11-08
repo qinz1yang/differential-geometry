@@ -1526,7 +1526,6 @@ universe u
 
 section
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_uniform_canonical_cap_birth_action_lower_bound
     (A B Ebound rTest : ℝ) (Cderiv : ℝ≥0)

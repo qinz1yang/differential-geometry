@@ -18,9 +18,7 @@ universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_scale_threshold_neck_family_in_horns
     (hε : ε ≤ 1 / 8646) {δ : ℝ} (hεδ : ε ≤ δ) (hδ1 : δ < 1)

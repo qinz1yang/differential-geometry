@@ -24,7 +24,7 @@ theorem embIdx_le {H K : ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eventCou
   rw [Fin.le_iff_val_le_val] at h ⊢
   exact h
 
-structure HistEmb (H K : ObservedHistory.{u}) : Type _ where
+structure HistEmb (H K : ObservedHistory.{u}) : Prop where
   le : H.eventCount ≤ K.eventCount
   stage_eq : ∀ j : Fin (H.eventCount + 1), H.stage j = K.stage (embIdx le j)
   crossing : ∀ (i : Fin H.eventCount) (p : (H.stage i.castSucc).Carrier)

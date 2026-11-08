@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 import all Mathlib.Algebra.MonoidAlgebra.Defs
 
 @[expose] public section
@@ -146,9 +148,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 
 
-private local instance roundThreeSpace_finrank_neZero :
-    NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 theorem exists_roundSphereQuotient_metricScalarAt_const
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :

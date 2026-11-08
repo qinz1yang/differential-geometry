@@ -20,6 +20,7 @@ import all Mathlib.Data.Nat.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 
 @[expose] public section
 

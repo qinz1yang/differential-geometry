@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.WithTopLevels
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Truncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
 
 @[expose] public section
 

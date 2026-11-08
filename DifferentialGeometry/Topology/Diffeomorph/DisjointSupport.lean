@@ -46,7 +46,7 @@ private theorem contMDiff_prod_iff_contDiff {E : Type*} [NormedAddCommGroup E]
 theorem exists_isotopy_eqOn_of_pairwise_disjoint_support
     {ι E H M : Type*} [Finite ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
+    {I : ModelWithCorners ℝ E H}
     (K : ι → Set M) (Φᵢ : ι → ℝ → Diffeomorph I I M M ∞)
     (hH : ∀ i, ContMDiff (𝓘(ℝ).prod I) I ∞ (fun z : ℝ × M => Φᵢ i z.1 z.2))
     (hi : ∀ i, ContMDiff (𝓘(ℝ).prod I) I ∞ (fun z : ℝ × M => (Φᵢ i z.1).symm z.2))

@@ -143,7 +143,7 @@ theorem IsImmersionAtOfComplement.exists_localRetraction_and_finrank_mfderiv
 
 theorem IsSmoothEmbedding.exists_localRetraction_and_finrank_mfderiv
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {e : M → F} (he : IsSmoothEmbedding I (modelWithCornersSelf ℝ F) ∞ e) (x : M) :

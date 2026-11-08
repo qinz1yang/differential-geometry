@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); unused simp arguments removed; `let`/`have` for `letI`/`haveI` in proofs. See ../MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFold
@@ -37,6 +39,7 @@ universe u v
 variable {G H : Type u} {V : Type v} [Group G] [Group H] [Quiver V]
   [HasInvolutiveReverse V]
 
+omit [HasInvolutiveReverse V] in
 theorem path_length_cast {a b a' b' : V} (ha : a = a') (hb : b = b')
     (p : Path a b) : (p.cast ha hb).length = p.length := by
   subst_vars
@@ -97,7 +100,7 @@ theorem pathRead_cast {a b a' b' : V} (ha : a = a') (hb : b = b')
 
 @[simp] theorem pathRead_toPath {a b : V} (e : a ⟶ b) :
     L.pathRead e.toPath = separatedMap (L.label e) := by
-  simp [pathRead, pathLabels, factorWordProd, separatedMap]
+  simp [pathRead, factorWordProd, separatedMap]
 
 theorem pathLabels_comp {a b : V} (p : Path a b) :
     ∀ {c : V} (q : Path b c), L.pathLabels (p.comp q) =
@@ -445,7 +448,7 @@ theorem SymmRunChain.exists_path_split_at_run
         refine ⟨p, q.comp r₀.path, ?_⟩
         simp [SymmRunChain.path, hsplit, Path.comp_assoc]
       · refine ⟨SymmRunChain.path L rest, Path.nil, ?_⟩
-        simp [SymmRunChain.path, Path.comp_assoc]
+        simp [SymmRunChain.path]
 
 theorem exists_shorter_null_path_of_null_loop_run
     {a b : Symmetrify V} (c : SymmRunChain L a b)
@@ -589,6 +592,7 @@ theorem exists_null_monochromatic_run_of_null_path
     exists_null_piece_of_null_chain L d.chain d.alternating hpieces hchainread
   exact ⟨r, hr, hrread⟩
 
+omit [HasInvolutiveReverse V] in
 theorem exists_first_edge_comp
     {a b : Symmetrify V}
     (p : @Quiver.Path (Symmetrify V) (@Quiver.symmetrifyQuiver V _) a b)
@@ -854,7 +858,7 @@ theorem exists_null_nonloop_path [Fintype V] (hgen : M.IsGenerating)
       intro v
       by_contra hv
       exact h ⟨v, hv⟩
-    letI : Subsingleton V := ⟨fun x y => (hall x).trans (hall y).symm⟩
+    let : Subsingleton V := ⟨fun x y => (hall x).trans (hall y).symm⟩
     have hle : Fintype.card V ≤ 1 :=
       Fintype.card_le_one_iff_subsingleton.mpr inferInstance
     omega

@@ -49,7 +49,7 @@ local notation "V" => EuclideanSpace ℝ (Fin (n + 1))
 local notation "S" => Metric.sphere (0 : V) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 n) 𝓘(ℝ, ℝ)
 
-private instance : Fact (Module.finrank ℝ V = n + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E']

@@ -1,5 +1,6 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning and declaration-lint cleanup. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. See ../MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.Grushko
@@ -411,16 +412,17 @@ theorem rank_coprod_eq_add_of_nielsen_separated_reduction
 /-- A finite indexed free product of free groups is identified with the free
 group on the disjoint union of the bases.  This is the finite-family version
 of the binary free-group calculation in `MarshallHall.Grushko`. -/
-noncomputable def coprodIFreeGroupEquiv {ι : Type*} (α : ι → Type*)
-    [∀ i, Fintype (α i)] :
+noncomputable def coprodIFreeGroupEquiv {ι : Type*} (α : ι → Type*) :
     Monoid.CoprodI (fun i => FreeGroup (α i)) ≃*
       FreeGroup (Σ i, α i) :=
   (Monoid.CoprodI.FreeGroupBasis.coprodI
     (fun i => FreeGroupBasis.ofFreeGroup (α i))).repr
 
-noncomputable instance coprodI_freeGroup_fg {ι : Type*} [Fintype ι]
-    (α : ι → Type*) [∀ i, Fintype (α i)] :
+noncomputable instance coprodI_freeGroup_fg {ι : Type*} [Finite ι]
+    (α : ι → Type*) [∀ i, Finite (α i)] :
     Group.FG (Monoid.CoprodI (fun i => FreeGroup (α i))) := by
+  have := Fintype.ofFinite ι
+  have : ∀ i, Fintype (α i) := fun i => Fintype.ofFinite (α i)
   exact Group.fg_of_surjective
     (f := (coprodIFreeGroupEquiv α).symm.toMonoidHom)
     (coprodIFreeGroupEquiv α).symm.surjective

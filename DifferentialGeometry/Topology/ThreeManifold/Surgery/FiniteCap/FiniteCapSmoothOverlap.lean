@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreInteriorCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapAtlas
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev OverlapE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapSmoothOverlap.OverlapIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ OverlapE3 = 2 + 1) := ⟨by simp⟩
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)

@@ -55,14 +55,6 @@ private theorem horn_openNNReal
   rw [image_prodNNReal_Ioi_eq_image_prod_Ioi]
   exact P.isOpen_positive_horn c e
 
-private theorem sphereTwo_connectedCore : ConnectedSpace (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-
-instance sphereTwo_connectedSpace : ConnectedSpace (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :=
-  sphereTwo_connectedCore
-
 theorem isConnected_positive_horn
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     IsConnected (P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) := by

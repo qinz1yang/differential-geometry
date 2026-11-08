@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
 
 @[expose] public section
@@ -21,9 +22,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ M] [T2Space M] [CompactSpace M]
   [ConnectedSpace M]
 
-private local instance threeSpaceFinrankNeZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by rw [finrank_euclideanSpace, Fintype.card_fin]; decide⟩
 
 omit [ConnectedSpace M] in
 theorem threeManifold_curvDerivNorm_le_at_half_time

@@ -27,6 +27,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -43,7 +44,6 @@ abbrev InsertionQuotient.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev InsertionQuotient.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev InsertionQuotient.Retained (B : ℝ) := InsertionQuotient.S2 × Ico (0 : ℝ) B
 abbrev InsertionQuotient.Cap := {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ InsertionQuotient.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem insertionBuffer_pos {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) :
     0 < B := (mul_pos (by norm_num : (0 : ℝ) < 2) hA).trans hAB
@@ -69,6 +69,10 @@ instance InsertionQuotient.quotientLocallyCompact {B : ℝ} {hB : 0 < B} :
 instance InsertionQuotient.quotientSecondCountable {B : ℝ} {hB : 0 < B} :
     SecondCountableTopology (InsertionQuotient hB) :=
   radialCapAttachment_secondCountableTopology transitionEnd_pos hB
+
+instance InsertionQuotient.quotientRegularSpace {B : ℝ} {hB : 0 < B} :
+    RegularSpace (InsertionQuotient hB) :=
+  (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace
 
 namespace InsertionQuotient
 

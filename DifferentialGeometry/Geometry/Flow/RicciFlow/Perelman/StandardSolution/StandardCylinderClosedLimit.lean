@@ -22,6 +22,7 @@ import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -43,7 +44,6 @@ local instance StandardCylinderClosedLimit.instT2SpaceMEuclideanSpaceRealFinOfNa
 local instance instIsManifoldStandardCylinderClosedLimit : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 local instance instSigmaCompactSpaceStandardCylinderClosedLimit : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
 abbrev StandardCylinderClosedLimit.Q := cylinderReferenceCopy.Q
-local instance StandardCylinderClosedLimit.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardCylinderClosedLimit.E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem interior_solution_of_closed_gram
     (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardCylinderClosedLimit.Q)

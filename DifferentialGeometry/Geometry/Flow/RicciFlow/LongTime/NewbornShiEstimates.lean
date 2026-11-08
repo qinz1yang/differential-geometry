@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCurvatureDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -20,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem exists_newborn_reset_shi (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :

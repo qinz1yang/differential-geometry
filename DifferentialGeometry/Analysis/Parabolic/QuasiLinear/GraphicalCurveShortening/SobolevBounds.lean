@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem exists_lp_graphDiffusionCoefficient_h2_bound
     {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]

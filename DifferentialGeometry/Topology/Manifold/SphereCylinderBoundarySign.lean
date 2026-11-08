@@ -15,7 +15,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private instance : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem det_sphereCylinderAnnulusEquiv_pos_iff_boundary_degree_one
     (fallback : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)

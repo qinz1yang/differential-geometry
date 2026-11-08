@@ -13,11 +13,10 @@ noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff _root_.Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private local instance spatialTopologySphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private local instance spatialTopologySphereConnected : ConnectedSpace SpatialNeckSphere := by
   apply Subtype.connectedSpace

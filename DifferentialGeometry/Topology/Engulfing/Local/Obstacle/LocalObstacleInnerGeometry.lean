@@ -13,8 +13,6 @@ open scoped ContinuousMap
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E M : Type*} [DecidableEq E]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MetricSpace M] {n d p : ℕ}
@@ -27,6 +25,7 @@ variable (S : LocalObstacleChartSetup K L g b Z d ε)
   (m : ObstaclePullbackModel S.approximation)
   (Y : SimplicialComplex ℝ E) (hYK : Y.faces ⊆ m.source.faces) (hYspace : Y.space = Z)
 
+omit [FiniteDimensional ℝ E] in
 def innerGeometry
     (havoid : ∀ x : K.space, x.val ∈ Z → x.val ∈ L.space → g x ∉ X) :
     NewmanInnerGeometry m.source (S.pullbackFixed m) (S.pullbackMap m) X
@@ -86,6 +85,7 @@ def innerGeometry
     shared_avoids := hshared
   }
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem innerGeometry_chart
     (havoid : ∀ x : K.space, x.val ∈ Z → x.val ∈ L.space → g x ∉ X) :
     (S.innerGeometry m Y hYK hYspace havoid).chart = S.correctedChart := rfl

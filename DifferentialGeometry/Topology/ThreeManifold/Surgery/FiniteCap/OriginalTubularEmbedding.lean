@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ private abbrev TubeE2 := EuclideanSpace ℝ (Fin 2)
 abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
 abbrev TubeIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ TubeE3 = 2 + 1) := ⟨by simp⟩
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
 
 def originalTubularDomainMap (hδ : 0 < δ) (hδ1 : δ < 1) :

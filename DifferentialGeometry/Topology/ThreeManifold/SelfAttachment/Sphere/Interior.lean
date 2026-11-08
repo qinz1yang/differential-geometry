@@ -28,6 +28,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Quotient
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -43,8 +44,6 @@ abbrev Interior.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Interior.S2 := Metric.sphere (0 : Interior.E3) 1
 abbrev Interior.S3 := Metric.sphere (0 : Interior.E4) 1
 abbrev Interior.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ Interior.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ Interior.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : Interior.S3) (a : Interior.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

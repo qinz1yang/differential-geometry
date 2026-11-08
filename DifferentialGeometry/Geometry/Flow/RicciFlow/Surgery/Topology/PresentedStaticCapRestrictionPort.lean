@@ -56,7 +56,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
   {b : E.RetainedBoundaryIndex}
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem restricted_window_closeness
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)

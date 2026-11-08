@@ -24,7 +24,7 @@ theorem range_equiv_comp
     exact ⟨x, rfl⟩
 
 noncomputable def sphereSidesOfOpenThreeManifold {N : Type*} [TopologicalSpace N]
-    [ChartedSpace EuclideanThree N] (e : SphereTwo → N) (he : Continuous e)
+    (e : SphereTwo → N) (he : Continuous e)
     (_hemb : Topology.IsEmbedding e) (ψ : N ≃ₜ EuclideanThree)
     (hcount : HasTwoComplementComponents (ψ ∘ e))
     (happroach :

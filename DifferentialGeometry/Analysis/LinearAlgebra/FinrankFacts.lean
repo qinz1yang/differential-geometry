@@ -29,6 +29,18 @@ instance instNeZeroFinrank (n : ℕ) [NeZero n] :
   rw [finrank_euclideanSpace_fin]
   infer_instance
 
+instance instFactFinrankTwo : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
+  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
+
+instance instFactFinrankThree : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
+  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
+
+instance instFactFinrankFour : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
+  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
+
+instance fact_finrank_euclideanThree :
+    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) := ⟨by simp⟩
+
 end EuclideanSpace
 
 namespace Complex

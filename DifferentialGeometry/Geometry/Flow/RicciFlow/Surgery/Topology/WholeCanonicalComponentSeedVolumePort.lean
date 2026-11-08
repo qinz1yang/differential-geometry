@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -17,8 +20,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private local instance wholeCanonicalThreeSpaceNeZero :
-    NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem exists_ball_volume_lower_of_whole_canonical_component_and_seed
     (ε C1 C2 A : ℝ) (hA : 0 < A) :

@@ -203,10 +203,7 @@ open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s} :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 

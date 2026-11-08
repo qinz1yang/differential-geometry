@@ -20,7 +20,7 @@ open scoped Manifold ContDiff
 open scoped EuclideanSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereCompact sphereConnected
+attribute [local instance] sphereCompact
 namespace DifferentialGeometry.Geometry.Collapse
 
 private theorem dihedralEndRawMetric_invariant (ε : ℝ) (hε : 0 < ε) (γ : cylinderDiagonalGroup) :

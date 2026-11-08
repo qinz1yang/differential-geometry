@@ -412,21 +412,23 @@ theorem chain_row (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1
   let planeF : Fin 3 → Plane := ![plane₀, plane₁, plane₂]
   have hθt2 : θt ^ 2 < 1 := by nlinarith only [mul_lt_mul_of_pos_left hθt1 hθt, hθt1]
   refine ⟨({
-    std := by
-      exact ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, by linarith only [f24, hθt2],
-        ⟨f10, by linarith only [f11, hθt2]⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
-        ⟨hεr0, by linarith only [f28, hθt1]⟩⟩
-    numbers := by
-      exact hnum
     sel := by
       exact sel
-    hsel := by
-      exact hsel
     plane := by
       exact planeF
-    test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
-    test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
-    test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    conditions := {
+      std := by
+        exact ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, by linarith only [f24, hθt2],
+          ⟨f10, by linarith only [f11, hθt2]⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
+          ⟨hεr0, by linarith only [f28, hθt1]⟩⟩
+      numbers := by
+        exact hnum
+      hsel := by
+        exact hsel
+      test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
+      test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
+      test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    }
     slot := by
       exact fun st => match st with
         | ⟨0, _⟩ => .active O₀

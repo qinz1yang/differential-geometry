@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
 
 @[expose] public section
@@ -32,10 +33,7 @@ section Record
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private local instance deepCutoffSigmaCompact_C12X :
-    SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions
     {δ r θ : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
@@ -89,10 +87,7 @@ end Record
 
 section Append
 
-private local instance deepCutoffSlabSigmaCompact_C12X {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem nonempty_selected_restriction_retained_appendDeep
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 
@@ -24,8 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-local instance instContinuousSMulPlaneBlock_KA6 : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
-  IsBoundedSMul.continuousSMul
 
 section Network
 
@@ -203,6 +202,7 @@ theorem tcp_own_bounds :
     simp
   have hd : ∀ a : ℝ², HasFDerivAt (fun a : ℝ² => J a + v₀) J a :=
     fun a => J.hasFDerivAt.add_const v₀
+  have hcs : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) := IsBoundedSMul.continuousSMul
   have hD : fderiv ℝ (fun a : ℝ² => J a + v₀) = fun _ => J := funext fun a => (hd a).fderiv
   rw [hfun]
   refine ⟨J.contDiff.add contDiff_const, fun a => ⟨?_, ?_⟩⟩

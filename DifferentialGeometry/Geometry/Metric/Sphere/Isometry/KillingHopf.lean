@@ -52,10 +52,6 @@ variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A]
 variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]
 
-private instance sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

@@ -101,9 +101,6 @@ def toFlatTorusPeriods (Λ : TorusPeriods) :
     intro n
     exact h n.toInts
 
-theorem torusMetricSpace_dist_eq (Λ : TorusPeriods) (x y : Tor Λ) :
-    @Dist.dist (Tor Λ) (torusMetricSpace Λ).toDist x y = dist x y := rfl
-
 include hL0 hL1 in
 theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
     torPi Λ (torNode R (a + N * k₀) (b + N * k₁)) =
@@ -131,7 +128,7 @@ theorem torCentres_cover (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
       DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
     rw [torCentres_eq_image Λ R N] at h
     obtain ⟨j, hj, hd⟩ := h p
-    exact ⟨j, hj, by rwa [torusMetricSpace_dist_eq] at hd⟩
+    exact ⟨j, hj, hd⟩
   exact (fun _ : 0 < N => hres) hN
 
 include hL0 hL1 in
@@ -142,7 +139,6 @@ theorem torCentres_sep (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) 
   have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (toFlatTorusPeriods Λ)
     hR N hL0 hL1 ha hb ha' hb' hne
   dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  rw [torusMetricSpace_dist_eq, torusMetricSpace_dist_eq] at h
   rw [← flatTorus_torNode_eq R a b, ← flatTorus_torNode_eq R a' b']
   exact h
 

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorNormalizedPinching
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -20,9 +21,7 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem NormalizedNeck.exists_historical_footprint_isSolutionOn_curvature_bound
     {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
@@ -97,16 +96,6 @@ universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
 
-private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
-  let _ : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
-  let _ : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorTerminalFace first i hle).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorFootprintInterior first i hle K).isOpen)
 
 theorem NormalizedNeck.exists_historical_pullback_solution
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)

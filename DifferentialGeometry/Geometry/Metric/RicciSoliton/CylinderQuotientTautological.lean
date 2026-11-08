@@ -10,11 +10,10 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 open Filter Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-private instance euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem antipodalDiagonal_euclideanSpace_eq_cylinderDiagonal :
     antipodalDiagonal (EuclideanSpace Real (Fin 3)) =

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
@@ -22,8 +23,6 @@ open DifferentialGeometry.Geometry.Curvature
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by simp⟩
 
 private local instance : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
     (fun x : EuclideanSpace ℝ (Fin 3) => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=

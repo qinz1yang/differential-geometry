@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
 public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 import all DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,9 +18,6 @@ abbrev ClosedBallInducedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ClosedBallInducedBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev S2 := Metric.sphere (0 : ClosedBallInducedBoundaryOrientation.E3) 1
 abbrev ClosedBallInducedBoundaryOrientation.Ball (L : ℝ) := {x : ClosedBallInducedBoundaryOrientation.E3 // ‖x‖ ≤ L}
-private local instance : Fact (Module.finrank ℝ ClosedBallInducedBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty ClosedBallInducedBoundaryOrientation.E2 from inferInstance
 local instance ClosedBallInducedBoundaryOrientation.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace ClosedBallInducedBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)

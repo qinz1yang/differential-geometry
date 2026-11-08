@@ -43,7 +43,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem shifted_state_ae (T : ℝ) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -246,7 +245,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.scalarHsTimeFirstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -340,7 +338,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_sobolev_translated_state
     {n : ℕ}
@@ -397,7 +394,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalar_vector_time_coefficients_projection_ae
     {n : ℕ}
@@ -497,7 +493,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.first_jet_tendstoUniformlyOn
     {X : Type*} {N : ℕ} {l : Filter X}
@@ -555,7 +550,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem sobolev_coefficients_successor_order
     {n : ℕ}
@@ -873,7 +867,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficients_timeShift
     {n : ℕ}
@@ -946,7 +939,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_drift_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1047,7 +1039,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
 private theorem reference_selected_initial_coefficients_tendsto_timeShift_of_physical
@@ -1278,7 +1269,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_continuousOn_sobolev_principal_coefficient
     {n : ℕ}
@@ -1376,7 +1366,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1500,7 +1489,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_successor_principal_exists_tendsto_top
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1616,7 +1604,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1705,7 +1692,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficient_representatives_timeShift
     {n : ℕ}
@@ -1802,7 +1788,6 @@ open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
 private theorem reference_exists_continuousOn_principalCoefficient_timeShift

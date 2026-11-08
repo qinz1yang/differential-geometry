@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.Diffeomorph.Radial
 public import DifferentialGeometry.Topology.Homeomorph.Ball
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterScalar
@@ -15,8 +16,6 @@ open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-private local instance : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
 
 private def compressionPositiveRadius (D : ℝ ≃ₘ[ℝ] ℝ) (hm : StrictMono D) (h0 : D 0 = 0) :
     let V : Opens ℝ := ⟨Ioi 0, isOpen_Ioi⟩

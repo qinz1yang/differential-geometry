@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,8 +18,6 @@ abbrev LocalMaps.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev LocalMaps.S2 := Metric.sphere (0 : LocalMaps.E3) 1
 abbrev LocalMaps.S3 := Metric.sphere (0 : LocalMaps.E4) 1
 abbrev LocalMaps.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ LocalMaps.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ LocalMaps.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : LocalMaps.S3) (a : LocalMaps.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ LocalMaps.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

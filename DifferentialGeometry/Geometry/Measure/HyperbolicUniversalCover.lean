@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
 public import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
 public import DifferentialGeometry.Geometry.Measure.UniversalCover
@@ -19,7 +20,6 @@ open Riemannian.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEq
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

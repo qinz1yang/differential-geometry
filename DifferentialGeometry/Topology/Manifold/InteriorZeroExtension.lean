@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Topology.Algebra.Support
 
 @[expose] public section
 
@@ -58,26 +59,5 @@ theorem contMDiff_extend_zero_of_tsupport_subset [T2Space M] {n : ℕ∞ω} {O :
     exact extend_zero_eq_zero_of_notMem_of_tsupport hsupp hy
 
 end General
-
-section PieceInterior
-
-open DifferentialGeometry.Topology.ThreeManifold
-
-universe u
-
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-theorem contMDiff_extend_zero_pieceInterior (W : CompactCarrier.{u})
-    {f : W.pieceInterior ⊤ → V} {K U : Set W.Carrier} (hK : IsCompact K) (hU : IsOpen U)
-    (hKU : K ⊆ U) (hUO : U ⊆ W.pieceInterior ⊤) (hsupp : tsupport f ⊆ Subtype.val ⁻¹' K)
-    (hf : letI := interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
-      ContMDiffOn (𝓡 3) 𝓘(ℝ, V) ∞ f (Subtype.val ⁻¹' U)) :
-    ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
-  refine contMDiff_extend_zero_of_tsupport_subset hK hU hKU hUO hsupp ?_
-  let _ := interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
-  have hid := contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤)
-  exact hf.comp hid.contMDiffOn fun _ hx => hx
-
-end PieceInterior
 
 end DifferentialGeometry.Manifold

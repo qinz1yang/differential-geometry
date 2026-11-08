@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationThickness
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.CoreAvoidance
@@ -70,7 +71,6 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace manifold_semilocallySimplyConnectedSpace)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 private theorem cylindricalCore_homeomorph
     {ι X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {C : ι → Type*}
     (e : ∀ i, C i × Set.Ici (0 : ℝ) → X) (F : X ≃ₜ Y) (R : ι → ℝ) :

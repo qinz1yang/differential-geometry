@@ -16,9 +16,7 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe v
 
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 theorem exists_scalar_normalized_marked_window_limit
     {D r : ℝ} (hmark : transitionEnd ≤ r) (hrD : r < D + 1)

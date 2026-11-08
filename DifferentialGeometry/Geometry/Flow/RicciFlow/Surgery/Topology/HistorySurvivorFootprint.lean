@@ -120,10 +120,7 @@ theorem backwardSurvivorTerminalFaceMetric_restrict_footprint_terminal
   rw [← DifferentialGeometry.localPullMetric_subtype_val]
   exact DifferentialGeometry.localPullMetric_comp _ _ _ _ _ _
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
+open scoped TopologicalSpace.Opens
 
 private local instance : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

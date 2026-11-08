@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.ConformalFactor
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -22,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev ConformalChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ConformalChart.S2 := Metric.sphere (0 : ConformalChart.E3) 1
-local instance ConformalChart.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ ConformalChart.E3 = 2 + 1) := ⟨by simp⟩
 
 def puncturedSpace : Opens ConformalChart.E3 := ⟨{0}ᶜ, isOpen_compl_singleton⟩
 

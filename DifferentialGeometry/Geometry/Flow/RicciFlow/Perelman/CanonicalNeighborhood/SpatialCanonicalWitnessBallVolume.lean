@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section
 
@@ -19,7 +21,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 open _root_.Manifold _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

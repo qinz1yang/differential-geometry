@@ -14,6 +14,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -29,8 +30,6 @@ abbrev Oriented.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Oriented.S2 := Metric.sphere (0 : Oriented.E3) 1
 abbrev Oriented.S3 := Metric.sphere (0 : Oriented.E4) 1
 abbrev Oriented.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ Oriented.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ Oriented.E4 = 3 + 1) := ⟨by simp⟩
 
 private theorem exists_orientation_diffeomorph_pullback {M N : Type*}
     [TopologicalSpace M] [ChartedSpace Oriented.E3 M] [IsManifold (𝓡 3) ∞ M]

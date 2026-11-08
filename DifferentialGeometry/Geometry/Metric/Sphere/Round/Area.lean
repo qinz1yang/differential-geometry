@@ -47,7 +47,6 @@ namespace DifferentialGeometry.Geometry
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-private instance : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
 variable {v : E3}
 

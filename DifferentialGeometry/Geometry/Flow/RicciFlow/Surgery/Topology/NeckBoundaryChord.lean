@@ -13,10 +13,10 @@ open Bundle Manifold MeasureTheory Set
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal RealInnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

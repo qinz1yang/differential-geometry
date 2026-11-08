@@ -17,22 +17,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private local instance terminalSigmaCompact : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
-
-private local instance terminalOpenSigmaCompact
-    (V : TopologicalSpace.Opens G.terminalRegularOpen) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 
-private local instance terminalC1 : IsManifold ThreeModel 1 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
 
-private local instance terminalC2 : IsManifold ThreeModel 2 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem TerminalLimitMetric.eventually_metricDerivNorm_source_on_compact
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -83,13 +72,15 @@ theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
         (scaleMetric (Q n) (hQ n)
           (Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))) gRef < ε := by
   intro gSource hequiv hjets ε hε
+  let : SecondCountableTopology G.terminalRegularOpen :=
+    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace G.terminalRegularOpen
+  let : LocallyCompactSpace G.terminalRegularOpen :=
+    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
   let : SigmaCompactSpace X := (Φ 0).toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
   let gSeq : ℕ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
     fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
-  let : LocallyCompactSpace G.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   have hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
       metricDerivNorm j (gSeq n) L.metric L.metric y < δ := by

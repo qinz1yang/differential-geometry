@@ -22,8 +22,6 @@ open Riemannian Riemannian.CovariantDerivativeAlong
 
 private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
-private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
-  N.isOpen.locallyCompactSpace
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

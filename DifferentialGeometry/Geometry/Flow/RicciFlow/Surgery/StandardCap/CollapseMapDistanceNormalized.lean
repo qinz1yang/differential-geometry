@@ -22,6 +22,7 @@ import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -38,7 +39,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
 abbrev CollapseMapDistanceNormalized.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ CollapseMapDistanceNormalized.E3 = 2 + 1) := ⟨by simp⟩
 local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace CollapseMapDistanceNormalized.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB

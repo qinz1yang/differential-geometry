@@ -155,10 +155,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
 private theorem terminal_ray_scale_ratio_mul
     (q Q inner : ℝ) (hQ : Q ≠ 0) :

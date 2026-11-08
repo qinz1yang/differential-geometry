@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance instFactSphericalCollarFilling2 : Fact ((0 : ℝ) < 1) := ⟨by norm_num⟩
 local instance closedCellChartedSpaceThree :
     ChartedSpace (EuclideanHalfSpace 3)
       (DifferentialGeometry.Topology.ClosedCell 3) :=

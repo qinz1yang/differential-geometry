@@ -15,6 +15,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matri
 public import DifferentialGeometry.Analysis.Parabolic.Heat.Product
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
 public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 
 @[expose] public section
 

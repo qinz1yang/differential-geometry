@@ -334,12 +334,10 @@ theorem coveringDeckGroup_isometry_cross
   exact coveringDeckGroup_isometry hpi hlocal hpull gamma tau htau
 
 theorem coveringDeckGroup_comp_eq
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+    {M : Type*}
     {pi : N → M} {Φ : ContMDiffMap I (modelWithCornersSelf ℝ ℝ) N ℝ ∞} {f : M → ℝ}
     (hΦ : ∀ x, Φ x = f (pi x)) (gamma : coveringDeckGroup pi)
     (tau : Diffeomorph I I N N ∞) (htau : ∀ x, tau x = gamma • x) :

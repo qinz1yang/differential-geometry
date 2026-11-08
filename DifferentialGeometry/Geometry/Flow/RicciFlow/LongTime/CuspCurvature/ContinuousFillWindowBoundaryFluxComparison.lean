@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillBoundaryFluxEstimate
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 @[expose] public section
 

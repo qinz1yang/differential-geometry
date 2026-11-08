@@ -479,20 +479,6 @@ theorem isParabolicallyRmControlledBall_of_incomingFootprint
   exact H.isParabolicallyRmControlledBall_of_incomingFootprint_on_ball a t hat first hle
     hfirst G L K gflow hslabs hlast hmatch p hr ha hball (fun v hv z _ => hbound v hv z)
 
-private local instance (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
-    {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
-    (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
-
 theorem isParabolicallyRmControlledBall_of_incomingFootprint_flow_ball
     (t : Icc (0 : ℝ) H.horizon) (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t)
     {c : ℝ} (hfirst : H.time first ≤ c) (hct : c ≤ (t : ℝ))

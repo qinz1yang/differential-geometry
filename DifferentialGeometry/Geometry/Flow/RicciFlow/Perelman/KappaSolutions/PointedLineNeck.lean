@@ -33,9 +33,6 @@ variable {X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeModel)}
   {F : PointedFlowData.{u, 0, 0} (I := ThreeModel) ancientTimeInterval}
   {subseq : ℕ → ℕ}
 
-private local instance lineNeckSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 theorem pointedAncientKappaLimit_normalized_cylinder_of_intrinsic_line
     (Phi : PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
     (C : MetricConvergenceData Phi)

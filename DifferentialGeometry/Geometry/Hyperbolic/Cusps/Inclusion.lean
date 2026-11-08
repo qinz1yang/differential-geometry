@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
@@ -56,7 +57,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 theorem isDiscrete_projective_range {G : Type*} [Group G]
     (ρ : G →* (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology ρ.range] :

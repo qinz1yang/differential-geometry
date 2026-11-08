@@ -14,9 +14,9 @@ namespace DifferentialGeometry.Topology
 noncomputable section
 
 private def levelSetHomeomorphOfFlow
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+    {I : ModelWithCorners ℝ E H}
     (f : M → ℝ) {a b : ℝ} (hab : a ≤ b)
     (Φ : ℝ → Diffeomorph I I M M ∞)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => Φ p.1 p.2))

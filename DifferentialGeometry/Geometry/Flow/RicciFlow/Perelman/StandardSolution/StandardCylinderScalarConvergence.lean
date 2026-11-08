@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow
 
 abbrev StandardCylinderScalarConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ StandardCylinderScalarConvergence.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
 private local instance : ChartedSpace StandardCylinderScalarConvergence.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2

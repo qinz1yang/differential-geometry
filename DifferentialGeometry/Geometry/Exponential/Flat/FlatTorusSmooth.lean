@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
@@ -32,7 +33,6 @@ theorem riemannOp_eq_zero_of_flat (h : SmoothRiemannianMetric (𝓡 2) Z)
   rw [← eq_inner_riem h x X Y W, hflat] at hpos
   exact lt_irrefl 0 hpos
 
-private instance finrankTwoNeZero : NeZero (Module.finrank ℝ E2) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

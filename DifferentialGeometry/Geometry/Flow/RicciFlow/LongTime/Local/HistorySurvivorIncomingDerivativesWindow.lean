@@ -20,20 +20,6 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private local instance (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first last hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
-
 theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.AnnulusAmbientIsotopy
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
 import all DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ open DifferentialGeometry.Topology.Manifold (cylindricalConjugate cylindricalCon
 
 abbrev CylinderAnnulusSupported.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderAnnulusSupported.S2 := Metric.sphere (0 : CylinderAnnulusSupported.E3) 1
-private local instance : Fact (Module.finrank ℝ CylinderAnnulusSupported.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_supported_diffeomorph_matching_cylinder_annulus_ends
     (e : PartialEquiv (CylinderAnnulusSupported.S2 × unitInterval) SphereCylinder) (hes : e.source = univ)

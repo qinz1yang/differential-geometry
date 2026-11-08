@@ -142,8 +142,8 @@ theorem isGeodesicOn_warp_curve {M : Type*} [TopologicalSpace M] [ChartedSpace E
   refine warp_curve_geodesic (EuclideanSpace.proj 0) (EuclideanSpace.proj 1)
       (EuclideanSpace.proj 2) proj_coord_inj g hU hF ?_
       m ev kvec rfl rfl rfl hev2 hm2 hev
-      (scF R) (scF' R) (scF'' R) (scH R) (scH' R) (scH'' R)
-      (hasDerivAt_scF R) (hasDerivAt_scF' R) (hasDerivAt_scH R) (hasDerivAt_scH' R)
+      (scF R) (scF' R) (scF'' R) (scH R) (scH') (scH'')
+      (hasDerivAt_scF R) (hasDerivAt_scF' R) (hasDerivAt_scH R) (hasDerivAt_scH')
       (scF''_eq R) (scH''_eq hR) J hJ
   intro x hx v w
   rw [hmetric x hx v w, warpCoeff_apply]

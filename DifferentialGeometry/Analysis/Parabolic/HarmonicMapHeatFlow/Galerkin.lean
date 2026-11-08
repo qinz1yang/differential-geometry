@@ -5,6 +5,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.WeakForm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
 @[expose] public section
 
@@ -24,10 +26,10 @@ open scoped Manifold Topology ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Pullback
 
-open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.ODE
 
 theorem exists_solution_of_coercive_mass_ode
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]

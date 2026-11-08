@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrier
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNonconstant
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
 
 @[expose] public section
 

@@ -43,8 +43,7 @@ namespace PartialDiffeomorph
 
 variable (m : ℕ)
 
-private local instance :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin ((m + 1) + 1))) = (m + 1) + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem exists_diffeomorph_eqOn_of_boundary_disk_charts
     (F : PartialDiffeomorph (𝓡 ((m + 1) + 1)) (𝓡 ((m + 1) + 1))

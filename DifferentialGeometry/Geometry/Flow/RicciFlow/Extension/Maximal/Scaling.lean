@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 @[expose] public section
 

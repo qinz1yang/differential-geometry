@@ -26,8 +26,6 @@ local notation "CI" => SpatialNeckCylinderModel
 
 universe u
 
-private local instance universalCoverNeZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
 
 def developingDeckGroup {M : Type*} (f : SpatialNeckCylinder → M) :
     Subgroup CylinderIsometry where

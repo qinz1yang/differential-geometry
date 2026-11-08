@@ -53,7 +53,6 @@ open Set
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 
@@ -153,7 +152,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 abbrev GraphState
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (R : ℝ) :=
@@ -256,7 +254,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem graphCurveShorteningN_timeNemyMeas
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

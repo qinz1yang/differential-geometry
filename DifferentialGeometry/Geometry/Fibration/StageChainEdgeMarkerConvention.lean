@@ -40,9 +40,9 @@ theorem ratio_original_ge (C : StageChain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
         P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inl j))) (C.E q)) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ 898 / 1000 < P.edge.cutoff j.1 q ∧
       |P.edge.coord j.1 q| < 401 / 100 * Δ := by
-  obtain ⟨hΛ, -, -, -, hLΛ, -⟩ := C.1
+  obtain ⟨hΛ, -, -, -, hLΛ, -⟩ := C.conditions.std
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  have hc2 : c 2 ≤ 1 / 512 := C.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hc2 : c 2 ≤ 1 / 512 := C.conditions.numbers.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hc2pos : 0 < c 2 := by
     obtain ⟨h0, h1, h2⟩ := C.accuracy_order
     linarith only [h0, h1, h2]

@@ -4,6 +4,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 @[expose] public section
 

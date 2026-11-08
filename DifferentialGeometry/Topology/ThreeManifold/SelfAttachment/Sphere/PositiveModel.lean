@@ -18,6 +18,7 @@ import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -34,8 +35,6 @@ abbrev PositiveModel.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PositiveModel.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev PositiveModel.S2 := Metric.sphere (0 : PositiveModel.E3) 1
 abbrev PositiveModel.S3 := Metric.sphere (0 : PositiveModel.E4) 1
-local instance instFactPositiveModel : Fact (Module.finrank ℝ PositiveModel.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ PositiveModel.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem chart_closedBall_image_of_common_isometry
     (B : PositiveModel.E3 ≃ₗᵢ[ℝ] PositiveModel.E3) (c c' : BallChart 3 (𝓡 3) PositiveModel.S3)

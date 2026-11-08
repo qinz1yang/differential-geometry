@@ -3,6 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
 public import DifferentialGeometry.Geometry.Curvature.ProductCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+public import DifferentialGeometry.Topology.Covering.Basic
+public import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 
 @[expose] public section
 

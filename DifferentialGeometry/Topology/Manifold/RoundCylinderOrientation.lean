@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev RoundCylinderOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RoundCylinderOrientation.S2 := Metric.sphere (0 : RoundCylinderOrientation.E3) 1
 abbrev RoundCylinderOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ RoundCylinderOrientation.E3 = 2 + 1) := ⟨by simp⟩
 
 def positiveCylinderReparametrization : RoundCylinderOrientation.S2 × ℝ → RoundCylinderOrientation.S2 × ℝ := Prod.map id Real.exp
 

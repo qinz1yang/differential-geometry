@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeLeaf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -267,10 +268,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance pointedLimitRegular_O23 (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) :
-    RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
 
 theorem exists_normalized_terminal_pointed_convergence_kcan
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}

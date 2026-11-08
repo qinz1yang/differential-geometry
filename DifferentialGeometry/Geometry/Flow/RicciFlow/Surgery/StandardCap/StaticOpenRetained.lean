@@ -30,6 +30,7 @@ import all Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.RingTheory.TotallySplit
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -43,7 +44,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev OpenE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev OpenS2 := Metric.sphere (0 : OpenE3) 1
 abbrev OpenIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ OpenE3 = 2 + 1) := ⟨by simp⟩
 local instance StaticOpenRetained.quotientChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace OpenE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance StaticOpenRetained.quotientIsManifold {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=

@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments). See ../MODIFICATIONS.md. Integration repairs 2026-11-07 (compiled): `omit … in` for section instance variables a theorem does not use. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoRose
@@ -88,6 +90,7 @@ noncomputable instance roseAllArrowFintype {n : ℕ}
       (RoseVertex w) (roseQuiver w) a b) := roseHomFintype w a b
   exact allArrowFintype
 
+omit [Group G] [Group H] in
 theorem roseEdge_card {n : ℕ} (w : Fin n → List (Sum G H)) :
     Fintype.card (RoseEdge w) =
       2 * ∑ i : Fin n, (w i).length := by
@@ -97,6 +100,7 @@ theorem roseEdge_card {n : ℕ} (w : Fin n → List (Sum G H)) :
   rw [Finset.mul_sum]
   simp [Nat.mul_comm]
 
+omit [Group G] [Group H] in
 theorem roseVertex_card {n : ℕ} (w : Fin n → List (Sum G H)) :
     Fintype.card (RoseVertex w) =
       1 + ∑ i : Fin n, ((w i).length - 1) := by
@@ -104,6 +108,7 @@ theorem roseVertex_card {n : ℕ} (w : Fin n → List (Sum G H)) :
   rw [Fintype.card_option, Fintype.card_sigma]
   simp [Nat.add_comm]
 
+omit [Group G] [Group H] in
 theorem roseWords_length_le {n : ℕ} (w : Fin n → List (Sum G H)) :
     (∑ i : Fin n, (w i).length) ≤
       n + ∑ i : Fin n, ((w i).length - 1) := by
@@ -114,11 +119,13 @@ theorem roseWords_length_le {n : ℕ} (w : Fin n → List (Sum G H)) :
     _ = n + ∑ i : Fin n, ((w i).length - 1) := by
       simp [Finset.sum_add_distrib]
 
+omit [Group G] [Group H] in
 theorem roseAllArrow_card_eq_roseEdge_card {n : ℕ}
     (w : Fin n → List (Sum G H)) :
     Fintype.card (AllArrow (V := RoseVertex w)) = Fintype.card (RoseEdge w) := by
   exact Fintype.card_congr (roseAllArrowEquiv w)
 
+omit [Group G] [Group H] in
 theorem roseAllArrow_card_le_euler {n : ℕ}
     (w : Fin n → List (Sum G H)) :
     Fintype.card (AllArrow (V := RoseVertex w)) ≤

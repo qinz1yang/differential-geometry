@@ -181,9 +181,7 @@ theorem slim_first_inclusion_base (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw
       7 / 2 * (10 ^ 5 * Δ)) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
       C.toChain.slimBase := by
-  have hΔ : 1 ≤ Δ := by
-    cases C.toChain with
-    | mk hstd => exact hstd.2.1
+  have hΔ : 1 ≤ Δ := C.toChain.conditions.std.2.1
   have hV := C.toChain.slim_mem_patch_of_domain5 i hpi (by nlinarith)
   rw [C.stageMap_two_eq] at hV
   have hratio : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
@@ -230,9 +228,7 @@ theorem slim_fibre_mem_Y_axis (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (h
       4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i w)
     (p : X) (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w) :
     p ∈ slimChartDomain P.toLocalChartAtlas i := by
-  have hΔ1 : 1 ≤ Δ := by
-    cases C.toChain with
-    | mk hstd => exact hstd.2.1
+  have hΔ1 : 1 ≤ Δ := C.toChain.conditions.std.2.1
   obtain ⟨hmk, hvk⟩ := slim_stageQ (P := P) i (C.toChain.E p)
   rw [hp] at hmk hvk
   obtain ⟨hpi, hη, -⟩ := C.toChain.slim_cutoff_and_coordinate_of_axis_marker hc i p (by rw [← hmk]; exact hm)

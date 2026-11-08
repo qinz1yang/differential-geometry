@@ -25,9 +25,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 universe u
 
-private instance truncatedNeckScalarSphereFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 theorem CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReference) {s : ℝ}
     (hs : s ≤ 0) : C.metric s = cylinderReferenceMetric s := by

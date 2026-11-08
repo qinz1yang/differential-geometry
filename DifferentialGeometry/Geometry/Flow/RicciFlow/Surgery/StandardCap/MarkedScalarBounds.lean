@@ -100,9 +100,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
-private local instance (U : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 
 theorem exists_uniform_relative_scalar_derivative_bounds_of_terminal_metric_cp_convergence :
     ∃ C : ℝ, 0 < C ∧ ∀ {D r : ℝ}, r < D + 1 → ∀ {N : ℕ}, 4 ≤ N →

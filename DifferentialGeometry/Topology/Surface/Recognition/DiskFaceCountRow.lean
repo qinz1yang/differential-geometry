@@ -112,7 +112,8 @@ section Row
 variable {Y ι C : Type*} [TopologicalSpace Y] [Fintype ι] [TopologicalSpace C] [T2Space C]
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C]
 
-theorem disk_boundary_fibre [T2Space Y] [CompactSpace C] (h : ι → Disk 2 → Y)
+omit [Fintype ι] in
+theorem disk_boundary_fibre [Finite ι] [T2Space Y] [CompactSpace C] (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (π : B → C) (hπ : Continuous π)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
@@ -124,6 +125,7 @@ theorem disk_boundary_fibre [T2Space Y] [CompactSpace C] (h : ι → Disk 2 → 
       (∀ i, h i '' diskSphere 2 = Subtype.val '' (π ⁻¹' {c i})) ∧
       ∀ i, range (h i) ∩ B = h i '' diskSphere 2 := by
   classical
+  cases nonempty_fintype ι
   have hsubB : ∀ i, h i '' diskSphere 2 ⊆ B := fun i y hy =>
     (hAB.symm.subset (mem_iUnion.mpr ⟨i, hy⟩)).2
   have hsubA : ∀ i, h i '' diskSphere 2 ⊆ range (h i) := fun i => image_subset_range _ _
@@ -461,7 +463,8 @@ theorem disk_face_count_row (h : ι → Disk 2 → Y) (hh : ∀ i, Continuous (h
   ⟨fun ⟨φ⟩ => disk_face_count_sphere_of_bundle φ h hh hdisj B hBc π hπ hloc hcover hAB hbd,
     fun ⟨φ⟩ => disk_face_count_torus_of_bundle φ h hh hinj hdisj B hBc π hπ hloc hcover hAB hbd⟩
 
-theorem torus_eq_bundle (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y)
+omit [Fintype ι] in
+theorem torus_eq_bundle [Finite ι] (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))
     (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (hBc : IsCompact B) (π : B → C) (hπ : Continuous π)
@@ -471,6 +474,7 @@ theorem torus_eq_bundle (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → 
     (hAB : (⋃ i, range (h i)) ∩ B = ⋃ i, h i '' diskSphere 2)
     (hbd : ⋃ i, h i '' diskSphere 2 = Subtype.val '' (π ⁻¹' (𝓡∂ 1).boundary C)) :
     B = univ := by
+  cases nonempty_fintype ι
   have h0 := (disk_face_count_row h hh hinj hdisj B hBc π hπ hloc hcover hAB hbd).2 ⟨φ⟩
   have : IsEmpty ι := Fintype.card_eq_zero_iff.mp h0
   rw [iUnion_of_empty, empty_union] at hcover

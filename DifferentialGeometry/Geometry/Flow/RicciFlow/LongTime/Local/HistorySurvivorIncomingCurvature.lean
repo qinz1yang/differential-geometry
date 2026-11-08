@@ -19,20 +19,6 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private local instance (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first last hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
-
 private theorem exists_old_stage_at_time_P6L
     {t : ℝ} (ht : H.time first ≤ t) (htlast : t < H.time last) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.succ ≤ last ∧

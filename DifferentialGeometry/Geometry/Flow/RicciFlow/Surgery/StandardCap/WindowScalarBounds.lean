@@ -17,9 +17,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 theorem exists_uniform_window_scalar_bounds_of_metric_close
     (D R : ℝ) (hRD : R < D + 1) :

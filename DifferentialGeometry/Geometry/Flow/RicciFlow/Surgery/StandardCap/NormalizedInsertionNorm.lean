@@ -40,6 +40,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -51,7 +52,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev NormalizedInsertionNorm.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ NormalizedInsertionNorm.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_ball_error_bound
     (A : ℝ) (hA : 0 < A) (D : ℝ) (hD : 0 ≤ D) (m : ℕ) :

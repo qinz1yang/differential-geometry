@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
@@ -23,11 +24,6 @@ local instance ScalarLowerBound.instChartedSpaceE3InsertionQuotient {B : ℝ} {h
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance ScalarLowerBound.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance (U : Opens ScalarLowerBound.E3) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -65,11 +61,6 @@ local instance instChartedSpaceScalarLowerBound {B : ℝ} {hB : 0 < B} : Charted
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldScalarLowerBound {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance (U : Opens ScalarLowerBound.E3) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 theorem exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound (A : ℝ) (hA : 0 < A) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →

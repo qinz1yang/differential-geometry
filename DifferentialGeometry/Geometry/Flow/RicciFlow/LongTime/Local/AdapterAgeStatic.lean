@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeCaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 
 @[expose] public section
@@ -61,11 +63,7 @@ variable {P Q D₀ N₀ : OrientedThreeStage.{u}}
 private local instance stageSecondCountable_P6M : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-private local instance opensLocallyCompact_P6M (U : TopologicalSpace.Opens P.Carrier) :
-    LocallyCompactSpace U :=
-  ChartedSpace.locallyCompactSpace ThreeSpace U
 
-private local instance threeFinrank_P6M : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 structure TerminalStaticPresentation_P6M
     (X : SmoothCutCapTransition P Q D₀ N₀)

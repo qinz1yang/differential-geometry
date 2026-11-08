@@ -403,7 +403,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
-local instance AddCircleForcing.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem compLpL_add_apply_ae
     {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -612,7 +611,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem parabolic_equation_of_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -660,7 +658,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem duhamel_parabolic_equation_of_forcing_projection
     {ι : Type*} [Fintype ι]
@@ -734,7 +731,6 @@ open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem duhamel_parabolic_equation_of_common_baseline
     {ι : Type*} [Fintype ι]

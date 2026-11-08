@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskCompetitorExistence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 @[expose] public section
 

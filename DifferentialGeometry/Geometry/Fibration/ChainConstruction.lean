@@ -191,7 +191,7 @@ def StageChain.ofOutputs {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K 
         P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => S st * ρ (sel st x)) (plane st)) :
     StageChain P Kj Ξ Γ S eg c cw :=
-  ⟨hstd, hnum, sel, hsel, plane, t0, t1, t2, fun st => .active (O st)⟩
+  ⟨sel, plane, ⟨hstd, hnum, hsel, t0, t1, t2⟩, fun st => .active (O st)⟩
 
 theorem StageChain.ofOutputs_data {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     ε γc βc

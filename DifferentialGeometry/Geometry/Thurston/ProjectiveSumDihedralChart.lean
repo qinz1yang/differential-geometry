@@ -77,9 +77,6 @@ local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "S3" => Metric.sphere (0 : E4) 1
 
-private local instance dihedralChartFinrankThree : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨by simp⟩
-
 universe u
 
 def dihedralPole : S3 := ⟨EuclideanSpace.single 3 1, by simp⟩

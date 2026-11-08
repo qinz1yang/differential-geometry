@@ -34,6 +34,7 @@ import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -49,8 +50,6 @@ abbrev Orientation.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Orientation.S2 := Metric.sphere (0 : Orientation.E3) 1
 abbrev Orientation.S3 := Metric.sphere (0 : Orientation.E4) 1
 abbrev Orientation.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ Orientation.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ Orientation.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : Orientation.S3) (a : Orientation.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Orientation.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

@@ -60,8 +60,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  ⟨by simp⟩
 
 private theorem shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     (δ a : ℝ) (ha : a ≤ 0) :

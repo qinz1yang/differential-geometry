@@ -26,8 +26,8 @@ def smoothDatum_ofPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
     (hN : ∀ k, (p k).n ≤ N) (J : Set ℝ) (hJo : IsOpen J)
     (hJ : ∀ k, J ⊆ Ioo (p k).a (p k).b ∩ Ioi T₀)
     (F' L' : Fin ((F.observation.history N).eventCount + 1)) (hFL' : F' ≤ L')
-    (hF : ∀ k, embIdx (towerEmb F.observation (p k).n N (hN k)).le (p k).first ≤ F')
-    (hL : ∀ k, L' ≤ embIdx (towerEmb F.observation (p k).n N (hN k)).le (p k).last)
+    (hF : ∀ k, embIdx (HistEmb.tower F.observation (p k).n N (hN k)).le (p k).first ≤ F')
+    (hL : ∀ k, L' ≤ embIdx (HistEmb.tower F.observation (p k).n N (hN k)).le (p k).last)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
       F' ≤ (F.observation.history N).activeStage ⟨t, h0, h1⟩ ∧
       (F.observation.history N).activeStage ⟨t, h0, h1⟩ ≤ L') :
@@ -106,9 +106,9 @@ theorem exists_smoothWindow (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ
     refine ⟨(cores.start_pos.trans ht.1.1).le, ?_⟩
     rw [F.observation.horizon_eq]; exact ht.1.2.le
   let Fk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).first
+    embIdx (HistEmb.tower F.observation (pk k).n N (hN k)).le (pk k).first
   let Lk : κ → Fin ((F.observation.history N).eventCount + 1) := fun k =>
-    embIdx (towerEmb F.observation (pk k).n N (hN k)).le (pk k).last
+    embIdx (HistEmb.tower F.observation (pk k).n N (hN k)).le (pk k).last
   let Fs := Finset.univ.sup Fk
   let Ls := Finset.univ.inf Lk
   have hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →

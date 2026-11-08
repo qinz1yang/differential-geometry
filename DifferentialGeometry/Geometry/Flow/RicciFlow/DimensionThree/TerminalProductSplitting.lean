@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Global
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRankOne
 public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Topology.Morse.EuclideanModel
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

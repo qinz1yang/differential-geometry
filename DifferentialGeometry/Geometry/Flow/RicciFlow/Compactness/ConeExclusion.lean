@@ -89,11 +89,6 @@ theorem solution_not_rescaled_cone_limit
     (fun t ht a _ v w => hsec t ht a (mem_univ _) v w)
     ⟨p, hpU, hscalar⟩
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
-    RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
-
 theorem riemannian_rescaled_cone_solution_exclusion
     [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric ThreeSpaceModel W)

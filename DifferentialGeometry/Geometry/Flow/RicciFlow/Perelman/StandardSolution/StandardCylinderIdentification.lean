@@ -49,6 +49,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -90,7 +91,6 @@ abbrev StandardCylinderIdentification.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardCylinderIdentification.Q := cylinderReferenceCopy.Q
 private abbrev C := Metric.sphere (0 : StandardCylinderIdentification.E3) 1 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-local instance StandardCylinderIdentification.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardCylinderIdentification.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : ConnectedSpace (Metric.sphere (0 : StandardCylinderIdentification.E3) 1) :=
   Subtype.connectedSpace (isConnected_sphere
     (Module.one_lt_rank_of_one_lt_finrank (by simp [StandardCylinderIdentification.E3])) (0 : StandardCylinderIdentification.E3) zero_le_one)

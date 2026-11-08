@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ abbrev StandardCylinderSliceConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
 abbrev StandardCylinderSliceConvergence.C := Metric.sphere (0 : StandardCylinderSliceConvergence.E3) 1 × ℝ
 abbrev StandardCylinderSliceConvergence.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance StandardCylinderSliceConvergence.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardCylinderSliceConvergence.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
 private local instance : ChartedSpace StandardCylinderSliceConvergence.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2

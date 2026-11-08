@@ -23,7 +23,7 @@ theorem carrierHomeo_trans {A B C : OrientedThreeStage.{u}} (h1 : A = B) (h2 : B
 
 namespace HistEmb
 
-protected def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
+protected theorem trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
     HistEmb H L where
   le := E1.le.trans E2.le
   stage_eq j := (E1.stage_eq j).trans (E2.stage_eq (embIdx E1.le j))
@@ -46,7 +46,7 @@ protected def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistE
 
 end HistEmb
 
-def histEmbOfSame {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
+theorem HistEmb.of_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
     HistEmb H K where
   le := R.count_eq.le
   stage_eq j := R.stage_eq j
@@ -58,7 +58,7 @@ def histEmbOfSame {H K : ObservedHistory.{u}} (R : H.SamePresentation K) :
     have h2 := R.count_eq
     omega
 
-def histEmbRestrict (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
+theorem HistEmb.restrict (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
     HistEmb (K.restrict a) K where
   le := Nat.le_of_lt_succ (K.activeStage a).isLt
   stage_eq _ := rfl
@@ -75,10 +75,10 @@ def histEmbRestrict (K : ObservedHistory.{u}) (a : Icc (0 : ℝ) K.horizon) :
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-def towerEmb (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
+theorem HistEmb.tower (T : ObservationTower P g) (n N : ℕ) (hnN : n ≤ N) :
     HistEmb (T.history n) (T.history N) :=
-  (histEmbOfSame (T.integer_restrict n N hnN).symm).trans
-    (histEmbRestrict (T.history N) ⟨(n : ℝ), Nat.cast_nonneg n, by
+  (HistEmb.of_samePresentation (T.integer_restrict n N hnN).symm).trans
+    (HistEmb.restrict (T.history N) ⟨(n : ℝ), Nat.cast_nonneg n, by
       rw [T.horizon_eq]; exact_mod_cast hnN⟩)
 
 theorem HistEmb.activeStage {H K : ObservedHistory.{u}} (E : HistEmb H K)

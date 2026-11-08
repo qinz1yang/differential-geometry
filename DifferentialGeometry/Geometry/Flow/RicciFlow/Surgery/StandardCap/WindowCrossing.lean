@@ -18,9 +18,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private abbrev WindowCrossing.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (standardCapWindow D).isOpen)
+
 
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_metric_close
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :

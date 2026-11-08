@@ -34,6 +34,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -50,7 +51,6 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 abbrev CylinderReferenceCopy.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderReferenceCopy.C := Metric.sphere (0 : CylinderReferenceCopy.E3) 1 × ℝ
 abbrev CylinderReferenceCopy.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance CylinderReferenceCopy.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CylinderReferenceCopy.E3 = 2 + 1) := ⟨by simp⟩
 
 def cylinderReferenceCopy : DifferentialGeometry.Geometry.Topology.StandardModelCopy CylinderReferenceCopy.IC CylinderReferenceCopy.C CylinderReferenceCopy.E3 :=
   DifferentialGeometry.Geometry.Topology.standardModelCopy (I := CylinderReferenceCopy.IC) (M := CylinderReferenceCopy.C)

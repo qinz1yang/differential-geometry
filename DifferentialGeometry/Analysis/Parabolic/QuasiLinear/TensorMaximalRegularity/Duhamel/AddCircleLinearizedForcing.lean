@@ -168,7 +168,6 @@ open MeasureTheory Filter Set
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
-local instance AddCircleLinearizedForcing.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem parameterSecondDerivativeDuhamelForcing_ae_eq
     {ι : Type*} [Fintype ι]
@@ -522,7 +521,6 @@ open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open AddCircle (iteratedParameterDerivativeHs parameterSecondDerivativeHs parameterDerivativeHs
   iteratedParameterDerivativeMulRemainderHs laplacianPrincipalCoefficient laplacianDriftCoefficient)
-local instance AddCircleLinearizedForcing.instNeZeroNatFinrankReal_differentialGeometry_1 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem compLpL_add_ae_eq
     {α X Y Z : Type*} [MeasurableSpace α]

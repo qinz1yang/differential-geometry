@@ -181,7 +181,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem exists_timeL2_iteratedParameterDerivativeSourceHs_of_continuousOn
     {ι : Type*} [Fintype ι]

@@ -43,7 +43,6 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 open DifferentialGeometry.TensorMetric (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq)
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Spectral

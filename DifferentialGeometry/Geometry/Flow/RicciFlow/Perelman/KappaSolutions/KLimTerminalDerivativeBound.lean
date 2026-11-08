@@ -93,9 +93,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 
-private local instance klimBridgeC2 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 2 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 def KLimBlowupLimitBridge (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ K : ℝ → ℝ, (∀ A, 0 < K A) →

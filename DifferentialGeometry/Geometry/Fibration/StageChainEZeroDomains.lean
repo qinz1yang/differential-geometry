@@ -49,7 +49,8 @@ theorem StageChainWithPlanes.inputs
         mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p W‖ ≤
         Hd * Real.sqrt (g.inner p W W)) ∧
     e < 1 / 40 := by
-  rcases Ĉ.toChain with ⟨hstd, hnum, -, -, -, -, -, -, -⟩
+  have hstd := Ĉ.toChain.conditions.std
+  have hnum := Ĉ.toChain.conditions.numbers
   obtain ⟨-, hΔ, -, -, -, -, he, hT, -⟩ := hstd
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnum
   obtain ⟨Hd, hHd, hder⟩ := Ĉ.toChain.stage_derivative_lt.2.2
@@ -118,7 +119,7 @@ theorem StageChainWithPlanes.disjoint
     {k k' : P.zero.finite_centres.toFinset} (hkk : k ≠ k') :
     Disjoint (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
       (zspDomain P.toLocalChartFamily P.zero k' Ĉ.E) := by
-  rcases Ĉ.toChain with ⟨hstd, -, -, -, -, -, -, -, -⟩
+  have hstd := Ĉ.toChain.conditions.std
   obtain ⟨-, -, -, -, -, -, he, -⟩ := hstd
   have hsub : ∀ j : P.zero.finite_centres.toFinset,
       zspDomain P.toLocalChartFamily P.zero j Ĉ.E ⊆

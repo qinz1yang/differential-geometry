@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
@@ -22,16 +23,15 @@ open Bundle Set Function MeasureTheory Filter Manifold
 open scoped Manifold ContDiff Topology Interval
 
 open DifferentialGeometry.Topology.Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private abbrev satCylModel := (𝓡 2).prod 𝓘(ℝ)
 
 private abbrev satCylSpace := Sphere 2 × ℝ
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 private local instance : Fact (Module.finrank ℝ FourSpace = 3 + 1) := ⟨by simp⟩
 

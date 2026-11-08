@@ -10,8 +10,6 @@ namespace DifferentialGeometry.Topology.Engulfing
 
 open Set _root_.Geometry
 
-set_option linter.unusedSectionVars false
-
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -76,7 +74,7 @@ theorem exists_exceptional_intersection_complex {ι : Type*} [Finite ι]
     obtain ⟨i, hi⟩ := mem_iUnion.mp hx
     exact mem_iUnion.mpr ⟨i.1, (hJspace i) ▸ hi⟩
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] [NormedSpace ℝ E] [NormedAddCommGroup E] in
 theorem affineIndependent_finset_image {F : Type*} [DecidableEq F] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {s : Finset E} {w : E → F} (hw : AffineIndependent ℝ (fun v : s => w v)) :
     AffineIndependent ℝ ((↑) : s.image w → F) := by

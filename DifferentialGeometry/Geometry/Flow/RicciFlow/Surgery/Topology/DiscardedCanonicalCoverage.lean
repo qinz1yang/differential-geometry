@@ -50,7 +50,6 @@ theorem TerminalLimitMetric.eventually_scalar_gt_on_closed_set
   change -(L-Q) < G.flow.scalar t x - metricScalarAt g.metric y at hh
   linarith
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
     (g : G.TerminalLimitMetric) {eps C1 C2 Q : ℝ} (hQ : 0 < Q) (hC2 : 0 ≤ C2)

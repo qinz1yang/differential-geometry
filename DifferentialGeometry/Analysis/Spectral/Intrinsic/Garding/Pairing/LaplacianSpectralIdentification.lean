@@ -24,7 +24,6 @@ open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 

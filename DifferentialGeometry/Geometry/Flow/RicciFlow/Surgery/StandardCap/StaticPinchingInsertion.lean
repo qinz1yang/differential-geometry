@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegionMargin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,8 +19,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev StaticPinchingInsertion.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StaticPinchingInsertion.Cap := {x : StaticPinchingInsertion.E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ StaticPinchingInsertion.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ StaticPinchingInsertion.E3) := ⟨by simp⟩
 local instance StaticPinchingInsertion.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) StaticPinchingInsertion.Cap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ StaticPinchingInsertion.Cap := closedBall_isManifold transitionEnd_pos
 local instance StaticPinchingInsertion.quotientChartedSpace {B : ℝ} {hB : 0 < B} :

@@ -21,9 +21,7 @@ open DifferentialGeometry.Topology.Manifold
 
 universe u
 
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ) :
     Finite P.HornCutIndex := by
@@ -31,7 +29,6 @@ private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCore
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
   infer_instance
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_common_scale_oriented_horn_necks_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

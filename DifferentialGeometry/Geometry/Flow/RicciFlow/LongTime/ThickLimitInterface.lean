@@ -21,7 +21,7 @@ def normalizedTotalVolume_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
   Integral.Measure.riemannianVolumeMeasure ThreeModel s.stage.Carrier s.normalizedMetric univ
 
 def RicciEqualsMetricMultiple {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ) : Prop :=
   ∀ (p : M) (v w : TangentSpace ThreeModel p),
     ricciTensor g p v w = c * g.inner p v w

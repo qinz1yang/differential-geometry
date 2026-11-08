@@ -27,9 +27,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_sla
 
 universe u
 
-private local instance s16gWindowSigmaCompact (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]

@@ -25,9 +25,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private local instance preliminaryCompactnessC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
 
 theorem exists_preliminary_klim_compactness
     (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))

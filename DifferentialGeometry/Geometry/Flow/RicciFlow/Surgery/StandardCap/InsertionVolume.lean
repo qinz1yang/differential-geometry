@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import DifferentialGeometry.Geometry.Measure.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,12 +19,10 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InsertionVolume.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionVolume.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance InsertionVolume.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionVolume.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : MeasurableSpace InsertionVolume.E3 := borel InsertionVolume.E3
 private local instance : BorelSpace InsertionVolume.E3 := ⟨rfl⟩
 private local instance (U : Opens InsertionVolume.E3) : MeasurableSpace U := borel U
 private local instance (U : Opens InsertionVolume.E3) : BorelSpace U := ⟨rfl⟩
-local instance instLocallyCompactSpaceInsertionVolume (U : Opens InsertionVolume.E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
 
 private theorem cap_volume_le_two_of_error_lt {B : ℝ} (hB : 0 < B)
     (g : SmoothRiemannianMetric (𝓡 3) (insertionBall B))

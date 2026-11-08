@@ -10,14 +10,13 @@ set_option autoImplicit false
 
 open Function Set Metric Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 local notation "S²" => Metric.sphere (0 : ℝ³) 1
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [Module.finrank_fin_fun]⟩
 
 noncomputable def jordanSides (e : S² → ℝ³)
     (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :

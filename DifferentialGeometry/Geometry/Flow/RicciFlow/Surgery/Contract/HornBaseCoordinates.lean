@@ -73,9 +73,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentati
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_neck_coordinates_in_horn_of_base_scalar_bound
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)

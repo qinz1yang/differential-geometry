@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.SetTheory.Cardinal.Finite
@@ -30,9 +31,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentati
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_common_deep_coordinates_after_rescaling
     {δ : ℝ} (k : ∀ c, P.hornIndex c → ℕ)
@@ -123,9 +122,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentati
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_common_deep_coordinates_of_neck_family
     {β : ℝ} (hε : ε ≤ 1 / 8646) (hεβ : ε < β) (hβ1 : β < 1)
@@ -197,9 +194,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_common_scale_horn_matching_of_neck_family :
     ∃ eta : ℝ, 0 < eta ∧
@@ -268,9 +263,7 @@ open DifferentialGeometry.Topology.Manifold
 
 universe u
 
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_reparametrized_horn_matching_of_neck_family :
     ∃ eta : ℝ, 0 < eta ∧
@@ -411,10 +404,7 @@ open DifferentialGeometry.Topology.Manifold
 
 universe u
 
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ) :
     Finite P.HornCutIndex := by
@@ -422,8 +412,6 @@ private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCore
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
   infer_instance
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2+1) := ⟨by simp⟩
 
 private theorem exists_oriented_horn_neck_data_of_matching
     {D : OneStepIncoming.{u}} {ε Λ δ δw : ℝ}
@@ -573,10 +561,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_finite_oriented_neck_data_of_chosen_family
     {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -1363,9 +1348,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_first_hit_reparametrized_horn_matching :
     ∃ eta : ℝ, 0 < eta ∧
@@ -1438,16 +1421,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ) :
     Finite P.HornCutIndex := by
   let : Finite P.component := P.component_finite.to_subtype
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
   infer_instance
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2+1) := ⟨by simp⟩
 
 private theorem exists_first_hit_oriented_horn_necks :
     ∃ eta : ℝ, 0 < eta ∧
@@ -1537,9 +1516,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_finite_first_hit_oriented_horn_neck_data :
     ∃ eta : ℝ, 0 < eta ∧

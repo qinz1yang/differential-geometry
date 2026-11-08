@@ -577,11 +577,9 @@ theorem fixedSourceLimitMetric_ricci_nonneg
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem ricciBoundedBelow_zero_of_open_restrictions
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [SigmaCompactSpace M]
+    [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (h : ∀ x : M, ∃ (U : TopologicalSpace.Opens M) (_hx : x ∈ U),
-      letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
       DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
         (I := I) (g.restrictOpen (I := I) U) 0) :
     DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow

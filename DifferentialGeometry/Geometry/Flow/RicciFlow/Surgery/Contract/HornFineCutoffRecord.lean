@@ -40,10 +40,7 @@ attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_data_transport)
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_fine_cut_precision_order_compatible
     {δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η) (m : ℕ) :

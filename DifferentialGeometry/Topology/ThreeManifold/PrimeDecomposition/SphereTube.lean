@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 theorem bufferedCylinder_half_coord_bounds (q : bufferedCylinder (1 / 2)) :
     -3 < q.1.2 ∧ q.1.2 < 3 := by

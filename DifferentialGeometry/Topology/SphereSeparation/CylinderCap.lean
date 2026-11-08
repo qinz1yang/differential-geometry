@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private local instance : Fact (Module.finrank ℝ Schoenflies.Plane = 1 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_cylinderCap_replacement
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)

@@ -4,6 +4,8 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Tactic.CategoryTheory.Map
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -125,3 +127,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 abbrev ThreeSpace := EuclideanSpace ℝ (Fin 3)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
+
+instance sphereTwo_connectedSpace : ConnectedSpace (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :=
+  isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

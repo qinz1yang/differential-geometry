@@ -28,6 +28,7 @@ import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -46,7 +47,6 @@ abbrev NativeCoreInducedBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev NativeCoreInducedBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev NativeCoreInducedBoundaryOrientation.S2 := Metric.sphere (0 : NativeCoreInducedBoundaryOrientation.E3) 1
 abbrev NativeCoreInducedBoundaryOrientation.Collar (B : ℝ) := NativeCoreInducedBoundaryOrientation.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
 local instance NativeCoreInducedBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeCoreInducedBoundaryOrientation.ER IH NativeCoreInducedBoundaryOrientation.IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCoreInducedBoundaryOrientation.IR) := show Nonempty NativeCoreInducedBoundaryOrientation.E2 from inferInstance
 local instance NativeCoreInducedBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreInducedBoundaryOrientation.IH X] [IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ X] :

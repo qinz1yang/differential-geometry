@@ -964,7 +964,6 @@ open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private abbrev referenceForcingStabilityCore
@@ -1094,7 +1093,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 open AddCircle
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 private abbrev referenceResidualCongrCore

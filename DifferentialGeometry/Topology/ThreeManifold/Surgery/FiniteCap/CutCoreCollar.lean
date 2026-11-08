@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -90,7 +91,6 @@ theorem cuttingCollarMap_zero (hδ : ∀ i, 0 < precision i)
   apply Subtype.ext
   exact Prod.ext rfl (by simp [collarRaw, cuttingCollarCylinderMap])
 
-private local instance : Fact (Module.finrank ℝ CutCoreCollar.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem isEmbedding_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     _root_.Topology.IsEmbedding (cuttingCollarCylinderMap hδ b) := by

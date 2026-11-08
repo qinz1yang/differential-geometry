@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionRoundingTie
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,7 +21,6 @@ abbrev InsertionOuterCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : InsertionOuterCurvature.E3) 1
 abbrev InsertionOuterCurvature.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance InsertionOuterCurvature.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionOuterCurvature.E3 = 2 + 1) := ⟨by simp⟩
 abbrev cyl := roundCylinderMetric (E := InsertionOuterCurvature.E3) (n := 2)
 private local instance : NeZero (Module.finrank ℝ EC) := ⟨by simp⟩
 private local instance (U : Opens (S2 × ℝ)) : SigmaCompactSpace U :=

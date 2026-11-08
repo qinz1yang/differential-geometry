@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 public import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
@@ -25,9 +26,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-private local instance : SigmaCompactSpace (EuclideanHalfSpace 1) :=
-  IsClosed.sigmaCompactSpace
-    (isClosed_Ici.preimage (EuclideanSpace.proj (𝕜 := ℝ) 0).continuous)
 
 private theorem exists_same_carrier_pullback_metric
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)

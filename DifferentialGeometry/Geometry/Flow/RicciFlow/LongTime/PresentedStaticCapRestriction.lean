@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 public import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
@@ -57,7 +58,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
   {b : E.RetainedBoundaryIndex}
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem restricted_window_closeness_C11RB
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)

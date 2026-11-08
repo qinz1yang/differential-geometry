@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.NormGrowth
+public import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
 @[expose] public section
 

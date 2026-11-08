@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheetGeodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
@@ -23,7 +24,6 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 private theorem mfderiv_comp_affine
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -10,10 +10,9 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology InnerProductSpace
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance rimInverseFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def loopBallChart : PartialDiffeomorph (𝓡 3) (𝓡 3)
     (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{0} ∞ :=

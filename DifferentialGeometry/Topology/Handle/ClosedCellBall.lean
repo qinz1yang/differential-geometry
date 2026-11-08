@@ -14,13 +14,10 @@ namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-private local instance (k : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def closedCellDiffeomorphClosedBall (n : ℕ)
     [ChartedSpace (EuclideanHalfSpace (n + 1))
-      (Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
-    [IsManifold (𝓡∂ (n + 1)) ∞
       (Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
     (hball : Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) ∞
       (Subtype.val : Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
@@ -41,8 +38,6 @@ def closedCellDiffeomorphClosedBall (n : ℕ)
 
 @[simp] theorem closedCellDiffeomorphClosedBall_apply (n : ℕ)
     [ChartedSpace (EuclideanHalfSpace (n + 1))
-      (Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
-    [IsManifold (𝓡∂ (n + 1)) ∞
       (Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
     (hball : Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) ∞
       (Subtype.val : Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →

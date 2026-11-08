@@ -17,7 +17,6 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCom
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 theorem exists_pos_le_normalizedNeck_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧

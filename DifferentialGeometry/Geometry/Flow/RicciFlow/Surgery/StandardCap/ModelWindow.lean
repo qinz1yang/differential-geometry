@@ -42,6 +42,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -53,7 +54,6 @@ open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topo
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev ModelWindow.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ ModelWindow.E3 = 2 + 1) := ⟨by simp⟩
 local instance ModelWindow.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ModelWindow.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance ModelWindow.quotientIsManifold {B : ℝ} {hB : 0 < B} :

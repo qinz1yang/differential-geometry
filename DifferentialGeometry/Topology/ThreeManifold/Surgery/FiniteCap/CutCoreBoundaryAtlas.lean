@@ -4,6 +4,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 public import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreComponents
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ abbrev CoreE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CutCoreBoundaryAtlas.CoreE2 := EuclideanSpace ℝ (Fin 2)
 abbrev CutCoreBoundaryAtlas.CoreIH := ModelProd CutCoreBoundaryAtlas.CoreE2 (EuclideanHalfSpace 1)
 abbrev CoreS2 := Metric.sphere (0 : CoreE3) 1
-private local instance : Fact (Module.finrank ℝ CoreE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M]

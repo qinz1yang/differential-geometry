@@ -19,7 +19,6 @@ open TensorHeatEquation TimeSobolev
 
 attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem principal_memLp
     {ι : Type*} [Fintype ι]

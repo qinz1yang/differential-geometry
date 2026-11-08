@@ -44,6 +44,7 @@ import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.UniformSpace.Uniformizable
 import all Mathlib.Topology.VectorBundle.Constructions
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -58,7 +59,6 @@ abbrev CollapseMap.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CollapseMap.S2 := Metric.sphere (0 : CollapseMap.E3) 1
 abbrev CollapseMap.EC := EuclideanSpace ℝ (Fin 2) × ℝ
 abbrev CollapseMap.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance CollapseMap.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CollapseMap.E3 = 2 + 1) := ⟨by simp⟩
 
 def collapseMapAmbient (A : ℝ) (q : CollapseMap.S2 × ℝ) : CollapseMap.E3 :=
   max 0 (collapseRadius A q.2) • (q.1 : CollapseMap.E3)

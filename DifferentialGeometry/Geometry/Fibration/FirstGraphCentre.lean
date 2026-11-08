@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

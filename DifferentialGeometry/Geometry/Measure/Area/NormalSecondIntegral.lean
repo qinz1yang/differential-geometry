@@ -26,8 +26,6 @@ local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric
 
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
-private local instance : LocallyCompactSpace D :=
-  (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]

@@ -48,6 +48,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -62,12 +63,10 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev NormalizedInsertionVolume.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cap := {x : NormalizedInsertionVolume.E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ NormalizedInsertionVolume.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : MeasurableSpace NormalizedInsertionVolume.E3 := borel NormalizedInsertionVolume.E3
 private local instance : BorelSpace NormalizedInsertionVolume.E3 := ⟨rfl⟩
 private local instance (U : Opens NormalizedInsertionVolume.E3) : MeasurableSpace U := borel U
 private local instance (U : Opens NormalizedInsertionVolume.E3) : BorelSpace U := ⟨rfl⟩
-private local instance (U : Opens NormalizedInsertionVolume.E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
 local instance NormalizedInsertionVolume.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace NormalizedInsertionVolume.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance NormalizedInsertionVolume.quotientIsManifold {B : ℝ} {hB : 0 < B} :

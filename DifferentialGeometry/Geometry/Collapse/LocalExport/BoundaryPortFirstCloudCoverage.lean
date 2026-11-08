@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFir
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

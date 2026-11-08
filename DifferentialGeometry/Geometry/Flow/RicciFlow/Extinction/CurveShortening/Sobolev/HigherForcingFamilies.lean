@@ -40,7 +40,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
 abbrev sobolevForcingSuccessorTendsto.{u_1} : Prop :=
@@ -169,7 +168,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
 abbrev sobolevForcingSuccessorSelectedTendsto.{u_1} : Prop :=
@@ -325,7 +323,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
 abbrev sobolevSuccessorCoefficientsContinuousOnTimeShift.{u_1} : Prop :=
@@ -754,7 +751,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
 abbrev sobolevForcingFamilyContinuousOnTimeShift.{u_1} : Prop :=

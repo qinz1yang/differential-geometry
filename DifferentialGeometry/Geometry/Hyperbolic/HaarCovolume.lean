@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Haar
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
@@ -20,7 +21,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

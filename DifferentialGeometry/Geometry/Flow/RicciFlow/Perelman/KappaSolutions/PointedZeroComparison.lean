@@ -75,9 +75,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private local instance zeroComparisonFlowC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
 
 theorem eventually_pointed_zero_order_comparison
     {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}

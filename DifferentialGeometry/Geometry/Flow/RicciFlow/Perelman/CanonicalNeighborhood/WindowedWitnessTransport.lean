@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorN
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.TensorInner.MetricDifference
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section
 
@@ -86,8 +88,6 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 private local instance transportSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance transportDimension : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by simp [ThreeSpace]⟩
 
 variable {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
   {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}

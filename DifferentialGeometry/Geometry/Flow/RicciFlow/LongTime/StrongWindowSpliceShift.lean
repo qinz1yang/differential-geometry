@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSplice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCyl
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -55,6 +56,7 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -63,13 +65,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-private local instance s16h_sphereDim3 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private local instance s16h_bufferSigma3 (ε : ℝ) : SigmaCompactSpace (spatialNeckBuffer ε) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
-      (spatialNeckBuffer ε).isOpen)
+
 
 theorem exists_background_close_of_cyl2_close (ε : ℝ) (p : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))

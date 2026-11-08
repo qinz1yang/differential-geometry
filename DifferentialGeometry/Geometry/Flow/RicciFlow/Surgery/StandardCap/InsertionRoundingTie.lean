@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Metric.RoundingJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 private abbrev InsertionRoundingTie.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionRoundingTie.E3) 1
 abbrev InsertionRoundingTie.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ InsertionRoundingTie.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem insertionMap_isLocalDiffeomorph {A B : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) :

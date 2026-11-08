@@ -11423,7 +11423,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Sc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SeedVolumeScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothCheegerGromovLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.TerminalWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ThreeSpaceDimension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.TracedSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.AncientHalfLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
@@ -24014,7 +24013,6 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyBasic
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyField
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyFlow
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
-public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyStage
 public import DifferentialGeometry.Topology.Manifold.FiberAffineInterpolation
 public import DifferentialGeometry.Topology.Manifold.FiberHeightCoordinate

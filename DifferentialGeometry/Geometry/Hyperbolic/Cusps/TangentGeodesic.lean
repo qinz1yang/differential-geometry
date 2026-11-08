@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
@@ -24,7 +25,6 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 section Obstruction
 

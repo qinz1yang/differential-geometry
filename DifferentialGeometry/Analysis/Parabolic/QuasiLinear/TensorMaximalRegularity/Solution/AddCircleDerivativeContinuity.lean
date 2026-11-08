@@ -50,7 +50,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 variable {ι : Type*} [Fintype ι]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem exists_continuousOn_representative_of_parameterDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)

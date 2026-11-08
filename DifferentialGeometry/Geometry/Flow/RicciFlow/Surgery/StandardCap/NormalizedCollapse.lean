@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.C
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
 public import DifferentialGeometry.Topology.MetricSpace.Variation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 abbrev NormalizedCollapse.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ NormalizedCollapse.E3 = 2 + 1) := ⟨by simp⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

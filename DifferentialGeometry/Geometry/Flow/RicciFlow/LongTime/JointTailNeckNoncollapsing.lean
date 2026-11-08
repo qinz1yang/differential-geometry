@@ -25,11 +25,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-private local instance stageSmoothInf_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
-private local instance stageSmoothOne_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 private local instance stageSmoothTwo_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 2 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)

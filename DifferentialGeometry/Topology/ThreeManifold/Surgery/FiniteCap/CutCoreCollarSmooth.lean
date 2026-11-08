@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ abbrev CollarS2 := Metric.sphere (0 : CollarE3) 1
 abbrev CollarIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev CollarIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CollarIH := ModelProd CollarE2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ CollarE3 = 2 + 1) := ⟨by simp⟩
 
 theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth δ)) :=

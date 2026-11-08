@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Cutt
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RadialAnnulusOrientation
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ abbrev CuttingAnnulusOrientation.S2 := Metric.sphere (0 : CuttingAnnulusOrientat
 abbrev CuttingAnnulusOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev CuttingAnnulusOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ CuttingAnnulusOrientation.E3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

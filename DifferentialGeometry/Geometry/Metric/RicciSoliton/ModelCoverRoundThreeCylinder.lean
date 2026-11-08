@@ -45,11 +45,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Metric
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-private instance euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem tangent_cast_equiv_inner
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-def moserStepEnvelopeReverseCost (n : ℕ) [NeZero n] (r : ℕ) (S : ℝ)
+def moserStepEnvelopeReverseCost (n : ℕ) (r : ℕ) (S : ℝ)
     (step : ℕ → ℝ) (k : ℕ) : ℝ :=
   let theta := parabolicMoserDecay n
   let u := (1 - theta)⁻¹

@@ -23,6 +23,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -41,7 +42,6 @@ abbrev NativeBoundaryComponents.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev NativeBoundaryComponents.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev NativeBoundaryComponents.S2 := Metric.sphere (0 : NativeBoundaryComponents.E3) 1
 private abbrev Collar (B : ℝ) := NativeBoundaryComponents.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ NativeBoundaryComponents.E3 = 2 + 1) := ⟨by simp⟩
 local instance NativeBoundaryComponents.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeBoundaryComponents.ER NativeBoundaryComponents.IH NativeBoundaryComponents.IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeBoundaryComponents.IR) := show Nonempty NativeBoundaryComponents.E2 from inferInstance
 local instance NativeBoundaryComponents.instChartedSpaceE2BoundaryManifold {X : Type*} [TopologicalSpace X] [ChartedSpace NativeBoundaryComponents.IH X] [IsManifold NativeBoundaryComponents.IR ∞ X] :

@@ -16,9 +16,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 theorem exists_uniform_initial_standard_cap_comparison
     (D R R₁ T ε : ℝ) (hRR₁ : R < R₁) (hR₁D : R₁ ≤ D)

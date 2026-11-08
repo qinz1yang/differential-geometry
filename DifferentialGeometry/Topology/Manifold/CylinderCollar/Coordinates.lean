@@ -17,6 +17,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -32,7 +33,6 @@ abbrev SphereCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 abbrev Coordinates.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Coordinates.S2 := Metric.sphere (0 : Coordinates.E3) 1
-local instance Coordinates.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ Coordinates.E3 = 2 + 1) := ⟨by simp⟩
 
 def cylinderExponentialChart (v : Coordinates.S2) : PartialDiffeomorph SphereCylinderModel (𝓡 3) SphereCylinder Coordinates.E3 ∞ :=
   (sphereProdRealDiffeomorphPunctured (n := 2) v).toPartialDiffeomorph.trans

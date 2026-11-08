@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckParabolicShi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 
 @[expose] public section
 
@@ -17,19 +18,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorTerminalFace first i hle).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorFootprintInterior first i hle K).isOpen)
 
 theorem exists_parabolic_historical_footprint_sequence
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :

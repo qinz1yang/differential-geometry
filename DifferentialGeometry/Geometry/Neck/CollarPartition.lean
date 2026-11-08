@@ -9,13 +9,13 @@ public import DifferentialGeometry.Geometry.Boundary.SignedCollarPartition
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Boundary
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 private theorem abs_mvfderiv_oriented_height

@@ -19,11 +19,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 
-private local instance (A : P.ClosedSlab a b) :
-    SigmaCompactSpace (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointwise_witness (A : P.ClosedSlab a b)
     {eps C1 C2 alpha Q : ℝ} (hQ : 0 < Q) (halpha : alpha < 1 / 11)

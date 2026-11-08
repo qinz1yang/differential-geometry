@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialInducedBoundaryOrientation
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,7 +22,6 @@ abbrev NativeRetainedBoundary.IH := ModelProd NativeRetainedBoundary.E2 (Euclide
 abbrev NativeRetainedBoundary.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev NativeRetainedBoundary.S2 := Metric.sphere (0 : NativeRetainedBoundary.E3) 1
 abbrev Collar (B : ℝ) := NativeRetainedBoundary.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ NativeRetainedBoundary.E3 = 2 + 1) := ⟨by simp⟩
 local instance NativeRetainedBoundary.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeRetainedBoundary.ER IH IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeRetainedBoundary.IR) := show Nonempty NativeRetainedBoundary.E2 from inferInstance
 local instance NativeRetainedBoundary.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace NativeRetainedBoundary.IH M]

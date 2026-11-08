@@ -28,9 +28,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private local instance : Nonempty (Sphere 2) :=
-  (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
-
 private theorem local_distance_scalar_bound_on_old_interior
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s)

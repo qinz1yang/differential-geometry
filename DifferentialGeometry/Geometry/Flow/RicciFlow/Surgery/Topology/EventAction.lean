@@ -236,9 +236,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
 
-private local instance : SigmaCompactSpace E.incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance (W : Opens E.incoming.terminalRegularOpen) : SigmaCompactSpace W :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

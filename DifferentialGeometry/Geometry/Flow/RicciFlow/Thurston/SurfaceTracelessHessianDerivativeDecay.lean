@@ -309,6 +309,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [ConnectedSpace M]
   {T : ℝ} {hT : 0 < T}
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)

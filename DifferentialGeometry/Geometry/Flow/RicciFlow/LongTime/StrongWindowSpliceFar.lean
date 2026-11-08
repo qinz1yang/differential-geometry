@@ -20,22 +20,9 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private local instance s16h_sphereDim7 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
-  ⟨by simp [ThreeSpace]⟩
-
 universe u
 
-private local instance s16h_terminalSecondCountable (H : ObservedHistory.{u})
-    (i : Fin H.eventCount) :
-    SecondCountableTopology (H.event i).incoming.terminalRegularOpen := by
-  let : SecondCountableTopology (H.stage i.castSucc).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
-  infer_instance
 
-private local instance s16h_terminalLocallyCompact (H : ObservedHistory.{u})
-    (i : Fin H.eventCount) :
-    LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
 
 theorem NormalizedNeck.chart_isLocalDiffeomorph {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]

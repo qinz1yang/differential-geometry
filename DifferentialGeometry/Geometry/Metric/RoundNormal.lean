@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
 public import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -22,8 +23,6 @@ abbrev RoundNormal.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Sphere3 := Metric.sphere (0 : E4) 1
 
-local instance ambientDimension : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
-local instance modelDimension : NeZero (Module.finrank ℝ RoundNormal.E3) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

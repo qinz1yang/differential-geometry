@@ -56,10 +56,10 @@ open Set Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff NNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 private local instance : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) NeckCylinder :=
   inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) NeckCylinder)

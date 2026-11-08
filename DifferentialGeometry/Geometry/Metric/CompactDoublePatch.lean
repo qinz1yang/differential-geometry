@@ -28,6 +28,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -40,7 +41,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoublePatch.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoublePatch.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoublePatch.S3 := Metric.sphere (0 : CompactDoublePatch.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactDoublePatch.E4 = 3 + 1) := ⟨by simp⟩
 
 def patchOpen (north : CompactDoublePatch.S3) (R : ℝ) : TopologicalSpace.Opens CompactDoublePatch.S3 :=
   ⟨(compactDoubleCapPartialDiffeomorph north R).target,

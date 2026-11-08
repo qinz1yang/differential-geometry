@@ -24,11 +24,7 @@ universe u
 
 namespace ObservedHistory
 
-private local instance stageSmoothInf (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
-local instance stageSmoothOne (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_trace_transport2 {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)

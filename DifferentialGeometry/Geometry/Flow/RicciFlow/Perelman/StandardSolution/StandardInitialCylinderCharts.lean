@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
 public import DifferentialGeometry.Geometry.Metric.GrowingInitialCylinderCharts
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 abbrev StandardInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardInitialCylinderCharts.S2 := Metric.sphere (0 : StandardInitialCylinderCharts.E3) 1
-local instance StandardInitialCylinderCharts.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardInitialCylinderCharts.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
     ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.RicciFlow.StandardSolution, ∀ x : StandardInitialCylinderCharts.E3,

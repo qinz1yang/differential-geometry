@@ -14,12 +14,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology InnerProductSpace NNReal ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 abbrev NeckCylinder := Sphere 2 × ℝ
 abbrev NeckCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)

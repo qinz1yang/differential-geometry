@@ -20,7 +20,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem one_add_add_le_mul_two_add (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     1 + x + y ≤ (2 + x) * (1 + y) := by

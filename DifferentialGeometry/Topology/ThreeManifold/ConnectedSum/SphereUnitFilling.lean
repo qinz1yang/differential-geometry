@@ -32,6 +32,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 public import Mathlib.Analysis.RCLike.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -45,7 +46,6 @@ namespace DifferentialGeometry.Topology.SphereUnitFilling
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev S3 := Metric.sphere (0 : E4) 1
-local instance instFactSphereUnitFilling : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
 lemma norm_coe_sphere (x : S3) : ‖(x : E4)‖ = 1 := by
   simpa only [Metric.mem_sphere, dist_zero_right] using x.2
@@ -513,7 +513,6 @@ lemma capToBall_surjective (P : S3) : Function.Surjective (capToBall P) := by
     exact (stereographic' 3 P).right_inv (mem_target_stereographic P v)
   rw [hpoint, hvw]
 
-local instance instFactSphereUnitFilling2 : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 abbrev sphereAnti (z : Metric.sphere (0 : E3) 1) : Metric.sphere (0 : E3) 1 :=
   DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (n := 2) z

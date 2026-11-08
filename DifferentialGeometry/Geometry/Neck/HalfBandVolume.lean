@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,12 +19,8 @@ namespace DifferentialGeometry.Geometry.Neck
 private abbrev HalfBandVolume.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : HalfBandVolume.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private instance : Fact (Module.finrank ℝ HalfBandVolume.E3 = 2 + 1) := ⟨by simp⟩
 private instance {δ : ℝ} : MeasurableSpace (bufferedCylinder δ) := borel (bufferedCylinder δ)
 private instance {δ : ℝ} : BorelSpace (bufferedCylinder δ) := ⟨rfl⟩
-private instance {δ : ℝ} : SigmaCompactSpace (bufferedCylinder δ) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC (bufferedCylinder δ).isOpen)
 private instance : MeasurableSpace (S2 × ℝ) := borel (S2 × ℝ)
 private instance : BorelSpace (S2 × ℝ) := ⟨rfl⟩
 

@@ -98,7 +98,7 @@ theorem surfaceFlow_exists_gradient_flow_window
       ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩, mem_univ _⟩)
 
 omit [CompactSpace M] in
-theorem surfaceFlow_pullback_normalized_hasDerivAt [NeZero (Module.finrank ℝ E)]
+theorem surfaceFlow_pullback_normalized_hasDerivAt
     (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯) {Tst : ℝ} (hTT : T ≤ Tst)

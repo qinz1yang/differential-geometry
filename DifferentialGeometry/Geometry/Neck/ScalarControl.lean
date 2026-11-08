@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,9 +19,6 @@ namespace DifferentialGeometry.Geometry.Neck
 abbrev ScalarControl.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScalarControl.S2 := Metric.sphere (0 : ScalarControl.E3) 1
 abbrev ScalarControl.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance ScalarControl.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ ScalarControl.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero
-    (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
 private local instance (O : Opens (ScalarControl.S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ScalarControl.IC O.isOpen)

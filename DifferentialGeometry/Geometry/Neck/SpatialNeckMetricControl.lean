@@ -10,12 +10,14 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 def spatialNeckControlEpsilon : ℝ := (100 * (1 + Real.pi))⁻¹
 
@@ -41,8 +43,6 @@ private theorem spatialNeckControlEpsilon_le : spatialNeckControlEpsilon ≤ 23 
 
 universe u uE uH
 
-private local instance spatialNeckControlSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

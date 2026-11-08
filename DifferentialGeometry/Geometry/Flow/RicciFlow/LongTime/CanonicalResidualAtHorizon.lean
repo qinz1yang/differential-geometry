@@ -112,7 +112,7 @@ def hgwResFCV11_pre
           region q T₀ a₀ Ho c hc σ y R hRpos Qs p recordsK)
 
 def hgwResFCV11_regionSpatial
-    (q : CutoffParameters) (T₀ : ℕ → ℝ) (a₀ : ℝ)
+    (T₀ : ℕ → ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
     (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
@@ -150,11 +150,11 @@ def hgwResFCV11_regionSpatial
                 am) ϱ))
 
 def hgwResFCV11_regionRecords
-    (q : CutoffParameters) (T₀ : ℕ → ℝ) (a₀ : ℝ)
+    (T₀ : ℕ → ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
     (y : ∀ k, ((((Ho k).rescale (c k) (hc k)).toHistory).stageAt (σ k)).Carrier)
-    (R : ℕ → ℝ) (hRpos : ∀ k, 0 < R k) (Qs : ℕ → ℝ)
+    (R : ℕ → ℝ) (Qs : ℕ → ℝ)
     (p : ℕ → CutoffParameters)
     (recordsK : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n)) : Prop :=
@@ -183,14 +183,22 @@ def hgwResFCV11_regionRecords
 def canonicalDepthCrossingResidualAtHorizonWithFourfoldCurvatureLowerBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
-  hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ) hgwResFCV11_regionSpatial ∧
-  hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ) hgwResFCV11_regionRecords
+  hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
+    (fun _ T₀' _ Ho c hc σ y R hRpos Qs p recordsK =>
+      hgwResFCV11_regionSpatial T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
+  hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
+    (fun _ T₀' _ Ho c hc σ y R _ Qs p recordsK =>
+      hgwResFCV11_regionRecords T₀' Ho c hc σ y R Qs p recordsK)
 
 def HgwRes
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
-  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ) hgwResFCV11_regionSpatial ∧
-  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ) hgwResFCV11_regionRecords
+  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
+    (fun _ T₀' _ Ho c hc σ y R hRpos Qs p recordsK =>
+      hgwResFCV11_regionSpatial T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
+  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
+    (fun _ T₀' _ Ho c hc σ y R _ Qs p recordsK =>
+      hgwResFCV11_regionRecords T₀' Ho c hc σ y R Qs p recordsK)
 
 end ObservedHistory
 

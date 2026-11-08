@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); unused simp arguments removed. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFoldStep
@@ -43,16 +45,19 @@ def rosePosition {n : ℕ} (w : Fin n → List (Sum G H))
   else if hlast : k.val = (w i).length then none
   else some ⟨i, ⟨k.val - 1, by omega⟩⟩
 
+omit [Group G] [Group H] in
 @[simp] theorem rosePosition_zero {n : ℕ} (w : Fin n → List (Sum G H))
     (i : Fin n) :
-    rosePosition w i ⟨0, by omega⟩ = none := by
+    rosePosition w i 0 = none := by
   simp [rosePosition]
 
+omit [Group G] [Group H] in
 @[simp] theorem rosePosition_last {n : ℕ} (w : Fin n → List (Sum G H))
     (i : Fin n) :
     rosePosition w i ⟨(w i).length, by omega⟩ = none := by
   simp [rosePosition]
 
+omit [Group G] [Group H] in
 @[simp] theorem rosePosition_interior {n : ℕ} (w : Fin n → List (Sum G H))
     (i : Fin n) (k : Fin ((w i).length - 1)) :
     rosePosition w i ⟨k.val + 1, by omega⟩ = some ⟨i, k⟩ := by
@@ -79,6 +84,7 @@ def roseEdgeTarget {n : ℕ} {w : Fin n → List (Sum G H)} :
   | ⟨i, k, true⟩ => rosePosition w i ⟨k.val + 1, by omega⟩
   | ⟨i, k, false⟩ => rosePosition w i ⟨k.val, by omega⟩
 
+omit [Group G] [Group H] in
 theorem roseEdgeSource_flip {n : ℕ} {w : Fin n → List (Sum G H)}
     (e : RoseEdge w) :
     roseEdgeSource (RoseEdge.flip e) = roseEdgeTarget e := by
@@ -86,6 +92,7 @@ theorem roseEdgeSource_flip {n : ℕ} {w : Fin n → List (Sum G H)}
   | mk i k forward =>
       cases forward <;> rfl
 
+omit [Group G] [Group H] in
 theorem roseEdgeTarget_flip {n : ℕ} {w : Fin n → List (Sum G H)}
     (e : RoseEdge w) :
     roseEdgeTarget (RoseEdge.flip e) = roseEdgeSource e := by
@@ -118,6 +125,7 @@ instance roseHasReverse {n : ℕ} (w : Fin n → List (Sum G H)) :
     | mk i k forward =>
         cases forward <;> rfl
 
+omit [Group G] [Group H] in
 theorem rose_allArrow_reverse_ne {n : ℕ}
     (w : Fin n → List (Sum G H))
     (e : AllArrow (V := RoseVertex w)) :
@@ -196,10 +204,9 @@ theorem roseForwardPathAux_labels {n : ℕ} (w : Fin n → List (Sum G H))
   | succ k ih =>
       intro hk
       rw [roseForwardPathAux]
-      simp only [BinaryLabelling.pathLabels, List.append_assoc]
+      simp only [BinaryLabelling.pathLabels]
       rw [ih (by omega)]
-      simpa [roseLabelling, roseForwardArrow, roseEdgeLabel] using
-        (List.take_concat_get' (w i) k (by omega))
+      simp [roseLabelling, roseForwardArrow, roseEdgeLabel]
 
 theorem roseForwardPath_labels {n : ℕ} (w : Fin n → List (Sum G H))
     (i : Fin n) :

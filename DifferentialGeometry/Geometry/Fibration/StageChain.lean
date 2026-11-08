@@ -149,9 +149,14 @@ theorem mean (σ : StageSlot P st Kj sel plane Ξ sg cw) :
 
 end StageSlot
 
-structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+namespace StageChain
+
+structure Conditions (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V)
-    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : Type where
+    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ)
+    (sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
+    (plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) : Prop where
   std : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
     4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
     0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1
@@ -167,12 +172,9 @@ structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc 
     (c 1 + (5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
     ((5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1) * gafCutoffConstant * (gafDerivativeBound + c 1) +
         Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2
-  sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X
   hsel : ∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
     cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
       (sel st x) = x
-  plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-    Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
   test0 : (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       Module.finrank ℝ (plane 0 x) = gafStageDim 0 ∧
         plane 0 x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
@@ -293,13 +295,41 @@ structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc 
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+end StageChain
+
+structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+    τ γ δ εr e T V)
+    (Kj : ℕ) (Ξ Γ S eg c cw : Fin 3 → ℝ) : Type where
+  sel : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X
+  plane : Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+    Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+  conditions : StageChain.Conditions P Kj Ξ Γ S eg c cw sel plane
   slot : ∀ st, StageSlot P st Kj (sel st) (plane st) (Ξ st) (S st) (cw st)
+
 
 namespace StageChain
 
 variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
+
+/-- Compatibility projection for the `std` component moved into `StageChain.Conditions`. -/
+theorem std (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.std := C.conditions.std
+
+/-- Compatibility projection for the `numbers` component moved into `StageChain.Conditions`. -/
+theorem numbers (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.numbers := C.conditions.numbers
+
+/-- Compatibility projection for the `hsel` component moved into `StageChain.Conditions`. -/
+theorem hsel (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.hsel := C.conditions.hsel
+
+/-- Compatibility projection for the `test0` component moved into `StageChain.Conditions`. -/
+theorem test0 (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.test0 := C.conditions.test0
+
+/-- Compatibility projection for the `test1` component moved into `StageChain.Conditions`. -/
+theorem test1 (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.test1 := C.conditions.test1
+
+/-- Compatibility projection for the `test2` component moved into `StageChain.Conditions`. -/
+theorem test2 (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.test2 := C.conditions.test2
 
 def Ψ₁ (C : StageChain P Kj Ξ Γ S eg c cw) :
     BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
@@ -428,12 +458,12 @@ theorem stage_one_core (C : StageChain P Kj Ξ Γ S eg c cw) :
         (C.g₁ p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.std
-  obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.numbers
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.conditions.std
+  obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.conditions.numbers
   obtain ⟨hΞ₀, hsg₀, hmo₀, heg₀⟩ := hnum 0
-  have t0 := C.test0
+  have t0 := C.conditions.test0
   have k := core_stageOne P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
-    (C.sel 0) (C.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
+    (C.sel 0) (C.conditions.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
     t0.2.2.2.2
     (fun x hx => (t0.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
     ((C.slot 0).map) (C.slot 0).smooth (C.slot 0).bounds
@@ -462,18 +492,18 @@ theorem stage_two_core (C : StageChain P Kj Ξ Γ S eg c cw) :
         (C.g₂ p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.std
-  obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.numbers
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.conditions.std
+  obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.conditions.numbers
   obtain ⟨hΞ₀, hsg₀, hmo₀, heg₀⟩ := hnum 0
-  have t0 := C.test0
+  have t0 := C.conditions.test0
   obtain ⟨hΞ₁, hsg₁, hmo₁, heg₁⟩ := hnum 1
-  have t1 := C.test1
+  have t1 := C.conditions.test1
   have k := core_stageTwo P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
-    (C.sel 0) (C.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
+    (C.sel 0) (C.conditions.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
     t0.2.2.2.2
     (fun x hx => (t0.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
     ((C.slot 0).map) (C.slot 0).smooth (C.slot 0).bounds
-    (C.sel 1) (C.hsel 1) hsg₁ hΞ₁ hmo₁ heg₁ (C.plane 1) (fun x hx => (t1.1 x hx).2)
+    (C.sel 1) (C.conditions.hsel 1) hsg₁ hΞ₁ hmo₁ heg₁ (C.plane 1) (fun x hx => (t1.1 x hx).2)
     t1.2.2.2
     (fun x hx => (t1.2.2.1 x hx).imp fun i hi => ⟨hi.1, fun q hq => (hi.2 q hq).1⟩)
     ((C.slot 1).map) (C.slot 1).smooth (C.slot 1).bounds
@@ -502,24 +532,24 @@ theorem stage_three_core (C : StageChain P Kj Ξ Γ S eg c cw) :
         (C.E p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.std
-  obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.numbers
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.conditions.std
+  obtain ⟨hnum, hv₁, hc₀, hd₁, hc₀κ, hc₀s, hv₂, hc₁, hd₂, hc₁κ, hc₁s, hv₃, hc₂, hd₃⟩ := C.conditions.numbers
   obtain ⟨hΞ₀, hsg₀, hmo₀, heg₀⟩ := hnum 0
-  have t0 := C.test0
+  have t0 := C.conditions.test0
   obtain ⟨hΞ₁, hsg₁, hmo₁, heg₁⟩ := hnum 1
-  have t1 := C.test1
+  have t1 := C.conditions.test1
   obtain ⟨hΞ₂, hsg₂, hmo₂, heg₂⟩ := hnum 2
-  have t2 := C.test2
+  have t2 := C.conditions.test2
   have k := core_stageThree P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
-    (C.sel 0) (C.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
+    (C.sel 0) (C.conditions.hsel 0) hsg₀ hΞ₀ hmo₀ heg₀ (C.plane 0) (fun x hx => (t0.1 x hx).2)
     t0.2.2.2.2
     (fun x hx => (t0.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
     ((C.slot 0).map) (C.slot 0).smooth (C.slot 0).bounds
-    (C.sel 1) (C.hsel 1) hsg₁ hΞ₁ hmo₁ heg₁ (C.plane 1) (fun x hx => (t1.1 x hx).2)
+    (C.sel 1) (C.conditions.hsel 1) hsg₁ hΞ₁ hmo₁ heg₁ (C.plane 1) (fun x hx => (t1.1 x hx).2)
     t1.2.2.2
     (fun x hx => (t1.2.2.1 x hx).imp fun i hi => ⟨hi.1, fun q hq => (hi.2 q hq).1⟩)
     ((C.slot 1).map) (C.slot 1).smooth (C.slot 1).bounds
-    (C.sel 2) (C.hsel 2) hsg₂ hΞ₂ hmo₂ heg₂ (C.plane 2) (fun x hx => (t2.1 x hx).2)
+    (C.sel 2) (C.conditions.hsel 2) hsg₂ hΞ₂ hmo₂ heg₂ (C.plane 2) (fun x hx => (t2.1 x hx).2)
     t2.2.2.2
     (fun x hx => (t2.2.2.1 x hx).imp fun i hi q hq => (hi q hq).2.1)
     ((C.slot 2).map) (C.slot 2).smooth (C.slot 2).bounds
@@ -569,7 +599,7 @@ theorem core_analytic (C : StageChain P Kj Ξ Γ S eg c cw) :
       ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p) (C.E p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  obtain ⟨-, -, -, hd₁, -, -, -, -, hd₂, -, -, -, -, hd₃⟩ := C.numbers
+  obtain ⟨-, -, -, hd₁, -, -, -, -, hd₂, -, -, -, -, hd₃⟩ := C.conditions.numbers
   have s1 := C.stage_one_core
   have s2 := C.stage_two_core
   have s3 := C.stage_three_core
@@ -705,7 +735,7 @@ theorem scale_eq_first_blend (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
       P.toLocalChartFamily P.zero) :=
     fun q => (C.keeps_earlier_family_blocks q).1
   have hc01 : c 0 ≤ 1 := by
-    obtain ⟨-, -, hc₀, -⟩ := C.numbers
+    obtain ⟨-, -, hc₀, -⟩ := C.conditions.numbers
     linarith
   have hx := gafScale_exit P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
   have hb := gafStageOne_scale_blend P.toLocalChartFamily P.zero (C.slot 0).map
@@ -719,7 +749,7 @@ theorem scale_pos (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
       P.toLocalChartFamily P.zero) :=
     fun q => (C.keeps_earlier_family_blocks q).1
   have hc01 : c 0 ≤ 1 := by
-    obtain ⟨-, -, hc₀, -⟩ := C.numbers
+    obtain ⟨-, -, hc₀, -⟩ := C.conditions.numbers
     linarith
   have hx := gafScale_exit P.toLocalChartFamily P.zero hc01 C.g₁ C.E C.stage_error_lt.1 hkeep p
   exact hx.2
@@ -780,8 +810,8 @@ theorem stage_input_mem_tube (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
               p))
         (S 2 * ρ (C.sel 2 ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (cgpGlobalMap
             P.toLocalChartFamily P.zero p))))) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.std
-  obtain ⟨hnum, -, -, -, hc₀κ, hc₀s, -, -, -, hc₁κ, hc₁s, -, -, -⟩ := C.numbers
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.conditions.std
+  obtain ⟨hnum, -, -, -, hc₀κ, hc₀s, -, -, -, hc₁κ, hc₁s, -, -, -⟩ := C.conditions.numbers
   obtain ⟨-, -, -, k4, k5, -, -, -, -, -, -, -, k13, k14, -, -⟩ := C.core_analytic
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
@@ -801,14 +831,14 @@ theorem stage_input_mem_tube (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
         P.toLocalChartFamily P.zero 1) (C.sel 1) ρ
       (hnum 1).2.1 hc₀s (cgpGlobalMap P.toLocalChartFamily P.zero) C.g₁ (hρ p) hx
       (gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 (C.sel 1)
-          (C.hsel 1)) (k4 p).le⟩
+          (C.conditions.hsel 1)) (k4 p).le⟩
   · have hx := (stageThree_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _
       hpert₂ (edge_slim_marker_bound_of_cutoff_eq_zero P _ k14).2 p).1 hp
     exact ⟨hx, stage_step_mem_ball (gafStageQ P.toLocalChartFamily P.zero 2) (gafCloud
         P.toLocalChartFamily P.zero 2) (C.sel 2) ρ
       (hnum 2).2.1 hc₁s (cgpGlobalMap P.toLocalChartFamily P.zero) C.g₂ (hρ p) hx
       (gafCloud_preimage_ratio_two P.toLocalChartFamily P.zero hΔ hΛ hsmall 2 (C.sel 2)
-          (C.hsel 2)) (k5 p).le⟩
+          (C.conditions.hsel 2)) (k5 p).le⟩
 
 theorem cutoff_bindings (C : StageChain P Kj Ξ Γ S eg c cw) :
     (ContDiff ℝ ∞ (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector
@@ -857,8 +887,8 @@ theorem cutoff_bindings (C : StageChain P Kj Ξ Γ S eg c cw) :
         ‖fderiv ℝ (gafStageThreeCutoff P.toLocalChartFamily P.zero) ((1 - t) • cgpGlobalMap
             P.toLocalChartFamily P.zero p + t • C.g₂ p)‖ ≤
           gafCutoffConstant / ρ p := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.std
-  obtain ⟨-, -, -, -, hc₀κ, -, -, -, -, hc₁κ, -, -, -, -⟩ := C.numbers
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -, -, -⟩ := C.conditions.std
+  obtain ⟨-, -, -, -, hc₀κ, -, -, -, -, hc₁κ, -, -, -, -⟩ := C.conditions.numbers
   obtain ⟨-, -, -, k4, k5, -, -, -, -, -, -, -, k13, k14, -, -⟩ := C.core_analytic
   have hpert₁ : ∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q
       :=

@@ -37,7 +37,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def coordinateMultiplication
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -270,7 +269,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 abbrev CircleHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :=
@@ -400,7 +398,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem circle_shifted_solution_of_continuous_coefficients
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -652,7 +649,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 variable {ι : Type*} [Fintype ι]
 
 private theorem circle_shifted_solution_with_radius_le_of_lipschitz_coefficients
@@ -789,7 +785,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def circleHsPiCongr
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

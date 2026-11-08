@@ -37,6 +37,7 @@ import all Mathlib.Topology.Algebra.Monoid.Defs
 import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -55,7 +56,6 @@ abbrev RadialEmbedding.S2 := Metric.sphere (0 : RadialEmbedding.E3) 1
 abbrev RadialEmbedding.IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev RadialEmbedding.Retained (B : ℝ) := RadialEmbedding.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ RadialEmbedding.E3 = 2 + 1) := ⟨by simp⟩
 def RadialEmbedding.radialBall (L B : ℝ) : Opens RadialEmbedding.E3 :=
   ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
 

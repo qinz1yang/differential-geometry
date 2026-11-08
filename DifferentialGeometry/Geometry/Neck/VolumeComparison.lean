@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scali
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 abbrev VolumeComparison.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev VolumeComparison.IC := (𝓡 2).prod 𝓘(ℝ)
-instance VolumeComparison.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ VolumeComparison.E3 = 2 + 1) := ⟨by simp⟩
 instance instMeasurableSpaceVolumeComparison {B : ℝ} : MeasurableSpace (openCylinder B) := borel (openCylinder B)
 private instance {B : ℝ} : BorelSpace (openCylinder B) := ⟨rfl⟩
 instance instMeasurableSpaceVolumeComparison2 {δ : ℝ} : MeasurableSpace (bufferedCylinder δ) := borel (bufferedCylinder δ)

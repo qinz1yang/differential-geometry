@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
@@ -19,7 +20,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 section Pullback
 

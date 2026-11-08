@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Metric.CompactDoubleCoreCharts
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev CompactCoreMaps.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactCoreMaps.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactCoreMaps.S3 := Metric.sphere (0 : CompactCoreMaps.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactCoreMaps.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem compactCapCoreApproximationRadius_large (j : ℕ) :
     transitionEnd + 4 ≤ compactCapApproximationRadius (j + 2) := by

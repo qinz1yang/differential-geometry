@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceForwardScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -11,6 +12,7 @@ noncomputable section
 open Set Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
+open scoped TopologicalSpace.Opens
 namespace DifferentialGeometry.RicciFlow
 
 variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
@@ -86,9 +88,7 @@ universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
   (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
+open scoped TopologicalSpace.Opens
 private local instance : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorTerminalFace first i hle).isOpen)
@@ -188,12 +188,7 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
-private local instance : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
+
 
 private theorem survivor_incoming_metric_initial
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
@@ -255,6 +250,12 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution
   obtain ⟨gflow, hslabs, hlast, hjoint, hG⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
   have hab : H.time first < s := (H.time_strictMono.monotone hle).trans_lt G.lt
+  let : LocallyCompactSpace (H.backwardSurvivorDomain first last hle) :=
+    ChartedSpace.locallyCompactSpace ThreeSpace
+      (H.backwardSurvivorDomain first last hle)
+  let : SecondCountableTopology (H.backwardSurvivorDomain first last hle) :=
+    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace
+      (H.backwardSurvivorDomain first last hle)
   let R : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingDomain first last hle G)
       (RealTimeInterval.closed (H.time first) s hab.le) :=
     { base := { metric := gflow } }

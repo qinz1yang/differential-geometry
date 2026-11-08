@@ -54,6 +54,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -66,7 +67,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDouble.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDouble.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDouble.S3 := Metric.sphere (0 : CompactDouble.E4) 1
-local instance CompactDouble.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ CompactDouble.E4 = 3 + 1) := ⟨by simp⟩
 
 def compactDoubleCapMap (north : CompactDouble.S3) (R : ℝ) (x : CompactDouble.E3) : CompactDouble.S3 :=
   (stereographic' 3 north).symm ((2 * Real.exp (-R)) • radialExponentialDiffeomorph x)

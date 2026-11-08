@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
 @[expose] public section
 
@@ -51,10 +52,6 @@ lemma metricFlatLinear_injective (g : SmoothRiemannianMetric I M) (x : M) :
   have hvw_ne : v - w ≠ 0 := sub_ne_zero.mpr hne
   have hpos : 0 < g.inner x (v - w) (v - w) := g.pos x (v - w) hvw_ne
   exact (lt_irrefl 0) (hzero (v - w) ▸ hpos)
-
-instance Duality.tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma finrank_tangentSpace_eq_finrank_dual (x : M) :

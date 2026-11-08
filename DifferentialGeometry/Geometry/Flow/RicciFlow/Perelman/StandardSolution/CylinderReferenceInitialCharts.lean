@@ -32,6 +32,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -48,7 +49,6 @@ abbrev CylinderReferenceInitialCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderReferenceInitialCharts.C := Metric.sphere (0 : CylinderReferenceInitialCharts.E3) 1 × ℝ
 abbrev CylinderReferenceInitialCharts.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CylinderReferenceInitialCharts.Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ CylinderReferenceInitialCharts.E3 = 2 + 1) := ⟨by simp⟩
 
 def cylinderReferenceOpenCylinder (L : ℝ) : Opens CylinderReferenceInitialCharts.Q :=
   ⟨cylinderReferenceCopy.equiv.symm ⁻¹' (openCylinder L : Set CylinderReferenceInitialCharts.C),

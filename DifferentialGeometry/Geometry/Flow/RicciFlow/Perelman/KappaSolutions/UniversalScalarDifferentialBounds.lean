@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section
 
@@ -28,14 +30,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
   rw [finrank_threeSpace_eq_three]; norm_num
 
-private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 
 
-private local instance scalarDifferentialC2 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 2 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 private theorem rpow_mixedCurvatureWeight_zero_zero (R : ℝ) :
     R ^ mixedCurvatureWeight 0 0 = R := by

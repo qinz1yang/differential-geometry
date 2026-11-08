@@ -88,11 +88,6 @@ theorem SolutionOn.tendsto_scalar_of_metricDerivNormSupOn {D : RealTimeInterval}
 
 end SolutionScalar
 
-private local instance (V : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3))) :
-    SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
-
 theorem exists_subseq_tendsto_standardCapWindow {r D : ℝ} (hrD : r < D + 1)
     (z : ℕ → EuclideanSpace ℝ (Fin 3)) (hz : ∀ n, ‖z n‖ < r) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ z₀ : standardCapWindow D, ‖z₀.val‖ ≤ r ∧

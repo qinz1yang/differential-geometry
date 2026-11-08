@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Neck.ScalarControl
+public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 
 @[expose] public section
 
@@ -11,12 +12,9 @@ open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Neck
 abbrev ScalarNormalization.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-private local instance (δ : ℝ) : SigmaCompactSpace (bufferedCylinder δ) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ScalarNormalization.IC (bufferedCylinder δ).isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

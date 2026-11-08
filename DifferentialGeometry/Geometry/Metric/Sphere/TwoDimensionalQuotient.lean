@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,11 +22,6 @@ open Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 2 + 1)]
-
-instance TwoDimensionalQuotient.euclideanThreeFinrankFact :
-    Fact (Module.finrank ℝ
-      (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 private theorem RoundSphereQuotient.proj_injective_or_antipodal_fibers
     (D : RoundSphereQuotient E 2) :

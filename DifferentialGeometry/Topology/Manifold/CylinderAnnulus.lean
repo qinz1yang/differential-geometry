@@ -28,6 +28,7 @@ import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -41,7 +42,6 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev CylinderAnnulus.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderAnnulus.S2 := Metric.sphere (0 : CylinderAnnulus.E3) 1
 
-private local instance : Fact (Module.finrank ℝ CylinderAnnulus.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_smooth_cylinder_annulus_parametrization
     {K : Set SphereCylinder} (hK : IsCompact K)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -116,7 +117,6 @@ theorem cuttingSphereComponent_mem_scalarSublevelComponents_iff_sphere_reparamet
 end Scalar
 section Rotation
 abbrev NeckRotationCutCore.E3 := EuclideanSpace ℝ (Fin 3)
-private instance : Fact (Module.finrank ℝ NeckRotationCutCore.E3 = 2 + 1) := ⟨by simp⟩
 
 variable (f : ∀ i, bufferedCylinder (δ i) → M) (e : ι → NeckRotationCutCore.E3 ≃ₗᵢ[ℝ] NeckRotationCutCore.E3)
 
@@ -180,7 +180,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
-private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] {ι : Type*}
   (U : Opens M) (g : SmoothRiemannianMetric ThreeModel U)

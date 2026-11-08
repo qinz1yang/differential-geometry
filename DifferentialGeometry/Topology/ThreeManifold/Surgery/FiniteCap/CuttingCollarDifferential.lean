@@ -23,6 +23,7 @@ import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Algebra.Group.Defs
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,7 +40,6 @@ abbrev CuttingCollarDifferential.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CuttingCollarDifferential.S2 := Metric.sphere (0 : CuttingCollarDifferential.E3) 1
 abbrev CuttingCollarDifferential.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev CuttingCollarDifferential.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ CuttingCollarDifferential.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
     (q : CuttingCollarDifferential.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ))

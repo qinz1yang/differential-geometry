@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.RadialTube
@@ -14,6 +15,7 @@ noncomputable section
 open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
@@ -22,8 +24,6 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance capBallFact : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance capBallFact2 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 private local instance capBallCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance capBallCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=

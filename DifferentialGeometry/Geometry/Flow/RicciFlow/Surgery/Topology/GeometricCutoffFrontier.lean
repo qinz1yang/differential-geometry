@@ -27,11 +27,6 @@ theorem mem_neckBuffer_of_pos_of_lt_one {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1)
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
-local instance frontierTerminalSecondCountable (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    SecondCountableTopology (H.event i).incoming.terminalRegularOpen := by
-  let : SecondCountableTopology (H.stage i.castSucc).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
-  infer_instance
 
 
 

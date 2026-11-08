@@ -355,8 +355,6 @@ local instance instChartedSpaceMetricCutCapScalarLower {B : ℝ} {hB : 0 < B} : 
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldMetricCutCapScalarLower {B : ℝ} {hB : 0 < B} : IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
 
 theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
     letI : ChartedSpace ThreeSpace Q :=
@@ -451,8 +449,6 @@ private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ThreeSpace (Inserti
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
 
 theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffold) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧
@@ -651,8 +647,6 @@ local instance instChartedSpaceMetricCutCapScalarLower2 {B : ℝ} {hB : 0 < B} :
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldMetricCutCapScalarLower2 {B : ℝ} {hB : 0 < B} : IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
 
 theorem finiteMetricCutCapEvent_capRegion_scalar_lower_of_prepared_metric :
     letI : ChartedSpace ThreeSpace Q :=

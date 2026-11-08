@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveCoreOrientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ open DifferentialGeometry.Topology.Manifold
 private abbrev PositiveSmoothModel.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PositiveSmoothModel.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev PositiveSmoothModel.S3 := Metric.sphere (0 : PositiveSmoothModel.E4) 1
-private local instance : Fact (Module.finrank ℝ PositiveSmoothModel.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem exists_positive_sphere_smoothSelfAttachment (P : PositiveSmoothModel.S3) :
     ∃ (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)

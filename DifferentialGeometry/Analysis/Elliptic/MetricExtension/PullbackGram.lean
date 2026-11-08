@@ -25,6 +25,7 @@ variable {E F H G M N : Type*}
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [T2Space M] in
 theorem gramOnEuclid_pullback
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : ContMDiff I J ∞ f)

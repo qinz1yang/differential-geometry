@@ -47,6 +47,7 @@ theorem normGradSqFun_eq_of_pullback_inner
     h.inner (Φ x) (gradientFun h f (Φ x)) (gradientFun h f (Φ x))
   rw [hinner, mfderiv_gradientFun_eq_of_pullback_inner g h Φ x hΦ hinner hsurj f hf]
 
+omit [T2Space M] in
 theorem mfderiv_gradientFun_pullback
     (g : SmoothRiemannianMetric J N) (φ : M → N) (hφ : ContMDiff I J ∞ φ)
     (hinj : ∀ x, Function.Injective (mfderiv I J φ x))
@@ -58,6 +59,7 @@ theorem mfderiv_gradientFun_pullback
     (hφ.mdifferentiableAt (by simp))
     (SmoothRiemannianMetric.pullback_inner g φ hφ hinj x) hsurj f hf
 
+omit [T2Space M] in
 theorem normGradSqFun_pullback
     (g : SmoothRiemannianMetric J N) (φ : M → N) (hφ : ContMDiff I J ∞ φ)
     (hinj : ∀ x, Function.Injective (mfderiv I J φ x))

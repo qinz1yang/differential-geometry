@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Metric.Polar
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev EndChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev EndChart.S2 := Metric.sphere (0 : EndChart.E3) 1
-local instance EndChart.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ EndChart.E3 = 2 + 1) := ⟨by simp⟩
 
 def cylindricalEndDomain : Opens (EndChart.S2 × ℝ) :=
   ⟨{q | transitionEnd < q.2}, isOpen_lt continuous_const continuous_snd⟩

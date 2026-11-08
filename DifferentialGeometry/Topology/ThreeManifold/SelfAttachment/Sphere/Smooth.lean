@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,8 +18,6 @@ abbrev Smooth.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Smooth.S2 := Metric.sphere (0 : Smooth.E3) 1
 abbrev Smooth.S3 := Metric.sphere (0 : Smooth.E4) 1
 abbrev Smooth.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ Smooth.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ Smooth.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : Smooth.S3) (a : Smooth.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Smooth.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

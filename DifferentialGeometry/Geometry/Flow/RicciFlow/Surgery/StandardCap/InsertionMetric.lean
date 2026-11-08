@@ -45,6 +45,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.VectorBundle.Constructions
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -58,7 +59,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev InsertionMetric.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionMetric.S2 := Metric.sphere (0 : InsertionMetric.E3) 1
 abbrev InsertionMetric.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance InsertionMetric.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionMetric.E3 = 2 + 1) := ⟨by simp⟩
 
 def insertionCylinder (A B : ℝ) : Opens (InsertionMetric.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-2 * A) B}, isOpen_Ioo.preimage continuous_snd⟩

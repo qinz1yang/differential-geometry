@@ -10,7 +10,6 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Topology.ThreeManifold
 
 set_option autoImplicit false
 
@@ -23,6 +22,7 @@ namespace HamiltonPositiveRicci
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]

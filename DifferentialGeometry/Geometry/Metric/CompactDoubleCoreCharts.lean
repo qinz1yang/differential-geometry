@@ -21,6 +21,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -36,7 +37,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoubleCoreCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoubleCoreCharts.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoubleCoreCharts.S3 := Metric.sphere (0 : CompactDoubleCoreCharts.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactDoubleCoreCharts.E4 = 3 + 1) := ⟨by simp⟩
 
 def compactDoubleCorePartialDiffeomorph (north : CompactDoubleCoreCharts.S3) (R : ℝ) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) CompactDoubleCoreCharts.E3 CompactDoubleCoreCharts.S3 ∞ := by

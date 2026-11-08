@@ -25,7 +25,7 @@ local instance Collar.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1
   Handle.closedCellChartedSpaceSucc m
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
-private local instance sphereDimension : Fact (Module.finrank ℝ EuN = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) Half :=
   halfClosedIntervalChartedSpace (by norm_num : (0 : ℝ) < 1 / 2)
 private local instance halfSmooth : IsManifold (𝓡∂ 1) ∞ Half :=

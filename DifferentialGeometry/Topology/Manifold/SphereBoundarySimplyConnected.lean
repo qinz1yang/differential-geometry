@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
 public import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.Manifold
 
 abbrev SphereBoundarySimplyConnected.E3 := EuclideanSpace ℝ (Fin 3)
-private instance : Fact (Module.finrank ℝ SphereBoundarySimplyConnected.E3 = 2 + 1) := ⟨by simp [SphereBoundarySimplyConnected.E3]⟩
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace SphereBoundarySimplyConnected.E3 M] [IsManifold (𝓡 3) ∞ M] [SimplyConnectedSpace M]

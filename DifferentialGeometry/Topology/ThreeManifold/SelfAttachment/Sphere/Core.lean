@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Interior
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,8 +16,6 @@ abbrev Core.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Core.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Core.S2 := Metric.sphere (0 : Core.E3) 1
 abbrev Core.S3 := Metric.sphere (0 : Core.E4) 1
-private local instance : Fact (Module.finrank ℝ Core.E3 = 2 + 1) := ⟨by simp⟩
-local instance Core.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ Core.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : Core.S3)
 

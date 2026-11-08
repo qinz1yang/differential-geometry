@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceFixedCover
 public import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -19,15 +20,6 @@ open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-private local instance ancientSimplyConnectedSurfaceSphereConnected :
-    ConnectedSpace SphereTwo := by
-  have hdim : 1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-    norm_num [finrank_euclideanSpace_fin]
-  exact Subtype.connectedSpace
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank hdim)
-      (0 : EuclideanSpace ℝ (Fin 3)) zero_le_one)
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

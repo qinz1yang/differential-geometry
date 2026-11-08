@@ -4,6 +4,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,8 +20,6 @@ abbrev StandardModel.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardModel.S2 := Metric.sphere (0 : StandardModel.E3) 1
 abbrev StandardModel.S3 := Metric.sphere (0 : StandardModel.E4) 1
 abbrev StandardModel.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ StandardModel.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ StandardModel.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : StandardModel.S3) (a : StandardModel.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ StandardModel.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

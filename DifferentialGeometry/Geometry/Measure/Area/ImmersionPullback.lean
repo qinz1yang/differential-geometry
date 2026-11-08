@@ -27,7 +27,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
 theorem riemannianAreaDensity_pullback_immersion
-    [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (f : M → N)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f x))

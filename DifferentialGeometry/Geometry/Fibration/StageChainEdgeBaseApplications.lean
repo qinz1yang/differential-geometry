@@ -91,9 +91,7 @@ theorem eventually_edgePoint_mem_scaledSplittingStratum_and_not_slim {Δ β₂ �
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ j hj q hq hηq htq hZ hS
-  have hstd := by
-    cases Ĉ.toChain with
-    | mk hstd _ _ _ _ _ _ _ _ => exact hstd
+  have hstd := Ĉ.toChain.conditions.std
   have hΛ : 0 ≤ Λ := hstd.1
   have hLΛ : 1000000 * Δ * Λ < 1 / 100000 := hstd.2.2.2.2.1
   have hT : 1600 * (1000000 * Δ) ≤ T := hstd.2.2.2.2.2.2.2.1

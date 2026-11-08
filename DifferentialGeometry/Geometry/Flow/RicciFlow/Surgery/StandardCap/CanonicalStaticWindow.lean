@@ -32,11 +32,11 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 local instance CanonicalStaticWindow.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB

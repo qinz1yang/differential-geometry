@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactDoubleCharts
 public import DifferentialGeometry.Geometry.Metric.Distance
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -22,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev CompactCapMetricLimit.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactCapMetricLimit.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactCapMetricLimit.S3 := Metric.sphere (0 : CompactCapMetricLimit.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactCapMetricLimit.E4 = 3 + 1) := ⟨by simp⟩
 abbrev source (R : ℝ) : TopologicalSpace.Opens CompactCapMetricLimit.E3 :=
   ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
 abbrev target (north : CompactCapMetricLimit.S3) (R : ℝ) : TopologicalSpace.Opens CompactCapMetricLimit.S3 :=

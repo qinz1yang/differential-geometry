@@ -17,19 +17,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance terminalSigmaCompact {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance terminalC1 {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : IsManifold ThreeModel 1 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
 
-private local instance terminalC2 {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : IsManifold ThreeModel 2 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le
     {P : OrientedThreeStage.{u}} {a s : ℝ}

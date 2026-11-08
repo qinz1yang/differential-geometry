@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedCollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ abbrev QuotientCollapse.S2 := Metric.sphere (0 : QuotientCollapse.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev QuotientCollapse.Retained (δ : ℝ) := QuotientCollapse.S2 × Ico (0 : ℝ) δ⁻¹
 private abbrev Cap := {x : QuotientCollapse.E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ QuotientCollapse.E3 = 2 + 1) := ⟨by simp⟩
 local instance QuotientCollapse.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace QuotientCollapse.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -27,9 +27,6 @@ local instance QuotientCollapse.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-local instance quotientRegularSpace {B : ℝ} {hB : 0 < B} :
-    RegularSpace (InsertionQuotient hB) :=
-  (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

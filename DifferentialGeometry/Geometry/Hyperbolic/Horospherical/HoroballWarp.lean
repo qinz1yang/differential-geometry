@@ -149,8 +149,8 @@ def scF (R τ : ℝ) : ℝ := 2 * R * (Real.sinh (τ / 2) / Real.cosh (τ / 2))
 def scF' (R τ : ℝ) : ℝ := R / Real.cosh (τ / 2) ^ 2
 def scF'' (R τ : ℝ) : ℝ := -R * Real.sinh (τ / 2) / Real.cosh (τ / 2) ^ 3
 def scH (R τ : ℝ) : ℝ := 2 * Real.log R - 2 * Real.log (Real.cosh (τ / 2))
-def scH' (R τ : ℝ) : ℝ := -(Real.sinh (τ / 2) / Real.cosh (τ / 2))
-def scH'' (R τ : ℝ) : ℝ := -(1 / 2) / Real.cosh (τ / 2) ^ 2
+def scH' (τ : ℝ) : ℝ := -(Real.sinh (τ / 2) / Real.cosh (τ / 2))
+def scH'' (τ : ℝ) : ℝ := -(1 / 2) / Real.cosh (τ / 2) ^ 2
 
 theorem hasDerivAt_sinh_half (τ : ℝ) :
     HasDerivAt (fun r : ℝ => Real.sinh (r / 2)) (Real.cosh (τ / 2) / 2) τ := by
@@ -181,7 +181,7 @@ theorem hasDerivAt_scF' (R τ : ℝ) : HasDerivAt (scF' R) (scF'' R τ) τ := by
   field_simp
   ring
 
-theorem hasDerivAt_scH (R τ : ℝ) : HasDerivAt (scH R) (scH' R τ) τ := by
+theorem hasDerivAt_scH (R τ : ℝ) : HasDerivAt (scH R) (scH' τ) τ := by
   have hc := Real.cosh_pos (τ / 2)
   have := ((hasDerivAt_cosh_half τ).log hc.ne').const_mul 2
   have h2 := (hasDerivAt_const τ (2 * Real.log R)).sub this
@@ -189,21 +189,21 @@ theorem hasDerivAt_scH (R τ : ℝ) : HasDerivAt (scH R) (scH' R τ) τ := by
   unfold scH'
   ring
 
-theorem hasDerivAt_scH' (R τ : ℝ) : HasDerivAt (scH' R) (scH'' R τ) τ := by
+theorem hasDerivAt_scH' (τ : ℝ) : HasDerivAt (scH') (scH'' τ) τ := by
   have hc := Real.cosh_pos (τ / 2)
   have := ((hasDerivAt_sinh_half τ).div (hasDerivAt_cosh_half τ) hc.ne').neg
-  refine (this : HasDerivAt (scH' R) _ τ).congr_deriv ?_
+  refine (this : HasDerivAt (scH') _ τ).congr_deriv ?_
   unfold scH''
   field_simp
   nlinarith [Real.cosh_sq (τ / 2)]
 
-theorem scF''_eq (R τ : ℝ) : scF'' R τ = scH' R τ * scF' R τ := by
+theorem scF''_eq (R τ : ℝ) : scF'' R τ = scH' τ * scF' R τ := by
   unfold scF'' scH' scF'
   have hc := Real.cosh_pos (τ / 2)
   field_simp
 
 theorem scH''_eq {R : ℝ} (hR : 0 < R) (τ : ℝ) :
-    scH'' R τ = -(1 / 2) * Real.exp (-scH R τ) * (scF' R τ * scF' R τ) := by
+    scH'' τ = -(1 / 2) * Real.exp (-scH R τ) * (scF' R τ * scF' R τ) := by
   unfold scH'' scH scF'
   have hc := Real.cosh_pos (τ / 2)
   have : Real.exp (-(2 * Real.log R - 2 * Real.log (Real.cosh (τ / 2)))) =

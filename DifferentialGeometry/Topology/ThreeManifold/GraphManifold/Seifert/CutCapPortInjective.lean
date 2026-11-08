@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
@@ -52,7 +53,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-private local instance cutCapTubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 def cutCapTubeCoordinate (z : bufferedCylinder 1) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (-2 : ℝ) 2 :=

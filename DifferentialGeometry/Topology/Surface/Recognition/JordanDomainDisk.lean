@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 set_option autoImplicit false
 
 open Set Metric Function
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -203,8 +204,6 @@ theorem exists_disk_of_jordan_frontier_openChart
     rw [image_comp, hab, ← range_comp]
     rfl
 
-private instance sphereThreeFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem exists_disk_of_jordan_frontier_sphereTwo {D : Set SphereTwo}
     (hD : IsCompact D) (hint : (interior D).Nonempty)
@@ -251,8 +250,7 @@ private def cylinderPolarSource : Circle × ℝ ≃ₜ
 def cylinderPlaneEmbedding (p : Circle × ℝ) : Schoenflies.Plane :=
   Real.exp p.2 • (circlePlaneSphere p.1 : Schoenflies.Plane)
 
-private instance planeFinrank : Fact (Module.finrank ℝ Schoenflies.Plane = 1 + 1) :=
-  ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem cylinderPlaneEmbedding_isOpenEmbedding :
     Topology.IsOpenEmbedding cylinderPlaneEmbedding := by

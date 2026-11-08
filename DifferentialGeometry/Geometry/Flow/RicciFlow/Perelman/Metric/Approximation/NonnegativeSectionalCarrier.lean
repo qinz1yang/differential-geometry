@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

@@ -61,9 +61,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private local instance : Nonempty (Sphere 2) :=
-  (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
-
 namespace NormalizedNeck
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

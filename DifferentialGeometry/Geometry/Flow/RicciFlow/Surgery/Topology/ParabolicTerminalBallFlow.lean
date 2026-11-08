@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 
 @[expose] public section
 
@@ -23,19 +24,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorTerminalFace first i hle).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorFootprintInterior first i hle K).isOpen)
 
 theorem RetainedCoreHistory.exists_parabolic_terminal_ball_flow
     (H : RetainedCoreHistory.{u}) (first i : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
@@ -269,21 +257,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : RetainedCoreHistory.{u})
-    (first i : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
-    (K : Set (H.toHistory.event i).incoming.terminalRegularOpen) :
-    SigmaCompactSpace (H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K) := by
-  let : SigmaCompactSpace (H.toHistory.backwardSurvivorDomain first.castSucc i.castSucc hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.toHistory.backwardSurvivorDomain first.castSucc i.castSucc hle).isOpen)
-  let : SigmaCompactSpace (H.toHistory.backwardSurvivorTerminalFace first.castSucc i hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.toHistory.backwardSurvivorTerminalFace first.castSucc i hle).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K).isOpen)
 
 theorem RetainedCoreHistory.exists_parabolically_controlled_terminal_ball
     (H : RetainedCoreHistory.{u}) (first i : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -40,33 +41,11 @@ noncomputable section
 open Set Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
+open scoped TopologicalSpace.Opens
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-private local instance survivor_domain_sigmaCompact (H : ObservedHistory.{u})
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
-    SigmaCompactSpace (H.backwardSurvivorDomain first last hle) := by
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorDomain first last hle).isOpen)
-
-private local instance incoming_domain_sigmaCompact (H : ObservedHistory.{u})
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) := by
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-
-private local instance incoming_footprint_sigmaCompact (H : ObservedHistory.{u})
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
 private theorem incoming_footprint_point_smoothEmbedding
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -169,9 +148,6 @@ open scoped NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-attribute [local instance] survivor_domain_sigmaCompact incoming_domain_sigmaCompact
-  incoming_footprint_sigmaCompact
 
 theorem exists_historical_pullback_solution_from_incoming_slab_with_scalar_bounds
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

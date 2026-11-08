@@ -252,7 +252,6 @@ def TerminalStaticPresentation.castOpen
   cases hUV
   exact S
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 def TerminalStaticPresentation.Canonical
     {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
@@ -641,13 +640,13 @@ structure RawInitialPrefix (H J : RetainedCoreHistory.{u}) where
   event_heq : ∀ j : Fin H.eventCount,
     HEq (J.coreEvent (j.castLE count_le)) (H.coreEvent j)
 
-protected def RawInitialPrefix.refl (H : RetainedCoreHistory.{u}) : RawInitialPrefix H H where
+protected theorem RawInitialPrefix.refl (H : RetainedCoreHistory.{u}) : RawInitialPrefix H H where
   count_le := le_rfl
   time_eq := fun _ => rfl
   stage_eq := fun _ => rfl
   event_heq := fun _ => HEq.rfl
 
-private def RawInitialPrefix.append
+private theorem RawInitialPrefix.append
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     {Q : OrientedThreeStage.{u}} {s : ℝ}
     (hs : J.time (Fin.last J.eventCount) < s)
@@ -660,7 +659,7 @@ private def RawInitialPrefix.append
   stage_eq j := (J.appendEvent_stage_castSucc hs E hi _).trans (I.stage_eq j)
   event_heq j := (append_core_event_old_heq J hs E hi _).trans (I.event_heq j)
 
-private def RawInitialPrefix.extendHorizon
+private theorem RawInitialPrefix.extendHorizon
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (T : ℝ) (hT : J.horizon ≤ T)
     (S : (J.stage (Fin.last J.eventCount)).ClosedSlab (J.time (Fin.last J.eventCount)) T)
@@ -829,7 +828,7 @@ theorem concatenation_layers_with_affine_prefix
   obtain ⟨L, A, _⟩ := concatenation_layers_with_presentations H K hH hK hs hm i
   exact ⟨L, A⟩
 
-private def AffineEventPrefix.extendHorizon
+private theorem AffineEventPrefix.extendHorizon
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     {n : Fin (K.eventCount + 1)} (A : AffineEventPrefix K J c offset n)
     (T : ℝ) (hT : J.horizon ≤ T)

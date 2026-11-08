@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.MetricDifference
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -53,9 +54,7 @@ namespace DifferentialGeometry.RicciFlow
 abbrev Model := (𝓡 2).prod 𝓘(ℝ)
 private abbrev Param := EuclideanSpace ℝ (Fin 2) × ℝ
 abbrev Space := EuclideanSpace ℝ (Fin 3)
-private instance : NeZero (Module.finrank ℝ Param) := ⟨by simp [Param]⟩
 instance instFactNeckMetricComparison : Fact (Module.finrank ℝ Space = 3) := ⟨by simp⟩
-instance instFactNeckMetricComparison2 : Fact (Module.finrank ℝ Space = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace Space M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]

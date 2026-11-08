@@ -10,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal Bundle
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -17,8 +18,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private instance neckPackingSphereDimension : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
-  ⟨by simp [ThreeSpace]⟩
 
 private theorem central_sphere_edist_lt_of_round_edist_lt
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]

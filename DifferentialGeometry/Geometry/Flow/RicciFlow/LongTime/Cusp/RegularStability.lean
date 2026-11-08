@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyStabilityInequality
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -20,8 +21,6 @@ local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric
 
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
-private local instance : LocallyCompactSpace D :=
-  (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

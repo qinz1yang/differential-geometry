@@ -20,7 +20,6 @@ open scoped Manifold ContDiff
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereCompact
-  DifferentialGeometry.Geometry.Collapse.sphereConnected
 
 open private slimSphere_factor_bound from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 open scoped EuclideanSpace

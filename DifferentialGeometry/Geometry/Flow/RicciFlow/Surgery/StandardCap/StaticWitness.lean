@@ -1,9 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Neck.InsertionOrientation
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -23,11 +25,8 @@ abbrev StaticWitness.S2 := Metric.sphere (0 : StaticWitness.E3) 1
 abbrev StaticWitness.Cap := {x : StaticWitness.E3 // ‖x‖ ≤ transitionEnd}
 abbrev StaticWitness.Retained (δ : ℝ) := StaticWitness.S2 × Ico (0 : ℝ) δ⁻¹
 abbrev StaticWitness.IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ StaticWitness.E3 = 2 + 1) := ⟨by simp⟩
 local instance StaticWitness.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) StaticWitness.Cap := closedBallChartedSpace transitionEnd_pos
 local instance instIsManifoldStaticWitness : IsManifold (𝓡∂ 3) ∞ StaticWitness.Cap := closedBall_isManifold transitionEnd_pos
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty StaticWitness.E2 from inferInstance
 local instance instChartedSpaceStaticWitness : ChartedSpace StaticWitness.E2 (BoundaryManifold (𝓡∂ 3) StaticWitness.Cap) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 private local instance : IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) StaticWitness.Cap) :=
@@ -37,9 +36,6 @@ local instance StaticWitness.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
 local instance StaticWitness.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
-private local instance quotientRegularSpace {B : ℝ} {hB : 0 < B} :
-    RegularSpace (InsertionQuotient hB) :=
-  (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace
 def StaticWitness.capTip : StaticWitness.Cap := ⟨0, by simpa using transitionEnd_pos.le⟩
 def radialCapPoint (r : ℝ) (hr : r ∈ Icc (0 : ℝ) transitionEnd) (y : StaticWitness.S2) : StaticWitness.Cap :=
   ⟨r • y.val, by

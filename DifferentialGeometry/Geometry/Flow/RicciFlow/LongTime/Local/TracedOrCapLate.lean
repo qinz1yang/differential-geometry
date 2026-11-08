@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowAgeBoundLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionOrCapWindow
@@ -25,7 +26,6 @@ namespace RetainedCoreHistory
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 variable (H : RetainedCoreHistory.{u})
 

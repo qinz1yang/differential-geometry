@@ -24,10 +24,7 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
-private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      D.slab.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem retained_terminal_reindex
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

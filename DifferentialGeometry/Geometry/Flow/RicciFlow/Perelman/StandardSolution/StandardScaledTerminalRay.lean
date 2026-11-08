@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Me
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRay
 public import DifferentialGeometry.Geometry.Metric.CurveScaling
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,7 +22,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth PointedFlowData.t2
   PointedFlowData.sigmaCompact PointedFlowData.t2TangentBundle
 abbrev StandardScaledTerminalRay.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ StandardScaledTerminalRay.E3) := ⟨by simp⟩
 
 private theorem exists_pointed_convergence_of_seq_eq
     (X Y : PointedRiemannianSeq (𝓡 3)) (h : X = Y)

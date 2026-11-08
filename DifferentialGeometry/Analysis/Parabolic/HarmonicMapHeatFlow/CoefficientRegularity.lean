@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MapRegularity
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
 
 @[expose] public section
 

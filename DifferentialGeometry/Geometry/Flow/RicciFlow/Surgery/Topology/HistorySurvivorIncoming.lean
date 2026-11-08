@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 public import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.Open
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -36,6 +37,7 @@ noncomputable section
 open Set Filter Manifold Bundle TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
+open scoped TopologicalSpace.Opens
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -43,21 +45,11 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
-private local instance : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def backwardSurvivorIncomingDomain : Opens (H.backwardSurvivorDomain first last hle) :=
   ⟨Subtype.val ⁻¹' G.terminalRegularOpen,
     G.terminalRegularOpen.isOpen.preimage continuous_subtype_val⟩
-
-private local instance : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
 
 def backwardSurvivorIncomingMap :
     H.backwardSurvivorIncomingDomain first last hle G → G.terminalRegularOpen :=
@@ -1185,24 +1177,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type uM} [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
 private local instance (H : ObservedHistory.{u})
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
-    SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
-private local instance (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {s : ℝ}
     (G : (H.stage last).IncomingSlab (H.time last) s) :
     SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-private local instance (H : ObservedHistory.{u})
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
 theorem exists_historical_localPullback_solution_from_incoming_slab
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Gal
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.CompositionBounds
+public import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
 @[expose] public section
 

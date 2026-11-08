@@ -35,21 +35,6 @@ private theorem exists_event_of_mem_Ioo_not_mem_range
   exact DifferentialGeometry.Topology.exists_fin_succ_between_of_strictMono
     H.time_strictMono hfirst_le_i ht hne
 
-private local instance {H : ObservedHistory.{u}}
-    {first : Fin (H.eventCount + 1)} {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
-    (K : Set (H.event i).incoming.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
-  let _ : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
-  let _ : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorTerminalFace first i hle).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorFootprintInterior first i hle K).isOpen)
 
 private theorem abs_derivWithin_scalar_localPullback_le_of_mem_slab
     {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

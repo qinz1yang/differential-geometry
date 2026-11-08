@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
 public import DifferentialGeometry.Topology.Manifold.IsotopyTransport
 
@@ -95,7 +95,7 @@ theorem exists_window_isotopy (cores : PersistentHyperbolicCores F K) (N : ℕ)
       exact congrArg _ h
     exact Set.disjoint_left.mp (cores.disjoint t hts hij)
       ⟨x, hUd i t ht hts (hSU i hx), rfl⟩ (h12 ▸ ⟨x', hUd j t ht hts (hSU j hx'), rfl⟩)
-  exact exists_ambient_isotopy_of_smooth_families (F := z) hJo hUo hSc hSU hab hJab hz himm
+  exact DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_families (F := z) hJo hUo hSc hSU hab hJab hz himm
     hinj hdisj
 
 end Isotopy

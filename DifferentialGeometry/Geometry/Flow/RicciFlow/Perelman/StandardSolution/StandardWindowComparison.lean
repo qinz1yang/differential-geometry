@@ -15,9 +15,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 open scoped Manifold ContDiff BigOperators Topology
 namespace DifferentialGeometry.RicciFlow
 
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (standardCapWindow D).isOpen)
 
 private theorem mfderiv_subtypeVal_symm_apply {D : ℝ} (hne : Nonempty (standardCapWindow D))
     {z : EuclideanSpace ℝ (Fin 3)} (hz : z ∈ (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))))

@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); unused simp arguments removed; `@[instance_reducible]` on class-typed definitions; `simp only [...]` for flexible `simp` calls; `simp` for `simpa` where `simp` closes the goal. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): further `omit ... in` lines (theorems lose instance arguments they do not use); statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. Integration repairs 2026-11-07 (compiled): `[∀ a b, Fintype (a ⟶ b)]` the statement does not use replaced by `[∀ a b, Finite (a ⟶ b)]` (`Fintype.ofFinite` in the proof; the statement becomes more general). -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoEdge
@@ -56,10 +58,12 @@ def unfoldOld (a : V) : UnfoldVertex a := Sum.inr false
 
 def unfoldNew (a : V) : UnfoldVertex a := Sum.inr true
 
+omit [Fintype V] [Quiver V] [HasInvolutiveReverse V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldOld_ne_new (a : V) : unfoldOld a ≠ unfoldNew a := by
   intro h
   cases h
 
+omit [Fintype V] [Quiver V] [HasInvolutiveReverse V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldNew_ne_old (a : V) : unfoldNew a ≠ unfoldOld a := by
   exact (unfoldOld_ne_new a).symm
 
@@ -77,6 +81,7 @@ def unfoldVertexAt (L : BinaryLabelling (G := G) (H := H) (V := V))
     else
       Sum.inl ⟨x, h⟩
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldVertexAt_eq_old_iff
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (a : V) (e₀ : AllArrow (V := V)) (x : V) (c : Bool) :
@@ -85,11 +90,14 @@ theorem unfoldVertexAt_eq_old_iff
   classical
   by_cases hx : x = a
   · subst x
-    cases hcol : unfoldEdgeColor L e₀ <;> cases c <;>
-      simp [unfoldVertexAt, unfoldOld, hcol] <;>
-        exact (unfoldOld_ne_new a).symm
+    cases hcol : unfoldEdgeColor L e₀ <;> cases c
+    · simp [unfoldVertexAt, unfoldOld, hcol]
+    · simpa [unfoldVertexAt, unfoldOld, hcol] using! (unfoldOld_ne_new a).symm
+    · simpa [unfoldVertexAt, unfoldOld, hcol] using! (unfoldOld_ne_new a).symm
+    · simp [unfoldVertexAt, unfoldOld, hcol]
   · simp [unfoldVertexAt, unfoldOld, hx]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldVertexAt_eq_new_iff
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (a : V) (e₀ : AllArrow (V := V)) (x : V) (c : Bool) :
@@ -98,11 +106,14 @@ theorem unfoldVertexAt_eq_new_iff
   classical
   by_cases hx : x = a
   · subst x
-    cases hcol : unfoldEdgeColor L e₀ <;> cases c <;>
-      simp [unfoldVertexAt, unfoldNew, hcol] <;>
-        exact unfoldOld_ne_new a
+    cases hcol : unfoldEdgeColor L e₀ <;> cases c
+    · simpa [unfoldVertexAt, unfoldNew, hcol] using! unfoldOld_ne_new a
+    · simp [unfoldVertexAt, unfoldNew, hcol]
+    · simp [unfoldVertexAt, unfoldNew, hcol]
+    · simpa [unfoldVertexAt, unfoldNew, hcol] using! unfoldOld_ne_new a
   · simp [unfoldVertexAt, unfoldNew, hx]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldVertexAt_of_ne
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (x : V) (c : Bool) (hx : x ≠ a) :
@@ -110,18 +121,21 @@ theorem unfoldVertexAt_of_ne
   classical
   simp [unfoldVertexAt, hx]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldEdgeColor_reverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e : AllArrow (V := V)) :
     unfoldEdgeColor L (allArrowReverse e) = unfoldEdgeColor L e := by
-  simp only [unfoldEdgeColor, allArrowLabel_reverse,
-    binarySumIndex_factorWordInv]
+  change binarySumIndex (G := G) (H := H)
+      (L.label (Quiver.reverse (allArrowHom e))) =
+    binarySumIndex (G := G) (H := H) (L.label (allArrowHom e))
+  rw [L.reverse_label, binarySumIndex_factorWordInv]
 
 /-! ### The unfolded edge type and its quiver -/
 
 /-- The old oriented edges together with the two orientations of a duplicated
 edge.  The `Bool` component is the orientation of the duplicate. -/
-abbrev UnfoldEdge (e₀ : AllArrow (V := V)) :=
+abbrev UnfoldEdge (_e₀ : AllArrow (V := V)) :=
   AllArrow (V := V) ⊕ Bool
 
 noncomputable instance unfoldEdgeFintype (e₀ : AllArrow (V := V)) :
@@ -135,11 +149,14 @@ def unfoldEdgeReverse {e₀ : AllArrow (V := V)} :
   | Sum.inr false => Sum.inr true
   | Sum.inr true => Sum.inr false
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 @[simp] theorem unfoldEdgeReverse_reverse {e₀ : AllArrow (V := V)}
     (e : UnfoldEdge (V := V) e₀) :
     unfoldEdgeReverse (unfoldEdgeReverse e) = e := by
   cases e with
-  | inl e => simp [unfoldEdgeReverse]
+  | inl e =>
+      rcases e with ⟨a, b, f⟩
+      simp only [unfoldEdgeReverse, allArrowReverse, Quiver.reverse_reverse]
   | inr b => cases b <;> rfl
 
 def unfoldEdgeSource
@@ -166,6 +183,7 @@ def unfoldEdgeTarget
         (allArrowTarget e₀) (unfoldEdgeColor L e₀)
   | Sum.inr true => unfoldNew (allArrowSource e₀)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldEdgeSource_reverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (e : UnfoldEdge (V := V) e₀) :
@@ -173,10 +191,14 @@ theorem unfoldEdgeSource_reverse
       unfoldEdgeTarget L e₀ e := by
   cases e with
   | inl e =>
-      simp [unfoldEdgeSource, unfoldEdgeTarget, unfoldEdgeReverse,
-        unfoldEdgeColor_reverse]
+      have hs : allArrowSource (allArrowReverse e) = allArrowTarget e := by
+        cases e
+        rfl
+      have hc := unfoldEdgeColor_reverse L e
+      simp only [unfoldEdgeSource, unfoldEdgeTarget, unfoldEdgeReverse, hs, hc]
   | inr b => cases b <;> rfl
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldEdgeTarget_reverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (e : UnfoldEdge (V := V) e₀) :
@@ -184,8 +206,11 @@ theorem unfoldEdgeTarget_reverse
       unfoldEdgeSource L e₀ e := by
   cases e with
   | inl e =>
-      simp [unfoldEdgeSource, unfoldEdgeTarget, unfoldEdgeReverse,
-        unfoldEdgeColor_reverse]
+      have ht : allArrowTarget (allArrowReverse e) = allArrowSource e := by
+        cases e
+        rfl
+      have hc := unfoldEdgeColor_reverse L e
+      simp only [unfoldEdgeSource, unfoldEdgeTarget, unfoldEdgeReverse, ht, hc]
   | inr b => cases b <;> rfl
 
 @[reducible] def unfoldQuiver
@@ -195,6 +220,7 @@ theorem unfoldEdgeTarget_reverse
   Hom x y := {e : UnfoldEdge (V := V) e₀ //
     unfoldEdgeSource L e₀ e = x ∧ unfoldEdgeTarget L e₀ e = y}
 
+@[instance_reducible]
 noncomputable def unfoldQuiverHomFintype
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (x y : UnfoldVertex (allArrowSource e₀)) :
@@ -228,6 +254,7 @@ def unfoldReverseArrow
   · rw [unfoldEdgeSource_reverse, e.2.2]
   · rw [unfoldEdgeTarget_reverse, e.2.1]
 
+@[instance_reducible]
 def unfoldHasReverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) :
@@ -252,6 +279,7 @@ def unfoldEdgeLabel
   | Sum.inr false => allArrowLabel L e₀
   | Sum.inr true => factorWordInv (allArrowLabel L e₀)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldEdgeLabel_reverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (e : UnfoldEdge (V := V) e₀) :
@@ -259,11 +287,16 @@ theorem unfoldEdgeLabel_reverse
       factorWordInv (unfoldEdgeLabel L e₀ e) := by
   cases e with
   | inl e =>
-      simp [unfoldEdgeLabel, unfoldEdgeReverse, allArrowLabel_reverse]
+      have hlabel : allArrowLabel L (allArrowReverse e) =
+          factorWordInv (allArrowLabel L e) := by
+        change L.label (Quiver.reverse (allArrowHom e)) =
+          factorWordInv (L.label (allArrowHom e))
+        exact L.reverse_label (allArrowHom e)
+      simp only [unfoldEdgeLabel, unfoldEdgeReverse, hlabel]
   | inr b =>
       cases b
       · rfl
-      · simp [unfoldEdgeLabel, unfoldEdgeReverse,
+      · simp only [unfoldEdgeLabel, unfoldEdgeReverse,
           factorWordInv_factorWordInv]
 
 def unfoldLabelling
@@ -288,6 +321,7 @@ def unfoldOldIncident
   e.1 = unfoldOld (allArrowSource e₀) ∨
     e.2.1 = unfoldOld (allArrowSource e₀)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfold_old_incident_color
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -335,6 +369,7 @@ def unfoldOriginalEdge
         (unfoldEdgeColor L (allArrowOf e))) :=
   ⟨Sum.inl (allArrowOf e), rfl, rfl⟩
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldOriginalEdge_label
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : V} (e : x ⟶ y) :
@@ -359,6 +394,7 @@ def unfoldOriginalEdgeAtColor
         unfoldVertexAt L (allArrowSource e₀) e₀ y color
     rw [hc]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldOriginalEdgeAtColor_label
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : V} (e : x ⟶ y)
@@ -399,6 +435,7 @@ def unfoldMonochromaticPath
         (unfoldVertexAt L (allArrowSource e₀) e₀ _ color)
         (unfoldMonochromaticPath L e₀ color p htail) edge
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldMonochromaticPath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (color : Bool)
@@ -409,8 +446,8 @@ theorem unfoldMonochromaticPath_read
       (unfoldLabelling L e₀)
       _ _ (unfoldMonochromaticPath L e₀ color p hp)) =
       L.pathRead p := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction p with
   | nil =>
@@ -437,6 +474,7 @@ theorem unfoldMonochromaticPath_read
 
 /-! ### Cardinal bookkeeping -/
 
+omit [HasInvolutiveReverse V] in
 theorem unfoldEdge_card
     (e₀ : AllArrow (V := V)) :
     Fintype.card (UnfoldEdge (V := V) e₀) =
@@ -478,12 +516,13 @@ theorem unfoldAllArrow_card
   rw [Fintype.card_congr (unfoldAllArrowEquivEdge L e₀),
     unfoldEdge_card]
 
+omit [Quiver V] [HasInvolutiveReverse V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldVertex_card (a : V) :
     Fintype.card (UnfoldVertex a) = Fintype.card V + 1 := by
   classical
   have hcomp := Fintype.card_subtype_compl (fun x : V => x = a)
   have heq : Fintype.card {x : V // x = a} = 1 := by
-    simpa using Fintype.card_subtype_eq a
+    simp
   have hpos : 1 ≤ Fintype.card V := by
     exact Fintype.card_pos_iff.mpr ⟨a⟩
   change Fintype.card ({x : V // x ≠ a} ⊕ Bool) =
@@ -522,27 +561,20 @@ theorem unfold_euler_bound {n : ℕ}
         _ = 2 * (n + (Fintype.card V + 1) - 1) := by
           congr 2
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfold_allArrow_reverse_ne
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
     (hfree : ReverseFree (V := V)) :
-    letI : Fintype (UnfoldVertex (allArrowSource e₀)) :=
-      unfoldVertexFintype (allArrowSource e₀)
     letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
       unfoldQuiver L e₀
     letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
       unfoldHasReverse L e₀
-    letI (x y : UnfoldVertex (allArrowSource e₀)) : Fintype (x ⟶ y) :=
-      unfoldQuiverHomFintype L e₀ x y
     ∀ e : @AllArrow (UnfoldVertex (allArrowSource e₀))
       (unfoldQuiver L e₀), allArrowReverse e ≠ e := by
-  letI : Fintype (UnfoldVertex (allArrowSource e₀)) :=
-    unfoldVertexFintype (allArrowSource e₀)
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
-  letI (x y : UnfoldVertex (allArrowSource e₀)) : Fintype (x ⟶ y) :=
-    unfoldQuiverHomFintype L e₀ x y
   intro e he
   rcases e with ⟨x, y, e⟩
   rcases e with ⟨edge, hs, ht⟩
@@ -640,14 +672,15 @@ def unfoldSwitchNewOld
     exact (unfoldDuplicateForward L e₀).toPath.comp
       (unfoldBaseReverseEdge L e₀).toPath
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldSwitchOldNew_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) :
     (@BinaryLabelling.pathRead G H (UnfoldVertex (allArrowSource e₀))
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldSwitchOldNew L e₀)) = 1 := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   simp only [unfoldSwitchOldNew]
   rw [BinaryLabelling.pathRead_comp,
@@ -655,23 +688,27 @@ theorem unfoldSwitchOldNew_read
   simp [unfoldBaseEdge, unfoldDuplicateBackward, unfoldLabelling, unfoldEdgeLabel,
     separatedMap_factorWordInv]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldSwitchNewOld_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) :
     (@BinaryLabelling.pathRead G H (UnfoldVertex (allArrowSource e₀))
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldSwitchNewOld L e₀)) = 1 := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   simp only [unfoldSwitchNewOld]
   rw [BinaryLabelling.pathRead_comp,
     BinaryLabelling.pathRead_toPath, BinaryLabelling.pathRead_toPath]
-  simp [unfoldDuplicateForward, unfoldBaseReverseEdge, unfoldLabelling,
-    unfoldEdgeLabel, separatedMap_factorWordInv]
   change separatedMap (allArrowLabel L e₀) *
     separatedMap (allArrowLabel L (allArrowReverse e₀)) = 1
-  rw [allArrowLabel_reverse]
+  have hlabel : allArrowLabel L (allArrowReverse e₀) =
+      factorWordInv (allArrowLabel L e₀) := by
+    change L.label (Quiver.reverse (allArrowHom e₀)) =
+      factorWordInv (L.label (allArrowHom e₀))
+    exact L.reverse_label (allArrowHom e₀)
+  rw [hlabel]
   simp [separatedMap_factorWordInv]
 
 /-! ### Canonical endpoints and path lifting -/
@@ -680,10 +717,12 @@ def unfoldCanonical (a x : V) : UnfoldVertex a := by
   classical
   exact if h : x = a then unfoldOld a else Sum.inl ⟨x, h⟩
 
+omit [Fintype V] [Quiver V] [HasInvolutiveReverse V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldCanonical_eq_old (a : V) :
     unfoldCanonical a a = unfoldOld a := by
   simp [unfoldCanonical]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldCanonical_eq_vertexAt_of_ne
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x : V} (hx : x ≠ allArrowSource e₀)
@@ -692,6 +731,7 @@ theorem unfoldCanonical_eq_vertexAt_of_ne
       unfoldVertexAt L (allArrowSource e₀) e₀ x color := by
   simp [unfoldCanonical, unfoldVertexAt, hx]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldVertexAt_eq_new_of_ne_color
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (color : Bool)
@@ -825,50 +865,53 @@ def unfoldLiftEdge
       (unfoldEdgeColor L (allArrowOf e)) rfl).toPath.comp
       (unfoldPostPath L e₀ e))
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldPrePath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : V} (e : x ⟶ y) :
     (@BinaryLabelling.pathRead G H (UnfoldVertex (allArrowSource e₀))
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldPrePath L e₀ e)) = 1 := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   by_cases hx : x ≠ allArrowSource e₀
-  · simp [unfoldPrePath, hx, unfoldCanonical_eq_vertexAt_of_ne,
+  · simp [unfoldPrePath, hx,
       BinaryLabelling.pathRead_cast]
   · have hx' : x = allArrowSource e₀ := by
       exact Classical.byContradiction hx
     subst x
     by_cases hcolor : unfoldEdgeColor L (allArrowOf e) =
         unfoldEdgeColor L e₀
-    · simp [unfoldPrePath, hx, hcolor, unfoldCanonical_eq_old,
+    · simp [unfoldPrePath, hx, hcolor,
         BinaryLabelling.pathRead_cast]
-    · simp [unfoldPrePath, hx, hcolor, unfoldCanonical_eq_old,
+    · simp [unfoldPrePath, hx, hcolor,
         BinaryLabelling.pathRead_cast, unfoldSwitchOldNew_read]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldPostPath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : V} (e : x ⟶ y) :
     (@BinaryLabelling.pathRead G H (UnfoldVertex (allArrowSource e₀))
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldPostPath L e₀ e)) = 1 := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   by_cases hy : y ≠ allArrowSource e₀
-  · simp [unfoldPostPath, hy, unfoldCanonical_eq_vertexAt_of_ne,
+  · simp [unfoldPostPath, hy,
       BinaryLabelling.pathRead_cast]
   · have hy' : y = allArrowSource e₀ := by
       exact Classical.byContradiction hy
     subst y
     by_cases hcolor : unfoldEdgeColor L (allArrowOf e) =
         unfoldEdgeColor L e₀
-    · simp [unfoldPostPath, hy, hcolor, unfoldCanonical_eq_old,
+    · simp [unfoldPostPath, hy, hcolor,
         BinaryLabelling.pathRead_cast]
-    · simp [unfoldPostPath, hy, hcolor, unfoldCanonical_eq_old,
+    · simp [unfoldPostPath, hy, hcolor,
         BinaryLabelling.pathRead_cast, unfoldSwitchNewOld_read]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldLiftEdge_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : V} (e : x ⟶ y) :
@@ -876,8 +919,8 @@ theorem unfoldLiftEdge_read
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldLiftEdge L e₀ e)) =
       L.pathRead e.toPath := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   rw [unfoldLiftEdge, BinaryLabelling.pathRead_comp,
     BinaryLabelling.pathRead_comp, unfoldPrePath_read,
@@ -903,6 +946,7 @@ def unfoldLiftPath
         (unfoldLiftPath L e₀ p)
         (unfoldLiftEdge L e₀ e)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldLiftPath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : V}
@@ -911,8 +955,8 @@ theorem unfoldLiftPath_read
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldLiftPath L e₀ p)) =
       L.pathRead p := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction p with
   | nil =>
@@ -960,6 +1004,7 @@ def unfoldSymmLiftPath
         (unfoldSymmLiftPath L e₀ p)
         (unfoldSymmLiftArrow L e₀ e)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldSymmLiftArrow_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : Symmetrify V}
@@ -969,8 +1014,8 @@ theorem unfoldSymmLiftArrow_read
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldSymmLiftArrow L e₀ e)) =
       separatedMap (L.symmLabel e) := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   cases e with
   | inl f =>
@@ -984,6 +1029,7 @@ theorem unfoldSymmLiftArrow_read
         separatedMap (factorWordInv (L.label f))
       rw [← separatedMap_factorWordInv]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldSymmLiftPath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {x y : Symmetrify V}
@@ -993,13 +1039,13 @@ theorem unfoldSymmLiftPath_read
       _ _ (unfoldQuiver L e₀) (unfoldHasReverse L e₀)
       (unfoldLabelling L e₀) _ _ (unfoldSymmLiftPath L e₀ p)) =
       L.symmPathRead p := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction p with
   | nil =>
       simp [unfoldSymmLiftPath, BinaryLabelling.pathRead,
-        BinaryLabelling.pathLabels, BinaryLabelling.symmPathRead,
+        BinaryLabelling.symmPathRead,
         BinaryLabelling.symmPathLabels, factorWordProd]
   | cons p e ih =>
       rw [unfoldSymmLiftPath, BinaryLabelling.pathRead_comp, ih,
@@ -1069,6 +1115,7 @@ def unfoldSymmMonochromaticPath
               (unfoldQuiver L e₀) (unfoldHasReverse L e₀).toHasReverse _ _
               (unfoldMonochromaticPath L e₀ color f.toPath hfmono))
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldSymmMonochromaticPath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (color : Bool)
@@ -1081,13 +1128,13 @@ theorem unfoldSymmMonochromaticPath_read
       (unfoldLabelling L e₀) _ _
       (unfoldSymmMonochromaticPath L e₀ color p hp)) =
       L.symmPathRead p := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction p with
   | nil =>
       simp [unfoldSymmMonochromaticPath, BinaryLabelling.pathRead,
-        BinaryLabelling.symmPathRead, BinaryLabelling.pathLabels,
+        BinaryLabelling.symmPathRead,
         BinaryLabelling.symmPathLabels, factorWordProd]
   | cons p e ih =>
       have htail : L.symmIsMonochromatic p color := by
@@ -1159,6 +1206,7 @@ def unfoldDuplicatePath
   exact (unfoldDuplicateForward L e₀).toPath.comp
     (unfoldSymmMonochromaticPath L e₀ (unfoldEdgeColor L e₀) q hq)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldDuplicatePath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -1171,8 +1219,8 @@ theorem unfoldDuplicatePath_read
       (unfoldLabelling L e₀) _ _
       (unfoldDuplicatePath L e₀ q hq)) =
       separatedMap (allArrowLabel L e₀) * L.symmPathRead q := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   rw [unfoldDuplicatePath, BinaryLabelling.pathRead_comp,
     BinaryLabelling.pathRead_toPath,
@@ -1192,6 +1240,7 @@ def unfoldPathEdges
     | nil => exact []
     | cons p e ih => exact ih ++ [e.1]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldPathEdges_comp
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -1206,7 +1255,7 @@ theorem unfoldPathEdges_comp
             (unfoldQuiver L e₀) _ _ _ p q) =
         unfoldPathEdges L e₀ p ++ unfoldPathEdges L e₀ q
     := by
-    letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+    let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
     intro z q
     induction q with
     | nil => simp [unfoldPathEdges]
@@ -1216,6 +1265,7 @@ theorem unfoldPathEdges_comp
             (unfoldPathEdges L e₀ q ++ [e.1])
         rw [ih, List.append_assoc]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldPathEdges_reverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -1226,8 +1276,8 @@ theorem unfoldPathEdges_reverse
         (@Quiver.Path.reverse (UnfoldVertex (allArrowSource e₀))
           (unfoldQuiver L e₀) (unfoldHasReverse L e₀).toHasReverse _ _ p) =
       (unfoldPathEdges L e₀ p).reverse.map unfoldEdgeReverse := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction p with
   | nil => rfl
@@ -1244,6 +1294,7 @@ theorem unfoldPathEdges_reverse
           ([e.1] ++ (unfoldPathEdges L e₀ p).reverse)
       rfl
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldMonochromaticPath_edges_original
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (color : Bool)
@@ -1275,6 +1326,7 @@ theorem unfoldMonochromaticPath_edges_original
       · obtain rfl := List.mem_singleton.mp hz
         exact ⟨allArrowOf e, rfl⟩
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldSymmMonochromaticPath_edges_original
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) (color : Bool)
@@ -1285,8 +1337,8 @@ theorem unfoldSymmMonochromaticPath_edges_original
     ∀ z ∈ unfoldPathEdges L e₀
         (unfoldSymmMonochromaticPath L e₀ color p hp),
       ∃ f : AllArrow (V := V), z = Sum.inl f := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction p with
   | nil =>
@@ -1353,6 +1405,7 @@ theorem unfoldSymmMonochromaticPath_edges_original
             rw [hg]
             rfl
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldPath_avoid_duplicate
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -1368,8 +1421,8 @@ theorem unfoldPath_avoid_duplicate
       (allArrowOf (unfoldDuplicateForward L e₀))
       ((@Quiver.Symmetrify.of (UnfoldVertex (allArrowSource e₀))
         (unfoldQuiver L e₀)).mapPath r) := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   induction r with
   | nil =>
@@ -1437,6 +1490,7 @@ def unfoldDuplicateFoldPath
       (unfoldQuiver L e₀)).mapPath
       (unfoldSymmMonochromaticPath L e₀ (unfoldEdgeColor L e₀) q hq))
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldDuplicateFoldPath_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -1450,8 +1504,8 @@ theorem unfoldDuplicateFoldPath_read
     (unfoldLabelling L e₀).symmPathRead
       (unfoldDuplicateFoldPath L e₀ q hq) =
       separatedMap (allArrowLabel L e₀) * L.symmPathRead q := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   let qlift := unfoldSymmMonochromaticPath L e₀
     (unfoldEdgeColor L e₀) q hq
@@ -1487,6 +1541,7 @@ theorem unfoldDuplicateFoldPath_read
       unfoldSymmMonochromaticPath_read L e₀
         (unfoldEdgeColor L e₀) q hq
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfold_duplicate_safe_tail
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V))
@@ -1509,8 +1564,8 @@ theorem unfold_duplicate_safe_tail
             (unfoldEdgeColor L e₀) q hq)) ∧
       (unfoldLabelling L e₀).symmPathRead
         (unfoldDuplicateFoldPath L e₀ q hq) = 1 := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) := unfoldQuiver L e₀
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse L e₀
   constructor
   · exact unfoldPath_avoid_duplicate L e₀
@@ -1521,14 +1576,10 @@ theorem unfold_duplicate_safe_tail
   · rw [unfoldDuplicateFoldPath_read L e₀ q hq, hread,
       mul_inv_cancel]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldDuplicateFoldPath_target_eq_old
     (L : BinaryLabelling (G := G) (H := H) (V := V))
-    (e₀ : AllArrow (V := V))
-    (q : @Quiver.Path (Symmetrify V)
-      (@Quiver.symmetrifyQuiver V _)
-      (show V from allArrowTarget e₀)
-      (show V from allArrowSource e₀))
-    (hq : L.symmIsMonochromatic q (unfoldEdgeColor L e₀)) :
+    (e₀ : AllArrow (V := V)) :
     unfoldVertexAt L (allArrowSource e₀) e₀
         (show V from allArrowSource e₀) (unfoldEdgeColor L e₀) =
       unfoldOld (allArrowSource e₀) := by
@@ -1566,6 +1617,7 @@ def unfoldedMarkedGraph {n : ℕ}
     (unfoldOld (allArrowSource e₀)) hbase hbase
     (unfoldLiftPath M.labeling e₀ (M.loops i))
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldedMarkedGraph_read {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
@@ -1573,9 +1625,9 @@ theorem unfoldedMarkedGraph_read {n : ℕ}
     (@MarkedBinaryGraph.read n G H (UnfoldVertex (allArrowSource e₀)) _ _
       (unfoldQuiver M.labeling e₀) (unfoldHasReverse M.labeling e₀)
       (unfoldedMarkedGraph M e₀ ha)) i = M.read i := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
   have hbase :
       unfoldCanonical (allArrowSource e₀) M.base =
@@ -1604,6 +1656,7 @@ theorem unfoldedMarkedGraph_read {n : ℕ}
     M.labeling.pathRead (M.loops i)
   rw [BinaryLabelling.pathRead_cast, unfoldLiftPath_read]
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldedMarkedGraph_isGenerating {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
@@ -1625,6 +1678,7 @@ theorem unfoldedMarkedGraph_isGenerating {n : ℕ}
   rw [hread]
   exact hgen
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldedMarkedGraph_weaklyConnected {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
@@ -1634,9 +1688,9 @@ theorem unfoldedMarkedGraph_weaklyConnected {n : ℕ}
       (UnfoldVertex (allArrowSource e₀)) _ _
       (unfoldQuiver M.labeling e₀) (unfoldHasReverse M.labeling e₀)
       (unfoldedMarkedGraph M e₀ ha)) := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
   have hbase :
       unfoldCanonical (allArrowSource e₀) M.base =
@@ -1724,6 +1778,7 @@ def unfoldedMarkedGraphNew {n : ℕ}
         exact (unfoldSwitchNewOld M.labeling e₀).comp
           (oldLoop.comp (unfoldSwitchOldNew M.labeling e₀)) }
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldedMarkedGraphNew_read {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
@@ -1731,9 +1786,9 @@ theorem unfoldedMarkedGraphNew_read {n : ℕ}
     (@MarkedBinaryGraph.read n G H (UnfoldVertex (allArrowSource e₀)) _ _
       (unfoldQuiver M.labeling e₀) (unfoldHasReverse M.labeling e₀)
       (unfoldedMarkedGraphNew M e₀ ha)) i = M.read i := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
   have hbase :
       (unfoldedMarkedGraph M e₀ ha).base = unfoldOld (allArrowSource e₀) := rfl
@@ -1761,6 +1816,7 @@ theorem unfoldedMarkedGraphNew_read {n : ℕ}
     holdread, unfoldSwitchOldNew_read]
   simp
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldedMarkedGraphNew_isGenerating {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
@@ -1782,6 +1838,7 @@ theorem unfoldedMarkedGraphNew_isGenerating {n : ℕ}
   rw [hread]
   exact hgen
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldedMarkedGraphNew_weaklyConnected {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
@@ -1791,9 +1848,9 @@ theorem unfoldedMarkedGraphNew_weaklyConnected {n : ℕ}
       (UnfoldVertex (allArrowSource e₀)) _ _
       (unfoldQuiver M.labeling e₀) (unfoldHasReverse M.labeling e₀)
       (unfoldedMarkedGraphNew M e₀ ha)) := by
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
   intro z
   obtain ⟨p⟩ := unfoldedMarkedGraph_weaklyConnected M e₀ ha hconn z
@@ -1802,6 +1859,7 @@ theorem unfoldedMarkedGraphNew_weaklyConnected {n : ℕ}
       (unfoldQuiver M.labeling e₀)).mapPath
       (unfoldSwitchNewOld M.labeling e₀) |>.comp p
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldNew_ne_sourceAt_color
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) :
@@ -1817,6 +1875,7 @@ theorem unfoldNew_ne_sourceAt_color
       (allArrowSource e₀) (unfoldEdgeColor L e₀)).mpr ⟨rfl, rfl⟩
   exact unfoldNew_ne_old (allArrowSource e₀) (h.trans hold)
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem unfoldNew_ne_vertexAt_of_ne_source
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e₀ : AllArrow (V := V)) {b : Symmetrify V}
@@ -1833,7 +1892,8 @@ theorem unfoldNew_ne_vertexAt_of_ne_source
 
 /-! ### The source-unfold stage supplies the subsequent safe fold -/
 
-theorem exists_safe_fold_after_unfold {n : ℕ}
+omit [(a b : V) → Fintype (a ⟶ b)] in
+theorem exists_safe_fold_after_unfold [∀ a b : V, Finite (a ⟶ b)] {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     (e₀ : AllArrow (V := V))
     (ha : allArrowSource e₀ = M.base)
@@ -1887,13 +1947,14 @@ theorem exists_safe_fold_after_unfold {n : ℕ}
               (unfoldVertexAt M.labeling (allArrowSource e₀) e₀
                 (show V from b) (unfoldEdgeColor M.labeling e₀))) <
               Fintype.card (UnfoldVertex (allArrowSource e₀)) := by
-  letI : Fintype (UnfoldVertex (allArrowSource e₀)) :=
+  let : ∀ a b : V, Fintype (a ⟶ b) := fun a b => Fintype.ofFinite (a ⟶ b)
+  let : Fintype (UnfoldVertex (allArrowSource e₀)) :=
     unfoldVertexFintype (allArrowSource e₀)
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver M.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse M.labeling e₀
-  letI (x y : UnfoldVertex (allArrowSource e₀)) : Fintype (x ⟶ y) :=
+  let (x y : UnfoldVertex (allArrowSource e₀)) : Fintype (x ⟶ y) :=
     unfoldQuiverHomFintype M.labeling e₀ x y
   let b₁ : UnfoldVertex (allArrowSource e₀) :=
     unfoldVertexAt M.labeling (allArrowSource e₀) e₀

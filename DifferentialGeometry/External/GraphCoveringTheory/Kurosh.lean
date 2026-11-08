@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: explicit product eta; fixed initial path vertex; legacy definitional transparency. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0, see ../LICENSE-GraphCoveringTheory. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: current names for deprecated lemmas; `simp` for `simpa` where `simp` closes the goal; `let`/`have` for `letI`/`haveI` in proofs; `@[instance_reducible]` on class-typed definitions; unused simp arguments removed. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. -/
 module
 
 public import Mathlib.GroupTheory.CoprodI
@@ -283,8 +285,7 @@ theorem rightAppend_prod {G : ι → Type u} [∀ i, Group (G i)]
     (hw : wordLastIdx w ≠ some i) :
     (rightAppend i w a ha hw).prod =
       w.prod * Monoid.CoprodI.of a := by
-  simp only [rightAppend, wordInv_prod, Word.prod_cons, map_inv, mul_inv_rev,
-    wordInv_wordInv]
+  simp only [rightAppend, wordInv_prod, Word.prod_cons, map_inv, mul_inv_rev]
   simp
 
 private theorem equivPair_cons_rightAppend {G : ι → Type u} [∀ i, Group (G i)]
@@ -371,7 +372,7 @@ theorem rightAppendCanonical_of_lastIdx_eq {G : ι → Type u} [∀ i, Group (G 
     rw [← hp]
     simp [Word.rcons, hpne]
   unfold rightAppendCanonical rightTailCanonical rightAppend rightTail rightHead
-  simp only [inv_inv, Subtype.coe_mk, wordInv_wordInv]
+  simp only [inv_inv, wordInv_wordInv]
   change wordInv (Word.cons p.head p.tail _ _) = w
   rw [hpcons, wordInv_wordInv]
 
@@ -634,7 +635,7 @@ theorem rawBassSerreFactor_path {ι : Type v} (G : ι → Type u)
       (RawBassSerreVertex.central 1) (RawBassSerreVertex.factor i c)) := by
   let g : FreeProduct G := Quotient.out c
   have hg : factorCosetMk G i g = c := by
-    simpa [g, factorCosetMk, rightCosetMk] using Quotient.out_eq c
+    simp [g, factorCosetMk, rightCosetMk]
   rcases rawBassSerreWord_path G g with ⟨p⟩
   let e : RawBassSerreVertex.central g ⟶
       RawBassSerreVertex.factor i (factorCosetMk G i g) :=
@@ -759,7 +760,6 @@ def kuroshFactorSubgroup {ι : Type v} (G : ι → Type u) [∀ i, Group (G i)]
   intersectionFactorInH H q.1 (kuroshFactorRepresentative G H q)
 
 /-- The factor vertex in the quotient graph represented by a Kurosh index. -/
-
 theorem rawBassSerre_central_fixed_iff {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (g h : FreeProduct G) :
     h • RawBassSerreVertex.central g = RawBassSerreVertex.central g ↔ h = 1 := by
@@ -769,9 +769,9 @@ theorem rawBassSerre_central_fixed_iff {ι : Type v} (G : ι → Type u)
   constructor
   · intro heq
     apply (mul_right_cancel (b := g))
-    simpa [heq]
+    simp [heq]
   · intro heq
-    simpa [heq]
+    simp [heq]
 
 theorem kurosh_factor_subgroup_is_stabilizer {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
@@ -901,12 +901,14 @@ def rawBassSerreEdgeDataOf {ι : Type v} (G : ι → Type u)
 theorem rawBassSerreEdgeDataOf_source {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] {a b : RawBassSerreVertex G} (e : a ⟶ b) :
     rawBassSerreEdgeDataSource G (rawBassSerreEdgeDataOf G e) = a := by
-  cases e using RawBassSerreEdge.rec <;> rfl
+  cases e using RawBassSerreEdge.rec
+  rfl
 
 theorem rawBassSerreEdgeDataOf_target {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] {a b : RawBassSerreVertex G} (e : a ⟶ b) :
     rawBassSerreEdgeDataTarget G (rawBassSerreEdgeDataOf G e) = b := by
-  cases e using RawBassSerreEdge.rec <;> rfl
+  cases e using RawBassSerreEdge.rec
+  rfl
 
 def rawBassSerreEdgeAction {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (g : FreeProduct G) {a b : RawBassSerreVertex G}
@@ -1265,7 +1267,7 @@ theorem rawTreePathMap_cons_raw {ι : Type v} (G : ι → Type u)
 noncomputable def rawTreeLiftPath {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     {b : RawBassSerreOrbitVertex G H} :
-    ∀ p : @Quiver.Path (Quiver.Symmetrify (RawBassSerreOrbitVertex G H)) _
+    ∀ _p : @Quiver.Path (Quiver.Symmetrify (RawBassSerreOrbitVertex G H)) _
         (rawBassSerreOrbitRoot G H) b,
       {x : RawBassSerreVertex G //
         actionOrbitMk H (RawBassSerreVertex G) x = b}
@@ -1280,7 +1282,7 @@ noncomputable def rawTreeLiftPath {ι : Type v} (G : ι → Type u)
               (rawBassSerreEdgeDataSource G d) =
                 actionOrbitMk H (RawBassSerreVertex G) x.1 := by
             have hd : actionOrbitMk H (rawBassSerreEdgeData G) d = qe.1 := by
-              simpa [d, actionOrbitMk] using Quotient.out_eq qe.1
+              simp [d, actionOrbitMk]
             have hq : rawBassSerreOrbitEdgeSource G H
                 (rawBassSerreOrbitEdgeMk G H d) =
                   (show RawBassSerreOrbitVertex G H from b) := by
@@ -1300,7 +1302,7 @@ noncomputable def rawTreeLiftPath {ι : Type v} (G : ι → Type u)
                 (rawBassSerreEdgeDataTarget G d) =
                   (show RawBassSerreOrbitVertex G H from c) := by
             have hd : actionOrbitMk H (rawBassSerreEdgeData G) d = qe.1 := by
-              simpa [d, actionOrbitMk] using Quotient.out_eq qe.1
+              simp [d, actionOrbitMk]
             have hq : rawBassSerreOrbitEdgeTarget G H
                 (rawBassSerreOrbitEdgeMk G H d) =
                   (show RawBassSerreOrbitVertex G H from c) := by
@@ -1316,7 +1318,7 @@ noncomputable def rawTreeLiftPath {ι : Type v} (G : ι → Type u)
               (rawBassSerreEdgeDataTarget G d) =
                 actionOrbitMk H (RawBassSerreVertex G) x.1 := by
             have hd : actionOrbitMk H (rawBassSerreEdgeData G) d = qe.1 := by
-              simpa [d, actionOrbitMk] using Quotient.out_eq qe.1
+              simp [d, actionOrbitMk]
             have hq : rawBassSerreOrbitEdgeTarget G H
                 (rawBassSerreOrbitEdgeMk G H d) =
                   (show RawBassSerreOrbitVertex G H from b) := by
@@ -1336,7 +1338,7 @@ noncomputable def rawTreeLiftPath {ι : Type v} (G : ι → Type u)
                 (rawBassSerreEdgeDataSource G d) =
                   (show RawBassSerreOrbitVertex G H from c) := by
             have hd : actionOrbitMk H (rawBassSerreEdgeData G) d = qe.1 := by
-              simpa [d, actionOrbitMk] using Quotient.out_eq qe.1
+              simp [d, actionOrbitMk]
             have hq : rawBassSerreOrbitEdgeSource G H
                 (rawBassSerreOrbitEdgeMk G H d) =
                   (show RawBassSerreOrbitVertex G H from c) := by
@@ -1375,8 +1377,7 @@ theorem quotientEdgeRawData_mk {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreOrbitVertex G H}
     (e : a ⟶ b) :
     rawBassSerreOrbitEdgeMk G H (quotientEdgeRawData G H e) = e.1 := by
-  simpa [quotientEdgeRawData, rawBassSerreOrbitEdgeMk, actionOrbitMk] using
-    Quotient.out_eq e.1
+  simp [quotientEdgeRawData, rawBassSerreOrbitEdgeMk, actionOrbitMk]
 
 theorem quotientEdgeSource_orbit {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
@@ -1550,9 +1551,9 @@ theorem quotientEdgeCoherentSourceAlign_spec {ι : Type v}
         rawBassSerreEdgeDataSource G (quotientEdgeRawData G H e) =
       rawTreeRepresentative G H a := by
   by_cases he : Quiver.Hom.toNeg e ∈ rawBassSerreOrbitTree G H b a
-  · rw [quotientEdgeCoherentSourceAlign, dif_pos he]
+  · rw [quotientEdgeCoherentSourceAlign, dite_eq_left he]
     exact (rawTreeRepresentative_of_tree_edge_neg G H e he).symm
-  · rw [quotientEdgeCoherentSourceAlign, dif_neg he]
+  · rw [quotientEdgeCoherentSourceAlign, dite_eq_right he]
     exact quotientEdgeSourceAlign_spec G H e
 
 theorem quotientEdgeLabel_transport_coherent {ι : Type v}
@@ -1563,23 +1564,20 @@ theorem quotientEdgeLabel_transport_coherent {ι : Type v}
           rawBassSerreEdgeDataTarget G (quotientEdgeRawData G H e)) =
       rawTreeRepresentative G H b := by
   by_cases he : Quiver.Hom.toPos e ∈ rawBassSerreOrbitTree G H a b
-  · rw [quotientEdgeLabel, dif_pos he, smul_smul]
+  · rw [quotientEdgeLabel, dite_eq_left he, smul_smul]
     simp only [Subgroup.coe_one, one_mul]
     by_cases he' : Quiver.Hom.toNeg e ∈ rawBassSerreOrbitTree G H b a
-    · rw [quotientEdgeCoherentSourceAlign, dif_pos he']
+    · rw [quotientEdgeCoherentSourceAlign, dite_eq_left he']
       exact quotientEdgeDirectTargetAlign_spec G H e
-    · rw [quotientEdgeCoherentSourceAlign, dif_neg he']
+    · rw [quotientEdgeCoherentSourceAlign, dite_eq_right he']
       exact (rawTreeRepresentative_of_tree_edge G H e he).symm
   · by_cases he' : Quiver.Hom.toNeg e ∈ rawBassSerreOrbitTree G H b a
-    · rw [quotientEdgeLabel, dif_neg he, dif_pos he', smul_smul]
+    · rw [quotientEdgeLabel, dite_eq_right he, dite_eq_left he', smul_smul]
       simp only [Subgroup.coe_one, one_mul]
-      rw [quotientEdgeCoherentSourceAlign, dif_pos he']
+      rw [quotientEdgeCoherentSourceAlign, dite_eq_left he']
       exact quotientEdgeDirectTargetAlign_spec G H e
-    · rw [quotientEdgeLabel, dif_neg he, dif_neg he']
-      rw [quotientEdgeCoherentSourceAlign, dif_neg he']
-      change (quotientEdgeTargetAlign G H e).1 •
-          ((quotientEdgeSourceAlign G H e).1 •
-            rawBassSerreEdgeDataTarget G (quotientEdgeRawData G H e)) = _
+    · rw [quotientEdgeLabel, dite_eq_right he, dite_eq_right he']
+      rw [quotientEdgeCoherentSourceAlign, dite_eq_right he']
       exact quotientEdgeTargetAlign_spec G H e
 
 def quotientGraphLabelPrefunctor {ι : Type v} (G : ι → Type u)
@@ -1640,7 +1638,7 @@ private theorem freeGroupoid_isConnected_of_rootedConnected
     {V : Type u} [q : Quiver.{v} V] (r : V)
     [Quiver.RootedConnected (show Quiver.Symmetrify V from r)] :
     IsConnected (Quiver.FreeGroupoid V) := by
-  letI : Nonempty (Quiver.FreeGroupoid V) :=
+  let : Nonempty (Quiver.FreeGroupoid V) :=
     ⟨(Quiver.FreeGroupoid.of V).obj r⟩
   apply zigzag_isConnected
   intro a b
@@ -1658,12 +1656,14 @@ def freeGroupoidBaseObj {V : Type u} [q : Quiver.{v} V]
     (a : Quiver.FreeGroupoid V) : V := by
   exact a.as
 
+@[instance_reducible]
 def freeGroupoidCategoryQuiver {V : Type u} [q : Quiver.{v} V] :
     Quiver (Quiver.FreeGroupoid V) := by
   letI : CategoryTheory.Category (Quiver.FreeGroupoid V) :=
     Quiver.FreeGroupoid.instCategory
   infer_instance
 
+@[instance_reducible]
 def freeGroupoidGeneratorQuiver {V : Type u} [q : Quiver.{v} V] :
     Quiver.{max u v} (Quiver.FreeGroupoid V) :=
   { Hom := fun a b => ULift.{u}
@@ -1813,7 +1813,7 @@ theorem quotientPathValue_inv {ι : Type v}
       (Quiver.FreeGroupoid.of (RawBassSerreOrbitVertex G H)).obj b) :
     quotientPathValue G H (Groupoid.inv p) =
       (quotientPathValue G H p)⁻¹ := by
-  simpa only [quotientPathValue, Groupoid.inv_eq_inv, Functor.map_inv,
+  simp only [quotientPathValue, Groupoid.inv_eq_inv, Functor.map_inv,
     SingleObj.inv_as_inv]
 
 theorem quotientRawPathValue_nil {ι : Type v}
@@ -1949,7 +1949,7 @@ def rawTreeRootPath {ι : Type v} (G : ι → Type u)
 
 @[simp] theorem rawTreeRootPath_cons {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
-    {a b c : WideSubquiver.toType
+    {b c : WideSubquiver.toType
       (Quiver.Symmetrify (RawBassSerreOrbitVertex G H))
       (rawBassSerreOrbitTree G H)}
     (p : Quiver.Path (Quiver.root (rawBassSerreOrbitTree G H)) b)
@@ -2068,7 +2068,7 @@ theorem quotientEdgeLoop_tree_pos {ι : Type v}
     quotientEdgeLoop G H e = 𝟙 _ := by
   let te : @Quiver.Hom (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) a b := ⟨Quiver.Hom.toPos e, he⟩
-  letI : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
+  let : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) (rawBassSerreOrbitRoot G H) b) := by
     have hroot := rawTreeQuiverRoot_eq G H
     cases hroot
@@ -2099,7 +2099,7 @@ theorem quotientEdgeLoop_tree_neg {ι : Type v}
     quotientEdgeLoop G H e = 𝟙 _ := by
   let te : @Quiver.Hom (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) b a := ⟨Quiver.Hom.toNeg e, he⟩
-  letI : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
+  let : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) (rawBassSerreOrbitRoot G H) a) := by
     have hroot := rawTreeQuiverRoot_eq G H
     cases hroot
@@ -2142,11 +2142,11 @@ theorem kuroshFreePartHom_quotientEdgeLoop_tree_neg {ι : Type v}
 noncomputable instance kuroshFreePart_isFree {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G)) :
     IsFreeGroup (KuroshFreePart G H) := by
-  letI : Quiver.RootedConnected
+  let : Quiver.RootedConnected
       (show Quiver.Symmetrify (RawBassSerreOrbitVertex G H) from
         rawBassSerreOrbitRoot G H) :=
     rawBassSerreOrbitQuiver_rootedConnected G H
-  letI : IsConnected
+  let : IsConnected
       (Quiver.FreeGroupoid (RawBassSerreOrbitVertex G H)) :=
     freeGroupoid_isConnected_of_rootedConnected
       (rawBassSerreOrbitRoot G H)

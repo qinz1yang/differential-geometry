@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -13,7 +14,6 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev StereographicChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StereographicChart.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StereographicChart.S3 := Metric.sphere (0 : StereographicChart.E4) 1
-local instance StereographicChart.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ StereographicChart.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem stereographicInverse_isLocalDiffeomorph
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

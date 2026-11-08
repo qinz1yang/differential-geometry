@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments). See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. Integration repairs 2026-11-07 (compiled): `[Fintype …]` instance arguments the statement does not use replaced by `[Finite …]` (`Fintype.ofFinite` in the proof; the statement becomes more general). -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFoldStep
@@ -44,7 +46,8 @@ identifying a self-reversing quiver arrow with a geometric edge pair. -/
 def ReverseFree : Prop :=
   ∀ e : AllArrow (V := V), allArrowReverse e ≠ e
 
-theorem foldReverseFree {a b : V} (e₀ : AllArrow (V := V))
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
+theorem foldReverseFree [Finite V] [∀ a b : V, Finite (a ⟶ b)] {a b : V} (e₀ : AllArrow (V := V))
     (hfree : ReverseFree (V := V)) :
     letI : Fintype (foldVertex a b) := foldVertexFintype a b
     letI : Quiver (foldVertex a b) := foldQuiver e₀
@@ -52,10 +55,12 @@ theorem foldReverseFree {a b : V} (e₀ : AllArrow (V := V))
     letI (x y : foldVertex a b) : Fintype (x ⟶ y) :=
       foldQuiverHomFintype e₀ x y
     ReverseFree (V := foldVertex a b) := by
-  letI : Fintype (foldVertex a b) := foldVertexFintype a b
-  letI : Quiver (foldVertex a b) := foldQuiver e₀
-  letI : HasInvolutiveReverse (foldVertex a b) := foldHasReverse e₀
-  letI (x y : foldVertex a b) : Fintype (x ⟶ y) :=
+  let : Fintype V := Fintype.ofFinite V
+  let : ∀ a b : V, Fintype (a ⟶ b) := fun a b => Fintype.ofFinite (a ⟶ b)
+  let : Fintype (foldVertex a b) := foldVertexFintype a b
+  let : Quiver (foldVertex a b) := foldQuiver e₀
+  let : HasInvolutiveReverse (foldVertex a b) := foldHasReverse e₀
+  let (x y : foldVertex a b) : Fintype (x ⟶ y) :=
     foldQuiverHomFintype e₀ x y
   exact fold_allArrow_reverse_ne e₀ hfree
 
@@ -78,7 +83,7 @@ noncomputable instance edgeRepresentativeFintype :
   simp
 
 theorem edgeRepresentative_lt_reverse
-    (hfree : ReverseFree (V := V)) (e : EdgeRepresentative (V := V)) :
+    (e : EdgeRepresentative (V := V)) :
     (allArrowIndex e.1).val <
       (allArrowIndex (allArrowReverse e.1)).val :=
   e.2
@@ -112,8 +117,7 @@ theorem edgeRepresentativeOrientation_reverse
       edgeRepresentativeOrientation e (!b) := by
   cases b <;> simp [edgeRepresentativeOrientation]
 
-theorem edgeRepresentativeOrientation_injective
-    (hfree : ReverseFree (V := V)) :
+theorem edgeRepresentativeOrientation_injective :
     Function.Injective
       (fun p : EdgeRepresentative (V := V) × Bool =>
         edgeRepresentativeOrientation p.1 p.2) := by
@@ -126,8 +130,8 @@ theorem edgeRepresentativeOrientation_injective
     cases q
     simp_all
   · exfalso
-    have hlt₁ := edgeRepresentative_lt_reverse hfree p
-    have hlt₂ := edgeRepresentative_lt_reverse hfree q
+    have hlt₁ := edgeRepresentative_lt_reverse p
+    have hlt₂ := edgeRepresentative_lt_reverse q
     change p.1 = allArrowReverse q.1 at hpq
     have hrev : allArrowReverse q.1 = p.1 := hpq.symm
     have hidx : (allArrowIndex q.1).val < (allArrowIndex p.1).val := by
@@ -139,8 +143,8 @@ theorem edgeRepresentativeOrientation_injective
       simpa only [hrev'] using hlt₁
     omega
   · exfalso
-    have hlt₁ := edgeRepresentative_lt_reverse hfree p
-    have hlt₂ := edgeRepresentative_lt_reverse hfree q
+    have hlt₁ := edgeRepresentative_lt_reverse p
+    have hlt₂ := edgeRepresentative_lt_reverse q
     change allArrowReverse p.1 = q.1 at hpq
     have hrev : p.1 = allArrowReverse q.1 := by
       simpa only [allArrowReverse_reverse] using
@@ -164,7 +168,7 @@ noncomputable def edgeRepresentativeOrientationEquiv
     (fun p : EdgeRepresentative (V := V) × Bool =>
       edgeRepresentativeOrientation p.1 p.2)
   constructor
-  · exact edgeRepresentativeOrientation_injective hfree
+  · exact edgeRepresentativeOrientation_injective
   · intro e
     by_cases hlt : (allArrowIndex e).val <
         (allArrowIndex (allArrowReverse e)).val
@@ -190,6 +194,7 @@ def edgeRepresentativeLabel
     (e : EdgeRepresentative (V := V)) : Sum G H :=
   allArrowLabel L e.1
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem allArrowLabel_reverse
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e : AllArrow (V := V)) :
@@ -231,31 +236,32 @@ theorem edgeRepresentativeLabels_closure_eq_top_of_markedGraph {n : ℕ}
 
 /-! ### Padding a smaller separated family -/
 
-def padSeparated {m n : ℕ} (h : m ≤ n) (s : Fin m → Sum G H) :
+def padSeparated {m n : ℕ} (s : Fin m → Sum G H) :
     Fin n → Sum G H := fun i =>
   if hi : i.val < m then s ⟨i.val, hi⟩ else Sum.inl 1
 
+omit [Group H] in
 theorem padSeparated_contains_original {m n : ℕ} (h : m ≤ n)
     (s : Fin m → Sum G H) (i : Fin m) :
-    padSeparated h s ⟨i.val, lt_of_lt_of_le i.isLt h⟩ = s i := by
+    padSeparated s ⟨i.val, lt_of_lt_of_le i.isLt h⟩ = s i := by
   simp [padSeparated]
 
 theorem padSeparated_closure_eq_top {m n : ℕ} (h : m ≤ n)
     (s : Fin m → Sum G H)
     (hs : Subgroup.closure (Set.range (separatedMap ∘ s)) = ⊤) :
     Subgroup.closure (Set.range
-      (separatedMap ∘ padSeparated h s)) = ⊤ := by
+      (separatedMap ∘ padSeparated (n := n) s)) = ⊤ := by
   apply top_unique
   intro z hz
   have hle : Subgroup.closure (Set.range (separatedMap ∘ s)) ≤
-      Subgroup.closure (Set.range (separatedMap ∘ padSeparated h s)) := by
+      Subgroup.closure (Set.range (separatedMap ∘ padSeparated (n := n) s)) := by
     apply (Subgroup.closure_le _).mpr
     rintro y ⟨i, rfl⟩
     refine Subgroup.subset_closure ⟨⟨i.val, lt_of_lt_of_le i.isLt h⟩, ?_⟩
     change separatedMap
-      (padSeparated h s ⟨i.val, lt_of_lt_of_le i.isLt h⟩) =
+      (padSeparated s ⟨i.val, lt_of_lt_of_le i.isLt h⟩) =
       separatedMap (s i)
-    rw [padSeparated_contains_original]
+    rw [padSeparated_contains_original h s i]
   exact hle ((hs ▸ hz))
 
 theorem exists_separated_generators_of_edge_bound {n : ℕ}
@@ -285,7 +291,7 @@ theorem exists_separated_generators_of_edge_bound {n : ℕ}
         exact ⟨eS e, by simp [s₀]⟩
     rw [hrange]
     exact edgeRepresentativeLabels_closure_eq_top_of_markedGraph M hfree hgen
-  refine ⟨padSeparated hcardm s₀, padSeparated_closure_eq_top hcardm s₀ hs₀⟩
+  refine ⟨padSeparated s₀, padSeparated_closure_eq_top hcardm s₀ hs₀⟩
 
 theorem exists_separated_generators_of_euler_bound {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)

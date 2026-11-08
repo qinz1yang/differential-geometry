@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance.Closure
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

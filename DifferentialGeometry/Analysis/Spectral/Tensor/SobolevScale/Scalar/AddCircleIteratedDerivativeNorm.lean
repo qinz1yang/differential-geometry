@@ -54,7 +54,6 @@ namespace AddCircle
 open DifferentialGeometry DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 abbrev HsPi (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (ι : Type*) (n : ℕ) := PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))

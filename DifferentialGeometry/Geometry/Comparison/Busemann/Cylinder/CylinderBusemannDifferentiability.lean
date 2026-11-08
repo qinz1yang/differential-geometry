@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderOppositeBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,8 +21,6 @@ abbrev CylinderBusemannDifferentiability.Sphere3 := Metric.sphere (0 : Euclidean
 abbrev CylinderBusemannDifferentiability.Cyl3 := CylinderBusemannDifferentiability.Sphere3 × ℝ
 abbrev CylinderBusemannDifferentiability.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-private local instance : NeZero
-    (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

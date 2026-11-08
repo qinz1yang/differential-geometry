@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTraceVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -18,7 +21,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem hasSmallParabolicCurvature_at_half_depth
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}

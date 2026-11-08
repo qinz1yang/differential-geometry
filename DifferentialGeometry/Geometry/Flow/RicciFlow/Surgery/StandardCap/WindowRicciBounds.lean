@@ -15,9 +15,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private local instance (V : Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 theorem exists_uniform_window_ricci_lower_bound_of_local_curvature
     (ρ T K κ : ℝ) (hρ : 0 < ρ) (hκ : 0 < κ) :

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveLocalMaps
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ open DifferentialGeometry.Topology.Manifold
 abbrev PositiveCoreOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PositiveCoreOrientation.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev PositiveCoreOrientation.S3 := Metric.sphere (0 : PositiveCoreOrientation.E4) 1
-private local instance : Fact (Module.finrank ℝ PositiveCoreOrientation.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : PositiveCoreOrientation.S3)
   (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)

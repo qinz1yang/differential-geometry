@@ -35,8 +35,6 @@ private local instance ancientCylinderSphereNonempty : Nonempty SphereTwo :=
     simp only [Metric.mem_sphere, dist_zero_right, PiLp.norm_single, norm_one]⟩⟩
 private local instance ancientCylinderSphereMeasurable : MeasurableSpace SphereTwo := borel SphereTwo
 private local instance ancientCylinderSphereBorel : BorelSpace SphereTwo := ⟨rfl⟩
-private local instance ancientCylinderSphereC1 : IsManifold (𝓡 2) 1 SphereTwo :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 private theorem ancientCylinder_sphere_norm_bound
     (h : SmoothRiemannianMetric (𝓡 2) SphereTwo) :

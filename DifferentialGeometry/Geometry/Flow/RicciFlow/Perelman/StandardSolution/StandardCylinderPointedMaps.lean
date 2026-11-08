@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialCylinderCharts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow
 
 abbrev StandardCylinderPointedMaps.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardCylinderPointedMaps.Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ StandardCylinderPointedMaps.E3 = 2 + 1) := ⟨by simp⟩
 private theorem copied_chart_subtype_deriv
     (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) StandardCylinderPointedMaps.Q StandardCylinderPointedMaps.E3 ∞)
     (U : TopologicalSpace.Opens StandardCylinderPointedMaps.Q) (q : U) (hq : q.val ∈ Ψ.source) (u : StandardCylinderPointedMaps.E3) :

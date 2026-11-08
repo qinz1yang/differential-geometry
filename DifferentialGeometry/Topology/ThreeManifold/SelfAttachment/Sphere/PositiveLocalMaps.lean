@@ -18,6 +18,7 @@ import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -35,8 +36,6 @@ abbrev PositiveLocalMaps.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev PositiveLocalMaps.S2 := Metric.sphere (0 : PositiveLocalMaps.E3) 1
 abbrev PositiveLocalMaps.S3 := Metric.sphere (0 : PositiveLocalMaps.E4) 1
 abbrev PositiveLocalMaps.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ PositiveLocalMaps.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ PositiveLocalMaps.E4 = 3 + 1) := ⟨by simp⟩
 
 private def angularCollarDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
     Diffeomorph PositiveLocalMaps.IC PositiveLocalMaps.IC SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=

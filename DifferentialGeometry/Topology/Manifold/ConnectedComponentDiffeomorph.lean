@@ -28,7 +28,7 @@ def connectedComponentOpenOf (I : ModelWithCorners Real E H) [I.Boundaryless] (M
     exact isOpen_connectedComponent⟩
 
 def connectedComponentDiffeomorph (I : ModelWithCorners Real E H) [I.Boundaryless] (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [ConnectedSpace M]
+    [TopologicalSpace M] [ChartedSpace H M] [ConnectedSpace M]
     (c : ConnectedComponents M) :
     connectedComponentOpenOf I M c ≃ₘ⟮I, I⟯ M where
   toFun := Subtype.val

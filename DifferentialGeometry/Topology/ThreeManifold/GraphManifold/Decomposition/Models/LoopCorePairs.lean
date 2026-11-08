@@ -10,13 +10,11 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance corePairRank2 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩
+open scoped EuclideanSpace
 
-private local instance corePairRank3 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem loopBallZero_section_range (z : loopCircleBase) (hb : loopBallDefining z = 0) :
     loopCircleSection z ∈ Set.range

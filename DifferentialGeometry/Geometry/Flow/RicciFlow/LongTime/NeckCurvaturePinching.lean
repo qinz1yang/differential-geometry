@@ -23,9 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private instance kl70C1NeckSphereFact_O48 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 section NeckScalar
 

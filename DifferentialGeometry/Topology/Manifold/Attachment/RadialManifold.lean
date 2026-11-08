@@ -21,6 +21,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -41,7 +42,6 @@ def RadialManifold.radialBall (L B : ℝ) : Opens RadialManifold.E3 :=
   ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
 abbrev RadialManifold.CapAdjunction {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
   AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
-private local instance : Fact (Module.finrank ℝ RadialManifold.E3 = 2 + 1) := ⟨by simp⟩
 
 @[reducible] def radialCapAttachmentChartedSpace {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     ChartedSpace RadialManifold.E3 (RadialManifold.CapAdjunction hL hB) :=

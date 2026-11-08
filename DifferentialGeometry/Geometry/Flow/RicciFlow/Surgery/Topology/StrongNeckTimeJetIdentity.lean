@@ -72,20 +72,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private local instance terminalSigmaCompact : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 private local instance neckSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
 
-private local instance strongNeckTimeJetNeckBufferManifoldTop (δ : ℝ) :
-    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
 
-private local instance strongNeckTimeJetSpatialNeckBufferManifoldTop (δ : ℝ) :
-    IsManifold SpatialNeckCylinderModel ∞ (spatialNeckBuffer δ) := inferInstance
 
 private theorem cylinderReference_inner_eq_background
     (C : CylinderReference) (δ v : ℝ) (hv : v ≤ 0) (z : neckBuffer δ)
@@ -188,12 +181,6 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingS
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance strongNeckTimeJetNeckBufferManifoldTop (δ : ℝ) :
-    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-local instance StrongNeckTimeJetIdentity.strongNeckTimeJetNeckBufferManifoldOne (δ : ℝ) :
-    IsManifold NeckCylinderModel 1 (neckBuffer δ) := inferInstance
-private local instance strongNeckTimeJetSpatialNeckBufferManifoldTop (δ : ℝ) :
-    IsManifold SpatialNeckCylinderModel ∞ (spatialNeckBuffer δ) := inferInstance
 
 abbrev cylinderReferenceJet (δ : ℝ) (b : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
@@ -224,8 +211,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private local instance strongNeckTimeJetTailNeckBufferManifoldTop (δ : ℝ) :
-    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
 
 
 

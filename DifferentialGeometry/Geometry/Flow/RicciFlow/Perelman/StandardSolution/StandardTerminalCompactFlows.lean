@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalTruncation
 public import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev StandardTerminalCompactFlows.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardTerminalCompactFlows.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardTerminalCompactFlows.S3 := Metric.sphere (0 : StandardTerminalCompactFlows.E4) 1
-private local instance : Fact (Module.finrank ℝ StandardTerminalCompactFlows.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem standard_uniform_terminal_compact_flows :
     ∃ α : ℝ, 0 < α ∧ ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L D A : ℕ → ℝ,

@@ -68,6 +68,7 @@ private theorem chartBasisVecFiber_eq_chartInverse_mfderiv
   exact (congrArg (fun v : E => mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm z v)
     hlinear).symm.trans heval.symm
 
+omit [T2Space M] in
 theorem chartGramMatrix_pullback
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : ContMDiff I J ∞ f)

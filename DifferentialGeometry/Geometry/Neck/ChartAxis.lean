@@ -9,10 +9,10 @@ noncomputable section
 open Set DifferentialGeometry
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Topology.Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H}

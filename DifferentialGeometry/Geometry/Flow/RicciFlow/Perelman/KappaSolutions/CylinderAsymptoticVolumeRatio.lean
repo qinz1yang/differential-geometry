@@ -13,6 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Set MeasureTheory
@@ -25,8 +27,6 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance cylinderAvrSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance cylinderAvrSphereMeasurable : MeasurableSpace SphereTwo := borel SphereTwo
 private local instance cylinderAvrSphereBorel : BorelSpace SphereTwo := ⟨rfl⟩
 private local instance cylinderAvrProductMeasurable : MeasurableSpace (SphereTwo × ℝ) :=

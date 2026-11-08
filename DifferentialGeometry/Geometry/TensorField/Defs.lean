@@ -60,11 +60,6 @@ noncomputable instance tangentSpaceNormedSpace (x : M) :
     exact norm_smul_le c v
 
 omit [IsManifold I 1 M] in
-instance tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional 𝕜 (TangentSpace I x) := by
-  change FiniteDimensional 𝕜 E
-  infer_instance
-
 omit [IsManifold I 1 M] in
 instance tangentSpace_moduleFree (x : M) :
     Module.Free 𝕜 (TangentSpace I x) := by

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
 
 open Set Metric Manifold
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -46,7 +47,6 @@ theorem exists_isSmoothEmbedding_closedCell_sphere_of_circle
   congr 1
   exact funext hleft
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem exists_two_smooth_disks_sphere_of_circle
     {f : AddCircle (1 : ℝ) → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1}

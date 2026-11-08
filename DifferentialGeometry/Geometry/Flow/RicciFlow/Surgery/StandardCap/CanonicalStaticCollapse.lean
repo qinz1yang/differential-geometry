@@ -19,6 +19,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Separation.Regular
 public import Mathlib.CategoryTheory.Localization.HasLocalization
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -33,7 +34,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev CanonicalStaticCollapse.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ CanonicalStaticCollapse.E3 = 2 + 1) := ⟨by simp⟩
 instance instChartedSpaceCanonicalStaticCollapse {B : ℝ} {hB : 0 < B} :
     ChartedSpace CanonicalStaticCollapse.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB

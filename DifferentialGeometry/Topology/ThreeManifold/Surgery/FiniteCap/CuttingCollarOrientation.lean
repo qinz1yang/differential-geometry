@@ -22,6 +22,7 @@ import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -37,7 +38,6 @@ abbrev CuttingCollarOrientation.S2 := Metric.sphere (0 : CuttingCollarOrientatio
 abbrev CuttingCollarOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev CuttingCollarOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CuttingCollarOrientation.IH := ModelProd CuttingCollarOrientation.E2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ CuttingCollarOrientation.E3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

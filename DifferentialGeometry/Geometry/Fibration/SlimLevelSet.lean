@@ -121,9 +121,7 @@ theorem slim_level (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   set cc := P.slim.centre i.1 hj with hcc
   have hri := hρ i.1
-  have hΔ1 : 1 ≤ Δ := by
-    cases C with
-    | mk hstd _ _ _ _ _ _ _ _ => exact hstd.2.1
+  have hΔ1 : 1 ≤ Δ := C.conditions.std.2.1
   have hΔ0 : (0 : ℝ) < Δ := by linarith only [hΔ1]
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
   have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num

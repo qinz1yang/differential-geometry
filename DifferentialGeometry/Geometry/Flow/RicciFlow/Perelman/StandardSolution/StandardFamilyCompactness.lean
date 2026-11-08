@@ -56,11 +56,6 @@ theorem StandardSolution.exists_subseq_tendsto_restrictOpen {Θ : ℝ} (hΘ : Θ
   rw [metricDerivNormSupOn_restrictOpen]
   exact hj i hi t ht
 
-private local instance (V : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3))) :
-    SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
-
 theorem StandardSolution.exists_subseq_tendsto {Θ : ℝ} (hΘ : Θ < 1)
     (Q : ℕ → StandardSolution) :
     ∃ ρ : ℕ → ℕ, StrictMono ρ ∧ ∃ Q' : StandardSolution, ∀ D : ℝ,

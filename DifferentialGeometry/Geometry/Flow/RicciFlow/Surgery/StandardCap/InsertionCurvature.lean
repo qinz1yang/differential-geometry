@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.PositiveStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InsertionCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionCurvature.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance InsertionCurvature.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ InsertionCurvature.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (B : ℝ) (hAB : 2 * A < B) (η : ℝ) (hη : 0 < η)

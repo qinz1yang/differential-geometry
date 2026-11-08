@@ -39,7 +39,7 @@ macro "withS99% " Hm:ident " as " hE:ident ", " b:term : term =>
       fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) ($Hm).metric x v
     $b)
 
-private def s99ContinuousRiemannianBundle (Hm : FiniteVolumeHyperbolicModel.{u}) :
+private theorem s99ContinuousRiemannianBundle (Hm : FiniteVolumeHyperbolicModel.{u}) :
     letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
       ⟨Hm.metric.toRiemannianMetric⟩
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))

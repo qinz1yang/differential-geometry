@@ -54,8 +54,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-private local instance : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold ThreeModel 2 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
     (G : P.IncomingSlab a s) {c : ℝ} (hac : a < c)

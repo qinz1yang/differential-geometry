@@ -58,7 +58,6 @@ open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-instance NormalizedNeckDatum.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_euclideanSpace_fin⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}

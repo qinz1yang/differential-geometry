@@ -17,8 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [I.Boundaryless]
 
-abbrev FiberModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] : Type _ :=
+abbrev FiberModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Type _ :=
   Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ
 
 theorem exists_diffeomorph_prod_of_globalFlow

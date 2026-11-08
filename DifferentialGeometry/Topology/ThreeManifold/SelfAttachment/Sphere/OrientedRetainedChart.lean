@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientatio
 public import DifferentialGeometry.Topology.Manifold.OrientedBallChartOpenImage
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,8 +20,6 @@ abbrev OrientedRetainedChart.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev OrientedRetainedChart.S2 := Metric.sphere (0 : OrientedRetainedChart.E3) 1
 abbrev OrientedRetainedChart.S3 := Metric.sphere (0 : OrientedRetainedChart.E4) 1
 abbrev OrientedRetainedChart.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ OrientedRetainedChart.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ OrientedRetainedChart.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : OrientedRetainedChart.S3) (a : OrientedRetainedChart.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ OrientedRetainedChart.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrie
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 section
 
 set_option autoImplicit false
@@ -18,7 +20,6 @@ namespace DifferentialGeometry.Topology.Manifold.Attachment
 abbrev RadialCollarDifferential.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RadialCollarDifferential.S2 := Metric.sphere (0 : RadialCollarDifferential.E3) 1
 abbrev RadialCollarDifferential.IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ RadialCollarDifferential.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem mfderiv_radialCollarOrientationMap {L B : ℝ} (hB : 0 < B)
     (q : RadialCollarDifferential.S2 × Ico (0 : ℝ) B)
@@ -76,7 +77,6 @@ namespace DifferentialGeometry.Topology.Manifold.Attachment
 
 abbrev RadialCollarDifferential.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev RadialCollarDifferential.E1 := EuclideanSpace ℝ (Fin 1)
-private local instance : Fact (Module.finrank ℝ RadialCollarDifferential.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem mfderiv_sphere_linear_isometry_coe
     (A : RadialCollarDifferential.E3 ≃ₗᵢ[ℝ] RadialCollarDifferential.E3) (a : RadialCollarDifferential.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ RadialCollarDifferential.S2)

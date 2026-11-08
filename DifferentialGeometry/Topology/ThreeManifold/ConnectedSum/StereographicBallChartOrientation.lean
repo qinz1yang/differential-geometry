@@ -34,6 +34,7 @@ import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Algebra.Group.Defs
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -50,7 +51,6 @@ open DifferentialGeometry.Topology.Manifold
 abbrev StereographicBallChartOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StereographicBallChartOrientation.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StereographicBallChartOrientation.S3 := Metric.sphere (0 : StereographicBallChartOrientation.E4) 1
-local instance instFactStereographicBallChartOrientation : Fact (Module.finrank ℝ StereographicBallChartOrientation.E4 = 3 + 1) := ⟨by simp⟩
 local instance instNegStereographicBallChartOrientation : Neg standardThreeSphere.Carrier := inferInstanceAs (Neg StereographicBallChartOrientation.S3)
 
 theorem exists_oriented_stereographic_ballChart (P : StereographicBallChartOrientation.S3) :

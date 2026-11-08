@@ -153,20 +153,6 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint_window
     exact Lj.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
       hPhi (ht.1.trans_lt htj.2) (hpinch j hf hl) (Ico_subset_Icc_self htj) ht.1
 
-private local instance :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
-  let _ : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorDomain first last hle).isOpen)
-  let _ : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
-
 include hslabs hlast hPhi hc hcs hpinch hpinchFinal in
 theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback_window
     {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -33,10 +33,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Handle DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 local instance instChartedSpaceCanonicalCapChart : ChartedSpace (EuclideanHalfSpace 3)
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBallChartedSpace StandardCap.transitionEnd_pos
@@ -99,7 +99,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev CanonicalCapChart.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ CanonicalCapChart.E3 = 2 + 1) := ⟨by simp⟩
 local instance instChartedSpaceCanonicalCapChartE3 : ChartedSpace (EuclideanHalfSpace 3)
     {x : CanonicalCapChart.E3 // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞
@@ -161,7 +160,6 @@ end CanonicalStaticInsertionWitness
 end DifferentialGeometry.RicciFlow.StandardCap
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 local instance instChartedSpaceCanonicalCapChart2 : ChartedSpace (EuclideanHalfSpace 3)
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBallChartedSpace StandardCap.transitionEnd_pos
@@ -190,7 +188,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev E3Ball := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3Ball = 2 + 1) := ⟨by simp⟩
 local instance instChartedSpaceCanonicalCapChartBall : ChartedSpace (EuclideanHalfSpace 3)
     {x : E3Ball // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞

@@ -22,6 +22,7 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -40,7 +41,6 @@ abbrev NativeCuttingSpheres.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev NativeCuttingSpheres.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev NativeCuttingSpheres.S2 := Metric.sphere (0 : NativeCuttingSpheres.E3) 1
 abbrev NativeCuttingSpheres.Collar (B : ℝ) := NativeCuttingSpheres.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ NativeCuttingSpheres.E3 = 2 + 1) := ⟨by simp⟩
 local instance NativeCuttingSpheres.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeCuttingSpheres.ER IH NativeCuttingSpheres.IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCuttingSpheres.IR) := show Nonempty NativeCuttingSpheres.E2 from inferInstance
 local instance NativeCuttingSpheres.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCuttingSpheres.IH X] [IsManifold NativeCuttingSpheres.IR ∞ X] :

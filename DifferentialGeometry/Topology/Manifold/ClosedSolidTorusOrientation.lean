@@ -37,8 +37,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] finrank_real_complex_fact'
-local instance ClosedSolidTorusOrientation.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
-  ⟨by simp⟩
+open scoped EuclideanSpace
 
 def circleSphereCoordinates :
     Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=

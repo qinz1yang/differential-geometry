@@ -76,3 +76,9 @@ namespace Real
 instance fact_neg_one_lt_one : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 end Real
+
+namespace Real
+
+instance fact_zero_lt_one : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
+
+end Real

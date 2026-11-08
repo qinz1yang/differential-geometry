@@ -47,6 +47,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -61,7 +62,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev ScalarRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScalarRounding.S2 := Metric.sphere (0 : ScalarRounding.E3) 1
-local instance ScalarRounding.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ ScalarRounding.E3 = 2 + 1) := ⟨by simp⟩
 abbrev ScalarRounding.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev ScalarRounding.cylinder := roundCylinderMetric (E := ScalarRounding.E3) (n := 2)
 private abbrev sphereMetric := scaleMetric 2 (by norm_num) (roundMetric (E := ScalarRounding.E3) (n := 2))

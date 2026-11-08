@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapFlows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricTimeBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev CompactCapMetricBounds.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactCapMetricBounds.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactCapMetricBounds.S3 := Metric.sphere (0 : CompactCapMetricBounds.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactCapMetricBounds.E4 = 3 + 1) := ⟨by simp⟩
 
 private theorem closed_comparison {D : RealTimeInterval}
     (S : SolutionOn (I := 𝓡 3) (M := CompactCapMetricBounds.S3) D) (τ K : ℝ) (hτ : 0 ≤ τ) (hK : 0 ≤ K)

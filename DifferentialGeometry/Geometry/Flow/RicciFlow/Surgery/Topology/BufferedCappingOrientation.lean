@@ -36,6 +36,8 @@ import all Mathlib.Topology.Algebra.UniformMulAction
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 section
 
 set_option autoImplicit false
@@ -47,7 +49,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 theorem exists_cap_reparametrization_map_orientation

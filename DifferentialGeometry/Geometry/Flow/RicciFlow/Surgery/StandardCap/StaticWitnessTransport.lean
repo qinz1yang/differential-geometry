@@ -24,6 +24,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,8 +40,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev StaticWitnessTransport.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cap := {x : StaticWitnessTransport.E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ StaticWitnessTransport.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ StaticWitnessTransport.E3) := ⟨by simp⟩
 private local instance : ChartedSpace (EuclideanHalfSpace 3) Cap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ Cap := closedBall_isManifold transitionEnd_pos
 local instance instChartedSpaceStaticWitnessTransport {B : ℝ} {hB : 0 < B} :

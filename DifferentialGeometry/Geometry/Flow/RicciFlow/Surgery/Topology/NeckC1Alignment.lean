@@ -15,29 +15,16 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-private local instance instNeckSphereManifold : IsManifold (𝓡 2) ∞ (Sphere 2) :=
-  inferInstance
-private local instance instNeckSphereT2 : T2Space (Sphere 2) := inferInstance
-private local instance instNeckCylinderManifold : IsManifold NeckCylinderModel ∞ NeckCylinder :=
-  inferInstance
+
 private local instance instNeckCylinderManifoldOne : IsManifold NeckCylinderModel 1 NeckCylinder :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance instNeckCylinderT2 : T2Space NeckCylinder := inferInstance
-local instance NeckC1Alignment.instNeckBufferManifold (δ : ℝ) :
-    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-private local instance instNeckBufferManifoldOne (δ : ℝ) :
-    IsManifold NeckCylinderModel 1 (neckBuffer δ) := IsManifold.of_le (n := ∞) (by decide)
 local instance NeckC1Alignment.instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) := inferInstance
-private local instance instNeckModelNormedAddCommGroup :
-    NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-private local instance instNeckModelNormedSpace :
-    NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckModelCompleteSpace :
     CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckThreeSpaceNormedSpace : NormedSpace ℝ ThreeSpace := inferInstance

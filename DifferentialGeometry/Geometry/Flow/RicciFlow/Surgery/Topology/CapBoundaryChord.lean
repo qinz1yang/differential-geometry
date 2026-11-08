@@ -11,10 +11,10 @@ noncomputable section
 open Bundle Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ENNReal NNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

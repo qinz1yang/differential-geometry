@@ -372,7 +372,6 @@ variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem exists_scalarH1TimeCoordinate_bounds_on_translated_closedBall
     {X Y : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]

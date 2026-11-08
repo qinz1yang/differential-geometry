@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -16,11 +17,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-private local instance : ConnectedSpace (Sphere 2) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
 
 theorem SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}

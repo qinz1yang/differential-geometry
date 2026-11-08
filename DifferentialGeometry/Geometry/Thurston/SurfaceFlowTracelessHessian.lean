@@ -50,12 +50,12 @@ theorem lieDerivMetric_gradFun_eq_two_hessFun
     hessFun_symm_of_boundaryless (I := I) g f.contMDiff x w v]
   ring
 
-def tracelessHessAt [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M)
+def tracelessHessAt (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) : Tensor0SSpace (E := E) (H := H) (I := I) (M := M) 2 x :=
   hessTensorAt g f x - (ΔG g f x / 2) • metricTensor0S g x
 
 omit [T2Space M] [CompactSpace M] in
-theorem tracelessHessAt_vec2 [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M)
+theorem tracelessHessAt_vec2 (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) (v w : TangentSpace I x) :
     tracelessHessAt g f x (vec2 v w) = hessFun g f x v w - ΔG g f x / 2 * g.inner x v w := by
   simp only [tracelessHessAt, sub_apply,

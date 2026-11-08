@@ -20,7 +20,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem exists_tendsto_timeL2_affine_comp
     {X V Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -463,7 +462,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem exists_tendsto_timeL2_affine_comp_timeShift
     {X V Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

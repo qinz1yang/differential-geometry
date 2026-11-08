@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 
@@ -27,9 +28,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-local instance instContinuousSMulPlaneBlock_BAUGC :
-    ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  IsBoundedSMul.continuousSMul
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -251,6 +249,7 @@ theorem BoundaryStageReferences.norm_fderiv_model_slot_le
   · simp only [augmentedBlocks_of_mem _ hi]
     have hd := (hasFDerivAt_boundaryModel (S.boundaryCollar.height i a) (S.rho_pos a).ne' (row a i)
       (eta a a) z).differentiableAt
+    have hcs : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) := IsBoundedSMul.continuousSMul
     rw [show (fun z => planeBlockEmbed (bmBlocks (fun i => S.boundaryCollar.height i a)
         (S.rho a) (row a) (eta a a) i z)) = planeBlockEmbed ∘
         boundaryModel (S.boundaryCollar.height i a) (S.rho a) (row a i) (eta a a) from rfl,

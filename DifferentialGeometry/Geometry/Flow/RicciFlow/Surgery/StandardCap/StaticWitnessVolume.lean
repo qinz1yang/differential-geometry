@@ -149,7 +149,6 @@ private theorem staticWitnessVolume_precision_for_input_error (A : ℝ) (hA : 0 
 section StaticWitnessVolumeGeometry
 private local instance (U : Opens StaticWitnessVolume.E3) : MeasurableSpace U := borel U
 private local instance (U : Opens StaticWitnessVolume.E3) : BorelSpace U := ⟨rfl⟩
-private local instance (U : Opens StaticWitnessVolume.E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

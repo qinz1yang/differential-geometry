@@ -10,8 +10,6 @@ namespace DifferentialGeometry.Topology.Engulfing
 
 open Set _root_.Geometry _root_.Topology
 
-set_option linter.unusedSectionVars false
-
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
@@ -40,7 +38,7 @@ theorem simplicialNeighborhood_finite_faces (K : SimplicialComplex ℝ E)
   classical
   exact hK.subset (simplicialNeighborhood_faces_subset K A)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem subset_simplicialNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) :
     A ∩ K.space ⊆ (simplicialNeighborhood K A).space := by
   classical

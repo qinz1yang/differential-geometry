@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
 @[expose] public section
 
@@ -24,10 +25,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {Time : Type*}
-
-private instance tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional Real (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional Real E)
 
 def gradientAt
     (G : MetricConnectionFamily (I := I) (M := M) Time)

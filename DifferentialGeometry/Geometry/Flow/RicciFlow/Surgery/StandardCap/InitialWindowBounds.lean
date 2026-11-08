@@ -11,6 +11,9 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -147,15 +150,12 @@ theorem exists_uniform_window_coordinate_derivative_bounds
     (iteratedFDeriv ℝ r (chartGramOnE gRef p i j) (extChartAt ThreeModel p x))
   exact hb.trans (add_le_add hd (href () x hxK i j))
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 local instance InitialWindowBounds.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance InitialWindowBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance InitialWindowBounds.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
 private theorem exists_metric_inner_lower_bound_on_closedBall (R : ℝ) :
     ∃ c : ℝ, 0 < c ∧ ∀ x : ThreeSpace, ‖x‖ ≤ R → ∀ v : ThreeSpace,
@@ -277,16 +277,12 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 local instance instChartedSpaceInitialWindowBounds {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInitialWindowBounds {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
 open scoped TopologicalSpace.Opens
 
 theorem exists_uniform_window_scalar_bound :
@@ -354,7 +350,6 @@ end DifferentialGeometry.RicciFlow.StandardCap
 
 open Manifold DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 open scoped TopologicalSpace.Opens
 theorem metricScalarAt_eq_div_of_scaled_inner
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]

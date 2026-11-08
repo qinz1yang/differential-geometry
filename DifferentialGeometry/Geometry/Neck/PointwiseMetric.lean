@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 public import DifferentialGeometry.Geometry.Neck.PointwiseChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.Geometry.Neck
 abbrev PointwiseMetric.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : PointwiseMetric.E3) 1
 abbrev PointwiseMetric.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance PointwiseMetric.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ PointwiseMetric.E3 = 2 + 1) := ⟨by simp⟩
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen PointwiseMetric.IC O.isOpen)

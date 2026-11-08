@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 public import DifferentialGeometry.Geometry.Neck.CapSeparation
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -86,11 +87,6 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
   linarith only
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-private local instance : ConnectedSpace (Sphere 2) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
 
 theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}

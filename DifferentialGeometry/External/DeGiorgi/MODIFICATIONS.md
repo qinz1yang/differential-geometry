@@ -939,3 +939,10 @@ source documentation and attribution remain intact.
 arguments to the updated `Measure.map_smul` API in the affine ball restriction proof.
 The Harnack estimates and public conclusions are unchanged; source documentation and
 attribution remain intact.
+
+### 2026-11-07 — compiled linter repairs (worker packets, round c1)
+
+**Files**:
+- `BallExtension.lean` (packet x-ext-000): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings
+
+**Change**: the remaining compiler warnings and declaration-linter findings of these files removed after native compilation and linting of each file; no conclusion, object, declaration name or module changed. Statement-level changes (removed unused arguments) are recorded as `generalized`/`argdrop` rows of the project's statement gate. Original authors, copyright and license terms are unchanged.

@@ -21,6 +21,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -72,7 +73,6 @@ theorem fixed_regions_properties (A : ℝ) :
   have hxL : ‖x‖ < transitionEnd := (hx.trans_lt hpd).trans (hd.trans_le (min_le_right _ _))
   exact sectionalCurvature_pos hxL u v hplane
 
-private local instance : Fact (Module.finrank ℝ FixedRegions.E3 = 2 + 1) := ⟨by simp⟩
 local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace FixedRegions.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :

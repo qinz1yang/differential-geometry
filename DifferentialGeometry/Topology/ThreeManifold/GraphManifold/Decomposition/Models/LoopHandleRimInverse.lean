@@ -10,8 +10,7 @@ open Set Metric Manifold Module DifferentialGeometry DifferentialGeometry.Topolo
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance handleInverseRank :
-    Fact (finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def loopHandleChart : PartialDiffeomorph 𝓘(ℝ, ModelSpace) (𝓡 3)
     ModelSpace SphereCarrier.{0} ∞ :=

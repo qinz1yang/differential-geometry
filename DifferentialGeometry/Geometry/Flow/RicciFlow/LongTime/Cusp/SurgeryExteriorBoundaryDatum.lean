@@ -101,14 +101,14 @@ def patchSmoothDatumC (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
     (N : ℕ) (hnN : p.n ≤ N) :
     SmoothDatumC F.observation T₀ f N (Ioo p.a p.b ∩ Ici T₀)
       (p.neighborhood : Set Hm.Carrier)
-      (embIdx (towerEmb F.observation p.n N hnN).le p.first)
-      (embIdx (towerEmb F.observation p.n N hnN).le p.last)
+      (embIdx (HistEmb.tower F.observation p.n N hnN).le p.first)
+      (embIdx (HistEmb.tower F.observation p.n N hnN).le p.last)
       (embIdx_le _ p.ordered) where
   toLocalDatum :=
     (patchDatum p (ContinuousMap.id Hm.Carrier) N hnN).mono
       (fun t ht => ht) (fun y hy => hy)
   smooth := by
-    refine (DifferentialGeometry.RicciFlow.LongTime.contMDiff_domMap (towerEmb F.observation p.n N hnN) p.first p.last
+    refine (DifferentialGeometry.RicciFlow.LongTime.contMDiff_domMap (HistEmb.tower F.observation p.n N hnN) p.first p.last
       p.ordered).comp_contMDiffOn (p.smooth.mono ?_)
     rintro ⟨t, y⟩ ⟨ht, hy⟩
     exact ⟨ht.1, hy⟩
@@ -118,8 +118,8 @@ def smoothDatumC_ofPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
     (hN : ∀ k, (p k).n ≤ N) (J : Set ℝ)
     (hJ : ∀ k, J ⊆ Ioo (p k).a (p k).b ∩ Ici T₀)
     (F' L' : Fin ((F.observation.history N).eventCount + 1)) (hFL' : F' ≤ L')
-    (hF : ∀ k, embIdx (towerEmb F.observation (p k).n N (hN k)).le (p k).first ≤ F')
-    (hL : ∀ k, L' ≤ embIdx (towerEmb F.observation (p k).n N (hN k)).le (p k).last)
+    (hF : ∀ k, embIdx (HistEmb.tower F.observation (p k).n N (hN k)).le (p k).first ≤ F')
+    (hL : ∀ k, L' ≤ embIdx (HistEmb.tower F.observation (p k).n N (hN k)).le (p k).last)
     (hst : ∀ t (h0 : 0 ≤ t) (h1 : t ≤ (F.observation.history N).horizon), t ∈ J →
       F' ≤ (F.observation.history N).activeStage ⟨t, h0, h1⟩ ∧
       (F.observation.history N).activeStage ⟨t, h0, h1⟩ ≤ L') :

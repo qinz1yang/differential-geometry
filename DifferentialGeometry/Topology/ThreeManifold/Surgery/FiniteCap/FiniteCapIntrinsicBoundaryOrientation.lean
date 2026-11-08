@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.ClosedBallInducedBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreInducedBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
@@ -30,6 +31,7 @@ import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -47,14 +49,12 @@ abbrev FiniteCapIntrinsicBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev FiniteCapIntrinsicBoundaryOrientation.IH := ModelProd FiniteCapIntrinsicBoundaryOrientation.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCapIntrinsicBoundaryOrientation.S2 := Metric.sphere (0 : FiniteCapIntrinsicBoundaryOrientation.E3) 1
 abbrev FiniteCapIntrinsicBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ FiniteCapIntrinsicBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
 local instance FiniteCapIntrinsicBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary FiniteCapIntrinsicBoundaryOrientation.ER IH FiniteCapIntrinsicBoundaryOrientation.IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH FiniteCapIntrinsicBoundaryOrientation.IR) := show Nonempty FiniteCapIntrinsicBoundaryOrientation.E2 from inferInstance
 local instance FiniteCapIntrinsicBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH X] [IsManifold FiniteCapIntrinsicBoundaryOrientation.IR ∞ X] :
     ChartedSpace FiniteCapIntrinsicBoundaryOrientation.E2 (BoundaryManifold FiniteCapIntrinsicBoundaryOrientation.IR X) := BoundaryManifold.chartedSpace (I := FiniteCapIntrinsicBoundaryOrientation.IR)
 local instance FiniteCapIntrinsicBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH X] [IsManifold FiniteCapIntrinsicBoundaryOrientation.IR ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold FiniteCapIntrinsicBoundaryOrientation.IR X) := BoundaryManifold.isManifold (I := FiniteCapIntrinsicBoundaryOrientation.IR)
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) := show Nonempty FiniteCapIntrinsicBoundaryOrientation.E2 from inferInstance
 local instance instChartedSpaceFiniteCapIntrinsicBoundaryOrientation {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace FiniteCapIntrinsicBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 local instance instIsManifoldFiniteCapIntrinsicBoundaryOrientation {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :

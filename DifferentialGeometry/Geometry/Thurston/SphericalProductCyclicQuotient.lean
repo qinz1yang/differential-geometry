@@ -58,15 +58,13 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "CM" => SpatialNeckCylinderModel
-
-private local instance sphereTwoFinrankFact : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨by simp⟩
 
 universe u
 

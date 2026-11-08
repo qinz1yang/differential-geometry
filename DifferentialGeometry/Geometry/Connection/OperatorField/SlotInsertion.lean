@@ -65,8 +65,7 @@ theorem slotInsertEndoFib_id (s : ℕ) (k : Fin s) (x : M) :
     ContinuousLinearMap.id_apply, Function.update_eq_self]
 
 noncomputable def endoCovariantDerivativeOf
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞] :
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
     CovariantDerivative I (E →L[ℝ] E)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
   DifferentialGeometry.HomConnection.homBundleCovariantDerivative I M
@@ -156,7 +155,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [SigmaCompactSpace M] in
 theorem endoCovariantDerivativeOf_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞]
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (Y : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) (v : TangentSpace I x) :

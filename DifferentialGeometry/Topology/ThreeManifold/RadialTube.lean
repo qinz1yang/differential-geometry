@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
@@ -12,6 +13,7 @@ noncomputable section
 
 open Set Manifold Filter Function
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalTubeSystem
 
@@ -23,8 +25,6 @@ local notation "Sphere" => Metric.sphere (0 : E3) 1
 local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
-private local instance tubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-private local instance sphereDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def tubeProjection : ℝ → Interval := projIcc (-2) 2 (by norm_num)
 

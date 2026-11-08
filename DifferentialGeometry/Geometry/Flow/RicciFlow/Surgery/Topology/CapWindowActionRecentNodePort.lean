@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open DifferentialGeometry.Tensor0SBundle in
 theorem exists_uniform_cap_window_exclusion_of_raw_cap_requests_with_window_scale_bound

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalQuotientBall
 public import DifferentialGeometry.Topology.ThreeManifold.BallSphereSides
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -13,7 +14,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 abbrev ProjectiveCapTrim.E3 := EuclideanSpace ℝ (Fin 3)
-instance instFactProjectiveCapTrim : Fact (Module.finrank ℝ ProjectiveCapTrim.E3 = 2 + 1) := ⟨by norm_num [Module.finrank_fin_fun]⟩
 abbrev ProjectiveCapTrim.E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S2 := sphere (0 : ProjectiveCapTrim.E3) 1
 abbrev ProjectiveCapTrim.S3 := sphere (0 : ProjectiveCapTrim.E4) 1

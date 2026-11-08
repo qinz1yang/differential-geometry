@@ -36,7 +36,7 @@ theorem not_mem_zero_stratum_of_mem_remainder
       zspDomain P.toLocalChartFamily P.zero k Ĉ.E))ᶜ) :
     q ∉ scaledSplittingStratum.{0, 0} ρ hρ β 0 := by
   intro h0
-  obtain ⟨⟨-, -, -, -, -, -, he, -⟩, -, -, -, -, -, -, -, -⟩ := Ĉ.toChain
+  obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.conditions.std
   have hcov := P.zero.covers_stratum h0
   simp only [mem_iUnion] at hcov
   obtain ⟨z, hz, hqz⟩ := hcov

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Fibration.StageChainLater
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputsApplications
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

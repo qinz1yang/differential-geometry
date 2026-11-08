@@ -34,8 +34,6 @@ private local instance : MeasurableSpace C := borel C
 private local instance : BorelSpace C := ⟨rfl⟩
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
-private local instance : LocallyCompactSpace D :=
-  (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 

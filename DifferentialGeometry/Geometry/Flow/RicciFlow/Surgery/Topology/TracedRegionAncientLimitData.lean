@@ -25,7 +25,6 @@ namespace ObservedHistory
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 open scoped TopologicalSpace.Opens
 

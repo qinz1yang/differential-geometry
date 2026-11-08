@@ -50,8 +50,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] finrank_real_complex_fact'
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
-  ⟨by simp⟩
+open scoped EuclideanSpace
 
 abbrev puncturedDisk : TopologicalSpace.Opens (ClosedCell 2) :=
   ⟨{x | x.val ≠ 0}, isOpen_ne_fun continuous_subtype_val continuous_const⟩

@@ -23,6 +23,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
 @[expose] public section
@@ -44,10 +45,6 @@ local notation "M" => S2 × ℝ
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local instance sphereCompact : CompactSpace S2 :=
   isCompact_iff_compactSpace.mp (isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-local instance sphereConnected : ConnectedSpace S2 :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-      (0 : EuclideanSpace ℝ (Fin 3)) zero_le_one)
 def slimSphereMetric : SmoothRiemannianMetric IC M :=
   (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).prod (euclideanMetric (E := ℝ))
 abbrev slimSphereMetricSpace : MetricSpace M := inducedMetricSpace slimSphereMetric

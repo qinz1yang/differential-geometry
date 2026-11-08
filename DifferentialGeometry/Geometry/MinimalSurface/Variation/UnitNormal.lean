@@ -197,8 +197,6 @@ open DifferentialGeometry.Integral.Measure
 
 private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
-private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
-  N.isOpen.locallyCompactSpace
 
 
 variable [T3Space M]

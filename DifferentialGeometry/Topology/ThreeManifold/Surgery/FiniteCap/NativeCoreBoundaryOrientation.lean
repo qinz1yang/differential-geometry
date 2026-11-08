@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCuttingSpheres
 import all Mathlib.Algebra.Group.Action.Pi
@@ -18,6 +19,7 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.LinearAlgebra.Ray
 import all Mathlib.Order.Notation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -36,7 +38,6 @@ abbrev NativeCoreBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev NativeCoreBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev NativeCoreBoundaryOrientation.S2 := Metric.sphere (0 : NativeCoreBoundaryOrientation.E3) 1
 private abbrev Collar (B : ℝ) := NativeCoreBoundaryOrientation.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ NativeCoreBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
 local instance NativeCoreBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeCoreBoundaryOrientation.ER IH IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCoreBoundaryOrientation.IR) := show Nonempty NativeCoreBoundaryOrientation.E2 from inferInstance
 local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreBoundaryOrientation.IH X] [IsManifold IR ∞ X] :
@@ -44,7 +45,6 @@ local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldP
 local instance NativeCoreBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace NativeCoreBoundaryOrientation.IH X] [IsManifold IR ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCoreBoundaryOrientation.IR X) := BoundaryManifold.isManifold (I := NativeCoreBoundaryOrientation.IR)
 abbrev NativeCoreBoundaryOrientation.Ball (L : ℝ) := {x : NativeCoreBoundaryOrientation.E3 // ‖x‖ ≤ L}
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) := show Nonempty NativeCoreBoundaryOrientation.E2 from inferInstance
 local instance NativeCoreBoundaryOrientation.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace NativeCoreBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :

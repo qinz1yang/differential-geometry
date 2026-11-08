@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); unused simp arguments removed; current names for deprecated lemmas. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoGeneral
@@ -222,9 +224,9 @@ theorem word_pair_tail_length_le {b : Bool}
     exact (Monoid.CoprodI.Word.equivPair b).symm_apply_apply w
   change p.tail.toList.length ≤ w.toList.length
   by_cases hp : p.head = 1
-  · rw [Monoid.CoprodI.Word.rcons, dif_pos hp] at hrcons
+  · rw [Monoid.CoprodI.Word.rcons, dite_eq_left hp] at hrcons
     simp [hrcons]
-  · rw [Monoid.CoprodI.Word.rcons, dif_neg hp] at hrcons
+  · rw [Monoid.CoprodI.Word.rcons, dite_eq_right hp] at hrcons
     have hlen : w.toList.length = p.tail.toList.length + 1 := by
       calc
         w.toList.length =
@@ -389,9 +391,11 @@ def binarySumIndex : Sum G H → Bool
   | Sum.inl _ => false
   | Sum.inr _ => true
 
+omit [Group G] [Group H] in
 @[simp] theorem binarySumIndex_inl (g : G) :
     binarySumIndex (G := G) (H := H) (Sum.inl g) = false := rfl
 
+omit [Group G] [Group H] in
 @[simp] theorem binarySumIndex_inr (h : H) :
     binarySumIndex (G := G) (H := H) (Sum.inr h) = true := rfl
 
@@ -400,6 +404,7 @@ def binarySumIndex : Sum G H → Bool
       binarySumIndex a := by
   cases a <;> rfl
 
+omit [Group G] [Group H] in
 @[simp] theorem binarySumIndex_sigma (z : Sigma (binaryFamily G H)) :
     binarySumIndex (G := G) (H := H) (binarySigmaToSum z) = z.1 := by
   cases z with
@@ -660,16 +665,20 @@ def sumToSigma : Sum G H → Sigma (binaryFamily G H)
   | Sum.inl g => ⟨false, g⟩
   | Sum.inr h => ⟨true, h⟩
 
+omit [Group G] [Group H] in
 @[simp] theorem binarySigmaToSum_sumToSigma (a : Sum G H) :
     binarySigmaToSum (G := G) (H := H) (sumToSigma (G := G) (H := H) a) = a := by
   cases a <;> rfl
 
+omit [Group G] [Group H] in
 @[simp] theorem sumToSigma_snd_inl (g : G) :
     (sumToSigma (G := G) (H := H) (Sum.inl g)).2 = g := rfl
 
+omit [Group G] [Group H] in
 @[simp] theorem sumToSigma_snd_inr (h : H) :
     (sumToSigma (G := G) (H := H) (Sum.inr h)).2 = h := rfl
 
+omit [Group G] [Group H] in
 @[simp] theorem sumToSigma_fst (a : Sum G H) :
     (sumToSigma (G := G) (H := H) a).1 =
       binarySumIndex (G := G) (H := H) a := by
@@ -1008,11 +1017,11 @@ theorem nielsenEquivalent_symm {A : Type*} [Group A] {n : ℕ}
           funext k
           by_cases hki : k = i
           · subst k
-            simp [hij, hij.symm]
+            simp [hij.symm]
           · by_cases hkj : k = j
             · subst k
-              simp [hki, hij, hij.symm]
-            · simp [hEq, hki, hkj]
+              simp [hki]
+            · simp [hki]
         rw [hEqBack] at hback
         exact hback
   induction h using Relation.ReflTransGen.trans_induction_on with
@@ -1081,8 +1090,8 @@ theorem nielsenEquivalent_conjugate {A : Type*} [Group A] {n : ℕ}
     funext k
     by_cases hki : k = i
     · subst k
-      simp [y, hij, hij.symm, mul_assoc]
-    · simp [y, hki, hij]
+      simp [y, hij.symm, mul_assoc]
+    · simp [y, hki]
   rw [hEq] at hxyz
   exact hxyz
 

@@ -103,10 +103,10 @@ theorem ratio_original (C : StageChain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
         P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inl j))) (C.E q)) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ 898 / 1000 < P.edge.cutoff j.1 q ∧
       |P.edge.coord j.1 q| < 401 / 100 * Δ := by
-  have hstd := by rcases C with ⟨std, _, _, _, _, _, _, _, _⟩; exact std
+  have hstd := C.conditions.std
   obtain ⟨hΛ, -, -, -, hLΛ, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  have hnum := by rcases C with ⟨_, numbers, _, _, _, _, _, _, _⟩; exact numbers
+  have hnum := C.conditions.numbers
   have hc2 : c 2 ≤ 1 / 512 := hnum.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hc2pos : 0 < c 2 := by
     obtain ⟨h0, h1, h2⟩ := C.accuracy_order
@@ -169,10 +169,10 @@ theorem ratio_height (C : StageChain P Kj Ξ Γ S eg c cw)
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) :
     P.edge.smoothing q / ρ q < 401 / 100 * Δ := by
-  have hstd := by rcases C with ⟨std, _, _, _, _, _, _, _, _⟩; exact std
+  have hstd := C.conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  have hnum := by rcases C with ⟨_, numbers, _, _, _, _, _, _, _⟩; exact numbers
+  have hnum := C.conditions.numbers
   have hc0 : c 0 ≤ 1 / 512 := hnum.2.2.1
   have hc2 : c 2 ≤ 1 / 512 := hnum.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hj := (Set.Finite.mem_toFinset _).mp j.2

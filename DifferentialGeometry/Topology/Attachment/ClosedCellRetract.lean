@@ -14,7 +14,7 @@ open DifferentialGeometry.Topology.Homotopy
 
 universe u
 
-def closedBallCenter (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+def closedBallCenter (E : Type u) [NormedAddCommGroup E] :
     {x : E | ‖x‖ ≤ 1} :=
   ⟨0, by simp⟩
 

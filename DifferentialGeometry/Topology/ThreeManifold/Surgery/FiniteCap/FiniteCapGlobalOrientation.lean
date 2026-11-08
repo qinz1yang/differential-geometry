@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Cutt
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOverlapCoordinates
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCapGlobalOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapGlobalOrientation.S2 := Metric.sphere (0 : FiniteCapGlobalOrientation.E3) 1
 abbrev FiniteCapGlobalOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ FiniteCapGlobalOrientation.E3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]

@@ -13,8 +13,6 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-private instance euclideanFourFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners Real E H}
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

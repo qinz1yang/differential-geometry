@@ -38,12 +38,12 @@ noncomputable section
 open Set Function Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private local instance ballFillFact : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 theorem eq_ball_of_frontier_eq_sphere {W : Set E3} (hW : IsOpen W)
     (hbd : Bornology.IsBounded W) (hconn : IsPreconnected W) (hne : W.Nonempty)

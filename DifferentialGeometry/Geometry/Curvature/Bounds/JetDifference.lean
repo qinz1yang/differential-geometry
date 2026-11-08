@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ConnectionChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 @[expose] public section
 

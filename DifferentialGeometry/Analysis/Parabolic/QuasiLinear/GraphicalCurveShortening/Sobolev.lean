@@ -100,7 +100,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem linear_add_mem_ball_of_closedBall
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

@@ -18,8 +18,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private instance neckOuterSphereDimension : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
-  ⟨by simp [ThreeSpace]⟩
 
 private theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
     ∃ gamma : ℝ → Sphere 2, gamma 0 = x ∧ gamma 1 = y ∧

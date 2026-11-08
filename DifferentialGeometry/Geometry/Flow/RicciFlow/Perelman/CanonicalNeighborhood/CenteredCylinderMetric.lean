@@ -11,13 +11,12 @@ noncomputable section
 
 open Bundle
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
-private local instance sphereTwoDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem scalarOneShrinkingCylinderMetric_pullback_lineTranslation
     (t : ℝ) (ht : t < 1) (c : ℝ) :

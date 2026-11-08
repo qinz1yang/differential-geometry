@@ -183,11 +183,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless]
 
-private instance Alternating.alternatingModelFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ E)).finiteDimensional_of_finite
-
 theorem map_parallelTransportLinearEquivBetween_alternating
     (k : ℕ)
     (S : ContMDiffVectorSubbundle (I := I) (F := E [⋀^Fin k]→L[ℝ] ℝ)

@@ -182,7 +182,6 @@ open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open _root_.AddCircle
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 attribute [local instance] _root_.AddCircle.vectorTensorHsNormedSpace
 
 private theorem exists_tendsto_forcing_lift_of_duhamel_equation

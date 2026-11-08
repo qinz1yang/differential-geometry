@@ -11,6 +11,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -26,12 +27,12 @@ open scoped Manifold Topology
 
 namespace DifferentialGeometry
 
-def radialAnnulusProfile {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+def radialAnnulusProfile {E : Type*} [NormedAddCommGroup E]
     (a b : ℝ) (x : E) : ℝ :=
   (‖x‖ ^ 2 - a ^ 2) * (‖x‖ ^ 2 - b ^ 2)
 
 theorem radialAnnulus_profile_eq_zero_iff {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x : E} :
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x : E} :
     radialAnnulusProfile a b x = 0 ↔ ‖x‖ = a ∨ ‖x‖ = b := by
   constructor
   · intro h
@@ -45,7 +46,7 @@ theorem radialAnnulus_profile_eq_zero_iff {E : Type*} [NormedAddCommGroup E]
     · simp [radialAnnulusProfile, h]
 
 theorem radialAnnulus_profile_nonpos_iff {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x : E} :
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x : E} :
     radialAnnulusProfile a b x ≤ 0 ↔ (‖x‖ - a) * (‖x‖ - b) ≤ 0 := by
   have hpa : 0 < ‖x‖ + a := by linarith [norm_nonneg x]
   have hpb : 0 < ‖x‖ + b := by linarith [norm_nonneg x]
@@ -62,7 +63,7 @@ theorem radialAnnulus_profile_nonpos_iff {E : Type*} [NormedAddCommGroup E]
     exact mul_nonpos_of_nonpos_of_nonneg h hp.le
 
 theorem radialAnnulus_profile_nonpos_iff_bounds {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] {a b : ℝ} (ha : 0 < a) (hab : a < b) {x : E} :
+    {a b : ℝ} (ha : 0 < a) (hab : a < b) {x : E} :
     radialAnnulusProfile a b x ≤ 0 ↔ a ≤ ‖x‖ ∧ ‖x‖ ≤ b := by
   rw [radialAnnulus_profile_nonpos_iff ha (lt_trans ha hab)]
   constructor
@@ -246,11 +247,11 @@ theorem frontier_radialAnnulus {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     · rw [h]
       exact ⟨⟨hab.le, le_rfl⟩, fun hc => (lt_irrefl b) hc.2⟩
 
-def sphereProdAnnulusCylinder {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def sphereProdAnnulusCylinder {E : Type*} [NormedAddCommGroup E]
     (r : ℝ) : Opens (Metric.sphere (0 : E) 1 × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < r}, isOpen_Ioo.preimage continuous_snd⟩
 
-def sphereProdAnnulus {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def sphereProdAnnulus {E : Type*} [NormedAddCommGroup E]
     (L r : ℝ) : Opens E :=
   ⟨{x | L < ‖x‖ ∧ ‖x‖ < L + r},
     (isOpen_lt continuous_const continuous_norm).inter
@@ -273,7 +274,7 @@ def sphereProdAnnulusRadial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
       (add_lt_add_iff_left L).mpr q.property.2⟩⟩
 
 theorem sphereProdAnnulus_point_ne_zero {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {L r : ℝ} (hL : 0 < L)
+    {L r : ℝ} (hL : 0 < L)
     (x : sphereProdAnnulus (E := E) L r) : x.val ≠ 0 :=
   norm_pos_iff.mp (hL.trans x.property.1)
 
@@ -354,7 +355,7 @@ theorem sphereProdAnnulusRadialBack_smooth {E : Type*} [NormedAddCommGroup E]
   exact hy.prodMk (hn.sub contMDiff_const)
 
 noncomputable def sphereProdAnnulusDiffeomorph {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    [InnerProductSpace ℝ E] {n : ℕ}
     [Fact (Module.finrank ℝ E = n + 1)] (L r : ℝ) (hL : 0 < L) :
     Diffeomorph ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ, E)
       (sphereProdAnnulusCylinder (E := E) r) (sphereProdAnnulus (E := E) L r) ∞ where
@@ -367,13 +368,13 @@ noncomputable def sphereProdAnnulusDiffeomorph {E : Type*} [NormedAddCommGroup E
   contMDiff_invFun := sphereProdAnnulusRadialBack_smooth hL r
 
 theorem sphereProdAnnulusDiffeomorph_apply {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    [InnerProductSpace ℝ E] {n : ℕ}
     [Fact (Module.finrank ℝ E = n + 1)] {L r : ℝ} (hL : 0 < L)
     (q : sphereProdAnnulusCylinder (E := E) r) :
     (sphereProdAnnulusDiffeomorph (E := E) (n := n) L r hL q).val = (L + q.val.2) • q.val.1.val := rfl
 
 theorem sphereProdAnnulusDiffeomorph_symm_direction {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    [InnerProductSpace ℝ E] {n : ℕ}
     [Fact (Module.finrank ℝ E = n + 1)] {L r : ℝ} (hL : 0 < L)
     (x : sphereProdAnnulus (E := E) L r) :
     ((sphereProdAnnulusDiffeomorph (E := E) (n := n) L r hL).symm x).val.1.val =
@@ -381,7 +382,7 @@ theorem sphereProdAnnulusDiffeomorph_symm_direction {E : Type*} [NormedAddCommGr
   sphereProdAnnulus_back_direction hL x
 
 theorem sphereProdAnnulusDiffeomorph_symm_height {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    [InnerProductSpace ℝ E] {n : ℕ}
     [Fact (Module.finrank ℝ E = n + 1)] {L r : ℝ} (hL : 0 < L)
     (x : sphereProdAnnulus (E := E) L r) :
     ((sphereProdAnnulusDiffeomorph (E := E) (n := n) L r hL).symm x).val.2 = ‖x.val‖ - L := rfl
@@ -389,8 +390,6 @@ theorem sphereProdAnnulusDiffeomorph_symm_height {E : Type*} [NormedAddCommGroup
 
 abbrev RadialAnnulusE2 := EuclideanSpace ℝ (Fin 2)
 
-private instance radialAnnulusE2Finrank : Fact (Module.finrank ℝ RadialAnnulusE2 = 1 + 1) :=
-  ⟨by simp⟩
 
 def radialAnnulusSet (a b : ℝ) : Set RadialAnnulusE2 :=
   {x | radialAnnulusProfile (E := RadialAnnulusE2) a b x ≤ 0}
@@ -583,7 +582,7 @@ theorem radialAnnulusProdDiffeomorph_symm_height {a b : ℝ} (ha : 0 < a) (hab :
 namespace Geometry.Metric
 
 noncomputable def sphereProdAnnulusDiffeomorph {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    [InnerProductSpace ℝ E] {n : ℕ}
     [Fact (Module.finrank ℝ E = n + 1)] (L r : ℝ) (hL : 0 < L) :
     Diffeomorph ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ, E)
       (sphereProdAnnulusCylinder (E := E) r) (sphereProdAnnulus (E := E) L r) ∞ :=

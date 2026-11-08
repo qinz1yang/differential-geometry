@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.Topology
 abbrev SphereLinearIsometry.W4 := EuclideanSpace ℝ (Fin 4)
 abbrev T3 := Metric.sphere (0 : SphereLinearIsometry.W4) 1
 
-private local instance instSphereFact : Fact (Module.finrank ℝ SphereLinearIsometry.W4 = 3 + 1) := ⟨by simp⟩
 
 noncomputable def sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.W4 ≃ₗᵢ[ℝ] SphereLinearIsometry.W4) :
     T3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ T3 where

@@ -467,7 +467,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 variable {ι : Type*} [Fintype ι]
 
 private theorem affineHeatEquation_norm_le

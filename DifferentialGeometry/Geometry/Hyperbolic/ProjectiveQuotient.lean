@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
@@ -22,7 +23,6 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 private theorem mfderiv_proj_comp
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H}

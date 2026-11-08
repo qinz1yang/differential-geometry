@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreUniformRecords
 
 @[expose] public section
 
@@ -14,6 +16,52 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
+
+private def scaffoldDeepRadius : ℝ :=
+  min (min (standardCapL / 2) (standardCapRadiusOfZ (-2) / 2)) (1 / 2)
+
+private theorem scaffoldDeepRadius_pos : 0 < scaffoldDeepRadius :=
+  lt_min (lt_min (half_pos standardCapL_pos) (half_pos (Function.invFun
+    standardCapConformalCoordinate (-2 : ℝ)).2)) (by norm_num)
+
+private def standardCapScaffoldWitness : StaticCapScaffold where
+  collarLength := 1
+  collar_pos := one_pos
+  positiveRadius := scaffoldDeepRadius / 2
+  deepRadius := scaffoldDeepRadius
+  positiveRadius_pos := half_pos scaffoldDeepRadius_pos
+  positive_lt_deep := half_lt_self scaffoldDeepRadius_pos
+  deep_lt_one := (min_le_right _ _).trans_lt (by norm_num)
+  deep_lt_cap := ((min_le_left _ _).trans (min_le_left _ _)).trans_lt
+    (half_lt_self standardCapL_pos)
+  deep_tip_side := by
+    rw [mul_one]
+    exact ((min_le_left _ _).trans (min_le_right _ _)).trans_lt
+      (half_lt_self (Function.invFun standardCapConformalCoordinate (-2 : ℝ)).2)
+
+theorem nonempty_cutoffParameters : Nonempty CutoffParameters :=
+  ⟨{ delta := fun _ => 1 / 2
+     neckRadius := fun _ => 1
+     protectedRadius := fun _ => 1
+     delta_pos := fun _ _ => by norm_num
+     delta_lt_one := fun _ _ => by norm_num
+     neckRadius_pos := fun _ _ => one_pos
+     protectedRadius_pos := fun _ _ => one_pos
+     fixed := standardCapScaffoldWitness
+     modelRadius := 1
+     modelRadius_pos := one_pos
+     modelOrder := 0
+     modelAccuracy := 1
+     modelAccuracy_pos := one_pos
+     recenterConstant := 4
+     recenterConstant_ge_four := le_rfl }⟩
+
+def HasSurgeryContinuationTower (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+  ∃ (T : RetainedCoreObservationTower P g) (parameters : ℝ → CutoffParameters)
+    (_cutoff : ∀ (b : ℝ) (hb : 0 < b),
+      ∀ i : Fin (T.toObservationTower.observe b hb.le).eventCount,
+        GeometricCutoffRecord (T.toObservationTower.observe b hb.le) i (parameters b)),
+    T.hasBoundaryFrameReversing ∧ T.hasPoincareStandardDiscarded
 
 namespace ObservationTower
 

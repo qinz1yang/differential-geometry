@@ -13,6 +13,7 @@ noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set Topology
 open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -32,8 +33,6 @@ private theorem exists_first_exit_of_leaves
     DifferentialGeometry.exists_first_exit_frontier hK hu0 hγu h0 huleave
   exact ⟨t, ⟨ht.1, ht.2.trans hu.2⟩, hstay, hfront⟩
 
-private local instance neckExitSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

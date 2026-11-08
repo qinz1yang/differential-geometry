@@ -49,7 +49,7 @@ private theorem gram_det_conjugate (g h : SmoothRiemannianMetric I M)
     Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, LinearMap.det_toMatrix, ← hmat g]
   ring
 
-omit sM in
+omit hM sM in
 private theorem warped_pullback_density (hF : Module.finrank ℝ F = 2)
     (hE : Module.finrank ℝ E = 3) (h : SmoothRiemannianMetric J N)
     (w : ℝ → ℝ) (hw : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ w)

@@ -21,8 +21,6 @@ universe u
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (capWindowSpatialSigmaCompact)
-attribute [local instance] capWindowSpatialSigmaCompact
 
 namespace RetainedCoreHistory
 

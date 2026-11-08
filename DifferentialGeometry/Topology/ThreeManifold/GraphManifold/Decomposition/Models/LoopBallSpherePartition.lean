@@ -12,13 +12,11 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology InnerProductSpace
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance spherePartitionRank2 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩
+open scoped EuclideanSpace
 
-private local instance spherePartitionRank3 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2+1) := ⟨by simp⟩
 
 private local instance spherePartitionCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 
 abbrev ScalarHarnack.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ ScalarHarnack.E3) := ⟨by simp⟩
 
 private theorem PartialStandardSolution.harnack_curvature_bound
     (S : PartialStandardSolution) :

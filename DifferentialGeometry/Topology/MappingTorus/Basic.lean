@@ -11,15 +11,15 @@ namespace DifferentialGeometry.Topology
 
 open Function Set
 
-def mappingTorusRel {X : Type*} [TopologicalSpace X] (f : X → X) :
+def mappingTorusRel {X : Type*} (f : X → X) :
     X × Set.Icc (0 : ℝ) 1 → X × Set.Icc (0 : ℝ) 1 → Prop :=
   fun p q => (p.2 : ℝ) = 1 ∧ (q.2 : ℝ) = 0 ∧ q.1 = f p.1
 
-def mappingTorusSetoid {X : Type*} [TopologicalSpace X] (f : X → X) :
+def mappingTorusSetoid {X : Type*} (f : X → X) :
     Setoid (X × Set.Icc (0 : ℝ) 1) :=
   Relation.EqvGen.setoid (mappingTorusRel f)
 
-abbrev MappingTorus {X : Type*} [TopologicalSpace X] (f : X → X) :=
+abbrev MappingTorus {X : Type*} (f : X → X) :=
   Quotient (mappingTorusSetoid f)
 
 def mappingTorusToCircle {X : Type*} [TopologicalSpace X] (Phi : ℝ → X ≃ₜ X) :

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
@@ -301,7 +302,6 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
     rw [← hc, hF₀symm]
     exact c.2
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def bufferedEquivCollar :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯

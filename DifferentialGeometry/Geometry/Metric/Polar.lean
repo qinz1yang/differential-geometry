@@ -7,6 +7,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,7 +22,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev Polar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Polar.Sphere2 := Metric.sphere (0 : Polar.E3) 1
 
-local instance Polar.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ Polar.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem metric_polar_pullback (q : Polar.Sphere2 × ℝ) (hq : 0 < q.2)
     (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :

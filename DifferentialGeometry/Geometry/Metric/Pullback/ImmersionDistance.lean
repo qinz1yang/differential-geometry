@@ -24,6 +24,7 @@ variable {E F H G M N : Type*}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [T2Space M] in
 theorem riemannianEDistOf_le_pullback
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I J f x)) (x y : M) :

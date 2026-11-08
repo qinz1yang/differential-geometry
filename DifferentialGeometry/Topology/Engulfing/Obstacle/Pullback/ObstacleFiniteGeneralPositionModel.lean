@@ -11,8 +11,6 @@ open Set _root_.Geometry _root_.Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E : Type*} [DecidableEq E]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n d p : ℕ} {ε : ℝ} {K L : SimplicialComplex ℝ E}
@@ -27,8 +25,10 @@ def totalRawMap : E → EuclideanSpace ℝ (Fin n) := by
   classical
   exact fun x => if hx : x ∈ K.space then a.rawMap ⟨x, hx⟩ else 0
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem totalRawMap_subtype (x : K.space) : a.totalRawMap x.val = a.rawMap x := by
   simp only [totalRawMap, dite_eq_left x.property]
+omit [FiniteDimensional ℝ E] in
 theorem totalRawMap_image {S : Set E} (hS : S ⊆ K.space) :
     a.totalRawMap '' S = a.rawMap '' {x : K.space | x.val ∈ S} := by
   apply Subset.antisymm
@@ -43,6 +43,7 @@ namespace ObstaclePullbackModel
 
 variable {a : RelativeGeneralPositionApproximation K L T f d p ε} (m : ObstaclePullbackModel a)
 
+omit [FiniteDimensional ℝ E] in
 def toFiniteGeneralPositionFaceModel : FiniteGeneralPositionFaceModel m.source a.totalRawMap := by
   classical
   choose t ht hinverse hcard himage using fun s : m.source.faces => m.face_image s.val s.property
@@ -67,16 +68,20 @@ def toFiniteGeneralPositionFaceModel : FiniteGeneralPositionFaceModel m.source a
     rw [hinverse s, hinverse u] at h
     exact h
 
+omit [FiniteDimensional ℝ E] in
 theorem toFiniteGeneralPositionFaceModel_face_mem_source (s : m.source.faces) :
     (m.toFiniteGeneralPositionFaceModel.face s).val ∈ a.augmentation.sourceImage.faces :=
   (Classical.choose_spec (m.face_image s.val s.property)).1
 
+omit [FiniteDimensional ℝ E] in
 theorem toFiniteGeneralPositionFaceModel_face_inverse (s : m.source.faces) :
     (m.toFiniteGeneralPositionFaceModel.face s).val.image m.inverse = s.val :=
   (Classical.choose_spec (m.face_image s.val s.property)).2.1
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem toFiniteGeneralPositionFaceModel_joint : m.toFiniteGeneralPositionFaceModel.joint = a.augmentation.joint := rfl
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem toFiniteGeneralPositionFaceModel_vertices : m.toFiniteGeneralPositionFaceModel.vertices = a.vertices := rfl
 
 end ObstaclePullbackModel

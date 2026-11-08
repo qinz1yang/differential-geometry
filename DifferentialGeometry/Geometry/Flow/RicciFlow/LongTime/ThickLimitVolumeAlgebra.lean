@@ -19,6 +19,7 @@ section Algebra
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
+omit [SigmaCompactSpace M] in
 theorem scalar_of_ricciEq (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
     (h : RicciEqualsMetricMultiple g c) (p : M) :
     metricScalarAt g p = 3 * c := by
@@ -33,6 +34,7 @@ theorem scalar_of_ricciEq (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
   simp only [ite_true]
   ring
 
+omit [SigmaCompactSpace M] in
 theorem ricciEq_constSec (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ)
     (h : RicciEqualsMetricMultiple g c) :
     hasConstantSectionalCurvature g (c / 2) := by

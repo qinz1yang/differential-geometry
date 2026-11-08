@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Core
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,8 +19,6 @@ abbrev RetainedChart.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev RetainedChart.S2 := Metric.sphere (0 : RetainedChart.E3) 1
 abbrev RetainedChart.S3 := Metric.sphere (0 : RetainedChart.E4) 1
 abbrev RetainedChart.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ RetainedChart.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ RetainedChart.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : RetainedChart.S3) (a : RetainedChart.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ RetainedChart.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

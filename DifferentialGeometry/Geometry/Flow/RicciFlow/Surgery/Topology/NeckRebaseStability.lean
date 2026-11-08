@@ -357,7 +357,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem neck_time_difference_field_eq_of_metric_towers
     {δ c : ℝ} (hc : c < 0)
@@ -408,7 +407,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed)
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem strict_tower_difference_bound
     {δ ε η c : ℝ} (hc : c < -1) (hη : η < ε)
@@ -579,7 +577,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private local instance (U : Opens NeckCylinder) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -1146,7 +1143,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Perelman.KappaSolutions
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem strongNeckBackgroundMetric_eq_cylinder (ε s : ℝ) (hs : s ≤ 0) :
     strongNeckBackgroundMetric ε s =

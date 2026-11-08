@@ -84,7 +84,7 @@ variable {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
   [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B]
   [Inhabited A] [Inhabited B]
 
-private def pointVal (X : Type*) [TopologicalSpace X] [Inhabited X] (x : OnePoint X) : X :=
+private def pointVal (X : Type*) [Inhabited X] (x : OnePoint X) : X :=
   x.elim default id
 
 private theorem continuousAt_pointVal (X : Type*) [TopologicalSpace X] [Inhabited X]

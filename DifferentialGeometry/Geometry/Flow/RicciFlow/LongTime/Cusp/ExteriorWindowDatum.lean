@@ -111,15 +111,15 @@ def patchSmoothDatum (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
     (N : ℕ) (hnN : p.n ≤ N) :
     SmoothDatum F.observation T₀ f N (Ioo p.a p.b ∩ Ioi T₀)
       (p.neighborhood : Set Hm.Carrier)
-      (embIdx (towerEmb F.observation p.n N hnN).le p.first)
-      (embIdx (towerEmb F.observation p.n N hnN).le p.last)
+      (embIdx (HistEmb.tower F.observation p.n N hnN).le p.first)
+      (embIdx (HistEmb.tower F.observation p.n N hnN).le p.last)
       (embIdx_le _ p.ordered) where
   toLocalDatum :=
     (patchDatum p (ContinuousMap.id Hm.Carrier) N hnN).mono
       (fun t ht => ⟨ht.1, mem_Ici.mpr (le_of_lt ht.2)⟩) (fun y hy => hy)
   isOpen_J := isOpen_Ioo.inter isOpen_Ioi
   smooth := by
-    refine (DifferentialGeometry.RicciFlow.LongTime.contMDiff_domMap (towerEmb F.observation p.n N hnN) p.first p.last
+    refine (DifferentialGeometry.RicciFlow.LongTime.contMDiff_domMap (HistEmb.tower F.observation p.n N hnN) p.first p.last
       p.ordered).comp_contMDiffOn (p.smooth.mono ?_)
     rintro ⟨t, y⟩ ⟨ht, hy⟩
     exact ⟨ht.1, hy⟩

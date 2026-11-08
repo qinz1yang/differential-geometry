@@ -233,24 +233,26 @@ theorem chain_row_reordered (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν
   let planeF : Fin 3 → Plane := ![plane₀, plane₁, plane₂]
   have hθt2 : θt ^ 2 < 1 := by nlinarith only [mul_lt_mul_of_pos_left hθt1 hθt, hθt1]
   refine ⟨({
-    std := by
-      exact ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, (f24.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num : (0 : ℝ) ≤ 1000))).trans
-        (by norm_num : (1 : ℝ) / 1000 ≤ 1 / 100),
-        ⟨f10, (f11.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num : (0 : ℝ) ≤ 1000))).trans
-        (by norm_num : (1 : ℝ) / 1000 ≤ 1)⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
-        ⟨hεr0, (f28.trans (div_le_div_of_nonneg_right hθt1.le (by norm_num : (0 : ℝ) ≤ 100))).trans
-        (by norm_num : (1 : ℝ) / 100 ≤ 1)⟩⟩
-    numbers := by
-      exact hnum
     sel := by
       exact sel
-    hsel := by
-      exact hsel
     plane := by
       exact planeF
-    test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
-    test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
-    test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    conditions := {
+      std := by
+        exact ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, (f24.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num : (0 : ℝ) ≤ 1000))).trans
+          (by norm_num : (1 : ℝ) / 1000 ≤ 1 / 100),
+          ⟨f10, (f11.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num : (0 : ℝ) ≤ 1000))).trans
+          (by norm_num : (1 : ℝ) / 1000 ≤ 1)⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
+          ⟨hεr0, (f28.trans (div_le_div_of_nonneg_right hθt1.le (by norm_num : (0 : ℝ) ≤ 100))).trans
+          (by norm_num : (1 : ℝ) / 100 ≤ 1)⟩⟩
+      numbers := by
+        exact hnum
+      hsel := by
+        exact hsel
+      test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
+      test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
+      test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    }
     slot := by
       exact fun st => match st with
         | ⟨0, _⟩ => .active O₀

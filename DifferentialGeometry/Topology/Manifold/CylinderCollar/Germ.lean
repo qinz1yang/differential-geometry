@@ -14,6 +14,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -27,7 +28,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 abbrev Germ.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Germ.S2 := Metric.sphere (0 : Germ.E3) 1
-private local instance : Fact (Module.finrank ℝ Germ.E3 = 2 + 1) := ⟨by simp⟩
 
 private def puncturedDiffeomorph (F : Germ.E3 ≃ₘ[ℝ] Germ.E3) (hF : F 0 = 0) :
     puncturedSpace Germ.E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ puncturedSpace Germ.E3 where

@@ -33,7 +33,7 @@ open TopologicalSpace
 omit [SigmaCompactSpace M] in
 theorem tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
     [T2Space N]
-    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 1 N] [IsManifold I 2 N] (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞)) {V : Opens M}
+    [IsManifold I 1 M] [IsManifold I 1 N] (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞)) {V : Opens M}
     (hV : (V : Set M) ⊆ Φ.source)
     (g' : SmoothRiemannianMetric I N)
     (δN : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)

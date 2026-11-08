@@ -24,9 +24,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance sphereTwoDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 theorem AncientCylinderBranch.not_compactSpace
     (h : AncientCylinderBranch F) : ¬ CompactSpace F.M := by
   intro hcompact

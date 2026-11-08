@@ -62,12 +62,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-private local instance terminalSigmaCompact : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
-private local instance terminalC2 : IsManifold ThreeModel 2 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def TerminalLimitMetric.extendedMetric (L : G.TerminalLimitMetric) (t : ℝ) :
     SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=

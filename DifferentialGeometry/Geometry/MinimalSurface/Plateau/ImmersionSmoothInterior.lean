@@ -34,6 +34,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
+omit [T2Space M] in
 theorem diskMapEnergyDensity_pullback_immersion
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
@@ -52,6 +53,7 @@ theorem diskMapEnergyDensity_pullback_immersion
     rfl
   simp only [diskMapEnergyDensity, hinner]
 
+omit [T2Space M] in
 theorem riemannianDiskArea_pullback_immersion_of_smoothInterior
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
@@ -64,6 +66,7 @@ theorem riemannianDiskArea_pullback_immersion_of_smoothInterior
   exact riemannianAreaDensity_pullback_immersion g p hp himm
     ((hu.contMDiffAt (Metric.isOpen_ball.mem_nhds hz)).mdifferentiableAt (by simp))
 
+omit [T2Space M] in
 theorem diskMapEnergyDensity_pullback_immersion_ae_of_smoothInterior
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
@@ -76,6 +79,7 @@ theorem diskMapEnergyDensity_pullback_immersion_ae_of_smoothInterior
   exact diskMapEnergyDensity_pullback_immersion g p hp himm
     ((hu.contMDiffAt (Metric.isOpen_ball.mem_nhds hz)).mdifferentiableAt (by simp))
 
+omit [T2Space M] in
 theorem integrableOn_diskMapEnergyDensity_pullback_immersion_iff_of_smoothInterior
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)

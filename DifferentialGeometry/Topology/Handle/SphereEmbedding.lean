@@ -49,8 +49,7 @@ namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-private local instance (k : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_partialDiffeomorph_extension_closedCell_sphere (m : ℕ)
     {u : ClosedCell (m + 1) →

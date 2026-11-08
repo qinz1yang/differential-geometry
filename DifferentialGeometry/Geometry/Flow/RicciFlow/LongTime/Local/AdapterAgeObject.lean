@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Basic
@@ -108,9 +109,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 private local instance stageSecondCountable_P6N : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-private local instance opensLocallyCompact_P6N (U : TopologicalSpace.Opens P.Carrier) :
-    LocallyCompactSpace U :=
-  ChartedSpace.locallyCompactSpace ThreeSpace U
 
 private theorem cast_val_heq_P6N {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
     (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric ThreeModel U → Prop)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
 public import DifferentialGeometry.Geometry.Metric.CompactDoublePatch
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoublePatchCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoublePatchCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoublePatchCurvature.S3 := Metric.sphere (0 : CompactDoublePatchCurvature.E4) 1
-private local instance : Fact (Module.finrank ℝ CompactDoublePatchCurvature.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem normSq_iterCov_compactDoublePatchedMetric_capMap (north : CompactDoublePatchCurvature.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) CompactDoublePatchCurvature.E3)

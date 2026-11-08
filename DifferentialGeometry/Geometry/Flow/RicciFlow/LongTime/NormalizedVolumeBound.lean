@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -13,11 +14,7 @@ open DifferentialGeometry.RicciFlow.LongTime
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-private local instance sigmaCompactTRO_UC {Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : Q.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem normalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :

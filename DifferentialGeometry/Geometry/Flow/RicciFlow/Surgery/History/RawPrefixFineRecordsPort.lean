@@ -13,7 +13,7 @@ open scoped Manifold ContDiff BigOperators NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-def rawPrefix_trans {H J K : RetainedCoreHistory.{u}}
+theorem rawPrefix_trans {H J K : RetainedCoreHistory.{u}}
     (I : RawInitialPrefix H J) (I' : RawInitialPrefix J K) : RawInitialPrefix H K where
   count_le := I.count_le.trans I'.count_le
   time_eq j := (I'.time_eq (j.castLE (Nat.succ_le_succ I.count_le))).trans (I.time_eq j)
@@ -207,7 +207,7 @@ theorem exists_uniform_expiry_of_original_fine_prefix
     dsimp only [T] at ht
     linarith [abs_nonneg H.horizon]
 
-def rawPrefixOfLE {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem rawPrefix_of_le {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
     (m n : ℕ) (hmn : m ≤ n) : RawInitialPrefix (F.tower.history m) (F.tower.history n) := by

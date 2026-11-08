@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Submanifold
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-abbrev puncturedUnitSphere (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
+abbrev puncturedUnitSphere (E : Type*) [NormedAddCommGroup E] :
     TopologicalSpace.Opens E :=
   ⟨{y | y ≠ 0}, isOpen_compl_singleton⟩
 

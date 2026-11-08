@@ -14,6 +14,7 @@ noncomputable section
 
 open Bundle Manifold Metric Module Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -24,9 +25,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private instance euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
 
 theorem solitonModelCovering_roundTwoSphere_deck_eq_one_or_antipodal
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}

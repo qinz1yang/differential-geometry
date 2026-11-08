@@ -62,12 +62,7 @@ private theorem tube_system_eq_of_trace_heq
   cases eq_of_heq h
   rfl
 
-private local instance terminalRegularOpen_sigmaCompactSpace
-    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem volume_add_real_card_debit_le
     {X ι : Type v} (hIndex : X = ι)

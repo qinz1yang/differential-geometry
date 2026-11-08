@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

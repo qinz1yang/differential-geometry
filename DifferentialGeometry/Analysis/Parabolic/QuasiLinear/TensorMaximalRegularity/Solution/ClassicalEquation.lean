@@ -39,7 +39,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem exists_strongPair_of_classical_scalar_equation
     {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]

@@ -11,8 +11,6 @@ open Set _root_.Geometry _root_.Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E : Type*} [DecidableEq E]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n d p : ℕ}
@@ -39,7 +37,7 @@ theorem correctedInterpolant_image_subcomplex
     refine ⟨x, J.convexHull_subset_space hs hx, ?_⟩
     exact congrArg H he
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem ObstacleAugmentation.exists_approximation
     {K L : SimplicialComplex ℝ E}
     {T : SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))}

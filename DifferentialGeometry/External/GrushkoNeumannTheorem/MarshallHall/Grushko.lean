@@ -1,5 +1,7 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `simp` for `simpa` where `simp` closes the goal. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. -/
 module
 
 public import Mathlib.GroupTheory.Coprod.Basic
@@ -172,7 +174,7 @@ theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
   let S₀ : Finset (FreeGroup α) := Finset.univ.image FreeGroup.of
   have hS₀ : Subgroup.closure (S₀ : Set (FreeGroup α)) = ⊤ := by
     rw [Finset.coe_image]
-    simpa using (FreeGroup.closure_range_of α)
+    simp
   have hup : Group.rank (FreeGroup α) ≤ Fintype.card α := by
     apply (Group.rank_le hS₀).trans_eq
     rw [show S₀.card = (Finset.univ : Finset α).card by
@@ -225,9 +227,11 @@ theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
     exact hfin'.trans hT
   exact le_antisymm hup (by simpa [hcard] using hlow)
 
-instance binaryFreeProduct_fg {α β : Type u} [Fintype α] [Fintype β] :
-    Group.FG (BinaryFreeProduct α β) :=
-  Group.fg_iff_monoid_fg.mpr
+instance binaryFreeProduct_fg {α β : Type u} [Finite α] [Finite β] :
+    Group.FG (BinaryFreeProduct α β) := by
+  have := Fintype.ofFinite α
+  have := Fintype.ofFinite β
+  exact Group.fg_iff_monoid_fg.mpr
     (Monoid.fg_of_surjective (binaryFreeProductEquiv (α := α) (β := β)).symm.toMonoidHom
       (binaryFreeProductEquiv (α := α) (β := β)).symm.surjective)
 

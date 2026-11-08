@@ -26,6 +26,7 @@ section Flow
 variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
+omit [SigmaCompactSpace V] in
 theorem ricci_of_scalar_eq_flow (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b σ₀ : ℝ}
     (hab : a < b) (hpos : 0 < σ₀ + a)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn

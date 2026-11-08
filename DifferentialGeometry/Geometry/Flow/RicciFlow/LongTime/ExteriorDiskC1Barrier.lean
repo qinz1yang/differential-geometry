@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 
 @[expose] public section
 

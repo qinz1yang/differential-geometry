@@ -110,6 +110,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance a5LimMeasurable : MeasurableSpace M := borel M
 private local instance a5LimBorel : BorelSpace M := ⟨rfl⟩
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem scalar_eq_two_of_tracelessHess_eq_zero (hdim : Module.finrank ℝ E = 2)
     (k : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
     (hf : ∀ x, ΔG k f x = metricScalarAt k x - 2)
@@ -305,7 +306,7 @@ theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
         |(∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI| := abs_add_le _ _
     _ < ε := by linarith only [hfirst, hsecond, h3, h4, hε]
 
-omit [CompactSpace M] [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M] in
 theorem tracelessHess_normSq_eq (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) :
     normSq0S (I := I) g x 2 (tracelessHessAt g f x) =
@@ -1107,7 +1108,7 @@ theorem gauge_potential_poisson
       (1 / (2 * τ))⁻¹ * S.scalar t (ψ x) - 2
     field_simp
 
-omit [CompactSpace M] [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M] in
 theorem tracelessHessAt_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c)
     (ψ : M ≃ₘ⟮I, I⟯ M) (u : C^∞⟮I, M; ℝ⟯) (x : M) (v : Fin 2 → TangentSpace I x) :
     tracelessHessAt (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap)
@@ -1122,7 +1123,7 @@ theorem tracelessHessAt_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ
   simp only [vec2, ↓reduceIte, show ¬((1 : Fin 2) = 0) from by decide]
   field_simp
 
-omit [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_tracelessHess_normSq_le
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (f : C^∞⟮I, M; ℝ⟯)

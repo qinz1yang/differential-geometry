@@ -40,6 +40,7 @@ private theorem contMDiff_metric_pairing_along
 
 variable [FiniteDimensional ℝ E] [T2Space S]
 
+omit [T2Space S] in
 theorem exists_contMDiff_unit_normal_of_transverse
     (g : SmoothRiemannianMetric J M) {f : S → M}
     (hf : ContMDiff I J ∞ f)

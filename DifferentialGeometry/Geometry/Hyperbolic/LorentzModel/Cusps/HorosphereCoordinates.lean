@@ -83,7 +83,7 @@ theorem flatTorusIsCancelSMul
   exact Subtype.ext (AddOpposite.unop_injective h')
 
 @[instance_reducible] def flatTorusChartedSpace
-    (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
+    (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ] :
     ChartedSpace (Horizontal m) (Horizontal m ⧸ Λ) := by
   let _ : MulAction (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := inferInstance
   have _ : ProperlyDiscontinuousSMul (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) :=
@@ -114,7 +114,7 @@ private theorem flatTorusContMDiffConstSMul
   rfl
 
 private theorem isLocalDiffeomorph_quotientLattice (Λ : Submodule ℤ (Horizontal m))
-    [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
+    [DiscreteTopology Λ] :
     let _ := flatTorusChartedSpace Λ
     IsLocalDiffeomorph 𝓘(ℝ, Horizontal m) 𝓘(ℝ, Horizontal m) ∞
       (Submodule.Quotient.mk (p := Λ)) := by
@@ -244,7 +244,7 @@ theorem exists_quotientHorosphere_diffeomorph_flatTorus
       poConfFactor (Nat.le_add_left 1 m) (γ : PO (m + 1) 1) ξ = 1)
     (c : ℝ) (a : PO (m + 1) 1)
     (ha : (poBoundaryMulAction (Nat.le_add_left 1 m)).smul a ξ = ptInfty)
-    (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+    (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ]
     (hP : Subgroup.map (MulAut.conj a).toMonoidHom P = latticeGroup Λ) :
     let _ : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
       properlyDiscontinuous_of_conjugate_lattice P a Λ hP

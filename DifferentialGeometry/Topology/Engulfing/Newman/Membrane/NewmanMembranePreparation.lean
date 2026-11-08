@@ -13,8 +13,6 @@ open scoped ContinuousMap BigOperators
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MetricSpace M] [DecidableEq E] [DecidableEq (ConeSpace E)]
 
@@ -83,7 +81,7 @@ theorem hasAdaptedPiecewiseLinearCharts.cone_membrane {m n p : ℕ} (K L : Simpl
     exact congrArg (coneAttachmentSourceMap K v hv hf)
       (b.fixed_injective ⟨hy, hycore⟩ ⟨hw, hwcore⟩ hxz)
 
-omit [DecidableEq (ConeSpace E)] in
+omit [DecidableEq (ConeSpace E)] [FiniteDimensional ℝ E] in
 theorem exists_face_vertices {n p q : ℕ} (P : NewmanProblem E M n p (q + 1))
     (s : Finset E) (hs : s ∈ P.target.faces) (hcard : s.card = q + 1) :
     ∃ v : Fin (q + 1) → E, AffineIndependent ℝ v ∧ Finset.univ.image v = s := by
@@ -101,7 +99,7 @@ theorem exists_face_vertices {n p q : ℕ} (P : NewmanProblem E M n p (q + 1))
     exact Finset.mem_image.mpr ⟨e.symm ⟨x, hx⟩, Finset.mem_univ _,
       congrArg Subtype.val (e.apply_symm_apply ⟨x, hx⟩)⟩
 
-omit [DecidableEq (ConeSpace E)] in
+omit [DecidableEq (ConeSpace E)] [FiniteDimensional ℝ E] in
 theorem single_face_boundary_covered {n p q : ℕ} (P : NewmanProblem E M n p (q + 1))
     (s : Finset E) (hs : s ∈ P.target.faces)
     (hother : ∀ t ∈ P.target.faces, t ≠ s →
@@ -120,7 +118,7 @@ theorem single_face_boundary_covered {n p q : ℕ} (P : NewmanProblem E M n p (q
   have hvi : v i ∈ s := hvs ▸ Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩
   exact Finset.notMem_erase (v i) s (heq.symm ▸ hvi)
 
-omit [DecidableEq (ConeSpace E)] in
+omit [DecidableEq (ConeSpace E)] [FiniteDimensional ℝ E] in
 theorem FiniteSimplexExpansionIn.union_fixed
     {K : SimplicialComplex ℝ E} {A C : Set E} (h : FiniteSimplexExpansionIn K A C)
     (W : Set E) (hWC : W ∩ C ⊆ A) : FiniteSimplexExpansionIn K (W ∪ A) (W ∪ C) := by
@@ -393,7 +391,7 @@ theorem exists_newmanPreparedMembrane {n p q : ℕ}
   obtain ⟨t, ht, hxt⟩ := SimplicialComplex.mem_space_iff.mp hx
   exact hother t ht.1 ht.2 x hxt
 
-omit [DecidableEq E] [DecidableEq (ConeSpace E)] in
+omit [DecidableEq E] [DecidableEq (ConeSpace E)] [FiniteDimensional ℝ E] in
 theorem newmanConclusion_of_last_face_covered {n p q : ℕ}
     (P : NewmanProblem E M n p (q + 1))
     (s : Finset E)

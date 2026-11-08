@@ -214,22 +214,22 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} {Y : Type*} [TopologicalSpace Y] [ChartedSpace H' Y]
 
-def collarStretchMap {a : ℝ} (ha : 0 ≤ a) [IsManifold K ∞ B] :
+def collarStretchMap {a : ℝ} (ha : 0 ≤ a) :
     (B × EuclideanHalfSpace 1) ≃ₘ⟮K.prod (𝓡∂ 1), K.prod (𝓡∂ 1)⟯ (B × EuclideanHalfSpace 1) :=
   (Diffeomorph.refl K B ∞).prodCongr (halfStretch ha)
 
-theorem collarStretchMap_apply {a : ℝ} (ha : 0 ≤ a) [IsManifold K ∞ B]
+theorem collarStretchMap_apply {a : ℝ} (ha : 0 ≤ a)
     (p : B × EuclideanHalfSpace 1) :
     collarStretchMap (K := K) ha p = (p.1, halfSpaceOneLift (collarStretch a (p.2.val 0))) :=
   rfl
 
-theorem collarStretchMap_symm_apply {a : ℝ} (ha : 0 ≤ a) [IsManifold K ∞ B]
+theorem collarStretchMap_symm_apply {a : ℝ} (ha : 0 ≤ a)
     (p : B × EuclideanHalfSpace 1) :
     (collarStretchMap (K := K) ha).symm p =
       (p.1, halfSpaceOneLift ((collarStretchIso ha).symm (p.2.val 0))) :=
   rfl
 
-theorem exists_diffeomorph_collarStretch [IsManifold K ∞ B] [CompactSpace B] [T2Space X]
+theorem exists_diffeomorph_collarStretch [CompactSpace B] [T2Space X]
     (c : PartialDiffeomorph (K.prod (𝓡∂ 1)) I (B × EuclideanHalfSpace 1) X ∞)
     (hc : c.source = {p | p.2.val 0 < 1}) (F : X → Y) (ℓ : B × EuclideanHalfSpace 1 → Y)
     {a : ℝ} (ha : 0 ≤ a)

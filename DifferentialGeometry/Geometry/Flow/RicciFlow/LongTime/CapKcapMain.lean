@@ -35,9 +35,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-private local instance sigmaCompactWindow_S73 (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 private theorem window_inclusion_isSmoothEmbedding_S73 {D D' : ℝ} (hDD : D ≤ D') :
     IsSmoothEmbedding ThreeModel ThreeModel ∞

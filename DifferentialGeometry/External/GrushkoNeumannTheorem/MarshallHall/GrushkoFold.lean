@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); `simp` for `simpa` where `simp` closes the goal; unused proof-local names prefixed with `_`. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoReduction
@@ -40,14 +42,17 @@ def sameBinaryFactor (a b : Sum G H) : Bool :=
 def binaryRuns (u : List (Sum G H)) : List (List (Sum G H)) :=
   u.splitBy (sameBinaryFactor (G := G) (H := H))
 
+omit [Group G] [Group H] in
 theorem binaryRuns_flatten (u : List (Sum G H)) :
     (binaryRuns (G := G) (H := H) u).flatten = u := by
   exact List.flatten_splitBy (sameBinaryFactor (G := G) (H := H)) u
 
+omit [Group G] [Group H] in
 theorem binaryRuns_ne_nil {u : List (Sum G H)} {v : List (Sum G H)}
     (hv : v ∈ binaryRuns (G := G) (H := H) u) : v ≠ [] := by
   exact List.ne_nil_of_mem_splitBy hv
 
+omit [Group G] [Group H] in
 theorem binaryRuns_isChain {u : List (Sum G H)}
     {v : List (Sum G H)} (hv : v ∈ binaryRuns (G := G) (H := H) u) :
     v.IsChain (fun a b => binarySumIndex (G := G) (H := H) a =
@@ -56,6 +61,7 @@ theorem binaryRuns_isChain {u : List (Sum G H)}
     intro a b hab
     simpa [sameBinaryFactor] using hab)
 
+omit [Group G] [Group H] in
 theorem binaryRuns_boundary (u : List (Sum G H)) :
     (binaryRuns (G := G) (H := H) u).IsChain (fun v w =>
       v ∈ binaryRuns (G := G) (H := H) u ∧
@@ -69,6 +75,7 @@ theorem binaryRuns_boundary (u : List (Sum G H)) :
   refine ⟨hv, hw, hv', hw', ?_⟩
   simpa [sameBinaryFactor] using h
 
+omit [Group G] [Group H] in
 theorem binaryRun_allSame {v : List (Sum G H)} (hv : v ≠ [])
     (hc : v.IsChain (fun a b => binarySumIndex (G := G) (H := H) a =
       binarySumIndex (G := G) (H := H) b)) :
@@ -82,6 +89,7 @@ theorem binaryRun_allSame {v : List (Sum G H)} (hv : v ≠ [])
       exact hab.symm.trans ha)
     (initial := by intro; rfl)
 
+omit [Group G] [Group H] in
 theorem exists_map_inl_of_idx_false {v : List (Sum G H)}
     (hv : ∀ a ∈ v, binarySumIndex (G := G) (H := H) a = false) :
     ∃ l : List G, v = l.map Sum.inl := by
@@ -100,6 +108,7 @@ theorem exists_map_inl_of_idx_false {v : List (Sum G H)}
           simp only [binarySumIndex_inr] at ha
           cases ha
 
+omit [Group G] [Group H] in
 theorem exists_map_inr_of_idx_true {v : List (Sum G H)}
     (hv : ∀ a ∈ v, binarySumIndex (G := G) (H := H) a = true) :
     ∃ l : List H, v = l.map Sum.inr := by
@@ -146,7 +155,7 @@ theorem factorWordProd_eq_prod (u : List (Sum G H)) :
       rw [ih]
 
 def binaryRunTag (v : List (Sum G H)) (hv : v ≠ []) : Sum G H :=
-  match h : v.head hv with
+  match _h : v.head hv with
   | Sum.inl _ => Sum.inl (Monoid.Coprod.fst (factorWordProd v))
   | Sum.inr _ => Sum.inr (Monoid.Coprod.snd (factorWordProd v))
 
@@ -157,9 +166,7 @@ theorem binaryRunTag'_eq (v : List (Sum G H)) (hv : v ≠ []) :
     binaryRunTag' (G := G) (H := H) v = binaryRunTag v hv := by
   simp [binaryRunTag', hv]
 
-theorem binaryRunTag_index {v : List (Sum G H)} (hv : v ≠ [])
-    (hc : v.IsChain (fun a b => binarySumIndex (G := G) (H := H) a =
-      binarySumIndex (G := G) (H := H) b)) :
+theorem binaryRunTag_index {v : List (Sum G H)} (hv : v ≠ []) :
     binarySumIndex (G := G) (H := H) (binaryRunTag v hv) =
       binarySumIndex (G := G) (H := H) (v.head hv) := by
   unfold binaryRunTag
@@ -218,10 +225,9 @@ theorem binaryRunTags_chain (u : List (Sum G H)) :
         binarySumIndex (G := G) (H := H) b) := by
   rw [binaryRunTags, List.isChain_map]
   apply (binaryRuns_boundary (G := G) (H := H) u).imp
-  rintro v w ⟨hv_mem, hw_mem, hv, hw, hboundary⟩
+  rintro v w ⟨hv_mem, _hw_mem, hv, hw, hboundary⟩
   rw [binaryRunTag'_eq v hv, binaryRunTag'_eq w hw]
-  rw [binaryRunTag_index hv (binaryRuns_isChain hv_mem),
-    binaryRunTag_index hw (binaryRuns_isChain hw_mem)]
+  rw [binaryRunTag_index hv, binaryRunTag_index hw]
   have hlast : binarySumIndex (G := G) (H := H) (v.getLast hv) =
       binarySumIndex (G := G) (H := H) (v.head hv) :=
     binaryRun_allSame hv (binaryRuns_isChain hv_mem) _ (List.getLast_mem hv)
@@ -275,7 +281,7 @@ theorem exists_null_binary_run (u : List (Sum G H))
     apply hu
     simpa [binaryRuns] using hruns
   have htags : binaryRunTags (G := G) (H := H) u ≠ [] := by
-    simpa [binaryRunTags, hruns]
+    simp [binaryRunTags, hruns]
   have hne : factorWordProd (G := G) (H := H)
       (binaryRunTags (G := G) (H := H) u) ≠ 1 :=
     factorWordProd_ne_one_of_reduced htags_ne

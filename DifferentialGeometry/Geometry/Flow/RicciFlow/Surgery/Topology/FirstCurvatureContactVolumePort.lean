@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.FirstContact
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -18,8 +21,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private local instance firstContactThreeSpaceNeZero :
-    NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 private theorem exists_first_rm_contact_or_large_ball_control
     {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)

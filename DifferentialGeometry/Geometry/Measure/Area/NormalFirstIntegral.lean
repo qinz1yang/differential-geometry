@@ -27,8 +27,6 @@ local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric
 
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
-private local instance : LocallyCompactSpace D :=
-  (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
 
 private theorem exists_disk_orthonormal_basis
     (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :

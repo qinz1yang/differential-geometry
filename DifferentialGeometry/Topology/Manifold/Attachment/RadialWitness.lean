@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
@@ -24,6 +25,7 @@ import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,9 +41,6 @@ abbrev RadialWitness.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev RadialWitness.S2 := Metric.sphere (0 : RadialWitness.E3) 1
 abbrev RadialWitness.Cap (L : ℝ) := {x : RadialWitness.E3 // ‖x‖ ≤ L}
 abbrev RadialWitness.Retained (B : ℝ) := RadialWitness.S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ RadialWitness.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty RadialWitness.E2 from inferInstance
 local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace RadialWitness.E2 (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)

@@ -13,10 +13,10 @@ open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Geometry.Boundary
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 variable {F G M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

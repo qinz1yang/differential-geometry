@@ -26,9 +26,7 @@ private local instance s16j_cylOpensSigma (V : Opens SpatialNeckCylinder) : Sigm
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel V.isOpen)
 
-private local instance s16j_winSigma (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
+
 
 section CodRestrict
 

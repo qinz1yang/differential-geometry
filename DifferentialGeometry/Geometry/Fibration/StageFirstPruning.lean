@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

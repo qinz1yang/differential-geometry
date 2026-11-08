@@ -12,11 +12,11 @@ noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Embedding
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private instance : PathConnectedSpace S² :=
   isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_sphere (by simp [← Module.finrank_eq_rank] :

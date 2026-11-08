@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 
 @[expose] public section
 

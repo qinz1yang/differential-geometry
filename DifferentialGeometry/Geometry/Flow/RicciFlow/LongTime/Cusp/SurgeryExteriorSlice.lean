@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowDatum
-public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
 @[expose] public section
@@ -130,7 +130,7 @@ theorem exists_ambient_stage {L : LateCutFamily F K slices}
   have hΦj : Topology.IsOpenEmbedding
       ((T.history N).backwardSurvivorMap Fs Ls hFL j hj1 hj2) :=
     isOpenEmbedding_survivorMap _ _ _ _ _ _ _
-  obtain ⟨Θ, hΘ⟩ := exists_ambient_homeo_of_smooth_families (I := 𝓡 3) hJo hUo hK hSU hst'
+  obtain ⟨Θ, hΘ⟩ := DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_homeo_of_smooth_families (I := 𝓡 3) hJo hUo hK hSU hst'
     hJab (fun i => (D i).smooth) himm hinj hdisj hΦj (Homeomorph.refl _) (fun p => rfl)
     (fs := fun i y => (T.history N).backwardSurvivorMap Fs Ls hFL j hj1 hj2 ((D i).z (s, y)))
     (ft := fun i y => (T.history N).backwardSurvivorMap Fs Ls hFL j hj1 hj2 ((D i).z (t, y)))

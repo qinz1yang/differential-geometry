@@ -34,7 +34,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_poincareStandardDis
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (hasCanonicalCutoffRecords_of_appendEvent_eq)
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
 
 @[expose] public section
 

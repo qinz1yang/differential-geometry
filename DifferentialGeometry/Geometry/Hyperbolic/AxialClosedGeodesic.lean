@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Algebra.Field.Periodic
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.PeriodicAxis
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
@@ -25,7 +26,6 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 private theorem periodic_projected_half_ray {M : Type*} [TopologicalSpace M]
     (F : C(H₃, M)) (y : H₃) (ξ : B₃) (a : ProjectiveOrthogonalGroup.PO 3 1) (τ : ℝ)

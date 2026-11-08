@@ -6,6 +6,7 @@ import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrienta
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInclusionDifferential
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -22,7 +23,6 @@ abbrev FiniteCoreOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev FiniteCoreOrientation.IH := ModelProd FiniteCoreOrientation.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCoreOrientation.S2 := Metric.sphere (0 : FiniteCoreOrientation.E3) 1
 abbrev FiniteCoreOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ FiniteCoreOrientation.E3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]

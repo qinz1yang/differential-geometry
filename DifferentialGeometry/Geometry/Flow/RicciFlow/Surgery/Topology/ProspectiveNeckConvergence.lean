@@ -63,11 +63,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance terminal_regular_sigmaCompact (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
@@ -471,7 +467,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-attribute [local instance] terminal_regular_sigmaCompact
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_prospective_neck_convergence_of_growing_source_traces
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))

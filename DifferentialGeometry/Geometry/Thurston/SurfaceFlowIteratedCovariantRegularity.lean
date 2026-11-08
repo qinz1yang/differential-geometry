@@ -174,7 +174,7 @@ theorem duSec_eq_covStep_fromScalarField (g : SmoothRiemannianMetric I M) (f : M
   rw [covStep_fromScalarField_apply, hv, duSec_apply_vec]
   rfl
 
-theorem tracelessHessAt_frameTuple [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M)
+theorem tracelessHessAt_frameTuple (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) (x₀ x : M) (n : Fin 2 → CoordinateIdx (𝕜 := ℝ) E) :
     tracelessHessAt g f x (frameTuple (coordinateFrameAt (I := I) x₀) x n) =
       iterCov g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f f.contMDiff) 2 x

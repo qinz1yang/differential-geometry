@@ -61,14 +61,10 @@ theorem slim_slab_image_subset_ratio (C : StageChain P Kj Ξ Γ S eg c cw)
     (hη : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       35 / 10 * 10 ^ 5 * Δ) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ slimRatio P := by
-  have hΔ : 1 ≤ Δ := by
-    cases C with
-    | mk hstd => exact hstd.2.1
+  have hΔ : 1 ≤ Δ := C.conditions.std.2.1
   have hc2 : c 2 ≤ 1 / 512 := by
-    cases C with
-    | mk _ hnum =>
-      obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnum
-      exact hc2
+    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := C.conditions.numbers
+    exact hc2
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
   have hpi' : p ∈ ball i.1 (1000000 * Δ * ρ i.1) := by
     convert hpi using 2
@@ -102,9 +98,7 @@ theorem slab_image (C : StageChain P Kj Ξ Γ S eg c cw) :
     IsCompact ((fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ⁻¹'
       C.slimSlabImage) ∧
     (P.slim.centres = ∅ → slimSlabCover P = ∅ ∧ C.slimSlabImage = ∅) := by
-  have hΔ1 : 1 ≤ Δ := by
-    cases C with
-    | mk hstd => exact hstd.2.1
+  have hΔ1 : 1 ≤ Δ := C.conditions.std.2.1
   have hΔ : 0 < Δ := by linarith only [hΔ1]
   have hS : IsCompact (slimSlabCover P) :=
     isCompact_iUnion_slimSlab P.toLocalChartFamily hΔ (by nlinarith only [hΔ, hΔ1])
@@ -155,9 +149,7 @@ theorem slab_image
       ∀ a : ℝ, |a| ≤ 35 / 10 * 10 ^ 5 * Δ → ∃ ι : F → X, ContMDiff 𝓘S 𝓘(ℝ, E3) ∞ ι ∧
         Topology.IsEmbedding ι ∧ (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
         range ι = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ (P.slim.centre j hj).coord x = a} := by
-  have hΔ1 : 1 ≤ Δ := by
-    cases C with
-    | mk hstd => exact hstd.2.1
+  have hΔ1 : 1 ≤ Δ := C.conditions.std.2.1
   have hΔ : 0 < Δ := by linarith only [hΔ1]
   obtain ⟨-, hI, hsub, -, -, h0⟩ := C.slab_image
   refine ⟨hI, hsub, fun h => (h0 h).2, fun j hj => ?_⟩

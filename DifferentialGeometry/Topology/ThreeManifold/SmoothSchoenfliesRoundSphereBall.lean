@@ -7,13 +7,12 @@ public import DifferentialGeometry.Topology.ThreeManifold.schoenflies
 
 open Set
 open scoped ContDiff Manifold Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E³" => EuclideanSpace ℝ (Fin 3)
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [Module.finrank_fin_fun]⟩
 
 theorem compactSide_congr_of_range_eq {e₁ e₂ : SphereTwo → E³}
     (he₁ : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₁)

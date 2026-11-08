@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 
 abbrev BallSphereSides.E3 := EuclideanSpace ℝ (Fin 3)
-private instance : Fact (Module.finrank ℝ BallSphereSides.E3 = 2 + 1) := ⟨by norm_num [Module.finrank_fin_fun]⟩
 private abbrev S2 := sphere (0 : BallSphereSides.E3) 1
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace BallSphereSides.E3 M]

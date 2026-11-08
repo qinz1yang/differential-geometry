@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 public import DifferentialGeometry.Analysis.InnerProductSpace.AnnulusPath
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 
 @[expose] public section

@@ -22,8 +22,6 @@ open DifferentialGeometry.Topology.SphereSeparation (axialZero)
 open KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData StrongNeckWitness
   spatialNeckBuffer spatialNeckCentralDomain spatialNeckControlEpsilon)
 
-private local instance neckSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 universe u
 

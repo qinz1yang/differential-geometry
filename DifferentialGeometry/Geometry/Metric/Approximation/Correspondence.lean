@@ -13,7 +13,7 @@ universe u v
 variable {X : Type u} {Y : Type v}
 variable [MetricSpace X] [MetricSpace Y]
 
-noncomputable def correspondenceDistortion [CompactSpace X] [CompactSpace Y]
+noncomputable def correspondenceDistortion
     (r : X → Y → Prop) : ℝ :=
   sSup {d : ℝ | ∃ x y x' y', r x y ∧ r x' y' ∧ d = |dist x x' - dist y y'|}
 
@@ -37,7 +37,7 @@ theorem dist_error_le_correspondenceDistortion (r : X → Y → Prop)
     |dist x x' - dist y y'| ≤ correspondenceDistortion r :=
   le_csSup (bddAbove_correspondence_distances r) ⟨x, y, x', y', hxy, hx'y', rfl⟩
 
-omit [Nonempty Y] in
+omit [CompactSpace X] [CompactSpace Y] [Nonempty Y] in
 theorem correspondenceDistortion_le (r : X → Y → Prop)
     (hleft : ∀ x, ∃ y, r x y) {D : ℝ}
     (hdist : ∀ x y x' y', r x y → r x' y' → |dist x x' - dist y y'| ≤ D) :

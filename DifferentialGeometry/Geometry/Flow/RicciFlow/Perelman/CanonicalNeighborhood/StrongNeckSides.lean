@@ -24,8 +24,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (AxialInterval axialZero sliceImage)
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData)
 
-private local instance neckSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 universe u
 

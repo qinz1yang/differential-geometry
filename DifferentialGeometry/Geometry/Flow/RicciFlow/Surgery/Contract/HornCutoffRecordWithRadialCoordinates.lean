@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCapRadialCoordinates
@@ -26,7 +27,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 universe u
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 private theorem PreparedCutoffEventGeometry.exists_of_retainedCoreEvent_heq_with_radial_coordinates
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
@@ -76,10 +76,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_data_transport)
 
 universe v
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 def finitePresentedStaticCapsOfStageWithRadialCoordinates
     (P : OrientedThreeStage.{u})
     {ι : Type} [Fintype ι] {precision : ι → ℝ}
@@ -187,10 +184,7 @@ section
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem exists_geometricCutoffRecord_of_original_backward_necks_with_radial_coordinates
     {P Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {i : Fin H.eventCount}
     {a s : ℝ} (E : MetricCutCapEvent P Q a s)

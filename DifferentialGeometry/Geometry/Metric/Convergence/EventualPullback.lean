@@ -41,7 +41,7 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [∀ k, ChartedSpace G (N k)] [∀ k, IsManifold J ∞ (N k)]
 
 theorem exists_eventually_pullback_metric_restrict_open
-    (W : TopologicalSpace.Opens M) [T2Space W]
+    (W : TopologicalSpace.Opens M)
     (g₀ : SmoothRiemannianMetric I W) (g : ∀ k, SmoothRiemannianMetric J (N k))
     (f : ∀ k, M → N k) {l : Filter ι}
     (hf : ∀ᶠ k in l, ∃ Φ : PartialDiffeomorph I J M (N k) ∞,

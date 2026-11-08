@@ -37,6 +37,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -52,7 +53,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev GrowingInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev GrowingInitialCylinderCharts.S2 := Metric.sphere (0 : GrowingInitialCylinderCharts.E3) 1
 abbrev GrowingInitialCylinderCharts.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance GrowingInitialCylinderCharts.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ GrowingInitialCylinderCharts.E3 = 2 + 1) := ⟨by simp⟩
 
 def initialPolarDiffeomorph (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ) :
     PartialDiffeomorph GrowingInitialCylinderCharts.IC (𝓡 3) (GrowingInitialCylinderCharts.S2 × ℝ) GrowingInitialCylinderCharts.E3 ∞ :=

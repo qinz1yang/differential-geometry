@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightDistance
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.TangentGeodesic
 
@@ -12,7 +13,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 universe u v
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]

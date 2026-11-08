@@ -45,8 +45,6 @@ private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FiniteStaticCapIncl
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] [IsManifold ThreeModel ∞ M]
 variable {ι : Type} [Finite ι] {precision : ι → ℝ}

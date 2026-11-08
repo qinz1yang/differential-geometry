@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NormStabilityRadiusBound
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 
 @[expose] public section
 

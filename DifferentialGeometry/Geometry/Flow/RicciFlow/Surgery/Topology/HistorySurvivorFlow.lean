@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
@@ -32,19 +33,15 @@ noncomputable section
 open Set Filter Manifold Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
+open scoped TopologicalSpace.Opens
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
-private local instance (i : Fin H.eventCount) :
-    SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem backwardSurvivorTerminalMap_isLocalDiffeomorph
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
@@ -337,14 +334,9 @@ universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
   (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
+open scoped TopologicalSpace.Opens
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def backwardSurvivorTerminalFace : Opens (H.backwardSurvivorDomain first i.castSucc hle) :=
   ⟨Subtype.val ⁻¹' (H.event i).incoming.terminalRegularOpen,
@@ -516,10 +508,7 @@ universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
   (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
 
-private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorDomain first i.castSucc hle).isOpen)
+open scoped TopologicalSpace.Opens
 private local instance : SigmaCompactSpace (H.backwardSurvivorTerminalFace first i hle) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel

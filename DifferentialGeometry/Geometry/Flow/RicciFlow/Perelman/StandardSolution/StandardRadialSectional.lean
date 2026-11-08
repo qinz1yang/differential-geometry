@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
 import all DifferentialGeometry.Geometry.Curvature.RadialSphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,7 +21,6 @@ abbrev StandardRadialSectional.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardRadialSectional.S2 := Metric.sphere (0 : StandardRadialSectional.E3) 1
 private abbrev C := StandardRadialSectional.S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ StandardRadialSectional.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     {theta : ℝ} (htheta : 0 ≤ theta) (htheta1 : theta < 1) :

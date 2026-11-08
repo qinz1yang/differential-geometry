@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Compactness.SmoothFlowLimit
+public import DifferentialGeometry.Topology.ThreeManifold.Closed
 
 @[expose] public section
 
@@ -9,7 +10,6 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry
 
 set_option autoImplicit false
@@ -23,6 +23,7 @@ namespace RicciFlow
 namespace HamiltonPositiveRicci
 
 open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]

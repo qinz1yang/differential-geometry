@@ -18,8 +18,7 @@ namespace DifferentialGeometry.Topology.Manifold
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
 variable (m : ℕ)
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) :=
-  ⟨by simp⟩
+open scoped EuclideanSpace
 local notation "Sphere" => Metric.sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1
 local notation "PI" => ModelWithCorners.prod (𝓡 m) (𝓡∂ 1)
 

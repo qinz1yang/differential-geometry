@@ -10,6 +10,7 @@ import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Order.Notation
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -26,7 +27,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev CanonicalStaticWitnessDistance.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ CanonicalStaticWitnessDistance.E3 = 2 + 1) := ⟨by simp⟩
 attribute [local instance] quotientChartedSpace quotientIsManifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -16,7 +16,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem exists_lp_h2_composition_bound_of_bounded_range
     {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]

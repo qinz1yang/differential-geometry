@@ -27,9 +27,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance diagonalCoverSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 theorem ShrinkingCylinderCover.exists_diagonal_shrinking_model
     (P : PointedFlowData.{u, 0, 0} ThreeModel ancientTimeInterval)
     (C : ShrinkingCylinderCover P) (hdiagonal : C.DiagonalModel)

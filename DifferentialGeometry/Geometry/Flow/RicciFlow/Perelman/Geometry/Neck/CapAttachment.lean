@@ -20,7 +20,7 @@ universe u
 
 theorem CompactDomain.exists_union_cylinder_slab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
+    [T2Space M]
     (K : CompactDomain M) {c : ℝ} (hc : 0 < c) {U : Set M}
     {F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ThreeSpaceModel (Sphere 2 × ℝ) M ∞}
     (hsrc : Set.univ ×ˢ Set.Icc (0 : ℝ) c ⊆ F.source)

@@ -125,7 +125,7 @@ theorem gauge_inner_eq (S : SolutionOn (I := I) (M := M) (RealTimeInterval.close
   rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetric_inner,
     normalizedFlowMetric_eq S ht, scaleMetric_inner]
 
-omit [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_hasDerivAt (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
@@ -189,7 +189,7 @@ theorem gauge_joint (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOp
   rw [gauge_inner_eq S (ψ q.1) hq.1, Diffeomorph.pullbackMetric_inner]
   rfl
 
-omit [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
@@ -296,7 +296,7 @@ theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
           Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_pos _).le]
         ring
 
-omit [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
@@ -396,7 +396,7 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
     obtain ⟨B, hB⟩ := hbd q
     exact ⟨B, fun x σ hσ => (hB x).2 σ hσ⟩⟩
 
-omit [ConnectedSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_limit_bounds
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)

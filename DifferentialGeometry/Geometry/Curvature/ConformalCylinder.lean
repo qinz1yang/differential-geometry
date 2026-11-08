@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Operator.Cylinder
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,7 +21,6 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 abbrev ConformalCylinder.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev S2 := Metric.sphere (0 : ConformalCylinder.E3) 1
-local instance instFactConformalCylinder : Fact (Module.finrank ℝ ConformalCylinder.E3 = 2 + 1) := ⟨by simp⟩
 abbrev ConformalCylinder.IC := (𝓡 2).prod 𝓘(ℝ)
 local notation "gC" => (roundCylinderMetric (E := ConformalCylinder.E3) (n := 2))
 local notation "gS" => (roundMetric (E := ConformalCylinder.E3) (n := 2))

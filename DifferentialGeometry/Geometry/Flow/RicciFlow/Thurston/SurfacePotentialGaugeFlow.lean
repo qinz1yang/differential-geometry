@@ -284,7 +284,7 @@ def flowExtinctionTime
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) : ℝ :=
   surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
 
-theorem surfaceFlow_exists_potential_gauge [NeZero (Module.finrank ℝ E)] [ConnectedSpace M]
+theorem surfaceFlow_exists_potential_gauge [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)

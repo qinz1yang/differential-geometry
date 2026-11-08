@@ -48,6 +48,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -63,7 +64,6 @@ abbrev SphereGraphExtension.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SphereGraphExtension.S2 := Metric.sphere (0 : SphereGraphExtension.E3) 1
 abbrev SphereGraphExtension.Cylinder := SphereGraphExtension.S2 × ℝ
 abbrev SphereGraphExtension.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ SphereGraphExtension.E3 = 2 + 1) := ⟨by simp⟩
 
 def verticalGraphField (h : SphereGraphExtension.S2 → ℝ) (χ : ℝ → ℝ) (p : SphereGraphExtension.Cylinder) : TangentSpace SphereGraphExtension.IC p :=
   (χ p.2 * h p.1) • DifferentialGeometry.Geometry.Metric.cylinderAxis p

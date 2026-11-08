@@ -11,8 +11,6 @@ open Set _root_.Geometry _root_.Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E : Type*} [DecidableEq E]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n d p : ℕ} {K L : SimplicialComplex ℝ E}
@@ -24,14 +22,14 @@ def ObstacleAugmentation.sourceHomeomorph (a : ObstacleAugmentation K L T f d p)
   (IsEmbedding.subtypeVal.comp a.sourceMap_embedding.isEmbedding).toHomeomorph.trans
     (Homeomorph.setCongr a.sourceImage_space.symm)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 @[simp] theorem ObstacleAugmentation.sourceHomeomorph_apply
     (a : ObstacleAugmentation K L T f d p) (x : K.space) :
     (a.sourceHomeomorph x).val = (a.sourceMap x).val := by
   classical
   exact rfl
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem ObstacleAugmentation.sourceHomeomorph_affine_inverse
     (a : ObstacleAugmentation K L T f d p) :
     hasAffineInverseFaceParents K a.sourceImage a.sourceHomeomorph := by
@@ -46,6 +44,7 @@ theorem ObstacleAugmentation.sourceHomeomorph_affine_inverse
     rw [← he, a.sourceHomeomorph.symm_apply_apply]
   exact ⟨(congrArg Subtype.val hei).trans hzB, hzB ▸ hzt⟩
 
+omit [FiniteDimensional ℝ E] in
 theorem ObstacleAugmentation.exists_source_subdivision
     (a : ObstacleAugmentation K L T f d p) (N : ℕ) :
     ∃ r : EuclideanSpace ℝ (Fin a.ambientDimension) → E,

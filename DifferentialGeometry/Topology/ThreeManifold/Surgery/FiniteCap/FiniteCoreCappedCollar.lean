@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionLiftSource
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeighborhoodSmooth
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -21,7 +22,6 @@ abbrev CappedCollarS2 := Metric.sphere (0 : CappedCollarE3) 1
 abbrev CappedCollarIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev CappedCollarIC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CappedCollarIH := ModelProd CappedCollarE2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ CappedCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

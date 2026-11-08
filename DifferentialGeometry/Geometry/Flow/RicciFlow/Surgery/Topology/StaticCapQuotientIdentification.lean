@@ -43,6 +43,7 @@ noncomputable section
 open Set Function Topology Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -393,7 +394,6 @@ open DifferentialGeometry.Topology.Handle
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace StandardCap.transitionEnd_pos hB

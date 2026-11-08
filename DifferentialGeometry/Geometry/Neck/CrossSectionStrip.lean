@@ -10,11 +10,11 @@ open Set DifferentialGeometry
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private instance : PathConnectedSpace S :=
   isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_sphere (by simp [← Module.finrank_eq_rank] :

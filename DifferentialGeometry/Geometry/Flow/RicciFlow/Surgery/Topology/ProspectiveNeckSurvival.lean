@@ -39,18 +39,12 @@ open Geometry.Curvature CheegerGromovCompactness
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem normalized_restrict_inner
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -253,12 +247,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_uniform_backward_trace_window_of_cylindrical_limit
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -384,14 +373,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem exists_uniform_initial_trace_window_of_selected_necks
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -517,7 +500,6 @@ open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 
-private local instance sphereThreeDim : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 private theorem exists_common_cylindrical_reset
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
@@ -600,11 +582,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (prospective_historical_normalized_pullback_overlap)
 
-private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
   (first : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, first i ≤ last i)
@@ -962,11 +940,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
   (first : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, first i ≤ last i)
@@ -1167,11 +1141,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem actual_reset_maps_eq_of_same_selected_chart
     (H : ObservedHistory.{u}) (first reset last : Fin (H.eventCount + 1))
@@ -1219,12 +1189,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ℕ → ObservedHistory.{u}} {reset : ∀ i, Fin ((H i).eventCount + 1)}
   {τ : ℕ → ℝ} (J : ∀ i, ((H i).stage (reset i)).IncomingSlab ((H i).time (reset i)) (τ i))
@@ -1429,11 +1394,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ℕ → ObservedHistory.{u}} {reset : ∀ i, Fin ((H i).eventCount + 1)}
   {τ : ℕ → ℝ} (J : ∀ i, ((H i).stage (reset i)).IncomingSlab ((H i).time (reset i)) (τ i))
@@ -1560,11 +1521,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
   (first : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, first i ≤ last i)
@@ -1743,12 +1700,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_uniform_trace_extension_from_cylindrical_reset
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -1941,11 +1893,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def selectedChartExtension
     {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)} {s : ℝ}
@@ -2023,11 +1971,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
   (first : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, first i ≤ last i)
@@ -2158,11 +2102,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (J : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace J.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel J.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_selected_neck_trace_extension
     (D r tol a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)
@@ -2468,12 +2408,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_growing_selected_neck_trace_subsequence
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
@@ -2568,12 +2503,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem selected_neck_slab_traces_mono_depth
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
@@ -2619,14 +2549,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem exists_selected_neck_traces_at_arbitrary_depth_of_cylindrical_reference
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -2853,12 +2777,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_selected_neck_traces_at_arbitrary_depth
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -2956,11 +2875,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_prospective_neck_convergence_of_improving_necks
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -3124,11 +3039,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q (H.time (Fin.last H.eventCount)) s) :
-    SigmaCompactSpace E.incoming.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_subsequence_selected_neck_append_backward
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -3252,11 +3163,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q (H.time (Fin.last H.eventCount)) s) :
-    SigmaCompactSpace E.incoming.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_selected_neck_append_backward_threshold
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -3378,11 +3285,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-private local instance (H : ObservedHistory.{u})
-    {Q : OrientedThreeStage.{u}} {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q (H.time (Fin.last H.eventCount)) s) :
-    SigmaCompactSpace E.incoming.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_selected_neck_append_backward
     (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -3473,12 +3376,8 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_uniform_selected_neck_append_backward_of_initialIdentification
     (P : OrientedThreeStage.{u}) (g : P.Metric)

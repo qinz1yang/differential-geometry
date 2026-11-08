@@ -99,11 +99,7 @@ theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
   · intro y hy
     exact (div_le_iff₀ (hQ n)).mp (hbound y hy)
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_terminal_scalar_level_minimizers_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)

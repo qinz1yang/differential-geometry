@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 public import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
@@ -41,6 +42,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -55,9 +57,6 @@ abbrev RadialBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RadialBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev S2 := Metric.sphere (0 : RadialBoundaryOrientation.E3) 1
 abbrev RadialBoundaryOrientation.Ball (L : ℝ) := {x : RadialBoundaryOrientation.E3 // ‖x‖ ≤ L}
-private local instance : Fact (Module.finrank ℝ RadialBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty RadialBoundaryOrientation.E2 from inferInstance
 local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace RadialBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)

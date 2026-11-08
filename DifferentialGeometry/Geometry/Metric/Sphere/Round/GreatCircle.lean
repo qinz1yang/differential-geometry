@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -96,10 +97,6 @@ omit [FiniteDimensional ℝ E] in
 
 variable [NeZero n]
 
-private instance sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
 
 private noncomputable def coordGrad (w : E) :
     Cₛ^∞⟮𝓡 n; EuclideanSpace ℝ (Fin n),

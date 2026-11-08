@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Neck
 private abbrev Orientation.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : Orientation.E3) 1
 abbrev Orientation.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ Orientation.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem orientation_image_le (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
     cylinderAxialImage (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ) ≤ bufferedCylinder δ := by

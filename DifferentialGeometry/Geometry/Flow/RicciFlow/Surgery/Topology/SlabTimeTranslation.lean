@@ -19,8 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}}
 
-private local instance : IsManifold ThreeModel 1 P.Carrier :=
-  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
 
 theorem MetricSmoothUpTo.timeTranslate {g : ℝ → P.Metric} {J J' : Set ℝ}
     (hg : P.MetricSmoothUpTo g J) (a : ℝ)

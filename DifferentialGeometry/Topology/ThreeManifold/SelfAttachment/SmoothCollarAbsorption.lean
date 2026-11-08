@@ -45,12 +45,12 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
 abbrev SmoothCollarAbsorption.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ SmoothCollarAbsorption.E3 = 2 + 1) := ⟨by simp⟩
 
 def stretchedCollarInterior : TopologicalSpace.Opens (Sphere (n := 3) × ℝ) :=
   ⟨univ ×ˢ Ioo (1 : ℝ) 2, isOpen_univ.prod isOpen_Ioo⟩
@@ -435,7 +435,6 @@ end DifferentialGeometry.Topology.SelfAttachment
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private local instance : Fact (Module.finrank ℝ SmoothCollarAbsorption.E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace SmoothCollarAbsorption.E3 M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)

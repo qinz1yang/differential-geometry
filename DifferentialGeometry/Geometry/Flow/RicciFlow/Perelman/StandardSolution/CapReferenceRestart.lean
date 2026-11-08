@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
 public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -23,7 +24,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev CapReferenceRestart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CapReferenceRestart.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CapReferenceRestart.S3 := Metric.sphere (0 : CapReferenceRestart.E4) 1
-private local instance : Fact (Module.finrank ℝ CapReferenceRestart.E4 = 3 + 1) := ⟨by simp⟩
 private local instance (U : Opens CapReferenceRestart.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)

@@ -13,8 +13,6 @@ open scoped ContinuousMap
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace M] {n p : ℕ}
 
@@ -44,7 +42,7 @@ structure NewmanInnerGeometry (K L : SimplicialComplex ℝ E) (F : C(K.space, M)
         (((gp.face s).val : Set (EuclideanSpace ℝ (Fin gp.jointDimension))) ∩ t)))
       (chart.chart.symm ⁻¹' X)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_newmanInnerModel_of_static_data
     (K L H D Y : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hLK : L.faces ⊆ K.faces) (hHK : H.faces ⊆ K.faces)
@@ -188,7 +186,7 @@ theorem exists_newmanInnerModel_of_static_data
     exact ⟨hsource, hrange, fun x hx => ⟨(hblend x hx).1, hcut_lower (hblend x hx).2⟩,
       (preimage_mono (image_mono hYraw)).trans hpre⟩
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_newmanInnerModel_of_gap
     (K L H D Y : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hLK : L.faces ⊆ K.faces) (hHK : H.faces ⊆ K.faces)

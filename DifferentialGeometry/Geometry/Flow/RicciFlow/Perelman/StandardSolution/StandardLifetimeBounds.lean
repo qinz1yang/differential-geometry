@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
 public import DifferentialGeometry.Geometry.Metric.PositiveDefiniteFamily
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev StandardLifetimeBounds.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Cylinder := Metric.sphere (0 : StandardLifetimeBounds.E3) 1 × ℝ
 abbrev StandardLifetimeBounds.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance StandardLifetimeBounds.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardLifetimeBounds.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem not_exists_continuous_metric_extension_shrinkingCylinder :
     ¬ ∃ g : ℝ → SmoothRiemannianMetric StandardLifetimeBounds.IC Cylinder,

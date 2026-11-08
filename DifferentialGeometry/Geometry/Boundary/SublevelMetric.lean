@@ -30,7 +30,7 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace 
   [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
 
-def sublevelMetric [T2Space M] (g : SmoothRiemannianMetric I M)
+def sublevelMetric (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (⊤ : ℕ∞) f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
@@ -42,7 +42,7 @@ def sublevelMetric [T2Space M] (g : SmoothRiemannianMetric I M)
     (fun x => (mfderiv_manifoldSublevelEuclideanInclusion_bijective I f a hf hreg x).injective)
 
 @[simp]
-theorem sublevelMetric_inner [T2Space M] (g : SmoothRiemannianMetric I M)
+theorem sublevelMetric_inner (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (⊤ : ℕ∞) f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
@@ -68,7 +68,7 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace 
   [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
 
-def levelSetMetric [T2Space M] (g : SmoothRiemannianMetric I M)
+def levelSetMetric (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldLevelSetChartedSpace I f a hf hreg
@@ -80,7 +80,7 @@ def levelSetMetric [T2Space M] (g : SmoothRiemannianMetric I M)
     (mfderiv_manifoldLevelSetInclusion_injective I f a hf hreg)
 
 @[simp]
-theorem levelSetMetric_inner [T2Space M] (g : SmoothRiemannianMetric I M)
+theorem levelSetMetric_inner (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldLevelSetChartedSpace I f a hf hreg
@@ -89,7 +89,7 @@ theorem levelSetMetric_inner [T2Space M] (g : SmoothRiemannianMetric I M)
       g.inner x.1 (mfderiv 𝓘(ℝ, MorseModel m) I (fun y => y.1) x v)
         (mfderiv 𝓘(ℝ, MorseModel m) I (fun y => y.1) x w) := fun _ _ _ => rfl
 
-theorem inducedMetric_sublevelMetric_inner [T2Space M] (g : SmoothRiemannianMetric I M)
+theorem inducedMetric_sublevelMetric_inner (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
@@ -131,7 +131,7 @@ theorem inducedMetric_sublevelMetric_inner [T2Space M] (g : SmoothRiemannianMetr
   have hew := congrArg (fun L => L w) heq
   exact congrArg₂ (fun v w => g.inner x.1.1 v w) hev hew
 
-theorem inducedMetric_sublevelMetric_eq_pullback [T2Space M] (g : SmoothRiemannianMetric I M)
+theorem inducedMetric_sublevelMetric_eq_pullback (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg

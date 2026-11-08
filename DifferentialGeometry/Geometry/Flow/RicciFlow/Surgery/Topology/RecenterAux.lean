@@ -23,12 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) :=
-  ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
-private local instance (O : TopologicalSpace.Opens NeckCylinder) : SigmaCompactSpace O :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel O.isOpen)
 
 theorem roundCylinderMetric_eq_geometry :
     roundCylinderMetric = (Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)) := by

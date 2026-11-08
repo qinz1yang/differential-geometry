@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 abbrev CuttingSphereTwoSidedCollar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CuttingSphereTwoSidedCollar.S2 := Metric.sphere (0 : CuttingSphereTwoSidedCollar.E3) 1
-private local instance : Fact (Module.finrank ℝ CuttingSphereTwoSidedCollar.E3 = 2 + 1) := ⟨by simp⟩
 
 def cuttingTwoSidedWidth (δ : ℝ) : ℝ := min (1 / 2) (δ⁻¹ / 2)
 

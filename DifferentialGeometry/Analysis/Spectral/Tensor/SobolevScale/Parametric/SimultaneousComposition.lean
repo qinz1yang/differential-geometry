@@ -13,7 +13,6 @@ variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
   [BoundarylessManifold 𝓘(ℝ, ℝ) M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem exists_scalar_vectorH1_time_composition_on_symmetric_time_interval
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Oriented
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,8 +17,6 @@ abbrev Antipodal.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Antipodal.S2 := Metric.sphere (0 : Antipodal.E3) 1
 abbrev Antipodal.S3 := Metric.sphere (0 : Antipodal.E4) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-local instance Antipodal.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ Antipodal.E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ Antipodal.E4 = 3 + 1) := ⟨by simp⟩
 
 abbrev antipodalAttachment : Antipodal.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Antipodal.S2 :=
   sphereAntipodalDiffeomorph (E := Antipodal.E3) (n := 2)

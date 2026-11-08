@@ -20,8 +20,7 @@ local instance Extension.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m 
     (ClosedCell (m + 1)) := Handle.closedCellChartedSpaceSucc m
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
-private local instance sphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {N : Type*} [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N]

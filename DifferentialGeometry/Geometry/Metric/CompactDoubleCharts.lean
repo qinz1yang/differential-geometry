@@ -31,6 +31,7 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -42,7 +43,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoubleCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoubleCharts.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoubleCharts.S3 := Metric.sphere (0 : CompactDoubleCharts.E4) 1
-local instance CompactDoubleCharts.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ CompactDoubleCharts.E4 = 3 + 1) := ⟨by simp⟩
 
 def capCoordinateDiffeomorph (R : ℝ) : CompactDoubleCharts.E3 ≃ₘ[ℝ] CompactDoubleCharts.E3 :=
   radialExponentialDiffeomorph.trans

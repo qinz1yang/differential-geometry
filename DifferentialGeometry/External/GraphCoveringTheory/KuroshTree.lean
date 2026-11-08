@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; current names for deprecated lemmas; `simp` for `simpa` where `simp` closes the goal; `@[instance_reducible]` on class-typed definitions; unused proof-local names prefixed with `_`. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.Kurosh
@@ -67,7 +69,7 @@ abbrev testBassAllEdge {ι : Type v} (G : ι → Type u)
 abbrev testBassEdgeCode {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] :=
   (Σ w : Word G, {i : ι // wordLastIdx w ≠ some i}) ⊕
-    (Σ i : ι, Σ w : RightFactorWord (G := G) i, {a : G i // a ≠ 1})
+    (Σ i : ι, Σ _w : RightFactorWord (G := G) i, {a : G i // a ≠ 1})
 
 def testBassEdgeCodeOf {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] : testBassAllEdge G → testBassEdgeCode G
@@ -188,7 +190,7 @@ theorem testWordLastIdx_exists {ι : Type v} (G : ι → Type u)
   | nil => exact False.elim (hrev h)
   | cons x xs =>
       refine ⟨x.1, ?_⟩
-      simp [h]
+      simp
 
 theorem testBassRootOrArrow {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (b : BassSerreVertex G) :
@@ -230,6 +232,7 @@ theorem testBassHeight_lt {ι : Type v} (G : ι → Type u)
       simp [testBassHeight, rightAppendCanonical, rightAppend, wordInv]
       omega
 
+@[instance_reducible]
 noncomputable def testBassSerreFullArborescence {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] :
     @Quiver.Arborescence (BassSerreVertex G) (bassSerreQuiver G) := by
@@ -400,18 +403,18 @@ theorem testBassSymmPath_of_length_eq {ι : Type v} (G : ι → Type u)
                 (Quiver.symmetrifyQuiver (BassSerreVertex G)) _ _ p + 1 + 1 ≤
               @Quiver.Path.length (Quiver.Symmetrify (BassSerreVertex G))
                 (Quiver.symmetrifyQuiver (BassSerreVertex G)) _ _ p := by
-          simpa [hp'] using hxy
+          simp [hp'] at hxy
         omega
 
 theorem testBass_edge_mem_geodesicTree {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] {a b : BassSerreVertex G} (e : a ⟶ b) :
     Quiver.Hom.toPos e ∈ bassSerreTree G a b := by
-  letI : @Quiver.Arborescence (BassSerreVertex G) (bassSerreQuiver G) :=
+  let : @Quiver.Arborescence (BassSerreVertex G) (bassSerreQuiver G) :=
     testBassSerreFullArborescence G
-  letI : Quiver.RootedConnected
+  let : Quiver.RootedConnected
       (show Quiver.Symmetrify (BassSerreVertex G) from
         BassSerreVertex.central Word.empty) := bassSerre_rootedConnected G
-  letI : Unique (@Quiver.Path (BassSerreVertex G) (bassSerreQuiver G)
+  let : Unique (@Quiver.Path (BassSerreVertex G) (bassSerreQuiver G)
       (BassSerreVertex.central Word.empty) a) :=
     @Quiver.Arborescence.uniquePath (BassSerreVertex G) (bassSerreQuiver G)
       (testBassSerreFullArborescence G) a
@@ -453,7 +456,7 @@ theorem testBass_edge_mem_geodesicTree {ι : Type v} (G : ι → Type u)
       omega
   rcases testBassSymmPath_of_length_eq G short hshort with
     ⟨q', hq'⟩
-  letI : Unique (@Quiver.Path (BassSerreVertex G) (bassSerreQuiver G)
+  let : Unique (@Quiver.Path (BassSerreVertex G) (bassSerreQuiver G)
       (BassSerreVertex.central Word.empty) b) :=
     @Quiver.Arborescence.uniquePath (BassSerreVertex G) (bassSerreQuiver G)
       (testBassSerreFullArborescence G) b
@@ -468,8 +471,7 @@ theorem testBass_edge_mem_geodesicTree {ι : Type v} (G : ι → Type u)
   refine ⟨(testBassToSymm G).mapPath p, ?_⟩
   rw [hshort']
   dsimp [qSymm, q]
-  simpa [testBassToSymm] using
-    (Prefunctor.mapPath_cons (testBassToSymm G) p e)
+  simp [testBassToSymm]
 
 theorem test_rightTailCanonical_factorCoset_eq {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (i : ι) (g h : FreeProduct G)
@@ -535,7 +537,7 @@ theorem testRawCanonicalFactor_coset {ι : Type v} (G : ι → Type u)
     factorCosetMk G i (testRawCanonicalFactor G i c).1.prod = c := by
   let g : FreeProduct G := Quotient.out c
   have hc : factorCosetMk G i g = c := by
-    simpa [g, factorCosetMk, rightCosetMk] using Quotient.out_eq c
+    simp [g, factorCosetMk, rightCosetMk]
   have hdec : g = (testRawCanonicalFactor G i c).1.prod *
       Monoid.CoprodI.of (rightHead i (Word.equiv g)) := by
     change g = (rightTail i (Word.equiv g)).prod *
@@ -581,8 +583,7 @@ theorem testRawCanonicalVertex_bassToRawVertex {ι : Type v}
       let c := factorCosetMk G i w.1.prod
       have hc : factorCosetMk G i (Quotient.out c) =
           factorCosetMk G i w.1.prod := by
-        simpa [c, factorCosetMk, rightCosetMk] using
-          Quotient.out_eq c
+        simp [c, factorCosetMk, rightCosetMk]
       have ht := test_rightTailCanonical_factorCoset_eq G i
         (Quotient.out c) w.1.prod hc
       have hw : rightTailCanonical i (Word.equiv w.1.prod) = w := by
@@ -658,9 +659,9 @@ theorem testBassTreePathMap_edge_pos {ι : Type v} (G : ι → Type u)
   have hp : testBassTreePath G y =
       @Quiver.Path.cons (BassSerreVertex G) (testBassTreeQuiver G) _ _ _
         (testBassTreePath G x) te := by
-    letI : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
+    let : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
       testBassTreeQuiverArborescence G
-    letI : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
+    let : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
         (BassSerreVertex.central Word.empty) y) :=
       @Quiver.Arborescence.uniquePath (BassSerreVertex G)
         (testBassTreeQuiver G) (testBassTreeQuiverArborescence G) y
@@ -768,9 +769,9 @@ theorem testBassTreePathHom_edge_neg {ι : Type v} (G : ι → Type u)
   have hp : testBassTreePath G y =
       @Quiver.Path.cons (BassSerreVertex G) (testBassTreeQuiver G) _ _ _
         (testBassTreePath G x) te := by
-    letI : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
+    let : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
       testBassTreeQuiverArborescence G
-    letI : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
+    let : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
         (BassSerreVertex.central Word.empty) y) :=
       @Quiver.Arborescence.uniquePath (BassSerreVertex G)
         (testBassTreeQuiver G) (testBassTreeQuiverArborescence G) y
@@ -787,14 +788,14 @@ theorem testBassPathHom_eq_tree {ι : Type v} (G : ι → Type u)
       testBassPathHom G (testBassTreePathMap G (testBassTreePath G x)) := by
   induction p with
   | nil =>
-      letI : Quiver (BassSerreVertex G) := testBassTreeQuiver G
+      let : Quiver (BassSerreVertex G) := testBassTreeQuiver G
       have hp : testBassTreePath G (BassSerreVertex.central Word.empty) =
           (Quiver.Path.nil : @Quiver.Path (BassSerreVertex G)
             (testBassTreeQuiver G) (BassSerreVertex.central Word.empty)
             (BassSerreVertex.central Word.empty)) := by
-        letI : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
+        let : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
           testBassTreeQuiverArborescence G
-        letI : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
+        let : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
             (BassSerreVertex.central Word.empty)
             (BassSerreVertex.central Word.empty)) :=
           @Quiver.Arborescence.uniquePath (BassSerreVertex G)
@@ -868,10 +869,10 @@ theorem testBassFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
     have hroot : testBassTreePath G (BassSerreVertex.central Word.empty) =
         (@Quiver.Path.nil (BassSerreVertex G) (testBassTreeQuiver G)
           (BassSerreVertex.central Word.empty)) := by
-      letI : Quiver (BassSerreVertex G) := testBassTreeQuiver G
-      letI : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
+      let : Quiver (BassSerreVertex G) := testBassTreeQuiver G
+      let : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
         testBassTreeQuiverArborescence G
-      letI : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
+      let : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
           (BassSerreVertex.central Word.empty)
           (BassSerreVertex.central Word.empty)) :=
         @Quiver.Arborescence.uniquePath (BassSerreVertex G)
@@ -892,10 +893,10 @@ theorem testBassFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
     have hroot : testBassTreePath G (BassSerreVertex.central Word.empty) =
         (@Quiver.Path.nil (BassSerreVertex G) (testBassTreeQuiver G)
           (BassSerreVertex.central Word.empty)) := by
-      letI : Quiver (BassSerreVertex G) := testBassTreeQuiver G
-      letI : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
+      let : Quiver (BassSerreVertex G) := testBassTreeQuiver G
+      let : @Quiver.Arborescence (BassSerreVertex G) (testBassTreeQuiver G) :=
         testBassTreeQuiverArborescence G
-      letI : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
+      let : Unique (@Quiver.Path (BassSerreVertex G) (testBassTreeQuiver G)
           (BassSerreVertex.central Word.empty)
           (BassSerreVertex.central Word.empty)) :=
         @Quiver.Arborescence.uniquePath (BassSerreVertex G)
@@ -923,7 +924,7 @@ theorem testFreeGroupoid_isConnected_of_rootedConnected {V : Type u}
     [q : Quiver.{v} V] (r : V)
     [Quiver.RootedConnected (show Quiver.Symmetrify V from r)] :
     IsConnected (Quiver.FreeGroupoid V) := by
-  letI : Nonempty (Quiver.FreeGroupoid V) :=
+  let : Nonempty (Quiver.FreeGroupoid V) :=
     ⟨(Quiver.FreeGroupoid.of V).obj r⟩
   apply zigzag_isConnected
   intro a b
@@ -942,11 +943,11 @@ theorem testBassFreeGroupoid_end_subsingleton_at {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)]
     (x : Quiver.FreeGroupoid (BassSerreVertex G)) :
     Subsingleton (End x) := by
-  letI : Quiver.RootedConnected
+  let : Quiver.RootedConnected
       (show Quiver.Symmetrify (BassSerreVertex G) from
         BassSerreVertex.central Word.empty) :=
     bassSerre_rootedConnected G
-  letI : IsConnected (Quiver.FreeGroupoid (BassSerreVertex G)) :=
+  let : IsConnected (Quiver.FreeGroupoid (BassSerreVertex G)) :=
     testFreeGroupoid_isConnected_of_rootedConnected
       (BassSerreVertex.central Word.empty)
   obtain ⟨p⟩ :=
@@ -987,7 +988,7 @@ theorem testRawCanonicalVertex_factorCosetMk {ι : Type v} (G : ι → Type u)
       BassSerreVertex.factor i (rightTailCanonical i (Word.equiv g)) := by
   let c : FactorCoset G i := factorCosetMk G i g
   have hc : factorCosetMk G i (Quotient.out c) = factorCosetMk G i g := by
-    simpa [c, factorCosetMk, rightCosetMk] using Quotient.out_eq c
+    simp [c, factorCosetMk, rightCosetMk]
   have ht := test_rightTailCanonical_factorCoset_eq G i (Quotient.out c) g hc
   change BassSerreVertex.factor i
       (rightTailCanonical i (Word.equiv (Quotient.out c))) = _
@@ -1189,7 +1190,7 @@ theorem test_homOfEq_transport' {C : Type*} [Quiver C]
     (h : Quiver.homOfEq f hX hY = g) :
     Quiver.homOfEq f lX lY = Quiver.homOfEq g kX kY := by
   have ht := test_homOfEq_transport f g hX hY kX kY h
-  convert ht using 1 <;> apply Subsingleton.elim
+  convert ht using 1
 
 theorem test_homOfEq_eq_of_heq {C : Type*} [Quiver C]
     {X Y X' Y' : C} {f : X ⟶ Y} {g : X' ⟶ Y'}
@@ -1281,7 +1282,7 @@ theorem testRawBassRawPrefunctor_eq_of {ι : Type v} (G : ι → Type u)
       dsimp [testRawBassRawPrefunctor, Prefunctor.comp]
       dsimp [testRawToBassPrefunctor]
       by_cases hlast : wordLastIdx (Word.equiv g) = some i
-      · simp only [dif_pos hlast]
+      · simp only [dite_eq_left hlast]
         let w : Word G := Word.equiv g
         let wt : RightFactorWord (G := G) i := rightTailCanonical i w
         let aa : G i := rightHead i w
@@ -1454,7 +1455,7 @@ theorem testRawBassRawPrefunctor_eq_of {ι : Type v} (G : ι → Type u)
           (hobj (RawBassSerreVertex.factor i (factorCosetMk G i g))).symm
           hraw
         exact hmapInvCast.trans (htransport.trans hfinal.symm)
-      · simp only [dif_neg hlast]
+      · simp only [dite_eq_right hlast]
         let w : Word G := Word.equiv g
         have ht : BassSerreVertex.factor i ⟨w, hlast⟩ =
               testRawCanonicalVertex G
@@ -1595,11 +1596,11 @@ theorem testRawFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
       (RawBassSerreVertex.central 1))) := by
   constructor
   intro f g
-  letI : Quiver.RootedConnected
+  let : Quiver.RootedConnected
       (show Quiver.Symmetrify (BassSerreVertex G) from
         BassSerreVertex.central Word.empty) :=
     bassSerre_rootedConnected G
-  letI : IsConnected (Quiver.FreeGroupoid (BassSerreVertex G)) :=
+  let : IsConnected (Quiver.FreeGroupoid (BassSerreVertex G)) :=
     testFreeGroupoid_isConnected_of_rootedConnected
       (BassSerreVertex.central Word.empty)
   let R := testRawToBassFunctor G
@@ -1608,7 +1609,7 @@ theorem testRawFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
       CategoryTheory.Functor.id (Quiver.FreeGroupoid (RawBassSerreVertex G)) :=
     testRawBassRawFunctor_eq_id G
   have hmap : R.map f = R.map g := by
-    haveI : Subsingleton (R.obj
+    have : Subsingleton (R.obj
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
           (RawBassSerreVertex.central 1)) ⟶ R.obj
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj

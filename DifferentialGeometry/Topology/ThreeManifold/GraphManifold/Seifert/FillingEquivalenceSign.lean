@@ -115,7 +115,7 @@ theorem fillingLinearHalf_derivative_det (A : GL (Fin 2) ℤ) :
       (by rw [LinearMap.det_id, mul_one]; exact fillingLinearTorus_derivative_det A)
 
 theorem fillingCollar_derivative_det {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
+    [ChartedSpace (EuclideanHalfSpace 3) M]
     (c : PartialDiffeomorph halfCollarModel (𝓡∂ 3)
       (Torus × EuclideanHalfSpace 1) M ∞)
     (F : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)

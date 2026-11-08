@@ -50,7 +50,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -178,7 +177,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates_circleFirstJet_deriv
     {n : ℕ}
@@ -309,7 +307,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ}
 
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_initial_eq_of_trace_zero
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
@@ -351,7 +348,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tendsto_timeL2_firstJet_coefficients_of_tendstoUniformlyOn
     {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -607,7 +603,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_shifted_sobolev_solutions
     {ι A V : Type*} [Fintype ι]
@@ -771,7 +766,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_circle_solutions_of_coefficient_bounds
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -926,7 +920,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 def referenceCircleSymmetricCoefficientFacts
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1149,7 +1142,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_lipschitz_curve_shortening_sobolev_solutions
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1288,7 +1280,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuous_curve_shortening_sobolev_solutions
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1401,7 +1392,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuous_curve_shortening_sobolev_solutions_at_time
     (c₀ : SmoothImmersion (I := I) (M := M))

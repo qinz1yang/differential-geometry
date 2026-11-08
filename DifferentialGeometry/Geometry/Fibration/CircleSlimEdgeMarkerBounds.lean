@@ -38,8 +38,8 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
 
 theorem small_scale_bound (C : StageChain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
   have hstd := by
-    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
-    exact hstd0
+    rcases C with ⟨-, -, conditions, -⟩
+    exact conditions.std
   obtain ⟨-, -, -, -, hLΛ, -⟩ := hstd
   have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
   linarith
@@ -74,8 +74,8 @@ theorem coordinate_lt_of_ratio_on_segment (C : StageChain P Kj Ξ Γ S eg c cw) 
           401 / 100 * ℓ := by
   intro p t ht hmark hratio
   have hstd := by
-    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
-    exact hstd0
+    rcases C with ⟨-, -, conditions, -⟩
+    exact conditions.std
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨hpos, hη⟩ := segment_localization P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ
@@ -120,8 +120,8 @@ theorem slim_cutoff_and_coordinate_of_marker_ratio (C : StageChain P Kj Ξ Γ S 
         P.slim.cutoff j.1 p = 1 := by
   intro p t ht hmark hratio
   have hstd := by
-    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
-    exact hstd0
+    rcases C with ⟨-, -, conditions, -⟩
+    exact conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
@@ -152,8 +152,8 @@ theorem edge_cutoff_and_coordinate_of_marker_ratio (C : StageChain P Kj Ξ Γ S 
         |P.edge.coord j.1 p| < 401 / 100 * Δ := by
   intro p t ht hmark hratio
   have hstd := by
-    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
-    exact hstd0
+    rcases C with ⟨-, -, conditions, -⟩
+    exact conditions.std
   obtain ⟨-, hΔ, -⟩ := hstd
   obtain ⟨hpos, hdom, hη⟩ := C.coordinate_lt_of_ratio_on_segment hc hΔ (.inr (.inr j)) p t ht hmark hratio
   change ‖planeAxis (P.edge.coord j.1 p)‖ < 401 / 100 * Δ at hη

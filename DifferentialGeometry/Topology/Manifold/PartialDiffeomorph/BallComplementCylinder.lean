@@ -55,6 +55,7 @@ noncomputable section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -63,7 +64,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "Cylinder" => S2 × ℝ
 
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 private def inwardRadius : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
   toPartialEquiv := {

@@ -21,12 +21,6 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance coverScalarSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-private local instance coverScalarSphereC1 : IsManifold (𝓡 2) 1 SphereTwo :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance coverScalarCylinderC1 : IsManifold CylinderI 1 Cylinder :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 universe u uE uH
 

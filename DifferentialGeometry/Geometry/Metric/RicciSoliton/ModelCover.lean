@@ -186,7 +186,7 @@ theorem solitonModelCovering_deckGroup_preserves
       (coveringDeckGroupDiffeomorph
         (solitonModelCovering_isLocalDiffeomorph hπ) gamma) (fun _ => rfl)
   · exact coveringDeckGroup_comp_eq
-      (I := J) (J := I) (N := N) (M := M)
+      (I := J) (N := N) (M := M)
       (pi := cover) (Φ := Fpot) (f := f)
       (fun x => solitonModelCovering_potential hπ x) gamma
       (coveringDeckGroupDiffeomorph
@@ -200,7 +200,7 @@ theorem solitonModelCovering_deckGroup_potential
     (gamma : coveringDeckGroup cover) (x : N) :
     Fpot (gamma • x) = Fpot x := by
   have h := congrFun (congrArg (fun Φ : C^∞⟮J, N; Real⟯ => (Φ : N → ℝ))
-    (coveringDeckGroup_comp_eq (I := J) (J := I) (N := N) (M := M)
+    (coveringDeckGroup_comp_eq (I := J) (N := N) (M := M)
       (pi := cover) (Φ := Fpot) (f := f)
       (fun y => solitonModelCovering_potential hπ y) gamma
       (coveringDeckGroupDiffeomorph

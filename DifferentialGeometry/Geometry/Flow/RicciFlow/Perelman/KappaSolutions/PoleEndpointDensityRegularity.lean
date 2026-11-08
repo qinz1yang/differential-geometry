@@ -25,6 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local notation "Z" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [T2Space M] in
 private theorem pullback_metric_weak_equation_of_ae_chart_representatives
     (g : ℝ → SmoothRiemannianMetric I M) (α : M)
     {Ω : Set Z} (hΩ : IsOpen Ω)

@@ -44,6 +44,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -107,7 +108,6 @@ theorem fixed_positive_region_uniform_margin (A : ℝ) :
   intro x hx u v hplane
   exact sectionalCurvature_round_region ((hx.trans_lt hp).trans_le hhalf) u v hplane
 
-private local instance : Fact (Module.finrank ℝ FixedRegionMargin.E3 = 2 + 1) := ⟨by simp⟩
 local instance FixedRegionMargin.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace FixedRegionMargin.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance FixedRegionMargin.quotientIsManifold {B : ℝ} {hB : 0 < B} :

@@ -13,7 +13,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_canonical_cap_nearby_ball_volume_lower

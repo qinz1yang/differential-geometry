@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CuttingAnnulusCoordinates.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CuttingAnnulusCoordinates.S2 := Metric.sphere (0 : CuttingAnnulusCoordinates.E3) 1
 abbrev CuttingAnnulusCoordinates.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ CuttingAnnulusCoordinates.E3 = 2 + 1) := ⟨by simp⟩
 
 def cuttingAnnulus (L δ : ℝ) : Opens CuttingAnnulusCoordinates.E3 :=
   ⟨{x | L < ‖x‖ ∧ ‖x‖ < L + cuttingCollarWidth δ},

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -12,7 +13,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 abbrev BufferedRotation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev BufferedRotation.IC := (𝓡 2).prod 𝓘(ℝ)
-instance BufferedRotation.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ BufferedRotation.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem rotation_image_le (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3) :
     roundCylinderImage (n := 2) e 0 (bufferedCylinder δ) ≤ bufferedCylinder δ := by

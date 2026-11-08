@@ -6,8 +6,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryCylinderMass
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
+
+open scoped EuclideanSpace
 
 section
 noncomputable section
@@ -48,14 +51,7 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-private local instance :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private local instance : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  apply Subtype.connectedSpace
-  apply isConnected_sphere
-  · exact Module.one_lt_rank_of_one_lt_finrank (by simp)
-  · norm_num
 
 private local instance : PreconnectedSpace Cylinder := by
   change PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
@@ -179,14 +175,7 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Metric
 
-private local instance :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private local instance : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  apply Subtype.connectedSpace
-  apply isConnected_sphere
-  · exact Module.one_lt_rank_of_one_lt_finrank (by simp)
-  · norm_num
 
 theorem ofReal_abs_abs_snd_sub_le_diagonalQuotient_edist
     (p q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
@@ -388,8 +377,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Surgery.Topology
 open KappaSolutions
 
-private local instance sphereTwoDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]

@@ -407,7 +407,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem second_derivative_source_ae_iterated
     {ι : Type*} [Fintype ι]
@@ -491,7 +490,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tendsto_parameterSecondDerivativeSourceTimeL2_of_tendstoUniformlyOn
     {X ι : Type*} [Fintype ι] {l : Filter X}

@@ -72,15 +72,12 @@ local instance (priority := high) instNeckBufferSigmaCompact (δ : ℝ) : SigmaC
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
 
-local instance (priority := high) instNeckCylinderManifold : IsManifold NeckCylinderModel ∞ NeckCylinder :=
-  inferInstance
 
-local instance (priority := high) instNeckCylinderT2 : T2Space NeckCylinder := inferInstance
 
-local instance (priority := high) instNeckSphereManifold : IsManifold (𝓡 2) ∞ (Sphere 2) :=
-  inferInstance
 
-local instance (priority := high) instNeckSphereT2 : T2Space (Sphere 2) := inferInstance
+
+
+
 
 local instance (priority := high) instNeckModelNormedAddCommGroup :
     NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) :=
@@ -89,7 +86,6 @@ local instance (priority := high) instNeckModelNormedAddCommGroup :
 local instance (priority := high) instNeckModelNormedSpace :
     NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   inferInstance
-
 
 private theorem exists_nat_mul_bounds_of_pos {h a b : ℝ}
     (hh : 0 < h) (ha : 0 < a) (hab : a + 2 * h ≤ b) :

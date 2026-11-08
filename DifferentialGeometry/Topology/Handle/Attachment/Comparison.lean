@@ -18,7 +18,7 @@ universe uA uB uX uY
 
 noncomputable def adjunction_prod_homotopyEquivUnder
     {A : Type uA} {B : Type uB} {X : Type uX} {Y : Type uY}
-    [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
     (i : A → B) (psi : A → X) (y₀ : Y)
     (κ : ContinuousMap.Homotopy (ContinuousMap.const Y y₀) (ContinuousMap.id Y)) :
     Homotopy.HomotopyEquivUnder

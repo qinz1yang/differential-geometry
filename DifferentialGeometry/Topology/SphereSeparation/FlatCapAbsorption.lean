@@ -30,7 +30,7 @@ private theorem corner_chart_pullback
 
 variable (m : ℕ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_diffeomorph_flat_cap_absorption
     (hm : 0 < m) {X : Type*}

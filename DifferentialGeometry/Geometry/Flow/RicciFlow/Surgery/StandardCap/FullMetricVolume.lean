@@ -32,6 +32,7 @@ import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -93,7 +94,6 @@ local instance FullMetricVolume.instChartedSpaceInsertionQuotient {B : ℝ} {hB 
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance FullMetricVolume.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance : NeZero (Module.finrank ℝ FullMetricVolume.CurvGE3) := ⟨by simp⟩
 
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

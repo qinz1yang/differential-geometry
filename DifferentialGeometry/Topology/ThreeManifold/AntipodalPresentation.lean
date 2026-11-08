@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,6 @@ namespace DifferentialGeometry.Topology.SphericalSpaceFormGroup
 abbrev AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
 open DifferentialGeometry.Topology (antipodalIsometry)
 

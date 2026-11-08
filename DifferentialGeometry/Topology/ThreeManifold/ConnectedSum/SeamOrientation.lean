@@ -9,12 +9,12 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStr
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Module
 open Set Function Manifold Metric
+open scoped EuclideanSpace
 noncomputable section
 
 namespace DifferentialGeometry.Topology
 namespace ConnectedSumQuotient
 
-local instance csFact : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
 
 private theorem hasFDerivAt_norm_aux {y : csModel} (hy : y ≠ 0) :
     HasFDerivAt (fun x : csModel => ‖x‖) (innerSL ℝ ((‖y‖)⁻¹ • y)) y := by

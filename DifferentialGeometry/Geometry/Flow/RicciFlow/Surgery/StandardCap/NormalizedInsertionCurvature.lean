@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.PositiveStability
 public import DifferentialGeometry.Geometry.Curvature.SectionalOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev NormalizedInsertionCurvature.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ NormalizedInsertionCurvature.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →

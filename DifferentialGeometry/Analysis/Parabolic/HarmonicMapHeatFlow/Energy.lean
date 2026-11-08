@@ -1,6 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Galerkin
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
 @[expose] public section
 
@@ -19,11 +23,11 @@ namespace DifferentialGeometry.RicciFlow.Pullback
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

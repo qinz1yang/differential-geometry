@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

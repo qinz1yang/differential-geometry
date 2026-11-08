@@ -43,7 +43,7 @@ theorem surfaceFlow_chartGram_contMDiffOn
     (D := RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
   exact chartGramMatrix_joint_contMDiffOn (fun t => S.family.metric t) (Ioo 0 T) hmetric x₀ i j
 
-theorem tracelessHess_frameComp_contMDiffOn [NeZero (Module.finrank ℝ E)]
+theorem tracelessHess_frameComp_contMDiffOn
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
@@ -78,7 +78,7 @@ theorem tracelessHess_frameComp_contMDiffOn [NeZero (Module.finrank ℝ E)]
     tracelessHessAt_frameTuple, Pi.mul_apply, hlap,
     metricFlatModelInChart_component_of_mem (S.family.metric p.1) x₀ hx]
 
-theorem tracelessHess_iterCov_components_contMDiffOn [NeZero (Module.finrank ℝ E)]
+theorem tracelessHess_iterCov_components_contMDiffOn
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
@@ -93,7 +93,7 @@ theorem tracelessHess_iterCov_components_contMDiffOn [NeZero (Module.finrank ℝ
     isOpen_Ioo.uniqueDiffOn (surfaceFlow_chartGram_contMDiffOn S hS) Mf x₀
     (tracelessHess_frameComp_contMDiffOn S hS f hf Mf hM x₀) q n
 
-theorem tracelessHess_iterCov_normSq_contMDiffOn [NeZero (Module.finrank ℝ E)]
+theorem tracelessHess_iterCov_normSq_contMDiffOn
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
@@ -106,7 +106,7 @@ theorem tracelessHess_iterCov_normSq_contMDiffOn [NeZero (Module.finrank ℝ E)]
     (surfaceFlow_chartGram_contMDiffOn S hS) (fun t => iterCov (S.family.metric t) 2 (Mf t) q)
     (tracelessHess_iterCov_components_contMDiffOn S hS f hf Mf hM q)
 
-theorem tracelessHess_iterCov_apply_contMDiffOn [NeZero (Module.finrank ℝ E)]
+theorem tracelessHess_iterCov_apply_contMDiffOn
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))

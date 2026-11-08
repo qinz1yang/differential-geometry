@@ -21,6 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [T2Space M] in
 theorem gramOnEuclid_eq_pullbackMetricCoefficients
     (g : SmoothRiemannianMetric I M) (α : M) {y : EuclN}
     (hy : y ∈ interior (chartTargetEuclid (I := I) α))
@@ -44,6 +45,7 @@ theorem gramOnEuclid_eq_pullbackMetricCoefficients
   rw [← hset] at hy
   simpa only [hg, id_eq] using gramOnEuclid_pullback g id contMDiff_id himm α hy i j
 
+omit [T2Space M] in
 private theorem gramMatrixOnEuclid_eq_pullbackMetricCoefficients
     (g : SmoothRiemannianMetric I M) (α : M) {y : EuclN}
     (hy : y ∈ interior (chartTargetEuclid (I := I) α)) :
@@ -54,6 +56,7 @@ private theorem gramMatrixOnEuclid_eq_pullbackMetricCoefficients
   funext i j
   exact gramOnEuclid_eq_pullbackMetricCoefficients g α hy i j
 
+omit [T2Space M] in
 theorem densityOnEuclid_eq_sqrt_det_pullbackMetricCoefficients
     (g : SmoothRiemannianMetric I M) (α : M) {y : EuclN}
     (hy : y ∈ interior (chartTargetEuclid (I := I) α)) :
@@ -63,6 +66,7 @@ theorem densityOnEuclid_eq_sqrt_det_pullbackMetricCoefficients
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1))).det := by
   rw [densityOnEuclid_eq_sqrt_det, gramMatrixOnEuclid_eq_pullbackMetricCoefficients g α hy]
 
+omit [T2Space M] in
 theorem invGramOnEuclid_eq_inv_pullbackMetricCoefficients
     (g : SmoothRiemannianMetric I M) (α : M) {y : EuclN}
     (hy : y ∈ interior (chartTargetEuclid (I := I) α))
@@ -73,6 +77,7 @@ theorem invGramOnEuclid_eq_inv_pullbackMetricCoefficients
         (EuclideanSpace.single k 1) (EuclideanSpace.single l 1)))⁻¹ i j := by
   rw [invGramOnEuclid_eq_matrix_inv, gramMatrixOnEuclid_eq_pullbackMetricCoefficients g α hy]
 
+omit [T2Space M] in
 theorem weightedInvGramOnEuclid_eq_sqrt_det_mul_inv_pullbackMetricCoefficients
     (g : SmoothRiemannianMetric I M) (α : M) {y : EuclN}
     (hy : y ∈ interior (chartTargetEuclid (I := I) α))

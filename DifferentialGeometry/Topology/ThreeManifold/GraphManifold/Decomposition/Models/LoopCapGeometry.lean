@@ -9,10 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance capGeometryRank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem capGhost_target {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) : q ∈ capTarget := by

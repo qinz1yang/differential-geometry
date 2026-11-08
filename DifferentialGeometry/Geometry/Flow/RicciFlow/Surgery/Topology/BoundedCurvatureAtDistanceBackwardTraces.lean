@@ -216,10 +216,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
   have hbadk := hzbad k
   nlinarith
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem backwardTraces_half_product_lower_bound {r s R t : ℝ}
     (hr : 0 ≤ r) (hs : 0 ≤ s) (hR : r / 2 ≤ R) (ht : s / 2 ≤ t) :

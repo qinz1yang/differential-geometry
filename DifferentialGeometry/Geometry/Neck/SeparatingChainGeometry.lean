@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 public import DifferentialGeometry.Geometry.Neck.SeparatingChain
 public import DifferentialGeometry.Topology.Connected.FiniteCollarOrder
 public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -13,17 +14,12 @@ open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Geometry.Boundary
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private instance : ConnectedSpace S² := by
-  have hdim : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-    rw [← Module.finrank_eq_rank]
-    norm_num
-  exact isConnected_iff_connectedSpace.mp (isConnected_sphere hdim _ zero_le_one)
 
 variable {E H W F G M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

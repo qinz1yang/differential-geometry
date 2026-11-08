@@ -220,7 +220,7 @@ theorem exists_velocityField [T2Space M] [SigmaCompactSpace M]
     exact hXval s hs x hx
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem add_section_contMDiffWithinAt
+theorem add_section_contMDiffWithinAt
     (X Y : ℝ → ∀ x : M, TangentSpace I x)
     {u : Set (ℝ × M)} {q₀ : ℝ × M}
     (hX : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
@@ -248,7 +248,7 @@ private theorem add_section_contMDiffWithinAt
       (e.linear ℝ (FiberBundle.mem_baseSet_trivializationAt' q₀.2)).1 (X q₀.1 q₀.2) (Y q₀.1 q₀.2)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem contMDiff_finset_sum_section {ι : Type*}
+theorem contMDiff_finset_sum_section {ι : Type*}
     (Z : ι → ℝ → ∀ x : M, TangentSpace I x)
     (hZ : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun q : ℝ × M => (⟨q.2, Z i q.1 q.2⟩ : TangentBundle I M))) (s : Finset ι) :

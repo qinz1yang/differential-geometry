@@ -167,10 +167,10 @@ lemma weightedProd_summable [Fact (∀ i, 0 < w i)]
             (1 / 2) * (w i * (T.coeff i) ^ 2) := by ring
   simpa using h_amgm
 
-def innerFun [Fact (∀ i, 0 < w i)] (S T : WeightedL2 w) : ℝ :=
+def innerFun (S T : WeightedL2 w) : ℝ :=
   ∑' i, w i * (S.coeff i * T.coeff i)
 
-lemma innerFun_self [Fact (∀ i, 0 < w i)] (T : WeightedL2 w) :
+lemma innerFun_self (T : WeightedL2 w) :
     innerFun T T = ∑' i, w i * (T.coeff i) ^ 2 := by
   unfold innerFun
   refine tsum_congr (fun i => ?_)
@@ -590,7 +590,7 @@ def finiteSupportSubmodule (w : ι → ℝ) [Fact (∀ i, 0 < w i)] :
     S ∈ finiteSupportSubmodule w ↔ (Function.support S.coeff).Finite := Iff.rfl
 
 open scoped Classical in
-def basisVec (w : ι → ℝ) [Fact (∀ i, 0 < w i)] (i : ι) :
+def basisVec (w : ι → ℝ) (i : ι) :
     WeightedL2 w :=
   ofFiniteSupport w (fun j => if j = i then (1 : ℝ) else 0)
     (by
@@ -601,7 +601,7 @@ def basisVec (w : ι → ℝ) [Fact (∀ i, 0 < w i)] (i : ι) :
       simpa using hj)
 
 open scoped Classical in
-@[simp] lemma basisVec_coeff (w : ι → ℝ) [Fact (∀ i, 0 < w i)]
+@[simp] lemma basisVec_coeff (w : ι → ℝ)
     (i j : ι) :
     (basisVec w i).coeff j = (if j = i then (1 : ℝ) else 0) := rfl
 

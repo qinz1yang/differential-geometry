@@ -27,10 +27,10 @@ def patchDatum (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀) (ι : 
     (N : ℕ) (hnN : p.n ≤ N) :
     LocalDatum F.observation T₀ (fun t hT y => f t hT (ι y)) N
       (Ioo p.a p.b ∩ Ici T₀) (ι ⁻¹' (p.neighborhood : Set Hm.Carrier))
-      (embIdx (towerEmb F.observation p.n N hnN).le p.first)
-      (embIdx (towerEmb F.observation p.n N hnN).le p.last)
+      (embIdx (HistEmb.tower F.observation p.n N hnN).le p.first)
+      (embIdx (HistEmb.tower F.observation p.n N hnN).le p.last)
       (embIdx_le _ p.ordered) := by
-  let E := towerEmb F.observation p.n N hnN
+  let E := HistEmb.tower F.observation p.n N hnN
   have hN : ∀ t : ℝ, t ≤ (p.n : ℝ) → t ≤ ((F.observation.history N).horizon) := by
     intro t ht
     rw [F.observation.horizon_eq]

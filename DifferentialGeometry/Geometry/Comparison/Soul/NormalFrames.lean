@@ -27,8 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
 
 def normalSpace (g : SmoothRiemannianMetric I M) (S : Set M) (x : M) :
     Submodule ℝ (TangentSpace I x) :=

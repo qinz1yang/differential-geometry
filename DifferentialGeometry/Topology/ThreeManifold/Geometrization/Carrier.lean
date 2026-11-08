@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
 public import DifferentialGeometry.Topology.Manifold.Orientation
 
 @[expose] public section
@@ -97,3 +98,28 @@ def Components.Geometry {C : CompactCarrier} (D : C.Components) :=
 
 end CompactCarrier
 end DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.Manifold
+
+universe u
+
+section PieceInterior
+
+open DifferentialGeometry.Topology.ThreeManifold
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+theorem contMDiff_extend_zero_pieceInterior (W : CompactCarrier.{u})
+    {f : W.pieceInterior ⊤ → V} {K U : Set W.Carrier} (hK : IsCompact K) (hU : IsOpen U)
+    (hKU : K ⊆ U) (hUO : U ⊆ W.pieceInterior ⊤) (hsupp : tsupport f ⊆ Subtype.val ⁻¹' K)
+    (hf : letI := interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+      ContMDiffOn (𝓡 3) 𝓘(ℝ, V) ∞ f (Subtype.val ⁻¹' U)) :
+    ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
+  refine contMDiff_extend_zero_of_tsupport_subset hK hU hKU hUO hsupp ?_
+  let _ := interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+  have hid := contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤)
+  exact hf.comp hid.contMDiffOn fun _ hx => hx
+
+end PieceInterior
+
+end DifferentialGeometry.Manifold

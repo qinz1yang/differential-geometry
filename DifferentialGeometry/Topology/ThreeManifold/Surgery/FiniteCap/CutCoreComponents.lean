@@ -4,6 +4,7 @@ public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
 public import Mathlib.RingTheory.Etale.Weakly
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev CutCoreComponents.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : CutCoreComponents.E3) 1
-private local instance : Fact (Module.finrank ℝ CutCoreComponents.E3 = 2 + 1) := ⟨by simp⟩
 variable {ι M : Type*} [TopologicalSpace M]
 variable {precision : ι → ℝ}
 

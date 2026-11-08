@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 
@@ -22,7 +25,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
 theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P.Metric}
     {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 import all Mathlib.Algebra.Group.Basic
@@ -56,7 +57,6 @@ local notation "Half" => Ico (0 : ℝ) (1 / 2)
 local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-private local instance tubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) Half :=
   Manifold.halfClosedIntervalChartedSpace (by norm_num : (0 : ℝ) < 1 / 2)
 private local instance halfSmooth : IsManifold (𝓡∂ 1) ∞ Half :=

@@ -24,7 +24,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
 
 variable {n : ℕ}
@@ -581,7 +580,6 @@ private theorem reference_scalarHsTimeFirstJet_projection
   rw [AddCircle.tensorHsInclusion_scalarHsTimeCoordinate]
   exact congrArg (fun u => scalarH1TimeCoordinate g₀ (t, u)) hj
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_shifted_timeFirstJet_h2
     {n : ℕ}
@@ -651,7 +649,6 @@ private theorem reference_shifted_timeFirstJet_h2
     rfl
   exact ⟨hmemHigh, hproject⟩
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_exists_h2_coefficients_of_timeFirstJet
     {n : ℕ}
@@ -776,7 +773,6 @@ private theorem reference_exists_h2_coefficients_of_timeFirstJet
   rw [hj]
   exact hc j
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_exists_h2_coefficients_timeShift
     {n : ℕ}
@@ -825,7 +821,6 @@ private theorem reference_exists_h2_coefficients_timeShift
   exact reference_exists_h2_coefficients_of_timeFirstJet g₀ T σ fref f W hW
     F G hF hG hS alpha reaction qHigh hmemHigh hcoeff hproject hσlo hσhi hbound
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_shifted_successor_timeFirstJet
     {n : ℕ}
@@ -941,7 +936,6 @@ private theorem reference_shifted_successor_timeFirstJet
     rfl
   exact ⟨hqHigh, hHighLow, hqLow, hLowPhys, hHighPhys⟩
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_exists_successor_coefficients_of_timeFirstJet
     {n : ℕ}
@@ -1154,7 +1148,6 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     rw [hinc, ht]
     exact hbt
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_exists_successor_coefficients_timeShift
     {n : ℕ}
@@ -1233,7 +1226,6 @@ private theorem reference_exists_successor_coefficients_timeShift
     (fun t => L (W t)) F G hF hG hS alpha reaction a₂ b₂ ha₂ hb₂
     qHigh qLow hqHigh hqLow hcoeff hHighLow hLowPhys hσlo hσhi hbound hae hbe
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_seed_state_projection
     {n : ℕ}
@@ -1276,7 +1268,6 @@ private theorem reference_seed_state_projection
   change V₃ t = R (V t) at ht
   rw [map_add, hf, ht]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem reference_shifted_firstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1333,7 +1324,6 @@ theorem reference_shifted_firstJet_exists_compact_range
     exact h
   exact hq.exists_isCompact_eventually_forall_eval_mem isCompact_Icc hq₀ hS hmap₀
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_h2_time_first_jet_ae
     {n : ℕ}
@@ -1711,7 +1701,6 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     rw [hbj, hjt, hcoords]
     exact hcoeff.2.2 f (σ + t) htime (L (W t)) (hbound t htt) z j
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_selected_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -2058,6 +2047,5 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 end DifferentialGeometry.Analysis.Parabolic

@@ -58,7 +58,7 @@ theorem surfaceFlow_rate_extend_to_zero {T : ℝ} {hT : 0 < T}
       _ ≤ max C (|K| / (T - t₀) ^ δ) * (T - t) ^ δ :=
           mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg hτ.le _)
 
-theorem surfaceFlow_normalized_scalar_rate [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
     [ConnectedSpace M] {T : ℝ} {hT : 0 < T} (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) (hTeq : T = flowExtinctionTime S)
@@ -205,7 +205,7 @@ theorem surfaceFlow_normalized_scalar_rate [NeZero (Module.finrank ℝ E)] [Comp
   obtain ⟨C', hC'⟩ := surfaceFlow_rate_extend_to_zero S hS ht₀ hβ hfinal
   exact ⟨C', β, hβ, hC'⟩
 
-theorem a5_decay [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M]
+theorem a5_decay [CompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
     (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x)

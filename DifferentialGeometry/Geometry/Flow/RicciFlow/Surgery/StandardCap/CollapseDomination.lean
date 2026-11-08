@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Measure.ProductLevel
 public import DifferentialGeometry.Geometry.Metric.WeakLength
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,7 +21,6 @@ abbrev CollapseDomination.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : CollapseDomination.E3) 1
 abbrev CollapseDomination.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev CollapseDomination.EC := EuclideanSpace ℝ (Fin 2) × ℝ
-local instance CollapseDomination.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CollapseDomination.E3 = 2 + 1) := ⟨by simp⟩
 
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

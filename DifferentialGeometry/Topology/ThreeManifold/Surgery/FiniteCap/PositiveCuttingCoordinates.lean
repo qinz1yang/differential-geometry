@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Metric.RadialAnnulus
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,7 +21,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev PositiveE3 := EuclideanSpace ℝ (Fin 3)
 abbrev PositiveS2 := Metric.sphere (0 : PositiveE3) 1
 abbrev PositiveIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ PositiveE3 = 2 + 1) := ⟨by simp⟩
 
 def positiveCuttingCylinder (r : ℝ) : Opens (PositiveS2 × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < r}, isOpen_Ioo.preimage continuous_snd⟩

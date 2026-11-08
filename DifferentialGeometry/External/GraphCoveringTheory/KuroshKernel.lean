@@ -1,6 +1,8 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `simp` for `simpa` where `simp` closes the goal. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshPathEndpoint
@@ -184,7 +186,7 @@ theorem test_treeVertexStabilizer_central_or_factor {ι : Type v}
   | factor i c =>
       right
       have hc : factorCosetMk G i (Quotient.out c) = c := by
-        simpa [factorCosetMk, rightCosetMk] using Quotient.out_eq c
+        simp [factorCosetMk, rightCosetMk]
       have hrep : rawTreeRepresentative G H a =
           RawBassSerreVertex.factor i
             (factorCosetMk G i (Quotient.out c)) :=
@@ -205,8 +207,6 @@ theorem test_treeVertexStabilizer_central_or_factor {ι : Type v}
             rawTreeRepresentative G H a = rawTreeRepresentative G H a
         rw [hrep]
         apply (rawBassSerre_factor_fixed_iff G H i (Quotient.out c) x).2
-        change (x.1 : FreeProduct G) ∈ intersectionFactor H i
-            (Quotient.out c)
         exact hx
 
 end GraphCoveringTheory.Kurosh

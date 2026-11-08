@@ -71,7 +71,6 @@ local instance FixedStaticInsertion.instMeasurableSpaceE3 : MeasurableSpace Fixe
 local instance FixedStaticInsertion.instBorelSpaceE3 : BorelSpace FixedStaticInsertion.E3 := ⟨rfl⟩
 private local instance FixedStaticInsertion.instMeasurableSpaceOpens (U : Opens FixedStaticInsertion.E3) : MeasurableSpace U := borel U
 private local instance FixedStaticInsertion.instBorelSpaceOpens (U : Opens FixedStaticInsertion.E3) : BorelSpace U := ⟨rfl⟩
-private local instance FixedStaticInsertion.instLocallyCompactSpaceOpens (U : Opens FixedStaticInsertion.E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
 
 
 local instance FixedStaticInsertion.quotientMeasurable {B : ℝ} {hB : 0 < B} :

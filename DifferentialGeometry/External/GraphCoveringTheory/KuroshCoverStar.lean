@@ -1,6 +1,7 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): Integration repairs 2026-11-07 (compiled): `simp [mul_assoc]` followed by `exact e` replaced by the equivalent `simpa [mul_assoc] using e`. See MODIFICATIONS.md. -/
 module
 
 public import DifferentialGeometry.External.GraphCoveringTheory.KuroshCover
@@ -257,8 +258,7 @@ theorem test_coverPrefunctor_star_inv {ι : Type v}
           dsimp [test_coverStarInv, coverPrefunctor, Prefunctor.star]
           apply test_rawStar_eq_of_data_eq G
           rw [test_coverEdgeMap_data]
-          simp [mul_assoc]
-          exact test_rawEdgeAlign_spec G H _
+          simpa [mul_assoc] using test_rawEdgeAlign_spec G H _
 
 theorem test_coverStar_data_eq {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))

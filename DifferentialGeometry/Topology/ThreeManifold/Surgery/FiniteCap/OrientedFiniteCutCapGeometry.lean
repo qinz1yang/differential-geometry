@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapIntrinsicBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
@@ -30,6 +31,7 @@ import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -47,14 +49,12 @@ abbrev OrientedFiniteCutCapGeometry.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev OrientedFiniteCutCapGeometry.IH := ModelProd OrientedFiniteCutCapGeometry.E2 (EuclideanHalfSpace 1)
 abbrev OrientedFiniteCutCapGeometry.S2 := Metric.sphere (0 : OrientedFiniteCutCapGeometry.E3) 1
 abbrev OrientedFiniteCutCapGeometry.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ OrientedFiniteCutCapGeometry.E3 = 2 + 1) := ⟨by simp⟩
 local instance OrientedFiniteCutCapGeometry.instHasSmoothBoundaryERIHIR : HasSmoothBoundary OrientedFiniteCutCapGeometry.ER OrientedFiniteCutCapGeometry.IH OrientedFiniteCutCapGeometry.IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH OrientedFiniteCutCapGeometry.IR) := show Nonempty OrientedFiniteCutCapGeometry.E2 from inferInstance
 local instance OrientedFiniteCutCapGeometry.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace OrientedFiniteCutCapGeometry.IH X] [IsManifold OrientedFiniteCutCapGeometry.IR ∞ X] :
     ChartedSpace OrientedFiniteCutCapGeometry.E2 (BoundaryManifold OrientedFiniteCutCapGeometry.IR X) := BoundaryManifold.chartedSpace (I := OrientedFiniteCutCapGeometry.IR)
 local instance OrientedFiniteCutCapGeometry.instIsManifoldBoundaryManifoldIR {X : Type*} [TopologicalSpace X] [ChartedSpace OrientedFiniteCutCapGeometry.IH X] [IsManifold OrientedFiniteCutCapGeometry.IR ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold OrientedFiniteCutCapGeometry.IR X) := BoundaryManifold.isManifold (I := OrientedFiniteCutCapGeometry.IR)
-private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) := show Nonempty OrientedFiniteCutCapGeometry.E2 from inferInstance
 local instance OrientedFiniteCutCapGeometry.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace OrientedFiniteCutCapGeometry.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :

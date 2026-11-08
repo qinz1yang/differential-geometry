@@ -26,7 +26,7 @@ theorem exists_lift_of_dist_lt (Λ : TorusPeriods) (x : E3) (q : Tor Λ) {r : �
     (h : dist (torPi Λ x) q < r) : ∃ y, torPi Λ y = q ∧ ‖x - y‖ < r := by
   have h' : (DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods Λ).dist ((DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods Λ).π x) q < r := by
     dsimp only [DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist]
-    rwa [DifferentialGeometry.Geometry.Collapse.torusMetricSpace_dist_eq]
+    exact h
   obtain ⟨y, hy, hyr⟩ :=
     DifferentialGeometry.FlatTorus.TorusPeriods.exists_lift_of_dist_lt
       (T := DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods Λ) h'

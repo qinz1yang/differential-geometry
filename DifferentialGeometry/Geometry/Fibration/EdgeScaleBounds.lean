@@ -64,12 +64,12 @@ theorem StageChain.scale_bounds {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ *
           Real.sqrt (g.inner p v v)) ∧
       0 < C.scale p := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.1
-  obtain ⟨hnum, -⟩ := C.2
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, hσc, hγc, hεr⟩ := C.conditions.std
+  obtain ⟨hnum, -⟩ := C.conditions.numbers
   have hS0 : 0 < S 0 := (hnum 0).2.1
   have key := stage_one_blend_step P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
-    (hnum 0).1 hS0 hSΞ hcw (C.3 0) (C.4 0) (C.5 0) C.6.2.2.2.1 (C.9 0).map
-    (fun x hx z hz => ((C.9 0).bounds x hx z hz).2.1) (C.9 0).mean
+    (hnum 0).1 hS0 hSΞ hcw (C.sel 0) (C.conditions.hsel 0) (C.plane 0) C.conditions.test0.2.2.2.1 (C.slot 0).map
+    (fun x hx z hz => ((C.slot 0).bounds x hx z hz).2.1) (C.slot 0).mean
   have hfun : C.scale = fun y =>
       (1 - markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
         (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
@@ -77,7 +77,7 @@ theorem StageChain.scale_bounds {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
         (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
         (cgpGlobalMap P.toLocalChartFamily P.zero y) *
-      blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero) ((C.9 0).map (cgpGlobalMap
+      blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero) ((C.slot 0).map (cgpGlobalMap
           P.toLocalChartFamily P.zero y)) :=
     funext fun y => (C.scale_eq_first_blend y).2
   have hC1 : 1 ≤ gafDerivativeBound + 1 := by linarith only [one_le_gafDerivativeBound]
@@ -130,7 +130,7 @@ theorem scale_bounds_row (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 :
           cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st) (sel
               st x) = x) →
         ∃ C : StageChain P.toLocalChartAtlas Kj (fun j => Ξ j (Γ j)) Γ S eg c cw,
-          C.3 = sel ∧
+          C.sel = sel ∧
           100 ≤ 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) ∧
           ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.scale p ∧
             |C.scale p - ρ p| ≤ 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCoreMaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteReferenceLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalCompactMetricBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev StandardTerminalCoreLimits.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev StandardTerminalCoreLimits.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardTerminalCoreLimits.S3 := Metric.sphere (0 : StandardTerminalCoreLimits.E4) 1
-private local instance : Fact (Module.finrank ℝ StandardTerminalCoreLimits.E4 = 3 + 1) := ⟨by simp⟩
 
 private theorem ricci_bound_of_mixed_zero
     (τ : ℝ) (hτ : 0 < τ)

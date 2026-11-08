@@ -34,6 +34,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -50,7 +51,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev TipCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev TipCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev TipCurvature.S3 := Metric.sphere (0 : TipCurvature.E4) 1
-private local instance : Fact (Module.finrank ℝ TipCurvature.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem metricRm04_tip (p : TipCurvature.S3) {x : TipCurvature.E3} (hxr : ‖x‖ < roundNormalRadius p)
     (hxa : ‖x‖ < transitionStart) (v w : TipCurvature.E3) :

@@ -69,6 +69,7 @@ noncomputable section
 open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 universe u
 
@@ -219,7 +220,6 @@ theorem norm_torusPD_le {q : ℂ × Circle} (h : ‖q.1‖ ≤ 3) : ‖torusPD q
   have : ‖torusPD q‖ ^ 2 ≤ 10 ^ 2 := by rw [e]; nlinarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by norm_num) two_ne_zero).mp this
 
-private local instance shellFact : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def shellScale (t : Bool) : (S2 × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ (S2 × ℝ) :=
   (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit

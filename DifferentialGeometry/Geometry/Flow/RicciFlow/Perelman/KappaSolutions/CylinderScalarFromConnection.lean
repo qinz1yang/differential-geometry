@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -18,8 +20,6 @@ open scoped _root_.Manifold ContDiff BigOperators
 local notation "SphereTwo" => SpatialNeckSphere
 local notation "sphereMetric" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance cylinderScalarNativeDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance cylinderScalarNativeSphereC1 : IsManifold (𝓡 2) 1 SphereTwo :=
   IsManifold.of_le (n := ∞) (by decide)
 local instance cylinderScalarNativeCylinderC1 :

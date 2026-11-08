@@ -175,11 +175,7 @@ theorem exists_inverse_metricUnit_tangent_subsequence
       _ = 1 := hunit i
   exact exists_metricUnit_tangent_subsequence hSeq hInf hNorm hC hconv x hqC hxunit
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realUnit_tangent_subsequence :
     let g := euclideanMetric (E := ℝ)

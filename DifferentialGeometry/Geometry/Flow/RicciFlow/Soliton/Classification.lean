@@ -17,8 +17,6 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 open Curvature Curvature.DimensionThree
 
-private instance euclideanFourFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H]

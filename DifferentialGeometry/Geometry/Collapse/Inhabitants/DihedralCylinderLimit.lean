@@ -15,7 +15,7 @@ open Set
 open scoped Manifold ContDiff NNReal ENNReal
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereCompact sphereConnected
+attribute [local instance] sphereCompact
 open private edistOf_localPullMetric_le from DifferentialGeometry.Geometry.Metric.DistancePullback
 open scoped EuclideanSpace
 universe u

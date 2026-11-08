@@ -35,6 +35,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -68,7 +69,6 @@ local instance FiniteVolumeDebit.instChartedSpaceInsertionQuotient {B : ℝ} {hB
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance FiniteVolumeDebit.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance : NeZero (Module.finrank ℝ FiniteVolumeDebit.CurvGE3) := ⟨by simp⟩
 
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

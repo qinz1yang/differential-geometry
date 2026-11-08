@@ -31,6 +31,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -45,7 +46,6 @@ namespace DifferentialGeometry.Geometry.Neck
 abbrev PointwiseChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PointwiseChart.S2 := Metric.sphere (0 : PointwiseChart.E3) 1
 abbrev PointwiseChart.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance PointwiseChart.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ PointwiseChart.E3 = 2 + 1) := ⟨by simp⟩
 
 def openCylinder (L : ℝ) : Opens (PointwiseChart.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-L) L}, isOpen_Ioo.preimage continuous_snd⟩

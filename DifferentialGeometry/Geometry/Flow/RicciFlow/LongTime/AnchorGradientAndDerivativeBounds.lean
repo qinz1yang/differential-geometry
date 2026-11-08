@@ -25,11 +25,7 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-private local instance stageSmoothInf_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
 
-private local instance stageSmoothOne_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
-    IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
 
 

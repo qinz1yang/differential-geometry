@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev InsertionChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionChart.IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ InsertionChart.E3 = 2 + 1) := ⟨by simp⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

@@ -40,7 +40,7 @@ theorem SmoothRiemannianMetric.pullbackInner_pos (g : SmoothRiemannianMetric J N
   apply g.pos
   exact fun hz => hv (himm (by simpa using hz))
 
-theorem SmoothRiemannianMetric.pullbackInner_contMDiff [FiniteDimensional ℝ E] [T2Space M]
+theorem SmoothRiemannianMetric.pullbackInner_contMDiff
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x => (⟨x, g.pullbackInner (I := I) f x⟩ :
@@ -53,7 +53,7 @@ theorem SmoothRiemannianMetric.pullbackInner_contMDiff [FiniteDimensional ℝ E]
       (I := I) (J := J) (M := M) (N := N) (n := ∞) (s := ∞) (m := ∞)
       g le_rfl (by rw [ENat.coe_top_add_one]) (hf x))
 
-def SmoothRiemannianMetric.pullback [FiniteDimensional ℝ E] [T2Space M]
+def SmoothRiemannianMetric.pullback [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I J f x)) : SmoothRiemannianMetric I M where
   inner := g.pullbackInner f
@@ -69,13 +69,13 @@ def SmoothRiemannianMetric.pullback [FiniteDimensional ℝ E] [T2Space M]
   contMDiff := g.pullbackInner_contMDiff f hf
 
 @[simp]
-theorem SmoothRiemannianMetric.pullback_inner [FiniteDimensional ℝ E] [T2Space M]
+theorem SmoothRiemannianMetric.pullback_inner [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I J f x)) (x : M) (v w : TangentSpace I x) :
     (g.pullback f hf himm).inner x v w =
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := rfl
 
-theorem SmoothRiemannianMetric.pullback_eq_pullback [FiniteDimensional ℝ E] [T2Space M]
+theorem SmoothRiemannianMetric.pullback_eq_pullback [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I J f x)) :
     g.pullback f hf himm =
@@ -83,7 +83,7 @@ theorem SmoothRiemannianMetric.pullback_eq_pullback [FiniteDimensional ℝ E] [T
         (by rw [ENat.coe_top_add_one]) := by
   apply _root_.DifferentialGeometry.SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [SmoothRiemannianMetric.pullback_inner,
+  simp only [SmoothRiemannianMetric.pullback_inner,
     Bundle.ContMDiffRiemannianMetric.pullback_inner]
 
 end

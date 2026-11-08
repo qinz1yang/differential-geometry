@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Topology
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -49,8 +50,6 @@ abbrev Collar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Collar.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Collar.S2 := Metric.sphere (0 : Collar.E3) 1
 abbrev Collar.S3 := Metric.sphere (0 : Collar.E4) 1
-private local instance : Fact (Module.finrank ℝ Collar.E3 = 2 + 1) := ⟨by simp⟩
-local instance Collar.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ Collar.E4 = 3 + 1) := ⟨by simp⟩
 
 variable (P : Collar.S3) (a : Collar.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Collar.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

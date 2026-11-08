@@ -24,7 +24,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmers
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.contDiff_and_continuousOn_iteratedDeriv_sobolev_curve
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -114,8 +113,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmers
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.continuousOn_iteratedDeriv_extChartAt_sobolev_curve
@@ -216,7 +213,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_sobolev_curve_representatives
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

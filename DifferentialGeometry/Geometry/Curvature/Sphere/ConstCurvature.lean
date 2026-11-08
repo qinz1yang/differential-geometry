@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -122,10 +123,6 @@ theorem roundMetric_constPosSec :
               X Y) :=
   ⟨1, one_pos, fun x X Y => by rw [one_mul]; exact roundMetric_sec_value x X Y⟩
 
-private instance sphereModel_neZero :
-    NeZero (finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
 
 omit [NeZero n] [FiniteDimensional ℝ E] in
 theorem round_riemann_one (x : sphere (0 : E) 1)

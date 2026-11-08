@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusDescent
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
 public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
@@ -121,7 +122,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
   [T2Space S] [CompactSpace S] [ConnectedSpace S]
 
-private instance finrankTwoNeZero_LFR54Q0 : NeZero (Module.finrank ℝ E2) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

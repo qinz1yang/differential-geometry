@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scali
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.Geometry.Measure
 
 abbrev RoundCylinderVolume.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev S2 := Metric.sphere (0 : RoundCylinderVolume.E3) 1
-instance instFactRoundCylinderVolume : Fact (Module.finrank ℝ RoundCylinderVolume.E3 = 2 + 1) := ⟨by simp⟩
 private instance : MeasurableSpace S2 := borel S2
 private instance : BorelSpace S2 := ⟨rfl⟩
 

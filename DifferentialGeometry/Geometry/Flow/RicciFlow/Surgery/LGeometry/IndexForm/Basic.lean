@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Analysis.ODE.IndexForm.Chain
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

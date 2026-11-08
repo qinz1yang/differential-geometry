@@ -61,6 +61,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -113,7 +114,6 @@ abbrev SphereShrinkAmbient := EuclideanSpace ℝ (Fin 4)
 
 abbrev SphereShrinkSpace := Metric.sphere (0 : SphereShrinkAmbient) 1
 
-local instance instFactTimeInterval : Fact (Module.finrank ℝ SphereShrinkAmbient = 3 + 1) := ⟨by simp⟩
 
 def roundSphereShrinkScale (t : ℝ) : ℝ := if t < 1 / 4 then 1 - 4 * t else 3 / 4
 

@@ -17,8 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}}
 
-private local instance stageC1 : IsManifold ThreeModel 1 P.Carrier :=
-  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
 
 private theorem rescale_time (a μ t : ℝ) (hμ : 0 < μ) :
     parabolicTime a μ⁻¹ (t + (-a / μ)) = μ * t := by

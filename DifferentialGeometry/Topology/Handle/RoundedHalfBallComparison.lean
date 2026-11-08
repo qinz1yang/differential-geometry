@@ -12,7 +12,7 @@ namespace PartialDiffeomorph
 
 variable (m : ℕ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_diffeomorph_roundedHalfBall_comparison
     (c : PartialDiffeomorph (𝓡 ((m + 1) + 1)) (𝓡 ((m + 1) + 1))
