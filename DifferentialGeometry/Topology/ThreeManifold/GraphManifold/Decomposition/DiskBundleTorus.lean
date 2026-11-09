@@ -30,7 +30,6 @@ local instance diskSmoothTorus : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-
 def circleTurnAngle (z : Circle) : ℝ :=
   (AddCircle.equivIco (1 : ℝ) 0 (AddCircle.diffeomorphCircle.symm z) : ℝ)
 

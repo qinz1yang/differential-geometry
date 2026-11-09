@@ -50,7 +50,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 private theorem hasDerivAt_scalarH1ToContinuous_of_order
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n)

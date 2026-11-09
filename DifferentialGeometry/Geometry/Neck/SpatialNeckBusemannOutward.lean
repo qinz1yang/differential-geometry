@@ -28,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-
 namespace SpatialNeckSideData
 
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}

@@ -23,7 +23,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-
 private theorem window_inclusion_localDiffeomorph {r R : ℝ} (h : r ≤ R) :
     IsLocalDiffeomorph ThreeModel ThreeModel ∞
       (Opens.inclusion (show standardCapWindow r ≤ standardCapWindow R from

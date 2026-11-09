@@ -16,7 +16,6 @@ import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegu
 
 @[expose] public section
 
-
 noncomputable section
 
 open MeasureTheory Set Filter
@@ -28,7 +27,6 @@ open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
-
 
 def scalarH0ToNatZeroPi
     {ι : Type*}

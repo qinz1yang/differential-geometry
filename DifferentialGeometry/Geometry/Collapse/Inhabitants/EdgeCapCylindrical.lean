@@ -73,7 +73,6 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
 
 local instance capPlaneDimensionFact : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
-
 def capAngle : AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), 𝓡 1⟯ Metric.sphere (0 : E2) 1 :=
   AddCircle.diffeomorphCircle.trans
     (LinearIsometryEquiv.sphereDiffeomorph (n := 1) Complex.orthonormalBasisOneI.repr)

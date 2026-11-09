@@ -19,7 +19,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-
 private theorem scalarH0ContinuousMul_smooth_product
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (S T : SmoothCcTensor g 0 0) :

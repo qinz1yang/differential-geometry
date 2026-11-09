@@ -31,8 +31,6 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-
-
 universe u w
 
 section Deterministic

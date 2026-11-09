@@ -19,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 abbrev ChartE3 := EuclideanSpace ℝ (Fin 3)
 
 abbrev ChartE4 := EuclideanSpace ℝ (Fin 4)
@@ -800,7 +799,6 @@ theorem standardNeckCapFrame_det :
     simpa only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] using hdet
   rw [hframe, hdet']
   norm_num
-
 
 theorem standardNeckCapFrame_det_neg : -((2 * standardNeckCapAmbientRadius) ^ 3) < 0 := by
   have h : (0 : ℝ) < 2 * standardNeckCapAmbientRadius := by

@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 section NeckScalar
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]

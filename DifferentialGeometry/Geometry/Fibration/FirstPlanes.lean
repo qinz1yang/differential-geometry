@@ -50,8 +50,6 @@ local instance instMetricCC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-
-
 theorem own_block_fderiv {κ : Type*} [Finite κ] (f : ℝ² → BlockSpace (fun _ : κ => ℝ²))
     (t : κ) (hown : ∀ u, f u t = WithLp.toLp 2 (u, (1 : ℝ))) (u₀ : ℝ²)
     (hd : DifferentiableAt ℝ f u₀) (v : ℝ²) :

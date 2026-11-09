@@ -56,7 +56,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 local instance FrozenOperator.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=

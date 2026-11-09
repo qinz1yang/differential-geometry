@@ -46,8 +46,6 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-
-
 theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < σs)
     (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {v : ℝ} (hv : 0 < v) (𝒜 : ℝ → ℝ) {εm : ℝ}
     (hεm : 0 < εm) (Rm : ℝ) :

@@ -32,7 +32,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
 theorem pointed_error_jets_uniform_on_compacts
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {phi : ℕ → ℕ}

@@ -63,8 +63,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type v} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-
-
 private theorem comparisonMetric_time_contDiff
     {D : RealTimeInterval}
     (T : SolutionOn (I := J) (M := N) D) (hT : IsSolutionOn T)

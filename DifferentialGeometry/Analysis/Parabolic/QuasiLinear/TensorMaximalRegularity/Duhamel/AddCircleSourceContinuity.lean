@@ -22,7 +22,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 theorem tendsto_lp_iteratedParameterDerivativeSourceHs
     {Ω X : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {l : Filter X}
@@ -407,7 +406,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 private theorem second_derivative_source_ae_iterated
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
@@ -489,7 +487,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
 
 theorem tendsto_parameterSecondDerivativeSourceTimeL2_of_tendstoUniformlyOn
     {X ι : Type*} [Fintype ι] {l : Filter X}

@@ -18,7 +18,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 private theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
     ∃ gamma : ℝ → Sphere 2, gamma 0 = x ∧ gamma 1 = y ∧
       ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 gamma (Icc (0 : ℝ) 1) ∧

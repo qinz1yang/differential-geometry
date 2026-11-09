@@ -103,7 +103,6 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 variable [T2Space M'] [BoundarylessManifold I M']
 
-
 theorem metricScalarAt_eq_sum_ricciTensor
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M') {z : M'}
@@ -447,7 +446,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
-
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem modelComparison_scalar_sub_le_of_ricciBound

@@ -29,8 +29,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 private theorem punctured_cone_compact_radius_kcan_O67 {c R d delta : ℝ}
     (hc : 0 < c) (hR : 2 ≤ R) (hd : 0 ≤ d) (hcd : c ≤ R * d ^ 2)
     (hdelta : 0 < delta) (hnear : d < delta / 2) :

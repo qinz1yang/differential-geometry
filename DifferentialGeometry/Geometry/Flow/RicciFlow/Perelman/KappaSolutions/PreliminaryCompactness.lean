@@ -25,7 +25,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
 theorem exists_preliminary_klim_compactness
     (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))
     (hD : X.D = ancientTimeInterval) {κ : ℝ}

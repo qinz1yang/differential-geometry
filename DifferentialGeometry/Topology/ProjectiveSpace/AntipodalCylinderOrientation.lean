@@ -21,7 +21,6 @@ open scoped Manifold ContDiff
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 

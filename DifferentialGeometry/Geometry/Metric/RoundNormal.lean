@@ -23,7 +23,6 @@ abbrev RoundNormal.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Sphere3 := Metric.sphere (0 : E4) 1
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 

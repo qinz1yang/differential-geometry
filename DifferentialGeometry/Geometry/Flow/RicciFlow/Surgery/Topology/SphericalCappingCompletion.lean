@@ -287,7 +287,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 variable {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
 
 theorem SmoothCutCapTransition.outwardVector_eq (b : X.trace.tubes.Boundary)

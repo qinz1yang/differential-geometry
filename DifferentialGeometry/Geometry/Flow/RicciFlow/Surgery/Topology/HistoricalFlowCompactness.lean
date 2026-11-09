@@ -19,7 +19,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact

@@ -27,8 +27,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_sla
 
 universe u
 
-
-
 theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}

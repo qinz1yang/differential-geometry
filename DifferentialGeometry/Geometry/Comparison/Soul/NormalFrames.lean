@@ -27,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def normalSpace (g : SmoothRiemannianMetric I M) (S : Set M) (x : M) :
     Submodule ℝ (TangentSpace I x) :=
   (sliceTangent I S x).dualAnnihilator.comap (metricFlatLinear (I := I) g x)

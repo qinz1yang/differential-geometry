@@ -123,7 +123,6 @@ theorem roundMetric_constPosSec :
               X Y) :=
   ⟨1, one_pos, fun x X Y => by rw [one_mul]; exact roundMetric_sec_value x X Y⟩
 
-
 omit [NeZero n] [FiniteDimensional ℝ E] in
 theorem round_riemann_one (x : sphere (0 : E) 1)
     (X Y Z : TangentSpace (𝓡 n) x) :

@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {t : ℝ} (ht : t ∈ D.regular) (x : P.Carrier) :

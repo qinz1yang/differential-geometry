@@ -17,7 +17,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
 
-
 theorem SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
     (boundary : SpatialNeck g epsb pb) (hb : epsb ≤ 1 / 1000)

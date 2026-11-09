@@ -31,7 +31,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab

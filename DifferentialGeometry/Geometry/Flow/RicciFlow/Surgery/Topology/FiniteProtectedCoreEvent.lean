@@ -22,7 +22,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 private theorem core_eq_and_retained_image_eq_of_trace_heq
     {P Q D D' N N' : OrientedThreeStage.{u}}
     (hD : D = D') (hN : N = N')

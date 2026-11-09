@@ -24,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 section Profiles
 
 theorem circle_scaledBlock_bounds {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (y : ℝ²) :

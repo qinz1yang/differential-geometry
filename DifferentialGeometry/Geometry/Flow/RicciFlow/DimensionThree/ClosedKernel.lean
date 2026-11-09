@@ -196,7 +196,6 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_right_e
   rw [hfun]
   exact hinv
 
-
 theorem curvatureOperatorKernelAt_parallel_at_right_endpoint
     [ConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

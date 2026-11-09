@@ -24,7 +24,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
@@ -137,7 +136,6 @@ universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-
 
 theorem localPullMetric_shrinkingCylinderCover_projection_translate
     (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)

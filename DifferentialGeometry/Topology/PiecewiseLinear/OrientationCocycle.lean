@@ -32,8 +32,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
-
 open Classical in
 theorem faceStarComplex_antitone (K : Geometry.SimplicialComplex ℝ E)
     {s t : Finset E} (hst : s ⊆ t) : faceStarComplex K t ≤ faceStarComplex K s := by

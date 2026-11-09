@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open scoped EuclideanSpace
 
-
 private def handlePositiveCoefficient (s t : ℝ) : ℝ :=
   Real.smoothTransition (8*(5/4-s)) *
     (Real.smoothTransition (16*(t+3/16))*Real.smoothTransition (16*(19/16-t)))

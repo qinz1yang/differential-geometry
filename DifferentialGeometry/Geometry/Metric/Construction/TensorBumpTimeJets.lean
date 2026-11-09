@@ -19,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := U) (n := ∞) r)
     (χ : M → ℝ) (hχ : ContMDiff I 𝓘(ℝ) ∞ χ) (hsupp : tsupport χ ⊆ (U : Set M))

@@ -35,7 +35,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact

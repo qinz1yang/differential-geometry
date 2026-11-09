@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact

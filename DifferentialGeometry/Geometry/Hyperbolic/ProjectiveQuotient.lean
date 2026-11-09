@@ -23,7 +23,6 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
-
 private theorem mfderiv_proj_comp
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

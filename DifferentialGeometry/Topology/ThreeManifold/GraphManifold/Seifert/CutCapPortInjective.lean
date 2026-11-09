@@ -53,7 +53,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-
 def cutCapTubeCoordinate (z : bufferedCylinder 1) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (-2 : ℝ) 2 :=
   (z.val.1, ⟨z.val.2, by

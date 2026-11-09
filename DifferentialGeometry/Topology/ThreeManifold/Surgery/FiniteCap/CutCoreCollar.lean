@@ -91,7 +91,6 @@ theorem cuttingCollarMap_zero (hδ : ∀ i, 0 < precision i)
   apply Subtype.ext
   exact Prod.ext rfl (by simp [collarRaw, cuttingCollarCylinderMap])
 
-
 theorem isEmbedding_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     _root_.Topology.IsEmbedding (cuttingCollarCylinderMap hδ b) := by
   have hv : _root_.Topology.IsEmbedding

@@ -20,7 +20,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 
-
 section Pullback
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H}

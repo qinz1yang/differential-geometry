@@ -64,7 +64,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "Cylinder" => S2 × ℝ
 
-
 private def inwardRadius : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
   toPartialEquiv := {
     toFun := fun q => (q.1, 2 * (1 - q.2))

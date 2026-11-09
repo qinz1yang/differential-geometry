@@ -56,7 +56,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 private local instance stageSecondCountable_P6M : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-
 theorem rescale_preserves_unbounded_curvature (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 0 < μ)
     (hG : G.SingularEndpoint) : (G.rescale μ hμ).SingularEndpoint := by
   intro L hL d hd

@@ -34,7 +34,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance sourceC1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-
 local instance instTopologicalSpaceFiniteInnerRegularity : TopologicalSpace
     (TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)) :=
   tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2

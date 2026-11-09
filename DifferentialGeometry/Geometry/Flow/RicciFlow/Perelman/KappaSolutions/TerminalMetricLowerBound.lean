@@ -22,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-
-
 theorem metric_inner_lower_bound_of_ricci_upper_interior
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     {a b eps : ℝ} (hab : a ≤ b) {U : Set M}

@@ -37,7 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I (∞ : WithTop ℕ∞) M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-
 omit [SigmaCompactSpace M] in
 theorem ricHess_eq_inner
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

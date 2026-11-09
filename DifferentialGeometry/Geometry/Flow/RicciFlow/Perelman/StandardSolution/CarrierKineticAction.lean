@@ -230,7 +230,6 @@ variable {E H M : Type*}
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-
 theorem lRegLag_integrable_chart_on_carrier
     (S : SolutionOn (I := I) (M := M) D)
     (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)

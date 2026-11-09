@@ -35,8 +35,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M]
 
-
-
 section
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]

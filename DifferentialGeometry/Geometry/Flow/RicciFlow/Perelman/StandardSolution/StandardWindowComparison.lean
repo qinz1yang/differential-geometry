@@ -15,7 +15,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (standardCapWindow)
 open scoped Manifold ContDiff BigOperators Topology
 namespace DifferentialGeometry.RicciFlow
 
-
 private theorem mfderiv_subtypeVal_symm_apply {D : ℝ} (hne : Nonempty (standardCapWindow D))
     {z : EuclideanSpace ℝ (Fin 3)} (hz : z ∈ (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))))
     (u : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel z) :

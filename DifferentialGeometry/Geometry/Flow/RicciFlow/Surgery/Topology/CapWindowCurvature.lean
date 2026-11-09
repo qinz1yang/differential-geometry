@@ -18,7 +18,6 @@ open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 theorem exists_uniform_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds
     (N : ℕ) (D r eps C₀ : ℝ) (hC₀ : 0 < C₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)

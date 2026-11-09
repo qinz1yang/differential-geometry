@@ -59,7 +59,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 private theorem scalar0_rawTensorConnLapSmooth_flatMetric
     (S : SmoothCcTensor flatMetric 0 0) (x : ℝ) :
     TensorRSField.scalar0 (rawTensorConnLapSmooth flatMetric 0 0 S).toSection
@@ -108,7 +107,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
 
 private theorem parameterSecondDerivativeHsPi_eq_of_core
     {ι : Type*}
@@ -169,7 +167,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 theorem rawTensorConnLapSmooth_eq_principal_add_drift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S : SmoothCcTensor g 0 0) :
@@ -221,7 +218,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
 
 private theorem tensorScaleLaplacian_eq_of_scalar_core
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)

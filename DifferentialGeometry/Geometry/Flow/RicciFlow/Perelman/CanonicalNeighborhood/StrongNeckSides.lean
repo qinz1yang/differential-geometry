@@ -24,7 +24,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (AxialInterval axialZero sliceImage)
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData)
 
-
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

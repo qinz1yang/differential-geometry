@@ -25,7 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance ballChartsSlim : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-
 def slimRadial (p : ClosureSphere.{0} × Icc (0 : ℝ) 1) : E3 :=
   (1 / 2 : ℝ) • pushShellRadial 1 (PieceEmbedding.sphereIccDown p)
 

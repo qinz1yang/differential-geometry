@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-
 private theorem finite_bound (A : ℕ → ℝ) (hA : ∀ s, 0 ≤ A s) (j : ℕ) :
     ∃ a > 0, ∀ s ≤ j, A s ≤ a := by
   have hn := Finset.sum_nonneg (s := Finset.range (j + 1)) (fun s _ => hA s)

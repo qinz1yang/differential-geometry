@@ -54,7 +54,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-
 theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
     (G : P.IncomingSlab a s) {c : ℝ} (hac : a < c)
     {K U : Set P.Carrier} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)

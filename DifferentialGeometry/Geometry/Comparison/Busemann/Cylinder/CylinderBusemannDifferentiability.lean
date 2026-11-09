@@ -21,7 +21,6 @@ abbrev CylinderBusemannDifferentiability.Sphere3 := Metric.sphere (0 : Euclidean
 abbrev CylinderBusemannDifferentiability.Cyl3 := CylinderBusemannDifferentiability.Sphere3 × ℝ
 abbrev CylinderBusemannDifferentiability.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_differentiable_opposite_busemann_functions_on_cylinder

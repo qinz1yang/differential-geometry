@@ -31,7 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem secondCovDeriv_covGrad_antisymm_eq_riemannOp_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)

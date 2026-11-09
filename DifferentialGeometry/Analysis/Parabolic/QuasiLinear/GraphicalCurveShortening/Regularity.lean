@@ -24,7 +24,6 @@ namespace AddCircle
 
 open DifferentialGeometry
 
-
 private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

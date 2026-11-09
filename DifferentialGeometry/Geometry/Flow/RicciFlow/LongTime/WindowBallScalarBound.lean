@@ -17,8 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 
-
-
 theorem scalar_le_eight_mul_on_window_ball
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Ctime Cgrad : ℝ≥0} {q M v t ℓ : ℝ} (x : P.Carrier)

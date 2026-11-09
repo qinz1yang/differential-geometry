@@ -39,7 +39,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 theorem exists_strongPair_of_classical_scalar_equation
     {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
     [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M]

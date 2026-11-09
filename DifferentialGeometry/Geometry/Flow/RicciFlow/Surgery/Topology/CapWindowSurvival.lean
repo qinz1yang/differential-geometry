@@ -22,8 +22,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-
-
 private theorem terminal_chart_metric
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) {D q : ℝ} (hq : 0 < q)

@@ -24,8 +24,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
-
 theorem exists_presented_cap_window_scalar_lower_bound (Dcap Dstar : ℝ)
     (hD : Dcap + 1 < Dstar) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧

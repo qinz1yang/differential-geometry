@@ -24,7 +24,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 variable (g : SmoothRiemannianMetric I M) (κ : ℝ)
   (hsec : ∀ (x : M) (u v : TangentSpace I x),
     metricRm04StandardAt g x u v v u =

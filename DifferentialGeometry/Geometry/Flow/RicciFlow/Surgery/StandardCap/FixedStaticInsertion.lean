@@ -72,7 +72,6 @@ local instance FixedStaticInsertion.instBorelSpaceE3 : BorelSpace FixedStaticIns
 private local instance FixedStaticInsertion.instMeasurableSpaceOpens (U : Opens FixedStaticInsertion.E3) : MeasurableSpace U := borel U
 private local instance FixedStaticInsertion.instBorelSpaceOpens (U : Opens FixedStaticInsertion.E3) : BorelSpace U := ⟨rfl⟩
 
-
 local instance FixedStaticInsertion.quotientMeasurable {B : ℝ} {hB : 0 < B} :
     MeasurableSpace (InsertionQuotient hB) := borel (InsertionQuotient hB)
 local instance FixedStaticInsertion.quotientBorel {B : ℝ} {hB : 0 < B} :
@@ -93,7 +92,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
-
 
 private theorem fixedStaticInsertion_original_cap_range {B : ℝ} (hB : 0 < B) :
     range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) =

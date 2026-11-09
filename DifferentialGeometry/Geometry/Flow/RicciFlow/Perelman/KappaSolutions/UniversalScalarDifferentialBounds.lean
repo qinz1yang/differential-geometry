@@ -30,10 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
   rw [finrank_threeSpace_eq_three]; norm_num
 
-
-
-
-
 private theorem rpow_mixedCurvatureWeight_zero_zero (R : ℝ) :
     R ^ mixedCurvatureWeight 0 0 = R := by
   have hw : mixedCurvatureWeight 0 0 = 1 := by

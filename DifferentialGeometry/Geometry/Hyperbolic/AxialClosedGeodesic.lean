@@ -26,7 +26,6 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "B₃" => HyperbolicBoundary.BoundaryH 3
 
-
 private theorem periodic_projected_half_ray {M : Type*} [TopologicalSpace M]
     (F : C(H₃, M)) (y : H₃) (ξ : B₃) (a : ProjectiveOrthogonalGroup.PO 3 1) (τ : ℝ)
     (hshift : ∀ t : ℝ, (DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul a

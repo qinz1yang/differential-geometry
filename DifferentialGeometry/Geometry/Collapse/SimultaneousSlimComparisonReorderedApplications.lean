@@ -51,8 +51,6 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-
-
 theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (K : ℕ)
     {εm Rm β₁ : ℝ} (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)

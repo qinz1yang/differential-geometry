@@ -25,7 +25,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem vol_ball_ge_of_nonround_witness_wide {P : OrientedThreeStage.{u}} {g : P.Metric}
     {x : P.Carrier} {eps C1 C2 K : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hnr : W.alternative.requiresVolume) (hK : 0 ≤ K)

@@ -26,7 +26,6 @@ universe u
 private abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev NeckE4 := EuclideanSpace ℝ (Fin 4)
 
-
 private theorem contMDiff_neckHeight :
     ContMDiff ((𝓡 2).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞
       (fun z : TubeDomain => Real.sqrt (1 - ((z.2 : ℝ) / 4) ^ 2)) := by

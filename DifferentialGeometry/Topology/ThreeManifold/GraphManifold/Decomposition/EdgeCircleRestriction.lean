@@ -25,7 +25,6 @@ local instance diskChartsClosedCellTwo : ChartedSpace (EuclideanHalfSpace 2) (Cl
 local instance diskSmoothClosedCellTwo : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 theorem mfderiv_diffeo_bijective {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]

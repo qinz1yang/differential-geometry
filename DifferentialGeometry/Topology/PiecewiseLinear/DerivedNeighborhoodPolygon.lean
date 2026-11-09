@@ -22,8 +22,6 @@ open DifferentialGeometry.Topology.Homotopy
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K P : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite P.faces] {n : ℕ}
 
-
-
 omit [FiniteDimensional ℝ E] [Finite K.faces] [Finite P.faces] in
 open Classical in
 theorem secondDerived_faces_subset_derivedNeighborhood (hPK : P.faces ⊆ K.faces) :

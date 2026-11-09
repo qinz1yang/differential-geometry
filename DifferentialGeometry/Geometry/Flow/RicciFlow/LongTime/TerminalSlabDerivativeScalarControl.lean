@@ -26,8 +26,6 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-
-
 namespace RetainedCoreHistory
 
 theorem hbound_of_slabs_finalT (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : ℝ}

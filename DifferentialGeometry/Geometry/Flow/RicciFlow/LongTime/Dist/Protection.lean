@@ -18,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem exists_capWindow_scalar_lower :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)

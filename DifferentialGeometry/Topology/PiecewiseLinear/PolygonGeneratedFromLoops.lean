@@ -19,8 +19,6 @@ open SimpleGraph
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-
-
 omit [FiniteDimensional ℝ E] [Finite L.faces] in
 open Classical in
 theorem isGeneratedByPolygon_of_forall_exists_homotopic_loopZPow

@@ -33,7 +33,6 @@ private theorem exists_first_exit_of_leaves
     DifferentialGeometry.exists_first_exit_frontier hK hu0 hγu h0 huleave
   exact ⟨t, ⟨ht.1, ht.2.trans hu.2⟩, hstay, hfront⟩
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

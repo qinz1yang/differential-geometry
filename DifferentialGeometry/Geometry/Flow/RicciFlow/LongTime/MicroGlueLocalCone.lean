@@ -30,7 +30,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem exists_normalized_terminal_pointed_convergence_of_local_volume_test
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})

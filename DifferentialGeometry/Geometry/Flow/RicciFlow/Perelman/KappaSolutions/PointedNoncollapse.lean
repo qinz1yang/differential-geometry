@@ -63,8 +63,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
-
 theorem metricRmNorm_le_of_relative_two_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta K : ℝ}
     (hd0 : 0 ≤ delta) (hd1 : delta ≤ 1)

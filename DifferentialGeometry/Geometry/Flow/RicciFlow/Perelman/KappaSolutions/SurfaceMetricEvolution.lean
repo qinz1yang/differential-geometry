@@ -65,7 +65,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-
 theorem surfaceMetric_hasDerivAt
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 2) {t : ℝ} (ht : t ∈ D.regular)

@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
     {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
     (hg : tensor0SFamilyContinuousOnSet 2 J (fun t x => metricTensorField (g t) x))
@@ -50,7 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-
 
 omit [SigmaCompactSpace M] in
 theorem continuousOn_chartGram (S : SolutionOn (I := I) (M := M) D)

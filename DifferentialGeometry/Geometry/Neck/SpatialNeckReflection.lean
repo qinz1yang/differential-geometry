@@ -19,7 +19,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-
 def neckReflectionMap (epsilon : ℝ) (x : spatialNeckBuffer epsilon) :
     spatialNeckBuffer epsilon :=
   ⟨cylinderAxialScale (-1) (by norm_num) x.val, by

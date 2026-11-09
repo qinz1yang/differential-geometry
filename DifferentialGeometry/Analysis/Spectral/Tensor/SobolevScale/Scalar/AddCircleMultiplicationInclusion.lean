@@ -14,7 +14,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 theorem tensorHsInclusion_scalarHsMul_parameterDerivativeHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a : TensorHs g 0 0 ((1 : ℕ) : ℝ))

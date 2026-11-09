@@ -47,8 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-
-
 theorem MetricComparisonOn.jet_contDiffOn_of_solutions
     {D₁ D₂ : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D₁) (hS : IsSolutionOn S)

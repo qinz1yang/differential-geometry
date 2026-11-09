@@ -49,9 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-
-
-
 omit [SigmaCompactSpace M] in
 theorem christoffelSymbolInFrame_hasDerivAt_of_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

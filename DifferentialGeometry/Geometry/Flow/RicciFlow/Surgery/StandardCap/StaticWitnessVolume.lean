@@ -66,7 +66,6 @@ local instance StaticWitnessVolume.instChartedSpaceInsertionQuotient {B : ℝ} {
 local instance StaticWitnessVolume.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 local instance StaticWitnessVolume.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
 local instance StaticWitnessVolume.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩

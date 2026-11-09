@@ -140,7 +140,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-
 omit [IsManifold ThreeModel ∞ M] in
 theorem isSmoothEmbedding_boundarySphere (b : T.Boundary)
     (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1)) :

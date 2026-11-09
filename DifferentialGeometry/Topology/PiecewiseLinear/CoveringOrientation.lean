@@ -44,8 +44,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {X' : Type u} [TopologicalSpace X'] {p : X' → K.space}
   [Finite (coveringVertex K p)]
 
-
-
 open Classical in
 noncomputable instance finite_coveringComplex_faces : Finite (coveringComplex K p).faces :=
   (coveringComplex_faces_finite K p).to_subtype

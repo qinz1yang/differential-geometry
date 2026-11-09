@@ -25,10 +25,6 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
-
-
-
-
 theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)
     (hC2 : 0 ≤ C2) {pF : CutoffParameters}

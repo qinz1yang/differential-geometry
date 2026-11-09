@@ -22,7 +22,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
-
 private theorem exists_uniform_tail_measure_lt
     {ι X : Type*} [Finite ι] {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]

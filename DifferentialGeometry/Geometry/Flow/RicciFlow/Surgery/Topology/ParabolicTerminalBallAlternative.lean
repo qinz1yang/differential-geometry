@@ -20,7 +20,6 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) (hθsmall : θ ≤ 1 / 4) :

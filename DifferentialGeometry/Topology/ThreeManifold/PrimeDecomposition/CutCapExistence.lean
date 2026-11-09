@@ -125,7 +125,6 @@ private theorem stretch_mem {t : ℝ} (h₁ : -2 < t) (h₂ : t < 2) :
   · rw [← stretch_neg_two]; exact strictMono_stretch h₁
   · rw [← stretch_two]; exact strictMono_stretch h₂
 
-
 private def tubeStrip : TopologicalSpace.Opens (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
   ⟨{q | -2 < q.2 ∧ q.2 < 2},
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩

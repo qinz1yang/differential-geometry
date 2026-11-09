@@ -19,7 +19,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-
 private theorem TerminalLimitMetric.closedSolution_riemannNorm
     (L : G.TerminalLimitMetric) {c : ℝ} (hcs : c ≤ s) (t : ℝ)
     (x : G.terminalRegularOpen) :

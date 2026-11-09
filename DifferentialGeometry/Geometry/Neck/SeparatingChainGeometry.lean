@@ -20,7 +20,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-
 variable {E H W F G M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -19,7 +19,6 @@ abbrev CylinderCalibratedRay.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (F
 abbrev CylinderCalibratedRay.Cyl3 := CylinderCalibratedRay.Sphere3 × ℝ
 abbrev CylinderCalibratedRay.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_line_and_calibrated_rays_on_cylinder

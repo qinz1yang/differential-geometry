@@ -40,7 +40,6 @@ abbrev I2 := 𝓡 2
 abbrev I3 := 𝓡 3
 abbrev RadialSphere.IC := I2.prod 𝓘(ℝ)
 
-
 private theorem isSmoothEmbedding_cylinder_slice
     (F : PartialDiffeomorph RadialSphere.IC I3 (Sphere2 × ℝ) RadialSphere.E3 ∞)
     {level : ℝ} (hsource : ∀ q : Sphere2, (q, level) ∈ F.source) :

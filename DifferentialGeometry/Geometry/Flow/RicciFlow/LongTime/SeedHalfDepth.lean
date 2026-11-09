@@ -21,7 +21,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem hasSmallParabolicCurvature_at_half_depth
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)

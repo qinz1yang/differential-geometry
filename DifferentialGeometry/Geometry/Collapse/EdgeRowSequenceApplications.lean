@@ -32,8 +32,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-
-
 def slabFibreHomeomorph {X : Type*} [TopologicalSpace X] (O : TopologicalSpace.Opens X)
     {B : Set X} {f H : X → ℝ} {c : ℝ} (hOB : (O : Set X) ⊆ B)
     (hBO : ∀ y ∈ B, f y = 0 → H y ≤ c → y ∈ O) :

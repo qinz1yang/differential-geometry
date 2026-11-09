@@ -18,7 +18,6 @@ open scoped Manifold ContDiff Topology NNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exceptional_mem_inner_window)
 
 theorem exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock

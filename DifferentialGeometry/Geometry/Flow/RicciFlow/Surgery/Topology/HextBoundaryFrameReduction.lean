@@ -14,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 variable {P Q D N : OrientedThreeStage.{u}}
 
 theorem smooth_boundarySphere_ofSmoothCutCapTransition (X : SmoothCutCapTransition P Q D N)

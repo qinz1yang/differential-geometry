@@ -31,7 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
 noncomputable def connectionDifferenceH2NormBound
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) : ℝ :=
   let R₁ := revJetOneC (E := E) Λ

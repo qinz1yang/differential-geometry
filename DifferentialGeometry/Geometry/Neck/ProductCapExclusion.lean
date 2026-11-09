@@ -18,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}

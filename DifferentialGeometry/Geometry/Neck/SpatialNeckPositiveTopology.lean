@@ -24,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [T2Space (TangentBundle I N)] [SigmaCompactSpace N]
   [ConnectedSpace N] [NoncompactSpace N]
 
-
 namespace SpatialNeckWitness
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup

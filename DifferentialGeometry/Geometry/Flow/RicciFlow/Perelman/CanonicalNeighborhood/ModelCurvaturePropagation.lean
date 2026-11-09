@@ -25,8 +25,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-
-
 theorem NormalizedSequence.carrier_mem_nhdsLE
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (i : ℕ) {t : ℝ} (ht : t ∈ Icc (-X.depth i) 0) :

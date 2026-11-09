@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Fini
 
 @[expose] public section
 
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
@@ -19,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem mvfderiv_tangentConstInChart_eq_fderivWithin

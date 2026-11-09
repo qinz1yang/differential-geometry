@@ -26,11 +26,8 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
-
-
 
 private local instance opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance

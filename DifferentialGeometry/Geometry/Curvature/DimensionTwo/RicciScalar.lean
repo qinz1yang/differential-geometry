@@ -26,7 +26,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-
 private def metricPairing0312 : Equiv.Perm (Fin 4) where
   toFun i := ![0, 3, 1, 2] i
   invFun i := ![0, 2, 3, 1] i
@@ -66,7 +65,6 @@ theorem exists_orthonormalBasis_of_finrank_two
   rw [← hinner]
   exact ob.inner_eq_ite i j
 
-
 omit [FiniteDimensional Real E] in
 private theorem algebraicCurvForm_smul_second
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]
@@ -81,7 +79,6 @@ private theorem algebraicCurvForm_smul_third
     {R : V → V → V → V → Real} (hR : IsAlgCurvForm R)
     (c : Real) (x y z w : V) : R x y (c • z) w = c * R x y z w := by
   rw [hR.pair_swap x y (c • z) w, hR.smul_left c z w x y, hR.pair_swap z w x y]
-
 
 omit [FiniteDimensional Real E] in
 private theorem algebraicCurvForm_smul_fourth

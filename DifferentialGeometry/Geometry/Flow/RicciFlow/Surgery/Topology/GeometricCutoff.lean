@@ -50,9 +50,6 @@ def InFixedHamiltonIveyRegion {X : Type*} [TopologicalSpace X]
 
 variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
-
-
-
 structure IncomingBackwardNeck {δ : ℝ} {k : ℕ}
     (neck : NormalizedNeck (H.event i).terminal.metric δ k) (r : ℝ) where
   radius_pos : 0 < r

@@ -21,8 +21,6 @@ universe u
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
-
-
 theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
     {alpha : ℝ} {p : P} (nk : StrongNeck Sm (neckModelTolerance alpha) p 0)

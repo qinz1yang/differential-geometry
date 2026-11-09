@@ -94,7 +94,6 @@ theorem exists_standard_high_scalar_small_volume
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp
   exact hnorm.trans_eq (by ac_rfl)
 
-
 theorem standard_fixed_radius_volume_tendsto_zero_of_scalar_tendsto_top
     {ι : Type*} {l : Filter ι}
     (S : ι → PartialStandardSolution) (x : ι → VolumeCollapse.E3) (t : ι → ℝ)

@@ -47,7 +47,6 @@ namespace DifferentialGeometry.Geometry
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-
 variable {v : E3}
 
 local instance instMeasurableSpaceArea : MeasurableSpace E2 := borel E2

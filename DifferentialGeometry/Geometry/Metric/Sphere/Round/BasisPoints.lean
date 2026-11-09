@@ -24,8 +24,6 @@ variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)]
       (fun x : sphere (0 : A) 1 => TangentSpace (𝓡 n) x) :=
   ⟨(roundMetric (E := A) (n := n)).toRiemannianMetric⟩
 
-
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem round_enorm :

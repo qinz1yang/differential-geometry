@@ -19,8 +19,6 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 theorem OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_edist_le
     {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)

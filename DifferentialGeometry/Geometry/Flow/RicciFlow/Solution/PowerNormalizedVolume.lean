@@ -25,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 namespace SolutionOn
 
 theorem hasDerivAt_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)

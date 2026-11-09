@@ -27,11 +27,9 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private abbrev satCylModel := (𝓡 2).prod 𝓘(ℝ)
 
 private abbrev satCylSpace := Sphere 2 × ℝ
-
 
 private local instance : Fact (Module.finrank ℝ FourSpace = 3 + 1) := ⟨by simp⟩
 

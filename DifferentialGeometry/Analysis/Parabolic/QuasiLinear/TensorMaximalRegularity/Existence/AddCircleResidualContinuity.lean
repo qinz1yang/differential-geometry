@@ -16,9 +16,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev
 
-
 attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
-
 
 theorem principal_memLp
     {ι : Type*} [Fintype ι]

@@ -28,9 +28,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
-
 theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ)}
     (hv : v ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) Geodesic.isMetricNorm_euclideanMetric 0 1) :
     (v : ℝ) = -1 := by

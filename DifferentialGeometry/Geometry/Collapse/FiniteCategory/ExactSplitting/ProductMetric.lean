@@ -345,7 +345,6 @@ theorem splittingProductMap_metric
 
 end Actual
 
-
 theorem real_splittingProductMap_metric :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
       realFrameMetric_enorm realFrameSplitting.{0}

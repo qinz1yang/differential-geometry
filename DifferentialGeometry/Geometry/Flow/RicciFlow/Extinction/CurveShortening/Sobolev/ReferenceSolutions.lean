@@ -568,7 +568,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open TensorHeatEquation
 
-
 private theorem reference_jet_add_correction_eq
     {ι : Type*} [Fintype ι]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1687,7 +1686,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 private theorem continuous_toLp_ccTensorToHs_ambientCoordinate {N : ℕ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -1721,7 +1719,6 @@ open DifferentialGeometry.Analysis.Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
-
 
 def fixedAmbientSobolev
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -1791,7 +1788,6 @@ open DifferentialGeometry.Analysis.Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
-
 
 private def fixedAmbientSobolevFourth
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)

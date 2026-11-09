@@ -31,7 +31,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
 theorem eventually_curvDerivNorm_gSeqExt_eq
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (R : SmoothRiemannianMetric I P.M)

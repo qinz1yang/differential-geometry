@@ -26,8 +26,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-
-
 namespace OrientedThreeStage.IncomingSlab
 
 theorem exists_canonicalWitness_of_orientedWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :

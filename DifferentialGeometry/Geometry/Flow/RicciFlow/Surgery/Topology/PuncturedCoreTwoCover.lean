@@ -19,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 namespace TubeSystem
 
 variable {M : Type u} [TopologicalSpace M] (T : TubeSystem M)

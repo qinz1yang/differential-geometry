@@ -20,7 +20,6 @@ open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-
 end DifferentialGeometry.RicciFlow.StandardCap
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

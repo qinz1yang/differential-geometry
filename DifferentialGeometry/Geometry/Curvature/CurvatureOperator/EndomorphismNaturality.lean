@@ -23,7 +23,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-
 omit [CompleteSpace E] [T2Space M] in
 theorem twoFormMetricData_inner_congrLeft
     (gSource gTarget : SmoothRiemannianMetric I M) (x y : M)

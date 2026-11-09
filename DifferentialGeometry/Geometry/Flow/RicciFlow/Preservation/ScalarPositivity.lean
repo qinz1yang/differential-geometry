@@ -26,7 +26,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-
 private theorem exists_positive_scalar_time
     {T : Real} (hT : 0 < T) (u : Real → M → Real)
     (hu : ContinuousOn (fun p : Real × M ↦ u p.1 p.2)

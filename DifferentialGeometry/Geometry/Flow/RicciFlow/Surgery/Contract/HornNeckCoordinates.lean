@@ -20,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem isPreconnected_neckCentralDomain (δ : ℝ) : IsPreconnected (neckCentralDomain δ) := by
   apply (_root_.Topology.IsInducing.subtypeVal.isPreconnected_image).mp
   have himage : (Subtype.val : neckBuffer δ → NeckCylinder) '' neckCentralDomain δ =

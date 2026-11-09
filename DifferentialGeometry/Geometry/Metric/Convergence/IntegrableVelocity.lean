@@ -120,7 +120,6 @@ theorem norm_le_mul_exp_of_norm_deriv_le_affine {F : Type*} [NormedAddCommGroup 
     _ ≤ (‖f s'‖ + c) * Real.exp (3 * K * (β s - β s')) :=
         mul_le_mul hsqrtΨ' hsqrtexp (Real.sqrt_nonneg _) (by positivity)
 
-
 omit [SigmaCompactSpace M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 theorem hasDerivAt_metricCovDeriv_of_velocity
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)

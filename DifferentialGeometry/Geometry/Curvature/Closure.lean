@@ -17,7 +17,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 theorem metricRm04StdAt_eq_of_eqOn_closure
     (g h : SmoothRiemannianMetric I M) (U : Opens M)
     (heq : ∀ y : M, y ∈ U → ∀ v w : TangentSpace I y, g.inner y v w = h.inner y v w)

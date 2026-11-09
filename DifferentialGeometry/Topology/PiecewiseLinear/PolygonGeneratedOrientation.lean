@@ -56,8 +56,6 @@ end Simplicial
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-
-
 open Classical in
 def IsGeneratedByPolygon {v₀ : (barycentricSubdivision L).vertices}
     (γ : (SimplicialComplex.edgeGraph (barycentricSubdivision L)).Walk v₀ v₀) : Prop :=

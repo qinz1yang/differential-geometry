@@ -14,7 +14,6 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-
 def radialStrongCertificate : StrongCertificate carrier boundary :=
   strongCertificateOfLayersWithCorners radialPrepared radialSafe radialAdapted radialVertices
     radialVertexLink radialPorts radialSeams radialFaces radialSeamFaceLink

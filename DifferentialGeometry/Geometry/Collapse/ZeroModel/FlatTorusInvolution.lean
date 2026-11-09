@@ -122,7 +122,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
   [T2Space S] [CompactSpace S] [ConnectedSpace S]
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) S)

@@ -67,7 +67,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private theorem isCompact_riemannianClosedBallOf_endpoint_P6L {P : OrientedThreeStage.{u}} {a b : ℝ}
     (A : P.ClosedSlab a b)
     (g : SmoothRiemannianMetric ThreeModel

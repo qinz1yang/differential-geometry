@@ -29,8 +29,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-
-
 universe u w
 
 theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)

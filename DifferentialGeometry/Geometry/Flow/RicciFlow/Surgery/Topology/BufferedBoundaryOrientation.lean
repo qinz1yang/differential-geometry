@@ -255,7 +255,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace BufferedBoundaryOrientation.E3 M]
   [IsManifold (𝓡 3) ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ}
   (hδ : ∀ i, 0 < δ i) (hδ1 : ∀ i, δ i < 1)

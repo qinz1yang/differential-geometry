@@ -27,8 +27,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 private theorem scaled_ball_subset_CXSP {N : Type*}
     [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]

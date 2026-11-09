@@ -44,7 +44,6 @@ local instance CanonicalStaticWindow.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

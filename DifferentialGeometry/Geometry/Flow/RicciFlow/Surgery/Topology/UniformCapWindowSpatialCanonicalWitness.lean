@@ -22,8 +22,6 @@ universe u
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
-
 namespace RetainedCoreHistory
 
 private theorem capWindowSpatial_inv_scaleMetric (P : OrientedThreeStage.{u})

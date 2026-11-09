@@ -97,7 +97,6 @@ omit [FiniteDimensional ℝ E] in
 
 variable [NeZero n]
 
-
 private noncomputable def coordGrad (w : E) :
     Cₛ^∞⟮𝓡 n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (𝓡 n) : sphere (0 : E) 1 → Type _)⟯ := by

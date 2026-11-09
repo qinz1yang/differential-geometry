@@ -10,9 +10,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinate ambientSobolev tensorHsCongrL_ccTensorToHs)
 
-
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev fixedAmbientSobolev_pullbackMetric_eq)
-
 
 section
 noncomputable section
@@ -29,7 +27,6 @@ open DifferentialGeometry.Analysis.Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1PiToContinuous_fixedAmbientSobolev
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)

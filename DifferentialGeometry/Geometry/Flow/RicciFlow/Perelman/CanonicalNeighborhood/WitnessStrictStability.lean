@@ -30,8 +30,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-
-
 theorem WindowedModelWitness.eventually_strict_of_regular_window
     (hS : IsSolutionOn S) {eps kappa : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t)

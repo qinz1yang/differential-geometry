@@ -564,7 +564,6 @@ section Manifold
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-
 omit [IsManifold ThreeModel ∞ M] in
 theorem frontier_range_tube_subset {a : T.Index}
     (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :

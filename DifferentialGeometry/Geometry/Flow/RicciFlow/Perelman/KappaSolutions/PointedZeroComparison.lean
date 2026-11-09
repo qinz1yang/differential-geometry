@@ -23,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
-
 theorem metric_error_norm_le_of_quadratic_control
     (g h : SmoothRiemannianMetric I M) (x : M) {δ : ℝ} (hδ : 0 ≤ δ)
     (hquad : ∀ v : TangentSpace I x,
@@ -74,7 +72,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
 
 theorem eventually_pointed_zero_order_comparison
     {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}

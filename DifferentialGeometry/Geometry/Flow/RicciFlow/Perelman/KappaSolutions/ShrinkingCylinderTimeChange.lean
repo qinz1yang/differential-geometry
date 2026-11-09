@@ -16,7 +16,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-
 theorem shrinkingCylinder_scaled_time_error_inner
     (a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ≤ 0)
     (x : SpatialNeckCylinder) (v w : TangentSpace SpatialNeckCylinderModel x) :

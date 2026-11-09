@@ -54,7 +54,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-
 private theorem roundTwoSphereShrinkerMetric_eq_scaleMetric :
     roundTwoSphereShrinkerMetric =
       scaleMetric 2 (by norm_num)

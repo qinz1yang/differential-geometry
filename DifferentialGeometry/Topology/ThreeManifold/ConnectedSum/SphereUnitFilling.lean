@@ -513,7 +513,6 @@ lemma capToBall_surjective (P : S3) : Function.Surjective (capToBall P) := by
     exact (stereographic' 3 P).right_inv (mem_target_stereographic P v)
   rw [hpoint, hvw]
 
-
 abbrev sphereAnti (z : Metric.sphere (0 : E3) 1) : Metric.sphere (0 : E3) 1 :=
   DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (n := 2) z
 

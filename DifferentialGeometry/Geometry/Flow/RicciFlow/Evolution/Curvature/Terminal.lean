@@ -46,7 +46,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 private local instance terminalEvolutionC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
 

@@ -155,7 +155,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-
 theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
     {tau r R : ℝ} (htau : 0 < tau) (hr : 0 ≤ r) (hrR : r < R) (A : ℝ) :
     ∃ eta : ℝ, 0 < eta ∧ ∀ (S : PartialStandardSolution) (t : ℝ),
@@ -236,7 +235,6 @@ namespace DifferentialGeometry.RicciFlow
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
 
 private def standardTerminalMetricSequence (S : ℕ → PartialStandardSolution)
     (time : ℕ → ℝ) (point : ℕ → StandardTerminalGeometry.E3) : PointedRiemannianSeq (𝓡 3) :=

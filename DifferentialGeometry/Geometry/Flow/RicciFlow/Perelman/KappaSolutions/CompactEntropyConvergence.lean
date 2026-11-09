@@ -26,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] [CompactSpace M]
 
-
 private local instance compactEntropyOnePointFirstCountable :
     FirstCountableTopology (OnePoint ℕ) where
   nhds_generated_countable p := by

@@ -56,7 +56,6 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
   {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
   {b : E.RetainedBoundaryIndex}
 
-
 theorem restricted_window_closeness
     (S : E.PresentedStaticCap fixed D m ε b) (hS : S.hasCanonicalWindow)
     (hD' : 0 < D') (hD'D : D' ≤ D) (hm : m' ≤ m) (hε : ε ≤ ε') :

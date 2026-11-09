@@ -25,7 +25,6 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 namespace DifferentialGeometry.Geometry.Connection
 
 noncomputable section

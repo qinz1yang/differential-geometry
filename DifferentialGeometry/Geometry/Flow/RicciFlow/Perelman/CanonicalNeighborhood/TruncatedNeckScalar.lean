@@ -25,7 +25,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 universe u
 
-
 theorem CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReference) {s : ℝ}
     (hs : s ≤ 0) : C.metric s = cylinderReferenceMetric s := by
   apply SmoothRiemannianMetric.ext_inner

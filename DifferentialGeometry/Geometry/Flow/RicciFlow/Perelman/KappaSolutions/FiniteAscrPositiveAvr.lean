@@ -64,7 +64,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance finiteAscrMeasurable : MeasurableSpace M := borel M
 private local instance finiteAscrBorel : BorelSpace M := ⟨rfl⟩
 
-
 section Distance
 
 variable [ConnectedSpace M]

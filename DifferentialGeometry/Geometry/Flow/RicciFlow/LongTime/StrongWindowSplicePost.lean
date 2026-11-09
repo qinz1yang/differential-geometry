@@ -26,8 +26,6 @@ private local instance s16j_cylOpensSigma (V : Opens SpatialNeckCylinder) : Sigm
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel V.isOpen)
 
-
-
 section CodRestrict
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -181,7 +181,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-
 theorem PartialStandardSolution.scalar_time_mul_le_of_complete_terminal_limit
     (S : PartialStandardSolution) (time : ℕ → ℝ) (p : StandardCompleteLimit.E3)
     (htime : ∀ i, time i ∈ S.domain ∧ time i < 1) (hlim : Tendsto time atTop (𝓝 1)) :

@@ -150,8 +150,6 @@ private theorem isCoboundary_of_barycentricSubdivision_union
 
 variable [FiniteDimensional ℝ E]
 
-
-
 open Classical in
 private theorem isCoboundary_ofLe_orientationCocycle {n : ℕ}
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces]

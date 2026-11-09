@@ -26,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-
 private theorem ricci_difference_le_two_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (heq : MetricUniformEquivalentOn (I := I) {x} g h 2)

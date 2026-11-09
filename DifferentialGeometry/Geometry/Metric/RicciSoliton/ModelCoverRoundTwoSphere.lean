@@ -25,7 +25,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-
 theorem solitonModelCovering_roundTwoSphere_deck_eq_one_or_antipodal
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     {cover : sphere (0 : EuclideanSpace Real (Fin 3)) 1 → M}

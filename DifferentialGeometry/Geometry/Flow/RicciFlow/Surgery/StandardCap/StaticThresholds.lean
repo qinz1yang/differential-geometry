@@ -23,7 +23,6 @@ local instance StaticThresholds.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
 local instance StaticThresholds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 theorem exists_uniform_positiveCoordinate_static_estimates :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ (D : ℝ), 0 < D → ∀ (m : ℕ) (ε : ℝ), 0 < ε →

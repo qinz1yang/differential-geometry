@@ -24,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
 private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : (p : M) → Tensor0SSpace s I p) (x : M)

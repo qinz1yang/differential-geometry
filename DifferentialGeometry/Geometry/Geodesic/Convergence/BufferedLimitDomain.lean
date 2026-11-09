@@ -112,8 +112,6 @@ theorem bufferedOpenLimit_geodesicFlow_domain
   rw [hjFun, DifferentialGeometry.mfderiv_subtype_val_apply] at heq
   exact heq
 
-
-
 theorem realOpenUnit_geodesicFlow_domain :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-10) 10, isOpen_Ioo⟩
     let q : U := ⟨0, by constructor <;> norm_num⟩

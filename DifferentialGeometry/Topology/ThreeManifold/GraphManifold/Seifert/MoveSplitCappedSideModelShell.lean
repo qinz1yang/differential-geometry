@@ -220,7 +220,6 @@ theorem norm_torusPD_le {q : ℂ × Circle} (h : ‖q.1‖ ≤ 3) : ‖torusPD q
   have : ‖torusPD q‖ ^ 2 ≤ 10 ^ 2 := by rw [e]; nlinarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by norm_num) two_ne_zero).mp this
 
-
 def shellScale (t : Bool) : (S2 × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ (S2 × ℝ) :=
   (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit
     (Units.mk0 (2 * sgnR t) (mul_ne_zero two_ne_zero

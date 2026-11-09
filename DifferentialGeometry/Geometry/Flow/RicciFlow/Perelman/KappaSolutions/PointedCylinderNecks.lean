@@ -45,7 +45,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
 theorem pointedCylinderFlowLimit_eventually_neckWitnesses
     {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}
     {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) X.D} {phi : ℕ → ℕ}

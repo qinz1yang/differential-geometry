@@ -21,7 +21,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 abbrev StrongWindowFarRegion.E3 := EuclideanSpace ℝ (Fin 3)
 
-
 private theorem s16j_metricTensorField_cyl_sub {a b : ℝ} (ha : a < 1) (hb : b < 1) :
     metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) a) -
         metricTensorField (shrinkingCylinderMetric (E := StrongWindowFarRegion.E3) b) =

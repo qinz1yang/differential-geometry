@@ -48,7 +48,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
-
 variable {ι : Type*} [Fintype ι]
 
 def iteratedParameterDerivativeDuhamelForcing

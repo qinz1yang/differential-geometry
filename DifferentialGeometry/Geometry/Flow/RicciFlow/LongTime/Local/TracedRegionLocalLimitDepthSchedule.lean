@@ -36,7 +36,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-
 open scoped TopologicalSpace.Opens
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted

@@ -21,7 +21,6 @@ abbrev CylinderBusemannUnitGradient.Sphere3 := Metric.sphere (0 : EuclideanSpace
 abbrev CylinderBusemannUnitGradient.Cyl3 := CylinderBusemannUnitGradient.Sphere3 × ℝ
 abbrev CylinderBusemannUnitGradient.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_opposite_busemann_unit_gradients_on_cylinder

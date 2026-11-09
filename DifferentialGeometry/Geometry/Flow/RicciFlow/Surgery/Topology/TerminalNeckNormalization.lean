@@ -143,8 +143,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_difference
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ}
     (hτ : Tendsto τ atTop (𝓝[<] s))

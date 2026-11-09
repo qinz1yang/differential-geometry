@@ -70,7 +70,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
 noncomputable def scalarScaleLap (g : SmoothRiemannianMetric I M) :
     TensorHs (I := I) (M := M) g 0 0 2 →L[ℝ]
       TensorHs (I := I) (M := M) g 0 0 0 :=

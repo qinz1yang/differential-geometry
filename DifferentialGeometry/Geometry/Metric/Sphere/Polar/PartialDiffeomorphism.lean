@@ -93,7 +93,6 @@ private noncomputable instance polarDirMfld
     polarDirFact (n := n) p
   exact EuclideanSpace.instIsManifoldSphere.of_le le_top
 
-
 theorem polarSource_open (p : sphere (0 : E) 1) :
     IsOpen (polarSource p) := by
   exact isOpen_Ioo.preimage continuous_fst

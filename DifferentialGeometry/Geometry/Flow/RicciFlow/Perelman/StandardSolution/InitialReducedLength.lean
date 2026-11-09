@@ -123,7 +123,6 @@ variable {E H M : Type*}
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem redLength_initial_ball_early

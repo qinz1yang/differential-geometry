@@ -19,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem lt_time_succ_of_mem_stageDomain (K : ObservedHistory.{u}) (i : Fin K.eventCount)
     {ρ : ℝ} (hρ : ρ ∈ K.stageDomain i.castSucc) : ρ < K.time i.succ := by
   rw [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hρ

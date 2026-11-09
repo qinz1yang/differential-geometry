@@ -32,8 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
-
-
 theorem cylinderCover_exists_null_plane
     (g : SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
     (Psi : (S × ℝ) ≃ₘ⟮CI, I⟯ UniversalCover M)

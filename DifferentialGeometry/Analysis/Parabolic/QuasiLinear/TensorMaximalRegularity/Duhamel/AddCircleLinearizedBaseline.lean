@@ -15,7 +15,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 variable {ι : Type*}
 
 def parameterDerivativeBaselineForcingHsPi

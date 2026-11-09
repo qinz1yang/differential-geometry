@@ -23,7 +23,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem sqrt_scalarAt_mul_le_three_of_rm_le {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (x : M)

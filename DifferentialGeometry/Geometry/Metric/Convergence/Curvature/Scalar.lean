@@ -242,7 +242,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-
 theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx]
     [DecidableEq Idx] (mu : Idx → ℝ) (i : Idx) (f : Idx → ℝ) :
     (∑ j, diagonalInvMetric mu i j * f j) = mu i * f i := by

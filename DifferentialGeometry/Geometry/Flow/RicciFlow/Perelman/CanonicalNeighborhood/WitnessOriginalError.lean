@@ -48,8 +48,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-
-
 theorem WindowedModelWitness.strict_original_error_of_time_towers
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
     (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)

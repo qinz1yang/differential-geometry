@@ -26,7 +26,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
 theorem exists_pointed_metric_error_time_jets
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {phi : ℕ → ℕ}
@@ -63,8 +62,6 @@ theorem exists_pointed_metric_error_time_jets
 section ClosedWindow
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 omit [CompleteSpace E] [I.Boundaryless] in
 theorem tensor_time_tower_derivWithin_Icc {r : ℕ}

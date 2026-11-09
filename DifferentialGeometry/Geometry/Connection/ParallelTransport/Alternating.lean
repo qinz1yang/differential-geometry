@@ -36,7 +36,6 @@ theorem parallelTransportSectionOnIcc_derivAlongWithin
     BoundarylessManifold.isInteriorPoint]
   exact parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL v₀ ht
 
-
 instance tangentFiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
 
@@ -48,7 +47,6 @@ instance tangentSmoothVectorBundle :
   have h : IsManifold I ∞ M := inferInstance
   have : IsManifold I (∞ + 1) M := h
   exact TangentBundle.contMDiffVectorBundle (I := I) (M := M)
-
 
 private def parallelTransportFamilyOnIcc
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)

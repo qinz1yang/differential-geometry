@@ -39,7 +39,6 @@ private local instance flatBorelE : BorelSpace E := ⟨rfl⟩
 private local instance flatMeasurableM : MeasurableSpace M := borel M
 private local instance flatBorelM : BorelSpace M := ⟨rfl⟩
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 

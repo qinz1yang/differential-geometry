@@ -24,7 +24,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cylinder) :
     normSq0S (Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s) y 4
       (metricRm04At (Perelman.CanonicalNeighborhood.FiniteHorn.cylinderReferenceMetric s) y) ≤ 1 := by

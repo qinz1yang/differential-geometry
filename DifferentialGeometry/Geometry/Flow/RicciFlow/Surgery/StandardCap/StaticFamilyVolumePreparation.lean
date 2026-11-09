@@ -58,7 +58,6 @@ local instance StaticFamilyVolumePreparation.instChartedSpaceE3InsertionQuotient
 local instance StaticFamilyVolumePreparation.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 local instance StaticFamilyVolumePreparation.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
 local instance StaticFamilyVolumePreparation.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩

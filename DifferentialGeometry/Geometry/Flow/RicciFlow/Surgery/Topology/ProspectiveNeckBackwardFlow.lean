@@ -449,7 +449,6 @@ theorem exists_uniform_selected_neck_append_backward_flow
     hderiv hfinal hpinch hpinchFinal hcap center precision order d w Jbig hJbig hzero hmark
     η m O hη hm hscale (hη.trans hηδ) (hkm.trans hm)
 
-
 theorem exists_uniform_selected_neck_append_backward_flow_of_initialIdentification
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (D Dbig r tol : ℝ) (Ctime : ℝ≥0)

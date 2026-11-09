@@ -37,7 +37,6 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-
 open scoped TopologicalSpace.Opens
 
 private local instance {M : Type u} [TopologicalSpace M] (U : Opens M) : MeasurableSpace U :=

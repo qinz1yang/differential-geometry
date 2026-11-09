@@ -45,7 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-
 omit [BoundarylessManifold I M] in
 theorem exists_conjugateHeatPotentialOperator_bound_on_interval
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

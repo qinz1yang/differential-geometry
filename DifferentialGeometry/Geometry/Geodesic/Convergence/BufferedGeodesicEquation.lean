@@ -135,8 +135,6 @@ theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
   exact intrinsicGeodesic_inverse_isGeodesicAt h g hNorm j hmetric (j q) w
     (heq ▸ j.map_source hxs)
 
-
-
 theorem realInverse_isGeodesicAt (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q) (t : ℝ) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph

@@ -21,8 +21,6 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-
-
 def wbEta (k : ℕ) (ℓ B ε : ℝ) : ℝ :=
   landauEta (stepConst (EuclideanSpace ℝ (Fin 3)) k ℓ) B (ε / 2) k
 

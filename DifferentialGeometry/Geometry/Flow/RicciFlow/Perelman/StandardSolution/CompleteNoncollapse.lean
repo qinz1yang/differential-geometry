@@ -41,7 +41,6 @@ variable {E F M : Type*}
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem fixed_terminal_ball_noncollapsed_complete

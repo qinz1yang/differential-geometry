@@ -15,7 +15,6 @@ namespace exteriorPower
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-
 def evaluationLinearMap (k : ℕ) :
     (⋀[ℝ]^k E) →ₗ[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] ℝ :=
   (alternatingMapLinearEquiv.toLinearMap.comp

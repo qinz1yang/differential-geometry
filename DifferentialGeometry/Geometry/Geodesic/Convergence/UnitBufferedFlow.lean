@@ -139,9 +139,6 @@ theorem bufferedUnitLift_eq_geodesicFlow
   rw [hinit] at hflow
   exact hflow
 
-
-
-
 theorem realUnitBufferedLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     (w : TangentSpace 𝓘(ℝ, ℝ) q)
     (hw : (euclideanMetric (E := ℝ)).inner q w w = 1) :

@@ -26,7 +26,6 @@ namespace RetainedCoreHistory
 
 universe u
 
-
 theorem exists_scalar_lower_bound_of_cap_window_trace_late :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
     ∀ D : ℝ, 0 < D →

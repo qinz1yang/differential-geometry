@@ -128,7 +128,6 @@ theorem splittingProductDiffeomorph_metric
   rw [hmap]
   exact splittingProductMap_metric g hr hnorm e
 
-
 def realProductDiffeomorph :=
   splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
     realFrameSplitting.{0}

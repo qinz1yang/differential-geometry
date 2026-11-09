@@ -65,9 +65,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
-
-
 theorem exists_background_close_of_cyl2_close (ε : ℝ) (p : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer ε))
       (s e c : ℝ), s ∈ Icc (-1 : ℝ) 0 → |e| < η → |c - 1| < η →

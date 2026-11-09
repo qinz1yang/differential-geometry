@@ -26,7 +26,6 @@ local notation "CI" => SpatialNeckCylinderModel
 
 universe u
 
-
 def developingDeckGroup {M : Type*} (f : SpatialNeckCylinder → M) :
     Subgroup CylinderIsometry where
   carrier := {γ | ∀ p, f (cylinderAct γ p) = f p}

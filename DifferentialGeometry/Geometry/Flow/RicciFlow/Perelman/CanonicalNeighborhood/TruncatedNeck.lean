@@ -132,8 +132,6 @@ def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}
     exact congrArg (fun w => S.scalar t (x : M) * ((S.base.metric (parabolicTime t
       (S.scalar t (x : M)) τ)).inner w) _ _) (hval y hy).symm
 
-
-
 theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
     (hS : IsSolutionOn S) (nk : StrongNeck S eps x t) {d : ℝ} (hd : d < 1)
     (hreg : Ioo (t - (S.scalar t x)⁻¹) t ⊆ D.regular)

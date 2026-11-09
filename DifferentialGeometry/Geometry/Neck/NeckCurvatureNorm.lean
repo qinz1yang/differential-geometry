@@ -71,7 +71,6 @@ theorem rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 
   exact hsquare
 end Restrict
 
-
 theorem rmNormSq_roundCylinder (y : NeckCylinder) :
     normSq0S roundCylinderMetric y 4 (metricRm04At roundCylinderMetric y) = 1 := by
   have hprod : (roundCylinderMetric : SmoothRiemannianMetric NeckCylinderModel NeckCylinder) =

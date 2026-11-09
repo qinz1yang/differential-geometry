@@ -33,8 +33,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-
-
 theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} (hL : 0 ≤ L)
     (hg : ContinuousOn g (Icc (-L) L)) (hmono : StrictMonoOn g (Icc (-L) L))
     (hlo : g (-L) < -c) (hhi : c < g L) :

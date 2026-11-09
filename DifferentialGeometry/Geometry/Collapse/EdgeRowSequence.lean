@@ -40,8 +40,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-
-
 def edgeRowHeight {X : Type*} (Δ : ℝ) (F ρ : X → ℝ) : X → ℝ :=
   fun y => Δ * edgeSublevelProfile (F y / ρ y / Δ)
 

@@ -25,8 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 section Generic
 
 theorem fderiv_left_inverse {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -83,7 +83,6 @@ section Bridge
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-
 private local instance bridgeC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (I := ThreeSpaceModel) (M := M) (n := ∞) (by decide)
 
@@ -230,7 +229,6 @@ section Slot
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-
 
 private local instance slotC1 {D : RealTimeInterval}
     (P : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 P.M :=

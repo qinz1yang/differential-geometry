@@ -20,7 +20,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-
 theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
     ∃ Q0 : ℝ, 0 < Q0 ∧

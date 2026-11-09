@@ -28,8 +28,6 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-
-
 variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]

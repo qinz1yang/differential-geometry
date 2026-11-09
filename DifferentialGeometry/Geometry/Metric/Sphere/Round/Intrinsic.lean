@@ -23,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-
-
 omit [FiniteDimensional ℝ E] [NeZero n] in
 theorem dIncl_orth (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
     ⟪(p : E), dIncl (n := n) p v⟫ = 0 := by

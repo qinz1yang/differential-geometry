@@ -39,8 +39,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
-
 private theorem exists_principalDefect_path_bound_h2
     (_hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
@@ -780,7 +778,6 @@ private theorem exists_principalDefect_path_bound_h3
   simpa only [Dev, g₁, N] using hjet_C₃.trans
     (pow_le_pow_left₀ (mul_nonneg hC₃ hN)
       (mul_le_mul_of_nonneg_right hC₃_le hN) 2)
-
 
 theorem exists_principalDefect_path_bound
     (hDim : Module.finrank ℝ E = 3)

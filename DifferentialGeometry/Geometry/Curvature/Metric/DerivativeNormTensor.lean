@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
 theorem iteratedCurvatureTensor_eq_iterCov (g : SmoothRiemannianMetric I M)
     (k : ℕ) :
     iteratedCurvatureTensor g k = iterCov g 4 (metricRm04 g) k := by

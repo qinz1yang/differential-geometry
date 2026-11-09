@@ -26,7 +26,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-
 theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (g₀ : ∀ k, SmoothRiemannianMetric I (X.obj k).M)

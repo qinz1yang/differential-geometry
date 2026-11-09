@@ -36,8 +36,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "P" => Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ
 
-
-
 section Kernel
 
 variable {N W : Type*} [metricN : MetricSpace N] [chartsN : ChartedSpace E3 N]

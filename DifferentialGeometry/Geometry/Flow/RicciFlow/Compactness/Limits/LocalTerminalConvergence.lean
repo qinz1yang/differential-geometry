@@ -169,7 +169,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Q : Type uQ} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [T2Space Q] [SigmaCompactSpace Q]
 
-
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact

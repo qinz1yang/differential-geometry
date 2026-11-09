@@ -1179,7 +1179,6 @@ open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (sobolev_curve_contDiffOn_and_continuousOn_jets)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (sobolev_curve_hasDerivWithinAt_curveShorteningParametricChartRhs)
 
-
 private theorem reference_selected_retraction_and_ambient_jets
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

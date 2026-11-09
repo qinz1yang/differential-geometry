@@ -736,7 +736,6 @@ private theorem TerminalLimitMetric.intervalIntegrable_closedSolution_iff_of_pro
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem TerminalLimitMetric.exists_initial_lift_chartH1_action_le_liminf
     (L : G.TerminalLimitMetric) {T r₀ d A : ℝ} (hr₀ : 0 ≤ r₀) (hrd : r₀ < d)
     (hterminal : T - r₀ ^ 2 = s) (hpast : a ≤ T - d ^ 2)
@@ -837,7 +836,6 @@ universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
 
 theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
     (L : G.TerminalLimitMetric) (K₀ : Set G.terminalRegularOpen) (hK₀ : IsCompact K₀)

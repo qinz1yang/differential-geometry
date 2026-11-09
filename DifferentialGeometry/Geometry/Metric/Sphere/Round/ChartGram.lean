@@ -37,8 +37,6 @@ namespace Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-
-
 omit [NeZero n] in
 theorem extChartAt_symm_zero_sphere (x₀ : sphere (0 : E) 1) :
     (extChartAt (𝓡 n) x₀).symm 0 = x₀ := by

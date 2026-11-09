@@ -16,7 +16,6 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_nearest_complement_point_of_riemannianBall_not_subset

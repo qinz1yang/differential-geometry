@@ -26,7 +26,6 @@ namespace RetainedCoreHistory
 
 universe u
 
-
 variable (H : RetainedCoreHistory.{u})
 
 theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late

@@ -32,7 +32,6 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-
 def CurvDerivBoundOn
     (K : Set M) (p : Nat)
     (h : SmoothRiemannianMetric I M)

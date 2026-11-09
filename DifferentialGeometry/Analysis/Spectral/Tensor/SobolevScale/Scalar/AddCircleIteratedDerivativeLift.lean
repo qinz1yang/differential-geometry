@@ -48,7 +48,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 theorem exists_continuousOn_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
     {X ι : Type*} [TopologicalSpace X] [Finite ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)

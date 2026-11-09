@@ -87,7 +87,6 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
   linarith only
 
-
 theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
     (boundary : SpatialNeck g epsb pb) (hb : epsb ≤ 1 / 1000)

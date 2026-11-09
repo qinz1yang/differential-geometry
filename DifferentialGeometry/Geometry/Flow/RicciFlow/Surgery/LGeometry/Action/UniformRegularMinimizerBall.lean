@@ -29,8 +29,6 @@ universe u
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-
-
 private theorem strong_seed_traced_region
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (r : ℝ)

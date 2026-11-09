@@ -24,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 private theorem chartGramPi_smooth (g : SmoothRiemannianMetric I M) (p : M)
     {W : Set E} (hWt : W ⊆ (extChartAt I p).target) :
     ContDiffOn ℝ ∞ (chartGramPi (I := I) g p) W := by

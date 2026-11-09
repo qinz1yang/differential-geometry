@@ -36,7 +36,6 @@ private local instance universalCoverNoncollapseLiftMeasurable :
 private local instance universalCoverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
 
-
 omit [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
   [SemilocallySimplyConnectedSpace M] [Inhabited M] in
 theorem secondCountableTopology_of_sigmaCompact

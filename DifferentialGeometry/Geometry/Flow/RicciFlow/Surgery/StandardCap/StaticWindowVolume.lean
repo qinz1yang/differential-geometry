@@ -34,7 +34,6 @@ local instance StaticWindowVolume.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -49,7 +48,6 @@ private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
 local instance instMeasurableSpaceStaticWindowVolume (V : TopologicalSpace.Opens ThreeSpace) : MeasurableSpace V := borel V
 local instance instBorelSpaceStaticWindowVolume (V : TopologicalSpace.Opens ThreeSpace) : BorelSpace V := ⟨rfl⟩
 open scoped TopologicalSpace.Opens
-
 
 namespace CanonicalStaticInsertionWitness
 

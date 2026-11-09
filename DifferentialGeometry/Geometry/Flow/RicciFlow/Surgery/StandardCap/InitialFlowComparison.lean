@@ -16,7 +16,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-
 theorem exists_uniform_initial_standard_cap_comparison
     (D R R₁ T ε : ℝ) (hRR₁ : R < R₁) (hR₁D : R₁ ≤ D)
     (hT : 0 < T) (hε : 0 < ε)

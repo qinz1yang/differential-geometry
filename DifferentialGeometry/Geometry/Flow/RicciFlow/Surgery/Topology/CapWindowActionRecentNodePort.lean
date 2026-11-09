@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-
 open DifferentialGeometry.Tensor0SBundle in
 theorem exists_uniform_cap_window_exclusion_of_raw_cap_requests_with_window_scale_bound
     (Aact E rTerm qDeriv a₀ ρ c Rbirth : ℝ) (Cderiv : ℝ≥0)

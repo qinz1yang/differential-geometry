@@ -33,8 +33,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-
-
 theorem edgeRowSlab_disk_bundle_of_limit_estimates_Hpreserving
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
     {k : ℕ} {n : ℕ∞ω}

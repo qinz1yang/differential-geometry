@@ -387,9 +387,7 @@ theorem sphereProdAnnulusDiffeomorph_symm_height {E : Type*} [NormedAddCommGroup
     (x : sphereProdAnnulus (E := E) L r) :
     ((sphereProdAnnulusDiffeomorph (E := E) (n := n) L r hL).symm x).val.2 = ‖x.val‖ - L := rfl
 
-
 abbrev RadialAnnulusE2 := EuclideanSpace ℝ (Fin 2)
-
 
 def radialAnnulusSet (a b : ℝ) : Set RadialAnnulusE2 :=
   {x | radialAnnulusProfile (E := RadialAnnulusE2) a b x ≤ 0}
@@ -420,7 +418,6 @@ noncomputable def radialAnnulusAtlas {a b : ℝ} (ha : 0 < a) (hab : a < b) :
 @[instance_reducible] noncomputable def radialAnnulusChartedSpace {a b : ℝ} (ha : 0 < a) (hab : a < b) :
     ChartedSpace (EuclideanHalfSpace 2) (RadialAnnulusK a b) :=
   (radialAnnulusAtlas ha hab).toChartedSpace
-
 
 def radialAnnulusForward {a b : ℝ} (ha : 0 < a) (hab : a < b) :
     Metric.sphere (0 : RadialAnnulusE2) 1 × Icc a b →
@@ -461,7 +458,6 @@ theorem radialAnnulusChartedSpace_isManifold {a b : ℝ} (ha : 0 < a) (hab : a <
     @IsManifold ℝ _ (EuclideanSpace ℝ (Fin 2)) _ _ (EuclideanHalfSpace 2) _
       (𝓡∂ 2) ∞ (RadialAnnulusK a b) _ (radialAnnulusChartedSpace ha hab) :=
   (radialAnnulusAtlas ha hab).isManifold
-
 
 theorem radialAnnulusForward_contMDiff {a b : ℝ} (ha : 0 < a) (hab : a < b) :
     letI : Fact (a < b) := ⟨hab⟩;

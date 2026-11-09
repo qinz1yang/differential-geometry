@@ -30,8 +30,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
       PointedRiemannianManifold.sigmaCompact
 
-
-
 local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
@@ -309,8 +307,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
@@ -332,7 +328,6 @@ private local instance pointedOpensCharted_C11KX {L : PointedRiemannianManifold.
 
 private local instance pointedOpensManifold_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens L.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
-
 
 theorem
     RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_guarded

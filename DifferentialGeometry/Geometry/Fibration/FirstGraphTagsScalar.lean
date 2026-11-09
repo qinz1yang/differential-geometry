@@ -24,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 section Plateau
 
 theorem scaledCutoffBlock_one_eq {v : ℝ²} (hv : ‖v‖ ≤ 8) :

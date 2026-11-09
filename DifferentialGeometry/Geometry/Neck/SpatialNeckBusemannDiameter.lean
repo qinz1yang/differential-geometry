@@ -34,7 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-
 namespace SpatialNeckWitness
 
 theorem busemann_level_diameter_and_proper

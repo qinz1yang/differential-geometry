@@ -100,7 +100,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
-
 theorem exists_uniform_relative_scalar_derivative_bounds_of_terminal_metric_cp_convergence :
     ∃ C : ℝ, 0 < C ∧ ∀ {D r : ℝ}, r < D + 1 → ∀ {N : ℕ}, 4 ≤ N →
       ∀ (J : ℕ → RealTimeInterval) (age : ℕ → ℝ), (∀ i, 0 < age i) →

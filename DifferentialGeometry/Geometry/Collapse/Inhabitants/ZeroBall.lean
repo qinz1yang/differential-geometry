@@ -27,8 +27,6 @@ local instance euclideanZero_modelMetric : (b : Unit) → MetricSpace (Function.
 local instance euclideanZero_modelChart : (b : Unit) → ChartedSpace E3 (Function.const Unit E3 b) :=
   fun _b => inferInstanceAs (ChartedSpace E3 E3)
 
-
-
 private def euclideanZeroConeMap {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     @KleinerLottApprox E3 E3 ((inferInstance : MetricSpace E3).rescale (1 : ℝ)⁻¹
       (by norm_num)) inferInstance 0 0 δ := by

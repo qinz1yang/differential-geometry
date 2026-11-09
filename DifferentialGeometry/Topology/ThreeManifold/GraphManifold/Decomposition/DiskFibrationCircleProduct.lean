@@ -29,7 +29,6 @@ local instance diskSmoothKernel : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 
 attribute [local instance] finrank_real_complex_fact'
 
-
 theorem contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}

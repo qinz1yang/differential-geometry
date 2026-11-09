@@ -78,8 +78,6 @@ private local instance neckSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuff
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
 
-
-
 private theorem cylinderReference_inner_eq_background
     (C : CylinderReference) (δ v : ℝ) (hv : v ≤ 0) (z : neckBuffer δ)
     (w : Fin 2 → TangentSpace SpatialNeckCylinderModel (show spatialNeckBuffer δ from z)) :
@@ -181,7 +179,6 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingS
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 abbrev cylinderReferenceJet (δ : ℝ) (b : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ b v
@@ -210,9 +207,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
-
-
-
 
 private theorem strongNeckBackground_zero_eq_round (δ : ℝ) :
     strongNeckBackgroundMetric δ 0 = roundCylinderMetric.restrictOpen (neckBuffer δ) := by

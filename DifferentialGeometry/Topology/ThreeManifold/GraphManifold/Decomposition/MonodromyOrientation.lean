@@ -56,7 +56,6 @@ local instance diskSmoothMonodromy : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :
 
 attribute [local instance] finrank_real_complex_fact'
 
-
 theorem det_eq_det_of_invariant_of_fixed {V W G : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
     [AddCommGroup G] [Module ℝ G]

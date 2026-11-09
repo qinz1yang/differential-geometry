@@ -16,7 +16,6 @@ namespace exteriorPower
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-
 def musicalInverse (k : ℕ) :
     (E [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] ⋀[ℝ]^k E := by
   let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _

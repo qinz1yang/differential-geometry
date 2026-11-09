@@ -78,10 +78,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
-
-
-
 theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := strongNeckBackgroundMetric ε } :
       SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε)

@@ -24,7 +24,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-
 theorem RetainedCoreHistory.exists_parabolic_terminal_ball_flow
     (H : RetainedCoreHistory.{u}) (first i : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
     (x : (H.toHistory.event i).incoming.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
@@ -257,7 +256,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem RetainedCoreHistory.exists_parabolically_controlled_terminal_ball
     (H : RetainedCoreHistory.{u}) (first i : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
     (x : (H.toHistory.event i).incoming.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
@@ -426,7 +424,6 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
 
 theorem exists_parabolically_controlled_incoming_terminal_ball
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)

@@ -20,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem linkedCanonicalWindow_restrictCanonicalWindow
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {fixed : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ} {b : E.RetainedBoundaryIndex}

@@ -21,7 +21,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-
 private theorem exists_first_rm_contact_or_large_ball_control
     {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
     (A r : ℝ) (hA : 0 < A) (hr : 0 < r)

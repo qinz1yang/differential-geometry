@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 local notation "S²" => Metric.sphere (0 : ℝ³) 1
 
-
 theorem isSmoothEmbedding_sphereTwo_subtype :
     Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (Subtype.val : S² → ℝ³) :=
   isSmoothEmbedding_coe_sphere (E := ℝ³) (n := 2)

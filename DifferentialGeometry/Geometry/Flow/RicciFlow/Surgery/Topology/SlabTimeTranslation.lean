@@ -19,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}}
 
-
 theorem MetricSmoothUpTo.timeTranslate {g : ℝ → P.Metric} {J J' : Set ℝ}
     (hg : P.MetricSmoothUpTo g J) (a : ℝ)
     (hJ : MapsTo (fun t => t - a) J' J) :

@@ -20,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 theorem exists_scalar_distance_tail_bound_of_ascr_ne_top
     (g : SmoothRiemannianMetric I M) (p : M)
     (hfinite : asymptoticScalarCurvatureRatio g p ≠ ⊤) :

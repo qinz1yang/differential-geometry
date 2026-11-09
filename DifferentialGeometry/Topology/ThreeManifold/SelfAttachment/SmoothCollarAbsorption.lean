@@ -435,7 +435,6 @@ end DifferentialGeometry.Topology.SelfAttachment
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace SmoothCollarAbsorption.E3 M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))

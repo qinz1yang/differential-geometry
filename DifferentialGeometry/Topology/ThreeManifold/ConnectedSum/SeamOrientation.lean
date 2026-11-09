@@ -15,7 +15,6 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 namespace ConnectedSumQuotient
 
-
 private theorem hasFDerivAt_norm_aux {y : csModel} (hy : y ≠ 0) :
     HasFDerivAt (fun x : csModel => ‖x‖) (innerSL ℝ ((‖y‖)⁻¹ • y)) y := by
   have hsq : HasFDerivAt (fun x : csModel => ‖x‖ ^ 2) (2 • innerSL ℝ y) y :=

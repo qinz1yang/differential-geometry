@@ -24,7 +24,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayContinuationHalfSpace
 
-
 def halfMetricC_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
   (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))).pullback
     (𝓡∂ 3) (𝓡∂ 3).contMDiff (fun p => by

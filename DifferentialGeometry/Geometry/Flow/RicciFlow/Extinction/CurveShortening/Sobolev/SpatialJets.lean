@@ -10,7 +10,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiI
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
 
-
 noncomputable section
 
 open Set
@@ -22,8 +21,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
-
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.contDiff_and_continuousOn_iteratedDeriv_sobolev_curve
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -212,7 +209,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_sobolev_curve_representatives
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

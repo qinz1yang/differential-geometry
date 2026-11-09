@@ -28,7 +28,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-
 private abbrev fixedCuspInterior : Opens CuspHalfSpace :=
   Manifold.intrinsicInterior halfCollarModel ∞ (by simp)
 

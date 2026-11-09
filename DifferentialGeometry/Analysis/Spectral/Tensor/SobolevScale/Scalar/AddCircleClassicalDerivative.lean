@@ -57,7 +57,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 theorem hasDerivAt_scalarHsToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (u : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) (x : ℝ) :
@@ -118,7 +117,6 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-
 
 private theorem scalarH1ToContinuous_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -288,7 +286,6 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral
-
 
 variable {ι : Type*} [Fintype ι]
 

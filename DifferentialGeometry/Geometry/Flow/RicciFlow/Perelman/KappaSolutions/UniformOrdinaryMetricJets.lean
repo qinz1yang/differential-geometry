@@ -32,8 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-
-
 omit [BoundarylessManifold I M] in
 theorem uniform_metric_time_jets_on_compact_closedWindow
     {D : ℕ → RealTimeInterval} {D₀ : RealTimeInterval}

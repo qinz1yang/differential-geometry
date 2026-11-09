@@ -14,7 +14,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}

@@ -23,7 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-
 theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
     {K : Set M} (hK : IsCompact K)
     (g R : SmoothRiemannianMetric I M) (p : ℕ) :
@@ -145,7 +144,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {G : Type*} [TopologicalSpace G]
   {J : ModelWithCorners ℝ F G} {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
   [IsManifold J ∞ P] [T2Space P]
-
 
 theorem MetricCPConvergenceOn.change_reference
     {gSeq : ℕ → SmoothRiemannianMetric J P}

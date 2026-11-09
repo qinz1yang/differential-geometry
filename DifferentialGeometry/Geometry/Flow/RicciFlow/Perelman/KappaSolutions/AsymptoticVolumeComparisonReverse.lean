@@ -30,7 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance avrReverseMeasurable : MeasurableSpace M := borel M
 private local instance avrReverseBorel : BorelSpace M := ⟨rfl⟩
 
-
 variable [ConnectedSpace M]
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]

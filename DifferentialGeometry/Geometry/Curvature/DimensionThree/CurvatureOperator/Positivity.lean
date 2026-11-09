@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 omit [CompleteSpace E] in
 theorem three_bivector_quadratic_realized (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank ℝ E = 3)

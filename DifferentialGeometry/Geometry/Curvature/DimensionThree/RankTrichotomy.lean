@@ -50,7 +50,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
 open scoped ContDiff _root_.Manifold
 
-
 private theorem inner_pos_of_isPositive_of_finrank_range_eq
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]
     [FiniteDimensional Real V]

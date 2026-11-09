@@ -25,7 +25,6 @@ section Retraction
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-
 def coreInclusion : C(↥T.core, ↥T.puncturedCore) where
   toFun x := ⟨x.1, T.core_subset_puncturedCore x.2⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _

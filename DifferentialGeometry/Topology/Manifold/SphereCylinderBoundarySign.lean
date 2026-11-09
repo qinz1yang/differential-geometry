@@ -15,7 +15,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
-
 theorem det_sphereCylinderAnnulusEquiv_pos_iff_boundary_degree_one
     (fallback : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (Ψ : Diffeomorph ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod (𝓡∂ 1))

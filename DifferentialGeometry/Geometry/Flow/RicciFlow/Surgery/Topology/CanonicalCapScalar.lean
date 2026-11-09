@@ -22,8 +22,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
-
 theorem exists_presented_cap_scalar_lower_bound_of_canonical_window
     (D : ℝ) (hD : StandardCap.transitionEnd < D) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧

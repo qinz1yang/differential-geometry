@@ -60,7 +60,6 @@ theorem seamShellChart_target : seamShellChart.target = SeamShell := by
   · intro hx
     exact ⟨⟨x, hx⟩, rfl⟩
 
-
 theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     ContMDiffAt 𝓘(ℝ, csModel) (𝓡 2) ∞ (fun y : csModel => unitVecFun y) x := by
   set U : TopologicalSpace.Opens csModel := ⟨{y | y ≠ 0}, isOpen_ne⟩ with hU

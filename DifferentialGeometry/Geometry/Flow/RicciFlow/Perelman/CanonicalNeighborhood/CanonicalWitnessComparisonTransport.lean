@@ -24,8 +24,6 @@ universe u
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-
-
 private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
     {eps a t : ℝ} {x : P} (nk : StrongNeck S eps x t)

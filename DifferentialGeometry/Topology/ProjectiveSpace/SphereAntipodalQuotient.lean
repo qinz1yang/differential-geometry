@@ -20,7 +20,6 @@ open scoped Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-
 def sphereAntipodalSetoid : Setoid SphereTwo where
   r x y := y = x ∨ y = -x
   iseqv := {

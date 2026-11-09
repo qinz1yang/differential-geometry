@@ -11,7 +11,6 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -28,8 +27,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
-
-
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem levi_civita_contracted_bianchi_field

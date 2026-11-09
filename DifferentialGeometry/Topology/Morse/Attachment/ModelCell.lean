@@ -1067,7 +1067,6 @@ theorem isClosed_sublevel_normalForm {n k : ℕ} (hk : k ≤ n) (c a : ℝ) :
     exact (continuous_const.add ((continuous_const.mul (hposc.sub hnegc))))
   exact (isClosed_Iic.preimage hcont)
 
-
 theorem continuous_cellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
     Continuous (cellAttachmentMap hk c ε hε) := by
   have h : Continuous (fun y : upperSublevel hk c ε => spineMap hk y.1) :=

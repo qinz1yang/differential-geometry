@@ -35,8 +35,6 @@ variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-
-
 section AnchorComparison
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

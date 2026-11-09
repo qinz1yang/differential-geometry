@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
 private theorem exists_iter_cov_metric_trace_first_two_bound (r k : ℕ) :
     ∃ C > 0, ∀ (G : SmoothRiemannianMetric I M)
       (T : Tensor0SField (I := I) (M := M) ∞ (r + 2)) (x : M),

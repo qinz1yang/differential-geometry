@@ -27,7 +27,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem exists_reset_shi_common_flow (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ → ℝ)
     (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t),

@@ -26,7 +26,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 
 universe u
 
-
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_metricCutCapEvent_of_compact_low_components

@@ -25,8 +25,6 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
-
 private theorem scalarControlsRm_lower
     (g : SmoothRiemannianMetric I M) (x : M) :
     Rm04LowersRm13At (I := I) g x (metricRm13At g x) (metricRm04At g x) := by

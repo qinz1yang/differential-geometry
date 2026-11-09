@@ -126,7 +126,6 @@ private theorem rmNorm_footprint_of_closed_stage_bounds
     · exact htj
     · exact hct
 
-
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound

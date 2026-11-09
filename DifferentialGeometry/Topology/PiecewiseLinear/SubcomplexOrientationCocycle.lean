@@ -31,8 +31,6 @@ theorem faceStarComplex_mono (hLK : L.faces ⊆ K.faces) (s : Finset E) :
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-
-
 open Classical in
 noncomputable def orientationOfLe (hLK : L.faces ⊆ K.faces)
     (hK : IsCombinatorialManifoldWithBoundary n K)

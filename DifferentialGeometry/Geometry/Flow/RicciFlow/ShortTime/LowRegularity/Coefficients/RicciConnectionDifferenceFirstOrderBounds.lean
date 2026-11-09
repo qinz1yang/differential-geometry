@@ -42,7 +42,6 @@ variable
 
 open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem pure_eq

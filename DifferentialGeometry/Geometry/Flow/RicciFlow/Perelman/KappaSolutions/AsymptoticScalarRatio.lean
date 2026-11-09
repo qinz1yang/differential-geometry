@@ -26,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def scalarCurvatureDistanceTail (g : SmoothRiemannianMetric I M) (p : M)
     (rho : ℝ) : ℝ≥0∞ :=
   ⨆ (x : M) (_ : rho ≤ (riemannianEDistOf g p x).toReal),

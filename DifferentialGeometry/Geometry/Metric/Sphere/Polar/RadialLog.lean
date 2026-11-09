@@ -62,8 +62,6 @@ variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 def roundLog
     (p x : sphere (0 : E) 1) : EuclideanSpace ℝ (Fin n) :=
   (dInclEquiv (n := n) p).symm

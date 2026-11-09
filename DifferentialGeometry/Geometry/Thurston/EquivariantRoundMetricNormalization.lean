@@ -63,7 +63,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance normalizationMeasurable : MeasurableSpace M := borel M
 private local instance normalizationBorel : BorelSpace M := ⟨rfl⟩
 
-
 theorem eq_of_continuousOn_of_eqOn_Ioc {f : ℝ → ℝ} {t c : ℝ} (ht : 0 < t)
     (hcont : ContinuousOn f (Icc 0 t)) (hconst : ∀ s ∈ Ioc 0 t, f s = c) : f 0 = c := by
   have hlim : Tendsto f (𝓝[>] 0) (𝓝 (f 0)) :=

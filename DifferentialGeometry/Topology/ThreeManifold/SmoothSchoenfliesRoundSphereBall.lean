@@ -13,7 +13,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E³" => EuclideanSpace ℝ (Fin 3)
 
-
 theorem compactSide_congr_of_range_eq {e₁ e₂ : SphereTwo → E³}
     (he₁ : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₁)
     (he₂ : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₂) (h : range e₁ = range e₂) :

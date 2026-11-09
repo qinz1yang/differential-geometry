@@ -30,8 +30,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 theorem local_ball_property_of_edist_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) (x y : M)
     {Q D σ : ℝ} (hQ : 0 < Q) (hD : 0 ≤ D) (P : M → ℝ → Prop)

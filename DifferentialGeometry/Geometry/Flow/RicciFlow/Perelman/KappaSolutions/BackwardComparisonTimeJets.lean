@@ -64,7 +64,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-
 private theorem ancientMetricTensor_contDiffOn
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     {a b : ℝ} (hab : a < b) (hb : b ≤ 0) (x : F.M) :

@@ -47,7 +47,6 @@ theorem exists_isSmoothEmbedding_closedCell_sphere_of_circle
   congr 1
   exact funext hleft
 
-
 theorem exists_two_smooth_disks_sphere_of_circle
     {f : AddCircle (1 : ℝ) → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1}
     (hf : IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 2) ∞ f) :

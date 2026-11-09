@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 private def timePolynomialChartValues
     (g : ℝ → SmoothRiemannianMetric I M)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 4) (t : ℝ) (x₀ x : M) :

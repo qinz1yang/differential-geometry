@@ -40,7 +40,6 @@ local instance RiemannOperatorDifferenceBounds.tensorRSRiemannianNormedAddCommGr
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-
 private lemma riemann_difference_composition_scalar_bound
     (C N B a b c s q : ℝ) (hC : 0 ≤ C) (hN : 0 ≤ N) (hNB : N ≤ B)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)

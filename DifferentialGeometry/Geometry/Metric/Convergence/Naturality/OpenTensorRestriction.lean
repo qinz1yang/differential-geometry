@@ -22,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {U V : TopologicalSpace.Opens M}
 
-
 variable [T2Space U] [T2Space V]
 
 def restrictOpenTensor02FieldOfSubset (hVU : V ≤ U)

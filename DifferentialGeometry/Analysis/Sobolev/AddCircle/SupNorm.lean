@@ -57,7 +57,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-
 private theorem exists_norm_ccTensorToHs_add_two_le_parameter_derivatives
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (B : ℝ),
@@ -100,7 +99,6 @@ private theorem exists_norm_ccTensorToHs_add_two_le_parameter_derivatives
         ((hmul _ _).trans (mul_le_mul_of_nonneg_left h2 (norm_nonneg A)))
         ((hmul _ _).trans (mul_le_mul_of_nonneg_left h1 (norm_nonneg D))))
     _ = _ := by ring
-
 
 private theorem exists_norm_ccTensorToHs_even_le_parameter_derivatives
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

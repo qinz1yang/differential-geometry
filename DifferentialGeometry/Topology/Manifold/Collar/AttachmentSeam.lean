@@ -13,7 +13,6 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
 
-
 theorem attachmentSeam_embedding_contMDiff
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace B] [ChartedSpace H B]

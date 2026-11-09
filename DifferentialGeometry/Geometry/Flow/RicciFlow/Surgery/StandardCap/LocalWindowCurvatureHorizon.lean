@@ -18,8 +18,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-
-
 theorem initial_curvature_norm_le_of_metric_bound
     {D : ℝ} {J : RealTimeInterval}
     (L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J)

@@ -27,8 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-
-
 private local instance universalCoverSplitC1Cover : IsManifold I 1 (UniversalCover N) :=
   IsManifold.of_le (n := ∞) (by decide)
 

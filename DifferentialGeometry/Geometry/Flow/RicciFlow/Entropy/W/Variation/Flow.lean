@@ -37,7 +37,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-
 omit [SigmaCompactSpace M] in
 theorem revGram_smooth
     {D : RealTimeInterval}
@@ -100,7 +99,6 @@ variable [NormedSpace Real E] [FiniteDimensional Real E]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-
 
 omit [SigmaCompactSpace M] in
 theorem revTrace_eq
@@ -181,7 +179,6 @@ variable [NormedSpace Real E] [FiniteDimensional Real E]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-
 
 omit [SigmaCompactSpace M] in
 theorem revScalar_time

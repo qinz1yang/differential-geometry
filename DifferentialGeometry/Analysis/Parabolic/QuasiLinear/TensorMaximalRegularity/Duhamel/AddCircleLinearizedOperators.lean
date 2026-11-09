@@ -19,7 +19,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 variable {ι : Type*} [Fintype ι]
 
 def parameterPrincipalOperatorHsPi

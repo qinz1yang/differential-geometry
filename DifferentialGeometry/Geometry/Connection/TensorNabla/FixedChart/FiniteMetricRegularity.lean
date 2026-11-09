@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metr
 
 @[expose] public section
 
-
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
@@ -22,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem contMDiffAt_tensor0S_iff_contDiffWithinAt_model
     (n s : ℕ) (A : (p : M) → Tensor0SSpace s I p) (x : M) :

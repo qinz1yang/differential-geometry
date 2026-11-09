@@ -21,7 +21,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 theorem parameterDerivativeParabolicForcing_eq_principal_add_drift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a₂ : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))

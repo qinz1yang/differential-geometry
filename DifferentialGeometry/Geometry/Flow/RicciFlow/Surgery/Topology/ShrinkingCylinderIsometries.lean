@@ -20,7 +20,6 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
 
-
 theorem shrinkingCylinderMetric_eq_flow (t : Set.Iio (1 : ℝ)) :
     shrinkingCylinderMetric t =
       DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t.val := by

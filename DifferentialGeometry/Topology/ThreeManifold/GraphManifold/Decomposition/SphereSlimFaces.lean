@@ -28,7 +28,6 @@ local instance ballChartsFaces : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell
 local instance ballSmoothFaces : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-
 local instance boundaryCharts {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2))

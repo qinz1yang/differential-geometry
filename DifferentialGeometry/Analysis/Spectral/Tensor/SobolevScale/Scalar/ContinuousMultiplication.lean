@@ -20,7 +20,6 @@ open DifferentialGeometry.Tensor0SBundle
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-
 omit [SigmaCompactSpace M] in
 private theorem scalar0_comp (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (S T : SmoothCcTensor g 0 0) (x : M) :

@@ -27,8 +27,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-
-
 theorem cone_flow_exclusion_adm
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (hWc : PathConnectedSpace W)

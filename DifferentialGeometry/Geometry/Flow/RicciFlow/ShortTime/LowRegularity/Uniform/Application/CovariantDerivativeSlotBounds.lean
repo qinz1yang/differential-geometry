@@ -29,8 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
-
 private noncomputable def gradSlotGridC (C₀ C₁ : ℝ) (i : ℕ) : ℝ :=
   if i = 0 then (3 : ℝ) ^ 6 * (2 * C₀) ^ 2
   else (3 : ℝ) ^ 7 * (2 * C₁) ^ 2

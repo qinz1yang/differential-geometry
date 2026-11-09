@@ -52,7 +52,6 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-
 variable {δ : ℕ → ℝ}
 
 private theorem curvatureOperator_nonnegative_of_neck_metric_limits

@@ -24,7 +24,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [IsManifold ThreeSpaceModel ∞ Z]
 
-
 theorem ProjectivePresentation.isLocalDiffeomorph (pr : ProjectivePresentation Z) :
     IsLocalDiffeomorph (𝓡 3) ThreeSpaceModel ∞ pr.quotient := by
   intro x

@@ -14,7 +14,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-
 theorem exists_uniform_initial_standard_cap_comparison_of_local_curvature
     (D r T K ε : ℝ) (hr : 0 < r) (hfit : 64 * r < D)
     (hT : 0 < T) (hε : 0 < ε) (N : ℕ) :

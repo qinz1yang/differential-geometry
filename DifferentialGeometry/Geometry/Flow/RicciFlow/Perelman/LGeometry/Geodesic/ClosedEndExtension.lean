@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 theorem exists_isSolutionOn_extension_past_right_endpoint [CompactSpace M] {a b : ℝ}
     (hab : a < b) (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le))
     (hS : IsSolutionOn S)

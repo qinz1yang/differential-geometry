@@ -20,14 +20,11 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-
-
 
 def spatialNeckNormalizedMetric (h : SmoothRiemannianMetric I N) (p : N)
     (hscalar : 0 < metricScalarAt (I := I) h p) {epsilon : ℝ}

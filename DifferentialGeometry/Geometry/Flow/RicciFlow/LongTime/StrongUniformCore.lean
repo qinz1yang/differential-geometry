@@ -19,8 +19,6 @@ universe u
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
-
 namespace RetainedCoreHistory
 
 theorem exists_capWindowCore_nonNeck_uniform {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11)

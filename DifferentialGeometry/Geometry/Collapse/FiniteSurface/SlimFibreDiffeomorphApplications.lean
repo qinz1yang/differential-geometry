@@ -36,8 +36,6 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-
-
 universe u w
 
 theorem slimChart_zeroFibre_smooth_type_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)

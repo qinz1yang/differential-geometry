@@ -57,8 +57,6 @@ private theorem metricField_slot0 (g : SmoothRiemannianMetric I M) (x : M)
   rw [Tensor0SSpace.eval_eq, metricTensorField_apply]
   simp
 
-
-
 def rmDiffVec (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
       TangentSpace I x :=

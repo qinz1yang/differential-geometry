@@ -45,7 +45,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem deTurckLieEndomorphismTerm_eq_covariantDerivativeInsertion (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
@@ -359,8 +358,6 @@ theorem lieCorrectionZeroRiemannLift_eq_curvatureInsertion
     _ = _ := by
       rw [← hrepModel]
 
-
-
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem lieCorrectionZeroRiemannLift_toModel
@@ -378,7 +375,6 @@ theorem lieCorrectionZeroRiemannLift_toModel
           v 1] := by
   rw [lieCorrectionZeroRiemannLift_eq_curvatureInsertion]
   exact curvatureInsertion_toModel (I := I) (M := M) g x D v
-
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -425,7 +421,6 @@ theorem ccOperatorFieldComp_reindexedCometricDoubleTrace_curvatureInsertion_eq_n
     -(show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       lieCorrectionZeroRiemFib (I := I) g g x)
   rw [lieCorrectionZeroRiemannFib_eq, neg_neg]
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

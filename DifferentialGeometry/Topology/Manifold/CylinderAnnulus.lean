@@ -42,7 +42,6 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev CylinderAnnulus.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderAnnulus.S2 := Metric.sphere (0 : CylinderAnnulus.E3) 1
 
-
 theorem exists_smooth_cylinder_annulus_parametrization
     {K : Set SphereCylinder} (hK : IsCompact K)
     (hregular : closure (interior K) = K) (hconn : IsPreconnected (interior K))

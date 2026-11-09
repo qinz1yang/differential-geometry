@@ -32,7 +32,6 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem exists_parabolically_controlled_incoming_terminal_ball_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)

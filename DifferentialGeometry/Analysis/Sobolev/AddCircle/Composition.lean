@@ -93,7 +93,6 @@ private theorem parameterDerivativeCcTensor_sub
       parameterDerivativeCcTensor g S - parameterDerivativeCcTensor g T := by
   simp only [parameterDerivativeCcTensor, covGrad_sub, operatorFieldApplication_sub_right]
 
-
 private theorem norm_parameterDerivativeCcTensor_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 0,

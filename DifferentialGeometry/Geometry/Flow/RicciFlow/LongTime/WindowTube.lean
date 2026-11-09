@@ -610,8 +610,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (terminal_c
 
 universe u
 
-
-
 theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
     ∃ η ε₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
@@ -897,8 +895,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-
 
 theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tube
     (Θ Kpast C₀ : ℝ) (C : ℝ≥0) (hΘ : 0 ≤ Θ) (hΘ1 : Θ < 1) (hC₀ : 0 < C₀) :

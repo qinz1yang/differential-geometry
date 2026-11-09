@@ -87,8 +87,6 @@ noncomputable local instance tangentDualNormedSpace (x : M) :
     NormedSpace ℝ (TangentSpace I x →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-
-
 noncomputable local instance tangentBilinearNormedAddCommGroup (x : M) :
     NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup

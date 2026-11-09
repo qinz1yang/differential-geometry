@@ -44,7 +44,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem IncomingSlab.terminal_metric_sequence_bounds
     (G : P.IncomingSlab a s) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s)) :
     (∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K →

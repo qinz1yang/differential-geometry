@@ -108,7 +108,6 @@ end RankOne
 
 section RealLine
 
-
 private theorem realFrameMetric_sectionalCurvature_eq_zero (x : ℝ)
     (v w : TangentSpace 𝓘(ℝ, ℝ) x) : realFrameMetric.sectionalCurvature x v w = 0 := by
   apply ContMDiffRiemannianMetric.sectionalCurvature_eq_zero_of_not_linearIndependent

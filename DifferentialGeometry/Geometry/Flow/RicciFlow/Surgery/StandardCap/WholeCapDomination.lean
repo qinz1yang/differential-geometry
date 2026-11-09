@@ -68,7 +68,6 @@ private local instance : BorelSpace WholeCapDomination.E3 := ⟨rfl⟩
 private local instance (U : Opens WholeCapDomination.E3) : MeasurableSpace U := borel U
 private local instance (U : Opens WholeCapDomination.E3) : BorelSpace U := ⟨rfl⟩
 
-
 private local instance quotientMeasurable {B : ℝ} {hB : 0 < B} :
     MeasurableSpace (InsertionQuotient hB) := borel (InsertionQuotient hB)
 private local instance quotientBorel {B : ℝ} {hB : 0 < B} :

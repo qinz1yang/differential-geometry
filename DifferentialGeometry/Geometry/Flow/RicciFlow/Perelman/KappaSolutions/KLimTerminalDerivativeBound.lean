@@ -92,8 +92,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-
-
 def KLimBlowupLimitBridge (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ K : ℝ → ℝ, (∀ A, 0 < K A) →
     (∀ (D : RealTimeInterval) (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D),

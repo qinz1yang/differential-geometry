@@ -20,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 section
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

@@ -72,7 +72,6 @@ variable [I.Boundaryless] [ConnectedSpace N]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-
 theorem mem_lower_zero_of_busemann_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) h)

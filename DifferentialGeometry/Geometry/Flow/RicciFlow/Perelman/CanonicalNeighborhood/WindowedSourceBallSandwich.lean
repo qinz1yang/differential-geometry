@@ -26,7 +26,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-
 omit [SigmaCompactSpace M] in
 private theorem source_ball_sandwich_of_reserve
     {delta kappa eps C1 C2 a b A L : ℝ} {x : M} {t : ℝ}

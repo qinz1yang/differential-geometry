@@ -26,7 +26,6 @@ namespace RetainedCoreHistory
 
 universe u
 
-
 variable (H : RetainedCoreHistory.{u})
 
 theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window

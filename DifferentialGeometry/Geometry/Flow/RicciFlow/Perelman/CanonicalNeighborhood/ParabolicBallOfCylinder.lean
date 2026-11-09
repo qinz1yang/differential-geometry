@@ -156,7 +156,6 @@ section Restriction
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-
 open _root_.MeasureTheory in
 theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}

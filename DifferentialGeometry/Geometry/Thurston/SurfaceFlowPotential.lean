@@ -70,7 +70,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance potentialFamilyMeasurable : MeasurableSpace M := borel M
 private local instance potentialFamilyBorel : BorelSpace M := ⟨rfl⟩
 
-
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
 theorem ΔG_add_const_mul (g : SmoothRiemannianMetric I M) (u v : C^∞⟮I, M; ℝ⟯) (c : ℝ)
     (huv : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => u y + c * v y)) (x : M) :

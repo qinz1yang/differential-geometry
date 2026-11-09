@@ -63,8 +63,6 @@ variable {P Q D₀ N₀ : OrientedThreeStage.{u}}
 private local instance stageSecondCountable_P6M : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-
-
 structure TerminalStaticPresentation_P6M
     (X : SmoothCutCapTransition P Q D₀ N₀)
     (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric ThreeModel U)

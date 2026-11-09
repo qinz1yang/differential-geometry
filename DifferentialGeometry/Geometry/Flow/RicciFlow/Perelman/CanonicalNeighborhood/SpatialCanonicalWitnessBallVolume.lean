@@ -21,7 +21,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 open _root_.Manifold _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

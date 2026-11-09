@@ -37,9 +37,7 @@ theorem contMDiffAt_covariantDerivative [T2Space M]
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (cov sigma y)) x :=
   CovariantDerivative.ContMDiffCovariantDerivative.contMDiffAt hcov hsigma (by simp)
 
-
 section TensorRegularity
-
 
 variable {U : TopologicalSpace.Opens M}
 
@@ -266,7 +264,6 @@ theorem totalCovDerivTensor0S_apply_of_contMDiffAt (s : ℕ)
     (fun a i => tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt_one
       (V a) x (hV a) i)
 
-
 theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
     (s : ℕ) (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (A : (p : M) → Tensor0SSpace s I p) (x₀ : M)
@@ -361,7 +358,6 @@ theorem tensor0SModelInChart_totalCovDerivTensor0S [T2Space M]
         (tangentConstInChart (I := I) x₀ v p))).symm
   · simp only [Function.update_of_ne hb]
     rfl
-
 
 private theorem tensor0S_contMDiffAt_iff_contDiffWithinAt_model_general
     (n s : ℕ) (A : (p : M) → Tensor0SSpace s I p) (x : M) :
@@ -503,7 +499,6 @@ theorem contMDiffAt_totalCovDerivTensor0S [T2Space M]
   · apply tensor0SModelInChart_totalCovDerivTensor0S s cov A x
       (mem_extChartAt_target (I := I) x)
     simpa only [extChartAt_to_inv] using hAone
-
 
 end TensorRegularity
 

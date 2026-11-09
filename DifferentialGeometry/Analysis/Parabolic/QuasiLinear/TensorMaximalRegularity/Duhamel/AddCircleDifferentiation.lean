@@ -45,7 +45,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-
 variable {ι : Type*} [Fintype ι]
 
 def parameterDerivativeDuhamelForcing

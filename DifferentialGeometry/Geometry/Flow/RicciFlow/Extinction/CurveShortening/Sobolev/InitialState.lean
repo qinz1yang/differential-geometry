@@ -154,7 +154,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 private theorem scalarH1PiToContinuous_circleFirstJet
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1106,7 +1105,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 
-
 private theorem precomposed_circle_solution_exists_with_radius_le
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1566,7 +1564,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

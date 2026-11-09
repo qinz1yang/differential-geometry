@@ -27,8 +27,6 @@ local instance (y : N) : T2Space (TangentSpace J y) := by
   change T2Space E'
   infer_instance
 
-
-
 noncomputable def mfderivRightInverse
     (f : M → N) (x : M)
     (hsurj : Function.Surjective (mfderiv I J f x)) :

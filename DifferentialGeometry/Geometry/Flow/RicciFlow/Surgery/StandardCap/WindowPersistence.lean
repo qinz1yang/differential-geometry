@@ -19,7 +19,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uH uM
 
-
 private theorem exists_event_prefix_terminal_anchor
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (next : Fin H.eventCount) (hfirst : first ≤ next.castSucc) (hlast : next.succ ≤ last)

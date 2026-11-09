@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-
 theorem bufferedCylinder_half_coord_bounds (q : bufferedCylinder (1 / 2)) :
     -3 < q.1.2 ∧ q.1.2 < 3 := by
   have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.1.2 ∧ q.1.2 < (1 / 2 : ℝ)⁻¹ + 1 := q.2

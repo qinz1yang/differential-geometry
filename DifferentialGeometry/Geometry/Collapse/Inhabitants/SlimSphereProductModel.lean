@@ -58,7 +58,6 @@ local instance threeComplete : CompleteSpace C :=
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
         (euclideanMetric_complete (E := ℝ)))).complete
 
-
 local notation "M" => sphereCylinder
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 

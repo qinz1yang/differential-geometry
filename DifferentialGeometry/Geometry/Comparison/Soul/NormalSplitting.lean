@@ -25,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {S : Set M} {d : ℕ}
 
-
-
 theorem embeddedSlice_inclusion_mfderiv_injective
     (hS : IsEmbeddedSlice I d S) (p : S) :
     let _ := embeddedSliceChartedSpace hS

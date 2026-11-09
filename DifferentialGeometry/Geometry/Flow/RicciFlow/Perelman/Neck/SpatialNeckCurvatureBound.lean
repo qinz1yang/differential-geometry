@@ -28,7 +28,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 end Restrict
 
-
 theorem SpatialNeck.sqrt_rmNormSq_map_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}

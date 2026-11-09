@@ -55,7 +55,6 @@ abbrev CylinderBusemann.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)
 abbrev CylinderBusemann.Cyl3 := CylinderBusemann.Sphere3 × ℝ
 abbrev CylinderBusemann.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_busemann_functions_on_cylinder

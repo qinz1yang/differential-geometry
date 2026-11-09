@@ -22,7 +22,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 
-
 private theorem exists_scalarHs_composition_on_ball_of_order
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) {σ : ℝ} (hσ : σ = (k : ℝ) + 1)
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}

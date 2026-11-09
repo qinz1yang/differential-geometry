@@ -37,7 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {N : ℕ}
 
-
 omit [IsManifold I ∞ M] in
 theorem continuous_ambientSobolev
     {D : Type*} (e : DifferentialGeometry.RicciFlow.Extinction.Width.SmoothLoopEmbedding (I := I) (Q := M) N)

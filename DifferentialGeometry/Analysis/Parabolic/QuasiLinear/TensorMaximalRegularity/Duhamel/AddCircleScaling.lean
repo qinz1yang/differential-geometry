@@ -43,7 +43,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 
-
 theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq_scaled_parameterSecondDerivative
     {ι : Type*} [Fintype ι] (c : ℝ) (hc : 0 < c) (n : ℕ) {T : ℝ} (hT : 0 < T)
     (u₀ : PiLp 2 (fun _ : ι =>

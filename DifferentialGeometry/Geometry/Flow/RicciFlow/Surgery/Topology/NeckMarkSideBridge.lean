@@ -325,7 +325,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-
 def normalizedDatum.withRetainedSide (d : normalizedDatum g x₀ δ k) (b : Bool) :
     normalizedDatum g x₀ δ k :=
   { d with retainedSide := b }

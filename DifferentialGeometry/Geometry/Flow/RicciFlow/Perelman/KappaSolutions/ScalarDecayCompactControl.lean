@@ -41,8 +41,6 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 
-
-
 theorem exists_compact_exceptional_ball_of_scalar_decay
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g) (p : M)
     (hdecay : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧

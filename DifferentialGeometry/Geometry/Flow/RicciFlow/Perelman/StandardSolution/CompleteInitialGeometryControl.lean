@@ -65,8 +65,6 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem initialFan_metric_comparison_closed
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

@@ -21,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
-
 theorem curvatureDerivativeNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (k : ℕ) (x : M) :
     curvatureDerivativeNorm (scaleMetric c hc g) k x =

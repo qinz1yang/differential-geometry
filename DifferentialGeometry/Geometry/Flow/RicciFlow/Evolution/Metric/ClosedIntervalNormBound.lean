@@ -17,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-
 theorem abs_metric_inner_derivWithin_le_riemannNorm
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b t : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)

@@ -17,7 +17,6 @@ open scoped Manifold ContDiff ENNReal BigOperators
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I ∞ M]

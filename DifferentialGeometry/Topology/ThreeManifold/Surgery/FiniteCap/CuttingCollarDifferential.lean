@@ -79,7 +79,6 @@ theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
 
 open DifferentialGeometry.Topology.ThreeManifold.Surgery (originalTubularDomainMap)
 
-
 theorem mfderiv_originalTubularMap
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H)

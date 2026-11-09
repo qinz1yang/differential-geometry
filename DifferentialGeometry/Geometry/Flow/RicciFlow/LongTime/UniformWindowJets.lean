@@ -97,8 +97,6 @@ end Ball
 
 section Jets
 
-
-
 theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
     ∃ B : ℝ, 1 ≤ B ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

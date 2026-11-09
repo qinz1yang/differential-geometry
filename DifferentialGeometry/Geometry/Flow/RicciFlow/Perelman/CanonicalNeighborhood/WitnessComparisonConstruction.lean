@@ -25,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M]
 
-
 def metricComparisonOnOfGenuineTimeTowers
     (h : ℝ → SmoothRiemannianMetric I N) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)
     (F : N → M) (U : Set N) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J) (order : ℕ) (eps : ℝ)

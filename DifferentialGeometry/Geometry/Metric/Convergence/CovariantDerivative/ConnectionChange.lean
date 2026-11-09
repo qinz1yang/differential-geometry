@@ -90,7 +90,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 theorem covsumCross_fibSq
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
@@ -789,7 +788,6 @@ theorem covStepDiff_of_jets
     (fun v w u => DifferentialGeometry.Geometry.Curvature.covDerivConnectionDifference_gJet_le
       (I := I) hEq hJet1 hJet2 hx v w u)
     (metricUniformEquivalentOn_symm (I := I) hEq) hJet1' hx
-
 
 end DiffStepNorm
 end RicciFlow

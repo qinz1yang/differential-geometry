@@ -66,18 +66,9 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 local instance (priority := high) instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
-
-
-
-
-
-
-
 
 local instance (priority := high) instNeckModelNormedAddCommGroup :
     NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) :=

@@ -34,7 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 structure MetricPerturbationRealizationParameters where
   threshold : ℝ
   radius : ℝ
@@ -135,7 +134,6 @@ theorem lowRegularityTimeHorizon_uniform_pos {Ctop B0 B1 D ρ Cpt : ℝ} {Fc : �
   lowRegularityTimeHorizon_pos hCtop hB0 hB1 hD hρ (uniformRealizationRadius_pos hCpt hFc d)
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
-
 
 namespace DifferentialGeometry.Geometry.Metric
 

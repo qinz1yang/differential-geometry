@@ -265,9 +265,6 @@ theorem isOpen_shellReflect_image
   rw [hset]
   exact hpre
 
-
-
-
 abbrev csModel : Type := EuclideanSpace ℝ (Fin 3)
 
 abbrev csSphere : Type := Metric.sphere (0 : csModel) 1
@@ -312,7 +309,6 @@ private theorem hasFDerivAt_norm_aux {y : csModel} (hy : y ≠ 0) :
   rw [hf'] at hcomp
   exact hcomp
 
-
 private theorem fderiv_radial_self {y : csModel} (hy : y ≠ 0) :
     fderiv ℝ (fun x : csModel => ‖x‖⁻¹ • x) y (‖y‖⁻¹ • y) = 0 := by
   rw [DifferentialGeometry.Analysis.fderiv_normalize_apply hy]
@@ -332,7 +328,6 @@ private theorem fderiv_radial_eq_of_orthogonal {y v : csModel} (hy : y ≠ 0)
     rw [real_inner_smul_left] at hv
     exact (mul_eq_zero.mp hv).resolve_left (inv_ne_zero (norm_ne_zero_iff.mpr hy))
   rw [hyv, zero_smul, smul_zero, sub_zero]
-
 
 private theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     ContMDiffAt 𝓘(ℝ, csModel) (𝓡 2) ∞ (fun y : csModel => unitVecFun y) x := by
@@ -700,7 +695,6 @@ private theorem det_fderiv_shellReflectPoint_pos (a : csSphere ≃ₘ⟮𝓡 2, 
   have := (mul_pos_iff_of_pos_right hP).mp (by rw [hkey]; exact hrhs)
   exact this
 
-
 theorem det_fderiv_shellReflect_pos
     (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₘ⟮𝓡 2, 𝓡 2⟯
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
@@ -716,6 +710,5 @@ theorem det_fderiv_shellReflect_pos
     rw [shellReflectPoint, shellReflect_of_ne a.toHomeomorph 2 hx, unitVecFun_of_ne hx]
   rw [← hEq.fderiv_eq]
   exact det_fderiv_shellReflectPoint_pos a ha hrpos hy2
-
 
 end DifferentialGeometry.Geometry

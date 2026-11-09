@@ -53,8 +53,6 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_local
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)

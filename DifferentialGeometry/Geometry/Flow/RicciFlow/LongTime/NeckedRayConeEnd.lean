@@ -24,8 +24,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-
-
 theorem coneEnd_of_operatorNonneg_neckedRay
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (metric : SmoothRiemannianMetric ThreeModel M)

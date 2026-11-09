@@ -19,8 +19,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 namespace RetainedCoreHistory
 
 universe u

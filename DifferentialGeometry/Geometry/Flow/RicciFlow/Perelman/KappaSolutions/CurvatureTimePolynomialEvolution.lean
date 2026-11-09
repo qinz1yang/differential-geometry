@@ -20,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
 
-
 omit [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] in
 def curvatureTimePolynomialValues {n : ℕ} {x : M}
     (g : ℝ → SmoothRiemannianMetric I M) (A : ℕ → ℝ → Tensor0SSpace 4 I x)

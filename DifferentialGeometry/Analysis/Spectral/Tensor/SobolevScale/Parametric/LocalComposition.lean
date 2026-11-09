@@ -23,7 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 
 local notation "I" => 𝓘(ℝ, ℝ)
 
-
 private theorem ccTensorToHs_sub
     (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
     ccTensorToHs g 0 1 (S - T) = ccTensorToHs g 0 1 S - ccTensorToHs g 0 1 T :=

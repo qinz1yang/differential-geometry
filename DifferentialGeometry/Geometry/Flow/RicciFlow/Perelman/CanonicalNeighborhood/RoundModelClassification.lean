@@ -68,8 +68,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-
-
 private theorem connectedSpace_of_shrinkingSphericalSpaceFormFlow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F) : ConnectedSpace F.M := by
   obtain ⟨_T, _hT, Dq, e, _hmetric⟩ := hround

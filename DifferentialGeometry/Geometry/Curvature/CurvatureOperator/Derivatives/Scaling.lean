@@ -17,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 private theorem curvCovDerivStep_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (a : ℕ) (A : Tensor0SField (I := I) (M := M) (n := ∞) (a + 4)) :
     curvCovDerivStep (scaleMetric c hc g) a A = curvCovDerivStep g a A := by

@@ -38,7 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
 section bgrConversion
 
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert

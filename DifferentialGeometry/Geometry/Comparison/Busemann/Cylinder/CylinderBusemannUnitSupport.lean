@@ -23,7 +23,6 @@ abbrev CylinderBusemannUnitSupport.Sphere3 := Metric.sphere (0 : E3) 1
 abbrev C := CylinderBusemannUnitSupport.Sphere3 × ℝ
 abbrev CylinderBusemannUnitSupport.IC := (𝓡 2).prod 𝓘(ℝ)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_busemann_unit_upper_supports_on_cylinder

@@ -21,8 +21,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-
-
 theorem eventually_rescaledMetric_comparison_on_compact
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)

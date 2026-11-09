@@ -43,7 +43,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem localPull_extendedMetric_ident {P : OrientedThreeStage.{u}} {a s : ℝ}

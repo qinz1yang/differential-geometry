@@ -30,7 +30,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 open ObservedHistory in
 theorem
     RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_slab_window_window

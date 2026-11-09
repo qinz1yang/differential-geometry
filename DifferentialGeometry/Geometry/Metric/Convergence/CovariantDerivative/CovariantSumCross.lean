@@ -90,7 +90,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 section DiffStepNorm
 
 variable [T2Space M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
@@ -103,7 +102,6 @@ private theorem covariant_derivative_step_zero (gRef : SmoothRiemannianMetric I 
   have hc : covStep (I := I) gRef s 0 + covStep (I := I) gRef s 0 =
       covStep (I := I) gRef s 0 + 0 := by rw [add_zero]; exact h.symm
   exact add_left_cancel hc
-
 
 omit [T2Space M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem exists_g_onbasis (g : SmoothRiemannianMetric I M) (x : M) :

@@ -54,7 +54,6 @@ open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
 
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

@@ -243,7 +243,6 @@ private theorem profile_of_scaled_support
     grad_sq_le := hgradient
     parabolic_le := hpar }⟩
 
-
 private theorem finite_cost_bounds {n R : ℝ} (hn : 1 ≤ n) (hR : 0 < R) :
     let U := Real.exp (n ^ 2)
     let alpha := 8 / R

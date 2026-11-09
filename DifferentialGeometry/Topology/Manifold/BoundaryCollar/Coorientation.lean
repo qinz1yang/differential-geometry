@@ -58,5 +58,4 @@ theorem proj_inwardCoordAt_pos
     exact zero_lt_one
   exact (mul_pos_iff_of_pos_left hc).mp hpos
 
-
 end DifferentialGeometry.Manifold.BoundaryCollar

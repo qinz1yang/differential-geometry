@@ -60,7 +60,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private theorem shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     (δ a : ℝ) (ha : a ≤ 0) :
     IsSolutionOn ({ base.metric := fun t =>

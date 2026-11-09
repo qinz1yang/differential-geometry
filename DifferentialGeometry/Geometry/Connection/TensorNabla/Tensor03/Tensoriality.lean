@@ -55,8 +55,6 @@ noncomputable local instance tensorialityTangentDualNormedSpace (x : M) :
     NormedSpace ℝ (TangentSpace I x →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-
-
 noncomputable local instance tensorialityTangentBilinearNormedAddCommGroup (x : M) :
     NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup

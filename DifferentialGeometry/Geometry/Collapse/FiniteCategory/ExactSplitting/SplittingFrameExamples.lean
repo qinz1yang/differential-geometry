@@ -32,7 +32,6 @@ namespace DifferentialGeometry.Geometry.ExactSplitting
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-
 def realFrameMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ℝ) 3 ℝ (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _) :=
   { inner := (riemannianMetricVectorSpace ℝ).inner

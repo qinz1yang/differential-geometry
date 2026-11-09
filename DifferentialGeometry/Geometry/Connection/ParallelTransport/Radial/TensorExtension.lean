@@ -664,8 +664,6 @@ theorem radialTransportSection_injective [I.Boundaryless]
 
 section TensorTransport
 
-
-
 noncomputable def radialTransportLinearMapAt (g : SmoothRiemannianMetric I M) (p y : M) :
     TangentSpace I p →ₗ[ℝ] TangentSpace I y :=
   { toFun := fun v => radialTransportSection g p v y
@@ -1609,7 +1607,6 @@ theorem radialTransportTensorExtension_metricTrace_center_zero
     rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
   · intro hi
     exact absurd (Finset.mem_univ i) hi
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]

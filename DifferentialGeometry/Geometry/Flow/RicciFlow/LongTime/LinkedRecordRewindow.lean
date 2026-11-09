@@ -20,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem normalizedNeck_recenter_transport
     {P P' Q Q' D₀ N₀ D₁ N₁ : OrientedThreeStage.{u}}
     (hP : P = P') (hQ : Q = Q') (hD : D₀ = D₁) (hN : N₀ = N₁)

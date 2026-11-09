@@ -16,7 +16,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u
 
-
 theorem exists_uniform_standard_cap_restriction_of_curvature_bound
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P C₀ : ℝ, 0 < P ∧ 0 < C₀ ∧

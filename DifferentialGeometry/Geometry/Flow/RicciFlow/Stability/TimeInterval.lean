@@ -114,7 +114,6 @@ abbrev SphereShrinkAmbient := EuclideanSpace ℝ (Fin 4)
 
 abbrev SphereShrinkSpace := Metric.sphere (0 : SphereShrinkAmbient) 1
 
-
 def roundSphereShrinkScale (t : ℝ) : ℝ := if t < 1 / 4 then 1 - 4 * t else 3 / 4
 
 theorem roundSphereShrinkScale_pos (t : ℝ) : 0 < roundSphereShrinkScale t := by

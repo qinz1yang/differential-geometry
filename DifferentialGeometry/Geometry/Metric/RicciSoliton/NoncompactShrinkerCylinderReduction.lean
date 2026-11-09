@@ -112,7 +112,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-
 def NoncompactShrinkerCylinderClassification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (sigma : ℝ) : Prop :=
   ∃ (C : ℝ) (Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover M),

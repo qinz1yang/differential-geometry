@@ -1328,8 +1328,6 @@ end HyperbolicCurvatureNegOne
 
 section Thurston
 
-
-
 theorem sphericalModelMetric_hasConstantSectionalCurvature :
     HasConstantSectionalCurvature sphericalModelMetric 1 :=
   (hasConstantSectionalCurvature_iff _ 1).mpr fun x X Y => by

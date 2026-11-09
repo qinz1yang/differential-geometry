@@ -17,7 +17,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
-
 open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply)
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion shiftedRemainder)
@@ -34,7 +33,6 @@ open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarH1PiToContinuous_fixedAmbientSobolev)
 
-
 noncomputable section
 
 open scoped Manifold ContDiff _root_.Topology
@@ -48,8 +46,6 @@ open DifferentialGeometry.Analysis.Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
-
-
 
 def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -175,8 +171,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates_circleFirstJet_deriv
     {n : ℕ}
@@ -306,8 +300,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ}
 
-
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_initial_eq_of_trace_zero
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -346,8 +338,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmers
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tendsto_timeL2_firstJet_coefficients_of_tendstoUniformlyOn
     {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -603,7 +593,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_shifted_sobolev_solutions
     {ι A V : Type*} [Fintype ι]
     [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -766,7 +755,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
 
-
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_lipschitz_circle_solutions_of_coefficient_bounds
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -919,7 +907,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
-
 
 def referenceCircleSymmetricCoefficientFacts
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1142,7 +1129,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_lipschitz_curve_shortening_sobolev_solutions
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1280,7 +1266,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuous_curve_shortening_sobolev_solutions
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1391,7 +1376,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuous_curve_shortening_sobolev_solutions_at_time
     (c₀ : SmoothImmersion (I := I) (M := M))

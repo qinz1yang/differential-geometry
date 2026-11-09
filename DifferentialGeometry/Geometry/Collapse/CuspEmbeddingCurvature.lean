@@ -26,7 +26,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-
 private theorem exists_same_carrier_pullback_metric
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     (H : HyperbolicCusp)

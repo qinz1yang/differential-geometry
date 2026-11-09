@@ -12,7 +12,6 @@ open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-
 private theorem endDiskCap_target (w : ClosedCell 2) : (w.val,(0 : ℝ)) ∈ capTarget := by
   constructor
   · norm_num

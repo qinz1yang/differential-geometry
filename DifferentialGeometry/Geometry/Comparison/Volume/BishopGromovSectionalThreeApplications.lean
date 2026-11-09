@@ -23,7 +23,6 @@ open DifferentialGeometry.Geometry.Curvature
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
 private local instance : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
     (fun x : EuclideanSpace ℝ (Fin 3) => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :=
   ⟨euclideanMetric.inner, euclideanMetric.contMDiff.continuous, by intro x v w; rfl⟩

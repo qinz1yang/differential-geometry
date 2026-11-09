@@ -30,8 +30,6 @@ section Restriction
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemannOp_restrictOpen_eq
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)

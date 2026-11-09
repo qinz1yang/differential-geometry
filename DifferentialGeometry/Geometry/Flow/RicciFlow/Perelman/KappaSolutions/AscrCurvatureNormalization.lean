@@ -27,8 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-
-
 theorem curvatureNormalizedSolution_ascr
     (S : SolutionOn (I := I) (M := M) D)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) (s : ℝ) (p : M) :

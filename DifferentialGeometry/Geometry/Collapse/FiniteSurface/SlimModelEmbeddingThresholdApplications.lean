@@ -33,7 +33,6 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-
 universe u w
 
 end DifferentialGeometry.Geometry.Collapse

@@ -36,7 +36,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-
 theorem metricScalarAt_eq_one_of_historical_footprint_limit
     (A : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
     (first : ∀ n, Fin ((A n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)

@@ -22,7 +22,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev Polar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Polar.Sphere2 := Metric.sphere (0 : Polar.E3) 1
 
-
 theorem metric_polar_pullback (q : Polar.Sphere2 × ℝ) (hq : 0 < q.2)
     (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
     metric.inner (euclideanPolarMap q)

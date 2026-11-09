@@ -252,7 +252,6 @@ def TerminalStaticPresentation.castOpen
   cases hUV
   exact S
 
-
 def TerminalStaticPresentation.Canonical
     {P Q D₀ N₀ : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D₀ N₀}
     {U : TopologicalSpace.Opens P.Carrier} {h : SmoothRiemannianMetric ThreeModel U}

@@ -26,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 omit [CompleteSpace E] in
 theorem surfaceArea_pos [Nonempty M] (g : SmoothRiemannianMetric I M) :
     0 < surfaceArea g := by

@@ -35,8 +35,6 @@ local notation "𝓘P2" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank
 local notation "𝓘P" =>
   ModelWithCorners.prod 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
-
-
 theorem hasDerivAt_mul_arctan (c t : ℝ) :
     HasDerivAt (fun s : ℝ => c * Real.arctan s) (c * (1 / (1 + t ^ 2))) t :=
   (Real.hasDerivAt_arctan t).const_mul c

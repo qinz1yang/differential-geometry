@@ -81,8 +81,6 @@ end SimplicialBoolCocycle
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] {n : ℕ}
 
-
-
 open Classical in
 theorem isOrientable_of_polygon_contraction
     (hK : IsCombinatorialManifoldWithBoundary n K)

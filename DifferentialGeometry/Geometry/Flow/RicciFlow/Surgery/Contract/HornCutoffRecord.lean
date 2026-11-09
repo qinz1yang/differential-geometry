@@ -520,7 +520,6 @@ section
 
 universe u
 
-
 section Static
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

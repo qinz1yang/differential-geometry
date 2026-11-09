@@ -53,7 +53,6 @@ variable [I.Boundaryless]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-
 omit [I.Boundaryless] in
 private theorem central_dist_upper (W : SpatialNeckWitness h yStar p epsilon)
     (hEnorm : IsMetricNorm (I := I) h)

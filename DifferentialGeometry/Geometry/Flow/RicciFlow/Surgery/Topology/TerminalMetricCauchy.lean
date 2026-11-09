@@ -50,7 +50,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 theorem IncomingSlab.exists_metric_time_lipschitz_on_terminalRegularOpen
     (G : P.IncomingSlab a s) {K : Set G.terminalRegularOpen} (hK : IsCompact K) (N : ℕ) :
     ∃ c ∈ Ioo a s, ∃ L : ℝ, 0 ≤ L ∧

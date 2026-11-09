@@ -29,7 +29,6 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-
 omit [SigmaCompactSpace M] in
 private theorem covDeriv_self_one (g : SmoothRiemannianMetric I M) :
     metricCovDeriv (I := I) g g 1 = 0 := by

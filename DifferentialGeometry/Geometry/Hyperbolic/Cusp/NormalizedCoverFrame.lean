@@ -25,7 +25,6 @@ namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 local notation "V₂" => Fin 2 → ℝ
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-
 variable {H : FiniteVolumeHyperbolicModel}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

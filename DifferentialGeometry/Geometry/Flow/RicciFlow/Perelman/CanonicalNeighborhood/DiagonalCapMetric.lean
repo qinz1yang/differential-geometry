@@ -51,8 +51,6 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
-
 private local instance : PreconnectedSpace Cylinder := by
   change PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
   infer_instance
@@ -174,8 +172,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Metric
-
-
 
 theorem ofReal_abs_abs_snd_sub_le_diagonalQuotient_edist
     (p q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
@@ -376,7 +372,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open Surgery.Topology
 open KappaSolutions
-
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]

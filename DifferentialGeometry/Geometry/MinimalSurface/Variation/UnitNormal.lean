@@ -198,7 +198,6 @@ open DifferentialGeometry.Integral.Measure
 private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 
-
 variable [T3Space M]
 
 theorem IsMorreyDisk.stability_inequality_conformal_nu_free

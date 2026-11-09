@@ -19,10 +19,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
-
-
 theorem TerminalLimitMetric.eventually_metricDerivNorm_source_on_compact
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     (p : ℕ) {ε : ℝ} (hε : 0 < ε) :

@@ -13,7 +13,6 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 
-
 section
 open scoped BigOperators
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation

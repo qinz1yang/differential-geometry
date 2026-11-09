@@ -26,10 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
-
-
-
 def curvatureJetVariableCast (n N : ℕ) :
     CurvatureJetPolynomialVariable n N → CurvatureJetPolynomialVariable n (N + 1)
   | Sum.inl ij => Sum.inl ij

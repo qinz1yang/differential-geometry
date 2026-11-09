@@ -175,7 +175,6 @@ def splittingProductInitialDiffeomorph
           contMDiff_toFun := contMDiff_splittingProductMap g hr hnorm e
           contMDiff_invFun := contMDiff_splittingProductEquiv_symm g hr hnorm e }
 
-
 def realProductInitialDiffeomorph :=
   splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
     realFrameSplitting

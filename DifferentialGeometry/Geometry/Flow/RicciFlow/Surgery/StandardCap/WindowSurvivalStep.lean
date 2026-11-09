@@ -17,7 +17,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     (Θ Kpast C₀ : ℝ) (C : ℝ≥0) (hΘ : 0 ≤ Θ) (hΘ1 : Θ < 1) (hC₀ : 0 < C₀) :
     ∃ ε δstep : ℝ, 0 < ε ∧ 0 < δstep ∧ ∀ D : ℝ, 32 < D →

@@ -60,7 +60,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private local instance : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) NeckCylinder :=
   inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) NeckCylinder)
 

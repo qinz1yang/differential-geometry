@@ -12,7 +12,6 @@ open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-
 private theorem capGhost_target {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) : q ∈ capTarget := by
   exact ⟨by linarith only [ht.1], by linarith only [hs]⟩

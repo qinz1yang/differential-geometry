@@ -36,8 +36,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-
-
 attribute [local instance] EdgeProductModel.instMetricN EdgeProductModel.instChartedN
   EdgeProductModel.instManifoldN EdgeProductModel.instProperN EdgeProductModel.instConnectedN
   EdgeProductModel.instBundleN EdgeProductModel.instRiemannianN EdgeProductModel.instMetricS

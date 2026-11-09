@@ -19,7 +19,6 @@ open scoped Manifold ContDiff Topology NNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 private theorem actual_zero_clock_pair_receives_no_shortcut
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)

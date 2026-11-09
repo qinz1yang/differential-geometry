@@ -28,8 +28,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 private theorem riemannianBallOf_scaleMetric_subset_of_le_age_C11KS2 {N : Type*}
     [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]

@@ -277,7 +277,6 @@ local instance retainedNormalizationT2 : T2Space F.M := F.t2
 private local instance retainedNormalizationTangentT2 : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
 
-
 theorem isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)

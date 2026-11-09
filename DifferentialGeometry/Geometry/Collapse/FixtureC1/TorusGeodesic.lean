@@ -40,8 +40,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-
-
 theorem isGeodesic_euclidean_line (x v : E3) :
     IsGeodesic (I := 𝓘(ℝ, E3)) (euclideanMetric (E := E3)) (fun t : ℝ => x + t • v) := by
   intro t

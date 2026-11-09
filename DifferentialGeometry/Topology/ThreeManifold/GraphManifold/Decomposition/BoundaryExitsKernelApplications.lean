@@ -28,14 +28,6 @@ local instance isEmpty_slimEmptyBaseB :
     IsEmpty (SlimSubmersion.empty zeroW).toSmoothSubmersion.Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-
-
-
-
-
-
-
-
 def sphereBoundaryData : BoundaryExitsData zeroW PUnit.{1} 0 (Fin 1) where
   q0 := fun _ => PUnit.unit
   q1 := fun _ => PUnit.unit

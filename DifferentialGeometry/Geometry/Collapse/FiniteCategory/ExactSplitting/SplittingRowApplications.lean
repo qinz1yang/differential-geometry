@@ -67,7 +67,6 @@ end General
 
 section RealLine
 
-
 theorem realFrame_exactSplitting_regularity :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
       realFrameMetric_enorm realFrameSplitting.{0}

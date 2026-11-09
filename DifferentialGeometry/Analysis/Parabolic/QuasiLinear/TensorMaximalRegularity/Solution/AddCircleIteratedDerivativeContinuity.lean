@@ -62,7 +62,6 @@ open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
 
-
 def iteratedDerivativeFieldMap
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (m : ℕ) :
@@ -382,7 +381,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
-
 
 local instance AddCircleIteratedDerivativeContinuity.vectorTensorHsNormedSpace
     {ι : Type*} [Fintype ι]
@@ -739,7 +737,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
-
 
 private theorem tendsto_duhamel_zero
     {ι P : Type*} [Fintype ι] {l : Filter P}

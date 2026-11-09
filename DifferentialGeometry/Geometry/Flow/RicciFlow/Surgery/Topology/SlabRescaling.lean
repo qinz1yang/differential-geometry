@@ -17,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}}
 
-
 private theorem rescale_time (a μ t : ℝ) (hμ : 0 < μ) :
     parabolicTime a μ⁻¹ (t + (-a / μ)) = μ * t := by
   dsimp [parabolicTime]

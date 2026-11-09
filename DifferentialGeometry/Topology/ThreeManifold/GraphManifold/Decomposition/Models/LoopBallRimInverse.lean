@@ -13,7 +13,6 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-
 def loopBallChart : PartialDiffeomorph (𝓡 3) (𝓡 3)
     (EuclideanSpace ℝ (Fin 3)) SphereCarrier.{0} ∞ :=
   modelBallChart (ε := (1 / 16)) (by norm_num) (by norm_num) (by norm_num) (0 : Fin 1)

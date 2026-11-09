@@ -16,7 +16,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 private theorem actual_curvature_quadratic_scale
     (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (x : M)
     {n : ℕ} (a : Fin n → ℝ) (v w : Fin n → TangentSpace I x) :

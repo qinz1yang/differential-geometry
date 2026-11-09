@@ -170,7 +170,6 @@ theorem intrinsicMinimizingGeodesic_buffered_inverse
     (congrArg (j.symm : M → N) heq.symm).trans (j.left_inv hxs)
   exact ⟨hleft.symm ▸ hx, hleft.symm ▸ hxs, (congrArg (j : N → M) hleft).trans heq⟩
 
-
 theorem isMetricNorm_euclideanMetric : IsMetricNorm (euclideanMetric (E := ℝ)) := by
   intro x v
   rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,

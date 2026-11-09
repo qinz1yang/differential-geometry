@@ -119,7 +119,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 private def derivativeH2H1
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     TensorHs g 0 0 2 →L[ℝ] TensorHs g 0 0 1 :=
@@ -218,7 +217,6 @@ open TensorHeatEquation TensorSpectral TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
-
 
 theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)

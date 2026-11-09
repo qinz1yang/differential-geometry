@@ -20,7 +20,6 @@ open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-
 theorem PreparedSpatialChain.tracedPhysicalWeightedMinimum_bounds_antitoneOn_and_tendsto_at_birth
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (constants : ClosedBirthConstants) (pBase : CutoffParameters)

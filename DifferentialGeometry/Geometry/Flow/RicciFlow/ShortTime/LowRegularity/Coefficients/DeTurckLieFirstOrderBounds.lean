@@ -45,7 +45,6 @@ variable
 
 open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
-
 private abbrev jet
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) : ℝ :=

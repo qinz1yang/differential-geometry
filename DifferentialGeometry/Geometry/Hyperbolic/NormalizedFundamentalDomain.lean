@@ -21,7 +21,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]

@@ -19,7 +19,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 variable {ι : Type*} [Fintype ι]
 
 private theorem drift_bound_expand (M D A d : ℝ) :

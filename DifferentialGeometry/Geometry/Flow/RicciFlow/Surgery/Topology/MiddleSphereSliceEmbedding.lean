@@ -17,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 def middleLevel : Icc (-2 : ℝ) 2 := ⟨0, by norm_num⟩
 
 def middleSphereSlice : Sphere 2 → TubeDomain := fun y => (y, middleLevel)

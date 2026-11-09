@@ -39,7 +39,6 @@ open Geometry.Curvature CheegerGromovCompactness
 
 universe u
 
-
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -375,7 +374,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private theorem exists_uniform_initial_trace_window_of_selected_necks
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -499,7 +497,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman
 
 universe u
-
 
 private theorem exists_common_cylindrical_reset
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
@@ -2551,7 +2548,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private theorem exists_selected_neck_traces_at_arbitrary_depth_of_cylindrical_reference
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -3377,7 +3373,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
 
 theorem exists_uniform_selected_neck_append_backward_of_initialIdentification
     (P : OrientedThreeStage.{u}) (g : P.Metric)

@@ -88,7 +88,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (f₀ : TensorHs g 0 0 (((k + 3 : ℕ) : ℝ) + 2))

@@ -43,7 +43,6 @@ private theorem spatialNeckControlEpsilon_le : spatialNeckControlEpsilon ≤ 23 
 
 universe u uE uH
 
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

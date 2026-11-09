@@ -24,7 +24,6 @@ namespace DifferentialGeometry.Geometry
 local instance instMeasurableSpaceInducedVolume (N : Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : Opens ℂ) : BorelSpace N := ⟨rfl⟩
 
-
 private theorem symmL_open_complex (N : Opens ℂ) (z₀ z : N) :
     (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) z₀).symmL ℝ z =
       (1 : ℂ →L[ℝ] ℂ) := by

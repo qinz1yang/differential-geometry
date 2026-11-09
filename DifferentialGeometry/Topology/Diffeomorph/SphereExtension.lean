@@ -22,7 +22,6 @@ namespace DifferentialGeometry.Topology.Manifold
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 
-
 private theorem exists_norm_preserving_extension_of_positive_radial_derivative
     (f : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (v : S2)
     (hpos : 0 < (fderiv ℝ (sphereRadialExtension f) (v : E3)).toLinearMap.det) :

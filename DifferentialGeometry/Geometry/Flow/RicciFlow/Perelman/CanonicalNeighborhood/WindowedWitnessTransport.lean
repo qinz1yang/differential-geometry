@@ -35,7 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-
 theorem MetricComparisonOn.metricDerivNorm_of_local_metric
     {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ}
@@ -87,7 +86,6 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance transportSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 variable {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
   {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}

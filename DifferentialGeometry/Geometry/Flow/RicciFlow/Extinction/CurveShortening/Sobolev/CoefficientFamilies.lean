@@ -14,7 +14,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 open DifferentialGeometry.Analysis.Parabolic (reference_exists_h2_coefficients_timeShift reference_selected_h2_coefficients_tendsto_timeShift reference_seed_state_projection reference_exists_successor_coefficients_timeShift reference_scalarHsTimeFirstJet_projection reference_selected_coefficients_tendsto_timeShift reference_shifted_coefficients_continuousOn circleFirstJet circle_firstJetHs_normalized)
 
-
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
 open DifferentialGeometry.Analysis.Parabolic (extendClosedBall circleHsPiCongr circleHsPiCongr_apply)
@@ -27,11 +26,9 @@ open DifferentialGeometry.Analysis.Parabolic (circle_firstJetHs_eq_of_inclusion)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (exists_sobolev_coefficients_successor)
 open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
 
-
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ScalarVectorTimeCoefficients)
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (radius radius_pos diffusion reaction)
-
 
 noncomputable section
 
@@ -42,7 +39,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
-
 
 private theorem shifted_state_ae (T : ℝ) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -245,7 +241,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.scalarHsTimeFirstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -338,7 +333,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_sobolev_translated_state
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -393,7 +387,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalar_vector_time_coefficients_projection_ae
     {n : ℕ}
@@ -493,7 +486,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.first_jet_tendstoUniformlyOn
     {X : Type*} {N : ℕ} {l : Filter X}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -549,7 +541,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-
 
 private theorem sobolev_coefficients_successor_order
     {n : ℕ}
@@ -867,7 +858,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficients_timeShift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T σ : ℝ)
@@ -938,7 +928,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
-
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_drift_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1176,7 +1165,6 @@ private theorem reference_selected_initial_coefficients_tendsto_timeShift_of_phy
       rfl) (b₂ x)
   have hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)) := tendsto_compLpL T x₀ QP₂ bN b₂ hbReturn hbNlim
   exact ha₂lim.prodMk_nhds hb₂lim
-
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_initial_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1489,7 +1477,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-
 private theorem reference_successor_principal_exists_tendsto_top
     {X : Type*} {n : ℕ} {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ) (x₀ : X)
@@ -1604,7 +1591,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
-
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection
     {X : Type*} {n : ℕ} {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ) (x₀ : X)
@@ -1691,7 +1677,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
-
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficient_representatives_timeShift
     {n : ℕ}

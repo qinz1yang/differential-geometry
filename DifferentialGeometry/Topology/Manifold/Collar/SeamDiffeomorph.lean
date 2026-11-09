@@ -15,7 +15,6 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
 
-
 private def seamParameterDiffeomorph
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace B] [ChartedSpace H B]

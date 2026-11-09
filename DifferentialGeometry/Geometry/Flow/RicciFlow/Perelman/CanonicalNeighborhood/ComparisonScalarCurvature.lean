@@ -21,8 +21,6 @@ universe u
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-
-
 theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]

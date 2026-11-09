@@ -109,7 +109,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 private local instance stageSecondCountable_P6N : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-
 private theorem cast_val_heq_P6N {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
     (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric ThreeModel U → Prop)
     (g : {g : SmoothRiemannianMetric ThreeModel U // q U g}) : HEq (h ▸ g).1 g.1 := by

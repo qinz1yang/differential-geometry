@@ -89,8 +89,6 @@ theorem image_halfDisk_subset_image_diskInterior {M : Type*} (e : Disk n → M) 
 theorem isClosed_halfDisk : IsClosed (halfDisk n) :=
   isClosed_le (continuous_norm.comp continuous_subtype_val) continuous_const
 
-
-
 theorem isCompact_halfDisk : IsCompact (halfDisk n) := isClosed_halfDisk.isCompact
 
 theorem contractibleSpace_disk : ContractibleSpace (Disk n) :=

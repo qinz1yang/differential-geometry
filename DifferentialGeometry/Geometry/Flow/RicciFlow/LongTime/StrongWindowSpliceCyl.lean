@@ -24,8 +24,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
 
-
-
 def cylFam (σ : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
   _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
     (E := EuclideanSpace ℝ (Fin 3)) σ

@@ -21,7 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem exists_riemannianVolumeMeasure_ball_ge_of_rm_le :
     ∃ c : ℝ, 0 < c ∧ ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier) {r R : ℝ},
       0 < r → r ≤ R →

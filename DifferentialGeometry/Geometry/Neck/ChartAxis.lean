@@ -13,7 +13,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-
 variable {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H}
   [TopologicalSpace M] [ChartedSpace H M]

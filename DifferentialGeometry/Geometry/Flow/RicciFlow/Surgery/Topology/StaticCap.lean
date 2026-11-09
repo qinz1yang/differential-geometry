@@ -20,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 abbrev NeckCylinder := Sphere 2 × ℝ
 abbrev NeckCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 

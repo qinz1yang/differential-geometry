@@ -28,7 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
 
-
 local instance endpointTailTopology : TopologicalSpace F.M := F.topology
 local instance endpointTailCharted : ChartedSpace H F.M := F.charted
 local instance endpointTailSmooth : IsManifold I ∞ F.M := F.smooth

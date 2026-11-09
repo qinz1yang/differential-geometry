@@ -38,7 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 local instance instTopologicalSpaceCovariantDerivative : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
 local instance instModuleCovariantDerivative : Module ℝ E := inferInstance
 local instance instAddCommMonoidCovariantDerivative : AddCommMonoid E := inferInstance

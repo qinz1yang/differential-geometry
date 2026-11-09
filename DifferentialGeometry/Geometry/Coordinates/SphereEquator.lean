@@ -18,8 +18,6 @@ open scoped Manifold ContDiff Topology BigOperators EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-
-
 def spherePlaneHeightCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun x => (⟨x 0, x 1⟩, x 2)

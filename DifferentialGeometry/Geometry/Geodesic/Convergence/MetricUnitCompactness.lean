@@ -175,8 +175,6 @@ theorem exists_inverse_metricUnit_tangent_subsequence
       _ = 1 := hunit i
   exact exists_metricUnit_tangent_subsequence hSeq hInf hNorm hC hconv x hqC hxunit
 
-
-
 theorem realUnit_tangent_subsequence :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph

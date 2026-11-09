@@ -192,9 +192,6 @@ theorem inverseIntrinsicGeodesic_velocityLift_zero
     congrArg (fun y : M => (mfderiv I I (j.symm : M → N) y : E →L[ℝ] E) w) hgamma
   exact hc.trans (hvel.trans hbase)
 
-
-
-
 theorem realInverse_geodesicFlow_on_interval (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q)
     {T : ℝ} (hT : 0 ≤ T) :
     let g := euclideanMetric (E := ℝ)

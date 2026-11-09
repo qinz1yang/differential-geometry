@@ -225,7 +225,6 @@ local instance NormalizedInsertionPinching.quotientIsManifold {B : ℝ} {hB : 0 
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 section Quotient
 open DifferentialGeometry.Topology.Manifold.Attachment
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

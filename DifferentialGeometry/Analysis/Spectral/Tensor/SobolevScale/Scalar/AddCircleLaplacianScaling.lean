@@ -55,7 +55,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 private theorem laplacian_scaleMetric_flatMetric_eq_deriv
     (a : ℝ) (ha : 0 < a) {f : AddCircle (1 : ℝ) → ℝ}
     (hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f) (x : ℝ) :

@@ -580,7 +580,6 @@ private theorem reference_scalarHsTimeFirstJet_projection
   rw [AddCircle.tensorHsInclusion_scalarHsTimeCoordinate]
   exact congrArg (fun u => scalarH1TimeCoordinate g₀ (t, u)) hj
 
-
 private theorem reference_shifted_timeFirstJet_h2
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T σ : ℝ)
@@ -648,7 +647,6 @@ private theorem reference_shifted_timeFirstJet_h2
     apply TensorHs.ext
     rfl
   exact ⟨hmemHigh, hproject⟩
-
 
 private theorem reference_exists_h2_coefficients_of_timeFirstJet
     {n : ℕ}
@@ -773,7 +771,6 @@ private theorem reference_exists_h2_coefficients_of_timeFirstJet
   rw [hj]
   exact hc j
 
-
 private theorem reference_exists_h2_coefficients_timeShift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T σ : ℝ)
@@ -820,7 +817,6 @@ private theorem reference_exists_h2_coefficients_timeShift
   obtain ⟨hmemHigh, hproject⟩ := reference_shifted_timeFirstJet_h2 g₀ T σ f.val V W hWV
   exact reference_exists_h2_coefficients_of_timeFirstJet g₀ T σ fref f W hW
     F G hF hG hS alpha reaction qHigh hmemHigh hcoeff hproject hσlo hσhi hbound
-
 
 private theorem reference_shifted_successor_timeFirstJet
     {n : ℕ}
@@ -935,7 +931,6 @@ private theorem reference_shifted_successor_timeFirstJet
     apply TensorHs.ext
     rfl
   exact ⟨hqHigh, hHighLow, hqLow, hLowPhys, hHighPhys⟩
-
 
 private theorem reference_exists_successor_coefficients_of_timeFirstJet
     {n : ℕ}
@@ -1148,7 +1143,6 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     rw [hinc, ht]
     exact hbt
 
-
 private theorem reference_exists_successor_coefficients_timeShift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T σ : ℝ)
@@ -1226,7 +1220,6 @@ private theorem reference_exists_successor_coefficients_timeShift
     (fun t => L (W t)) F G hF hG hS alpha reaction a₂ b₂ ha₂ hb₂
     qHigh qLow hqHigh hqLow hcoeff hHighLow hLowPhys hσlo hσhi hbound hae hbe
 
-
 private theorem reference_seed_state_projection
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -1267,7 +1260,6 @@ private theorem reference_seed_state_projection
   filter_upwards [R.coeFn_compLpL V] with t ht
   change V₃ t = R (V t) at ht
   rw [map_add, hf, ht]
-
 
 theorem reference_shifted_firstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
@@ -1323,7 +1315,6 @@ theorem reference_shifted_firstJet_exists_compact_range
     change ContinuousOn (fun t => A (σ₀ + t, P f₀ + J (w₀ t))) (Icc 0 T)
     exact h
   exact hq.exists_isCompact_eventually_forall_eval_mem isCompact_Icc hq₀ hS hmap₀
-
 
 private theorem reference_h2_time_first_jet_ae
     {n : ℕ}
@@ -1701,7 +1692,6 @@ private theorem reference_high_coefficients_eval_timeShift_ae
     rw [hbj, hjt, hcoords]
     exact hcoeff.2.2 f (σ + t) htime (L (W t)) (hbound t htt) z j
 
-
 private theorem reference_selected_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -2046,6 +2036,5 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
-
 
 end DifferentialGeometry.Analysis.Parabolic

@@ -34,7 +34,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_poincareStandardDis
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (hasCanonicalCutoffRecords_of_appendEvent_eq)
 
-
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates_with_distance_scalars :

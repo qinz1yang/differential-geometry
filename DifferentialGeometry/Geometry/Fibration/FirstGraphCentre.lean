@@ -26,8 +26,6 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-
-
 section Conversions
 
 theorem slim_conv {s c r ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)

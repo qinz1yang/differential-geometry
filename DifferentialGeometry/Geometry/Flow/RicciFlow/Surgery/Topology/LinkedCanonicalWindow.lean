@@ -192,7 +192,6 @@ universe u
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-
 private theorem s10_window_inner_of_map_metric_eq
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g h : SmoothRiemannianMetric ThreeModel M) (hmetric : g = h)

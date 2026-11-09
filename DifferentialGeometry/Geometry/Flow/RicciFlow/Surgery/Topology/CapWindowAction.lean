@@ -1526,7 +1526,6 @@ universe u
 
 section
 
-
 theorem exists_uniform_canonical_cap_birth_action_lower_bound
     (A B Ebound rTest : ℝ) (Cderiv : ℝ≥0)
     (hB : 0 ≤ B) (hEbound : 0 ≤ Ebound) (hrTest : 0 < rTest) :

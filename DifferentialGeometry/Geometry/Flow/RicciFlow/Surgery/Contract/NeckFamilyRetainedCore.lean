@@ -21,7 +21,6 @@ variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private local instance : Finite P.HornCutIndex := by
   let : Finite P.component := P.component_finite.to_subtype
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val

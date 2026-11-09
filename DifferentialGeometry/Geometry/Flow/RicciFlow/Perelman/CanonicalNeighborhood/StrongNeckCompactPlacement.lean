@@ -22,7 +22,6 @@ open DifferentialGeometry.Topology.SphereSeparation (axialZero)
 open KappaSolutions (SpatialNeckSphere SpatialNeckWitness SpatialNeckSideData StrongNeckWitness
   spatialNeckBuffer spatialNeckCentralDomain spatialNeckControlEpsilon)
 
-
 universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

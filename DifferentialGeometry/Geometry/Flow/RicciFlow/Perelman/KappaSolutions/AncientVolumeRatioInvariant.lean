@@ -28,8 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
-
-
 theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
     (hdim : 2 ≤ Module.finrank ℝ E)

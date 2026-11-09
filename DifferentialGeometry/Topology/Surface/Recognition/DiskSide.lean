@@ -15,7 +15,6 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology
 
-
 theorem isConnected_cellInteriorSet (n : ℕ) :
     IsConnected {x : ClosedCell n | ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1} := by
   have himage : (Subtype.val : ClosedCell n → EuclideanSpace ℝ (Fin n)) ''

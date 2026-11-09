@@ -29,7 +29,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 open ObservedHistory in
 theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests_age
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}

@@ -27,7 +27,6 @@ local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-
 def intervalBasis (t : Interval) : Basis (Fin 1) ℝ (TangentSpace (𝓡∂ 1) t) :=
   (Basis.singleton (Fin 1) ℝ).map
     (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc t).symm.toLinearEquiv

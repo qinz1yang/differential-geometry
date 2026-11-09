@@ -22,8 +22,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-
-
 theorem NormalizedNeck.chart_isLocalDiffeomorph {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :

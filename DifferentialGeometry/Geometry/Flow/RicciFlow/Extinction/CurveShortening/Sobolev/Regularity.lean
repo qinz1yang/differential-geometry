@@ -16,9 +16,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet circle_firstJetHs_normalized)
 
-
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (diffusion diffusion_eval radius radius_pos range_mem reaction reaction_eval)
-
 
 open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply circleHsPiCongr_inclusion)
 
@@ -34,7 +32,6 @@ open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientFirstJet_eq_firstJetHs)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (exists_continuousOn_coefficients_h2)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterNormalizeZero parameterPrincipalLow ambientParameterDerivativeControl ambientDiffusionProjection ambientParameterDerivativeLiftAtRadius ambient_h2_coefficient_contraction ambientH2CoefficientsAtState ambient_parameterDerivative_forcing_lift_at_small_state ambientCappedSobolevSolutionSpec parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_parameterDerivative_lift_of_solution_facts ambient_fourth_order_lift_of_parameterDerivative_lift scalarVectorClassicalTimeEquation ambient_firstJet_mem_of_sobolev_solution_facts ambient_classical_time_equation_of_parameterDerivative_lift ambient_chart_equation_of_parameterDerivative_lift ambient_original_forcing_higher_equation)
-
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -686,7 +683,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmers
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-
 private theorem firstJetHs_successor_normalization
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -722,7 +718,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation (TensorHs tensorHsInclusion)
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
 
 private theorem circleHsPi_successor_normalization
     {ι : Type*} [Fintype ι]
@@ -2014,7 +2009,6 @@ private theorem circle_sobolev_regularity_successor_of_coefficient_lifts
     a b aHigh bHigh a₂ C2h C2l hbaseline hWP hVQ hW hWV haHigh hbHigh haHigh₂ hVF
     hPDE hC2h hC2l hC2hlt hC2llt
 
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_successor
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -2583,7 +2577,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
-
 private theorem circle_firstJet_h3_normalization
     {ι : Type*} [Fintype ι]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -2673,7 +2666,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
-
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.norm_parameterPrincipalLow
     {n : ℕ} (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -3050,7 +3042,6 @@ private theorem circle_sobolev_h2_forcing_normalization
   exact ⟨F₂, hF₂, W, a₂, b₂, C2h, C2l, hW, hWfield, hWU₂,
     hJW, ha₂, hb₂, haactual, hbactual, hPDE, hhigh, hlow, hC2hlt, hC2llt⟩
 
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_and_principal_norm_bounds
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
@@ -3249,7 +3240,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
-
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_lifts_of_successor
     {ι : Type*} [Fintype ι]

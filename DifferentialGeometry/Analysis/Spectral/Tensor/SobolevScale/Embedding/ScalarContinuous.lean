@@ -110,7 +110,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-
 private theorem tensorHsCongrL_core
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) {a b : ℝ} (h : a = b)
     (T : SmoothCcTensor g 0 0) :

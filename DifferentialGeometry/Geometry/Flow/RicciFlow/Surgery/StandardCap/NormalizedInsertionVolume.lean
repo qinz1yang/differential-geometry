@@ -72,7 +72,6 @@ local instance NormalizedInsertionVolume.quotientChartedSpace {B : ℝ} {hB : 0 
 local instance NormalizedInsertionVolume.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 private local instance quotientMeasurable {B : ℝ} {hB : 0 < B} :
     MeasurableSpace (InsertionQuotient hB) := borel (InsertionQuotient hB)
 private local instance quotientBorel {B : ℝ} {hB : 0 < B} :

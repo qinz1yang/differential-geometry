@@ -97,9 +97,6 @@ theorem bufferedReferenceLift_eq_geodesicFlow
   rw [hinit] at hflow
   exact hflow
 
-
-
-
 theorem realReferenceLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     (w : TangentSpace 𝓘(ℝ, ℝ) q)
     (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 q) :

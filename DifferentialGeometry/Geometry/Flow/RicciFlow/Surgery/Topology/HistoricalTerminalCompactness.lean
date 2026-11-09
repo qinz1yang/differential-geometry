@@ -20,7 +20,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -182,7 +181,6 @@ theorem exists_historical_footprint_terminal_metric_limit
   · intro n x hx
     rw [← hclosed n (a/8) ha8_pos.le ha8_lt]
     exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
-
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 

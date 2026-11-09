@@ -17,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-
 theorem normSq0S_metricRm04At_localPullMetric
     (g : SmoothRiemannianMetric I N) (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (x : M) :
     normSq0S (localPullMetric g f hf) x 4 (metricRm04At (localPullMetric g f hf) x) =

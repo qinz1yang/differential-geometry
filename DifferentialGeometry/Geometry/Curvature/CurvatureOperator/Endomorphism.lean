@@ -21,7 +21,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-
 def twoFormTensorLinearAt {x : M} :
     (TangentSpace I x [⋀^Fin 2]→L[Real] Real) →ₗ[Real]
       Tensor0SSpace 2 I x where

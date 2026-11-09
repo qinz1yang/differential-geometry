@@ -31,8 +31,6 @@ variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
 private local instance comparisonTransferSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
-
 theorem MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le
     (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)

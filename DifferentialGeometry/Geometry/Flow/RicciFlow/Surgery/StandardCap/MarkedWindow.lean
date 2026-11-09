@@ -16,8 +16,6 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe v
 
-
-
 theorem exists_scalar_normalized_marked_window_limit
     {D r : ℝ} (hmark : transitionEnd ≤ r) (hrD : r < D + 1)
     {N : ℕ} (hN : 2 ≤ N)

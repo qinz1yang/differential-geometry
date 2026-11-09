@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 theorem roundCylinderMetric_eq_geometry :
     roundCylinderMetric = (Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2)) := by
   apply SmoothRiemannianMetric.ext_inner

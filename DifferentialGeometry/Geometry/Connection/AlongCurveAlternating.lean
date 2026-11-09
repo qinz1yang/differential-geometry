@@ -52,7 +52,6 @@ private theorem alternating_trivialization_symm_apply
   exact congrArg (fun b : F [⋀^Fin k]→L[ℝ] ℝ => b v)
     (ea.continuousLinearMapAt_symmL hxa a)
 
-
 private theorem connectionForm_alternating_apply
     (cov : CovariantDerivative I F V) (k : ℕ)
     (x₀ : M) {x : M} (hx : x ∈ (trivializationAt F V x₀).baseSet)

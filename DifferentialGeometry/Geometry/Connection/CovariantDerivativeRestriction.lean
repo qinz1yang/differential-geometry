@@ -29,7 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Restriction
 
-
 variable {U : TopologicalSpace.Opens M}
 
 private theorem totalCovDerivTensor0S_connEnd
@@ -135,7 +134,6 @@ theorem totalCovDerivTensor0S_restrictOpen_of_tangentConst
   congr 1
   exact tensor0SModelAt_opens s x x hxs (A x)
 
-
 noncomputable def extendSection (U : Opens M) (σ : Π x : U, V x) : Π x : M, V x := by
   classical
   exact fun y => if hy : y ∈ U then σ ⟨y, hy⟩ else 0
@@ -178,8 +176,6 @@ theorem _root_.CovariantDerivative.restrictOpen_apply
     split_ifs with h
     · rfl
     · exact (h hy).elim
-
-
 
 end Restriction
 

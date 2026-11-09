@@ -56,7 +56,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 
-
 variable {ι : Type*} [Fintype ι]
 
 local instance ContinuousRealization.scalarTensorHsNormedSpace

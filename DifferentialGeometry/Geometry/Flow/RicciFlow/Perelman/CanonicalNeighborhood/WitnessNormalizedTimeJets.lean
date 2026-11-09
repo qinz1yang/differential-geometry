@@ -69,7 +69,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance normalizedTimeSourceC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 def rescaledTensorTimeTower
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := N) (n := ∞) 2)
     (t Q : ℝ) (q : ℕ) (s : ℝ) : Tensor0SField (I := I) (M := N) (n := ∞) 2 :=
@@ -127,7 +126,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-
 
 omit [SigmaCompactSpace N] in
 theorem quadratic_comparison_of_error_norm

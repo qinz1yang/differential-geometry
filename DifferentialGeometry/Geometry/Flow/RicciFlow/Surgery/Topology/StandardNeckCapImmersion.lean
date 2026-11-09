@@ -23,7 +23,6 @@ abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
 abbrev CapS3 := Metric.sphere (0 : CapE4) 1
 
-
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (isEmbedding_standardNeckCapFun)

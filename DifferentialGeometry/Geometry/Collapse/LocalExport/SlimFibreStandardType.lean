@@ -38,8 +38,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
-
-
 universe u
 
 def sphereClosureSphereDiffeomorph :

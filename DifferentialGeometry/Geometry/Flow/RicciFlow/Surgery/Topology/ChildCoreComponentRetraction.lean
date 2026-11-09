@@ -20,7 +20,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 namespace TubeSystem
 
 section ShrinkTime

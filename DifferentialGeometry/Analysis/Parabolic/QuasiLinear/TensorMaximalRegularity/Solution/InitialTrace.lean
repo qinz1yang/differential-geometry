@@ -56,7 +56,6 @@ open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
 
-
 private theorem initial_realization_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)

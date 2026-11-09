@@ -12,7 +12,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic (shifted_tame_estimate)
 
-
 abbrev GraphDoubledJetHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n : ℕ) (σ : ℝ) := PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs g 0 0 σ)

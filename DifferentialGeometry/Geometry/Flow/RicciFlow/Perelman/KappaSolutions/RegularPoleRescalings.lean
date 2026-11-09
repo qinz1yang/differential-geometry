@@ -51,7 +51,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-
 local instance regularRescalingTopology : TopologicalSpace F.M := F.topology
 local instance regularRescalingCharted : ChartedSpace H F.M := F.charted
 local instance regularRescalingSmooth : IsManifold I ∞ F.M := F.smooth

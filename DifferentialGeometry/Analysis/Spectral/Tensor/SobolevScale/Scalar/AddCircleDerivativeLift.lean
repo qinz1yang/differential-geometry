@@ -56,7 +56,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 private def derivativeHsNext
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
     TensorHs g 0 0 ((n : ℝ) + 2) →L[ℝ] TensorHs g 0 0 ((n + 1 : ℕ) : ℝ) :=

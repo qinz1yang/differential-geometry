@@ -23,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-
 theorem exists_linked_window_birth_jets
     (fixed : StaticCapScaffold) (D : ℝ) (hD : 0 < D) (j : ℕ) :
     ∃ C δstar : ℝ, 0 < C ∧ 0 < δstar ∧

@@ -21,7 +21,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 def parameterDerivativeParabolicForcing
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a b : TensorHs g 0 0 ((1 : ℕ) : ℝ))
@@ -403,7 +402,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
-
 private theorem compLpL_add_apply_ae
     {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -611,7 +609,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 private theorem parabolic_equation_of_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n m : ℕ} (hn : 1 ≤ n) (hnm : n ≤ m)
@@ -657,7 +654,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open AddCircle
-
 
 private theorem duhamel_parabolic_equation_of_forcing_projection
     {ι : Type*} [Fintype ι]
@@ -730,7 +726,6 @@ open scoped ENNReal
 open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open AddCircle
-
 
 private theorem duhamel_parabolic_equation_of_common_baseline
     {ι : Type*} [Fintype ι]

@@ -25,7 +25,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*} [Fintype Idx]
 
-
 private theorem sum_swap_four
     {R : Type*} [AddCommMonoid R]
     (F : Idx -> Idx -> Idx -> Idx -> R) :

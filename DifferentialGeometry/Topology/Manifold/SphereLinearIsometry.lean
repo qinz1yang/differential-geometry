@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Topology
 abbrev SphereLinearIsometry.W4 := EuclideanSpace ℝ (Fin 4)
 abbrev T3 := Metric.sphere (0 : SphereLinearIsometry.W4) 1
 
-
 noncomputable def sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.W4 ≃ₗᵢ[ℝ] SphereLinearIsometry.W4) :
     T3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ T3 where
   toFun x := ⟨A x, by

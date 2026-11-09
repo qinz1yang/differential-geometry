@@ -418,7 +418,6 @@ private theorem window_radial_change_le_length
         (Real.sqrt_nonneg S.neck.scale)))
   exact hlower.trans hlength
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem window_sphere_distance_bound

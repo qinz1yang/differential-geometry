@@ -22,8 +22,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-
-
 namespace RetainedCoreHistory
 
 theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)

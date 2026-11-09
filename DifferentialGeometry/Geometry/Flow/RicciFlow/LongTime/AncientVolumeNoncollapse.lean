@@ -29,7 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance avrO9Measurable : MeasurableSpace M := borel M
 private local instance avrO9Borel : BorelSpace M := ⟨rfl⟩
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 theorem le_ballVolume_of_div_le_ratio (g : SmoothRiemannianMetric I M) (x : M)

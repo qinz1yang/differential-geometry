@@ -40,7 +40,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
-
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem backwardSurvivorTerminalMap_isLocalDiffeomorph

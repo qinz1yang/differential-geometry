@@ -79,7 +79,6 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
   {D : RealTimeInterval}
 
-
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem curvature_norm_continuous_regular
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)

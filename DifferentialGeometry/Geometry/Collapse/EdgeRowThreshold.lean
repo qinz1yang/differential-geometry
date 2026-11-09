@@ -36,8 +36,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-
-
 theorem exists_threshold_of_sequence {P : ℝ → Prop} {c : ℝ} (hc : 0 < c)
     (h : ∀ β : ℕ → ℝ, (∀ n, 0 < β n) → Tendsto β atTop (𝓝 0) → (∀ n, β n < c) →
       (∀ n, ¬ P (β n)) → False) :

@@ -29,7 +29,6 @@ private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCore
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
   infer_instance
 
-
 theorem exists_common_scale_oriented_horn_necks_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),

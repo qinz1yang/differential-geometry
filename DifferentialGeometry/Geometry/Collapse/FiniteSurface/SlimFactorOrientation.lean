@@ -32,8 +32,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ
 
-
-
 variable {M : Type*} [instMetricM : MetricSpace M] [instChartedM : ChartedSpace E3 M]
   [instManifoldM : IsManifold 𝓘(ℝ, E3) ∞ M] [instSigmaM : SigmaCompactSpace M]
   [instBundleM : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]

@@ -23,7 +23,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
-
 def spatialNeckBuffer (epsilon : ℝ) : TopologicalSpace.Opens SpatialNeckCylinder :=
   ⟨{x | -epsilon⁻¹ - 1 < x.2 ∧ x.2 < epsilon⁻¹ + 1},
     (isOpen_lt continuous_const continuous_snd).inter
@@ -76,8 +75,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-
-
 
 def spatialNeckScale (h : SmoothRiemannianMetric I N) (p : N) : ℝ :=
   Real.sqrt 2 / Real.sqrt (metricScalarAt (I := I) h p)

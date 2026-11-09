@@ -24,7 +24,6 @@ open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
-
 def strongNeckBackgroundMetric (epsilon s : ℝ) :
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
   (scalarOneShrinkingCylinderMetric (min s 0)
@@ -50,8 +49,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
-
-
 
 def strongNeckNormalizedMetric (S : SolutionOn (I := I) (M := M) D)
     (p : M) (t : ℝ) (hQ : 0 < S.scalar t p) {epsilon : ℝ}

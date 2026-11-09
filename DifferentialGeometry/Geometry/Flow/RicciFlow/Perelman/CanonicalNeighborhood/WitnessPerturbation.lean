@@ -26,8 +26,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-
-
 theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     {S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)
     {S : ℕ → SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))

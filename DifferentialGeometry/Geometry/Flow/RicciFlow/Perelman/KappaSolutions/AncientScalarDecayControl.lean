@@ -26,8 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-
-
 variable (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
 
 omit [SigmaCompactSpace M] in

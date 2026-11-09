@@ -21,7 +21,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-
 theorem circleExp_zpow (a : ℝ) (n : ℤ) : Circle.exp a ^ n = Circle.exp (n * a) := by
   apply Circle.ext
   rw [Circle.coe_zpow, Circle.coe_exp, Circle.coe_exp, ← Complex.exp_int_mul]

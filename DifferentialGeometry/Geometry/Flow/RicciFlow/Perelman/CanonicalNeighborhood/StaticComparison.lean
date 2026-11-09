@@ -42,7 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-
 private local instance staticComparisonOne {P : Type*} [TopologicalSpace P]
     [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
   IsManifold.of_le (n := ∞) (by decide)

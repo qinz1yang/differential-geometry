@@ -27,7 +27,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 open ObservedHistory in
 theorem guardedConeLeaf : GuardedConeLeaf.{u} := by
   intro Phi hPhi C H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c hQc hderiv hfinal hpinch

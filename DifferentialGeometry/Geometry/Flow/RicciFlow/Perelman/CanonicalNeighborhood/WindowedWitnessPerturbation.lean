@@ -42,7 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
@@ -320,7 +319,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 private local instance pullbackAmbientC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem pullback_tower_chart_eq {D : RealTimeInterval}
     (X : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hX : IsSolutionOn X)
@@ -510,7 +508,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-
 theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
     (S' : SolutionOn (I := ThreeSpaceModel) (M := M) D) (z : W.model.M) (t' : ℝ)
@@ -658,8 +655,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
-
-
 
 theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
     {S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)

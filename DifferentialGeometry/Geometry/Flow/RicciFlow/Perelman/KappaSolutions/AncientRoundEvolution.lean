@@ -69,8 +69,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
-
 omit [I.Boundaryless] [T2Space M] in
 private theorem einstein3_ricci_reaction
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3) (x : M)

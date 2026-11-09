@@ -204,7 +204,6 @@ theorem exists_disk_of_jordan_frontier_openChart
     rw [image_comp, hab, ← range_comp]
     rfl
 
-
 theorem exists_disk_of_jordan_frontier_sphereTwo {D : Set SphereTwo}
     (hD : IsCompact D) (hint : (interior D).Nonempty)
     {c : Circle → SphereTwo} (hc : Continuous c) (hinj : Injective c)

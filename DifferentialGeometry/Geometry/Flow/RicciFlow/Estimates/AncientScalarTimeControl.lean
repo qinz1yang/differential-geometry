@@ -22,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-
 private local instance scalarTimeControlC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
 

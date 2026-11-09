@@ -41,7 +41,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance localTimeAmbientC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 private theorem local_time_tower_chart_contDiffOn_closed
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
     {D : RealTimeInterval} (T : SolutionOn (I := I) (M := U) D) (hT : IsSolutionOn T)

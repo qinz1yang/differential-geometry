@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-
 private def curvatureSlotEquiv : (k : ℕ) → Fin (4 + k) ≃ Fin (k + 4)
   | 0 => Equiv.refl _
   | k + 1 => frontExtendEquiv (curvatureSlotEquiv k)

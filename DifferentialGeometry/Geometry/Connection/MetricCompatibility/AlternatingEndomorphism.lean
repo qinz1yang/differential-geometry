@@ -65,7 +65,6 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
   exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isSymmetric
     (CovariantDerivative.alternating cov k) hcov' A hA' x X a b
 
-
 theorem IsMetricCompatible.alternating_endomorphism_hessian_self_adjoint
     {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
     (hcov : cov.IsMetricCompatible) (k : ℕ)

@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-
 theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
     (j : ℕ) (eps A : ℝ) (heps : eps < 1) :
     ∃ C > 0, ∀ (G g : SmoothRiemannianMetric I M) (x : M),

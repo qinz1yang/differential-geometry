@@ -412,7 +412,6 @@ private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCore
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
   infer_instance
 
-
 private theorem exists_oriented_horn_neck_data_of_matching
     {D : OneStepIncoming.{u}} {ε Λ δ δw : ℝ}
     (P : TerminalCorePresentation D ε Λ)

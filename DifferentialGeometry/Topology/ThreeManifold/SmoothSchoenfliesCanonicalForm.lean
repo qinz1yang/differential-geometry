@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 local notation "S²" => Metric.sphere (0 : ℝ³) 1
 
-
 noncomputable def jordanSides (e : S² → ℝ³)
     (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :
     SphereSeparation.SmoothSphereSides (Set.range e) :=

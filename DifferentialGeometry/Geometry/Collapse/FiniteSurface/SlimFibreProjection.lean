@@ -50,8 +50,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-
-
 theorem mvfderiv_apply_eq_mfderiv_apply_euclidean {X : Type*} [TopologicalSpace X]
     [ChartedSpace E3 X] {f : X → ℝ} {x : X} {w : TangentSpace 𝓘(ℝ, E3) x} :
     mvfderiv 𝓘(ℝ, E3) f x w = mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f x w := by

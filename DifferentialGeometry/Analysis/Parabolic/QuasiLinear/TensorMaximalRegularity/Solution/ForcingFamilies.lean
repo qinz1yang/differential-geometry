@@ -15,7 +15,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
 
-
 noncomputable section
 
 open Filter MeasureTheory Set
@@ -25,7 +24,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
-
 
 local instance ForcingFamilies.vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
@@ -460,7 +458,6 @@ theorem exists_continuousOn_forcing_family_h3_state
     have hlim := tendstoUniformlyOn_continuousOn_duhamel_representatives hT
       (F₂ x₀) F₂ (W x₀) W (hW x₀) hW (hpin x₀) hpin (hF₂ x₀ hx₀)
     exact N.uniformContinuous.comp_tendstoUniformlyOn hlim
-
 
 end QuasiLinear
 

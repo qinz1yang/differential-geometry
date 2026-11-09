@@ -24,7 +24,6 @@ variable {E H M : Type*}
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-
 private theorem integral_fin_partition
     {m : ℕ} (t : Fin (m + 1) → ℝ) (f : ℝ → ℝ)
     (hint : ∀ i : Fin m, IntervalIntegrable f volume (t i.castSucc) (t i.succ)) :

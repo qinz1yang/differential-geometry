@@ -23,7 +23,6 @@ universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-
 theorem retainedCore_subset_terminal_of_slices_removed
     {ι : Type*} {δ : ι → ℝ}
     (f : ∀ i, bufferedCylinder (δ i) → D.stage.Carrier)
@@ -89,7 +88,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentati
 universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
-
 
 abbrev HornCutIndex := Σ c : P.component, P.hornIndex c.val
 

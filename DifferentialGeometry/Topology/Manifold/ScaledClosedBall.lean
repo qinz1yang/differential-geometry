@@ -57,7 +57,6 @@ local instance instChartedSpaceScaledClosedBall : ChartedSpace (EuclideanHalfSpa
   closedCellChartedSpaceSucc 2
 local instance instIsManifoldScaledClosedBall : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := closedCellIsManifold 2
 
-
 local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold (𝓡∂ 3) M) :=

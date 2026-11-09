@@ -14,7 +14,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-
 private theorem antipodalDiagonal_euclideanSpace_eq_cylinderDiagonal :
     antipodalDiagonal (EuclideanSpace Real (Fin 3)) =
       cylinderDiagonalDiffeomorph.toEquiv := by

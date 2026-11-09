@@ -306,7 +306,6 @@ structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc 
   conditions : StageChain.Conditions P Kj Ξ Γ S eg c cw sel plane
   slot : ∀ st, StageSlot P st Kj (sel st) (plane st) (Ξ st) (S st) (cw st)
 
-
 namespace StageChain
 
 variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e

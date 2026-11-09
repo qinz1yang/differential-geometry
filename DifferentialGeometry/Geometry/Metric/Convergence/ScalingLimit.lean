@@ -18,7 +18,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 private theorem metricCPConvergenceOn_scaleMetric_of_tendsto_one
     {gSeq : ℕ → SmoothRiemannianMetric I M} {gInf : SmoothRiemannianMetric I M}
     {K : Set M} {p : ℕ} (hconv : MetricCPConvergenceOn K p gSeq gInf gInf)

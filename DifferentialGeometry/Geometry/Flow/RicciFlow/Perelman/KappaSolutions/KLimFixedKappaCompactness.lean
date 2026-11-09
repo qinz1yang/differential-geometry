@@ -30,8 +30,6 @@ attribute [local instance] terminalTrichotomyInhabited
   terminalTrichotomyLocallyPathConnected
   terminalTrichotomySemilocallySimplyConnected
 
-
-
 theorem exists_fixed_kappa_compactness_of_rankOne
     (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))
     (hD : X.D = ancientTimeInterval) {κ : ℝ}

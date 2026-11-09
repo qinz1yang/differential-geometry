@@ -36,7 +36,6 @@ private theorem cylinderEmbedding_apply_tube (z : TubeDomain) :
     cylinderEmbedding (z.1, (z.2 : ℝ)) = standardNeckTubeFun z :=
   cylinderEmbedding_spec.2 z
 
-
 private def neckTubeInclusion (z : TubeDomain) : Sphere 2 × ℝ :=
   (z.1, (z.2 : ℝ))
 

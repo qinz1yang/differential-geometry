@@ -17,8 +17,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-
-
 theorem radialCircleProj_isOpenMap : IsOpenMap radialCircleBundle.proj :=
   radialCircleBundle.isOpenMap_proj_JN74
 

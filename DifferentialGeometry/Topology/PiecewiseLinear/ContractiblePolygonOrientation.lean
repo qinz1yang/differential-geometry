@@ -18,8 +18,6 @@ open SimpleGraph
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] {n : ℕ}
 
-
-
 open Classical in
 theorem isOrientable_of_nullHomotopic_polygon
     (hK : IsCombinatorialManifoldWithBoundary n K)

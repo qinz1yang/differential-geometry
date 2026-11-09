@@ -24,7 +24,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 namespace BackwardPointTrace
 
 private theorem apply_point_eq_of_stage_eq {K : ObservedHistory.{u}}

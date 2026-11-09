@@ -28,8 +28,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
-
 theorem exists_guard_window {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)
     (q : ℝ) (Ct : ℝ≥0) (c : ℝ) (hc : c < T) :
     ∃ c' : ℝ, c ≤ c' ∧ c' < T ∧ ∀ (y : P.Carrier) (t : ℝ), c' ≤ t → t ≤ T →

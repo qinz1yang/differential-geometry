@@ -27,7 +27,6 @@ abbrev CylinderBusemannSupport.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ 
 abbrev CylinderBusemannSupport.Cyl3 := CylinderBusemannSupport.Sphere3 × ℝ
 abbrev CylinderBusemannSupport.ICyl3 := (𝓡 2).prod 𝓘(ℝ)
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_opposite_busemann_sum_upper_supports_on_cylinder

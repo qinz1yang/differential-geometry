@@ -207,9 +207,6 @@ theorem exists_subseq_inward_direction_limit
   refine ⟨xInf, hxC, ⟨hunit, ?_⟩, psi, hpsi, hlimPsi⟩
   exact hambient.symm.trans (congrArg Subtype.val hlimitEndpoint)
 
-
-
-
 theorem realOpen_inward_direction_limit
     (w : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ))
     (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 1) :

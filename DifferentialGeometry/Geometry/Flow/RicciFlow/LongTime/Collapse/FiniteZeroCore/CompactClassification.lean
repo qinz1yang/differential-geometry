@@ -30,8 +30,6 @@ theorem isCompactNonnegativeType_of_sectional_nonneg (P : ConnectedClosedOriente
         (isCompactNonnegativeType_of_sphericalProduct P G)
         (isCompactNonnegativeType_of_euclidean P G)))
 
-
-
 theorem isCompactNonnegativeType_of_finite_metric (P : ConnectedClosedOrientedManifold.{u} 3)
     {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : Bundle.ContMDiffRiemannianMetric (𝓡 3) n E3 (TangentSpace (𝓡 3) : P.Carrier → Type _))

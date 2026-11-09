@@ -302,7 +302,6 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
     rw [← hc, hF₀symm]
     exact c.2
 
-
 private def bufferedEquivCollar :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯
       (S² × symmetricOpenInterval 3) where

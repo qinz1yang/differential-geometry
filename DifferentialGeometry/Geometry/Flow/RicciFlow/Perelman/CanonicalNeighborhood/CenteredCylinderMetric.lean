@@ -17,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
-
 theorem scalarOneShrinkingCylinderMetric_pullback_lineTranslation
     (t : ℝ) (ht : t < 1) (c : ℝ) :
     Diffeomorph.pullbackMetricCross (scalarOneShrinkingCylinderMetric t ht)

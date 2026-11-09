@@ -15,7 +15,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open scoped EuclideanSpace
 
-
 theorem loopBallZero_section_range (z : loopCircleBase) (hb : loopBallDefining z = 0) :
     loopCircleSection z ∈ Set.range
       (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by

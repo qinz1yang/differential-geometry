@@ -49,7 +49,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-
 private theorem tangent_cast_equiv_inner
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}

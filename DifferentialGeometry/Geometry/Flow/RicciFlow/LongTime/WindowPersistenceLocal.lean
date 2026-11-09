@@ -23,8 +23,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_eve
 
 universe u uE uH uM
 
-
-
 theorem tube_comp {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {α β : Type*} {J : α → (H.stage first).Carrier} (f : β → α)
     {W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier}

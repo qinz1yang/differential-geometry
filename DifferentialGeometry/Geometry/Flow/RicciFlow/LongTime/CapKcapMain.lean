@@ -35,8 +35,6 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-
-
 private theorem window_inclusion_isSmoothEmbedding_S73 {D D' : ℝ} (hDD : D ≤ D') :
     IsSmoothEmbedding ThreeModel ThreeModel ∞
       (TopologicalSpace.Opens.inclusion

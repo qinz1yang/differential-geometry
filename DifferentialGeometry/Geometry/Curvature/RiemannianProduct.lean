@@ -23,8 +23,6 @@ section Curvature
 variable [CompleteSpace E]
 variable [I.Boundaryless] [T2Space M]
 
-
-
 set_option backward.isDefEq.respectTransparency false in
 theorem metricRm04At_product_real_of_inner_eq
     (h : SmoothRiemannianMetric I M)

@@ -20,7 +20,6 @@ universe u
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S2 × Set.Icc (-2 : ℝ) 2
 
-
 namespace SphericalTubeSystem
 
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)

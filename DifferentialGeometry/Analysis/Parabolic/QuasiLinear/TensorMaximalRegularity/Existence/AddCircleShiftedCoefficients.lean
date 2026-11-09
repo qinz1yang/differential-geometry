@@ -37,7 +37,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 def coordinateMultiplication
     {ι X : Type*} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X]
     (m : X →L[ℝ] X →L[ℝ] X) :
@@ -269,7 +268,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 abbrev CircleHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :=
   TensorHs g 0 0 a
@@ -397,7 +395,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
-
 
 private theorem circle_shifted_solution_of_continuous_coefficients
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -784,7 +781,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-
 
 def circleHsPiCongr
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

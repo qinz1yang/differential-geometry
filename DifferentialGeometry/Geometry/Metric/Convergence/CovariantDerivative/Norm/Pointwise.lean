@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 omit [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
 theorem exists_compact_chart_sequence (p : M)
     {V : Set E} (hV : IsOpen V) (hpV : extChartAt I p p ∈ V)

@@ -53,7 +53,6 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-
 local instance instMeasurableSpaceIntervalRigidity : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

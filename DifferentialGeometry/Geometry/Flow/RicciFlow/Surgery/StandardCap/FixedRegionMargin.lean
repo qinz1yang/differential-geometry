@@ -113,7 +113,6 @@ local instance FixedRegionMargin.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
 local instance FixedRegionMargin.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
-
 private local instance (O : Opens FixedRegionMargin.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)

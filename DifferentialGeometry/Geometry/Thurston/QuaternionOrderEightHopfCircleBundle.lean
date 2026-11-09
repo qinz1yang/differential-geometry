@@ -55,7 +55,6 @@ local instance sphereCarrierCharts :
 local instance sphereCarrierSmooth : IsManifold (𝓡 3) ∞ SphereCarrier :=
   standardThreeSphereLift.smooth
 
-
 local instance projectivePlaneSecondCountable :
     SecondCountableTopology RealProjectivePlane :=
   Topology.IsOpenQuotientMap.secondCountableTopology

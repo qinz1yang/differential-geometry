@@ -27,7 +27,6 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-
 local instance unitSphereBundleTangentFiberBundle :
     FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
@@ -37,7 +36,6 @@ local instance unitSphereBundleTangentSmoothVectorBundle :
   have h : IsManifold I ∞ M := inferInstance
   have : IsManifold I (∞ + 1) M := h
   exact TangentBundle.contMDiffVectorBundle (I := I) (M := M)
-
 
 abbrev unitSphereBundle
     (g : SmoothRiemannianMetric I M)

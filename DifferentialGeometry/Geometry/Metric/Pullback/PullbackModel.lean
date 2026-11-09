@@ -50,7 +50,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
 private local instance sourceC1_O43 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-
 def bilinearTensor02 (B : E →L[ℝ] E →L[ℝ] ℝ) : Tensor0SModel 2 ℝ E :=
   ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap.comp B).uncurryLeft
 

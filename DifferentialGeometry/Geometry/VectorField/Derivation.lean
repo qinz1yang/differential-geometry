@@ -516,8 +516,6 @@ section DerivationInjective
 
 variable [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
 
-
-
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem mfderiv_extChartAt_ne_zero
     {x₀ : M} (v : TangentSpace I x₀) (hv : v ≠ 0) :

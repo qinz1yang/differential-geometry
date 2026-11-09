@@ -35,8 +35,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-
-
 private theorem exists_counterexample_family {ι : Sort*} {α : ι → Sort*}
     {P : ∀ i, α i → Prop} (h : ∀ i, ¬ ∀ a, P i a) :
     ∃ a : ∀ i, α i, ∀ i, ¬ P i (a i) := by

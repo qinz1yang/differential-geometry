@@ -21,7 +21,6 @@ universe u
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
 namespace RetainedCoreHistory
 
 theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth

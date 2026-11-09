@@ -22,8 +22,6 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-
-
 namespace ObservedHistory
 
 theorem hdepth_toHistory_finalSlab_no :

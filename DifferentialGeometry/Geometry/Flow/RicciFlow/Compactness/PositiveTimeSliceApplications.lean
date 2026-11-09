@@ -22,7 +22,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
   [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ M] [T2Space M] [CompactSpace M]
   [ConnectedSpace M]
 
-
 omit [ConnectedSpace M] in
 theorem threeManifold_curvDerivNorm_le_at_half_time
     (gSeq : ℕ → SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M)

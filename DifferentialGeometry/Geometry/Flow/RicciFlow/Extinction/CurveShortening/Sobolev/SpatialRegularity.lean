@@ -2385,7 +2385,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-
 private theorem exists_pos_parameterPrincipal_norm_le {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     let q := ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
@@ -2721,8 +2720,6 @@ private theorem ambient_coefficients_h2_norm_le_of_translated_state
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
-
-
 
 noncomputable section
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace

@@ -22,8 +22,6 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-
-
 private local instance (priority := 2000) instStageCarrierManifoldTop_P6SD
     (P : OrientedThreeStage.{u}) : IsManifold ThreeModel ∞ P.Carrier := P.smooth
 

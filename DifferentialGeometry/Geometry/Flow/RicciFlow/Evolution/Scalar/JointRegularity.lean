@@ -33,8 +33,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-
-
 omit [SigmaCompactSpace M] in
 theorem scalar_joint
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

@@ -27,8 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] in
 private theorem mfderiv_real_comp {φ : ℝ → ℝ} {c : ℝ} {f : M → ℝ} {x : M}

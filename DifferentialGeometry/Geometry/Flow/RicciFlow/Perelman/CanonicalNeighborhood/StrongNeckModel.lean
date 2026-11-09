@@ -21,7 +21,6 @@ open DifferentialGeometry.Tensor0SBundle
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-
 private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : s ≤ 0) :
     strongNeckBackgroundMetric epsilon s =
       (cylinderReferenceMetric s).restrictOpen (spatialNeckBuffer epsilon) := by

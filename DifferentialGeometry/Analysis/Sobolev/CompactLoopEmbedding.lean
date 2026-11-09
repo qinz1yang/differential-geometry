@@ -55,7 +55,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {N : ℕ}
 
-
 @[instance_reducible] def ambientJetTopology (D : Type*)
     (jet : D → ℝ → EuclideanSpace ℝ (Fin N)) : TopologicalSpace D :=
   TopologicalSpace.generateFrom {U : Set D |

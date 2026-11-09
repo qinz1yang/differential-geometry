@@ -18,8 +18,6 @@ variable {Y : Type*} [TopologicalSpace Y] [T2Space Y]
 
 def collarBottom : Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
 
-
-
 theorem exists_sphere_reparam {h : Disk 2 → Y} (hh : Continuous h) (hh' : Injective h)
     {e : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → Y} (he : Continuous e)
     (he' : Injective e) (h1e : h '' diskSphere 2 = e '' {q | (q.2 : ℝ) = 0}) :

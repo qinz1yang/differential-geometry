@@ -29,8 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-
-
 theorem exists_edgeDiskCollar_section_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
     (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :

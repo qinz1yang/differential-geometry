@@ -28,8 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-
-
 omit [BoundarylessManifold I M] in
 theorem uniform_tensor02_covariant_norm_on_compact_closedWindow {D : RealTimeInterval}
     (L : SolutionOn (I := I) (M := M) D) (hL : IsSolutionOn L)

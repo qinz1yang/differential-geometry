@@ -27,9 +27,6 @@ theorem mem_neckBuffer_of_pos_of_lt_one {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1)
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
-
-
-
 theorem tube_in_buffer_of_normalizedNeck
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
     {order : (H.event i).transition.trace.tubes.Index → ℕ}

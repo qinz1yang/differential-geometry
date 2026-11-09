@@ -44,7 +44,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-
 theorem eq_ball_of_frontier_eq_sphere {W : Set E3} (hW : IsOpen W)
     (hbd : Bornology.IsBounded W) (hconn : IsPreconnected W) (hne : W.Nonempty)
     (hfront : frontier W = sphere (0 : E3) 1) : W = ball 0 1 := by

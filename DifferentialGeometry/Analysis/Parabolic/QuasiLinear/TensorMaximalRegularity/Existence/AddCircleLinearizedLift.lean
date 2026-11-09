@@ -21,7 +21,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-
 variable {ι : Type*} [Fintype ι]
 
 theorem memLp_parameterDrift_high

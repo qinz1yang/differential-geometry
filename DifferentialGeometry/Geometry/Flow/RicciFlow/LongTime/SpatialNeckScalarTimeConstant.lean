@@ -28,7 +28,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 universe u
 
-
 private theorem exists_spatial_neck_curvature_constants_CXSP :
     ∃ B0 B2 : ℝ, 0 < B0 ∧ 0 < B2 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]

@@ -47,8 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 def tensorOfPolynomialComponents {n r : ℕ} {σ : Type*} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (P : (Fin r → Fin n) → MvPolynomial σ ℝ) (v : σ → ℝ) :

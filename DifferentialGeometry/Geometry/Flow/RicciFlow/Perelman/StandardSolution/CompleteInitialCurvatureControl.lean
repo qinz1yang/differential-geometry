@@ -70,7 +70,6 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_gram_continuous
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),

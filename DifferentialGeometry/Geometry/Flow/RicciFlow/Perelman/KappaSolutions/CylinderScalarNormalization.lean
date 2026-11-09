@@ -28,7 +28,6 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
-
 theorem roundSphereTwo_metricScalarAt (x : SphereTwo) :
     metricScalarAt (I := 𝓡 2) sphereMetric x = 2 := by
   classical
@@ -76,8 +75,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
-
-
 
 theorem cylinder_parameter_eq_one_of_scalar_base_one
     (g : SmoothRiemannianMetric I M) (T : ℝ) (hT : 0 < T)

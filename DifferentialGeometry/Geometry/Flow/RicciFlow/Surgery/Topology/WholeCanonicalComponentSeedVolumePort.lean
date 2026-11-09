@@ -20,7 +20,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-
 theorem exists_ball_volume_lower_of_whole_canonical_component_and_seed
     (ε C1 C2 A : ℝ) (hA : 0 < A) :
     ∃ κ : ℝ, 0 < κ ∧

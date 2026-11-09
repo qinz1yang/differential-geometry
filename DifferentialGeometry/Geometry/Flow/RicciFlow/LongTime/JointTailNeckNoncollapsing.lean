@@ -25,8 +25,6 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-
-
 private local instance stageSmoothTwo_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 2 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 

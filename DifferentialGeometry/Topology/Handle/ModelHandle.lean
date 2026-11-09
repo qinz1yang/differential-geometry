@@ -15,7 +15,6 @@ noncomputable section
 
 variable {n k : ℕ}
 
-
 def modelHandleMap (hk : k ≤ n) (ε r : ℝ) (p : StandardHandle k (n - k)) :
     EuclideanSpace ℝ (Fin n) :=
   recombine hk

@@ -23,8 +23,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u uE uH uM
 
-
-
 private theorem window_inclusion_isSmoothEmbedding_S54 {D D' : ℝ} (hDD : D ≤ D') :
     IsSmoothEmbedding ThreeModel ThreeModel ∞
       (TopologicalSpace.Opens.inclusion

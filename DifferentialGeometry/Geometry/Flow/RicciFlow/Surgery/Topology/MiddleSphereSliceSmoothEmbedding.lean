@@ -42,7 +42,6 @@ noncomputable section
 open Set Topology Manifold Function Filter
 open scoped Manifold ContDiff
 
-
 namespace Manifold
 
 section ModelShear

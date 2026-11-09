@@ -19,7 +19,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-
 theorem exists_curvature_derivative_bounds_on_compatible_window_flows
     (P : ℕ → ℕ → Type u) [∀ n i, TopologicalSpace (P n i)] [∀ n i, ChartedSpace H (P n i)]
     [∀ n i, IsManifold I ∞ (P n i)] [∀ n i, T2Space (P n i)]

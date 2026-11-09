@@ -59,7 +59,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance avrMeasurable : MeasurableSpace M := borel M
 private local instance avrBorel : BorelSpace M := ⟨rfl⟩
 
-
 def normalizedBallVolumeRatio (g : SmoothRiemannianMetric I M) (p : M)
     (r : ℝ) : ℝ≥0∞ :=
   riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) /

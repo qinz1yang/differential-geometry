@@ -21,7 +21,6 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-
 def s16hAffine (u lam : ℝ) (hlam : lam ≠ 0) :
     SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
       SpatialNeckCylinder where

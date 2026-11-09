@@ -22,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-
-
 theorem metric_inner_le_exp_mul_of_ricci_lower_bound
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) {a b δ : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : M)

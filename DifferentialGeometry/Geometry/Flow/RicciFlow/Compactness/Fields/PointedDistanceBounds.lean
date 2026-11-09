@@ -27,7 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : PointedFlowSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
-
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -122,7 +121,6 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
       (ENNReal.ofReal_mul (Real.sqrt_nonneg (2 * L))).symm
     _ ≤ ENNReal.ofReal (max 1 (Real.sqrt (2 * L) * r)) :=
       ENNReal.ofReal_le_ofReal (le_max_right _ _)
-
 
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metricFamilySmoothOn
     (Φ : PointedCGHMaps (I := I) X P subseq)

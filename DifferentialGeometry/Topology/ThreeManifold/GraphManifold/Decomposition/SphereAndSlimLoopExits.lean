@@ -42,10 +42,6 @@ def sphereExitsData : StageIdentData zeroW.Carrier PUnit.{1} where
   eO := ∅
   cO := ∅
 
-
-
-
-
 def sphereStageKernel : StageGeometryKernelU (Equiv.refl zeroW.Carrier) zeroDomains
     zeroCusps sphereExitsData where
   slim := SlimSubmersion.empty zeroW
@@ -124,10 +120,6 @@ def slimLoopExitsData : StageIdentData slimWc.Carrier Circle where
   C₁ := ∅
   eO := ∅
   cO := ∅
-
-
-
-
 
 def slimLoopStageKernel : StageGeometryKernelU (Equiv.refl slimWc.Carrier) slimZero
     slimCusps slimLoopExitsData where

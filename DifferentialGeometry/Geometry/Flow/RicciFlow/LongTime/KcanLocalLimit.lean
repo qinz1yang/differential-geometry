@@ -28,7 +28,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-
 private theorem endpoint_scalar_eq_O23 {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
@@ -500,8 +499,6 @@ private theorem pointed_metric_upper_of_canonical_convergence_O23
     (by nlinarith only [hC] : 0 < C ^ 2 - 1)] with i hi
   intro z hz v
   simpa only [add_sub_cancel] using (hi.2 z hz v).2
-
-
 
 local instance manifoldTwo_of_infty_O23 {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :

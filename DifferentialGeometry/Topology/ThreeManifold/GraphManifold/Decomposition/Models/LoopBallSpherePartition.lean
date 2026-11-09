@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open scoped EuclideanSpace
 
-
 private local instance spherePartitionCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2

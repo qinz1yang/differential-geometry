@@ -36,7 +36,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
 theorem abs_add_sub_sub_sub_sub_le
     (a b c d e f : ℝ) :
     |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by

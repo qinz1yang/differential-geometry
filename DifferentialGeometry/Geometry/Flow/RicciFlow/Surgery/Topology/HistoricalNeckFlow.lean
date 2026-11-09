@@ -96,7 +96,6 @@ universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
 
-
 theorem NormalizedNeck.exists_historical_pullback_solution
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (K : Set (H.event i).incoming.terminalRegularOpen)

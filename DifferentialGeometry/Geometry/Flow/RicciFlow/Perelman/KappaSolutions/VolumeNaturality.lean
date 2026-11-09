@@ -32,7 +32,6 @@ local instance instBorelSpaceVolumeNaturality : BorelSpace M := ⟨rfl⟩
 local instance instMeasurableSpaceVolumeNaturality2 : MeasurableSpace N := borel N
 local instance instBorelSpaceVolumeNaturality2 : BorelSpace N := ⟨rfl⟩
 
-
 omit [CompleteSpace E] in
 theorem volumeMeasurePreserving_pullbackMetric
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :

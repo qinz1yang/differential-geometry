@@ -76,9 +76,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-
-
-
 private def cylindricalJet {D : RealTimeInterval}
     {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D}
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)

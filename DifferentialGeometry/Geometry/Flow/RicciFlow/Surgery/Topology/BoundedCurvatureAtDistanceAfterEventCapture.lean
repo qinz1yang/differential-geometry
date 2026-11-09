@@ -26,7 +26,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem OrientedThreeStage.exists_first_touch_of_not_subset (P : OrientedThreeStage.{u})

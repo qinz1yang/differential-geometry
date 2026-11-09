@@ -186,6 +186,4 @@ theorem eventually_slim_cutoffs_on_covering_balls_reordered
 
 end Generic
 
-
-
 end DifferentialGeometry.Geometry.Collapse

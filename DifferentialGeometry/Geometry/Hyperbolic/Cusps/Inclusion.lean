@@ -57,7 +57,6 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
-
 theorem isDiscrete_projective_range {G : Type*} [Group G]
     (ρ : G →* (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology ρ.range] :
     IsDiscrete (SetLike.coe

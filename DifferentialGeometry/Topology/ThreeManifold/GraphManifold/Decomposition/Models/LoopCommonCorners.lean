@@ -14,7 +14,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 open scoped EuclideanSpace
 
-
 theorem loopHandleBall_common_time (z : loopCircleBase)
     (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) :
     0 ≤ (loopHandleChart.symm (loopCircleSection z)).2 ∧

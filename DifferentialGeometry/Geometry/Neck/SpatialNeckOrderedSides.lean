@@ -16,7 +16,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-
 private local instance orderedSidesSphereConnected : ConnectedSpace SpatialNeckSphere := by
   apply Subtype.connectedSpace
   apply isConnected_sphere

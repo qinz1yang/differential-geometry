@@ -33,7 +33,6 @@ theorem riemannOp_eq_zero_of_flat (h : SmoothRiemannianMetric (𝓡 2) Z)
   rw [← eq_inner_riem h x X Y W, hflat] at hpos
   exact lt_irrefl 0 hpos
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem nonempty_diffeomorph_torus_of_flat (o : ManifoldOrientation (𝓡 2) Z 2)

@@ -25,8 +25,6 @@ variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
 private local instance comparisonCurvatureSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
-
 private theorem comparison_constant_le {eps K : ℝ} (heps : 0 ≤ eps)
     (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K) :
     witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2)) ≤ 10 + 2 * K := by

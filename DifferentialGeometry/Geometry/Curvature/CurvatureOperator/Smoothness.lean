@@ -63,8 +63,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-
-
 def curvatureOperatorInterleave : Fin 6 ≃ Fin 6 :=
   Equiv.ofBijective ![0, 2, 4, 5, 1, 3] (by decide)
 

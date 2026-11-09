@@ -19,8 +19,6 @@ open SimpleGraph
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] {n : ℕ}
 
-
-
 open Classical in
 omit [FiniteDimensional ℝ E] in
 theorem edgeGraph_barycentricSubdivision_preconnected

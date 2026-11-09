@@ -21,7 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-
 private local instance instNeckCylinderManifoldOne : IsManifold NeckCylinderModel 1 NeckCylinder :=
   IsManifold.of_le (n := ∞) (by decide)
 local instance NeckC1Alignment.instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) := inferInstance

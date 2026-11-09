@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 local notation "E³" => EuclideanThree
 local notation "S²" => sphere (0 : E³) 1
 
-
 theorem smoothSchoenfliesBallFilling_iff_closedBall_closure :
     smoothSchoenfliesBallFilling ↔
       ∀ (e : S² → E³) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e),

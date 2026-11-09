@@ -22,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
 
-
 variable {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
   (hS : IsSolutionOn S)
   (hcomplete : ∀ t ∈ D.regular,

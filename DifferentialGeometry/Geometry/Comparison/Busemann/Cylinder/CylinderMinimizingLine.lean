@@ -410,7 +410,6 @@ abbrev CylinderMinimizingLine.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (
 abbrev CylinderMinimizingLine.Cyl3 := (CylinderMinimizingLine.Sphere3 × ℝ)
 abbrev CylinderMinimizingLine.ICyl3 := ((𝓡 2).prod 𝓘(ℝ))
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_minimizing_line_on_cylinder

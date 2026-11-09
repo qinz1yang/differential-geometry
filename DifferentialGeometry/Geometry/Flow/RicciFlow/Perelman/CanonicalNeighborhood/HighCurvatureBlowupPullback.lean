@@ -28,8 +28,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-
-
 private local instance manifoldTwoOfInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeSpaceModel ∞ X] : IsManifold ThreeSpaceModel 2 X :=
   IsManifold.of_le (n := ∞) (by decide)

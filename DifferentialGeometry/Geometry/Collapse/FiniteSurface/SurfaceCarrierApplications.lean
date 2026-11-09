@@ -23,7 +23,6 @@ open DifferentialGeometry.Geometry.ExactSplitting
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-
 universe u
 
 end DifferentialGeometry.Geometry.Collapse

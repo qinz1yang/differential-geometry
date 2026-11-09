@@ -24,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [LocallyPathConnectedSpace N]
   [SemilocallySimplyConnectedSpace N] [Inhabited N]
 
-
-
 theorem metricScalarAt_lifted_native
     (g : SmoothRiemannianMetric I N) (x' : UniversalCover N) :
     metricScalarAt (I := I) (UniversalCover.liftedMetric (I := I) g) x' =
@@ -56,7 +54,6 @@ section SurfaceProduct
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M]
-
 
 theorem universalCover_product_scalar_eq
     (g : SmoothRiemannianMetric I N) (h : SmoothRiemannianMetric (𝓡 2) M)

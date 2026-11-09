@@ -50,8 +50,6 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 
 open _root_.Module WithLp DifferentialGeometry.Manifold
 
-
-
 private theorem slimOrientation_normalized_bounds
     {X : Type u} [slimMetricX : MetricSpace X] [slimChartedX : ChartedSpace E3 X]
     [slimManifoldX : IsManifold (𝓡 3) ∞ X] [slimSigmaX : SigmaCompactSpace X]

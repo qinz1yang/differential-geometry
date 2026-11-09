@@ -28,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
     (g : SmoothRiemannianMetric I M) (x : M)
     (hoperator : metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈

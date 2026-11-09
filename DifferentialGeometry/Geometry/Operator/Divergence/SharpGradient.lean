@@ -32,7 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I (∞ : WithTop ℕ∞) M]
 variable [T2Space M]
 
-
 omit [I.Boundaryless] in
 private theorem nabla0SFun_last_two_symm
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
