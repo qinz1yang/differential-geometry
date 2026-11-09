@@ -1,12 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialClosedEventRestart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthVolumeOrReserve
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ClosedEventRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeReserveTestVolume
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialClosedEventRestart
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalVolumeOrReserve
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQueryReserve
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthVolumeOrReserve
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ClosedEventRestart
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeOrReserve
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QueryReserve
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 @[expose] public section

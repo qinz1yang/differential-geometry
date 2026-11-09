@@ -3,7 +3,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.BigOperators.WithTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain
 
 @[expose] public section
@@ -87,22 +86,4 @@ private theorem quality_common_prefix_open_stage
   rw [hindex] at hmetricH
   exact hmetricH.trans hmetricJ.symm
 
-namespace PreparedSpatialChain
-variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
-  {P : OrientedThreeStage.{u}} {g : P.Metric}
-  (S : PreparedSpatialChain pBase C P g)
-
-private theorem quality_nat_le_horizon (m : ℕ) : (m : ℝ) ≤ preparedSpatialHorizon m := by
-  cases m with
-  | zero => simp [preparedSpatialHorizon]
-  | succ m =>
-    have hh : m < (3 : ℕ) ^ m := by exact_mod_cast nat_lt_three_pow m
-    have hh' := Nat.succ_le_of_lt hh
-    change ((m + 1 : ℕ) : ℝ) ≤ (3 : ℝ) ^ m
-    exact_mod_cast hh'
-
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (activation)
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (activation_strictMono)
-
-end PreparedSpatialChain
 end DifferentialGeometry.RicciFlow.Surgery

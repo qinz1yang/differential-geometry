@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeLargerBallScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthVolumeOrReserve
 
 @[expose] public section
 

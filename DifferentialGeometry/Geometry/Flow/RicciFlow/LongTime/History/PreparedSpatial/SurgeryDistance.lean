@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialExistencePort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDecayPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.DistanceChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ExistencePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.SurgeryDecayPort
 
 @[expose] public section
 

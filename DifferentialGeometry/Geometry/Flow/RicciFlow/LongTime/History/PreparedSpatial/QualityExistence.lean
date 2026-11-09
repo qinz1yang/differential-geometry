@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPort
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.RecursionPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ReserveQualityData
 
 @[expose] public section
 

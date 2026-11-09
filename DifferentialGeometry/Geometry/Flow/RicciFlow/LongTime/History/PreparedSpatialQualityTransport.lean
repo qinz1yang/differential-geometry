@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.BigOperators.WithTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 
 @[expose] public section
 
@@ -129,6 +130,15 @@ private theorem quality_observation_record_of_state
     hrest.2.2.1.trans hfull.2.2.1, hrest.2.2.2.1.trans hfull.2.2.2.1,
     hrest.2.2.2.2.trans hfull.2.2.2.2⟩
   exact htimeK.symm
+
+private theorem quality_nat_le_horizon (m : ℕ) : (m : ℝ) ≤ preparedSpatialHorizon m := by
+  cases m with
+  | zero => simp [preparedSpatialHorizon]
+  | succ m =>
+    have hh : m < (3 : ℕ) ^ m := by exact_mod_cast nat_lt_three_pow m
+    have hh' := Nat.succ_le_of_lt hh
+    change ((m + 1 : ℕ) : ℝ) ≤ (3 : ℝ) ^ m
+    exact_mod_cast hh'
 
 end PreparedSpatialChain
 end DifferentialGeometry.RicciFlow.Surgery

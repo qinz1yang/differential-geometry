@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryWithDecayingAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SupplyFourOfClosedBirth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialSurgeryDecayPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.SurgeryDecayPort
 
 @[expose] public section
 

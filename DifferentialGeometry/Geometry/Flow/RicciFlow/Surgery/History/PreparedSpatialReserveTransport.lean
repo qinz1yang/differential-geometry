@@ -1,9 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 
 @[expose] public section
 
@@ -17,11 +15,7 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq ball_mem_iff_of_metric_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
-open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
-open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
-open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq)
+open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq traceIndexEquiv)
 
 structure ReserveShiftedTracePresentation
     (K J : ObservedHistory.{u}) (c : ℝ) (offset : ℕ) where

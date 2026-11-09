@@ -1,17 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQueryReserve
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthPhysicalRequestsPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeOrReserve
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeOrReserve
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
-open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
+open Set Filter MeasureTheory DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
@@ -21,272 +20,16 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq lift_restricted_time restrict_trace restrict_trace_controlled restricted_controlled_ball)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq restricted_controlled_ball)
 
-private theorem restricted_small_parabolic_curvature
-    (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
-    (t : Icc (0 : ℝ) (H.restrict a).horizon)
-    (p : ((H.restrict a).stageAt t).Carrier)
-    (p' : (H.stageAt (lift_restricted_time H a t)).Carrier) (hp : HEq p p')
-    {r : ℝ}
-    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H
-      (lift_restricted_time H a t) p' r) :
-    DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict a) t p r := by
-  obtain ⟨hr, s, hst, hleft, htraces⟩ := hseed
-  let s' : Icc (0 : ℝ) (H.restrict a).horizon :=
-    ⟨s.1, s.2.1, hst.trans t.2.2⟩
-  have hs't : s' ≤ t := hst
-  refine ⟨hr, s', hs't, hleft, ?_⟩
-  intro x hx
-  let x' := cast_point (H.restrict_stageAt a t) x
-  have hxx' : HEq x x' := (cast_point_heq (H.restrict_stageAt a t) x).symm
-  have hx' : x' ∈ riemannianBallOf
-      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t) p' r :=
-    (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
-      ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
-      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t)
-      (H.restrict_sliceMetric a t) hp hxx' r).mp hx
-  obtain ⟨A, hA⟩ := htraces x' hx'
-  exact ⟨restrict_trace H a s' t hs't hxx' A,
-    restrict_trace_controlled H a s' t hs't hxx' A hA⟩
+open DifferentialGeometry.RicciFlow.Surgery (restricted_small_parabolic_curvature)
 
-private theorem final_volume
-    (Dstar εcap cBG : ℝ) (cMax cMargin : ℝ)
-    (pBase : CutoffParameters) (constants : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (S : PreparedSpatialChain pBase constants P g)
-    (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) (rNext : ℕ → ℝ)
-    (W : ∀ n : ℕ, PreparedSpatialStepRetention (S.state n) (S.state (n + 1))
-      (S.accuracy n) (1 / ((n : ℝ) + 2))
-      (preparedSpatialPhysicalQualityRequest request n (rNext n)).1
-      (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1
-      (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1)
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-    (κVol : ℝ → ℝ) (κOf : Ioi (0 : ℝ) → ℝ)
-    (hκVol : ∀ (A : ℝ) (hA : 0 < A), κVol A = κOf ⟨A, hA⟩)
-    (hTower : F.tower = S.tower)
-    (hDiagonal : ∀ t : ℝ, 0 ≤ t →
-      q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
-      q.neckRadius t =
-        (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t)
-    (volumeOf : ∀ (A : ↑(Ioi 0)) {pBase : CutoffParameters} (S : PreparedSpatialChain pBase constants P g) (F : RawSurgery P g),
-      F.tower = S.tower →
-      ∀ (j : ℕ) {εcut Dcut : ℝ} {mcut : ℕ}
-      (W : PreparedSpatialStepRetention (S.state j) (S.state (j + 1)) (S.accuracy j) (1 / (↑j + 2)) εcut Dcut mcut),
-      (S.state (j + 1)).shift = (S.state j).history.time (Fin.last (S.state j).history.eventCount) →
-      (S.state (j + 1)).offset = (S.state j).history.eventCount →
-      0 ≤ (S.state j).shift →
-      Dstar ≤ (S.state j).prepared.parameters.modelRadius →
-      (S.state j).prepared.parameters.modelAccuracy ≤ εcap →
-      2 ≤ (S.state j).prepared.parameters.modelOrder →
-      32 * (S.state j).prepared.Qall * (S.state j).prepared.radiusBound ^ 2 ≤ 1 →
-      (S.state j).radius * √(S.state j).prepared.Qall ≤ 100 * cMax →
-      ∀ (U : ℝ) (hU : 0 ≤ U) (T : ↑(Icc 0 (F.observation.observe U hU).horizon))
-      (τ : ↑(Icc 0 W.oldNative.horizon)),
-      ↑T = ↑τ + (S.state j).shift →
-      ↑τ < W.oldNative.horizon →
-      ((S.state j).radius / 100) ^ 2 ≤ ↑τ →
-      ∀ (p x : ((F.observation.observe U hU).stageAt T).Carrier) (r : ℝ),
-      LongTime.hasSmallParabolicCurvature (F.observation.observe U hU) T p r →
-      ENNReal.ofReal ((↑A)⁻¹ * r ^ 3) ≤
-      (riemannianVolumeMeasure ThreeModel
-      ((F.observation.observe U hU).stageAt T).Carrier
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T))
-      (riemannianBallOf
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T)
-      p r) →
-      x ∈
-      riemannianBallOf
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T)
-      p (↑A * r) →
-      (S.state j).radius / 100 < r →
-      ∀ ρ < r,
-      (F.observation.observe U hU).isParabolicallyRmControlledBall T x ρ →
-      ENNReal.ofReal (κOf A * ρ ^ 3) ≤
-      (riemannianVolumeMeasure ThreeModel
-      ((F.observation.observe U hU).stageAt T).Carrier
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T))
-      (riemannianBallOf
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T)
-      x ρ) ∨
-      ∃ ρ',
-      (S.state j).radius / 100 ≤ ρ' ∧
-      ρ' < r ∧
-      ρ ≤ ρ' ∧
-      (F.observation.observe U hU).isParabolicallyRmControlledBall T x
-      ρ' ∧
-      ENNReal.ofReal (cBG * (ρ / ρ') ^ 3) *
-      (riemannianVolumeMeasure ThreeModel
-      ((F.observation.observe U hU).stageAt T).Carrier
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T))
-      (riemannianBallOf
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T)
-      x ρ') ≤
-      (riemannianVolumeMeasure ThreeModel
-      ((F.observation.observe U hU).stageAt T).Carrier
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T))
-      (riemannianBallOf
-      ((F.observation.observe U hU).stageMetric
-      ((F.observation.observe U hU).activeStage T) ↑T)
-      x ρ)
-      )
-    (hStateQuality : ∀ n, (S.state n).prepared.HasReserveQuality Dstar εcap)
-    (hAllFit : ∀ n, (S.state n).radius * Real.sqrt (S.state n).prepared.Qall ≤ 100 * cMargin)
-    (hshift : ∀ n, (S.state (n + 1)).shift =
-      (S.state n).history.time (Fin.last (S.state n).history.eventCount))
-    (hoffset : ∀ n, (S.state (n + 1)).offset = (S.state n).history.eventCount)
-    (hshift0 : (S.state 0).shift = 0)
-    (hradius0 : ∀ s : ℝ, (S.state 0).parameters.neckRadius s = (S.state 0).radius)
-    (hcMargin : 0 < cMargin) (hMargin : cMargin ≤ cMax) :
-∀ (n : ℕ),
-    let H := (F.tower.history n).toHistory;
-    ∀ (T : ↑(Icc 0 H.horizon)) {r : ℝ},
-      0 < r →
-        2 * r ^ 2 < (T : ℝ) →
-          q.neckRadius (T : ℝ) / 100 < r →
-            let σ := q.neckRadius (T : ℝ);
-            ∃ j,
-              (S.state j).prepared.HasReserveQuality Dstar εcap ∧
-                σ = (S.state j).radius ∧
-                  (j = 0 ∧ (T : ℝ) ≤ 5 / 6 ∨ ∃ k, j = k + 1 ∧ 5 / 6 * 3 ^ k < (T : ℝ) ∧ (T : ℝ) ≤ 5 / 6 * 3 ^ (k + 1)) ∧
-                    (S.state j).shift < (T : ℝ) - (σ / 100) ^ 2 ∧
-                      (T : ℝ) < 3 ^ j ∧
-                        0 < σ / 100 ∧
-                          σ / 100 ≤ cMargin / √(S.state j).prepared.Qall ∧
-                            (let M := (S.state j).prepared.Qall;
-                              let c := σ / 100 * √M;
-                              1 ≤ M ∧
-                                (S.state j).prepared.qcan ≤ M ∧
-                                  (S.state j).prepared.qs ≤ M ∧
-                                    (S.state j).prepared.Qbirth ≤ M ∧
-                                      (S.state j).prepared.Qzero ≤ M ∧
-                                        0 < c ∧ c ≤ cMargin ∧ σ / 100 = c / √M ∧ c ^ 2 / M < (T : ℝ) - (S.state j).shift) ∧
-                              ∀ (A : ℝ),
-                                0 < A →
-                                  ∀ (p x : (H.stageAt T).Carrier),
-                                    LongTime.hasSmallParabolicCurvature H T p r →
-                                      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
-                                          (riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
-                                              (H.stageMetric (H.activeStage T) (T : ℝ)))
-                                            (riemannianBallOf (H.stageMetric (H.activeStage T) (T : ℝ)) p r) →
-                                        x ∈ riemannianBallOf (H.stageMetric (H.activeStage T) (T : ℝ)) p (A * r) →
-                                          ∀ ρ < r,
-                                            H.isParabolicallyRmControlledBall T x ρ →
-                                              ENNReal.ofReal (κVol A * ρ ^ 3) ≤
-                                                  (riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
-                                                      (H.stageMetric (H.activeStage T) (T : ℝ)))
-                                                    (riemannianBallOf (H.stageMetric (H.activeStage T) (T : ℝ)) x ρ) ∨
-                                                ∃ ρ',
-                                                  σ / 100 ≤ ρ' ∧
-                                                    ρ' < r ∧
-                                                      ρ ≤ ρ' ∧
-                                                        H.isParabolicallyRmControlledBall T x ρ' ∧
-                                                          ENNReal.ofReal (cBG * (ρ / ρ') ^ 3) *
-                                                              (riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
-                                                                  (H.stageMetric (H.activeStage T) (T : ℝ)))
-                                                                (riemannianBallOf (H.stageMetric (H.activeStage T) (T : ℝ)) x
-                                                                  ρ') ≤
-                                                            (riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
-                                                                (H.stageMetric (H.activeStage T) (T : ℝ)))
-                                                              (riemannianBallOf (H.stageMetric (H.activeStage T) (T : ℝ)) x
-                                                                ρ)
- := by
-  intro n H T r hr hT hsmall σ
-  have hRadiusDiagonal : q.neckRadius T =
-      (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius T :=
-    (hDiagonal T T.2.1).2
-  have hsmallDiagonal :
-      (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius T / 100 < r := by
-    rw [← hRadiusDiagonal]
-    exact hsmall
-  have hjex :=
-    S.exists_small_test_reserve_in_same_native_class_with_reserve_quality
-      hStateQuality hcMargin hAllFit hshift0 hradius0 hshift hr hT hsmallDiagonal
-  obtain ⟨j, hj⟩ := hjex
-  rw [← hRadiusDiagonal] at hj
-  obtain ⟨hQualityj, hσj, hBand, hWindowj, hCapacity, hσpos, hBound, hNumbers⟩ := hj
-  refine ⟨j, hQualityj, hσj, hBand, hWindowj, hCapacity, hσpos, hBound, hNumbers, ?_⟩
-  change σ = (S.state j).radius at hσj
-  change (S.state j).shift < (T : ℝ) - (σ / 100) ^ 2 at hWindowj
-  have hshift_nonneg : 0 ≤ (S.state j).shift := (S.state j).affine.shift_nonneg
-  have hτpos : 0 < (T : ℝ) - (S.state j).shift :=
-    sub_pos.mpr (hWindowj.trans_le (sub_le_self _ (sq_nonneg (σ / 100))))
-  have hτtop : (T : ℝ) - (S.state j).shift < (W j).oldNative.horizon := by
-    rw [(W j).oldNative_horizon]
-    exact sub_lt_sub_right hCapacity _
-  let τ : Icc (0 : ℝ) (W j).oldNative.horizon :=
-    ⟨(T : ℝ) - (S.state j).shift, hτpos.le, hτtop.le⟩
-  have hclock : (T : ℝ) = (τ : ℝ) + (S.state j).shift := by
-    exact (sub_add_cancel _ _).symm
-  have hback : ((S.state j).radius / 100) ^ 2 ≤ (τ : ℝ) := by
-    change ((S.state j).radius / 100) ^ 2 ≤ (T : ℝ) - (S.state j).shift
-    rw [← hσj]
-    exact (lt_sub_comm.mp hWindowj).le
-  have hfitMax : (S.state j).radius * Real.sqrt (S.state j).prepared.Qall ≤ 100 * cMax :=
-    (hAllFit j).trans (mul_le_mul_of_nonneg_left hMargin (by norm_num))
-  have hHorizon : H.horizon = (n : ℝ) := F.tower.horizon_eq n
-  let u : Icc (0 : ℝ) H.horizon :=
-    ⟨(n : ℝ), Nat.cast_nonneg n, hHorizon.ge⟩
-  have hObservation : F.observation.observe (n : ℝ) (Nat.cast_nonneg n) = H.restrict u := by
-    simp only [ObservationTower.observe, Nat.ceil_natCast]
-    rfl
-  let tR : Icc (0 : ℝ) (H.restrict u).horizon :=
-    ⟨(T : ℝ), T.2.1, by change (T : ℝ) ≤ (n : ℝ); rw [← hHorizon]; exact T.2.2⟩
-  have hstage : (H.restrict u).stageAt tR = H.stageAt T := H.restrict_stageAt u tR
-  have hmetric : HEq
-      ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-      (H.stageMetric (H.activeStage T) T) := H.restrict_sliceMetric u tR
-  intro A hA p x hseed hseedVolume hx ρ hρr htest
-  let pR := cast_point hstage.symm p
-  let xR := cast_point hstage.symm x
-  have hpR : HEq pR p := cast_point_heq hstage.symm p
-  have hxR : HEq xR x := cast_point_heq hstage.symm x
-  have hseedR : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
-    restricted_small_parabolic_curvature H u tR pR p hpR hseed
-  have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
-    restricted_controlled_ball H u tR xR x hxR htest
-  have hVolumeSeed := ball_volume_eq_of_metric_heq hstage
-    ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-    (H.stageMetric (H.activeStage T) T) hmetric hpR r
-  have hVolumeX (s : ℝ) := ball_volume_eq_of_metric_heq hstage
-    ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-    (H.stageMetric (H.activeStage T) T) hmetric hxR s
-  have hxRestricted : xR ∈ riemannianBallOf
-      ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR) pR (A * r) :=
-    (ball_mem_iff_of_metric_heq hstage
-      ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-      (H.stageMetric (H.activeStage T) T) hmetric hpR hxR (A * r)).mpr hx
-  have hreservej : (S.state j).radius / 100 < r := by
-    rw [← hσj]
-    exact hsmall
-  have hphysical := volumeOf ⟨A, hA⟩ S F hTower j (W j)
-    (hshift j) (hoffset j) hshift_nonneg hQualityj.1 hQualityj.2.1
-    hQualityj.2.2.1 hQualityj.2.2.2 hfitMax (n : ℝ) (Nat.cast_nonneg n)
-  rw [hObservation] at hphysical
-  have hresult := hphysical tR τ hclock hτtop hback pR xR r hseedR
-    (by rw [hVolumeSeed]; exact hseedVolume) hxRestricted hreservej ρ hρr htestR
-  rcases hresult with hvolume | ⟨ρ', hreserve', hρ'r, hρρ', hball', hratio⟩
-  · left
-    simpa only [hκVol A hA, hVolumeX ρ] using hvolume
-  · right
-    refine ⟨ρ', ?_, hρ'r, hρρ',
-      isParabolicallyRmControlledBall_of_restrict H u tR xR x hxR hball', ?_⟩
-    · rw [hσj]
-      exact hreserve'
-    · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio
-
-private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
+private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
+    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
@@ -312,6 +55,21 @@ private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
           4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
       (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
         let req := request Aact E rTerm qDeriv ρ
+        req.1 ≤ (E + 1)⁻¹ ∧ E ≤ req.2.1 ∧ E ≤ (req.2.2.1 : ℝ)) ∧
+      (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
+    0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+  let req := request Aact Ebound rTerm qDeriv ρ
+  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Topology.MetricCutCapEvent P Q a s)
+    {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
+    req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
+    ∀ {b : event.RetainedBoundaryIndex}
+      (raw : event.PresentedStaticCap fixed Dbig m ζ b), raw.hasCanonicalWindow →
+      ∀ x : standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
+        ell ^ 4 * normSq0S event.outputMetric (raw.window x) 4
+          (metricRm04At event.outputMetric (raw.window x)) ≤ 1 →
+        raw.neck.scale * ell ^ 2 ≤ 18) ∧
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
     ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
       (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
@@ -322,8 +80,7 @@ private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
-      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
-        MeasureTheory.volume
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
       gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
@@ -372,7 +129,6 @@ private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
-      H.time (H.activeStage t) < t.val →
       t.val - v ^ 2 ∈ Ioo (H.time (H.activeStage a)) (H.stageEndTime (H.activeStage a)) →
     let first := H.activeStage a
     let last := H.activeStage t
@@ -415,8 +171,7 @@ private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
       (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
-      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
-        MeasureTheory.volume
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       gamma ⟨last, hle, le_rfl⟩ 0 = x ∧
     ∃ hEnd : gamma ⟨first, le_rfl, hle⟩ v = q,
@@ -522,6 +277,7 @@ private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
+      (
       (
       (
       (
@@ -836,113 +592,222 @@ private abbrev physicalRequestsAndTestVolumeOrReserve (Dstar : ℝ) : Prop :=
                 riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                   (H.stageMetric (H.activeStage T) T)
                   (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ))
+      ) ∧
+      ∀ n : ℕ,
+      let H := (F.tower.history n).toHistory
+      ∀ (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
+        (r A rhoTest : ℝ),
+        0 < r → 1 ≤ A → 2 * r ^ 2 < t.val →
+        H.isParabolicallyRmControlledBall t p r →
+        riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x < ENNReal.ofReal (A * r) →
+        H.isParabolicallyRmControlledBall t x rhoTest →
+        q.neckRadius t.val / 100 ≤ rhoTest → rhoTest < r →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+      ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
+        (aSeed : ℝ) = t.val - r ^ 2 →
+      ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+        (H.activeStage_mono hSeedTime) p,
+      ∀ (poleEvent : Fin H.eventCount), H.activeStage t = poleEvent.succ →
+        t.val = H.time poleEvent.succ →
+      ∀ b : ℝ, 0 < b → b ^ 2 ≤ r ^ 2 / 2 →
+        H.time poleEvent.castSucc < t.val - b ^ 2 →
+      let Cweight := DifferentialGeometry.Analysis.SingularBarrier.bound
+        (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+      let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
+      let m : ℝ → ℝ := fun w => (M w).untopD 0
+      let f : ℝ → ℝ := fun w =>
+        Real.exp (-Cweight * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w
+      (∀ w ∈ Ioc (0 : ℝ) b,
+        M w ≠ ⊤ ∧ 0 ≤ m w ∧
+        m w ≤ 2 * r * w * Real.exp (Cweight * w ^ 2 / r ^ 2 + 32 * w / r)) ∧
+      AntitoneOn f (Ioc (0 : ℝ) b) ∧
+      (∀ w ∈ Ioc (0 : ℝ) b, f w ≤ 2 * r) ∧
+      Tendsto (fun w : ℝ => m w / w) (𝓝[>] (0 : ℝ)) (𝓝 (2 * r)) ∧
+      Tendsto f (𝓝[>] (0 : ℝ)) (𝓝 (2 * r)) := by
+  refine (let statement : Prop := ?statement; ?proof)
+  case proof =>
+    change statement
+    classical
+    have hVolumeClass :=
+      exists_test_volume_or_reserve_in_same_observation_of_retained_class_quality.{u}
+        Dstar hDstar
+    obtain ⟨εcap, cBG, hεcap, hcBG, reserveVolume⟩ := hVolumeClass
+    refine ⟨εcap, cBG, hεcap, hcBG, ?_⟩
+    refine Exists.imp (fun Cdist => ?_)
+      (prepared_spatial_closed_physical_request_chains_with_window_scale_bound.{u}
+        Dstar εcap (StandardCap.transitionEnd_pos.trans hDstar) hεcap)
+    refine And.imp_right ?_
+    refine Exists.imp (fun constants => ?_)
+    intro makeInitial P g
+    refine Exists.imp (fun a₀ => ?_) (makeInitial P g)
+    intro hInitialControl
+    have ha₀ := hInitialControl.1
+    have initialControl := hInitialControl.2.1
+    refine And.imp_right (And.imp_right ?_) hInitialControl
+    intro makeBase
+    refine (let marginConclusion : Prop := ?marginConclusion; ?marginProof)
+    case marginProof =>
+      change marginConclusion
+      obtain ⟨cMax, hcMax, makeVolume⟩ := reserveVolume P g constants
+      choose κOf hκOf volumeOf using (fun A : Ioi (0 : ℝ) => makeVolume A A.2)
+      let κVol : ℝ → ℝ := fun A => if hA : 0 < A then κOf ⟨A, hA⟩ else 1
+      refine ⟨cMax, hcMax, κVol, ?_, ?_⟩
+      · intro A hA
+        simpa only [κVol, dite_eq_left hA] using hκOf ⟨A, hA⟩
+      intro cMargin hcMargin hMargin
+      refine Exists.imp (fun pBase => ?_) (makeBase cMargin hcMargin)
+      refine Exists.imp (fun base => ?_)
+      intro hBase
+      have hShift := hBase.2.2.1
+      have hRadiusConstant := hBase.2.2.2.2.2.1
+      refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+        (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_)))))))) hBase
+      refine Exists.imp (fun request => ?_)
+      intro hRequestData
+      have hRequest := hRequestData.1
+      have hWindow := hRequestData.2.2.2.1
+      have hSupport := hRequestData.2.2.2.2.1
+      refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+        (And.imp_right ?_)))) hRequestData
+      refine Exists.imp (fun S => ?_)
+      refine Exists.imp (fun future => ?_)
+      refine Exists.imp (fun rNext => ?_)
+      intro hStates
+      have hStateQuality := hStates.2.1
+      have hZero := hStates.2.2.1
+      have hAllFit := hStates.2.2.2.1
+      have hDistance := hStates.2.2.2.2.1
+      have hState := hStates.2.2.2.2.2.1
+      have hQuarter := hStates.2.2.2.2.2.2.1
+      have hRequested := hStates.2.2.2.2.2.2.2.1
+      refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+        (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))))) hStates
+      intro hW
+      refine (let retentionConclusion : Prop := ?retentionConclusion; ?retentionProof)
+      case retentionProof =>
+        change retentionConclusion
+        obtain ⟨W⟩ := hW
+        refine ⟨W, ?_⟩
+        refine Exists.imp (fun F => ?_)
+          (S.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage hDistance
+            (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).1)
+            (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1)
+            (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1) W
+            (fun n => (hState n).2.2.2.1) (fun n => (hState n).2.2.2.2.1)
+            hQuarter a₀ initialControl request rNext
+            (fun n => ⟨(hState n).1, (hState n).2.1⟩)
+            (fun n => ⟨rfl, rfl, rfl, hRequested n⟩) ha₀ hRequest hWindow hSupport)
+        refine Exists.imp (fun q => ?_)
+        refine Exists.imp (fun κ => ?_)
+        refine Exists.imp (fun records => ?_)
+        refine And.imp_left ?_
+        intro hOld
+        refine ⟨hOld, ?_⟩
+        have hTower : F.tower = S.tower := hOld.1.1.1.1
+        have hDiagonal := hOld.1.1.2.1
+        have hshift0 : (S.state 0).shift = 0 := by
+          rw [hZero]
+          exact hShift
+        have hradius0 : ∀ s : ℝ,
+            (S.state 0).parameters.neckRadius s = (S.state 0).radius := by
+          rw [hZero]
+          exact hRadiusConstant
+        have hshift (n : ℕ) : (S.state (n + 1)).shift =
+            (S.state n).history.time (Fin.last (S.state n).history.eventCount) :=
+          (hState n).2.2.2.1
+        have hoffset (n : ℕ) : (S.state (n + 1)).offset = (S.state n).history.eventCount :=
+          (hState n).2.2.2.2.1
+        intro n H T r hr hT hsmall σ
+        have hRadiusDiagonal : q.neckRadius T =
+            (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius T :=
+          (hDiagonal T T.2.1).2
+        have hsmallDiagonal :
+            (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius T / 100 < r := by
+          rw [← hRadiusDiagonal]
+          exact hsmall
+        refine (let reserveConclusion : Prop := ?reserveConclusion; ?reserveProof)
+        case reserveProof =>
+          change reserveConclusion
+          obtain ⟨j, hj⟩ :=
+            S.exists_small_test_reserve_in_same_native_class_with_reserve_quality
+              hStateQuality hcMargin hAllFit hshift0 hradius0 hshift hr hT hsmallDiagonal
+          rw [← hRadiusDiagonal] at hj
+          obtain ⟨hQualityj, hσj, hBand, hWindowj, hCapacity, hσpos, hBound, hNumbers⟩ := hj
+          refine ⟨j, hQualityj, hσj, hBand, hWindowj, hCapacity, hσpos, hBound, hNumbers, ?_⟩
+          change σ = (S.state j).radius at hσj
+          change (S.state j).shift < (T : ℝ) - (σ / 100) ^ 2 at hWindowj
+          have hshift_nonneg : 0 ≤ (S.state j).shift := (S.state j).affine.shift_nonneg
+          have hτpos : 0 < (T : ℝ) - (S.state j).shift :=
+            sub_pos.mpr (hWindowj.trans_le (sub_le_self _ (sq_nonneg (σ / 100))))
+          have hτtop : (T : ℝ) - (S.state j).shift < (W j).oldNative.horizon := by
+            rw [(W j).oldNative_horizon]
+            exact sub_lt_sub_right hCapacity _
+          let τ : Icc (0 : ℝ) (W j).oldNative.horizon :=
+            ⟨(T : ℝ) - (S.state j).shift, hτpos.le, hτtop.le⟩
+          have hclock : (T : ℝ) = (τ : ℝ) + (S.state j).shift :=
+            (sub_add_cancel (T : ℝ) (S.state j).shift).symm
+          have hback : ((S.state j).radius / 100) ^ 2 ≤ (τ : ℝ) := by
+            change ((S.state j).radius / 100) ^ 2 ≤ (T : ℝ) - (S.state j).shift
+            rw [← hσj]
+            exact le_sub_iff_add_le.mpr
+              (by simpa only [add_comm] using (lt_sub_iff_add_lt.mp hWindowj).le)
+          have hfitMax : (S.state j).radius * Real.sqrt (S.state j).prepared.Qall ≤ 100 * cMax :=
+            (hAllFit j).trans (mul_le_mul_of_nonneg_left hMargin (by norm_num))
+          have hHorizon : H.horizon = (n : ℝ) := F.tower.horizon_eq n
+          let u : Icc (0 : ℝ) H.horizon :=
+            ⟨(n : ℝ), Nat.cast_nonneg n, hHorizon.ge⟩
+          have hObservation : F.observation.observe (n : ℝ) (Nat.cast_nonneg n) = H.restrict u := by
+            simp only [ObservationTower.observe, Nat.ceil_natCast]
+            rfl
+          let tR : Icc (0 : ℝ) (H.restrict u).horizon :=
+            ⟨(T : ℝ), T.2.1, by change (T : ℝ) ≤ (n : ℝ); rw [← hHorizon]; exact T.2.2⟩
+          have hstage : (H.restrict u).stageAt tR = H.stageAt T := H.restrict_stageAt u tR
+          have hmetric : HEq
+              ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+              (H.stageMetric (H.activeStage T) T) := H.restrict_sliceMetric u tR
+          intro A hA p x hseed hseedVolume hx ρ hρr htest
+          let pR := cast_point hstage.symm p
+          let xR := cast_point hstage.symm x
+          have hpR : HEq pR p := cast_point_heq hstage.symm p
+          have hxR : HEq xR x := cast_point_heq hstage.symm x
+          have hseedR : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict u) tR pR r :=
+            restricted_small_parabolic_curvature H u tR pR p hpR hseed
+          have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
+            restricted_controlled_ball H u tR xR x hxR htest
+          have hVolumeSeed := ball_volume_eq_of_metric_heq hstage
+            ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+            (H.stageMetric (H.activeStage T) T) hmetric hpR r
+          have hVolumeX (s : ℝ) := ball_volume_eq_of_metric_heq hstage
+            ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+            (H.stageMetric (H.activeStage T) T) hmetric hxR s
+          have hxRestricted : xR ∈ riemannianBallOf
+              ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR) pR (A * r) :=
+            (ball_mem_iff_of_metric_heq hstage
+              ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+              (H.stageMetric (H.activeStage T) T) hmetric hpR hxR (A * r)).mpr hx
+          have hreservej : (S.state j).radius / 100 < r := by
+            rw [← hσj]
+            exact hsmall
+          have hphysical := volumeOf ⟨A, hA⟩ S F hTower j (W j)
+            (hshift j) (hoffset j) hshift_nonneg hQualityj.1 hQualityj.2.1
+            hQualityj.2.2.1 hQualityj.2.2.2 hfitMax (n : ℝ) (Nat.cast_nonneg n)
+          rw [hObservation] at hphysical
+          have hresult := hphysical tR τ hclock hτtop hback pR xR r hseedR
+            (by rw [hVolumeSeed]; exact hseedVolume) hxRestricted hreservej ρ hρr htestR
+          refine (let volumeConclusion : Prop := ?volumeConclusion; ?volumeProof)
+          case volumeProof =>
+            change volumeConclusion
+            rcases hresult with hvolume | ⟨ρ', hreserve', hρ'r, hρρ', hball', hratio⟩
+            · left
+              simpa only [κVol, dite_eq_left hA, hVolumeX ρ] using hvolume
+            · right
+              refine ⟨ρ', ?_, hρ'r, hρρ',
+                isParabolicallyRmControlledBall_of_restrict H u tR xR x hxR hball', ?_⟩
+              · rw [hσj]
+                exact hreserve'
+              · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio
 
-private theorem physical_requests_and_test_volume_or_reserve_core
-    (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
-    physicalRequestsAndTestVolumeOrReserve.{u} Dstar := by
-  classical
-  have hVolumeClass :=
-    exists_test_volume_or_reserve_in_same_observation_of_retained_class_quality.{u}
-      Dstar hDstar
-  obtain ⟨εcap, cBG, hεcap, hcBG, reserveVolume⟩ := hVolumeClass
-  have hRequestChains :=
-    exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_reserve_quality.{u}
-      Dstar εcap (StandardCap.transitionEnd_pos.trans hDstar) hεcap
-  obtain ⟨Cdist, hCdist, constants, makeInitial⟩ := hRequestChains
-  refine ⟨εcap, cBG, hεcap, hcBG, Cdist, hCdist, constants, ?_⟩
-  clear hεcap hcBG hCdist hDstar
-  intro P g
-  let hInit := makeInitial P g
-  let a₀ := hInit.choose
-  have ha₀ : 0 < a₀ := hInit.choose_spec.1
-  have initialControl := hInit.choose_spec.2.1
-  have makeBase := hInit.choose_spec.2.2
-  let hRes := reserveVolume P g constants
-  let cMax := hRes.choose
-  have hcMax : 0 < cMax := hRes.choose_spec.1
-  have makeVolume := hRes.choose_spec.2
-  choose κOf hκOf volumeOf using (fun A : Ioi (0 : ℝ) => makeVolume A A.2)
-  clear makeVolume
-  let κVol : ℝ → ℝ := fun A => if hA : 0 < A then κOf ⟨A, hA⟩ else 1
-  refine ⟨a₀, ha₀, initialControl, cMax, hcMax, κVol, ?_, ?_⟩
-  · intro A hA
-    simpa only [κVol, dite_eq_left hA] using hκOf ⟨A, hA⟩
-  clear ha₀ hcMax hκOf
-  intro cMargin hcMargin hMargin
-  have hBase := makeBase cMargin hcMargin
-  obtain ⟨pBase, base, hb⟩ := hBase
-  have hHistory := hb.1
-  have hInitial := hb.2.1
-  have hShift := hb.2.2.1
-  have hOffset := hb.2.2.2.1
-  have hRadius := hb.2.2.2.2.1
-  have hRadiusConstant := hb.2.2.2.2.2.1
-  have hBaseFit := hb.2.2.2.2.2.2.1
-  have hBaseQuality := hb.2.2.2.2.2.2.2.1
-  have hBaseDistance := hb.2.2.2.2.2.2.2.2.1
-  have hreq := hb.2.2.2.2.2.2.2.2.2
-  obtain ⟨request, hr⟩ := hreq
-  have hRequest := hr.1
-  have hWindow := hr.2.1
-  have hSupport := hr.2.2.1
-  have hChain := hr.2.2.2
-  let S := hChain.choose
-  let future := hChain.choose_spec.choose
-  let rNext := hChain.choose_spec.choose_spec.choose
-  have hq := hChain.choose_spec.choose_spec.choose_spec
-  have hFutureQuality := hq.1
-  have hStateQuality := hq.2.1
-  have hZero := hq.2.2.1
-  have hAllFit := hq.2.2.2.1
-  have hDistance := hq.2.2.2.2.1
-  have hState := hq.2.2.2.2.2.1
-  have hQuarter := hq.2.2.2.2.2.2.1
-  have hRequested := hq.2.2.2.2.2.2.2.1
-  have hW := hq.2.2.2.2.2.2.2.2
-  have W := Classical.choice hW
-  refine ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
-    hRadiusConstant, hBaseFit, hBaseQuality, hBaseDistance, request,
-    hRequest, hWindow, hSupport, ?_⟩
-  refine ⟨S, future, rNext, hFutureQuality, hStateQuality, hZero, hAllFit,
-    hDistance, hState, hQuarter, hRequested, ?_⟩
-  refine ⟨W, ?_⟩
-  clear hHistory hInitial hOffset hRadius hBaseFit hBaseQuality hBaseDistance hRequest hWindow
-    hSupport hFutureQuality
-  have hSurgery :=
-    S.exists_surgery_with_closed_start_physical_requests hDistance
-      (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).1)
-      (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1)
-      (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1) W
-      (fun n => (hState n).2.2.2.1) (fun n => (hState n).2.2.2.2.1)
-      hQuarter a₀ initialControl request rNext
-      (fun n => ⟨(hState n).1, (hState n).2.1⟩)
-      (fun n => ⟨rfl, rfl, rfl, hRequested n⟩)
-  obtain ⟨F, q, κ, records, hOld⟩ := hSurgery
-  refine ⟨F, q, κ, records, hOld, ?_⟩
-  clear hDistance hRequested hQuarter
-  have hTower : F.tower = S.tower := hOld.1.1.1.1
-  have hDiagonal := hOld.1.1.2.1
-  clear hOld
-  have hshift0 : (S.state 0).shift = 0 := by
-    rw [hZero]
-    exact hShift
-  have hradius0 : ∀ s : ℝ,
-      (S.state 0).parameters.neckRadius s = (S.state 0).radius := by
-    rw [hZero]
-    exact hRadiusConstant
-  clear hZero hShift hRadiusConstant
-  have hshift (n : ℕ) : (S.state (n + 1)).shift =
-      (S.state n).history.time (Fin.last (S.state n).history.eventCount) :=
-    (hState n).2.2.2.1
-  have hoffset (n : ℕ) : (S.state (n + 1)).offset = (S.state n).history.eventCount :=
-    (hState n).2.2.2.2.1
-  clear hState initialControl
-  exact final_volume Dstar εcap cBG cMax cMargin pBase constants P g S request rNext W
-    F q κVol κOf
-    (by intro A hA; dsimp only [κVol]; rw [dite_eq_left hA])
-    hTower hDiagonal volumeOf hStateQuality hAllFit hshift hoffset hshift0 hradius0 hcMargin hMargin
-
-theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
+theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_closed_poles
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap cBG : ℝ, 0 < εcap ∧ 0 < cBG ∧
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧ ∃ constants : ClosedBirthConstants,
@@ -979,8 +844,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
     ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
     ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
-      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
-        MeasureTheory.volume
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
       gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
@@ -1029,7 +893,6 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
     let D := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
     ∀ (a : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ a) (hat : a ≤ t) (v : ℝ),
       0 < v → v ^ 2 ≤ r ^ 2 / 2 → (a : ℝ) = t.val - v ^ 2 →
-      H.time (H.activeStage t) < t.val →
       t.val - v ^ 2 ∈ Ioo (H.time (H.activeStage a)) (H.stageEndTime (H.activeStage a)) →
     let first := H.activeStage a
     let last := H.activeStage t
@@ -1072,8 +935,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
       (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
-      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j))
-        MeasureTheory.volume
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
       gamma ⟨last, hle, le_rfl⟩ 0 = x ∧
     ∃ hEnd : gamma ⟨first, le_rfl, hle⟩ v = q,
@@ -1179,6 +1041,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : ∀ n, ∀ i : Fin (F.tower.history n).eventCount,
         GeometricCutoffRecord (F.tower.history n).toHistory i q),
+      (
       (
       (
       (
@@ -1492,7 +1355,60 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
                     (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ') ≤
                 riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
                   (H.stageMetric (H.activeStage T) T)
-                  (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ)) := by
-  exact physical_requests_and_test_volume_or_reserve_core Dstar hDstar
+                  (riemannianBallOf (H.stageMetric (H.activeStage T) T) x ρ))
+      ) ∧
+      ∀ n : ℕ,
+      let H := (F.tower.history n).toHistory
+      ∀ (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
+        (r A rhoTest : ℝ),
+        0 < r → 1 ≤ A → 2 * r ^ 2 < t.val →
+        H.isParabolicallyRmControlledBall t p r →
+        riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x < ENNReal.ofReal (A * r) →
+        H.isParabolicallyRmControlledBall t x rhoTest →
+        q.neckRadius t.val / 100 ≤ rhoTest → rhoTest < r →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+      ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
+        (aSeed : ℝ) = t.val - r ^ 2 →
+      ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+        (H.activeStage_mono hSeedTime) p,
+      ∀ (poleEvent : Fin H.eventCount), H.activeStage t = poleEvent.succ →
+        t.val = H.time poleEvent.succ →
+      ∀ b : ℝ, 0 < b → b ^ 2 ≤ r ^ 2 / 2 →
+        H.time poleEvent.castSucc < t.val - b ^ 2 →
+      let Cweight := DifferentialGeometry.Analysis.SingularBarrier.bound
+        (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40)
+      let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
+      let m : ℝ → ℝ := fun w => (M w).untopD 0
+      let f : ℝ → ℝ := fun w =>
+        Real.exp (-Cweight * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w
+      (∀ w ∈ Ioc (0 : ℝ) b,
+        M w ≠ ⊤ ∧ 0 ≤ m w ∧
+        m w ≤ 2 * r * w * Real.exp (Cweight * w ^ 2 / r ^ 2 + 32 * w / r)) ∧
+      AntitoneOn f (Ioc (0 : ℝ) b) ∧
+      (∀ w ∈ Ioc (0 : ℝ) b, f w ≤ 2 * r) ∧
+      Tendsto (fun w : ℝ => m w / w) (𝓝[>] (0 : ℝ)) (𝓝 (2 * r)) ∧
+      Tendsto f (𝓝[>] (0 : ℝ)) (𝓝 (2 * r)) := by
+  refine Exists.imp (fun εcap => ?_)
+    (closed_pole_volume_or_reserve_with_saved_window_scale_bound.{u} Dstar hDstar)
+  refine Exists.imp (fun cBG => ?_)
+  refine And.imp_right (And.imp_right ?_)
+  refine Exists.imp (fun Cdist => ?_)
+  refine And.imp_right ?_
+  refine Exists.imp (fun constants => ?_)
+  intro h P g
+  refine Exists.imp (fun a₀ => ?_) (h P g)
+  refine And.imp_right (And.imp_right ?_)
+  refine Exists.imp (fun cMax => ?_)
+  refine And.imp_right ?_
+  refine Exists.imp (fun κVol => ?_)
+  refine And.imp_right ?_
+  intro h cMargin hcMargin hMargin
+  refine Exists.imp (fun pBase => ?_) (h cMargin hcMargin hMargin)
+  refine Exists.imp (fun base => ?_)
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))))))
+  refine Exists.imp (fun request => ?_)
+  intro h
+  exact ⟨h.1, h.2.2.2⟩
 
 end DifferentialGeometry.RicciFlow.Surgery
