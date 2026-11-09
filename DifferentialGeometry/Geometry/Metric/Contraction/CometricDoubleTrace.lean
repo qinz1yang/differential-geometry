@@ -1,19 +1,17 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import DifferentialGeometry.Geometry.Metric.TensorInner.CometricTraceFrame
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

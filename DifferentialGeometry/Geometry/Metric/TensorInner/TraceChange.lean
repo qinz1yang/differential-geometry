@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 public import Mathlib.LinearAlgebra.Trace
@@ -19,7 +19,6 @@ open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 namespace DifferentialGeometry
 namespace TensorMetric
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

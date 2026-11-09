@@ -1,6 +1,17 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
 
@@ -22,6 +33,7 @@ namespace TensorSpectral
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Integral.DivergenceTheorem
 
 open DifferentialGeometry.Tensor.TensorRSRiemannian
 open DifferentialGeometry.TensorRSNabla
@@ -37,6 +49,140 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
+
+noncomputable def tensorCovDerivAt
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (x : M) (v : E) :
+    TensorRSSpace r s I x :=
+  tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+    (fun y : M => S.toSection y) x
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+lemma tensorCovDerivAt_def
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (x : M) (v : E) :
+    tensorCovDerivAt (I := I) (M := M) g r s S x v =
+      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+        (fun y : M => S.toSection y) x
+          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) := rfl
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+lemma tensorCovDerivAt_add
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S₁ S₂ : SmoothCcTensor g r s) (x : M) (v : E) :
+    tensorCovDerivAt (I := I) (M := M) g r s (S₁ + S₂) x v =
+      tensorCovDerivAt (I := I) (M := M) g r s S₁ x v +
+        tensorCovDerivAt (I := I) (M := M) g r s S₂ x v := by
+  unfold tensorCovDerivAt
+  have hpt : (fun y : M => (S₁ + S₂).toSection y) =
+      (fun y : M => S₁.toSection y) + (fun y : M => S₂.toSection y) := by
+    funext y
+    rw [SmoothCcTensor.toSection_add]
+    rfl
+  rw [hpt]
+  have hadd := (tensorRSCovariantDerivative I M r s
+    (LeviCivita (I := I) g)).isCovariantDerivativeOn.add
+    (σ := fun y : M => S₁.toSection y)
+    (σ' := fun y : M => S₂.toSection y)
+    (S₁.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
+    (S₂.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
+    (by trivial : x ∈ (Set.univ : Set M))
+  have hclm : (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+        (fun y : M => S₁.toSection y + S₂.toSection y) x =
+      (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+          (fun y : M => S₁.toSection y) x +
+      (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+          (fun y : M => S₂.toSection y) x := hadd
+  change (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+      (fun y : M => S₁.toSection y + S₂.toSection y) x
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) = _
+  rw [hclm]
+  rfl
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+lemma tensorCovDerivAt_smul
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (c : ℝ) (S : SmoothCcTensor g r s) (x : M) (v : E) :
+    tensorCovDerivAt (I := I) (M := M) g r s (c • S) x v =
+      c • tensorCovDerivAt (I := I) (M := M) g r s S x v := by
+  unfold tensorCovDerivAt
+  have hpt : (fun y : M => (c • S).toSection y) =
+      (fun _ : M => c) • (fun y : M => S.toSection y) := by
+    funext y
+    rw [SmoothCcTensor.toSection_smul]
+    rfl
+  rw [hpt]
+  have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => c) := contMDiff_const
+  have hf_mdiff : MDiffAt (fun y : M => c) x :=
+    (hf_smooth.mdifferentiable (by norm_num)).mdifferentiableAt
+  have hcov_leibniz :=
+    (tensorRSCovariantDerivative I M r s
+        (LeviCivita (I := I) g)).isCovariantDerivativeOn.leibniz
+      (σ := fun y : M => S.toSection y)
+      (g := fun _ : M => c)
+      (hσ := (S.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt)
+      (hg := hf_mdiff)
+      (hx := (by trivial : x ∈ (Set.univ : Set M)))
+  have hext_zero : mvfderiv (I := I) (fun _ : M => c) x = 0 := by
+    unfold mvfderiv
+    simp [mfderiv_const]
+  change (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+      ((fun _ : M => c) • fun y : M => S.toSection y) x
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) = _
+  rw [hcov_leibniz]
+  rw [hext_zero]
+  rw [ContinuousLinearMap.zero_smulRight, add_zero]
+  rfl
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+private lemma tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (x : M)
+    (hx_nhds : ∀ᶠ y in 𝓝 x, S.toSection y = 0) (v : E) :
+    tensorCovDerivAt (I := I) (M := M) g r s S x v = 0 := by
+  classical
+  rw [tensorCovDerivAt_def]
+  exact CovariantDerivative.eq_zero_of_eventuallyEq_zero
+    (I := I) (M := M)
+    (nabla := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+    (sigma := fun y : M => S.toSection y) hx_nhds _
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+lemma tensorCovDerivAt_eq_zero_off_tsupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) {x : M} (hx : x ∉ tsupport S.toFun) (v : E) :
+    tensorCovDerivAt (I := I) (M := M) g r s S x v = 0 := by
+  classical
+  have hopen : IsOpen (tsupport S.toFun)ᶜ := (isClosed_tsupport _).isOpen_compl
+  have hmem : x ∈ (tsupport S.toFun)ᶜ := hx
+  have hnhd : (tsupport S.toFun)ᶜ ∈ 𝓝 x := hopen.mem_nhds hmem
+  have hev : ∀ᶠ y in 𝓝 x, S.toSection y = 0 := by
+    filter_upwards [hnhd] with y hy
+    have hy_notsupp : y ∉ Function.support S.toFun := fun hyS => hy (subset_tsupport _ hyS)
+    have hy_zero : S.toFun y = 0 := by
+      simpa [Function.support, Function.mem_support] using hy_notsupp
+    have hto : TensorRSSpace.toModel (S.toSection y) = 0 := by
+      have : S.toFun y = TensorRSSpace.toModel (S.toSection y) := rfl
+      rw [this] at hy_zero
+      exact hy_zero
+    have htoModel_zero : TensorRSSpace.toModel
+        (0 : TensorRSSpace r s I y) = 0 := TensorRSSpace.toModel_zero
+    have hcomb : TensorRSSpace.toModel (S.toSection y) =
+        TensorRSSpace.toModel (0 : TensorRSSpace r s I y) := by
+      rw [hto, htoModel_zero]
+    exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective hcomb
+  exact tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
+    (I := I) (M := M) g r s S x hev v
 
 noncomputable def covGradGradSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

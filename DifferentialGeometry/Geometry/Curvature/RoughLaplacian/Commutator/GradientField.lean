@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen

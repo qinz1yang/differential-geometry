@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 
 @[expose] public section
 

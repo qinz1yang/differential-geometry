@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
 public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
 @[expose] public section
 

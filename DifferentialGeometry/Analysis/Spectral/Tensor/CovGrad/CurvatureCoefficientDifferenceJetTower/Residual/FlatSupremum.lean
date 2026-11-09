@@ -4,7 +4,7 @@ public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

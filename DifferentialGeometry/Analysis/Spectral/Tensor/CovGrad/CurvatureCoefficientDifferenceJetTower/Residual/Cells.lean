@@ -4,7 +4,7 @@ public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 

@@ -3,8 +3,9 @@ module
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Logic.Equiv.Fin.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
 
 @[expose] public section
 

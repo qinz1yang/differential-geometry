@@ -7,6 +7,7 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Topology.ContinuousOn
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 
 @[expose] public section
 
@@ -44,49 +45,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (x : M)
-    (hx_nhds : ∀ᶠ y in 𝓝 x, S.toSection y = 0) (v : E) :
-    tensorCovDerivAt (I := I) (M := M) g r s S x v = 0 := by
-  classical
-  rw [tensorCovDerivAt_def]
-  exact CovariantDerivative.eq_zero_of_eventuallyEq_zero
-    (I := I) (M := M)
-    (nabla := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
-    (sigma := fun y : M => S.toSection y) hx_nhds _
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma tensorCovDerivAt_eq_zero_off_tsupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) {x : M} (hx : x ∉ tsupport S.toFun) (v : E) :
-    tensorCovDerivAt (I := I) (M := M) g r s S x v = 0 := by
-  classical
-  have hopen : IsOpen (tsupport S.toFun)ᶜ := (isClosed_tsupport _).isOpen_compl
-  have hmem : x ∈ (tsupport S.toFun)ᶜ := hx
-  have hnhd : (tsupport S.toFun)ᶜ ∈ 𝓝 x := hopen.mem_nhds hmem
-  have hev : ∀ᶠ y in 𝓝 x, S.toSection y = 0 := by
-    filter_upwards [hnhd] with y hy
-    have hy_notsupp : y ∉ Function.support S.toFun := fun hyS => hy (subset_tsupport _ hyS)
-    have hy_zero : S.toFun y = 0 := by
-      simpa [Function.support, Function.mem_support] using hy_notsupp
-    have hto : TensorRSSpace.toModel (S.toSection y) = 0 := by
-      have : S.toFun y = TensorRSSpace.toModel (S.toSection y) := rfl
-      rw [this] at hy_zero
-      exact hy_zero
-    have htoModel_zero : TensorRSSpace.toModel
-        (0 : TensorRSSpace r s I y) = 0 := TensorRSSpace.toModel_zero
-    have hcomb : TensorRSSpace.toModel (S.toSection y) =
-        TensorRSSpace.toModel (0 : TensorRSSpace r s I y) := by
-      rw [hto, htoModel_zero]
-    exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective hcomb
-  exact tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
-    (I := I) (M := M) g r s S x hev v
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

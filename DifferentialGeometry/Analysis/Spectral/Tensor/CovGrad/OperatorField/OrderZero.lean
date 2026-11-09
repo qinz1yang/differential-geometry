@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
 @[expose] public section
 
@@ -71,48 +72,6 @@ theorem op_zero_value_homogeneous
   rw [show (c • W₁) = c • W₁ + (0 : ℝ) • W₁ from by rw [zero_smul, add_zero]]
   rw [hlin]
   simp only [zero_smul, add_zero]
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_eq_bundle_norm_sq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (z : TensorRSSpace r s I x) :
-    letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
-    riemannianFiberNormSq (I := I) (M := M) g r s x z = ‖z‖ ^ 2 := by
-  let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
-  have h_inner :
-      (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
-          (I := I) (M := M) g r s x z z : ℝ) =
-        riemannianFiberNormSq (I := I) (M := M) g r s x z := by
-    rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
-    exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x z).symm
-  have hself : (inner ℝ z z : ℝ) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x z := by
-    rw [← h_inner]; rfl
-  rw [← hself, real_inner_self_eq_norm_sq]
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianFiberNormSq_clm_apply_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (φ : TensorRSSpace 0 r I x →L[ℝ] TensorRSSpace 0 s I x) :
-    ∃ Cφ : ℝ, 0 ≤ Cφ ∧ ∀ v : TensorRSSpace 0 r I x,
-      riemannianFiberNormSq (I := I) (M := M) g 0 s x (φ v) ≤
-        Cφ * riemannianFiberNormSq (I := I) (M := M) g 0 r x v := by
-  let instSource : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 r I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 r
-  let instTarget : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 s
-  obtain ⟨Cφ, hCφ, hbound⟩ := TensorMetric.exists_norm_sq_clm_apply_le φ
-  refine ⟨Cφ, hCφ, fun v => ?_⟩
-  rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g 0 s x (φ v),
-    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g 0 r x v]
-  exact hbound v
 
 abbrev IsPointwiseLinearLocalOperator
     (g : SmoothRiemannianMetric I M)

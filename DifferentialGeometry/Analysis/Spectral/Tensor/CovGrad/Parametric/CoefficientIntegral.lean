@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
 public import DifferentialGeometry.Analysis.Integration.ParametricIntegral

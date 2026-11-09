@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
 @[expose] public section
 

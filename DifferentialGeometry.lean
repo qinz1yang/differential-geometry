@@ -4930,7 +4930,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder.CurvatureBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder.Transport
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TraceGrid
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Application
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.CovariantCalculus
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
@@ -4941,7 +4940,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Lin
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Locality
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricRaiseCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricTraceRetag
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionJetTower
@@ -4960,7 +4958,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorFiel
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomTensorRSFiberNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SelfAdjointDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
@@ -9432,6 +9429,7 @@ public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroO
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeSupport
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Connection.Curvature.Bianchi
 public import DifferentialGeometry.Geometry.Connection.Curvature.ConcurrentField
 public import DifferentialGeometry.Geometry.Connection.Cylinder
@@ -9606,6 +9604,7 @@ public import DifferentialGeometry.Geometry.Connection.ModelNorm
 public import DifferentialGeometry.Geometry.Connection.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
@@ -19817,6 +19816,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFrom
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpExtension
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.Metric.Contraction.InteriorProduct
 public import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
 public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram

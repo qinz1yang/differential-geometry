@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 
