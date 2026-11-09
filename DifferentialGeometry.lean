@@ -1208,7 +1208,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedDivergence
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedFlux
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedLaplacian
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.JetBounds
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.DirichletForm
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.MixedTensor
@@ -9468,6 +9467,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorPowerEn
 public import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorPowerSelfAdjointPullback
 public import DifferentialGeometry.Geometry.Connection.Laplacian.FrozenFrameTrace
 public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Kato
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Musical

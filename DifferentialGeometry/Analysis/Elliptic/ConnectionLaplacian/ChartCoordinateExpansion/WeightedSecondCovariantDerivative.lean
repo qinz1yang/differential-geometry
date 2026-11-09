@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.ChartComponentFrameTrace
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
 @[expose] public section
 

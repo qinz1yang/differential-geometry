@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
 public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity

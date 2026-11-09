@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Algebra.Module.Projective
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
 
 @[expose] public section
