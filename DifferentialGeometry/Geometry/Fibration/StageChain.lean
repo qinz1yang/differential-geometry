@@ -313,22 +313,16 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-/-- Compatibility projection for the `std` component moved into `StageChain.Conditions`. -/
 theorem std (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.std := C.conditions.std
 
-/-- Compatibility projection for the `numbers` component moved into `StageChain.Conditions`. -/
 theorem numbers (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.numbers := C.conditions.numbers
 
-/-- Compatibility projection for the `hsel` component moved into `StageChain.Conditions`. -/
 theorem hsel (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.hsel := C.conditions.hsel
 
-/-- Compatibility projection for the `test0` component moved into `StageChain.Conditions`. -/
 theorem test0 (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.test0 := C.conditions.test0
 
-/-- Compatibility projection for the `test1` component moved into `StageChain.Conditions`. -/
 theorem test1 (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.test1 := C.conditions.test1
 
-/-- Compatibility projection for the `test2` component moved into `StageChain.Conditions`. -/
 theorem test2 (C : StageChain P Kj Ξ Γ S eg c cw) : type_of% C.conditions.test2 := C.conditions.test2
 
 def Ψ₁ (C : StageChain P Kj Ξ Γ S eg c cw) :
