@@ -6,7 +6,6 @@ public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
 public import DifferentialGeometry.Topology.Order.NonnegativeSubsequence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

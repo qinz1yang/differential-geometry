@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 

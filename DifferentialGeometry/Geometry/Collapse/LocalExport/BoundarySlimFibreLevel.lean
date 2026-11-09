@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 
 @[expose] public section
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Thurston.QuaternionHopfBaseSign
 public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
