@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.UniformSpace.CompactConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness

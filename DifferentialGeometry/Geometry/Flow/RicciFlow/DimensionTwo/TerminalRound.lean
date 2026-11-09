@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Backward.SurfaceHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity

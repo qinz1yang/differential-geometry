@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Distance.TerminalScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactScalarMinimum
 
 @[expose] public section

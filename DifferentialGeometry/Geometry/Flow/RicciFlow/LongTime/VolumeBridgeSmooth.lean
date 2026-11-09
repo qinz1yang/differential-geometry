@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
 public import DifferentialGeometry.Analysis.ODE.PowerNormalized

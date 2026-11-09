@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderModelEvolution
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderModelEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientDiffeomorph

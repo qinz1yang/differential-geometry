@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTensorNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactPointedChartControl
+public import DifferentialGeometry.Geometry.Metric.CompactChartControl
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.Group.Basic

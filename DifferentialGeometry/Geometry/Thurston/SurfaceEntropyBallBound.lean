@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Entropy
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 

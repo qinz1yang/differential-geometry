@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation
 public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.DirichletEnergy
 

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 
 @[expose] public section
 

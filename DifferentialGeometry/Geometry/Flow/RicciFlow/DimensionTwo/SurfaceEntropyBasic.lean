@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 
 @[expose] public section
 
@@ -27,17 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-def totalScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
-  ∫ x, metricScalarAt (I := I) g x ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-
-def meanScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
-  totalScalarCurvature g / surfaceArea g
-
-def surfaceEntropy (g : SmoothRiemannianMetric I M) : ℝ :=
-  ∫ x, metricScalarAt (I := I) g x *
-    Real.log (metricScalarAt (I := I) g x * surfaceArea g)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
 omit [T2Space M] [CompactSpace M] in
 theorem metricScalarAt_scaleMetric

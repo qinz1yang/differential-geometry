@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductEuclidean
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalSurfaceProductEuclidean
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 

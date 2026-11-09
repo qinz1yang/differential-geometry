@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Tactic.Linarith
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.NormalizedVolume
 
 @[expose] public section

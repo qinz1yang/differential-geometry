@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Synge.Even
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductEuclidean
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiveSectional
 
 @[expose] public section
 

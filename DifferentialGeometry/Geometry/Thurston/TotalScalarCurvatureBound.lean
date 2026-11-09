@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
