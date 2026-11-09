@@ -15,6 +15,7 @@ public import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvalu
 public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.ThreeManifold.ChartSimplexBlend
 
 @[expose] public section
 

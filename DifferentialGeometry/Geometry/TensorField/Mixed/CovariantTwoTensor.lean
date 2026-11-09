@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 

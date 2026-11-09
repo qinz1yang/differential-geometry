@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinearOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.LinearOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
 public import DifferentialGeometry.Analysis.Normed.CompactFamilyScaling
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft

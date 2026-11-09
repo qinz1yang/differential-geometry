@@ -17867,7 +17867,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Capp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapturedCapClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CentralNeckReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartPointPushing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGroups
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
@@ -18205,7 +18204,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialWindowScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InwardDatumChart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinearOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitBaseScalar
@@ -28831,6 +28829,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CappedPoincareStandard
 public import DifferentialGeometry.Topology.ThreeManifold.ChartLocalOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ChartSimplexBlend
 public import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
@@ -30535,6 +30534,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Homology
 public import DifferentialGeometry.Topology.ThreeManifold.HomologyLocalization
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksCollarApplications
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
+public import DifferentialGeometry.Topology.ThreeManifold.LinearOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
 public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
