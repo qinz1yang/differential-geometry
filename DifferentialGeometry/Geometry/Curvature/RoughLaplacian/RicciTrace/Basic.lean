@@ -11,7 +11,6 @@ open DifferentialGeometry.TensorMetric
     riemannianFiberNormSq_nonneg)
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

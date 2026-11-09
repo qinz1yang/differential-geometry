@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.Trace
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

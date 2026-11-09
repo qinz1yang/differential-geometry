@@ -1,6 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 

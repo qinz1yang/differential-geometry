@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 
 @[expose] public section

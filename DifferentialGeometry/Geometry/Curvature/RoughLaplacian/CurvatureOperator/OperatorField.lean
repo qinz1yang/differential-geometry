@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.OrderZero
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrameIndependentOperator
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator

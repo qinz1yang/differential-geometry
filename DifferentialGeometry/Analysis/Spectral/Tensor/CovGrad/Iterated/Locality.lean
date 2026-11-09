@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Lo
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section

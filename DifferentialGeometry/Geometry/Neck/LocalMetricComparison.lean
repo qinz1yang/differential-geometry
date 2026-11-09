@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Riemannian
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
