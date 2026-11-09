@@ -79,7 +79,9 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
     rw [g₁.symm x (X x) (VectorField.mlieBracket I Y Z x),
       g₁.symm x (Y x) (VectorField.mlieBracket I X Z x),
       g₁.symm x (Z x) (VectorField.mlieBracket I X Y x)] at h
-    simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv] at h
+    have hcast (a : ℝ) (v : TangentSpace 𝓘(ℝ) a) :
+        NormedSpace.fromTangentSpace a v = v := rfl
+    simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv, hcast] at h
     change 2 * g₁.inner x (leviCivitaConnection g₁ Y x (X x)) (Z x) = _
     simp only [directionalDeriv_eq]
     linarith [h]
