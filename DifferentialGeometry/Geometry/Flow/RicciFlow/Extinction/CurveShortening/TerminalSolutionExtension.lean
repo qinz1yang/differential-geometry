@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Continuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicUniqueness
+public import DifferentialGeometry.Analysis.Parabolic.ContinuousDependence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContinuationFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpatialDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpeedBounds

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNativeLayer
 
 @[expose] public section
 

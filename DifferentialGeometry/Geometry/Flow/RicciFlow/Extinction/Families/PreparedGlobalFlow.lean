@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductFamilyContinuation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampGlobalExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampClosedInterval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedRampFlow
 
 @[expose] public section

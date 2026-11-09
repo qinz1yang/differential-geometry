@@ -12,8 +12,13 @@ public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.Tactic.Cases
-public import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Flip
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import DifferentialGeometry.Analysis.Multilinear.Composition
+public import DifferentialGeometry.Analysis.Multilinear.Flip
 public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
