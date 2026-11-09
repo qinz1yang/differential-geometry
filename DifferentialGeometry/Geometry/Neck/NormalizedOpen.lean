@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 
 @[expose] public section

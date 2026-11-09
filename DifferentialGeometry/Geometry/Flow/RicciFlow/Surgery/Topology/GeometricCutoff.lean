@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 

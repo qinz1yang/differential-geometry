@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 
 @[expose] public section
 

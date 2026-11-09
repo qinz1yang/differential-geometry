@@ -1,5 +1,8 @@
 module
 
+import DifferentialGeometry.Geometry.Neck.CapCoordinates
+import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
+import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
 public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
@@ -16718,6 +16721,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProductCapExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SectionCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
@@ -18227,7 +18231,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Neck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRecenteringFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRotationCutCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeIndexBridge
@@ -18268,7 +18271,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Rece
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCutoffRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentPreparedCapProductExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Recenter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
@@ -18348,7 +18350,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Stan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCylinderEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckTubeEmbedding
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCurvatureJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
@@ -21447,6 +21448,7 @@ public import DifferentialGeometry.Geometry.Neck.PointwiseRecentering
 public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 public import DifferentialGeometry.Geometry.Neck.ProfileEstimates
 public import DifferentialGeometry.Geometry.Neck.Recentering
+public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Neck.RecenteringChart
 public import DifferentialGeometry.Geometry.Neck.RecenteringMetric
 public import DifferentialGeometry.Geometry.Neck.RecordedCollarGraph
@@ -21520,6 +21522,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Neck.TipCurvature
 public import DifferentialGeometry.Geometry.Neck.Transport
 public import DifferentialGeometry.Geometry.Neck.UnboundedComponent

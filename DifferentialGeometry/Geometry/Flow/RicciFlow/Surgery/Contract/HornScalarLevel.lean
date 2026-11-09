@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
+public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.CompactSide
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

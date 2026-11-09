@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChordConnector
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 
 @[expose] public section

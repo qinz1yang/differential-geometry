@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Geometry.Neck.SpatialChart
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

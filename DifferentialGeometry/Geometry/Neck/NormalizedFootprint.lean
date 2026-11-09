@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ImmersionRange
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal

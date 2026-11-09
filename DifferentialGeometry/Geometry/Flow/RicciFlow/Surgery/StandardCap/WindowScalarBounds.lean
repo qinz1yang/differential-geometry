@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 public import DifferentialGeometry.Geometry.Neck.Scalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 

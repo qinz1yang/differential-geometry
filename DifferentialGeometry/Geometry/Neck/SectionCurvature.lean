@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Neck.SpatialChart
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional

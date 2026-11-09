@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowFlowPushforward
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

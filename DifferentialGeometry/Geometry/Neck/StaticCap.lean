@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Topology.Constructions
 public import DifferentialGeometry.Geometry.Metric.Distance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Neck.CapCoordinates
+public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 public import DifferentialGeometry.Geometry.Metric.Cylinder
 public import DifferentialGeometry.Topology.SigmaCompactOpen

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Neck.RecenteringMetric
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
