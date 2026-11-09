@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesZero
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEndExistence
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimKey
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimEndFacePointCriterion
+public import DifferentialGeometry.Geometry.Collapse.SlimEndFacePointCriterion
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsSequenceRealization
+public import DifferentialGeometry.Geometry.Collapse.ClosedRowsSequenceRealization
 
 @[expose] public section
 

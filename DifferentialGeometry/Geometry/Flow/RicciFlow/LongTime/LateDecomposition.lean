@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-public import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisj
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.GraphThresholdDisj
 
 @[expose] public section
 

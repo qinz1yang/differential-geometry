@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitRealization
+public import DifferentialGeometry.Geometry.Collapse.SlimExitRealization
 
 @[expose] public section
 

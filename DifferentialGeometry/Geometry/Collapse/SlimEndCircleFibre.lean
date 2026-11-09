@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimEndCoordinate
+public import DifferentialGeometry.Geometry.Collapse.SlimEndCoordinate
 
 @[expose] public section
 

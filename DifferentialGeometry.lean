@@ -5956,7 +5956,6 @@ public import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equat
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
-public import DifferentialGeometry.Geometry.Collapse.BindingThresholdsApplications
 public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistenceFromCirclePlane
@@ -6212,6 +6211,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
 public import DifferentialGeometry.Geometry.Collapse.ClosedRowsAndCertificate
 public import DifferentialGeometry.Geometry.Collapse.ClosedRowsConsequences
 public import DifferentialGeometry.Geometry.Collapse.ClosedRowsScaleStrategy
+public import DifferentialGeometry.Geometry.Collapse.ClosedRowsSequenceRealization
 public import DifferentialGeometry.Geometry.Collapse.ClosedSequenceDecompositionCertificate
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
@@ -6595,7 +6595,6 @@ public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScale
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 public import DifferentialGeometry.Geometry.Collapse.GraphManifold
-public import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisj
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparisonApplications
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
@@ -7412,7 +7411,9 @@ public import DifferentialGeometry.Geometry.Collapse.SlimArcExits
 public import DifferentialGeometry.Geometry.Collapse.SlimArcFreeEnds
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Geometry.Collapse.SlimEndCircleFibre
+public import DifferentialGeometry.Geometry.Collapse.SlimEndCoordinate
 public import DifferentialGeometry.Geometry.Collapse.SlimEndCoordinates
+public import DifferentialGeometry.Geometry.Collapse.SlimEndFacePointCriterion
 public import DifferentialGeometry.Geometry.Collapse.SlimEndFreeCircleFibre
 public import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
 public import DifferentialGeometry.Geometry.Collapse.SlimEndKind
@@ -7421,6 +7422,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimExitChoiceWithFreeEnds
 public import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
 public import DifferentialGeometry.Geometry.Collapse.SlimExitExistenceWithFreeEnds
 public import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
+public import DifferentialGeometry.Geometry.Collapse.SlimExitRealization
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
@@ -7492,6 +7494,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprim
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimSlim
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimZero
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJunctionFaces
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFaceRims
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesClass
@@ -7528,6 +7531,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturati
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSharedRemoved
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimCornerDescent
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimFaceLabels
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimKey
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
@@ -7686,6 +7690,7 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedSurfaceSoul
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
@@ -12520,6 +12525,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointP
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixSeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseLateHamiltonIveyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseOuterGates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BindingThresholdsApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseCounterexamples
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwo
@@ -12580,7 +12586,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromFaceDescentAndJunctionRims
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromJunctionRimExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsNumericBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsSequenceRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedThresholdRowsScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeModelFibreDisk
@@ -12616,6 +12621,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Fix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopStageSlim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.GraphThresholdDisj
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Inhabitants.BoundarySupplyDoubleCuspInst
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithFiberTypes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryBasesWithWholeFiberSpec
@@ -12759,18 +12765,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SimultaneousSlimFibreTypeReorderedApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimArcExitWithFreeEndCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimArcExitWithSmoothEnds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimEndCoordinate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimEndFacePointCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitEndFibreConstancy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallEdgeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallResidualRows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallZeroRows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEComplete
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEPbrZ
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainFaces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainGate6b
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainHprimSlim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainLocalFacesHoriz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainPbr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainRows
@@ -12793,7 +12794,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Thr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctiveApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolutionApplications
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.TwistedSurfaceSoul
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitMapClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitSphereMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowSurface

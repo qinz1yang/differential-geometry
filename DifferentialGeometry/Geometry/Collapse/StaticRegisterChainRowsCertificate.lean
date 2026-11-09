@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerRank
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFaceRims
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainFaces
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJunctionFaces
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceSoulTypes
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreTypes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.TwistedSurfaceSoul
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedSurfaceSoul
 
 @[expose] public section
 

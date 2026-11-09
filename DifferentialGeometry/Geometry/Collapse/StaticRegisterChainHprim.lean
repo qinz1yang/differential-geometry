@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsCertificate
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimSlim
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimZero
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainHprimSlim
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimFaceLabels
 
 @[expose] public section
 

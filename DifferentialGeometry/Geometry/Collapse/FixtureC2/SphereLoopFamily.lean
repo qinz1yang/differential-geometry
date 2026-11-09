@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCentres
 public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FixtureC2.SphereLoopSlimCentre
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
 
 @[expose] public section
@@ -109,7 +109,7 @@ section SlimFam
 
 variable {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (hvs : 0 < vs)
   (hK : 5 ≤ K) (hR1 : 1 ≤ R) (hD00 : 0 ≤ D0) (z₀ : S2) {N : ℕ} (hN : ℓ.1 = N * (Δ * R))
-  (hΔR : 2 * D0 ≤ Δ * R) (hβ0 : β 1 < slimBeta0 hR z₀ hΔ hσs hσs1 hvs hK)
+  (hΔR : 2 * D0 ≤ Δ * R)
 
 include hβ1 hβ1' hℓ hR in
 theorem loop_two_R_le : 2 * R ≤ ℓ.1 := by
