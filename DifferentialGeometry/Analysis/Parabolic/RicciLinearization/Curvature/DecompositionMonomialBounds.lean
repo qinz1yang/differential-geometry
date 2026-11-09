@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
+public import DifferentialGeometry.Geometry.Operator.Curvature.MonomialContraction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FrameComparison
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.PerturbationOperatorBounds
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.CurvatureOperatorBounds
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 

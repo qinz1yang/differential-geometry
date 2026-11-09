@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Fini
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
 public import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 
 @[expose] public section
 

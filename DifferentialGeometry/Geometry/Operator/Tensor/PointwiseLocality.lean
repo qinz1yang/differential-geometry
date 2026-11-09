@@ -4,18 +4,14 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 
 @[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -29,7 +25,6 @@ namespace Spectral
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
+public import DifferentialGeometry.Geometry.Operator.Curvature.GradientSlot
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 

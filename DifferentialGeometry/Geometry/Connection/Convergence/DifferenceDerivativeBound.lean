@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.FlatEvaluation
 public import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra

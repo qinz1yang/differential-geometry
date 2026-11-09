@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
+public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
 public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator

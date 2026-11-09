@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.Base
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.SymmetricPerturbationBound
+public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
 
 @[expose] public section
 
@@ -682,7 +682,6 @@ theorem exists_sharpFlatEndoCc_pairing_second_order_bounds
     exact hsharpPair gT gU T U hT hU hTtie hUtie
       hδT_le hδT0 hδT hδU_le hδU0 hδU hTHss hUHss
   exact ⟨hST, hSU, hSD⟩
-
 
 end DifferentialGeometry.Geometry.Metric
 

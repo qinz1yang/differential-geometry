@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Intrinsic.RoughLaplacianSecondDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Section
 public import DifferentialGeometry.Analysis.Estimates.QuadraticBootstrap
 

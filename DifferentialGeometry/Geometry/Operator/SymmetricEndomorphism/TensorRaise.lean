@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
+public import DifferentialGeometry.Geometry.Operator.Tensor.CometricRaise
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all Mathlib.Algebra.Group.Basic

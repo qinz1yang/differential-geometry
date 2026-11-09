@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Covaria
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Envelope
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
+public import DifferentialGeometry.Geometry.Operator.Curvature.MonomialContraction
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section

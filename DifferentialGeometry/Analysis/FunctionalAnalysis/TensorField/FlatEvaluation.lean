@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.EvaluationBound
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 
 @[expose] public section
@@ -24,9 +23,6 @@ namespace Geometry
 namespace Curvature
 
 open DifferentialGeometry.Integral.L2
-
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

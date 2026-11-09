@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 @[expose] public section
 
@@ -16,7 +15,6 @@ open DifferentialGeometry.TensorMetric (coframeS coframeS_apply covariantTensorI
   riemannianFiberNormSq_eq_sum_componentS_sq riemannianFiberNormSq_eq_tensorInnerPointwise
   riemannianFiberNormSq_nonneg tensorInnerPointwise
   tensorInnerPointwise_0s_eq_diag_sum_orthoFrame tensorS_coframe_expansion)
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

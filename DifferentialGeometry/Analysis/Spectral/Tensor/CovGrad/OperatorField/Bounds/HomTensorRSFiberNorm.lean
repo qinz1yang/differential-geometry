@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.VectorBundle.Hom
 public import Mathlib.Topology.Order.Compact
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.ContinuousLinearMap
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs

@@ -5,7 +5,7 @@ public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 
 @[expose] public section

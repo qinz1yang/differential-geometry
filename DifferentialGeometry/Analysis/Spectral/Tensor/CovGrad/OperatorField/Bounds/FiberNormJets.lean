@@ -1,14 +1,14 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.IteratedApplication
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.Parallelism
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 public import DifferentialGeometry.Analysis.Estimates.DiscreteConvolution
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section

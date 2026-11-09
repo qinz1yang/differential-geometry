@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.U
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.SmoothTensor
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRaisingBilinearGrid
 public import DifferentialGeometry.Analysis.Sobolev.JetSummation
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
+public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 @[expose] public section

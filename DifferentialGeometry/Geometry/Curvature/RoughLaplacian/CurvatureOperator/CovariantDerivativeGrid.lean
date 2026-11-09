@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
 import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
 import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
 

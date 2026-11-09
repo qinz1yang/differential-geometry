@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
+public import DifferentialGeometry.Analysis.Integration.L2.CovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
 
 @[expose] public section

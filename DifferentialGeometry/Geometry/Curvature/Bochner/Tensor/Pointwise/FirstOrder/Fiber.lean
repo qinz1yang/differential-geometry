@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Bounds
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 
 @[expose] public section
 

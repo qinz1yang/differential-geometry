@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Parame
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 @[expose] public section

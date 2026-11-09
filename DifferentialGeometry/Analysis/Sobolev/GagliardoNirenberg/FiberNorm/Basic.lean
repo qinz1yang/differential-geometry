@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.DiscreteLogConvexity
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.HolderIntegrability
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
 
 @[expose] public section
 

@@ -7,14 +7,12 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.BilinearTrace
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

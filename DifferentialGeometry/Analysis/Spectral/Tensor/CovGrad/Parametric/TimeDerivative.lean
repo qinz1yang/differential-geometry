@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 

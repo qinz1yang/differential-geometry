@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
@@ -104,8 +104,6 @@ def IsIteratedCovGradNormalForm (g : SmoothRiemannianMetric I M)
         ∑ k ∈ Finset.range (p + 1),
           operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
             (iteratedCovGrad g 0 r k W)
-
-
 
 def ccOperatorFieldCompPointwise (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) (x : M) :
@@ -1003,6 +1001,5 @@ theorem exists_jet_bound_of_normalForm (g : SmoothRiemannianMetric I M)
 end Spectral
 end Analysis
 end DifferentialGeometry
-
 
 end

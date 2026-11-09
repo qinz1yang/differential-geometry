@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.CoefficientReindexing
+public import DifferentialGeometry.Geometry.Operator.Tensor.CoefficientReindexing
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 

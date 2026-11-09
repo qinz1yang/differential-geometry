@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 

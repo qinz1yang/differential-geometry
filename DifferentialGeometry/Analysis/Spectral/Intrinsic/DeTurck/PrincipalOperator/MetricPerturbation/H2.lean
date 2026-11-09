@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
+public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 public import DifferentialGeometry.Analysis.Multilinear.SlotDerivation
 

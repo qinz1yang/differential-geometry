@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdent
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
 public import DifferentialGeometry.Analysis.Integration.Bochner.Contraction
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 
 @[expose] public section
 

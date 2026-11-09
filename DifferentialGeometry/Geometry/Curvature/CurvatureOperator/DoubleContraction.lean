@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
+public import DifferentialGeometry.Geometry.Operator.Curvature.MonomialContraction
 
 @[expose] public section
 

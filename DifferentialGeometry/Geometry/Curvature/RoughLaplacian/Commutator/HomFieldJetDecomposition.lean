@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
+public import DifferentialGeometry.Geometry.Operator.TensorHom.LocalValues
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.MetricDoubleTrace
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Pointwise
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwapSmoothness

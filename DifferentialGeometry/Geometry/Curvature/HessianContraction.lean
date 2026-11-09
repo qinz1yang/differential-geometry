@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
+public import DifferentialGeometry.Geometry.Operator.Curvature.GradientSlot
 
 @[expose] public section
 

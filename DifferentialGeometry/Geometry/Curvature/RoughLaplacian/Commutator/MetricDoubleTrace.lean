@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
 public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 
 @[expose] public section
