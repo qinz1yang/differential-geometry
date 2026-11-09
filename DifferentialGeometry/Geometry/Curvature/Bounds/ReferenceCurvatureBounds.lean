@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.ConnectionDifferenceBounds
 public import DifferentialGeometry.Geometry.Curvature.DerivativeBounds
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 
 @[expose] public section
 
