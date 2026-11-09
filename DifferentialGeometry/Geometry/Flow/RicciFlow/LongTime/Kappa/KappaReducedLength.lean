@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.BallVolumeLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.BallVolumeLowerBound
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperSupport
 
 @[expose] public section

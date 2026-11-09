@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialScalarDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.InitialScalarDerivativeBounds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

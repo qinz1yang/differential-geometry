@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient

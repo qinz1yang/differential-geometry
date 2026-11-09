@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
+public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
+public import DifferentialGeometry.Analysis.Normed.CompactFamilyScaling
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded

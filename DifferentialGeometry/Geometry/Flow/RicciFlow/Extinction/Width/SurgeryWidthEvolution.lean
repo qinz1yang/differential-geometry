@@ -4,7 +4,7 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Topology.Manifold.ConnectedComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
 import all Mathlib.Algebra.Group.Basic

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
