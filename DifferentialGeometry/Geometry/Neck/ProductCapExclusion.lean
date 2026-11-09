@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.ProductGraphPerturbation
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SectionCurvature
+public import DifferentialGeometry.Geometry.Neck.SpatialSectionCurvature
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section

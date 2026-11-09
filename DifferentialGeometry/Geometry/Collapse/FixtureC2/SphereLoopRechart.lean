@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopGeom
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurface
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

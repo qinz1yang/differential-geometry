@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CurveLength
+public import DifferentialGeometry.Geometry.Neck.CurveLength
 
 @[expose] public section
 

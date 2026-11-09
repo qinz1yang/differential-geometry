@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.HamiltonHarnack.MatrixHarnack
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnackMaximumPrinciple
 
 @[expose] public section
 

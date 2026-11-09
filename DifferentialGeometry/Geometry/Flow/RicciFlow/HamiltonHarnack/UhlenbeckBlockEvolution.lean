@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.MultilinearPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTestJets
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.HamiltonHarnack.MatrixHarnack
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnackMaximumPrinciple
 
 @[expose] public section
 

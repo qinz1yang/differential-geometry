@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

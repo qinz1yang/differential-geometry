@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.OverlapBand
 public import DifferentialGeometry.Geometry.Neck.SpatialOscillation
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
 @[expose] public section
 

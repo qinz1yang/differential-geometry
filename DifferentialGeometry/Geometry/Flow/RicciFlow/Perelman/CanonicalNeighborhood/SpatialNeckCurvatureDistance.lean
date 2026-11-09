@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Completion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Analysis.Metric.WeightedDistance
 public import DifferentialGeometry.Topology.Connected.Antipodal
 

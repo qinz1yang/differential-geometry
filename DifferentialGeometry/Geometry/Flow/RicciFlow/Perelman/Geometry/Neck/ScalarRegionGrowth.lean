@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
 @[expose] public section
 

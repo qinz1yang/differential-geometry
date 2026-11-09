@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowExtensions
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.EventualBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.CovariantDerivative.TerminalTimeLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.TerminalTimeLipschitzPullback
 
 @[expose] public section
 

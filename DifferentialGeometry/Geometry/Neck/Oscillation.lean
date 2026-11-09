@@ -44,7 +44,6 @@ theorem abs_sub_le_of_metric_path_length_le
 
 end DifferentialGeometry.Geometry
 
-
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
@@ -179,7 +178,6 @@ private theorem abs_sub_le_of_neck_slab_shortcuts
       ring
 
 end DifferentialGeometry.Geometry.Neck
-
 
 namespace DifferentialGeometry.Geometry.Neck
 

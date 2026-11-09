@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
 @[expose] public section
 
