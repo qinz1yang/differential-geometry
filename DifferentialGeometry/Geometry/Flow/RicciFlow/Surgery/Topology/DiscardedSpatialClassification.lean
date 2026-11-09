@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Inco
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
 public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PuncturedCapClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCapClassification
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgamePrime
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeGeometricDecomposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.PrimeGeometricDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureConsequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.PrimeStructureConsequences
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandOccurrence

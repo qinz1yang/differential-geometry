@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.IrreducibleOfPrime
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
 public import DifferentialGeometry.Topology.Homotopy.SimplyConnected
