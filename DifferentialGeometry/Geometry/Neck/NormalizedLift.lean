@@ -1,7 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Geometry.Neck.ChartHeight
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
