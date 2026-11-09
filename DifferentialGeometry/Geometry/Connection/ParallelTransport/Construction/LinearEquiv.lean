@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
 @[expose] public section
 

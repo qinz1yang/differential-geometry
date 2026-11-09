@@ -3,14 +3,13 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -97,31 +96,6 @@ private theorem koszulScalar_scaleMetric
   ring
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem koszulCovectorField_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    (X Y : (p : M) -> TangentSpace I p) (x : M) :
-    koszulCovectorField (I := I) (scaleMetric (I := I) c hc g) X Y x =
-      c • koszulCovectorField (I := I) g X Y x := by
-  classical
-  let B : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
-      (TangentSpace I x) := Module.finBasis Real (TangentSpace I x)
-  change
-    (∑ i ∈ (Finset.univ : Finset (Fin (Module.finrank Real (TangentSpace I x)))),
-      ((1 / 2 : Real) *
-        koszulScalar (I := I) (scaleMetric (I := I) c hc g) X Y
-          (tangentConstAt (I := I) x (B i)) x) • (B.coord i)) =
-      c • ∑ i ∈ (Finset.univ : Finset (Fin (Module.finrank Real (TangentSpace I x)))),
-        ((1 / 2 : Real) *
-          koszulScalar (I := I) g X Y
-            (tangentConstAt (I := I) x (B i)) x) • (B.coord i)
-  rw [Finset.smul_sum]
-  apply Finset.sum_congr rfl
-  intro i _hi
-  ext v
-  simp [koszulScalar_scaleMetric (I := I) c hc g, smul_eq_mul]
-  ring
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricSharp_scaleMetric_smul
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
     (alpha : Module.Dual Real (TangentSpace I x)) :
@@ -148,42 +122,6 @@ private theorem metricSharp_scaleMetric_smul
         alpha w := hcancel
     _ = g.inner x (metricSharp (I := I) g x alpha) w :=
         (inner_metricSharp (I := I) g x alpha w).symm
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem koszulNablaField_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    (X Y : (p : M) -> TangentSpace I p) (x : M) :
-    koszulNablaField (I := I) (scaleMetric (I := I) c hc g) X Y x =
-      koszulNablaField (I := I) g X Y x := by
-  unfold koszulNablaField
-  rw [koszulCovectorField_scaleMetric (I := I) c hc g X Y x]
-  exact metricSharp_scaleMetric_smul (I := I) c hc g x
-    (koszulCovectorField (I := I) g X Y x)
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem leviCivitaConnectionAt_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    (Y : (p : M) -> TangentSpace I p) (x : M) :
-    leviCivitaConnectionAt (I := I) (scaleMetric (I := I) c hc g) Y x =
-      leviCivitaConnectionAt (I := I) g Y x := by
-  classical
-  let B : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
-      (TangentSpace I x) := Module.finBasis Real (TangentSpace I x)
-  change
-    LinearMap.toContinuousLinearMap
-        (B.constr Real
-          (fun i : Fin (Module.finrank Real (TangentSpace I x)) =>
-            koszulNablaField (I := I) (scaleMetric (I := I) c hc g)
-              (tangentConstAt (I := I) x (B i)) Y x)) =
-      LinearMap.toContinuousLinearMap
-        (B.constr Real
-          (fun i : Fin (Module.finrank Real (TangentSpace I x)) =>
-            koszulNablaField (I := I) g
-              (tangentConstAt (I := I) x (B i)) Y x))
-  congr 1
-  apply B.ext
-  intro i
-  simp [koszulNablaField_scaleMetric (I := I) c hc g]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit [CompleteSpace E] in

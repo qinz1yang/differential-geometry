@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

@@ -21,7 +21,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Mo
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 @[expose] public section

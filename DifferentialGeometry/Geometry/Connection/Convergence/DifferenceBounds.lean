@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.SmoothApprox
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.TensorRSMetric

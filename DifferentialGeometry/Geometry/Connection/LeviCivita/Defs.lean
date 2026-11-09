@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
@@ -313,11 +314,12 @@ theorem LeviCivita_unique (g : SmoothRiemannianMetric I M)
     (htor : cov.torsion = 0) (hmc : IsMetricCompatible cov g)
     {σ : Π x : M, TangentSpace I x} {x : M} (hσ : MDiffAt (T% σ) x)
     (v : TangentSpace I x) :
-    cov.toFun σ x v = (LeviCivita (I := I) g).toFun σ x v :=
-  koszul_levi_civita_unique_of_torsionFree_metricCompatible cov (LeviCivita (I := I) g)
-    htor (LeviCivita_torsion_eq_zero (I := I) g)
-    hmc (LeviCivita_isMetricCompatible (I := I) g)
-    hσ v
+    cov.toFun σ x v = (LeviCivita (I := I) g).toFun σ x v := by
+  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  have hcov : cov.IsLeviCivitaConnection :=
+    ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible cov g).1 hmc, htor⟩
+  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness I hcov
+    (isLeviCivitaConnection_leviCivitaConnection g) hσ v
 
 end Connection
 end Geometry

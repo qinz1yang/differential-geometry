@@ -61,9 +61,28 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
       metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) X Y Z x
       + metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) Y X Z x
       - metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) Z X Y x := by
-  have hK1 := koszul_identity (I := I) (g := g₁) (LeviCivita (I := I) g₁)
-    (LeviCivita_torsion_eq_zero (I := I) g₁) (LeviCivita_isMetricCompatible (I := I) g₁)
-    hX hY hZ
+  have hK1 :
+      2 * g₁.inner x ((LeviCivita (I := I) g₁).toFun Y x (X x)) (Z x) =
+        directionalDeriv (I := I) (fun b => g₁.inner b (Y b) (Z b)) x (X x)
+        + directionalDeriv (I := I) (fun b => g₁.inner b (X b) (Z b)) x (Y x)
+        - directionalDeriv (I := I) (fun b => g₁.inner b (X b) (Y b)) x (Z x)
+        + g₁.inner x (VectorField.mlieBracket I X Y x) (Z x)
+        - g₁.inner x (VectorField.mlieBracket I X Z x) (Y x)
+        - g₁.inner x (VectorField.mlieBracket I Y Z x) (X x) := by
+    have h := leviCivitaConnection_inner_eq_koszulScalar g₁ X Y Z x hX hY hZ
+    unfold koszulScalar directionalDerivAlong at h
+    rw [show (fun b => g₁.inner b (Z b) (X b)) =
+        (fun b => g₁.inner b (X b) (Z b)) by
+          funext b; exact g₁.symm b _ _] at h
+    rw [VectorField.mlieBracket_swap_apply (I := I) (V := Z) (W := X) (x := x)] at h
+    simp only [map_neg] at h
+    rw [g₁.symm x (X x) (VectorField.mlieBracket I Y Z x),
+      g₁.symm x (Y x) (VectorField.mlieBracket I X Z x),
+      g₁.symm x (Z x) (VectorField.mlieBracket I X Y x)] at h
+    simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv] at h
+    change 2 * g₁.inner x (leviCivitaConnection g₁ Y x (X x)) (Z x) = _
+    simp only [directionalDeriv_eq]
+    linarith [h]
   have hTF : ∀ ⦃A B : Π y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDiffAt (T% A) y → MDiffAt (T% B) y →
       (LeviCivita (I := I) g₀).toFun B y (A y) - (LeviCivita (I := I) g₀).toFun A y (B y)

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDeri
 public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Section
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

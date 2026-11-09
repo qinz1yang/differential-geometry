@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Thickening
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle

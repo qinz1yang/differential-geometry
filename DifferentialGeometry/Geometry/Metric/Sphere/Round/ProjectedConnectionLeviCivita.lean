@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 public import DifferentialGeometry.Analysis.Calculus.InnerProduct
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
 
 @[expose] public section
 
@@ -216,10 +217,18 @@ theorem projConn_eq_metricCov
       (roundMetric (E := E) (n := n)) :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (roundMetric (E := E) (n := n))
-  exact DifferentialGeometry.Geometry.Connection.koszul_levi_civita_unique_of_torsionFree_metricCompatible
-    (projectedCovariantDerivative (E := E) (n := n)) (DifferentialGeometry.Geometry.Curvature.metricCov
-      (roundMetric (E := E) (n := n)))
-    projConn_torsion htor₂ projConn_metricCompat hMC₂ hY v
+  let : RiemannianBundle (fun x : sphere (0 : E) 1 => TangentSpace (𝓡 n) x) :=
+    ⟨(roundMetric (E := E) (n := n)).toRiemannianMetric⟩
+  have hproj : (projectedCovariantDerivative (E := E) (n := n)).IsLeviCivitaConnection :=
+    ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible
+      (projectedCovariantDerivative (E := E) (n := n))
+      (roundMetric (E := E) (n := n))).1 projConn_metricCompat, projConn_torsion⟩
+  have hmetric : (DifferentialGeometry.Geometry.Curvature.metricCov
+      (roundMetric (E := E) (n := n))).IsLeviCivitaConnection :=
+    ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible
+      (DifferentialGeometry.Geometry.Curvature.metricCov (roundMetric (E := E) (n := n)))
+      (roundMetric (E := E) (n := n))).1 hMC₂, htor₂⟩
+  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness (𝓡 n) hproj hmetric hY v
 
 end Geometry
 end DifferentialGeometry

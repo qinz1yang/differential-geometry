@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBou
 public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 public import Mathlib.Algebra.Order.Star.Real
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 

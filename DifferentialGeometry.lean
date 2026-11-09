@@ -9541,7 +9541,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Scalar
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.TwoJetVanishingExtension
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Product
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar

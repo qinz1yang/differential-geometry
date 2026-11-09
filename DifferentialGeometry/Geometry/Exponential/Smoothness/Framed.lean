@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
 @[expose] public section
 
