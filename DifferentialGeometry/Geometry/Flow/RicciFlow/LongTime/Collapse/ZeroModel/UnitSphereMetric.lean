@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
-public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.NonnegativeSectionalSurface
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCoverOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Curvature.Surface.PositiveCurvatureSphere
 public import DifferentialGeometry.Topology.FiberBundle.Separation

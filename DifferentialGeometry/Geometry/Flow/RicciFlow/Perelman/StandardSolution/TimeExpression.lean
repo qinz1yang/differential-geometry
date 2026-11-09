@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciActionExpression
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 @[expose] public section
 

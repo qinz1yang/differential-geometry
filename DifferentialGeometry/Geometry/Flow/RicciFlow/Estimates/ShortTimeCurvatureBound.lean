@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 
 @[expose] public section

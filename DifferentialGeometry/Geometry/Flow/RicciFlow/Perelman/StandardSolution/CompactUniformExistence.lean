@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Scaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 
 @[expose] public section
 

@@ -4,9 +4,9 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SolutionResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TowerEquation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 @[expose] public section
 

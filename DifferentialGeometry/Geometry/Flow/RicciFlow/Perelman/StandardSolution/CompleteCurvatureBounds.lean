@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstimate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
+public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds
 
 @[expose] public section

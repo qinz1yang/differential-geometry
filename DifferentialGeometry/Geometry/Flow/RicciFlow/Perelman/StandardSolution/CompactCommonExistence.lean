@@ -39,19 +39,4 @@ theorem exists_common_compact_flows_of_initial_rm_bound (hdim : Module.finrank �
   ⟨compactCurvatureControlTime 3 B, compactCurvatureControlTime_pos 3 B, fun n =>
     exists_flowTo_beyond_compactCurvatureControlTime (gSeq n) hdim B (hinit n)⟩
 
-omit [CompactSpace M] in
-theorem FlowTo.isSmoothSolutionOn {g₀ : SmoothRiemannianMetric I M} {τ : ℝ} (F : FlowTo g₀ τ) :
-    IsSmoothSolutionOn F.S :=
-  smoothOfSolution F.S F.isSolution
-
-omit [I.Boundaryless] [CompactSpace M] in
-theorem FlowTo.Icc_subset_carrier {g₀ : SmoothRiemannianMetric I M} {τ T : ℝ} (F : FlowTo g₀ τ)
-    (hT : T < τ) : Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ F.time_pos).carrier :=
-  fun _ ht => ⟨ht.1, ht.2.trans_lt hT⟩
-
-omit [I.Boundaryless] [CompactSpace M] in
-theorem FlowTo.Ioc_subset_regular {g₀ : SmoothRiemannianMetric I M} {τ T : ℝ} (F : FlowTo g₀ τ)
-    (hT : T < τ) : Ioc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ F.time_pos).regular :=
-  fun _ ht => ⟨ht.1, ht.2.trans_lt hT⟩
-
 end DifferentialGeometry.RicciFlow

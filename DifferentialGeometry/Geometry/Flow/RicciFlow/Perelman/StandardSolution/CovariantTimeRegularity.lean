@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 @[expose] public section
 

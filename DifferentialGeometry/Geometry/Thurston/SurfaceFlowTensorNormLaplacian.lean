@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra

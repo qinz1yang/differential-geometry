@@ -3,8 +3,8 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciTimeBounds
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciTimeBounds
+import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinderSolution
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
 public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 

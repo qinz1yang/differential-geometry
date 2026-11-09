@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
 @[expose] public section

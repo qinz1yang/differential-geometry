@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 
 @[expose] public section

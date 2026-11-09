@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 
 @[expose] public section
 

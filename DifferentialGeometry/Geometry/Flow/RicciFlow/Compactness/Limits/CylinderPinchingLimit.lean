@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.OpenExhaustion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MetricPinchingLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinderSolution
 public import DifferentialGeometry.Geometry.Neck.NormalizedConvergence
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

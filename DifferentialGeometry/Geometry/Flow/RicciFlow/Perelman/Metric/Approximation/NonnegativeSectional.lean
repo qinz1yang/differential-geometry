@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.AlmostNonnegativeSectionalApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier

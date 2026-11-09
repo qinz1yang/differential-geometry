@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinderSolution
 public import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 public import DifferentialGeometry.Topology.StandardModel

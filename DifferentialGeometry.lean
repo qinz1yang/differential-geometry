@@ -9962,6 +9962,7 @@ public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Curvature.Components.Trace
 public import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
 public import DifferentialGeometry.Geometry.Curvature.Conformal
@@ -11541,6 +11542,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Termin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.UhlenbeckLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.UniversalCoverTrichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.NonnegativeSectionalSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceCommonExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.TerminalRound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Span
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Tame
@@ -11593,6 +11596,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.AncientScalarTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BackwardBallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.IndexCoefficients
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
@@ -11629,6 +11633,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalMetricTimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalPullDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.NeckMetricComparison
@@ -11636,7 +11641,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PatchVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PositiveTimeNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciJointContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciLowerMetricComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciTimeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarGradientSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarHessian
@@ -11869,6 +11873,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.LimitMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.LimitMetric.Ricci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.LimitMetric.RicciBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.FlowToBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
@@ -16738,6 +16743,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Va
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.MovingMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.Second.Formula
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.Second.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.AlmostNonnegativeSectionalApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectionalCarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
@@ -16803,7 +16809,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCoreMaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
@@ -16818,7 +16823,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostLocalBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeAlgebra
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeTrace
@@ -16855,8 +16859,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjGeometryComplete
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.LifetimeInterval
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCutCapEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricFamilyRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinNonconjugacy
@@ -16884,13 +16886,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciActionExpression
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciFamilyRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciTimeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarFamilyRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarHarnack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SequentialCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderGauge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SmallReducedComplete
@@ -16985,7 +16986,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowShiftConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowSpatialCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardYoungSpatialCanonical
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SurfaceCommonExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TerminalSpatialBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TravelingPhaseCoefficients
@@ -17003,7 +17003,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.HarmonicGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
@@ -17301,6 +17300,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.TimeInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinderSolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.Continuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.ExtinctionCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.GoodPointBufferedHistory
@@ -19465,7 +19465,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.NoTwoSplittingE
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeConeCompactness
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
-public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalSurface
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonslimFactorEndpoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.NormalizedSplittingRecentering
@@ -20001,6 +20000,8 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndi
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
 public import DifferentialGeometry.Geometry.Metric.Covering
 public import DifferentialGeometry.Geometry.Metric.Covering.BallImage
 public import DifferentialGeometry.Geometry.Metric.Covering.DeckGroup
