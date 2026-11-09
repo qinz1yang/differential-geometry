@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ScalarDifferential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Interfaces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
@@ -479,10 +480,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-
-def scalarDifferential (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-    (v : TangentSpace I x) : Real :=
-  mfderiv I (modelWithCornersSelf Real Real) (fun y : M => S.scalar t y) x v
 
 def GoodPointDerivativeBounds (I : ModelWithCorners Real E H) (kappa : Real) : Prop :=
   ∃ epsStar CStar : Real, 0 < epsStar ∧ 0 ≤ CStar ∧

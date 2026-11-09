@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Parabolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.VariableIntervals
 
 @[expose] public section
 

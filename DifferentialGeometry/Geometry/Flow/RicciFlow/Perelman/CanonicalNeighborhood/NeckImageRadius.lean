@@ -1,7 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import Mathlib.Topology.MetricSpace.Bounded
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

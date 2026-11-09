@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
+public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
 public import DifferentialGeometry.Geometry.Neck.OverlapBand
 public import DifferentialGeometry.Geometry.Neck.SpatialOscillation

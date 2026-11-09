@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SourceBallCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ComparisonOnWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.VariableIntervals
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
@@ -28,18 +31,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-structure FlowSequence where
-  interval : ℕ → RealTimeInterval
-  term : ∀ i, PointedFlowData.{u, 0, 0} ThreeSpaceModel (interval i)
-
 def modelNoncollapseFactor : ℝ := 250 * 30 ^ 3
 
 theorem modelNoncollapseFactor_pos : 0 < modelNoncollapseFactor := by
   unfold modelNoncollapseFactor
   norm_num
-
-def FlowSequence.atTime (X : FlowSequence.{u}) (t : ℝ) : PointedRiemannianSeq ThreeSpaceModel :=
-  ⟨fun i => (X.term i).atTime t⟩
 
 structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
     extends FlowSequence.{u} where
@@ -75,13 +71,6 @@ def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, ∃ C : ℝ, ∀ i, ∀ y,
     metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
       curvDerivNorm (I := ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
-
-def MetricSourceCapture {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) : Prop :=
-  ∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
-    riemannianBallOf (I := ThreeSpaceModel) (X.obj (f i)).metric (X.obj (f i)).basepoint r ⊆
-      (F.partialDiffeomorph i) '' (F.partialDiffeomorph i).source
 
 theorem metricSourceCapture_of_metricConvergenceData
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
@@ -283,17 +272,6 @@ structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   scalar_one : metricScalarAt space.metric space.basepoint = 1
   scalar_bound : ∃ C : ℝ, ∀ x, metricScalarAt space.metric x ≤ C
   noncollapse : ∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed space kappa' (Set.Ioc 0 1)
-
-def ConvergesOn {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D) : Prop :=
-  ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
-    ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
-      Set.Icc a b ⊆ (X.interval (f i)).carrier ∧
-      K ⊆ (F.partialDiffeomorph i).source ∧
-      Nonempty (MetricComparisonOn (fun s => S.base.metric s)
-        (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
-        K (Set.Icc a b) order eps)
 
 structure BackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit X)

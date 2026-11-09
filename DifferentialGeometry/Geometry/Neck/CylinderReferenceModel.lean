@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints

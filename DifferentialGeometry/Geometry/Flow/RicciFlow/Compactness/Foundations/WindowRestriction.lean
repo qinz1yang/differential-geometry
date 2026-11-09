@@ -1,7 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.MetricSlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.VariableIntervals
 
 @[expose] public section
 

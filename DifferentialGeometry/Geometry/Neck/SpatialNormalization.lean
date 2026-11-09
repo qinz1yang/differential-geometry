@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Neck.LocalMetricComparison
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion

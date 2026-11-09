@@ -1,9 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import Mathlib.Topology.ClusterPt
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 @[expose] public section

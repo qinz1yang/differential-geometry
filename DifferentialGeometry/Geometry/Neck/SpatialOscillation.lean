@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarMetricControl
+public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 public import DifferentialGeometry.Geometry.Neck.Oscillation
 
 @[expose] public section

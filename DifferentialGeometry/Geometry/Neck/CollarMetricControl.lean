@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 @[expose] public section

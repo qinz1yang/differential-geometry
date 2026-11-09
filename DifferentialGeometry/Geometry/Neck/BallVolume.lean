@@ -1,9 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Neck.ComparisonVolume
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderBallVolume
 public import DifferentialGeometry.Geometry.Neck.Spatial
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
+public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

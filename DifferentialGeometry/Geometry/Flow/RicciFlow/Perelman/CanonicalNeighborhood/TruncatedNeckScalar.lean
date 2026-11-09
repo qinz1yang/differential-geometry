@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Curvature.Cylinder
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
 public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
 public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ScalarDifferential
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
@@ -19,9 +21,6 @@ open DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
-
-abbrev SphereModel := 𝓡 2
-abbrev CylinderModel := SphereModel.prod 𝓘(ℝ, ℝ)
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -73,14 +72,6 @@ def OrientedWitness {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel
       ∀ y ∈ W.embedding.source,
         ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding y),
           PreservesTangentOrientationAt oN o W.embedding y hf
-
-structure CylinderReference where
-  metric : ℝ → SmoothRiemannianMetric CylinderModel Cylinder
-  inner_eq : ∀ s ≤ 0, ∀ y : Cylinder, ∀ v w : TangentSpace CylinderModel y,
-    (metric s).inner y v w =
-      2 * (1 - s) * inner ℝ
-        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 v.1)
-        (show ThreeSpace from mfderiv SphereModel ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 w.1) + v.2 * w.2
 
 structure StrongNeck {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (eps : ℝ) (x : M) (t : ℝ) where
@@ -139,11 +130,6 @@ structure LocalCap {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel)
   chain : OrderedNeckChain S eps t tube
   coreBoundaryMap : Sphere 2 → M
   core_boundary_eq : ∀ z, coreBoundaryMap z = tubeMap (z, 0)
-
-def SecLower (g : SmoothRiemannianMetric ThreeSpaceModel M) (c : ℝ) (U : Set M) : Prop :=
-  ∀ x ∈ U, ∀ v w : TangentSpace ThreeSpaceModel x,
-    c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
-      metricRm04At g x (fun i : Fin 4 => ![v, w, w, v] i)
 
 structure RoundComponent {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where

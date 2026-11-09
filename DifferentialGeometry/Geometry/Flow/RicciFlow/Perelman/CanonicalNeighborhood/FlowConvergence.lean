@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ComparisonOnWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension.Defs
 
 @[expose] public section
@@ -23,26 +24,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
-theorem convergesOn_of_eventually_metricComparisonOn {X : FlowSequence.{u}}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := P.M) D)
-    (hwindow : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
-      ∀ᶠ i in Filter.atTop, Set.Icc a b ⊆ (X.interval (f i)).carrier)
-    (hcomparison : ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
-      Set.Icc a b ⊆ D.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
-        ∀ᶠ i in Filter.atTop,
-          Nonempty (MetricComparisonOn (fun s => S.base.metric s)
-            (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
-            K (Set.Icc a b) order eps)) :
-    ConvergesOn F S := by
-  intro K hK a b hab hsub order eps heps
-  obtain ⟨k₀, hk₀⟩ := F.source_subset hK
-  filter_upwards [hwindow a b hab hsub,
-    hcomparison K hK a b hab hsub order eps heps,
-    Filter.eventually_ge_atTop k₀] with i hw hc hi
-  exact ⟨hw, hk₀ i hi, hc⟩
 
 theorem eventually_window_of_depth_tendsto {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
