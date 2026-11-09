@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Operator.MetricComparison
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator

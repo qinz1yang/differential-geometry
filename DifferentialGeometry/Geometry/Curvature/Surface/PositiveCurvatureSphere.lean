@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Synge.Even
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiveSectional
+public import DifferentialGeometry.Topology.Manifold.Orientation
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDer
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 @[expose] public section
 
@@ -16,7 +17,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Curvature
 

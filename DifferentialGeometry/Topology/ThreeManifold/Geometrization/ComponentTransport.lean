@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.DisjointUnion
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
 @[expose] public section
 

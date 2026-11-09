@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
+public import DifferentialGeometry.Geometry.Metric.Basic
 
 @[expose] public section
 
@@ -53,8 +54,8 @@ theorem collar_ball_subset_image (C : CylinderReference)
   intro y hy v
   have hlower := (cmp.equivalence 0 hzero y (hslab (hball hy)) v).1
   rw [hmetric, cmp.pullback_eq 0 y (hslab (hball hy))] at hlower
-  have hh := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := CylinderModel) (C.metric 0) y v
-  have hg := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) (g 0) (F y) (mfderiv CylinderModel ThreeSpaceModel (F : Cylinder → M) y v)
+  have hh := DifferentialGeometry.metric_inner_self_nonneg (I := CylinderModel) (C.metric 0) y v
+  have hg := DifferentialGeometry.metric_inner_self_nonneg (I := ThreeSpaceModel) (g 0) (F y) (mfderiv CylinderModel ThreeSpaceModel (F : Cylinder → M) y v)
   nlinarith [mul_nonneg (sub_nonneg.mpr heps) hh]
 
 theorem collar_isCompact_closedBall (C : CylinderReference)
