@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullTransport
 
 @[expose] public section
 

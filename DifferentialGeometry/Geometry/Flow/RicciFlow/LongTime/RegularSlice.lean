@@ -4,6 +4,7 @@ public import Mathlib.Order.Filter.AtTopBot.Finite
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.ObservedHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SmoothReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.ClassifiedHistory
 
 @[expose] public section
 

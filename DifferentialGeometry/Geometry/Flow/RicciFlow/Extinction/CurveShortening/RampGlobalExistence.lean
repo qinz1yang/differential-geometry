@@ -1,7 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampClosedInterval
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampExtension
 
 @[expose] public section
 

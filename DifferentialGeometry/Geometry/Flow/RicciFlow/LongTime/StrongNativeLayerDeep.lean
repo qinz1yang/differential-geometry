@@ -1,9 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransportHistory
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullClass
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabNoncollapsePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNativeLayer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
 
 @[expose] public section
