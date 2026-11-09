@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureCappedSolidTori
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.PrimeStructureCappedSolidTori
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModel
 
 @[expose] public section

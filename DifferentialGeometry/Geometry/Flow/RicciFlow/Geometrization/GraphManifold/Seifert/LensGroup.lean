@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardPrimes
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
 
 @[expose] public section

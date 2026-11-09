@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalStructureStandard
 
 @[expose] public section
 
@@ -17,23 +18,29 @@ namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
+local notation "CM" => SpatialNeckCylinderModel
 
 universe u
 
-namespace CylinderQuotientPresentation
+section Twist
 
-variable {G : Subgroup CylinderIsometry} {Z : Type*} [TopologicalSpace Z] [ChartedSpace E3 Z]
+variable (A : E3 ≃ₗᵢ[ℝ] E3) (D : SphereMappingTorusIsotopy)
 
-end CylinderQuotientPresentation
+variable {A D}
 
-theorem geometrizes_of_sphericalProductStructure_of_universalCover
+variable (A D)
+
+variable {A D}
+
+end Twist
+
+theorem geometrizes_of_sphericalProductStructure_of_universalCover_of_dihedral
     (hU : SphericalProductUniversalCover.{u})
-    (hC : CyclicCylinderQuotientIsSphereTwoTimesCircle.{u})
     (hD : DihedralCylinderQuotientIsProjectiveSum.{u})
     (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
     DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
   DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_sphericalProductStructure
-    (sphericalProductStandardConnectedSum_of_universalCover hU hC hD) P g hg
+    (sphericalProductStandardConnectedSum_of_universalCover_of_dihedral hU hD) P g hg
 
 end DifferentialGeometry.Geometry.SphericalProduct

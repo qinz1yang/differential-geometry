@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardPrimes
 
 @[expose] public section
 

@@ -9,8 +9,8 @@ public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.FlatPrime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeGeometrizes
+public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
 
 @[expose] public section
 
@@ -346,14 +346,5 @@ theorem closed_nonnegative_sectional_classification
 
 theorem closedNonnegativeClassification : DifferentialGeometry.Topology.ThreeManifold.ClosedNonnegativeClassification.{u} :=
   fun W _ g hboundary hsec => DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification W g hboundary hsec
-
-theorem geometrizes_of_sectional_nonneg
-    (P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
-    DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
-  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification DifferentialGeometry.Geometry.closedNonnegativeClassification
-    DifferentialGeometry.Topology.ThreeManifold.flatStructurePrime
-    (sphericalProductStandardConnectedSum_of_universalCover_only sphericalProductUniversalCover)
-    P g hsec
 
 end DifferentialGeometry.Geometry

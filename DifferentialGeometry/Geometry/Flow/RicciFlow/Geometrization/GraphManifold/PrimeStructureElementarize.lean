@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureNonneg
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.PrimeStructureNonneg
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranch
 
 @[expose] public section

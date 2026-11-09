@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.ZeroCutHyperbolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.ZeroCutHyperbolic
 
 @[expose] public section
 

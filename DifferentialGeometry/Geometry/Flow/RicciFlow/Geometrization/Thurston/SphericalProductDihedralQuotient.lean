@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalStructureStandard
 
 @[expose] public section
 

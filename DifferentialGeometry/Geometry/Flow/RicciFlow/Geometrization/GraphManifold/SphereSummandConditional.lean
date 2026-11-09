@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Existence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 
 @[expose] public section

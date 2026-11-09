@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.OrientedReconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
 
 @[expose] public section
@@ -11,23 +11,6 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
-
-theorem componentsGeometrize_of_diffeomorph
-    {M N : ClosedOrientedManifold.{u} 3}
-    (f : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier)
-    (h : ComponentsGeometrize N) : ComponentsGeometrize M := by
-  intro C
-  exact geometrizes_of_diffeomorph
-    (M := N.component (f.continuous.connectedComponentsMap C)) (N := M.component C)
-    (ClosedOrientedManifold.diffeomorphComponent f C).symm (h _)
-
-theorem componentsGeometrize_union {ι : Type u} [Fintype ι]
-    (M : ι → ClosedOrientedManifold.{u} 3)
-    (h : ∀ i, ComponentsGeometrize (M i)) : ComponentsGeometrize (closedOrientedUnion M) := by
-  intro C
-  obtain ⟨⟨i, x⟩, rfl⟩ := ConnectedComponents.surjective_coe C
-  exact geometrizes_of_orientedDiffeomorph (closedOrientedUnionComponent M i x)
-    (h i (ConnectedComponents.mk x))
 
 theorem componentsGeometrize_of_cutCapSumData
     {M Q : ClosedOrientedManifold.{u} 3} {E : SphericalCutCapTransition M Q}

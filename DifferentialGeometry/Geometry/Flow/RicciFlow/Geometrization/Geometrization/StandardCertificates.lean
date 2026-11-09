@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.SmoothReconstruction
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SmoothReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardPrimes
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
 
 @[expose] public section

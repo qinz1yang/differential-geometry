@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.RawHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.RawHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
 
 @[expose] public section
