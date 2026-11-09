@@ -3,7 +3,8 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
+public import DifferentialGeometry.Analysis.Integration.MeasureComparison
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
 
 @[expose] public section

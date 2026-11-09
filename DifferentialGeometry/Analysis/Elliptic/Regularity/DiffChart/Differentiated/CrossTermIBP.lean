@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Smooth
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLp
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
 

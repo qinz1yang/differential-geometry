@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
 
 @[expose] public section
