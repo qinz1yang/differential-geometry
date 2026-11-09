@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Recurrence.TwoIndex
 public import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -40,13 +41,13 @@ theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen 
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
     (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) u)
     (C0 K : Real) (m : ℕ) :
     ∀ (g : SmoothRiemannianMetric I M),
       (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
         (fun y => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           frame hframe y d i j) u) →
       (∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
         (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u) →
@@ -59,24 +60,24 @@ theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen 
       (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ m →
         compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ K) →
       ∀ x ∈ u,
       compL2 (iterCovCompU (I := I) frame
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
         (christoffelDifferenceField
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z)
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)) m x) ≤
         inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m * (1 + compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) (m + 1) x)) := by
   classical
@@ -84,25 +85,25 @@ theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen 
   have hDsm : ∀ k : Fin (2 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelDifferenceField
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           frame hframe z)
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z) y k) u :=
     fun k => (hchrG _ _ _).sub (hchrH _ _ _)
   have hmain := iterated_covariant_tensor_bound_of_koszul_contraction hu frame
     (fun z => christoffelSymbolInFrame
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
       frame hframe z) hframeS hchrH
     (1 / 2) (1 / 2) (-(1 / 2))
     (Equiv.refl (Fin 3)) (Equiv.swap (0 : Fin 3) 1) ((finRotate 3).symm)
     C0 K m (frameComp0S (I := I) (metricTensorField (I := I) g) frame) hgsm Ginv
     (christoffelDifferenceField
       (fun z => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         frame hframe z)
       (fun z => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe z)) hDsm hinv
     (fun y hy => christoffel_difference_contraction_eq_of_levi_civita hu g gRef frame hframe y hy)
     hGinv hK
@@ -119,14 +120,14 @@ theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : 
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
     (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) u)
     (C0 K : Real) (m : ℕ) :
     ∃ C, 0 ≤ C ∧
       ∀ (g : SmoothRiemannianMetric I M),
         (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
           (fun y => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe y d i j) u) →
         (∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
           (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u) →
@@ -139,24 +140,24 @@ theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : 
         (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ m →
           compL2 (iterCovComp (I := I) frame
             (fun z => christoffelSymbolInFrame
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               frame hframe z)
             (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ K) →
         ∀ x ∈ u,
       compL2 (iterCovCompU (I := I) frame
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
         (christoffelDifferenceField
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z)
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)) m x) ≤
         C * (1 + compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) (m + 1) x)) := by
   exact ⟨inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m, inverse_contraction_affine_recurrence_constant_nonneg C0 (3 / 2) K m,

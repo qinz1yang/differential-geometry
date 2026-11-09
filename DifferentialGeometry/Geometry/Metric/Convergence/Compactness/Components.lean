@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -299,19 +301,19 @@ theorem bumpTowerStep_split
         - ∑ a : Fin (p + 2), χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
             (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
               (fun b => (Function.update V' a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) σ (V' a))) b w)) z := by
   simp only [writtenInExtChartAt_real_apply, towerStep]
   set q : M := (extChartAt I x₀).symm z with hq
   have hupd : ∀ a : Fin (p + 2),
       (fun b : Fin (p + 2) =>
           (Function.update V' a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) σ (V' a))) b q)
         = Function.update (fun b : Fin (p + 2) => V' b q) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => V' a r) q) (σ q)) := by
     intro a
     funext b
@@ -346,8 +348,8 @@ theorem bumpTowerStepScalar_contDiff
           + ∑ a : Fin (p + 2), χ z * writtenInExtChartAt I 𝓘(Real, Real) x₀
               (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
                 (fun b => (Function.update V' a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) σ (V' a))) b w)) z) := by
     funext z
     have h := bumpTowerStep_split (I := I) gRef A0 p V' σ x₀ χ z
@@ -369,8 +371,8 @@ theorem bumpTowerStepScalar_contDiff
     exact bumpTowerScalar_contDiff (I := I) gRef A0 (p + 1) (Fin.cons σ V') x₀ hχ htsupp
   · exact bumpTowerScalar_contDiff (I := I) gRef A0 p
       (Function.update V' a
-        (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) gRef)
+        (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+          (leviCivitaConnection_contMDiffCovariantDerivative (I := I) gRef)
           σ (V' a))) x₀ hχ htsupp
 
 omit [IsManifold I 2 M] in
@@ -409,8 +411,8 @@ theorem bumpTowerCons_convergence
   classical
   set correctionSec : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
-    fun a => covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) gRef)
+    fun a => covSection (I := I) (leviCivitaConnection (I := I) gRef)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) gRef)
       σ (V' a) with hcorrSec
   have hTS := bumpTowerStep_chartConvergence (I := I) gRef A0Seq A0inf p V' x₀ v σ hσ hKchart
     hχ htsupp hU hχU hUKc hUtarget (IH V')

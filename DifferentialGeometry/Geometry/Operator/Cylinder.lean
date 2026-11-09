@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Geometry.Connection.Cylinder
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -72,7 +73,7 @@ private theorem cov_gradFun_comp_height (g : SmoothRiemannianMetric I M)
       ((fun y : M × ℝ => deriv f y.2) • cylinderAxis) x v = _ at h
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply] at h
   change _ = deriv f x.2 •
-      leviCivitaConnectionOfMetric (cylinderMetric g) cylinderAxis x v +
+      leviCivitaConnection (cylinderMetric g) cylinderAxis x v +
         mvfderiv (I.prod 𝓘(ℝ)) (fun y : M × ℝ => deriv f y.2) x v • cylinderAxis x at h
   rw [leviCivita_cylinderAxis, smul_zero, zero_add, mvfderiv_comp_height hd] at h
   exact h

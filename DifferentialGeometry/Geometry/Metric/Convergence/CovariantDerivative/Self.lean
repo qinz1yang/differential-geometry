@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -41,18 +42,18 @@ private theorem covDeriv_self_one (g : SmoothRiemannianMetric I M) :
     exact Fin.cons_self_tail slots
   have h1 := metricCovDeriv_one_apply_section (I := I) g g X x (Fin.tail slots)
   have h0 : Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
-      (leviCivitaConnectionOfMetric (I := I) g) X
+      (leviCivitaConnection (I := I) g) X
       (metricCovDeriv (I := I) g g 0) x = 0 := by
     have hbase : metricCovDeriv (I := I) g g 0
         = Tensor0SBundle.metricTensorField (I := I) g := rfl
     rw [hbase]
     exact Tensor0SBundle.nabla_metric_zero (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) X x
+      (leviCivitaConnection (I := I) g) g
+      (leviCivitaConnection_isMetricCompatible (I := I) g) X x
   calc metricCovDeriv (I := I) g g 1 x slots
       = metricCovDeriv (I := I) g g 1 x (Fin.cons (X x) (Fin.tail slots)) := by rw [hcons]
     _ = Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
-          (leviCivitaConnectionOfMetric (I := I) g) X
+          (leviCivitaConnection (I := I) g) X
           (metricCovDeriv (I := I) g g 0) x (Fin.tail slots) := h1
     _ = 0 := by rw [h0]; rfl
     _ = (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)

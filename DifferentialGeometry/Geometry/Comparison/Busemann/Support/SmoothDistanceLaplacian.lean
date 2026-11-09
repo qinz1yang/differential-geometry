@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -55,7 +56,7 @@ theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     exact sub_nonneg.mpr hy
   have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
     simpa only [LeviCivita] using
-      leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+      leviCivitaConnection_isMetricCompatible (I := I) g
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
     (I := I) (LeviCivita (I := I) g) g hmc hmin
     ((hh.sub hf).mdifferentiableAt (by simp))

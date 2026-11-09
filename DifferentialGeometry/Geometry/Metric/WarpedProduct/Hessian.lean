@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder
 public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import DifferentialGeometry.Geometry.Operator.HessianComposition
 public import DifferentialGeometry.Geometry.VectorField.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -235,7 +236,7 @@ theorem inner_covariantDerivative_axis (φ : ℝ → ℝ) (hφ : ContDiff ℝ �
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 w.1
   have hv : productField X v.2 p = v := Prod.ext hX rfl
   have hw : productField Z w.2 p = w := Prod.ext hZ rfl
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G
+  have hk := leviCivitaConnection_inner_eq_koszulScalar G
     (productField X v.2) (productField 0 1) (productField Z w.2) p
     (productField X v.2).mdifferentiableAt
     (productField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) 1).mdifferentiableAt

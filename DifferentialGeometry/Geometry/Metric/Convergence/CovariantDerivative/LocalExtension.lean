@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -140,12 +141,12 @@ theorem localFrame_christoffel_contMDiffOn {d : ℕ} (b : Module.Basis (Fin d) �
     (p : M) (gRef : SmoothRiemannianMetric I M) :
     let e := trivializationAt E (TangentSpace I) p
     ∀ i j k : Fin d, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun x => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef)
+      (fun x => christoffelSymbolInFrame (leviCivitaConnection gRef)
         (e.localFrame b) (e.isLocalFrameOn_localFrame_baseSet I 1 b) x i j k)
       e.baseSet := by
   intro e i j k
   have hf := e.isLocalFrameOn_localFrame_baseSet I ∞ b
-  have hcov := leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally gRef
+  have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally gRef
   have hD := (hcov e.open_baseSet).contMDiff (by
     simpa using hf.contMDiffOn j)
   have hA := hD.clm_bundle_apply (hf.contMDiffOn i)
@@ -158,7 +159,7 @@ theorem exists_covariantComponent_extension {d : ℕ} (b : Module.Basis (Fin d) 
     (gRef : SmoothRiemannianMetric I M) (p : M) {t : ℝ} (ht : t ∈ J) (a : ℕ) :
     let e := trivializationAt E (TangentSpace I) p
     let frame := e.localFrame b
-    let chr := fun x => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef)
+    let chr := fun x => christoffelSymbolInFrame (leviCivitaConnection gRef)
       frame (e.isLocalFrameOn_localFrame_baseSet I 1 b) x
     ∃ U : Set M, IsOpen U ∧ p ∈ U ∧ U ⊆ e.baseSet ∧
       ∃ V : Set ℝ, IsOpen V ∧ t ∈ V ∧

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
 public import DifferentialGeometry.Geometry.Comparison.MetricStability
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -343,14 +345,14 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionOn (I := I) (M := M) D) (
     intro k i
     have hsec : nablaCurvSec (LeviCivita (I := I) g) V (B i) (B k) (B k) x =
         nablaRiemannOp (I := I) g x v (B i x) (B k x) (B k x) := by
-      rw [LeviCivita_eq_leviCivitaConnectionOfMetric, ← hVx]
+      rw [LeviCivita_eq_leviCivitaConnection, ← hVx]
       exact (nablaRiemannOp_sec (I := I) g (ContMDiffSection.mk V hVsm)
         (ContMDiffSection.mk (B i) (hBsm i)) (ContMDiffSection.mk (B k) (hBsm k))
         (ContMDiffSection.mk (B k) (hBsm k)) x).symm
     have hrm : totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (CovariantDerivative.rm04Section (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)) x
+          (leviCivitaConnection (I := I) g)
+          (CovariantDerivative.rm04Section (I := I) g (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)) x
           (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x)) =
         g.inner x (B i x) (nablaRiemannOp (I := I) g x v (B i x) (B k x) (B k x)) :=
       nablaRm04_apply (I := I) g x v (B i x) (B k x) (B k x) (B i x)

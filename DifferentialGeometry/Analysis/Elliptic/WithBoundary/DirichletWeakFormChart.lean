@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakF
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
 public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -118,7 +119,7 @@ private theorem adjoint_test_eq_zero_of_notMem_tsupport
     (a : ℝ) (v : SmoothScalarDirichlet q) {x : M} (hx : x ∉ tsupport v.toFun) :
     ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
       tangentSectionAction (I := I_hs) X v.toFun x -
-      divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
+      divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
       a * v.toFun x = 0 := by
   have hv := image_eq_zero_of_notMem_tsupport hx
   have hΔ := image_eq_zero_of_notMem_tsupport
@@ -157,7 +158,7 @@ theorem integral_adjoint_test_eq_integral_chart
     (∫ x, u x *
       (ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
         tangentSectionAction (I := I_hs) X v.toFun x -
-        divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
+        divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
         a * v.toFun x) ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
       ∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) h α y * u ((extChartAt I_hs α).symm y) *
@@ -169,7 +170,7 @@ theorem integral_adjoint_test_eq_integral_chart
         ∂(modelHaar (E := EuN)) := by
   let b : M → ℝ := fun x => ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
     tangentSectionAction (I := I_hs) X v.toFun x -
-    divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
+    divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
     a * v.toFun x
   have hb : Continuous b :=
     (((Δ_g_with_boundary_continuous (I := I_hs) h v.smooth v.interior_support).sub
@@ -198,7 +199,7 @@ theorem integral_adjoint_test_eq_integral_chart
     change extChartAt I_hs α ((extChartAt I_hs α).symm y) ∈
       interior (extChartAt I_hs α).target
     rwa [hright]
-  have hdiv : divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X
+  have hdiv : divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X
         ((extChartAt I_hs α).symm y) =
       localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm y) := by
     rw [← divergence_g_eq_leviCivita_divergence_of_isInteriorPoint (I := I_hs) h X hi,
@@ -321,7 +322,7 @@ theorem integral_adjoint_chartPullback_eq_integral_euclidean
     (∫ x, U x *
       (ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
         tangentSectionAction (I := I_hs) X v.toFun x -
-        divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
+        divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
         a * v.toFun x) ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
       ∫ z in e '' interior (extChartAt I_hs α).target,
         ρ z * U (x z) *
@@ -377,7 +378,7 @@ theorem integral_adjoint_chartPullback_eq_neg_sum_integral
     (∫ x, H1ComplDirichletToLp q u x *
       (ΔGWithBoundary (I := I_hs) h test.smooth test.interior_support x -
         tangentSectionAction (I := I_hs) X test.toFun x -
-        divergence (I := I_hs) (leviCivitaConnectionOfMetric h) X x * test.toFun x -
+        divergence (I := I_hs) (leviCivitaConnection h) X x * test.toFun x -
         a * test.toFun x) ∂riemannianVolumeMeasure (I := I_hs) (M := M) h) =
       -(∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
         ((∑ j, A i j z * fderiv ℝ ψ z (EuclideanSpace.single j 1)) * ρ z -
@@ -409,7 +410,7 @@ theorem integral_mul_laplacian_chartPullback_eq_neg_sum_integral
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
-    (∫ x, H1ComplDirichletToLp q u x * laplacian (leviCivitaConnectionOfMetric h) h
+    (∫ x, H1ComplDirichletToLp q u x * laplacian (leviCivitaConnection h) h
       (chartPullback I_hs α ψ) x ∂riemannianVolumeMeasure (I := I_hs) (M := M) h) =
       -(∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
         ((∑ j, chartInvGramOnE (I := I_hs) h α i j ((toEuclidean (E := EuN)).symm z) *
@@ -420,12 +421,12 @@ theorem integral_mul_laplacian_chartPullback_eq_neg_sum_integral
   have he := integral_adjoint_chartPullback_eq_neg_sum_integral h α hΩ hΩc hΩs 0 0 u
     hψ hψc hψs
   have hleft : (∫ x, H1ComplDirichletToLp q u x *
-      laplacian (leviCivitaConnectionOfMetric h) h (chartPullback I_hs α ψ) x
+      laplacian (leviCivitaConnection h) h (chartPullback I_hs α ψ) x
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) h) =
       ∫ x, H1ComplDirichletToLp q u x *
         (ΔGWithBoundary (I := I_hs) h test.smooth test.interior_support x -
           tangentSectionAction (I := I_hs) 0 test.toFun x -
-          divergence (I := I_hs) (leviCivitaConnectionOfMetric h)
+          divergence (I := I_hs) (leviCivitaConnection h)
             (0 : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯) x * test.toFun x -
           0 * test.toFun x) ∂riemannianVolumeMeasure (I := I_hs) (M := M) h := by
     apply integral_congr_ae

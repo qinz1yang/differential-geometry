@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -38,9 +39,9 @@ private theorem tensorJet_succ_smooth_slots
       mvfderiv (I := I) (fun y => covDerivOfField g A a y (fun q => V q y)) x (X x) -
         ∑ p : Fin (a + 2), covDerivOfField g A a x
           (Function.update (fun q => V q x) p
-            ((leviCivitaConnectionOfMetric g) (fun y => V p y) x (X x))) := by
+            ((leviCivitaConnection g) (fun y => V p y) x (X x))) := by
   rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
-  exact nabla0SFun_eval_smooth_slots (leviCivitaConnectionOfMetric g) X V
+  exact nabla0SFun_eval_smooth_slots (leviCivitaConnection g) X V
     (covDerivOfField g A a) x
 
 end Slots

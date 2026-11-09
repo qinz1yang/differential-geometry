@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ noncomputable def driftSubPotentialAdjointCoefficient
       (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
     (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯ :=
   ⟨fun x => divergence (I := DriftSubPotential.I_half n)
-      (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y x + a x,
+      (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x,
     (leviCivita_divergence_contMDiff q Y).add a.contMDiff⟩
 
 noncomputable def dirichletDriftSubPotentialAdjoint
@@ -143,7 +144,7 @@ theorem norm_dirichletDriftSubPotentialForm_le_of_bound
     (hC : 0 ≤ C)
     (hcoeff : ∀ x : M,
       |divergence (I := DriftSubPotential.I_half n)
-          (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y x + a x| ≤ C) :
+          (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x| ≤ C) :
     ‖dirichletDriftSubPotentialForm q Y a‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
   calc
@@ -171,7 +172,7 @@ theorem norm_dirichletDriftSubPotential_le_of_bound
     (hC : 0 ≤ C)
     (hcoeff : ∀ x : M,
       |divergence (I := DriftSubPotential.I_half n)
-          (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y x + a x| ≤ C) :
+          (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x| ≤ C) :
     ‖dirichletDriftSubPotential q Y a‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
   exact (dirichletL2BilinearFormToHs_norm_le q
@@ -188,7 +189,7 @@ theorem dirichletDriftSubPotentialForm_apply
       inner ℝ (dirichletDirectionalDerivativeCLM q Y u) (H1ComplDirichletToLp q v) -
         inner ℝ (H1ComplDirichletToLp q u) (smoothMulLp q a (H1ComplDirichletToLp q v)) := by
   let b : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯ :=
-    ⟨divergence (I := DriftSubPotential.I_half n) (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y,
+    ⟨divergence (I := DriftSubPotential.I_half n) (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y,
       leviCivita_divergence_contMDiff q Y⟩
   have hsplit : smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)
       (H1ComplDirichletToLp q v) =
@@ -203,7 +204,7 @@ theorem dirichletDriftSubPotentialForm_apply
         (smoothMulLp q a (H1ComplDirichletToLp q v))] with x hcx hbx hax hsx
     rw [hsx, Pi.add_apply, hcx, hbx, hax]
     change (divergence (I := DriftSubPotential.I_half n)
-      (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y x + a x) *
+      (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x) *
         H1ComplDirichletToLp q v x = _
     exact add_mul _ _ _
   have hgreen := inner_dirichletDirectionalDerivativeCLM_add_inner q Y u v
@@ -295,7 +296,7 @@ theorem dirichletDriftSubPotentialForm_apply_smooth_right
     (v : SmoothScalarDirichlet q) :
     dirichletDriftSubPotentialForm q Y a u (smoothToH1ComplDirichlet q v) =
       -∫ x, u x * (tangentSectionAction (I := DriftSubPotential.I_half n) Y v.toFun x +
-        (divergence (I := DriftSubPotential.I_half n) (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y x + a x) *
+        (divergence (I := DriftSubPotential.I_half n) (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x) *
           v.toFun x) ∂riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q := by
   have hform (w : H1ComplDirichlet q) :
       dirichletDriftSubPotentialForm q Y a u w =
@@ -332,7 +333,7 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth_right
         (smoothToH1ComplDirichlet q v) =
       -∫ x, dirichletHsZeroEquivL2 q u x *
         (tangentSectionAction (I := DriftSubPotential.I_half n) Y v.toFun x +
-          (divergence (I := DriftSubPotential.I_half n) (leviCivitaConnectionOfMetric (I := DriftSubPotential.I_half n) q) Y x + a x) *
+          (divergence (I := DriftSubPotential.I_half n) (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x) *
             v.toFun x) ∂riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q := by
   rw [dirichletHsNegOneEquivH1Dual_driftSubPotential q Y a u,
     dirichletDriftSubPotentialForm_apply_smooth_right q Y a

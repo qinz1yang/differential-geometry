@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -39,7 +41,7 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
       let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
           (∞ : WithTop ℕ∞) := by
         simpa [cov, LeviCivita] using
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (M := M) g)
       let Ric := metricRicci (I := I) (M := M) g
       let nablaRic :=
@@ -67,7 +69,7 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
             (totalNabla0S_regularity (I := I) 2 (LeviCivita (I := I) g)
               (by
                 simpa [LeviCivita] using
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                  (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g))
               (metricRicci (I := I) (M := M) g))) x
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 (I := I) v w))) =
@@ -78,7 +80,7 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
             (totalNabla0S_regularity (I := I) 2 (LeviCivita (I := I) g)
               (by
                 simpa [LeviCivita] using
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                  (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g))
               (metricRicci (I := I) (M := M) g))) x
           (metricTraceInput (I := I) (basis i) (basis i) (vec2 (I := I) v w)) by

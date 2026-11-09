@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -1222,7 +1223,7 @@ theorem normalizedGradientRicciSoliton_potential_le_finrank_div_two_of_isLocalMi
   have hmetric : IsMetricCompatible (I := I)
       (LeviCivita (I := I) g) g := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap : 0 ≤ ΔG (I := I) g f o := by
     have hlap' : 0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g f o :=
       laplacian_nonneg_at_spatial_min_of_metricCompatible

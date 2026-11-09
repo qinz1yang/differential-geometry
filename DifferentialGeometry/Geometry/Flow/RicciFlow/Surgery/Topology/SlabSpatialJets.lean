@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.LocalExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -44,7 +45,7 @@ theorem MetricSmoothUpTo.exists_covariantComponent_extension
     let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
     let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
     let frame := e.localFrame b
-    let chr := fun x => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef)
+    let chr := fun x => christoffelSymbolInFrame (leviCivitaConnection gRef)
       frame (e.isLocalFrameOn_localFrame_baseSet ThreeModel 1 b) x
     ∃ U : Set P.Carrier, IsOpen U ∧ p ∈ U ∧ U ⊆ e.baseSet ∧
       ∃ V : Set ℝ, IsOpen V ∧ t ∈ V ∧

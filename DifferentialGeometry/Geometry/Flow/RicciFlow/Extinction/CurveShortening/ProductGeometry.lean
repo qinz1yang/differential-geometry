@@ -178,11 +178,11 @@ theorem leviCivita_apply_const_scaleEuclidean (c : ℝ) (hc : 0 < c) (a : ℝ) :
     rw [h0, ← map_zero (B y)]
     exact IsCoercive.sharp_apply hco 0
   rw [hzero] at hkey
-  rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnectionOfMetric]
+  rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   exact (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) y).injective
     (by rw [map_zero]; exact hkey)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) :
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞

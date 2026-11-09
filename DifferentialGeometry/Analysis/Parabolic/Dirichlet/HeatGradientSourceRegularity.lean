@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatMixedTimeSpatialRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -103,8 +104,8 @@ theorem exists_spatial_weak_derivative_gradient_source_of_heat_timeH1
   classical
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   obtain ⟨K, hK⟩ := exists_local_third_weak_derivative_of_heat_timeH1
     hG hT hreg q hCg hequiv Cv hCv0 hCvtop hvol α hΩ hΩc hΩs
     hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv Df hDf H hH

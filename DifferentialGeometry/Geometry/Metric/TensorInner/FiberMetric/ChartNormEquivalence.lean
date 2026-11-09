@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Je
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem chartCovModelRevUnif_iter (g : SmoothRiemannianMetric I M) (c : M) {K : 
       rw [show j + (k + 1) + 1 = j + 1 + k + 1 by omega]
     have hR : ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) *
         ‖iteratedFDerivWithin ℝ i (connectionEndomorphismInChartL
-          (leviCivitaConnectionOfMetric g) c)
+          (leviCivitaConnection g) c)
           ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ *
         ‖iteratedFDerivWithin ℝ (k - i) (tensor0SModelInChart (s + j) c
           (iteratedMetricCovariantDerivative g s T j))
@@ -89,7 +90,7 @@ theorem chartCovModelRevUnif_iter (g : SmoothRiemannianMetric I M) (c : M) {K : 
       refine Finset.sum_le_sum (fun i hi => ?_)
       have hi' : i ≤ k := by simp at hi; omega
       have hΓi : ‖iteratedFDerivWithin ℝ i (connectionEndomorphismInChartL
-          (leviCivitaConnectionOfMetric g) c)
+          (leviCivitaConnection g) c)
           ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ ≤ MΓ := by
         rw [iteratedFDerivWithin_of_isOpen i hV hyV]
         exact hΓ i hi' y hy

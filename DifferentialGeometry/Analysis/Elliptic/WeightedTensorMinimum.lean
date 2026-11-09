@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Fi
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 public import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -105,11 +107,11 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   obtain ⟨V, hV, hcovV⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x v
   let phi : M → Real := fun y => B y (vec2 (I := I) (V y) (V y))
@@ -155,7 +157,7 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) cov
       (by
         simpa [cov, LeviCivita] using
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
             (I := I) (M := M) g)) Y V x
   have hslots : ∀ U W : TangentSpace I x,
       nabla2B x (metricTraceInput (I := I) U W (vec2 (I := I) v v)) =

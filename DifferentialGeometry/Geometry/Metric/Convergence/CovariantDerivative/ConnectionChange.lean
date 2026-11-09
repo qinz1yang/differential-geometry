@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDer
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
 public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -170,8 +171,8 @@ theorem diffStep_norm_le
       (s : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (s + 1)) *
         Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
           (connectionDifferenceTensorAt (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x)) *
         Real.sqrt (normSq0S (I := I) g₂ x s (S x)) := by
   classical
   have : IsManifold I 1 M :=
@@ -208,8 +209,8 @@ theorem diffStep_norm_le
     intro i; rw [hON i i]; simp
   set NA := Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
     (connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNA
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) with hNA
   set NS := Real.sqrt (normSq0S (I := I) g₂ x s (S x)) with hNS
   have hNSnn : 0 ≤ NS := Real.sqrt_nonneg _
   set B : ℝ := (s : ℝ) * NA * NS with hB
@@ -229,52 +230,52 @@ theorem diffStep_norm_le
     have hterm : ∀ a : Fin s,
         |(S x) (Function.update (fun a' : Fin s => basis (φ a'.succ)) a
             (((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x)
               (basis (φ a.succ))) (basis (φ 0))))| ≤ NA * NS := by
       intro a
       have hins_le :
           Real.sqrt (g₂.inner x
             (((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x)
               (basis (φ a.succ))) (basis (φ 0)))
             (((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x)
               (basis (φ a.succ))) (basis (φ 0)))) ≤ NA := by
         have h := connectionDifferenceVec_norm_le (I := I) g₂
-          (leviCivitaConnectionOfMetric (I := I) g₁)
-          (leviCivitaConnectionOfMetric (I := I) g₂)
+          (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂)
           (basis (φ 0)) (basis (φ a.succ))
         rw [hbnorm (φ 0), hbnorm (φ a.succ), mul_one, mul_one, ← hNA] at h
         exact h
       have hcs := abs_apply_le_sqrt_normSq0S (I := I) g₂ x s basis hON (S x)
         (Function.update (fun a' : Fin s => basis (φ a'.succ)) a
           (((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x)
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x)
             (basis (φ a.succ))) (basis (φ 0))))
       have hprod :
           (∏ b : Fin s, Real.sqrt (g₂.inner x
               ((Function.update (fun a' : Fin s => basis (φ a'.succ)) a
                 (((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x)
                   (basis (φ a.succ))) (basis (φ 0)))) b)
               ((Function.update (fun a' : Fin s => basis (φ a'.succ)) a
                 (((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x)
                   (basis (φ a.succ))) (basis (φ 0)))) b)))
             = Real.sqrt (g₂.inner x
               (((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x)
                 (basis (φ a.succ))) (basis (φ 0)))
               (((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x)
                 (basis (φ a.succ))) (basis (φ 0)))) := by
         rw [Finset.prod_eq_single a
           (fun b _ hb => by rw [Function.update_of_ne hb]; exact hbnorm (φ b.succ))
@@ -283,25 +284,25 @@ theorem diffStep_norm_le
       calc
         |(S x) (Function.update (fun a' : Fin s => basis (φ a'.succ)) a
             (((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x)
               (basis (φ a.succ))) (basis (φ 0))))|
             ≤ NS * Real.sqrt (g₂.inner x
               (((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x)
                 (basis (φ a.succ))) (basis (φ 0)))
               (((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x)
                 (basis (φ a.succ))) (basis (φ 0)))) := hcs
         _ ≤ NS * NA := mul_le_mul_of_nonneg_left hins_le hNSnn
         _ = NA * NS := by ring
     calc (∑ a : Fin s,
             |(S x) (Function.update (fun a' : Fin s => basis (φ a'.succ)) a
                 (((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x)
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x)
                   (basis (φ a.succ))) (basis (φ 0))))|)
           ≤ ∑ _a : Fin s, NA * NS := Finset.sum_le_sum (fun a _ => hterm a)
       _ = B := by
@@ -406,8 +407,8 @@ private theorem metricCovDeriv_self_one_zero (g : SmoothRiemannianMetric I M) (x
   have hbase : metricCovDeriv (I := I) g g 0 = metricTensorField (I := I) g := rfl
   conv_lhs => rw [hw]
   erw [metricCovDeriv_one_apply_section (I := I) g g X x (Fin.tail w), hbase,
-    nabla_metric_zero (I := I) (leviCivitaConnectionOfMetric (I := I) g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) X x]
+    nabla_metric_zero (I := I) (leviCivitaConnection (I := I) g) g
+      (leviCivitaConnection_isMetricCompatible (I := I) g) X x]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -442,16 +443,16 @@ theorem diffStep_jet_one_le
   have hconn :
       Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
           (connectionDifferenceTensorAt (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x)) ≤
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x)) ≤
         (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * Λ') := by
-    rw [connectionDifferenceTensor_normSqRS_swap g₂ (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x]
+    rw [connectionDifferenceTensor_normSqRS_swap g₂ (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x]
     calc
       Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
             (connectionDifferenceTensorAt (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₂)
-              (leviCivitaConnectionOfMetric (I := I) g₁) x))
+              (leviCivitaConnection (I := I) g₂)
+              (leviCivitaConnection (I := I) g₁) x))
           ≤ (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * metricDerivNorm (I := I) 1 g₂ g₁ g₁ x) :=
             lcDiff_norm_le (I := I) g₁ g₂ hEq hx
       _ = (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * metricCovDerivNorm (I := I) 1 g₂ g₁ x) := by
@@ -489,8 +490,8 @@ theorem covStepDiff_norm_le
         (CA * Real.sqrt (normSq0S (I := I) g₂ x s (S x)) +
           Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
             (connectionDifferenceTensorAt (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x)) *
             Real.sqrt (normSq0S (I := I) g₂ x (s + 1)
               (covStep (I := I) g₂ s S x))) := by
   classical
@@ -534,8 +535,8 @@ theorem covStepDiff_norm_le
     intro i; rw [hON i i]; simp
   set NA := Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
     (connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNA
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) with hNA
   set NS := Real.sqrt (normSq0S (I := I) g₂ x s (S x)) with hNS
   set NcovS := Real.sqrt (normSq0S (I := I) g₂ x (s + 1) (covStep (I := I) g₂ s S x)) with hNcovS
   have hNAnn : 0 ≤ NA := Real.sqrt_nonneg _
@@ -619,26 +620,26 @@ theorem covStepDiff_norm_le
         |(covStep (I := I) g₂ s S x)
             (Fin.cons (Wsec x) (Function.update (fun b : Fin s => Zsec b x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x (Zsec a x)) (Vsec x))))|
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x (Zsec a x)) (Vsec x))))|
           ≤ NcovS * NA := by
       intro a
       set tup : Fin (s + 1) → TangentSpace I x :=
         Fin.cons (Wsec x) (Function.update (fun b : Fin s => Zsec b x) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x (Zsec a x)) (Vsec x))) with htup
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x (Zsec a x)) (Vsec x))) with htup
       have hcs := abs_apply_le_sqrt_normSq0S (I := I) g₂ x (s + 1) basis hON
         (covStep (I := I) g₂ s S x) tup
       have hprodY :
           (∏ b : Fin (s + 1), Real.sqrt (g₂.inner x (tup b) (tup b)))
             = Real.sqrt (g₂.inner x
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x (Zsec a x)) (Vsec x))
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x (Zsec a x)) (Vsec x))
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x (Zsec a x)) (Vsec x))) := by
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x (Zsec a x)) (Vsec x))) := by
         rw [htup, Fin.prod_univ_succ, Fin.cons_zero, hWval, hbnorm (φ 0), one_mul]
         simp only [Fin.cons_succ]
         rw [Finset.prod_eq_single a
@@ -647,8 +648,8 @@ theorem covStepDiff_norm_le
       rw [hprodY, ← hNcovS] at hcs
       refine le_trans hcs (mul_le_mul_of_nonneg_left ?_ hNcovS_nn)
       have h := connectionDifferenceVec_norm_le (I := I) g₂
-        (leviCivitaConnectionOfMetric (I := I) g₁)
-        (leviCivitaConnectionOfMetric (I := I) g₂)
+        (leviCivitaConnection (I := I) g₁)
+        (leviCivitaConnection (I := I) g₂)
         (basis (φ (Fin.succ 0))) (basis (φ a.succ.succ))
       simpa only [hZval, hVval, hbnorm, mul_one, ← hNA] using h
     rw [sub_eq_add_neg]
@@ -719,16 +720,16 @@ theorem covStepDiff_jet_le
   have hconn :
       Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
           (connectionDifferenceTensorAt (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x)) ≤
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x)) ≤
         (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * Λ') := by
-    rw [connectionDifferenceTensor_normSqRS_swap g₂ (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x]
+    rw [connectionDifferenceTensor_normSqRS_swap g₂ (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x]
     calc
       Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
             (connectionDifferenceTensorAt (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₂)
-              (leviCivitaConnectionOfMetric (I := I) g₁) x))
+              (leviCivitaConnection (I := I) g₂)
+              (leviCivitaConnection (I := I) g₁) x))
           ≤ (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * metricDerivNorm (I := I) 1 g₂ g₁ g₁ x) :=
             lcDiff_norm_le (I := I) g₁ g₂ hEq hx
       _ = (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * metricCovDerivNorm (I := I) 1 g₂ g₁ x) := by
@@ -743,8 +744,8 @@ theorem covStepDiff_jet_le
   set NcovS := Real.sqrt (normSq0S (I := I) g₂ x (s + 1) (covStep (I := I) g₂ s S x)) with hNcovS
   set NA := Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
     (connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNAdef
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) with hNAdef
   have hNSnn : 0 ≤ NS := Real.sqrt_nonneg _
   have hNcovS_nn : 0 ≤ NcovS := Real.sqrt_nonneg _
   have hDnn : 0 ≤ (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * Λ') := by positivity

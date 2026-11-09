@@ -1,15 +1,16 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -23,7 +24,7 @@ open scoped Manifold ContDiff Topology
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
+variable [FiniteDimensional Real E] [completeSpaceE : CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -460,13 +461,14 @@ private theorem localFrame_coeff_eq_sum_localInvMetric_inner {ι : Type*} [Finty
   rw [hflat l, g.symm x V (e.localFrame b l x)]
 
 omit [SigmaCompactSpace M] [T2Space M] in
+omit completeSpaceE in
 private theorem lc_christoffel_eq_koszul_sum {ι : Type*} [Fintype ι]
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
     (g : SmoothRiemannianMetric I M) {x : M} (hx : x ∈ e.baseSet)
     (i j k : ι) :
     e.localFrameCoeff I b k x
-        ((leviCivitaConnectionOfMetric (I := I) g (e.localFrame b j) x)
+        ((leviCivitaConnection (I := I) g (e.localFrame b j) x)
           (e.localFrame b i x)) =
       (1 / 2 : Real) *
         ∑ l : ι,
@@ -474,7 +476,7 @@ private theorem lc_christoffel_eq_koszul_sum {ι : Type*} [Fintype ι]
             koszulScalar (I := I) g (e.localFrame b i) (e.localFrame b j)
               (e.localFrame b l) x := by
   let A : TangentSpace I x :=
-    (leviCivitaConnectionOfMetric (I := I) g (e.localFrame b j) x)
+    (leviCivitaConnection (I := I) g (e.localFrame b j) x)
       (e.localFrame b i x)
   have hcoeff := localFrame_coeff_eq_sum_localInvMetric_inner
     (I := I) e b g hx k A
@@ -488,7 +490,7 @@ private theorem lc_christoffel_eq_koszul_sum {ι : Type*} [Fintype ι]
     have hi := (localFrame_contMDiffAt (I := I) e b hx i).mdifferentiableAt (by simp)
     have hj := (localFrame_contMDiffAt (I := I) e b hx j).mdifferentiableAt (by simp)
     have hl := (localFrame_contMDiffAt (I := I) e b hx l).mdifferentiableAt (by simp)
-    have hKos := leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    have hKos := leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g (e.localFrame b i) (e.localFrame b j)
       (e.localFrame b l) x hi hj hl
     calc
@@ -521,7 +523,7 @@ private theorem lc_christoffel_eq_koszul_sum {ι : Type*} [Fintype ι]
           ring
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_christoffel_contMDiffOn {ι : Type*} [Finite ι]
+theorem leviCivitaConnection_christoffel_contMDiffOn {ι : Type*} [Finite ι]
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
     (g : SmoothRiemannianMetric I M)
@@ -529,7 +531,7 @@ theorem leviCivitaConnectionOfMetric_christoffel_contMDiffOn {ι : Type*} [Finit
     ContMDiffOn I 𝓘(Real, Real) ∞
       (fun y : M =>
         e.localFrameCoeff I b k y
-          ((leviCivitaConnectionOfMetric (I := I) g (e.localFrame b j) y)
+          ((leviCivitaConnection (I := I) g (e.localFrame b j) y)
             (e.localFrame b i y))) u := by
   intro x hx
   have hxbase : x ∈ e.baseSet := hbase hx
@@ -547,7 +549,7 @@ theorem leviCivitaConnectionOfMetric_christoffel_contMDiffOn {ι : Type*} [Finit
   have heq :
       (fun y : M =>
         e.localFrameCoeff I b k y
-          ((leviCivitaConnectionOfMetric (I := I) g (e.localFrame b j) y)
+          ((leviCivitaConnection (I := I) g (e.localFrame b j) y)
             (e.localFrame b i y))) =ᶠ[𝓝 x]
       fun y : M =>
         (1 / 2 : Real) *

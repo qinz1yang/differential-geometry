@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergenceGradient
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -98,8 +99,8 @@ theorem exists_local_weak_gradient_equation_of_metric_divergence_equation
     exact ht.restrict hΩ₀ hsub
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   let O := D.regular ×ˢ W
   let V := Ioo c d ×ˢ Ω₀

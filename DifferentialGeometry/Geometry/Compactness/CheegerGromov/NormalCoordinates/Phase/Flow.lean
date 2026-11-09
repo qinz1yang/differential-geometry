@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
 public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -46,7 +47,7 @@ noncomputable def normalAccel
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   exact -tangentSpaceModelContinuousLinearEquiv
     (I := modelWithCornersSelf Real E) z.1
-    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
       (I := modelWithCornersSelf Real E) (normalTotal (I := I) Y x)
       (constantModelVectorField z.2) z.1)
       ((tangentSpaceModelContinuousLinearEquiv
@@ -59,20 +60,12 @@ omit [NeZero (Module.finrank ℝ E)] in
   unfold normalAccel
   change -tangentSpaceModelContinuousLinearEquiv
     (I := modelWithCornersSelf Real E) (0 : E)
-    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
       (I := modelWithCornersSelf Real E) (normalTotal (I := I) Y x)
       (constantModelVectorField (0 : E)) (0 : E))
       ((tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) (0 : E)).symm (0 : E))) = 0
-  rw [DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_apply]
-  have hz :
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt (I := 𝓘(Real, E))
-        (normalTotal (I := I) Y x) (constantModelVectorField (0 : E))
-        (0 : E)
-        ((tangentSpaceModelContinuousLinearEquiv
-          (I := modelWithCornersSelf Real E) (0 : E)).symm (0 : E)) = 0 :=
-    ContinuousLinearMap.map_zero _
-  rw [hz, map_zero, neg_zero]
+  simp only [map_zero, neg_zero]
 
 def normalPhaseBox (r : Real) (R : ℝ≥0) : Set (E × E) :=
   {z | z.1 ∈ Metric.ball (0 : E) r ∧ ‖z.2‖ ≤ (R : Real)}

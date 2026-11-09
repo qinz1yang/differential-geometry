@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.MaximumPrinciple.SystemRank
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -91,8 +92,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
       { metric := fun q => g (q + a)
         connection := fun q => LeviCivita (g (q + a))
         metricCompatible := fun q => by
-          rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-          exact leviCivitaConnectionOfMetric_isMetricCompatible (g (q + a)) }
+          rw [LeviCivita_eq_leviCivitaConnection]
+          exact leviCivitaConnection_isMetricCompatible (g (q + a)) }
     have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
         (fun p : ℝ × M => (p.1 + a, p.2)) :=
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
@@ -382,8 +383,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     { metric := g
       connection := fun q => LeviCivita (g q)
       metricCompatible := fun q => by
-        rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-        exact leviCivitaConnectionOfMetric_isMetricCompatible (g q) }
+        rw [LeviCivita_eq_leviCivitaConnection]
+        exact leviCivitaConnection_isMetricCompatible (g q) }
   let A' : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun z : M ↦ V z →L[ℝ] V z)⟯ :=
     fun q => if q ∈ Icc 0 T then A q else 0
   have hAeq : ∀ q ∈ Icc 0 T, A' q = A q := fun _ hq => ite_eq_left hq

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -72,9 +74,9 @@ theorem metricCovDeriv_one_pullback_sections
   intro a _
   rw [Diffeomorph.pullbackMetric_inner]
   let covL : TangentSpace I x :=
-    ((leviCivitaConnectionOfMetric (I := I) refPb) (fun p : M => V a p) x) (X x)
+    ((leviCivitaConnection (I := I) refPb) (fun p : M => V a p) x) (X x)
   let covR : TangentSpace I (Phi x) :=
-    ((leviCivitaConnectionOfMetric (I := I) gRef)
+    ((leviCivitaConnection (I := I) gRef)
       (fun p : N => pushFwdSection (I := I) Phi (V a) p) (Phi x))
       (pushFwdSection (I := I) Phi X (Phi x))
   have hcov : mfderiv I I (Phi : M -> N) x covL = covR := by
@@ -142,13 +144,13 @@ theorem metricCovDeriv_succ_eval_smooth_slots'
         ∑ p : Fin (a + 2),
           metricCovDeriv (I := I) h gRef a x
             (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                   (fun y : M => V p y) x) (X x))) := by
   rw [metricCovDeriv_succ, metricCovDerivStep_apply,
     Tensor0SBundle.totalNabla0SFun_apply_section]
   exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) gRef) X V
+    (leviCivitaConnection (I := I) gRef) X V
     (metricCovDeriv (I := I) h gRef a) x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
@@ -172,13 +174,13 @@ private theorem covDerivOfField_succ_eval_smooth_slots
         ∑ p : Fin (a + 2),
           covDerivOfField (I := I) gRef A0 a x
             (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                   (fun y : M => V p y) x) (X x))) := by
   rw [covDerivOfField_succ, metricCovDerivStep_apply,
     Tensor0SBundle.totalNabla0SFun_apply_section]
   exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) gRef) X V
+    (leviCivitaConnection (I := I) gRef) X V
     (covDerivOfField (I := I) gRef A0 a) x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
@@ -277,24 +279,24 @@ theorem metricCovDeriv_pullback
             (∑ p : Fin (a + 2),
               metricCovDeriv (I := I) hPb refPb a x
                 (Function.update (fun q : Fin (a + 2) => V q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) refPb)
+                  (((leviCivitaConnection (I := I) refPb)
                       (fun y : M => V p y) x) (X x)))) =
               ∑ p : Fin (a + 2),
                 metricCovDeriv (I := I) h gRef a (Phi x)
                   (Function.update
                     (fun q : Fin (a + 2) =>
                       pushFwdSection (I := I) Phi (V q) (Phi x)) p
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                         (fun z : N => pushFwdSection (I := I) Phi (V p) z)
                         (Phi x))
                       (pushFwdSection (I := I) Phi X (Phi x)))) := by
           apply Finset.sum_congr rfl
           intro p _
           let covL : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) refPb)
+            ((leviCivitaConnection (I := I) refPb)
               (fun y : M => V p y) x) (X x)
           let covR : TangentSpace I (Phi x) :=
-            ((leviCivitaConnectionOfMetric (I := I) gRef)
+            ((leviCivitaConnection (I := I) gRef)
               (fun z : N => pushFwdSection (I := I) Phi (V p) z) (Phi x))
               (pushFwdSection (I := I) Phi X (Phi x))
           have hcov : mfderiv I I (Phi : M -> N) x covL = covR := by
@@ -440,24 +442,24 @@ theorem covDerivOfField_pullback
             (∑ p : Fin (a + 2),
               covDerivOfField (I := I) refPb A0M a x
                 (Function.update (fun q : Fin (a + 2) => V q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) refPb)
+                  (((leviCivitaConnection (I := I) refPb)
                       (fun y : M => V p y) x) (X x)))) =
               ∑ p : Fin (a + 2),
                 covDerivOfField (I := I) gRef A0N a (Phi x)
                   (Function.update
                     (fun q : Fin (a + 2) =>
                       pushFwdSection (I := I) Phi (V q) (Phi x)) p
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                         (fun z : N => pushFwdSection (I := I) Phi (V p) z)
                         (Phi x))
                       (pushFwdSection (I := I) Phi X (Phi x)))) := by
           apply Finset.sum_congr rfl
           intro p _
           let covL : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) refPb)
+            ((leviCivitaConnection (I := I) refPb)
               (fun y : M => V p y) x) (X x)
           let covR : TangentSpace I (Phi x) :=
-            ((leviCivitaConnectionOfMetric (I := I) gRef)
+            ((leviCivitaConnection (I := I) gRef)
               (fun z : N => pushFwdSection (I := I) Phi (V p) z) (Phi x))
               (pushFwdSection (I := I) Phi X (Phi x))
           have hcov : mfderiv I I (Phi : M -> N) x covL = covR := by
@@ -518,8 +520,8 @@ theorem ricciSection_eq_ricciTensor
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
         (I := I) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g) x (vec2 (I := I) v w)
       = ricciTensor (I := I) g x v w := by
   rw [DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection_apply]
@@ -589,12 +591,12 @@ theorem ricciSection_pullback
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (y : M) (slots : Fin 2 → TangentSpace I y) :
     CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+        (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
           (Diffeomorph.pullbackMetric (I := I) g Φ)) y slots
       = CovariantDerivative.ricciSection (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
           (Φ y) (fun q : Fin 2 => mfderiv I I (Φ : M → N) y (slots q)) := by
   have hLHS := ricciSection_eq_ricciTensor (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ)
     y (slots 0) (slots 1)

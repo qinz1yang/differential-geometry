@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -39,12 +41,12 @@ theorem ricciSection_restrictOpen
     [IsManifold I 1 U] [hManifoldU : IsManifold I ((∞ : WithTop ℕ∞) + 1) U]
     (x : U) (slots : Fin 2 → TangentSpace I x) :
     CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) (g.restrictOpen (I := I) U))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+        (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
           (g.restrictOpen (I := I) U)) x slots
       = CovariantDerivative.ricciSection (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
           (x : M) slots := by
   let _ := hManifoldU
   simpa only [metricRicci, metricCov, mfderiv_subtype_val_apply] using
@@ -67,22 +69,22 @@ theorem ricCovTower_restrictOpen
   let slotsUCoe : Fin (s + 2) → TangentSpace I (x : M) := fun i => slotsU i
   have hrestrict := covDerivOfField_restrictOpen (I := I) g U
     (CovariantDerivative.ricciSection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) (g.restrictOpen (I := I) U))
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+      (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
         (g.restrictOpen (I := I) U)))
     (CovariantDerivative.ricciSection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g))
+      (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
     (ricciSection_restrictOpen (I := I) g U) s x slotsU
   change covDerivOfField (I := I) (g.restrictOpen (I := I) U)
       (CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) (g.restrictOpen (I := I) U))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+        (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
           (g.restrictOpen (I := I) U))) s x slotsU =
     covDerivOfField (I := I) g
       (CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g))
+        (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
       s (x : M) slotsUCoe at hrestrict
   have hslots : slotsUCoe = slotsCovM := by
     funext i
@@ -93,13 +95,13 @@ theorem ricCovTower_restrictOpen
   change
     (iterCov (I := I) (g.restrictOpen (I := I) U) 2
       (CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) (g.restrictOpen (I := I) U))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+        (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
           (g.restrictOpen (I := I) U))) s x) slots =
       (iterCov (I := I) g 2
         (CovariantDerivative.ricciSection (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g))
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
         s (x : M)) slotsM
   convert hrestrict using 2 <;>
     funext i

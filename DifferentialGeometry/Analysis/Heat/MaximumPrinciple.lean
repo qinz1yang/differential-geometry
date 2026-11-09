@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentif
 public import DifferentialGeometry.Geometry.Operator.HessianExtrema
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem weak_maximum_principle_of_closed
     { metric := fun _ => g
       connection := fun _ => DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g
       metricCompatible := fun _ =>
-        DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+        DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
           (I := I) g }
   have hnonneg : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x : M, 0 ≤ -u t x := by
     refine DifferentialGeometry.Analysis.Parabolic.strict_barrier_nonnegative_of_positive_time_interior

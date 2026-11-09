@@ -193,7 +193,7 @@ end AbstractBound
 section OrthoBasisFrame
 
 omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem exists_orthoBasisFrameAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M) :

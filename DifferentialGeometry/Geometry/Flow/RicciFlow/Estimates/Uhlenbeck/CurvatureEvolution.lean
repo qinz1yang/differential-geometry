@@ -30,6 +30,8 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -86,7 +88,7 @@ theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (S.family.connection t) (1 : WithTop ℕ∞) := by
     simpa [SolutionFamily.connection, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) (S.base.metric t)
   rw [solutionCurvatureComponents_apply, hvec,
     solution_rm04LowersRm13At S t x₀

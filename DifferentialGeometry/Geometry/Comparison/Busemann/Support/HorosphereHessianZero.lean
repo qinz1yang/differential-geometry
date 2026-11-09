@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HessianEnergyDecay
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
 public import DifferentialGeometry.Analysis.Calculus.MonotoneEnergyDecay
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -39,9 +41,9 @@ private theorem levi_hessian_apply (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) (v w : TangentSpace I x) :
     leviHessSec (I := I) g f hf x (vec2 (I := I) v w) = hessFun (I := I) g f x v w := by
   rw [hessFun_eq_cov_grad (I := I) g hf x v w]
-  exact hessSec_inner_cov (I := I) (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
-    g (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) f hf x v w
+  exact hessSec_inner_cov (I := I) (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
+    g (leviCivitaConnection_isMetricCompatible (I := I) g) f hf x v w
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem hessian_diagonal_continuous_at_on (g : SmoothRiemannianMetric I M)

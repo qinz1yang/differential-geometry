@@ -279,7 +279,7 @@ theorem CurvatureContraction.ds_eval
     rw [CurvatureTensorKind.field_succ, covStep_apply]
     dsimp only [Z] at hhead
     erw [hhead]
-    simp only [LeviCivita_eq_leviCivitaConnectionOfMetric] at hten
+    simp only [LeviCivita_eq_leviCivitaConnection] at hten
     change c.ds G.metric (fun y τ => f y τ * wp k y τ) x t - _ = _
     rw [hprod]
     change c.ds G.metric f x t = _ at hten
@@ -317,7 +317,7 @@ theorem CurvatureContraction.ds_eval
     rw [CurvatureTensorKind.field_succ, covStep_apply]
     dsimp only [Z] at hhead
     erw [hhead]
-    simp only [LeviCivita_eq_leviCivitaConnectionOfMetric] at hh
+    simp only [LeviCivita_eq_leviCivitaConnection] at hh
     rw [Finset.sum_map_toList]
     erw [hh]
     congr 1

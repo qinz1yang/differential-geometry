@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ theorem gradientFun_metricInner_self_eq_zero_of_covariantDerivative_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (V : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hV : ∀ W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
-      (leviCivitaConnectionOfMetric g (fun y => V y) x) (W x) = 0) :
+      (leviCivitaConnection g (fun y => V y) x) (W x) = 0) :
     gradientFun (I := I) g (fun y => g.inner y (V y) (V y)) x = 0 := by
   apply gradientFun_eq_zero_of_mfderiv_eq_zero
   ext z
@@ -35,9 +36,9 @@ theorem gradientFun_metricInner_self_eq_zero_of_covariantDerivative_eq_zero
     (fun y => g.inner y (V y) (V y)) x z = 0
   obtain ⟨W, hW, _⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply
-      (I := I) (leviCivitaConnectionOfMetric g) x z
+      (I := I) (leviCivitaConnection g) x z
   have hm := IsMetricCompatible.mvfderiv_inner
-    (leviCivitaConnectionOfMetric_isMetricCompatible g) (x := x) (W x)
+    (leviCivitaConnection_isMetricCompatible g) (x := x) (W x)
     (V.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
     (V.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
   rw [hV W] at hm

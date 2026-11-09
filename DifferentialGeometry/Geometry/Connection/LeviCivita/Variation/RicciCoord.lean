@@ -9,7 +9,6 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 

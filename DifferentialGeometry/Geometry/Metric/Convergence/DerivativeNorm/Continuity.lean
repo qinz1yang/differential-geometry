@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodF
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ private theorem metricCovDeriv_frame_eq {d : ℕ}
     (hU : IsOpen U) {x : M} (hx : x ∈ U) (n : Fin (a + 2) → Fin d) :
     metricCovDeriv g gRef a x (fun k => frame (n k) x) =
       iterCovComp (I := I) frame
-        (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef) frame hframe y)
+        (fun y => christoffelSymbolInFrame (leviCivitaConnection gRef) frame hframe y)
         (frameComp0S (metricTensorField g) frame) a x (fun k => n (acEquiv a k)) := by
   rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]

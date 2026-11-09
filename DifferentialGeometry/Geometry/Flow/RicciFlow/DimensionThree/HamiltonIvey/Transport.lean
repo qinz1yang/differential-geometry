@@ -76,7 +76,7 @@ lemma uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule
   · intro u v y z
     exact hform.bianchi _ _ _ _
 
-omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem fiberInner_compUhlenbeck_isometry
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))

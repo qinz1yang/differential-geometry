@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -63,7 +65,7 @@ theorem laplacianAt_inner0S_eq_inner_roughLap_flowG_of_flat
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       ((flowG (I := I) S).connection t) (∞ : WithTop ℕ∞) := by
     simpa [flowG, SolutionFamily.connection] using
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (S.base.metric t))
   simpa [flowG] using
     laplacianAt_inner0S_eq_inner_roughLap_of_flat (I := I)

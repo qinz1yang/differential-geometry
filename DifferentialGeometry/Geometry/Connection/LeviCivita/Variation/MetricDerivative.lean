@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 

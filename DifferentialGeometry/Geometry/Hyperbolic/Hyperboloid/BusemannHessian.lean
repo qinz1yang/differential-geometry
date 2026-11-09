@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 
 @[expose] public section
 
@@ -282,10 +283,7 @@ theorem hessFun_mul_log_time_sub_inner_scaleMetric
       (fun y => Real.log (y.time - inner ℝ (ξ : E) y.space)) x v w =
       Geometry.Operator.hessFun riemannianMetric
         (fun y => Real.log (y.time - inner ℝ (ξ : E) y.space)) x v w := by
-    rw [Geometry.Connection.hessFun_eq_abstract _ hf,
-      Geometry.Connection.hessFun_eq_abstract _ hf]
-    simp only [Geometry.Connection.abstractHessian, Geometry.Connection.LeviCivita,
-      Geometry.Connection.lcConn_scaleMetric]
+    rw [Geometry.Operator.hessFun_scaleMetric]
   change Geometry.Operator.hessFun
     (scaleMetric (c ^ 2) (sq_pos_of_pos hc) riemannianMetric)
     (c • (fun y => Real.log (y.time - inner ℝ (ξ : E) y.space))) x v w = _

@@ -289,7 +289,7 @@ theorem solutionOfMetric_metric {D : DifferentialGeometry.Geometry.Curvature.Rea
     (g : Real -> SmoothRiemannianMetric I M) (s : Real) :
     (solutionOfMetric (I := I) (D := D) g).base.metric s = g s := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [CompleteSpace E] in
 theorem christoffel_symbol_in_frame_eq_solution_metric_christoffel
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} {u : Set M}
@@ -315,7 +315,7 @@ def christoffelDiffSpeed
       christoffelEvolutionRHSInFrame (M := M) (gInv₁ x) (nablaRic₁ x) t x i j k -
         christoffelEvolutionRHSInFrame (M := M) (gInv₂ x) (nablaRic₂ x) t x i j k)
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [CompleteSpace E] in
 theorem gamma_of_fields
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (g₁ g₂ : Real -> SmoothRiemannianMetric I M)

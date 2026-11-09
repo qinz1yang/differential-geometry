@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DimensionZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Comparison
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ theorem redLength_time_deriv_add_laplacian_lower_test
   have hcov : IsMetricCompatible (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
       (S.base.metric (T - tau)) := by
     simpa only [LeviCivita] using
-      leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (S.base.metric (T - tau))
+      leviCivitaConnection_isMetricCompatible (I := I) (S.base.metric (T - tau))
   have hlap := laplacian_le_of_isLocalMin_sub
     (LeviCivita (I := I) (S.base.metric (T - tau))) (S.base.metric (T - tau)) hcov
     BoundarylessManifold.isInteriorPoint hPhiAt hphi hspace

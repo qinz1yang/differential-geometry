@@ -39,7 +39,7 @@ def metricCompInFrame
   (S.family.metric t).inner x (frame i x) (frame j x)
 
 omit [Fintype Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem metricCompInFrame_apply
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -172,7 +172,7 @@ def SymmetricInverseMetricComponentsInFrameOn
       Prop :=
   forall t x i j, gInv t x i j = gInv t x j i
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem gInv_symm [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

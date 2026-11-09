@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Convergence.Components
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -48,11 +50,11 @@ theorem tower_bound_to_intrinsic
     (hbound :
       compL2 (iterCovComp (I := I) frame
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
+            (leviCivitaConnection (I := I) gRef) frame hframe y')
           (frameComp0S (I := I) T frame) N y) ≤
         Cpp * compL2 (iterCovComp (I := I) frame
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
+            (leviCivitaConnection (I := I) gRef) frame hframe y')
           (frameComp0S (I := I) T' frame) N y) + Cppp) :
     Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
         (iterCov (I := I) gRef 2 T N y)) ≤
@@ -74,10 +76,10 @@ theorem aN_intrinsic_point
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
     (hchrG : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (leviCivitaConnectionOfMetric (I := I) g) frame hframe y d i j) u)
+        (leviCivitaConnection (I := I) g) frame hframe y d i j) u)
     (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y d i j) u)
+        (leviCivitaConnection (I := I) gRef) frame hframe y d i j) u)
     (hgsm : ∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u)
     (Ginv : M → (Fin (1 + 1) → Idx) → Real)
@@ -89,25 +91,25 @@ theorem aN_intrinsic_point
     (hRicSm : ∀ k : Fin 2 → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I)
         (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-          (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+          (I := I) (M := M) (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
         frame y k) u)
     (N : ℕ) (hN : 1 ≤ N)
     (Kg : Real) (hKg0 : 0 ≤ Kg)
     (hgB : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ N - 1 →
       compL2 (iterCovComp (I := I) frame
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
+          (leviCivitaConnection (I := I) gRef) frame hframe y')
         (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ Kg)
     (KShi : Real) (hKShi0 : 0 ≤ KShi)
     (hShi : ∀ z ∈ u, ∀ s : ℕ, s ≤ N →
       compL2 (iterCovComp (I := I) frame
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) g) frame hframe y')
+          (leviCivitaConnection (I := I) g) frame hframe y')
         (frameComp0S (I := I)
           (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-            (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+            (I := I) (M := M) (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
           frame) s z) ≤ KShi)
     {y : M} (hy : y ∈ u)
     (hinvON : Tensor0SBundle.MetricInverseInBasis (I := I) gRef y (hframe.toBasisAt hy)
@@ -116,21 +118,21 @@ theorem aN_intrinsic_point
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
         (iterCov (I := I) gRef 2
           (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-            (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+            (I := I) (M := M) (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
           N y)) ≤
         Cpp * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
           (iterCov (I := I) gRef 2 (metricTensorField (I := I) g) N y)) + Cppp := by
   classical
   let chrG : M → Idx → Idx → Idx → Real := fun y' => christoffelSymbolInFrame
-    (leviCivitaConnectionOfMetric (I := I) g) frame hframe y'
+    (leviCivitaConnection (I := I) g) frame hframe y'
   let chrH : M → Idx → Idx → Idx → Real := fun y' => christoffelSymbolInFrame
-    (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y'
+    (leviCivitaConnection (I := I) gRef) frame hframe y'
   let gComp : M → (Fin (1 + 1) → Idx) → Real :=
     frameComp0S (I := I) (metricTensorField (I := I) g) frame
   let ricSec := DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-    (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g)
+    (I := I) (M := M) (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g)
   let ricComp : M → (Fin (1 + 1) → Idx) → Real := frameComp0S (I := I) ricSec frame
   let diff : M → (Fin (2 + 1) → Idx) → Real := christoffelDifferenceField chrG chrH
   have hBd : ∀ c : ℕ, ∃ Bc, 0 ≤ Bc ∧ (c < N - 1 → ∀ z ∈ u,

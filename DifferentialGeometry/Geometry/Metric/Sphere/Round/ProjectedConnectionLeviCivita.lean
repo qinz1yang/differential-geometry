@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 public import DifferentialGeometry.Analysis.Calculus.InnerProduct
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -208,12 +209,12 @@ theorem projConn_eq_metricCov
   have htor₂ : (DifferentialGeometry.Geometry.Curvature.metricCov (roundMetric (E := E)
     (n := n))).torsion = 0 :=
     funext fun y =>
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
         (roundMetric (E := E) (n := n)) y
   have hMC₂ : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (DifferentialGeometry.Geometry.Curvature.metricCov (roundMetric (E := E) (n := n)))
       (roundMetric (E := E) (n := n)) :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (roundMetric (E := E) (n := n))
   exact DifferentialGeometry.Geometry.Connection.koszul_levi_civita_unique_of_torsionFree_metricCompatible
     (projectedCovariantDerivative (E := E) (n := n)) (DifferentialGeometry.Geometry.Curvature.metricCov

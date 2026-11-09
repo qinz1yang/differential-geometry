@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 public import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -163,7 +164,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hmc : IsMetricCompatible (I := I) cov g := by
     rw [show cov = metricCov (I := I) (M := M) g by rfl]
-    exact leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+    exact leviCivitaConnection_isMetricCompatible (I := I) g
   let X : Fin (Module.finrank Real (TangentSpace I x)) ->
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     fun i => (ContMDiffSection.exists_eq_at

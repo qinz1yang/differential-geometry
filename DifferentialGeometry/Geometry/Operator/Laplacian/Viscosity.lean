@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -66,7 +67,7 @@ theorem IsLaplacianLEBarrierAt.to_viscosity
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) (LeviCivita (I := I) g) g := by
     simpa only [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap_sub :=
     laplacian_nonneg_of_isLocalMin
       (I := I) (LeviCivita (I := I) g) g hmc hmin hx hsub_diff

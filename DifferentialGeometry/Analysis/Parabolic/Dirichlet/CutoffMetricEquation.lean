@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -79,8 +80,8 @@ theorem exists_lp_dual_of_cutoff_metric_divergence_equation
   classical
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ chartTargetEuclid (I := I_hs) α :=
     hΩs.trans (image_mono interior_subset)

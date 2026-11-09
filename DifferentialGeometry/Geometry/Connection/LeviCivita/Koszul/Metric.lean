@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
@@ -8,7 +10,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -98,7 +99,7 @@ theorem const_flat_eq_koszul
     (hBdiff : DifferentiableAt Real B z) (v w : E) :
     B z
         (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-          ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+          ((leviCivitaConnection (I := 𝓘(Real, E)) g
             (constantModelVectorField w) z)
             ((tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) z).symm v))) =
@@ -111,7 +112,7 @@ theorem const_flat_eq_koszul
     (I := 𝓘(Real, E)) z (constantModelVectorField w z)
   have hu := mdifferentiableAt_tangentConstAt_self
     (I := 𝓘(Real, E)) z (constantModelVectorField u z)
-  have hKos := leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+  have hKos := leviCivitaConnection_inner_eq_koszulScalar
     (I := 𝓘(Real, E)) g
       (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField v z))
       (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField w z))
@@ -143,7 +144,7 @@ theorem const_flat_eq_koszul
       (congrArg (fun L : E →L[Real] E →L[Real] Real ↦ L v w) (hB y))
   change tangentBilinearFormToModel z (g.inner z)
     (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-      ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+      ((leviCivitaConnection (I := 𝓘(Real, E)) g
         (constantModelVectorField w) z)
         (constantModelVectorField v z))) u = _ at hKos
   rw [hB z] at hKos
@@ -163,7 +164,7 @@ theorem const_flat_eq_nhds
     (hBdiff : DifferentiableAt Real B z) (v w : E) :
     B z
         (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-          ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+          ((leviCivitaConnection (I := 𝓘(Real, E)) g
             (constantModelVectorField w) z)
             ((tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) z).symm v))) =
@@ -196,20 +197,20 @@ theorem const_cov_eq_nhds
     (hBdiff : DifferentiableAt Real B z)
     (hco : IsCoercive (B z)) (v w : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+        ((leviCivitaConnection (I := 𝓘(Real, E)) g
           (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
       MetricKoszul.koszulVec hco (fderiv Real B z) v w := by
   calc
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+        ((leviCivitaConnection (I := 𝓘(Real, E)) g
           (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
         hco.sharp (B z
           (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-            ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+            ((leviCivitaConnection (I := 𝓘(Real, E)) g
               (constantModelVectorField w) z)
               ((tangentSpaceModelContinuousLinearEquiv
                 (I := 𝓘(Real, E)) z).symm v)))) :=
@@ -225,7 +226,7 @@ theorem const_cov_eq_koszul
     (hBdiff : DifferentiableAt Real B z)
     (hco : IsCoercive (B z)) (v w : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+        ((leviCivitaConnection (I := 𝓘(Real, E)) g
           (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) z).symm v)) =
@@ -245,7 +246,7 @@ theorem cov_eq_fderiv_add
           (I := 𝓘(Real, E)) y).symm (V y)⟩ : TangentBundle 𝓘(Real, E) E)) z)
     (v : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+        ((leviCivitaConnection (I := 𝓘(Real, E)) g
           (fun y : E ↦ (tangentSpaceModelContinuousLinearEquiv
             (I := 𝓘(Real, E)) y).symm (V y)) z)
           ((tangentSpaceModelContinuousLinearEquiv

@@ -112,7 +112,7 @@ theorem cubic_heat_subsolution_le_curvatureNormSqBarrier
   have hmain := heat_subsolution_le_of_cubic_reaction (I := I) G hc0 hQ0 hT0 hTspan' u hsub hinit
   intro t ht x
   exact hmain t ht x
-omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
+omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem isHeatPotSubsolutionOn_timeShift_flowG
     {D Dsub Dsub' : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

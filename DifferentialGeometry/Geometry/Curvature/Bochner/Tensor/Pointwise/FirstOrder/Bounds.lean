@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceFiberEnergy
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
 import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -1732,7 +1733,7 @@ private theorem frameNablaCap_of
         (smoothExtensionTangent_contMDiff (I := I) x u)
     have hsec := nablaRiemannOp_sec (I := I) g (B i) (B i) Ba Q x
     rw [show LeviCivita (I := I) g =
-      leviCivitaConnectionOfMetric (I := I) g from rfl]
+      leviCivitaConnection (I := I) g from rfl]
     have hBi : (fun y => B i y) = ⇑(B i) := rfl
     have hBa' : (fun y => Ba y) = ⇑Ba := rfl
     have hQ : (fun y => smoothExtensionTangent (I := I) x u y) = ⇑Q := rfl

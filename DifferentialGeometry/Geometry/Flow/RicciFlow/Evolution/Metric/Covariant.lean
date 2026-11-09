@@ -42,7 +42,7 @@ def inverseMetricCovDerivCompInFrame
     (∑ a : Idx,
       christoffelSymbolInFrame cov frame hframe x d a l * gInv t x k a)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem metricCompInFrame_mvfderiv_eq_christoffel
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -150,7 +150,7 @@ theorem inverseMetric_derivative_row_eq
   have h0 := hconst.derivWithin (hunique t)
   exact h1.symm.trans h0
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem invCovZeroLocal
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

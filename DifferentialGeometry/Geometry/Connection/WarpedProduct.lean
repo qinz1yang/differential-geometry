@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradie
 public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 public import DifferentialGeometry.Geometry.VectorField.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -111,7 +112,7 @@ theorem leviCivita_warpedProduct_productVectorField
     (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) p.2 w.2
   have hv : productVectorField X U p = v := Prod.ext hX hU
   have hw : productVectorField Z W p = w := Prod.ext hZ hW
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G
+  have hk := leviCivitaConnection_inner_eq_koszulScalar G
     (productVectorField X U) (productVectorField Y V) (productVectorField Z W) p
     (productVectorField X U).mdifferentiableAt
     (productVectorField Y V).mdifferentiableAt
@@ -121,9 +122,9 @@ theorem leviCivita_warpedProduct_productVectorField
   rw [hk]
   change (1 / 2 : ℝ) * koszulScalar (g.warpedProduct h f hf hpos) _ _ _ p = _
   rw [koszulScalar_warpedProduct]
-  have hb := leviCivitaConnectionOfMetric_inner_eq_koszulScalar g X Y Z p.1
+  have hb := leviCivitaConnection_inner_eq_koszulScalar g X Y Z p.1
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
-  have ht := leviCivitaConnectionOfMetric_inner_eq_koszulScalar h U V W p.2
+  have ht := leviCivitaConnection_inner_eq_koszulScalar h U V W p.2
     U.mdifferentiableAt V.mdifferentiableAt W.mdifferentiableAt
   rw [hX, hZ] at hb
   rw [hU, hW] at ht

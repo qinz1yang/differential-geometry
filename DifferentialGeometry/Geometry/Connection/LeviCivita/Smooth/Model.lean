@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Calculus.InverseFamily
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 noncomputable section
 

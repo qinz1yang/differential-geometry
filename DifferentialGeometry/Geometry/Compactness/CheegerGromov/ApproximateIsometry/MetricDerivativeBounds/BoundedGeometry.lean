@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Fl
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -804,7 +805,7 @@ private theorem chart_local_norm_le
         (V : Set E) hcut_one hVc (w : E) w.2 u v
   have hchrEq :
       (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-        (Geometry.Connection.leviCivitaConnectionOfMetric
+        (Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) gv) frame hframe w) =
         fun (w : V) ↦ Gamma (w : E) := by
     funext w i j m
@@ -821,9 +822,9 @@ private theorem chart_local_norm_le
       (constantModelVectorFieldSection (E := E) (e j)) w (e i)
     rw [hfield] at hres
     have hres' :
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv (frame j) w) (e i)) =
-          ((Geometry.Connection.leviCivitaConnectionOfMetric
+          ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gTot (fun _ : E ↦ e j) (w : E)) (e i)) := by
       rw [hgv]
       have hconst : (fun y : E => (constantModelVectorFieldSection (E := E) (e j)) y) =
@@ -853,7 +854,7 @@ private theorem chart_local_norm_le
     have hBdiff : DifferentiableAt Real B (w : E) :=
       ((hBcd.contDiffAt (V.2.mem_nhds w.2)).differentiableAt (by simp))
     have hcov :
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv (frame j) w) (frame i w)) =
           MetricKoszul.koszulVec (hco (w : E) w.2)
             (fderiv Real B (w : E)) (e i) (e j) := by

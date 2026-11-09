@@ -208,7 +208,7 @@ theorem connectionVariationPairing_of_ricciFlow
   ring
 
 omit [Fintype Idx] [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem connectionVariationPairing_of_koszul
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -163,7 +164,7 @@ theorem covStep_metricTrace (g : SmoothRiemannianMetric I M) {s : ℕ} (C : TF (
   obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
   have hinv := metricInverseInBasis_of_orthonormal g b hb
   rw [← Fin.cons_self_tail v, covStep_apply,
-    nabla_metricTraceFirstTwo0S _ g (leviCivitaConnectionOfMetric_isMetricCompatible g) C b _ hinv,
+    nabla_metricTraceFirstTwo0S _ g (leviCivitaConnection_isMetricCompatible g) C b _ hinv,
     metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis g b _ hinv]
   unfold metricTrace0S2InBasis

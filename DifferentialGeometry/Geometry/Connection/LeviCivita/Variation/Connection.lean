@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelTe
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -234,7 +234,7 @@ private theorem divergence_eq_orthonormal_trace
       ∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) := by
     rw [divergence_g_eq_leviCivita_divergence_of_isInteriorPoint gN Z
       (BoundarylessManifold.isInteriorPoint : q ∈ (𝓘(ℝ, ℂ)).interior N),
-      ← LeviCivita_eq_leviCivitaConnectionOfMetric, divergence_eq]
+      ← LeviCivita_eq_leviCivitaConnection, divergence_eq]
     have ht := linearMap_trace_eq_sum_inv_inner_apply gN q b
       (fun i j => if i = j then (1 : ℝ) else 0) hinv
       ((LeviCivita gN).toFun Z.toFun q).toLinearMap

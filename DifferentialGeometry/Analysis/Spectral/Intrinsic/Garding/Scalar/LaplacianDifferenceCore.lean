@@ -24,6 +24,8 @@ import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -311,7 +313,7 @@ private theorem grad2_cc_diag
       Tensor0SSpace.eval (hessianSec (I := I) (LeviCivita (I := I) g)
         (by
           simpa [LeviCivita] using
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g))
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection)
         (TensorRSField.scalar0_smooth
@@ -323,7 +325,7 @@ private theorem grad2_cc_diag
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (LeviCivita (I := I) g) ∞ := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let m0 : Fin 0 → TangentSpace I x := fun i => Fin.elim0 i
   have hslots :
@@ -382,21 +384,21 @@ theorem scalarLapDiff_eq
   let hcovh : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (LeviCivita (I := I) h) ∞ := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) h)
   let hcovq : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (LeviCivita (I := I) q) ∞ := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) q)
   have hmch : IsMetricCompatible (I := I)
       (LeviCivita (I := I) h) h := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) h)
+      (leviCivitaConnection_isMetricCompatible (I := I) h)
   have hmcq : IsMetricCompatible (I := I)
       (LeviCivita (I := I) q) q := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) q)
+      (leviCivitaConnection_isMetricCompatible (I := I) q)
   let D2 : Tensor0SSpace 2 I x :=
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
         (iteratedCovGrad (I := I) (M := M) q 0 0 2 U).toSection x)

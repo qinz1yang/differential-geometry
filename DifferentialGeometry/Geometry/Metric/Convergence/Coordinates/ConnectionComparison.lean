@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -455,7 +456,7 @@ theorem exists_iterated_covariant_component_bound_under_metric_connection_change
     (L : ℕ)
     (hgK : ∀ y ∈ e₀.baseSet, ∀ j, 1 ≤ j → j ≤ L →
       compL2 (iterCovComp (I := I) (fun a y' => e₀.localFrame basisE a y')
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y')
         (frameComp0S (I := I) (metricTensorField (I := I) gK)
@@ -465,22 +466,22 @@ theorem exists_iterated_covariant_component_bound_under_metric_connection_change
     (a : ℕ) (haL : a ≤ L) (S : ℕ → ℝ)
     (hBk : ∀ j, j ≤ a → ∀ y ∈ e₀.baseSet,
       compL2 (iterCovComp (I := I) (fun a' y' => e₀.localFrame basisE a' y')
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gK)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gK)
           (fun a'' y'' => e₀.localFrame basisE a'' y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y') B j y) ≤ S j) :
     ∃ C, 0 ≤ C ∧ ∀ y ∈ e₀.baseSet,
       compL2 (iterCovComp (I := I) (fun a' y' => e₀.localFrame basisE a' y')
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           (fun a'' y'' => e₀.localFrame basisE a'' y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y') B a y) ≤ C := by
   classical
   set frame : Idx → (x : M) → TangentSpace I x :=
     fun a' y' => e₀.localFrame basisE a' y' with hframedef
   set chrRf : M → Idx → Idx → Idx → Real := fun y' =>
-    christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef) frame
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef) frame
       (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y' with hchrRdef
   set chrKf : M → Idx → Idx → Idx → Real := fun y' =>
-    christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gK) frame
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) gK) frame
       (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y' with hchrKdef
   have hframeSm : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) e₀.baseSet :=

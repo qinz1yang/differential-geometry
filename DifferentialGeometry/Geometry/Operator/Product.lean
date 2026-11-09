@@ -245,7 +245,7 @@ theorem Operator.laplacian_prod
         ((Connection.LeviCivita (I := I) g).toFun Z x.1 v.1,
           (Connection.LeviCivita (I := J) h).toFun W x.2 v.2) := by
     intro v
-    rw [Connection.LeviCivita_eq_leviCivitaConnectionOfMetric]
+    rw [Connection.LeviCivita_eq_leviCivitaConnection]
     exact Connection.leviCivita_productVectorField_apply g h Z W x v
   have hclm :
       (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun

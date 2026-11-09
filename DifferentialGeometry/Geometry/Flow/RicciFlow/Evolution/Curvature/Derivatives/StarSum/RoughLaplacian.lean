@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -51,7 +52,7 @@ theorem nabla_roughLap0S_nablaKRm
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
       (S.family.connection t) (S.base.metric t) := by
     simpa [SolutionFamily.connection, metricCov] using
-      leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (S.base.metric t)
+      leviCivitaConnection_isMetricCompatible (I := I) (S.base.metric t)
   refine (nabla_metricTraceFirstTwo0S (I := I) (M := M) (S.family.connection t)
     (S.base.metric t) hmc (nablaKRm04Field (I := I) S t (k + 2)) basis gInv hinv X
     tail).trans ?_

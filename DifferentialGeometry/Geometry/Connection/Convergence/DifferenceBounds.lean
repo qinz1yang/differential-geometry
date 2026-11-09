@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.TensorRSMetric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -48,8 +49,8 @@ def ConnectionDifferenceFieldRealizes
     D x =
       Tensor0SBundle.connectionDifferenceTensorAt
         (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h) x
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h) x
 
 noncomputable def connectionDifferenceDerivNorm
     (g : SmoothRiemannianMetric I M) (k : Nat)
@@ -71,7 +72,7 @@ def ConnectionDifferenceDerivRealizes
     ConnectionDifferenceFieldRealizes (I := I) g h D ∧
       Tensor0SBundle.HigherCovDerivRSRealizes
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h) D k Dk
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h) D k Dk
 
 def ConnectionDifferenceDerivBoundOn
     (K : Set M) (g h : SmoothRiemannianMetric I M) (k : Nat) (C : Real) :

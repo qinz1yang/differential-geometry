@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
@@ -7,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -17,7 +18,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E] [completeSpaceE : CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -240,6 +241,7 @@ private theorem koszulScalar_pullback_pushFwdCross
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi C A B x]
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit completeSpaceE in
 theorem metricCov_pullbackCross
     [T2Space M]
     [IsManifold I 1 M] [IsManifold J 1 N] (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
@@ -282,7 +284,7 @@ theorem metricCov_pullbackCross
               (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x := by
     rw [← hdw, ← Diffeomorph.pullbackMetricCross_inner, ← hXv, ← hZw]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x
       (Xv.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
@@ -300,7 +302,7 @@ theorem metricCov_pullbackCross
               (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Zw q) (Phi x) := by
     rw [← hu, ← hv]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       (I := J) g
       (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Xv q)
       (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Y q)

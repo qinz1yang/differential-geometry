@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -332,7 +333,7 @@ def weightedRoughLaplacian0S
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞) := by
     simpa [cov, DifferentialGeometry.Geometry.Connection.LeviCivita] using
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) g)
   let hA := totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) s cov hcov A
   let nablaA := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -359,7 +360,7 @@ theorem weightedRoughLaplacian0S_sub
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let C := A - B
   let nablaA := totalNabla0S (I := I) s cov A
@@ -433,11 +434,11 @@ theorem weightedRoughLaplacian0S_smul_metric
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   let metric := metricTensorField (I := I) g
   let U := tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
     (u : M → Real) u.contMDiff metric
@@ -565,7 +566,7 @@ theorem weightedRoughLaplacian0S_sub_const_smul_metric
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞) := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let metric := metricTensorField (I := I) g
   let B := A - c • metric
@@ -575,7 +576,7 @@ theorem weightedRoughLaplacian0S_sub_const_smul_metric
     (totalNabla0S_regularity (I := I) 2 cov hcov B)
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hAreal : TotalNabla0SRealizes (I := I) 2 cov A nablaA :=
     totalNabla0S_realizes (I := I) 2 cov A _
   have hmetricReal : TotalNabla0SRealizes (I := I) 2 cov metric 0 := by

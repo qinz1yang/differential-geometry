@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Alge
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -183,7 +184,7 @@ theorem iterCov_product_one [FiniteDimensional Real E] {s q : ℕ}
     (iterCov_realizes (I := I) gRef
       (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) 0)
     (nabla0S_product_realizes
-      (leviCivitaConnectionOfMetric (I := I) gRef) A B
+      (leviCivitaConnection (I := I) gRef) A B
       (iterCov (I := I) gRef s A 1) (iterCov (I := I) gRef q B 1)
       (iterCov_realizes (I := I) gRef A 0) (iterCov_realizes (I := I) gRef B 0))
 

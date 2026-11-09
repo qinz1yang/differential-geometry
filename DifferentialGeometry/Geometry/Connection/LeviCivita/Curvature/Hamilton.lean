@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedSecondBianchi
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.HessianComm
@@ -10,7 +12,6 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -263,9 +264,9 @@ private theorem canRmActionSum
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
       (identityInvMetric (Idx := Idx)))
     (A B C D : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm13 : Tensor13Section (I := I) (M := M) :=
       CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -306,9 +307,9 @@ private theorem canRmActionSum
       (∑ i : Idx, ∑ p : Idx,
         Rm04 x (vec4 (I := I) D (basis i) (basis p) (basis i)) *
           Rm04 x (vec4 (I := I) A B C (basis p))) := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -377,9 +378,9 @@ private theorem canRic_basis
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
       (identityInvMetric (Idx := Idx)))
     (a b : Idx) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -388,9 +389,9 @@ private theorem canRic_basis
     Ric x (vec2 (I := I) (basis a) (basis b)) =
       ∑ i : Idx,
         Rm04 x (vec4 (I := I) (basis i) (basis a) (basis b) (basis i)) := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -425,9 +426,9 @@ private theorem canRawLowering
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
       (identityInvMetric (Idx := Idx)))
     (a b c d : Idx) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -439,9 +440,9 @@ private theorem canRawLowering
       2 * (∑ i : Idx, ∑ p : Idx,
         Rm04 x (vec4 (I := I) (basis d) (basis i) (basis p) (basis i)) *
           Rm04 x (vec4 (I := I) (basis a) (basis b) (basis c) (basis p)))) := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -504,9 +505,9 @@ private theorem canRawLowering
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem canRmRicci
     (g : SmoothRiemannianMetric I M) {x : M} :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm13 : Tensor13Section (I := I) (M := M) :=
       CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -520,9 +521,9 @@ theorem canRmRicci
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         5 cov nablaRm04 x
     Tensor0SRicciIdentityAt (I := I) Rm13 (Rm04 x) nabla2Rm04 := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -554,9 +555,9 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem canRmHessComm
     (g : SmoothRiemannianMetric I M) {x : M}
     (A B C D V : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm13 : Tensor13Section (I := I) (M := M) :=
       CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -584,9 +585,9 @@ theorem canRmHessComm
           (vec4 (I := I) A C D V) +
         curvatureAction0SAt (I := I) Rm13 (Rm04 x) B V
           (vec4 (I := I) A D C V)) := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -645,9 +646,9 @@ theorem canRicHessSum
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
       (identityInvMetric (Idx := Idx)))
     (A B C D : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm13 : Tensor13Section (I := I) (M := M) :=
       CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -689,9 +690,9 @@ theorem canRicHessSum
             (vec4 (I := I) A C D (basis i)) +
           curvatureAction0SAt (I := I) Rm13 (Rm04 x) B (basis i)
             (vec4 (I := I) A D C (basis i)))) := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
@@ -757,9 +758,9 @@ theorem hamiltonRm04Id
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis
       (identityInvMetric (Idx := Idx)))
     (m : Fin 4 -> Idx) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -805,9 +806,9 @@ theorem hamiltonRm04Id
           (basis (m 2)) (basis (m 3))) +
         hamiltonRmReact Rcomp m) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     CovariantDerivative.rm13Section (I := I) (M := M) cov hcov

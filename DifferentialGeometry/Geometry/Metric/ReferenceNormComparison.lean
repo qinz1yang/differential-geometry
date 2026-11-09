@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -83,16 +84,16 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
         (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame a y)) W :=
     fun a => (frame_e_mdiffOn e₀ basisE a).mono hWsub
   have hchr₁ : ∀ a b c : Fin (Module.finrank ℝ E), ContMDiffOn I 𝓘(ℝ) ∞
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric R₁)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection R₁)
         frame hframe y a b c) W :=
     fun a b c => ((lcChrist_e_mdiffOn e₀ R₁ basisE a b c).mono hWsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric R₁)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection R₁)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hWsub hz a b c)
   have hchr₀ : ∀ a b c : Fin (Module.finrank ℝ E), ContMDiffOn I 𝓘(ℝ) ∞
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric R₀)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection R₀)
         frame hframe y a b c) W :=
     fun a b c => ((lcChrist_e_mdiffOn e₀ R₀ basisE a b c).mono hWsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric R₀)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection R₀)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hWsub hz a b c)
   have hGinv : ∀ z ∈ W, compL2 (ginvCompField e₀ R₁ basisE z) ≤ C0 := by
     intro z hz
@@ -105,7 +106,7 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
           if c = e then 1 else 0 := fun z hz c e => ginv_hinv e₀ R₁ basisE (hWsub hz) c e
   have hmetric : ∀ z ∈ W, ∀ i, 1 ≤ i → i ≤ k →
       compL2 (iterCovComp frame
-        (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric R₀) frame hframe y)
+        (fun y => christoffelSymbolInFrame (leviCivitaConnection R₀) frame hframe y)
         (frameComp0S (metricTensorField R₁) frame) i z) ≤ L * 1 := by
     intro z hz i hi1 hi
     have ht := compL2_tower_le R₀ R₁ (metricTensorField R₁) frame hframe hW hz

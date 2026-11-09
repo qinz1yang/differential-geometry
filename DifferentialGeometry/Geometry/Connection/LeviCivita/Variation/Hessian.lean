@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 

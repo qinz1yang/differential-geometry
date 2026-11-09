@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
@@ -1223,10 +1225,10 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
     hσu2.mono (fun y hy => hu₀u hy.1)
   have hmdW' : MDiffAt (T% W') p := by
     have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) (M := M) g
+        (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) (M := M) g
     have hcovσ : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E)) (1 : WithTop ℕ∞)
-        (fun y : M => (⟨y, (leviCivitaConnectionOfMetric (I := I) g).toFun σ y⟩ :
+        (fun y : M => (⟨y, (leviCivitaConnection (I := I) g).toFun σ y⟩ :
           TotalSpace (E →L[ℝ] E) (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y))) V := by
       exact (hcov hV_open).contMDiff hσV
     have hDaV : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (1 : WithTop ℕ∞)

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
 public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 public import DifferentialGeometry.Geometry.Operator.Divergence
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonGradient
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -534,7 +535,7 @@ theorem dirichletCometricDifferenceForm_eq_neg_integral_divergence
     (u v : SmoothScalarDirichlet q) :
     dirichletCometricDifferenceForm q h u v =
       -∫ x, u.toFun x * divergence (I := CometricDifference.I_half n)
-        (leviCivitaConnectionOfMetric (I := CometricDifference.I_half n) q)
+        (leviCivitaConnection (I := CometricDifference.I_half n) q)
         (WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) h v.smooth v.interior_support -
           WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) q v.smooth v.interior_support) x
         ∂riemannianVolumeMeasure (I := CometricDifference.I_half n) (M := M) q := by
@@ -575,7 +576,7 @@ theorem dirichletCometricDifferenceForm_eq_neg_integral_divergence
       intro x
       change u.toFun x * DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.divergenceGWithBoundary
         (I := CometricDifference.I_half n) q X x = u.toFun x * divergence (I := CometricDifference.I_half n)
-          (leviCivitaConnectionOfMetric (I := CometricDifference.I_half n) q) X x
+          (leviCivitaConnection (I := CometricDifference.I_half n) q) X x
       by_cases hx : u.toFun x = 0
       · simp only [hx, zero_mul]
       · have hxi := u.interior_support (subset_tsupport u.toFun hx)
@@ -592,13 +593,13 @@ theorem dirichletCometricDifferenceFormCompl_apply_smooth_right
     dirichletCometricDifferenceFormCompl q h hdelta_lt hdelta_nn hdelta u
         (smoothToH1ComplDirichlet q v) =
       -∫ x, H1ComplDirichletToLp q u x * divergence (I := CometricDifference.I_half n)
-        (leviCivitaConnectionOfMetric (I := CometricDifference.I_half n) q)
+        (leviCivitaConnection (I := CometricDifference.I_half n) q)
         (WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) h v.smooth v.interior_support -
           WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) q v.smooth v.interior_support) x
         ∂riemannianVolumeMeasure (I := CometricDifference.I_half n) (M := M) q := by
   let X := WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) h v.smooth v.interior_support -
     WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) q v.smooth v.interior_support
-  let c := divergence (I := CometricDifference.I_half n) (leviCivitaConnectionOfMetric (I := CometricDifference.I_half n) q) X
+  let c := divergence (I := CometricDifference.I_half n) (leviCivitaConnection (I := CometricDifference.I_half n) q) X
   let _ : IsFiniteMeasure (riemannianVolumeMeasure (I := CometricDifference.I_half n) (M := M) q) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := CometricDifference.I_half n) (M := M) q
   have hc : MemLp c 2 (riemannianVolumeMeasure (I := CometricDifference.I_half n) (M := M) q) :=
@@ -647,7 +648,7 @@ theorem dirichletHsNegOneEquivH1Dual_cometricDifferenceLaplacian_apply_smooth
         (smoothToH1ComplDirichlet q v) =
       ∫ x, dirichletHsZeroEquivL2 q
           (dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) u) x *
-        divergence (I := CometricDifference.I_half n) (leviCivitaConnectionOfMetric (I := CometricDifference.I_half n) q)
+        divergence (I := CometricDifference.I_half n) (leviCivitaConnection (I := CometricDifference.I_half n) q)
           (WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) h v.smooth v.interior_support -
             WithBoundary.gradGWithBoundarySection (I := CometricDifference.I_half n) q v.smooth v.interior_support) x
         ∂riemannianVolumeMeasure (I := CometricDifference.I_half n) (M := M) q := by

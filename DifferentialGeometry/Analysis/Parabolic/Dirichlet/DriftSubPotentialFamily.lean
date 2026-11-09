@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSepar
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotential
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -111,7 +112,7 @@ theorem norm_dirichletDriftSubPotentialFormOnIcc_le_of_bound
     (hC : 0 ≤ C)
     (hcoeff : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       |divergence (I := DriftSubPotentialFamily.I_half n)
-          (leviCivitaConnectionOfMetric (I := DriftSubPotentialFamily.I_half n) q) (Y t) x + a t x| ≤ C)
+          (leviCivitaConnection (I := DriftSubPotentialFamily.I_half n) q) (Y t) x + a t x| ≤ C)
     (t : ℝ) :
     ‖dirichletDriftSubPotentialFormOnIcc q Y a T t‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
@@ -133,7 +134,7 @@ theorem norm_dirichletDriftSubPotentialOnIcc_le_of_bound
     (hC : 0 ≤ C)
     (hcoeff : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       |divergence (I := DriftSubPotentialFamily.I_half n)
-          (leviCivitaConnectionOfMetric (I := DriftSubPotentialFamily.I_half n) q) (Y t) x + a t x| ≤ C)
+          (leviCivitaConnection (I := DriftSubPotentialFamily.I_half n) q) (Y t) x + a t x| ≤ C)
     (t : ℝ) :
     ‖dirichletDriftSubPotentialOnIcc q Y a T t‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
@@ -311,7 +312,7 @@ private theorem exists_driftSubPotential_coefficient_bounds
           TangentBundle (DriftSubPotentialFamily.I_half n) M)) (K ×ˢ (Set.univ : Set M)))
     (hdiv : ContinuousOn
       (fun p : ℝ × M => divergence (I := DriftSubPotentialFamily.I_half n)
-        (leviCivitaConnectionOfMetric (I := DriftSubPotentialFamily.I_half n) q) (Y p.1) p.2)
+        (leviCivitaConnection (I := DriftSubPotentialFamily.I_half n) q) (Y p.1) p.2)
       (K ×ˢ (Set.univ : Set M)))
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
       (K ×ˢ (Set.univ : Set M))) :
@@ -319,7 +320,7 @@ private theorem exists_driftSubPotential_coefficient_bounds
       (∀ t ∈ K, ∀ x : M, q.inner x (Y t x) (Y t x) ≤ B) ∧
       (∀ t ∈ K, ∀ x : M,
         |divergence (I := DriftSubPotentialFamily.I_half n)
-          (leviCivitaConnectionOfMetric (I := DriftSubPotentialFamily.I_half n) q) (Y t) x + a t x| ≤ C) := by
+          (leviCivitaConnection (I := DriftSubPotentialFamily.I_half n) q) (Y t) x + a t x| ≤ C) := by
   let rb : Bundle.RiemannianBundle (TangentSpace (DriftSubPotentialFamily.I_half n) : M → Type _) :=
     ⟨q.toContinuousRiemannianMetric.toRiemannianMetric⟩
   have hsq : ContinuousOn
@@ -347,7 +348,7 @@ theorem exists_uniform_norm_dirichletDriftSubPotentialOnIcc
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (hdiv : ContinuousOn
       (fun p : ℝ × M => divergence (I := DriftSubPotentialFamily.I_half n)
-        (leviCivitaConnectionOfMetric (I := DriftSubPotentialFamily.I_half n) q) (Y p.1) p.2)
+        (leviCivitaConnection (I := DriftSubPotentialFamily.I_half n) q) (Y p.1) p.2)
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M))) :

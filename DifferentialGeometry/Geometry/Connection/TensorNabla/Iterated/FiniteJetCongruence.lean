@@ -1,10 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -61,7 +62,7 @@ private theorem metricCovariantDerivative_apply_eq_local
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (slots : Fin s → TangentSpace I x) :
     metricCovariantDerivative g s A x (Fin.cons (X x) slots) =
-      localCovariantDerivTensor0SAt s (leviCivitaConnectionOfMetric g) X A x slots := by
+      localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots := by
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let z := extChartAt I x x
   let Xm : E := e.continuousLinearMapAt ℝ x (X x)
@@ -76,7 +77,7 @@ private theorem metricCovariantDerivative_apply_eq_local
       metricCovariantDerivative g s A x (Fin.cons (X x) slots) =
         covariantDerivTensor0SModelAt s
           (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I) z Xm)
-          (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x z Xm)
+          (connectionEndomorphismInChartL (leviCivitaConnection g) x z Xm)
           (tensor0SModelAt s x x (A x)) vm := by
     rw [← tensor0SModelAt_apply_center_coordinates (s + 1) x
       (metricCovariantDerivative g s A x) (Fin.cons (X x) slots)]
@@ -87,14 +88,14 @@ private theorem metricCovariantDerivative_apply_eq_local
     unfold metricCovariantDerivative
     rw [tensor0SModelAt_trivializationAt_symm, totalCovDeriv_tensor0SModelAt_apply_cons]
   have hlocal :
-      localCovariantDerivTensor0SAt s (leviCivitaConnectionOfMetric g) X A x slots =
+      localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots =
         covariantDerivTensor0SModelAt s
           (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I) z Xm)
-          (connectionEndomorphismInChart (leviCivitaConnectionOfMetric g)
+          (connectionEndomorphismInChart (leviCivitaConnection g)
             (fun y => X y) x z)
           (tensor0SModelInChart s x A z) vm := by
     rw [← tensor0SModelAt_apply_center_coordinates s x
-      (localCovariantDerivTensor0SAt s (leviCivitaConnectionOfMetric g) X A x) slots]
+      (localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x) slots]
     unfold localCovariantDerivTensor0SAt
     rw [tensor0SModelAt_trivializationAt_symm]
     unfold covariantDerivTensor0SModelWithin
@@ -109,13 +110,13 @@ private theorem metricCovariantDerivative_apply_eq_local
       exact mfderivWithin_extChartAt_symm_inverse_apply (I := I) (x := x) (X x)
     rw [hX]
   have hΓ :
-      connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x z Xm =
-        connectionEndomorphismInChart (leviCivitaConnectionOfMetric g)
+      connectionEndomorphismInChartL (leviCivitaConnection g) x z Xm =
+        connectionEndomorphismInChart (leviCivitaConnection g)
           (fun y => X y) x z := by
     apply ContinuousLinearMap.ext
     intro v
     exact connectionEndomorphismInChartL_apply_center_modelVector
-      (leviCivitaConnectionOfMetric g) (fun y => X y) x v
+      (leviCivitaConnection g) (fun y => X y) x v
   rw [htotal, hlocal, hΓ]
   rw [show z = extChartAt I x x from rfl,
     tensor0SModelInChart_center_eq_tensor0SModelAt]
@@ -161,7 +162,7 @@ theorem metricCovariantDerivative_apply_of_contMDiffAt
     metricCovariantDerivative g s A x (Fin.cons (X x) (fun a => V a x)) =
       mvfderiv (I := I) (fun y => A y (fun a => V a y)) x (X x) -
         ∑ a, A x (Function.update (fun b => V b x) a
-          ((leviCivitaConnectionOfMetric g (V a) x) (X x))) := by
+          ((leviCivitaConnection g (V a) x) (X x))) := by
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun y => A y (fun a => V a y)) x :=
     (TensorMultilinear.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
@@ -169,7 +170,7 @@ theorem metricCovariantDerivative_apply_of_contMDiffAt
   have hmodel := tensor0SModelInChart_differentiableWithinAt_of_contMDiffAt_one s A x hA
   rw [metricCovariantDerivative_apply_eq_local]
   exact localCovariantDerivTensor0SAt_eval_moving
-    (leviCivitaConnectionOfMetric g) X A V x hpair hmodel
+    (leviCivitaConnection g) X A V x hpair hmodel
     (fun a => (hV a).mdifferentiableAt (by norm_num))
     (fun a => tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt_one
       (V a) x (hV a))

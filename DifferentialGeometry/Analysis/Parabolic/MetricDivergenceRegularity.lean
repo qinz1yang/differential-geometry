@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSour
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -69,8 +70,8 @@ theorem exists_local_second_weak_derivative_of_metric_divergence_equation
   let q := g a
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   obtain ⟨δ, η, _, _, hη, _, _, hηone, hηs⟩ :=
@@ -171,8 +172,8 @@ theorem exists_local_weak_time_deriv_of_metric_divergence_equation
     exact hasWeakPartialDeriv_congr_ae hΩ₀ j (Filter.EventuallyEq.symm he) ht
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
   have hΩW : closure Ω ⊆ W := hΩs

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ar
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -114,7 +115,7 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
           (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (Geometry.Connection.leviCivitaConnectionOfMetric
+            (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
             (constantBasis_isLocalFrameOn V
@@ -197,7 +198,7 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
   have ht' :
       iterCovComp (I := 𝓘(Real, E)) frame
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (Geometry.Connection.leviCivitaConnectionOfMetric
+            (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, E))
             (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
@@ -221,7 +222,7 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
         a z (fun q ↦ e (slots q))| =
         |iterCovComp (I := 𝓘(Real, E)) frame
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (Geometry.Connection.leviCivitaConnectionOfMetric
+            (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, E))
             (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
@@ -241,7 +242,7 @@ theorem metricDerivNorm_le_of_iterCovComp_le
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
           (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (Geometry.Connection.leviCivitaConnectionOfMetric
+            (Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
             (constantBasis_isLocalFrameOn V

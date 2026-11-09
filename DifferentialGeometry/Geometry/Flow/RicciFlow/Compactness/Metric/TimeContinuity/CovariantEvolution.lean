@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -52,12 +54,12 @@ theorem metricCovDeriv_hasDerivAt_of_local_solution
     simp only [solutionRicField, hmet t]
     have hr := covDerivOfField_restrictOpen (I := I) gRef U
       (CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) ((g t).restrictOpen (I := I) U))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+        (leviCivitaConnection (I := I) ((g t).restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
           ((g t).restrictOpen (I := I) U)))
       (CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) (g t))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+        (leviCivitaConnection (I := I) (g t))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
           (g t)))
       (ricciSection_restrictOpen (I := I) (g t) U) p x slots
     exact hr.trans (by rw [covDerivOfField_eq_iterCov]; rfl)

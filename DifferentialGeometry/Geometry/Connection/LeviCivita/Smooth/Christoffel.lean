@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
@@ -8,7 +10,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -20,7 +21,7 @@ open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
+variable [FiniteDimensional Real E] [completeSpaceE : CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -213,11 +214,12 @@ theorem leviCivitaChristoffelModelRHS_contDiffWithinAt
   exact hinv.mul ((h₁.add h₂).sub h₃)
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
+omit completeSpaceE in
+theorem leviCivitaChristoffelModelRHS_center_eq_christoffel [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x₀) =
-      christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ i j k := by
   classical
@@ -231,7 +233,7 @@ theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
       (coordinateFrameAtToBasis (I := I) x₀) gInv :=
     inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x₀
   have hformula :=
-    leviCivitaConnectionOfMetric_coordinate_christoffel_formula
+    leviCivitaConnection_coordinate_christoffel_formula
       (I := I) g x₀ gInv hinv i j k
   rw [hformula]
   unfold leviCivitaChristoffelModelRHS
@@ -559,13 +561,14 @@ theorem metricFlatModelInChart_component_deriv_of_mem
               (I := I) hx hf_md a
 
 omit [SigmaCompactSpace M] [T2Space M] in
+omit completeSpaceE in
 theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x₀ : M) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x) =
-      christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k := by
   classical
@@ -580,8 +583,8 @@ theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
     inverseMetricFlatModelInChart_metricInverseInBasis_of_mem (I := I) g x₀ hx
   have hformula :=
     coordinateFrame_christoffel_formula_point_of_isLeviCivita
-      (I := I) (cov := leviCivitaConnectionOfMetric (I := I) g) g
-      (leviCivitaConnectionOfMetric_isLeviCivita (I := I) g)
+      (I := I) (cov := leviCivitaConnection (I := I) g) g
+      (leviCivitaConnection_isLeviCivita (I := I) g)
       x₀ hx gInv hinv i j k
   rw [hformula]
   unfold leviCivitaChristoffelModelRHS

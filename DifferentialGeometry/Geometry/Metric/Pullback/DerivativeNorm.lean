@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Quotient
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -73,7 +74,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_pul
       |iterCovComp (I := 𝓘(ℝ, Eip)) (M := V)
         (fun i _ => (stdOrthonormalBasis ℝ Eip).toBasis i)
         (fun y => Tensor.Coordinates.christoffelSymbolInFrame
-          (Geometry.Connection.leviCivitaConnectionOfMetric
+          (Geometry.Connection.leviCivitaConnection
             (I := 𝓘(ℝ, Eip)) g)
           (fun i (_ : V) => (stdOrthonormalBasis ℝ Eip).toBasis i)
           (constantBasis_isLocalFrameOn V (stdOrthonormalBasis ℝ Eip).toBasis) y)
@@ -121,7 +122,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
       |iterCovComp (I := 𝓘(Real, Eip)) (M := V)
           (fun i _ ↦ e i)
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, Eip)) g)
             (fun i (_ : V) ↦ e i)
             (constantBasis_isLocalFrameOn V e) y)
@@ -179,7 +180,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
   have ht' :
       iterCovComp (I := 𝓘(Real, Eip)) frame
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, Eip)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, Eip))
             (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
@@ -203,7 +204,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
         a z (fun q ↦ e (slots q))| =
         |iterCovComp (I := 𝓘(Real, Eip)) frame
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, Eip)) g) frame hframe y)
           (frameComp0S (I := 𝓘(Real, Eip))
             (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -

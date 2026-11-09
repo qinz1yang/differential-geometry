@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -92,8 +93,8 @@ theorem exists_lp_weak_gradient_commutator_of_heat_timeH1
   intro μ ν x ρ A U V F L
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   obtain ⟨H, hH, _⟩ := exists_local_second_weak_derivative_of_heat_timeH1 hG hT hreg q
@@ -255,8 +256,8 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
   classical
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   obtain ⟨R, H, hR, hH, hHsym, _⟩ := exists_lp_weak_gradient_commutator_of_heat_timeH1
     hG hT hreg q hCg hequiv Cv hCv0 hCvtop hvol α hΩ hΩc hΩs hΩ₀ hΩ₀Ω ha hb
     u f w hwmass hwderiv

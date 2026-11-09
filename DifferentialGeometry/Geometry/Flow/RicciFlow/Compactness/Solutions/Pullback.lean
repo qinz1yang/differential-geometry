@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -95,7 +97,7 @@ theorem IsSolutionOn.pullback
   smoothMetric := hS.smoothMetric.pullback S.family.metric Φ
   smoothConnection := by
     intro t
-    exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+    exact leviCivitaConnection_contMDiffCovariantDerivative
       ((SolutionOn.pullback S Φ).base.metric (t : ℝ))
   equation := pullback_equation S hS Φ
   scalarCont := by
@@ -250,7 +252,7 @@ theorem solutionOnPullback_eq_pullback
   simp only [solutionOnPullback, SolutionOn.pullback,
     Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] in
 private theorem pullback_coeff_eq
     [SigmaCompactSpace M] [T2Space M]
     {D : RealTimeInterval}
@@ -526,7 +528,7 @@ theorem smoothConnection_pullback
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) :
     ConnectionFamilySmoothOn (I := I) (solutionOnPullback (I := I) S Φ).family := by
   intro t
-  exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I)
+  exact leviCivitaConnection_contMDiffCovariantDerivative (I := I)
     ((solutionOnPullback (I := I) S Φ).base.metric (t : ℝ))
 
 omit [FiniteDimensional ℝ E] in

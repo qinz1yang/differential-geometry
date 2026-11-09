@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Reaction.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -216,27 +218,27 @@ theorem ricci_is_symmetric
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (1 : WithTop ℕ∞) :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) (S.base.metric t)
   have hRm13 :
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t)) (S.base.rm13 t) := by
     change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t)) (metricRm13 (I := I) (M := M) (S.base.metric t))
     rw [show metricRm13 (I := I) (M := M) (S.base.metric t) =
         (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13 by rfl]
     exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
   have hRm04 :
       DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm04 t) := by
     change DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I)
       (S.base.metric t)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t)) (metricRm04 (I := I) (M := M) (S.base.metric t))
     rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
         (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]
@@ -255,7 +257,7 @@ theorem ricci_is_symmetric
         (S.base.rm13 t x) (S.base.rm04 t x) :=
     DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
       (I := I) (g := S.base.metric t)
-      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
       hRm13 hRm04 x
@@ -295,27 +297,27 @@ theorem riemann_from_ricci_trace
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (1 : WithTop ℕ∞) :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) (S.base.metric t)
   have hRm13 :
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t)) (S.base.rm13 t) := by
     change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t)) (metricRm13 (I := I) (M := M) (S.base.metric t))
     rw [show metricRm13 (I := I) (M := M) (S.base.metric t) =
         (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13 by rfl]
     exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
   have hRm04 :
       DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm04 t) := by
     change DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I)
       (S.base.metric t)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t)) (metricRm04 (I := I) (M := M) (S.base.metric t))
     rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
         (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]
@@ -334,7 +336,7 @@ theorem riemann_from_ricci_trace
         (S.base.rm13 t x) (S.base.rm04 t x) :=
     DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
       (I := I) (g := S.base.metric t)
-      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
       hRm13 hRm04 x

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
@@ -11,7 +13,6 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFour
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -1336,7 +1337,7 @@ theorem fundamental_bochner_of_lc
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hlap :
       laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (fun y : M =>
           inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
@@ -1346,7 +1347,7 @@ theorem fundamental_bochner_of_lc
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
@@ -1356,18 +1357,18 @@ theorem fundamental_bochner_of_lc
       component0S (I := I) basis (nablaDu x) slots =
         component0S (I := I) basis (Hess x) slots) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
           ricciGradGrad (I := I) Ric g u x := by
   refine fundamental_bochner_of_components (I := I)
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g Ric
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g Ric
     u Hess nablaDu roughDu basis gInvAt hinv nabla2Du normSecond
     hlap htrace hrough hdlap ?_ hHessComp
   exact one_form_ricci_trace_comm_of_lc (I := I)
@@ -1397,14 +1398,14 @@ theorem fundamental_bochner_of_lc_terms
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
     (hHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec Hess
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec Hess
         x)
     (hnabla : NablaOneFormRealizesAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec
         nablaDu x)
     (hlapTrace :
       laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (fun y : M =>
           inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
@@ -1414,19 +1415,19 @@ theorem fundamental_bochner_of_lc_terms
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hSkew : Rm13MetricSkewAt (I := I) g x (Rm13 x)) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
@@ -1442,7 +1443,7 @@ theorem fundamental_bochner_of_lc_terms
       basis gInvAt (differential1FormFun (I := I) u) nablaDu
       nabla2Du normSecond hsecond
   · exact hessian_components_of_nabla_du (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) basis X
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) basis X
         duSec Hess
       nablaDu hfields hHess hnabla
 
@@ -1471,10 +1472,10 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
     (hHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec Hess
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec Hess
         x)
     (hnabla : NablaOneFormRealizesAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec
         nablaDu x)
     (hnormSecond : normSecondSec x = normSecond)
     (hnormDu : DuFieldRealizes (I := I)
@@ -1483,7 +1484,7 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) normDuSec)
     (hnormHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       normDuSec normSecondSec x)
     (hnormGrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) g
@@ -1495,26 +1496,26 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hSkew : Rm13MetricSkewAt (I := I) g x (Rm13 x)) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
           ricciGradGrad (I := I) Ric g u x := by
   have hlapDirect :
       laplacian (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
       (fun y : M =>
         inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
@@ -1522,8 +1523,8 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
         scalarLapTraceAt (I := I) g normSecond := by
     simpa [hnormSecond] using
       scalarLapTraceAt_of_nablaDu (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
           (I := I) g)
         basis gInvAt hinv
         (fun y : M =>
@@ -1538,7 +1539,7 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
       basis gInvAt (differential1FormFun (I := I) u) nablaDu
       nabla2Du normSecond hsecond
   · exact hessian_components_of_nabla_du (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) basis X
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) basis X
         duSec Hess
       nablaDu hfields hHess hnabla
 
@@ -1550,9 +1551,9 @@ theorem fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm13 : rm13RealizesConnection (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm13)
     (hRm04 : rm04RealizesConnection (I := I) g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm04)
     (hRic13 : ricciTensorRealizesRm13Trace (I := I) Ric Rm13)
     (u : M -> Real)
     (Hess nablaDu : (x : M) ->
@@ -1571,14 +1572,14 @@ theorem fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
     (hHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec Hess
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec Hess
         x)
     (hnabla : NablaOneFormRealizesAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec
         nablaDu x)
     (hlapTrace :
       laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (fun y : M =>
           inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
@@ -1588,19 +1589,19 @@ theorem fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hRm04Skew : Rm04OutputSkewAt (I := I) (Rm04 x)) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
@@ -1610,7 +1611,7 @@ theorem fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
     hfields hHess hnabla hlapTrace hsecond hrough hdlap
     hsymm hthird ?_
   exact rm13MetricSkewAt_of_realizes_outputSkew (I := I) g
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm13 Rm04
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm13 Rm04
     hRm13 hRm04 hRm04Skew
 
 end DifferentialGeometry.Geometry.Curvature

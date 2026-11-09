@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -43,7 +45,7 @@ theorem nablaKRm_eq_iterCov
       have hleft := nablaKRm04Field_realizes (I := I) S t k
       have hleft' :
           TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            (4 + k) (leviCivitaConnectionOfMetric (I := I) (S.base.metric t))
+            (4 + k) (leviCivitaConnection (I := I) (S.base.metric t))
             (iterCov (I := I) (S.base.metric t) 4 (S.base.rm04 t) k)
             (nablaKRm04Field (I := I) S t (k + 1)) := by
         simpa [SolutionOn.family, SolutionFamily.connection, metricCov, ih] using hleft
@@ -61,8 +63,8 @@ theorem ricTower_normSq_le
           (nablaKRm04Field (I := I) S t k x) := by
   have hbase :
       CovariantDerivative.ricciSection (I := I) (M := M)
-          (leviCivitaConnectionOfMetric (I := I) (S.base.metric t))
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection (I := I) (S.base.metric t))
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (M := M) (S.base.metric t)) =
         metricTraceCovariantFourField (I := I) (M := M) (S.base.metric t) (S.base.rm04 t) := by
     simpa [SolutionFamily.rm04, metricRm04, metricCov] using

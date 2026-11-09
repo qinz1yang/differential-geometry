@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equat
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -165,7 +167,7 @@ structure MetricRicciData
     (Ric : TwoTensorFamily (I := I) (M := M)) where
   K : ConnectionCurvatureSections
     (I := I) (M := M)
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) (G 0)) (G 0)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G 0)) (G 0)
   ricci_eq :
     ∀ x v w, Ric 0 x v w = K.ricci x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w)
 
@@ -734,7 +736,7 @@ theorem ricciCov1
       (I := I) (E := E) (M := M) (S.base.connection t)
       (1 : WithTop ℕ∞) := by
   simpa [SolutionFamily.connection] using
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) (S.base.metric t))
 
 theorem ricciCovInf
@@ -749,12 +751,11 @@ theorem ricciCovInf
 
 theorem ricciMetricComp
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) (S.base.connection t) (S.base.metric t) := by
   simpa [SolutionFamily.connection] using
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) (S.base.metric t))
 
 noncomputable def ricciDerivsWeakMaximumPrinciple
@@ -1506,26 +1507,26 @@ theorem traceData_metricTrace
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) (S.base.metric t)
   have hRm13 :
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm13 t) := by
     change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13
     exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
   have hRm04 :
       DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm04 t) := by
     change DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I)
       (S.base.metric t)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04
     exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
@@ -1542,7 +1543,7 @@ theorem traceData_metricTrace
         (S.base.rm13 t x) (S.base.rm04 t x) :=
     DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
       (I := I) (g := S.base.metric t)
-      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
       hRm13 hRm04 x
@@ -1804,17 +1805,17 @@ theorem pinchQuadDeriv_coord
 
 noncomputable def pinchMetricDerivs
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (S.base.connection t)
       (metricTensorField (I := I) (S.base.metric t)) := by
   simpa [SolutionFamily.connection] using
     metricDerivsZero (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (S.base.metric t)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric t))
 
 @[simp]

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -49,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [BoundarylessManifold I M] [T2Space M]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [CompleteSpace E] in
 theorem frameComp0S_metricLoweredConnectionDifferenceField_swap_eq_contrTail
     (G g : SmoothRiemannianMetric I M)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
@@ -59,9 +60,9 @@ theorem frameComp0S_metricLoweredConnectionDifferenceField_swap_eq_contrTail
         (fun i => idx (Equiv.swap (0 : Fin 3) 1 i)) =
       contrTail
         (fun m : Fin 3 → Idx =>
-          christoffelSymbolInFrame (leviCivitaConnectionOfMetric g) frame hframe x
+          christoffelSymbolInFrame (leviCivitaConnection g) frame hframe x
               (m 0) (m 1) (m 2) -
-            christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hframe x
+            christoffelSymbolInFrame (leviCivitaConnection G) frame hframe x
               (m 0) (m 1) (m 2))
         (frameComp0S (metricTensorField G) frame x) idx := by
   classical
@@ -75,8 +76,8 @@ theorem frameComp0S_metricLoweredConnectionDifferenceField_swap_eq_contrTail
   simp only [Equiv.swap_apply_left, Equiv.swap_apply_right,
     Equiv.swap_apply_of_ne_of_ne (by decide : (2 : Fin 3) ≠ 0) (by decide : (2 : Fin 3) ≠ 1)]
   change G.inner x
-    ((CovariantDerivative.difference (leviCivitaConnectionOfMetric g)
-      (leviCivitaConnectionOfMetric G) x (frame (idx 1) x)) (frame (idx 0) x))
+    ((CovariantDerivative.difference (leviCivitaConnection g)
+      (leviCivitaConnection G) x (frame (idx 1) x)) (frame (idx 0) x))
     (frame (idx 2) x) = _
   rw [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolDifference_expansion _ _ frame hframe hx,
     map_sum, sum_apply, contrTail_apply]
@@ -98,7 +99,7 @@ private theorem component_tower_le_lowered
       G.inner x (e.localFrame basis i x) (e.localFrame basis j x) =
         if i = j then 1 else 0) (m : ℕ) :
     compL2 (iterCovCompU (I := I) (fun d y => e.localFrame basis d y)
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
         (fun d z => e.localFrame basis d z)
         (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
       (akCompField e g G basis) m x) ≤
@@ -108,7 +109,7 @@ private theorem component_tower_le_lowered
   classical
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
-  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hf y
+  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   let F := frameComp0S (metricLoweredConnectionDifferenceField G g) frame
   let B := frameComp0S (metricTensorField G) frame
   let A := akCompField e g G basis
@@ -181,8 +182,8 @@ private theorem forward_step_bound (G g : SmoothRiemannianMetric I M)
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
-  let chrG := fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hf y
-  let chrg := fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric g) frame hf y
+  let chrG := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
+  let chrg := fun y => christoffelSymbolInFrame (leviCivitaConnection g) frame hf y
   let F := frameComp0S S frame
   let A := akCompField e g G basis
   let Act := fun y => akAct (A y) (F y)

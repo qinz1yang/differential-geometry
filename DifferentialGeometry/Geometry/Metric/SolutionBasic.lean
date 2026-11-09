@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -52,7 +53,7 @@ namespace SolutionFamily
 noncomputable def connection
     (G : SolutionFamily (I := I) (M := M)) :
     Real -> CovariantDerivative I E (TangentSpace I : M -> Type _) :=
-  fun t => DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+  fun t => DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
              (G.metric t)
 
 noncomputable def ricciAt

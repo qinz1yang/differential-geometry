@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.FamilyRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -159,7 +160,7 @@ include hgram in
 theorem connectionComponents_contMDiffOn (hJ : UniqueDiffOn ℝ J) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := ℝ) E) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (g p.1))
+      (fun p : ℝ × M => christoffelSymbolInFrame (leviCivitaConnection (g p.1))
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) p.2 i j k)
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
   have hh := coordinate_model_contMDiffOn (I := I) J x₀

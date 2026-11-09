@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -276,7 +277,7 @@ theorem metricCov_pullback
               (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x := by
     rw [← hdw, ← Diffeomorph.pullbackMetric_inner, ← hXv, ← hZw]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       (I := I) (Diffeomorph.pullbackMetric (I := I) g Phi)
       (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x
       (Xv.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
@@ -294,7 +295,7 @@ theorem metricCov_pullback
               (fun q : N => pushFwdSection (I := I) Phi Zw q) (Phi x) := by
     rw [← hu, ← hv]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g
       (fun q : N => pushFwdSection (I := I) Phi Xv q)
       (fun q : N => pushFwdSection (I := I) Phi Y q)

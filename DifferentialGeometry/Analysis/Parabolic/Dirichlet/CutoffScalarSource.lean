@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChart
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -333,8 +334,8 @@ theorem exists_lp_scalar_source_of_cutoff_flux
       (RingHom.id ℝ) inferInstance
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let : IsLocallyFiniteMeasure μ := Measure.isLocallyFiniteMeasure_of_le hμ
   intro c P E hflux
   have hexForm := exists_local_dirichlet_bilinear_form_family q (G := G) hG

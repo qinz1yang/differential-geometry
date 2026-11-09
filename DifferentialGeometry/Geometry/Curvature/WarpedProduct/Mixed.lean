@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Connection.WarpedProduct
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -84,8 +86,8 @@ private theorem mixed_curvature
   let T : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯ :=
     ⟨fun y => (LeviCivita h) V y (U y), fun y => by
       apply CovariantDerivative.cov_smooth_apply_contMDiffAt
-      rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-      exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally h⟩
+      rw [LeviCivita_eq_leviCivitaConnection]
+      exact leviCivitaConnection_contMDiffCovariantDerivativeLocally h⟩
   let D := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) T
   let a : M × N → ℝ := fun z => -f z.1 * h.inner z.2 (U z.2) (V z.2)
   let q : M × N → ℝ := fun z => mvfderiv I f z.1 (Y z.1) / f z.1

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
 
 @[expose] public section
@@ -9,7 +11,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -25,21 +26,23 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
-variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+variable [completeSpaceE : CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
+include completeSpaceE in
 noncomputable def metricCov (g : SmoothRiemannianMetric I M) :
     CovariantDerivative I E (TangentSpace I : M -> Type _) :=
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricCov_smooth (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (metricCov (I := I) (M := M) g) ∞ := by
   simpa [metricCov] using
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
 
 omit [SigmaCompactSpace M] [T2Space M] in
+omit completeSpaceE in
 theorem metricCov_congr_nhds
     (g : SmoothRiemannianMetric I M)
     {Y Y' : (y : M) → TangentSpace I y} {x : M}
@@ -209,10 +212,11 @@ omit [SigmaCompactSpace M] in
       metricRicciAt (I := I) (M := M) g x := by
   simp [metricRicci, metricRicciAt]
 
+include completeSpaceE in
 noncomputable def metricCurvatureSections
     (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureSections (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g where
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g where
   rm13 := metricRm13 (I := I) (M := M) g
   rm04 := metricRm04 (I := I) (M := M) g
   ricci := metricRicci (I := I) (M := M) g
@@ -401,7 +405,7 @@ theorem nablaRic_ein3
     C
   have hreal :=
     nabla_smul_metric (I := I) (M := M) cov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       f3 hf3 df3 hdf3
   have happly :=
@@ -499,7 +503,7 @@ theorem dScalar_zero_ein3_at
   intro X
   let cov := metricCov (I := I) (M := M) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Ric : DifferentialGeometry.Geometry.Curvature.Tensor02Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M) cov
@@ -583,9 +587,9 @@ theorem metricRicciSymm
   have hcov1 :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) g
   have hPair :
       ∀ X Y Z W : TangentSpace I x,

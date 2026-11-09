@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-omit [T2Space M] in
+omit [T2Space M] [CompleteSpace E] in
 private theorem coordInv_eq_gramInv
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (x₀ : M) (t : ℝ) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀) :

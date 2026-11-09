@@ -48,7 +48,7 @@ theorem ds_ricci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
       vec2 (V x t) (c.Ds G.metric W x t) := by
     funext i; fin_cases i <;> rfl
   rw [h0, h1] at hh
-  simpa only [nablaRicci, SolutionFamily.connection, LeviCivita_eq_leviCivitaConnectionOfMetric, add_assoc] using hh
+  simpa only [nablaRicci, SolutionFamily.connection, LeviCivita_eq_leviCivitaConnection, add_assoc] using hh
 
 theorem ds_nablaRicci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
     (U V W : c.Field (I := I)) (x t : ℝ)

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.ContractionNorm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -68,8 +69,8 @@ private theorem trace_gradient_normSq_le
             A1 (vec3 (I := I) (basis d) (basis i) (basis j)) := by
       simpa only [differential1FormFun_apply_eq_mvfderiv, A1, iterCov_succ,
         show iterCov (I := I) g 2 A 0 = A from rfl, Nat.add_zero, covStep_apply] using
-        (differential_metricTrace_eq_trace_totalNabla_inBasis (I := I) (leviCivitaConnectionOfMetric (I := I) g) g
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+        (differential_metricTrace_eq_trace_totalNabla_inBasis (I := I) (leviCivitaConnection (I := I) g) g
+          (leviCivitaConnection_isMetricCompatible (I := I) g)
           A basis identityInvMetric hinv (basis d))
     simpa [identityInvMetric, diagonalInvMetric, ← hc] using hraw
   have hnorm : normSq0S (I := I) g x 3 A1 = ∑ d, ∑ a, ∑ b, (c d a b) ^ 2 :=

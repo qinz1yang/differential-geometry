@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakFormIntegrat
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1IntegrationByParts
 import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -138,7 +139,7 @@ theorem IsWeakEvolutionSolution.integral_timeH1_test_eq_integral
       ∫ x, H1ComplDirichletToLp q (u t) x *
         (ΔGWithBoundary (I := I_hs) (G.metric t) (v t).smooth (v t).interior_support x -
           tangentSectionAction (I := I_hs) (X t) (v t).toFun x -
-          divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) (G.metric t))
+          divergence (I := I_hs) (leviCivitaConnection (I := I_hs) (G.metric t))
             (X t) x * (v t).toFun x - a t * (v t).toFun x)
         ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t)) ∂timeMeasure T) =
       -(∫ x, f₀ x * (v 0).toFun x
@@ -184,7 +185,7 @@ theorem IsWeakEvolutionSolution.integral_timeH1_test_eq_integral
         ∫ x, H1ComplDirichletToLp q (u t) x *
           (ΔGWithBoundary (I := I_hs) (G.metric t) (v t).smooth (v t).interior_support x -
             tangentSectionAction (I := I_hs) (X t) (v t).toFun x -
-            divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) (G.metric t))
+            divergence (I := I_hs) (leviCivitaConnection (I := I_hs) (G.metric t))
               (X t) x * (v t).toFun x - a t * (v t).toFun x)
           ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t)) ∂timeMeasure T) := by
     apply integral_congr_ae
@@ -245,7 +246,7 @@ theorem IsWeakEvolutionSolution.integral_smooth_time_test
       ∫ x, H1ComplDirichletToLp q (u t) x *
         (ΔGWithBoundary (I := I_hs) (G.metric t) (v t).smooth (v t).interior_support x -
           tangentSectionAction (I := I_hs) (X t) (v t).toFun x -
-          divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) (G.metric t))
+          divergence (I := I_hs) (leviCivitaConnection (I := I_hs) (G.metric t))
             (X t) x * (v t).toFun x - a t * (v t).toFun x)
         ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t)) ∂timeMeasure T) =
       -(∫ x, f₀ x * (v 0).toFun x

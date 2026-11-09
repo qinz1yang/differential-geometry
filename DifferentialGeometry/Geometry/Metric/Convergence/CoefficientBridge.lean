@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -69,7 +70,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
   intro slots
   have hchrEq :
       (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-        (Geometry.Connection.leviCivitaConnectionOfMetric
+        (Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) gv) frame hframe w) =
         fun (w : V) ↦ Gamma (w : E) := by
     funext w i j m
@@ -86,9 +87,9 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
       (constantModelVectorFieldSection (E := E) (e j)) w (e i)
     rw [hfield] at hres
     have hres' :
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv (frame j) w) (e i)) =
-          ((Geometry.Connection.leviCivitaConnectionOfMetric
+          ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gTot (fun _ : E ↦ e j) (w : E)) (e i)) := by
       exact hres
     have hEq :
@@ -102,7 +103,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     have hBdiff : DifferentiableAt Real B (w : E) :=
       ((hBcd.contDiffAt (V.2.mem_nhds w.2)).differentiableAt (by simp))
     have hcov :
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv (frame j) w) (frame i w)) =
           MetricKoszul.koszulVec (hco (w : E) w.2)
             (fderiv Real B (w : E)) (e i) (e j) := by
@@ -140,7 +141,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
         (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-          (Geometry.Connection.leviCivitaConnectionOfMetric
+          (Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
           (constantBasis_isLocalFrameOn V

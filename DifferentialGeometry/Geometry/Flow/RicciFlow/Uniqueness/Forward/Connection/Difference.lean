@@ -27,7 +27,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 variable {u : Set M}
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelEvolutionDiffInFrameOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S₁ S₂ : SolutionOn (I := I) (M := M) D)
@@ -55,7 +55,7 @@ theorem christoffelEvolutionDiffInFrameOn
   exact (h₁ t x hx i j k).sub (h₂ t x hx i j k)
 
 omit [Fintype Idx] [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelDiff_coeff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S₁ S₂ : SolutionOn (I := I) (M := M) D)

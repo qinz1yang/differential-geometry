@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Tactic.FieldSimp
@@ -8,7 +10,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -117,12 +118,12 @@ theorem leviCivita_radial_of_coneForm
       coneForm h)
     (hh : DifferentiableAt ℝ h z.2) (hr : z.1 ≠ 0) (v : ℝ × V) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z
-      ((leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+      ((leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
         (constantModelVectorField (1, 0)) z)
           ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z).symm v)) =
       (0, z.1⁻¹ • v.2) := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z
-  let a := (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+  let a := (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
     (constantModelVectorField (1, 0)) z) (e.symm v)
   have hflat := const_flat_eq_nhds g (coneForm h) hmetric
     (coneForm_differentiableAt hh) v (1, 0)
@@ -156,7 +157,7 @@ theorem leviCivita_coneEuler_of_coneForm
       coneForm h)
     (hh : DifferentiableAt ℝ h z.2) (hr : z.1 ≠ 0)
     (v : TangentSpace 𝓘(ℝ, ℝ × V) z) :
-    (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+    (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
       (coneEulerField (V := V)) z) v = v := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z
   let vModel : ℝ × V := e v
@@ -164,11 +165,11 @@ theorem leviCivita_coneEuler_of_coneForm
       (T% (constantModelVectorField (𝕜 := ℝ) ((1 : ℝ), (0 : V)))) :=
     contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const
   have hleib :=
-    (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g).isCovariantDerivativeOnUniv.leibniz
+    (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g).isCovariantDerivativeOnUniv.leibniz
       (x := z) (g := fun y : ℝ × V => y.1)
       (hrad.contMDiffAt.mdifferentiableAt (by simp))
       (differentiableAt_fst.mdifferentiableAt)
-  have hradial : (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+  have hradial : (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
       (constantModelVectorField (1, 0)) z) v = e.symm (0, z.1⁻¹ • vModel.2) := by
     apply e.injective
     simpa only [vModel, e, ContinuousLinearEquiv.symm_apply_apply,

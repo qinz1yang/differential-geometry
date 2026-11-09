@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -9,7 +11,6 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -121,7 +122,7 @@ theorem levi_civita_nabla_contracted_bianchi
   let tail : Fin 1 -> TangentSpace I x := fun _ => Y
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, metricCov] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have htrace := nabla_metricTraceFirstTwo0S (I := I) (M := M) cov g hmc nablaRic
     basis gInv hinv X tail
   have hfield := levi_civita_contracted_bianchi_field (I := I) (M := M) g

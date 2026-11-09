@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -129,8 +131,8 @@ theorem exists_endMetric
           change
             DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
                 (I := I) (M := M)
-                (leviCivitaConnectionOfMetric (I := I) (S.base.metric s))
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                (leviCivitaConnection (I := I) (S.base.metric s))
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                   (I := I) (M := M) (S.base.metric s)) x (vec2 (I := I) v w) = _
           exact ricciSection_eq_ricciTensor (I := I) (S.base.metric s) x v w
         have hv := (hEquivTail s

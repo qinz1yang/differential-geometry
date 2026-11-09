@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -54,12 +56,12 @@ theorem ricCovTower_pullback
           (fun q => mfderiv I I (Φ : M → N) x (slots q)) := by
   have hpb := covDerivOfField_pullback (I := I) g Φ
     (CovariantDerivative.ricciSection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ))
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
+      (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
         (Diffeomorph.pullbackMetric (I := I) g Φ)))
     (CovariantDerivative.ricciSection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g))
+      (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
     (ricciSection_pullback (I := I) g Φ) s x (slots ∘ (acEquiv s).symm)
   rw [covDerivOfField_apply_eq_iterCov, covDerivOfField_apply_eq_iterCov] at hpb
   have e1 : (slots ∘ ⇑(acEquiv s).symm) ∘ ⇑(acEquiv s) = slots := by

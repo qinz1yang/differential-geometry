@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -56,23 +57,23 @@ private theorem covStep_metricRm04_eq_zero_of_constant_sectional
     rw [metricRm04StandardAt_apply, hv] at h
     rw [h]
     ring
-  have hG : TotalNabla0SRealizes 2 (leviCivitaConnectionOfMetric g) G 0 := by
+  have hG : TotalNabla0SRealizes 2 (leviCivitaConnection g) G 0 := by
     intro X x slots
-    rw [nabla_metric_zero _ g (leviCivitaConnectionOfMetric_isMetricCompatible g) X x]
+    rw [nabla_metric_zero _ g (leviCivitaConnection_isMetricCompatible g) X x]
     simp
-  have hP : TotalNabla0SRealizes 4 (leviCivitaConnectionOfMetric g) P 0 :=
-    nabla_product_zero_of_zero (leviCivitaConnectionOfMetric g) G G hG hG
+  have hP : TotalNabla0SRealizes 4 (leviCivitaConnection g) P 0 :=
+    nabla_product_zero_of_zero (leviCivitaConnection g) G G hG hG
   have hperm (e : Fin 4 ≃ Fin 4) :
       covStep g 4 (Tensor0SField.domDomCongr ∞ e P) = 0 := by
     refine Tensor0SBundle.totalNabla0SRealizes_unique
-      (s := 4) (cov := leviCivitaConnectionOfMetric g)
+      (s := 4) (cov := leviCivitaConnection g)
       (α := Tensor0SField.domDomCongr ∞ e P) ?_ ?_
     · intro X x slots
       rw [covStep_apply]
-      exact totalNabla0SFun_apply_section 4 (leviCivitaConnectionOfMetric g) X
+      exact totalNabla0SFun_apply_section 4 (leviCivitaConnection g) X
         (Tensor0SField.domDomCongr ∞ e P) x slots
     · simpa only [Tensor0SField.domDomCongr_zero] using
-        totalNabla0SRealizes_domDomCongr (leviCivitaConnectionOfMetric g) e P 0 hP
+        totalNabla0SRealizes_domDomCongr (leviCivitaConnection g) e P 0 hP
   rw [hRm, covStep_smul, covStep_sub, hperm e₁, hperm e₂, sub_self, smul_zero]
 
 private theorem metricCovariantDerivative_rm04_eq_zero_of_constant_sectional

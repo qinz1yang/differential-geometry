@@ -212,7 +212,7 @@ private theorem ds_tensorTangentJet (g : ℝ → SmoothRiemannianMetric I M)
     funext i
     exact Fin.cases rfl (fun _ => rfl) i
   simp_rw [← hv] at hh
-  simp only [LeviCivita_eq_leviCivitaConnectionOfMetric] at hh
+  simp only [LeviCivita_eq_leviCivitaConnection] at hh
   change ds (g t) (fun y => γ y t) (fun y => tensorTangentJet g γ A j v y t) x = _ at hh
   rw [hh]
   congr 1

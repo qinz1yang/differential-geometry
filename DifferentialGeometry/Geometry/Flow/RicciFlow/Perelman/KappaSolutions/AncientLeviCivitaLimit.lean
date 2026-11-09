@@ -20,6 +20,7 @@ import all Mathlib.Topology.Algebra.Monoid.Defs
 import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -47,7 +48,7 @@ theorem solution_leviCivita_continuousWithinAt
     (hσ : MDifferentiableAt I (I.tangent) (fun y => TotalSpace.mk' E y (σ y)) x)
     (Y : TangentSpace I x) :
     ContinuousWithinAt
-      (fun s => leviCivitaConnectionOfMetric (I := I) (S.base.metric s) σ x Y)
+      (fun s => leviCivitaConnection (I := I) (S.base.metric s) σ x Y)
       (Iic b) t := by
   have hx := self_mem_chartLeviCivitaGoodSet (I := I) x
   have hcorr : ContinuousWithinAt
@@ -60,13 +61,13 @@ theorem solution_leviCivita_continuousWithinAt
       (solution_chartChristoffel_continuousWithinAt S hS hcarrier hregular ht x
         (mem_extChartAt_target x) i j k)).smul continuousWithinAt_const
   have heq (s : ℝ) :
-      leviCivitaConnectionOfMetric (I := I) (S.base.metric s) σ x Y =
+      leviCivitaConnection (I := I) (S.base.metric s) σ x Y =
         trivFromE (I := I) x x
           (fderiv ℝ (chartESectionRepr (I := I) x σ ∘ (extChartAt I x).symm)
               (extChartAt I x x) (trivToE (I := I) x x Y) +
             christoffelCorrection (I := I) (S.base.metric s) x x
               (chartESectionRepr (I := I) x σ x) Y) := by
-    rw [← LeviCivita_eq_leviCivitaConnectionOfMetric,
+    rw [← LeviCivita_eq_leviCivitaConnection,
       LeviCivita_chart_apply (S.base.metric s) x hx hσ Y,
       chartLeviCivita_apply (S.base.metric s) x σ hx Y]
   simp_rw [heq]
@@ -81,10 +82,10 @@ theorem solution_leviCivita_mem_at_terminal
     (hσ : MDifferentiableAt I (I.tangent) (fun y => TotalSpace.mk' E y (σ y)) x)
     (Y : TangentSpace I x)
     (hmem : ∀ s ∈ Ioo a b,
-      leviCivitaConnectionOfMetric (I := I) (S.base.metric s) σ x Y ∈ K x) :
-    leviCivitaConnectionOfMetric (I := I) (S.base.metric b) σ x Y ∈ K x := by
+      leviCivitaConnection (I := I) (S.base.metric s) σ x Y ∈ K x) :
+    leviCivitaConnection (I := I) (S.base.metric b) σ x Y ∈ K x := by
   exact covariantDerivative_mem_at_left_endpoint
-    (fun s => leviCivitaConnectionOfMetric (I := I) (S.base.metric s)) K hab σ x Y
+    (fun s => leviCivitaConnection (I := I) (S.base.metric s)) K hab σ x Y
     ((solution_leviCivita_continuousWithinAt S hS hcarrier hregular le_rfl σ x hσ Y).mono
       Iio_subset_Iic_self) hmem
 

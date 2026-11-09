@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
 public import DifferentialGeometry.Topology.ProperMap.Minimum
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -176,7 +177,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       have hmetric : IsMetricCompatible (I := I)
           (LeviCivita (I := I) g) g := by
         simpa only [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+          (leviCivitaConnection_isMetricCompatible (I := I) g)
       have hlap : 0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g Φ x₀ :=
         Operator.laplacian_nonneg_at_spatial_min_of_metricCompatible
           (I := I) (LeviCivita (I := I) g) g hmetric hx₀local

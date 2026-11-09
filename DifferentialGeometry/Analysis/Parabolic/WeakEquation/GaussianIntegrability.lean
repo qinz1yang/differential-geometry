@@ -35,6 +35,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -85,8 +86,8 @@ private theorem integrable_toEuclidean_chartGaussianResidual
       ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContinuousOn (fun q : ℝ × V => densityOnEuclid (I := I) (g q.1) α q.2)
       (Icc a b ×ˢ closure Ω) :=
     (densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono

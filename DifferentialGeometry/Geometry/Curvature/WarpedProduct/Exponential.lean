@@ -42,6 +42,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -81,7 +82,7 @@ private def halfLineUnit : Cₛ^∞⟮𝓡∂ 1; EuclideanSpace ℝ (Fin 1),
 
 private theorem halfLineUnit_parallel (p : EuclideanHalfSpace 1)
     (v : TangentSpace (𝓡∂ 1) p) : (LeviCivita halfLineMetric) halfLineUnit p v = 0 := by
-  have h := (leviCivitaConnectionOfMetric_isMetricCompatible halfLineMetric).mvfderiv_inner v
+  have h := (leviCivitaConnection_isMetricCompatible halfLineMetric).mvfderiv_inner v
     halfLineUnit.mdifferentiableAt halfLineUnit.mdifferentiableAt
   have he : (fun x => halfLineMetric.inner x (halfLineUnit x) (halfLineUnit x)) =
       fun _ => (1 : ℝ) := by

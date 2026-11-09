@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineSolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.RicciSoliton
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -41,9 +42,9 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
     letI : IsManifold I ∞ P.M := P.smooth
     let G : MetricConnectionFamily (I := I) (M := P.M) ℝ :=
       { metric := fun r => co.gInf (a - r)
-        connection := fun r => leviCivitaConnectionOfMetric (I := I) (co.gInf (a - r))
+        connection := fun r => leviCivitaConnection (I := I) (co.gInf (a - r))
         metricCompatible := fun r =>
-          leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (co.gInf (a - r)) }
+          leviCivitaConnection_isMetricCompatible (I := I) (co.gInf (a - r)) }
     IsHeatPotOn D G (fun r x => -metricScalarAt (co.gInf (a - r)) x)
       (fun r => perelmanDensity (Module.finrank ℝ E) r (f r)) →
     (∀ r, r ∈ D.regular → 0 < r → ∀ x : P.M,

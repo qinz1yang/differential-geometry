@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -52,12 +53,12 @@ private theorem covStep_metricRm04_eval_eq_zero_of_constant_sectional
   classical
   let b (i j : Fin 4) : M → ℝ := fun y => g.inner y (V i y) (V j y)
   let d (i : Fin 4) : TangentSpace I x :=
-    (leviCivitaConnectionOfMetric g) (V i) x (X x)
+    (leviCivitaConnection g) (V i) x (X x)
   have hb (i j : Fin 4) : MDifferentiableAt I 𝓘(ℝ, ℝ) (b i j) x :=
     (contMDiff_metric_inner g (V i) (V j)).mdifferentiableAt (by simp)
   have hdb (i j : Fin 4) : mvfderiv I (b i j) x (X x) =
       g.inner x (d i) (V j x) + g.inner x (V i x) (d j) := by
-    exact (leviCivitaConnectionOfMetric_isMetricCompatible g).apply
+    exact (leviCivitaConnection_isMetricCompatible g).apply
       (V i).mdifferentiableAt (V j).mdifferentiableAt (X x)
   have hD : mvfderiv I
       (fun y => κ * (b 0 3 y * b 1 2 y - b 0 2 y * b 1 3 y)) x (X x) =

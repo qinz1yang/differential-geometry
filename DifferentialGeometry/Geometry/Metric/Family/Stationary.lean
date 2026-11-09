@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -28,12 +29,12 @@ noncomputable def stationaryMetricFamily
     (g : SmoothRiemannianMetric I M) :
     MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun _ => g
-  connection := fun _ => leviCivitaConnectionOfMetric (I := I) g
+  connection := fun _ => leviCivitaConnection (I := I) g
   metricCompatible := fun _ =>
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 lemma metricFamilySmoothOn_stationary
     (g : SmoothRiemannianMetric I M) (D : RealTimeInterval) :
     MetricFamilySmoothOn (I := I) (M := M) D (stationaryMetricFamily g).metric where

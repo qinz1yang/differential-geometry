@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Fi
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Operator.Heat.Tensor
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -34,29 +36,29 @@ theorem laplacian_shifted_tensor_at_eigenvector
     (hV : V x = v)
     (hcovV :
       ∀ W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
-        ((leviCivitaConnectionOfMetric g) (fun y => V y) x) (W x) = 0)
+        ((leviCivitaConnection g) (fun y => V y) x) (W x) = 0)
     (hleft : ∀ z : TangentSpace I x,
       A x (vec2 v z) = ell * g.inner x v z)
     (hright : ∀ z : TangentSpace I x,
       A x (vec2 z v) = ell * g.inner x z v) :
-    laplacian (leviCivitaConnectionOfMetric g) g
+    laplacian (leviCivitaConnection g) g
         (fun y =>
           (A + (-ell) • metricTensorField g) y (vec2 (V y) (V y))) x =
       tensorHeat0SMetricAt g (iterCov g 2 A 2 x) (vec2 v v) := by
-  let cov := leviCivitaConnectionOfMetric g
+  let cov := leviCivitaConnection g
   let B : Tensor0SField (I := I) (M := M) ∞ 2 :=
     A + (-ell) • metricTensorField g
   let f : M → ℝ := fun y => B y (vec2 (V y) (V y))
   have hcovInf :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
         (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally g
   have hcovOne :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
         (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one g
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one g
   have hmc : IsMetricCompatible cov g :=
-    leviCivitaConnectionOfMetric_isMetricCompatible g
+    leviCivitaConnection_isMetricCompatible g
   have hrealA :
       TotalNabla0SRealizes (I := I) 2 cov A (iterCov g 2 A 1) := by
     exact iterCov_realizes g A 0

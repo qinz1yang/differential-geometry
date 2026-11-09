@@ -56,7 +56,7 @@ theorem coordNab2Regularity
         mdiffAt := coordNablaRegularityOn (I := I) S x₀ }
   · exact coordNab2On (I := I) S x₀
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvSymmOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

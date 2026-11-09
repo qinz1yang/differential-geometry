@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -466,7 +467,7 @@ theorem localized_energy_positive_rpow_of_supersolution
       connection := fun _ => LeviCivita (I := I) g
       metricCompatible := fun _ => by
         simpa [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) }
+          (leviCivitaConnection_isMetricCompatible (I := I) g) }
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M =>

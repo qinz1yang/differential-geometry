@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature

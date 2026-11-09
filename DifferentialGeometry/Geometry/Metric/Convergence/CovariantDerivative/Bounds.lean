@@ -15,6 +15,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -406,10 +408,10 @@ theorem metricCov1_coord
           Fin 3 -> Idx) =
       DifferentialGeometry.Tensor.Coordinates.metricCovDerivForMetricCompInFrame
         (I := I) g
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
         frame (localFrameOneOfInf (I := I) frame hframe) x d a b := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h
   let hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u :=
     localFrameOneOfInf (I := I) frame hframe
   rw [metricCovDeriv_one_component_localFrame
@@ -455,7 +457,7 @@ theorem metricCovDeriv_two_eval_smooth_slots
         ∑ a : Fin 3,
           metricCovDeriv (I := I) h gRef 1 x
             (Function.update (fun b : Fin 3 => V b x) a
-              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                 gRef)
                   (fun p : M => V a p) x) (X x))) := by
   classical
@@ -472,7 +474,7 @@ theorem metricCovDeriv_two_eval_smooth_slots
     infer_instance
   let _ := hMsucc
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 3 :=
     metricCovDeriv (I := I) h gRef 1
@@ -480,7 +482,7 @@ theorem metricCovDeriv_two_eval_smooth_slots
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M) cov (∞ : WithTop ℕ∞) := by
     simpa [cov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
     Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
@@ -527,7 +529,7 @@ theorem metricCovDeriv_three_eval_smooth_slots
         ∑ a : Fin 4,
           metricCovDeriv (I := I) h gRef 2 x
             (Function.update (fun b : Fin 4 => V b x) a
-              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                 gRef)
                   (fun p : M => V a p) x) (X x))) := by
   classical
@@ -544,7 +546,7 @@ theorem metricCovDeriv_three_eval_smooth_slots
     infer_instance
   let _ := hMsucc
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4 :=
     metricCovDeriv (I := I) h gRef 2
@@ -552,7 +554,7 @@ theorem metricCovDeriv_three_eval_smooth_slots
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M) cov (∞ : WithTop ℕ∞) := by
     simpa [cov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
     Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
@@ -593,10 +595,10 @@ theorem metricCov2_coord
         (Fin.cons d (DifferentialGeometry.Tensor.Coordinates.slots3 a b c) : Fin 4 -> Idx) =
       DifferentialGeometry.Tensor.Coordinates.metricCovDeriv2ForMetricCompInFrame
         (I := I) g
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
         frame (localFrameOneOfInf (I := I) frame hframe) x d a b c := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h
   let hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u :=
     localFrameOneOfInf (I := I) frame hframe
   obtain ⟨sec, hsec⟩ :=
@@ -1051,10 +1053,10 @@ theorem metricCov3_coord
         (Fin.cons m (DifferentialGeometry.Tensor.Coordinates.slots4 d a b c) : Fin 5 -> Idx) =
       DifferentialGeometry.Tensor.Coordinates.metricCovDeriv3ForMetricCompInFrame
         (I := I) g
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
         frame (localFrameOneOfInf (I := I) frame hframe) x m d a b c := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h
   let hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u :=
     localFrameOneOfInf (I := I) frame hframe
   let slot : Fin 4 -> Idx := DifferentialGeometry.Tensor.Coordinates.slots4 d a b c
@@ -1304,9 +1306,9 @@ noncomputable def lcMetricFamily
     DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real where
   metric := g
   connection := fun t : Real =>
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) (g t)
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (g t)
   metricCompatible := fun t : Real =>
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) (g t)
 
 omit [SigmaCompactSpace M] in
@@ -1407,7 +1409,7 @@ theorem metricGammaEquiv
           ((lcMetricFamily (I := I) (M := M) g).metric s) := by
     intro s
     simpa [lcMetricFamily] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isLeviCivita
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isLeviCivita
         (I := I) (g s)
   have hinvBasis :
       Tensor0SBundle.MetricInverseInBasis
@@ -1824,8 +1826,8 @@ theorem covOne_le_diff
               (I := I) (g := h) (x := x) 1 2
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x))) := by
   let pair : Real -> SmoothRiemannianMetric I M :=
     fun s => if s = (0 : Real) then gRef else h
@@ -1869,8 +1871,8 @@ theorem diff_le_covOne
           (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               x)) <=
       (3 / 2 : Real) *
         (Real.sqrt (C ^ 3) *
@@ -1895,7 +1897,7 @@ theorem diff_le_covOne
       hEq' hinv' hinv_id hmetric_id'
   simpa [pair, lcMetricFamily] using hmain
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 theorem diffNormSq_eq_l2
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u : Set M}
     (h gRef : SmoothRiemannianMetric I M)
@@ -1911,15 +1913,15 @@ theorem diffNormSq_eq_l2
         (I := I) (g := h) (x := x) 1 2
         (Tensor0SBundle.connectionDifferenceTensorAt
           (I := I)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x) =
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x) =
       DifferentialGeometry.Geometry.Connection.componentL2Sq3
         (fun a b e : Idx =>
           DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
               frame hframe x a b e -
             DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               frame hframe x a b e) := by
   let pair : Real -> SmoothRiemannianMetric I M :=
     fun s => if s = (0 : Real) then gRef else h
@@ -2014,20 +2016,20 @@ theorem covOneCompDiff
       Tensor0SBundle.componentRS (I := I) basis
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
           (fun _ : Fin 1 => b)
           (fun q : Fin 2 => if q = 0 then a else c) +
         Tensor0SBundle.componentRS (I := I) basis
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
           (fun _ : Fin 1 => c)
           (fun q : Fin 2 => if q = 0 then a else b) := by
   classical
-  let covH := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h
-  let covG := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+  let covH := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h
+  let covG := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let alpha := Tensor0SBundle.metricTensorField (I := I) h
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
@@ -2103,7 +2105,7 @@ theorem covOneCompDiff
             (I := I) (M := M) 2 covH X alpha x = 0 := by
       simpa [covH, alpha] using
         Tensor0SBundle.nabla_metric_zero (I := I) covH h
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
             (I := I) h) X x
     let slots : Fin 2 -> TangentSpace I x :=
       fun q : Fin 2 => if q = 0 then Y x else Z x
@@ -2184,37 +2186,37 @@ theorem covOneCompDiff
       Tensor0SBundle.componentRS (I := I) basis
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
           (fun _ : Fin 1 => b)
           (fun q : Fin 2 => if q = 0 then a else c) +
         Tensor0SBundle.componentRS (I := I) basis
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
           (fun _ : Fin 1 => c)
           (fun q : Fin 2 => if q = 0 then a else b) := by
         rw [hterm1, hterm2]
         simp [covH, covG, add_comm]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem connectionDifferenceBasisSymm
     {Idx : Type*}
     (h gRef : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (a b : Idx) :
     ((CovariantDerivative.difference
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
         (basis b)) (basis a) =
       ((CovariantDerivative.difference
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
         (basis a)) (basis b) := by
   classical
-  let covH := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h
-  let covG := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+  let covH := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h
+  let covG := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
     (ContMDiffSection.exists_eq_at
@@ -2263,12 +2265,12 @@ theorem connectionDifferenceBasisSymm
       L (Y x)) hdiff
   have htorH :=
     DifferentialGeometry.Geometry.Connection.torsion_free_apply (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
         (I := I) h)
       (X := fun p : M => X p) (Y := fun p : M => Y p) hXd hYd
   have htorG :=
     DifferentialGeometry.Geometry.Connection.torsion_free_apply (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
         (I := I) gRef)
       (X := fun p : M => X p) (Y := fun p : M => Y p) hXd hYd
   have hsub :
@@ -2284,8 +2286,8 @@ theorem connectionDifferenceBasisSymm
     exact sub_swap_of_sub_eq_sub htor
   calc
     ((CovariantDerivative.difference
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
         (basis b)) (basis a)
         = ((CovariantDerivative.difference covH covG x) (Y x)) (X x) := by
           simp [covH, covG, hX, hY]
@@ -2295,12 +2297,12 @@ theorem connectionDifferenceBasisSymm
           ((covG (fun p : M => X p) x) (Y x)) := hsub
     _ = ((CovariantDerivative.difference covH covG x) (X x)) (Y x) := hdX.symm
     _ = ((CovariantDerivative.difference
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
         (basis a)) (basis b) := by
           simp [covH, covG, hX, hY]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem connectionDifferenceCompSymm
     {Idx : Type*} [Fintype Idx]
     (h gRef : SmoothRiemannianMetric I M) {x : M}
@@ -2309,15 +2311,15 @@ theorem connectionDifferenceCompSymm
     Tensor0SBundle.componentRS (I := I) basis
         (Tensor0SBundle.connectionDifferenceTensorAt
           (I := I)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
         (fun _ : Fin 1 => e)
         (fun q : Fin 2 => if q = 0 then a else b) =
       Tensor0SBundle.componentRS (I := I) basis
         (Tensor0SBundle.connectionDifferenceTensorAt
           (I := I)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
         (fun _ : Fin 1 => e)
         (fun q : Fin 2 => if q = 0 then b else a) := by
   rw [componentRS_eq_gen, Tensor0SBundle.componentRS_connectionDifferenceTensorAt]
@@ -2341,16 +2343,16 @@ theorem covOne_le_diff_basis
           Tensor0SBundle.componentRS (I := I) basis
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x)
               (fun _ : Fin 1 => b)
               (fun q : Fin 2 => if q = 0 then a else c) +
             Tensor0SBundle.componentRS (I := I) basis
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x)
               (fun _ : Fin 1 => c)
               (fun q : Fin 2 => if q = 0 then a else b)) :
@@ -2362,8 +2364,8 @@ theorem covOne_le_diff_basis
           (Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2
             (Tensor0SBundle.connectionDifferenceTensorAt
               (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 x)) := by
   classical
   let A0 :=
@@ -2371,8 +2373,8 @@ theorem covOne_le_diff_basis
   let D0 :=
     Tensor0SBundle.connectionDifferenceTensorAt
       (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x
   let A : Idx -> Idx -> Idx -> Real :=
     fun a b c =>
       Tensor0SBundle.component0S (I := I) basis A0
@@ -2417,8 +2419,8 @@ theorem covOne_le_diff_basis_lc
           (Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2
             (Tensor0SBundle.connectionDifferenceTensorAt
               (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 x)) := by
   exact covOne_le_diff_basis (I := I) h gRef basis hinv
     (fun a b c => covOneCompDiff (I := I) h gRef basis hinv a b c)
@@ -2437,8 +2439,8 @@ theorem diff_le_covOne_basis
           Tensor0SBundle.componentRS (I := I) basis
             (Tensor0SBundle.connectionDifferenceTensorAt
               (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 x)
             (fun _ : Fin 1 => e)
             (fun q : Fin 2 => if q = 0 then a else b) =
@@ -2455,8 +2457,8 @@ theorem diff_le_covOne_basis
         (Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               x)) <=
       (3 / 2 : Real) *
         Real.sqrt
@@ -2468,8 +2470,8 @@ theorem diff_le_covOne_basis
   let D0 :=
     Tensor0SBundle.connectionDifferenceTensorAt
       (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x
   let A : Idx -> Idx -> Idx -> Real :=
     fun a b c =>
       Tensor0SBundle.component0S (I := I) basis A0
@@ -2511,8 +2513,8 @@ theorem connectionDifferenceCompEq
         Tensor0SBundle.componentRS (I := I) basis
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
           (fun _ : Fin 1 => e)
           (fun q : Fin 2 => if q = 0 then a else b) =
       Tensor0SBundle.component0S (I := I) basis
@@ -2529,8 +2531,8 @@ theorem connectionDifferenceCompEq
   let D0 :=
     Tensor0SBundle.connectionDifferenceTensorAt
       (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x
   let A : Idx -> Idx -> Idx -> Real := fun i j k =>
     Tensor0SBundle.component0S (I := I) basis A0
       (Fin.cons i (fun q : Fin 2 => if q = 0 then j else k))
@@ -2578,8 +2580,8 @@ theorem diff_le_covOne_basis_lc
         (Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               x)) <=
       (3 / 2 : Real) *
         Real.sqrt
@@ -2606,16 +2608,16 @@ theorem covOne_le_diff_basis_ref
           Tensor0SBundle.componentRS (I := I) basis
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x)
               (fun _ : Fin 1 => b)
               (fun q : Fin 2 => if q = 0 then a else c) +
             Tensor0SBundle.componentRS (I := I) basis
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x)
               (fun _ : Fin 1 => c)
               (fun q : Fin 2 => if q = 0 then a else b)) :
@@ -2627,8 +2629,8 @@ theorem covOne_le_diff_basis_ref
               (I := I) (g := h) (x := x) 1 2
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x))) := by
   let A0 :=
     metricCovDeriv (I := I) h gRef 1 x
@@ -2663,8 +2665,8 @@ theorem covOne_le_diff_basis_ref_lc
               (I := I) (g := h) (x := x) 1 2
               (Tensor0SBundle.connectionDifferenceTensorAt
                 (I := I)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef) x))) := by
   exact covOne_le_diff_basis_ref (I := I) h gRef hxK C hEq basis hinv
     (fun a b c => covOneCompDiff (I := I) h gRef basis hinv a b c)
@@ -2685,8 +2687,8 @@ theorem diff_le_covOne_basis_ref
           Tensor0SBundle.componentRS (I := I) basis
             (Tensor0SBundle.connectionDifferenceTensorAt
               (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 x)
             (fun _ : Fin 1 => e)
             (fun q : Fin 2 => if q = 0 then a else b) =
@@ -2704,8 +2706,8 @@ theorem diff_le_covOne_basis_ref
           (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               x)) <=
       (3 / 2 : Real) *
         (Real.sqrt (C ^ 3) *
@@ -2740,8 +2742,8 @@ theorem diff_le_covOne_basis_ref_lc
           (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
               x)) <=
       (3 / 2 : Real) *
         (Real.sqrt (C ^ 3) *

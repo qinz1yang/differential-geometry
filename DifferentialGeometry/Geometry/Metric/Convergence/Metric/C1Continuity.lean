@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ar
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -449,19 +450,19 @@ private theorem metric1_pair_cont
         ← Matrix.mul_apply, Matrix.mul_nonsing_inv (Gm p) hunit, Matrix.one_apply]
   have hchr (a b c : Idx) :
       christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) (g_fam p.1.1))
+          (leviCivitaConnection (I := I) (g_fam p.1.1))
           frame hframe1 p.2 a b c = gamma p a b c := by
     simpa [gamma, db, frame, Gm, mb, basis, directionalDerivAlong] using
       coordinateFrame_christoffel_formula_point_of_isLeviCivita
         (I := I) (g := g_fam p.1.1)
-        (leviCivitaConnectionOfMetric_isLeviCivita (I := I) (g_fam p.1.1))
+        (leviCivitaConnection_isLeviCivita (I := I) (g_fam p.1.1))
         x₀ hp.2 (fun r s ↦ (Gm p)⁻¹ r s) hinv a b c
   have hconn (a b : Idx) :
-      ((leviCivitaConnectionOfMetric (I := I) (g_fam p.1.1))
+      ((leviCivitaConnection (I := I) (g_fam p.1.1))
           (frame b) p.2) (frame a p.2) =
         ∑ c : Idx, gamma p a b c • frame c p.2 := by
     rw [covariantDerivative_eq_sum_christoffel
-      (I := I) (leviCivitaConnectionOfMetric (I := I) (g_fam p.1.1))
+      (I := I) (leviCivitaConnection (I := I) (g_fam p.1.1))
       frame hframe1 hp.2 a b]
     exact Finset.sum_congr rfl fun c _ ↦
       congrArg (fun z : Real ↦ z • frame c p.2) (hchr a b c)

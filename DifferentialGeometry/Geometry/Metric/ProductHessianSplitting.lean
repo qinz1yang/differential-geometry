@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Connection.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -132,13 +133,13 @@ private theorem verticalUnit_parallel
   let W : ContMDiffSection (modelWithCornersSelf Real Real) Real ∞
       (TangentSpace (modelWithCornersSelf Real Real) : Real → Type _) :=
     ⟨lineOne, lineOne_contMDiff⟩
-  have hZ : (Connection.leviCivitaConnectionOfMetric (I := I) g).toFun
+  have hZ : (Connection.leviCivitaConnection (I := I) g).toFun
       (⇑Z) x.1 v.1 = 0 := by
-    change (Connection.leviCivitaConnectionOfMetric (I := I) g).toFun
+    change (Connection.leviCivitaConnection (I := I) g).toFun
       (0 : (q : M) → TangentSpace I q) x.1 v.1 = 0
     rw [CovariantDerivative.zero]
     rfl
-  have hW : (Connection.leviCivitaConnectionOfMetric
+  have hW : (Connection.leviCivitaConnection
       (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real))).toFun
         (⇑W) x.2 v.2 = 0 := by
     change (Connection.LeviCivita (I := modelWithCornersSelf Real Real)
@@ -147,17 +148,17 @@ private theorem verticalUnit_parallel
   have h := Connection.leviCivita_productVectorField_apply
     (I := I) (J := modelWithCornersSelf Real Real)
     g (euclideanMetric (E := Real)) Z W x v
-  change (Connection.leviCivitaConnectionOfMetric
+  change (Connection.leviCivitaConnection
     (I := I.prod (modelWithCornersSelf Real Real))
     (g.prod (euclideanMetric (E := Real)))).toFun
       (verticalUnit (I := I) (M := M)) x v = 0
-  have h' : (Connection.leviCivitaConnectionOfMetric
+  have h' : (Connection.leviCivitaConnection
       (I := I.prod (modelWithCornersSelf Real Real))
       (g.prod (euclideanMetric (E := Real)))).toFun
         (fun p : M × Real => (Z p.1, W p.2)) x v =
       ((0 : TangentSpace I x.1),
         (0 : TangentSpace (modelWithCornersSelf Real Real) x.2)) := by
-    change (Connection.leviCivitaConnectionOfMetric
+    change (Connection.leviCivitaConnection
       (I := I.prod (modelWithCornersSelf Real Real))
       (g.prod (euclideanMetric (E := Real)))).toFun
         (⇑(VectorField.productVectorField Z W)) x v = _

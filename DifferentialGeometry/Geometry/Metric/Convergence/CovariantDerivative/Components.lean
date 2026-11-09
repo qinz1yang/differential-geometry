@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -37,8 +39,8 @@ private theorem iterCov_eq_iteratedCovariantDerivative
       (n := (∞ : WithTop ℕ∞)) r) (a : ℕ) :
     iterCov (I := I) gRef r T a =
       iteratedCovariantDerivative
-        (leviCivitaConnectionOfMetric (I := I) gRef)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) gRef)
+        (leviCivitaConnection (I := I) gRef)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) gRef)
         r T a := by
   induction a with
   | zero => rfl
@@ -53,22 +55,22 @@ theorem iterCov_realizes
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r) (a : ℕ) :
     TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (r + a) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (r + a) (leviCivitaConnection (I := I) gRef)
       (iterCov (I := I) gRef r T a)
       (iterCov (I := I) gRef r T (a + 1)) := by
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (I := I) (E := E) (M := M) (leviCivitaConnectionOfMetric (I := I) gRef)
+        (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) gRef)
         (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) gRef
   intro X x slots
   rw [iterCov_succ, covStep_apply]
   exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (r + a) (leviCivitaConnectionOfMetric (I := I) gRef)
+    (r + a) (leviCivitaConnection (I := I) gRef)
     (iterCov (I := I) gRef r T a)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) (r + a)
-      (leviCivitaConnectionOfMetric (I := I) gRef) hcov
+      (leviCivitaConnection (I := I) gRef) hcov
       (iterCov (I := I) gRef r T a))
     X x slots
 
@@ -84,7 +86,7 @@ theorem iterCovComp_eq_iterCov
       iterCovComp (I := I) frame
           (fun y : M =>
             christoffelSymbolInFrame
-              (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y)
+              (leviCivitaConnection (I := I) gRef) frame hframe y)
           (frameComp0S (I := I) T frame) a x n =
         iterCov (I := I) gRef r T a x (frameTuple (I := I) frame x n) := by
   classical
@@ -93,8 +95,8 @@ theorem iterCovComp_eq_iterCov
   rw [hbridge]
   intro x hx n
   exact iterCovComp_eq_iteratedCovariantDerivative
-    (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) gRef)
+    (I := I) (leviCivitaConnection (I := I) gRef)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) gRef)
     T frame hframe hu a hx n
 
 end DifferentialGeometry.RicciFlow

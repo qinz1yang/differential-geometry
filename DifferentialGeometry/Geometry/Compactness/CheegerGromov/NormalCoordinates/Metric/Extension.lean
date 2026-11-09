@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -605,7 +606,7 @@ theorem normal_cov_eq
       (expMapC2Radius (I := I) Y.metric x / 4) →
     ∀ (hco : IsCoercive (normalCoordMetric (I := I) Y x z)) (v w : E),
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) (normalTotal (I := I) Y x)
           (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z).symm v)) =
@@ -652,7 +653,7 @@ theorem normal_cov_eq_fderiv
               TangentBundle 𝓘(Real, E) E)) z)
       (v : E),
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) (normalTotal (I := I) Y x)
           (fun y : E ↦
             (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) y).symm (V y)) z)

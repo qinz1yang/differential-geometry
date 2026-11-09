@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ theorem rellich_identity (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Rea
   have hpoint (x : M) :
       2 * tangentSectionAction U α x = 2 * A x + tangentSectionAction X S x := by
     have hmc : Geometry.Connection.IsMetricCompatible (LeviCivita g) g :=
-      Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible g
+      Geometry.Connection.leviCivitaConnection_isMetricCompatible g
     have h₁ := hmc.apply (x := x) X.mdifferentiableAt U.mdifferentiableAt (U x)
     have h₂ := hmc.apply (x := x) U.mdifferentiableAt U.mdifferentiableAt (X x)
     have heq : α = fun y => g.inner y (X y) (U y) :=

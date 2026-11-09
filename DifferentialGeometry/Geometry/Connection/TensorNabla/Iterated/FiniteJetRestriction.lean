@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metr
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -24,9 +25,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem finiteJetR_cov_tangentConst (G : SmoothRiemannianMetric I M) (U : Opens M)
     [T2Space U] (x : U) (v : E) (w : TangentSpace I x) :
-    (leviCivitaConnectionOfMetric (G.restrictOpen U)
+    (leviCivitaConnection (G.restrictOpen U)
         (tangentConstInChart (𝕜 := ℝ) (I := I) x v) x) w =
-      (leviCivitaConnectionOfMetric G (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v)
+      (leviCivitaConnection G (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v)
         (x : M)) w := by
   let e := trivializationAt E (TangentSpace I : M → Type _) (x : M)
   have hx : (x : M) ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) (x : M)
@@ -38,9 +39,9 @@ private theorem finiteJetR_cov_tangentConst (G : SmoothRiemannianMetric I M) (U 
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) hsec e.open_baseSet hx
   have hYM : ∀ᶠ p in 𝓝 (x : M), Y () p =
       tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v p := hY.mono fun p hp => hp ()
-  have hM : leviCivitaConnectionOfMetric G (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v)
-      (x : M) = leviCivitaConnectionOfMetric G (fun p : M => Y () p) (x : M) := by
-    refine (leviCivitaConnectionOfMetric G).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  have hM : leviCivitaConnection G (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v)
+      (x : M) = leviCivitaConnection G (fun p : M => Y () p) (x : M) := by
+    refine (leviCivitaConnection G).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       ?_ ?_ Filter.univ_mem (hYM.mono fun p hp => hp.symm)
     · exact ((hsec ()).contMDiffAt (e.open_baseSet.mem_nhds hx)).mdifferentiableAt (by simp)
     · exact ((Y ()).contMDiff (x : M)).mdifferentiableAt (by simp)
@@ -60,11 +61,11 @@ private theorem finiteJetR_cov_tangentConst (G : SmoothRiemannianMetric I M) (U 
       TangentBundle.symmL_trivializationAt_eq_core hp.1,
       tangentCoordChange_opens (I := I) x p p hp.1]
     rfl
-  have hU : leviCivitaConnectionOfMetric (G.restrictOpen U)
+  have hU : leviCivitaConnection (G.restrictOpen U)
       (tangentConstInChart (𝕜 := ℝ) (I := I) x v) x =
-      leviCivitaConnectionOfMetric (G.restrictOpen U)
+      leviCivitaConnection (G.restrictOpen U)
         (restrictOpenTangentField (I := I) U (fun y : M => Y () y)) x := by
-    refine (leviCivitaConnectionOfMetric (G.restrictOpen U)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    refine (leviCivitaConnection (G.restrictOpen U)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       ?_ ?_ Filter.univ_mem hUeq
     · exact ((tangentConstInChart_contMDiffOn_baseSet (𝕜 := ℝ) (I := I) (M := U) (n := ∞)
         x v).contMDiffAt ((trivializationAt E (TangentSpace I : U → Type _) x).open_baseSet.mem_nhds

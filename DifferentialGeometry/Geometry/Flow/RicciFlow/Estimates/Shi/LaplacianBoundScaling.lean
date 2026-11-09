@@ -4,6 +4,7 @@ public import Mathlib.Basic.Real.Pointwise
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -318,10 +319,10 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
   have hconn : (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)).connection t' =
       (flowG (I := I) S).connection t := by
     have h1 : (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)).connection t' =
-        leviCivitaConnectionOfMetric (I := I)
+        leviCivitaConnection (I := I)
           ((curvatureScaleSolution (I := I) S hK h0).base.metric t') := rfl
     have h2 : (flowG (I := I) S).connection t =
-        leviCivitaConnectionOfMetric (I := I) (S.base.metric t) := rfl
+        leviCivitaConnection (I := I) (S.base.metric t) := rfl
     rw [h1, h2, hmett, lcConn_scaleMetric]
   have hlapEq : laplacianAt (I := I)
         (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)) t' rho' x =

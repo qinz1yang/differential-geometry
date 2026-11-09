@@ -75,7 +75,7 @@ def ChristoffelVariationMixedDerivativeInFrameOnRegular
       (fun s x => rhs s x i j k)
 
 omit [Fintype Idx] [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem ChristoffelVariationMixedDerivativeInFrameOn.toRegular
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -101,7 +101,7 @@ def ChristoffelMetricVariationEquationInFrameOn
     (christoffelVariationRHSFromMetricVariationInFrame (M := M) gInv metricCovDerivDt)
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelMetricVariation_hasDerivWithinAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -144,7 +144,7 @@ def ChristoffelEvolutionEquationInFrameOn
         D.carrier
         (t : Real)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameCoeffLocal
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -175,7 +175,7 @@ theorem frameCoeffLocal
             (I := I) (M := M) (S.family.metric t) (hframe.toBasisAt hx)
             (fun i j : Idx => gInv t x i j) hinvAt k V
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelVariationEquationInFrameOn_of_pairing_local
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -232,7 +232,7 @@ theorem christoffelVariationEquationInFrameOn_of_pairing_local
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection (t : Real) (frame j) x) (frame i x))).symm
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelSymbol_sub_eq_sum_inv_connectionDiff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -265,7 +265,7 @@ theorem christoffelSymbol_sub_eq_sum_inv_connectionDiff
   rw [connectionDiffLoweredInFrame, connectionDiffVectorInFrame,
     (S.family.metric var).symm x (frame l x)]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelEvolutionEquationInFrameOn_of_pairing
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -314,7 +314,7 @@ theorem christoffelEvolutionEquationInFrameOn_of_pairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection (t : Real) (frame j) x) (frame i x))).symm
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelEvolutionEquationInFrameOn_of_pairing_local
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

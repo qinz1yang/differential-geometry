@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -50,7 +51,7 @@ theorem metricRiemannFromRicci3DTraceDataAt
         (metricRm04At (I := I) (M := M) g x) := by
     exact rm04LowersRm13At_of_realizes
       (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (metricRm13 (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g)
       K.rm13Realizes K.rm04Realizes x
@@ -516,7 +517,7 @@ theorem metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein
         (metricRm04At (I := I) (M := M) g x) := by
     exact rm04LowersRm13At_of_realizes
       (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (metricRm13 (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g)
       K.rm13Realizes K.rm04Realizes x

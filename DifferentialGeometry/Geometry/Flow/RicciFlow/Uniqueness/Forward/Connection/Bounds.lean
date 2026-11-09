@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 import all DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -332,7 +333,7 @@ private theorem nabla_trace_field {s : ℕ}
           (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s)
           (metricNabla0S (I := I) g A)) := by
   have hmc :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
   exact totalNabla0SRealizes_unique
     (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s

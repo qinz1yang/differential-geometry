@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -39,9 +40,9 @@ theorem hessFun_congr_of_chartChristoffel_eq
 theorem hessFun_congr_of_leviCivita_eq
     [T2Space M] [I.Boundaryless]
     (g h : SmoothRiemannianMetric I M)
-    (hc : DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+    (hc : DifferentialGeometry.Geometry.Connection.leviCivitaConnection
       (I := I) g =
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (I := I) h)
     (F : M → ℝ) :
     hessFun (I := I) g F = hessFun (I := I) h F := by

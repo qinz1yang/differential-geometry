@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -477,7 +478,7 @@ theorem algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm04)
     {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
     AlgebraicCurvatureSymmetries3 (standardRmCompAt (I := I) basis (Rm04 x)) := by
   refine ⟨?_, ?_, ?_⟩
@@ -505,7 +506,7 @@ theorem rm04Comp_displayedRiemannFromRicci3D_at_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm04)
     {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
     forall i j k l : Fin 3,
       rm04CompAt (I := I) basis (Rm04 x) i j l k =

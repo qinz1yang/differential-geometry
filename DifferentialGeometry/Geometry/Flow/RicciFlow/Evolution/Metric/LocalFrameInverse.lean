@@ -43,7 +43,7 @@ noncomputable def localFrameInv
       else 0
 
 omit [Fintype Idx] [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem localFrameInv_of_mem
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -55,7 +55,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
         (hframe.toBasisAt hx) i j := by
   simp [localFrameInv, hx]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem localFrameInv_real
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -69,7 +69,7 @@ theorem localFrameInv_real
   simpa [metricCompInFrame, localFrameInv_of_mem (I := I) S frame hframe hx,
     hframe.toBasisAt_coe] using hreal i j
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 private theorem frameGram_time
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -88,7 +88,7 @@ private theorem frameGram_time
   exact (hmetric i j).smul contDiffOn_const
 
 omit [Fintype Idx] [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem localFrameInv_time
     [Finite Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -151,7 +151,7 @@ noncomputable def localFrameInvDt
     (fun s : Real => localFrameInv (I := I) S frame hframe s x i j)
     D.carrier t
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem localFrameTimeRegularity
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

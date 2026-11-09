@@ -621,7 +621,7 @@ theorem distance_cutoff_lower_support_with_gradient_ratio
   · unfold parabolicOperatorWithDrift heatOperatorWithDrift
     rw [hφtime.hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc htpos) t ⟨htpos.le, le_rfl⟩)]
     simpa only [laplacianAt, flowG, driftTerm, SolutionFamily.connection,
-      LeviCivita_eq_leviCivitaConnectionOfMetric, map_zero, Pi.zero_apply,
+      LeviCivita_eq_leviCivitaConnection, map_zero, Pi.zero_apply,
       zero_apply, add_zero] using hφP
   · rw [hφeq]
     change _ ≤ C * a ^ 2 * Analysis.CutoffProfile.evalue (ENNReal.ofReal a * d)

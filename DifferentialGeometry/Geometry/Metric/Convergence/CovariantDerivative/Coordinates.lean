@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.CoordFrameStep
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ theorem metricCovDeriv_succ_apply_section
     (x : M) (slots : Fin (a + 2) → TangentSpace I x) :
     metricCovDeriv (I := I) h gRef (a + 1) x (Fin.cons (X x) slots) =
       Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (a + 2) (leviCivitaConnectionOfMetric (I := I) gRef) X
+        (a + 2) (leviCivitaConnection (I := I) gRef) X
         (metricCovDeriv (I := I) h gRef a) x slots := by
   rw [metricCovDeriv_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
 
@@ -51,7 +52,7 @@ theorem metricCovDeriv_succ_component_coordFrame
       coordDeriv0SAt (I := I) (coordinateFrameAt (I := I) x (I0 0)) x
           (metricCovDeriv (I := I) h gRef a) (Fin.tail I0)
         - ∑ p : Fin (a + 2), ∑ k : CoordinateIdx (𝕜 := Real) E,
-            christoffelAlongInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+            christoffelAlongInFrame (leviCivitaConnection (I := I) gRef)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x
               (coordinateFrameAt (I := I) x (I0 0) x) (Fin.tail I0 p) k *
@@ -84,7 +85,7 @@ theorem metricCovDeriv_succ_component_coordFrame
   rw [hslots,
     metricCovDeriv_succ_apply_section (I := I) h gRef a (sec (I0 0)) x
       (fun p : Fin (a + 2) => coordinateFrameAt (I := I) x (Fin.tail I0 p) x),
-    nabla0SFun_eval_coordFrame (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+    nabla0SFun_eval_coordFrame (I := I) (leviCivitaConnection (I := I) gRef)
       (sec (I0 0)) (metricCovDeriv (I := I) h gRef a) x (Fin.tail I0)]
   simp only [hsecx]
   rw [hcd]

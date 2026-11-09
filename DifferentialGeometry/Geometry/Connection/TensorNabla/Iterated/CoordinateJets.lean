@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -34,7 +36,7 @@ private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
       =ᶠ[𝓝 (extChartAt I x x)]
         (fun y => totalCovDerivTensor0SModelAt s
           (fderiv ℝ (tensor0SModelInChart s x A) y)
-          (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x y)
+          (connectionEndomorphismInChartL (leviCivitaConnection g) x y)
           (tensor0SModelInChart s x A y)) := by
   have hnear := (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by norm_num)).mp hA
   have hnear' : ∀ᶠ y in 𝓝 (extChartAt I x x),
@@ -66,13 +68,13 @@ theorem iteratedFDeriv_metricCovariantDerivative_eq_of_coordinate_jets
       iteratedFDeriv ℝ k
         (tensor0SModelInChart (s + 1) x (metricCovariantDerivative g s B))
         (extChartAt I x x) := by
-  let Γ := connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x
+  let Γ := connectionEndomorphismInChartL (leviCivitaConnection g) x
   let Φ : E × Tensor0SModel s ℝ E × (E →L[ℝ] Tensor0SModel s ℝ E) →
       Tensor0SModel (s + 1) ℝ E :=
     fun z => totalCovDerivTensor0SModelAt s z.2.2 (Γ z.1) z.2.1
   have hΓ : ContDiffAt ℝ n Γ (extChartAt I x x) :=
-    ((connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnectionOfMetric g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g) x
+    ((connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnection g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally g) x
       (mem_extChartAt_target (I := I) x)).of_le (by simp)).contDiffAt hx
   have hΦ : ContDiffAt ℝ n Φ
       (extChartAt I x x, tensor0SModelInChart s x A (extChartAt I x x),

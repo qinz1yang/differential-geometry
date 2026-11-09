@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -164,8 +165,8 @@ private theorem exists_weak_time_partial_tree_of_metric_divergence_equation
   have hO : IsOpen O := D.regular_isOpen.prod hW
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ O :=
     (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
       (prod_mono Subset.rfl (image_mono interior_subset))
@@ -380,8 +381,8 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
     have hO : IsOpen O := D.regular_isOpen.prod hW
     let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
       { metric := g
-        connection := fun t => leviCivitaConnectionOfMetric (g t)
-        metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+        connection := fun t => leviCivitaConnection (g t)
+        metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
     have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ O :=
       (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
         (prod_mono Subset.rfl (image_mono interior_subset))

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
@@ -7,7 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metr
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -129,8 +130,8 @@ theorem contMDiffAt_metricCovariantDerivative [T2Space M]
         TotalSpace (Tensor0SModel (s + 1) ℝ E)
           (fun q => Tensor0SSpace (s + 1) I q))) x := by
   have h := contMDiffAt_totalCovDerivTensor0S (s := s)
-    (cov := leviCivitaConnectionOfMetric g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g) n A x hA
+    (cov := leviCivitaConnection g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally g) n A x hA
   simpa only [metricCovariantDerivative, Tensor0SBundle.totalCovDerivTensor0S] using h
 
 theorem contMDiffAt_iteratedMetricCovariantDerivative [T2Space M]

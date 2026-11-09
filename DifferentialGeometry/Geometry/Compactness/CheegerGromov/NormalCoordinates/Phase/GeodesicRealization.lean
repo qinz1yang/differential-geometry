@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
 import all DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ theorem normalPhaseVF_eq
     (z := z.1) (v := z.2) (w := z.2)
   have hc :
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z.1
-          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) (normalTotal (I := I) Y x)
             (constantModelVectorField z.2) z.1)
             ((tangentSpaceModelContinuousLinearEquiv
@@ -214,7 +215,7 @@ theorem chartPhaseVF_eq (g : SmoothRiemannianMetric I M) {p : M}
     (z := z.1) (v := z.2) (w := z.2)
   have hc :
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z.1
-          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) (c.totalMetric g)
             (constantModelVectorField z.2) z.1)
             ((tangentSpaceModelContinuousLinearEquiv

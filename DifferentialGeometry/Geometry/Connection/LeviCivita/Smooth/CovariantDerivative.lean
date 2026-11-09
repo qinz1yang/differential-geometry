@@ -1,10 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.LocalFrame
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -25,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt
+theorem leviCivitaConnection_homSection_contMDiffAt
     {ι : Type*} [Finite ι]
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
@@ -36,18 +37,18 @@ theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt
     (hσ : ContMDiffAt I (I.prod 𝓘(Real, E)) ∞ (T% σ) x) :
     ContMDiffAt I (I.prod 𝓘(Real, E →L[Real] E)) ∞
       (fun y : M =>
-        (⟨y, leviCivitaConnectionOfMetric (I := I) g σ y⟩ :
+        (⟨y, leviCivitaConnection (I := I) g σ y⟩ :
           TotalSpace (E →L[Real] E)
             (fun y : M => TangentSpace I y →L[Real] TangentSpace I y))) x :=
   covariantDerivative_homSection_contMDiffAt_of_coeff
-    (I := I) (leviCivitaConnectionOfMetric (I := I) g) e b hx hσdiff hσ
+    (I := I) (leviCivitaConnection (I := I) g) e b hx hσdiff hσ
     (fun i k j =>
-      (leviCivitaConnectionOfMetric_christoffel_contMDiffOn (I := I) e b g e.baseSet
+      (leviCivitaConnection_christoffel_contMDiffOn (I := I) e b g e.baseSet
         (subset_refl _) i j k).contMDiffAt
         (e.open_baseSet.mem_nhds hx))
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt_one
+theorem leviCivitaConnection_homSection_contMDiffAt_one
     {ι : Type*} [Finite ι]
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
@@ -58,22 +59,22 @@ theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt_one
     (hσ : ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : WithTop ℕ∞) (T% σ) x) :
     ContMDiffAt I (I.prod 𝓘(Real, E →L[Real] E)) (1 : WithTop ℕ∞)
       (fun y : M =>
-        (⟨y, leviCivitaConnectionOfMetric (I := I) g σ y⟩ :
+        (⟨y, leviCivitaConnection (I := I) g σ y⟩ :
           TotalSpace (E →L[Real] E)
             (fun y : M => TangentSpace I y →L[Real] TangentSpace I y))) x := by
   exact covariantDerivative_homSection_contMDiffAt_of_coeff_one
-    (I := I) (leviCivitaConnectionOfMetric (I := I) g) e b hx hσdiff hσ
+    (I := I) (leviCivitaConnection (I := I) g) e b hx hσdiff hσ
     (fun i k j =>
-      (leviCivitaConnectionOfMetric_christoffel_contMDiffOn (I := I) e b g e.baseSet
+      (leviCivitaConnection_christoffel_contMDiffOn (I := I) e b g e.baseSet
         (subset_refl _) i j k).contMDiffAt
         (e.open_baseSet.mem_nhds hx))
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+theorem leviCivitaConnection_contMDiffCovariantDerivativeLocally
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M)
-      (leviCivitaConnectionOfMetric (I := I) g) ∞ := by
+      (leviCivitaConnection (I := I) g) ∞ := by
   intro u hu
   refine ⟨?_⟩
   intro σ hσ x hx
@@ -99,23 +100,23 @@ theorem leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
       hyTop.of_le (by simp)
     exact hyOne.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
   exact
-    (leviCivitaConnectionOfMetric_homSection_contMDiffAt
+    (leviCivitaConnection_homSection_contMDiffAt
       (I := I) e b g hxBase hσdiff hσAt).contMDiffWithinAt
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+theorem leviCivitaConnection_contMDiffCovariantDerivative
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g) ∞ :=
-  ⟨leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=
+  ⟨leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
     isOpen_univ⟩
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+theorem leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M)
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) := by
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) := by
   intro u hu
   refine ⟨?_⟩
   intro σ hσ x hx
@@ -142,6 +143,6 @@ theorem leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
       hyTwo.of_le (by simp : (1 : WithTop ℕ∞) ≤ ((1 : WithTop ℕ∞) + 1))
     exact hyOne.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
   exact
-    (leviCivitaConnectionOfMetric_homSection_contMDiffAt_one
+    (leviCivitaConnection_homSection_contMDiffAt_one
       (I := I) e b g hxBase hσdiff hσAt).contMDiffWithinAt
 end DifferentialGeometry.Geometry.Connection

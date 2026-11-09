@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ variable {u : Set M}
 
 section CoordinateFrameRicciEvolution
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvMdiff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -47,7 +48,7 @@ theorem coordInvMdiff
   simpa [coordInv] using
     DifferentialGeometry.Tensor.Coordinates.gInvComp_mdiffAt (I := I) (S.family.metric t) x₀ a b
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvMdiffOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -59,7 +60,7 @@ theorem coordInvMdiffOn
   simpa [coordInv] using
     DifferentialGeometry.Geometry.Connection.coordGInvMdiff (I := I) (S.family.metric t) x₀ hx a b
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordMetricMdiff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -77,7 +78,7 @@ theorem coordMetricMdiff
       (coordinateFrameSet_open (I := I) x₀)
       (coordinateFrameAt_mem (I := I) x₀) a b
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordMetricMdiffOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -96,7 +97,7 @@ theorem coordMetricMdiffOn
       (coordinateFrameSet_open (I := I) x₀)
       hx a b
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvCovZero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -119,7 +120,7 @@ theorem coordInvCovZero
     (fun a b => coordMetricMdiff (I := I) S x₀ (t : Real) a b)
     d k l
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvCovZeroOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -1007,7 +1008,7 @@ theorem coordGammaEvolution
       (M := M)
       (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀)))
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordGammaForm
     [I.Boundaryless]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -1042,7 +1043,7 @@ theorem coordGammaMdiff
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
           e.localFrameCoeff I b k y
-            ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                 (I := I) (S.family.metric s) (e.localFrame b j) y)
               (e.localFrame b i y))) x := by
     simpa [e, b] using
@@ -1059,7 +1060,7 @@ theorem coordGammaMdiff
         =ᶠ[nhds x]
       fun y : M =>
         e.localFrameCoeff I b k y
-          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := I) (S.family.metric s) (e.localFrame b j) y)
             (e.localFrame b i y)) := by
     filter_upwards [(coordinateFrameSet_open (I := I) x₀).mem_nhds hx] with y hy
@@ -1080,7 +1081,7 @@ theorem coordGammaMdiff
       SolutionOn.family, SolutionFamily.connection, e, b]
     let V : (z : M) -> TangentSpace I z :=
       fun z =>
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
             (I := I) (S.family.metric s) (e.localFrame b j) z)
           (e.localFrame b i z)
     change

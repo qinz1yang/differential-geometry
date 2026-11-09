@@ -1419,6 +1419,7 @@ private theorem compUhlenbeck_mem_algebraicCurvatureTensorSubmodule
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
   [I.Boundaryless] in
+omit [CompleteSpace E] in
 private theorem curvatureOperatorMatrixAt_compU_eq_moving
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -1926,7 +1927,7 @@ variable (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
 
 section Helpers
 
-omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [CompleteSpace E] in
 private theorem fiberInner_compUhlenbeck_isometry_tensor
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -3469,6 +3470,7 @@ section FlatSectionProjection
 
 omit [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [CompleteSpace E] in
 private theorem algebraicCurvatureTensorProjection_compUhlenbeck_commute
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -3511,6 +3513,7 @@ private theorem algebraicCurvatureTensorProjection_compUhlenbeck_commute
 
 omit [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [CompleteSpace E] in
 private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -3679,6 +3682,7 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
 
 omit [IsManifold I 3 M] [SigmaCompactSpace M] [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] [I.Boundaryless] in
+omit [CompleteSpace E] in
 private theorem fiberRegion_hasFlatSupportSectionsOn
     {T : Real} (hT : 0 < T) [I.Boundaryless]
     [T2Space (TangentBundle I M)]

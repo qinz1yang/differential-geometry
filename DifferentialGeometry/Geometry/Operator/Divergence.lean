@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 public import DifferentialGeometry.Geometry.Connection.ConnectionForm
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -49,10 +50,10 @@ theorem leviCivita_divergence_contMDiff
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiff I 𝓘(ℝ) ∞
       (divergence (I := I)
-        (Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) X) :=
+        (Geometry.Connection.leviCivitaConnection (I := I) g) X) :=
   divergence_contMDiff
-    (Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
-    (Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+    (Geometry.Connection.leviCivitaConnection (I := I) g)
+    (Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
       (I := I) g) X
 
 end Operator

@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
 public import DifferentialGeometry.Geometry.Connection.Stability
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -244,12 +245,12 @@ theorem inner_leviCivitaConnection_eq_koszul_of_commuting {E H M : Type*} [Norme
     (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, Z y⟩ : TotalSpace E (TangentSpace I))) x)
     (hXY : VectorField.mlieBracket I X Y x = 0) (hYZ : VectorField.mlieBracket I Y Z x = 0)
     (hZX : VectorField.mlieBracket I Z X x = 0) :
-    G.inner x ((leviCivitaConnectionOfMetric G Y x) (X x)) (Z x) =
+    G.inner x ((leviCivitaConnection G Y x) (X x)) (Z x) =
       (1 / 2 : ℝ) * (mvfderiv I (fun y => G.inner y (Y y) (Z y)) x (X x) +
         mvfderiv I (fun y => G.inner y (Z y) (X y)) x (Y x) -
         mvfderiv I (fun y => G.inner y (X y) (Y y)) x (Z x)) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G X Y Z x hX hY hZ
+  have h := leviCivitaConnection_inner_eq_koszulScalar G X Y Z x hX hY hZ
   rw [h]
   simp only [koszulScalar, directionalDerivAlong, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
 
@@ -261,7 +262,7 @@ theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X
     (hbc : VectorField.mlieBracket halfCollarModel (fun q => Vb q) (fun q => Vc q) p = 0)
     (hca : VectorField.mlieBracket halfCollarModel (fun q => Vc q) (fun q => Va q) p = 0) :
     g.inner (e.toFun p)
-        ((leviCivitaConnectionOfMetric g (VectorField.mpullback W.model halfCollarModel
+        ((leviCivitaConnection g (VectorField.mpullback W.model halfCollarModel
           (invFunOn e.toFun cuspDomain) (fun q => Vb q)) (e.toFun p))
           (mfderiv halfCollarModel W.model e.toFun p (Va p)))
         (mfderiv halfCollarModel W.model e.toFun p (Vc p)) =
@@ -346,15 +347,15 @@ theorem CuspEmbedding.metricCovariantDerivative_metricError_apply (e : CuspEmbed
         mvfderiv halfCollarModel (fun q => e.cusp.metric.inner q (Vy q) (Vw q)) p (Vx p) -
         ((g.inner (e.toFun p)
             (mfderiv halfCollarModel W.model e.toFun p
-              (leviCivitaConnectionOfMetric e.cusp.metric (fun q => Vy q) p (Vx p)))
+              (leviCivitaConnection e.cusp.metric (fun q => Vy q) p (Vx p)))
             (mfderiv halfCollarModel W.model e.toFun p (Vw p)) -
-          e.cusp.metric.inner p (leviCivitaConnectionOfMetric e.cusp.metric (fun q => Vy q) p (Vx p))
+          e.cusp.metric.inner p (leviCivitaConnection e.cusp.metric (fun q => Vy q) p (Vx p))
             (Vw p)) +
          (g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p (Vy p))
             (mfderiv halfCollarModel W.model e.toFun p
-              (leviCivitaConnectionOfMetric e.cusp.metric (fun q => Vw q) p (Vx p))) -
+              (leviCivitaConnection e.cusp.metric (fun q => Vw q) p (Vx p))) -
           e.cusp.metric.inner p (Vy p)
-            (leviCivitaConnectionOfMetric e.cusp.metric (fun q => Vw q) p (Vx p)))) := by
+            (leviCivitaConnection e.cusp.metric (fun q => Vw q) p (Vx p)))) := by
   have hĜ : MDifferentiableAt halfCollarModel 𝓘(ℝ, ℝ) (fun q => g.inner (e.toFun q)
       (mfderiv halfCollarModel W.model e.toFun q (Vy q))
       (mfderiv halfCollarModel W.model e.toFun q (Vw q))) p :=
@@ -446,7 +447,7 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
     (hV : ∀ᶠ q in 𝓝 p, ∀ c : Ec, V c q = FiberBundle.extend
       (E := (TangentSpace halfCollarModel : CuspHalfSpace → Type _)) Ec (x := p) c q)
     (a b : Ec) :
-    (leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p a).2 0 =
+    (leviCivitaConnection Hc.metric (fun q => V b q) p a).2 0 =
       (1 / 2 : ℝ) * (Real.exp (-(p.2.val 0)) * Hc.torusMetric.inner p.1 a.1 b.1) := by
   let ez : TangentSpace halfCollarModel p := ((0 : Et), EuclideanSpace.single 0 1)
   have hVp : ∀ c : Ec, V c p = c := fun c => by
@@ -466,12 +467,12 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   have hk := inner_leviCivitaConnection_eq_koszul_of_commuting Hc.metric (hd a) (hd b) (hd ez) (hbr a b) (hbr b ez) (hbr ez a)
   rw [hVp a, hVp b, hVp ez] at hk
   have hprod := (cusp_extend_eq_prod p).and hV
-  have hL : Hc.metric.inner p (leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p a) ez =
-      (leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p a).2 0 := by
+  have hL : Hc.metric.inner p (leviCivitaConnection Hc.metric (fun q => V b q) p a) ez =
+      (leviCivitaConnection Hc.metric (fun q => V b q) p a).2 0 := by
     refine (Hc.metric_formula p _ _).trans ?_
     simp only [ez, PiLp.single_apply, ite_true, mul_one]
     rw [show Hc.torusMetric.inner p.1
-      ((leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p) a).1 (0 : Et) = 0 from
+      ((leviCivitaConnection Hc.metric (fun q => V b q) p) a).1 (0 : Et) = 0 from
       (Hc.torusMetric.inner p.1 _).map_zero]
     ring
   have hmix : ∀ c : Ec, (fun q => Hc.metric.inner q (V c q) (V ez q)) =ᶠ[𝓝 p]
@@ -554,8 +555,8 @@ theorem cusp_leviCivita_symm (Hc : HyperbolicCusp) (p : CuspHalfSpace)
     (hV : ∀ᶠ q in 𝓝 p, ∀ c : Ec, V c q = FiberBundle.extend
       (E := (TangentSpace halfCollarModel : CuspHalfSpace → Type _)) Ec (x := p) c q)
     (x y : Ec) :
-    leviCivitaConnectionOfMetric Hc.metric (fun q => V y q) p x =
-      leviCivitaConnectionOfMetric Hc.metric (fun q => V x q) p y := by
+    leviCivitaConnection Hc.metric (fun q => V y q) p x =
+      leviCivitaConnection Hc.metric (fun q => V x q) p y := by
   have hVp : ∀ c : Ec, V c p = c := fun c => by
     rw [hV.self_of_nhds c]
     exact FiberBundle.extend_apply_self (E := (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
@@ -631,7 +632,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   let Gp : Ec → Ec → ℝ := fun u v => g.inner (e.toFun p)
     (mfderiv halfCollarModel W.model e.toFun p u) (mfderiv halfCollarModel W.model e.toFun p v)
   let Hp : Ec → Ec → ℝ := fun u v => e.cusp.metric.inner p u v
-  let Γ : Ec → Ec → Ec := fun x y => leviCivitaConnectionOfMetric e.cusp.metric (fun q => V y q) p x
+  let Γ : Ec → Ec → Ec := fun x y => leviCivitaConnection e.cusp.metric (fun q => V y q) p x
   let dG : Ec → Ec → Ec → ℝ := fun x y z => mvfderiv halfCollarModel (fun q => g.inner (e.toFun q)
     (mfderiv halfCollarModel W.model e.toFun q (V y q))
     (mfderiv halfCollarModel W.model e.toFun q (V z q))) p x
@@ -647,7 +648,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   let A : Ec ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := A₀
   have hAD : ∀ v : Ec, A v = mfderiv halfCollarModel W.model e.toFun p v := fun v =>
     congrArg (fun L : TangentSpace halfCollarModel p →L[ℝ] TangentSpace W.model (e.toFun p) => L v) hA
-  let w : EuclideanSpace ℝ (Fin 3) := leviCivitaConnectionOfMetric g
+  let w : EuclideanSpace ℝ (Fin 3) := leviCivitaConnection g
     (VectorField.mpullback W.model halfCollarModel (invFunOn e.toFun cuspDomain) (fun q => V b q))
     (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p a)
   let γ : Ec := A.symm w

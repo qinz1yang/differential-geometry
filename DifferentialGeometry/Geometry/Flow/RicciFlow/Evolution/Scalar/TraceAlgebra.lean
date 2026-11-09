@@ -232,7 +232,7 @@ def RicciTraceNormCauchySchwarzInFrame
     (1 / n) * (scalarTraceInFrame (I := I) S gInv frame t x) ^ 2 <=
       ricciNormSqInFrame (I := I) S gInv frame t x
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem scalar_metricInverseInBasis_of_solution_frame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}

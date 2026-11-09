@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.AdaptedFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
 public import DifferentialGeometry.Geometry.Metric.Path.Length
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -1188,7 +1189,7 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers_on
   have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
       (S.base.metric (T - tau)) := by
     simpa only [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (S.base.metric (T - tau)))
+      (leviCivitaConnection_isMetricCompatible (I := I) (S.base.metric (T - tau)))
   have hlap := laplacian_nonneg_at_spatial_min_of_metricCompatible
     (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
     (S.base.metric (T - tau)) hmc hFmin hMD hMDnear hgrad

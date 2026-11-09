@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
@@ -35,8 +37,8 @@ noncomputable def leviHessSec
     (f : M -> Real) (hf : ContMDiff I 𝓘(Real, Real) ∞ f) :
     TwoTensorSection (I := I) (M := M) :=
   hessianSec (I := I)
-    (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g)
     f hf
 
@@ -50,13 +52,13 @@ private theorem hessSec_abs
       abstractHessian (I := I) g f x v w := by
   classical
   change hessianSec (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
       f hf x (vec2 (I := I) v w) = _
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   obtain ⟨X, hX⟩ :=
     ContMDiffSection.exists_eq_at

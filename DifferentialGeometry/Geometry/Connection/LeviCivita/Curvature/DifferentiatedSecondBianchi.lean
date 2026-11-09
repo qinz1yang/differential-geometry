@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
 
@@ -7,7 +9,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Line
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -37,10 +38,10 @@ theorem canRmSecond_nabla
     (g : SmoothRiemannianMetric I M)
     {x : M} (V A X Y Z W : TangentSpace I x) :
     let cov :=
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (I := I) g
     let hcov :=
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section
@@ -59,10 +60,10 @@ theorem canRmSecond_nabla
       nabla2Rm04 (Fin.cons V (vec5 (I := I) Y A X Z W)) = 0 := by
   classical
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection
       (I := I) g
   let hcov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section

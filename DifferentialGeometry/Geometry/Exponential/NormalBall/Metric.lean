@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -295,7 +296,7 @@ theorem total_cov_const (g : SmoothRiemannianMetric I M) {p : M}
     (hco : IsCoercive (c.metric g z)) (v w : E) :
     tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) z
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
           (I := modelWithCornersSelf Real E)
           (c.totalMetric g) (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
@@ -328,7 +329,7 @@ theorem total_cov_fderiv (g : SmoothRiemannianMetric I M) {p : M}
     (v : E) :
     tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) z
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
           (I := modelWithCornersSelf Real E) (c.totalMetric g)
           (fun y : E => (tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) y).symm (V y)) z)
@@ -354,7 +355,7 @@ noncomputable def accel (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) (z : E × E) : E :=
   -(tangentSpaceModelContinuousLinearEquiv
       (I := modelWithCornersSelf Real E) z.1
-      ((_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+      ((_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (I := modelWithCornersSelf Real E) (c.totalMetric g)
         (constantModelVectorField z.2) z.1)
         ((tangentSpaceModelContinuousLinearEquiv
@@ -366,12 +367,11 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
     c.accel g (0 : E × E) = 0 := by
   unfold accel
   simp only [Prod.fst_zero, Prod.snd_zero]
-  rw [_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_apply]
   have hz :
-      _root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt
+      (_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := modelWithCornersSelf Real E)
           (c.totalMetric g) (constantModelVectorField (0 : E))
-          (0 : E) ((tangentSpaceModelContinuousLinearEquiv
+          (0 : E)) ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) (0 : E)).symm 0) = 0 :=
     ContinuousLinearMap.map_zero _
   rw [hz]

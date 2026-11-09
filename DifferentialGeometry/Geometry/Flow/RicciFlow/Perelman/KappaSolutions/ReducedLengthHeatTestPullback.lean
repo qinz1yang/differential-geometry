@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTest
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -90,7 +91,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
     apply ContMDiffAt.comp (Φ x) _ hinv
     simpa only [hleft] using hs
   have hgrad := (gradientFun_contMDiffAt_one (F.S.base.metric (-(c * theta))) hspace).mdifferentiableAt (by norm_num)
-  change laplacian (leviCivitaConnectionOfMetric (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))))
+  change laplacian (leviCivitaConnection (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))))
     (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) _ _ = _ at hlap
   rw [lcConn_scaleMetric, laplacian_scaleMetric _ _ _ _ hgrad, inv_inv] at hlap
   have hn : Module.finrank ℝ E' = Module.finrank ℝ E :=

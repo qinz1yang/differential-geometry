@@ -263,7 +263,7 @@ theorem christoffelEvolution_of_ricciFlowMetricVariation
       (I := I) S frame hframe hu pairDt metricCovDerivDt nablaRic
       hpair hvarDiff hmetric hmetricRicci hunique)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelEvolution_of_koszul
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

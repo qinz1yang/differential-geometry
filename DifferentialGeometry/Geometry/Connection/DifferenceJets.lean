@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -35,14 +36,14 @@ private theorem lowered_tower_norm_le
     Real.sqrt (normSq0S G x (3 + m)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) m x)) ≤
     compL2 (iterCovCompU (I := I) (fun a y => e.localFrame basis a y)
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
         (fun a z => e.localFrame basis a z)
         (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
       (akCompField e g G basis) m x) *
     compL2 (frameComp0S (metricTensorField G) (fun a y => e.localFrame basis a y) x) := by
   let frame := fun a y => e.localFrame basis a y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
-  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hf y
+  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   let F := frameComp0S (metricLoweredConnectionDifferenceField G g) frame
   let B := frameComp0S (metricTensorField G) frame
   let A := akCompField e g G basis
@@ -134,7 +135,7 @@ private theorem continuousAt_metric_component_jet_norm
     {x : M} (hx : x ∈ e.baseSet) (j : ℕ) :
     ContinuousAt (fun y => compL2
       (iterCovComp (I := I) (fun a z => e.localFrame basis a z)
-        (fun z => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G)
+        (fun z => christoffelSymbolInFrame (leviCivitaConnection G)
           (fun a z' => e.localFrame basis a z')
           (e.isLocalFrameOn_localFrame_baseSet I 1 basis) z)
         (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z)) j y)) x := by
@@ -143,7 +144,7 @@ private theorem continuousAt_metric_component_jet_norm
   intro k
   exact ((iterCovComp_contMDiffOn e.open_baseSet
     (fun a z => e.localFrame basis a z)
-    (fun z => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G)
+    (fun z => christoffelSymbolInFrame (leviCivitaConnection G)
       (fun a z' => e.localFrame basis a z')
       (e.isLocalFrameOn_localFrame_baseSet I 1 basis) z)
     (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z))
@@ -161,19 +162,19 @@ private theorem component_tower_bound_at
     (hInv : compL2 (ginvCompField e g basis x) ≤ C0)
     (hJet : ∀ a, 1 ≤ a → a ≤ m + 1 →
       compL2 (iterCovComp (I := I) (fun d y => e.localFrame basis d y)
-        (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G)
+        (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
           (fun d z => e.localFrame basis d z)
           (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
         (frameComp0S (metricTensorField g) (fun d y => e.localFrame basis d y)) a x) ≤ B) :
     compL2 (iterCovCompU (I := I) (fun d y => e.localFrame basis d y)
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
         (fun d z => e.localFrame basis d z)
         (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
       (akCompField e g G basis) m x) ≤
     inverseContractionAffineRecurrenceConstant (C0 + 1) (3 / 2) (B + 1) m * (1 + B) := by
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
-  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hf y
+  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   let gc := frameComp0S (metricTensorField g) frame
   let J := fun a y => compL2 (iterCovComp (I := I) frame chr gc a y)
   have heInv : ∀ᶠ y in 𝓝 x, compL2 (ginvCompField e g basis y) ≤ C0 + 1 := by
@@ -231,7 +232,7 @@ private theorem actual_tower_bound_at
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
-  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric G) frame hf y
+  let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x
   have hinv : MetricInverseInBasis G x (hf.toBasisAt hx)
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by

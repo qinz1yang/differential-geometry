@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakPotential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineVolumeDensity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -55,9 +56,9 @@ theorem isHeatPotOn_time_sub_of_chart_weighted_weak_equation
           fderiv ℝ φ p (0, chartModelBasis E i) ∂μ) →
     let G : MetricConnectionFamily (I := I) (M := P.M) ℝ :=
       { metric := fun t => co.gInf (a - t)
-        connection := fun t => leviCivitaConnectionOfMetric (I := I) (co.gInf (a - t))
+        connection := fun t => leviCivitaConnection (I := I) (co.gInf (a - t))
         metricCompatible := fun t =>
-          leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (co.gInf (a - t)) }
+          leviCivitaConnection_isMetricCompatible (I := I) (co.gInf (a - t)) }
     IsHeatPotOn D G (fun t x => -metricScalarAt (co.gInf (a - t)) x) u := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted

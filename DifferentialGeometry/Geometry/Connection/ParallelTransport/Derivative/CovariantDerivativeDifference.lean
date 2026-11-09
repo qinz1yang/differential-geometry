@@ -28,7 +28,7 @@ variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [BoundarylessManifold I M]
 
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [CompleteSpace E] in
 theorem covAlong_diff
     (g₁ g₂ : SmoothRiemannianMetric I M) (gamma : Real → M)
     (V : ∀ r, TangentSpace I (gamma r)) (t : Real)

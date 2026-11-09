@@ -442,6 +442,7 @@ theorem hess_half
   · intro z hz
     exact d.halfCage_ctrl k hcomplete hconn x hρ hρChart hz
 
+omit [CompleteSpace E] in
 theorem inv_cov
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
@@ -650,6 +651,7 @@ theorem inv_cov
   rw [hsrc, htgt] at hmap
   simpa only [c, B, Vloc, VTan, Zloc, y0, pt, zInner] using hmap
 
+omit [CompleteSpace E] in
 theorem hess_coord
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}

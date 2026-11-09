@@ -3,6 +3,7 @@ module
 public import Mathlib.Tactic.Module
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -46,7 +47,7 @@ private theorem mdifferentiableAt_radialVectorField (x : Hyperboloid E) :
 variable [FiniteDimensional ℝ E]
 
 private abbrev metricConnection :=
-  Geometry.Connection.leviCivitaConnectionOfMetric (riemannianMetric (E := E))
+  Geometry.Connection.leviCivitaConnection (riemannianMetric (E := E))
 
 private theorem cov_spaceVectorField (x : Hyperboloid E) (v w : E) :
     metricConnection (spaceVectorField w) x (spaceVectorField v x) =
@@ -117,7 +118,7 @@ private theorem cov_neg_metric_radial (x : Hyperboloid E) (u v w : E) :
             (metricConnection (spaceVectorField v) x (spaceVectorField u x)) (spaceVectorField w x) +
           riemannianMetric.inner x (spaceVectorField v x)
             (metricConnection (spaceVectorField w) x (spaceVectorField u x))) • radialVectorField x := by
-  have hm := (Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible riemannianMetric).mvfderiv_inner
+  have hm := (Geometry.Connection.leviCivitaConnection_isMetricCompatible riemannianMetric).mvfderiv_inner
     (spaceVectorField u x) (mdifferentiableAt_spaceVectorField x v)
       (mdifferentiableAt_spaceVectorField x w)
   have h := congrArg (fun L : TangentSpace 𝓘(ℝ, E) x →L[ℝ] TangentSpace 𝓘(ℝ, E) x =>

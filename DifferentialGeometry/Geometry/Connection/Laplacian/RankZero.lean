@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLapla
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -377,7 +378,7 @@ theorem rawLap_scalar
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (LeviCivita (I := I) g) ∞ := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Hess := hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf
   change rawTensorConnLap (I := I) g 0 0
@@ -438,7 +439,7 @@ theorem rawLap_scalar
     _ = laplacian (I := I) (LeviCivita (I := I) g) g f x := by
       have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
         simpa [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+          (leviCivitaConnection_isMetricCompatible (I := I) g)
       have hreal := scalarLap_smooth (I := I) (M := M)
         (LeviCivita (I := I) g) hcov g hmc f hf (x := x)
       simpa [Hess] using

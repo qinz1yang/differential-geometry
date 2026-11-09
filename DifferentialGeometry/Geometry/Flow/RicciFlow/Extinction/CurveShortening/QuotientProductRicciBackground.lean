@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
 public import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -55,16 +57,16 @@ private theorem iterCov_metricRicci_one_eq_totalNabla0SFun [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
     iterCov (I := I) g 2 (metricRicci (I := I) g) 1 x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (metricRicci (I := I) g) x := by
-  have hcov : (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+  have hcov : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
       (I := I) g).ContMDiffCovariantDerivativeLocally (∞ : WithTop ℕ∞) :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) g
   have h1 := DifferentialGeometry.RicciFlow.iterCov_realizes (I := I) g
     (metricRicci (I := I) g) 0
   have h2 := totalNabla0S_realizes (𝕜 := ℝ) 2
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     (metricRicci (I := I) g)
     (totalNabla0S_regularity 2 _ hcov (metricRicci (I := I) g))
   exact congrArg (fun T => T x) (Tensor0SBundle.totalNabla0SRealizes_unique h1 h2)

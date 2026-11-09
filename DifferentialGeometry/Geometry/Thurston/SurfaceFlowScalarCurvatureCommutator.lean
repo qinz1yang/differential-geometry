@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -49,11 +50,11 @@ private theorem mvfderiv_inner_sections (g : SmoothRiemannianMetric I M)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) (x : M)
     (w : TangentSpace I x) :
     mvfderiv I (fun y => g.inner y (Y y) (Z y)) x w =
-      g.inner x ((leviCivitaConnectionOfMetric g) (fun y => Y y) x w) (Z x) +
-        g.inner x (Y x) ((leviCivitaConnectionOfMetric g) (fun y => Z y) x w) := by
+      g.inner x ((leviCivitaConnection g) (fun y => Y y) x w) (Z x) +
+        g.inner x (Y x) ((leviCivitaConnection g) (fun y => Z y) x w) := by
   have hY : MDiffAt (T% (fun y => Y y)) x := (Y.contMDiff x).mdifferentiableAt (by simp)
   have hZ : MDiffAt (T% (fun y => Z y)) x := (Z.contMDiff x).mdifferentiableAt (by simp)
-  have h := leviCivitaConnectionOfMetric_isMetricCompatible g hY hZ (mem_univ x) w
+  have h := leviCivitaConnection_isMetricCompatible g hY hZ (mem_univ x) w
   exact h
 
 omit [CompactSpace M] in
@@ -72,7 +73,7 @@ theorem covStep_metricRm04_apply_of_finrank_two (hdim : Module.finrank ℝ E = 2
   set R := metricScalarAt g with hRdef
   set p : Fin 4 → Fin 4 → M → ℝ := fun i j y => g.inner y (V i y) (V j y) with hp
   set W : Fin 4 → TangentSpace I x := fun q =>
-    (leviCivitaConnectionOfMetric g) (fun y => V q y) x (X x) with hW
+    (leviCivitaConnection g) (fun y => V q y) x (X x) with hW
   have hpd : ∀ i j, MDiffAt (p i j) x := fun i j =>
     metricInner_mdiffAt g (V i).contMDiff (V j).contMDiff x
   have hpv : ∀ i j, mvfderiv I (p i j) x (X x) =

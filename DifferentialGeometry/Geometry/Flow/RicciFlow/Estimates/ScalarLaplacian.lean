@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -55,17 +57,17 @@ theorem abs_laplacian_scalar_le_second_curvature
     intro y
     rw [← heval]
     exact tensor0SField_eval_smooth_slots_contMDiffAt (I := I) A V y
-  let Hess := hessianSec (I := I) (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g) f hf
+  let Hess := hessianSec (I := I) (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) f hf
   have hHess : iterCov (I := I) g 0 A 2 = Hess :=
     iterCov_zeroTensor_two_eq_hessianSec (I := I) g A f hf hA
   have htrace : laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x =
       metricTracePair0SAt (I := I) g (Hess x) := by
-    change laplacian (I := I) (leviCivitaConnectionOfMetric (I := I) g) g f x =
+    change laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       metricTracePair0SAt (I := I) g (Hess x)
-    have h := scalarLap_smooth (I := I) (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
-      g (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) f hf (x := x)
+    have h := scalarLap_smooth (I := I) (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
+      g (leviCivitaConnection_isMetricCompatible (I := I) g) f hf (x := x)
     simpa only [ScalarLaplacianRealizesTraceAt, traceFirstTwo_elim0] using h
   have hscalarBound := iterCov_metricTrace_normSq_le (I := I) g Ric 2 x
   change normSq0S (I := I) g x 2 (iterCov (I := I) g 0 A 2 x) ≤

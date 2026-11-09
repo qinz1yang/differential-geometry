@@ -1,10 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Comparison
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -26,7 +27,7 @@ noncomputable def covGradTensorAt
       (n := (∞ : WithTop ℕ∞)) 2) (x : M) :
     Tensor0SBundle.Tensor0SSpace 3 I x :=
   Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    2 (leviCivitaConnectionOfMetric (I := I) g) S x
+    2 (leviCivitaConnection (I := I) g) S x
 
 noncomputable def koszulCovGradRaw
     (g : SmoothRiemannianMetric I M)

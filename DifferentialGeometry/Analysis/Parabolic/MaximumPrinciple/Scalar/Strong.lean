@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Topology.ContinuousMap.Slab
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -69,7 +70,7 @@ private def globalStrongStaticMetricFamily
   metricCompatible := by
     intro t
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
 
 private def shiftedStrongMetricFamily
     (G : MetricConnectionFamily (I := I) (M := M) Real) (a : Real) :

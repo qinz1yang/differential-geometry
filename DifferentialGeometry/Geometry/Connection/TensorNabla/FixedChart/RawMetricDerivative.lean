@@ -1,10 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -100,7 +101,7 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
     tensor0SModelInChart (s + 1) x₀ (metricCovariantDerivative g s A) y =
       totalCovDerivTensor0SModelAt s
         (fderivWithin ℝ (tensor0SModelInChart s x₀ A) (Set.range I) y)
-        (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x₀ y)
+        (connectionEndomorphismInChartL (leviCivitaConnection g) x₀ y)
         (tensor0SModelInChart s x₀ A y) := by
   classical
   let p := (extChartAt I x₀).symm y
@@ -178,9 +179,9 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
   · subst b
     simp only [Function.update_self]
     rw [connectionEndomorphismInChartL_apply_of_mem
-      (leviCivitaConnectionOfMetric g) x₀ hy]
+      (leviCivitaConnection g) x₀ hy]
     exact (e.symmL_continuousLinearMapAt (R := ℝ) hpbase
-      ((leviCivitaConnectionOfMetric g (V a) p)
+      ((leviCivitaConnection g (V a) p)
         (tangentConstInChart (I := I) x₀ v p))).symm
   · simp only [Function.update_of_ne hb]
     rfl

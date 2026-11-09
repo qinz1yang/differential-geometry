@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

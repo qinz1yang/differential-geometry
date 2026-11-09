@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -88,8 +89,8 @@ private theorem exists_local_lp_density_time_deriv_of_heat_divergence
   intro μ ρ U A V x F τ B hB
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let ν := μ.prod (volume.restrict Ω₀)
   let L := fun p => ρ p * (τ p * U p + F p)
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
@@ -184,8 +185,8 @@ theorem exists_local_lp_weak_time_deriv_density_of_heat_timeH1
     ha hb u f w hwmass hwderiv B hB
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let ν := μ.prod (volume.restrict Ω₀)
   let S := Ioo a b ×ˢ Ω₀
   let V := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
@@ -260,8 +261,8 @@ theorem exists_local_lp_weak_time_deriv_of_heat_timeH1
   intro μ U
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let ρ := fun (p : ℝ × EuStd) => densityOnEuclid (I := I_hs) (g p.1) α p.2
   let v : ℝ × EuStd := (1, 0)
   let S := Ioo a b ×ˢ Ω₀
@@ -359,8 +360,8 @@ theorem weak_time_derivative_eq_source_of_heat_timeH1
   intro μ ν ρ A U V F H hH R hR
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   obtain ⟨B, hBval, hB⟩ := exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
     hG isCompact_Icc hreg (ae_restrict_mem measurableSet_Icc) q u α hΩ hΩc hΩs
     hΩ₀ hsub (Icc a b) H hH

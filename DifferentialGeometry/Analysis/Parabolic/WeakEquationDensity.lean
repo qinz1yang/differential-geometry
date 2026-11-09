@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -44,8 +45,8 @@ theorem integral_fixed_density_eq_of_weighted_identity
   intro σ r
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ := (densityOnEuclid_family_contDiffOn (G := G) hG hJD α).mono
     (prod_mono Subset.rfl hΩs)
   have hσ : ContDiffOn ℝ (⊤ : ℕ∞) σ (J ×ˢ Ω) :=

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
@@ -12,7 +14,6 @@ open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -88,13 +89,13 @@ theorem leviCivita_nablaDuSec_symm
     (duSec : OneFormSection (I := I) (M := M))
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec)
+      (leviCivitaConnection (I := I) g) duSec nablaDuSec)
     (hdu : DuFieldRealizes (I := I) u duSec)
     (x : M) (U V : TangentSpace I x) :
     nablaDuSec x (vec2 (I := I) U V) =
       nablaDuSec x (vec2 (I := I) V U) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   obtain ⟨X, hXx⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x U
@@ -168,7 +169,7 @@ theorem leviCivita_nablaDuSec_symm
     rw [hduY_fun, hduX_fun]
     exact (DifferentialGeometry.mvfderiv_apply_mlieBracket
       (I := I) (fun p : M => X p) (fun p : M => Y p) u x hX2 hY2 hu2).symm
-  have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have htf := leviCivitaConnection_isTorsionFree (I := I) g
   have htorsion :
       covYX - covXY = bracket := by
     simpa [cov, covYX, covXY, bracket] using
@@ -192,7 +193,7 @@ private theorem leviCivita_nablaDuSec_coordFrame_symm
     (duSec : OneFormSection (I := I) (M := M))
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec)
+      (leviCivitaConnection (I := I) g) duSec nablaDuSec)
     (hdu : DuFieldRealizes (I := I) u duSec)
     (x : M) (i j : CoordinateIdx (𝕜 := Real) E) :
     nablaDuSec x (vec2
@@ -211,19 +212,19 @@ theorem hessSymm
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
     (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
     {x : M} (U V : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Hess := hessianSec (I := I) cov hcov u hu
     Hess x (vec2 (I := I) U V) = Hess x (vec2 (I := I) V U) := by
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Hess := hessianSec (I := I) cov hcov u hu
   have htf : IsTorsionFree (I := I) cov :=
-    leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+    leviCivitaConnection_isTorsionFree (I := I) g
   have h1 : IsManifold I 1 M := by assumption
   have h2 : IsManifold I 2 M := by assumption
   have h := hessian_symm_of_torsionFree (I := I) (h1 := h1) (h2 := h2) cov htf hu U V
@@ -243,15 +244,15 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (hdu : DuFieldRealizes (I := I) u duSec)
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec x nabla2Du) :
+      (leviCivitaConnection (I := I) g) duSec nablaDuSec x nabla2Du) :
     OneFormLastTwoSymmAt (I := I) nabla2Du := by
   classical
   have hnabla := nabla2OneFormRealizesAt_first
-    (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+    (I := I) (leviCivitaConnection (I := I) g)
     duSec nablaDuSec x nabla2Du hnabla2
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   have htf : IsTorsionFree (I := I) cov :=
-    leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+    leviCivitaConnection_isTorsionFree (I := I) g
   have hdu_eq : duSec = DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu := by
     ext y v
     exact congrArg (fun L => L v) ((hdu y).trans
@@ -277,7 +278,7 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
     rw [hvecUV, hvecVU, hnabla y S (T y), hnabla y T (S y)]
     exact hcanon
   intro X Y Z
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   obtain ⟨S, hSx⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X

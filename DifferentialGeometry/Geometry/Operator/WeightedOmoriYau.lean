@@ -4,6 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -128,7 +129,7 @@ theorem weightedOmoriYau_of_upperSupports
     (gradientFun_contMDiffAt (I := I) g hv_inf).mdifferentiableAt (by simp)
   have hmetric : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap_v_nonneg :
       0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g v x :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible

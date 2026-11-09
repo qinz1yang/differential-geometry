@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Laplacian
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -217,7 +218,7 @@ theorem perelman_v_evolution
   have hTraceH : metricTracePair0SAt g
       (hessianSec (metricCov g) (metricCov_smooth g) (f t) hf x) = L t x := by
     exact (scalarLap_smooth (metricCov g) (metricCov_smooth g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible g) (f t) hf).eq_trace.symm
+      (leviCivitaConnection_isMetricCompatible g) (f t) hf).eq_trace.symm
   have hTraceR : metricTracePair0SAt g (metricRicciAt g x) = R t x := rfl
   let Hf := hessianSec (metricCov g) (metricCov_smooth g) (f t) hf x
   let Rc := metricRicciAt g x

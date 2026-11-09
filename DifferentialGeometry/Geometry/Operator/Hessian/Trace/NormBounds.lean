@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
 public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -29,8 +31,8 @@ theorem normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
     normSq0S g x 2
-      (hessianSec (I := I) (leviCivitaConnectionOfMetric g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g)
+      (hessianSec (I := I) (leviCivitaConnection g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally g)
         (fun y => metricTracePair0SAt g (A y)) (trace02_smooth g A) x) ≤
       (Module.finrank ℝ E : ℝ) ^ 4 * normSq0S g x 4 (iterCov g 2 A 2 x) := by
   let B := metricTraceFirstTwoField g A
@@ -51,8 +53,8 @@ theorem sqrt_normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
     Real.sqrt (normSq0S g x 2
-      (hessianSec (I := I) (leviCivitaConnectionOfMetric g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g)
+      (hessianSec (I := I) (leviCivitaConnection g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally g)
         (fun y => metricTracePair0SAt g (A y)) (trace02_smooth g A) x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (normSq0S g x 4 (iterCov g 2 A 2 x)) := by

@@ -355,7 +355,7 @@ theorem uhlenbeckIotaOfSolution
   · intro t ht x a k
     exact (Classical.choose_spec (hEx x)).2.2 t ht a k
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem metricCompInFrame_symm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*}
@@ -924,7 +924,7 @@ theorem uhlenbeckEndomorphism_hasDerivWithinAt_right
   uhlenbeckEndomorphism_hasDerivWithinAt_of_components
     S gInv basisAt iota hgInv hginv_symm t x v (hframe t ht x)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 lemma uhlenbeckEndomorphism_gram_pair
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -960,7 +960,7 @@ lemma uhlenbeckEndomorphism_gram_pair
           metricCompInFrame (I := I) S (fun a x => basisAt x a) t x i j := by
         simp only [mul_assoc, metricCompInFrame_apply]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_isometry
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -1308,7 +1308,7 @@ theorem uhlenbeckPulledRm04At_apply_basis
           (S.base.rm04 t x) (vec4 (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l)) := by
           simp [smul_eq_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_invertible
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -1355,7 +1355,7 @@ noncomputable def uhlenbeckMovingBasis
     (uhlenbeckEndomorphismAt (basisAt x) iota t).toLinearMap
     (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x).1 rfl)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] lemma uhlenbeckMovingBasis_apply
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -1372,7 +1372,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
   unfold uhlenbeckMovingBasis
   simp
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckMovingBasis_orthonormalBasisAt
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))

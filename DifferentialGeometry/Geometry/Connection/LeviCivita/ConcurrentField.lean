@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle TopologicalSpace
 open scoped Manifold ContDiff Topology

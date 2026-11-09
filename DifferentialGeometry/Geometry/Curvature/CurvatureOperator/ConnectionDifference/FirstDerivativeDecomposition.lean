@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.DifferentiatedPalatini
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -68,8 +70,8 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
   have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) cov₀ (∞ : WithTop ℕ∞) := by
     dsimp only [cov₀]
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-    exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    rw [LeviCivita_eq_leviCivitaConnection]
+    exact leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g₀
   have hR : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞) (T% Rsec) :=
     fun p => by
@@ -218,14 +220,14 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
       curvCovDerivOpAt (I := I) covB Ds Xs Ys Zs x =
         nablaRiemannOp (I := I) gBase x (Ds x) (Xs x) (Ys x) (Zs x) := by
     dsimp only [covB]
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
+    rw [LeviCivita_eq_leviCivitaConnection]
     exact hB.symm
   simpa [Ds, Xs, Ys, Zs, covB, cov₀, C, A, R] using
     calc
       nablaRiemannOp (I := I) g₀ x (Ds x) (Xs x) (Ys x) (Zs x) =
           curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x := by
             dsimp only [cov₀]
-            rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
+            rw [LeviCivita_eq_leviCivitaConnection]
             exact h₀
       _ = (curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x -
             mixedCurvDeriv (I := I) gBase g₀ Ds Xs Ys Zs x) +

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ private theorem connectionDifference_inner_metricCovDeriv
       Tensor0SBundle.nabla0SFun 2 (LeviCivita g) W
           (Tensor0SBundle.metricTensorField h) x ![a, b] =
         metricCovDeriv h g 1 x ![W x, a, b] := by
-    change Tensor0SBundle.nabla0SFun 2 (leviCivitaConnectionOfMetric g) W
+    change Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
       (metricCovDeriv h g 0) x ![a, b] = _
     exact (metricCovDeriv_one_apply_section h g W x ![a, b]).symm
   rw [hD, hD, hD] at hk

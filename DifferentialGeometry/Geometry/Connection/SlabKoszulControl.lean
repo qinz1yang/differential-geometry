@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.SlabCovariantChangeBound
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -116,14 +117,14 @@ theorem exists_uniform_lowered_connection_difference_bound
       (∀ c, c < a → ∀ y ∈ u,
         compL2 (iterCovCompU (I := I) (fun d z => e₀.localFrame basisE d z) chr
           (fun z (n : Fin 3 → Idx) =>
-            christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+            christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
               (fun d w => e₀.localFrame basisE d w)
               (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) z (n 0) (n 1) (n 2) -
                 chr z (n 0) (n 1) (n 2)) c y) ≤ CA c) →
       ∀ (eps : ℝ), 0 < eps →
       (∀ j, j ≤ a → ∀ y ∈ u,
         compL2 (iterCovComp (I := I) (fun d z => e₀.localFrame basisE d z)
-          (fun z => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+          (fun z => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
             (fun d w => e₀.localFrame basisE d w)
             (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) z)
           (frameComp0S (I := I) (metricTensorField (I := I) gK)
@@ -141,7 +142,7 @@ theorem exists_uniform_lowered_connection_difference_bound
   refine ⟨C * (3 / 2), mul_nonneg hC0 (by norm_num), ?_⟩
   intro chr hchr gK gRef hCA eps heps hbound y hy
   let chrRef := fun z => christoffelSymbolInFrame
-    (leviCivitaConnectionOfMetric (I := I) gRef) frame
+    (leviCivitaConnection (I := I) gRef) frame
     (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) z
   let G := frameComp0S (I := I) (metricTensorField (I := I) gK) frame
   let F := fun z => contrTail (akCompField (I := I) e₀ gK gRef basisE z) (G z)
@@ -191,7 +192,7 @@ theorem metric_component_succ_le_metric_error
         2 ^ s * normSq0S (I := I) gRef y s A)
     (a : ℕ) :
     compL2 (iterCovComp (I := I) frame
-      (fun z => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
         frame hframe z)
       (frameComp0S (I := I) (metricTensorField (I := I) gK) frame) (a + 1) y) ≤
       2 ^ (2 + (a + 1)) * DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm

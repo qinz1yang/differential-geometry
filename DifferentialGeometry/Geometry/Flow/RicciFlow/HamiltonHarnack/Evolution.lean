@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -1043,7 +1044,7 @@ private theorem hamiltonNablaCurvatureRicciField_realizes
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hRm : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 4 cov Rm nablaRm := by
@@ -1327,7 +1328,7 @@ private theorem hamiltonNabla2CurvatureRicciField_eq_expected
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hR : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 4 cov R RNabla := by
@@ -4014,7 +4015,7 @@ private theorem hamiltonNablaPField_apply_coordinateFrame
 
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonNablaPTimeDerivativeField_apply_coordinateFrame
-    [CompleteSpace E] [T2Space M]
+    [T2Space M]
     (g : SmoothRiemannianMetric I M) (x0 : M)
     (d a b c : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
@@ -4207,7 +4208,7 @@ private theorem hamiltonPField_apply_coordinateFrame
   have htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree
       (I := I) (S.family.connection s) := by
     simpa [SolutionFamily.connection, SolutionOn.family, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
         (I := I) (S.base.metric s)
   have hgamma (p : CoordinateIdx (𝕜 := Real) E) :
       christoffelSymbolInFrame (S.family.connection s) frame hframe x0 a b p =
@@ -4953,7 +4954,7 @@ private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
   have htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree
       (I := I) (metricCov (I := I) (M := M) (S.base.metric s)) := by
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
         (I := I) (S.base.metric s)
   have hgamma (p : CoordinateIdx (𝕜 := Real) E) :
       christoffelSymbolInFrame
@@ -7793,7 +7794,7 @@ private theorem metricNablaRicciTimeDerivativeExpandedField_realizes
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hRic : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 cov Ric nablaRic := by
@@ -10412,7 +10413,7 @@ private theorem ricciPContractionField_nabla_eq
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hTrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 3) cov g hmc
@@ -10458,7 +10459,7 @@ private theorem metricTraceFirstTwoField_nabla_eq
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hTrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := s) cov g hmc A ANabla (by simpa [cov] using hA)
@@ -11114,7 +11115,7 @@ private theorem doubleTraceProductField_nabla_eq
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hPerm := totalNabla0SRealizes_domDomCongr (I := I) cov perm A ANabla
     (by simpa [cov] using hA)
@@ -12884,7 +12885,7 @@ theorem hamiltonMOriginField_rough_laplacian_component
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) cov g := by
     simpa [cov, metricCov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g
   have hP2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 4 cov P1 P2 := by

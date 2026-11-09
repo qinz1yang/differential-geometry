@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Connecti
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ConnectionChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -187,7 +189,7 @@ private theorem koszul2
   have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by change IsManifold I ∞ M; infer_instance
   have hcov2 : CovariantDerivative.ContMDiffCovariantDerivative
       (LeviCivita (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have hZcast : ∀ (S : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun b => S b)) := by
     intro S
@@ -345,7 +347,7 @@ private theorem koszul2
 
 open DifferentialGeometry.Geometry.Curvature
   (smoothExtensionTangent smoothExtensionTangent_eq smoothExtensionTangent_contMDiff) in
-open DifferentialGeometry.Geometry.Connection (leviCivitaConnectionOfMetric) in
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection) in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private theorem covDConnectionDifference2_g1_le
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -363,16 +365,16 @@ private theorem covDConnectionDifference2_g1_le
         + Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 4 (metricCovDeriv (I := I) g₁ g₂ 2 x))
             * Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
                 (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x))
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x))
         + 2 * Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 3 (metricCovDeriv (I := I) g₁ g₂ 1 x))
             * (3 / 2 * Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 4
                   (metricCovDeriv (I := I) g₁ g₂ 2 x))
               + Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 3 (metricCovDeriv (I := I) g₁ g₂ 1 x))
                   * Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
                       (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-                        (leviCivitaConnectionOfMetric (I := I) g₁)
-                        (leviCivitaConnectionOfMetric (I := I) g₂) x)))) *
+                        (leviCivitaConnection (I := I) g₁)
+                        (leviCivitaConnection (I := I) g₂) x)))) *
         Real.sqrt (g₁.inner x v' v') * Real.sqrt (g₁.inner x v v) *
           Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u) := by
   classical
@@ -383,8 +385,8 @@ private theorem covDConnectionDifference2_g1_le
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
   set NA : ℝ := Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
     (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNAdef
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) with hNAdef
   set M1 : ℝ := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 3
     (metricCovDeriv (I := I) g₁ g₂ 1 x)) with hM1def
   set M2 : ℝ := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 4
@@ -471,8 +473,8 @@ private theorem covDConnectionDifference2_g1_le
       NA * Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u) := by
     rw [hAvec, hNAdef]
     exact Tensor0SBundle.connectionDifferenceVec_norm_le (I := I) g₁
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) w u
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) w u
   have hSD5 : Real.sqrt (g₁.inner x D5 D5) ≤
       (3 / 2 * M2 + M1 * NA) *
         Real.sqrt (g₁.inner x v' v') * Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u) := by
@@ -631,8 +633,8 @@ theorem second_covariant_derivative_connection_difference_norm_le
       (mul_nonneg hLnn (Real.sqrt_nonneg _))
   have hNA : Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
         (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g₁)
-          (leviCivitaConnectionOfMetric (I := I) g₂) x)) ≤ 3 / 2 * (Λ * Real.sqrt Λ * Λ') := by
+          (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂) x)) ≤ 3 / 2 * (Λ * Real.sqrt Λ * Λ') := by
     obtain ⟨_, basis₁, hhinv₁, _, _, _⟩ :=
       exists_diagInv_of_metricUniformEquivalentOn (I := I)
         (metricUniformEquivalentOn_symm (I := I) hEq) hx
@@ -650,8 +652,8 @@ theorem second_covariant_derivative_connection_difference_norm_le
     (metricCovDeriv (I := I) g₁ g₂ 1 x)) with hM1def
   set NA := Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
     (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNAdef
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) with hNAdef
   have hM3nn : (0 : ℝ) ≤ M3 := Real.sqrt_nonneg _
   have hM2nn : (0 : ℝ) ≤ M2 := Real.sqrt_nonneg _
   have hM1nn : (0 : ℝ) ≤ M1 := Real.sqrt_nonneg _
@@ -770,8 +772,8 @@ private theorem covStep2_diffStep_peel
               - ∑ a : Fin s, covStep (I := I) g₂ s S y
                   (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
                     ((CovariantDerivative.difference
-                        (leviCivitaConnectionOfMetric (I := I) g₁)
-                        (leviCivitaConnectionOfMetric (I := I) g₂) y
+                        (leviCivitaConnection (I := I) g₁)
+                        (leviCivitaConnection (I := I) g₂) y
                         (Vslots a y)) (V y))))) x (U x)
         - ∑ q : Fin (s + 2),
             (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)) x
@@ -780,7 +782,7 @@ private theorem covStep2_diffStep_peel
                   (Fin.cons W (Fin.cons V Vslots) :
                     Fin (s + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                       (TangentSpace I : M -> Type _)) b x) q
-                ((leviCivitaConnectionOfMetric (I := I) g₂
+                ((leviCivitaConnection (I := I) g₂
                     (fun y : M =>
                       (Fin.cons W (Fin.cons V Vslots) :
                         Fin (s + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -821,8 +823,8 @@ private theorem covStep2_diffStep_peel
             - ∑ a : Fin s, covStep (I := I) g₂ s S y
                 (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
                   ((CovariantDerivative.difference
-                      (leviCivitaConnectionOfMetric (I := I) g₁)
-                      (leviCivitaConnectionOfMetric (I := I) g₂) y
+                      (leviCivitaConnection (I := I) g₁)
+                      (leviCivitaConnection (I := I) g₂) y
                       (Vslots a y)) (V y))))) := by
     funext y
     rw [hRRpt y]
@@ -862,7 +864,7 @@ private theorem covStep2_diffStep_branch1
             (Function.update (fun c : Fin s => Vslots c x) a
               (covDerivConnectionDifference (I := I) g₂ g₁
                 (fun z => W z) (fun z => V z) (fun z => Vslots a z) x)) b
-            ((leviCivitaConnectionOfMetric (I := I) g₂
+            ((leviCivitaConnection (I := I) g₂
                 (fun y : M => Vslots b y) x) (U x))) := by
   classical
   have : IsManifold I 1 M :=
@@ -878,11 +880,11 @@ private theorem covStep2_diffStep_branch1
   have : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₁) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₁
+      (leviCivitaConnection (I := I) g₁) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+      (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   set CDCsec : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ContMDiffSection.mk
       (fun p => covDerivConnectionDifference (I := I) g₂ g₁
@@ -918,7 +920,7 @@ private theorem covStep2_diffStep_branch1
   have hpeel' : mvfderiv (I := I) (fun y : M => (S y) (fun b : Fin s => (σ b) y)) x (U x)
       = covStep (I := I) g₂ s S x (Fin.cons (U x) (fun b : Fin s => (σ b) x))
         + ∑ q : Fin s, (S x) (Function.update (fun b : Fin s => (σ b) x) q
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => (σ q) y) x) (U x))) := by
+            ((leviCivitaConnection (I := I) g₂ (fun y : M => (σ q) y) x) (U x))) := by
     rw [hpeel]
     ring
   have hσa : (fun y : M => (σ a) y)
@@ -927,7 +929,7 @@ private theorem covStep2_diffStep_branch1
     funext y
     simp only [hσdef, Function.update_self]
     exact hCDCcoe y
-  have hdiag : (leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => (σ a) y) x) (U x)
+  have hdiag : (leviCivitaConnection (I := I) g₂ (fun y : M => (σ a) y) x) (U x)
       = secondCovDerivConnectionDifference (I := I) g₂ g₁
           (fun z => U z) (fun z => W z) (fun z => V z) (fun z => Vslots a z) x
         + covDerivConnectionDifference (I := I) g₂ g₁
@@ -939,18 +941,18 @@ private theorem covStep2_diffStep_branch1
         + covDerivConnectionDifference (I := I) g₂ g₁ (fun z => W z) (fun z => V z)
             (covApply (LeviCivita (I := I) g₂) (fun z => U z) (fun z => Vslots a z)) x := by
     rw [hσa, secondCovDerivConnectionDifference_apply]
-    simp only [covApply, LeviCivita_eq_leviCivitaConnectionOfMetric]
+    simp only [covApply, LeviCivita_eq_leviCivitaConnection]
     abel
   have hoff : (∑ b ∈ Finset.univ.erase a, (S x) (Function.update
         (Function.update (fun c : Fin s => Vslots c x) a
           (covDerivConnectionDifference (I := I) g₂ g₁
             (fun z => W z) (fun z => V z) (fun z => Vslots a z) x)) b
-        ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => (σ b) y) x) (U x))))
+        ((leviCivitaConnection (I := I) g₂ (fun y : M => (σ b) y) x) (U x))))
       = ∑ b ∈ Finset.univ.erase a, (S x) (Function.update
           (Function.update (fun c : Fin s => Vslots c x) a
             (covDerivConnectionDifference (I := I) g₂ g₁
               (fun z => W z) (fun z => V z) (fun z => Vslots a z) x)) b
-          ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots b y) x) (U x))) := by
+          ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots b y) x) (U x))) := by
     refine Finset.sum_congr rfl (fun b hb => ?_)
     have hbne : (fun y : M => (σ b) y) = (fun y : M => Vslots b y) := by
       funext y
@@ -974,43 +976,43 @@ private theorem covStep2_diffStep_branch2
         (fun y : M => covStep (I := I) g₂ s S y
           (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) y
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) y
                 (Vslots a y)) (V y))))) x (U x)
       = covStep (I := I) g₂ (s + 1) (covStep (I := I) g₂ s S) x
           (Fin.cons (U x) (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x
                 (Vslots a x)) (V x)))))
         + covStep (I := I) g₂ s S x
-            (Fin.cons ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => W y) x) (U x))
+            (Fin.cons ((leviCivitaConnection (I := I) g₂ (fun y : M => W y) x) (U x))
               (Function.update (fun b : Fin s => Vslots b x) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     (Vslots a x)) (V x))))
         + covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
               (covDerivConnectionDifference (I := I) g₂ g₁
                   (fun z => U z) (fun z => V z) (fun z => Vslots a z) x
                 + (CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x (Vslots a x))
-                    ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => V y) x) (U x))
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x (Vslots a x))
+                    ((leviCivitaConnection (I := I) g₂ (fun y : M => V y) x) (U x))
                 + (CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
-                    ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
+                    ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
                     (V x))))
         + ∑ b ∈ Finset.univ.erase a, covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update
               (Function.update (fun c : Fin s => Vslots c x) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     (Vslots a x)) (V x))) b
-              ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots b y) x) (U x)))) := by
+              ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots b y) x) (U x)))) := by
   classical
   have : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
@@ -1025,32 +1027,32 @@ private theorem covStep2_diffStep_branch2
   have : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₁) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₁
+      (leviCivitaConnection (I := I) g₁) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+      (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   set Asec : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ContMDiffSection.mk
-      (diffSec (leviCivitaConnectionOfMetric (I := I) g₂)
-        (leviCivitaConnectionOfMetric (I := I) g₁) (fun y : M => V y) (fun y : M => Vslots a y))
-      (diffSec_contMDiff (leviCivitaConnectionOfMetric (I := I) g₂)
-        (leviCivitaConnectionOfMetric (I := I) g₁) V.contMDiff
+      (diffSec (leviCivitaConnection (I := I) g₂)
+        (leviCivitaConnection (I := I) g₁) (fun y : M => V y) (fun y : M => Vslots a y))
+      (diffSec_contMDiff (leviCivitaConnection (I := I) g₂)
+        (leviCivitaConnection (I := I) g₁) V.contMDiff
         (by simpa using (Vslots a).contMDiff)) with hAsecdef
   set ρ : Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     Fin.cons W (Function.update Vslots a Asec) with hρdef
   have hAcoe : ∀ y : M, (Asec) y
       = (CovariantDerivative.difference
-          (leviCivitaConnectionOfMetric (I := I) g₁)
-          (leviCivitaConnectionOfMetric (I := I) g₂) y (Vslots a y)) (V y) := by
+          (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂) y (Vslots a y)) (V y) := by
     intro y
     rw [hAsecdef]
     rfl
   have hρpt : ∀ y : M, (fun p : Fin (s + 1) => (ρ p) y)
       = Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y (Vslots a y)) (V y))) := by
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y (Vslots a y)) (V y))) := by
     intro y
     funext p
     refine Fin.cases ?_ (fun i => ?_) p
@@ -1063,8 +1065,8 @@ private theorem covStep2_diffStep_branch2
   have hInnerFun : (fun y : M => covStep (I := I) g₂ s S y
         (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y)))))
       = (fun y : M => covStep (I := I) g₂ s S y (fun p : Fin (s + 1) => (ρ p) y)) := by
     funext y
@@ -1077,24 +1079,24 @@ private theorem covStep2_diffStep_branch2
           (Fin.cons (U x) (fun p : Fin (s + 1) => (ρ p) x))
         + ∑ p : Fin (s + 1), (covStep (I := I) g₂ s S x) (Function.update
             (fun b : Fin (s + 1) => (ρ b) x) p
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => (ρ p) y) x) (U x))) := by
+            ((leviCivitaConnection (I := I) g₂ (fun y : M => (ρ p) y) x) (U x))) := by
     rw [hpeel]
     ring
-  have hfact : (leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => (Asec) y) x) (U x)
+  have hfact : (leviCivitaConnection (I := I) g₂ (fun y : M => (Asec) y) x) (U x)
       = covDerivConnectionDifference (I := I) g₂ g₁
           (fun z => U z) (fun z => V z) (fun z => Vslots a z) x
         + (CovariantDerivative.difference
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x (Vslots a x))
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => V y) x) (U x))
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x (Vslots a x))
+            ((leviCivitaConnection (I := I) g₂ (fun y : M => V y) x) (U x))
         + (CovariantDerivative.difference
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x
+            ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
             (V x) := by
     rw [covDerivConnectionDifference_eq]
     simp only [covDerivDiff, covApply, hAsecdef, ContMDiffSection.coeFn_mk,
-      LeviCivita_eq_leviCivitaConnectionOfMetric]
+      LeviCivita_eq_leviCivitaConnection]
     abel
   have hρ0 : (fun y : M => (ρ (0 : Fin (s + 1))) y) = (fun y : M => W y) := by
     funext y
@@ -1102,15 +1104,15 @@ private theorem covStep2_diffStep_branch2
   have hoff : (∑ i ∈ Finset.univ.erase a, (covStep (I := I) g₂ s S x) (Fin.cons (W x)
         (Function.update (Function.update (fun c : Fin s => Vslots c x) a
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x (Vslots a x)) (V x))) i
-          ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => (ρ i.succ) y) x) (U x)))))
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x (Vslots a x)) (V x))) i
+          ((leviCivitaConnection (I := I) g₂ (fun y : M => (ρ i.succ) y) x) (U x)))))
       = ∑ i ∈ Finset.univ.erase a, (covStep (I := I) g₂ s S x) (Fin.cons (W x)
           (Function.update (Function.update (fun c : Fin s => Vslots c x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x (Vslots a x)) (V x))) i
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots i y) x) (U x)))) := by
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x (Vslots a x)) (V x))) i
+            ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots i y) x) (U x)))) := by
     refine Finset.sum_congr rfl (fun i hi => ?_)
     have hine : (fun y : M => (ρ i.succ) y) = (fun y : M => Vslots i y) := by
       funext y
@@ -1153,11 +1155,11 @@ private theorem covStep2_branch1_mdiff
   have : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₁) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₁
+      (leviCivitaConnection (I := I) g₁) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+      (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   set CDCsec : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ContMDiffSection.mk
       (fun p => covDerivConnectionDifference (I := I) g₂ g₁
@@ -1214,8 +1216,8 @@ private theorem covStep2_branch2_mdiff
       (fun y : M => covStep (I := I) g₂ s S y
         (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y))))) x := by
   classical
   have : IsManifold I 1 M :=
@@ -1231,32 +1233,32 @@ private theorem covStep2_branch2_mdiff
   have : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₁) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₁
+      (leviCivitaConnection (I := I) g₁) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+      (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   set Asec : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ContMDiffSection.mk
-      (diffSec (leviCivitaConnectionOfMetric (I := I) g₂)
-        (leviCivitaConnectionOfMetric (I := I) g₁) (fun y : M => V y) (fun y : M => Vslots a y))
-      (diffSec_contMDiff (leviCivitaConnectionOfMetric (I := I) g₂)
-        (leviCivitaConnectionOfMetric (I := I) g₁) V.contMDiff
+      (diffSec (leviCivitaConnection (I := I) g₂)
+        (leviCivitaConnection (I := I) g₁) (fun y : M => V y) (fun y : M => Vslots a y))
+      (diffSec_contMDiff (leviCivitaConnection (I := I) g₂)
+        (leviCivitaConnection (I := I) g₁) V.contMDiff
         (by simpa using (Vslots a).contMDiff)) with hAsecdef
   set ρ : Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     Fin.cons W (Function.update Vslots a Asec) with hρdef
   have hAcoe : ∀ y : M, (Asec) y
       = (CovariantDerivative.difference
-          (leviCivitaConnectionOfMetric (I := I) g₁)
-          (leviCivitaConnectionOfMetric (I := I) g₂) y (Vslots a y)) (V y) := by
+          (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂) y (Vslots a y)) (V y) := by
     intro y
     rw [hAsecdef]
     rfl
   have hρpt : ∀ y : M, (fun p : Fin (s + 1) => (ρ p) y)
       = Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y (Vslots a y)) (V y))) := by
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y (Vslots a y)) (V y))) := by
     intro y
     funext p
     refine Fin.cases ?_ (fun i => ?_) p
@@ -1269,8 +1271,8 @@ private theorem covStep2_branch2_mdiff
   have hEq : (fun y : M => covStep (I := I) g₂ s S y
         (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y)))))
       = (fun y : M => covStep (I := I) g₂ s S y (fun p : Fin (s + 1) => (ρ p) y)) := by
     funext y
@@ -1306,8 +1308,8 @@ private theorem covStep2_diffStep_split
           - ∑ a : Fin s, covStep (I := I) g₂ s S y
               (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) y
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) y
                     (Vslots a y)) (V y))))) x (U x)
       = (-∑ a : Fin s, mvfderiv (I := I)
             (fun y : M => (S y) (Function.update (fun b : Fin s => Vslots b y) a
@@ -1317,8 +1319,8 @@ private theorem covStep2_diffStep_split
             (fun y : M => covStep (I := I) g₂ s S y
               (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) y
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) y
                     (Vslots a y)) (V y))))) x (U x) := by
   classical
   have hT1 : ∀ a : Fin s, MDifferentiableAt I 𝓘(ℝ, ℝ)
@@ -1330,21 +1332,21 @@ private theorem covStep2_diffStep_split
       (fun y : M => covStep (I := I) g₂ s S y
         (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y))))) x :=
     fun a => covStep2_branch2_mdiff (I := I) g₁ g₂ s S W V Vslots a x
   have hsum2 : (fun y : M => ∑ a : Fin s, covStep (I := I) g₂ s S y
         (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y)))))
       = Finset.univ.sum (fun a : Fin s => fun y : M => covStep (I := I) g₂ s S y
           (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) y
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) y
                 (Vslots a y)) (V y))))) := by
     funext y
     simp only [Finset.sum_apply]
@@ -1365,8 +1367,8 @@ private theorem covStep2_diffStep_split
       (fun y : M => ∑ a : Fin s, covStep (I := I) g₂ s S y
         (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y))))) x := by
     rw [hsum2]
     exact MDifferentiableAt.sum (t := Finset.univ) (fun a _ => hT2 a)
@@ -1395,15 +1397,15 @@ private theorem covStep2_diffStep_split
         (fun y : M => ∑ a : Fin s, covStep (I := I) g₂ s S y
           (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) y
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) y
                 (Vslots a y)) (V y))))) x (U x)
       = ∑ a : Fin s, mvfderiv (I := I)
           (fun y : M => covStep (I := I) g₂ s S y
             (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) y
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) y
                   (Vslots a y)) (V y))))) x (U x) := by
     rw [hsum2, mvfderiv_finset_sum_at (I := I) Finset.univ _ (U x) (fun a _ => hT2 a)]
   have hsub : mvfderiv (I := I)
@@ -1414,8 +1416,8 @@ private theorem covStep2_diffStep_split
           - ∑ a : Fin s, covStep (I := I) g₂ s S y
               (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) y
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) y
                     (Vslots a y)) (V y))))) x (U x)
       = mvfderiv (I := I)
             (fun y : M => -∑ a : Fin s, (S y) (Function.update (fun b : Fin s => Vslots b y) a
@@ -1425,8 +1427,8 @@ private theorem covStep2_diffStep_split
             (fun y : M => ∑ a : Fin s, covStep (I := I) g₂ s S y
               (Fin.cons (W y) (Function.update (fun b : Fin s => Vslots b y) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) y
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) y
                     (Vslots a y)) (V y))))) x (U x) :=
     mvfderiv_sub_at (I := I) (U x) hf1.neg hf2
   rw [hsub, e1, e2]
@@ -1448,23 +1450,23 @@ private theorem covStep2_diffStep_OCsplit
               (Fin.cons W (Fin.cons V Vslots) :
                 Fin (s + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                   (TangentSpace I : M -> Type _)) b x) q
-            ((leviCivitaConnectionOfMetric (I := I) g₂
+            ((leviCivitaConnection (I := I) g₂
                 (fun y : M =>
                   (Fin.cons W (Fin.cons V Vslots) :
                     Fin (s + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                       (TangentSpace I : M -> Type _)) q y) x) (U x))))
       = (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)) x
-          (Fin.cons ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => W z) x) (U x))
+          (Fin.cons ((leviCivitaConnection (I := I) g₂ (fun z => W z) x) (U x))
             (Fin.cons (V x) (fun a : Fin s => Vslots a x)))
         + (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)) x
             (Fin.cons (W x)
-              (Fin.cons ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => V z) x) (U x))
+              (Fin.cons ((leviCivitaConnection (I := I) g₂ (fun z => V z) x) (U x))
                 (fun a : Fin s => Vslots a x)))
         + ∑ a₀ : Fin s, (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)) x
             (Fin.cons (W x)
               (Fin.cons (V x)
                 (Function.update (fun b : Fin s => Vslots b x) a₀
-                  ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))))) := by
+                  ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))))) := by
   classical
   set RR : Fin (s + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := Fin.cons W (Fin.cons V Vslots) with hRRdef
@@ -1497,18 +1499,18 @@ private theorem covStep2_OC_q0
       (TangentSpace I : M -> Type _))
     (x : M) :
     (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)) x
-        (Fin.cons ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => W z) x) (U x))
+        (Fin.cons ((leviCivitaConnection (I := I) g₂ (fun z => W z) x) (U x))
           (Fin.cons (V x) (fun a : Fin s => Vslots a x)))
       = (-∑ a : Fin s, (S x) (Function.update (fun b : Fin s => Vslots b x) a
             (covDerivConnectionDifference (I := I) g₂ g₁
               (covApply (LeviCivita (I := I) g₂) (fun z => U z) (fun z => W z))
               (fun z => V z) (fun z => Vslots a z) x)))
         - ∑ a : Fin s, covStep (I := I) g₂ s S x
-            (Fin.cons ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => W z) x) (U x))
+            (Fin.cons ((leviCivitaConnection (I := I) g₂ (fun z => W z) x) (U x))
               (Function.update (fun b : Fin s => Vslots b x) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     (Vslots a x)) (V x)))) := by
   classical
   have : IsManifold I 1 M :=
@@ -1525,7 +1527,7 @@ private theorem covStep2_OC_q0
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
       (LeviCivita (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have hcast : ∀ (P : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun b => P b)) := by
     intro P
@@ -1540,7 +1542,7 @@ private theorem covStep2_OC_q0
       = covApply (LeviCivita (I := I) g₂) (fun z => U z) (fun z => W z) := by
     rw [hNWdef]
     rfl
-  have hNWx : NW x = (leviCivitaConnectionOfMetric (I := I) g₂ (fun z => W z) x) (U x) := by
+  have hNWx : NW x = (leviCivitaConnection (I := I) g₂ (fun z => W z) x) (U x) := by
     rw [hNWdef]
     rfl
   have key := diffStep_leibniz_eval (I := I) g₁ g₂ s S NW V Vslots x
@@ -1559,7 +1561,7 @@ private theorem covStep2_OC_q1
     (x : M) :
     (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S)) x
         (Fin.cons (W x)
-          (Fin.cons ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => V z) x) (U x))
+          (Fin.cons ((leviCivitaConnection (I := I) g₂ (fun z => V z) x) (U x))
             (fun a : Fin s => Vslots a x)))
       = (-∑ a : Fin s, (S x) (Function.update (fun b : Fin s => Vslots b x) a
             (covDerivConnectionDifference (I := I) g₂ g₁ (fun z => W z)
@@ -1569,10 +1571,10 @@ private theorem covStep2_OC_q1
             (Fin.cons (W x)
               (Function.update (fun b : Fin s => Vslots b x) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     (Vslots a x))
-                  ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => V z) x) (U x))))) := by
+                  ((leviCivitaConnection (I := I) g₂ (fun z => V z) x) (U x))))) := by
   classical
   have : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
@@ -1588,7 +1590,7 @@ private theorem covStep2_OC_q1
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
       (LeviCivita (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have hcast : ∀ (P : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun b => P b)) := by
     intro P
@@ -1603,7 +1605,7 @@ private theorem covStep2_OC_q1
       = covApply (LeviCivita (I := I) g₂) (fun z => U z) (fun z => V z) := by
     rw [hNVdef]
     rfl
-  have hNVx : NV x = (leviCivitaConnectionOfMetric (I := I) g₂ (fun z => V z) x) (U x) := by
+  have hNVx : NV x = (leviCivitaConnection (I := I) g₂ (fun z => V z) x) (U x) := by
     rw [hNVdef]
     rfl
   have key := diffStep_leibniz_eval (I := I) g₁ g₂ s S W NV Vslots x
@@ -1624,29 +1626,29 @@ private theorem covStep2_OC_int
         (Fin.cons (W x)
           (Fin.cons (V x)
             (Function.update (fun b : Fin s => Vslots b x) a₀
-              ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)))))
+              ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)))))
       = (-((S x) (Function.update (fun b : Fin s => Vslots b x) a₀
               (covDerivConnectionDifference (I := I) g₂ g₁ (fun z => W z) (fun z => V z)
                 (covApply (LeviCivita (I := I) g₂) (fun z => U z) (fun z => Vslots a₀ z)) x))
             + ∑ a ∈ Finset.univ.erase a₀, (S x) (Function.update
                 (Function.update (fun c : Fin s => Vslots c x) a₀
-                  ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+                  ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
                 (covDerivConnectionDifference (I := I) g₂ g₁
                   (fun z => W z) (fun z => V z) (fun z => Vslots a z) x))))
         - (covStep (I := I) g₂ s S x
               (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a₀
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
-                    ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)))
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
+                    ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)))
                   (V x))))
             + ∑ a ∈ Finset.univ.erase a₀, covStep (I := I) g₂ s S x
                 (Fin.cons (W x) (Function.update
                   (Function.update (fun c : Fin s => Vslots c x) a₀
-                    ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+                    ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
                   ((CovariantDerivative.difference
-                      (leviCivitaConnectionOfMetric (I := I) g₁)
-                      (leviCivitaConnectionOfMetric (I := I) g₂) x
+                      (leviCivitaConnection (I := I) g₁)
+                      (leviCivitaConnection (I := I) g₂) x
                       (Vslots a x)) (V x))))) := by
   classical
   have : IsManifold I 1 M :=
@@ -1663,7 +1665,7 @@ private theorem covStep2_OC_int
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   have hcov₂ : CovariantDerivative.ContMDiffCovariantDerivative
       (LeviCivita (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have hcast : ∀ (P : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun b => P b)) := by
     intro P
@@ -1678,12 +1680,12 @@ private theorem covStep2_OC_int
   set σ : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     Function.update Vslots a₀ NS with hσdef
   have hNSx : NS x
-      = (leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x) := by
+      = (leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x) := by
     rw [hNSdef]
     rfl
   have hσx : (fun b : Fin s => σ b x)
       = Function.update (fun b : Fin s => Vslots b x) a₀
-          ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)) := by
+          ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)) := by
     funext b
     rcases eq_or_ne b a₀ with hb | hb
     · subst hb
@@ -1697,7 +1699,7 @@ private theorem covStep2_OC_int
     rw [hNSdef]
     rfl
   have hσa₀x : σ a₀ x
-      = (leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x) := by
+      = (leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x) := by
     simp only [hσdef, Function.update_self]
     exact hNSx
   have key := diffStep_leibniz_eval (I := I) g₁ g₂ s S W V σ x
@@ -1705,7 +1707,7 @@ private theorem covStep2_OC_int
   rw [key]
   have hs1 : (∑ a : Fin s, (S x) (Function.update
         (Function.update (fun b : Fin s => Vslots b x) a₀
-          ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+          ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
         (covDerivConnectionDifference (I := I) g₂ g₁
           (fun y => W y) (fun y => V y) (fun y => σ a y) x)))
       = (S x) (Function.update (fun b : Fin s => Vslots b x) a₀
@@ -1713,7 +1715,7 @@ private theorem covStep2_OC_int
               (covApply (LeviCivita (I := I) g₂) (fun z => U z) (fun z => Vslots a₀ z)) x))
         + ∑ a ∈ Finset.univ.erase a₀, (S x) (Function.update
             (Function.update (fun c : Fin s => Vslots c x) a₀
-              ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+              ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
             (covDerivConnectionDifference (I := I) g₂ g₁
               (fun z => W z) (fun z => V z) (fun z => Vslots a z) x)) := by
     rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ a₀), hσa₀,
@@ -1725,25 +1727,25 @@ private theorem covStep2_OC_int
   have hs2 : (∑ a : Fin s, covStep (I := I) g₂ s S x
         (Fin.cons (W x) (Function.update
           (Function.update (fun b : Fin s => Vslots b x) a₀
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+            ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x
               (σ a x)) (V x)))))
       = covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a₀
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x
-                  ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)))
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x
+                  ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x)))
                 (V x))))
         + ∑ a ∈ Finset.univ.erase a₀, covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update
               (Function.update (fun c : Fin s => Vslots c x) a₀
-                ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+                ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x
                   (Vslots a x)) (V x)))) := by
     rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ a₀), hσa₀x,
       Function.update_idem]
@@ -1775,8 +1777,8 @@ private theorem covStep2_pieceB_eval
             (Fin.cons (U x)
               (Function.update (Fin.cons (V x) (fun b : Fin s => Vslots b x)) j
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     ((Fin.cons V Vslots :
                       Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                         (TangentSpace I : M -> Type _)) j x)) (W x)))) := by
@@ -1821,8 +1823,8 @@ private theorem covStep2_diffStep_eval
         - ∑ a : Fin s, covStep (I := I) g₂ (s + 1) (covStep (I := I) g₂ s S) x
             (Fin.cons (U x) (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x
                   (Vslots a x)) (V x))))) := by
   classical
   have hsplitS : (∑ a : Fin s, (S x) (Function.update (fun b : Fin s => Vslots b x) a
@@ -1860,13 +1862,13 @@ private theorem covStep2_diffStep_eval
           (covDerivConnectionDifference (I := I) g₂ g₁
               (fun z => U z) (fun z => V z) (fun z => Vslots a z) x
             + (CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x (Vslots a x))
-                ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => V y) x) (U x))
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x (Vslots a x))
+                ((leviCivitaConnection (I := I) g₂ (fun y : M => V y) x) (U x))
             + (CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x
-                ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x
+                ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
                 (V x)))))
       = (∑ a : Fin s, covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
@@ -1875,15 +1877,15 @@ private theorem covStep2_diffStep_eval
         + (∑ a : Fin s, covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x (Vslots a x))
-                ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => V y) x) (U x))))))
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x (Vslots a x))
+                ((leviCivitaConnection (I := I) g₂ (fun y : M => V y) x) (U x))))))
         + (∑ a : Fin s, covStep (I := I) g₂ s S x
             (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x
-                  ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x
+                  ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
                 (V x))))) := by
     rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun a _ => ?_)
@@ -1892,14 +1894,14 @@ private theorem covStep2_diffStep_eval
     simp only [← Fin.cons_update]
   have hFub1 : (∑ a₀ : Fin s, ∑ a ∈ Finset.univ.erase a₀, (S x) (Function.update
         (Function.update (fun c : Fin s => Vslots c x) a₀
-          ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+          ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
         (covDerivConnectionDifference (I := I) g₂ g₁
           (fun z => W z) (fun z => V z) (fun z => Vslots a z) x)))
       = ∑ a : Fin s, ∑ b ∈ Finset.univ.erase a, (S x) (Function.update
           (Function.update (fun c : Fin s => Vslots c x) a
             (covDerivConnectionDifference (I := I) g₂ g₁
               (fun z => W z) (fun z => V z) (fun z => Vslots a z) x)) b
-          ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots b y) x) (U x))) := by
+          ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots b y) x) (U x))) := by
     rw [Finset.sum_comm' (s := Finset.univ) (t := fun a₀ : Fin s => Finset.univ.erase a₀)
       (t' := Finset.univ) (s' := fun a : Fin s => Finset.univ.erase a)
       (h := fun p q => by
@@ -1910,19 +1912,19 @@ private theorem covStep2_diffStep_eval
   have hFub2 : (∑ a₀ : Fin s, ∑ a ∈ Finset.univ.erase a₀, covStep (I := I) g₂ s S x
         (Fin.cons (W x) (Function.update
           (Function.update (fun c : Fin s => Vslots c x) a₀
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
+            ((leviCivitaConnection (I := I) g₂ (fun z => Vslots a₀ z) x) (U x))) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x
               (Vslots a x)) (V x)))))
       = ∑ a : Fin s, ∑ b ∈ Finset.univ.erase a, covStep (I := I) g₂ s S x
           (Fin.cons (W x) (Function.update
             (Function.update (fun c : Fin s => Vslots c x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x
                   (Vslots a x)) (V x))) b
-            ((leviCivitaConnectionOfMetric (I := I) g₂ (fun y : M => Vslots b y) x) (U x)))) := by
+            ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots b y) x) (U x)))) := by
     rw [Finset.sum_comm' (s := Finset.univ) (t := fun a₀ : Fin s => Finset.univ.erase a₀)
       (t' := Finset.univ) (s' := fun a : Fin s => Finset.univ.erase a)
       (h := fun p q => by
@@ -2024,8 +2026,8 @@ private theorem covStep2_mixedComm_eval
         - ∑ a : Fin s, covStep (I := I) g₂ (s + 1) (covStep (I := I) g₂ s S) x
             (Fin.cons (U x) (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
               ((CovariantDerivative.difference
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x
                   (Vslots a x)) (V x)))))
         + ∑ j : Fin (s + 1), (covStep (I := I) g₂ s S x)
             (Function.update (Fin.cons (V x) (fun b : Fin s => Vslots b x)) j
@@ -2037,8 +2039,8 @@ private theorem covStep2_mixedComm_eval
             (Fin.cons (U x)
               (Function.update (Fin.cons (V x) (fun b : Fin s => Vslots b x)) j
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     ((Fin.cons V Vslots :
                       Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                         (TangentSpace I : M -> Type _)) j x)) (W x)))) := by
@@ -2144,8 +2146,8 @@ private theorem mixedComm_le
       _ = Real.sqrt Λ * Real.sqrt (g₁.inner x z z) := Real.sqrt_mul hLnn _
   have hNAg1 : Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
         (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g₁)
-          (leviCivitaConnectionOfMetric (I := I) g₂) x)) ≤
+          (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂) x)) ≤
       3 / 2 * (Λ * Real.sqrt Λ * Λ') := by
     obtain ⟨_, basis₁, hhinv₁, _, _, _⟩ :=
       exists_diagInv_of_metricUniformEquivalentOn (I := I)
@@ -2161,31 +2163,31 @@ private theorem mixedComm_le
   have hA0 : ∀ (Yv Xv : TangentSpace I x),
       Real.sqrt (g₂.inner x
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x Yv) Xv)
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)) ≤
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x Yv) Xv)) ≤
         NAb * Real.sqrt (g₂.inner x Xv Xv) * Real.sqrt (g₂.inner x Yv Yv) := by
     intro Yv Xv
     have hg1 := connectionDifferenceVec_norm_le (I := I) g₁
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) Xv Yv
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) Xv Yv
     have hstep1 : Real.sqrt (g₁.inner x
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x Yv) Xv)
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)) ≤
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x Yv) Xv)) ≤
         3 / 2 * (Λ * Real.sqrt Λ * Λ') *
           (Real.sqrt Λ * Real.sqrt (g₂.inner x Xv Xv)) *
           (Real.sqrt Λ * Real.sqrt (g₂.inner x Yv Yv)) := by
       refine le_trans hg1 ?_
       have hmono1 : Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
             (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x)) *
             Real.sqrt (g₁.inner x Xv Xv) * Real.sqrt (g₁.inner x Yv Yv) ≤
           3 / 2 * (Λ * Real.sqrt Λ * Λ') *
             (Real.sqrt Λ * Real.sqrt (g₂.inner x Xv Xv)) *
@@ -2196,18 +2198,18 @@ private theorem mixedComm_le
       exact hmono1
     calc Real.sqrt (g₂.inner x
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x Yv) Xv)
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv))
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x Yv) Xv))
         ≤ Real.sqrt Λ * Real.sqrt (g₁.inner x
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x Yv) Xv)
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x Yv) Xv)) := hout _
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x Yv) Xv)) := hout _
       _ ≤ Real.sqrt Λ * (3 / 2 * (Λ * Real.sqrt Λ * Λ') *
             (Real.sqrt Λ * Real.sqrt (g₂.inner x Xv Xv)) *
             (Real.sqrt Λ * Real.sqrt (g₂.inner x Yv Yv))) :=
@@ -2368,15 +2370,15 @@ private theorem mixedComm_le
     have hV : ∀ a : Fin s, |covStep (I := I) g₂ (s + 1) (covStep (I := I) g₂ s S) x
         (Fin.cons (Usec x) (Fin.cons (Wsec x) (Function.update (fun b : Fin s => Zsec b x) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x
               (Zsec a x)) (Vsec x)))))| ≤ N2 * NAb := by
       intro a
       set tup : Fin (s + 2) → TangentSpace I x :=
         Fin.cons (Usec x) (Fin.cons (Wsec x) (Function.update (fun b : Fin s => Zsec b x) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x
               (Zsec a x)) (Vsec x)))) with htup
       have hbase : ∀ b : Fin (s + 2), b ≠ Fin.succ (Fin.succ a) →
           Real.sqrt (g₂.inner x (tup b) (tup b)) = 1 := by
@@ -2397,8 +2399,8 @@ private theorem mixedComm_le
         (Fin.succ (Fin.succ a)) hbase
       have htupj : tup (Fin.succ (Fin.succ a)) =
           (CovariantDerivative.difference
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x
             (Zsec a x)) (Vsec x) := by
         rw [htup, Fin.cons_succ, Fin.cons_succ, Function.update_self]
       rw [htupj, ← hN2def] at hb
@@ -2466,8 +2468,8 @@ private theorem mixedComm_le
         (Fin.cons (Usec x)
           (Function.update (Fin.cons (Vsec x) (fun b : Fin s => Zsec b x)) j
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x
                 ((Fin.cons Vsec Zsec :
                   Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                     (TangentSpace I : M -> Type _)) j x)) (Wsec x))))| ≤ N2 * NAb := by
@@ -2476,8 +2478,8 @@ private theorem mixedComm_le
         Fin.cons (Usec x)
           (Function.update (Fin.cons (Vsec x) (fun b : Fin s => Zsec b x)) j
             ((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x
                 ((Fin.cons Vsec Zsec :
                   Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                     (TangentSpace I : M -> Type _)) j x)) (Wsec x))) with htup
@@ -2500,8 +2502,8 @@ private theorem mixedComm_le
         (Fin.succ j) hbase
       have htupj : tup (Fin.succ j) =
           (CovariantDerivative.difference
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x
             ((Fin.cons Vsec Zsec :
               Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
                 (TangentSpace I : M -> Type _)) j x)) (Wsec x) := by

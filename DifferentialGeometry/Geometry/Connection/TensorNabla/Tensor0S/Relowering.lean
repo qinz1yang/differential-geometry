@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -145,7 +146,7 @@ theorem nabla_reLower_eval (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
     basisInvMetric_isInverse (I := I) g₂ x basis
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) (metricCov (I := I) g₂) g₂ :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g₂
   have hrT : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 1) (metricCov (I := I) g₂) T (metricNabla0S (I := I) g₂ T) :=

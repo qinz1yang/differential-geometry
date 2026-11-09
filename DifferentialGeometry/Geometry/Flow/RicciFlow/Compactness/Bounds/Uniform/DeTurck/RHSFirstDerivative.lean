@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.Bounds
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -118,9 +120,9 @@ private theorem exists_trace31
       rw [Tensor0SField.domDomCongr_refl]
   | succ k ih =>
       obtain ⟨e, he⟩ := ih
-      let cov := leviCivitaConnectionOfMetric (I := I) g
+      let cov := leviCivitaConnection (I := I) g
       have hmc : IsMetricCompatible (I := I) cov g := by
-        exact leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+        exact leviCivitaConnection_isMetricCompatible (I := I) g
       have hA := iterCov_realizes (I := I) g A k
       have hreindex := totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hA
       have htrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
@@ -230,9 +232,9 @@ private theorem connLowOne_eval
       g₀.inner x
         (covDerivConnectionDifference (I := I) g₀ gBase X Z Y x) (W x) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g₀
+  let cov := leviCivitaConnection (I := I) g₀
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g₀
   let A : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
@@ -293,9 +295,10 @@ private theorem connLowOne_eval
     rw [hfun, hpairfun,
       metric_leibniz_extDeriv (I := I) g₀ g₀ ![A, W] X x,
       nabla_metric_zero (I := I) (LeviCivita (I := I) g₀) g₀
-        (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g₀) X x]
+        (leviCivitaConnection_isMetricCompatible (I := I) g₀) X x]
     simp [Fin.sum_univ_two, metricTensorField_apply, cov, DW,
-      LeviCivita_eq_leviCivitaConnectionOfMetric]
+      LeviCivita_eq_leviCivitaConnection]
+    rfl
   have hcorr :
       (∑ q : Fin 3,
         metricLoweredConnectionDifferenceField (I := I) g₀ gBase x
@@ -318,7 +321,7 @@ private theorem connLowOne_eval
           RicciFlow.DeTurck.connectionDifference (I := I) gBase g₀ x (DY x) (Z x) := by
     rw [covDerivConnectionDifference_eq]
     unfold covDerivDiff
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
+    rw [LeviCivita_eq_leviCivitaConnection]
     dsimp only [A, DY, DZ, cov]
     rfl
   rw [hvalue]
@@ -336,9 +339,9 @@ private theorem connLowTwo_eval
         (DifferentialGeometry.Geometry.Curvature.secondCovDerivConnectionDifference
           (I := I) g₀ gBase D X Z Y x) (W x) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g₀
+  let cov := leviCivitaConnection (I := I) g₀
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g₀
   let R : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
@@ -413,9 +416,10 @@ private theorem connLowTwo_eval
     rw [hfun, hpairfun,
       metric_leibniz_extDeriv (I := I) g₀ g₀ ![R, W] D x,
       nabla_metric_zero (I := I) (LeviCivita (I := I) g₀) g₀
-        (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g₀) D x]
+        (leviCivitaConnection_isMetricCompatible (I := I) g₀) D x]
     simp [Fin.sum_univ_two, metricTensorField_apply, cov, DW,
-      LeviCivita_eq_leviCivitaConnectionOfMetric]
+      LeviCivita_eq_leviCivitaConnection]
+    rfl
   have hcorr0 :
       covStep (I := I) g₀ 3 (metricLoweredConnectionDifferenceField (I := I) g₀ gBase) x
           (Function.update (fun b : Fin 4 => slots b x) 0
@@ -498,7 +502,7 @@ private theorem connLowTwo_eval
           covDerivConnectionDifference (I := I) g₀ gBase X DZ Y x -
           covDerivConnectionDifference (I := I) g₀ gBase X Z DY x := by
     rw [DifferentialGeometry.Geometry.Curvature.secondCovDerivConnectionDifference_apply]
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
+    rw [LeviCivita_eq_leviCivitaConnection]
     dsimp only [R, DX, DY, DZ, cov]
     rfl
   rw [hvalue]
@@ -574,7 +578,7 @@ theorem uniformConnectionDifferenceZero
         (basis (slots 1)) (basis (slots 0))
       rw [hunit (slots 1), hunit (slots 0)] at h
       simpa [C, C₁, N, RicciFlow.DeTurck.connectionDifference,
-        LeviCivita_eq_leviCivitaConnectionOfMetric] using h
+        LeviCivita_eq_leviCivitaConnection] using h
     have hval :
         component0S (I := I) basis T slots =
           g₀.inner x N (basis (slots 2)) := by

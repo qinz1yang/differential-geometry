@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
 public import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -133,7 +134,7 @@ theorem hamilton_test_jet_realization_pullback
           (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) := by
   obtain ⟨Ualt, U, W, hUalt, hUjoint, hWjoint, hU, hW, hDW, hDU, hUt, hWt⟩ :=
     hamilton_test_jet_realization (LeviCivita g) (metricCov_smooth g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible g) x clock Ric U₀ W₀
+      (leviCivitaConnection_isMetricCompatible g) x clock Ric U₀ W₀
   have hUvalue : U clock.time x = U₀.toTensor0S := by
     rw [← hUalt, hU]
   have hskew (r : ℝ) (y : M) (X Y : TangentSpace I y) :

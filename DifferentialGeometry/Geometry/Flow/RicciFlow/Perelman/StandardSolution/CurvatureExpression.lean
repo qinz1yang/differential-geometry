@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
 public import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -55,7 +56,7 @@ theorem CurvatureExpression.eval_spatialDerivative_realizes {D : RealTimeInterva
   | trace A ih =>
       have hmc : IsMetricCompatible (S.family.connection t) (S.family.metric t) := by
         simpa only [SolutionOn.family_connection, SolutionFamily.connection, SolutionOn.family_metric] using
-          leviCivitaConnectionOfMetric_isMetricCompatible (S.base.metric t)
+          leviCivitaConnection_isMetricCompatible (S.base.metric t)
       exact nablaRealizes_metricTraceFirstTwo (S.family.connection t) (S.family.metric t) hmc
         (A.eval S t) (A.spatialDerivative.eval S t) ih
 

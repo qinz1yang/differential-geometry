@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszulDerivative
 
 @[expose] public section
@@ -35,7 +37,7 @@ theorem metricField_totalRegularized2
         (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
         (metricField_totalRegularized (I := I) g₁ g₂)) :=
   Tensor0SBundle.totalNabla0S_regularity (I := I) 3 (LeviCivita (I := I) g₂)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
       (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
       (metricField_totalRegularized (I := I) g₁ g₂))

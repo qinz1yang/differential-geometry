@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -152,7 +153,7 @@ private theorem finiteJet_chart_apply {s : ℕ} (A : (x : M) → Tensor0SSpace s
   rw [tensor0SModelInChart_apply, (extChartAt I x₀).left_inv hq']
   rfl
 
-omit [T2Space M] in
+omit [T2Space M] [CompleteSpace E] in
 private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (X : Fin (Module.finrank ℝ E) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -173,7 +174,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
         ∑ a : Fin s, ∑ i : Fin (Module.finrank ℝ E),
           (Module.finBasis ℝ E).coord i
               (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀
-                (fun p : M => leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p
+                (fun p : M => leviCivitaConnection G (fun r : M => X (c a.succ) r) p
                   (X (c 0) p)) (extChartAt I x₀ q)) *
             tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ T
               (extChartAt I x₀ q)
@@ -232,7 +233,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
     rw [(extChartAt I x₀).right_inv hy]
   · refine Finset.sum_congr rfl fun a _ => ?_
     let W : (p : M) → TangentSpace I p := fun p =>
-      leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p (X (c 0) p)
+      leviCivitaConnection G (fun r : M => X (c a.succ) r) p (X (c 0) p)
     have hbase : q ∈ (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet := by
       simpa [TangentBundle.trivializationAt_baseSet] using hq
     have hW := (tangentField_eq_sum_modelCoord_tangentConst_eventually_of_mem (𝕜 := ℝ) (I := I)
@@ -280,7 +281,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
         ∑ a : Fin s, ∑ i : Fin (Module.finrank ℝ E),
           ((Module.finBasis ℝ E).coord i
               (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀
-                (fun p : M => leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p
+                (fun p : M => leviCivitaConnection G (fun r : M => X (c a.succ) r) p
                   (X (c 0) p)) (extChartAt I x₀ x₀)) •
             ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ
               (fun a' : Fin s => Module.finBasis ℝ E
@@ -294,7 +295,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
                 (Function.update (fun a'' : Fin s => c a''.succ) a i a')) •
             fderivWithin ℝ (fun y : E => (Module.finBasis ℝ E).coord i
               (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀
-                (fun p : M => leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p
+                (fun p : M => leviCivitaConnection G (fun r : M => X (c a.succ) r) p
                   (X (c 0) p)) y)) (Set.range I) (extChartAt I x₀ x₀)))
       (Set.range I) (extChartAt I x₀ x₀) := by
   classical
@@ -303,7 +304,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
   let y₀ : E := extChartAt I x₀ x₀
   let α := tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ T
   let W : Fin s → (p : M) → TangentSpace I p := fun a p =>
-    leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p (X (c 0) p)
+    leviCivitaConnection G (fun r : M => X (c a.succ) r) p (X (c 0) p)
   let κ : Fin s → Fin (Module.finrank ℝ E) → E → ℝ := fun a i y =>
     b.coord i (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ (W a) y)
   let m : Fin s → Fin (Module.finrank ℝ E) → Fin s → E := fun a i a' =>
@@ -320,8 +321,8 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
   have hα : DifferentiableWithinAt ℝ α R y₀ := hT.differentiableWithinAt (by norm_num)
   have hWsmooth : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
       (fun p : M => (⟨p, W a p⟩ : TotalSpace E (TangentSpace I : M → Type _))) x₀ := fun a =>
-    (covariantDeriv_vectorField_contMDiff (I := I) (leviCivitaConnectionOfMetric G)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) G) (X (c 0))
+    (covariantDeriv_vectorField_contMDiff (I := I) (leviCivitaConnection G)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) G) (X (c 0))
       (X (c a.succ))) x₀
   have hκ : ∀ a i, DifferentiableWithinAt ℝ (κ a i) R y₀ := fun a i =>
     (LinearMap.toContinuousLinearMap (b.coord i)).differentiableAt.comp_differentiableWithinAt
@@ -389,7 +390,7 @@ private theorem finiteJet_fderivWithin_eq_pi {r : ℕ} (Ψ : E → Tensor0SModel
   change _ = (L.symm (L (fderivWithin ℝ Ψ (Set.range I) y₀ v))) w
   rw [L.symm_apply_apply]
 
-omit [T2Space M] in
+omit [T2Space M] [CompleteSpace E] in
 private theorem finiteJet_congr (G : SmoothRiemannianMetric I M) {r : ℕ}
     (D D' : (x : M) → Tensor0SSpace r I x) (x₀ : M)
     (hfd : fderivWithin ℝ

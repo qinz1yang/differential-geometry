@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.Mul
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDirectionalDerivative
 public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 public import DifferentialGeometry.Geometry.Operator.Divergence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -61,7 +62,7 @@ private theorem integral_tangentSectionAction_mul_add
         ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) =
       -∫ x, u.toFun x * v.toFun x *
           divergence (I := DirichletWeakDerivative.I_half n)
-            (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x
+            (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x
         ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) := by
   have hsupp : tsupport (u.toFun * v.toFun) ⊆ (DirichletWeakDerivative.I_half n).interior M :=
     (tsupport_mul_subset_left : tsupport (u.toFun * v.toFun) ⊆ tsupport u.toFun).trans
@@ -79,7 +80,7 @@ private theorem integral_tangentSectionAction_mul_add
       (u.toFun * v.toFun) x * divergenceGWithBoundary (I := DirichletWeakDerivative.I_half n) q Y x =
         u.toFun x * v.toFun x *
           divergence (I := DirichletWeakDerivative.I_half n)
-            (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x := by
+            (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x := by
     intro x
     by_cases hvx : v.toFun x = 0
     · simp [Pi.mul_apply, hvx]
@@ -102,7 +103,7 @@ private theorem integral_tangentSectionAction_mul_add
           ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) =
         ∫ x, u.toFun x * v.toFun x *
           divergence (I := DirichletWeakDerivative.I_half n)
-            (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x
+            (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x
           ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) :=
     integral_congr_ae (Filter.Eventually.of_forall hdiv)
   have hA : Integrable (fun x : M =>
@@ -143,10 +144,10 @@ theorem inner_dirichletDirectionalDerivativeCLM_add_inner
       inner ℝ (H1ComplDirichletToLp q u) (dirichletDirectionalDerivativeCLM q Y v) =
       -inner ℝ (H1ComplDirichletToLp q u)
         (smoothMulLp q ⟨divergence (I := DirichletWeakDerivative.I_half n)
-          (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y,
+          (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y,
             leviCivita_divergence_contMDiff q Y⟩ (H1ComplDirichletToLp q v)) := by
   let b : C^∞⟮DirichletWeakDerivative.I_half n, M; ℝ⟯ :=
-    ⟨divergence (I := DirichletWeakDerivative.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y,
+    ⟨divergence (I := DirichletWeakDerivative.I_half n) (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y,
       leviCivita_divergence_contMDiff q Y⟩
   change inner ℝ (dirichletDirectionalDerivativeCLM q Y u) (H1ComplDirichletToLp q v) +
       inner ℝ (H1ComplDirichletToLp q u) (dirichletDirectionalDerivativeCLM q Y v) =
@@ -191,7 +192,7 @@ theorem inner_dirichletDirectionalDerivativeCLM_add_inner
   have hdiv : inner ℝ (smoothToLpDirichlet q u)
       (smoothMulLp q b (smoothToLpDirichlet q v)) =
       ∫ x, u.toFun x * v.toFun x * divergence (I := DirichletWeakDerivative.I_half n)
-        (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x
+        (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x
         ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) := by
     rw [L2.inner_def]
     apply integral_congr_ae
@@ -199,7 +200,7 @@ theorem inner_dirichletDirectionalDerivativeCLM_add_inner
       with x hux hvx hmx
     rw [hux, hmx, hvx, Real.inner_apply]
     change u.toFun x * (divergence (I := DirichletWeakDerivative.I_half n)
-      (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x * v.toFun x) = _
+      (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x * v.toFun x) = _
     ring
   rw [hleft, hright, hdiv]
   exact integral_tangentSectionAction_mul_add q Y u v
@@ -214,10 +215,10 @@ theorem integral_dirichletDirectionalDerivativeCLM_mul_smooth
       -∫ x, H1ComplDirichletToLp q u x *
         (tangentSectionAction (I := DirichletWeakDerivative.I_half n) Y v.toFun x +
           divergence (I := DirichletWeakDerivative.I_half n)
-            (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x * v.toFun x)
+            (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x * v.toFun x)
         ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) := by
   let b : C^∞⟮DirichletWeakDerivative.I_half n, M; ℝ⟯ :=
-    ⟨divergence (I := DirichletWeakDerivative.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y,
+    ⟨divergence (I := DirichletWeakDerivative.I_half n) (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y,
       leviCivita_divergence_contMDiff q Y⟩
   have hgreen := inner_dirichletDirectionalDerivativeCLM_add_inner q Y u
     (smoothToH1ComplDirichlet q v)
@@ -247,7 +248,7 @@ theorem integral_dirichletDirectionalDerivativeCLM_mul_smooth
       ∫ x, H1ComplDirichletToLp q u x *
         (tangentSectionAction (I := DirichletWeakDerivative.I_half n) Y v.toFun x +
           divergence (I := DirichletWeakDerivative.I_half n)
-            (leviCivitaConnectionOfMetric (I := DirichletWeakDerivative.I_half n) q) Y x * v.toFun x)
+            (leviCivitaConnection (I := DirichletWeakDerivative.I_half n) q) Y x * v.toFun x)
         ∂(riemannianVolumeMeasure (I := DirichletWeakDerivative.I_half n) (M := M) q) := by
     rw [L2.inner_def]
     apply integral_congr_ae

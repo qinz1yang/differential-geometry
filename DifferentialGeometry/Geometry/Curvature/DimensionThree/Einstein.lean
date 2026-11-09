@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -179,7 +180,7 @@ private theorem metricRm04LowersRm13At_leviCivita
     Rm04LowersRm13At (I := I) g x (metricRm13At g x) (metricRm04At g x) := by
   simpa only [metricRm13_apply, metricRm04_apply] using
     (rm04LowersRm13At_of_realizes
-      (I := I) g (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+      (I := I) g (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (metricRm13 g) (metricRm04 g)
       (metricCurvatureSections g).rm13Realizes
       (metricCurvatureSections g).rm04Realizes x)

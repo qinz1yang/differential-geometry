@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
@@ -9,7 +11,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -246,7 +247,7 @@ theorem metricCov_restrictOpen_apply_section
             (restrictOpenTangentField (I := I) U (fun y : M => Y y))
             (restrictOpenTangentField (I := I) U (fun y : M => Z y)) x := by
     rw [← hZrestrict]
-    exact leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    exact leviCivitaConnection_inner_eq_koszulScalar
       (I := I) (g.restrictOpen (I := I) U)
       (restrictOpenTangentField (I := I) U (fun y : M => X y))
       (restrictOpenTangentField (I := I) U (fun y : M => Y y))
@@ -265,7 +266,7 @@ theorem metricCov_restrictOpen_apply_section
       ((metricCov (I := I) (M := M) g (fun y : M => Y y) (x : M)) (X (x : M)))
       ζM = _
     rw [← hZx]
-    exact leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    exact leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g (fun y : M => X y) (fun y : M => Y y) (fun y : M => Z y) (x : M)
       (X.contMDiff.contMDiffAt.mdifferentiableAt infty_ne_zero)
       (Y.contMDiff.contMDiffAt.mdifferentiableAt infty_ne_zero)

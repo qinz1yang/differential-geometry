@@ -1,7 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
@@ -11,7 +13,6 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemann
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -21,7 +22,7 @@ open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
+variable [FiniteDimensional Real E] [completeSpaceE : CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -261,22 +262,23 @@ theorem coordinate_christoffel_symm_of_torsionFree
   exact sub_eq_zero.mp hskew.symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_coordinateFrame_apply_symm
+omit completeSpaceE in
+theorem leviCivitaConnection_coordinateFrame_apply_symm
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E) :
-    (leviCivitaConnectionOfMetric (I := I) g
+    (leviCivitaConnection (I := I) g
         (coordinateFrameAt (I := I) x0 j) x0)
         (coordinateFrameAt (I := I) x0 i x0) =
-        (leviCivitaConnectionOfMetric (I := I) g
+        (leviCivitaConnection (I := I) g
         (coordinateFrameAt (I := I) x0 i) x0)
         (coordinateFrameAt (I := I) x0 j x0) := by
   apply metricFlatLinear_injective (I := I) g x0
   ext v
-  have hleft := leviCivitaConnectionOfMetric_inner_eq_koszulScalar_tangent
+  have hleft := leviCivitaConnection_inner_eq_koszulScalar_tangent
     (I := I) g (coordinateFrameAt (I := I) x0 i)
     (coordinateFrameAt (I := I) x0 j) x0
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 i)
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 j) v
-  have hright := leviCivitaConnectionOfMetric_inner_eq_koszulScalar_tangent
+  have hright := leviCivitaConnection_inner_eq_koszulScalar_tangent
     (I := I) g (coordinateFrameAt (I := I) x0 j)
     (coordinateFrameAt (I := I) x0 i) x0
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 j)
@@ -286,25 +288,27 @@ theorem leviCivitaConnectionOfMetric_coordinateFrame_apply_symm
   simpa [metricFlatLinear_apply] using hleft.trans (hK.trans hright.symm)
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_coordinate_christoffel_symm
+omit completeSpaceE in
+theorem leviCivitaConnection_coordinate_christoffel_symm [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 i j k =
-      christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 j i k := by
   unfold christoffelSymbolInFrame
-  rw [leviCivitaConnectionOfMetric_coordinateFrame_apply_symm (I := I) g x0 i j]
+  rw [leviCivitaConnection_coordinateFrame_apply_symm (I := I) g x0 i j]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
+omit completeSpaceE in
+theorem leviCivitaConnection_coordinate_christoffel_formula
     (g : SmoothRiemannianMetric I M) (x0 : M)
     (gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
     (hinv : MetricInverseInBasis (I := I) g x0
       (coordinateFrameAtToBasis (I := I) x0) gInv)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 i j k =
       (1 / 2 : Real) *
@@ -327,9 +331,9 @@ theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x0
   let basis := coordinateFrameAtToBasis (I := I) x0
   let A : TangentSpace I x0 :=
-    (leviCivitaConnectionOfMetric (I := I) g (frame j) x0) (frame i x0)
+    (leviCivitaConnection (I := I) g (frame j) x0) (frame i x0)
   have hcoeff :
-      christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
           frame hframe x0 i j k = basis.coord k A := by
     unfold christoffelSymbolInFrame A
     rw [coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x0]
@@ -344,7 +348,7 @@ theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
           (1 / 2 : Real) *
             koszulScalar (I := I) g (frame i) (frame j) (frame l) x0 := by
     intro l
-    have hKos := leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    have hKos := leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g (frame i) (frame j) (frame l) x0
       (coordinateFrameAt_mdifferentiableAt (I := I) x0 i)
       (coordinateFrameAt_mdifferentiableAt (I := I) x0 j)
@@ -389,9 +393,9 @@ theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
           rw [koszulScalar_coordinateFrame_eq_metric_derivs (I := I) g x0 i j l]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero
+theorem leviCivitaConnection_coordinate_torsion_basis_zero
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E) :
-    (leviCivitaConnectionOfMetric (I := I) g).torsion x0
+    (leviCivitaConnection (I := I) g).torsion x0
         (coordinateFrameAt (I := I) x0 i x0)
         (coordinateFrameAt (I := I) x0 j x0) = 0 := by
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x0
@@ -401,40 +405,13 @@ theorem leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero
   ext k
   have hcoeff :
       hframe.coeff k x0
-          ((leviCivitaConnectionOfMetric (I := I) g).torsion x0
+          ((leviCivitaConnection (I := I) g).torsion x0
             (coordinateFrameAt (I := I) x0 i x0)
             (coordinateFrameAt (I := I) x0 j x0)) = 0 := by
     rw [coordinate_torsion_coeff_eq_christoffel_skew
-      (I := I) (leviCivitaConnectionOfMetric (I := I) g) x0 i j k]
-    rw [leviCivitaConnectionOfMetric_coordinate_christoffel_symm (I := I) g x0 i j k]
+      (I := I) (leviCivitaConnection (I := I) g) x0 i j k]
+    rw [leviCivitaConnection_coordinate_christoffel_symm (I := I) g x0 i j k]
     ring
   simpa [hframe, hx, IsLocalFrameOn.coeff] using hcoeff
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_isTorsionFree
-    (g : SmoothRiemannianMetric I M) :
-    IsTorsionFree (I := I) (leviCivitaConnectionOfMetric (I := I) g) := by
-  intro x
-  change (leviCivitaConnectionOfMetric (I := I) g).torsion x = 0
-  apply ContinuousLinearMap.ext
-  intro u
-  apply ContinuousLinearMap.ext
-  intro v
-  let B := coordinateFrameAtToBasis (I := I) x
-  have hu : u = ∑ i : CoordinateIdx (𝕜 := Real) E, B.repr u i • B i :=
-    (B.sum_repr u).symm
-  have hv : v = ∑ j : CoordinateIdx (𝕜 := Real) E, B.repr v j • B j :=
-    (B.sum_repr v).symm
-  rw [hu, hv]
-  simp [B, coordinateFrameAt_toBasis_apply,
-    leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero]
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnectionOfMetric_isLeviCivita
-    (g : SmoothRiemannianMetric I M) :
-    IsLeviCivita (I := I) (leviCivitaConnectionOfMetric (I := I) g) g :=
-  isLeviCivita_of_parts (I := I)
-    (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
-    (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g)
 
 end DifferentialGeometry.Geometry.Connection

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficient
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -58,8 +59,8 @@ theorem exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
   intro A V
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hmeasure : (μ.restrict S).prod (volume.restrict Ω₀) ≤ μ.prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hV (i) : MemLp (V i) 2 ((μ.restrict S).prod (volume.restrict Ω₀)) :=

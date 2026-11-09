@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

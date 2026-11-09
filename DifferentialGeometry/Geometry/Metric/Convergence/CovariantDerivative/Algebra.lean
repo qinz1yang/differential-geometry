@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -82,7 +84,7 @@ theorem metricCovDerivStep_apply
     metricCovDerivStep (I := I) gRef a A x
       = Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (a + 2)
-          (leviCivitaConnectionOfMetric (I := I) gRef) A x :=
+          (leviCivitaConnection (I := I) gRef) A x :=
   rfl
 
 omit [SigmaCompactSpace M] in
@@ -101,13 +103,13 @@ theorem metricCovDeriv_succ_eval_smooth_slots
         ∑ p : Fin (a + 2),
           metricCovDeriv (I := I) h gRef a x
             (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                   (fun y : M => V p y) x) (X x))) := by
   rw [metricCovDeriv_succ, metricCovDerivStep_apply,
     Tensor0SBundle.totalNabla0SFun_apply_section]
   exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) gRef) X V
+    (leviCivitaConnection (I := I) gRef) X V
     (metricCovDeriv (I := I) h gRef a) x
 
 omit [SigmaCompactSpace M] in
@@ -249,12 +251,12 @@ noncomputable def covStep
     change IsManifold I ∞ M
     infer_instance
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M) cov (∞ : WithTop ℕ∞) := by
     simpa [cov] using
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
     Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
@@ -271,7 +273,7 @@ omit [SigmaCompactSpace M] in
     covStep (I := I) gRef s A x
       = Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) s
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           A x :=
   rfl
 
@@ -332,7 +334,7 @@ theorem covStep_eval_smooth_slots
           (fun y : M => A y (fun q : Fin r => V q y)) x (X x) -
         ∑ q : Fin r,
           A x (Function.update (fun b : Fin r => V b x) q
-            (((leviCivitaConnectionOfMetric (I := I) g₂)
+            (((leviCivitaConnection (I := I) g₂)
                 (fun y : M => V q y) x) (X x))) := by
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
@@ -349,7 +351,7 @@ theorem covStep_eval_smooth_slots
   rw [covStep_apply, Tensor0SBundle.totalNabla0SFun_apply_section]
   exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) g₂) X V A x
+    (leviCivitaConnection (I := I) g₂) X V A x
 
 noncomputable def iterCov
     (gRef : SmoothRiemannianMetric I M) (r : Nat)
@@ -403,8 +405,8 @@ private theorem iterCov_eq_iteratedCovariantDerivative
     (N : Nat) :
     iterCov (I := I) g r A0 N =
       iteratedCovariantDerivative (I := I)
-        (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
+        (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
         r A0 N := by
   induction N with
   | zero => rfl
@@ -418,9 +420,9 @@ theorem iterCov_metric_zero (g : SmoothRiemannianMetric I M) (a : Nat) :
   rw [iterCov_eq_iteratedCovariantDerivative (I := I) g 2
     (Tensor0SBundle.metricTensorField (I := I) g) (a + 1)]
   exact iteratedCovariantDerivative_metricTensorField_succ_eq_zero (I := I)
-    (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
-    g (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) a
+    (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
+    g (leviCivitaConnection_isMetricCompatible (I := I) g) a
 
 noncomputable def diffStep
     (g₁ g₂ : SmoothRiemannianMetric I M) (s : Nat)
@@ -445,8 +447,8 @@ theorem diffStep_apply
         (S x)
           (Function.update (fun b : Fin s => V b x) a
             (((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x) (V a x)) (X x))) := by
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x) (V a x)) (X x))) := by
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let _ : IsManifold I 2 M :=
@@ -470,8 +472,8 @@ theorem diffStep_apply
     Tensor0SBundle.totalNabla0SFun_apply_section,
     Tensor0SBundle.totalNabla0SFun_apply_section]
   exact Tensor0SBundle.nabla0SFun_sub_cov (I := I)
-    (leviCivitaConnectionOfMetric (I := I) g₁)
-    (leviCivitaConnectionOfMetric (I := I) g₂) X V S x
+    (leviCivitaConnection (I := I) g₁)
+    (leviCivitaConnection (I := I) g₂) X V S x
 
 omit [SigmaCompactSpace M] in
 theorem diffStep_eval
@@ -484,8 +486,8 @@ theorem diffStep_eval
         (S x)
           (Function.update slots a
             (((CovariantDerivative.difference
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x) (slots a)) v)) := by
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x) (slots a)) v)) := by
   classical
   obtain ⟨Xf, hXsm, hXv⟩ :=
     DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x v
@@ -517,10 +519,10 @@ private theorem telescAccum_eq_telescopingTerm
     (N : Nat) :
     telescAccum (I := I) g₁ g₂ r T N =
       telescopingTerm (I := I)
-        (leviCivitaConnectionOfMetric (I := I) g₁)
-        (leviCivitaConnectionOfMetric (I := I) g₂)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₁)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+        (leviCivitaConnection (I := I) g₁)
+        (leviCivitaConnection (I := I) g₂)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₁)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
         r T N := by
   induction N with
   | zero => rfl
@@ -529,27 +531,27 @@ private theorem telescAccum_eq_telescopingTerm
           (covStep (I := I) g₁ (r + N) (iterCov (I := I) g₂ r T N) -
             covStep (I := I) g₂ (r + N) (iterCov (I := I) g₂ r T N)) =
         covariantDerivativeStep (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₁)
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₁)
             (r + N) (telescopingTerm (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₁)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂)
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₁)
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
               r T N) +
           (covariantDerivativeStep (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₁)
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₁)
               (r + N) (iteratedCovariantDerivative (I := I)
-                (leviCivitaConnectionOfMetric (I := I) g₂)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+                (leviCivitaConnection (I := I) g₂)
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
                 r T N) -
             covariantDerivativeStep (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₂)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+              (leviCivitaConnection (I := I) g₂)
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
               (r + N) (iteratedCovariantDerivative (I := I)
-                (leviCivitaConnectionOfMetric (I := I) g₂)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+                (leviCivitaConnection (I := I) g₂)
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
                 r T N))
       rw [ih, iterCov_eq_iteratedCovariantDerivative (I := I) g₂ r T N]
       rfl
@@ -566,10 +568,10 @@ theorem iterCov_telescoping
     iterCov_eq_iteratedCovariantDerivative (I := I) g₂ r T N,
     telescAccum_eq_telescopingTerm (I := I) g₁ g₂ r T N]
   exact iteratedCovariantDerivative_eq_add_telescoping (I := I)
-    (leviCivitaConnectionOfMetric (I := I) g₁)
-    (leviCivitaConnectionOfMetric (I := I) g₂)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₁)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+    (leviCivitaConnection (I := I) g₁)
+    (leviCivitaConnection (I := I) g₂)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₁)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
     r T N
 
 omit [SigmaCompactSpace M] in
@@ -617,8 +619,8 @@ theorem diffStep_leibniz_eval
             covStep (I := I) g₂ s S x
               (Fin.cons (W x) (Function.update (fun b : Fin s => Vslots b x) a
                 ((CovariantDerivative.difference
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x
                     (Vslots a x)) (V x)))) := by
   classical
   let _ : IsManifold I 1 M :=
@@ -634,11 +636,11 @@ theorem diffStep_leibniz_eval
   let _ : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-        (∞ : WithTop ℕ∞) := leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₁
+      (leviCivitaConnection (I := I) g₁)
+        (∞ : WithTop ℕ∞) := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) g₂)
-        (∞ : WithTop ℕ∞) := leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+      (leviCivitaConnection (I := I) g₂)
+        (∞ : WithTop ℕ∞) := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   set VV : Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := Fin.cons V Vslots with hVVdef
   have hVVpt : ∀ y : M, (fun q : Fin (s + 1) => VV q y)
@@ -652,15 +654,15 @@ theorem diffStep_leibniz_eval
   have hInt : (fun y : M => (diffStep (I := I) g₁ g₂ s S) y (fun q : Fin (s + 1) => VV q y))
       = (fun y : M => -∑ a : Fin s, (S y) (Function.update (fun b : Fin s => Vslots b y) a
           ((CovariantDerivative.difference
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) y
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) y
               (Vslots a y)) (V y)))) := by
     funext y
     rw [hVVpt y]
     exact diffStep_apply (I := I) g₁ g₂ s S V Vslots y
   rw [hInt]
-  set cov₁ := leviCivitaConnectionOfMetric (I := I) g₁ with hcdef₁
-  set cov₂ := leviCivitaConnectionOfMetric (I := I) g₂ with hcdef₂
+  set cov₁ := leviCivitaConnection (I := I) g₁ with hcdef₁
+  set cov₂ := leviCivitaConnection (I := I) g₂ with hcdef₂
   set Dsec : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     fun a => ContMDiffSection.mk (diffSec cov₂ cov₁ (fun y : M => V y) (fun y : M => Vslots a y))
       (diffSec_contMDiff cov₂ cov₁ V.contMDiff (by simpa using (Vslots a).contMDiff)) with hDdef
@@ -747,9 +749,9 @@ theorem diffStep_leibniz_eval
         simp only [hτdef, Function.update_self]
       rw [hτaa, covDerivConnectionDifference_eq,
         show LeviCivita (I := I) g₂ = cov₂ from
-          (LeviCivita_eq_leviCivitaConnectionOfMetric g₂).trans hcdef₂.symm,
+          (LeviCivita_eq_leviCivitaConnection g₂).trans hcdef₂.symm,
         show LeviCivita (I := I) g₁ = cov₁ from
-          (LeviCivita_eq_leviCivitaConnectionOfMetric g₁).trans hcdef₁.symm]
+          (LeviCivita_eq_leviCivitaConnection g₁).trans hcdef₁.symm]
       simp only [covDerivDiff, covApply, hDdef, ContMDiffSection.coeFn_mk]
       abel
     have hD :

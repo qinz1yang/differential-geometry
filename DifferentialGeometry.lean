@@ -9536,8 +9536,10 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Differe
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.PullbackScaling
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling

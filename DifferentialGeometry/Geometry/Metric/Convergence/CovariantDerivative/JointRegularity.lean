@@ -8,6 +8,7 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -126,7 +127,7 @@ theorem contDiffOn_metricCovDerivNorm
     have hc := iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
       (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
       (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-      (fun _ x => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef)
+      (fun _ x => christoffelSymbolInFrame (leviCivitaConnection gRef)
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
       (fun t => frameComp0S (metricTensorField (g t)) (coordinateFrameAt (I := I) x₀))
       (fun i j k => (connectionComponents_contMDiffOn (fun _ => gRef) univ
@@ -309,7 +310,7 @@ theorem contDiffOn_riemannCovDerivNorm
     have hc := iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
       (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
       (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-      (fun t x => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (g t))
+      (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
       (fun t => frameComp0S (metricRm04 (g t)) (coordinateFrameAt (I := I) x₀))
       (fun i j k => connectionComponents_contMDiffOn g J hgram hJ x₀ i j k)

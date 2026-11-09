@@ -62,6 +62,7 @@ private theorem update_vec3_two {x : M} (u v w z : TangentSpace I x) :
   funext a
   fin_cases a <;> rfl
 
+omit [CompleteSpace E] in
 private theorem firstCovDeriv_concurrent_kernel_left
     (g : SmoothRiemannianMetric I M)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -92,6 +93,7 @@ private theorem firstCovDeriv_concurrent_kernel_left
   rw [hdiff, hZ, (hker.self_of_nhds _).1] at heval
   simpa using heval
 
+omit [CompleteSpace E] in
 private theorem firstCovDeriv_concurrent_kernel_right
     (g : SmoothRiemannianMetric I M)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -122,6 +124,7 @@ private theorem firstCovDeriv_concurrent_kernel_right
   rw [hdiff, hZ, (hker.self_of_nhds _).2] at heval
   simpa using heval
 
+omit [CompleteSpace E] in
 theorem secondCovDeriv_concurrent_kernel
     (g : SmoothRiemannianMetric I M)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -162,6 +165,7 @@ theorem secondCovDeriv_concurrent_kernel
     firstCovDeriv_concurrent_kernel_left g Z A DA hDA hZ.self_of_nhds hker] at heval
   linarith
 
+omit [CompleteSpace E] in
 theorem sum_secondCovDeriv_concurrent_kernel
     (g : SmoothRiemannianMetric I M)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))

@@ -4,6 +4,8 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
 public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -85,7 +87,7 @@ theorem ricciCompInFrame_eq_metricRm04_trace
   exact DifferentialGeometry.Geometry.Curvature.ricciComp_eq_trace (I := I)
     (S.ricci t) (Rm04 t) (gInv t) frame (htrace t) x i j
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem metricInverseInBasis_of_local
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -161,7 +163,7 @@ theorem connSmoothOfSolution
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (S.family.connection s) (1 : WithTop ℕ∞) := by
   simpa [SolutionFamily.connection, metricCov] using
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) (S.base.metric s)
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -226,7 +228,7 @@ theorem lcAt_regular
     SolutionOn.leviCivita (I := I) S
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.regularToFlow t)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 private theorem rm04Realizes_regular
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -323,7 +325,7 @@ theorem rm04PairSymm_regular
     (lcAt_regular (I := I) S t) (Rm04 (t : Real))
     (rm04Realizes_regular (I := I) S Rm13 Rm04 hRm13 hLower t)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem rm04InputSkew_regular_first_two
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

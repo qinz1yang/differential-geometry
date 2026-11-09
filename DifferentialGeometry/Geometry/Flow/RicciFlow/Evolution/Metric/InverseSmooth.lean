@@ -67,7 +67,7 @@ noncomputable def frameGInvCLM
   ∑ i : Idx, ∑ j : Idx,
     gInv p.1 p.2 i j • frameEntryCLM (Idx := Idx) i j
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem frameGramCLM_apply
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -245,7 +245,7 @@ theorem matrixInvDerivEntry
           refine Finset.sum_congr rfl fun b _hb => ?_
           rw [hsymm b j]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGramCLM_comp_frameGInvCLM
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -265,7 +265,7 @@ theorem frameGramCLM_comp_frameGInvCLM
       (fun a b => (hinv p.1 p.2 (Set.mem_univ p.2) a b).2)
       v i
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGInvCLM_comp_frameGramCLM
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -285,7 +285,7 @@ theorem frameGInvCLM_comp_frameGramCLM
       (fun a b => (hinv p.1 p.2 (Set.mem_univ p.2) a b).1)
       v i
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGramCLM_isInvertible
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -299,7 +299,7 @@ theorem frameGramCLM_isInvertible
     (frameGramCLM_comp_frameGInvCLM (I := I) S gInv frame hinv p)
     (frameGInvCLM_comp_frameGramCLM (I := I) S gInv frame hinv p)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGInvCLM_eq_inverse
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -314,7 +314,7 @@ theorem frameGInvCLM_eq_inverse
     (frameGramCLM_comp_frameGInvCLM (I := I) S gInv frame hinv p)
     (frameGInvCLM_comp_frameGramCLM (I := I) S gInv frame hinv p)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGramCLM_comp_frameGInvCLM_at
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -336,7 +336,7 @@ theorem frameGramCLM_comp_frameGInvCLM_at
       (gInv := fun a b => gInv p.1 p.2 a b)
       hright v i
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGInvCLM_comp_frameGramCLM_at
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -359,7 +359,7 @@ theorem frameGInvCLM_comp_frameGramCLM_at
       (gInv := fun a b => gInv p.1 p.2 a b)
       hleft v i
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGramCLM_isInvertible_at
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -380,7 +380,7 @@ theorem frameGramCLM_isInvertible_at
     (frameGramCLM_comp_frameGInvCLM_at (I := I) S gInv frame p hright)
     (frameGInvCLM_comp_frameGramCLM_at (I := I) S gInv frame p hleft)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem frameGInvCLM_eq_inverse_at
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -461,7 +461,7 @@ theorem hasFDerivAt_clmInv
   simpa [ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.toUnit] using
     (hasFDerivAt_ringInverse (ContinuousLinearEquiv.toUnit e))
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvCLM_eq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Contr
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -400,14 +402,14 @@ theorem compL2_tower_le
         2 ^ s * Tensor0SBundle.normSq0S (I := I) gRef y s A)
     (j : ℕ) :
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y) ≤
       2 ^ (r + j) *
         Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
           (iterCov (I := I) gM r T j y)) := by
   have hsq : compL2Sq (iterCovComp (I := I) frame
-      (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+      (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
         frame hframe y')
       (frameComp0S (I := I) T frame) j y) =
       ∑ I0 : Fin (r + j) → Idx,
@@ -431,11 +433,11 @@ theorem compL2_tower_le
         ≤ Real.sqrt (((2 : Real) ^ (r + j)) ^ 2) := Real.sqrt_le_sqrt h2
       _ = (2 : Real) ^ (r + j) := Real.sqrt_sq (by positivity)
   calc compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y)
       = Real.sqrt (compL2Sq (iterCovComp (I := I) frame
-          (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+          (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
             frame hframe y')
           (frameComp0S (I := I) T frame) j y)) := rfl
     _ = Real.sqrt (∑ I0 : Fin (r + j) → Idx,
@@ -469,7 +471,7 @@ theorem metricComp_le
     (hbound : Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + j)
       (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j y)) ≤ eps) :
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) (Tensor0SBundle.metricTensorField (I := I) g) frame) j y) ≤
       2 ^ (2 + j) * eps := by
@@ -499,7 +501,7 @@ theorem metricComp_mul
     (hbound : Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + j)
       (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j y)) ≤ eps) :
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) (Tensor0SBundle.metricTensorField (I := I) g) frame) j y) ≤
       4 ^ (2 + p) * eps := by
@@ -531,7 +533,7 @@ theorem metricComp_mul
     pow_le_pow_right₀ (by norm_num) (by omega)
   calc
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) (Tensor0SBundle.metricTensorField (I := I) g) frame) j y)
         ≤ 2 ^ (2 + j) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y (2 + j) A) :=
@@ -567,11 +569,11 @@ theorem sqrt_tower_le_compL2
     Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
         (iterCov (I := I) gRef r T j y)) ≤
       Cu ^ (r + j) * compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y) := by
   have hsq : compL2Sq (iterCovComp (I := I) frame
-      (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
         frame hframe y')
       (frameComp0S (I := I) T frame) j y) =
       ∑ I0 : Fin (r + j) → Idx,
@@ -610,15 +612,15 @@ theorem sqrt_tower_le_compL2
               (iterCov (I := I) gRef r T j y) I0 ^ 2) :=
         mul_le_mul_of_nonneg_right hs (Real.sqrt_nonneg _)
     _ = Cu ^ (r + j) * compL2 (iterCovComp (I := I) frame
-          (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+          (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
             frame hframe y')
           (frameComp0S (I := I) T frame) j y) := by
         rw [show compL2 (iterCovComp (I := I) frame
-            (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+            (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
               frame hframe y')
             (frameComp0S (I := I) T frame) j y) =
           Real.sqrt (compL2Sq (iterCovComp (I := I) frame
-            (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+            (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
               frame hframe y')
             (frameComp0S (I := I) T frame) j y)) from rfl, hsq]
 
@@ -633,20 +635,20 @@ theorem ricCompField_mdiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I)
         (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-          (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+          (I := I) (M := M) (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
         (fun a y' => e₀.localFrame basisE a y') y k) e₀.baseSet := by
   intro y hy
   have hT : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun x : M => Tensor0SSpace 2 I x) b
         ((DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-          (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+          (I := I) (M := M) (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
           b)) y :=
     (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-      (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (I := I) (M := M) (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)).contMDiff.contMDiffAt
   have hv : ∀ i : Fin 2,
       ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
@@ -656,8 +658,8 @@ theorem ricCompField_mdiffOn
   have h := TensorMultilinear.contMDiffAt_section_apply
     (T := fun b : M =>
       (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-        (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (I := I) (M := M) (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)) b) hT
     (v := fun (i : Fin 2) (b : M) => e₀.localFrame basisE (k i) b) hv
   exact h.contMDiffWithinAt

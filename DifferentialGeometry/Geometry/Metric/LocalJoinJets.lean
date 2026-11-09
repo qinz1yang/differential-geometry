@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.JoinJets
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ private theorem metricCovDeriv_succ_global_slots
       (fun i => W i (y : M))) x (X (x : M)) -
       ∑ i : Fin (m + 2), metricCovDeriv h (gRef.restrictOpen U) m x
         (Function.update (fun j => W j (x : M)) i
-          (leviCivitaConnectionOfMetric gRef (fun y => W i y) (x : M) (X (x : M)))) := by
+          (leviCivitaConnection gRef (fun y => W i y) (x : M) (X (x : M)))) := by
   have hs := metricCovDeriv_succ_eval_smooth_slots h (gRef.restrictOpen U) m
     (restrictOpenTangentSection U X) (fun i => restrictOpenTangentSection U (W i)) x
   simp only [restrictOpenTangentSection_apply] at hs

@@ -468,8 +468,8 @@ private theorem lieDerivMetric_scaleMetric
     cartan_formula_for_lie_deriv_metric]
   have hcov : LeviCivita (I := I) (scaleMetric (I := I) c hc g) =
       LeviCivita (I := I) g := by
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric,
-      LeviCivita_eq_leviCivitaConnectionOfMetric]
+    rw [LeviCivita_eq_leviCivitaConnection,
+      LeviCivita_eq_leviCivitaConnection]
     exact lcConn_scaleMetric (I := I) c hc g
   rw [hcov]
   simp only [scaleMetric_inner]

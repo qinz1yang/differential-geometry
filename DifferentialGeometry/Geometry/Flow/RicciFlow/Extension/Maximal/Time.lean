@@ -90,6 +90,7 @@ def curvatureNormSq
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompleteSpace E] in
 @[simp] theorem curvatureNormSq_apply
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -120,6 +121,7 @@ def Rm04NormSqBoundedAt
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompleteSpace E] in
 theorem rmBounded_of_not_unbounded
     {alpha omega : Real} {hαω : alpha < omega}
     {S : SolutionOn (I := I) (M := M)

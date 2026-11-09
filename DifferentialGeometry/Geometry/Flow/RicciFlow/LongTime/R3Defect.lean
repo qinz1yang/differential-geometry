@@ -11,6 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ theorem defectJet0_apply {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M
       funext a; fin_cases a <;> rfl
     rw [hv]
     change ((CovariantDerivative.ricciSection (I := 𝓡 3) (M := M)
-      (leviCivitaConnectionOfMetric (S.base.metric r)) _ x).domDomCongr (acEquiv 0)) slots = _
+      (leviCivitaConnection (S.base.metric r)) _ x).domDomCongr (acEquiv 0)) slots = _
     rw [CovariantDerivative.ricciSection_apply]
     rfl
   have e3 : defectJet S h 0 r x slots = CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.base.metric r) h 0 x slots +

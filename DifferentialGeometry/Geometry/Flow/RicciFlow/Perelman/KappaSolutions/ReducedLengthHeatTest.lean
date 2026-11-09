@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HeatTest
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
 public import DifferentialGeometry.Topology.LocallyUniformConvergence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -277,7 +278,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test
   have hcov : IsMetricCompatible (I := I) (LeviCivita (I := I) (F.S.base.metric (-tau)))
       (F.S.base.metric (-tau)) := by
     simpa only [LeviCivita] using
-      leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (F.S.base.metric (-tau))
+      leviCivitaConnection_isMetricCompatible (I := I) (F.S.base.metric (-tau))
   have hminEq' : IsLocalMin (fun y => psi (tau, extChartAt I q y) - phi (tau, y)) q := by
     filter_upwards [heq] with y hy
     change psi (tau, extChartAt I q q) - phi (tau, q) ≤ psi (tau, extChartAt I q y) - phi (tau, y)

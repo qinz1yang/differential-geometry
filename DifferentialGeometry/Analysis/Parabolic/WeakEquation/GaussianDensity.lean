@@ -29,6 +29,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -189,8 +190,8 @@ theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
     spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn ha hΩ hΩc hf n i
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContinuousOn (fun q : ℝ × V => densityOnEuclid (g q.1) α q.2)
       (Icc a b ×ˢ closure Ω) :=
     (densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono

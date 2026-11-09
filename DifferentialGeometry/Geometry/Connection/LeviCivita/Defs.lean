@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
@@ -181,12 +183,12 @@ lemma leviCivitaStitched_isCovariantDerivativeOn_univ
 
 def LeviCivita (g : SmoothRiemannianMetric I M) :
     CovariantDerivative I E (TangentSpace I : M → Type _) :=
-  leviCivitaConnectionOfMetric (I := I) g
+  leviCivitaConnection (I := I) g
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem LeviCivita_eq_leviCivitaConnectionOfMetric (g : SmoothRiemannianMetric I M) :
-    LeviCivita (I := I) g = leviCivitaConnectionOfMetric (I := I) g := rfl
+theorem LeviCivita_eq_leviCivitaConnection (g : SmoothRiemannianMetric I M) :
+    LeviCivita (I := I) g = leviCivitaConnection (I := I) g := rfl
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -202,16 +204,16 @@ theorem LeviCivita_chart_apply (g : SmoothRiemannianMetric I M) (α : M)
   have hX : MDiffAt (T% fun y => X y) x := X.mdifferentiableAt
   set s : Set M := {x} with hs
   have hxs : x ∈ s := rfl
-  have htor0 : (leviCivitaConnectionOfMetric (I := I) g).torsion = 0 :=
-    funext fun y => leviCivitaConnectionOfMetric_isTorsionFree (I := I) g y
+  have htor0 : (leviCivitaConnection (I := I) g).torsion = 0 :=
+    funext fun y => leviCivitaConnection_isTorsionFree (I := I) g y
   have hTF₁ : ∀ ⦃A B : Π y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDiffAt (T% A) y → MDiffAt (T% B) y → y ∈ s →
-      (leviCivitaConnectionOfMetric (I := I) g).toFun B y (A y) -
-        (leviCivitaConnectionOfMetric (I := I) g).toFun A y (B y) =
+      (leviCivitaConnection (I := I) g).toFun B y (A y) -
+        (leviCivitaConnection (I := I) g).toFun A y (B y) =
         VectorField.mlieBracket I A B y := by
     intro A B y hA hB _
     exact (CovariantDerivative.torsion_eq_zero_iff
-      (leviCivitaConnectionOfMetric (I := I) g)).mp htor0 hA hB
+      (leviCivitaConnection (I := I) g)).mp htor0 hA hB
   have hTF₂ : ∀ ⦃A B : Π y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDiffAt (T% A) y → MDiffAt (T% B) y → y ∈ s →
       chartLeviCivita (I := I) g α B y (A y) -
@@ -221,8 +223,8 @@ theorem LeviCivita_chart_apply (g : SmoothRiemannianMetric I M) (α : M)
     have hyx : y = x := hy
     subst hyx
     exact chartLeviCivita_torsion_free_on (I := I) g α hA hB hx
-  have hMC₁ : IsMetricCompatibleOn (leviCivitaConnectionOfMetric (I := I) g).toFun g s := by
-    exact (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g).mono
+  have hMC₁ : IsMetricCompatibleOn (leviCivitaConnection (I := I) g).toFun g s := by
+    exact (leviCivitaConnection_isMetricCompatible (I := I) g).mono
       (Set.subset_univ s)
   have hMC₂ : IsMetricCompatibleOn (chartLeviCivita (I := I) g α) g s :=
     (chartLeviCivita_isMetricCompatibleOn (I := I) g α).mono

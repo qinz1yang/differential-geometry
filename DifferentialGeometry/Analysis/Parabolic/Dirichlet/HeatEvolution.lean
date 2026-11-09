@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFam
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricEvolution
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 public import DifferentialGeometry.Geometry.Operator.DivergenceMetricChange
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -50,16 +52,16 @@ private theorem integral_dirichlet_heat_adjoint
       WithBoundary.ΔGWithBoundary q φ.smooth φ.interior_support x
       ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) +
     (∫ x, dirichletHsZeroEquivL2 q U x *
-      divergence (leviCivitaConnectionOfMetric q)
+      divergence (leviCivitaConnection q)
         (WithBoundary.gradGWithBoundarySection h φ.smooth φ.interior_support -
           WithBoundary.gradGWithBoundarySection q φ.smooth φ.interior_support) x
       ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) -
     (∫ x, dirichletHsZeroEquivL2 q U x *
       (tangentSectionAction Y φ.toFun x +
-        (divergence (leviCivitaConnectionOfMetric q) Y x + a x) * φ.toFun x)
+        (divergence (leviCivitaConnection q) Y x + a x) * φ.toFun x)
       ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) =
     ∫ x, dirichletHsZeroEquivL2 q U x *
-      (riemannianVolumeDensity q h x * laplacian (leviCivitaConnectionOfMetric h) h
+      (riemannianVolumeDensity q h x * laplacian (leviCivitaConnection h) h
         (fun y => φ.toFun y / riemannianVolumeDensity q h y) x - a x * φ.toFun x)
       ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q := by
   let μ := riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q
@@ -69,9 +71,9 @@ private theorem integral_dirichlet_heat_adjoint
   let Δφ := WithBoundary.ΔGWithBoundary q φ.smooth φ.interior_support
   let Z := WithBoundary.gradGWithBoundarySection h φ.smooth φ.interior_support -
     WithBoundary.gradGWithBoundarySection q φ.smooth φ.interior_support
-  let b := divergence (leviCivitaConnectionOfMetric q) Z
+  let b := divergence (leviCivitaConnection q) Z
   let c := fun x => tangentSectionAction Y φ.toFun x +
-    (divergence (leviCivitaConnectionOfMetric q) Y x + a x) * φ.toFun x
+    (divergence (leviCivitaConnection q) Y x + a x) * φ.toFun x
   have hi (w : M → ℝ) (hw : Continuous w) : Integrable (fun x => V x * w x) μ :=
     (Lp.memLp V).integrable_mul
       (hw.memLp_of_hasCompactSupport (p := 2) (HasCompactSupport.of_compactSpace _))
@@ -89,15 +91,15 @@ private theorem integral_dirichlet_heat_adjoint
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
     dsimp only
-    have hbase : Δφ x = divergence (leviCivitaConnectionOfMetric q)
+    have hbase : Δφ x = divergence (leviCivitaConnection q)
         (gradientFun q φ.toFun) x := by
       dsimp only [Δφ]
       rw [WithBoundary.Δ_g_with_boundary_def,
         DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov]
       rfl
-    have hb : b x = divergence (leviCivitaConnectionOfMetric q)
+    have hb : b x = divergence (leviCivitaConnection q)
         (gradientFun h φ.toFun) x -
-        divergence (leviCivitaConnectionOfMetric q) (gradientFun q φ.toFun) x := by
+        divergence (leviCivitaConnection q) (gradientFun q φ.toFun) x := by
       exact divergence_sub _
         ((gradientFun_smooth h φ.smooth).mdifferentiable (by simp) x)
         ((gradientFun_smooth q φ.smooth).mdifferentiable (by simp) x)
@@ -106,7 +108,7 @@ private theorem integral_dirichlet_heat_adjoint
     rw [hbase, hb]
     change V x * _ + V x * (_ - _) - V x *
       (mvfderiv (I := HeatEvolution.I_half n) φ.toFun x (Y x) +
-        (divergence (leviCivitaConnectionOfMetric q) Y x + a x) * φ.toFun x) = _
+        (divergence (leviCivitaConnection q) Y x + a x) * φ.toFun x) = _
     rw [hY]
     ring
 
@@ -132,7 +134,7 @@ theorem exists_local_dirichlet_heat_weak_solution
             dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q φ) =
               (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
                 (riemannianVolumeDensity q (g t) x *
-                  laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+                  laplacian (leviCivitaConnection (g t)) (g t)
                     (fun y => φ.toFun y / riemannianVolumeDensity q (g t) y) x -
                   a t x * φ.toFun x)
                 ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) +
@@ -140,8 +142,8 @@ theorem exists_local_dirichlet_heat_weak_solution
   intro q
   let G : MetricConnectionFamilyOn (I := HeatEvolution.I_half n) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hlog (t : ℝ) : ContMDiff (HeatEvolution.I_half n) 𝓘(ℝ) ∞
       (fun x => Real.log (riemannianVolumeDensity q (g t) x)) := by
     intro x
@@ -166,15 +168,15 @@ theorem exists_local_dirichlet_heat_weak_solution
       (D.regular ×ˢ (Set.univ : Set M)) := by
     simpa only [Y, ContMDiffSection.coeFn_mk] using hgradJoint
   have hdiv : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.I_half n)) 𝓘(ℝ) ∞
-      (fun p : ℝ × M => divergence (leviCivitaConnectionOfMetric q) (Y p.1) p.2)
+      (fun p : ℝ × M => divergence (leviCivitaConnection q) (Y p.1) p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
     intro p hp
     have hYAt := hY.contMDiffAt (x := p)
       ((D.regular_isOpen.prod isOpen_univ).mem_nhds hp)
     exact (divergence_contMDiffAt_partial (I := HeatEvolution.I_half n) (IP := 𝓘(ℝ))
       (X := fun t x => Y t x) (p := p) (m := ⊤) (n := ∞)
-      (leviCivitaConnectionOfMetric q)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative q)
+      (leviCivitaConnection q)
+      (leviCivitaConnection_contMDiffCovariantDerivative q)
       hYAt (by simp)).contMDiffWithinAt
   obtain ⟨T, hT, hreg, hsol⟩ := exists_local_dirichlet_cometric_weak_solution (G := G)
     hG h0reg Y a hY.continuousOn hdiv.continuousOn ha
@@ -227,8 +229,8 @@ theorem exists_local_dirichlet_heat_variational_solution
       g hG (fun _ ht => D.regular_subset (hreg ht)) q
   let G : MetricConnectionFamilyOn (I := HeatEvolution.I_half n) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   obtain ⟨Cv, hCv0, hCvtop, hvolBoth⟩ := volume_uniform_equiv
     (I := HeatEvolution.I_half n) (M := M) q g isCompact_Icc
     (fun x₀ i j => MetricFamilySmoothOn.chartGramMatrix_continuousOn (G := G) hG hreg x₀ i j)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricDifferen
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotentialFamily
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Nonautonomous
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -115,7 +116,7 @@ theorem exists_local_dirichlet_cometric_weak_solution
           TangentBundle (CometricEvolution.I_half n) M)) (D.regular ×ˢ (Set.univ : Set M)))
     (hdiv : ContinuousOn
       (fun p : ℝ × M => divergence (I := CometricEvolution.I_half n)
-        (leviCivitaConnectionOfMetric (I := CometricEvolution.I_half n) (G.metric 0)) (Y p.1) p.2)
+        (leviCivitaConnection (I := CometricEvolution.I_half n) (G.metric 0)) (Y p.1) p.2)
       (D.regular ×ˢ (Set.univ : Set M)))
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
       (D.regular ×ˢ (Set.univ : Set M))) :
@@ -135,7 +136,7 @@ theorem exists_local_dirichlet_cometric_weak_solution
                 WithBoundary.ΔGWithBoundary (I := CometricEvolution.I_half n) q φ.smooth φ.interior_support x
                 ∂riemannianVolumeMeasure (I := CometricEvolution.I_half n) (M := M) q) +
               (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
-                divergence (I := CometricEvolution.I_half n) (leviCivitaConnectionOfMetric (I := CometricEvolution.I_half n) q)
+                divergence (I := CometricEvolution.I_half n) (leviCivitaConnection (I := CometricEvolution.I_half n) q)
                   (WithBoundary.gradGWithBoundarySection (I := CometricEvolution.I_half n)
                       (G.metric t) φ.smooth φ.interior_support -
                     WithBoundary.gradGWithBoundarySection (I := CometricEvolution.I_half n) q
@@ -143,7 +144,7 @@ theorem exists_local_dirichlet_cometric_weak_solution
                 ∂riemannianVolumeMeasure (I := CometricEvolution.I_half n) (M := M) q) -
               (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
                 (tangentSectionAction (I := CometricEvolution.I_half n) (Y t) φ.toFun x +
-                  (divergence (I := CometricEvolution.I_half n) (leviCivitaConnectionOfMetric (I := CometricEvolution.I_half n) q)
+                  (divergence (I := CometricEvolution.I_half n) (leviCivitaConnection (I := CometricEvolution.I_half n) q)
                     (Y t) x + a t x) * φ.toFun x)
                 ∂riemannianVolumeMeasure (I := CometricEvolution.I_half n) (M := M) q) +
               dirichletHsNegOneEquivH1Dual q (f₀ t) (smoothToH1ComplDirichlet q φ) := by

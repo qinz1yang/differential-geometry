@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Connection.SelfDerivative
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 

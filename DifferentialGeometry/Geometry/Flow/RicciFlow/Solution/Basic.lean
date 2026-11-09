@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -135,12 +137,12 @@ theorem timeShift_base_metric
     (S.timeShift τ).base.metric s = S.base.metric (s + τ) := by
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem metricCompatible {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     S.base.MetricCompatibleOn D := by
   intro t
-  exact DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+  exact DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
     (I := I) (S.base.metric (t : Real))
 
 def family {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -165,13 +167,13 @@ def scalar {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     Real -> M -> Real :=
   S.base.scalar
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem family_metric {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     S.family.metric = S.base.metric := by
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem family_connection {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     S.family.connection = S.base.connection := by
@@ -205,7 +207,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
         (S.ricciAt t x) := by
   simp [scalar, SolutionFamily.scalar_apply]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem timeShift_family_metric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (τ s : Real) :
@@ -230,7 +232,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
     (S.timeShift τ).scalar s = S.scalar (s + τ) := by
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem timeShift_initial_metric {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (τ : Real) :
     (S.timeShift τ).family.metric ((D.timeShift τ).initial) =
@@ -239,7 +241,7 @@ theorem timeShift_initial_metric {D : DifferentialGeometry.Geometry.Curvature.Re
   change S.family.metric (D.initial - τ + τ) = S.family.metric D.initial
   rw [sub_add_cancel]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem timeShift_self_initial_metric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
@@ -291,7 +293,7 @@ def flowG
   metricCompatible := by
     intro t
     simpa [SolutionFamily.connection] using
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric t))
 
 def ricciNormLap
@@ -362,7 +364,7 @@ theorem leviCivita
     DifferentialGeometry.Geometry.Connection.IsLeviCivitaFamilyOn (I := I) S.family := by
   intro t
   exact ⟨S.metricCompatible t,
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
       (I := I) (S.base.metric (t : Real))⟩
 
 end SolutionOn
@@ -804,7 +806,7 @@ theorem isSolutionOn_of_reg
   · intro t
     simpa [SolutionOn.family, SolutionFamily.connection,
       MetricConnectionFamilyOn.connectionAt]
-      using leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I)
+      using leviCivitaConnection_contMDiffCovariantDerivative (I := I)
         (g (t : Real))
   · intro t x X Y
     have h : HasDerivWithinAt (fun s : Real => (g s).inner x X Y)

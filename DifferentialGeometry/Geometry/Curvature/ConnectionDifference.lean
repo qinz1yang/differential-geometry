@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDiffere
 public import DifferentialGeometry.Geometry.Curvature.Relowering
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ theorem covStep_metricLoweredConnectionDifference_apply
     rfl
   rw [he, hf] at h
   have hd := IsMetricCompatible.mvfderiv_inner
-    (leviCivitaConnectionOfMetric_isMetricCompatible G) (X x)
+    (leviCivitaConnection_isMetricCompatible G) (X x)
     (S.contMDiff.mdifferentiable (by decide) x) (W.contMDiff.mdifferentiable (by decide) x)
   rw [hd, Fin.sum_univ_three] at h
   change covStep G 3 L x (vec4 (X x) (Z x) (Y x) (W x)) =

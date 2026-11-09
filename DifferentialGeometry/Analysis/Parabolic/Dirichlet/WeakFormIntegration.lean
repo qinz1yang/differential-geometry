@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakF
 public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
 import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -157,7 +158,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_integral
           (ΔGWithBoundary (I := WeakFormIntegration.I_half n) (G.metric t) v.smooth v.interior_support x -
             tangentSectionAction (I := WeakFormIntegration.I_half n) (X t) v.toFun x -
             divergence (I := WeakFormIntegration.I_half n)
-              (leviCivitaConnectionOfMetric (I := WeakFormIntegration.I_half n) (G.metric t)) (X t) x *
+              (leviCivitaConnection (I := WeakFormIntegration.I_half n) (G.metric t)) (X t) x *
                 v.toFun x - a t * v.toFun x)
           ∂(riemannianVolumeMeasure (I := WeakFormIntegration.I_half n) (M := M) (G.metric t)) := by
   obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, hsol⟩ := hu

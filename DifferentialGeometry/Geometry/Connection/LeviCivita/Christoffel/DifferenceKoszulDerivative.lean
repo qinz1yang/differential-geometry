@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
@@ -53,11 +55,11 @@ theorem connectionDifference_koszul_nabla
   let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by change IsManifold I ∞ M; infer_instance
   have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g₁) g₁ := by
     simpa [LeviCivita] using
-      leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g₁
+      leviCivitaConnection_isMetricCompatible (I := I) g₁
   have htf : IsTorsionFreeAt (I := I) (LeviCivita (I := I) g₁) x :=
-    (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g₁) x
+    (leviCivitaConnection_isTorsionFree (I := I) g₁) x
   have htf' : IsTorsionFreeAt (I := I) (LeviCivita (I := I) g₂) x :=
-    (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g₂) x
+    (leviCivitaConnection_isTorsionFree (I := I) g₂) x
   exact Tensor0SBundle.koszul_difference (I := I)
     (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) g₁ hmc htf htf' X Y Z
 
@@ -68,7 +70,7 @@ theorem metricField_totalRegularized
     Tensor0SBundle.TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
       (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁) :=
   Tensor0SBundle.totalNabla0S_regularity (I := I) 2 (LeviCivita (I := I) g₂)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g₂)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
     (Tensor0SBundle.metricTensorField (I := I) g₁)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]

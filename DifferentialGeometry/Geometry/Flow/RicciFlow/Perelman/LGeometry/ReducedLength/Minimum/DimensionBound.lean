@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.TimeRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedLengthLimit
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -170,7 +171,7 @@ theorem exists_redLen_le [ConnectedSpace M]
         (LeviCivita (I := I) (S.base.metric (T - t)))
         (S.base.metric (T - t)) := by
       simpa only [LeviCivita] using
-        (leviCivitaConnectionOfMetric_isMetricCompatible
+        (leviCivitaConnection_isMetricCompatible
           (I := I) (S.base.metric (T - t)))
     have hlap : 0 ≤ laplacian (I := I)
         (LeviCivita (I := I) (S.base.metric (T - t)))

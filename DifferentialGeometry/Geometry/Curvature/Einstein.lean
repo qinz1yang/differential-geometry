@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -122,7 +124,7 @@ theorem nablaRic_eq_smul_of_einstein
     C
   have hreal :=
     nabla_smul_metric (I := I) (M := M) cov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       f3 hf3 df3 hdf3
   have happly :=
@@ -313,7 +315,7 @@ theorem dScalar_zero_of_einstein
   intro X
   let cov := metricCov (I := I) (M := M) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Ric : DifferentialGeometry.Geometry.Curvature.Tensor02Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M) cov

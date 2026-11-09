@@ -523,7 +523,7 @@ private theorem metricTrace_deriv_eq_sum
       (fun l _hl => (hG k l).mul (hB k l))
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -584,7 +584,7 @@ theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
   exact trace13_contract_covD_of_inv_zero Γ G dG N dN j hInv
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -645,7 +645,7 @@ theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
   exact trace23_contract_covD_of_inv_zero Γ G dG N dN j hInv
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

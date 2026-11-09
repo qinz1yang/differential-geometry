@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormC
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.CovariantTrace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ private theorem dirichletDrift_eq_neg_integral_adjoint
     (u v : SmoothScalarDirichlet q) :
     dirichletDrift h X u v =
       -∫ x, u.toFun x * (tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x +
-        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
           v.toFun x) ∂(riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) h) := by
   let uh : SmoothScalarDirichlet h := ⟨u.toFun, u.smooth, u.interior_support⟩
   let vh : SmoothScalarDirichlet h := ⟨v.toFun, v.smooth, v.interior_support⟩
@@ -61,10 +62,10 @@ private theorem dirichletDrift_eq_neg_integral_adjoint
     rfl
   have hright : (∫ x, smoothToLpDirichlet h uh x *
       (tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X vh.toFun x +
-        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
           vh.toFun x) ∂(riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) h)) =
       ∫ x, u.toFun x * (tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x +
-        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
           v.toFun x) ∂(riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) h) := by
     apply integral_congr_ae
     have hu : (smoothToLpDirichlet h uh : M → ℝ) =ᵐ[
@@ -83,7 +84,7 @@ private def dirichletAdjointTest
     (a : ℝ) (v : SmoothScalarDirichlet q) : M → ℝ :=
   fun x => ΔGWithBoundary (I := DirichletWeakFormIntegration.I_half n) h v.smooth v.interior_support x -
     tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x -
-    divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+    divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
       v.toFun x - a * v.toFun x
 
 omit [CompactSpace M] in
@@ -109,7 +110,7 @@ theorem dirichletWeakForm_eq_integral_adjoint
       ∫ x, u.toFun x *
         (ΔGWithBoundary (I := DirichletWeakFormIntegration.I_half n) h v.smooth v.interior_support x -
           tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x -
-          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
             v.toFun x - a * v.toFun x)
         ∂(riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) h) := by
   have hgreen := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
@@ -124,7 +125,7 @@ theorem dirichletWeakForm_eq_integral_adjoint
       (HasCompactSupport.of_compactSpace _)
   have hX : Integrable (fun x => u.toFun x *
       (tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x +
-        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
           v.toFun x)) (riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) h) :=
     DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure h
       (u.smooth.continuous.mul
@@ -134,11 +135,11 @@ theorem dirichletWeakForm_eq_integral_adjoint
   have hsplit : (fun x => u.toFun x *
       (ΔGWithBoundary (I := DirichletWeakFormIntegration.I_half n) h v.smooth v.interior_support x -
         tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x -
-        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+        divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
           v.toFun x - a * v.toFun x)) =
       fun x => (u.toFun x * ΔGWithBoundary (I := DirichletWeakFormIntegration.I_half n) h v.smooth v.interior_support x -
         u.toFun x * (tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x +
-          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
             v.toFun x)) - a * (u.toFun x * v.toFun x) := by
     funext x
     ring
@@ -185,7 +186,7 @@ theorem dirichletWeakFormCompl_apply_eq_integral_adjoint
       ∫ x, H1ComplDirichletToLp q u x *
         (ΔGWithBoundary (I := DirichletWeakFormIntegration.I_half n) h v.smooth v.interior_support x -
           tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x -
-          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
             v.toFun x - a * v.toFun x)
         ∂(riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) h) := by
   let F := (dirichletAdjointTest_memLp h X a v).toLp (dirichletAdjointTest h X a v)
@@ -241,7 +242,7 @@ theorem dirichletWeakFormCompl_apply_eq_integral_volumeDensity_adjoint
       ∫ x, riemannianVolumeDensity q h x * H1ComplDirichletToLp q u x *
         (ΔGWithBoundary (I := DirichletWeakFormIntegration.I_half n) h v.smooth v.interior_support x -
           tangentSectionAction (I := DirichletWeakFormIntegration.I_half n) X v.toFun x -
-          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnectionOfMetric (I := DirichletWeakFormIntegration.I_half n) h) X x *
+          divergence (I := DirichletWeakFormIntegration.I_half n) (leviCivitaConnection (I := DirichletWeakFormIntegration.I_half n) h) X x *
             v.toFun x - a * v.toFun x)
         ∂(riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) q) := by
   rw [dirichletWeakFormCompl_apply_eq_integral_adjoint,
@@ -338,7 +339,7 @@ theorem dirichletWeakFormCompl_volumeDensity_eq_integral_laplacian_adjoint
       u (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap h q)
         (smoothToH1ComplDirichlet q v)) =
       ∫ x, H1ComplDirichletToLp q u x *
-        (riemannianVolumeDensity q h x * laplacian (leviCivitaConnectionOfMetric h) h
+        (riemannianVolumeDensity q h x * laplacian (leviCivitaConnection h) h
           (fun y => v.toFun y / riemannianVolumeDensity q h y) x)
         ∂riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) q := by
   rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet,
@@ -360,7 +361,7 @@ theorem dirichletWeakFormCompl_volumeDensity_eq_integral_laplacian_adjoint
     rw [divergence_zero]
     simp only [zero_mul, sub_zero]
     rw [Δ_g_with_boundary_def, divergence_g_with_boundary_eq_divergence_metricCov]
-    change _ * _ * laplacian (leviCivitaConnectionOfMetric h) h
+    change _ * _ * laplacian (leviCivitaConnection h) h
       (smoothScalarDirichletMul q (riemannianVolumeDensitySmoothMap h q) v).toFun x = _
     rw [hv]
     ring
@@ -380,7 +381,7 @@ theorem eq_dirichletWeakFormCompl_of_heat_adjoint
     (heq : ∀ v : SmoothScalarDirichlet q,
       ℓ (smoothToH1ComplDirichlet q v) =
         (∫ x, H1ComplDirichletToLp q u x *
-          (riemannianVolumeDensity q h x * laplacian (leviCivitaConnectionOfMetric h) h
+          (riemannianVolumeDensity q h x * laplacian (leviCivitaConnection h) h
             (fun y => v.toFun y / riemannianVolumeDensity q h y) x - a x * v.toFun x)
           ∂riemannianVolumeMeasure (I := DirichletWeakFormIntegration.I_half n) (M := M) q) +
         F (smoothToH1ComplDirichlet q v))
@@ -431,7 +432,7 @@ theorem eq_dirichletWeakFormCompl_of_heat_adjoint
     v.smooth.div₀ (riemannianVolumeDensity_contMDiff q h)
       (fun y => ne_of_gt (riemannianVolumeDensity_pos q h y))
   have hΔ : Integrable (fun x => H1ComplDirichletToLp q u x *
-      (riemannianVolumeDensity q h x * laplacian (leviCivitaConnectionOfMetric h) h
+      (riemannianVolumeDensity q h x * laplacian (leviCivitaConnection h) h
         (fun y => v.toFun y / riemannianVolumeDensity q h y) x)) μ :=
     hi _ ((riemannianVolumeDensity_contMDiff q h).continuous.mul
       (leviCivita_divergence_contMDiff h

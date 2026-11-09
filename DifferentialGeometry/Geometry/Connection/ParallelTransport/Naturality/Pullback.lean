@@ -473,7 +473,7 @@ private theorem covAlong_map_zero
     ← (trivializationAt F (TangentSpace (J)) (b)).symmL_continuousLinearMapAt (R := ℝ) hbBase
       (covDerivAlong (I := J) g delta W t), hleftCoord, hrightCoord]
 
-omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] [CompleteSpace E] in
 private theorem covAlong_map_nat
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]

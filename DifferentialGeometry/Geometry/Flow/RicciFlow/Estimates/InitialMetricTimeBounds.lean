@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCompa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -195,8 +197,8 @@ private theorem ricci_quadratic_form_bound_of_movingRicci
   have he : ricCovTower (S.base.metric t) (S.base.metric t) 0 x (vec2 v v) =
       ricciTensor (S.base.metric t) x v v := by
     change DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-      (leviCivitaConnectionOfMetric (S.base.metric t))
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (S.base.metric t))
+      (leviCivitaConnection (S.base.metric t))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (S.base.metric t))
       x (vec2 v v) = _
     rw [DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection_apply]
     exact metricRicciAt_apply_eq_ricciTensor (S.base.metric t) x v v

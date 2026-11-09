@@ -37,7 +37,7 @@ def solutionGramMatrix
   Matrix.of (fun i j =>
     metricCompInFrame (I := I) S (fun a x => basisAt x a) t x i j)
 
-omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] in
+omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionGramMatrix_apply
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -47,7 +47,7 @@ theorem solutionGramMatrix_apply
       (S.family.metric t).inner x (basisAt x i) (basisAt x j) := by
   rfl
 
-omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] in
+omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionGramMatrix_posDef
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -109,7 +109,7 @@ theorem solutionGramMatrix_posDef
     rw [hdot']
     exact (S.family.metric t).pos x (∑ i : Idx, v i • basisAt x i) hb
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionGramMatrix_det_isUnit
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -126,7 +126,7 @@ noncomputable def solutionInverseMetricComponents
     Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx :=
   fun t x i j => (solutionGramMatrix (I := I) (M := M) S basisAt t x)⁻¹ i j
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionInverseMetricComponents_mul_metric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -141,7 +141,7 @@ theorem solutionInverseMetricComponents_mul_metric
   simpa [solutionInverseMetricComponents, solutionGramMatrix, Matrix.mul_apply,
     Matrix.one_apply] using hentry
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionInverseMetricComponents_symm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

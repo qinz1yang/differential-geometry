@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -31,7 +32,7 @@ private theorem scalarControlsRm_lower
     Rm04LowersRm13At (I := I) g x (metricRm13At g x) (metricRm04At g x) := by
   simpa only [metricRm13_apply, metricRm04_apply] using
     (rm04LowersRm13At_of_realizes
-      (I := I) g (leviCivitaConnectionOfMetric g)
+      (I := I) g (leviCivitaConnection g)
       (metricRm13 g) (metricRm04 g)
       (metricCurvatureSections g).rm13Realizes
       (metricCurvatureSections g).rm04Realizes x)

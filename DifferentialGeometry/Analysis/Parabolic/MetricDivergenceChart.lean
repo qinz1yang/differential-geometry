@@ -31,6 +31,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -163,8 +164,8 @@ theorem contDiffOn_of_chart_weak_equation
     have h := hw φ hφ hφc hφs
     have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
       ((weightedInvGramOnEuclid_family_contDiffOn (G :=
-        { metric := g, connection := fun t => Geometry.Connection.leviCivitaConnectionOfMetric (g t),
-          metricCompatible := fun t => Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (g t) })
+        { metric := g, connection := fun t => Geometry.Connection.leviCivitaConnection (g t),
+          metricCompatible := fun t => Geometry.Connection.leviCivitaConnection_isMetricCompatible (g t) })
         hG Subset.rfl α Subset.rfl i j).mono (prod_mono hreg hΩs)).continuousOn
     have hdl (i) : LocallyIntegrableOn (fun z => lineDeriv ℝ V z (0, EuclideanSpace.single i 1))
         (Ioo a b ×ˢ Ω) (volume.prod volume) := by

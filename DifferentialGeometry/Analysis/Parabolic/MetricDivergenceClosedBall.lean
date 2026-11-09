@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -138,8 +139,8 @@ private theorem exists_local_contDiffOn_ae_eq_of_raw_metric_equation
     exact (ht i).congr_ae (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hk)
   let G : MetricConnectionFamilyOn (I := 𝓡∂ n) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Icc a b ×ˢ Ω) :=
     ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg (subset_closure.trans hΩs))).continuousOn
@@ -563,8 +564,8 @@ private theorem contDiffOn_of_metric_equation_succ
       (fun t ht i => (ht i).restrict hVopen hVΩ)
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
     ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg hΩs)).continuousOn
@@ -688,8 +689,8 @@ theorem metric_divergence_eq_of_homogeneous_weak_equation
     exact ((hK B hBc hB).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ 1 ρ (Ioo a b ×ˢ Ω) :=
     ((densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
       (prod_mono hreg (hΩs.trans (image_mono interior_subset)))).of_le (by simp)

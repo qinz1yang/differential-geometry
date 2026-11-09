@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -138,8 +139,8 @@ theorem exists_local_contDiffOn_solution_of_homogeneous_metric_divergence_equati
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hregion : Ioo c d ×ˢ Ω₀ ⊆ D.regular ×ˢ W :=
     prod_mono (Ioo_subset_Icc_self.trans ((Icc_subset_Icc hac.le hdb.le).trans hreg))
       (hsub.trans (subset_closure.trans hΩs))

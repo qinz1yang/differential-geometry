@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -61,7 +63,7 @@ private theorem metricCov_one (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (metricCov (I := I) g) (1 : WithTop ℕ∞) := by
   simpa [metricCov] using
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) g)
 
 end Defect

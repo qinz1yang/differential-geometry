@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -113,8 +114,8 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
     hPweak 1 (by omega) (Fin.cons i e) j
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
   have hΩW : closure Ω ⊆ W := hΩs
@@ -384,8 +385,8 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
   have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ W) :=
     (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
       (prod_mono Subset.rfl (image_mono interior_subset))

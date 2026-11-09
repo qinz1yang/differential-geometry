@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 public import DifferentialGeometry.Geometry.VectorField.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -177,7 +178,7 @@ private theorem leviCivita_warped_real_productField
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 w.1
   have hv : realProductField X v.2 p = v := Prod.ext hX rfl
   have hw : realProductField Z w.2 p = w := Prod.ext hZ rfl
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G
+  have hk := leviCivitaConnection_inner_eq_koszulScalar G
     (realProductField X v.2) (realProductField Y b) (realProductField Z w.2) p
     (realProductField X v.2).mdifferentiableAt
     (realProductField Y b).mdifferentiableAt
@@ -188,7 +189,7 @@ private theorem leviCivita_warped_real_productField
   change (1 / 2 : ℝ) * koszulScalar
     (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos) _ _ _ p = _
   rw [koszulScalar_warped_real]
-  have hbase := leviCivitaConnectionOfMetric_inner_eq_koszulScalar g X Y Z p.1
+  have hbase := leviCivitaConnection_inner_eq_koszulScalar g X Y Z p.1
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
   rw [hX, hZ] at hbase
   change g.inner p.1 ((LeviCivita g) Y p.1 v.1) w.1 = _ at hbase

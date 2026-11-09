@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -42,11 +43,11 @@ def closedCellPullbackMetricFamily :
   metric t := (g t).pullback (closedCellChartMap Φ c r)
     (contMDiff_closedCellChartMap Φ c hr.le hsource)
     (injective_mfderiv_closedCellChartMap Φ c hr hsource)
-  connection t := leviCivitaConnectionOfMetric
+  connection t := leviCivitaConnection
     ((g t).pullback (closedCellChartMap Φ c r)
       (contMDiff_closedCellChartMap Φ c hr.le hsource)
       (injective_mfderiv_closedCellChartMap Φ c hr hsource))
-  metricCompatible _ := leviCivitaConnectionOfMetric_isMetricCompatible _
+  metricCompatible _ := leviCivitaConnection_isMetricCompatible _
 
 omit [FiniteDimensional ℝ E] in
 @[simp]

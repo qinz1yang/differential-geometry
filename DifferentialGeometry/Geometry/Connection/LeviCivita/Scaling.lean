@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
@@ -8,7 +11,6 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -184,13 +186,38 @@ private theorem leviCivitaConnectionAt_scaleMetric
   simp [koszulNablaField_scaleMetric (I := I) c hc g]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem lcConn_scaleMetric
+omit [CompleteSpace E] in
+theorem lcConn_scaleMetric_apply
+    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
+    (Y : (p : M) → TangentSpace I p) (x : M)
+    (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
+    leviCivitaConnection (scaleMetric c hc g) Y x v =
+      leviCivitaConnection g Y x v := by
+  apply metricFlatLinear_injective g x
+  ext w
+  simp only [metricFlatLinear_apply]
+  let X := tangentConstAt (I := I) x v
+  have hX := mdifferentiableAt_tangentConstAt_self (I := I) x v
+  have hleft := leviCivitaConnection_inner_eq_koszulScalar_tangent
+    (scaleMetric c hc g) X Y x hX hY w
+  have hright := leviCivitaConnection_inner_eq_koszulScalar_tangent g X Y x hX hY w
+  simp only [X, tangentConstAt_self, scaleMetric_inner,
+    koszulScalar_scaleMetric] at hleft hright
+  apply mul_left_cancel₀ (ne_of_gt hc)
+  rw [hleft, hright]
+  ring
+
+omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] in
+theorem lcConn_scaleMetric [CompleteSpace E]
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) :
-    leviCivitaConnectionOfMetric (I := I) (scaleMetric (I := I) c hc g) =
-      leviCivitaConnectionOfMetric (I := I) g := by
+    leviCivitaConnection (I := I) (scaleMetric (I := I) c hc g) =
+      leviCivitaConnection (I := I) g := by
   ext Y x v
-  simp [leviCivitaConnectionOfMetric,
-    leviCivitaConnectionAt_scaleMetric (I := I) c hc g Y x]
+  by_cases hY : MDiffAt (T% Y) x
+  · exact lcConn_scaleMetric_apply c hc g Y x hY v
+  · simp [leviCivitaConnection, CovariantDerivative.leviCivitaConnection,
+      CovariantDerivative.leviCivitaAux, hY]
 
 end
 

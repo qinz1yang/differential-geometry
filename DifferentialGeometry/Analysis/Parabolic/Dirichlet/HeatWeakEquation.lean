@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ theorem integral_spacetime_test_of_heat_weak_solution
       dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q v) =
         (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
           (riemannianVolumeDensity q (g t) x *
-            laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+            laplacian (leviCivitaConnection (g t)) (g t)
               (fun y => v.toFun y / riemannianVolumeDensity q (g t) y) x -
             a t x * v.toFun x)
           ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
@@ -56,7 +57,7 @@ theorem integral_spacetime_test_of_heat_weak_solution
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) q ∂timeMeasure T) +
     (∫ t, (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
         (riemannianVolumeDensity q (g t) x *
-          laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+          laplacian (leviCivitaConnection (g t)) (g t)
             (fun y => φ (t, y) / riemannianVolumeDensity q (g t) y) x - a t x * φ (t, x))
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
       ∫ x, dirichletHsZeroEquivL2 q (f t) x * φ (t, x)
@@ -102,8 +103,8 @@ private theorem contMDiff_mul_volumeDensity_of_tsupport_subset
       (fun p : ℝ × M => riemannianVolumeDensity q (g p.1) p.2 * φ p) := by
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let ρ := fun p : ℝ × M => riemannianVolumeDensity q (g p.1) p.2
   let ψ := fun p : ℝ × M => ρ p * φ p
   have hρ := riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn (G := G) hG q
@@ -130,14 +131,14 @@ private theorem integral_heat_test_mul_volumeDensity
       (deriv (fun s => φ (s, x)) t + (1 / 2) * traceTimeDerivMetric (I := I_hs) g t x * φ (t, x))
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ∂timeMeasure T) +
     (∫ t, (∫ x, U t x *
-        (laplacian (leviCivitaConnectionOfMetric (g t)) (g t) (fun y => φ (t, y)) x - a t x * φ (t, x))
+        (laplacian (leviCivitaConnection (g t)) (g t) (fun y => φ (t, y)) x - a t x * φ (t, x))
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t)) +
       ∫ x, f t x * φ (t, x)
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ∂timeMeasure T) =
     (∫ t, ∫ x, U t x * deriv (fun s => ψ (s, x)) t
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) q ∂timeMeasure T) +
     (∫ t, (∫ x, U t x *
-        (riemannianVolumeDensity q (g t) x * laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+        (riemannianVolumeDensity q (g t) x * laplacian (leviCivitaConnection (g t)) (g t)
           (fun y => ψ (t, y) / riemannianVolumeDensity q (g t) y) x - a t x * ψ (t, x))
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
       ∫ x, f t x * ψ (t, x)
@@ -145,8 +146,8 @@ private theorem integral_heat_test_mul_volumeDensity
   intro ψ
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hgram := fun α i j => MetricFamilySmoothOn.chartGramMatrix_contDiffOn (G := G)
     hG (J := D.regular) Subset.rfl α i j
   apply congrArg₂ (fun b c : ℝ => b + c)
@@ -194,7 +195,7 @@ theorem integral_spacetime_test_evolving_volume_of_heat_weak_solution
       dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q v) =
         (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
           (riemannianVolumeDensity q (g t) x *
-            laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+            laplacian (leviCivitaConnection (g t)) (g t)
               (fun y => v.toFun y / riemannianVolumeDensity q (g t) y) x -
             a t x * v.toFun x)
           ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
@@ -207,7 +208,7 @@ theorem integral_spacetime_test_evolving_volume_of_heat_weak_solution
       (deriv (fun s => φ (s, x)) t + (1 / 2) * traceTimeDerivMetric (I := I_hs) g t x * φ (t, x))
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ∂timeMeasure T) +
     (∫ t, (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
-        (laplacian (leviCivitaConnectionOfMetric (g t)) (g t) (fun y => φ (t, y)) x -
+        (laplacian (leviCivitaConnection (g t)) (g t) (fun y => φ (t, y)) x -
           a t x * φ (t, x))
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t)) +
       ∫ x, dirichletHsZeroEquivL2 q (f t) x * φ (t, x)
@@ -262,7 +263,7 @@ theorem exists_local_dirichlet_heat_distribution_solution
                 ∂riemannianVolumeMeasure (I := I_hs) (M := M) q ∂timeMeasure T) +
               (∫ t, (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
                   (riemannianVolumeDensity q (g t) x *
-                    laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+                    laplacian (leviCivitaConnection (g t)) (g t)
                       (fun y => φ (t, y) / riemannianVolumeDensity q (g t) y) x - a t x * φ (t, x))
                   ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
                 ∫ x, dirichletHsZeroEquivL2 q (f₀ t) x * φ (t, x)
@@ -283,7 +284,7 @@ theorem exists_local_dirichlet_heat_distribution_solution
       dirichletHsNegOneEquivH1Dual q (u.deriv t) (smoothToH1ComplDirichlet q v) =
         (∫ x, dirichletHsZeroEquivL2 q (U₀ t) x *
           (riemannianVolumeDensity q (g t) x *
-            laplacian (leviCivitaConnectionOfMetric (g t)) (g t)
+            laplacian (leviCivitaConnection (g t)) (g t)
               (fun y => v.toFun y / riemannianVolumeDensity q (g t) y) x -
             a t x * v.toFun x)
           ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
@@ -324,7 +325,7 @@ theorem integral_spacetime_test_of_heat_timeH1
     (∫ t, ∫ x, H1ComplDirichletToLp q (u t) x * deriv (fun s => φ (s, x)) t
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) q ∂timeMeasure T) +
       (∫ t, (∫ x, H1ComplDirichletToLp q (u t) x *
-        (riemannianVolumeDensity q (g t) x * laplacian (leviCivitaConnectionOfMetric (g t))
+        (riemannianVolumeDensity q (g t) x * laplacian (leviCivitaConnection (g t))
           (g t) (fun y => φ (t, y) / riemannianVolumeDensity q (g t) y) x)
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) q) +
           ∫ x, f t x * φ (t, x) ∂riemannianVolumeMeasure (I := I_hs) (M := M) q
@@ -382,7 +383,7 @@ theorem integral_spacetime_test_evolving_volume_of_heat_timeH1
       (deriv (fun s => φ (s, x)) t + (1 / 2) * traceTimeDerivMetric (I := I_hs) g t x * φ (t, x))
       ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ∂timeMeasure T) +
       (∫ t, (∫ x, H1ComplDirichletToLp q (u t) x *
-        laplacian (leviCivitaConnectionOfMetric (g t)) (g t) (fun y => φ (t, y)) x
+        laplacian (leviCivitaConnection (g t)) (g t) (fun y => φ (t, y)) x
         ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t)) +
           ∫ x, f t x * φ (t, x) ∂riemannianVolumeMeasure (I := I_hs) (M := M) (g t)
             ∂timeMeasure T) = 0 := by

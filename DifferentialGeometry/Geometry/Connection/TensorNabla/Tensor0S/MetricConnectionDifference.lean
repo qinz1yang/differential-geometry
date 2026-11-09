@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -65,7 +66,7 @@ theorem metricNabla0S_self (g : SmoothRiemannianMetric I M) :
   classical
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) (metricCov (I := I) g) g :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
   refine DFunLike.ext _ _ fun x => ?_
   have hfib : metricNabla0S (I := I) g (metricTensorField (I := I) g) x = 0 := by

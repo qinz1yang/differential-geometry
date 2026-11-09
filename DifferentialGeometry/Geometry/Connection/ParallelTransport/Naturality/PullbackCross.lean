@@ -467,7 +467,7 @@ private theorem covAlong_mapCross_zero
     ← (trivializationAt F (TangentSpace (J)) (b)).symmL_continuousLinearMapAt (R := ℝ) hbBase
       (covDerivAlong (I := J) g delta W t), hleftCoord, hrightCoord]
 
-omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] [CompleteSpace E] in
 theorem covAlong_mapCrossAt
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
@@ -528,7 +528,7 @@ theorem covAlong_mapCrossAt
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (Y (gamma s))) t := by
       simp [delta, Ypush]
 
-omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] [CompleteSpace E] in
 theorem covAlong_mapCross
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold J N]
@@ -545,7 +545,7 @@ theorem covAlong_mapCross
         (fun s => mfderiv I J (Phi : M → N) (gamma s) (Y (gamma s))) t :=
   covAlong_mapCrossAt (I := I) (J := J) g Phi gamma Y t hgamma.contMDiffAt
 
-omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] [CompleteSpace E] in
 theorem covAlong_natCrossAt
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]
@@ -659,7 +659,7 @@ theorem covAlong_natCrossAt
         (fun s => Ymap s + Rmap s) t := htargetAdd.symm
     _ = covDerivAlong (I := J) g delta Vmap t := by rw [htarget]
 
-omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] [CompleteSpace E] in
 theorem covAlong_natCross
     [I.Boundaryless]
     [T2Space M] [BoundarylessManifold I M]

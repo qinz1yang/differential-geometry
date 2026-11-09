@@ -16,6 +16,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Heat.Product
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
 public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -330,7 +331,7 @@ private theorem hamiltonTestW_normSq_gradient_eq_zero
       cotangentSharp_gen_mdiffAt (I := I) g hcomp x
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa only [cov, g, metricCov] using
-      leviCivitaConnectionOfMetric_isMetricCompatible
+      leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric clock.time)
   have hreal : TotalNabla0SRealizes 1 cov (W clock.time) nablaW := by
     simpa only [cov, g, nablaW, flowG, SolutionFamily.connection, metricCov] using
@@ -462,7 +463,7 @@ theorem hamilton_harnack_block_exact_evolution
       (metricCov (I := I) (M := M) (S.base.metric clock.time))
       (S.base.metric clock.time) := by
     simpa [metricCov] using
-      leviCivitaConnectionOfMetric_isMetricCompatible
+      leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric clock.time)
   obtain ⟨U, U_tensor, W, hU_tensor, _, _, hUvalue, hWvalue,
       hDW, hDU, hUtime, hWtime⟩ :=
@@ -1739,7 +1740,7 @@ private theorem hamilton_perturbed_harnack_block_exact_evolution
       (metricCov (I := I) (M := M) (S.base.metric clock.time))
       (S.base.metric clock.time) := by
     simpa [metricCov] using
-      leviCivitaConnectionOfMetric_isMetricCompatible
+      leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric clock.time)
   obtain ⟨U, U_tensor, W, hU_tensor, hUjoint, hWjoint, hUvalue, hWvalue,
       hDW, hDU, hUtime, hWtime⟩ :=
@@ -4059,7 +4060,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
         (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) := by
     intro t
     simpa only [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible
+      (leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric t))
   have hstrictSupport : ∀ t, t ∈ Set.Ioc (origin + eta) stop →
       (∀ x z, 0 ≤ hamiltonPerturbedHarnackQuadraticValue

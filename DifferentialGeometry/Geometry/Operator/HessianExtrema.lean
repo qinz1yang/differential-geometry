@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTra
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Topology.Manifold.Curve
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -38,7 +39,7 @@ theorem hessFun_apply_self_nonneg_at_spatial_min
     (I := I) (Connection.LeviCivita (I := I) g) g
       (by
         simpa [Connection.LeviCivita] using
-          (Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+          (Connection.leviCivitaConnection_isMetricCompatible
             (I := I) g))
       hmin BoundarylessManifold.isInteriorPoint
       (hf.mdifferentiable (by simp) x)

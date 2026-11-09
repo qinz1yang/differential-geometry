@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -43,8 +45,8 @@ noncomputable def solutionRicField
     Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
   CovariantDerivative.ricciSection (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) (S.family.metric t))
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection (I := I) (S.family.metric t))
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) (S.family.metric t))
 
 noncomputable def solutionEvolutionField
@@ -62,8 +64,8 @@ theorem solutionRicField_eq_ricciAt
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
     (solutionRicField (I := I) S t) x = S.ricciAt t x := by
   have h := CovariantDerivative.ricciSection_apply (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) (S.family.metric t))
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection (I := I) (S.family.metric t))
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) (S.family.metric t)) x
   exact h
 

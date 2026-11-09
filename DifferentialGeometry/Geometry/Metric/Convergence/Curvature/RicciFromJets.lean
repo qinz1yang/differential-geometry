@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -131,8 +133,8 @@ private lemma towerStep_rep_split
           + ∑ a : Fin (p + 2),
               sRep gRef x A0 p
                 (Function.update W a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) σ (W a))) z := by
   funext z
   simp only [sRep, writtenInExtChartAt_real_apply, towerStep]
@@ -169,8 +171,8 @@ private lemma sRep_pd2_val
         + ∑ a : Fin 2,
             towerStep (I := I) gRef A0 0
               (Function.update W a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) σm (W a))) σmm x := by
   have hαtarget : extChartAt I x x ∈ (extChartAt I x).target :=
     (extChartAt I x).map_source (mem_extChartAt_source (I := I) x)
@@ -186,8 +188,8 @@ private lemma sRep_pd2_val
   set correction : Fin 2 → (E → Real) := fun a =>
     sRep gRef x A0 0
       (Function.update W a
-        (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+        (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+          (leviCivitaConnection_contMDiffCovariantDerivative
             (I := I) gRef) σm (W a))) with hcorr
   have hsplit := towerStep_rep_split gRef x A0 0 W σm
   have hsplit' : writtenInExtChartAt I 𝓘(Real, Real) x
@@ -229,8 +231,8 @@ private lemma sRep_pd2_val
           + ∑ a : Fin 2,
               towerStep (I := I) gRef A0 0
                 (Function.update W a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) σm (W a))) σmm x := by
         rw [show fderiv Real (sRep gRef x A0 1 (Fin.cons σm W)) (extChartAt I x x)
               ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
@@ -289,7 +291,7 @@ private lemma towVal_le
       ∀ T : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (p + 2) x,
         |T (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
           C * Real.sqrt (normSq0S (I := I) gRef x (p + 2) T) :=
     fun a => eval_le gRef x (p + 2) _
@@ -312,7 +314,7 @@ private lemma towVal_le
             (covDerivOfField (I := I) gRef A0 p x
                 - covDerivOfField (I := I) gRef A0' p x)
               (Function.update (fun b : Fin (p + 2) => W b x) a
-                (((leviCivitaConnectionOfMetric (I := I) gRef)
+                (((leviCivitaConnection (I := I) gRef)
                   (fun r : M => W a r) x) (σ x))) := by
     have htop :
         (covDerivOfField (I := I) gRef A0 (p + 1) x
@@ -326,15 +328,15 @@ private lemma towVal_le
         (covDerivOfField (I := I) gRef A0 p x
             - covDerivOfField (I := I) gRef A0' p x)
           (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x))) =
         covDerivOfField (I := I) gRef A0 p x
             (Function.update (fun b : Fin (p + 2) => W b x) a
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                 (fun r : M => W a r) x) (σ x)))
           - covDerivOfField (I := I) gRef A0' p x
             (Function.update (fun b : Fin (p + 2) => W b x) a
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                 (fun r : M => W a r) x) (σ x))) := rfl
     rw [htop]
     simp_rw [hslot]
@@ -350,7 +352,7 @@ private lemma towVal_le
         (covDerivOfField (I := I) gRef A0 p x
             - covDerivOfField (I := I) gRef A0' p x)
           (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
       (∑ a : Fin (p + 2), Ca a) * d0 := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -384,7 +386,7 @@ private lemma towVal_le'
       ∀ T : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (p + 2) x,
         |T (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
           C * Real.sqrt (normSq0S (I := I) gRef x (p + 2) T) :=
     fun a => eval_le gRef x (p + 2) _
@@ -404,7 +406,7 @@ private lemma towVal_le'
   have h2 : |∑ a : Fin (p + 2),
         (covDerivOfField (I := I) gRef A0 p x)
           (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
       (∑ a : Fin (p + 2), Ca a) * d0 := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -558,8 +560,8 @@ private lemma gram_pd2_eq
         + ∑ a : Fin 2,
             towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
               (Function.update ![σs i, σs j] a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x := by
   have hg := gram_germ gRef x u i j (σs i) (σs j) (hσs i) (hσs j)
   have hpd : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j)
@@ -678,13 +680,13 @@ private lemma gram2_le
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
         |towerStep (I := I) gRef A0 0
             (Function.update ![σs t.1.2.1, σs t.1.2.2] t.2
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs t.1.1.2) (![σs t.1.2.1, σs t.1.2.2] t.2))) (σs t.1.1.1) x
           - towerStep (I := I) gRef A0' 0
               (Function.update ![σs t.1.2.1, σs t.1.2.2] t.2
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) (σs t.1.1.2) (![σs t.1.2.1, σs t.1.2.2] t.2))) (σs t.1.1.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
               (covDerivOfField (I := I) gRef A0 (0 + 1) x
@@ -712,25 +714,25 @@ private lemma gram2_le
   have hsplit : T1 + (∑ a : Fin 2,
         towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x)
       - (T1' + ∑ a : Fin 2,
           towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
             (Function.update ![σs i, σs j] a
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x)
       = (T1 - T1') + ∑ a : Fin 2,
           (towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
               (Function.update ![σs i, σs j] a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x
             - towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
                 (Function.update ![σs i, σs j] a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x) := by
     rw [Finset.sum_sub_distrib]
     ring
@@ -751,13 +753,13 @@ private lemma gram2_le
   have h0 : ∀ a : Fin 2,
       |towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x
         - towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
             (Function.update ![σs i, σs j] a
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x| ≤
       C0 (((mm, m), i, j), a) * (dN1 + dN0) := by
     intro a
@@ -775,13 +777,13 @@ private lemma gram2_le
   have hsum0 : |∑ a : Fin 2,
       (towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x
         - towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
             (Function.update ![σs i, σs j] a
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x)| ≤
       (∑ a : Fin 2, C0 (((mm, m), i, j), a)) * (dN1 + dN0) := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -985,8 +987,8 @@ theorem gramJet_le_covNorm
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
         |towerStep (I := I) gRef A0 0
             (Function.update ![σs t.1.2.1, σs t.1.2.2] t.2
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs t.1.1.2) (![σs t.1.2.1, σs t.1.2.2] t.2))) (σs t.1.1.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
               (covDerivOfField (I := I) gRef A0 (0 + 1) x))
@@ -1048,8 +1050,8 @@ theorem gramJet_le_covNorm
     have h0 : |∑ a : Fin 2,
         towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x| ≤
         (∑ a : Fin 2, K0 (((mm, m), i, j), a))
           * (metricCovDerivNorm (I := I) 1 u gRef x
@@ -1083,8 +1085,8 @@ theorem gramJet_le_covNorm
           + |∑ a : Fin 2,
               towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
                 (Function.update ![σs i, σs j] a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x|
         ≤ K2 ((mm, m), i, j) * (metricCovDerivNorm (I := I) 2 u gRef x
               + metricCovDerivNorm (I := I) 1 u gRef x)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -74,10 +75,10 @@ theorem covDerivConnectionDifference_contMDiff
         (fun b => W b) (fun b => X b) (fun b => Y b) p)) := by
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (LeviCivita (I := I) g₂) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (LeviCivita (I := I) g₁) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g₁
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   have hcast : ∀ (S : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun b => S b)) := by
     intro S
@@ -313,12 +314,12 @@ theorem mixed_sub_eq_pal
   have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (LeviCivita (I := I) gB)
       (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) gB
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (LeviCivita (I := I) g₀)
       (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g₀
   have hR₁ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (fun p : M =>

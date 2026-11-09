@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.PullbackMetric
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 

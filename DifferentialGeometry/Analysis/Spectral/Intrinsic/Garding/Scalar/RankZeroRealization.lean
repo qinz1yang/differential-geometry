@@ -36,6 +36,8 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -265,7 +267,7 @@ theorem grad2_repr_diag
       hessianSec (I := I) (LeviCivita (I := I) g)
         (by
           simpa [LeviCivita] using
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g))
         (reprScalar0 (I := I) (M := M) v hv)
         (reprScalar0_smooth (I := I) (M := M) v hv) x
@@ -273,7 +275,7 @@ theorem grad2_repr_diag
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (LeviCivita (I := I) g) ∞ := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let m0 : Fin 0 → TangentSpace I x := fun i => Fin.elim0 i
   have hslots :

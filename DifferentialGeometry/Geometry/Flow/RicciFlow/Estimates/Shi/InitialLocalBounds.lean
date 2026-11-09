@@ -28,7 +28,7 @@ theorem nablaKRm04NormSqIntrinsic_timeShift {D : RealTimeInterval}
   rw [nablaKRm_eq_iterCov, nablaKRm_eq_iterCov]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompleteSpace E] in
 theorem parabolicOperatorWithDrift_timeShift {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (F : ℝ → M → ℝ)
     {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)

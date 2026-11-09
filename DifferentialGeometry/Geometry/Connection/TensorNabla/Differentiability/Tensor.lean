@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
@@ -872,7 +874,7 @@ theorem abstractHessian_symm
     {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (v w : TangentSpace I x) :
     abstractHessian (I := I) g f x v w = abstractHessian (I := I) g f x w v := by
   have htf : IsTorsionFree (I := I) (LeviCivita (I := I) g) :=
-    leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+    leviCivitaConnection_isTorsionFree (I := I) g
   have hx_int : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
     (I.isInteriorPoint_iff (x := x)).mp BoundarylessManifold.isInteriorPoint
   have h := hessian_symm_of_torsionFree_at (I := I) (LeviCivita (I := I) g) htf hf hx_int v w

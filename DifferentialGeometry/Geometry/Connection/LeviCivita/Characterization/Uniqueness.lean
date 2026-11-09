@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterizati
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 

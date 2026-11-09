@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
 public import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MixedWeakPartial
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -152,8 +153,8 @@ theorem exists_local_mixed_weak_partial_trees_of_metric_divergence_equation
   have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ W) :=
     (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
       (prod_mono Subset.rfl (image_mono interior_subset))

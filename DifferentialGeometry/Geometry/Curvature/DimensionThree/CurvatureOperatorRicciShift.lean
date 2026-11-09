@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -33,7 +34,7 @@ private theorem metric_traceData
       (metricRm04At g x) B := by
   have hLower :=
     rm04LowersRm13At_of_realizes
-      g (leviCivitaConnectionOfMetric g)
+      g (leviCivitaConnection g)
       (metricRm13 g) (metricRm04 g)
       (metricCurvatureSections g).rm13Realizes
       (metricCurvatureSections g).rm04Realizes x

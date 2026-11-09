@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Connection.Convergence.PointwiseBound
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -238,8 +239,8 @@ private theorem lcDiff_covOne_le
     Real.sqrt
         (Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-            (leviCivitaConnectionOfMetric (I := I) h)
-            (leviCivitaConnectionOfMetric (I := I) g) x)) ≤
+            (leviCivitaConnection (I := I) h)
+            (leviCivitaConnection (I := I) g) x)) ≤
       (3 / 2 : ℝ) * (Real.sqrt (C ^ 3) * metricCovDerivNorm (I := I) 1 h g x) := by
   classical
   obtain ⟨_, basis, hhinv, _, _, _⟩ :=
@@ -255,11 +256,11 @@ theorem connectionDifference_gJet_le
     {x : M} (hx : x ∈ K) (w u : TangentSpace I x) :
     Real.sqrt (g₂.inner x
         ((CovariantDerivative.difference
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x u) w)
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x u) w)
         ((CovariantDerivative.difference
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x u) w)) ≤
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x u) w)) ≤
       (3 / 2 * Λ ^ 3 * Λ') *
         Real.sqrt (g₂.inner x w w) * Real.sqrt (g₂.inner x u u) := by
   classical
@@ -309,8 +310,8 @@ theorem covDerivConnectionDifference_g1_le
               (metricCovDeriv (I := I) g₁ g₂ 1 x)) *
             Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
               (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-                (leviCivitaConnectionOfMetric (I := I) g₁)
-                (leviCivitaConnectionOfMetric (I := I) g₂) x))) *
+                (leviCivitaConnection (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) x))) *
         Real.sqrt (g₁.inner x v v) * Real.sqrt (g₁.inner x w w) *
           Real.sqrt (g₁.inner x u u) := by
   classical
@@ -389,13 +390,13 @@ theorem covDerivConnectionDifference_g1_le
   have hSA : Real.sqrt (g₁.inner x Avec Avec) ≤
       Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+            (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) x)) *
         Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u) := by
     rw [hAvec]
     exact Tensor0SBundle.connectionDifferenceVec_norm_le (I := I) g₁
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) w u
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) w u
   have hBB_nn : 0 ≤ g₁.inner x B B := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₁ x B
   have hBBsq : g₁.inner x B B = Real.sqrt (g₁.inner x B B) ^ 2 := (Real.sq_sqrt hBB_nn).symm
   rw [hBBsq] at hkos
@@ -407,8 +408,8 @@ theorem covDerivConnectionDifference_g1_le
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 3 (metricCovDeriv (I := I) g₁ g₂ 1 x)) *
           Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
             (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+              (leviCivitaConnection (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) x)) *
         (Real.sqrt (g₁.inner x v v) * Real.sqrt (g₁.inner x w w) *
           Real.sqrt (g₁.inner x u u) * Real.sqrt (g₁.inner x B B)) := by
     refine le_trans hT4 ?_
@@ -418,8 +419,8 @@ theorem covDerivConnectionDifference_g1_le
           Real.sqrt (g₁.inner x v v) *
             (Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
                 (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-                  (leviCivitaConnectionOfMetric (I := I) g₁)
-                  (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+                  (leviCivitaConnection (I := I) g₁)
+                  (leviCivitaConnection (I := I) g₂) x)) *
               Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u)) *
             Real.sqrt (g₁.inner x B B) :=
       mul_le_mul_of_nonneg_right
@@ -429,8 +430,8 @@ theorem covDerivConnectionDifference_g1_le
             (Real.sqrt (g₁.inner x v v) *
               (Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
                   (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-                    (leviCivitaConnectionOfMetric (I := I) g₁)
-                    (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
+                    (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) x)) *
                 Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u)) *
               Real.sqrt (g₁.inner x B B)) :=
           mul_le_mul_of_nonneg_left hstep (Real.sqrt_nonneg _)
@@ -451,8 +452,8 @@ theorem covDerivConnectionDifference_g1_le
                       (metricCovDeriv (I := I) g₁ g₂ 1 x)) *
                     Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
                       (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-                        (leviCivitaConnectionOfMetric (I := I) g₁)
-                        (leviCivitaConnectionOfMetric (I := I) g₂) x)))) *
+                        (leviCivitaConnection (I := I) g₁)
+                        (leviCivitaConnection (I := I) g₂) x)))) *
               (Real.sqrt (g₁.inner x v v) * Real.sqrt (g₁.inner x w w) *
                 Real.sqrt (g₁.inner x u u))) := by
       linarith only [hkos, hT1, hT2, hT3, hT4', habs1, habs2, habs3, habs4]
@@ -513,8 +514,8 @@ theorem covDerivConnectionDifference_gJet_le
       (mul_nonneg hLnn (Real.sqrt_nonneg _))
   have hNA : Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
         (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g₁)
-          (leviCivitaConnectionOfMetric (I := I) g₂) x)) ≤
+          (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂) x)) ≤
       3 / 2 * (Λ * Real.sqrt Λ * Λ') := by
     have h := lcDiff_covOne_le (I := I) g₂ g₁ hEq hx
     rw [hs3] at h
@@ -528,16 +529,16 @@ theorem covDerivConnectionDifference_gJet_le
     (metricCovDeriv (I := I) g₁ g₂ 1 x)) := Real.sqrt_nonneg _
   have hNAnn : (0 : ℝ) ≤ Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
     (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) := Real.sqrt_nonneg _
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) := Real.sqrt_nonneg _
   set M2 := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 4
     (metricCovDeriv (I := I) g₁ g₂ 2 x)) with hM2def
   set M1 := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₁ x 3
     (metricCovDeriv (I := I) g₁ g₂ 1 x)) with hM1def
   set NA := Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
     (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNAdef
+      (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x)) with hNAdef
   set B : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₂ g₁
       (smoothExtensionTangent (I := I) x v)

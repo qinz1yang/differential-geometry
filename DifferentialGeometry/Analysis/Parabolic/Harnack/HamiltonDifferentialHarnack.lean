@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Bilinear
 public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -385,7 +386,7 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
     { metric := fun _ => g
       connection := fun _ => LeviCivita (I := I) g
       metricCompatible := fun _ =>
-        leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g }
+        leviCivitaConnection_isMetricCompatible (I := I) g }
   have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
     simp [Gfam]
   have hq_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (q s) := by
@@ -796,7 +797,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     { metric := fun _ => g
       connection := fun _ => LeviCivita (I := I) g
       metricCompatible := fun _ =>
-        leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g }
+        leviCivitaConnection_isMetricCompatible (I := I) g }
   have hFTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
       DifferentiableAt ℝ (fun τ' : ℝ => F τ' x₀) s := by
     intro s hs x₀

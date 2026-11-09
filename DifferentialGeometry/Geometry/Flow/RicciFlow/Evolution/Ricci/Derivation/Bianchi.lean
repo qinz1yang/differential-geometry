@@ -298,7 +298,7 @@ theorem DifferentiatedContractedBianchiInFrame.of_local_cover
   exact h t x (hcover x) i j
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

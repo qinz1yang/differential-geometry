@@ -57,6 +57,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.IntermediateValue
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -116,14 +117,14 @@ theorem leviCivita_verticalField (p : SpatialNeckCylinder) (v : TangentSpace CI 
     (LeviCivita sphericalProductModelMetric) verticalField p v = 0 := by
   have h := leviCivita_productVectorField_apply gS (DifferentialGeometry.euclideanMetric (E := ℝ))
     0 lineUnitField p v
-  rw [sphericalProductModelMetric_eq_prod, LeviCivita_eq_leviCivitaConnectionOfMetric]
-  change leviCivitaConnectionOfMetric ((gS).prod (DifferentialGeometry.euclideanMetric (E := ℝ)))
+  rw [sphericalProductModelMetric_eq_prod, LeviCivita_eq_leviCivitaConnection]
+  change leviCivitaConnection ((gS).prod (DifferentialGeometry.euclideanMetric (E := ℝ)))
     (VectorField.productVectorField 0 lineUnitField) p v = 0
   rw [h]
   refine Prod.ext ?_ ?_
-  · change leviCivitaConnectionOfMetric gS ((0 : ContMDiffSection (𝓡 2) E2 ∞
+  · change leviCivitaConnection gS ((0 : ContMDiffSection (𝓡 2) E2 ∞
       (TangentSpace (𝓡 2) : SpatialNeckSphere → Type _)) : _) p.1 v.1 = 0
-    rw [ContMDiffSection.coe_zero, ← LeviCivita_eq_leviCivitaConnectionOfMetric,
+    rw [ContMDiffSection.coe_zero, ← LeviCivita_eq_leviCivitaConnection,
       CovariantDerivative.zero]
     rfl
   · exact leviCivita_lineUnitField p.2 v.2

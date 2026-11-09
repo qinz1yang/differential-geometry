@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
 public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 public import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -122,7 +123,7 @@ private theorem sum_hessian_diag
       laplacian (I := I) (LeviCivita (I := I) g) g f x := by
   have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hreal := scalarLap_smooth (I := I) (M := M)
     (LeviCivita (I := I) g)
     (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)

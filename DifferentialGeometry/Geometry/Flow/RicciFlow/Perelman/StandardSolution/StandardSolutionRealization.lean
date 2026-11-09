@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricFamilyRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarFamilyRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartGramRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -49,7 +51,7 @@ theorem PartialStandardSolution.isSolutionOn (S : PartialStandardSolution) :
       ricciNormSpace := ?_
       ricciNormGrad := ?_ }
   · intro t
-    exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (S.metric t.val)
+    exact leviCivitaConnection_contMDiffCovariantDerivative (S.metric t.val)
   · intro t x v w
     have ht : t.val ∈ S.domain :=
       (lifetimeInterval S.lifetime S.lifetime_pos).regular_subset t.property

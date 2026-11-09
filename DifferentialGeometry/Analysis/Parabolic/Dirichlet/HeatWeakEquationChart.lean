@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.Prod
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -124,8 +125,8 @@ private theorem integral_chart_test_of_heat_timeH1
   intro x ρ A
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let Ψ := fun p : ℝ × M => chartPullback I_hs α (fun y => φ (p.1, y)) p.2
   have hΩt : Ω ⊆ Sobolev.Chart.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
@@ -250,8 +251,8 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
   intro ρ A x U V F ν
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let : IsFiniteMeasure (volume.restrict Ω) := by
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]

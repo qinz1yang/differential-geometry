@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -121,20 +122,20 @@ theorem metricCovDeriv_restrictOpen_apply
             (∑ p : Fin (a + 2),
               metricCovDeriv (I := I) hU refU a x
                 (Function.update (fun q : Fin (a + 2) => VU q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) refU)
+                  (((leviCivitaConnection (I := I) refU)
                       (fun y : U => VU p y) x) (XU x)))) =
               ∑ p : Fin (a + 2),
                 metricCovDeriv (I := I) h gRef a (x : M)
                   (Function.update (fun q : Fin (a + 2) => V q (x : M)) p
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                         (fun y : M => V p y) (x : M)) (X (x : M)))) := by
           apply Finset.sum_congr rfl
           intro p _
           set covU : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) refU)
+            ((leviCivitaConnection (I := I) refU)
               (fun y : U => VU p y) x) (XU x) with hcovU_def
           set covM : TangentSpace I (x : M) :=
-            ((leviCivitaConnectionOfMetric (I := I) gRef)
+            ((leviCivitaConnection (I := I) gRef)
               (fun y : M => V p y) (x : M)) (X (x : M)) with hcovM_def
           have hcov : covU = covM := by
             have hcov' :=

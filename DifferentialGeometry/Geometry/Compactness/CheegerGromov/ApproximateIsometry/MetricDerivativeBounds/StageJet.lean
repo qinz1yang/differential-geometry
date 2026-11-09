@@ -7,6 +7,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import Mathlib.RingTheory.Flat.TorsionFree
 import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -68,7 +69,7 @@ private theorem metricNorm_le_basis_comp
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
           (fun i _ ↦ e i)
           (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ e i)
             (constantBasis_isLocalFrameOn V e) y)
@@ -240,7 +241,7 @@ private theorem normal_christoffel
       (z : V) (hco : IsCoercive (normalCoordMetric (I := I) Y x (z : E)))
       (i j m : Fin (Module.finrank Real E)),
       Tensor.Coordinates.christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
             ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V))
           (fun q (y : V) => (show TangentSpace 𝓘(Real, E) y from e q))
           (constantBasis_isLocalFrameOn V e) z i j m =
@@ -274,10 +275,10 @@ private theorem normal_christoffel
     (constantModelVectorFieldSection (E := E) (e j)) z (e i)
   rw [hfield] at hres
   have hres' :
-      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
+      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
           ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V)
           (frame j) z) (e i)) =
-        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
+        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
           (normalTotal (I := I) Y x) (fun _ : E => e j) (z : E)) (e i)) := by
     have hconst : (fun y : E => (constantModelVectorFieldSection (E := E) (e j)) y) =
         fun _ : E => e j := by
@@ -287,7 +288,7 @@ private theorem normal_christoffel
     rw [hconst] at hres
     simpa only [DifferentialGeometry.Geometry.Curvature.metricCov, frame] using hres
   have hcov :
-      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
+      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
           ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V)
           (frame j) z) (frame i z)) =
         MetricKoszul.koszulVec hco
@@ -568,7 +569,7 @@ private theorem local_norm_le
       frame Set.univ := constantBasis_isLocalFrameOn V e
   have hchrEq :
       (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) gv) frame hframe w) =
         fun (w : V) ↦ Gamma (w : E) := by
     funext w i j m
@@ -601,7 +602,7 @@ private theorem local_norm_le
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ e i)
         (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ e i)
           (constantBasis_isLocalFrameOn V e) w)

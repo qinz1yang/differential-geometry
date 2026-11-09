@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -31,7 +33,7 @@ def emptyClosedSlab (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
         intro Idx _ frame U hframe i j q hq
         exact isEmptyElim q.2 }
     smoothConnection := fun _ =>
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivative g
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative g
     equation := fun _ x => isEmptyElim x
     scalarCont := fun q _ => isEmptyElim q.2
     scalarTime := fun _ _ x => isEmptyElim x

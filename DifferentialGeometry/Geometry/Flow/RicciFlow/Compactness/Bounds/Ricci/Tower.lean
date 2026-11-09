@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodF
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -212,27 +214,27 @@ private theorem perDomain_bound
           Real.sqrt (Tensor0SBundle.normSq0S (I := I) g z (2 + s)
             (iterCov (I := I) g 2
               (CovariantDerivative.ricciSection (I := I) (M := M)
-                (leviCivitaConnectionOfMetric (I := I) g)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                (leviCivitaConnection (I := I) g)
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                   (I := I) (M := M) g)) s z)) ≤ KShi) →
         ∀ x ∈ w,
           compL2 (iterCovComp (I := I)
               (fun a y' => e₀.localFrame basisE a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => e₀.localFrame basisE a y'')
                 ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
               (frameComp0S (I := I)
                 (CovariantDerivative.ricciSection (I := I) (M := M)
-                  (leviCivitaConnectionOfMetric (I := I) g)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                  (leviCivitaConnection (I := I) g)
+                  (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g))
                 (fun a y' => e₀.localFrame basisE a y')) N x) ≤
             (ricCompC (Module.finrank Real E) N Bmax Cg KShi).1 *
               compL2 (iterCovComp (I := I)
               (fun a y' => e₀.localFrame basisE a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => e₀.localFrame basisE a y'')
                 ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
               (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -248,7 +250,7 @@ private theorem perDomain_bound
     ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub)
     (fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub)
     (fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     (ricInvC (Module.finrank Real E) Bmax) (ricKg N Cg) c
@@ -257,12 +259,12 @@ private theorem perDomain_bound
   have haN := aN_component_bound (r₀ := 2) (rg := 2) (I := I) hwopen
     (fun a y' => e₀.localFrame basisE a y')
     (fun y' => christoffelSymbolInFrame
-      (leviCivitaConnectionOfMetric (I := I) gRef)
+      (leviCivitaConnection (I := I) gRef)
       (fun a y'' => e₀.localFrame basisE a y'')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
     (fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub)
     (fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     N hN (ricDBound (Module.finrank Real E) N Bmax Cg)
@@ -272,11 +274,11 @@ private theorem perDomain_bound
   intro g hequivW hmcd hShiPt x hx
   have hchrGw : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (leviCivitaConnectionOfMetric (I := I) g)
+        (leviCivitaConnection (I := I) g)
         (fun a y'' => e₀.localFrame basisE a y'')
         ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y d i j) w :=
     fun d i j => ((lcChrist_e_mdiffOn e₀ g basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) g)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
   have hgsmW := fun k => (gCompField_mdiffOn e₀ g basisE k).mono hwsub
@@ -298,7 +300,7 @@ private theorem perDomain_bound
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -320,7 +322,7 @@ private theorem perDomain_bound
     calc compL2 (iterCovComp (I := I)
           (fun a y' => e₀.localFrame basisE a y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -336,16 +338,16 @@ private theorem perDomain_bound
       compL2 (iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (christoffelDifferenceField
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) c z) ≤
       ricDBound (Module.finrank Real E) N Bmax Cg c := by
@@ -356,7 +358,7 @@ private theorem perDomain_bound
     have hnn : (0 : Real) ≤ compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -368,23 +370,23 @@ private theorem perDomain_bound
       compL2 (iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (christoffelDifferenceField
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) (N - 1) z) ≤
       ricCL (Module.finrank Real E) N Bmax Cg (N - 1) *
         (1 + compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -398,20 +400,20 @@ private theorem perDomain_bound
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) g)
+          (leviCivitaConnection (I := I) g)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I)
           (CovariantDerivative.ricciSection (I := I) (M := M)
-            (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g))
           (fun a y' => e₀.localFrame basisE a y')) s z) ≤ ricShiC N Bmax KShi := by
     intro z hz s hsN
     have htow := compL2_tower_le (I := I) g gRef
       (CovariantDerivative.ricciSection (I := I) (M := M)
-        (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g))
       (fun a y' => e₀.localFrame basisE a y')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) hwopen hz
@@ -420,55 +422,55 @@ private theorem perDomain_bound
       hBmax1 (fun v => ⟨(hequivW z hz v).2.1, (hequivW z hz v).2.2⟩)
       (iterCov (I := I) g 2
         (CovariantDerivative.ricciSection (I := I) (M := M)
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (M := M) g)) s z)).2
     rw [zpow_natCast] at hswap
     have hnn := normSq0S_nonneg' (I := I) g z (2 + s)
       (iterCov (I := I) g 2
         (CovariantDerivative.ricciSection (I := I) (M := M)
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (M := M) g)) s z)
     have hsqv := hShiPt z hz s hsN
     have hval : Tensor0SBundle.normSq0S (I := I) g z (2 + s)
         (iterCov (I := I) g 2
           (CovariantDerivative.ricciSection (I := I) (M := M)
-            (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g)) s z) ≤ KShi ^ 2 := by
       calc Tensor0SBundle.normSq0S (I := I) g z (2 + s)
             (iterCov (I := I) g 2
               (CovariantDerivative.ricciSection (I := I) (M := M)
-                (leviCivitaConnectionOfMetric (I := I) g)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                (leviCivitaConnection (I := I) g)
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                   (I := I) (M := M) g)) s z)
           = Real.sqrt (Tensor0SBundle.normSq0S (I := I) g z (2 + s)
               (iterCov (I := I) g 2
                 (CovariantDerivative.ricciSection (I := I) (M := M)
-                  (leviCivitaConnectionOfMetric (I := I) g)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                  (leviCivitaConnection (I := I) g)
+                  (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g)) s z)) ^ 2 := (Real.sq_sqrt hnn).symm
         _ ≤ KShi ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqv 2
     have hBp : (0 : Real) ≤ Bmax ^ (2 + s) := by positivity
     have hgRefBound : Tensor0SBundle.normSq0S (I := I) gRef z (2 + s)
         (iterCov (I := I) g 2
           (CovariantDerivative.ricciSection (I := I) (M := M)
-            (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g)) s z) ≤ Bmax ^ (2 + s) * KShi ^ 2 :=
       le_trans hswap (mul_le_mul_of_nonneg_left hval hBp)
     have hsqrtBound : Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z (2 + s)
         (iterCov (I := I) g 2
           (CovariantDerivative.ricciSection (I := I) (M := M)
-            (leviCivitaConnectionOfMetric (I := I) g)
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection (I := I) g)
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g)) s z)) ≤ Bmax ^ (2 + s) * KShi := by
       calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z (2 + s)
             (iterCov (I := I) g 2
               (CovariantDerivative.ricciSection (I := I) (M := M)
-                (leviCivitaConnectionOfMetric (I := I) g)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                (leviCivitaConnection (I := I) g)
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                   (I := I) (M := M) g)) s z))
           ≤ Real.sqrt (Bmax ^ (2 + s) * KShi ^ 2) := Real.sqrt_le_sqrt hgRefBound
         _ = Real.sqrt (Bmax ^ (2 + s)) * Real.sqrt (KShi ^ 2) :=
@@ -490,20 +492,20 @@ private theorem perDomain_bound
     calc compL2 (iterCovComp (I := I)
           (fun a y' => e₀.localFrame basisE a y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (frameComp0S (I := I)
             (CovariantDerivative.ricciSection (I := I) (M := M)
-              (leviCivitaConnectionOfMetric (I := I) g)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+              (leviCivitaConnection (I := I) g)
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                 (I := I) (M := M) g))
             (fun a y' => e₀.localFrame basisE a y')) s z)
         ≤ 2 ^ (2 + s) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z (2 + s)
             (iterCov (I := I) g 2
               (CovariantDerivative.ricciSection (I := I) (M := M)
-                (leviCivitaConnectionOfMetric (I := I) g)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                (leviCivitaConnection (I := I) g)
+                (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                   (I := I) (M := M) g)) s z)) := htow
       _ ≤ 2 ^ (2 + s) * (Bmax ^ (2 + s) * KShi) :=
           mul_le_mul_of_nonneg_left hsqrtBound (by positivity)
@@ -519,14 +521,14 @@ private theorem perDomain_bound
       _ = ricShiC N Bmax KShi := by rw [ricShiC]; ring
   exact haN
     (fun y' => christoffelSymbolInFrame
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (fun a y'' => e₀.localFrame basisE a y'')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
     hchrGw
     (frameComp0S (I := I)
       (CovariantDerivative.ricciSection (I := I) (M := M)
-        (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g))
       (fun a y' => e₀.localFrame basisE a y'))
     hRicSmW hDlow
@@ -582,8 +584,8 @@ theorem ric_tower_on
         (Tensor0SBundle.normSq0S (I := I) g z (2 + s)
           (iterCov (I := I) g 2
             (CovariantDerivative.ricciSection (I := I) (M := M)
-              (leviCivitaConnectionOfMetric (I := I) g)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+              (leviCivitaConnection (I := I) g)
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                 (I := I) (M := M) g)) s z)) ≤ KShi := by
     intro z hz s hs
     simpa only [ricCovTower] using hShi s hs z hz.2
@@ -608,8 +610,8 @@ theorem ric_tower_on
   have hframeW := hframeBase.mono hwsub
   have hLHS := sqrt_tower_le_compL2 (I := I) gRef
     (CovariantDerivative.ricciSection (I := I) (M := M)
-      (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g))
     (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x).localFrame
       basisE a y')
@@ -646,7 +648,7 @@ theorem ric_tower_on
               (fun a y' => (trivializationAt E
                 (TangentSpace I : M → Type _) x).localFrame basisE a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => (trivializationAt E
                   (TangentSpace I : M → Type _) x).localFrame basisE a y'')
                 (((trivializationAt E
@@ -654,8 +656,8 @@ theorem ric_tower_on
                     I 1 basisE).mono hwsub) y')
               (frameComp0S (I := I)
                 (CovariantDerivative.ricciSection (I := I) (M := M)
-                  (leviCivitaConnectionOfMetric (I := I) g)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+                  (leviCivitaConnection (I := I) g)
+                  (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g))
                 (fun a y' => (trivializationAt E
                   (TangentSpace I : M → Type _) x).localFrame basisE a y')) N x) := hLHS
@@ -665,7 +667,7 @@ theorem ric_tower_on
                 (fun a y' => (trivializationAt E
                   (TangentSpace I : M → Type _) x).localFrame basisE a y')
                 (fun y' => christoffelSymbolInFrame
-                  (leviCivitaConnectionOfMetric (I := I) gRef)
+                  (leviCivitaConnection (I := I) gRef)
                   (fun a y'' => (trivializationAt E
                     (TangentSpace I : M → Type _) x).localFrame basisE a y'')
                   (((trivializationAt E
@@ -688,7 +690,7 @@ theorem ric_tower_on
             (fun a y' => (trivializationAt E
               (TangentSpace I : M → Type _) x).localFrame basisE a y')
             (fun y' => christoffelSymbolInFrame
-              (leviCivitaConnectionOfMetric (I := I) gRef)
+              (leviCivitaConnection (I := I) gRef)
               (fun a y'' => (trivializationAt E
                 (TangentSpace I : M → Type _) x).localFrame basisE a y'')
               (((trivializationAt E
@@ -828,8 +830,8 @@ private theorem ric_tower_const
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) (gSeq i t) z (2 + s)
         (iterCov (I := I) (gSeq i t) 2
           (CovariantDerivative.ricciSection (I := I) (M := M)
-            (leviCivitaConnectionOfMetric (I := I) (gSeq i t))
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection (I := I) (gSeq i t))
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) (gSeq i t))) s z)) ≤ KShi :=
     fun z hz s hs => hShi s hs i t ht z hz.2
   have hAN := hPDb x₀ (gSeq i t) hpack hmcdW hShiW x hxw
@@ -839,8 +841,8 @@ private theorem ric_tower_const
     (Set.inter_subset_left).trans (hsubB x₀)
   have hLHS := sqrt_tower_le_compL2 (I := I) gRef
     (CovariantDerivative.ricciSection (I := I) (M := M)
-      (leviCivitaConnectionOfMetric (I := I) (gSeq i t))
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) (gSeq i t))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) (gSeq i t)))
     (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame (basisE x₀) a y')
     (((trivializationAt E (TangentSpace I : M → Type _) x₀).isLocalFrameOn_localFrame_baseSet
@@ -872,7 +874,7 @@ private theorem ric_tower_const
       (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
         (basisE x₀) a y')
       (fun y' => christoffelSymbolInFrame
-        (leviCivitaConnectionOfMetric (I := I) gRef)
+        (leviCivitaConnection (I := I) gRef)
         (fun a y'' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
           (basisE x₀) a y'')
         (((trivializationAt E (TangentSpace I : M → Type _) x₀).isLocalFrameOn_localFrame_baseSet
@@ -887,7 +889,7 @@ private theorem ric_tower_const
           (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
             (basisE x₀) a y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
               (basisE x₀) a y'')
             (((trivializationAt E
@@ -895,8 +897,8 @@ private theorem ric_tower_const
                 I 1 (basisE x₀)).mono hwsub₀) y')
           (frameComp0S (I := I)
             (CovariantDerivative.ricciSection (I := I) (M := M)
-              (leviCivitaConnectionOfMetric (I := I) (gSeq i t))
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+              (leviCivitaConnection (I := I) (gSeq i t))
+              (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                 (I := I) (M := M) (gSeq i t)))
             (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
               (basisE x₀) a y')) N x) := hLHS
@@ -904,7 +906,7 @@ private theorem ric_tower_const
           (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
             (basisE x₀) a y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
               (basisE x₀) a y'')
             (((trivializationAt E
@@ -923,7 +925,7 @@ private theorem ric_tower_const
               (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
                 (basisE x₀) a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => (trivializationAt E (TangentSpace I : M → Type _) x₀).localFrame
                   (basisE x₀) a y'')
                 (((trivializationAt E
@@ -1307,15 +1309,15 @@ theorem hevComp_of_solutions
     rfl
   have hsolng : solutionRicField (I := I) (S i) s
       = CovariantDerivative.ricciSection (I := I) (M := M)
-          (leviCivitaConnectionOfMetric (I := I) (gSeq i s))
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection (I := I) (gSeq i s))
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (M := M) (gSeq i s)) := by
     simp only [solutionRicField, hmet i s]
   have hric : ricCovTower (I := I) (gSeq i s) gRef N
       = iterCov (I := I) gRef 2
           (CovariantDerivative.ricciSection (I := I) (M := M)
-            (leviCivitaConnectionOfMetric (I := I) (gSeq i s))
-            (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+            (leviCivitaConnection (I := I) (gSeq i s))
+            (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) (gSeq i s))) N := rfl
   have hsec : (covDerivOfField (I := I) gRef (solutionRicField (I := I) (S i) s) N) x
       = nablaRicReal (I := I) gSeq gRef N i s x := by

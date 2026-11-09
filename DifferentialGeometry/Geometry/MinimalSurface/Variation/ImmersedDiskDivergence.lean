@@ -20,6 +20,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDer
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
 public import DifferentialGeometry.Analysis.InnerProductSpace.Conormal
 public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -729,7 +731,7 @@ def densityWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 def ambientPartialWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
     (z v : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
-  (leviCivitaConnectionOfMetric g) Y (U z) (partialWithin (E := E) U S z v)
+  (leviCivitaConnection g) Y (U z) (partialWithin (E := E) U S z v)
 
 def ambientDivergenceWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (z : ℂ) : ℝ :=
@@ -823,11 +825,11 @@ theorem continuousOn_stress_and_ambientDivergenceWithin
   have hU0 := hU.of_le (by simp : (0 : WithTop ℕ∞) ≤ 1)
   have hT := partialWithin_contMDiff_zero hS hU
   have hDY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-      (fun p => (⟨p, (leviCivitaConnectionOfMetric g) Y p⟩ :
+      (fun p => (⟨p, (leviCivitaConnection g) Y p⟩ :
         TotalSpace (E →L[ℝ] E)
           (fun p => TangentSpace 𝓘(ℝ, E) p →L[ℝ] TangentSpace 𝓘(ℝ, E) p))) := by
     rw [← contMDiffOn_univ]
-    exact (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g
+    exact (leviCivitaConnection_contMDiffCovariantDerivativeLocally g
       isOpen_univ).contMDiff (by simpa using hY.contMDiffOn)
   have hN (v : ℂ) : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) 0
       (fun z => TotalSpace.mk' E (U z) (ambientPartialWithin g U S Y z v)) S :=
@@ -1191,13 +1193,13 @@ private theorem ambientDerivative_eq_zero_off_tsupport
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun x => TotalSpace.mk' E x (Y x)))
-    {x : M} (hx : x ∉ tsupport Y) : (leviCivitaConnectionOfMetric g) Y x = 0 := by
-  have h := (leviCivitaConnectionOfMetric g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    {x : M} (hx : x ∉ tsupport Y) : (leviCivitaConnection g) Y x = 0 := by
+  have h := (leviCivitaConnection g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (hY.mdifferentiable (by simp) x) (mdifferentiableAt_zeroSection ..) univ_mem
     (notMem_tsupport_iff_eventuallyEq.mp hx)
-  change (leviCivitaConnectionOfMetric g) Y x =
-    (leviCivitaConnectionOfMetric g) (0 : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) x at h
-  rw [(leviCivitaConnectionOfMetric g).zero] at h
+  change (leviCivitaConnection g) Y x =
+    (leviCivitaConnection g) (0 : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) x at h
+  rw [(leviCivitaConnection g).zero] at h
   exact h
 
 omit [T2Space M] in

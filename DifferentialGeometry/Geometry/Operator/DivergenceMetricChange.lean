@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 public import DifferentialGeometry.Geometry.Operator.Divergence
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -28,14 +29,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem divergence_riemannianVolumeDensity_smul
     (q h : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergence (leviCivitaConnectionOfMetric q)
+    divergence (leviCivitaConnection q)
       (fun y => riemannianVolumeDensity q h y • X y) x =
-      riemannianVolumeDensity q h x * divergence (leviCivitaConnectionOfMetric h) X x := by
+      riemannianVolumeDensity q h x * divergence (leviCivitaConnection h) X x := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let Z := smoothSmul (riemannianVolumeDensity q h) (riemannianVolumeDensity_contMDiff q h) X
   have hint (z : M) (hz : z ∈ I.interior M) :
-      divergence (leviCivitaConnectionOfMetric q) Z z =
-        riemannianVolumeDensity q h z * divergence (leviCivitaConnectionOfMetric h) X z := by
+      divergence (leviCivitaConnection q) Z z =
+        riemannianVolumeDensity q h z * divergence (leviCivitaConnection h) X z := by
     rw [← divergence_g_eq_leviCivita_divergence_of_isInteriorPoint q Z hz,
       ← divergence_g_eq_leviCivita_divergence_of_isInteriorPoint h X hz,
       divergence_g_def, divergence_g_def, localDivergence_def, localDivergence_def]
@@ -83,14 +84,14 @@ theorem divergence_riemannianVolumeDensity_smul
 theorem divergence_metric_change
     (q h : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergence (leviCivitaConnectionOfMetric h) X x =
-      divergence (leviCivitaConnectionOfMetric q) X x +
+    divergence (leviCivitaConnection h) X x =
+      divergence (leviCivitaConnection q) X x +
         (riemannianVolumeDensity q h x)⁻¹ *
           mvfderiv (I := I) (riemannianVolumeDensity q h) x (X x) := by
   have heq := divergence_riemannianVolumeDensity_smul q h X x
-  change divergence (leviCivitaConnectionOfMetric q)
+  change divergence (leviCivitaConnection q)
     (riemannianVolumeDensity q h • (X : ∀ y, TangentSpace I y)) x = _ at heq
-  rw [divergence_smul (leviCivitaConnectionOfMetric q) inferInstance
+  rw [divergence_smul (leviCivitaConnection q) inferInstance
     ((riemannianVolumeDensity_contMDiff q h).mdifferentiable (by simp)).mdifferentiableAt
     (X.contMDiff.mdifferentiable (by simp)).mdifferentiableAt] at heq
   have hne := ne_of_gt (riemannianVolumeDensity_pos q h x)
@@ -101,14 +102,14 @@ theorem divergence_metric_change
 theorem laplacian_eq_divergence_add_volumeDensity_drift
     (q h : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) :
-    laplacian (leviCivitaConnectionOfMetric h) h f x =
-      divergence (leviCivitaConnectionOfMetric q) (gradientFun h f) x +
+    laplacian (leviCivitaConnection h) h f x =
+      divergence (leviCivitaConnection q) (gradientFun h f) x +
         mvfderiv (I := I) f x
           (gradientFun h (fun y => Real.log (riemannianVolumeDensity q h y)) x) := by
   have heq := divergence_metric_change q h
     ⟨gradientFun h f, gradientFun_smooth h hf⟩ x
-  change laplacian (leviCivitaConnectionOfMetric h) h f x =
-    divergence (leviCivitaConnectionOfMetric q) (gradientFun h f) x +
+  change laplacian (leviCivitaConnection h) h f x =
+    divergence (leviCivitaConnection q) (gradientFun h f) x +
       (riemannianVolumeDensity q h x)⁻¹ *
         mvfderiv (I := I) (riemannianVolumeDensity q h) x (gradientFun h f x) at heq
   rw [heq, gradientFun_log h
@@ -122,12 +123,12 @@ theorem riemannianVolumeDensity_mul_laplacian_div
     (q h : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) :
     riemannianVolumeDensity q h x *
-        laplacian (leviCivitaConnectionOfMetric h) h
+        laplacian (leviCivitaConnection h) h
           (fun y => f y / riemannianVolumeDensity q h y) x =
-      divergence (leviCivitaConnectionOfMetric q) (gradientFun h f) x -
+      divergence (leviCivitaConnection q) (gradientFun h f) x -
         mvfderiv (I := I) f x
           (gradientFun h (fun y => Real.log (riemannianVolumeDensity q h y)) x) -
-        f x * divergence (leviCivitaConnectionOfMetric q)
+        f x * divergence (leviCivitaConnection q)
           (gradientFun h (fun y => Real.log (riemannianVolumeDensity q h y))) x := by
   let ρ := riemannianVolumeDensity q h
   have hρ := riemannianVolumeDensity_contMDiff q h
@@ -158,40 +159,40 @@ theorem riemannianVolumeDensity_mul_laplacian_div
   let Xψ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨gradientFun h ψ, gradientFun_smooth h hψ⟩
   have hchange := divergence_metric_change q h Xψ x
-  change divergence (leviCivitaConnectionOfMetric h)
+  change divergence (leviCivitaConnection h)
       (fun y => gradientFun h ψ y) x =
-    divergence (leviCivitaConnectionOfMetric q)
+    divergence (leviCivitaConnection q)
         (fun y => gradientFun h ψ y) x +
       (ρ x)⁻¹ * mvfderiv (I := I) ρ x (gradientFun h ψ x) at hchange
   have hρdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x :=
     (hρ x).mdifferentiableAt (by simp)
   have hψdiff : MDiffAt (T% fun y : M => gradientFun h ψ y) x :=
     (gradientFun_smooth h hψ).mdifferentiable (by simp) x
-  have hsmul := divergence_smul (I := I) (leviCivitaConnectionOfMetric q) inferInstance
+  have hsmul := divergence_smul (I := I) (leviCivitaConnection q) inferInstance
     hρdiff hψdiff
-  change divergence (leviCivitaConnectionOfMetric q)
+  change divergence (leviCivitaConnection q)
       (fun y => ρ y • gradientFun h ψ y) x =
-    ρ x * divergence (leviCivitaConnectionOfMetric q)
+    ρ x * divergence (leviCivitaConnection q)
         (fun y => gradientFun h ψ y) x +
       mvfderiv (I := I) ρ x (gradientFun h ψ x) at hsmul
-  have hmain : ρ x * laplacian (I := I) (leviCivitaConnectionOfMetric h) h ψ x =
-      divergence (leviCivitaConnectionOfMetric q)
+  have hmain : ρ x * laplacian (I := I) (leviCivitaConnection h) h ψ x =
+      divergence (leviCivitaConnection q)
         (fun y => gradientFun h f y - f y • Y y) x := by
     rw [laplacian_eq]
     calc
-      ρ x * divergence (leviCivitaConnectionOfMetric h)
+      ρ x * divergence (leviCivitaConnection h)
           (fun y => gradientFun h ψ y) x =
-          ρ x * (divergence (leviCivitaConnectionOfMetric q)
+          ρ x * (divergence (leviCivitaConnection q)
               (fun y => gradientFun h ψ y) x +
             (ρ x)⁻¹ * mvfderiv (I := I) ρ x (gradientFun h ψ x)) := by
             rw [hchange]
-      _ = ρ x * divergence (leviCivitaConnectionOfMetric q)
+      _ = ρ x * divergence (leviCivitaConnection q)
               (fun y => gradientFun h ψ y) x +
             mvfderiv (I := I) ρ x (gradientFun h ψ x) := by
             field_simp [hn x]
-      _ = divergence (leviCivitaConnectionOfMetric q)
+      _ = divergence (leviCivitaConnection q)
             (fun y => ρ y • gradientFun h ψ y) x := hsmul.symm
-      _ = divergence (leviCivitaConnectionOfMetric q)
+      _ = divergence (leviCivitaConnection q)
             (fun y => gradientFun h f y - f y • Y y) x := by
             congr 1
             funext y
@@ -199,7 +200,7 @@ theorem riemannianVolumeDensity_mul_laplacian_div
   have hfY : MDiffAt (T% (f • Y)) x :=
     (hf.smul_section hY).mdifferentiable (by simp) x
   rw [hmain]
-  change divergence (leviCivitaConnectionOfMetric q)
+  change divergence (leviCivitaConnection q)
       ((gradientFun h f) - (f • Y)) x = _
   rw [divergence_sub _ ((gradientFun_smooth h hf).mdifferentiable (by simp) x) hfY,
     divergence_smul _ inferInstance (hf.mdifferentiable (by simp) x)

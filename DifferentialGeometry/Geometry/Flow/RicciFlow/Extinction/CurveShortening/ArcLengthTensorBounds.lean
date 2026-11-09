@@ -117,7 +117,7 @@ private theorem ds_tensorTangentJet (c : CurveMap M)
     funext i
     exact Fin.cases rfl (fun _ => rfl) i
   simp_rw [← hv] at hh
-  simp only [LeviCivita_eq_leviCivitaConnectionOfMetric] at hh
+  simp only [LeviCivita_eq_leviCivitaConnection] at hh
   change c.ds g (tensorTangentJet c g A j v) x t = _ at hh
   rw [hh]
   congr 1

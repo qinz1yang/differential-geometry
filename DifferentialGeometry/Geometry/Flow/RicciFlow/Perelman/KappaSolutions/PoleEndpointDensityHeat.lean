@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartGlobalResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityAncientSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointLimitCompleteness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -91,9 +92,9 @@ theorem isHeatPotOn_poleEndpoint_redDensity_limit_of_ancient
       (Module.finrank ℝ E : ℝ) / 2 * Real.log (4 * Real.pi))
     let G : MetricConnectionFamily (I := I) (M := P.M) ℝ :=
       { metric := fun t => co.gInf (1 - t)
-        connection := fun t => leviCivitaConnectionOfMetric (I := I) (co.gInf (1 - t))
+        connection := fun t => leviCivitaConnection (I := I) (co.gInf (1 - t))
         metricCompatible := fun t =>
-          leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (co.gInf (1 - t)) }
+          leviCivitaConnection_isMetricCompatible (I := I) (co.gInf (1 - t)) }
     IsHeatPotOn Dsol G (fun t x => -metricScalarAt (co.gInf (1 - t)) x) u := by
   intro u G
   have hcompleteOn : ∀ t ∈ Ioi (1 : ℝ), MetricComplete (I := I)

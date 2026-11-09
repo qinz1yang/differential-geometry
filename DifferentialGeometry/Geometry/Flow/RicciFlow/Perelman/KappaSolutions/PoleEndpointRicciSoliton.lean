@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.ExponentialDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobi
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -107,9 +108,9 @@ theorem poleEndpoint_redLength_limit_gradientRicciSoliton_and_hamiltonNormalized
     (Module.finrank ℝ E : ℝ) / 2 * Real.log (4 * Real.pi))
   let G : MetricConnectionFamily (I := I) (M := P.M) ℝ :=
     { metric := fun r => co.gInf (1 - r)
-      connection := fun r => leviCivitaConnectionOfMetric (I := I) (co.gInf (1 - r))
+      connection := fun r => leviCivitaConnection (I := I) (co.gInf (1 - r))
       metricCompatible := fun r =>
-        leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (co.gInf (1 - r)) }
+        leviCivitaConnection_isMetricCompatible (I := I) (co.gInf (1 - r)) }
   have hu : IsHeatPotOn Dsol G (fun r x => -metricScalarAt (co.gInf (1 - r)) x) u :=
     isHeatPotOn_poleEndpoint_redDensity_limit_of_ancient
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co

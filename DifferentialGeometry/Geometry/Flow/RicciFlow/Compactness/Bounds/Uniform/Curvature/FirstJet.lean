@@ -282,7 +282,7 @@ private theorem curvConn_le_of
     intro x v w
     have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
     simpa [C₀, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      LeviCivita_eq_leviCivitaConnectionOfMetric,
+      LeviCivita_eq_leviCivitaConnection,
       mul_assoc, mul_left_comm, mul_comm] using h
   let F : ℝ := Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb)
   have hF0 : 0 ≤ F := by

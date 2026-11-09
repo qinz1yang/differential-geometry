@@ -40,6 +40,8 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -117,8 +119,8 @@ private theorem cross_point_le
   classical
   let A : Real := (3 / 2 : Real) * (Real.sqrt (Ce ^ 3) * R)
   let Kc : Real := A ^ 2
-  let covQ := leviCivitaConnectionOfMetric (I := I) q
-  let covK := leviCivitaConnectionOfMetric (I := I) k
+  let covQ := leviCivitaConnection (I := I) q
+  let covK := leviCivitaConnection (I := I) k
   let HessQ := leviHessSec (I := I) q f hf x
   let HessK := leviHessSec (I := I) k f hf x
   let du := duSec (I := I) f hf x
@@ -192,9 +194,9 @@ private theorem cross_point_le
   have hsub : HessQ - HessK = -B := by
     simpa only [HessQ, HessK, B, covQ, covK, leviHessSec] using
       hess_sub_conn (I := I) covQ covK
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) q)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) k)
         f hf x
   have hHess : HessK = HessQ + B := by

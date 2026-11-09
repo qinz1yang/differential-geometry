@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
 public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingMass
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -143,7 +144,7 @@ theorem evolvingLocalizedDirichletEnergy_continuousOn
       connection := fun s => LeviCivita (I := I) (g s)
       metricCompatible := fun s => by
         simpa [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (g s)) }
+          (leviCivitaConnection_isMetricCompatible (I := I) (g s)) }
   have hgrad : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M =>
@@ -181,7 +182,7 @@ theorem evolvingCutoffGradientError_continuousOn
       connection := fun s => LeviCivita (I := I) (g s)
       metricCompatible := fun s => by
         simpa [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (g s)) }
+          (leviCivitaConnection_isMetricCompatible (I := I) (g s)) }
   have hcutoff_joint : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => cutoff p.2) :=

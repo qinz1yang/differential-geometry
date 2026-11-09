@@ -19,6 +19,7 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -135,7 +136,7 @@ private lemma iterCovGrad_unit_eq_iterCov
     have hcons2 : v = Fin.cons (X x) (Matrix.vecTail v) := by rw [hXx]; exact hcons
     conv_rhs => rw [hcons2]
     rw [totalNabla0SFun_eval_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (2 + j) (leviCivitaConnectionOfMetric (I := I) gBase) X
+      (2 + j) (leviCivitaConnection (I := I) gBase) X
       (iterCov (I := I) gBase 2 (Tensor0SBundle.metricTensorField (I := I) h) j) x
       (Matrix.vecTail v)]
     rfl

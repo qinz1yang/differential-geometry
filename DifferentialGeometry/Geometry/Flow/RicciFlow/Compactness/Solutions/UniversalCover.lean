@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -63,7 +65,7 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
     rfl
   smoothConnection := by
     intro t
-    exact Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+    exact Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
       (S.universalCover.base.metric (t : ℝ))
   equation := by
     intro t x v w

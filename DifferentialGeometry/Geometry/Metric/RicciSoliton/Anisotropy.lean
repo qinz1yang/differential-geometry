@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -50,7 +52,7 @@ noncomputable def ricciGradientCouplingAt
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
   let nablaRic := totalNabla0S (I := I) 2 cov Ric
@@ -67,7 +69,7 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
     let cov := LeviCivita (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
       simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
     let nablaRic := totalNabla0S (I := I) 2 cov Ric
@@ -85,7 +87,7 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
   let nablaRic := totalNabla0S (I := I) 2 cov Ric
@@ -113,7 +115,7 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
       Connection.gradient_eq_gradFun]
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hRic : TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
     totalNabla0S_realizes (I := I) 2 cov Ric _
   have hdu : DuFieldRealizes (I := I) S duS :=
@@ -153,7 +155,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
   let nablaRic := totalNabla0S (I := I) 2 cov Ric

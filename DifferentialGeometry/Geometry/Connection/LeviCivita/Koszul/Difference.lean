@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterizati
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

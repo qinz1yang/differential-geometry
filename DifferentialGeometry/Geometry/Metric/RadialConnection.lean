@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Metric.RadialDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ theorem leviCivita_const_of_radialBilinearField
     let β := (1 - a r * a' / r) / r ^ 2
     let γ := -(2 * α + β) / r ^ 2
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
-      ((leviCivitaConnectionOfMetric (I := 𝓘(ℝ, E)) g
+      ((leviCivitaConnection (I := 𝓘(ℝ, E)) g
         (constantModelVectorField v) x)
         ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm u)) =
       α • (⟪x, u⟫_ℝ • v + ⟪x, v⟫_ℝ • u) +

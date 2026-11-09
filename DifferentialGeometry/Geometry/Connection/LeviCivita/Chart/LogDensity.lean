@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Ch
 
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 

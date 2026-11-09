@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 
@@ -598,7 +600,7 @@ theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {x : M} (hx : x ∈ I.interior M) :
     divergenceG (I := I) g Z x =
-      divergence (I := I) (leviCivitaConnectionOfMetric (I := I) g) Z x := by
+      divergence (I := I) (leviCivitaConnection (I := I) g) Z x := by
   classical
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) x := by
     refine mem_chartLeviCivitaGoodSet_iff.mpr ⟨mem_extChartAt_source x,
@@ -609,7 +611,7 @@ theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
   rw [divergence_g_def]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hxgood]
   rw [divergence]
-  rw [← LeviCivita_eq_leviCivitaConnectionOfMetric]
+  rw [← LeviCivita_eq_leviCivitaConnection]
   rw [trace_eq_sum_chartBasis_repr (I := I) x hxbase]
   have hdiag : ∀ i : Fin (Module.finrank ℝ E),
       ((chartModelBasis E).repr

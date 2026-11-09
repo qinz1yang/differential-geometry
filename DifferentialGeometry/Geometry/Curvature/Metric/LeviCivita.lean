@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import all DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
 
@@ -18,7 +20,7 @@ open DifferentialGeometry.Integral.Measure
 open CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
+  [FiniteDimensional ℝ E] [completeSpaceE : CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -32,11 +34,12 @@ theorem leviCivita_contMDiffCovariantDerivativeLocally (g : SmoothRiemannianMetr
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
+omit completeSpaceE in
 theorem connectionRiemannCurvatureField_lcOfMetric_eq_leviCivita
     (g : SmoothRiemannianMetric I M)
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) :
-    connectionRiemannCurvatureField (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g)
         (fun p => X p) (fun p => Y p) (fun p => Z p) x
       = connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g)
         (fun p => X p) (fun p => Y p) (fun p => Z p) x := by
@@ -47,7 +50,7 @@ omit [SigmaCompactSpace M] in
 theorem riemannCurvatureAt_lcOfMetric_eq_leviCivita
     (g : SmoothRiemannianMetric I M)
     (x : M) :
-    riemannCurvatureAt (leviCivitaConnectionOfMetric (I := I) g)
+    riemannCurvatureAt (leviCivitaConnection (I := I) g)
         (metricCov_smooth (I := I) g) x
       = riemannCurvatureAt (LeviCivita (I := I) g)
         (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) x := by
@@ -67,11 +70,11 @@ theorem riemannCurvatureAt_lcOfMetric_eq_leviCivita
   have hv : v = vec3 (X x) (Y x) (Z x) := by
     funext i; fin_cases i <;> simp_all [vec3]
   rw [hv]
-  change riemannCurvatureAt (leviCivitaConnectionOfMetric (I := I) g) hcov₁ x α
+  change riemannCurvatureAt (leviCivitaConnection (I := I) g) hcov₁ x α
       (vec3 (X x) (Y x) (Z x)) =
     riemannCurvatureAt (LeviCivita (I := I) g) hcov₂ x α
       (vec3 (X x) (Y x) (Z x))
-  rw [riemannCurvatureAt_apply_smooth (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+  rw [riemannCurvatureAt_apply_smooth (I := I) (leviCivitaConnection (I := I) g)
       hcov₁ X Y Z α,
     riemannCurvatureAt_apply_smooth (I := I) (LeviCivita (I := I) g) hcov₂ X Y Z α]
   exact congrArg _

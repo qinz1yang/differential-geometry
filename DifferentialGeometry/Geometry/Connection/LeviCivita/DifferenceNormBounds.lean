@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 

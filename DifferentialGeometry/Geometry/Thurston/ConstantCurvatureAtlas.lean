@@ -14,6 +14,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestricti
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -804,7 +805,7 @@ private def lineUnit : Cₛ^∞⟮𝓡 1; EuclideanSpace ℝ (Fin 1),
 
 private theorem lineUnit_parallel (p : EuclideanSpace ℝ (Fin 1))
     (v : TangentSpace (𝓡 1) p) : (LeviCivita lineMetric) lineUnit p v = 0 := by
-  have h := (leviCivitaConnectionOfMetric_isMetricCompatible lineMetric).mvfderiv_inner v
+  have h := (leviCivitaConnection_isMetricCompatible lineMetric).mvfderiv_inner v
     lineUnit.mdifferentiableAt lineUnit.mdifferentiableAt
   have he : (fun x => lineMetric.inner x (lineUnit x) (lineUnit x)) =
       fun _ => (1 : ℝ) := by

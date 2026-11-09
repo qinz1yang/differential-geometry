@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RicciPullbackDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 public import DifferentialGeometry.Geometry.Operator.HessianPullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -131,7 +132,7 @@ theorem hamiltonScalarHessianAt_eq_hessianSec
   rw [hv]
   rw [hamiltonScalarHessianAt_apply g basis gInv hinv]
   exact (hessian_metricTrace_eq_sum_secondCovariantDerivative (metricCov g) (metricCov_smooth g) g
-    (leviCivitaConnectionOfMetric_isMetricCompatible g) (metricRicci g)
+    (leviCivitaConnection_isMetricCompatible g) (metricRicci g)
     basis gInv hinv (basis (v 0)) (basis (v 1))).symm
 
 theorem hamiltonRicciSquareAt_tensor0SPullbackCLE_apply

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarHessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ private theorem ricciTower_eq_totalNabla
       totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t)
         (S.ricci t) x := by
   change totalNabla0S (𝕜 := ℝ) (I := I) 2
-      (leviCivitaConnectionOfMetric (I := I) (S.base.metric t))
+      (leviCivitaConnection (I := I) (S.base.metric t))
       (metricRicci (I := I) (S.base.metric t)) _ x =
     totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t)
       (S.ricci t) x

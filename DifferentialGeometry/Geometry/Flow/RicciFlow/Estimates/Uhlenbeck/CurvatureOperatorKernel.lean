@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Pullback
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.KernelNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.BundleEquivalence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -46,7 +47,7 @@ noncomputable def uhlenbeckEndomorphismLinearEquivAt
     (uhlenbeckEndomorphismAt (basisAt x) iota t).toLinearMap
     (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x)
 
-omit [T2Space M] in
+omit [T2Space M] [CompleteSpace E] in
 @[simp] theorem uhlenbeckEndomorphismLinearEquivAt_apply
     {T : Real} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
@@ -134,7 +135,7 @@ theorem curvatureOperatorKernelAt_map_uhlenbeckEndomorphism
   exact uhlenbeckEndomorphism_isometry
     hT S basisAt iota hiota0 hgram ht x v w
 
-omit [T2Space M] in
+omit [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_parallelTransport_intertwining
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
@@ -194,7 +195,7 @@ theorem exists_uhlenbeck_curvatureOperatorKernel_intertwining
       (∀ x : M, ∀ v w : TangentSpace I x,
         (S.family.metric t).inner x (phi x v) (phi x w) =
           (S.family.metric s).inner x v w) ∧
-      (let cov := leviCivitaConnectionOfMetric (I := I) (S.family.metric t)
+      (let cov := leviCivitaConnection (I := I) (S.family.metric t)
        let D := _root_.CovariantDerivative.pullbackFiberwiseLinearEquiv
          phi (hphi.of_le (by norm_num)) cov
        ∀ (sigma : ∀ x : M, TangentSpace I x) (x : M) (X : TangentSpace I x),

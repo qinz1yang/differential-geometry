@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -84,7 +85,7 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
   have hfun : (fun s => covStep (S.family.metric s) r (A s) x (Fin.cons (X x) fun q => V q x)) =
       fun s => mvfderiv I (fun y => A s y (fun q => V q y)) x (X x) -
         ∑ q : Fin r, A s x (Function.update (fun b => V b x) q
-          ((leviCivitaConnectionOfMetric (S.family.metric s)) (fun y => V q y) x (X x))) :=
+          ((leviCivitaConnection (S.family.metric s)) (fun y => V q y) x (X x))) :=
     funext fun s => covStep_eval_smooth_slots _ r (A s) X V x
   rw [hfun, covStep_eval_smooth_slots _ r (Ad t) X V x]
   have hint : I.IsInteriorPoint x := BoundarylessManifold.isInteriorPoint
@@ -101,9 +102,9 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
     (fun y => hAd t ht y _) (X x)
   have h2 : ∀ q ∈ (Finset.univ : Finset (Fin r)), HasDerivAt
       (fun s => A s x (Function.update (fun b => V b x) q
-        ((leviCivitaConnectionOfMetric (S.family.metric s)) (fun y => V q y) x (X x))))
+        ((leviCivitaConnection (S.family.metric s)) (fun y => V q y) x (X x))))
       (Ad t x (Function.update (fun b => V b x) q
-          ((leviCivitaConnectionOfMetric (S.family.metric t)) (fun y => V q y) x (X x))) +
+          ((leviCivitaConnection (S.family.metric t)) (fun y => V q y) x (X x))) +
         A t x (Function.update (fun b => V b x) q
           (leviCivitaVariation S.family.metric t x (V q x) (X x)))) t := fun q _ =>
     hasDerivAt_apply_update (hAd t ht x) _ q

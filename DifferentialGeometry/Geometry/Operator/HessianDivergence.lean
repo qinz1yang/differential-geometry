@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -34,10 +35,10 @@ theorem trace_nabla_hessian
     totalNabla0S_realizes 2 (metricCov g) _
       (totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) _)
   have htrace (y : M) := (scalarLap_smooth (I := I) (metricCov g)
-    (metricCov_smooth g) g (leviCivitaConnectionOfMetric_isMetricCompatible g)
+    (metricCov_smooth g) g (leviCivitaConnection_isMetricCompatible g)
     f f.contMDiff (x := y)).eq_trace (metricCov g) g f _
   have h := traceNablaHessianRealizesDLapAt_of_lapTrace (I := I)
-    (metricCov g) g (leviCivitaConnectionOfMetric_isMetricCompatible g)
+    (metricCov g) g (leviCivitaConnection_isMetricCompatible g)
     f _ _ hnabla htrace x
   exact h Y
 

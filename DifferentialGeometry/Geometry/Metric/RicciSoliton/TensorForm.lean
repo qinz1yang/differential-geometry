@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -31,7 +32,7 @@ theorem hessianSec_metricCov_eq_hessFun
       f hf x (vec2 (I := I) v w) = hessFun (I := I) g f x v w := by
   rw [hessSec_inner_cov (I := I) (cov := metricCov (I := I) g)
       (metricCov_smooth (I := I) g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) f hf x v w,
+      (leviCivitaConnection_isMetricCompatible (I := I) g) f hf x v w,
     hessFun_eq_cov_grad (I := I) g hf x v w]
   rfl
 

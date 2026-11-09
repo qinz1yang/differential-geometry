@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -38,7 +39,7 @@ theorem covariantDerivative_gradient_eq_zero_of_harmonic_of_isLocalMax
       have hsmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (normGradSqFun (I := I) g f) :=
         normGradSqFun_contMDiff (I := I) g hf
       have hmc : IsMetricCompatible (I := I) (LeviCivita g) g := by
-        simpa only [LeviCivita] using leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+        simpa only [LeviCivita] using leviCivitaConnection_isMetricCompatible (I := I) g
       have hmin : IsLocalMin (fun y : M => -normGradSqFun (I := I) g f y) x := hmax.neg
       have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
         (I := I) (LeviCivita g) g hmc hmin

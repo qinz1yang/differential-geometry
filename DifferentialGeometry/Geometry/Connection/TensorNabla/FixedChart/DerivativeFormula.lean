@@ -1,11 +1,12 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -102,7 +103,7 @@ theorem fderiv_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
     fderiv ℝ (tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j)) y =
       continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + j + 1) => E) ℝ
           (tensor0SModelInChart (s + (j + 1)) c (iteratedMetricCovariantDerivative g s T (j + 1)) y) +
-        corrBilin (E := E) (s + j) (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c y)
+        corrBilin (E := E) (s + j) (connectionEndomorphismInChartL (leviCivitaConnection g) c y)
           (tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j) y) := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hA := (hT.contMDiffAt (hW.mem_nhds hyW)).of_le

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Intr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.ContractedBianchi
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -454,7 +455,7 @@ private theorem hamiltonScalarHessianAt_eq_hessianScalar
   rw [hessianScalar_apply_def]
   exact (DifferentialGeometry.Tensor.RSTensor.hessian_metricTrace_eq_sum_secondCovariantDerivative (I := I) (M := M)
     (metricCov g) (metricCov_smooth (I := I) g) g
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible (I := I) g)
     (metricRicci (I := I) (M := M) g) basis delta hinv (basis a) (basis b)).symm
 
 omit [SigmaCompactSpace M] in

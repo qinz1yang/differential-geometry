@@ -33,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
+omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 private theorem timeShift_family_connection
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (τ s : Real) :
     (S.timeShift τ).family.connection s = S.family.connection (s + τ) := rfl

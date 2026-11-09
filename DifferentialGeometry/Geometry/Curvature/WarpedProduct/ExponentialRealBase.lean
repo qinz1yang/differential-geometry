@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 public import DifferentialGeometry.Geometry.Curvature.Line
 public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ private theorem mlieBracket_realConst (a b r : ℝ) :
 private theorem leviCivita_realConst (a r v : ℝ) :
     (LeviCivita (euclideanMetric (E := ℝ))) (realConst a) r v = 0 := by
   dsimp only [TangentSpace] at *
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+  have hk := leviCivitaConnection_inner_eq_koszulScalar
     (euclideanMetric (E := ℝ)) (realConst v) (realConst a) (realConst 1) r
     (realConst v).mdifferentiableAt (realConst a).mdifferentiableAt
     (realConst 1).mdifferentiableAt
@@ -192,7 +193,7 @@ private theorem leviCivita_exponential_realBaseField (b : ℝ)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 w.2
   have hv : realBaseField v.1 X p = v := Prod.ext rfl hX
   have hw : realBaseField w.1 Z p = w := Prod.ext rfl hZ
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G
+  have hk := leviCivitaConnection_inner_eq_koszulScalar G
     (realBaseField v.1 X) (realBaseField b Y) (realBaseField w.1 Z) p
     (realBaseField v.1 X).mdifferentiableAt
     (realBaseField b Y).mdifferentiableAt (realBaseField w.1 Z).mdifferentiableAt
@@ -200,7 +201,7 @@ private theorem leviCivita_exponential_realBaseField (b : ℝ)
   change G.inner p ((LeviCivita G) (realBaseField b Y) p v) w = _ at hk
   refine hk.trans ?_
   rw [koszulScalar_exponential G h hG]
-  have hb := leviCivitaConnectionOfMetric_inner_eq_koszulScalar h X Y Z p.2
+  have hb := leviCivitaConnection_inner_eq_koszulScalar h X Y Z p.2
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
   rw [hX, hZ] at hb
   change h.inner p.2 ((LeviCivita h) Y p.2 v.2) w.2 = _ at hb
@@ -352,8 +353,8 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
     rw [mvfderiv_exp_mul_snd _ p
       ((contMDiff_metric_inner h Y Z).mdifferentiableAt (by simp))]
     have hmc : IsMetricCompatible (LeviCivita h) h := by
-      simpa only [LeviCivita_eq_leviCivitaConnectionOfMetric] using
-        leviCivitaConnectionOfMetric_isMetricCompatible h
+      simpa only [LeviCivita_eq_leviCivitaConnection] using
+        leviCivitaConnection_isMetricCompatible h
     have hm := hmc.apply
       Y.mdifferentiableAt Z.mdifferentiableAt (X p.2)
     change mvfderiv I (fun q => h.inner q (Y q) (Z q)) p.2 (X p.2) = _ at hm

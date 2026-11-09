@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -432,7 +434,7 @@ theorem smoothConnection_restrictOpen
     [SigmaCompactSpace U] [T2Space U] [IsManifold I 1 U] :
     ConnectionFamilySmoothOn (I := I) (solutionOnRestrictOpen (I := I) S U).family := by
   intro t
-  exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I)
+  exact leviCivitaConnection_contMDiffCovariantDerivative (I := I)
     ((solutionOnRestrictOpen (I := I) S U).base.metric (t : ℝ))
 
 omit [I.Boundaryless] [IsManifold I 2 M] in

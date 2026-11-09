@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
@@ -8,7 +10,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -87,7 +88,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem const_cov_eq_contr
     (g : SmoothRiemannianMetric 𝓘(Real, E) E) (a z v w : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+        ((leviCivitaConnection (I := 𝓘(Real, E)) g
           (fun p : E ↦
             (tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) p).symm w) z)

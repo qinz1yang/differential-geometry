@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -47,13 +48,13 @@ private theorem covDerivOfField_succ_eval
         ∑ p : Fin (a + 2),
           covDerivOfField (I := I) gRef A0 a x
             (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                   (fun y : M => V p y) x) (X x))) := by
   rw [covDerivOfField_succ, metricCovDerivStep_apply,
     Tensor0SBundle.totalNabla0SFun_apply_section]
   exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) gRef) X V
+    (leviCivitaConnection (I := I) gRef) X V
     (covDerivOfField (I := I) gRef A0 a) x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -136,20 +137,20 @@ theorem covDerivOfField_restrictOpen
             (∑ p : Fin (a + 2),
               covDerivOfField (I := I) (gRef.restrictOpen (I := I) U) A0U a x
                 (Function.update (fun q : Fin (a + 2) => VU q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) (gRef.restrictOpen (I := I) U))
+                  (((leviCivitaConnection (I := I) (gRef.restrictOpen (I := I) U))
                       (fun y : U => VU p y) x) (XU x)))) =
               ∑ p : Fin (a + 2),
                 covDerivOfField (I := I) gRef A0M a (x : M)
                   (Function.update (fun q : Fin (a + 2) => V q (x : M)) p
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                         (fun z : M => V p z) (x : M)) (X (x : M)))) := by
           apply Finset.sum_congr rfl
           intro p _
           set covL : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) (gRef.restrictOpen (I := I) U))
+            ((leviCivitaConnection (I := I) (gRef.restrictOpen (I := I) U))
               (fun y : U => VU p y) x) (XU x) with hcovL_def
           set covR : TangentSpace I (x : M) :=
-            ((leviCivitaConnectionOfMetric (I := I) gRef)
+            ((leviCivitaConnection (I := I) gRef)
               (fun z : M => V p z) (x : M)) (X (x : M)) with hcovR_def
           have hcov : covL = covR := by
             have hcov' := metricCov_restrictOpen_globalSection (I := I) gRef U (V p) x (X (x : M))

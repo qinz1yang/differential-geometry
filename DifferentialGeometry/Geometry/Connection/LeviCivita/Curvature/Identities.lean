@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
@@ -13,7 +15,6 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -24,7 +25,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
+variable [FiniteDimensional Real E] [completeSpaceE : CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -1024,11 +1025,12 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] in
 omit [SigmaCompactSpace M] in
+omit completeSpaceE in
 theorem rm04InputSkewAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     ∀ X Y Z W : TangentSpace I x,
       Rm04 x (vec4 Y X Z W) = -Rm04 x (vec4 X Y Z W) := by
@@ -1053,17 +1055,17 @@ theorem rm04InputSkewAt_of_leviCivita_realizes
   have hright := hRm04 Xsec Ysec Zsec Wsec x
   have hswap :=
     DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField_swap
-      (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+      (I := I) (leviCivitaConnection (I := I) g)
       Xsec Ysec Zsec x
   have hinner :
       g.inner x (Wsec x)
           (connectionRiemannCurvatureField (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun p : M => Ysec p) (fun p : M => Xsec p)
             (fun p : M => Zsec p) x) =
         -g.inner x (Wsec x)
           (connectionRiemannCurvatureField (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun p : M => Xsec p) (fun p : M => Ysec p)
             (fun p : M => Zsec p) x) := by
     simpa using
@@ -1144,26 +1146,26 @@ theorem firstBianchiAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     FirstBianchiAt (I := I) (Rm04 x) := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   intro X Y Z W
   have hXYZ :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 X Y Z W
   have hYZX :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 Y Z X W
   have hZXY :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 Z X Y W
   have hBianchi :=
     first_bianchi_of_torsionFree
-      (I := I) (leviCivitaConnectionOfMetric (I := I) g) hcov
-      (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g) x X Y Z
+      (I := I) (leviCivitaConnection (I := I) g) hcov
+      (leviCivitaConnection_isTorsionFree (I := I) g) x X Y Z
   have hinner :=
     congrArg (fun V : TangentSpace I x => g.inner x W V) hBianchi
   rw [hXYZ, hYZX, hZXY]
@@ -1205,23 +1207,23 @@ theorem rm04OutputSkewAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     Rm04OutputSkewAt (I := I) (Rm04 x) := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   intro X Y Z W
   have hleft :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 X Y Z W
   have hright :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 X Y W Z
   have hskew :=
     connectionRiemannCurvatureField_metric_skew_at_of_metricCompatible
-      (I := I) g (leviCivitaConnectionOfMetric (I := I) g) hcov
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) W X Y Z
+      (I := I) g (leviCivitaConnection (I := I) g) hcov
+      (leviCivitaConnection_isMetricCompatible (I := I) g) W X Y Z
   exact hleft.trans (hskew.trans (congrArg (fun r : Real => -r) hright.symm))
 
 omit [SigmaCompactSpace M] in
@@ -1267,7 +1269,7 @@ theorem rm04PairSymmAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     forall X Y Z W : TangentSpace I x,
       Rm04 x (vec4 X Y Z W) = Rm04 x (vec4 Z W X Y) :=
@@ -1283,13 +1285,13 @@ theorem rm13MetricSkewAt_of_leviCivita_realizes
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (leviCivitaConnection (I := I) g) Rm13)
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     Rm13MetricSkewAt (I := I) g x (Rm13 x) :=
   rm13MetricSkewAt_of_realizes_outputSkew (I := I) g
-    (leviCivitaConnectionOfMetric (I := I) g) Rm13 Rm04 hRm13 hRm04
+    (leviCivitaConnection (I := I) g) Rm13 Rm04 hRm13 hRm04
     (rm04OutputSkewAt_of_leviCivita_realizes (I := I) g Rm04 hRm04)
 
 omit [IsManifold I 3 M] [SigmaCompactSpace M] in
@@ -1304,19 +1306,19 @@ theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
     (nabla2Alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (leviCivitaConnection (I := I) g) Rm13)
     (halpha : alphaSec x = alpha)
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
+      (leviCivitaConnection (I := I) g) alphaSec nablaAlphaSec x
       nabla2Alpha) :
     OneFormThirdCovDerivCommAt (I := I) Rm13 alpha nabla2Alpha := by
   classical
   intro X Y Z
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       cov (1 : WithTop ℕ∞) := by
     simpa [cov] using
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   obtain ⟨Xsec, hXx⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
@@ -1512,7 +1514,7 @@ theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
   have hcomm :=
     directionalDeriv_directionalDeriv_sub_commutator
       (I := I) Xf Yf f x hX2 hY2 hf2
-  have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have htf := leviCivitaConnection_isTorsionFree (I := I) g
   have htorsion : XYv - YXv = bracket := by
     simpa [cov, XYv, YXv, bracket, Xf, Yf] using
       torsion_free_apply (I := I) htf (x := x) (X := Xf) (Y := Yf)
@@ -1604,21 +1606,21 @@ theorem tensor0S_ricciIdentity_of_leviCivita
     (nabla2Alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
     (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (leviCivitaConnection (I := I) g) Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
     (hnabla2 : SecondNablaRealizesAt (I := I) s
-      (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
+      (leviCivitaConnection (I := I) g) alphaSec nablaAlphaSec x
       nabla2Alpha) :
     Tensor0SRicciIdentityAt (I := I) Rm13 alpha nabla2Alpha := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   refine tensor0S_ricciIdentity_of_torsionFree
-    (I := I) (leviCivitaConnectionOfMetric (I := I) g) hcov Rm13
+    (I := I) (leviCivitaConnection (I := I) g) hcov Rm13
     alphaSec nablaAlphaSec alpha nablaAlpha nabla2Alpha hRm13 halpha
     hnablaAlpha hnabla2 ?_
-  have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have htf := leviCivitaConnection_isTorsionFree (I := I) g
   simpa [IsTorsionFreeAt] using htf x
 
 end DifferentialGeometry.Geometry.Connection

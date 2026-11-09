@@ -43,6 +43,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -823,7 +824,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
   have hmc : IsMetricCompatible (I := I)
       (metricCov (I := I) (M := M) g) g := by
     simpa only [metricCov] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hHtrace (x : M) :
       metricTracePair0SAt (I := I) g (Hess x) = L x := by
     have htrace :=

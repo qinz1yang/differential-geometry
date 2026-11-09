@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 

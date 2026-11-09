@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
 public import DifferentialGeometry.Geometry.Operator.HessianDivergence
 public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -55,8 +56,8 @@ theorem covStep_two_eval (g : SmoothRiemannianMetric I M)
     (x : M) :
     covStep g 2 P x ![A x, B x, C x] =
       mvfderiv (I := I) (fun y => P y ![B y, C y]) x (A x) -
-        (P x ![leviCivitaConnectionOfMetric g (fun y => B y) x (A x), C x] +
-          P x ![B x, leviCivitaConnectionOfMetric g (fun y => C y) x (A x)]) := by
+        (P x ![leviCivitaConnection g (fun y => B y) x (A x), C x] +
+          P x ![B x, leviCivitaConnection g (fun y => C y) x (A x)]) := by
   have h := covStep_eval_smooth_slots g 2 P A ![B, C] x
   rw [Fin.sum_univ_two] at h
   have e1 : (Fin.cons (A x) (fun q : Fin 2 => (![B, C] : Fin 2 → _) q x) : Fin 3 → _) =
@@ -66,12 +67,12 @@ theorem covStep_two_eval (g : SmoothRiemannianMetric I M)
       fun y : M => P y ![B y, C y] := by
     funext y; congr 1; funext i; fin_cases i <;> rfl
   have u0 : Function.update (fun b : Fin 2 => (![B, C] : Fin 2 → _) b x) 0
-      (leviCivitaConnectionOfMetric g (fun y => (![B, C] : Fin 2 → _) 0 y) x (A x)) =
-      ![leviCivitaConnectionOfMetric g (fun y => B y) x (A x), C x] := by
+      (leviCivitaConnection g (fun y => (![B, C] : Fin 2 → _) 0 y) x (A x)) =
+      ![leviCivitaConnection g (fun y => B y) x (A x), C x] := by
     funext i; fin_cases i <;> rfl
   have u1 : Function.update (fun b : Fin 2 => (![B, C] : Fin 2 → _) b x) 1
-      (leviCivitaConnectionOfMetric g (fun y => (![B, C] : Fin 2 → _) 1 y) x (A x)) =
-      ![B x, leviCivitaConnectionOfMetric g (fun y => C y) x (A x)] := by
+      (leviCivitaConnection g (fun y => (![B, C] : Fin 2 → _) 1 y) x (A x)) =
+      ![B x, leviCivitaConnection g (fun y => C y) x (A x)] := by
     funext i; fin_cases i <;> rfl
   rw [e1, e2, u0, u1] at h
   exact h
@@ -84,9 +85,9 @@ theorem covStep_three_eval (g : SmoothRiemannianMetric I M)
     (x : M) :
     covStep g 3 P x ![A x, B x, C x, D x] =
       mvfderiv (I := I) (fun y => P y ![B y, C y, D y]) x (A x) -
-        (P x ![leviCivitaConnectionOfMetric g (fun y => B y) x (A x), C x, D x] +
-          P x ![B x, leviCivitaConnectionOfMetric g (fun y => C y) x (A x), D x] +
-          P x ![B x, C x, leviCivitaConnectionOfMetric g (fun y => D y) x (A x)]) := by
+        (P x ![leviCivitaConnection g (fun y => B y) x (A x), C x, D x] +
+          P x ![B x, leviCivitaConnection g (fun y => C y) x (A x), D x] +
+          P x ![B x, C x, leviCivitaConnection g (fun y => D y) x (A x)]) := by
   have h := covStep_eval_smooth_slots g 3 P A ![B, C, D] x
   rw [Fin.sum_univ_three] at h
   have e1 : (Fin.cons (A x) (fun q : Fin 3 => (![B, C, D] : Fin 3 → _) q x) : Fin 4 → _) =
@@ -96,16 +97,16 @@ theorem covStep_three_eval (g : SmoothRiemannianMetric I M)
       fun y : M => P y ![B y, C y, D y] := by
     funext y; congr 1; funext i; fin_cases i <;> rfl
   have u0 : Function.update (fun b : Fin 3 => (![B, C, D] : Fin 3 → _) b x) 0
-      (leviCivitaConnectionOfMetric g (fun y => (![B, C, D] : Fin 3 → _) 0 y) x (A x)) =
-      ![leviCivitaConnectionOfMetric g (fun y => B y) x (A x), C x, D x] := by
+      (leviCivitaConnection g (fun y => (![B, C, D] : Fin 3 → _) 0 y) x (A x)) =
+      ![leviCivitaConnection g (fun y => B y) x (A x), C x, D x] := by
     funext i; fin_cases i <;> rfl
   have u1 : Function.update (fun b : Fin 3 => (![B, C, D] : Fin 3 → _) b x) 1
-      (leviCivitaConnectionOfMetric g (fun y => (![B, C, D] : Fin 3 → _) 1 y) x (A x)) =
-      ![B x, leviCivitaConnectionOfMetric g (fun y => C y) x (A x), D x] := by
+      (leviCivitaConnection g (fun y => (![B, C, D] : Fin 3 → _) 1 y) x (A x)) =
+      ![B x, leviCivitaConnection g (fun y => C y) x (A x), D x] := by
     funext i; fin_cases i <;> rfl
   have u2 : Function.update (fun b : Fin 3 => (![B, C, D] : Fin 3 → _) b x) 2
-      (leviCivitaConnectionOfMetric g (fun y => (![B, C, D] : Fin 3 → _) 2 y) x (A x)) =
-      ![B x, C x, leviCivitaConnectionOfMetric g (fun y => D y) x (A x)] := by
+      (leviCivitaConnection g (fun y => (![B, C, D] : Fin 3 → _) 2 y) x (A x)) =
+      ![B x, C x, leviCivitaConnection g (fun y => D y) x (A x)] := by
     funext i; fin_cases i <;> rfl
   rw [e1, e2, u0, u1, u2] at h
   exact h
@@ -118,15 +119,15 @@ theorem covStep_one_eval (g : SmoothRiemannianMetric I M)
     (x : M) :
     mvfderiv (I := I) (fun y : M => θ y ![B y]) x (A x) =
       covStep g 1 θ x ![A x, B x] +
-        θ x ![leviCivitaConnectionOfMetric g (fun y => B y) x (A x)] := by
+        θ x ![leviCivitaConnection g (fun y => B y) x (A x)] := by
   have h := covStep_eval_smooth_slots g 1 θ A ![B] x
   rw [Fin.sum_univ_one] at h
   have e1 : (Fin.cons (A x) (fun q : Fin 1 => (![B] : Fin 1 → _) q x) : Fin 2 → _) =
       ![A x, B x] := by
     funext i; fin_cases i <;> rfl
   have e2 : Function.update (fun b : Fin 1 => (![B] : Fin 1 → _) b x) 0
-      (leviCivitaConnectionOfMetric g (fun y => (![B] : Fin 1 → _) 0 y) x (A x)) =
-      ![leviCivitaConnectionOfMetric g (fun y => B y) x (A x)] := by
+      (leviCivitaConnection g (fun y => (![B] : Fin 1 → _) 0 y) x (A x)) =
+      ![leviCivitaConnection g (fun y => B y) x (A x)] := by
     funext i; fin_cases i; rfl
   have e3 : (fun y : M => θ y (fun q : Fin 1 => (![B] : Fin 1 → _) q y)) =
       fun y : M => θ y ![B y] := by
@@ -139,9 +140,9 @@ theorem metricCompatible_mvfderiv (g : SmoothRiemannianMetric I M)
     (A B C : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) :
     mvfderiv (I := I) (fun y => g.inner y (B y) (C y)) x (A x) =
-      g.inner x (leviCivitaConnectionOfMetric g (fun y => B y) x (A x)) (C x) +
-        g.inner x (B x) (leviCivitaConnectionOfMetric g (fun y => C y) x (A x)) :=
-  leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+      g.inner x (leviCivitaConnection g (fun y => B y) x (A x)) (C x) +
+        g.inner x (B x) (leviCivitaConnection g (fun y => C y) x (A x)) :=
+  leviCivitaConnection_isMetricCompatible (I := I) g
     ((B.contMDiff x).mdifferentiableAt (by simp))
     ((C.contMDiff x).mdifferentiableAt (by simp)) (mem_univ x) (A x)
 
@@ -338,8 +339,8 @@ theorem sum_iterCov_duSec_three (g : SmoothRiemannianMetric I M)
   let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
     change IsManifold I ∞ M
     infer_instance
-  have h := nabla_metricTraceFirstTwo0S (s := 1) (leviCivitaConnectionOfMetric g) g
-    (leviCivitaConnectionOfMetric_isMetricCompatible g) (iterCov g 1 θ 2) b identityInvMetric
+  have h := nabla_metricTraceFirstTwo0S (s := 1) (leviCivitaConnection g) g
+    (leviCivitaConnection_isMetricCompatible g) (iterCov g 1 θ 2) b identityInvMetric
     (metricInverseInBasis_of_orthonormal g b hb) c ![d]
   change covStep g 1 (metricTraceFirstTwoField g (iterCov g 1 θ 2)) x ![c, d] = _ at h
   rw [h]
@@ -362,7 +363,7 @@ theorem iterCov_two_swap_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
       curvatureAction0SAt (metricRm13 g) (A x) X Y slots := by
   have hR0 := DifferentialGeometry.RicciFlow.iterCov_realizes g A 0
   have hR1 := DifferentialGeometry.RicciFlow.iterCov_realizes g A 1
-  have hnabla2 : SecondNablaRealizesAt (I := I) s (leviCivitaConnectionOfMetric (I := I) g) A
+  have hnabla2 : SecondNablaRealizesAt (I := I) s (leviCivitaConnection (I := I) g) A
       (iterCov g s A 1) x (iterCov g s A 2 x) := by
     constructor
     · intro y X slots
@@ -457,7 +458,7 @@ theorem oneForm_iterCov_three_swap (hdim : Module.finrank ℝ E = 2)
   obtain ⟨D, rfl⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
     (n := (⊤ : ℕ∞)) x d
   set T3 := iterCov g 1 θ 2 with hT3
-  set cov := leviCivitaConnectionOfMetric (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   set R : M → ℝ := fun y => metricScalarAt g y with hR
   have hev : ∀ (P Q W : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)),
@@ -512,7 +513,7 @@ theorem oneForm_iterCov_three_swap (hdim : Module.finrank ℝ E = 2)
   have mdR : MDifferentiableAt I 𝓘(ℝ, ℝ) R x :=
     (metricScalar_smooth g x).mdifferentiableAt (by simp)
   have mdG := inner_sections_mdifferentiableAt g
-  have hmc := leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+  have hmc := leviCivitaConnection_isMetricCompatible (I := I) g
   have hG : ∀ P Q : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
       mvfderiv (I := I) (fun y => g.inner y (P y) (Q y)) x (A x) =
         g.inner x (cov (fun y => P y) x (A x)) (Q x) +

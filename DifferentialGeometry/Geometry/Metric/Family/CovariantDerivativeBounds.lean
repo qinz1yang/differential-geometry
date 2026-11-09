@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ private theorem tensor_iterCov_components_contMDiffOn
   have hc := iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
     (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
     (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
-    (fun t x => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (g t))
+    (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
       (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
     (fun _ => frameComp0S A (coordinateFrameAt (I := I) x₀))
     (fun i j l => _root_.DifferentialGeometry.RicciFlow.connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)

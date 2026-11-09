@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ theorem canonical_curvature_norm_sq_bounded_of_realization
       rm04RealizesConnection (I := I) (S.base.metric t)
         (metricCov (I := I) (M := M) (S.base.metric t)) (S.base.rm04 t) := by
     change rm04RealizesConnection (I := I) (S.base.metric t)
-      (leviCivitaConnectionOfMetric (I := I) (S.base.metric t))
+      (leviCivitaConnection (I := I) (S.base.metric t))
       (metricRm04 (I := I) (M := M) (S.base.metric t))
     rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]

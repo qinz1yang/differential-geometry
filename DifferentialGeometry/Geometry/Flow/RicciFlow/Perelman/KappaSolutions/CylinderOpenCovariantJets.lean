@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -59,9 +60,9 @@ theorem shrinkingCylinder_open_leviCivita_apply_eq
     (sigma : (y : U) → TangentSpace SpatialNeckCylinderModel y)
     (hsigma : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel.tangent
       (T% sigma) x) (v : TangentSpace SpatialNeckCylinderModel x) :
-    leviCivitaConnectionOfMetric ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+    leviCivitaConnection ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
         sigma x v =
-      leviCivitaConnectionOfMetric ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
+      leviCivitaConnection ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
         sigma x v := by
   have hz := congrArg (fun D => D x (sigma x) v)
     (shrinkingCylinder_open_connectionDifference_eq_zero s t hs ht U)
@@ -75,13 +76,13 @@ theorem shrinkingCylinder_open_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) (p : U) (y : CylinderOpenCovariantJets.CylinderModel) :
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnectionOfMetric ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)) p y =
+      (leviCivitaConnection ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)) p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnectionOfMetric ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)) p y := by
+      (leviCivitaConnection ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)) p y := by
   classical
-  let Cs := leviCivitaConnectionOfMetric
+  let Cs := leviCivitaConnection
     ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
-  let Ct := leviCivitaConnectionOfMetric
+  let Ct := leviCivitaConnection
     ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
   change DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL Cs p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL Ct p y

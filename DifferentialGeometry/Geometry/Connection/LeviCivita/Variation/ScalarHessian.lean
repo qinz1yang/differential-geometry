@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Ricc
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 

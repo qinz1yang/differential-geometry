@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
-omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] in
+omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] in
 private theorem endomorphism_isometry_of_gram
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
@@ -60,7 +60,7 @@ private theorem endomorphism_isometry_of_gram
     exact hgram x i j
   exact congrArg (fun B => B v w) heq
 
-omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] in
+omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] in
 private theorem endomorphism_bijective_of_gram
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))

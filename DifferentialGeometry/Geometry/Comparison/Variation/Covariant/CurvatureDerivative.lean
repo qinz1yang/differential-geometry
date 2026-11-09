@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoPa
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -471,8 +472,8 @@ theorem curvDeriv_restrict
       (fun s => X (γ s)) (fun s => Y (γ s)) (fun s => Z (γ s)) t =
     nablaRiemannOp (I := I) g (γ t) v (X (γ t)) (Y (γ t)) (Z (γ t))
   rw [show v = D (γ t) from hD.symm, nablaRiemannOp_sec]
-  rw [show leviCivitaConnectionOfMetric (I := I) g = cov from by
-    simp only [cov, LeviCivita_eq_leviCivitaConnectionOfMetric]]
+  rw [show leviCivitaConnection (I := I) g = cov from by
+    simp only [cov, LeviCivita_eq_leviCivitaConnection]]
   unfold curvDerivAlong
   rw [hR, hRcov]
   unfold curvAlong

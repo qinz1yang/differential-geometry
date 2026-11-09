@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -56,9 +58,9 @@ theorem canNablaRm_apply
     (D X Y Z W : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -66,9 +68,9 @@ theorem canNablaRm_apply
         4 cov Rm04 x (vec5 (I := I) (D x) (X x) (Y x) (Z x) (W x)) =
       g.inner x (W x) (curvCovDerivOpAt (I := I) cov D X Y Z x) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -139,7 +141,7 @@ theorem canNablaRm_apply
   have hmetric :=
     IsMetricCompatible.mvfderiv_inner
       (I := I) (x := x)
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
       (D x) hWmd hRmd
   have hderiv :
       mvfderiv (I := I)
@@ -260,9 +262,9 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem nablaRm04_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     (D X Y Z W : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -282,7 +284,7 @@ theorem nablaRm04_apply
   have hWs : Ws x = W := smoothExtensionTangent_eq (I := I) x W
   rw [hDs, hXs, hYs, hZs, hWs] at h
   rw [nablaRiemannOp_eq_curvCov (I := I)]
-  rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
+  rw [LeviCivita_eq_leviCivitaConnection]
   exact h
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -293,12 +295,12 @@ theorem nablaRiemannOp_eq
     (x : M) :
     nablaRiemannOp (I := I) g x (D x) (X x) (Y x) (Z x) =
       curvCovDerivOpAt (I := I)
-        (leviCivitaConnectionOfMetric (I := I) g) D X Y Z x := by
+        (leviCivitaConnection (I := I) g) D X Y Z x := by
   let lhs :=
     nablaRiemannOp (I := I) g x (D x) (X x) (Y x) (Z x)
   let rhs :=
     curvCovDerivOpAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) D X Y Z x
+      (leviCivitaConnection (I := I) g) D X Y Z x
   let Q := tangentExt (I := I) x (lhs - rhs)
   have hQx : Q x = lhs - rhs :=
     smoothExtensionTangent_eq (I := I) x (lhs - rhs)
@@ -325,7 +327,7 @@ theorem nablaRiemannOp_sec
     (x : M) :
     nablaRiemannOp (I := I) g x (D x) (X x) (Y x) (Z x) =
       nablaCurvSec
-        (leviCivitaConnectionOfMetric (I := I) g) D X Y Z x := by
+        (leviCivitaConnection (I := I) g) D X Y Z x := by
   rw [nablaRiemannOp_eq]
   rfl
 

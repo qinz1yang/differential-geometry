@@ -11,6 +11,8 @@ public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -933,7 +935,7 @@ theorem solutionOn_of_joint [I.Boundaryless]
   · intro t
     simpa [SolutionOn.family, SolutionFamily.connection,
       DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
-      using leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) (g (t : ℝ))
+      using leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g (t : ℝ))
   · exact (scalarCont_of_joint (I := I) g (Set.Ico a b) hjoint).congr
       (fun _ _ => rfl)
   · intro K t ht hK x
@@ -1013,7 +1015,7 @@ theorem isSolutionOn_of_metric_extension
       ricciNormGrad := ?_ }
   · exact metricFamilySmoothOn_of_chartGram (I := I) g_ext hαb hsmooth hcont
   · intro t
-    exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) (g_ext (t : ℝ))
+    exact leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g_ext (t : ℝ))
   · exact metricVariationEquationOn_of_pde (I := I) g_ext hαb hpde
   · have hinterior : ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g_ext q.1) q.2)
         (Set.Ioo α b ×ˢ (Set.univ : Set M)) :=

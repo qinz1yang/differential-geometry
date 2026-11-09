@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 public import DifferentialGeometry.Geometry.Connection.PullbackScaling
 
@@ -40,13 +42,19 @@ theorem pullbackFiberwiseLinearEquiv_scaleMetric_apply
           (contMDiff_const.smul_bundle hφ :
             ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, E)) 1
               (fun p : TotalSpace F V => (⟨p.1, a • φ p.1 p.2⟩ : TangentBundle I M)))
-    pullbackFiberwiseLinearEquiv ψ hψ (leviCivitaConnectionOfMetric (scaleMetric c hc g)) σ x X =
-      pullbackFiberwiseLinearEquiv φ hφ (leviCivitaConnectionOfMetric g) σ x X := by
+    pullbackFiberwiseLinearEquiv ψ hψ (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (scaleMetric c hc g)) σ x X =
+      pullbackFiberwiseLinearEquiv φ hφ (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) σ x X := by
   dsimp only
-  rw [lcConn_scaleMetric]
-  apply pullbackFiberwiseLinearEquiv_apply_eq_of_const_smul φ hφ (leviCivitaConnectionOfMetric g)
-    ((Real.sqrt c)⁻¹) _ _ _ hσ X
-  intro y v
-  simp only [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
+  calc
+    _ = pullbackFiberwiseLinearEquiv φ hφ
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (scaleMetric c hc g)) σ x X := by
+      apply pullbackFiberwiseLinearEquiv_apply_eq_of_const_smul φ hφ
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (scaleMetric c hc g)) ((Real.sqrt c)⁻¹) _ _ _ hσ X
+      intro y v
+      simp only [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
+    _ = _ := by
+      rw [pullbackFiberwiseLinearEquiv_apply, pullbackFiberwiseLinearEquiv_apply]
+      rw [lcConn_scaleMetric_apply c hc g _ x
+        ((hφ.mdifferentiableAt (by norm_num)).comp x hσ) X]
 
 end CovariantDerivative

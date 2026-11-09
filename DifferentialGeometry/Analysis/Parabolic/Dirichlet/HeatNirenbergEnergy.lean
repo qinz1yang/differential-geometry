@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimat
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
 import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -502,8 +503,8 @@ theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
               ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))^2) ∂timeMeasure T)) := by
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => Geometry.Connection.leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => Geometry.Connection.leviCivitaConnection (g t)
+      metricCompatible := fun t => Geometry.Connection.leviCivitaConnection_isMetricCompatible (g t) }
   let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
   have hφprod := Sobolev.Chart.exists_smoothMap_mul_chartDensity_eq_one

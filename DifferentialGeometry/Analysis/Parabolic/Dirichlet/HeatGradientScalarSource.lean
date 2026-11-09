@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeEquation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -143,8 +144,8 @@ theorem exists_timeH1_cutoff_gradient_scalar_source_of_heat_timeH1
       (hηs.trans (subset_closure.trans (hΩ₀Ω.trans subset_closure)))
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   obtain ⟨R, H, S, hR, hH, hHsym, hSformula, hS, hfixed, hsource⟩ :=
     exists_timeH1_cutoff_gradient_dual_deriv_of_heat_timeH1 hG hT hreg q hCg hequiv Cv hCv0
       hCvtop hvol α hΩ hΩc hΩs hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv hη hηc hηs Df hDf

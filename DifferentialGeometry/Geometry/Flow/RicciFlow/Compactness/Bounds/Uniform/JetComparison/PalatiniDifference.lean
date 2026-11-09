@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -25,7 +27,7 @@ open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
   (LeviCivita connectionDifference_koszul_deriv
-   leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally)
+   leviCivitaConnection_contMDiffCovariantDerivativeLocally)
 open DifferentialGeometry.Geometry.Curvature
   (connectionRiemannCurvatureField covDerivConnectionDifference curvCovDerivOpAt
    metricRm04 nablaRiemannOp nablaRm04_apply smoothExtensionTangent smoothExtensionTangent_contMDiff
@@ -251,10 +253,10 @@ theorem curvCovDerivOf_sub_base (gB g₀ : SmoothRiemannianMetric I M)
   classical
   have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (LeviCivita (I := I) gB) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) gB
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) gB
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) (LeviCivita (I := I) g₀) (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g₀
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g₀
   have hR₁ : MDiffAt (T% (fun p : M =>
       connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
         (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p)) x :=

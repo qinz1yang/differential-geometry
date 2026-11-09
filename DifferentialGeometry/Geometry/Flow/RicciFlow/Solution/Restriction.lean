@@ -38,7 +38,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space
     (S.timeRestrict D').base = S.base := by
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem timeRestrict_metric
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :

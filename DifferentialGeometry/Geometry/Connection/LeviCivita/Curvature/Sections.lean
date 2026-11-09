@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
@@ -13,7 +15,6 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -42,9 +43,9 @@ theorem scalar_curvature_differential_eq_ricci_trace
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Ric : Tensor02Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M)
@@ -59,9 +60,9 @@ theorem scalar_curvature_differential_eq_ricci_trace
   classical
   dsimp [DScalarTraceAt]
   intro X
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Ric : Tensor02Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M) cov
@@ -74,7 +75,7 @@ theorem scalar_curvature_differential_eq_ricci_trace
   let dScalar := differential1FormFun (I := I) scalar x
   simpa [cov, hcov, Ric, scalar, nablaRic, dScalar] using
     differential_metricTrace_eq_trace_totalNabla_inBasis (I := I) (M := M) cov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       Ric basis gInv hinv X
 
@@ -86,9 +87,9 @@ theorem scalar_curvature_hessian_trace_symmetric
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (i j : Idx) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Ric : Tensor02Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M)
@@ -107,9 +108,9 @@ theorem scalar_curvature_hessian_trace_symmetric
         gInv k l * nabla2Ric (vec4 (I := I) (basis j) (basis i)
           (basis k) (basis l)) := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Ric : Tensor02Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M) cov
@@ -127,12 +128,12 @@ theorem scalar_curvature_hessian_trace_symmetric
       3 cov nablaRic x
   have hleft :=
     hessian_metricTrace_eq_sum_secondCovariantDerivative (I := I) (M := M) cov hcov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       Ric basis gInv hinv (basis i) (basis j)
   have hright :=
     hessian_metricTrace_eq_sum_secondCovariantDerivative (I := I) (M := M) cov hcov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       Ric basis gInv hinv (basis j) (basis i)
   have hsymm :=
@@ -311,9 +312,9 @@ omit [SigmaCompactSpace M] in
 theorem levi_civita_covariant_riemann_symmetries
     (g : SmoothRiemannianMetric I M)
     {x : M} :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -325,12 +326,12 @@ theorem levi_civita_covariant_riemann_symmetries
   dsimp [NablaRmSymmAt]
   constructor
   · intro A W X Y Z
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let hcov1 :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -365,9 +366,9 @@ theorem levi_civita_covariant_riemann_symmetries
     exact hsymm
   constructor
   · intro A W X Y Z
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -401,12 +402,12 @@ theorem levi_civita_covariant_riemann_symmetries
     rw [hleft, hright]
     exact hsymm
   · intro A W X Y Z
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let hcov1 :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -445,9 +446,9 @@ omit [SigmaCompactSpace M] in
 theorem levi_civita_second_bianchi
     (g : SmoothRiemannianMetric I M)
     {x : M} :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -456,12 +457,12 @@ theorem levi_civita_second_bianchi
         4 cov Rm04 x
     SecondBianchiAt (I := I) nablaRm04 := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let hcov1 :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -491,7 +492,7 @@ theorem levi_civita_second_bianchi
         exact DifferentialGeometry.Geometry.Curvature.CovariantDerivative.curvField_contMDiffAt
           (I := I) cov hcov Xsec Ysec Zsec p⟩
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
   have term_eq
       (D : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -838,10 +839,10 @@ theorem levi_civita_second_bianchi
     second_bianchi_levi_civita (I := I) cov
       (hcov := by
         dsimp [cov]
-        exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g)
+        exact leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
       (htor := by
         funext y
-        exact leviCivitaConnectionOfMetric_isTorsionFree (I := I) g y)
+        exact leviCivitaConnection_isTorsionFree (I := I) g y)
       Asec.contMDiff Xsec.contMDiff Ysec.contMDiff Zsec.contMDiff
   have hinner :
       g.inner x W
@@ -855,9 +856,9 @@ theorem levi_civita_second_bianchi
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem levi_civita_ricci_section_eq_riemann_trace
     (g : SmoothRiemannianMetric I M) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -866,9 +867,9 @@ theorem levi_civita_ricci_section_eq_riemann_trace
         cov hcov
     Ric = metricTraceCovariantFourField (I := I) (M := M) g Rm04 := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm13 : Tensor13Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm13Section (I := I) (M := M) cov
@@ -952,9 +953,9 @@ theorem levi_civita_covariant_ricci_eq_riemann_trace
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -969,9 +970,9 @@ theorem levi_civita_covariant_ricci_eq_riemann_trace
         2 cov Ric x
     NablaRicTraceAt (I := I) basis gInv nablaRm04 nablaRic := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -991,7 +992,7 @@ theorem levi_civita_covariant_ricci_eq_riemann_trace
       (levi_civita_ricci_section_eq_riemann_trace (I := I) (M := M) g)
   have htrace :=
     nabla_metricTraceCovariantFourField (I := I) (M := M) cov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       Rm04 basis gInv hinv A B C
   simpa [cov, hcov, Rm04, Ric, nablaRm04, nablaRic, hRicField,
@@ -1005,9 +1006,9 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (A B C D : TangentSpace I x) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1033,9 +1034,9 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
         gInv i j * nabla2Rm04
           (Fin.cons A (vec5 (I := I) B (basis i) C D (basis j))) := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1081,7 +1082,7 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
       (I := I) (M := M) 2 cov
         (metricTraceFirstTwoField (I := I) (M := M) g rmPerm) traceNablaRm := by
     exact nablaRealizes_metricTraceFirstTwo (I := I) (M := M) cov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       rmPerm nablaRmPerm hRmPerm
   have hTraceField :
@@ -1113,7 +1114,7 @@ theorem levi_civita_second_covariant_ricci_eq_riemann_trace
     rw [show traceNablaRm = metricTraceFirstTwoField (I := I) (M := M) g traceInput
       from rfl]
     rw [nabla_metricTraceFirstTwo0S (s := 3) (I := I) (M := M) cov g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
         (I := I) g)
       traceInput basis gInv hinv A (vec3 (I := I) B C D)]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
@@ -1158,9 +1159,9 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem levi_civita_second_covariant_riemann_symmetries
     (g : SmoothRiemannianMetric I M)
     {x : M} :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1181,9 +1182,9 @@ theorem levi_civita_second_covariant_riemann_symmetries
           nabla2Rm04 (Fin.cons A (vec5 (I := I) B X Y Z W)) =
             nabla2Rm04 (Fin.cons A (vec5 (I := I) B Z W X Y)) := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1295,9 +1296,9 @@ theorem levi_civita_bianchi_trace_identities
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1314,9 +1315,9 @@ theorem levi_civita_bianchi_trace_identities
       NablaRmSymmAt (I := I) nablaRm04 ∧
         NablaRicTraceAt (I := I) basis gInv nablaRm04 nablaRic := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1347,9 +1348,9 @@ theorem levi_civita_bianchi_scalar_trace_identities
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1370,9 +1371,9 @@ theorem levi_civita_bianchi_scalar_trace_identities
         NablaRicTraceAt (I := I) basis gInv nablaRm04 nablaRic ∧
           DScalarTraceAt (I := I) basis gInv nablaRic dScalar := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -1407,9 +1408,9 @@ theorem exists_levi_civita_bianchi_trace_identities
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv) :
-    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+    let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Ric : Tensor02Section (I := I) (M := M) :=
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection (I := I) (M := M)
@@ -1427,9 +1428,9 @@ theorem exists_levi_civita_bianchi_trace_identities
           NablaRicTraceAt (I := I) basis gInv nablaRm04 nablaRic ∧
             DScalarTraceAt (I := I) basis gInv nablaRic dScalar := by
   classical
-  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.rm04Section (I := I) g cov hcov

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TimeDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -65,7 +67,7 @@ theorem covDerivOfField_eval_hasDerivWithinAt
         fun a => ContMDiffSection.exists_eq_at x (v a)
       choose σ hσ using hext
       have hcl := Tensor0SBundle.totalNabla0SFun_hasDerivWithinAt_pt (I := I)
-        (leviCivitaConnectionOfMetric (I := I) gRef)
+        (leviCivitaConnection (I := I) gRef)
         (σ 0) (fun a : Fin (p + 2) => σ a.succ)
         (fun r => covDerivOfField (I := I) gRef (A r) p)
         (fun t' => covDerivOfField (I := I) gRef (B t') p)
@@ -74,7 +76,7 @@ theorem covDerivOfField_eval_hasDerivWithinAt
           (Set.mem_singleton x) (σ 0 x))
         (fun a => ih (by omega) t ht x
           (Function.update (fun b : Fin (p + 2) => σ b.succ x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun q : M => σ a.succ q) x) (σ 0 x))))
       have hv : (Fin.cons (σ 0 x) (fun a : Fin (p + 2) => σ a.succ x) :
           Fin (p + 3) → TangentSpace I x) = v := by
@@ -161,23 +163,23 @@ theorem covDerivOfField_eval_contMDiffAt
   | succ p ih =>
       intro V
       have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-          (leviCivitaConnectionOfMetric (I := I) gRef) (∞ : WithTop ℕ∞) :=
-        ⟨leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection (I := I) gRef) (∞ : WithTop ℕ∞) :=
+        ⟨leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) gRef isOpen_univ⟩
       have hWsec : ∀ a : Fin (p + 2),
           ContMDiff I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
             (fun y : M =>
-              (⟨y, ((leviCivitaConnectionOfMetric (I := I) gRef)
+              (⟨y, ((leviCivitaConnection (I := I) gRef)
                   (fun q : M => V a.succ q) y) ((V 0) y)⟩ :
                 Bundle.TotalSpace E (TangentSpace I : M → Type _))) := by
         intro a
         simpa [TensorLieDeriv.covariantDerivVectorField] using
           TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
-            (leviCivitaConnectionOfMetric (I := I) gRef) hcov (V 0) (V a.succ)
+            (leviCivitaConnection (I := I) gRef) hcov (V 0) (V a.succ)
       let W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _) := fun a =>
         ⟨fun y : M =>
-          ((leviCivitaConnectionOfMetric (I := I) gRef)
+          ((leviCivitaConnection (I := I) gRef)
             (fun q : M => V a.succ q) y) ((V 0) y), hWsec a⟩
       have hdec : ∀ q : Real × M,
           (covDerivOfField (I := I) gRef (A q.1) (p + 1)) q.2
@@ -202,7 +204,7 @@ theorem covDerivOfField_eval_contMDiffAt
             (fun b : Fin (p + 2) =>
               (Function.update (fun c : Fin (p + 2) => V c.succ) a (W a)) b q.2)
               = Function.update (fun b : Fin (p + 2) => V b.succ q.2) a
-                  (((leviCivitaConnectionOfMetric (I := I) gRef)
+                  (((leviCivitaConnection (I := I) gRef)
                     (fun z : M => V a.succ z) q.2) ((V 0) q.2)) := by
           intro a
           funext b

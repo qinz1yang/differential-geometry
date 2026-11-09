@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
 @[expose] public section
@@ -8,6 +10,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -61,6 +64,19 @@ theorem isLeviCivita_iff_isLeviCivitaConnection
     exact ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible cov g).2 hcov.isMetricCompatible,
       (isTorsionFree_iff_torsion_eq_zero cov).2 hcov.torsion⟩
 
+theorem leviCivitaConnection_apply_eq_leviCivitaConnectionOfMetric
+    (g : SmoothRiemannianMetric I M) {Y : Π x : M, TangentSpace I x} {x : M}
+    (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
+    leviCivitaConnection g Y x v = leviCivitaConnectionOfMetric g Y x v := by
+  apply metricFlatLinear_injective g x
+  ext w
+  simp only [metricFlatLinear_apply]
+  let X := tangentConstAt x v
+  have hX := mdifferentiableAt_tangentConstAt_self (I := I) x v
+  have h := leviCivitaConnection_inner_eq_koszulScalar_tangent g X Y x hX hY w
+  have h' := leviCivitaConnectionOfMetric_inner_eq_koszulScalar_tangent g X Y x hX hY w
+  simpa only [X, tangentConstAt_self] using h.trans h'.symm
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem isMetricCompatible_leviCivitaConnectionOfMetric (g : SmoothRiemannianMetric I M) :
@@ -77,8 +93,12 @@ theorem isMetricCompatible_leviCivitaConnectionOfMetric (g : SmoothRiemannianMet
 
 theorem torsion_leviCivitaConnectionOfMetric_eq_zero (g : SmoothRiemannianMetric I M) :
     (leviCivitaConnectionOfMetric g).torsion = 0 := by
-  funext x
-  exact leviCivitaConnectionOfMetric_isTorsionFree g x
+  rw [CovariantDerivative.torsion_eq_zero_iff]
+  intro X Y x hX hY
+  rw [← leviCivitaConnection_apply_eq_leviCivitaConnectionOfMetric g hY,
+    ← leviCivitaConnection_apply_eq_leviCivitaConnectionOfMetric g hX]
+  exact (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
+    (funext (leviCivitaConnection_isTorsionFree g)) hX hY
 
 theorem isLeviCivitaConnection_leviCivitaConnectionOfMetric (g : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
@@ -93,9 +113,6 @@ theorem leviCivitaConnectionOfMetric_apply_eq_leviCivitaConnection
     letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     leviCivitaConnectionOfMetric g Y x v =
       CovariantDerivative.leviCivitaConnection I M Y x v := by
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness I
-    (isLeviCivitaConnection_leviCivitaConnectionOfMetric g)
-    (CovariantDerivative.isLeviCivitaConnection_leviCivitaConnection I) hY v
+  exact (leviCivitaConnection_apply_eq_leviCivitaConnectionOfMetric g hY v).symm
 
 end DifferentialGeometry.Geometry.Connection

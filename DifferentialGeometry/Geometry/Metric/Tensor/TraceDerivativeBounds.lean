@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDeri
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -43,9 +44,9 @@ theorem exists_iter_cov_metric_trace_first_two (r k : ℕ) :
     obtain ⟨e, he⟩ := ih
     refine ⟨(frontExtendEquiv e).trans (traceNablaShuffle (r + k)), ?_⟩
     intro G T
-    let cov := leviCivitaConnectionOfMetric G
+    let cov := leviCivitaConnection G
     have hmc : IsMetricCompatible cov G :=
-      leviCivitaConnectionOfMetric_isMetricCompatible G
+      leviCivitaConnection_isMetricCompatible G
     have hT := iterCov_realizes G T k
     have hreindex := totalNabla0SRealizes_domDomCongr cov e _ _ hT
     have htrace := nablaRealizes_metricTraceFirstTwo (s := r + k)

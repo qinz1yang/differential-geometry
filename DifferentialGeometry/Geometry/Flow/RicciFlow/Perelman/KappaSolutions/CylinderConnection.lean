@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderChartMetric
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -91,8 +92,8 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
     (sigma : (y : SpatialNeckCylinder) → TangentSpace SpatialNeckCylinderModel y)
     (hsigma : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel.tangent
       (T% sigma) x) (v : TangentSpace SpatialNeckCylinderModel x) :
-    leviCivitaConnectionOfMetric (scalarOneShrinkingCylinderMetric s hs) sigma x v =
-      leviCivitaConnectionOfMetric (scalarOneShrinkingCylinderMetric t ht) sigma x v := by
+    leviCivitaConnection (scalarOneShrinkingCylinderMetric s hs) sigma x v =
+      leviCivitaConnection (scalarOneShrinkingCylinderMetric t ht) sigma x v := by
   have hx := self_mem_chartLeviCivitaGoodSet (I := SpatialNeckCylinderModel) x
   have htarget := (extChartAt SpatialNeckCylinderModel x).map_source (mem_extChartAt_source x)
   have hcorrection : christoffelCorrection (scalarOneShrinkingCylinderMetric s hs) x x
@@ -138,9 +139,9 @@ theorem shrinkingCylinder_connectionDifference_eq_zero
 theorem shrinkingCylinder_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel) :
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnectionOfMetric (scalarOneShrinkingCylinderMetric s hs)) p y =
+      (leviCivitaConnection (scalarOneShrinkingCylinderMetric s hs)) p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnectionOfMetric (scalarOneShrinkingCylinderMetric t ht)) p y := by
+      (leviCivitaConnection (scalarOneShrinkingCylinderMetric t ht)) p y := by
   classical
   apply ContinuousLinearMap.ext
   intro X

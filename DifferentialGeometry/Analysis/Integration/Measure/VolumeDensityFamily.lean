@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -66,8 +67,8 @@ theorem chartDensityOnE_family_contDiffOn
       (J ×ˢ (extChartAt I a).target) := by
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => Geometry.Connection.leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => Geometry.Connection.leviCivitaConnection (g t)
+      metricCompatible := fun t => Geometry.Connection.leviCivitaConnection_isMetricCompatible (g t) }
   have hd := chartDensity_family_contMDiffOn g a
     (MetricFamilySmoothOn.chartGramMatrix_contDiffOn (G := G) hG hJ a)
   have hf : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) ∞

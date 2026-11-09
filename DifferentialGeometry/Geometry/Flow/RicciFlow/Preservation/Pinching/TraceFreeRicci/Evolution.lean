@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -849,11 +851,11 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
       Module.finrank Real (TangentSpace I x) = 3)
     (hRm13 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (Rm13 t))
     (hRm04 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (Rm04 t))
     (hRic13 : ∀ t x,
       S.ricciAt t x =
@@ -886,7 +888,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
           (Rm13 t x) (Rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
         (I := I) (g := S.base.metric t)
-        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t))
         (Rm13 := Rm13 t) (Rm04 := Rm04 t)
         (hRm13 t) (hRm04 t) x
@@ -919,7 +921,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
   · intro t x
     exact DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
       (I := I) (g := S.base.metric t)
-      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         (S.base.metric t))
       (Rm13 := Rm13 t) (Rm04 := Rm04 t)
       (hRm13 t) (hRm04 t) x
@@ -1042,22 +1044,22 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
   have hcov : ∀ t,
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (1 : WithTop ℕ∞) := by
     intro t
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) (S.base.metric t)
   have hRm13 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm13 t) := by
     intro t
     with_unfolding_all exact
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
   have hRm04 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm04 t) := by
     intro t
     with_unfolding_all exact
@@ -1077,7 +1079,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
           (S.base.rm13 t x) (S.base.rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
         (I := I) (g := S.base.metric t)
-        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t))
         (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
         (hRm13 t) (hRm04 t) x
@@ -1114,7 +1116,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
           (S.base.rm13 t x) (S.base.rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
         (I := I) (g := S.base.metric t)
-        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t))
         (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
         (hRm13 t) (hRm04 t) x
@@ -1234,22 +1236,22 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
   have hcov : ∀ t,
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (1 : WithTop ℕ∞) := by
     intro t
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) (S.base.metric t)
   have hRm13 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm13 t) := by
     intro t
     with_unfolding_all exact
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
   have hRm04 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t)) (S.base.rm04 t) := by
     intro t
     with_unfolding_all exact
@@ -1269,7 +1271,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
           (S.base.rm13 t x) (S.base.rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
         (I := I) (g := S.base.metric t)
-        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
           (S.base.metric t))
         (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
         (hRm13 t) (hRm04 t) x

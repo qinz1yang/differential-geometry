@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Components
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -147,7 +148,7 @@ noncomputable def coordInv
     DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
       (I := I) (S.family.metric t) x0 i j (extChartAt I x0 x)
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coordInvReal
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -477,7 +478,7 @@ theorem ricci_heat_mc
       metricCompatible := by
         intro t
         simpa [SolutionFamily.connection] using
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
             (I := I) (S.base.metric t)) }
   exact
     ricciNormHeatEquationOn_of_solution_canonical_laplacian

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
 public import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
 public import DifferentialGeometry.Geometry.Operator.Gradient
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ private theorem upper_second_eq_iterCov
       iterCov (S.base.metric t) 2 (ricciUpperBoundSec S t) 2 := by
   have hfirst :
       TotalNabla0SRealizes (I := I) 2
-        (leviCivitaConnectionOfMetric (S.base.metric t))
+        (leviCivitaConnection (S.base.metric t))
         (ricciUpperBoundSec S t)
         (ricciUpperBoundNablaModel S t) := by
     have hh := TotalNabla0SRealizes.smul (I := I) (M := M)
@@ -46,7 +47,7 @@ private theorem upper_second_eq_iterCov
       pinchNablaModel, SolutionFamily.connection] using hh
   have hsecond :
       TotalNabla0SRealizes (I := I) 3
-        (leviCivitaConnectionOfMetric (S.base.metric t))
+        (leviCivitaConnection (S.base.metric t))
         (ricciUpperBoundNablaModel S t)
         (ricciUpperBoundNab2ModelSec S t) := by
     have hh := TotalNabla0SRealizes.smul (I := I) (M := M)
@@ -63,12 +64,13 @@ private theorem upper_second_eq_iterCov
   exact Tensor0SBundle.totalNabla0SRealizes_unique hsecond
     (iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 1)
 
+omit [CompleteSpace E] in
 private theorem metric_section_square_gradient_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (V : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hcovV :
       ∀ W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
-        (leviCivitaConnectionOfMetric g (fun y => V y) x) (W x) = 0) :
+        (leviCivitaConnection g (fun y => V y) x) (W x) = 0) :
     gradientFun (I := I) g
       (fun y => g.inner y (V y) (V y)) x = 0 := by
   exact DifferentialGeometry.Geometry.gradientFun_metricInner_self_eq_zero_of_covariantDerivative_eq_zero
@@ -176,7 +178,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     ∃ V : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
       V x = basis 0 ∧
       (∀ W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
-        (leviCivitaConnectionOfMetric (S.base.metric t)
+        (leviCivitaConnection (S.base.metric t)
           (fun y => V y) x) (W x) = 0) ∧
       let d := fun s y => (S.base.metric s).inner y (V y) (V y)
       let b := fun s y =>
@@ -197,7 +199,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
   let g := S.base.metric t
   obtain ⟨V, hV, hcovV⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply
-      (I := I) (leviCivitaConnectionOfMetric g) x (basis 0)
+      (I := I) (leviCivitaConnection g) x (basis 0)
   let a := fun s y =>
     ricciUpperBoundSec S s y (vec2 (I := I) (V y) (V y))
   let d := fun s y => (S.base.metric s).inner y (V y) (V y)
@@ -282,7 +284,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
       g (ricciUpperBoundSec S t) x (basis 0) ell V
       hV hcovV hleft hright
     rw [← upper_second_eq_iterCov S t] at hh
-    change laplacian (leviCivitaConnectionOfMetric g) g (b t) x = heat
+    change laplacian (leviCivitaConnection g) g (b t) x = heat
     rw [hbfun]
     simpa only [heat, tensorHeatWithDrift2QuadMetricAt_zero_drift,
       tensorHeat0SMetricAt_apply] using hh

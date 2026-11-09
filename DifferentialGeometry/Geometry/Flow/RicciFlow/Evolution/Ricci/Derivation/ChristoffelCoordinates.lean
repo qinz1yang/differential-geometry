@@ -262,7 +262,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelVariation
     (fun s hs => hricci s hs)
     (hricci (t : Real) (D.regular_subset t.2))
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_of_coordinate_identities
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)

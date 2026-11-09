@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -451,9 +453,9 @@ omit [SigmaCompactSpace M] [T2Space M] in
 private theorem lcConnectionSmooth
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) ∞ := by
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ := by
   exact
-    ⟨DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    ⟨DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) g (u := Set.univ) isOpen_univ⟩
 
 omit [SigmaCompactSpace M] in
@@ -592,7 +594,7 @@ theorem leviCivita_parabolic
   refine ⟨(parabolicSolution (I := I) S τ R hR hτ).metricCompatible t, ?_⟩
   simpa [SolutionOn.family, parabolicSolution, parabolicFamily, SolutionFamily.connection,
     DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
-    using DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+    using DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
       (I := I) ((parabolicSolution (I := I) S τ R hR hτ).base.metric (t : Real))
 
 omit [SigmaCompactSpace M] in

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
@@ -55,13 +57,13 @@ private lemma hessianSec_leviCivita_eq_hessTensorAt
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     hessianSec (I := I) (LeviCivita (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
       f hf x = hessTensorAt (I := I) g f x := by
   classical
   let hcov : (LeviCivita (I := I) g).ContMDiffCovariantDerivativeLocally
       (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   change hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x =
     hessTensorAt (I := I) g f x
@@ -98,7 +100,7 @@ theorem lap_eq_hess_on [I.Boundaryless]
       (hf.contMDiffAt (hU.mem_nhds hx)) hF.contMDiffAt hFf.symm
   rw [hlap, laplacian_eq_metricTrace_hessian (I := I)
     (LeviCivita (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g) g
     (LeviCivita_isMetricCompatible (I := I) g) hF x]
   rw [hessianSec_leviCivita_eq_hessTensorAt (I := I) g hF x]

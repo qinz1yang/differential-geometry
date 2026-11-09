@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ theorem laplacian_eq_metricTracePair (g : SmoothRiemannianMetric I M) (u : C^∞
       (hessianSec (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
         u.contMDiff x) :=
     (scalarLap_smooth (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible g) u u.contMDiff).eq_trace
+      (leviCivitaConnection_isMetricCompatible g) u u.contMDiff).eq_trace
   exact (laplacian_levi_eq g u.contMDiff x).symm.trans h1
 
 theorem inner_metricRicci_hessianSec_of_finrank_eq_two (hdim : Module.finrank ℝ E = 2)

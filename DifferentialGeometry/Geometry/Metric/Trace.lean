@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorP
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -50,9 +51,9 @@ theorem exists_ric_trace
       exact ⟨covariantFourTracePerm, rfl⟩
   | succ k ih =>
       obtain ⟨e, he⟩ := ih
-      let cov := leviCivitaConnectionOfMetric (I := I) g
+      let cov := leviCivitaConnection (I := I) g
       have hmc : IsMetricCompatible (I := I) cov g := by
-        exact leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+        exact leviCivitaConnection_isMetricCompatible (I := I) g
       have hRm := iterCov_realizes (I := I) g Rm k
       have hreindex := totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hRm
       have htrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)

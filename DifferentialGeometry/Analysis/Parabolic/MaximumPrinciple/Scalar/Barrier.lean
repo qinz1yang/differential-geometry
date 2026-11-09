@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.We
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Hopf.Point
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -54,8 +55,8 @@ private def strongStaticMetricFamily
   connection := fun _ => LeviCivita (I := I) g
   metricCompatible := by
     intro _
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric (I := I) g]
-    exact leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+    rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
+    exact leviCivitaConnection_isMetricCompatible (I := I) g
 
 @[simp] private theorem strongStaticMetricFamily_metric
     (g : SmoothRiemannianMetric I M) (t : Real) :

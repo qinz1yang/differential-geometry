@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -29,7 +30,7 @@ theorem sourceSectionCovariantDerivative_ambient
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun p => TotalSpace.mk' E p (Y p))) (v : A) :
     sourceSectionCovariantDerivative g U (fun q => Y (U q)) z v =
-      (leviCivitaConnectionOfMetric g) Y (U z) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U z v) := by
+      (leviCivitaConnection g) Y (U z) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U z v) := by
   let line : ℝ → A := fun t => z + t • v
   have hl : ContDiff ℝ ∞ line := contDiff_const.add (contDiff_id.smul contDiff_const)
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 (fun t => U (line t)) 0 :=
@@ -45,7 +46,7 @@ theorem sourceSectionCovariantDerivative_ambient
   have hchain :
       (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
         (fun t => Y (U (line t))) 0 : E) =
-      (leviCivitaConnectionOfMetric g) Y (U (line 0))
+      (leviCivitaConnection g) Y (U (line 0))
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ)) :=
     covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E))
       (X := Y) (V := fun t => Y (U (line t)))
@@ -53,7 +54,7 @@ theorem sourceSectionCovariantDerivative_ambient
   change (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
     (fun t => Y (U (line t))) 0 : E) = _
   rw [hchain, hvel]
-  let B : M → E →L[ℝ] E := fun p => (leviCivitaConnectionOfMetric g) Y p
+  let B : M → E →L[ℝ] E := fun p => (leviCivitaConnection g) Y p
   change B (U (line 0)) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U z v) =
     B (U z) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U z v)
   have hline0 : line 0 = z := by simp only [line, zero_smul, add_zero]

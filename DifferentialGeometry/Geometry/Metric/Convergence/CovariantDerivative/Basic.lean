@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -50,12 +51,12 @@ noncomputable def metricCovDerivStep
     change IsManifold I ∞ M
     infer_instance
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M) cov (∞ : WithTop ℕ∞) := by
     simpa [cov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
     Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
@@ -97,7 +98,7 @@ theorem metricCovDeriv_one_apply_section
     metricCovDeriv (I := I) h gRef 1 x (Fin.cons (X x) slots) =
       Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         X (metricCovDeriv (I := I) h gRef 0) x slots := by
   have : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -109,7 +110,7 @@ theorem metricCovDeriv_one_apply_section
     change IsManifold I ∞ M
     infer_instance
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
     metricCovDeriv (I := I) h gRef 0
@@ -117,7 +118,7 @@ theorem metricCovDeriv_one_apply_section
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M) cov (∞ : WithTop ℕ∞) := by
     simpa [cov] using
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) gRef
   let hreg :=
     Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
@@ -147,11 +148,11 @@ theorem metricCovDeriv_one_eval_smooth_slots
         ∑ a : Fin 2,
           h.inner x
             ((Function.update (fun b : Fin 2 => V b x) a
-              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                 gRef)
                   (fun p : M => V a p) x) (X x))) 0)
             ((Function.update (fun b : Fin 2 => V b x) a
-              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+              (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                 gRef)
                   (fun p : M => V a p) x) (X x))) 1) := by
   classical
@@ -165,7 +166,7 @@ theorem metricCovDeriv_one_eval_smooth_slots
     change IsManifold I ∞ M
     infer_instance
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   have hzero :
       metricCovDeriv (I := I) h gRef 0 =
         Tensor0SBundle.metricTensorField (I := I) h := by
@@ -194,11 +195,11 @@ theorem metricCovDeriv_one_eval_localFrame
       mvfderiv (I := I)
           (fun y : M => h.inner y (frame a y) (frame b y)) x (frame d x) -
         (h.inner x
-            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame a) x) (frame d x))
             (frame b x) +
           h.inner x (frame a x)
-            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame b) x) (frame d x))) := by
   classical
   have : IsManifold I 1 M :=
@@ -213,7 +214,7 @@ theorem metricCovDeriv_one_eval_localFrame
   obtain ⟨sec, hsec⟩ :=
     hframe.exists_contMDiffSection_eqOn_nhd hu hx
   let cov :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
   let X :
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _) := sec d
@@ -264,29 +265,17 @@ theorem metricCovDeriv_one_eval_localFrame
           simpa [V] using hy)
     rw [hconn, hXx]
   have hcov_a' :
-      (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+      (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           (fun y : M => sec a y) x) (X x)) =
-        (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           (frame a) x) (frame d x)) := by
     simpa [cov, V] using hcov_a
   have hcov_b' :
-      (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+      (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           (fun y : M => sec b y) x) (X x)) =
-        (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           (frame b) x) (frame d x)) := by
     simpa [cov, V] using hcov_b
-  have hcov_a_candidate :
-      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt (I := I) gRef
-          (fun y : M => sec a y) x) (X x)) =
-        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt (I := I) gRef
-          (frame a) x) (frame d x)) := by
-    simpa [DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric] using hcov_a'
-  have hcov_b_candidate :
-      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt (I := I) gRef
-          (fun y : M => sec b y) x) (X x)) =
-        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt (I := I) gRef
-          (frame b) x) (frame d x)) := by
-    simpa [DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric] using hcov_b'
   have hmain :=
     metricCovDeriv_one_eval_smooth_slots (I := I) h gRef X V x
   have hderiv :
@@ -315,14 +304,14 @@ theorem metricCovDeriv_one_eval_localFrame
       mvfderiv (I := I)
           (fun y : M => h.inner y (frame a y) (frame b y)) x (frame d x) -
         (h.inner x
-            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame a) x) (frame d x))
             (frame b x) +
           h.inner x (frame a x)
-            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame b) x) (frame d x))) := by
           rw [hmain, hderiv, Fin.sum_univ_two]
-          simp [V, hsec_x a, hsec_x b, hcov_a_candidate, hcov_b_candidate]
+          simp [V, hsec_x a, hsec_x b, hcov_a', hcov_b']
 
 omit [SigmaCompactSpace M] in
 theorem metricCovDeriv_one_component_localFrame
@@ -339,11 +328,11 @@ theorem metricCovDeriv_one_component_localFrame
       mvfderiv (I := I)
           (fun y : M => h.inner y (frame a y) (frame b y)) x (frame d x) -
         (h.inner x
-            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame a) x) (frame d x))
             (frame b x) +
           h.inner x (frame a x)
-            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 (frame b) x) (frame d x))) := by
   classical
   rw [Tensor0SBundle.component0S_apply]

@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 public import DifferentialGeometry.Geometry.Operator.Pullback
 public import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
 import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -1354,7 +1355,7 @@ private theorem weighted_scalar_cutoff_estimate
   have hmetric : IsMetricCompatible (I := I)
       (LeviCivita (I := I) g) g := by
     simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap_v_nonneg :
       0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g v x :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible

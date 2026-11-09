@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -221,7 +222,7 @@ theorem exists_dirichletCometricDifferenceLaplacianOnIcc
           dirichletHsNegOneEquivH1Dual q (A t u) (smoothToH1ComplDirichlet q v) =
             ∫ x, dirichletHsZeroEquivL2 q
                 (dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) u) x *
-              divergence (I := CometricDifferenceFamily.I_half n) (leviCivitaConnectionOfMetric (I := CometricDifferenceFamily.I_half n) q)
+              divergence (I := CometricDifferenceFamily.I_half n) (leviCivitaConnection (I := CometricDifferenceFamily.I_half n) q)
                 (WithBoundary.gradGWithBoundarySection (I := CometricDifferenceFamily.I_half n)
                     (G.metric t) v.smooth v.interior_support -
                   WithBoundary.gradGWithBoundarySection (I := CometricDifferenceFamily.I_half n) q

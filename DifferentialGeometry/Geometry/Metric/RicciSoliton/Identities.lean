@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Dr
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -497,8 +498,8 @@ theorem gradientRicciSoliton_weightedLaplacian_scalar
   have hmc : IsMetricCompatible (I := I)
       (metricCov (I := I) (M := M) g) g := by
     rw [show metricCov (I := I) (M := M) g =
-      leviCivitaConnectionOfMetric (I := I) g by rfl]
-    exact leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
+      leviCivitaConnection (I := I) g by rfl]
+    exact leviCivitaConnection_isMetricCompatible (I := I) g
   have hGradEq : (fun y : M => gradientFun (I := I) g f y) =
       fun y : M => gradFun (I := I) g f y := by
     funext y

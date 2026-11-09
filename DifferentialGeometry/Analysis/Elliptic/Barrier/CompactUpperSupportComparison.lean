@@ -5,6 +5,7 @@ public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -107,7 +108,7 @@ theorem le_on_compact_of_laplacian_upper_supports
       (T% fun y => gradientFun (I := I) g (fun z => φ z - v z) y) p :=
     (gradientFun_contMDiffAt g (hφ_at.sub hv_at)).mdifferentiableAt (by simp)
   have hmc : IsMetricCompatible (I := I) (LeviCivita g) g := by
-    simpa only [LeviCivita] using leviCivitaConnectionOfMetric_isMetricCompatible g
+    simpa only [LeviCivita] using leviCivitaConnection_isMetricCompatible g
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
     (LeviCivita g) g hmc hcontact hdiff_near.self_of_nhds hdiff_near hdiff_grad
   rw [laplacian_sub_of_local_regularity (LeviCivita g) g φ v p

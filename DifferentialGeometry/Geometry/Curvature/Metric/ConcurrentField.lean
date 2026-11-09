@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Connection.Curvature.ConcurrentField
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem connectionRiemannCurvatureField_eq_zero_of_cov_eq_id
     (hR : ∀ᶠ y in 𝓝 x, ∀ v : TangentSpace I y, metricCov g R y v = v) :
     connectionRiemannCurvatureField (metricCov g) X Y R x = 0 := by
   exact connectionRiemannCurvatureField_eq_zero_of_concurrent (metricCov g)
-    (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g) R hR X Y hX hY
+    (leviCivitaConnection_isTorsionFree (I := I) g) R hR X Y hX hY
 
 theorem metricRm04_concurrent_eq_zero
     (g : SmoothRiemannianMetric I M)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Trac
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
 public import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -52,11 +53,11 @@ theorem laplacian_leviCivita_hasDerivAt
   have heq (r : ℝ) : laplacian (LeviCivita (g r)) (g r) (f r) x =
       metricTracePair0SAt (g r) (H r) :=
     (scalarLap_smooth (LeviCivita (g r)) (leviCivita_contMDiffCovariantDerivativeLocally (g r))
-      (g r) (leviCivitaConnectionOfMetric_isMetricCompatible (g r)) (f r) (hfs r)).eq_trace
+      (g r) (leviCivitaConnection_isMetricCompatible (g r)) (f r) (hfs r)).eq_trace
   have htEq : laplacian (LeviCivita (g t)) (g t) ft x =
       metricTracePair0SAt (g t) Ht :=
     (scalarLap_smooth (LeviCivita (g t)) (leviCivita_contMDiffCovariantDerivativeLocally (g t))
-      (g t) (leviCivitaConnectionOfMetric_isMetricCompatible (g t)) ft hft).eq_trace
+      (g t) (leviCivitaConnection_isMetricCompatible (g t)) ft hft).eq_trace
   apply (hmain.congr_of_eventuallyEq (Filter.Eventually.of_forall heq)).congr_deriv
   rw [metricTracePair0SAt_sub, ← htEq]
   dsimp only [H, C]

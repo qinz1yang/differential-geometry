@@ -1194,7 +1194,7 @@ private theorem trivToE_connection_apply_chart
     rw [Filter.EventuallyEq.fderiv_eq hev, fderiv_const]
     simp
   have hconn : B.family.connection r = LeviCivita (I := I) (B.family.metric r) :=
-    (LeviCivita_eq_leviCivitaConnectionOfMetric (I := I) (B.family.metric r)).symm
+    (LeviCivita_eq_leviCivitaConnection (I := I) (B.family.metric r)).symm
   rw [hconn, LeviCivita_chart_apply (I := I) (B.family.metric r) β hgood hmd A,
     chartLeviCivita_apply (I := I) (B.family.metric r) β σ hgood A,
     (trivializationAt E (TangentSpace (I)) (β)).continuousLinearMapAt_symmL (R := ℝ) hbase]

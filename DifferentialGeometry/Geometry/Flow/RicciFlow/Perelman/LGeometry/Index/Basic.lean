@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.Second.Regularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -81,9 +82,9 @@ theorem lIndexIntegrand_symm
   have hinner : g.inner x DY DW = g.inner x DW DY :=
     g.symm x DY DW
   have hreal : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) (S.base.rm04 t) := by
+      (leviCivitaConnection (I := I) g) (S.base.rm04 t) := by
     change rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (metricRm04 (I := I) (M := M) g)
     rw [show metricRm04 (I := I) (M := M) g =
       (metricCurvatureSections (I := I) (M := M) g).rm04 by rfl]

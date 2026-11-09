@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus
 public import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -842,8 +843,8 @@ theorem curvOpN_cov_sum
         (I := I) cov g := by
     change DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
-    exact DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
+    exact DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
   have hSharp :
       MDiffAt

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -91,16 +92,16 @@ theorem iterated_covariant_derivative_norm_comparison_bound
         (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) w :=
     fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub
   have hchrG : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         frame hframe y d i j) w :=
     fun d i j => ((lcChrist_e_mdiffOn e₀ g basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) g)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
   have hchrH : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) w :=
     fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
   have hgsm := fun k => (gCompField_mdiffOn e₀ g basisE k).mono hwsub
   have hTsm := fun k => (tensorComp_mdiffOn e₀ T basisE k).mono hwsub
@@ -120,7 +121,7 @@ theorem iterated_covariant_derivative_norm_comparison_bound
   have hL0 : 0 ≤ L := by positivity
   have hgKcomp : ∀ z ∈ w, ∀ j, 1 ≤ j → j ≤ p →
       compL2 (iterCovComp (I := I) frame
-        (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y)
         (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j z) ≤ L * eps := by
     intro z hz j _ hjp
@@ -575,16 +576,16 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
         (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) w :=
     fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub
   have hchrG : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         frame hframe y d i j) w :=
     fun d i j => ((lcChrist_e_mdiffOn e₀ g basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) g)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
   have hchrH : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) w :=
     fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
   have hgsm := fun k => (gCompField_mdiffOn e₀ g basisE k).mono hwsub
   have hTsm := fun k => (tensorComp_mdiffOn e₀ T basisE k).mono hwsub
@@ -601,7 +602,7 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_b
     fun z hz c e => ginv_hinv (I := I) e₀ g basisE (hwsub hz) c e
   have hgKcomp : ∀ z ∈ w, ∀ j, 1 ≤ j → j ≤ p →
       compL2 (iterCovComp (I := I) frame
-        (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y)
         (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j z) ≤ L * 1 := by
     intro z hz j hj1 hjp

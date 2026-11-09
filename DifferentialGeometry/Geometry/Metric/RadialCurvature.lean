@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 public import DifferentialGeometry.Geometry.Metric.RadialConnection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -17,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private def coeff (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y u v : E) : E :=
   tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y
-    ((leviCivitaConnectionOfMetric (I := 𝓘(ℝ, E)) g
+    ((leviCivitaConnection (I := 𝓘(ℝ, E)) g
       (constantModelVectorField v) y)
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y).symm u))
 
@@ -67,9 +68,9 @@ private theorem riemann_model
   rw [hbr, map_zero, sub_zero, map_sub]
   rw [← hconv v z, ← hconv u z]
   change (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-    ((leviCivitaConnectionOfMetric g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm u)) -
+    ((leviCivitaConnection g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm u)) -
     (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-    ((leviCivitaConnectionOfMetric g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm v)) = _
+    ((leviCivitaConnection g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm v)) = _
   rw [hcov v z u, hcov u z v]
   rw [← const_cov_eq_nhds g B hB hBdiff hco u (coeff g x v z),
     ← const_cov_eq_nhds g B hB hBdiff hco v (coeff g x u z)]

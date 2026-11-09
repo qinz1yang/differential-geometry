@@ -9,6 +9,7 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -85,13 +86,13 @@ private theorem riemannSec_product
   unfold riemannSec
   rw [hc Y Z Y' Z', hc X Z X' Z']
   change
-    leviCivitaConnectionOfMetric (g.prod h)
+    leviCivitaConnection (g.prod h)
         (productVectorField (covariantField g Y Z) (covariantField h Y' Z')) x
         (productVectorField X X' x) -
-      leviCivitaConnectionOfMetric (g.prod h)
+      leviCivitaConnection (g.prod h)
         (productVectorField (covariantField g X Z) (covariantField h X' Z')) x
         (productVectorField Y Y' x) -
-      leviCivitaConnectionOfMetric (g.prod h) (productVectorField Z Z') x
+      leviCivitaConnection (g.prod h) (productVectorField Z Z') x
         (_root_.VectorField.mlieBracket (I.prod J) (productVectorField X X')
           (productVectorField Y Y') x) = _
   rw [leviCivita_productVectorField, leviCivita_productVectorField,
@@ -241,27 +242,27 @@ private theorem covStep_prod_add
     rfl
   have hcorr :
       (∑ q : Fin r, A x (Function.update (fun b : Fin r => W b x) q
-          (((leviCivitaConnectionOfMetric (I := I) g) (fun x' : M => W q x') x)
+          (((leviCivitaConnection (I := I) g) (fun x' : M => W q x') x)
             (X0 x)))) +
         (∑ q : Fin r, B y (Function.update (fun b : Fin r => cW b y) q
-          (((leviCivitaConnectionOfMetric (I := J) h) (fun y' : N => cW q y') y)
+          (((leviCivitaConnection (I := J) h) (fun y' : N => cW q y') y)
             (cX y)))) =
         ∑ q : Fin r, C (x, y) (Function.update (fun b : Fin r => Wl b (x, y)) q
-          (((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+          (((leviCivitaConnection (I := I.prod J) (g.prod h))
             (fun p : M × N => Wl q p) (x, y)) (Xl (x, y)))) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun q _ => ?_)
     rw [hC x y (Function.update (fun b : Fin r => Wl b (x, y)) q
-      (((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+      (((leviCivitaConnection (I := I.prod J) (g.prod h))
         (fun p : M × N => Wl q p) (x, y)) (Xl (x, y))))]
     have hconn :
-        ((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+        ((leviCivitaConnection (I := I.prod J) (g.prod h))
             (fun p : M × N => Wl q p) (x, y)) (Xl (x, y)) =
-          (((leviCivitaConnectionOfMetric (I := I) g) (fun x' : M => W q x') x)
+          (((leviCivitaConnection (I := I) g) (fun x' : M => W q x') x)
               (X0 x),
-            ((leviCivitaConnectionOfMetric (I := J) h) (fun y' : N => cW q y') y)
+            ((leviCivitaConnection (I := J) h) (fun y' : N => cW q y') y)
               (cX y)) := by
-      change ((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+      change ((leviCivitaConnection (I := I.prod J) (g.prod h))
           (productVectorField (W q) (cW q)) (x, y))
           (productVectorField X0 cX (x, y)) = _
       rw [leviCivita_productVectorField_apply (I := I) (J := J) g h
@@ -285,26 +286,26 @@ private theorem covStep_prod_add
         covStep (I := J) h r B y (fun i => (u i).2) =
         (mvfderiv (I := I) (fun x' : M => A x' (fun q => W q x')) x (X0 x) -
             ∑ q : Fin r, A x (Function.update (fun b : Fin r => W b x) q
-              (((leviCivitaConnectionOfMetric (I := I) g)
+              (((leviCivitaConnection (I := I) g)
                 (fun x' : M => W q x') x) (X0 x)))) +
           (mvfderiv (I := J) (fun y' : N => B y' (fun q => cW q y')) y (cX y) -
             ∑ q : Fin r, B y (Function.update (fun b : Fin r => cW b y) q
-              (((leviCivitaConnectionOfMetric (I := J) h)
+              (((leviCivitaConnection (I := J) h)
                 (fun y' : N => cW q y') y) (cX y)))) := by
       rw [hL', hR']
     _ = (mvfderiv (I := I) (fun x' : M => A x' (fun q => W q x')) x (X0 x) +
           mvfderiv (I := J) (fun y' : N => B y' (fun q => cW q y')) y (cX y)) -
           ((∑ q : Fin r, A x (Function.update (fun b : Fin r => W b x) q
-              (((leviCivitaConnectionOfMetric (I := I) g)
+              (((leviCivitaConnection (I := I) g)
                 (fun x' : M => W q x') x) (X0 x)))) +
             ∑ q : Fin r, B y (Function.update (fun b : Fin r => cW b y) q
-              (((leviCivitaConnectionOfMetric (I := J) h)
+              (((leviCivitaConnection (I := J) h)
                 (fun y' : N => cW q y') y) (cX y)))) := by
       ring
     _ = mvfderiv (I := I.prod J) (fun p : M × N => C p (fun q => Wl q p))
           (x, y) (Xl (x, y)) -
           ∑ q : Fin r, C (x, y) (Function.update (fun b : Fin r => Wl b (x, y)) q
-            (((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+            (((leviCivitaConnection (I := I.prod J) (g.prod h))
               (fun p : M × N => Wl q p) (x, y)) (Xl (x, y)))) := by
       rw [hderiv, hcorr]
     _ = covStep (I := I.prod J) (g.prod h) r C (x, y) u := hP'.symm

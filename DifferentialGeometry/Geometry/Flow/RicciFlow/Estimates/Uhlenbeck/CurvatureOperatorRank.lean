@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -435,7 +436,7 @@ private theorem curvature_pullback_rank_spreading
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     ⟨S.family.metric, fun t => LeviCivita (S.family.metric t),
-      fun t => leviCivitaConnectionOfMetric_isMetricCompatible (S.family.metric t)⟩
+      fun t => leviCivitaConnection_isMetricCompatible (S.family.metric t)⟩
   have hconn : ∀ t ∈ Set.Icc 0 T, G.connection t = LeviCivita (G.metric t) := by
     intro t _
     rfl
@@ -531,7 +532,7 @@ private theorem curvature_pullback_rank_and_kernel
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hE]; decide⟩
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     ⟨S.family.metric, fun t => LeviCivita (S.family.metric t),
-      fun t => leviCivitaConnectionOfMetric_isMetricCompatible (S.family.metric t)⟩
+      fun t => leviCivitaConnection_isMetricCompatible (S.family.metric t)⟩
   have hconn : ∀ t ∈ Set.Icc 0 T, G.connection t = LeviCivita (G.metric t) := by
     intro t _
     rfl

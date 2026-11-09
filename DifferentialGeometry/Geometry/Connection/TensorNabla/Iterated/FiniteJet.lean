@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -18,6 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+omit [CompleteSpace E] in
 private theorem finiteJet_apply_tangentConstInChart (G : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M) (X : E) (slots : Fin s → E) :
     metricCovariantDerivative G s T x₀
@@ -28,7 +30,7 @@ private theorem finiteJet_apply_tangentConstInChart (G : SmoothRiemannianMetric 
           (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ T)
           (Set.range I) (extChartAt I x₀ x₀) X)
         (connectionEndomorphismInChartL (𝕜 := ℝ) (I := I)
-          (leviCivitaConnectionOfMetric G) x₀ (extChartAt I x₀ x₀) X)
+          (leviCivitaConnection G) x₀ (extChartAt I x₀ x₀) X)
         (tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ x₀ (T x₀))
         slots := by
   simp only [tangentConstInChart_apply]
@@ -126,6 +128,7 @@ private theorem finiteJet_eval_center_eq_mvfderiv {s : ℕ}
   rw [hpair.mfderiv]
   rfl
 
+omit [CompleteSpace E] in
 theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (hT : DifferentiableWithinAt ℝ
@@ -137,9 +140,9 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
     metricCovariantDerivative G s T x₀ (Fin.cons (X x₀) (fun a : Fin s => V a x₀)) =
       mvfderiv I (fun p : M => T p (fun a : Fin s => V a p)) x₀ (X x₀) -
         ∑ a : Fin s, T x₀ (Function.update (fun b : Fin s => V b x₀) a
-          ((leviCivitaConnectionOfMetric G (fun p : M => V a p) x₀) (X x₀))) := by
+          ((leviCivitaConnection G (fun p : M => V a p) x₀) (X x₀))) := by
   classical
-  let cov := leviCivitaConnectionOfMetric G
+  let cov := leviCivitaConnection G
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
   let y₀ : E := extChartAt I x₀ x₀
   let Xc : E := e.continuousLinearMapAt ℝ x₀ (X x₀)
@@ -221,7 +224,7 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
           connectionEndomorphismInChart (𝕜 := ℝ) (I := I) cov (fun x => X x) x₀ y₀
             (slots a))) =
         T x₀ (Function.update (fun b : Fin s => V b x₀) a
-          ((leviCivitaConnectionOfMetric G (fun p : M => V a p) x₀) (X x₀))) := by
+          ((leviCivitaConnection G (fun p : M => V a p) x₀) (X x₀))) := by
     intro a
     rw [← hcov_model a]
     exact finiteJet_update_center T (fun b p => V b p)

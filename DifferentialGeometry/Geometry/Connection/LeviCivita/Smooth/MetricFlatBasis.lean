@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.LocalFrame
@@ -8,7 +10,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.Lo
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -284,9 +285,9 @@ theorem lc_christoffel_contMDiffAt {ι : Type*} [Finite ι]
     ContMDiffAt I 𝓘(Real, Real) ∞
       (fun y : M =>
         e.localFrameCoeff I b k y
-          ((leviCivitaConnectionOfMetric (I := I) g (e.localFrame b j) y)
+          ((leviCivitaConnection (I := I) g (e.localFrame b j) y)
             (e.localFrame b i y))) x :=
-  (leviCivitaConnectionOfMetric_christoffel_contMDiffOn (I := I) e b g e.baseSet
+  (leviCivitaConnection_christoffel_contMDiffOn (I := I) e b g e.baseSet
     (subset_refl _) i j k).contMDiffAt (e.open_baseSet.mem_nhds hx)
 
 end DifferentialGeometry.Geometry.Connection

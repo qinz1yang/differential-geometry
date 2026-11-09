@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 theorem gammaL2_le_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u : Set M}
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -140,7 +141,7 @@ theorem covOne_le_christoffel
   let baseGamma : Idx -> Idx -> Idx -> Real :=
     fun i j k =>
       DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe1 x i j k
   have hgamma :=
     gammaL2_le_of_christoffel
@@ -156,9 +157,9 @@ theorem covOne_le_christoffel
           (I := I) (g := S.family.metric b) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := I) (S.family.metric b))
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
               =
         DifferentialGeometry.Geometry.Connection.componentL2Sq3
           (fun i j k : Idx =>
@@ -177,9 +178,9 @@ theorem covOne_le_christoffel
           (I := I) (g := S.family.metric a) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := I) (S.family.metric a))
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef) x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef) x)
               =
         DifferentialGeometry.Geometry.Connection.componentL2Sq3
           (fun i j k : Idx =>
@@ -225,9 +226,9 @@ theorem covOne_le_christoffel
             (I := I) (g := S.family.metric b) (x := x) 1 2
             (Tensor0SBundle.connectionDifferenceTensorAt
               (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                 (I := I) (S.family.metric b))
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
                 x)) <=
         3 * R * |b - a| +
           (3 / 2 : Real) *

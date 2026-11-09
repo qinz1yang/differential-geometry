@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -80,21 +82,21 @@ private theorem covSelfOneAt
   have hzero :
       Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2
-        (leviCivitaConnectionOfMetric (I := I) g) X
+        (leviCivitaConnection (I := I) g) X
         (metricCovDeriv (I := I) g g 0) x = 0 := by
     have hbase : metricCovDeriv (I := I) g g 0 =
         Tensor0SBundle.metricTensorField (I := I) g := rfl
     rw [hbase]
     exact Tensor0SBundle.nabla_metric_zero (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) X x
+      (leviCivitaConnection (I := I) g) g
+      (leviCivitaConnection_isMetricCompatible (I := I) g) X x
   calc
     metricCovDeriv (I := I) g g 1 x slots =
         metricCovDeriv (I := I) g g 1 x
           (Fin.cons (X x) (Fin.tail slots)) := by rw [hcons]
     _ = Tensor0SBundle.nabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2
-          (leviCivitaConnectionOfMetric (I := I) g) X
+          (leviCivitaConnection (I := I) g) X
           (metricCovDeriv (I := I) g g 0) x (Fin.tail slots) := hstep
     _ = 0 := by rw [hzero]; rfl
     _ = (0 : Tensor0SBundle.Tensor0SSpace 3 I x) slots := rfl
@@ -190,8 +192,8 @@ theorem lcDiff_norm_le
           (I := I) (g := h) (x := x) 1 2
           (Tensor0SBundle.connectionDifferenceTensorAt
             (I := I)
-            (leviCivitaConnectionOfMetric (I := I) h)
-            (leviCivitaConnectionOfMetric (I := I) g) x)) <=
+            (leviCivitaConnection (I := I) h)
+            (leviCivitaConnection (I := I) g) x)) <=
       (3 / 2 : Real) *
         (Real.sqrt (C ^ 3) *
           metricDerivNorm (I := I) 1 h g g x) := by
@@ -207,12 +209,12 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I 1 M] [IsManifold I 2 M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [CompactSpace M] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [CompleteSpace E] in
 private theorem delta_eq_lap
     (g : SmoothRiemannianMetric I M)
     {f : M -> Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f) (x : M) :
     ΔG (I := I) g ⟨_, hf⟩ x =
-      laplacian (I := I) (leviCivitaConnectionOfMetric (I := I) g) g f x := by
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
   exact (laplacian_levi_eq (E := E) (H := H) (I := I) (M := M)
     (g := g) (f := f) hf x).symm
 
@@ -307,8 +309,8 @@ private theorem lapDiff_sq_core
           Tensor0SBundle.normSq0S (I := I) g x 1
             (duSec (I := I) f hf x) := by
   classical
-  let covH := leviCivitaConnectionOfMetric (I := I) h
-  let covG := leviCivitaConnectionOfMetric (I := I) g
+  let covH := leviCivitaConnection (I := I) h
+  let covG := leviCivitaConnection (I := I) g
   let Hess := leviHessSec (I := I) g f hf x
   let du := duSec (I := I) f hf x
   let D := Tensor0SBundle.connectionDifferenceTensorAt (I := I) covH covG x
@@ -360,13 +362,13 @@ private theorem lapDiff_sq_core
         Module.finrank Real E := rfl
     simpa only [b, hfr] using trace_sq_le (I := I) h x B
   have hlap0 := lap_sub_conn (I := I) covH covG
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) h)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g)
     h g
-    (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) h)
-    (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+    (leviCivitaConnection_isMetricCompatible (I := I) h)
+    (leviCivitaConnection_isMetricCompatible (I := I) g)
     f hf x
   have hlap : ΔG (I := I) h ⟨_, hf⟩ x - ΔG (I := I) g ⟨_, hf⟩ x = a - b := by
     have hh := delta_eq_lap (I := I) h hf x

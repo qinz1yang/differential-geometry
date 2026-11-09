@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -235,7 +236,7 @@ private theorem velPerDomain_bound
           compL2 (iterCovComp (I := I)
               (fun a y' => e₀.localFrame basisE a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => e₀.localFrame basisE a y'')
                 ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
               (frameComp0S (I := I)
@@ -245,7 +246,7 @@ private theorem velPerDomain_bound
               compL2 (iterCovComp (I := I)
               (fun a y' => e₀.localFrame basisE a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => e₀.localFrame basisE a y'')
                 ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
               (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -261,7 +262,7 @@ private theorem velPerDomain_bound
     ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub)
     (fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub)
     (fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     (velInvC (Module.finrank Real E) Bmax) (velKg N Cg) c
@@ -270,12 +271,12 @@ private theorem velPerDomain_bound
   have haN := aN_component_bound (r₀ := 2) (rg := 2) (I := I) hwopen
     (fun a y' => e₀.localFrame basisE a y')
     (fun y' => christoffelSymbolInFrame
-      (leviCivitaConnectionOfMetric (I := I) gRef)
+      (leviCivitaConnection (I := I) gRef)
       (fun a y'' => e₀.localFrame basisE a y'')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
     (fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub)
     (fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     N hN (velDBound (Module.finrank Real E) N Bmax Cg)
@@ -285,11 +286,11 @@ private theorem velPerDomain_bound
   intro g hequivW hmcd hShiPt x hx
   have hchrGw : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (leviCivitaConnectionOfMetric (I := I) g)
+        (leviCivitaConnection (I := I) g)
         (fun a y'' => e₀.localFrame basisE a y'')
         ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y d i j) w :=
     fun d i j => ((lcChrist_e_mdiffOn e₀ g basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) g)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
   have hgsmW := fun k => (gCompField_mdiffOn e₀ g basisE k).mono hwsub
@@ -311,7 +312,7 @@ private theorem velPerDomain_bound
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -333,7 +334,7 @@ private theorem velPerDomain_bound
     calc compL2 (iterCovComp (I := I)
           (fun a y' => e₀.localFrame basisE a y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -349,16 +350,16 @@ private theorem velPerDomain_bound
       compL2 (iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (christoffelDifferenceField
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) c z) ≤
       velDBound (Module.finrank Real E) N Bmax Cg c := by
@@ -369,7 +370,7 @@ private theorem velPerDomain_bound
     have hnn : (0 : Real) ≤ compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -381,23 +382,23 @@ private theorem velPerDomain_bound
       compL2 (iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (christoffelDifferenceField
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef)
+            (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) (N - 1) z) ≤
       velCL (Module.finrank Real E) N Bmax Cg (N - 1) *
         (1 + compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef)
+          (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
@@ -411,7 +412,7 @@ private theorem velPerDomain_bound
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) g)
+          (leviCivitaConnection (I := I) g)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I)
@@ -473,7 +474,7 @@ private theorem velPerDomain_bound
     calc compL2 (iterCovComp (I := I)
           (fun a y' => e₀.localFrame basisE a y')
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
           (frameComp0S (I := I)
@@ -496,7 +497,7 @@ private theorem velPerDomain_bound
       _ = velShiC N Bmax KShi := by rw [velShiC]; ring
   exact haN
     (fun y' => christoffelSymbolInFrame
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (fun a y'' => e₀.localFrame basisE a y'')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
     hchrGw
@@ -614,7 +615,7 @@ theorem velocity_tower_on
               (fun a y' => (trivializationAt E
                 (TangentSpace I : M → Type _) x).localFrame basisE a y')
               (fun y' => christoffelSymbolInFrame
-                (leviCivitaConnectionOfMetric (I := I) gRef)
+                (leviCivitaConnection (I := I) gRef)
                 (fun a y'' => (trivializationAt E
                   (TangentSpace I : M → Type _) x).localFrame basisE a y'')
                 (((trivializationAt E
@@ -630,7 +631,7 @@ theorem velocity_tower_on
                 (fun a y' => (trivializationAt E
                   (TangentSpace I : M → Type _) x).localFrame basisE a y')
                 (fun y' => christoffelSymbolInFrame
-                  (leviCivitaConnectionOfMetric (I := I) gRef)
+                  (leviCivitaConnection (I := I) gRef)
                   (fun a y'' => (trivializationAt E
                     (TangentSpace I : M → Type _) x).localFrame basisE a y'')
                   (((trivializationAt E
@@ -653,7 +654,7 @@ theorem velocity_tower_on
             (fun a y' => (trivializationAt E
               (TangentSpace I : M → Type _) x).localFrame basisE a y')
             (fun y' => christoffelSymbolInFrame
-              (leviCivitaConnectionOfMetric (I := I) gRef)
+              (leviCivitaConnection (I := I) gRef)
               (fun a y'' => (trivializationAt E
                 (TangentSpace I : M → Type _) x).localFrame basisE a y'')
               (((trivializationAt E

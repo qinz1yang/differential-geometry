@@ -1,11 +1,12 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.DerivativeFormula
 
 @[expose] public section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -26,11 +27,11 @@ theorem isOpen_chartSet (c : M) {W : Set M} (hW : IsOpen W) :
 
 omit [T2Space M] in
 theorem contDiffOn_connChart (g : SmoothRiemannianMetric I M) (c : M) :
-    ContDiffOn ℝ ∞ (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c)
+    ContDiffOn ℝ ∞ (connectionEndomorphismInChartL (leviCivitaConnection g) c)
       (extChartAt I c).target := by
   intro y hy
-  have h := connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnectionOfMetric g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g) c hy
+  have h := connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnection g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally g) c hy
   rw [I.range_eq_univ, contDiffWithinAt_univ] at h
   exact h.contDiffWithinAt
 
@@ -38,13 +39,13 @@ omit [T2Space M] in
 theorem connChart_bound (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt I c).target) (k : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ i ≤ k, ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ i (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c) y‖
+      ‖iteratedFDeriv ℝ i (connectionEndomorphismInChartL (leviCivitaConnection g) c) y‖
         ≤ B := by
   induction k with
   | zero =>
     obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn
       (f := fun y => ‖iteratedFDeriv ℝ 0
-        (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c) y‖)
+        (connectionEndomorphismInChartL (leviCivitaConnection g) c) y‖)
       (fun y hy => by
         have h := ((contDiffOn_connChart g c).contDiffAt
           ((isOpen_extChartAt_target c).mem_nhds (hKt hy))).iteratedFDeriv_right
@@ -57,7 +58,7 @@ theorem connChart_bound (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
     obtain ⟨B₀, hB₀, hB⟩ := ih
     obtain ⟨B₁, hB₁⟩ := hK.exists_bound_of_continuousOn
       (f := fun y => ‖iteratedFDeriv ℝ (k + 1)
-        (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c) y‖)
+        (connectionEndomorphismInChartL (leviCivitaConnection g) c) y‖)
       (fun y hy => by
         have h := ((contDiffOn_connChart g c).contDiffAt
           ((isOpen_extChartAt_target c).mem_nhds (hKt hy))).iteratedFDeriv_right
@@ -79,7 +80,7 @@ theorem iter_step (g : SmoothRiemannianMetric I M) (s : ℕ)
     let V := (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W
     let F : (j : ℕ) → E → Tensor0SModel (s + j) ℝ E := fun j =>
       tensor0SModelInChart (s + j) c (iteratedMetricCovariantDerivative g s T j)
-    let Γ := connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) c
+    let Γ := connectionEndomorphismInChartL (leviCivitaConnection g) c
     let R := ‖corrBilin (E := E) (s + j)‖ * ∑ i ∈ Finset.range (k + 1),
       (k.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i Γ V y‖ *
         ‖iteratedFDerivWithin ℝ (k - i) (F j) V y‖
@@ -190,7 +191,7 @@ theorem chartCovModel_within (g : SmoothRiemannianMetric I M) (c : M) {W : Set M
           ∑ i ∈ Finset.range (k + 1 + 1), N (j + i) := sum_shift_le N hN j k
       have hR : ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) *
           ‖iteratedFDerivWithin ℝ i (connectionEndomorphismInChartL
-            (leviCivitaConnectionOfMetric g) c)
+            (leviCivitaConnection g) c)
             ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ *
           ‖iteratedFDerivWithin ℝ (k - i) (tensor0SModelInChart (s + j) c
             (iteratedMetricCovariantDerivative g s T j))
@@ -292,7 +293,7 @@ theorem chartCovModelRev_within (g : SmoothRiemannianMetric I M) (c : M) {W : Se
       rw [show j + (k + 1) + 1 = j + 1 + k + 1 by omega]
     have hR : ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) *
         ‖iteratedFDerivWithin ℝ i (connectionEndomorphismInChartL
-          (leviCivitaConnectionOfMetric g) c)
+          (leviCivitaConnection g) c)
           ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ *
         ‖iteratedFDerivWithin ℝ (k - i) (tensor0SModelInChart (s + j) c
           (iteratedMetricCovariantDerivative g s T j))
@@ -301,7 +302,7 @@ theorem chartCovModelRev_within (g : SmoothRiemannianMetric I M) (c : M) {W : Se
       refine Finset.sum_le_sum (fun i hi => ?_)
       have hi' : i ≤ k := by simp at hi; omega
       have hΓi : ‖iteratedFDerivWithin ℝ i (connectionEndomorphismInChartL
-          (leviCivitaConnectionOfMetric g) c)
+          (leviCivitaConnection g) c)
           ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ ≤ MΓ := by
         rw [iteratedFDerivWithin_of_isOpen i hV (hKW hy)]
         exact hΓ i hi' y hy

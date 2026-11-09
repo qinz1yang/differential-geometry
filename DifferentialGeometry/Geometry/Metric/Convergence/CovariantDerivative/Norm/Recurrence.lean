@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -44,7 +45,7 @@ theorem component_l2_iter_cov_eq_sqrt_norm_sq
     (j : ℕ) :
     compL2 (iterCovComp (I := I) frame
         (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gC) frame hframe y')
+          (leviCivitaConnection (I := I) gC) frame hframe y')
         (frameComp0S (I := I) T frame) j y) =
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y (r + j)
         (iterCov (I := I) gC r T j y)) := by
@@ -78,16 +79,16 @@ theorem sqrt_norm_sq_iter_cov_le_of_component_bound
     (hineq :
       compL2 (iterCovComp (I := I) frame
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g) frame hframe y')
+            (leviCivitaConnection (I := I) g) frame hframe y')
           (frameComp0S (I := I) T frame) r x) ≤
         compL2 (iterCovComp (I := I) frame
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
+            (leviCivitaConnection (I := I) gRef) frame hframe y')
           (frameComp0S (I := I) T frame) r x) +
         eps * Cc * ∑ k ∈ Finset.range r,
           compL2 (iterCovComp (I := I) frame
             (fun y' => christoffelSymbolInFrame
-              (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
+              (leviCivitaConnection (I := I) gRef) frame hframe y')
             (frameComp0S (I := I) T frame) k x)) :
     Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x (q₂ + r) (iterCov (I := I) g q₂ T r x)) ≤
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x (q₂ + r)
@@ -103,7 +104,7 @@ theorem sqrt_norm_sq_iter_cov_le_of_component_bound
       ∑ k ∈ Finset.range r,
         compL2 (iterCovComp (I := I) frame
           (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
+            (leviCivitaConnection (I := I) gRef) frame hframe y')
           (frameComp0S (I := I) T frame) k x) from
       Finset.sum_congr rfl fun k _ =>
         (component_l2_iter_cov_eq_sqrt_norm_sq

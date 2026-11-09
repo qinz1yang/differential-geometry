@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -35,7 +37,7 @@ theorem weightedLaplacian_normSq0S
     let cov := LeviCivita (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
       simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let nablaA := totalNabla0S (I := I) s cov A
       (totalNabla0S_regularity (I := I) s cov hcov A)
@@ -49,11 +51,11 @@ theorem weightedLaplacian_normSq0S
   let cov := LeviCivita (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   have hmc : IsMetricCompatible (I := I) cov g := by
     simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   let nablaA := totalNabla0S (I := I) s cov A
     (totalNabla0S_regularity (I := I) s cov hcov A)
   let nabla2A := totalNabla0S (I := I) (s + 1) cov nablaA

@@ -105,13 +105,13 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompac
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     (S.cast D').base.metric t = S.base.metric t := rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem cast_family_metric
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     (S.cast D').family.metric t = S.family.metric t := rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem cast_family_connection
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
@@ -141,7 +141,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
     (S.cast D').scalar t x = S.scalar t x := rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem cast_flowG
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christo
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 open Set Bundle

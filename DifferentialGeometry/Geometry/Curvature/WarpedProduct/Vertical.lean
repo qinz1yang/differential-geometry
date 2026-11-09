@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Connection.WarpedProduct
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -34,11 +36,11 @@ private theorem vertical_metric_identity
         h.inner x (V x) ((LeviCivita h) W x (U x)) -
         h.inner x (_root_.VectorField.mlieBracket J U V x) (W x) = 0 := by
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
-  have hfirst := (leviCivitaConnectionOfMetric_isMetricCompatible h).mvfderiv_inner
+  have hfirst := (leviCivitaConnection_isMetricCompatible h).mvfderiv_inner
     (U x) V.mdifferentiableAt W.mdifferentiableAt
-  have hsecond := (leviCivitaConnectionOfMetric_isMetricCompatible h).mvfderiv_inner
+  have hsecond := (leviCivitaConnection_isMetricCompatible h).mvfderiv_inner
     (V x) U.mdifferentiableAt W.mdifferentiableAt
-  have ht := torsion_free_at_apply (leviCivitaConnectionOfMetric_isTorsionFree h x)
+  have ht := torsion_free_at_apply (leviCivitaConnection_isTorsionFree h x)
     U.mdifferentiableAt V.mdifferentiableAt
   have hp := congrArg (fun v => h.inner x v (W x)) ht
   rw [map_sub, sub_apply] at hp
@@ -134,8 +136,8 @@ private theorem vertical_second_derivative
   let T : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯ :=
     ⟨fun y => (LeviCivita h) W y (V y), fun y => by
       apply CovariantDerivative.cov_smooth_apply_contMDiffAt
-      rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-      exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally h⟩
+      rw [LeviCivita_eq_leviCivitaConnection]
+      exact leviCivitaConnection_contMDiffCovariantDerivativeLocally h⟩
   let P := productVectorField G (0 : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
   let Q := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) T
   let a : M × N → ℝ := fun z => -f z.1 * h.inner z.2 (V z.2) (W z.2)

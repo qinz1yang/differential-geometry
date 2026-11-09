@@ -12,6 +12,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ChartCompactness
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -205,17 +207,17 @@ theorem fderiv_comp_le_tower
     fun i => exists_section_eqOn_compact (I := I) x₀ (bE i) hKc hKchart
   choose σ hσ using hσex
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnectionOfMetric (I := I) gRef) (∞ : WithTop ℕ∞) :=
-    ⟨leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) gRef) (∞ : WithTop ℕ∞) :=
+    ⟨leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) gRef isOpen_univ⟩
   let W : Fin n → Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) := fun i a =>
     ⟨fun y : M =>
-      ((leviCivitaConnectionOfMetric (I := I) gRef) (fun q : M => V a q) y) ((σ i) y),
+      ((leviCivitaConnection (I := I) gRef) (fun q : M => V a q) y) ((σ i) y),
       by
         simpa [TensorLieDeriv.covariantDerivVectorField] using
           TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
-            (leviCivitaConnectionOfMetric (I := I) gRef) hcov (σ i) (V a)⟩
+            (leviCivitaConnection (I := I) gRef) hcov (σ i) (V a)⟩
   obtain ⟨Dσ, hDσ0, hDσ⟩ := exists_family_bound (I := I) gRef hKc σ
   obtain ⟨DV, hDV0, hDV⟩ := exists_family_bound (I := I) gRef hKc V
   obtain ⟨DW, hDW0, hDW⟩ := exists_family_bound (I := I) gRef hKc
@@ -264,7 +266,7 @@ theorem fderiv_comp_le_tower
             + ∑ a : Fin (p + 2),
                 (covDerivOfField (I := I) gRef A0 p) y
                   (Function.update (fun b : Fin (p + 2) => V b y) a
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                       (fun q : M => V a q) y) (σ i y))) := by
       have key :
           (covDerivOfField (I := I) gRef A0 (p + 1)) y
@@ -273,7 +275,7 @@ theorem fderiv_comp_le_tower
               - ∑ a : Fin (p + 2),
                   (covDerivOfField (I := I) gRef A0 p) y
                     (Function.update (fun b : Fin (p + 2) => V b y) a
-                      (((leviCivitaConnectionOfMetric (I := I) gRef)
+                      (((leviCivitaConnection (I := I) gRef)
                         (fun q : M => V a q) y) (σ i y))) := by
         rw [covDerivOfField_succ, metricCovDerivStep_apply,
           Tensor0SBundle.totalNabla0SFun_apply_section,
@@ -307,23 +309,23 @@ theorem fderiv_comp_le_tower
       have hterm : ∀ a : Fin (p + 2),
           |(covDerivOfField (I := I) gRef A0 p) y
               (Function.update (fun b : Fin (p + 2) => V b y) a
-                (((leviCivitaConnectionOfMetric (I := I) gRef)
+                (((leviCivitaConnection (I := I) gRef)
                   (fun q : M => V a q) y) (σ i y)))|
             ≤ Cp * D ^ (p + 2) := by
         intro a
         have hCS := abs_apply_le_sqrt_normSq0S (I := I) gRef y (p + 2) bON hbON
           (covDerivOfField (I := I) gRef A0 p y)
           (Function.update (fun b : Fin (p + 2) => V b y) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun q : M => V a q) y) (σ i y)))
         refine le_trans hCS ?_
         have hprod :
             (∏ b : Fin (p + 2), Real.sqrt (gRef.inner y
                 (Function.update (fun c : Fin (p + 2) => V c y) a
-                  (((leviCivitaConnectionOfMetric (I := I) gRef)
+                  (((leviCivitaConnection (I := I) gRef)
                     (fun q : M => V a q) y) (σ i y)) b)
                 (Function.update (fun c : Fin (p + 2) => V c y) a
-                  (((leviCivitaConnectionOfMetric (I := I) gRef)
+                  (((leviCivitaConnection (I := I) gRef)
                     (fun q : M => V a q) y) (σ i y)) b)))
               ≤ D ^ (p + 2) := by
           refine le_trans (Finset.prod_le_prod₀ (g := fun _ : Fin (p + 2) => D)
@@ -383,7 +385,7 @@ theorem mvfderiv_tower_step
         + ∑ a : Fin (p + 2),
             (covDerivOfField (I := I) gRef A0 p) q
               (Function.update (fun b : Fin (p + 2) => V b q) a
-                (((leviCivitaConnectionOfMetric (I := I) gRef)
+                (((leviCivitaConnection (I := I) gRef)
                   (fun r : M => V a r) q) (X q))) := by
   have key :
       (covDerivOfField (I := I) gRef A0 (p + 1)) q
@@ -393,7 +395,7 @@ theorem mvfderiv_tower_step
           - ∑ a : Fin (p + 2),
               (covDerivOfField (I := I) gRef A0 p) q
                 (Function.update (fun b : Fin (p + 2) => V b q) a
-                  (((leviCivitaConnectionOfMetric (I := I) gRef)
+                  (((leviCivitaConnection (I := I) gRef)
                     (fun r : M => V a r) q) (X q))) := by
     rw [covDerivOfField_succ, metricCovDerivStep_apply,
       Tensor0SBundle.totalNabla0SFun_apply_section,
@@ -447,7 +449,7 @@ noncomputable def towerStep (gRef : SmoothRiemannianMetric I M)
     + ∑ a : Fin (p + 2),
         (covDerivOfField (I := I) gRef A0 p) q
           (Function.update (fun b : Fin (p + 2) => V b q) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => V a r) q) (X q)))
 
 omit [IsManifold I 2 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
@@ -594,17 +596,17 @@ theorem iterFDeriv_tower_le
         fun i => exists_section_eqOn_compact (I := I) x₀ (bE i) hKc hKchart
       choose σ hσ using hσex
       have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-          (leviCivitaConnectionOfMetric (I := I) gRef) (∞ : WithTop ℕ∞) :=
-        ⟨leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection (I := I) gRef) (∞ : WithTop ℕ∞) :=
+        ⟨leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) gRef isOpen_univ⟩
       let W : Fin m → Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _) := fun i a =>
         ⟨fun q : M =>
-          ((leviCivitaConnectionOfMetric (I := I) gRef) (fun rr : M => V a rr) q)
+          ((leviCivitaConnection (I := I) gRef) (fun rr : M => V a rr) q)
             ((σ i) q),
           by
             exact TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
-                (leviCivitaConnectionOfMetric (I := I) gRef) hcov (σ i) (V a)⟩
+                (leviCivitaConnection (I := I) gRef) hcov (σ i) (V a)⟩
       let Vf : Fin m → Fin (p + 3) → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _) := fun i => Fin.cons (σ i) V
       let Vc : Fin m → Fin (p + 2) → Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -665,12 +667,12 @@ theorem iterFDeriv_tower_le
         · intro a'; simp [Vf]
       have hupd : ∀ (i : Fin m) (a : Fin (p + 2)) (q : M),
           Function.update (fun bb : Fin (p + 2) => V bb q) a
-              (((leviCivitaConnectionOfMetric (I := I) gRef) (fun rr : M => V a rr) q)
+              (((leviCivitaConnection (I := I) gRef) (fun rr : M => V a rr) q)
                 ((σ i) q))
             = fun bb : Fin (p + 2) => Vc i a bb q := by
         intro i a q; funext bb
         by_cases hba : bb = a
-        · subst hba; simp [Vc, W]
+        · subst hba; simp [Vc, W]; rfl
         · simp [Vc, Function.update_of_ne hba]
       have hsplit : ∀ i : Fin m,
           writtenInExtChartAt I 𝓘(Real, Real) x₀ (towerStep (I := I) gRef A0 p V (σ i))

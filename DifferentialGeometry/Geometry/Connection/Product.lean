@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Connection.ConnectionForm
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
@@ -70,9 +72,9 @@ theorem leviCivita_productVectorField_apply
     (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (Y' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _))
     (x : M × N) (v : TangentSpace (I.prod J) x) :
-    leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x v =
-      (leviCivitaConnectionOfMetric g Y x.1 v.1,
-        leviCivitaConnectionOfMetric h Y' x.2 v.2) := by
+    leviCivitaConnection (g.prod h) (productVectorField Y Y') x v =
+      (leviCivitaConnection g Y x.1 v.1,
+        leviCivitaConnection h Y' x.2 v.2) := by
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 v.1
   obtain ⟨X', hX'⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
@@ -82,11 +84,11 @@ theorem leviCivita_productVectorField_apply
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
   let m := g.prod h
-  let A := leviCivitaConnectionOfMetric m (productVectorField Y Y') x
+  let A := leviCivitaConnection m (productVectorField Y Y') x
     (productVectorField X X' x)
   let B : TangentSpace (I.prod J) x :=
-    (leviCivitaConnectionOfMetric g Y x.1 (X x.1),
-      leviCivitaConnectionOfMetric h Y' x.2 (X' x.2))
+    (leviCivitaConnection g Y x.1 (X x.1),
+      leviCivitaConnection h Y' x.2 (X' x.2))
   have htest (v : TangentSpace (I.prod J) x) : m.inner x A v = m.inner x B v := by
     obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 v.1
@@ -95,21 +97,21 @@ theorem leviCivita_productVectorField_apply
     have hv : productVectorField Z Z' x = v := Prod.ext hZ hZ'
     rw [← hv]
     change (g.prod h).inner x
-        (leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x
+        (leviCivitaConnection (g.prod h) (productVectorField Y Y') x
           (productVectorField X X' x)) (productVectorField Z Z' x) = _
-    rw [leviCivitaConnectionOfMetric_inner_eq_koszulScalar _ _ _ _ x
+    rw [leviCivitaConnection_inner_eq_koszulScalar _ _ _ _ x
       ((productVectorField X X').contMDiff.mdifferentiable (by simp) x)
       ((productVectorField Y Y').contMDiff.mdifferentiable (by simp) x)
       ((productVectorField Z Z').contMDiff.mdifferentiable (by simp) x), koszulScalar_product]
     rw [show m = g.prod h by rfl, SmoothRiemannianMetric.prod_inner]
     change (1 / 2 : ℝ) * (_ + _) =
-      g.inner x.1 (leviCivitaConnectionOfMetric g Y x.1 (X x.1)) (Z x.1) +
-        h.inner x.2 (leviCivitaConnectionOfMetric h Y' x.2 (X' x.2)) (Z' x.2)
-    rw [leviCivitaConnectionOfMetric_inner_eq_koszulScalar _ _ _ _ x.1
+      g.inner x.1 (leviCivitaConnection g Y x.1 (X x.1)) (Z x.1) +
+        h.inner x.2 (leviCivitaConnection h Y' x.2 (X' x.2)) (Z' x.2)
+    rw [leviCivitaConnection_inner_eq_koszulScalar _ _ _ _ x.1
       (X.contMDiff.mdifferentiable (by simp) x.1)
       (Y.contMDiff.mdifferentiable (by simp) x.1)
       (Z.contMDiff.mdifferentiable (by simp) x.1),
-      leviCivitaConnectionOfMetric_inner_eq_koszulScalar _ _ _ _ x.2
+      leviCivitaConnection_inner_eq_koszulScalar _ _ _ _ x.2
       (X'.contMDiff.mdifferentiable (by simp) x.2)
       (Y'.contMDiff.mdifferentiable (by simp) x.2)
       (Z'.contMDiff.mdifferentiable (by simp) x.2)]
@@ -120,14 +122,13 @@ theorem leviCivita_productVectorField
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (X Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (X' Y' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) (x : M × N) :
-    leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x
+    leviCivitaConnection (g.prod h) (productVectorField Y Y') x
         (productVectorField X X' x) =
-      (leviCivitaConnectionOfMetric g Y x.1 (X x.1),
-        leviCivitaConnectionOfMetric h Y' x.2 (X' x.2)) := by
+      (leviCivitaConnection g Y x.1 (X x.1),
+        leviCivitaConnection h Y' x.2 (X' x.2)) := by
   exact leviCivita_productVectorField_apply g h Y Y' x
     (productVectorField X X' x)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem leviCivita_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (X Z : (x : M) → TangentSpace I x) (Y W : (x : N) → TangentSpace J x)
@@ -142,13 +143,13 @@ theorem leviCivita_prod
         (LeviCivita (I := J) h).toFun W x.2 (Y x.2)) := by
   let Zs : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := ⟨Z, hZ⟩
   let Ws : ContMDiffSection J F ∞ (TangentSpace J : N → Type _) := ⟨W, hW⟩
-  rw [LeviCivita_eq_leviCivitaConnectionOfMetric,
-    LeviCivita_eq_leviCivitaConnectionOfMetric,
-    LeviCivita_eq_leviCivitaConnectionOfMetric]
-  change leviCivitaConnectionOfMetric (g.prod h) (productVectorField Zs Ws) x
+  rw [LeviCivita_eq_leviCivitaConnection,
+    LeviCivita_eq_leviCivitaConnection,
+    LeviCivita_eq_leviCivitaConnection]
+  change leviCivitaConnection (g.prod h) (productVectorField Zs Ws) x
       (X x.1, Y x.2) =
-    (leviCivitaConnectionOfMetric g Zs x.1 (X x.1),
-      leviCivitaConnectionOfMetric h Ws x.2 (Y x.2))
+    (leviCivitaConnection g Zs x.1 (X x.1),
+      leviCivitaConnection h Ws x.2 (Y x.2))
   exact leviCivita_productVectorField_apply g h Zs Ws x (X x.1, Y x.2)
 
 theorem connectionForm_leviCivita_prod_of_mem (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -233,8 +234,8 @@ theorem connectionForm_leviCivita_prod_of_mem (g : SmoothRiemannianMetric I M) (
           (Y₂ () : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) y.2)) q v =
       ((LeviCivita (I := I) g) (Y₁ ()) q.1 v.1,
        (LeviCivita (I := J) h) (Y₂ ()) q.2 v.2) := by
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric, LeviCivita_eq_leviCivitaConnectionOfMetric,
-      LeviCivita_eq_leviCivitaConnectionOfMetric]
+    rw [LeviCivita_eq_leviCivitaConnection, LeviCivita_eq_leviCivitaConnection,
+      LeviCivita_eq_leviCivitaConnection]
     exact leviCivita_productVectorField_apply g h (Y₁ ()) (Y₂ ()) q v
   rw [hcov2v, hlev']
   have hconnY₁ : (LeviCivita (I := I) g)

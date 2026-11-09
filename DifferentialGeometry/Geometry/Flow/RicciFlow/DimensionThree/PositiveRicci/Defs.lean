@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
@@ -44,14 +45,14 @@ def hamiltonMetricConnectionFamilyCore
     classical
     exact
       if _ht : t ∈ D.carrier then S.family.connection t
-      else DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g0
+      else DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g0
   metricCompatible := by
     intro t
     classical
     by_cases ht : t ∈ D.carrier
     · simpa [ht] using S.family.metricCompatible ⟨t, ht⟩
     · simpa [ht] using
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
           (I := I) g0)
 
 structure HamiltonFiniteTimeFlow (g0 : SmoothRiemannianMetric I M) where
