@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
+public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat

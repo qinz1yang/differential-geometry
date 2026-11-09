@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.DiscreteLogConvexity
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.SecondOrderInterpolation
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

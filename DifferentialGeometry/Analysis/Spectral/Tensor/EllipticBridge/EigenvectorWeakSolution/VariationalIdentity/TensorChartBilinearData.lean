@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 @[expose] public section
 

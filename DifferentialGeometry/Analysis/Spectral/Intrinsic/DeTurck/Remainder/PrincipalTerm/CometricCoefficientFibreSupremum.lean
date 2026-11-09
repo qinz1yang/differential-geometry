@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.AffinePointwiseNormIntegral
-public import DifferentialGeometry.Geometry.Curvature.RicciLinearization.PrincipalCometricStability
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.PrincipalCometricStability
 
 @[expose] public section
 

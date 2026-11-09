@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.CompMul
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceCompactness
 public import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
 

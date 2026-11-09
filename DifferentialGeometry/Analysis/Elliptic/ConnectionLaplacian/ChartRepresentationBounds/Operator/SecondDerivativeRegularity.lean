@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 
 @[expose] public section
 

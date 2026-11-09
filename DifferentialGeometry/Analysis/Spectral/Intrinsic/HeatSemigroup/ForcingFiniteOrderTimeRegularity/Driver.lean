@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.EigenPairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.PerModeSpectralMass
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
-public import DifferentialGeometry.Geometry.Curvature.ChartRegularity
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.AnisotropicChart
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
 
 @[expose] public section

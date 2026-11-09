@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.BasisEvaluation
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.BasisEvaluation
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import all Mathlib.Algebra.CharZero.Defs

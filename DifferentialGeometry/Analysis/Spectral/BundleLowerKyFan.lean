@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Matrix.Hermitian
-public import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
 
 @[expose] public section

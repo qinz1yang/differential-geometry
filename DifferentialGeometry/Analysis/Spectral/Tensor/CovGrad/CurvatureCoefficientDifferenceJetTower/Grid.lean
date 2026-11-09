@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
+public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.HigherOrderTame
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound

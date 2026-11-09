@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.VectorBundle.Hom
 public import Mathlib.Topology.VectorBundle.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 
 @[expose] public section

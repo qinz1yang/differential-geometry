@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 public import DifferentialGeometry.Analysis.Integration.L2.Pairing.PointwiseDomination
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

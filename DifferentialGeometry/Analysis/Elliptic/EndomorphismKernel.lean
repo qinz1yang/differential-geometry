@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 
 @[expose] public section

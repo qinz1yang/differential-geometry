@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.VectorBundle.Hom
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
 

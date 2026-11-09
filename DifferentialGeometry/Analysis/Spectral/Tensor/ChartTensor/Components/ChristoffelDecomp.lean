@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 @[expose] public section
 

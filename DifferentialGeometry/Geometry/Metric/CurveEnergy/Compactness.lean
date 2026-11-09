@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceCompactness
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenvectorAxisEstimate
+public import DifferentialGeometry.Analysis.InnerProductSpace.EigenvectorAxisEstimate
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
 @[expose] public section

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 
 @[expose] public section
 

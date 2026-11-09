@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
+public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 import all Mathlib.Algebra.Group.Basic

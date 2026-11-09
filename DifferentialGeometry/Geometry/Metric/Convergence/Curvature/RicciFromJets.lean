@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

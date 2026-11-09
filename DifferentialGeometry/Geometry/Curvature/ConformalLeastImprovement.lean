@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.ScaledLowSpectralCluster
+public import DifferentialGeometry.Analysis.InnerProductSpace.ScaledLowSpectralCluster
 public import DifferentialGeometry.Geometry.Curvature.ConformalOperatorIncrement
 public import DifferentialGeometry.Geometry.Curvature.ConformalRoundCylinderComparison
 

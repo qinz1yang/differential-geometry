@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 
 @[expose] public section

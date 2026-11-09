@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Product
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 
 @[expose] public section
 

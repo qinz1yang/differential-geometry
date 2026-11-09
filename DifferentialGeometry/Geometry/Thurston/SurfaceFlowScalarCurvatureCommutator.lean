@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Residua
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
-import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+import all DifferentialGeometry.Geometry.TensorField.Mixed.CovariantTwoTensor
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
@@ -20,6 +20,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 
 @[expose] public section
 

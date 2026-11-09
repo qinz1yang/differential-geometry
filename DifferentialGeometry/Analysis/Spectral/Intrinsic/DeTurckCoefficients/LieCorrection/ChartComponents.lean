@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.C
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.BasisEvaluation
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.BasisEvaluation
 public import DifferentialGeometry.Analysis.Multilinear.SlotBilinear
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

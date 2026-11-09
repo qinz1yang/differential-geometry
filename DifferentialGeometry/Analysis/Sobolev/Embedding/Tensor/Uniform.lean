@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Recast
 
 @[expose] public section
 
@@ -17,28 +18,6 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter Topology Metric
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
-
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def SmoothCcTensor.recast {g g' : SmoothRiemannianMetric I M} {r s : ℕ}
-    (T : SmoothCcTensor g r s) : SmoothCcTensor g' r s where
-  toSection := T.toSection
-  hasCompactSupport := T.hasCompactSupport
-
-@[simp] lemma SmoothCcTensor.recast_toSection
-    {g g' : SmoothRiemannianMetric I M} {r s : ℕ} (T : SmoothCcTensor g r s) :
-    (T.recast (g' := g')).toSection = T.toSection := rfl
-
-end L2
-end Integral
-end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow
 

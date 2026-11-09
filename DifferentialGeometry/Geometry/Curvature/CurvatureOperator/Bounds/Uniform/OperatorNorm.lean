@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Topology.Order.Compact
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Curvature.RiemannTensor
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannChartBounds
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
 

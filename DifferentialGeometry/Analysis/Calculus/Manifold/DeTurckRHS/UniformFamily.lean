@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.AbsoluteBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.AbsoluteBound
 
 @[expose] public section
 

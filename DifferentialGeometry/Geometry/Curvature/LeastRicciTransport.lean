@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import Mathlib.Analysis.Convex.Exposed
 public import DifferentialGeometry.Geometry.Curvature.RicciPullback
-public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 
 @[expose] public section
 

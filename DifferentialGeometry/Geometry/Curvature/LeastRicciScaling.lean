@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
-public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 public import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
 
 @[expose] public section
 

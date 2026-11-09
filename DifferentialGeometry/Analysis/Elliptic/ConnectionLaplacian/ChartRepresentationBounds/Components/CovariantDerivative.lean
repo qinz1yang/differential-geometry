@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BasisRepresentationBounds
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness

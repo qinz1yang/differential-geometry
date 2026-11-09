@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.Matrix.Normed
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Bundle.TangentCoordChange
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn

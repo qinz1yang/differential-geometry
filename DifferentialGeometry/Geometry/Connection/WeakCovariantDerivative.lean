@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.L2.CovariantDerivative
-public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.ChartRepresentation
 
 @[expose] public section
 

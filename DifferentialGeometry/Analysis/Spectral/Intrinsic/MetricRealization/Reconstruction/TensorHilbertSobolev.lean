@@ -39,6 +39,7 @@ import all Mathlib.Topology.Algebra.Monoid.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.VectorBundle.Constructions
+public import DifferentialGeometry.Geometry.TensorField.Mixed.CovariantTwoTensor
 
 @[expose] public section
 
@@ -76,22 +77,6 @@ local instance TensorHilbertSobolev.tensorRSRiemannianNormedAddCommGroup_local
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-def ccTensorMultilinear (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) :
-    Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 2 :=
-  MixedSection.toMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
-    (E := (TangentSpace I : M → Type _)) ∞ T.toSection
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-@[simp] theorem ccTensorMultilinear_apply (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (x : M) :
-    ccTensorMultilinear (I := I) g T x =
-      T.toSection x
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) :=
-  rfl
 
 def ccTensorModel (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :

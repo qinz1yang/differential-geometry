@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
 
 @[expose] public section

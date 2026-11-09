@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
-public import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 
 @[expose] public section

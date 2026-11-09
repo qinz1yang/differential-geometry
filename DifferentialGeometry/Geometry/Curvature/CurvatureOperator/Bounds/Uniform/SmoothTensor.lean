@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.Laplacian.MixedTensor
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.CotangentCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 

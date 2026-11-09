@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Curvature.RiemannTensor
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannChartBounds
 
 @[expose] public section
 

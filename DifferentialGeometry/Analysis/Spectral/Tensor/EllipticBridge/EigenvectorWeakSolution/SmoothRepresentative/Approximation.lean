@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.ChartRepresentation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
 
 @[expose] public section

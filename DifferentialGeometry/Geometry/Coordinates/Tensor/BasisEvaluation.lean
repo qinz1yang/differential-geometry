@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.TensorRSBundleLocalityIdentities
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 @[expose] public section
 

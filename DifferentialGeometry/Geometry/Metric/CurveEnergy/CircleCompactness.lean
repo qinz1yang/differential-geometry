@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Integral.Subsequence
-public import DifferentialGeometry.Analysis.Sobolev.Interval.EnergyCompactness
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.EnergyCompactness
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 
@@ -114,7 +114,6 @@ theorem ae_exists_subseq_circle_energy_bound
   · subst heq
     rw [MeasureTheory.ae_iff]
     exact measure_mono_null (Set.subset_univ _) (by simp)
-
 
 theorem exists_radius_subseq_circle_energy_and_uniform_convergence
     [PseudoMetricSpace X]

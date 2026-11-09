@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferences
+public import DifferentialGeometry.Geometry.Operator.DeTurck.LieCorrection.BackgroundDifferences
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
 
 @[expose] public section

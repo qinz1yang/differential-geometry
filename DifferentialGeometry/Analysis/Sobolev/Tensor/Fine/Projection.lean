@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
+public import DifferentialGeometry.Topology.Manifold.FineChartCover
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Sobolev
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

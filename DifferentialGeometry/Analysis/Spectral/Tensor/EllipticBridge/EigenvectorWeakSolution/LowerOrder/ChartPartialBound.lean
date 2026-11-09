@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
-public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.ChartRepresentation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.LowerOrderBounds
 

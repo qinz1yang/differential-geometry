@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 
 @[expose] public section
 

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 

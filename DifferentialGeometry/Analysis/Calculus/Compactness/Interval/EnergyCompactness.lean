@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceCompactness
 
 @[expose] public section
 

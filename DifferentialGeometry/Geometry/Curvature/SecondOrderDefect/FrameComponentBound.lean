@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.T
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 
 @[expose] public section
 

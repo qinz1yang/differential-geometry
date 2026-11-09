@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Recast
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantSumCross
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

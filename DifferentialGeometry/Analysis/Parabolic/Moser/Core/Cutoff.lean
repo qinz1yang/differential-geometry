@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
-public import DifferentialGeometry.Geometry.Metric.Cutoff
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Cutoff
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Iterated
 
 @[expose] public section
 

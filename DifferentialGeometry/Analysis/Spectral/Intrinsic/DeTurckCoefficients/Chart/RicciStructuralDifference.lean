@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
 
 @[expose] public section
 

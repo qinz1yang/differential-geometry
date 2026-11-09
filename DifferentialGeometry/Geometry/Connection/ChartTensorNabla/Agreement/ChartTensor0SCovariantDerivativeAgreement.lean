@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
 
 @[expose] public section
 

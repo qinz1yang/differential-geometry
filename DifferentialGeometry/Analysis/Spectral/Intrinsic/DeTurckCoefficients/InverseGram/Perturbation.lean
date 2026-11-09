@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Topology.Order.Compact
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.InverseGramBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 
 @[expose] public section

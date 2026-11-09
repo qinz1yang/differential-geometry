@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm

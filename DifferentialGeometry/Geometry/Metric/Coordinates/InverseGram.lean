@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+public import DifferentialGeometry.Topology.Manifold.FineChartCover
+public import DifferentialGeometry.Analysis.Calculus.Manifold.InverseGramBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 public import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.PartitionOfUnityL2
 public import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 
 @[expose] public section
 

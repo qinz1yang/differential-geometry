@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.TwoForm
-public import DifferentialGeometry.Analysis.Spectral.SelfAdjointBilinear
+public import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjointBilinear
 
 @[expose] public section
 

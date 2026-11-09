@@ -1,9 +1,9 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 
 @[expose] public section
 

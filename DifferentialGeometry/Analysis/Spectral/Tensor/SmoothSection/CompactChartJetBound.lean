@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
-public import DifferentialGeometry.Geometry.Connection.ChartJetBound
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantJetComparison
 
 @[expose] public section
 

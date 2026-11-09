@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.CotangentCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import all DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian

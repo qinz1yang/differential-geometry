@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Lipschitz
-public import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
 
 @[expose] public section
 
