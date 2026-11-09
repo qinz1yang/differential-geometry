@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
+public import DifferentialGeometry.Geometry.Coordinates.ChartFrameCoordinates
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 
 @[expose] public section

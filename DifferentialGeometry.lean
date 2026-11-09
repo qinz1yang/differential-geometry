@@ -360,6 +360,7 @@ public import DifferentialGeometry.Analysis.Calculus.Hadamard.Parametric
 public import DifferentialGeometry.Analysis.Calculus.Hadamard.Within
 public import DifferentialGeometry.Analysis.Calculus.HadamardJets
 public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+public import DifferentialGeometry.Analysis.Calculus.Holder.Path
 public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
 public import DifferentialGeometry.Analysis.Calculus.HolderLocalization
 public import DifferentialGeometry.Analysis.Calculus.HolderProduct
@@ -669,6 +670,7 @@ public import DifferentialGeometry.Analysis.Calculus.ParametricIntegralSqrt
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntervalIntegral
 public import DifferentialGeometry.Analysis.Calculus.ParametricLipschitz
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
@@ -1173,7 +1175,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCo
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.FrameTrace
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalSecondDerivativeFormula
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.WeightedSecondCovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
@@ -1218,7 +1219,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedLaplacian
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.JetBounds
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.DirichletForm
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.MixedTensor
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.UnboundedOperator
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.Locality
@@ -1559,7 +1559,6 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantD
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.OperatorNorm
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.SecondDerivative
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
@@ -3237,7 +3236,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Sc
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.TimeRealization
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Jet
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Interpolation.BoundedJet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantImage
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
@@ -3649,6 +3647,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Residua
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContraction
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation.ConvexPath
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.SharpGradientKoszul
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
@@ -9322,12 +9321,21 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+public import DifferentialGeometry.Geometry.Conformal.ConformalGaussBonnet
+public import DifferentialGeometry.Geometry.Conformal.ConformalGeodesicStabilityGE
+public import DifferentialGeometry.Geometry.Conformal.ConformalIndexFormGE
+public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
+public import DifferentialGeometry.Geometry.Conformal.DiskBoundaryLimit
+public import DifferentialGeometry.Geometry.Conformal.DiskGauss
+public import DifferentialGeometry.Geometry.Conformal.DiskRegularizer
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.Liouville
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.QuadraticConformalFactor
 public import DifferentialGeometry.Geometry.Conformal.Liouville
+public import DifferentialGeometry.Geometry.Conformal.RegularizedConformalDisk
+public import DifferentialGeometry.Geometry.Conformal.RegularizedIntegralComparison
 public import DifferentialGeometry.Geometry.Connection.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.AlongCurve.Linear
 public import DifferentialGeometry.Geometry.Connection.AlongCurve.Reparametrization
@@ -9464,6 +9472,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Kato
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+public import DifferentialGeometry.Geometry.Connection.Laplacian.MixedTensor
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Musical
 public import DifferentialGeometry.Geometry.Connection.Laplacian.ParsevalExpansion
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Pullback
@@ -9754,7 +9763,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Op
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
-public import DifferentialGeometry.Geometry.Connection.TensorNabla.QuadraticForm
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundled
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
@@ -9771,7 +9779,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Diff
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Tensoriality
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
-public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
@@ -9797,6 +9804,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Chart.CompactTransition
 public import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
 public import DifferentialGeometry.Geometry.Coordinates.ChartContinuity
 public import DifferentialGeometry.Geometry.Coordinates.ChartExtension
+public import DifferentialGeometry.Geometry.Coordinates.ChartFrameCoordinates
 public import DifferentialGeometry.Geometry.Coordinates.ChartReading
 public import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChangeOfBasis
@@ -9852,6 +9860,7 @@ public import DifferentialGeometry.Geometry.Coordinates.StereographicDerivatives
 public import DifferentialGeometry.Geometry.Coordinates.StereographicDisk
 public import DifferentialGeometry.Geometry.Coordinates.StereographicHeight
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Geometry.Curvature.AffinePullback
 public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureBlock
@@ -9952,15 +9961,11 @@ public import DifferentialGeometry.Geometry.Curvature.Conformal
 public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 public import DifferentialGeometry.Geometry.Curvature.ConformalCylinder
 public import DifferentialGeometry.Geometry.Curvature.ConformalDiskInequality
-public import DifferentialGeometry.Geometry.Curvature.ConformalGaussBonnet
-public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
 public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityMinGE
 public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityRadius
-public import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
 public import DifferentialGeometry.Geometry.Curvature.ConformalLeastImprovement
 public import DifferentialGeometry.Geometry.Curvature.ConformalOperator
 public import DifferentialGeometry.Geometry.Curvature.ConformalOperatorIncrement
-public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
 public import DifferentialGeometry.Geometry.Curvature.ConformalRoundCylinderComparison
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalar
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalarImprovement
@@ -10031,7 +10036,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
@@ -10068,7 +10072,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Ba
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Chart
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Hessian
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Linearization
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Naturality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
@@ -10194,11 +10197,8 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
-public import DifferentialGeometry.Geometry.Curvature.DiskBoundaryLimit
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
-public import DifferentialGeometry.Geometry.Curvature.DiskGauss
-public import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
 public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
@@ -10312,11 +10312,9 @@ public import DifferentialGeometry.Geometry.Curvature.RadialExtension
 public import DifferentialGeometry.Geometry.Curvature.RadialOperator
 public import DifferentialGeometry.Geometry.Curvature.RadialPositive
 public import DifferentialGeometry.Geometry.Curvature.RadialSphere
-public import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
 public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
 public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskComparison
 public import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
-public import DifferentialGeometry.Geometry.Curvature.RegularizedIntegralComparison
 public import DifferentialGeometry.Geometry.Curvature.Relowering
 public import DifferentialGeometry.Geometry.Curvature.RescaledPointPicking
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinder
@@ -20443,7 +20441,6 @@ public import DifferentialGeometry.Geometry.Metric.PathDiameter
 public import DifferentialGeometry.Geometry.Metric.PathLength
 public import DifferentialGeometry.Geometry.Metric.PathLength.RestrictOpen
 public import DifferentialGeometry.Geometry.Metric.Perturbation.ComparisonEndomorphismCovariantDerivative
-public import DifferentialGeometry.Geometry.Metric.Perturbation.ConvexPath
 public import DifferentialGeometry.Geometry.Metric.Perturbation.JetBound
 public import DifferentialGeometry.Geometry.Metric.Perturbation.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
@@ -21664,7 +21661,9 @@ public import DifferentialGeometry.Geometry.Operator.Product
 public import DifferentialGeometry.Geometry.Operator.Pullback
 public import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
 public import DifferentialGeometry.Geometry.Operator.Restriction
+public import DifferentialGeometry.Geometry.Operator.RicciCurvatureLinearization
 public import DifferentialGeometry.Geometry.Operator.RicciDeTurck
+public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 public import DifferentialGeometry.Geometry.Operator.RicciLinearization
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
@@ -21677,6 +21676,8 @@ public import DifferentialGeometry.Geometry.Operator.Tensor.CometricRaise
 public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
 public import DifferentialGeometry.Geometry.Operator.TensorHom.LocalValues
 public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
+public import DifferentialGeometry.Geometry.Operator.TensorQuadraticForm
+public import DifferentialGeometry.Geometry.Operator.TensorSlotCurryLeibniz
 public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 
 @[expose] public section
 

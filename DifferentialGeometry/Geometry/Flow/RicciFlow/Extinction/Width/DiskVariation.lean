@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
-public import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
+public import DifferentialGeometry.Geometry.Conformal.DiskRegularizer
 public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau

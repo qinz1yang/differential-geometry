@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity
-public import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
+public import DifferentialGeometry.Geometry.Conformal.DiskRegularizer
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NonconstantCoefficient
 
 @[expose] public section

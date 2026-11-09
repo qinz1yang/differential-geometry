@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Di
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

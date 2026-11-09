@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
+public import DifferentialGeometry.Analysis.Calculus.Holder.Path
 public import DifferentialGeometry.Analysis.Schauder.MetricDifference
 
 @[expose] public section

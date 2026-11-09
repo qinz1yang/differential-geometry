@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
-public import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+public import DifferentialGeometry.Geometry.Conformal.RegularizedConformalDisk
 
 @[expose] public section
 

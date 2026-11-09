@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section

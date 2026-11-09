@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 public import Mathlib.Topology.UniformSpace.Uniformizable
 import all Mathlib.Algebra.Group.Basic

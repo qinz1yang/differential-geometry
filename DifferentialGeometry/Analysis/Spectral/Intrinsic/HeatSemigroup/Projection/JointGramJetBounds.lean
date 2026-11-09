@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Eigenfunction.JointSmoothness
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise

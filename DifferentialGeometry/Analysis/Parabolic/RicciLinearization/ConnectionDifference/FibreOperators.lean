@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic

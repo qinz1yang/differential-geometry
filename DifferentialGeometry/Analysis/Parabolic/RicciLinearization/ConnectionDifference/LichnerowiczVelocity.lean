@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Linearization
+public import DifferentialGeometry.Geometry.Operator.RicciCurvatureLinearization
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

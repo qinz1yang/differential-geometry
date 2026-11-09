@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Analysis.Integration.EntropyJensen
 public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Geometry.Metric.Cutoff
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 

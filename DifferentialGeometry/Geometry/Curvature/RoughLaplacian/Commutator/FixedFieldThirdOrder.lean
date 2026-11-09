@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
+public import DifferentialGeometry.Geometry.Operator.TensorSlotCurryLeibniz
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 
 @[expose] public section

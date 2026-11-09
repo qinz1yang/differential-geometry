@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.StabilityRadius
-public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
+public import DifferentialGeometry.Geometry.Conformal.ConformalGeodesicStabilityGE
 
 @[expose] public section
 

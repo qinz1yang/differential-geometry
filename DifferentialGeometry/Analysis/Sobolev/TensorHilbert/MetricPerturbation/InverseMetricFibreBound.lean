@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section

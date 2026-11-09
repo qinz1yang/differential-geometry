@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
-public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 
 @[expose] public section
 

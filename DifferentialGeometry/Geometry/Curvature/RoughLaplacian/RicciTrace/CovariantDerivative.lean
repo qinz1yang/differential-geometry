@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
+public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 
 @[expose] public section

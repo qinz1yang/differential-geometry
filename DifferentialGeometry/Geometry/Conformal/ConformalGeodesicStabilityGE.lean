@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
-public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
 @[expose] public section
 

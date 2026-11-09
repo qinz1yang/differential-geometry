@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityRadius
-public import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
+public import DifferentialGeometry.Geometry.Conformal.ConformalIndexFormGE
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
+public import DifferentialGeometry.Geometry.Coordinates.ChartFrameCoordinates
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 

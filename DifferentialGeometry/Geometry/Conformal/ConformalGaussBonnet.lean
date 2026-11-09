@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
-public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
 @[expose] public section
 

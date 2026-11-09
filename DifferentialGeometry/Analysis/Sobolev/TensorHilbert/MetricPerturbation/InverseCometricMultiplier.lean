@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 

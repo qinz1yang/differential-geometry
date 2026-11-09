@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.DiskGauss
-public import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+public import DifferentialGeometry.Geometry.Conformal.DiskGauss
+public import DifferentialGeometry.Geometry.Conformal.RegularizedConformalDisk
 
 @[expose] public section
 

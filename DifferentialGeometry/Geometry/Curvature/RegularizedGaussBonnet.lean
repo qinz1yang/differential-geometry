@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.ConformalGaussBonnet
+public import DifferentialGeometry.Geometry.Conformal.ConformalGaussBonnet
 public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
 
 @[expose] public section

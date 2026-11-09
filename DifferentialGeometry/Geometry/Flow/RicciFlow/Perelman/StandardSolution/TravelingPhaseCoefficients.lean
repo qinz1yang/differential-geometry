@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Tr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 public import DifferentialGeometry.Geometry.Operator.Gradient.Coercivity
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 
 @[expose] public section
 

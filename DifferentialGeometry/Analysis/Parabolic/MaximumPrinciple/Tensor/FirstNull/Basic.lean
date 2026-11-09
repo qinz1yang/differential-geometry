@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite
-public import DifferentialGeometry.Geometry.Connection.TensorNabla.QuadraticForm
+public import DifferentialGeometry.Geometry.Operator.TensorQuadraticForm
 
 @[expose] public section
 
