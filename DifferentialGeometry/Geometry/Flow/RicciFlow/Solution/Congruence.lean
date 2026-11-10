@@ -37,7 +37,7 @@ theorem IsSolutionOn.congr_metric
   · intro t
     have hm := hg.smoothConnection t
     change CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (h (t : ℝ))) ∞
+      (leviCivitaConnection (h (t : ℝ))) ∞
     rw [← heq t.property]
     exact hm
   · intro t x v w

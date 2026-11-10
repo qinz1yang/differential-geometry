@@ -70,12 +70,12 @@ theorem tracelessHess_frameComp_contMDiffOn
   refine (hH.sub (((hL.mono hsub).div_const 2).mul hG)).congr fun p hp => ?_
   have hx : p.2 ∈ coordinateFrameSet (I := I) x₀ := chartLeviCivitaGoodSet_mem_baseSet hp.2
   simp only [frameComp0S_apply]
-  have hlap : laplacian (LeviCivita (S.family.metric p.1)) (S.family.metric p.1)
+  have hlap : laplacian (leviCivitaConnection (S.family.metric p.1)) (S.family.metric p.1)
       (fun y => f p.1 y) p.2 = ΔG (S.family.metric p.1) (f p.1) p.2 :=
     laplacian_levi_eq (S.family.metric p.1) (f p.1).contMDiff p.2
   rw [show (fun q => coordinateFrameAt (I := I) x₀ (n q) p.2) =
       frameTuple (coordinateFrameAt (I := I) x₀) p.2 n from rfl, hM p.1 hp.1,
-    tracelessHessAt_frameTuple, Pi.mul_apply, hlap,
+    tracelessHessAt_frameTuple, Pi.mul_apply, LeviCivita_eq_leviCivitaConnection, hlap,
     metricFlatModelInChart_component_of_mem (S.family.metric p.1) x₀ hx]
 
 theorem tracelessHess_iterCov_components_contMDiffOn

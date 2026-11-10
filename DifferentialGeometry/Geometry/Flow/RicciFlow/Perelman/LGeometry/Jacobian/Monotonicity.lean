@@ -150,7 +150,7 @@ theorem lRedLog_hasDeriv
     (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau) :
     HasDerivAt (lRedLog S T x Z)
-      (laplacian (I := I) (LeviCivita (I := I)
+      (laplacian (I := I) (leviCivitaConnection (I := I)
           (S.base.metric (T - tau))) (S.base.metric (T - tau))
           (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau) +
@@ -164,20 +164,20 @@ theorem lRedLog_hasDeriv
   have hout := ((hJ.sub hl).sub htlog).sub_const
     (n2 * Real.log (4 * Real.pi))
   change HasDerivAt (lRedLog S T x Z)
-    (laplacian (I := I) (LeviCivita (I := I)
+    (laplacian (I := I) (leviCivitaConnection (I := I)
           (S.base.metric (T - tau))) (S.base.metric (T - tau))
           (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau) -
       -lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
         (2 * tau * Real.sqrt tau) - n2 * tau⁻¹) tau at hout
   have hcoef :
-      laplacian (I := I) (LeviCivita (I := I)
+      laplacian (I := I) (leviCivitaConnection (I := I)
             (S.base.metric (T - tau))) (S.base.metric (T - tau))
             (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) +
           S.scalar (T - tau) (lExp S T x Z tau) -
         -lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
           (2 * tau * Real.sqrt tau) - n2 * tau⁻¹ =
-      laplacian (I := I) (LeviCivita (I := I)
+      laplacian (I := I) (leviCivitaConnection (I := I)
             (S.base.metric (T - tau))) (S.base.metric (T - tau))
             (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) +
           S.scalar (T - tau) (lExp S T x Z tau) +
@@ -200,7 +200,7 @@ theorem lReducedJacobian_hasDeriv
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau) :
     HasDerivAt (lReducedJacobian S T x Z)
       (Real.exp (lRedLog S T x Z tau) *
-        (laplacian (I := I) (LeviCivita (I := I)
+        (laplacian (I := I) (leviCivitaConnection (I := I)
             (S.base.metric (T - tau))) (S.base.metric (T - tau))
             (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) +
           S.scalar (T - tau) (lExp S T x Z tau) +
@@ -253,6 +253,7 @@ theorem lRedLog_deriv_le
   have hbound := lExpLog_deriv_le S hS T x htau hZ P
     hΩ hΩsegment hW hP hDP hON hIint hRint
   rw [(lExpLog_hasDeriv S hS T x htau hZ).deriv] at hbound
+  simp only [LeviCivita_eq_leviCivitaConnection] at hbound ⊢
   linarith
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

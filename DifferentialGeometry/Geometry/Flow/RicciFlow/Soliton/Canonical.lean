@@ -447,12 +447,16 @@ private theorem lieDerivMetric_gradFun
   change lieDerivMetric (I := I) g W x v w = _
   rw [cartan_formula_for_lie_deriv_metric]
   change g.inner x
-      ((LeviCivita (I := I) g) (fun y => gradFun (I := I) g f y) x v) w +
+      ((leviCivitaConnection (I := I) g) (fun y => gradFun (I := I) g f y) x v) w +
     g.inner x v
-      ((LeviCivita (I := I) g) (fun y => gradFun (I := I) g f y) x w) = _
-  rw [← hessFun_eq_cov_grad (I := I) g f.contMDiff x v w]
+      ((leviCivitaConnection (I := I) g) (fun y => gradFun (I := I) g f y) x w) = _
+  have hvw := hessFun_eq_cov_grad (I := I) g f.contMDiff x v w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hvw
+  rw [← hvw]
   rw [g.symm x v]
-  rw [← hessFun_eq_cov_grad (I := I) g f.contMDiff x w v]
+  have hwv := hessFun_eq_cov_grad (I := I) g f.contMDiff x w v
+  simp only [LeviCivita_eq_leviCivitaConnection] at hwv
+  rw [← hwv]
   rw [hessFun_symm_of_boundaryless (I := I) g f.contMDiff x w v]
   ring
 
@@ -464,12 +468,12 @@ private theorem lieDerivMetric_scaleMetric
     (x : M) (v w : TangentSpace I x) :
     lieDerivMetric (I := I) (scaleMetric (I := I) c hc g) V x v w =
       c * lieDerivMetric (I := I) g V x v w := by
-  rw [cartan_formula_for_lie_deriv_metric,
-    cartan_formula_for_lie_deriv_metric]
-  have hcov : LeviCivita (I := I) (scaleMetric (I := I) c hc g) =
-      LeviCivita (I := I) g := by
-    rw [LeviCivita_eq_leviCivitaConnection,
-      LeviCivita_eq_leviCivitaConnection]
+  have hcartan (g' : SmoothRiemannianMetric I M) :=
+    cartan_formula_for_lie_deriv_metric (I := I) g' V x v w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hcartan
+  rw [hcartan, hcartan]
+  have hcov : leviCivitaConnection (I := I) (scaleMetric (I := I) c hc g) =
+      leviCivitaConnection (I := I) g := by
     exact lcConn_scaleMetric (I := I) c hc g
   rw [hcov]
   simp only [scaleMetric_inner]

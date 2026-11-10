@@ -61,7 +61,7 @@ theorem exists_ballCalabi
       (S.base.metric t).inner x
           (gradientFun (I := I) (S.base.metric t) rho x)
           (gradientFun (I := I) (S.base.metric t) rho x) = 1 ∧
-      laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
+      laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by

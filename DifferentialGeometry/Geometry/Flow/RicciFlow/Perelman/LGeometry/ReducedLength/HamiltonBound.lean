@@ -68,7 +68,7 @@ theorem redLength_lap_K
         S.ricciAt (T - s ^ 2) (lRegularizedCurve S T x Z s)
           (vec2 (P i s) (P i s)))
       MeasureTheory.volume 0 (Real.sqrt tau)) :
-    laplacian (I := I) (LeviCivita (I := I)
+    laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) ≤
       (Module.finrank Real E : Real) / (2 * tau) -
@@ -107,7 +107,7 @@ theorem redLength_lap_K
   have hlap := redLength_lap_le (I := I) S hS T x htau hZinj P
     hΩ hΩsegment hW hP hDP hON hIint hRint
   calc
-    laplacian (I := I) (LeviCivita (I := I)
+    laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) ≤
       (Module.finrank Real E : Real) / (2 * tau) +
@@ -189,7 +189,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
-    laplacian (I := I) (LeviCivita (I := I)
+    laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
         branch (alpha (A0, b)) ≤
       (Module.finrank Real E : Real) / (b - a) -
@@ -464,7 +464,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
       lKTail S T (lRegularizedCurve S T x Z) a b := by
     simpa only [gamma] using hK
   calc
-    laplacian (I := I) (LeviCivita (I := I)
+    laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
         (fun y ↦ lRegularizedAction S T
           (fun s ↦ alpha
@@ -473,7 +473,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
       2 * ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndex S T beta (fun s ↦ c s • P i s)
           (fun s ↦ c s • P i s) a b := by
-      simpa only [beta, c] using hlap
+      simpa only [beta, c, LeviCivita_eq_leviCivitaConnection] using hlap
     _ = 2 * ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndex S T gamma (fun s ↦ c s • Pc i s)
           (fun s ↦ c s • Pc i s) a b := by rw [hsum]

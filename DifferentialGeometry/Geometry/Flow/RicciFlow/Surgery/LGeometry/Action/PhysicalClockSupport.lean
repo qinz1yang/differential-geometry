@@ -45,7 +45,7 @@ theorem physical_clock_support_of_same_history_jets
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v →
     ∀ epsilon : ℝ,
-      laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
         3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon →
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
       {z | z.2 < T ∧ z.2 ∈ Ioo (H.time first) (H.stageEndTime first) ∧
@@ -63,11 +63,11 @@ theorem physical_clock_support_of_same_history_jets
       gradientFun g (fun y => Aphys (y, T - v ^ 2)) q = (2 * v) • V ∧
       HasDerivAt (fun s => Aphys (q, s))
         (-L / v - 2 * v ^ 2 * R + g.inner q V V / 2) (T - v ^ 2) ∧
-      laplacian (LeviCivita g) g (fun y => Aphys (y, T - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita g) g (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection g) g (fun y => Aphys (y, T - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q ∧
       -6 - 2 * v * epsilon <
         deriv (fun s => Aphys (q, s)) (T - v ^ 2) -
-          laplacian (LeviCivita g) g (fun y => Aphys (y, T - v ^ 2)) q := by
+          laplacian (leviCivitaConnection g) g (fun y => Aphys (y, T - v ^ 2)) q := by
   intro jf jl p q L g V R U F hU hqU hF hcontact hcost hupper
     hgradient hclock epsilon htrace Omega Aphys
   have hback : T - (T - v ^ 2) = v ^ 2 := by ring
@@ -133,9 +133,9 @@ theorem physical_clock_support_of_same_history_jets
       simpa only [Aphys] using hcore.2.1
     convert h using 1
     ring
-  have hlap : laplacian (LeviCivita g) g
+  have hlap : laplacian (leviCivitaConnection g) g
       (fun y => Aphys (y, T - v ^ 2)) q =
-      2 * v * laplacian (LeviCivita g) g (fun y => F (y, v)) q := by
+      2 * v * laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q := by
     simp only [Aphys]
     rw [hback, Real.sqrt_sq hv.le]
     exact hcore.2.2
@@ -146,7 +146,7 @@ theorem physical_clock_support_of_same_history_jets
     ring
   have hheat : -6 - 2 * v * epsilon <
       deriv (fun s => Aphys (q, s)) (T - v ^ 2) -
-        laplacian (LeviCivita g) g (fun y => Aphys (y, T - v ^ 2)) q := by
+        laplacian (leviCivitaConnection g) g (fun y => Aphys (y, T - v ^ 2)) q := by
     have hscaled := mul_lt_mul_of_pos_left htrace (mul_pos (by norm_num : (0 : ℝ) < 2) hv)
     rw [hcancel] at hscaled
     rw [hderiv.deriv, hlap]

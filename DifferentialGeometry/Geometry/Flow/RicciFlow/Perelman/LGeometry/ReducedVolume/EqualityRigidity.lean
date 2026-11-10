@@ -134,7 +134,7 @@ theorem lReducedJacobian_deriv_eq_zero_iff_laplacian_add_scalar_eq
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S T x tau) :
     deriv (lReducedJacobian S T x Z) tau = 0 ↔
-      laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
+      laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - tau)))
           (S.base.metric (T - tau))
           (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau) +
@@ -176,7 +176,7 @@ theorem lReducedJacobian_eq_on_Icc_of_laplacian_add_scalar_eq
     (ha : 0 < a) (hab : a ≤ b)
     (hZb : Z ∈ lInjDomain S T x b)
     (hzero : ∀ tau ∈ Set.Ioo a b,
-      laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
+      laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - tau)))
           (S.base.metric (T - tau))
           (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau) +
@@ -403,7 +403,7 @@ theorem ae_laplacian_add_scalar_eq_of_redVolume_eq
     (hconst : ∀ tau ∈ Set.Icc a b, redVolume S T x tau = redVolume S T x b) :
     ∀ᵐ (Z : E) ∂((modelHaar (E := E)).restrict (lInjDomain S T x b)),
       ∀ tau ∈ Set.Ioo a b,
-        laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
+        laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - tau)))
             (S.base.metric (T - tau))
             (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
           S.scalar (T - tau) (lExp S T x Z tau) +

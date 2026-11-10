@@ -52,7 +52,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v →
     ∀ epsilon : ℝ,
-      laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
         3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon →
     let t0 := T - v ^ 2
     let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
@@ -91,11 +91,11 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
         (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
         IsLocalMin (fun y => W (y, t0)) q ∧
         DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-        0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+        0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         -(C / r ^ 2) * actualWeighted t0 q -
           (6 + 2 * v * epsilon + r / v) * phi (actualArg t0 q) ≤
         deriv (fun s => W (q, s)) t0 -
-          laplacian (LeviCivita g) g (fun y => W (y, t0)) q := by
+          laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q := by
   intro D0 C phi jf jl p q L g V R U F hU hqU hF hcontact hcost hupper
     hgradient hclock epsilon htrace t0 Aphys r hr hgate hLr O hRic
     tau Z actualArg actualWeighted hinside hmin
@@ -215,7 +215,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       filter_upwards [hmin, hZupper] with y hy hup
       exact hZcontact.trans_le (hy.trans hup)
     have hZlapNonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-      (LeviCivita g) g (LeviCivita_isMetricCompatible g) hZmin
+      (leviCivitaConnection g) g (LeviCivita_isMetricCompatible g) hZmin
       hZspace.self_of_nhds hZspace hZgrad
     have hsqrt : HasDerivAt (fun s : ℝ => Real.sqrt (T - s)) (-1 / (2 * v)) t0 := by
       have hs := (hasDerivAt_id t0).const_sub T
@@ -229,8 +229,8 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       rw [hAtime.deriv]
       field_simp [hv.ne']
       ring
-    have hZlap : laplacian (LeviCivita g) g (fun y => Z (y, t0)) q =
-        laplacian (LeviCivita g) g (fun y => Aphys (y, t0)) q := by
+    have hZlap : laplacian (leviCivitaConnection g) g (fun y => Z (y, t0)) q =
+        laplacian (leviCivitaConnection g) g (fun y => Aphys (y, t0)) q := by
       have hAsp : ∀ᶠ y in 𝓝 q,
           MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => Aphys (y, t0)) y := by
         filter_upwards [hspOmega] with y hy
@@ -238,7 +238,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       have hAg := (gradientFun_contMDiffAt_one g (hAslice q hqOmega)).mdifferentiableAt
         (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
       simpa only [Z, add_comm] using
-        laplacian_add_const (LeviCivita g) g (2 * r * Real.sqrt (T - t0)) hAsp hAg
+        laplacian_add_const (leviCivitaConnection g) g (2 * r * Real.sqrt (T - t0)) hAsp hAg
     refine ⟨Z, Or.inl ⟨hnear, rfl⟩, hZcontact, hZupper, hZtimeUpper, hZmin,
       hZtime.differentiableAt, hZlapNonneg, ?_⟩
     have hpenalty : 0 ≤ (C / r ^ 2) * Z (q, t0) :=
@@ -268,8 +268,8 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       field_simp [hr.ne', htheta.ne']
     rw [hcoefficient] at hdHeat
     have hdHeat' : -D0 / r ≤ deriv (fun s => dSup s q) t0 -
-        laplacian (LeviCivita g) g (dSup t0) q := by
-      simpa only [neg_div] using hdHeat
+        laplacian (leviCivitaConnection g) g (dSup t0) q := by
+      simpa only [neg_div, LeviCivita_eq_leviCivitaConnection] using hdHeat
     let W : (H.stage first).Carrier × ℝ → ℝ := fun z =>
       phi (dSup z.2 z.1 / r - A * (1 - 2 * tau z.2)) * Z z
     have huBeta : dSup t0 q / r - A * (1 - 2 * tau t0) < 1 / 10 := by
@@ -321,7 +321,7 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v →
     ∀ epsilon : ℝ,
-      laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
         3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon →
     let t0 := T - v ^ 2
     let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
@@ -360,11 +360,11 @@ theorem exists_weighted_physical_history_support_of_seed_ricci_of_shifted_pos
         (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
         IsLocalMin (fun y => W (y, t0)) q ∧
         DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-        0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+        0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         -(C / r ^ 2) * actualWeighted t0 q -
           (6 + 2 * v * epsilon + r / v) * phi (actualArg t0 q) ≤
         deriv (fun s => W (q, s)) t0 -
-          laplacian (LeviCivita g) g (fun y => W (y, t0)) q := by
+          laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q := by
   intro D0 C phi jf jl p q L g V R U F hU hqU hF hcontact hcost hupper
     hgradient hclock epsilon htrace t0 Aphys r hr htime hLr O hRic
     tau Z actualArg actualWeighted hinside hmin
@@ -417,7 +417,7 @@ theorem exists_weighted_physical_history_support_of_seed_ricci
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v →
     ∀ epsilon : ℝ,
-      laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
         3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon →
     let t0 := T - v ^ 2
     let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
@@ -456,11 +456,11 @@ theorem exists_weighted_physical_history_support_of_seed_ricci
         (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
         IsLocalMin (fun y => W (y, t0)) q ∧
         DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-        0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+        0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         -(C / r ^ 2) * actualWeighted t0 q -
           (6 + 2 * v * epsilon + r / v) * phi (actualArg t0 q) ≤
         deriv (fun s => W (q, s)) t0 -
-          laplacian (LeviCivita g) g (fun y => W (y, t0)) q := by
+          laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q := by
   intro D0 C phi jf jl p q L g V R U F hU hqU hF hcontact hcost hupper
     hgradient hclock epsilon htrace t0 Aphys r hr htime hroom O hRic
     tau Z actualArg actualWeighted hinside hmin
@@ -503,7 +503,7 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v →
     ∀ epsilon : ℝ,
-      laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
         3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon →
     let t0 := T - v ^ 2
     let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
@@ -542,11 +542,11 @@ theorem exists_weighted_physical_history_support_on_half_seed_clock
         (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
         IsLocalMin (fun y => W (y, t0)) q ∧
         DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-        0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+        0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         -(C / r ^ 2) * actualWeighted t0 q -
           (6 + 2 * v * epsilon + r / v) * phi (actualArg t0 q) ≤
         deriv (fun s => W (q, s)) t0 -
-          laplacian (LeviCivita g) g (fun y => W (y, t0)) q := by
+          laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q := by
   intro D0 C phi jf jl p q L g V R U F hU hqU hF hcontact hcost hupper
     hgradient hclock epsilon htrace t0 Aphys r hr htime hLr O hRic
     tau Z actualArg actualWeighted hinside hmin

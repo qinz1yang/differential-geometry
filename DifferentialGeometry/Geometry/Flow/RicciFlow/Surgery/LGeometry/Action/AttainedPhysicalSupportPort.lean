@@ -79,7 +79,7 @@ theorem exists_physical_cost_upper_support_of_attained_action
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ (2 : ℕ) * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ (2 : ℕ)) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -100,10 +100,10 @@ theorem exists_physical_cost_upper_support_of_attained_action
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ (2 : ℕ) * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (T - v ^ (2 : ℕ)) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (T - v ^ (2 : ℕ)) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q := by
   classical
   intro jf jl q Loriginal gOriginal Vorig Roriginal
   let J := H.StageInterval first last

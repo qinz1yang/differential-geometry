@@ -75,7 +75,7 @@ theorem exists_physical_cost_upper_support_of_attained_action_at_closed_pole
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -96,10 +96,10 @@ theorem exists_physical_cost_upper_support_of_attained_action_at_closed_pole
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (T - v ^ 2) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (T - v ^ 2) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ 2)) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ 2)) q := by
   classical
   by_cases hstrict : H.time last < T
   · exact H.exists_physical_cost_upper_support_of_attained_action first last hle hv

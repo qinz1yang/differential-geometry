@@ -143,7 +143,7 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -162,11 +162,11 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))
@@ -402,7 +402,7 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -421,11 +421,11 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))
@@ -614,7 +614,7 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -633,11 +633,11 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))

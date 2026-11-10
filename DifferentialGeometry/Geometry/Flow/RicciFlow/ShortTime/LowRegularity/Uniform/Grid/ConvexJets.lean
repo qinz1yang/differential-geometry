@@ -33,6 +33,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := by
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    (LeviCivita_isContMDiff (I := I) g)
+
 structure CurvatureActionParameters where
   rankTwo : ℝ
   rankThree : ℝ
@@ -55,8 +61,8 @@ theorem has_uniform_curvature_action_bounds
     (hΛ : 1 ≤ Λ)
     (hKb₀_nonneg : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
@@ -217,8 +223,8 @@ theorem uniform_convex_perturbation_sobolev_two_three_bounds
     (hΛ : 1 ≤ Λ)
     (hKb₀_nonneg : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,

@@ -49,7 +49,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     (hRic : ∀ t ∈ Icc 0 T, BonnetMyers.RicciBoundedBelow (S.base.metric t) 0)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hharmonic : ∀ t ∈ Icc 0 T, ∀ x,
-      laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) f x = 0)
+      laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) f x = 0)
     {c : ℝ} (hinitial : ∀ x, normGradSqFun (S.base.metric 0) f x = c) :
     ∀ t ∈ Icc 0 T, ∀ x, normGradSqFun (S.base.metric t) f x = c := by
   classical
@@ -94,8 +94,8 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     rw [parabolicOperatorWithDrift_eq, heatOperatorWithDrift_zero_drift,
       (hderiv t ht x).hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t ht)]
     change 2 * ricciTensor (S.base.metric t) x _ _ -
-      laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) (N t) x ≤ 0
-    change laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) (N t) x = _ at hbochner
+      laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) (N t) x ≤ 0
+    change laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) (N t) x = _ at hbochner
     linarith only [hbochner, hnonneg]
   let L := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   have hL : 0 ≤ L := by dsimp [L]; positivity
@@ -128,7 +128,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     intro t ht _ x
     rw [parabolicOperatorWithDrift_eq, heatOperatorWithDrift_zero_drift,
       ((hderiv t ht x).sub_const c).hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t ht)]
-    change _ - laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) (fun y => N t y - c) x ≤ 0
+    change _ - laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) (fun y => N t y - c) x ≤ 0
     rw [laplacian_sub_const _ _ c (fun y => (hNspace t).mdifferentiableAt (by simp))]
     have h := hpar t ht x
     rw [parabolicOperatorWithDrift_eq, heatOperatorWithDrift_zero_drift,
@@ -157,7 +157,7 @@ theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative
     (hRic : ∀ t ∈ Icc a b, BonnetMyers.RicciBoundedBelow (S.base.metric t) 0)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hharmonic : ∀ t ∈ Icc a b, ∀ x,
-      laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) f x = 0)
+      laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) f x = 0)
     {c : ℝ} (hinitial : ∀ x, normGradSqFun (S.base.metric a) f x = c) :
     ∀ t ∈ Icc a b, ∀ x, normGradSqFun (S.base.metric t) f x = c := by
   rcases hab.eq_or_lt with rfl | hab
@@ -194,10 +194,10 @@ theorem covariantDerivative_gradFun_eq_zero_on_slab_of_harmonic_of_ricci_nonnega
     (hRic : ∀ t ∈ Icc a b, BonnetMyers.RicciBoundedBelow (S.base.metric t) 0)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hharmonic : ∀ t ∈ Icc a b, ∀ x,
-      laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) f x = 0)
+      laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) f x = 0)
     {c : ℝ} (hinitial : ∀ x, normGradSqFun (S.base.metric a) f x = c) :
     ∀ t ∈ Icc a b, ∀ x,
-      (LeviCivita (S.base.metric t)).toFun (fun y => gradFun (S.base.metric t) f y) x = 0 := by
+      (leviCivitaConnection (S.base.metric t)).toFun (fun y => gradFun (S.base.metric t) f y) x = 0 := by
   have hnorm := normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative S hS hab hreg
     hcomplete hcurv hRic hf hharmonic hinitial
   intro t ht x

@@ -168,19 +168,19 @@ theorem exists_redLen_le [ConnectedSpace M]
     have hgrad := gradientFun_mdiffOn (E := E) (I := I) (M := M)
       (S.base.metric (T - t)) hUopen hPhiSmooth hyU
     have hmc : IsMetricCompatible (I := I)
-        (LeviCivita (I := I) (S.base.metric (T - t)))
+        (leviCivitaConnection (I := I) (S.base.metric (T - t)))
         (S.base.metric (T - t)) := by
-      simpa only [LeviCivita] using
+      exact
         (leviCivitaConnection_isMetricCompatible
           (I := I) (S.base.metric (T - t)))
     have hlap : 0 ≤ laplacian (I := I)
-        (LeviCivita (I := I) (S.base.metric (T - t)))
+        (leviCivitaConnection (I := I) (S.base.metric (T - t)))
         (S.base.metric (T - t)) (fun z : M ↦ Phi z t) y :=
       laplacian_nonneg_at_spatial_min_of_metricCompatible
-        (I := I) (LeviCivita (I := I) (S.base.metric (T - t)))
+        (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - t)))
         (S.base.metric (T - t)) hmc hPhiMin hPhiMD hPhiMDnear hgrad
     have hbar' : d + laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric (T - t)))
+          (leviCivitaConnection (I := I) (S.base.metric (T - t)))
           (S.base.metric (T - t)) (fun z : M ↦ Phi z t) y ≤
         ((Module.finrank Real E : Real) / 2 - f t) / t + eps := by
       simpa only [f, hval] using hbar

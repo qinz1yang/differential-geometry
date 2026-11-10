@@ -145,7 +145,7 @@ end
 
 section
 
-open DifferentialGeometry.Geometry.Connection (LeviCivita)
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -209,7 +209,11 @@ private theorem hasDerivWithinAt_ricciFlow_prod_real_pullback
       have hz : ricciEndo (euclideanMetric (E := ℝ)) y u v = 0 := by
         apply LinearMap.ext
         intro z
-        exact riemannOp_eq_zero_of_finrank_le_one (LeviCivita (euclideanMetric (E := ℝ)))
+        have : CovariantDerivative.ContMDiffCovariantDerivative
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ))) ∞ := by
+          simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
+        exact riemannOp_eq_zero_of_finrank_le_one (leviCivitaConnection (euclideanMetric (E := ℝ)))
           (by simp) y z u v
       rw [hz, map_zero]
     rw [hric, mul_zero]

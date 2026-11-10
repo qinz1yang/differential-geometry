@@ -70,7 +70,7 @@ theorem laplacian_height_eq_zero_of_initial_cylinder
       0 ≤ ricciTensor (S.base.metric a) x v v)
     (g : SmoothRiemannianMetric I M) (hinitial : S.base.metric a = cylinderMetric g) :
     ∀ t ∈ Icc a b, ∀ x,
-      laplacian (LeviCivita (S.base.metric t)) (S.base.metric t) Prod.snd x = 0 := by
+      laplacian (leviCivitaConnection (S.base.metric t)) (S.base.metric t) Prod.snd x = 0 := by
   let _ : NeZero (Module.finrank ℝ (E × ℝ)) := ⟨by
     rw [Module.finrank_prod, Module.finrank_self]; omega⟩
   intro t ht x
@@ -134,7 +134,7 @@ theorem covariantDerivative_gradFun_height_eq_zero_of_initial_cylinder
       0 ≤ ricciTensor (S.base.metric t) x v v)
     (g : SmoothRiemannianMetric I M) (hinitial : S.base.metric a = cylinderMetric g) :
     ∀ t ∈ Icc a b, ∀ x,
-      (LeviCivita (S.base.metric t)).toFun
+      (leviCivitaConnection (S.base.metric t)).toFun
         (fun y => gradFun (S.base.metric t) Prod.snd y) x = 0 := by
   have hharmonic := laplacian_height_eq_zero_of_initial_cylinder S hS hbuffer hab hslab hreg
     hcomplete hcurv (hRic a ⟨le_rfl, hab.le⟩) g hinitial

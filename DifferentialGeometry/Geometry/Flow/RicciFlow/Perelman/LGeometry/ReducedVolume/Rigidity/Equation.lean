@@ -35,7 +35,7 @@ private theorem lExpTrace_eq_laplacian_of_rm
     (hnconj : ¬ IsLConjugate S T x Z tau) :
     (1 / 2 : ℝ) * Matrix.trace
         ((lExpGram S T x Z tau)⁻¹ * lExpGramDeriv S T x Z tau) =
-      laplacian (LeviCivita (S.base.metric (T - tau))) (S.base.metric (T - tau))
+      laplacian (leviCivitaConnection (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun y => redLength S T x y tau) (lExp S T x Z tau) +
       S.scalar (T - tau) (lExp S T x Z tau) := by
   let g := S.base.metric (T - tau)
@@ -52,15 +52,17 @@ private theorem lExpTrace_eq_laplacian_of_rm
     filter_upwards [lCost_eq_branch_of_rm S hS T hg x hRm hZ hdom hnconj] with z hz
     simp only [redLength, hz, Pi.smul_apply, smul_eq_mul, c, A]
     ring
-  have hlc : laplacian (LeviCivita g) g (c • A) y =
-      c * laplacian (LeviCivita g) g A y := by
+  have hlc : laplacian (leviCivitaConnection g) g (c • A) y =
+      c * laplacian (leviCivitaConnection g) g A y := by
     apply laplacian_smul_at
     · filter_upwards [hU.mem_nhds hyU] with z hz
       exact ((hA z hz).contMDiffAt (hU.mem_nhds hz)).mdifferentiableAt (by simp)
     · exact (gradientFun_contMDiffAt g hAat).mdifferentiableAt (by simp)
-  have hl := laplacian_congr_of_eventuallyEq (LeviCivita g) g
+  have hl := laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g
     (hAc.congr_of_eventuallyEq heq) hAc heq
-  rw [hlc, lap_eq_hess_on g hU hA hyU] at hl
+  have hlh := lap_eq_hess_on g hU hA hyU
+  simp only [LeviCivita_eq_leviCivitaConnection] at hlh
+  rw [hlc, hlh] at hl
   rw [lExpTrace_eq_branch S hS T x Z tau hdom hnconj]
   exact congrArg (fun r => r + S.scalar (T - tau) y) hl.symm
 
@@ -122,7 +124,7 @@ theorem redLength_laplacian_eq_of_redVolume_eq_one
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hvol : redVolume S T x tau = 1) {Z : E}
     (hZ : Z ∈ lInjDomain S T x s) :
-    laplacian (LeviCivita (S.base.metric (T - s))) (S.base.metric (T - s))
+    laplacian (leviCivitaConnection (S.base.metric (T - s))) (S.base.metric (T - s))
         (fun y => redLength S T x y s) (lExp S T x Z s) =
       (Module.finrank ℝ E : ℝ) / (2 * s) -
         S.scalar (T - s) (lExp S T x Z s) -
@@ -170,7 +172,7 @@ theorem redLength_conjugateHeat_of_redVolume_eq_one
     (hvol : redVolume S T x tau = 1) {Z : E}
     (hZ : Z ∈ lInjDomain S T x s) :
     deriv (fun r => redLength S T x (lExp S T x Z s) r) s -
-        laplacian (LeviCivita (S.base.metric (T - s))) (S.base.metric (T - s))
+        laplacian (leviCivitaConnection (S.base.metric (T - s))) (S.base.metric (T - s))
           (fun y => redLength S T x y s) (lExp S T x Z s) +
         (S.base.metric (T - s)).inner (lExp S T x Z s)
           (gradientFun (S.base.metric (T - s))

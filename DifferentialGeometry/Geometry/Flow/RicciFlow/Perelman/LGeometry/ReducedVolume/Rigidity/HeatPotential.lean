@@ -89,7 +89,7 @@ theorem isHeatPotOn_redDensity_of_redVolume_eq_one
       (ha.trans hr.1) (hr.2.trans hbtau) hslab hvol hW
     rw [hend] at hd
     change HasDerivAt (fun q => redDensity S T x y q)
-      (laplacian (LeviCivita (S.base.metric (T - r))) (S.base.metric (T - r))
+      (laplacian (leviCivitaConnection (S.base.metric (T - r))) (S.base.metric (T - r))
           (fun z => redDensity S T x z r) y +
         (-S.scalar (T - r) y) * redDensity S T x y r) r
     convert hd using 1

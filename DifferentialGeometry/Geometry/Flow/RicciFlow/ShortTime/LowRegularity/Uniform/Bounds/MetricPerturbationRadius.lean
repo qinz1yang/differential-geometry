@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -33,6 +34,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
+
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := by
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    (LeviCivita_isContMDiff (I := I) g)
 
 structure MetricPerturbationRealizationParameters where
   threshold : ℝ
@@ -67,8 +74,8 @@ theorem has_uniform_metric_perturbation_realization
     (hΛ : 1 ≤ Λ)
     (hKb₀_nonneg : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
@@ -155,13 +162,15 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.CheegerGromovCompactness
 
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
+
 theorem exists_uniform_metricPerturbationRadius
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ K0 K1 : ℝ}
     (hΛ : 1 ≤ Λ) (hK0 : 0 ≤ K0) (hK1 : 0 ≤ K1)
     (hRm : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) gBase) x v w u) ≤
         K0 * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hRm1 : ∀ x : M,
       Real.sqrt (normSq0S (I := I) gBase x 5

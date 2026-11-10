@@ -248,7 +248,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
         2 * ∑ i : Fin (2 * N + 2), lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • ξ, r)) 0)
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
-    laplacian (LeviCivita gphys) gphys (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection gphys) gphys (fun y => F (y, v)) q =
       2 * ∑ i : Fin (2 * N + 2), ∑ k : Fin (Module.finrank ℝ ThreeSpace),
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0)
@@ -260,7 +260,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     let Woriginal := ∑ x : Jstage,
       ∫ r in H.regularizedStageStart T (s 0) x.val..H.regularizedStageEnd T v x.val,
         ((1 : ℝ) - (s 0) ^ (2 : ℕ) / r ^ (2 : ℕ)) * H.stageRegularizedLagrangian x.val T (gamma x) r
-    laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q =
       3 / (v - s 0) - v * metricScalarAt gOriginal q -
         Woriginal / (2 * (v - s 0) ^ (2 : ℕ)) + gOriginal.inner q Vorig Vorig / (4 * v) := by
   classical
@@ -501,13 +501,13 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       SolutionOn.scalar, SolutionFamily.scalar, hmetricT, weight] at h
     exact h
   have hlapPhysical :
-      laplacian (LeviCivita (H.stageMetric first (T - v ^ (2 : ℕ))))
+      laplacian (leviCivitaConnection (H.stageMetric first (T - v ^ (2 : ℕ))))
         (H.stageMetric first (T - v ^ (2 : ℕ))) (fun y => F (y, v)) (gamma jf v) =
       2 * ∑ i : Fin (2 * N + 2), ∑ k : Fin (Module.finrank ℝ ThreeSpace),
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0)
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0) (a i) (b i) := by
-    simpa only [hmetricT] using hlap
+    simpa only [hmetricT, LeviCivita_eq_leviCivitaConnection] using hlap
   exact hlapPhysical.trans henergy
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

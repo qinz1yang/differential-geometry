@@ -235,10 +235,10 @@ theorem exists_smooth_physical_collar_cost_support
     let Woriginal := ∑ x : Jstage,
       ∫ r in H.regularizedStageStart T aCut x.val..H.regularizedStageEnd T v x.val,
         ((1 : ℝ) - aCut ^ (2 : ℕ) / r ^ (2 : ℕ)) * H.stageRegularizedLagrangian x.val T (gamma x) r
-    laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q =
       3 / (v - aCut) - v * Roriginal -
         Woriginal / (2 * (v - aCut) ^ (2 : ℕ)) + gOriginal.inner q Vorig Vorig / (4 * v) ∧
-    laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+    laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
       3 / v - v * Roriginal - Loriginal / (2 * v ^ (2 : ℕ)) +
         gOriginal.inner q Vorig Vorig / (4 * v) + epsilon ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -259,10 +259,10 @@ theorem exists_smooth_physical_collar_cost_support
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ (2 : ℕ) * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (T - v ^ (2 : ℕ)) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - eta < deriv (fun t => Aphys (q, t)) (T - v ^ (2 : ℕ)) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q := by
   classical
   intro Jstage Eevent jo jn jf jl gamma hInt hattain rho eta hrho heta epsilon
   have hepsilon : 0 < epsilon := div_pos heta (mul_pos zero_lt_two hv)
@@ -371,11 +371,11 @@ theorem exists_smooth_physical_collar_cost_support
     simpa only [SolutionOn.scalar, SolutionFamily.scalar, hmetricT] using h
   refine ⟨hgradientOriginal, hclockOriginal, ?_⟩
   intro Woriginal
-  have htraceOriginal : laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q =
+  have htraceOriginal : laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q =
       3 / (v - aCut) - v * Roriginal - Woriginal / (2 * (v - aCut) ^ 2) +
         gOriginal.inner q Vorig Vorig / (4 * v) := by
-    simpa only [hsCut] using htrace
-  have htraceApprox : laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+    simpa only [hsCut, LeviCivita_eq_leviCivitaConnection] using htrace
+  have htraceApprox : laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
       3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
         gOriginal.inner q Vorig Vorig / (4 * v) + epsilon := by
     rw [htraceOriginal]

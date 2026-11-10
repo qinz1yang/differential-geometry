@@ -143,11 +143,11 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
   let expF : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => Real.exp (-F y),
       Real.contDiff_exp.contMDiff.comp F.contMDiff.neg⟩
-  have hlapExp := laplacian_comp (I := I) (LeviCivita (I := I) G) G
+  have hlapExp := laplacian_comp (I := I) (leviCivitaConnection (I := I) G) G
     (φ := phi) (f := (F : M → Real)) (x := x) hphi hphi'
       (fun y => (F.contMDiff y).mdifferentiableAt (by simp)) hgradF
   have hlapF :
-      laplacian (I := I) (LeviCivita (I := I) G) G (F : M → Real) x =
+      laplacian (I := I) (leviCivitaConnection (I := I) G) G (F : M → Real) x =
         ΔG (I := I) G F x := by
     have hbridge := laplacian_levi_eq (I := I) G F.contMDiff x
     have hpack :
@@ -158,7 +158,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     rw [hpack] at hbridge
     exact hbridge
   have hlapExpRaw :
-      laplacian (I := I) (LeviCivita (I := I) G) G
+      laplacian (I := I) (leviCivitaConnection (I := I) G) G
           (expF : M → Real) x =
         ΔG (I := I) G expF x := by
     have hbridge := laplacian_levi_eq (I := I) G expF.contMDiff x
@@ -170,7 +170,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     rw [hpack] at hbridge
     exact hbridge
   have hlapExpBridge :
-      laplacian (I := I) (LeviCivita (I := I) G) G
+      laplacian (I := I) (leviCivitaConnection (I := I) G) G
           (fun y : M => phi (F y)) x =
         ΔG (I := I) G expF x := by
     have hexpFun : (expF : M → Real) = fun y : M => phi (F y) := by
@@ -185,7 +185,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     rw [hphiDeriv2, hphiDeriv] at hlapExp
     calc
       ΔG (I := I) G expF x =
-          laplacian (I := I) (LeviCivita (I := I) G) G
+          laplacian (I := I) (leviCivitaConnection (I := I) G) G
             (fun y : M => phi (F y)) x := hlapExpBridge.symm
       _ = Real.exp (-F x) *
           (-ΔG (I := I) G F x + normGradSqFun (I := I) G F x) := by
@@ -197,7 +197,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
       (T% fun y : M => gradientFun (I := I) G expF y) x := by
     exact (gradFun_contMDiff_total (I := I) G expF.contMDiff x).mdifferentiableAt
       (by simp)
-  have hlapDensity := laplacian_const_smul (I := I) (LeviCivita (I := I) G) G
+  have hlapDensity := laplacian_const_smul (I := I) (leviCivitaConnection (I := I) G) G
     (base ^ p) (f := (expF : M → Real)) (x := x)
       (fun y => (expF.contMDiff y).mdifferentiableAt (by simp)) hgradExp
   have hlapDensity' :
@@ -216,13 +216,13 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
       exact congrArg DFunLike.coe hdensityEq
     calc
       ΔG (I := I) G (canonicalConjugateHeatDensity (I := I) g f h t) x =
-          laplacian (I := I) (LeviCivita (I := I) G) G
+          laplacian (I := I) (leviCivitaConnection (I := I) G) G
             (canonicalConjugateHeatDensity (I := I) g f h t : M → Real) x := by
         exact (laplacian_levi_eq (I := I) G
           (canonicalConjugateHeatDensity (I := I) g f h t).contMDiff x).symm
-      _ = laplacian (I := I) (LeviCivita (I := I) G) G
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) G) G
           ((base ^ p) • (expF : M → Real)) x := by rw [hdensityFun]
-      _ = base ^ p * laplacian (I := I) (LeviCivita (I := I) G) G
+      _ = base ^ p * laplacian (I := I) (leviCivitaConnection (I := I) G) G
           (expF : M → Real) x := hlapDensity
       _ = base ^ p * ΔG (I := I) G expF x := by rw [hlapExpRaw]
       _ = base ^ p * Real.exp (-F x) *

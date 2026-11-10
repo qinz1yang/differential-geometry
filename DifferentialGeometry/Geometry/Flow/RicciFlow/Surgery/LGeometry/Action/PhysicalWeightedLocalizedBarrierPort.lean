@@ -43,7 +43,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v →
     ∀ epsilon : ℝ,
-      laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
         3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + epsilon →
     let t0 := T - v ^ 2
     let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
@@ -63,7 +63,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
             TangentBundle ThreeModel (H.stage first).Carrier)) q →
       g.inner q (gradientFun g (dSup t0) q) (gradientFun g (dSup t0) q) = 1 →
       -D0 / r ≤ deriv (fun s => dSup s q) t0 -
-        laplacian (LeviCivita g) g (dSup t0) q →
+        laplacian (leviCivitaConnection g) g (dSup t0) q →
     ∀ (phi : ℝ → ℝ),
       ContDiffOn ℝ 2 phi (Iio beta) →
       (∀ z ∈ Iio beta, 0 < phi z) →
@@ -91,11 +91,11 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
         (-(Z (q, t0) * deriv phi (u (q, t0)) / phi (u (q, t0)))) •
           gradientFun g (fun y => dSup t0 y / r) q ∧
       DifferentiableAt ℝ (fun s => weighted (q, s)) t0 ∧
-      0 ≤ laplacian (LeviCivita g) g (fun y => weighted (y, t0)) q ∧
+      0 ≤ laplacian (leviCivitaConnection g) g (fun y => weighted (y, t0)) q ∧
       -(C / r ^ 2) * weighted (q, t0) -
         (6 + 2 * v * epsilon + r / v) * phi (u (q, t0)) ≤
       deriv (fun s => weighted (q, s)) t0 -
-        laplacian (LeviCivita g) g (fun y => weighted (y, t0)) q := by
+        laplacian (leviCivitaConnection g) g (fun y => weighted (y, t0)) q := by
   intro jf jl p q L g V R U F hU hqU hF hcontact hcost hupper
     hgradient hclock epsilon htrace t0 Aphys r hr O A D0 C beta dSup
     hdcontact hdpos hdupper hdtime hdspace hdgrad hdnorm hdheat
@@ -147,8 +147,8 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     rw [hAtime.deriv]
     field_simp [hv.ne']
     ring
-  have hZlap : laplacian (LeviCivita g) g (fun y => Z (y, t0)) q =
-      laplacian (LeviCivita g) g (fun y => Aphys (y, t0)) q := by
+  have hZlap : laplacian (leviCivitaConnection g) g (fun y => Z (y, t0)) q =
+      laplacian (leviCivitaConnection g) g (fun y => Aphys (y, t0)) q := by
     have hAsp : ∀ᶠ y in 𝓝 q,
         MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (fun y => Aphys (y, t0)) y := by
       filter_upwards [hspOmega] with y hy
@@ -156,7 +156,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     have hAg := (gradientFun_contMDiffAt_one g (hAslice q hqOmega)).mdifferentiableAt
       (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
     simpa only [Z, add_comm] using
-      laplacian_add_const (LeviCivita g) g (2 * r * Real.sqrt (T - t0)) hAsp hAg
+      laplacian_add_const (leviCivitaConnection g) g (2 * r * Real.sqrt (T - t0)) hAsp hAg
   have hZgradient : gradientFun g (fun y => Z (y, t0)) q = (2 * v) • V := by
     change gradientFun g (fun y => Aphys (y, t0) + 2 * r * Real.sqrt (T - t0)) q = _
     rw [gradientFun_add g ((hAslice q hqOmega).mdifferentiableAt (by norm_num))
@@ -164,7 +164,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     exact hAgradient
   have hZheat : -(6 + 2 * v * epsilon + r / v) <
       deriv (fun s => Z (q, s)) t0 -
-        laplacian (LeviCivita g) g (fun y => Z (y, t0)) q := by
+        laplacian (leviCivitaConnection g) g (fun y => Z (y, t0)) q := by
     rw [hZtime.deriv, hZlap]
     linarith
   let dHat : (H.stage first).Carrier → ℝ := fun y => dSup t0 y / r
@@ -208,15 +208,15 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     change TotalSpace.mk' _ y (gradientFun g (fun y => u (y, t0)) y) =
       TotalSpace.mk' _ y (gradientFun g dHat y)
     rw [hy]
-  have huLap : laplacian (LeviCivita g) g (fun y => u (y, t0)) q =
-      (1 / r) * laplacian (LeviCivita g) g (dSup t0) q := by
+  have huLap : laplacian (leviCivitaConnection g) g (fun y => u (y, t0)) q =
+      (1 / r) * laplacian (leviCivitaConnection g) g (dSup t0) q := by
     have heq : (fun y => u (y, t0)) =
         fun y => -(A * (1 - 2 * tau t0)) + dHat y := by
       funext y
       dsimp only [u, dHat]
       ring
-    rw [heq, laplacian_add_const (LeviCivita g) g _ hdHatSpace hdHatGrad,
-      hdHatEq, laplacian_smul_at (LeviCivita g) g (1 / r) hdspace hdgrad]
+    rw [heq, laplacian_add_const (leviCivitaConnection g) g _ hdHatSpace hdHatGrad,
+      hdHatEq, laplacian_smul_at (leviCivitaConnection g) g (1 / r) hdspace hdgrad]
   have huNorm : g.inner q (gradientFun g (fun y => u (y, t0)) q)
       (gradientFun g (fun y => u (y, t0)) q) = 1 / r ^ 2 := by
     rw [huGradient.self_of_nhds, hdHatGradient.self_of_nhds]
@@ -231,7 +231,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     ring
   have huHeat : -(2 * A + D0) / r ^ 2 ≤
       deriv (fun s => u (q, s)) t0 -
-        laplacian (LeviCivita g) g (fun y => u (y, t0)) q := by
+        laplacian (leviCivitaConnection g) g (fun y => u (y, t0)) q := by
     have hh := div_le_div_of_nonneg_right hdheat hr.le
     rw [huTime.deriv, huLap]
     convert (sub_le_sub_right hh (2 * A / r ^ 2)) using 1 <;>
@@ -380,18 +380,18 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     simp only [map_smul, smul_apply, smul_eq_mul, huNorm]
     ring
   have hPhiLap := laplacian_comp_of_eventually_differentiable
-    (LeviCivita g) g hphiNear hphiDeriv huSpace huGrad
-  have hweightedLap := laplacian_mul_at (LeviCivita g) g
+    (leviCivitaConnection g) g hphiNear hphiDeriv huSpace huGrad
+  have hweightedLap := laplacian_mul_at (leviCivitaConnection g) g
     hPhiSpace hZspace hPhiGrad hZgrad
   have hheatIdentity :
       deriv (fun s => weighted (q, s)) t0 -
-          laplacian (LeviCivita g) g (fun y => weighted (y, t0)) q =
+          laplacian (leviCivitaConnection g) g (fun y => weighted (y, t0)) q =
         phi (u (q, t0)) *
           (deriv (fun s => Z (q, s)) t0 -
-            laplacian (LeviCivita g) g (fun y => Z (y, t0)) q) +
+            laplacian (leviCivitaConnection g) g (fun y => Z (y, t0)) q) +
         Z (q, t0) * deriv phi (u (q, t0)) *
           (deriv (fun s => u (q, s)) t0 -
-            laplacian (LeviCivita g) g (fun y => u (y, t0)) q) +
+            laplacian (leviCivitaConnection g) g (fun y => u (y, t0)) q) +
         (Z (q, t0) / r ^ 2) *
           (2 * (deriv phi (u (q, t0))) ^ 2 / phi (u (q, t0)) -
             deriv (deriv phi) (u (q, t0))) := by
@@ -402,7 +402,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
   have hheat : -(C / r ^ 2) * weighted (q, t0) -
       (6 + 2 * v * epsilon + r / v) * phi (u (q, t0)) ≤
       deriv (fun s => weighted (q, s)) t0 -
-        laplacian (LeviCivita g) g (fun y => weighted (y, t0)) q := by
+        laplacian (leviCivitaConnection g) g (fun y => weighted (y, t0)) q := by
     rw [hheatIdentity]
     have hfirst := mul_le_mul_of_nonneg_left hZheat.le hphiPos.le
     have hsecond := mul_le_mul_of_nonneg_left huHeat (mul_nonneg hZpos.le hphiNonneg)
@@ -420,7 +420,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
               linear_combination hcutoff
       _ ≤ _ := add_le_add (add_le_add hfirst hsecond) le_rfl
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-    (LeviCivita g) g (LeviCivita_isMetricCompatible g) hweightedMin
+    (leviCivitaConnection g) g (LeviCivita_isMetricCompatible g) hweightedMin
     hweightedSpace.self_of_nhds hweightedSpace hweightedGrad
   exact ⟨hweightedContact, hweightedUpper, hweightedTimeUpper, hweightedMin,
     hvelocity, hweightedTime.differentiableAt, hnonneg, hheat⟩

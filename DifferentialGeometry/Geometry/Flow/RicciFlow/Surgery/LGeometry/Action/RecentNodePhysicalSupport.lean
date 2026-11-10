@@ -163,7 +163,7 @@ theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -184,10 +184,10 @@ theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (t.val - v ^ 2) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
   classical
   have hboxes := fun (Aact E rTerm qDeriv ρ : ℝ)
       (h : 0 ≤ E ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ) =>
@@ -458,7 +458,7 @@ theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -479,10 +479,10 @@ theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (t.val - v ^ 2) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
   obtain ⟨request, hmargin, _hwindowScale, hwindow, hsupport⟩ :=
     exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound.{u}
       a₀ c Rbirth Cderiv ha₀ hc hRbirth
@@ -618,7 +618,7 @@ private theorem exists_physical_cost_support_with_event_local_cap_exclusion_requ
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -639,10 +639,10 @@ private theorem exists_physical_cost_support_with_event_local_cap_exclusion_requ
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (t.val - v ^ 2) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
   obtain ⟨request, hrequest, hwindow, hSupport⟩ :=
     exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles
       a₀ c Rbirth Cderiv ha₀ hc hRbirth
@@ -737,7 +737,7 @@ theorem exists_physical_cost_support_with_event_local_cap_requests
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -758,10 +758,10 @@ theorem exists_physical_cost_support_with_event_local_cap_requests
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (t.val - v ^ 2) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
   obtain ⟨request, hmargin, _hwindow, hsupport⟩ :=
     exists_physical_cost_support_with_event_local_cap_exclusion_requests.{u}
       a₀ c Rbirth Cderiv ha₀ hc hRbirth

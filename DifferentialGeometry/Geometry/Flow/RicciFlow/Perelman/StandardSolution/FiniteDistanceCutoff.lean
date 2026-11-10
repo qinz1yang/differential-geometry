@@ -186,7 +186,7 @@ private theorem profile_of_scaled_support
     have hlap : laplacianAt (I := I) (flowG S) t (u t) x =
         alpha * laplacianAt (I := I) (flowG S) t (F.rho t) x := by
       rw [laplacianAt_eq, laplacianAt_eq]
-      exact laplacian_smul_at (LeviCivita (S.base.metric t)) (S.base.metric t) alpha
+      exact laplacian_smul_at (leviCivitaConnection (S.base.metric t)) (S.base.metric t) alpha
         F.space_diff_nhds F.grad_diff
     rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
       heatOperatorWithDrift_zero_drift, heatOperatorWithDrift_zero_drift,

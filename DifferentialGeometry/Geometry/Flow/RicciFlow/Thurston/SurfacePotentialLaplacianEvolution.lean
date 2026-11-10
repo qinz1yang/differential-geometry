@@ -50,15 +50,19 @@ theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
     hu.contMDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, mem_univ y⟩)
   have h := laplacian_leviCivita_hasDerivAt_of_ricci_deriv S.family.metric (-2) t hg hgs
     (fun s y => u s y) (fun r => (u r).contMDiff) ut ut.contMDiff huj hd x
-  have heq : ∀ r, laplacian (LeviCivita (S.family.metric r)) (S.family.metric r)
+  have heq : ∀ r, laplacian (leviCivitaConnection (S.family.metric r)) (S.family.metric r)
       (fun y => u r y) x = ΔG (S.family.metric r) (u r) x := fun r =>
     laplacian_levi_eq (S.family.metric r) (u r).contMDiff x
+  simp only [LeviCivita_eq_leviCivitaConnection] at h
   simp only [heq] at h
-  rw [inner_metricRicci_hessianSec_of_finrank_eq_two hdim] at h
+  have hcontract := inner_metricRicci_hessianSec_of_finrank_eq_two hdim
+    (S.family.metric t) (u t) x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hcontract
+  rw [hcontract] at h
   refine h.congr_deriv ?_
   change _ - _ * (metricScalarAt (S.family.metric t) x / 2 * _) = _
   have hR : metricScalarAt (S.family.metric t) x = S.scalar t x := rfl
-  have hl : laplacian (LeviCivita (S.family.metric t)) (S.family.metric t) ut x =
+  have hl : laplacian (leviCivitaConnection (S.family.metric t)) (S.family.metric t) ut x =
       ΔG (S.family.metric t) ut x := laplacian_levi_eq (S.family.metric t) ut.contMDiff x
   rw [hR, hl]
   ring

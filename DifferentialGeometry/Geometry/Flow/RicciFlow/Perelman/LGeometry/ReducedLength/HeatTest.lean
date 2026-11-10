@@ -38,16 +38,16 @@ theorem redLength_time_deriv_add_laplacian_lower_test
     (hphi : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun y => phi (tau, y)) q)
     (hdt : HasDerivAt (fun t => phi (t, q)) d tau)
     (hmin : IsLocalMin (fun z : ℝ × M => redLength S T p z.2 z.1 - phi z) (tau, q)) :
-    d + laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
+    d + laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - tau)))
         (S.base.metric (T - tau)) (fun y => phi (tau, y)) q ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength S T p q tau) / tau := by
   by_cases hdim : Module.finrank ℝ E = 0
   · let _ : Subsingleton E := Module.finrank_zero_iff.mp hdim
     let _ : Subsingleton (TangentSpace I q) := inferInstanceAs (Subsingleton E)
-    have hlap : laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
+    have hlap : laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - tau)))
         (S.base.metric (T - tau)) (fun y => phi (tau, y)) q = 0 := by
       unfold laplacian divergence
-      have heq : ((LeviCivita (I := I) (S.base.metric (T - tau)))
+      have heq : ((leviCivitaConnection (I := I) (S.base.metric (T - tau)))
           (fun y => gradientFun (S.base.metric (T - tau)) (fun z => phi (tau, z)) y) q).toLinearMap = 0 :=
         Subsingleton.elim _ _
       rw [heq, map_zero]
@@ -85,12 +85,12 @@ theorem redLength_time_deriv_add_laplacian_lower_test
     exact hmy.trans (sub_le_sub_right (hupper y hyU tau ht) _)
   have hPhiAt : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun y => Phi y tau) q :=
     ((hPhi q hq).contMDiffAt (hU.mem_nhds hq)).of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
-  have hcov : IsMetricCompatible (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
+  have hcov : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) (S.base.metric (T - tau)))
       (S.base.metric (T - tau)) := by
-    simpa only [LeviCivita] using
+    exact
       leviCivitaConnection_isMetricCompatible (I := I) (S.base.metric (T - tau))
   have hlap := laplacian_le_of_isLocalMin_sub
-    (LeviCivita (I := I) (S.base.metric (T - tau))) (S.base.metric (T - tau)) hcov
+    (leviCivitaConnection (I := I) (S.base.metric (T - tau))) (S.base.metric (T - tau)) hcov
     BoundarylessManifold.isInteriorPoint hPhiAt hphi hspace
   rw [hderiv] at hbound
   linarith only [hlap, hbound]

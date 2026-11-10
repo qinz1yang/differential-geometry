@@ -174,7 +174,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -193,11 +193,11 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))
@@ -314,7 +314,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
       gradientFun g (fun z => F (z, v)) y = Vy ∧
       HasDerivAt (fun w => F (y, w))
         (2 * v ^ 2 * metricScalarAt g y - (1 / 2 : ℝ) * g.inner y Vy Vy) v ∧
-      laplacian (LeviCivita g) g (fun z => F (z, v)) y <
+      laplacian (leviCivitaConnection g) g (fun z => F (z, v)) y <
         3 / v - v * metricScalarAt g y - L / (2 * v ^ 2) +
           g.inner y Vy Vy / (4 * v) + 1 / (2 * v) := by
     subst y
@@ -370,7 +370,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   have hWheat' : -(C / r ^ 2) * actualWeighted t0 q -
       (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
       deriv (fun s => W (q, s)) t0 -
-        laplacian (LeviCivita g) g (fun y => W (y, t0)) q := by
+        laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q := by
     simpa only [C, add_assoc] using hWheat
   refine ⟨hlocalMin, W, hWcontact, hWspace, hWtime, hWmin, hWdiff, hWlap, hWheat', ?_⟩
   let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
@@ -713,7 +713,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -732,11 +732,11 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))
@@ -895,7 +895,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -914,11 +914,11 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))
@@ -1041,7 +1041,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_requests
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * R - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * R - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + 1 / (2 * v) ∧
         (∀ᶠ y in 𝓝 q, H.regularizedCost first last hle t.val (3 / a₀) 0 v x y ≠ ⊤) ∧
         let t0 := t.val - v ^ 2
@@ -1060,11 +1060,11 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_requests
           (∀ᶠ s in 𝓝 t0, actualWeighted s q ≤ W (q, s)) ∧
           IsLocalMin (fun y => W (y, t0)) q ∧
           DifferentiableAt ℝ (fun s => W (q, s)) t0 ∧
-          0 ≤ laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+          0 ≤ laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
           -(C / r ^ 2) * actualWeighted t0 q -
             (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
             deriv (fun s => W (q, s)) t0 -
-              laplacian (LeviCivita g) g (fun y => W (y, t0)) q ∧
+              laplacian (leviCivitaConnection g) g (fun y => W (y, t0)) q ∧
         let M := H.tracedPhysicalWeightedMinimum aSeed t hSeedTime p x seedTrace (3 / a₀) r A
         let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
           (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))

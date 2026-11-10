@@ -107,7 +107,7 @@ theorem redLength_lap_le
         S.ricciAt (T - s ^ 2) (lRegularizedCurve S T x Z s)
           (vec2 (P i s) (P i s)))
       MeasureTheory.volume 0 (Real.sqrt tau)) :
-    laplacian (I := I) (LeviCivita (I := I)
+    laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) ≤
       (Module.finrank Real E : Real) / (2 * tau) +
@@ -173,7 +173,7 @@ theorem redLength_lap_le
   obtain ⟨U, hUopen, hyU, hsmooth⟩ :=
     redLength_smooth S hS T x htau hZinj
   have hlap :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (fun q : M ↦ redLength S T x q tau) y =
         ∑ i : Fin (Module.finrank Real E),
           hessFun (I := I) g (fun q : M ↦ redLength S T x q tau) y

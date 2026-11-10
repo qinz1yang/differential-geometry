@@ -102,7 +102,7 @@ theorem exists_uniform_physical_cost_support_on_action_sublevel
       gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
       HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q <
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
         3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
           gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
     let Omega : Set ((H.stage first).Carrier × ℝ) :=
@@ -123,10 +123,10 @@ theorem exists_uniform_physical_cost_support_on_action_sublevel
       HasDerivAt (fun t => Aphys (q, t))
         (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
         (t.val - v ^ 2) ∧
-      laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
-        2 * v * laplacian (LeviCivita gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
       -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
-        laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
   classical
   obtain ⟨a₀, ha₀, hInitial⟩ :=
     exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀

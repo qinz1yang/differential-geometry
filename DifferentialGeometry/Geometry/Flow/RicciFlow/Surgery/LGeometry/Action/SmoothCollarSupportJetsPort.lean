@@ -103,7 +103,7 @@ private theorem endpoint_branch_jets_of_reindex
         2 * ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • ξ, r)) 0)
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
-    laplacian (LeviCivita g) g (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0)
@@ -305,7 +305,7 @@ theorem exists_smooth_collar_cost_support_with_jets
         2 * ∑ i : Fin (2 * N + 2), lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • ξ, r)) 0)
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
-    laplacian (LeviCivita gphys) gphys (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection gphys) gphys (fun y => F (y, v)) q =
       2 * ∑ i : Fin (2 * N + 2), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0)

@@ -512,7 +512,7 @@ private theorem lEndVelocity_cov
     let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
     let W := mfderiv I (modelWithCornersSelf Real E) hloc.localInverse
       (lExp S T x Z tau) Y
-    (LeviCivita (I := I) (S.base.metric (T - tau))).toFun
+    (leviCivitaConnection (I := I) (S.base.metric (T - tau))).toFun
         (fun y ↦ gradientFun (I := I) (S.base.metric (T - tau))
           (lActBranch S hS T x Z tau hdom hconj) y)
         (lExp S T x Z tau) Y =
@@ -717,13 +717,13 @@ private theorem lEndVelocity_cov
       covDerivAlong (I := I) g eta
           (fun s ↦ gradientFun (I := I) g
             (lActBranch S hS T x Z tau hdom hconj) (eta s)) 0 =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g
             (lActBranch S hS T x Z tau hdom hconj) q) y Y := by
     rw [heta0] at hchain
     exact hchain.trans (congrArg
       (fun Q : TangentSpace I y ↦
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g
             (lActBranch S hS T x Z tau hdom hconj) q) y Q) hetaVelocity)
   have hcomm := commute_ds_dt_intrinsic (I := I) g F hF b
