@@ -148,15 +148,9 @@ theorem HasPLBoundaryCrossingAt.exists_openPartialHomeomorph_slab_right
     exact hcomp
   have hei' : IsPiecewiseAffineOn e'.symm e'.target := hei.comp hri
   have hinterval (t : ℝ) : (0 ≤ c - t ∧ c - t ≤ c) ↔ (0 ≤ t ∧ t ≤ c) := by
-    constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
+    rw [sub_nonneg, sub_le_self_iff, and_comm]
   have hends (t : ℝ) : (c - t = 0 ∨ c - t = c) ↔ (t = 0 ∨ t = c) := by
-    constructor
-    · rintro (h | h)
-      · exact Or.inr (by linarith)
-      · exact Or.inl (by linarith)
-    · rintro (h | h)
-      · exact Or.inr (by linarith)
-      · exact Or.inl (by linarith)
+    simp only [sub_eq_zero, sub_eq_self, eq_comm (a := c), or_comm]
   refine ⟨e', hsource.symm ▸ hxe, hsource.symm ▸ heW, ?_, he', hei', ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change (c - (e x).1, (e x).2) = (c, 0, 0)
     rw [he0]

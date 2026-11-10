@@ -163,10 +163,12 @@ theorem parameterDerivativeBaselineForcingLp_ae
   filter_upwards [Lp.coeFn_add (A.compLpL p μ a₂) (B.compLpL p μ b₂),
     A.coeFn_compLpL a₂, B.coeFn_compLpL b₂] with t hsum hA hB
   change (A.compLpL p μ a₂ + B.compLpL p μ b₂) t = _
-  rw [hsum, Pi.add_apply, hA, hB]
-  change L (a₂ t, 0) + L (0, b₂ t) = L (a₂ t, b₂ t)
-  rw [← L.map_add]
-  simp only [Prod.mk_add_mk, add_zero, zero_add]
+  calc
+    _ = A (a₂ t) + B (b₂ t) := hsum.trans (congrArg₂ (· + ·) hA hB)
+    _ = L (a₂ t, b₂ t) := by
+      change L (a₂ t, 0) + L (0, b₂ t) = L (a₂ t, b₂ t)
+      rw [← L.map_add]
+      simp only [Prod.mk_add_mk, add_zero, zero_add]
 
 end
 

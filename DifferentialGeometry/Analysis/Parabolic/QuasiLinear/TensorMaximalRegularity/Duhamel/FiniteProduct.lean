@@ -62,13 +62,13 @@ theorem maximalRegularityDuhamelSolutionFieldPi_dist_le (hT : 0 < T)
     dist (maximalRegularityDuhamelSolutionFieldPi hT u₀ F)
         (maximalRegularityDuhamelSolutionFieldPi hT u₀ F') ≤ (1 + T) * dist F F' := by
   have hLip := PiLp.lipschitzWith_of_componentwise
-    (C := ⟨1 + T, by linarith⟩)
+    (C := ⟨1 + T, add_nonneg zero_le_one hT.le⟩)
     (Phi := maximalRegularityDuhamelSolutionFieldPi (ι := ι) hT u₀)
     (by
       intro i x x'
       change dist (maximalRegularityDuhamelSolutionField a hT (u₀ i) (x i))
         (maximalRegularityDuhamelSolutionField a hT (u₀ i) (x' i)) ≤
-        (⟨1 + T, by linarith⟩ : NNReal) * dist (x i) (x' i)
+        (⟨1 + T, add_nonneg zero_le_one hT.le⟩ : NNReal) * dist (x i) (x' i)
       simpa only [dist_eq_norm] using
         maximalRegularityDuhamelSolutionField_dist_le hT h_compact (u₀ i) (x i) (x' i))
   exact hLip.dist_le_mul F F' 
@@ -81,13 +81,13 @@ theorem maximalRegularityDuhamelSolutionFieldHa1Pi_dist_le (hT : 0 < T) (hT1 : T
         (maximalRegularityDuhamelSolutionFieldHa1Pi hT u₀ F') ≤
       (2 * Real.sqrt T) * dist F F' := by
   have hLip := PiLp.lipschitzWith_of_componentwise
-    (C := ⟨2 * Real.sqrt T, by positivity⟩)
+    (C := ⟨2 * Real.sqrt T, mul_nonneg (by norm_num) (Real.sqrt_nonneg T)⟩)
     (Phi := maximalRegularityDuhamelSolutionFieldHa1Pi (ι := ι) hT u₀)
     (by
       intro i x x'
       change dist (maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (x i))
         (maximalRegularityDuhamelSolutionFieldHa1 a hT (u₀ i) (x' i)) ≤
-        (⟨2 * Real.sqrt T, by positivity⟩ : NNReal) * dist (x i) (x' i)
+        (⟨2 * Real.sqrt T, mul_nonneg (by norm_num) (Real.sqrt_nonneg T)⟩ : NNReal) * dist (x i) (x' i)
       simpa only [dist_eq_norm] using
         maximalRegularityDuhamelSolutionFieldHa1_dist_le hT hT1 h_compact (u₀ i) (x i) (x' i))
   exact hLip.dist_le_mul F F' 
@@ -334,14 +334,10 @@ theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq (hT : 0 < T)
   apply (Lp.piLpEquiv (𝕜 := ℝ)
     (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a)
     (timeMeasure T)).injective
-  rw [map_add, Lp.piLpEquiv_compLpL (𝕜 := ℝ)]
-  change Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)
-    ((Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm
-      (WithLp.toLp 2 (fun i =>
-        (maximalRegularityDuhamelMapPi hT u₀ (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F) i).deriv))) = _
-  rw [LinearIsometryEquiv.apply_symm_apply]
-  unfold maximalRegularityDuhamelVectorField
-  rw [LinearIsometryEquiv.apply_symm_apply]
+  rw [map_add, Lp.piLpEquiv_compLpL (𝕜 := ℝ), timeH1.timeDeriv_apply,
+    maximalRegularityDuhamelVectorMap, timeH1.piLpEquiv_symm_deriv,
+    LinearIsometryEquiv.apply_symm_apply, maximalRegularityDuhamelVectorField,
+    LinearIsometryEquiv.apply_symm_apply]
   apply PiLp.ext
   intro i
   exact maximalRegularityDuhamelMapPi_timeDeriv hT h_compact u₀
@@ -462,28 +458,11 @@ theorem maximalRegularityVectorFieldL_eq_duhamel (hT : 0 < T)
     (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
     maximalRegularityVectorFieldL a hT.le F = maximalRegularityDuhamelVectorField hT
       (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F := by
-  apply (Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
-    (timeMeasure T)).injective
-  change Lp.piLpEquiv (𝕜 := ℝ)
-      (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
-    ((Lp.piLpEquiv (𝕜 := ℝ)
-        (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
-        (timeMeasure T)).symm
-      (ContinuousLinearMap.piLpMap 2 (fun _ : ι => maximalRegularitySolutionFieldL a hT.le)
-        (Lp.piLpEquiv (𝕜 := ℝ)
-          (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a)
-          (timeMeasure T) F))) =
-    Lp.piLpEquiv (𝕜 := ℝ)
-      (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
-      ((Lp.piLpEquiv (𝕜 := ℝ)
-          (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
-          (timeMeasure T)).symm
-      (maximalRegularityDuhamelSolutionFieldPi hT (fun _ : ι => 0)
-        (Lp.piLpEquiv (𝕜 := ℝ)
-          (X := fun _ : ι => TensorHs (I := I) (M := M) g r s a)
-          (timeMeasure T) F)))
-  rw [LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.apply_symm_apply]
+  let e := Lp.piLpEquiv (𝕜 := ℝ)
+    (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2)) (timeMeasure T)
+  apply e.injective
+  change e (e.symm _) = e (e.symm _)
+  rw [e.apply_symm_apply, e.apply_symm_apply]
   apply PiLp.ext
   intro i
   exact maximalRegularitySolutionFieldL_eq_duhamel hT _
@@ -491,7 +470,7 @@ theorem maximalRegularityVectorFieldL_eq_duhamel (hT : 0 < T)
 theorem maximalRegularityVectorFieldL_norm_le (hT : 0 < T) :
     ‖maximalRegularityVectorFieldL (I := I) (M := M) (g := g)
       (r := r) (s := s) (ι := ι) a hT.le‖ ≤ 1 + T := by
-  apply ContinuousLinearMap.opNorm_le_bound _ (by linarith)
+  apply ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hT.le)
   intro F
   rw [maximalRegularityVectorFieldL_eq_duhamel hT]
   exact norm_maximalRegularityDuhamelVectorField_zero_le hT F

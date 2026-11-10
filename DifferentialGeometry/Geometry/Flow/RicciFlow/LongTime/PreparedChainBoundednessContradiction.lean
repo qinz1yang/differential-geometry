@@ -121,13 +121,11 @@ theorem guard_secondBlowupFlow_bdd
   have hχ : 0 < Hbase / H0 := div_pos hHpos hH0pos
   have hχH0 : Hbase / H0 * H0 = Hbase := div_mul_cancel₀ Hbase hH0pos.ne'
   have hsqrtH : 2 ≤ Real.sqrt Hbase := by
-    have h4 : Real.sqrt 4 = 2 := by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    have h4 : Real.sqrt 4 = 2 := by norm_num
     rw [← h4]
     exact Real.sqrt_le_sqrt hHbase
   have hsqrtH0 : 2 ≤ Real.sqrt H0 := by
-    have h4 : Real.sqrt 4 = 2 := by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    have h4 : Real.sqrt 4 = 2 := by norm_num
     rw [← h4]
     exact Real.sqrt_le_sqrt hH0
   have hrhoH : rho / Real.sqrt Hbase ≤ A + 1 / 2 := by
@@ -149,8 +147,7 @@ theorem guard_secondBlowupFlow_bdd
   have hlevel : ∀ m, L0 ≤ Hbase / H0 * metricScalarAt Pl.metric (xW (m + N) : Pl.M) := by
     intro m
     have h := hN (m + N) (Nat.le_add_left N m)
-    rw [div_le_iff₀ hχ] at h
-    linarith only [h]
+    simpa only [mul_comm] using (div_le_iff₀ hχ).mp h
   obtain ⟨ψ, hψ, _htri, hpay⟩ := hG64B (Hbase / H0) hχ rho A hrho hA.le hfit idx t p r hr htlim
     htime hsmall hvolF hguard anchor hanchor Q hQ hscale' f hf Pl Phi M hcanonical
     (fun m => (xW (m + N) : Pl.M)) (fun m => hradial _) hlevel
@@ -699,7 +696,9 @@ theorem guard_flowAtConePoints_bdd
       ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
-    nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]
+    have h4 : Real.sqrt 4 = 2 := by norm_num
+    rw [← h4]
+    exact Real.sqrt_le_sqrt hHbase
   have hrhoDiv : (rho + 1) / Real.sqrt Hbase ≤ A + 1 := by
     apply (div_le_iff₀ (Real.sqrt_pos.mpr hHb)).mpr
     nlinarith only [hrhoBound, hsqrt]

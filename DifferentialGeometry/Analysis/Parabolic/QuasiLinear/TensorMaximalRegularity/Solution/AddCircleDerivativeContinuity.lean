@@ -87,8 +87,8 @@ theorem exists_continuousOn_representative_of_parameterDerivative_forcing_lift
     have hvmap := maximalRegularityDuhamelVectorMap_toFun_tensorHsInclusion
       (by exact_mod_cast Nat.le_succ n : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ)) hT hc 0 FH ht
     rw [map_zero] at hvmap
-    rw [← hvmap, ← hulo t ht, ← hvlo t ht] at hd
-    have hdi := congrArg (fun z => z i) hd
+    have hdi := congrArg (fun z => z i) (hvmap.trans hd)
+    rw [← hulo t ht, ← hvlo t ht] at hdi
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply,
       AddCircle.parameterDerivativeHsPi_apply, ← tensorHsInclusion_trans_apply] at hdi
     simp only [K, ContinuousLinearMap.piLpMap_apply, ← tensorHsInclusion_trans_apply]
@@ -161,9 +161,8 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_
     g 1 (σ := ((0 : ℕ) : ℝ) + 2) (by norm_num) U V
   filter_upwards [Dh.coeFn_compLpL U, J.coeFn_compLpL V] with t hDh hJ
   have ht : Dh (U t) = J (V t) := by
-    rw [← hDh, ← hJ]
-    exact congrArg (fun z : timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2))) T => z t) hfield
+    exact hDh.symm.trans ((congrArg (fun z : timeL2
+      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2))) T => z t) hfield).trans hJ)
   intro i
   exact congrArg (fun z => z i) ht
 

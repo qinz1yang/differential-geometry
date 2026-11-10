@@ -119,12 +119,12 @@ private theorem inner_angular_of_distance_cone_coordinates
   have hmem (l : A) (hl : l ∈ K) (q : ℝ) (hq : q ∈ J) : phi (l, q) ∈ e.source :=
     htarget (phi.map_source (hsource.symm ▸ ⟨hl, hq⟩))
   have hmd (q : ℝ) (hq : q ∈ J) : MDifferentiableAt 𝓘(ℝ, A) I (fun l => phi (l, q)) k :=
-    (phi.mdifferentiableAt (by simp) (hsource.symm ▸ ⟨hk, hq⟩)).comp k
+    (phi.mdifferentiableAt (by decide) (hsource.symm ▸ ⟨hk, hq⟩)).comp k
       (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
   have hslice (q : ℝ) (hq : q ∈ J) (w : A) :
       mfderiv 𝓘(ℝ, A) I (fun l => phi (l, q)) k w =
         mfderiv (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I phi (k, q) (w, 0) := by
-    have h := mfderiv_comp k (phi.mdifferentiableAt (by simp) (hsource.symm ▸ ⟨hk, hq⟩))
+    have h := mfderiv_comp k (phi.mdifferentiableAt (by decide) (hsource.symm ▸ ⟨hk, hq⟩))
       (mdifferentiableAt_id.prodMk mdifferentiableAt_const :
         MDifferentiableAt 𝓘(ℝ, A) (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) (fun l => (l, q)) k)
     simp only [id_eq] at h

@@ -85,8 +85,8 @@ theorem exists_singleton_cap_boundary_inter_surface
           ((derivedNeighborhoodCell K s).space ∩ L.space) ∩
             ((derivedNeighborhoodCell K t).space ∩ L.space) := by
         ext y
-        simp only [mem_inter_iff]
-        tauto
+        exact ⟨fun h => ⟨⟨h.1.1, h.2⟩, h.1.2, h.2⟩,
+          fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2⟩⟩
       _ = (derivedNeighborhoodCell L s).space ∩ (derivedNeighborhoodCell L t).space := by
         rw [derivedNeighborhoodCell_inter_subcomplex K L hLK hsL,
           derivedNeighborhoodCell_inter_subcomplex K L hLK htL]
