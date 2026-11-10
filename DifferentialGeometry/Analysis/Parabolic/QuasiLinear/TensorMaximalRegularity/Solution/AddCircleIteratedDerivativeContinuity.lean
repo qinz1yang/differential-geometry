@@ -149,10 +149,8 @@ private theorem iteratedDerivative_field_ae_eq
   intro Dh J A B U' V' hfield
   filter_upwards [Dh.coeFn_compLpL U, J.coeFn_compLpL V,
     A.coeFn_compLpL U, B.coeFn_compLpL V] with t hDh hJ hA hB
-  have ht : Dh (U t) = J (V t) := by
-    rw [← hDh, ← hJ]
-    exact congrArg (fun z : timeL2
-      (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2))) T => z t) hfield
+  have ht : Dh (U t) = J (V t) :=
+    hDh.symm.trans ((congrArg (fun z => z t) hfield).trans hJ)
   intro i
   dsimp only [U', V']
   rw [hA, hB]
@@ -182,7 +180,7 @@ private theorem iteratedDerivativeRegularityProjection_compLpL_eq
   apply PiLp.ext
   intro i
   apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
-    (by push_cast; linarith : ((1 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2)
+    (by push_cast; linarith only : ((1 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2)
   have ht : K (W t) = A (U t) := by
     rw [← hK, hW]
     exact hA
@@ -276,14 +274,14 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
     maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT hc 0 FH
   let K₁ := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 1))
+      (by push_cast; linarith only : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 1))
   let K₂ := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((0 + 2 : ℕ) : ℝ) ≤ (1 : ℝ) + 1))
   have hulo' (t : ℝ) (ht : t ∈ Icc 0 T) :
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith : (m : ℝ) ≤ ((0 + 1 + m : ℕ) : ℝ))) (K₁ (u t)) =
+          (by push_cast; linarith only : (m : ℝ) ≤ ((0 + 1 + m : ℕ) : ℝ))) (K₁ (u t)) =
         (maximalRegularityDuhamelVectorMap hT 0 F).toFun t := by
     apply PiLp.ext
     intro i
@@ -305,7 +303,7 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       (AddCircle.iteratedParameterDerivativeHs g 0 m).comp
         (tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith : ((0 + m : ℕ) : ℝ) ≤ (m : ℝ))))
+          (by push_cast; linarith only : ((0 + m : ℕ) : ℝ) ≤ (m : ℝ))))
   let J : PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ)) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -346,14 +344,14 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
         (K₁.continuous.comp_continuousOn hu) (K₂.continuous.comp_continuousOn hv) hcompat
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : (m : ℝ) + 2 ≤ ((0 + 2 + m : ℕ) : ℝ)))
+      (by push_cast; linarith only : (m : ℝ) + 2 ≤ ((0 + 2 + m : ℕ) : ℝ)))
   refine ⟨fun t => L (W t), L.continuous.comp_continuousOn hW, ?_, ?_⟩
   · intro t ht
     apply PiLp.ext
     intro i
     have hi := congrArg (fun z => z i) (hWlo t ht)
     have hp := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : (m : ℝ) ≤ ((0 + 1 + m : ℕ) : ℝ))) hi
+      (by push_cast; linarith only : (m : ℝ) ≤ ((0 + 1 + m : ℕ) : ℝ))) hi
     have hu' := congrArg (fun z => z i) (hulo' t ht)
     simp only [L, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] at hp hu' ⊢
@@ -363,7 +361,7 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
     apply PiLp.ext
     intro i
     apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2)
+      (by push_cast; linarith only : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2)
     have hi := congrArg (fun z => z i) (hWlo t hmem)
     have hfield := congrArg
       (fun z : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 1)) => K₁ z i) ht
@@ -458,7 +456,7 @@ private theorem derivative_comp_stateInclusion
   have hn := AddCircle.iteratedParameterDerivativeHs_tensorHsInclusion g
     (by decide : 2 ≤ 3) m
     (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : ((3 + m : ℕ) : ℝ) ≤ (m : ℝ) + 3) (x i))
+      (by push_cast; linarith only : ((3 + m : ℕ) : ℝ) ≤ (m : ℝ) + 3) (x i))
   have hn' := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ))) hn
   simpa only [lowDerivative, stateInclusion, derivativeInclusion, highDerivative,
@@ -570,7 +568,7 @@ theorem iteratedParameterDerivativeHs_duhamel_representative_ae_of_lift
       (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ))).comp
         ((AddCircle.iteratedParameterDerivativeHs g 2 m).comp
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by push_cast; linarith : ((2 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2))))
+            (by push_cast; linarith only : ((2 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2))))
   let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0) (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ (1 : ℝ) + 2))
   have hfield := iteratedDerivative_duhamel_field_projection g m hT F FH hlift
@@ -606,13 +604,13 @@ private theorem tendstoUniformlyOn_iterated_graph
   intro J D hJ hD
   let A := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : ((0 + 2 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2))
+      (by push_cast; linarith only : ((0 + 2 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2))
   let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : (m : ℝ) + 2 ≤ ((0 + 2 + m : ℕ) : ℝ)))
+      (by push_cast; linarith only : (m : ℝ) + 2 ≤ ((0 + 2 + m : ℕ) : ℝ)))
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 1))
+      (by push_cast; linarith only : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 1))
   let E := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0)
       (by norm_num : ((0 + 2 : ℕ) : ℝ) ≤ (1 : ℝ) + 1))
@@ -693,7 +691,7 @@ theorem tendstoUniformlyOn_duhamel_representatives_of_iterated_forcing_lift
       (by norm_num : (1 : ℝ) + 1 ≤ ((2 : ℕ) : ℝ))).comp
         ((AddCircle.iteratedParameterDerivativeHs g 2 m).comp
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by push_cast; linarith : ((2 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2))))
+            (by push_cast; linarith only : ((2 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2))))
   have hpinD (f : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ))) T)
       (fh : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ))) T)
       (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 2)))
@@ -705,7 +703,7 @@ theorem tendstoUniformlyOn_duhamel_representatives_of_iterated_forcing_lift
       (fun t => D (w t)) =ᵐ[timeMeasure T] fun t =>
         (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
           (g := g) (r := 0) (s := 0)
-            (by linarith : (1 : ℝ) + 1 ≤ (1 : ℝ) + 2)))
+            (by linarith only : (1 : ℝ) + 1 ≤ (1 : ℝ) + 2)))
               (maximalRegularityDuhamelVectorField hT 0 fh t) := by
     filter_upwards [iteratedParameterDerivativeHs_duhamel_representative_ae_of_lift
       g m hT f fh w hliftf hpinw] with t ht
@@ -1000,7 +998,7 @@ theorem tendsto_timeL2_duhamel_lifts_of_tendsto_forcing
       (by norm_num : (1 : ℝ) + 2 ≤ ((3 : ℕ) : ℝ))).comp
         ((AddCircle.iteratedParameterDerivativeHs g 3 m).comp
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by push_cast; linarith : ((3 + m : ℕ) : ℝ) ≤ (m : ℝ) + 3))))).compLpL
+            (by push_cast; linarith only : ((3 + m : ℕ) : ℝ) ≤ (m : ℝ) + 3))))).compLpL
               2 (timeMeasure T)
   have hD₀ := iteratedParameterDerivativeHs_duhamel_field_of_lift
     (ι := ι) g m hT F₀ FH₀ V₀ hlift₀ hV₀
@@ -1078,7 +1076,7 @@ private theorem tendstoUniformlyOn_duhamel_successor_representatives
     TendstoUniformlyOn W (W x₀) l (Icc 0 T) := by
   let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0)
-      (by linarith : (m : ℝ) + 1 ≤ (m : ℝ) + 2))
+      (by linarith only : (m : ℝ) + 1 ≤ (m : ℝ) + 2))
   have hJpin (x : X) : (fun t => J (W x t)) =ᵐ[timeMeasure T]
       fun t => J (maximalRegularityDuhamelVectorField hT 0 (F x) t) := by
     filter_upwards [hWpin x] with t ht
@@ -1371,9 +1369,9 @@ private theorem exists_tendsto_normalized_duhamel_successor_states
     duhamel_successor_representative_projection g k hT (F x) (W x) (Wnext x)
       (hW x) (hWnext x) (hWnextU x) (hWU x)
   obtain ⟨Vnext, hVnext, hVnextlim⟩ := exists_tendsto_timeL2_intermediate_inclusion g
-    (by push_cast; linarith :
+    (by push_cast; linarith only :
       ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-    (by push_cast; linarith :
+    (by push_cast; linarith only :
       ((k + 3 : ℕ) : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ) + 3) x₀ U Vraw hVrawlim hVraw
   let PV := ContinuousLinearMap.piLpMap (𝕜 := ℝ)
     (E := fun _ : ι => TensorHs g 0 0 (((k + 3 : ℕ) : ℝ) + 2))

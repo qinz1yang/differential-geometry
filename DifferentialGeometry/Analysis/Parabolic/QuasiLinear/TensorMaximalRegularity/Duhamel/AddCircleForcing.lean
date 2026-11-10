@@ -573,7 +573,7 @@ theorem parameterDerivativeDuhamelForcing_ae_eq_of_one_le
     ((AddCircle.parameterDerivativeHsPi g (n + 2)).comp
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := 0) (s := 0)
-        (show ((n + 2 : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) + 2 by push_cast; linarith))))
+        (show ((n + 2 : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) + 2 by push_cast; linarith only))))
   let Lh := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Lhi)
   let Ll := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorScaleLaplacian (g := g) (r := 0) (s := 0) (n : ℝ))

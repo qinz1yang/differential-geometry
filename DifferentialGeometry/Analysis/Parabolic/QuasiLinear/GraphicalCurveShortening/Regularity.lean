@@ -52,9 +52,9 @@ private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
   have hδsmall : δ * (((Ch + Cl) * C) + 1) ≤ 1 / 4 := by
     exact (le_div_iff₀ hden).mp (min_le_right _ _)
   have hChδ : Ch * (C * δ) ≤ 1 / 4 := by
-    nlinarith [mul_nonneg hCl (mul_nonneg C.coe_nonneg hδ.le)]
+    nlinarith only [hδsmall, hδ.le, mul_nonneg hCl (mul_nonneg C.coe_nonneg hδ.le)]
   have hClδ : Cl * (C * δ) ≤ 1 / 4 := by
-    nlinarith [mul_nonneg hCh (mul_nonneg C.coe_nonneg hδ.le)]
+    nlinarith only [hδsmall, hδ.le, mul_nonneg hCh (mul_nonneg C.coe_nonneg hδ.le)]
   refine ⟨δ, hδ, min_le_left _ _, ?_⟩
   intro v hv
   let q := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g))
@@ -68,14 +68,20 @@ private theorem exists_pos_parameterPrincipal_norm_le_of_lipschitz
   · calc
       _ ≤ ‖m‖ * ‖alpha v - q‖ * ‖parameterSecondDerivativeHs g 1‖ :=
         norm_parameterPrincipalOperatorHsPi_le g (alpha v)
-      _ ≤ ‖m‖ * (C * δ) * ‖parameterSecondDerivativeHs g 1‖ := by gcongr
+      _ ≤ ‖m‖ * (C * δ) * ‖parameterSecondDerivativeHs g 1‖ := by
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hdist (norm_nonneg _)) (norm_nonneg _)
       _ = Ch * (C * δ) := by dsimp only [Ch]; ring
       _ ≤ 1 / 4 := hChδ
   · calc
       _ ≤ ‖M‖ * (‖E‖ * ‖alpha v - q‖) *
           ‖Z.comp (parameterSecondDerivativeHs g 0)‖ :=
         norm_parameterPrincipalOperatorH0Pi_le g (alpha v)
-      _ ≤ ‖M‖ * (‖E‖ * (C * δ)) * ‖Z.comp (parameterSecondDerivativeHs g 0)‖ := by gcongr
+      _ ≤ ‖M‖ * (‖E‖ * (C * δ)) * ‖Z.comp (parameterSecondDerivativeHs g 0)‖ := by
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left hdist (norm_nonneg _)) (norm_nonneg _))
+          (norm_nonneg _)
       _ = Cl * (C * δ) := by dsimp only [Cl]; ring
       _ ≤ 1 / 4 := hClδ
 

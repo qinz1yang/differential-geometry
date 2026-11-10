@@ -64,21 +64,17 @@ private theorem graph_slope_h2_inclusion
   intro K J P D₁ D₂
   apply PiLp.ext
   intro i
-  change tensorHsInclusion (by norm_num : (1 : ℝ) ≤ 2)
-      (tensorHsCongrL g 0 0 (by norm_num : ((2 : ℕ) : ℝ) = 2)
-        (AddCircle.parameterDerivativeHs g 2 (f i))) =
-    tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
-      (AddCircle.parameterDerivativeHs g 1
-        (tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((2 : ℕ) : ℝ) + 1) (f i)))
   have hc := AddCircle.parameterDerivativeHs_tensorHsInclusion g
     (by decide : 1 ≤ 2) (f i)
-  simp only [tensorHsCongrL_apply]
-  rw [← tensorHsCongr_incl
-    (by norm_num : ((1 : ℕ) : ℝ) = 1)
-    (by norm_num : ((2 : ℕ) : ℝ) = 2)
-    (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
-    (by norm_num : (1 : ℝ) ≤ 2)]
-  exact congrArg (tensorHsCongr g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)) hc.symm
+  have ht := congrArg (tensorHsCongr g 0 0
+    (by norm_num : ((1 : ℕ) : ℝ) = 1)) hc.symm
+  simpa only [P, J, D₁, D₂, K, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.piLpMap_apply, AddCircle.parameterDerivativeHsPi,
+    tensorHsCongrL_apply, tensorHsCongr_incl
+      (by norm_num : ((1 : ℕ) : ℝ) = 1)
+      (by norm_num : ((2 : ℕ) : ℝ) = 2)
+      (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
+      (by norm_num : (1 : ℝ) ≤ 2)] using ht
 
 private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     {ι X Y : Type*} [Fintype ι]
@@ -172,7 +168,7 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     calc
       ‖a₂‖ ≤ C * (Real.sqrt T + ‖ug‖) := hnorm
       _ ≤ C * (Real.sqrt T + (‖D₂‖ * ‖u‖ + Real.sqrt T * (‖D₂‖ * ‖f₀‖))) := by
-        gcongr
+        exact mul_le_mul_of_nonneg_left (add_le_add_right hugnorm _) hC
       _ = A * ‖u‖ + Real.sqrt T * B := by
         dsimp [A, B]
         ring
@@ -220,9 +216,7 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall_with_timeL2_h2_bound
   let D₂ := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsCongrL g 0 0 (by norm_num : ((2 : ℕ) : ℝ) = 2))).comp
       (AddCircle.parameterDerivativeHsPi (ι := ι) g 2)
-  have hDP (f : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1))) :
-      P (D₂ f) = D₁ (K f) := graph_slope_h2_inclusion g f
   exact exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
-    g K D₁ D₂ f₀ alpha hAlpha.continuous hEval hDP
+    g K D₁ D₂ f₀ alpha hAlpha.continuous hEval (graph_slope_h2_inclusion g)
 
 end DifferentialGeometry.Analysis.Parabolic

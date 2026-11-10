@@ -625,10 +625,10 @@ private theorem exists_small_coefficient_radius
     (min_le_right _ _).trans (min_le_right _ _)
   have hAr : (A : ℝ) * r ≤ 1 / 16 := by
     have h := (le_div_iff₀ hden).mp hrd
-    nlinarith [mul_nonneg C.coe_nonneg hr.le]
+    nlinarith only [h, hr.le, mul_nonneg C.coe_nonneg hr.le]
   have hCr : (C : ℝ) * r ≤ 1 / 16 := by
     have h := (le_div_iff₀ hden).mp hrd
-    nlinarith [mul_nonneg A.coe_nonneg hr.le]
+    nlinarith only [h, hr.le, mul_nonneg A.coe_nonneg hr.le]
   exact ⟨r, hr, hrR, hr1, hAr, hCr⟩
 
 end DifferentialGeometry.Analysis.Parabolic

@@ -421,8 +421,6 @@ private theorem exists_unique_affineHeatLift
       (principalOperatorLow g a₂) (driftOperatorLow g a₂) (timeH1ToH0 g T fhigh) G) :
     ExistsUnique (affineHeatLift (ι := ι) g hT
       (principalOperatorHigh g a₂) (driftOperatorHigh g a₂) fhigh G) := by
-  unfold affineHeatLift affineHeatEquation timeH1ToH0
-  unfold affineHeatEquation at hG
   exact affineHeatLiftOfCoefficients (ι := ι) g hT a₂ C2h C2l hC2h hC2l
     fhigh hsmallh hsmalll G hG
 
@@ -450,11 +448,9 @@ theorem exists_unique_parameterDerivativeDuhamelForcing_lift
     weakParameterEquation g hT F f₀ a₂ b₂ →
     ExistsUnique (affineHeatLift (ι := ι) g hT A2h A1h fhigh G) := by
   intro A2h A2l A1h A1l hA1h hA1l fhigh G hC2h hC2l hsmallh hsmalll heq
-  have hlow : affineHeatEquation (ι := ι) g ((0 : ℕ) : ℝ) hT
-      A2l A1l (timeH1ToH0 g T fhigh) G :=
-    parameterDerivativeDuhamelForcing_affineHeatEquation g hT F f₀ a₂ b₂ heq
   exact exists_unique_affineHeatLift (ι := ι) g hT a₂ C2h C2l hC2h hC2l
-    fhigh hsmallh hsmalll G hlow
+    fhigh hsmallh hsmalll G
+    (parameterDerivativeDuhamelForcing_affineHeatEquation g hT F f₀ a₂ b₂ heq)
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

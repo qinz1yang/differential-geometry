@@ -110,7 +110,8 @@ private theorem reference_shifted_coefficients_continuousOn
     apply TensorHs.ext
     rfl
   have htime (t : ℝ) (ht : t ∈ Icc 0 T) : σ + t ∈ Icc (-ρ) ρ :=
-    by constructor <;> linarith [ht.1, ht.2]
+    by exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans hσhi⟩
   have hRange : ∀ t ∈ Icc 0 T,
       range (scalarH1PiToContinuous g₀ (Q (qraw t))) ⊆ S := by
     intro t ht
@@ -246,14 +247,16 @@ theorem tendstoUniformlyOn_principalCoefficient
       change range (scalarH1PiToContinuous g₀ (RP (EP (q₀ t)))) ⊆ S
       rw [hREP]
       have htime₀ : σ₀ + t ∈ Icc (-ρ) ρ := by
-        constructor <;> linarith [ht.1, ht.2]
+        exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans hσhi⟩
       exact hcoeff.1 f₀ (σ₀ + t) htime₀ (w₀ t) (hbound₀ t ht)
     · filter_upwards [hgood] with x hx t ht z
       change scalarH1ToContinuous g₀ (R (E (alpha (f x) (σ x + t) (w x t)))) z =
         F (scalarH1PiToContinuous g₀ (RP (EP (q x t))) z)
       rw [hRE, hREP]
       have htimeₓ : σ x + t ∈ Icc (-ρ) ρ := by
-        constructor <;> linarith [ht.1, ht.2, hx.1, hx.2.1]
+        exact ⟨hx.1.trans (le_add_of_nonneg_right ht.1),
+          (add_le_add_right ht.2 _).trans hx.2.1⟩
       change scalarH1ToContinuous g₀ (alpha (f x) (σ x + t) (w x t)) z =
         F (scalarH1PiToContinuous g₀ (A (σ x + t, P (f x).val + J (w x t))) z)
       rw [hcoords]
@@ -263,7 +266,8 @@ theorem tendstoUniformlyOn_principalCoefficient
         F (scalarH1PiToContinuous g₀ (RP (EP (q₀ t))) z)
       rw [hRE, hREP]
       have htime₀ : σ₀ + t ∈ Icc (-ρ) ρ := by
-        constructor <;> linarith [ht.1, ht.2]
+        exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans hσhi⟩
       change scalarH1ToContinuous g₀ (alpha f₀ (σ₀ + t) (w₀ t)) z =
         F (scalarH1PiToContinuous g₀ (A (σ₀ + t, P f₀.val + J (w₀ t))) z)
       rw [hcoords]
@@ -390,7 +394,8 @@ theorem exists_continuousOn_principal_coefficient
       ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (aTop₁ x t)‖ ≤ (1 / 4 : ℝ) := by
     filter_upwards [haTop₁ x, ae_restrict_mem (μ := volume) measurableSet_Icc] with t hat ht
     have htime : σ x + t ∈ Icc (-ρ) ρ := by
-      constructor <;> linarith [ht.1, ht.2, (hgood x).1, (hgood x).2.1]
+      exact ⟨(hgood x).1.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans (hgood x).2.1⟩
     rw [hat]
     exact hprincipal (f x) (σ x + t) htime (W₂ x t) ((hgood x).2.2 t ht)
   exact ⟨aTop₁, haTop₁, N.continuous.comp_continuousOn hRawCont,
@@ -704,7 +709,8 @@ private theorem reference_exists_h2_coefficients_of_timeFirstJet
         continuous_snd)
   have hK : IsCompact (range e) := isCompact_range he
   have htime (t : ℝ) (ht : t ∈ Icc 0 T) : σ + t ∈ Icc (-ρ) ρ :=
-    by constructor <;> linarith [ht.1, ht.2]
+    by exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans hσhi⟩
   have hKS : range e ⊆ S := by
     rintro z ⟨⟨t, x⟩, rfl⟩
     exact hcoeff.1 f (σ + t) (htime t t.2) (W t) (hbound t t.2) (mem_range_self x)
@@ -885,7 +891,7 @@ private theorem reference_shifted_successor_timeFirstJet
       (fun _ : Option (Fin n ⊕ Fin n) => AL) (qHigh t)) =ᵐ[timeMeasure T] qLow := by
     filter_upwards [hWV] with t hwt
     let Jraw := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-      (by push_cast; linarith : ((k + 1 + 1 : ℕ) : ℝ) ≤ ((k + 1 + 2 : ℕ) : ℝ))
+      (by push_cast; linarith only : ((k + 1 + 1 : ℕ) : ℝ) ≤ ((k + 1 + 2 : ℕ) : ℝ))
     have hraw := congrArg (fun A => A (fHigh + V t))
       (AddCircle.firstJetHs_comp_tensorHsInclusion (ι := Fin n) g₀
         (show k + 1 + 1 ≤ k + 1 + 2 by omega))
@@ -894,7 +900,7 @@ private theorem reference_shifted_successor_timeFirstJet
         (AddCircle.firstJetHs g₀ (k + 1 + 2) (fHigh + V t)) at hraw
     rw [map_add, ← hwt] at hraw
     have htime := AddCircle.tensorHsInclusion_scalarHsTimeCoordinate_eq g₀
-      (by push_cast; linarith : ((k + 1 + 1 : ℕ) : ℝ) ≤ ((k + 1 + 2 : ℕ) : ℝ))
+      (by push_cast; linarith only : ((k + 1 + 1 : ℕ) : ℝ) ≤ ((k + 1 + 2 : ℕ) : ℝ))
       (σ + t, AddCircle.firstJetHs g₀ (k + 1 + 2) (fHigh + V t))
     rw [← hraw] at htime
     refine Eq.trans ?_ (congrArg PL htime)
@@ -908,7 +914,7 @@ private theorem reference_shifted_successor_timeFirstJet
         ((continuousOn_const.add continuousOn_id).prodMk (continuousOn_const.add hW)))
   have hLowPhys (t : ℝ) : QL (qLow t) = qPhys t := by
     let Rlow := circleHsPiInclusion g₀ (Fin n)
-      (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+      (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith only [this] :
         ((1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 1 : ℕ) : ℝ) + 1)
     have hbase : Rlow (B fHigh) = f := by
       refine Eq.trans ?_ hf
@@ -1248,12 +1254,12 @@ private theorem reference_seed_state_projection
       (fun t => R (fHigh + V t)) =ᵐ[timeMeasure T] (fun t => f + V₃ t) := by
   intro R L B Bseed V₃ W₂ hf hWV
   have hlow := tensorHsPi_ae_eq_of_inclusion g₀ 0 0
-    (by push_cast; linarith :
+    (by push_cast; linarith only :
       ((k + 1 + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 2 : ℕ) : ℝ) + 1)
     (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith only [this] :
       ((1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 1 : ℕ) : ℝ) + 1)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith only [this] :
       ((1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 2 : ℕ) : ℝ) + 1)
     V W hWV.symm
   refine ⟨L.continuous.comp_continuousOn hW, hlow.symm, ?_⟩
@@ -1457,7 +1463,8 @@ private theorem reference_h2_coefficients_eval_timeShift_ae
   refine ⟨hjet, ?_⟩
   filter_upwards [ha, hb, hjet, ae_restrict_mem measurableSet_Icc] with t hat hbt hjt htt
   have htime : σ + t ∈ Icc (-ρ) ρ := by
-    constructor <;> linarith [htt.1, htt.2]
+    exact ⟨hσlo.trans (le_add_of_nonneg_right htt.1),
+      (add_le_add_right htt.2 _).trans hσhi⟩
   have hjval (z : AddCircle (1 : ℝ)) :=
     (congrArg (fun v : CircleHsPi g₀ (Option (Fin n ⊕ Fin n)) 1 =>
       scalarH1PiToContinuous g₀ v z) hjt).trans
@@ -1556,7 +1563,8 @@ private theorem reference_selected_h2_coefficients_tendsto_timeShift
   have hmap₀ : ∀ t ∈ Icc 0 T, ∀ z, q₀ t z ∈ S := by
     intro t ht z
     have htt : σ₀ + t ∈ Icc (-ρ) ρ := by
-      constructor <;> linarith [ht.1, ht.2]
+      exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans hσhi⟩
     exact hcoeff.1 f₀ (σ₀ + t) htt (w₀ t) (hbound₀ t ht) (mem_range_self z)
   obtain ⟨K, hK, hKS, hlim, hfamily⟩ :=
     reference_shifted_firstJet_exists_compact_range g₀ T P J σ σ₀ hσ
@@ -1652,7 +1660,7 @@ private theorem reference_high_coefficients_eval_timeShift_ae
         G (scalarH1PiToContinuous g₀ (QH (Hjet (σ + t, fHigh + V t))) z) j)) := by
   intro R L B K₀ P J AH PH Hjet QH hcoeff hf hWV hσlo hσhi hbound ha hb
   let KHigh := circleHsPiInclusion g₀ (Fin n)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith only [this] :
       ((1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 2 : ℕ) : ℝ) + 1)
   have hwV : (fun t => L (W t)) =ᵐ[timeMeasure T] fun t => KHigh (V t) := by
     filter_upwards [hWV] with t ht
@@ -1681,7 +1689,8 @@ private theorem reference_high_coefficients_eval_timeShift_ae
   refine ⟨hjet, ?_⟩
   filter_upwards [ha, hb, hjet, ae_restrict_mem measurableSet_Icc] with t hat hbt hjt htt
   have htime : σ + t ∈ Icc (-ρ) ρ := by
-    constructor <;> linarith [htt.1, htt.2]
+    exact ⟨hσlo.trans (le_add_of_nonneg_right htt.1),
+      (add_le_add_right htt.2 _).trans hσhi⟩
   constructor
   · intro z
     rw [hat, hjt, hcoords]
@@ -1774,7 +1783,8 @@ private theorem reference_selected_coefficients_tendsto_timeShift
   have hmap₀ : ∀ t ∈ Icc 0 T, ∀ z, q₀ t z ∈ S := by
     intro t ht z
     have htt : σ₀ + t ∈ Icc (-ρ) ρ := by
-      constructor <;> linarith [ht.1, ht.2]
+      exact ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+        (add_le_add_right ht.2 _).trans hσhi⟩
     exact hcoeff.1 f₀ (σ₀ + t) htt (w₀ t) (hbound₀ t ht) (mem_range_self z)
   obtain ⟨K, hK, hKS, hlim, hfamily⟩ :=
     reference_shifted_firstJet_exists_compact_range g₀ T P J σ σ₀ hσ
