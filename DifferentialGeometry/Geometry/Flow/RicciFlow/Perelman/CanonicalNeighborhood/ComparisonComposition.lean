@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
