@@ -12,7 +12,7 @@ open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundl
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
   [BoundarylessManifold I M]

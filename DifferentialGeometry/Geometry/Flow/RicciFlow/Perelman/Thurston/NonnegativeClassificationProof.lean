@@ -11,6 +11,12 @@ public import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationPr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
+public import DifferentialGeometry.Geometry.Metric.ProductIsometry
 
 @[expose] public section
 

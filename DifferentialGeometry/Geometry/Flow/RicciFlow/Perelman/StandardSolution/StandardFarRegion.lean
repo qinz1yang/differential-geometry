@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialDistanceComparison
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
 
 @[expose] public section
 

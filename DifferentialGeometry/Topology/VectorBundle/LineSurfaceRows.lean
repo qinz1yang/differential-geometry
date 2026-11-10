@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.LineSection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
 
 @[expose] public section
 

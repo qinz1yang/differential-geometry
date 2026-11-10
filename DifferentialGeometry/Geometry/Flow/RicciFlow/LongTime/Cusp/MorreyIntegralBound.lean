@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
 
 @[expose] public section
 

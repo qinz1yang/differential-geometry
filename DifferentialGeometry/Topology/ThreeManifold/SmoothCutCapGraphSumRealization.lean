@@ -51,6 +51,7 @@ public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 
 @[expose] public section
 

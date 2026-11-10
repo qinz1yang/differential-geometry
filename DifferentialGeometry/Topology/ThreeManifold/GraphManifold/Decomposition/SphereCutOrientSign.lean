@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFixedFold
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

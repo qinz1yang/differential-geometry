@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
 public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 
 @[expose] public section
 

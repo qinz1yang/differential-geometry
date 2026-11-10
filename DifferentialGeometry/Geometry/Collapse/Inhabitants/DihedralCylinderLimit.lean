@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
 public import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
 import all DifferentialGeometry.Geometry.Metric.DistancePullback
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

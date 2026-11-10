@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.BallComplement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialDiameter
+public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
 @[expose] public section
 

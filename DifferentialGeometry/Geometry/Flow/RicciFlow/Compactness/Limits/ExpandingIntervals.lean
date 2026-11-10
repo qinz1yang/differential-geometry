@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.TerminalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ComparisonOnWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineWindowConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
 
 @[expose] public section
 

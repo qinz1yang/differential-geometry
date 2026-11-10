@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceBox
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 
 @[expose] public section
 

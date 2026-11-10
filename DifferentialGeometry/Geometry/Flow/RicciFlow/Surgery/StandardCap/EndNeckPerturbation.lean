@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Op
 public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckDatum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
 
 @[expose] public section
 

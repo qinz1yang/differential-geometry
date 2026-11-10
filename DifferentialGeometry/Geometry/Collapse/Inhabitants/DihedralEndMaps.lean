@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndMode
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.PullbackParameter
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+public import DifferentialGeometry.Topology.Manifold.GraphBand
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
 import all DifferentialGeometry.Geometry.Metric.DistancePullback
 import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab

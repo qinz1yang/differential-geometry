@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointed
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
 
 @[expose] public section
 
