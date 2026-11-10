@@ -62,9 +62,9 @@ private theorem metric_nabla_hasDerivAt
         (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) :
     HasDerivAt
-      (fun s => nabla0SFun 2 (LeviCivita (g t)) X (metricTensorField (I := I) (g s)) x
+      (fun s => nabla0SFun 2 (leviCivitaConnection (g t)) X (metricTensorField (I := I) (g s)) x
         (vec2 (Y x) (Z x)))
-      (nabla0SFun 2 (LeviCivita (g t)) X h x (vec2 (Y x) (Z x))) t := by
+      (nabla0SFun 2 (leviCivitaConnection (g t)) X h x (vec2 (Y x) (Z x))) t := by
   have hYZ (y : M) : (fun a : Fin 2 => (![Y, Z] a) y) = vec2 (Y y) (Z y) := by
     funext a
     fin_cases a <;> rfl
@@ -72,7 +72,7 @@ private theorem metric_nabla_hasDerivAt
     funext a
     fin_cases a <;> rfl
   have hswap := metric_inner_hasDerivAt_mvfderiv g h t hderiv hsmooth Y Z x (X x)
-  have hd := nabla0SFun_hasDerivWithinAt_pt (I := I) (LeviCivita (g t)) X ![Y, Z]
+  have hd := nabla0SFun_hasDerivWithinAt_pt (I := I) (leviCivitaConnection (g t)) X ![Y, Z]
     (fun s => metricTensorField (I := I) (g s)) (fun _ => h) Set.univ x t
     (by simpa [hYZ, metricTensorField_apply, vec2] using hswap) ?_
   · simpa only [hYZ, hasDerivWithinAt_univ] using hd
@@ -80,9 +80,9 @@ private theorem metric_nabla_hasDerivAt
     simpa only [metricTensorField_apply, hv] using
       (hderiv x
         ((Function.update (fun b : Fin 2 => (![Y, Z] b) x) a
-          ((LeviCivita (g t)) (fun y => (![Y, Z] a) y) x (X x))) 0)
+          ((leviCivitaConnection (g t)) (fun y => (![Y, Z] a) y) x (X x))) 0)
         ((Function.update (fun b : Fin 2 => (![Y, Z] b) x) a
-          ((LeviCivita (g t)) (fun y => (![Y, Z] a) y) x (X x))) 1)).hasDerivWithinAt
+          ((leviCivitaConnection (g t)) (fun y => (![Y, Z] a) y) x (X x))) 1)).hasDerivWithinAt
 
 private theorem metric_difference_pair_hasDerivAt
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -94,14 +94,14 @@ private theorem metric_difference_pair_hasDerivAt
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) :
     HasDerivAt
       (fun s => (g s).inner x
-        ((LeviCivita (g s)) Y x (X x) - (LeviCivita (g t)) Y x (X x)) (Z x))
-      ((1 / 2) * nabla0SFun 2 (LeviCivita (g t)) X h x (vec2 (Y x) (Z x)) +
-        (1 / 2) * nabla0SFun 2 (LeviCivita (g t)) Y h x (vec2 (X x) (Z x)) -
-        (1 / 2) * nabla0SFun 2 (LeviCivita (g t)) Z h x (vec2 (X x) (Y x))) t := by
+        ((leviCivitaConnection (g s)) Y x (X x) - (leviCivitaConnection (g t)) Y x (X x)) (Z x))
+      ((1 / 2) * nabla0SFun 2 (leviCivitaConnection (g t)) X h x (vec2 (Y x) (Z x)) +
+        (1 / 2) * nabla0SFun 2 (leviCivitaConnection (g t)) Y h x (vec2 (X x) (Z x)) -
+        (1 / 2) * nabla0SFun 2 (leviCivitaConnection (g t)) Z h x (vec2 (X x) (Y x))) t := by
   have heq (s : ℝ) := connectionDifference_koszul_nabla (g s) (g t) X Y Z (x := x)
   have hdiff (s : ℝ) :
-      CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x (Y x) (X x) =
-        (LeviCivita (g s)) Y x (X x) - (LeviCivita (g t)) Y x (X x) := by
+      CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x (Y x) (X x) =
+        (leviCivitaConnection (g s)) Y x (X x) - (leviCivitaConnection (g t)) Y x (X x) := by
     change (IsCovariantDerivativeOn.difference _ _ x) (Y x) (X x) = _
     rw [IsCovariantDerivativeOn.difference_apply _ _ (Set.mem_univ x) Y.mdifferentiableAt]
     rfl
@@ -120,8 +120,8 @@ private theorem leviCivita_differentiableAt_of_metric_deriv
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
         (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
     (X Y : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) :
-    DifferentiableAt ℝ (fun s => (LeviCivita (g s)) Y x (X x)) t := by
-  let A (s : ℝ) := (LeviCivita (g s)) Y x (X x) - (LeviCivita (g t)) Y x (X x)
+    DifferentiableAt ℝ (fun s => (leviCivitaConnection (g s)) Y x (X x)) t := by
+  let A (s : ℝ) := (leviCivitaConnection (g s)) Y x (X x) - (leviCivitaConnection (g t)) Y x (X x)
   let L (s : ℝ) := (g s).inner x (A s)
   have hL : DifferentiableAt ℝ L t := by
     apply differentiableAt_clm_apply.mpr
@@ -150,13 +150,13 @@ private theorem leviCivita_differentiableAt_of_metric_deriv
   have hA : DifferentiableAt ℝ A t := by
     simpa only [L, ContinuousLinearMap.IsInvertible.inverse_apply_self (hinv _)] using
       hgi.clm_apply hL
-  have hres := hA.add (differentiableAt_const ((LeviCivita (g t)) Y x (X x)))
-  change DifferentiableAt ℝ (fun s => A s + (LeviCivita (g t)) Y x (X x)) t at hres
+  have hres := hA.add (differentiableAt_const ((leviCivitaConnection (g t)) Y x (X x)))
+  change DifferentiableAt ℝ (fun s => A s + (leviCivitaConnection (g t)) Y x (X x)) t at hres
   simpa only [A, sub_add_cancel] using hres
 
 def leviCivitaVariation (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
-  deriv (fun s => CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x) t
+  deriv (fun s => CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x) t
 
 theorem leviCivita_difference_hasDerivAt
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -167,7 +167,7 @@ theorem leviCivita_difference_hasDerivAt
         (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
     (x : M) :
     HasDerivAt
-      (fun s => CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x)
+      (fun s => CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x)
       (leviCivitaVariation g t x) t := by
   apply DifferentiableAt.hasDerivAt
   apply differentiableAt_clm_apply.mpr
@@ -179,8 +179,8 @@ theorem leviCivita_difference_hasDerivAt
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := TangentSpace I) x v
   have heq (s : ℝ) :
-      CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x y v =
-        (LeviCivita (g s)) Y x (X x) - (LeviCivita (g t)) Y x (X x) := by
+      CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x y v =
+        (leviCivitaConnection (g s)) Y x (X x) - (leviCivitaConnection (g t)) Y x (X x) := by
     rw [← hY, ← hX]
     change (IsCovariantDerivativeOn.difference _ _ x) (Y x) (X x) = _
     rw [IsCovariantDerivativeOn.difference_apply _ _ (Set.mem_univ x) Y.mdifferentiableAt]
@@ -198,21 +198,21 @@ theorem leviCivita_hasDerivAt_of_metric_deriv
     {Y : (x : M) → TangentSpace I x} {x : M}
     (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Y) x)
     (v : TangentSpace I x) :
-    HasDerivAt (fun s => (LeviCivita (g s)) Y x v)
+    HasDerivAt (fun s => (leviCivitaConnection (g s)) Y x v)
       (leviCivitaVariation g t x (Y x) v) t := by
   have heq (s : ℝ) :
-      CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x (Y x) v =
-        (LeviCivita (g s)) Y x v - (LeviCivita (g t)) Y x v := by
+      CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x (Y x) v =
+        (leviCivitaConnection (g s)) Y x v - (leviCivitaConnection (g t)) Y x v := by
     change (IsCovariantDerivativeOn.difference _ _ x) (Y x) v = _
     rw [IsCovariantDerivativeOn.difference_apply _ _ (Set.mem_univ x) hY]
     rfl
   have hd := ((leviCivita_difference_hasDerivAt g h t hderiv hsmooth x).clm_apply
     (hasDerivAt_const t (Y x))).clm_apply (hasDerivAt_const t v)
   simp only [ContinuousLinearMap.map_zero, add_zero, heq] at hd
-  have ha := hd.add_const ((LeviCivita (g t)) Y x v)
+  have ha := hd.add_const ((leviCivitaConnection (g t)) Y x v)
   change HasDerivAt
-    (fun s => ((LeviCivita (g s)) Y x v - (LeviCivita (g t)) Y x v) +
-      (LeviCivita (g t)) Y x v) _ t at ha
+    (fun s => ((leviCivitaConnection (g s)) Y x v - (leviCivitaConnection (g t)) Y x v) +
+      (leviCivitaConnection (g t)) Y x v) _ t at ha
   simpa only [sub_add_cancel] using ha
 
 theorem leviCivita_variation_koszul
@@ -224,9 +224,9 @@ theorem leviCivita_variation_koszul
         (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
     (x : M) (v w z : TangentSpace I x) :
     2 * (g t).inner x (leviCivitaVariation g t x w v) z =
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons v (vec2 w z)) +
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons w (vec2 v z)) -
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons z (vec2 v w)) := by
+      totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons v (vec2 w z)) +
+      totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons w (vec2 v z)) -
+      totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons z (vec2 v w)) := by
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := TangentSpace I) x v
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
@@ -234,7 +234,7 @@ theorem leviCivita_variation_koszul
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := TangentSpace I) x z
   have hd := (leviCivita_hasDerivAt_of_metric_deriv g h t hderiv hsmooth
-    (Y := Y) Y.mdifferentiableAt (X x)).sub_const ((LeviCivita (g t)) Y x (X x))
+    (Y := Y) Y.mdifferentiableAt (X x)).sub_const ((leviCivitaConnection (g t)) Y x (X x))
   have hg : DifferentiableAt ℝ (fun s => (g s).inner x) t := by
     apply differentiableAt_clm_apply.mpr
     intro a
@@ -271,7 +271,7 @@ theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (x : M) :
     HasDerivAt
-      (fun s => CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x)
+      (fun s => CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x)
       (leviCivitaVariation g t x) t := by
   apply leviCivita_difference_hasDerivAt g h t hderiv
   exact pairSmoothAt_of_metricFamilySmoothOn hg ht
@@ -283,9 +283,9 @@ theorem leviCivita_variation_koszul_of_metricFamilySmoothOn
     (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
     (x : M) (v w z : TangentSpace I x) :
     2 * (g t).inner x (leviCivitaVariation g t x w v) z =
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons v (vec2 w z)) +
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons w (vec2 v z)) -
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons z (vec2 v w)) := by
+      totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons v (vec2 w z)) +
+      totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons w (vec2 v z)) -
+      totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons z (vec2 v w)) := by
   apply leviCivita_variation_koszul g h t hderiv
   exact pairSmoothAt_of_metricFamilySmoothOn hg ht
 

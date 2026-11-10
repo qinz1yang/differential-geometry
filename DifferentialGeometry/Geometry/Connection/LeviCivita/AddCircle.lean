@@ -15,7 +15,7 @@ namespace AddCircle
 theorem LeviCivita_parameterTangent
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (z : AddCircle (1 : ℝ)) (v : TangentSpace 𝓘(ℝ, ℝ) z) :
-    (LeviCivita g).toFun parameterTangent z v =
+    (leviCivitaConnection g).toFun parameterTangent z v =
       ((show ℝ from mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
         (fun y => g.inner y (parameterTangent y) (parameterTangent y)) z v) /
           (2 * g.inner z (parameterTangent z) (parameterTangent z))) •
@@ -27,7 +27,7 @@ theorem LeviCivita_parameterTangent
 
 theorem LeviCivita_parameterTangent_eq_zero (z : AddCircle (1 : ℝ))
     (v : TangentSpace 𝓘(ℝ, ℝ) z) :
-    (LeviCivita flatMetric).toFun parameterTangent z v = 0 := by
+    (leviCivitaConnection flatMetric).toFun parameterTangent z v = 0 := by
   rw [LeviCivita_parameterTangent]
   have heq : (fun y => flatMetric.inner y (parameterTangent y) (parameterTangent y)) =
       fun _ => (1 : ℝ) := funext flatMetric_parameterTangent_unit
@@ -42,7 +42,7 @@ theorem covDerivAlong_parameterTangent_eq_zero {γ : ℝ → AddCircle (1 : ℝ)
     covDerivAlong flatMetric γ (fun s => parameterTangent (γ s)) t = 0 := by
   rw [← derivAlongWithin_leviCivita_eq_covDerivAlong flatMetric γ _
     (J := Set.univ) (by simp) hγ BoundarylessManifold.isInteriorPoint]
-  rw [(LeviCivita flatMetric).derivAlongWithin_section hγ.mdifferentiableWithinAt
+  rw [(leviCivitaConnection flatMetric).derivAlongWithin_section hγ.mdifferentiableWithinAt
     (contMDiff_parameterTangent.mdifferentiableAt (by decide))]
   exact LeviCivita_parameterTangent_eq_zero _ _
 

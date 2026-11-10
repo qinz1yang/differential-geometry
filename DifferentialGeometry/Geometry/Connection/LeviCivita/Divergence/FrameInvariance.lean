@@ -35,7 +35,7 @@ def nablaCovTensor (g : SmoothRiemannianMetric I M)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 b :=
   (((continuousMultilinearCurryFin1 ℝ (TangentSpace I b) ℝ).symm.toContinuousLinearMap).comp
-    ((g.inner b).comp ((LeviCivita (I := I) g).toFun Z.toFun b))).uncurryLeft
+    ((g.inner b).comp ((leviCivitaConnection (I := I) g).toFun Z.toFun b))).uncurryLeft
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -43,7 +43,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M)
     (v : Fin 2 → TangentSpace I b) :
     nablaCovTensor (I := I) g Z b v =
-      g.inner b ((LeviCivita (I := I) g).toFun Z.toFun b (v 0)) (v 1) := by
+      g.inner b ((leviCivitaConnection (I := I) g).toFun Z.toFun b (v 0)) (v 1) := by
   simp only [nablaCovTensor]
   rfl
 
@@ -57,7 +57,7 @@ private lemma metricTracePair0SAt_nablaCov_eq_chartSum
       ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α b m n *
           g.inner b
-            ((LeviCivita (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
+            ((leviCivitaConnection (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b) := by
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb)
     (fun m n => chartInvGramMatrix (I := I) g α b m n)
@@ -92,6 +92,7 @@ theorem metricTracePair0SAt_nablaCov_eq_divergence
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   have hx_source : x ∈ (chartAt H x).source := mem_chart_source H x
   rw [metricTracePair0SAt_nablaCov_eq_chartSum (I := I) g x Z hx_base]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [metricTrace_eq_coord_covariant_divergence (I := I) g x Z hx_good]
   rw [voss_weyl_divergence_formula (I := I) g x Z hx_source]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hx_good]
@@ -125,7 +126,7 @@ theorem divergence_g_eq_finBasis_metricTrace
           DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
               (I := I) g x i j (extChartAt I x x) *
             g.inner x
-              ((LeviCivita (I := I) g).toFun Z.toFun x
+              ((leviCivitaConnection (I := I) g).toFun Z.toFun x
                 (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x))
               (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x) := by
   classical
@@ -375,7 +376,7 @@ theorem divergence_g_eq_coordinateFrame_covariant_divergence
                 x).coeff p y (Z.toFun y))
             x (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x p x) +
           ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame (LeviCivita (I := I) g)
+            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
                 (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
                 (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
                   x) x p l p *
@@ -401,7 +402,7 @@ theorem divergence_g_eq_coordinateFrame_covariant_divergence
     fun i k =>
       mvfderiv (I := I) (fun y : M => hfo.coeff k y (Z.toFun y)) x (frame i x) +
         ∑ l, DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-          (LeviCivita (I := I) g)
+          (leviCivitaConnection (I := I) g)
             frame hfo x i l k * hfo.coeff l x (Z.toFun x) with hC_def
   rw [divergence_g_eq_finBasis_metricTrace (I := I) g Z x]
   have hcontract : ∀ i k,
@@ -413,11 +414,11 @@ theorem divergence_g_eq_coordinateFrame_covariant_divergence
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [hbasis_app j, hbasis_app k, g.symm x (frame k x) (frame j x)]
       _ = if i = k then (1 : Real) else 0 := h
-  calc (∑ i, ∑ j, gInv i j * g.inner x ((LeviCivita (I := I) g).toFun Z.toFun x (frame i x))
+  calc (∑ i, ∑ j, gInv i j * g.inner x ((leviCivitaConnection (I := I) g).toFun Z.toFun x (frame i x))
     (frame j x))
       = ∑ i, ∑ j, gInv i j * ∑ k, C i k * g.inner x (frame k x) (frame j x) := by
         refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-        rw [inner_cov_frame_eq (LeviCivita (I := I) g) g Z x i j]
+        rw [inner_cov_frame_eq (leviCivitaConnection (I := I) g) g Z x i j]
     _ = ∑ i, C i i := frame_contraction_sum gInv
       (fun k j => g.inner x (frame k x) (frame j x)) C hcontract
 

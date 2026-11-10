@@ -32,7 +32,7 @@ theorem isMetricCompatible_pullback_leviCivita
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι x).toContinuousLinearMap))
     (hmetric : ∀ x v w, g.inner x (ι x v) (ι x w) = ⟪v, w⟫) :
     (pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map
-      (LeviCivita g)).IsMetricCompatible := by
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g)).IsMetricCompatible := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let targetNorm : ∀ x : M, NormedAddCommGroup (TangentSpace I x) := fun x =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
@@ -42,7 +42,7 @@ theorem isMetricCompatible_pullback_leviCivita
   let : IsContMDiffRiemannianBundle I 1 E (TangentSpace I : M → Type _) :=
     ⟨g.inner, g.contMDiff.of_le (by simp), fun _ _ _ => rfl⟩
   have hc : @CovariantDerivative.IsMetricCompatible E _ _ H _ I M _ _ E _ _
-      (TangentSpace I : M → Type _) _ targetNorm _ _ (LeviCivita g) _ _ _ _ := by
+      (TangentSpace I : M → Type _) _ targetNorm _ _ (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) _ _ _ _ := by
     apply (isMetricCompatible_iff _).mpr
     intro x X σ τ _ hσ hτ
     exact (LeviCivita_isMetricCompatible g).apply hσ hτ (X x)
@@ -74,14 +74,14 @@ theorem pullback_leviCivita_conjugate
     (hU : ContMDiff I (I.prod 𝓘(ℝ, G →L[ℝ] F)) 1
       (fun x => TotalSpace.mk' (G →L[ℝ] F) x (U x).toContinuousLinearMap))
     (heq : ∀ x, κ x = (U x).trans (ι x)) :
-    pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv) hκ.clm_bundle_map (LeviCivita g) =
+    pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv) hκ.clm_bundle_map (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) =
       pullbackFiberwiseLinearEquiv (fun y => (U y).toLinearEquiv) hU.clm_bundle_map
         (pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map
-          (LeviCivita g)) := by
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g)) := by
   have hk : κ = fun y => (U y).trans (ι y) := funext heq
   subst κ
   exact pullbackFiberwiseLinearEquiv_trans (fun y => (U y).toLinearEquiv) hU.clm_bundle_map
-    (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+    (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g)
 
 end
 

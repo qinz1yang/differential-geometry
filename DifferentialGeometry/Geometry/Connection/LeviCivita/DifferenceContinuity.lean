@@ -92,7 +92,7 @@ private theorem leviCivita_difference_eq_sum
     (g g₀ : SmoothRiemannianMetric I M) (x : M)
     (u w : TangentSpace I x)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    CovariantDerivative.difference (LeviCivita (I := I) g) (LeviCivita (I := I) g₀) x u w =
+    CovariantDerivative.difference (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g₀) x u w =
       ∑ j, ∑ i,
         ((chartBasisFamily (I := I) x hx).repr u j *
           (chartBasisFamily (I := I) x hx).repr w i) •
@@ -102,7 +102,7 @@ private theorem leviCivita_difference_eq_sum
   classical
   let b := chartBasisFamily (I := I) x hx
   let A := CovariantDerivative.difference
-    (LeviCivita (I := I) g) (LeviCivita (I := I) g₀) x
+    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g₀) x
   have hchart (i j : Fin (Module.finrank ℝ E)) :
       A (b j) (b i) =
         ∑ k, (chartChristoffel (I := I) g x i j k (extChartAt I x x) -
@@ -116,6 +116,8 @@ private theorem leviCivita_difference_eq_sum
     rw [christoffelSymbolDifferenceInFrame_eq_sub _ _ _ _ i j k
       (chartBasisVec_alpha_mdifferentiableAt (I := I) x j
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x))),
+      ← LeviCivita_eq_leviCivitaConnection (I := I) g,
+      ← LeviCivita_eq_leviCivitaConnection (I := I) g₀,
       christoffelSymbolInFrame_chartBasisVecFiber g x
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)),
       christoffelSymbolInFrame_chartBasisVecFiber g₀ x
@@ -143,7 +145,7 @@ theorem tendsto_leviCivita_difference_zero_of_chartChristoffel
         (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
     (u w : TangentSpace I x) :
     Tendsto (fun t => CovariantDerivative.difference
-      (LeviCivita (I := I) (g t)) (LeviCivita (I := I) g₀) x u w) l (𝓝 0) := by
+      (leviCivitaConnection (I := I) (g t)) (leviCivitaConnection (I := I) g₀) x u w) l (𝓝 0) := by
   classical
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
@@ -172,7 +174,7 @@ theorem tendsto_leviCivita_difference_pairing_zero_of_chartChristoffel
         (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
     (u w v : TangentSpace I x) :
     Tendsto (fun t => h.inner x (CovariantDerivative.difference
-      (LeviCivita (I := I) (g t)) (LeviCivita (I := I) g₀) x u w) v) l (𝓝 0) := by
+      (leviCivitaConnection (I := I) (g t)) (leviCivitaConnection (I := I) g₀) x u w) v) l (𝓝 0) := by
   have ht := tendsto_leviCivita_difference_zero_of_chartChristoffel g g₀ x hconn u w
   have hc : Continuous (fun z : TangentSpace I x => h.inner x z v) :=
     (h.inner x).continuous.clm_apply continuous_const

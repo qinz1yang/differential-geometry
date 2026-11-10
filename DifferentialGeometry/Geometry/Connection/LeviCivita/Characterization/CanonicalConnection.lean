@@ -28,7 +28,7 @@ theorem leviCivitaConnection_apply_eq_leviCivita
     {σ : Π x : M, TangentSpace I x} {x : M} (hσ : MDiffAt (T% σ) x)
     (v : TangentSpace I x) :
     (leviCivitaConnection (I := I) g).toFun σ x v
-      = (LeviCivita (I := I) g).toFun σ x v := by
+      = (leviCivitaConnection (I := I) g).toFun σ x v := by
   refine LeviCivita_unique g (leviCivitaConnection (I := I) g) ?_ ?_ hσ v
   · funext y
     exact (leviCivitaConnection_isLeviCivita (I := I) g).2 y

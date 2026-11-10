@@ -31,8 +31,9 @@ omit [SigmaCompactSpace M] in
 theorem metricCovDeriv_self_eq_zero (g : SmoothRiemannianMetric I M)
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
-    metricCovDeriv (I := I) g (LeviCivita (I := I) g) X Y Z x = 0 := by
+    metricCovDeriv (I := I) g (leviCivitaConnection (I := I) g) X Y Z x = 0 := by
   have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply hY hZ (X x)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hmc
   unfold metricCovDeriv
   rw [directionalDeriv_eq, hmc]
   ring
@@ -58,11 +59,11 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     2 * g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) (Z x) =
-      metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) X Y Z x
-      + metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) Y X Z x
-      - metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) Z X Y x := by
+      metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀) X Y Z x
+      + metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀) Y X Z x
+      - metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀) Z X Y x := by
   have hK1 :
-      2 * g₁.inner x ((LeviCivita (I := I) g₁).toFun Y x (X x)) (Z x) =
+      2 * g₁.inner x ((leviCivitaConnection (I := I) g₁).toFun Y x (X x)) (Z x) =
         directionalDeriv (I := I) (fun b => g₁.inner b (Y b) (Z b)) x (X x)
         + directionalDeriv (I := I) (fun b => g₁.inner b (X b) (Z b)) x (Y x)
         - directionalDeriv (I := I) (fun b => g₁.inner b (X b) (Y b)) x (Z x)
@@ -87,20 +88,22 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
     linarith [h]
   have hTF : ∀ ⦃A B : Π y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDiffAt (T% A) y → MDiffAt (T% B) y →
-      (LeviCivita (I := I) g₀).toFun B y (A y) - (LeviCivita (I := I) g₀).toFun A y (B y)
+      (leviCivitaConnection (I := I) g₀).toFun B y (A y) - (leviCivitaConnection (I := I) g₀).toFun A y (B y)
         = VectorField.mlieBracket I A B y := fun A B y hA hB =>
-    (CovariantDerivative.torsion_eq_zero_iff (LeviCivita (I := I) g₀)).mp
+    (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection (I := I) g₀)).mp
       (LeviCivita_torsion_eq_zero (I := I) g₀) hA hB
   have tf_XY := hTF hX hY
   have tf_XZ := hTF hX hZ
   have tf_YZ := hTF hY hZ
-  set nXY := (LeviCivita (I := I) g₀).toFun Y x (X x) with hnXY
-  set nYX := (LeviCivita (I := I) g₀).toFun X x (Y x) with hnYX
-  set nXZ := (LeviCivita (I := I) g₀).toFun Z x (X x) with hnXZ
-  set nZX := (LeviCivita (I := I) g₀).toFun X x (Z x) with hnZX
-  set nYZ := (LeviCivita (I := I) g₀).toFun Z x (Y x) with hnYZ
-  set nZY := (LeviCivita (I := I) g₀).toFun Y x (Z x) with hnZY
+  set nXY := (leviCivitaConnection (I := I) g₀).toFun Y x (X x) with hnXY
+  set nYX := (leviCivitaConnection (I := I) g₀).toFun X x (Y x) with hnYX
+  set nXZ := (leviCivitaConnection (I := I) g₀).toFun Z x (X x) with hnXZ
+  set nZX := (leviCivitaConnection (I := I) g₀).toFun X x (Z x) with hnZX
+  set nYZ := (leviCivitaConnection (I := I) g₀).toFun Z x (Y x) with hnYZ
+  set nZY := (leviCivitaConnection (I := I) g₀).toFun Y x (Z x) with hnZY
   rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ hY (X x)]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g₁,
+    LeviCivita_eq_leviCivitaConnection (I := I) g₀]
   unfold metricCovDeriv
   simp only [directionalDeriv_eq, ← hnXY, ← hnYX, ← hnXZ, ← hnZX, ← hnYZ, ← hnZY]
   simp only [directionalDeriv_eq] at hK1
@@ -128,8 +131,8 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
 
 def metricDiffCovDeriv (g₁ g₀ : SmoothRiemannianMetric I M)
     (X Y Z : Π x : M, TangentSpace I x) (x : M) : ℝ :=
-  metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) X Y Z x
-    - metricCovDeriv (I := I) g₀ (LeviCivita (I := I) g₀) X Y Z x
+  metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀) X Y Z x
+    - metricCovDeriv (I := I) g₀ (leviCivitaConnection (I := I) g₀) X Y Z x
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -137,7 +140,7 @@ theorem metricDiffCovDeriv_eq_metricCovDeriv (g₁ g₀ : SmoothRiemannianMetric
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     metricDiffCovDeriv (I := I) g₁ g₀ X Y Z x =
-      metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀) X Y Z x := by
+      metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀) X Y Z x := by
   unfold metricDiffCovDeriv
   rw [metricCovDeriv_self_eq_zero (I := I) g₀ hY hZ, sub_zero]
 

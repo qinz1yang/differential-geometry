@@ -21,14 +21,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem tsupport_leviCivita_self_subset
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x) :
-    tsupport (fun x => (LeviCivita (I := I) g).toFun X x (X x)) ⊆ tsupport X :=
-  Connection.tsupport_covariantDerivative_self_subset (LeviCivita (I := I) g) X
+    tsupport (fun x => (leviCivitaConnection (I := I) g).toFun X x (X x)) ⊆ tsupport X :=
+  Connection.tsupport_covariantDerivative_self_subset (leviCivitaConnection (I := I) g) X
 
 theorem hasCompactSupport_leviCivita_self
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hXc : HasCompactSupport X) :
-    HasCompactSupport (fun x => (LeviCivita (I := I) g).toFun X x (X x)) :=
-  Connection.hasCompactSupport_covariantDerivative_self (LeviCivita (I := I) g) X hXc
+    HasCompactSupport (fun x => (leviCivitaConnection (I := I) g).toFun X x (X x)) :=
+  Connection.hasCompactSupport_covariantDerivative_self (leviCivitaConnection (I := I) g) X hXc
 
 variable [I.Boundaryless] [T2Space M]
 
@@ -37,7 +37,10 @@ theorem contMDiff_leviCivita_self
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x => (⟨x, X x⟩ : TangentBundle I M))) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x => (⟨x, (LeviCivita (I := I) g).toFun X x (X x)⟩ : TangentBundle I M)) :=
-  Connection.contMDiff_covariantDerivative_self (LeviCivita (I := I) g) X hX
+      (fun x => (⟨x, (leviCivitaConnection (I := I) g).toFun X x (X x)⟩ : TangentBundle I M)) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_isContMDiff (I := I) g
+  exact Connection.contMDiff_covariantDerivative_self (leviCivitaConnection (I := I) g) X hX
 
 end DifferentialGeometry.Geometry

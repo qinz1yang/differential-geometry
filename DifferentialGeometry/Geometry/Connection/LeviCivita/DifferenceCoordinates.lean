@@ -67,12 +67,14 @@ theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     exact congrArg
       (fun L : TangentSpace I x →L[ℝ] TangentSpace I x =>
         L (chartBasisVecFiber (I := I) α (K 0) x)) hd
-  have hLC₁ : metricCov (I := I) g₁ = LeviCivita (I := I) g₁ := rfl
-  have hLC₂ : metricCov (I := I) g₂ = LeviCivita (I := I) g₂ := rfl
+  have hLC₁ : metricCov (I := I) g₁ = leviCivitaConnection (I := I) g₁ := rfl
+  have hLC₂ : metricCov (I := I) g₂ = leviCivitaConnection (I := I) g₂ := rfl
   change Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x)
       (fun a : Fin 3 => chartBasisVecFiber (I := I) α (K a) x) = _
   rw [connectionDifferenceLowAt_apply]
   rw [hd', hLC₁, hLC₂,
+    ← LeviCivita_eq_leviCivitaConnection (I := I) g₁,
+    ← LeviCivita_eq_leviCivitaConnection (I := I) g₂,
     LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g₁ α (K 0) (K 1) hx,
     LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g₂ α (K 0) (K 1) hx,
     ← Finset.sum_sub_distrib]

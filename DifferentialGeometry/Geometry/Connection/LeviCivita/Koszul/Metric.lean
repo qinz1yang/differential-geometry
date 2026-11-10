@@ -272,10 +272,11 @@ theorem cov_eq_fderiv_add
     rw [← const_cov_eq_contr g z z v (V z)]
     exact const_cov_eq_nhds g B hB hBdiff hco v (V z)
   change tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-    ((LeviCivita (I := 𝓘(Real, E)) g).toFun Vfield z
+    ((leviCivitaConnection (I := 𝓘(Real, E)) g).toFun Vfield z
       ((tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(Real, E)) z).symm v)) = _
-  rw [LeviCivita_chart_apply (I := 𝓘(Real, E)) g z hzgood hV
+  rw [← LeviCivita_eq_leviCivitaConnection (I := 𝓘(Real, E)) g,
+    LeviCivita_chart_apply (I := 𝓘(Real, E)) g z hzgood hV
     ((tangentSpaceModelContinuousLinearEquiv
       (I := 𝓘(Real, E)) z).symm v)]
   rw [chartLeviCivita_apply (I := 𝓘(Real, E)) g z Vfield hzgood

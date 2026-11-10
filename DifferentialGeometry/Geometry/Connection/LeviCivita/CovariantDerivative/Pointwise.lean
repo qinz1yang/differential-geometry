@@ -77,7 +77,7 @@ private def conjCovFun
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   let inner : TangentSpace I (Φ x) →L[ℝ] TangentSpace I x :=
     (inverseMfderivAtImage (I := I) Φ x).comp
-      ((LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x))
+      ((leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x))
   inner.comp (mfderiv I I (⇑Φ) x)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -87,7 +87,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
     (Y : ∀ x : M, TangentSpace I x) (x : M) (v : TangentSpace I x) :
     conjCovFun g Φ Y x v =
       inverseMfderivAtImage (I := I) Φ x
-        ((LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
+        ((leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
           (mfderiv I I (⇑Φ) x v)) := rfl
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -137,9 +137,9 @@ private lemma conjCovFun_torsion_free
       = VectorField.mlieBracket I X Y x := by
   have hPushX := pushforward_mdiffAt (I := I) Φ hX
   have hPushY := pushforward_mdiffAt (I := I) Φ hY
-  have htor_g : (LeviCivita (I := I) g).torsion = 0 :=
+  have htor_g : (leviCivitaConnection (I := I) g).torsion = 0 :=
     LeviCivita_torsion_eq_zero (I := I) g
-  have hTF_g := (CovariantDerivative.torsion_eq_zero_iff (LeviCivita (I := I) g)).mp
+  have hTF_g := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection (I := I) g)).mp
     htor_g hPushX hPushY
   have hpfX : Diffeomorph.pushforward Φ X (Φ x) = mfderiv I I (⇑Φ) x (X x) :=
     Diffeomorph.pushforward_image (I := I) Φ X x
@@ -153,17 +153,17 @@ private lemma conjCovFun_torsion_free
     Diffeomorph.pushforward_image (I := I) Φ (VectorField.mlieBracket I X Y) x
   rw [hbracket_pf] at hbracket
   simp only [conjCovFun_apply]
-  rw [show (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
+  rw [show (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
         (mfderiv I I (⇑Φ) x (X x)) =
-      (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
+      (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
         (Diffeomorph.pushforward Φ X (Φ x)) from by rw [hpfX]]
-  rw [show (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
+  rw [show (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
         (mfderiv I I (⇑Φ) x (Y x)) =
-      (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
+      (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
         (Diffeomorph.pushforward Φ Y (Φ x)) from by rw [hpfY]]
-  set A := (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
+  set A := (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
     (Diffeomorph.pushforward Φ X (Φ x)) with hA_def
-  set B := (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
+  set B := (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
     (Diffeomorph.pushforward Φ Y (Φ x)) with hB_def
   have hAB : A - B = VectorField.mlieBracket I (Diffeomorph.pushforward Φ X)
       (Diffeomorph.pushforward Φ Y) (Φ x) := hTF_g
@@ -249,7 +249,7 @@ private lemma conjCovFun_metric_compatible
         = (fun b' : M => g.inner b' (Diffeomorph.pushforward Φ Y b')
             (Diffeomorph.pushforward Φ Z b')) ∘ (⇑Φ) from hfun_eq]
   rw [h_chain]
-  have hMC_g : IsMetricCompatible (LeviCivita (I := I) g) g :=
+  have hMC_g : IsMetricCompatible (leviCivitaConnection (I := I) g) g :=
     LeviCivita_isMetricCompatible (I := I) g
   have hMC_at := hMC_g.apply hPushY hPushZ (mfderiv I I (⇑Φ) x v)
   change (mfderiv I 𝓘(ℝ) (fun b' : M => g.inner b'
@@ -259,13 +259,13 @@ private lemma conjCovFun_metric_compatible
         (Diffeomorph.pullbackMetric g Φ).inner x (Y x) (conjCovFun g Φ Z x v)
   rw [hMC_at]
   have hrhs1 : (Diffeomorph.pullbackMetric g Φ).inner x (conjCovFun g Φ Y x v) (Z x)
-      = g.inner (Φ x) ((LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
+      = g.inner (Φ x) ((leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
           (mfderiv I I (⇑Φ) x v)) (Diffeomorph.pushforward Φ Z (Φ x)) := by
     change Diffeomorph.pullbackInner g Φ x (conjCovFun g Φ Y x v) (Z x) = _
     unfold Diffeomorph.pullbackInner
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
     have h1 : mfderiv I I (⇑Φ) x (conjCovFun g Φ Y x v)
-        = (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
+        = (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
             (mfderiv I I (⇑Φ) x v) := by
       simp only [conjCovFun_apply]
       exact mfderiv_apply_inverseMfderivAtImage (I := I) Φ x _
@@ -274,7 +274,7 @@ private lemma conjCovFun_metric_compatible
     rw [h1, h2]
   have hrhs2 : (Diffeomorph.pullbackMetric g Φ).inner x (Y x) (conjCovFun g Φ Z x v)
       = g.inner (Φ x) (Diffeomorph.pushforward Φ Y (Φ x))
-          ((LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ x)
+          ((leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ x)
             (mfderiv I I (⇑Φ) x v)) := by
     change Diffeomorph.pullbackInner g Φ x (Y x) (conjCovFun g Φ Z x v) = _
     unfold Diffeomorph.pullbackInner
@@ -282,7 +282,7 @@ private lemma conjCovFun_metric_compatible
     have h1 : mfderiv I I (⇑Φ) x (Y x) = Diffeomorph.pushforward Φ Y (Φ x) :=
       (Diffeomorph.pushforward_image (I := I) Φ Y x).symm
     have h2 : mfderiv I I (⇑Φ) x (conjCovFun g Φ Z x v)
-        = (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ x)
+        = (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ x)
             (mfderiv I I (⇑Φ) x v) := by
       simp only [conjCovFun_apply]
       exact mfderiv_apply_inverseMfderivAtImage (I := I) Φ x _
@@ -299,9 +299,9 @@ private lemma conjCovFun_eq_LeviCivita_pullback
     (hY : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (Y y) : TangentBundle I M)) x) :
     conjCovFun g Φ Y x (X x)
-      = (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun Y x (X x) := by
+      = (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun Y x (X x) := by
   set cov₁ := fun (W : ∀ y : M, TangentSpace I y) (y : M) => conjCovFun g Φ W y with hcov₁_def
-  set cov₂ := (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun with hcov₂_def
+  set cov₂ := (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun with hcov₂_def
   have hTF₁ : ∀ ⦃A B : ∀ y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDifferentiableAt I I.tangent
         (fun z : M => (TotalSpace.mk' E z (A z) : TangentBundle I M)) y →
@@ -338,15 +338,15 @@ theorem LeviCivita_covariantDerivative_pullback_pointwise
     (hX : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (X y) : TangentBundle I M)) x) :
     mfderiv I I (⇑Φ) x
-        ((LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun X x v)
-      = (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
+        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun X x v)
+      = (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ X) (Φ x)
           (mfderiv I I (⇑Φ) x v) := by
   obtain ⟨V, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x v
   have hV_mdiff : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (V y) : TangentBundle I M)) x :=
     V.mdifferentiableAt
-  have hKey : (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun X x (V x)
+  have hKey : (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun X x (V x)
       = conjCovFun g Φ X x (V x) :=
     (conjCovFun_eq_LeviCivita_pullback (I := I) g Φ hV_mdiff hX).symm
   rw [show v = V x from hVx.symm] at *

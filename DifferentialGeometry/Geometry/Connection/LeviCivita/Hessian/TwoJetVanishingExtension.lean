@@ -63,7 +63,7 @@ private lemma LeviCivita_covApply_linExt_firstLayer_pointwise
     (g : SmoothRiemannianMetric I M) (x₀ : M) (w v : TangentSpace I x₀)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) x₀)
     (hb1 : (linExtBump (I := I) x₀ : M → ℝ) =ᶠ[𝓝 b] (fun _ => (1 : ℝ))) :
-    (LeviCivita (I := I) g).toFun (linearExtensionTangent (I := I) x₀ w) b
+    (leviCivitaConnection (I := I) g).toFun (linearExtensionTangent (I := I) x₀ w) b
         (linearExtensionTangent (I := I) x₀ v b) =
       trivFromE (I := I) x₀ b
         (christoffelCorrection (I := I) g x₀ b (tangentCoord (I := I) x₀ w)
@@ -75,7 +75,8 @@ private lemma LeviCivita_covApply_linExt_firstLayer_pointwise
   have hconst := chartE_section_repr_linExt_eventuallyEq_const_at (I := I) x₀ w hb1 hbbase
   have hWat : MDiffAt (T% (linearExtensionTangent (I := I) x₀ w)) b :=
     (linearExtensionTangent_smooth (I := I) x₀ w).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x₀ hb hWat
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    LeviCivita_chart_apply (I := I) g x₀ hb hWat
     (linearExtensionTangent (I := I) x₀ v b)]
   rw [chartLeviCivita_apply (I := I) g x₀ (linearExtensionTangent (I := I) x₀ w) hb
     (linearExtensionTangent (I := I) x₀ v b)]
@@ -112,7 +113,7 @@ omit [SigmaCompactSpace M] in
 private lemma chartE_section_repr_covApply_linExt_eventuallyEq
     (g : SmoothRiemannianMetric I M) (x₀ : M) (v w : TangentSpace I x₀) :
     (chartESectionRepr (I := I) x₀
-        (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
           (linearExtensionTangent (I := I) x₀ v) (linearExtensionTangent (I := I) x₀ w))
         ∘ (extChartAt I x₀).symm)
       =ᶠ[𝓝 (extChartAt I x₀ x₀)]
@@ -391,8 +392,8 @@ omit [SigmaCompactSpace M] in
 theorem covApply_covApply_linearExtensionTangent_basepoint_eq
     (g : SmoothRiemannianMetric I M) (x₀ : M) (w : TangentSpace I x₀)
     (v : TangentSpace I x₀) :
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ v)
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ v)
           (linearExtensionTangent (I := I) x₀ w)) x₀
         (linearExtensionTangent (I := I) x₀ v x₀) =
       trivFromE (I := I) x₀ x₀
@@ -413,6 +414,9 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
                 chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
                 chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_isContMDiff (I := I) g
   set B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
   set Γ := chartChristoffel (I := I) g x₀
   set c := extChartAt I x₀ x₀
@@ -420,7 +424,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   set V : E := tangentCoord (I := I) x₀ v with hV_def
   set W : E := tangentCoord (I := I) x₀ w with hW_def
   set S : Π b : M, TangentSpace I b :=
-    DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+    DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
       (linearExtensionTangent (I := I) x₀ v)
       (linearExtensionTangent (I := I) x₀ w) with hS_def
   have hLv1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
@@ -428,7 +432,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact linearExtensionTangent_smooth (I := I) x₀ w
   have hS_at : MDiffAt (T% S) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g)
       (linearExtensionTangent_smooth (I := I) x₀ v) hLv1
   have hx₀_good : x₀ ∈ chartLeviCivitaGoodSet (I := I) x₀ :=
@@ -439,7 +443,8 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   have hLv_x₀ : linearExtensionTangent (I := I) x₀ v x₀ = v :=
     linearExtensionTangent_eq (I := I) x₀ v
   rw [hLv_x₀]
-  rw [LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at v]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at v]
   rw [chartLeviCivita_apply (I := I) g x₀ S hx₀_good v]
   rw [trivToE_self_apply (I := I) x₀ v]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ v]
@@ -633,7 +638,7 @@ omit [SigmaCompactSpace M] in
 theorem covApply_polyCoordExtensionTangent_basepoint_eq
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀) :
-    (LeviCivita (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) x₀ u =
+    (leviCivitaConnection (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) x₀ u =
       trivFromE (I := I) x₀ x₀
         (fderiv ℝ (fun y : E => P (y - extChartAt I x₀ x₀)) (extChartAt I x₀ x₀)
             (tangentCoord (I := I) x₀ u) +
@@ -643,7 +648,8 @@ theorem covApply_polyCoordExtensionTangent_basepoint_eq
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)
   have hMDiff : MDiffAt (T% (polyCoordExtensionTangent (I := I) x₀ P)) x₀ :=
     (polyCoordExtensionTangent_smooth (I := I) x₀ hP).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x₀ hself hMDiff u]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    LeviCivita_chart_apply (I := I) g x₀ hself hMDiff u]
   rw [chartLeviCivita_apply (I := I) g x₀ (polyCoordExtensionTangent (I := I) x₀ P) hself u]
   have hfd :
       fderiv ℝ (chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P)
@@ -667,7 +673,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
     (u : TangentSpace I x₀)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) x₀)
     (hb1 : (linExtBump (I := I) x₀ : M → ℝ) =ᶠ[𝓝 b] (fun _ => (1 : ℝ))) :
-    (LeviCivita (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) b
+    (leviCivitaConnection (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) b
         (linearExtensionTangent (I := I) x₀ u b) =
       trivFromE (I := I) x₀ b
         (fderiv ℝ P (extChartAt I x₀ b - extChartAt I x₀ x₀) (tangentCoord (I := I) x₀ u) +
@@ -685,7 +691,8 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
   have hb_source : b ∈ φ.source := chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
   have hCat : MDiffAt (T% (polyCoordExtensionTangent (I := I) x₀ P)) b :=
     (polyCoordExtensionTangent_smooth (I := I) x₀ hP).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x₀ hb hCat (linearExtensionTangent (I := I) x₀ u b)]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    LeviCivita_chart_apply (I := I) g x₀ hb hCat (linearExtensionTangent (I := I) x₀ u b)]
   rw [chartLeviCivita_apply (I := I) g x₀ (polyCoordExtensionTangent (I := I) x₀ P) hb
     (linearExtensionTangent (I := I) x₀ u b)]
   have hev :
@@ -751,7 +758,7 @@ private lemma chartE_section_repr_covApply_polyCoordExt_eventuallyEq
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀) :
     (chartESectionRepr (I := I) x₀
-        (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
           (linearExtensionTangent (I := I) x₀ u)
           (polyCoordExtensionTangent (I := I) x₀ P)) ∘ (extChartAt I x₀).symm)
       =ᶠ[𝓝 (extChartAt I x₀ x₀)]
@@ -829,8 +836,8 @@ omit [SigmaCompactSpace M] in
 private lemma covApply_covApply_polyCoordExt_basepoint_reduce
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀) :
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (polyCoordExtensionTangent (I := I) x₀ P)) x₀ u =
       trivFromE (I := I) x₀ x₀
         (fderiv ℝ (innerReprPoly (I := I) g x₀ P u) (extChartAt I x₀ x₀)
@@ -838,10 +845,13 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
           christoffelCorrection (I := I) g x₀ x₀
             (innerReprPoly (I := I) g x₀ P u (extChartAt I x₀ x₀)) u) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_isContMDiff (I := I) g
   set φ := extChartAt I x₀ with hφ_def
   set c := extChartAt I x₀ x₀ with hc_def
   set S : Π b : M, TangentSpace I b :=
-    DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+    DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
       (linearExtensionTangent (I := I) x₀ u)
       (polyCoordExtensionTangent (I := I) x₀ P) with hS_def
   have hC1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
@@ -849,7 +859,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact polyCoordExtensionTangent_smooth (I := I) x₀ hP
   have hS_at : MDiffAt (T% S) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g)
       (linearExtensionTangent_smooth (I := I) x₀ u) hC1
   have hx₀_good : x₀ ∈ chartLeviCivitaGoodSet (I := I) x₀ :=
@@ -857,7 +867,8 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
   have hx₀source_ext : x₀ ∈ φ.source := by
     rw [hφ_def, extChartAt_source_eq_chartAt_source]; exact mem_chart_source H x₀
   have hev := chartE_section_repr_covApply_polyCoordExt_eventuallyEq (I := I) g x₀ hP u
-  rw [LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at u]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at u]
   rw [chartLeviCivita_apply (I := I) g x₀ S hx₀_good u]
   rw [trivToE_self_apply (I := I) x₀ u]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ u]
@@ -1370,11 +1381,11 @@ private lemma exists_jetCancelQuadraticCoeff
     (g : SmoothRiemannianMetric I M) (x₀ : M) (v : TangentSpace I x₀) :
     ∃ Qbil : E →L[ℝ] E →L[ℝ] E,
       ∀ u : TangentSpace I x₀,
-        (LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+        (leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
               (polyCoordExtensionTangent (I := I) x₀ (jetCancelPoly (I := I) g x₀ v Qbil))) x₀ u =
-          -((LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+          -((leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
               (linearExtensionTangent (I := I) x₀ v)) x₀ u) := by
   classical
   set V : E := tangentCoord (I := I) x₀ v with hV
@@ -1420,11 +1431,11 @@ private lemma exists_jetCancelQuadraticCoeff
   rw [show Qbil U U + Cterm + Cterm = Qbil U U + (2 : ℝ) • Cterm from by
     rw [add_assoc, ← two_smul ℝ Cterm]]
   rw [map_add, map_smul]
-  rw [show (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+  rw [show (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (linearExtensionTangent (I := I) x₀ v)) x₀ u =
-      (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+      (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (linearExtensionTangent (I := I) x₀ v)) x₀ (linearExtensionTangent (I := I) x₀ u x₀)
             from by
     rw [linearExtensionTangent_eq (I := I) x₀ u]]
@@ -1455,13 +1466,13 @@ theorem exists_linExtJetCancellingCorrection
     ∃ C : Π b : M, TangentSpace I b,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% C) ∧
       C x₀ = 0 ∧
-      (∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun C x₀ u =
-        -((LeviCivita (I := I) g).toFun (linearExtensionTangent (I := I) x₀ v) x₀ u)) ∧
+      (∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun C x₀ u =
+        -((leviCivitaConnection (I := I) g).toFun (linearExtensionTangent (I := I) x₀ v) x₀ u)) ∧
       (∀ u : TangentSpace I x₀,
-        (LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u) C) x₀ u =
-          -((LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+        (leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u) C) x₀ u =
+          -((leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
               (linearExtensionTangent (I := I) x₀ v)) x₀ u)) := by
   classical
   obtain ⟨Qbil, hQbil⟩ := exists_jetCancelQuadraticCoeff (I := I) g x₀ v
@@ -1496,12 +1507,15 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
     ∃ W : Π b : M, TangentSpace I b,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) ∧
       W x₀ = v ∧
-      (∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun W x₀ u = 0) ∧
+      (∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun W x₀ u = 0) ∧
       (∀ u : TangentSpace I x₀,
-        (LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u) W) x₀ u =
+        (leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u) W) x₀ u =
               0) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_isContMDiff (I := I) g
   obtain ⟨C, hC_sm, hC_x, hC_grad, hC_hess⟩ :=
     exists_linExtJetCancellingCorrection (I := I) g x₀ v
   refine ⟨fun b => linearExtensionTangent (I := I) x₀ v b + C b, ?_, ?_, ?_, ?_⟩
@@ -1512,18 +1526,18 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
     have hLv : MDiffAt (T% (linearExtensionTangent (I := I) x₀ v)) x₀ :=
       (linearExtensionTangent_smooth (I := I) x₀ v).mdifferentiableAt (by norm_num)
     have hCd : MDiffAt (T% C) x₀ := hC_sm.mdifferentiableAt (by norm_num)
-    have hadd := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add hLv hCd
+    have hadd := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add hLv hCd
       (Set.mem_univ x₀)
     rw [show (fun b => linearExtensionTangent (I := I) x₀ v b + C b) =
         linearExtensionTangent (I := I) x₀ v + C from rfl, hadd]
     rw [add_apply]
     rw [hC_grad u, add_neg_cancel]
   · intro u
-    have hsplit : covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+    have hsplit : covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (fun b => linearExtensionTangent (I := I) x₀ v b + C b) =
-        covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+        covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
             (linearExtensionTangent (I := I) x₀ v) +
-          covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u) C := by
+          covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u) C := by
       funext b
       have hLvb : MDiffAt (T% (linearExtensionTangent (I := I) x₀ v)) b :=
         (linearExtensionTangent_smooth (I := I) x₀ v).mdifferentiableAt (by norm_num)
@@ -1531,7 +1545,7 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
       simp only [DifferentialGeometry.Geometry.Curvature.covApply_apply, Pi.add_apply]
       rw [show (fun b => linearExtensionTangent (I := I) x₀ v b + C b) =
           linearExtensionTangent (I := I) x₀ v + C from rfl]
-      rw [(LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add
+      rw [(leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add
         hLvb hCb (Set.mem_univ b)]
       rfl
     rw [hsplit]
@@ -1542,17 +1556,17 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
     have hC1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% C) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by rw [ENat.coe_top_add_one]]
       exact hC_sm
-    have hBLv : MDiffAt (T% (covApply (LeviCivita (I := I) g)
+    have hBLv : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g)
         (linearExtensionTangent (I := I) x₀ u) (linearExtensionTangent (I := I) x₀ v))) x₀ :=
-      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
         (I := I) g)
         (linearExtensionTangent_smooth (I := I) x₀ u) hLu1
-    have hBC : MDiffAt (T% (covApply (LeviCivita (I := I) g)
+    have hBC : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g)
         (linearExtensionTangent (I := I) x₀ u) C)) x₀ :=
-      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
         (I := I) g)
         (linearExtensionTangent_smooth (I := I) x₀ u) hC1
-    have hadd := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add hBLv hBC
+    have hadd := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add hBLv hBC
       (Set.mem_univ x₀)
     rw [hadd, add_apply]
     rw [hC_hess u, add_neg_cancel]
@@ -1563,13 +1577,16 @@ omit [SigmaCompactSpace M] in
 theorem covApply_covApply_eq_linExt_of_covApply_zero
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     {W : Π b : M, TangentSpace I b} (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
-    (hgrad : ∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun W x₀ u = 0)
+    (hgrad : ∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun W x₀ u = 0)
     {Y : Π b : M, TangentSpace I b} (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y W) x₀ (Y x₀) =
-      (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ (Y x₀)) W) x₀
+    (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y W) x₀ (Y x₀) =
+      (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ (Y x₀)) W) x₀
         (Y x₀) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_isContMDiff (I := I) g
   set Z : Π b : M, TangentSpace I b := linearExtensionTangent (I := I) x₀ (Y x₀) with hZ_def
   have hZ_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z) :=
     linearExtensionTangent_smooth (I := I) x₀ (Y x₀)
@@ -1579,8 +1596,8 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
   have hD_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% D) := by
     have := hY.sub_section hZ_sm
     simpa [hD_def, Pi.sub_apply] using this
-  have hsplit : covApply (LeviCivita (I := I) g) Y W =
-      covApply (LeviCivita (I := I) g) Z W + covApply (LeviCivita (I := I) g) D W := by
+  have hsplit : covApply (leviCivitaConnection (I := I) g) Y W =
+      covApply (leviCivitaConnection (I := I) g) Z W + covApply (leviCivitaConnection (I := I) g) D W := by
     funext b
     simp only [DifferentialGeometry.Geometry.Curvature.covApply_apply, Pi.add_apply, hD_def]
     rw [map_sub]
@@ -1588,42 +1605,42 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
   have hW1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% W) := by
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact hW
-  have hBZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) Z W)) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+  have hBZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Z W)) x₀ :=
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g) hZ_sm hW1
-  have hBD : MDiffAt (T% (covApply (LeviCivita (I := I) g) D W)) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+  have hBD : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) D W)) x₀ :=
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g) hD_sm hW1
-  have hadd := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add hBZ hBD (Set.mem_univ x₀)
+  have hadd := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add hBZ hBD (Set.mem_univ x₀)
   rw [hsplit]
   rw [hadd]
   rw [add_apply]
-  have hDvanish : (LeviCivita (I := I) g).toFun
-      (covApply (LeviCivita (I := I) g) D W) x₀ (Y x₀) = 0 := by
+  have hDvanish : (leviCivitaConnection (I := I) g).toFun
+      (covApply (leviCivitaConnection (I := I) g) D W) x₀ (Y x₀) = 0 := by
     have hτ_sm : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
         (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
           (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) x
-          ((LeviCivita (I := I) g).toFun W x)) := by
+          ((leviCivitaConnection (I := I) g).toFun W x)) := by
       rw [← contMDiffOn_univ]
       refine LeviCivita_section_contMDiffOn_univ (I := I) g ?_
       rw [ENat.coe_top_add_one]
       exact hW.contMDiffOn
     set τ : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x⟯ :=
-      ⟨fun x => (LeviCivita (I := I) g).toFun W x, hτ_sm⟩ with hτ_def
+      ⟨fun x => (leviCivitaConnection (I := I) g).toFun W x, hτ_sm⟩ with hτ_def
     set Dsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := ⟨D, hD_sm⟩ with hDsec_def
     have hleib := HomConnection.homBundleCovariantDerivative_apply
       (I := I) (M := M) (E_U := E) (U := (TangentSpace I : M → Type _)) (F := E)
-      (V := (TangentSpace I : M → Type _)) (LeviCivita (I := I) g) (LeviCivita (I := I) g)
+      (V := (TangentSpace I : M → Type _)) (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
       τ Dsec x₀ (Y x₀)
     rw [show (Dsec : Π b : M, TangentSpace I b) x₀ = 0 from hD_x] at hleib
     rw [ContinuousLinearMap.map_zero] at hleib
     have hτD : (fun y => (τ : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x) y
           ((Dsec : Π b : M, TangentSpace I b) y)) =
-        covApply (LeviCivita (I := I) g) D W := by
+        covApply (leviCivitaConnection (I := I) g) D W := by
       funext y; rfl
     rw [hτD] at hleib
     have hτterm : (τ : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x) x₀
-          ((LeviCivita (I := I) g) (Dsec : Π b : M, TangentSpace I b) x₀ (Y x₀)) = 0 :=
+          ((leviCivitaConnection (I := I) g) (Dsec : Π b : M, TangentSpace I b) x₀ (Y x₀)) = 0 :=
       hgrad _
     rw [hτterm, sub_zero] at hleib
     exact hleib.symm
@@ -1637,9 +1654,9 @@ theorem exists_twoJetVanishing_tangentExtension
     ∃ W : Π b : M, TangentSpace I b,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) ∧
       W x₀ = v ∧
-      (∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun W x₀ u = 0) ∧
+      (∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun W x₀ u = 0) ∧
       (∀ Y : Π b : M, TangentSpace I b, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) →
-        (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y W) x₀ (Y x₀) = 0) := by
+        (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y W) x₀ (Y x₀) = 0) := by
   obtain ⟨W, hW_sm, hW_x, hW_grad, hW_linHess⟩ :=
     exists_linExtTwoJetVanishing_tangentExtension (I := I) g x₀ v
   refine ⟨W, hW_sm, hW_x, hW_grad, fun Y hY => ?_⟩

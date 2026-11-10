@@ -32,14 +32,14 @@ omit [SigmaCompactSpace M] in
 theorem metricField_totalRegularized2
     (g₁ g₂ : SmoothRiemannianMetric I M) :
     Tensor0SBundle.TotalNabla0SRegular (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-      (LeviCivita (I := I) g₂)
+      (leviCivitaConnection (I := I) g₂)
       (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-        (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+        (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
         (metricField_totalRegularized (I := I) g₁ g₂)) :=
-  Tensor0SBundle.totalNabla0S_regularity (I := I) 3 (LeviCivita (I := I) g₂)
+  Tensor0SBundle.totalNabla0S_regularity (I := I) 3 (leviCivitaConnection (I := I) g₂)
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₂)
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-      (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
       (metricField_totalRegularized (I := I) g₁ g₂))
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -51,41 +51,41 @@ theorem nablaMetric_combo_extDeriv2
     (x : M) :
     mvfderiv (I := I)
         (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-          (LeviCivita (I := I) g₂) (V 0)
+          (leviCivitaConnection (I := I) g₂) (V 0)
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂)) p
           (fun q : Fin 3 => V q.succ p)) x (W x) =
       Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-          (LeviCivita (I := I) g₂) W
+          (leviCivitaConnection (I := I) g₂) W
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x
           (fun a : Fin 4 => V a x) +
         ∑ a : Fin 4,
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x
             (Function.update (fun b : Fin 4 => V b x) a
-              (((LeviCivita (I := I) g₂) (fun p : M => V a p) x) (W x))) := by
+              (((leviCivitaConnection (I := I) g₂) (fun p : M => V a p) x) (W x))) := by
   classical
   set α := Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-    (LeviCivita (I := I) g₂)
+    (leviCivitaConnection (I := I) g₂)
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-      (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
       (metricField_totalRegularized (I := I) g₁ g₂))
     (metricField_totalRegularized2 (I := I) g₁ g₂) with hαdef
   have hbridge : (fun p : M => α p (fun a : Fin 4 => V a p)) =
       (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-        (LeviCivita (I := I) g₂) (V 0)
+        (leviCivitaConnection (I := I) g₂) (V 0)
         (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-          (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+          (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
           (metricField_totalRegularized (I := I) g₁ g₂)) p
         (fun q : Fin 3 => V q.succ p)) := by
     funext p
@@ -95,7 +95,7 @@ theorem nablaMetric_combo_extDeriv2
         (Fin.cons_self_tail (fun a : Fin 4 => V a p)).symm,
       Tensor0SBundle.totalNabla0SFun_apply_section]
   rw [Tensor0SBundle.nabla0SFun_eval_smooth_slots (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (LeviCivita (I := I) g₂) W V α x, hbridge]
+    (leviCivitaConnection (I := I) g₂) W V α x, hbridge]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -109,114 +109,120 @@ theorem connectionDifference_koszul_deriv2
     mvfderiv (I := I)
         (fun p : M => 2 * g₁.inner p (covDerivConnectionDifference (I := I) g₂ g₁ W X Y p) (Z p)) x (V x) =
       (Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-          (LeviCivita (I := I) g₂) V
+          (leviCivitaConnection (I := I) g₂) V
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x ![W x, X x, Y x, Z x] +
         ∑ a : Fin 4,
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x
             (Function.update
               (fun b : Fin 4 =>
                 ((![W, X, Y, Z] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
                     (TangentSpace I : M → Type _)) b) x) a
-              (((LeviCivita (I := I) g₂)
+              (((leviCivitaConnection (I := I) g₂)
                   (fun p : M =>
                     ((![W, X, Y, Z] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
                       (TangentSpace I : M → Type _)) a) p) x) (V x)))) +
       (Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-          (LeviCivita (I := I) g₂) V
+          (leviCivitaConnection (I := I) g₂) V
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x ![W x, Y x, X x, Z x] +
         ∑ a : Fin 4,
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x
             (Function.update
               (fun b : Fin 4 =>
                 ((![W, Y, X, Z] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
                     (TangentSpace I : M → Type _)) b) x) a
-              (((LeviCivita (I := I) g₂)
+              (((leviCivitaConnection (I := I) g₂)
                   (fun p : M =>
                     ((![W, Y, X, Z] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
                       (TangentSpace I : M → Type _)) a) p) x) (V x)))) -
       (Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-          (LeviCivita (I := I) g₂) V
+          (leviCivitaConnection (I := I) g₂) V
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x ![W x, Z x, X x, Y x] +
         ∑ a : Fin 4,
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂))
             (metricField_totalRegularized2 (I := I) g₁ g₂)) x
             (Function.update
               (fun b : Fin 4 =>
                 ((![W, Z, X, Y] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
                     (TangentSpace I : M → Type _)) b) x) a
-              (((LeviCivita (I := I) g₂)
+              (((leviCivitaConnection (I := I) g₂)
                   (fun p : M =>
                     ((![W, Z, X, Y] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
                       (TangentSpace I : M → Type _)) a) p) x) (V x)))) -
       2 * (Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂) V
+            (leviCivitaConnection (I := I) g₂) V
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) x
             ![W x,
-              (CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x)
+              (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x)
                 (Y x) (X x), Z x] +
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂)) x
-            ![((LeviCivita (I := I) g₂) (fun p : M => W p) x) (V x),
-              (CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x)
+            ![((leviCivitaConnection (I := I) g₂) (fun p : M => W p) x) (V x),
+              (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x)
                 (Y x) (X x), Z x] +
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂)) x
             ![W x,
-              ((LeviCivita (I := I) g₂)
+              ((leviCivitaConnection (I := I) g₂)
                 (fun p : M =>
-                  (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-                    (LeviCivita (I := I) g₂) p) (Y p) (X p)) x) (V x), Z x] +
+                  (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₂) p) (Y p) (X p)) x) (V x), Z x] +
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂)) x
             ![W x,
-              (CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x)
-                (Y x) (X x), ((LeviCivita (I := I) g₂) (fun p : M => Z p) x) (V x)]) := by
+              (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x)
+                (Y x) (X x), ((leviCivitaConnection (I := I) g₂) (fun p : M => Z p) x) (V x)]) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g₁) ∞ :=
+    LeviCivita_isContMDiff (I := I) g₁
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g₂) ∞ :=
+    LeviCivita_isContMDiff (I := I) g₂
   have hAsm : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+      (T% (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
         (fun b => X b) (fun b => Y b))) :=
-    diffSec_contMDiff (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁) X.contMDiff
+    diffSec_contMDiff (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁) X.contMDiff
       (by rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by rw [ENat.coe_top_add_one]]
           exact Y.contMDiff)
   set Adiff : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    ContMDiffSection.mk (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+    ContMDiffSection.mk (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
       (fun b => X b) (fun b => Y b)) hAsm with hAdiff
-  have hDA : ∀ p : M, (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-      (LeviCivita (I := I) g₂) p) (Y p) (X p) = Adiff p := fun _ => rfl
+  have hDA : ∀ p : M, (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) p) (Y p) (X p) = Adiff p := fun _ => rfl
   have e4x : ∀ (a b c d : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
       (fun i : Fin 4 => ((![a, b, c, d] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _)) i) x) = ![a x, b x, c x, d x] := by
@@ -241,22 +247,22 @@ theorem connectionDifference_koszul_deriv2
         (TangentSpace I : M → Type _)),
       MDifferentiableAt I 𝓘(ℝ, ℝ)
         (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-          (LeviCivita (I := I) g₂) (Vt 0)
+          (leviCivitaConnection (I := I) g₂) (Vt 0)
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂)) p (fun q : Fin 3 => Vt q.succ p)) x := by
     intro Vt
     have hbr : (fun p : M =>
           Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂)
+            (leviCivitaConnection (I := I) g₂)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) (metricField_totalRegularized2 (I := I) g₁ g₂) p
             (fun a : Fin 4 => Vt a p))
         = (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂) (Vt 0)
+            (leviCivitaConnection (I := I) g₂) (Vt 0)
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) p (fun q : Fin 3 => Vt q.succ p)) := by
       funext p
       rw [Tensor0SBundle.totalNabla0S_apply,
@@ -270,15 +276,15 @@ theorem connectionDifference_koszul_deriv2
         (TangentSpace I : M → Type _)),
       MDifferentiableAt I 𝓘(ℝ, ℝ)
         (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-          (LeviCivita (I := I) g₂) (Vt 0) (Tensor0SBundle.metricTensorField (I := I) g₁) p
+          (leviCivitaConnection (I := I) g₂) (Vt 0) (Tensor0SBundle.metricTensorField (I := I) g₁) p
           (fun q : Fin 2 => Vt q.succ p)) x := by
     intro Vt
     have hbr : (fun p : M =>
           Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂) p (fun a : Fin 3 => Vt a p))
         = (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Vt 0) (Tensor0SBundle.metricTensorField (I := I) g₁) p
+            (leviCivitaConnection (I := I) g₂) (Vt 0) (Tensor0SBundle.metricTensorField (I := I) g₁) p
             (fun q : Fin 2 => Vt q.succ p)) := by
       funext p
       rw [Tensor0SBundle.totalNabla0S_apply,
@@ -290,19 +296,19 @@ theorem connectionDifference_koszul_deriv2
       (I := I) (M := M) _ Vt x).mdifferentiableAt (by simp)
   have hV4 : ∀ (a b c d : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
       (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-          (LeviCivita (I := I) g₂)
+          (leviCivitaConnection (I := I) g₂)
           ((![a, b, c, d] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
             (TangentSpace I : M → Type _)) 0)
           (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+            (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
             (metricField_totalRegularized (I := I) g₁ g₂)) p
           (fun q : Fin 3 =>
             (![a, b, c, d] : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
               (TangentSpace I : M → Type _)) q.succ p))
         = (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂) a
+            (leviCivitaConnection (I := I) g₂) a
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) p ![b p, c p, d p]) := by
     intro a b c d; funext p
     have hs : (fun q : Fin 3 =>
@@ -312,14 +318,14 @@ theorem connectionDifference_koszul_deriv2
     rw [hs, Matrix.cons_val_zero]
   have hV3 : ∀ (a b c : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
       (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-          (LeviCivita (I := I) g₂)
+          (leviCivitaConnection (I := I) g₂)
           ((![a, b, c] : Fin 3 → ContMDiffSection I E (∞ : WithTop ℕ∞)
             (TangentSpace I : M → Type _)) 0) (Tensor0SBundle.metricTensorField (I := I) g₁) p
           (fun q : Fin 2 =>
             (![a, b, c] : Fin 3 → ContMDiffSection I E (∞ : WithTop ℕ∞)
               (TangentSpace I : M → Type _)) q.succ p))
         = (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) a (Tensor0SBundle.metricTensorField (I := I) g₁) p
+            (leviCivitaConnection (I := I) g₂) a (Tensor0SBundle.metricTensorField (I := I) g₁) p
             ![b p, c p]) := by
     intro a b c; funext p
     have hs : (fun q : Fin 2 =>
@@ -348,45 +354,45 @@ theorem connectionDifference_koszul_deriv2
     exact eq_sub_of_add_eq h.symm
   have hMD4' : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun p : M => (2 : ℝ) * Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-        (LeviCivita (I := I) g₂) W (Tensor0SBundle.metricTensorField (I := I) g₁) p
+        (leviCivitaConnection (I := I) g₂) W (Tensor0SBundle.metricTensorField (I := I) g₁) p
         ![Adiff p, Z p]) x :=
     (mdifferentiableAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) (c := (2 : ℝ))).mul hMD4
   rw [show (fun p : M =>
         Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂) W
+            (leviCivitaConnection (I := I) g₂) W
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) p ![X p, Y p, Z p]
           + Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂) W
+            (leviCivitaConnection (I := I) g₂) W
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) p ![Y p, X p, Z p]
           - Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-            (LeviCivita (I := I) g₂) W
+            (leviCivitaConnection (I := I) g₂) W
             (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+              (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
               (metricField_totalRegularized (I := I) g₁ g₂)) p ![Z p, X p, Y p]
           - 2 * Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-            (LeviCivita (I := I) g₂) W (Tensor0SBundle.metricTensorField (I := I) g₁) p
+            (leviCivitaConnection (I := I) g₂) W (Tensor0SBundle.metricTensorField (I := I) g₁) p
             ![Adiff p, Z p])
         = (((fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-              (LeviCivita (I := I) g₂) W
+              (leviCivitaConnection (I := I) g₂) W
               (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-                (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
                 (metricField_totalRegularized (I := I) g₁ g₂)) p ![X p, Y p, Z p])
             + (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-              (LeviCivita (I := I) g₂) W
+              (leviCivitaConnection (I := I) g₂) W
               (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-                (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
                 (metricField_totalRegularized (I := I) g₁ g₂)) p ![Y p, X p, Z p]))
             - (fun p : M => Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-              (LeviCivita (I := I) g₂) W
+              (leviCivitaConnection (I := I) g₂) W
               (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-                (LeviCivita (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
+                (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁)
                 (metricField_totalRegularized (I := I) g₁ g₂)) p ![Z p, X p, Y p]))
           - (fun p : M => 2 * Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-              (LeviCivita (I := I) g₂) W (Tensor0SBundle.metricTensorField (I := I) g₁) p
+              (leviCivitaConnection (I := I) g₂) W (Tensor0SBundle.metricTensorField (I := I) g₁) p
               ![Adiff p, Z p]) from rfl,
     hsub' ((hMD1.add hMD2).sub hMD3) hMD4',
     hsub' (hMD1.add hMD2) hMD3, mvfderiv_add hMD1 hMD2,
