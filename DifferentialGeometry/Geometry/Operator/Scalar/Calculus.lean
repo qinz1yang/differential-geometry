@@ -446,23 +446,9 @@ theorem gradientFun_rpow
     (hpos : 0 < f x) :
     gradientFun (I := I) g (fun y : M => f y ^ p) x =
       (p * f x ^ (p - 1)) • gradientFun (I := I) g f x := by
-  apply metricFlatLinear_injective (I := I) g x
-  ext v
-  have hrpow := mvfderiv_rpow (I := I) (f := f) p v hf hpos
-  have hfinner :
-      mvfderiv (I := I) f x v =
-        g.inner x (gradientFun (I := I) g f x) v := by
-    exact (inner_gradientFun (I := I) g f x v).symm
-  calc
-    metricFlatLinear (I := I) g x
-        (gradientFun (I := I) g (fun y : M => f y ^ p) x) v =
-        (p * f x ^ (p - 1)) *
-          g.inner x (gradientFun (I := I) g f x) v := by
-          rw [metricFlatLinear_apply, inner_gradientFun]
-          rw [hrpow, hfinner]
-    _ = metricFlatLinear (I := I) g x
-        ((p * f x ^ (p - 1)) • gradientFun (I := I) g f x) v := by
-          simp [metricFlatLinear_apply]
+  have h := gradientFun_comp (I := I) g
+    (Real.differentiableAt_rpow_const_of_ne p hpos.ne') hf
+  simpa only [(Real.hasDerivAt_rpow_const (p := p) (Or.inl hpos.ne')).deriv] using h
 
 theorem gradientFun_log
     (g : SmoothRiemannianMetric I M)
@@ -471,32 +457,8 @@ theorem gradientFun_log
     (hpos : 0 < f x) :
     gradientFun (I := I) g (fun y : M => Real.log (f y)) x =
       (f x)⁻¹ • gradientFun (I := I) g f x := by
-  apply metricFlatLinear_injective (I := I) g x
-  ext v
-  let coeff : Real := (f x)⁻¹
-  have hlog_ext :
-      mvfderiv (I := I) (fun y : M => Real.log (f y)) x v =
-        coeff * mvfderiv (I := I) f x v := by
-    have hlog := Real.hasDerivAt_log hpos.ne'
-    have hchain := mvfderiv_comp_apply (I := 𝓘(Real, Real)) (I' := I)
-      (f := f) (g := Real.log) x hlog.differentiableAt.mdifferentiableAt hf v
-    rw [mvfderiv_real_model_eq_fderiv, hlog.hasFDerivAt.fderiv] at hchain
-    rw [← mvfderiv_real_eq_mfderiv I f x v] at hchain
-    simpa [Function.comp_def, coeff, ContinuousLinearMap.toSpanSingleton_apply,
-      mul_comm] using hchain
-  have hfinner :
-      mvfderiv (I := I) f x v =
-        g.inner x (gradientFun (I := I) g f x) v := by
-    exact (inner_gradientFun (I := I) g f x v).symm
-  calc
-    metricFlatLinear (I := I) g x
-        (gradientFun (I := I) g (fun y : M => Real.log (f y)) x) v =
-        coeff * g.inner x (gradientFun (I := I) g f x) v := by
-          rw [metricFlatLinear_apply, inner_gradientFun]
-          rw [hlog_ext, hfinner]
-    _ = metricFlatLinear (I := I) g x
-        ((f x)⁻¹ • gradientFun (I := I) g f x) v := by
-          simp [coeff, metricFlatLinear_apply]
+  have h := gradientFun_comp (I := I) g (Real.differentiableAt_log hpos.ne') hf
+  simpa only [Real.deriv_log] using h
 
 theorem gradientFun_mul_self
     (g : SmoothRiemannianMetric I M)
@@ -932,8 +894,8 @@ theorem divergence_smul_gradientFun
       f x * laplacian (I := I) cov g f x +
         g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g f x) := by
   rw [divergence_smul (I := I) cov inferInstance hf hgrad]
-  have hinner := inner_gradientFun (I := I) g f x (gradientFun (I := I) g f x)
-  simpa [mvfderiv] using congrArg id hinner.symm
+  exact congrArg (fun z => f x * laplacian (I := I) cov g f x + z)
+    (inner_gradientFun (I := I) g f x (gradientFun (I := I) g f x)).symm
 
 theorem divergence_smul_gradientFun_pair
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -946,8 +908,8 @@ theorem divergence_smul_gradientFun_pair
         g.inner x (gradientFun (I := I) g f x)
           (gradientFun (I := I) g h x) := by
   rw [divergence_smul (I := I) cov inferInstance hf hgrad]
-  have hinner := inner_gradientFun (I := I) g f x (gradientFun (I := I) g h x)
-  simpa [mvfderiv] using congrArg id hinner.symm
+  exact congrArg (fun z => f x * laplacian (I := I) cov g h x + z)
+    (inner_gradientFun (I := I) g f x (gradientFun (I := I) g h x)).symm
 
 omit [VectorBundle ℝ E (TangentSpace I : M → Type _)] in
 theorem laplacian_comp_of_eventually_differentiable

@@ -78,8 +78,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_manifold_pair_of_separating_s
     exact (isConnected_connectedComponentIn_iff.mpr ha).closure
   · rw [hBspace]
     exact (isConnected_connectedComponentIn_iff.mpr hb).closure
-  · rwa [hAspace, hBspace]
-  · rwa [hAspace, hBspace]
+  · exact (congrArg₂ (· ∪ ·) hAspace hBspace).trans hcover
+  · exact (congrArg₂ (· ∩ ·) hAspace hBspace).trans hmeet
   · exact exists_connectedComponentComplex_space_eq_of_closed_partition (boundaryComplex 3 A)
       (isPolyhedron_space L).isClosed
       ((isPolyhedron_space A).isClosed.inter (isPolyhedron_space (boundaryComplex 3 K)).isClosed)

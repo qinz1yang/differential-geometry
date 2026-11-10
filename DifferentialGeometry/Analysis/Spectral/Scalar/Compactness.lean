@@ -250,17 +250,11 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     have h_xn_le : ‖x n‖ ≤ 1 := h_xn_norm n
     have h_tri : ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤
         ‖x n‖ + ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ := by
-      have h_id : smoothToH1Compl (I := I) (M := M) g (s n) =
-          x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n)) := by
-        abel
-      have h_norm_le : ‖x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n))‖ ≤
-          ‖x n‖ + ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ :=
-        norm_sub_le (x n) (x n - smoothToH1Compl (I := I) (M := M) g (s n))
-      have h_id' : ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ =
-          ‖x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n))‖ := by
-        rw [← h_id]
-      rw [h_id']
-      exact h_norm_le
+      calc ‖smoothToH1Compl (I := I) (M := M) g (s n)‖
+          = ‖x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n))‖ := by
+              rw [sub_sub_cancel]
+        _ ≤ ‖x n‖ + ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ :=
+          norm_sub_le _ _
     have h_smooth_le : ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤ 2 := by linarith
     rw [← h_iso]
     exact h_smooth_le
@@ -312,8 +306,7 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     have h_step :
         wkpNormChart (I := I) (M := M) 1 2 (s n).toFun ≤
           ENNReal.ofReal C₀ * ENNReal.ofReal (2 + 2) := by
-      refine h.trans ?_
-      gcongr
+      exact h.trans (_root_.mul_le_mul_of_nonneg_left h_chain zero_le)
     have h_mul : ENNReal.ofReal C₀ * ENNReal.ofReal (2 + 2) =
         ENNReal.ofReal (C₀ * (2 + 2)) :=
       (ENNReal.ofReal_mul hC₀_nn).symm
@@ -331,8 +324,6 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     MemWkpChart_of_contMDiff
       (I := I) (M := M) h_one_le_ofReal_two (s n).smooth
   have h_two_eq : ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) := by
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
-        ENNReal.ofReal_natCast]
     norm_num
   have h_wkp_bound' : ∀ n : ℕ,
       wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal 2) (s n).toFun ≤
@@ -421,10 +412,10 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
               dist (smoothToLp (I := I) (M := M) g (s (φ k))) L := by
               have hzS_lt : dist (z (φ k)) (smoothToLp (I := I) (M := M) g (s (φ k))) <
                   1 / ((φ k : ℝ) + 1) := lt_of_le_of_lt h_zS_le h_xs_lt
-              linarith [le_of_lt h_yz, le_of_lt hzS_lt]
+              linarith only [h_yz, hzS_lt]
         _ ≤ 1 / ((k : ℝ) + 1) + 1 / ((k : ℝ) + 1) +
-              dist (smoothToLp (I := I) (M := M) g (s (φ k))) L := by
-              linarith
+              dist (smoothToLp (I := I) (M := M) g (s (φ k))) L :=
+              _root_.add_le_add (_root_.add_le_add h_inv_le h_inv_le) (le_refl _)
         _ = 2 * (1 / ((k : ℝ) + 1)) +
               dist (smoothToLp (I := I) (M := M) g (s (φ k))) L := by ring
     · have h1 : Tendsto (fun k : ℕ => 2 * (1 / ((k : ℝ) + 1))) atTop (𝓝 0) := by

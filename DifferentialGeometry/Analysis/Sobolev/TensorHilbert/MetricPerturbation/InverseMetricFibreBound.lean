@@ -42,7 +42,7 @@ theorem norm_inverseMetricSharpFib_g0Flat_le
         (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v))
         (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v)))
       ≤ (1 / (1 - δ)) * Real.sqrt (g₀.inner x v v) := by
-  have hcoeff : 0 < 1 - δ := by linarith
+  have hcoeff : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hsplit :
       inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v)
         = metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v + v := by
@@ -56,7 +56,7 @@ theorem norm_inverseMetricSharpFib_g0Flat_le
   have hNv_nn : 0 ≤ Nv := Real.sqrt_nonneg _
   calc Real.sqrt (g₀.inner x (Dv + v) (Dv + v))
       ≤ Real.sqrt (g₀.inner x Dv Dv) + Nv := htri
-    _ ≤ (δ / (1 - δ)) * Nv + Nv := by linarith [hdiff]
+    _ ≤ (δ / (1 - δ)) * Nv + Nv := _root_.add_le_add hdiff (le_refl Nv)
     _ = (1 / (1 - δ)) * Nv := by
         have hne : (1 - δ) ≠ 0 := ne_of_gt hcoeff
         field_simp

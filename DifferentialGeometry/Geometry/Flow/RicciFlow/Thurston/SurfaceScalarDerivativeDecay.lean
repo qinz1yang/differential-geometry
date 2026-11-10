@@ -85,11 +85,13 @@ private theorem tower_reaction_le {k : ℕ} (hk : 1 ≤ k) {τ c B : ℝ} (hτ :
       rcases Nat.eq_zero_or_pos j with h0 | hpos
       · subst h0
         rw [Nat.sub_zero, mul_assoc, hsq _ (mul_nonneg (pow_nonneg hτ.le _) (hW k))]
-        nlinarith [hsB 0 (Nat.zero_le k), mul_nonneg hsqB (mul_nonneg (pow_nonneg hτ.le (k + 2))
-          (hW k))]
+        calc _ ≤ Real.sqrt B * U :=
+                mul_le_mul (hsB 0 (Nat.zero_le k)) hUk
+                  (mul_nonneg (pow_nonneg hτ.le _) (hW k)) hsqB
+          _ ≤ 2 * Real.sqrt B * U := by nlinarith only [mul_nonneg hsqB hU0]
       · have hj := hle j hjk hpos
         have h1 : Real.sqrt (τ ^ (j + 2) * W j) * Real.sqrt (τ ^ (k + 2) * W k) ≤ U := by
-          nlinarith [sq_nonneg (Real.sqrt (τ ^ (j + 2) * W j) - Real.sqrt (τ ^ (k + 2) * W k)),
+          nlinarith only [hj, hUk, sq_nonneg (Real.sqrt (τ ^ (j + 2) * W j) - Real.sqrt (τ ^ (k + 2) * W k)),
             hsq _ (mul_nonneg (pow_nonneg hτ.le (j + 2)) (hW j)),
             hsq _ (mul_nonneg (pow_nonneg hτ.le (k + 2)) (hW k))]
         have h2 := hsB (k - j) (Nat.sub_le k j)
@@ -98,7 +100,7 @@ private theorem tower_reaction_le {k : ℕ} (hk : 1 ≤ k) {τ c B : ℝ} (hτ :
             = Real.sqrt (τ ^ (k - j + 2) * W (k - j)) *
               (Real.sqrt (τ ^ (j + 2) * W j) * Real.sqrt (τ ^ (k + 2) * W k)) := by ring
           _ ≤ Real.sqrt B * U := mul_le_mul h2 h1 (mul_nonneg hj0 hk0) hsqB
-          _ ≤ 2 * Real.sqrt B * U := by nlinarith [mul_nonneg hsqB hU0]
+          _ ≤ 2 * Real.sqrt B * U := by nlinarith only [mul_nonneg hsqB hU0]
     rw [hkey] at hprod
     have hτ3 : τ ^ (k + 3) = τ ^ (k + 2) * τ := pow_succ τ (k + 2)
     rw [hτ3] at hprod
@@ -262,11 +264,15 @@ private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
   rw [hsplit]
   have hkey : 2 * R * (R * a - 2) ^ 2 ≤ 2 * max K 0 * (R * a - 2) ^ 2 / a := by
     rw [le_div_iff₀ ha0]
-    nlinarith [sq_nonneg (R * a - 2)]
+    calc 2 * R * (R * a - 2) ^ 2 * a
+        = R * a * (2 * (R * a - 2) ^ 2) := by ring
+      _ ≤ max K 0 * (2 * (R * a - 2) ^ 2) :=
+        mul_le_mul_of_nonneg_right hRa (mul_nonneg (by norm_num) (sq_nonneg _))
+      _ = 2 * max K 0 * (R * a - 2) ^ 2 := by ring
   have e1 : ((fun s => S.scalar s x) * fun s => 2 * (Tm - s)) t = R * a := rfl
   rw [e1, ← hG]
   simp only [Nat.cast_ofNat, ← ha, pow_one, show (2 : ℕ) - 1 = 1 from rfl]
-  nlinarith [hkey]
+  nlinarith only [hkey]
 
 private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
     {hTm : 0 < Tm} (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
@@ -345,11 +351,12 @@ private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
   have hmul : a ^ (q + 3) * d ≤ a ^ (q + 3) * Lw + -2 * (a ^ (q + 3) * w (q + 2) t x) +
       a ^ (q + 3) * Rs := by
     have := mul_le_mul_of_nonneg_left hle hA
-    linarith
+    linarith only [this]
   have hfirst : (↑(q + 3) : ℝ) * a ^ (q + 3 - 1) * (-2) * w (q + 1) t x ≤ 0 := by
     have : 0 ≤ (↑(q + 3) : ℝ) * a ^ (q + 3 - 1) := by positivity
-    nlinarith
-  linarith [hreact', hmul, hfirst]
+    exact mul_nonpos_of_nonpos_of_nonneg
+      (mul_nonpos_of_nonneg_of_nonpos this (by norm_num)) hw0
+  linarith only [hreact', hmul, hfirst]
 
 end Tower
 theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
