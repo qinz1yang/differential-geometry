@@ -157,7 +157,7 @@ theorem eventually_circleFiberBundle_twoStratumCover (hdim : Module.finrank ℝ 
     exact ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hαpos hu)).mpr hlt).trans_le (hstand i p)
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
+    Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
   have : IsRiemannianManifold I (X i) := by
     constructor
     intro a b

@@ -138,7 +138,7 @@ theorem exists_regional_circleFamily_residual :
     Kc hKc hU₁ hmodel hsec1 hsec2 => ?_⟩
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have instRM : IsRiemannianManifold 𝓘(ℝ, E3) X := by
     constructor
     intro a b

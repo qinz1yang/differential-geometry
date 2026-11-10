@@ -54,7 +54,7 @@ theorem fourPointComparison_of_sectional_lower_bound_on_compact_induced_ball
     fourPointComparison κ (riemannianBallOf g o R) := by
   have hg : RiemannianMetricComplete (I := I) g :=
     riemannianMetricComplete_iff_inducedEMetricSpace.mpr
-      (inducedEMetricSpace_completeSpace g)
+      (by let := inducedEMetricSpace g; exact complete_of_compact)
   let := inducedMetricSpace g
   let : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   rw [← inducedMetricSpace_ball g o R]

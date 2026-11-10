@@ -144,7 +144,7 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
     (pow_pos (inv_pos.mpr hcpos) 2) (g α)
   let : RiemannianBundle (fun x : M α => TangentSpace I x) := ⟨ĝ.toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : M α => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric ĝ
+    Bundle.instIsContinuousRiemannianBundle (ĝ.toContinuousRiemannianMetric)
   have hEnorm : IsMetricNorm (I := I) ĝ := isMetricNorm_of_smoothRiemannianMetric ĝ
   have : IsRiemannianManifold I (M α) := ⟨fun x y => by
     rw [← riemannianEDistOf_eq_riemannianEDist ĝ hEnorm, hid x y, edist_dist]⟩

@@ -65,7 +65,7 @@ local instance cylinderRiemannian : IsRiemannianManifold IC M :=
 local instance cylinderContinuous :
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
       (fun x : M => TangentSpace IC x) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric slimSphereMetric
+  Bundle.instIsContinuousRiemannianBundle (slimSphereMetric.toContinuousRiemannianMetric)
 local instance cylinderComplete : CompleteSpace M :=
   ((RiemannianMetricComplete.of_compact
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod

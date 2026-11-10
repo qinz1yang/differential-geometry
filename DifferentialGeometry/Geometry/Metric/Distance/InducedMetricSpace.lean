@@ -99,27 +99,6 @@ theorem inducedMetricSpace_lipschitzWith_iff [T3Space M] [ConnectedSpace M]
   rw [lipschitzWith_iff_dist_le_mul]
   rfl
 
-theorem inducedEMetricSpace_completeSpace [T3Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) :
-    letI := inducedEMetricSpace g
-    CompleteSpace M := by
-  let := inducedEMetricSpace g
-  exact complete_of_compact
-
-theorem inducedMetricSpace_completeSpace [T3Space M] [ConnectedSpace M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) :
-    letI := inducedMetricSpace g
-    CompleteSpace M := by
-  let := inducedMetricSpace g
-  exact complete_of_compact
-
-theorem inducedMetricSpace_properSpace [T3Space M] [ConnectedSpace M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) :
-    letI := inducedMetricSpace g
-    ProperSpace M := by
-  let := inducedMetricSpace g
-  exact proper_of_compact
-
 theorem inducedEMetricSpace_isRiemannianManifold [T3Space M] (g : SmoothRiemannianMetric I M) :
     letI := inducedEMetricSpace g
     letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
@@ -137,12 +116,6 @@ theorem inducedMetricSpace_isRiemannianManifold [T3Space M] [ConnectedSpace M]
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   exact ⟨fun _ _ => rfl⟩
 
-theorem isContinuousRiemannianBundle_of_smoothRiemannianMetric (g : SmoothRiemannianMetric I M) :
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := by
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  exact ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-
 theorem isMetricNorm_of_smoothRiemannianMetric (g : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g :=
@@ -156,7 +129,7 @@ theorem inducedMetricSpace_riemannian [T3Space M] [ConnectedSpace M]
       DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g ∧
       IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
   ⟨inducedMetricSpace_isRiemannianManifold g, isMetricNorm_of_smoothRiemannianMetric g,
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g⟩
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)⟩
 
 end DifferentialGeometry
 

@@ -396,7 +396,7 @@ theorem eventually_nonempty_localChartFamilyWithCircleAdaptedCentres
       exact absurd hp (notMem_empty p)
     let _ : RiemannianBundle (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) := ⟨(g i).toRiemannianMetric⟩
     have : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-      isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
+      Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
     have : IsRiemannianManifold 𝓘(ℝ, E3) (X i) := by
       constructor
       intro a b

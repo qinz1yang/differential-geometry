@@ -516,10 +516,6 @@ theorem fderiv_shellReflectPoint_dIncl {y : csModel} (hy : y ≠ 0)
 private noncomputable def stdBasis : Module.Basis (Fin 3) ℝ csModel :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
 
-private theorem det_stdBasis_apply (v : Fin 3 → csModel) :
-    (stdBasis).det v = Matrix.det (fun i j : Fin 3 => (v j) i) :=
-  Module.Basis.det_apply (e := stdBasis) v
-
 private theorem sphereOutwardDeterminant_ne_zero_aux (x : csSphere)
     (b : Module.Basis (Fin 2) ℝ (TangentSpace (𝓡 2) x)) :
     sphereOutwardDeterminant 2 x b ≠ 0 := by
@@ -542,7 +538,7 @@ private theorem sphereOutwardDeterminant_ne_zero_aux (x : csSphere)
       Module.Basis.det_self, mul_one] at h
     exact h
   have hdet2 : sphereOutwardDeterminant 2 x b = LinearMap.det Φ := by
-    rw [← hdet, det_stdBasis_apply]
+    rw [← hdet, Module.Basis.det_apply (e := stdBasis) frame]
     congr 1
   rw [hdet2]
   intro hzero
@@ -653,10 +649,10 @@ private theorem det_fderiv_shellReflectPoint_pos (a : csSphere ≃ₘ⟮𝓡 2, 
     (fun k => NormedSpace.fromTangentSpace (((a (unitVecFun y) : csSphere) : csModel))
       (mfderiv (𝓡 2) (𝓡 3) (Subtype.val : csSphere → csModel) (a (unitVecFun y)) (c k))) j
   have hxdet : stdBasis.det xframe = sphereOutwardDeterminant 2 (unitVecFun y) b := by
-    rw [det_stdBasis_apply]
+    rw [Module.Basis.det_apply (e := stdBasis) xframe]
     rfl
   have hrdet : stdBasis.det rframe = sphereOutwardDeterminant 2 (a (unitVecFun y)) c := by
-    rw [det_stdBasis_apply]
+    rw [Module.Basis.det_apply (e := stdBasis) rframe]
     rfl
   let d : Fin 3 → ℝ := Fin.cases (-1) (fun _ => (2 - ‖y‖) * (‖y‖)⁻¹)
   have hframe : ((fderiv ℝ (shellReflectPoint a.toHomeomorph) y : csModel →ₗ[ℝ] csModel)) ∘ xframe =

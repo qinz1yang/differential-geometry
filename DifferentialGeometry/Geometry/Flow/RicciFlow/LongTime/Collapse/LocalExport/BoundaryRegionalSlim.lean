@@ -96,7 +96,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
   have hβm1 : β 1 < βm := hβ1b.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   let instRB : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have instCRB : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have instRM : IsRiemannianManifold 𝓘(ℝ, E3) X := by
     constructor
     intro a b

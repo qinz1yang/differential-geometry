@@ -59,7 +59,7 @@ theorem closedManifold_slim_splitting_of_bounded_factor (g : SmoothRiemannianMet
       diam (univ : Set A) < 1000 * Δ ∧
       Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) b) := by
   let m := inducedMetricSpace g
-  have : CompleteSpace M := inducedMetricSpace_completeSpace g
+  have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   intro f
   obtain ⟨F, _, _, hbd, hdiam⟩ := exists_slim_splitting_of_bounded_factor_riemannian (M := M) g
     (inducedMetricSpace_hmetric g) (inv_pos.mpr (hρ p)) hY hD hΔ hη G f
@@ -93,7 +93,7 @@ theorem closedManifold_strong_edge_density {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
   obtain ⟨b₀, hb₀, hdata⟩ := hpar βE hβE hβE'
   refine ⟨b₀, hb₀, fun g => ?_⟩
   let m := inducedMetricSpace g
-  have : CompleteSpace M := inducedMetricSpace_completeSpace g
+  have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   intro Λ ρ hρpos hρ hscale β hβ2 hβ1 p hp hnonslim C _ _ c σ hseg hdim hcomp hσ hmodel
   exact (hdata M g (inducedMetricSpace_hmetric g) Λ ρ hρpos hρ hscale β hβ2 hβ1 p hp hnonslim
     C c σ hseg hdim hcomp hσ hmodel).1

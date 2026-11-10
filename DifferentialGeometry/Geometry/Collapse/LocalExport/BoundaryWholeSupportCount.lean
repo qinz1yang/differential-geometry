@@ -45,7 +45,7 @@ theorem active_count_of_buffer
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
   let _ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : IsRiemannianManifold 𝓘(ℝ, E3) X := by
     constructor
     intro a b
@@ -86,7 +86,7 @@ theorem whole_count_of_buffer
         modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
   let _ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : IsRiemannianManifold 𝓘(ℝ, E3) X := by
     constructor
     intro a b

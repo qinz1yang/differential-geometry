@@ -264,7 +264,7 @@ theorem eventually_simultaneous_local_cover_reordered (hdim : Module.finrank ℝ
   have : ConnectedSpace (X i) := connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
+    Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
   have : IsRiemannianManifold I (X i) := by
     constructor
     intro a b

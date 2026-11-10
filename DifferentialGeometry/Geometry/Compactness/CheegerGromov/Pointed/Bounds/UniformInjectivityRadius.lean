@@ -108,7 +108,7 @@ theorem exists_uniform_hasInjRadiusAt_pointedMetricSeq [CompactSpace M] [Connect
   let : EMetricSpace M := inducedEMetricSpace g
   have : IsRiemannianManifold I M := inducedEMetricSpace_isRiemannianManifold g
   have : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : CompleteSpace M := complete_of_compact
   have hEnorm : IsMetricNorm (I := I) g := isMetricNorm_of_smoothRiemannianMetric g
   have hRmAt : ∀ y : M, Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4

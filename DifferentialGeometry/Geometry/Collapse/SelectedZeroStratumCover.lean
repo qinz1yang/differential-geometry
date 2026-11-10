@@ -187,7 +187,7 @@ theorem exists_selected_zero_stratum_cover (hE : Module.finrank ℝ E = 3)
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
               ((m.rescale_completeSpace_iff (r i)⁻¹ (inv_pos.mpr hri)).mpr
-                (inducedMetricSpace_completeSpace g))
+                (by let := inducedMetricSpace g; exact complete_of_compact))
             letI := radialScaledBundle gr lam hlam
             letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
@@ -226,7 +226,7 @@ theorem exists_selected_zero_stratum_cover (hE : Module.finrank ℝ E = 3)
     lt_min (lt_min hδ₁ hδ₂) (lt_min hδ₃ hδ₄), lt_max_of_lt_left (lt_max_of_lt_left hΛ₁), ?_⟩
   intro M _ _ _ _ _ _ _ g N C mN _ mC _ n₀ o H δ η r ρ hρ hρpos T U hT hTΛ hTU hlower hupper
   let := inducedMetricSpace g
-  have hcomplete : CompleteSpace M := inducedMetricSpace_completeSpace g
+  have hcomplete : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   have hΛ₁' : Λ₁ ≤ max (max Λ₁ Λ₂) (max Λ₃ Λ₄) := (le_max_left _ _).trans (le_max_left _ _)
   have hΛ₂' : Λ₂ ≤ max (max Λ₁ Λ₂) (max Λ₃ Λ₄) := (le_max_right _ _).trans (le_max_left _ _)
   have hΛ₃' : Λ₃ ≤ max (max Λ₁ Λ₂) (max Λ₃ Λ₄) := (le_max_left _ _).trans (le_max_right _ _)

@@ -30,7 +30,7 @@ noncomputable def intrinsicGeodesicWithMetric (g : SmoothRiemannianMetric I M)
   letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   letI : IsRiemannianManifold I M :=
     ⟨fun a b => by
       change edist a b = riemannianEDistOf g a b

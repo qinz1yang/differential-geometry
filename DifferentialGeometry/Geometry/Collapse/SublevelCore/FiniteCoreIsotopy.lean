@@ -183,7 +183,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
   obtain ⟨Wi, hWi, hCWi, hηWi, hgrad⟩ := restη
   let : RiemannianBundle (fun x : M i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
+    Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
   have : IsRiemannianManifold I (M i) := by
     constructor
     intro a b

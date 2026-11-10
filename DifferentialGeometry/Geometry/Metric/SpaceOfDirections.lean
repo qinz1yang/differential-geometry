@@ -37,10 +37,6 @@ noncomputable def GeodesicDirections.toDirection (v : GeodesicDirections p) : Sp
 noncomputable def GeodesicRepresentative.direction (σ : GeodesicRepresentative p) : SpaceOfDirections p :=
   σ.geodesicDirection.toDirection
 
-theorem GeodesicRepresentative.dist_geodesicDirection (σ τ : GeodesicRepresentative p) :
-    dist σ.geodesicDirection τ.geodesicDirection = σ.angle τ :=
-  SeparationQuotient.dist_mk σ τ
-
 theorem GeodesicRepresentative.geodesicDirection_eq_iff (σ τ : GeodesicRepresentative p) :
     σ.geodesicDirection = τ.geodesicDirection ↔ σ.angle τ = 0 := by
   exact SeparationQuotient.mk_eq_mk.trans Metric.inseparable_iff
@@ -52,7 +48,7 @@ theorem GeodesicDirections.isometry_toDirection :
 theorem GeodesicRepresentative.dist_direction (σ τ : GeodesicRepresentative p) :
     dist σ.direction τ.direction = σ.angle τ := by
   exact (GeodesicDirections.isometry_toDirection.dist_eq _ _).trans
-    (σ.dist_geodesicDirection τ)
+    (SeparationQuotient.dist_mk σ τ)
 
 theorem GeodesicRepresentative.direction_eq_iff (σ τ : GeodesicRepresentative p) :
     σ.direction = τ.direction ↔ σ.angle τ = 0 := by

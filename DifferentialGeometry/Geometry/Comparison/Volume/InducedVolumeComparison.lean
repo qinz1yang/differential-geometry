@@ -91,7 +91,7 @@ theorem ballVolume_le_modelVolume_of_sectional_lower_on_ball
     have : IsRiemannianManifold I C :=
       inducedEMetricSpace_isRiemannianManifold (g.restrictOpen C)
     have : IsContinuousRiemannianBundle E (fun x : C => TangentSpace I x) :=
-      isContinuousRiemannianBundle_of_smoothRiemannianMetric (g.restrictOpen C)
+      Bundle.instIsContinuousRiemannianBundle ((g.restrictOpen C).toContinuousRiemannianMetric)
     have : CompleteSpace C := by
       let := inducedEMetricSpace (g.restrictOpen C)
       exact hgC.complete

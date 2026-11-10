@@ -55,7 +55,7 @@ theorem exists_unit_smooth_approximant_arm
   let riemannianH : IsRiemannianManifold I M := ⟨fun x y => rfl⟩
   let completeH : CompleteSpace M := hcomplete
   let continuousH : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric h
+    Bundle.instIsContinuousRiemannianBundle (h.toContinuousRiemannianMetric)
   have hnormH : IsMetricNorm (I := I) h := isMetricNorm_of_smoothRiemannianMetric h
   have hd (x y : M) : (riemannianEDistOf (I := I) h x y).toReal = dist x y := by
     change (edist x y).toReal = dist x y
@@ -102,7 +102,7 @@ theorem hyperbolic_hinge_of_bilipschitz_buffer
   let riemannianH : IsRiemannianManifold I M := ⟨fun x y => rfl⟩
   let completeH : CompleteSpace M := hcomplete
   let continuousH : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric h
+    Bundle.instIsContinuousRiemannianBundle (h.toContinuousRiemannianMetric)
   have hnormH : IsMetricNorm (I := I) h := isMetricNorm_of_smoothRiemannianMetric h
   have hd (x y : M) : (riemannianEDistOf (I := I) h x y).toReal = dist x y := by
     change (edist x y).toReal = dist x y

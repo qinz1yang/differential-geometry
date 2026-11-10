@@ -220,7 +220,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
       exact absurd hp (notMem_empty p)
     let _ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
     have : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+      Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
     have : IsRiemannianManifold 𝓘(ℝ, E3) X := by
       constructor
       intro a b

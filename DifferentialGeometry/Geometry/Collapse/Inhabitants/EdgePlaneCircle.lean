@@ -48,7 +48,7 @@ local instance edgePlaneCircleIntrinsicRiemannian : IsRiemannianManifold IP M :=
   inducedMetricSpace_isRiemannianManifold edgePlaneCircleMetric
 local instance edgePlaneCircleIntrinsicContinuous :
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ) (fun p : M => TangentSpace IP p) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric edgePlaneCircleMetric
+  Bundle.instIsContinuousRiemannianBundle (edgePlaneCircleMetric.toContinuousRiemannianMetric)
 local instance edgePlaneCircleIntrinsicComplete : CompleteSpace M :=
   ((euclideanMetric_complete (E := EuclideanSpace ℝ (Fin 2))).prod
     (RiemannianMetricComplete.of_compact smallFlatCircleMetric)).complete

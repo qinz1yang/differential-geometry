@@ -132,7 +132,7 @@ theorem exists_edge_collars_of_aligned_family {βc γc : ℝ} (hβc : 0 < βc)
     exact absurd hp (notMem_empty p)
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : IsRiemannianManifold I M := by
     constructor
     intro a b

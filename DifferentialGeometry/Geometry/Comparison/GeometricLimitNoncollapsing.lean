@@ -155,7 +155,7 @@ theorem eventually_almost_euclidean_ball [∀ i, ProperSpace (X i)]
   obtain ⟨y, c, d, hy, -, hanc, hbuf, hpacket, -, hbounds⟩ := hi
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
+    Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
   have : IsRiemannianManifold I (X i) := by
     constructor
     intro x y

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Filter Bundle Metric Function
@@ -272,7 +271,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
           (M := fun i => X (φ i))
           (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
           (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
-          (crM := fun i => isContinuousRiemannianBundle_of_smoothRiemannianMetric (g (φ i)))
+          (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((g (φ i)).toContinuousRiemannianMetric))
           (finrank_euclideanSpace_fin) (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) Hc
           hcone' (fun i => g (φ i)) (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
           hjtexh hjtconv hjtdist hjtcov hGH' Hb hHb hsecM' D' W' hW' hℓ.le hW'B hW'dir hdu'
@@ -280,7 +279,7 @@ theorem finite_model_ball_type_all_scales_withCarrier
           (M := fun i => X (φ i))
           (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
           (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
-          (crM := fun i => isContinuousRiemannianBundle_of_smoothRiemannianMetric (g (φ i)))
+          (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((g (φ i)).toContinuousRiemannianMetric))
           (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) (fun i => g (φ i))
           (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
           hjtexh hjtconv hjtdist hjtcov D' W' hW' hℓ.le hW'B hW'dir hdu'

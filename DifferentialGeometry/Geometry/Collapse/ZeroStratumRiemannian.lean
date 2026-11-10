@@ -61,8 +61,8 @@ theorem inducedMetricSpace_segments (g : SmoothRiemannianMetric I M) :
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t := by
   let := inducedMetricSpace g
-  have : ProperSpace M := inducedMetricSpace_properSpace g
-  have : CompleteSpace M := inducedMetricSpace_completeSpace g
+  have : ProperSpace M := by let := inducedMetricSpace g; exact proper_of_compact
+  have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   intro x y
   exact Metric.exists_metric_segment_of_approximate_midpoints
     (Metric.approximate_midpoints_of_arbitrarily_short_curves
@@ -149,7 +149,7 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian {β : ℝ} (hβ : 0
   refine ⟨δℓ, Λℓ, hδℓ, hΛℓ, ?_⟩
   intro M _ _ _ _ _ _ _ g p hsec
   let m := inducedMetricSpace g
-  have : CompleteSpace M := inducedMetricSpace_completeSpace g
+  have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   have hsec' : ∀ y ∈ riemannianBallOf g p (8 * 7), SectionalBoundedBelowAt g y (-((1 / 60) ^ 2)) := by
     intro y hy
     apply hsec y
@@ -195,7 +195,7 @@ theorem exists_selected_model_one_end_parameter_riemannian (hE : Module.finrank 
   refine ⟨δℓ, Λℓ, hδℓ, hΛℓ, ?_⟩
   intro M _ _ _ _ _ _ _ g
   let m := inducedMetricSpace g
-  have : CompleteSpace M := inducedMetricSpace_completeSpace g
+  have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
   intro ρ hρpos i ri hri hsec
   have hdim : dimH (ball i (2 * ri)) ≤ 3 := by
     have h := DifferentialGeometry.Geometry.Metric.dimH_univ_le_finrank_inducedMetricSpace g

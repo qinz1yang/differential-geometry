@@ -126,8 +126,8 @@ theorem eventually_simultaneous_analytic_data (hdim : Module.finrank ℝ E = 3)
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsRiemannianManifold I (X i) := inducedMetricSpace_isRiemannianManifold (g i)
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
-  have : CompleteSpace (X i) := inducedMetricSpace_completeSpace (g i)
+    Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
+  have : CompleteSpace (X i) := by let := inducedMetricSpace (g i); exact complete_of_compact
   exact normalizedCenterMetric_joint_data (g i) (isMetricNorm_of_smoothRiemannianMetric (g i))
     hdim K (fun C => A C v) p hi4 hv hu hr hup hscale' hvol
     (fun C hC => (hA C v hC hv hvc).le)

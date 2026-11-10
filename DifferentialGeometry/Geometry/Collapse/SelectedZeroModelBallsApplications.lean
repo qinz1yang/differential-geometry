@@ -111,7 +111,7 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
             let := mr.rescale lam hlam
             letI := (mr.rescale_completeSpace_iff lam hlam).mpr
               ((m.rescale_completeSpace_iff (r i)⁻¹ (inv_pos.mpr hri)).mpr
-                (inducedMetricSpace_completeSpace (g α)))
+                (by let := inducedMetricSpace (g α); exact complete_of_compact))
             letI := radialScaledBundle gr lam hlam
             letI  : IsContinuousRiemannianBundle E (fun x : M α => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
@@ -173,7 +173,7 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
   have hmdim : Module.finrank ℝ E = 2 + 1 := by rw [hE]
   obtain ⟨V, hTV, δ, hδ0, hδδ', α₀, hdata⟩ := exists_uniform_scale_zero_model_data hmdim
     (M := M) (mM := fun α => inducedMetricSpace (g α))
-    (hMc := fun α => inducedMetricSpace_completeSpace (g α)) g
+    (hMc := fun α => by let := inducedMetricSpace (g α); exact complete_of_compact) g
     (fun α => inducedMetricSpace_hmetric (g α)) ρ hρ gN hgN hsecN n o Hc hcone hmodel
     (T := 20 * Λ') hε (by linarith) hδ' he he1
   have hmodelN := fun b => model_clauses_of_sectional_nonneg (gN b) (hgN b) (hsecN b)
