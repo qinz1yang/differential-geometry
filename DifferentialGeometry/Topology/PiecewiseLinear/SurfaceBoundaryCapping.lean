@@ -42,7 +42,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_closed_of_disk
   have hAχ := eulerChar_of_isPLBall A (hAspace.symm ▸ hD)
   have hRχ := eulerChar_eq_add_of_space_union_of_isPLSphere_one R K A
     (by rw [hRspace, hAspace]) (by rw [hAspace, hmeet]; exact hJ)
-  exact ⟨R, hRfin, hR, hRc, by omega, hRspace⟩
+  exact ⟨R, hRfin, hR, hRc, by simpa only [hAχ] using hRχ, hRspace⟩
 
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_closed_of_disk_pair
@@ -85,7 +85,9 @@ theorem IsCombinatorialManifoldWithBoundary.exists_closed_of_disk_pair
     (by rw [hPspace, hAspace]) (by rw [hAspace, hmeet₀]; exact hJ₀)
   have hRχ := eulerChar_eq_add_of_space_union_of_isPLSphere_one R P B
     (by rw [hRspace, hPspace, hBspace]) (by rw [hPspace, hBspace, hinter]; exact hJ₁)
-  exact ⟨R, hRfin, hR, hRc, by omega, hRspace⟩
+  exact ⟨R, hRfin, hR, hRc, by
+    have htwo : (1 : ℤ) + 1 = 2 := (two_mul (1 : ℤ)).symm.trans (mul_one 2)
+    simpa only [hPχ, hAχ, hBχ, add_assoc, htwo] using hRχ, hRspace⟩
 
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_closed_pair_of_disks

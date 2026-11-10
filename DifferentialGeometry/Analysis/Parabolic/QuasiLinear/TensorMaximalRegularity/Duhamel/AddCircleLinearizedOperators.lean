@@ -111,7 +111,11 @@ theorem memLp_parameterPrincipalOperatorHsPi
     {p : ℝ≥0∞} {a : Ω → TensorHs g 0 0 ((1 : ℕ) : ℝ)}
     (ha : MemLp a p μ) :
     MemLp (fun t => parameterPrincipalOperatorHsPi (ι := ι) g (a t)) p μ := by
-  exact (ha.sub (memLp_const _)).continuousLinearMap_comp _
+  exact (ha.sub (memLp_const _)).continuousLinearMap_comp
+    ((ContinuousLinearMap.piLpMapL 2).comp
+      (ContinuousLinearMap.pi fun _ : ι =>
+        ((parameterSecondDerivativeHs g 1).precomp _).comp
+          (scalarHsMul g 1 (by norm_num))))
 
 theorem memLp_parameterDriftOperatorHsPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -120,7 +124,11 @@ theorem memLp_parameterDriftOperatorHsPi
     (ha : MemLp a p μ) :
     MemLp (fun t => parameterDriftOperatorHsPi (ι := ι) g (a t)) p μ := by
   exact ((ha.continuousLinearMap_comp (parameterDerivativeHs g 1)).sub
-    (memLp_const _)).continuousLinearMap_comp _
+    (memLp_const _)).continuousLinearMap_comp
+    ((ContinuousLinearMap.piLpMapL 2).comp
+      (ContinuousLinearMap.pi fun _ : ι =>
+        ((parameterDerivativeHs g 1).precomp _).comp
+          (scalarHsMul g 1 (by norm_num))))
 
 theorem memLp_parameterPrincipalOperatorH0Pi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -128,7 +136,15 @@ theorem memLp_parameterPrincipalOperatorH0Pi
     {p : ℝ≥0∞} {a : Ω → TensorHs g 0 0 ((1 : ℕ) : ℝ)}
     (ha : MemLp a p μ) :
     MemLp (fun t => parameterPrincipalOperatorH0Pi (ι := ι) g (a t)) p μ := by
-  exact (ha.sub (memLp_const _)).continuousLinearMap_comp _
+  let C := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
+  let Z := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
+  exact (ha.sub (memLp_const _)).continuousLinearMap_comp
+    ((ContinuousLinearMap.piLpMapL 2).comp
+      (ContinuousLinearMap.pi fun _ : ι =>
+        (((Z.comp (parameterSecondDerivativeHs g 0)).precomp _).comp
+          (scalarH0ContinuousMul g)).comp C))
 
 theorem memLp_parameterDriftOperatorH0Pi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -136,8 +152,16 @@ theorem memLp_parameterDriftOperatorH0Pi
     {p : ℝ≥0∞} {a : Ω → TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)}
     (ha : MemLp a p μ) :
     MemLp (fun t => parameterDriftOperatorH0Pi (ι := ι) g (a t)) p μ := by
+  let C := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
+  let Z := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
   exact ((ha.continuousLinearMap_comp (parameterDerivativeHs g 1)).sub
-    (memLp_const _)).continuousLinearMap_comp _
+    (memLp_const _)).continuousLinearMap_comp
+    ((ContinuousLinearMap.piLpMapL 2).comp
+      (ContinuousLinearMap.pi fun _ : ι =>
+        (((Z.comp (parameterDerivativeHs g 0)).precomp _).comp
+          (scalarH0ContinuousMul g)).comp C))
 
 theorem norm_parameterPrincipalOperatorHsPi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -283,17 +307,14 @@ theorem lipschitzWith_parameterPrincipalOperatorHsPi
     calc ‖L x‖ ≤ ‖m‖ * ‖x‖ * ‖Q‖ := hLx x
       _ = (‖m‖ * ‖Q‖) * ‖x‖ := by ring
   have hLnn : ‖L‖₊ ≤ ‖m‖₊ * ‖Q‖₊ := by
-    rw [← NNReal.coe_le_coe]
-    simpa [coe_nnnorm, NNReal.coe_mul] using hL
+    exact hL
   have hlip : LipschitzWith (‖m‖₊ * ‖Q‖₊) L :=
     L.lipschitzWith.weaken hLnn
   have htrans : LipschitzWith 1
       (fun a : TensorHs g 0 0 ((1 : ℕ) : ℝ) => a - c) := by
     apply LipschitzWith.of_dist_le_mul
     intro a b
-    rw [dist_eq_norm, dist_eq_norm]
-    rw [show a - c - (b - c) = a - b by abel]
-    simp
+    rw [dist_sub_right, NNReal.coe_one, one_mul]
   have hfun : parameterPrincipalOperatorHsPi (ι := ι) g =
       fun a : TensorHs g 0 0 ((1 : ℕ) : ℝ) => L (a - c) := by
     funext a
@@ -323,17 +344,14 @@ theorem lipschitzWith_parameterDriftOperatorHsPi
     calc ‖L x‖ ≤ ‖m‖ * ‖x‖ * ‖D‖ := hLx x
       _ = (‖m‖ * ‖D‖) * ‖x‖ := by ring
   have hLnn : ‖L‖₊ ≤ ‖m‖₊ * ‖D‖₊ := by
-    rw [← NNReal.coe_le_coe]
-    simpa [coe_nnnorm, NNReal.coe_mul] using hL
+    exact hL
   have hlip : LipschitzWith (‖m‖₊ * ‖D‖₊) L :=
     L.lipschitzWith.weaken hLnn
   have htrans : LipschitzWith 1
       (fun a : TensorHs g 0 0 ((1 : ℕ) : ℝ) => a - c) := by
     apply LipschitzWith.of_dist_le_mul
     intro a b
-    rw [dist_eq_norm, dist_eq_norm]
-    rw [show a - c - (b - c) = a - b by abel]
-    simp
+    rw [dist_sub_right, NNReal.coe_one, one_mul]
   have hfun : parameterDriftOperatorHsPi (ι := ι) g =
       (fun y : TensorHs g 0 0 ((1 : ℕ) : ℝ) => L (y - c)) ∘ D := by
     funext a

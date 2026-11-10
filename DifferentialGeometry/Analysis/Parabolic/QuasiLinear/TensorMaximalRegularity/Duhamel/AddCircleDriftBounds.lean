@@ -40,7 +40,8 @@ theorem norm_parameterDriftOperatorHsPi_le
   intro D m d
   have hbase : ‖parameterDriftOperatorHsPi (ι := ι) g a‖ ≤
       ‖m‖ * ‖D a - d‖ * ‖D‖ := by
-    apply ContinuousLinearMap.norm_piLpMap_le _ (by positivity)
+    apply ContinuousLinearMap.norm_piLpMap_le _
+      (mul_nonneg (mul_nonneg (norm_nonneg m) (norm_nonneg (D a - d))) (norm_nonneg D))
     intro i
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_mul_of_nonneg_right (m.le_opNorm _) (norm_nonneg _))

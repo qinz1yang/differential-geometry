@@ -89,11 +89,8 @@ theorem exists_triangulation_triangle_cap_with_nonsingular_boundary_of_ge
     intro x hx y hy hxy
     exact hfinj hx hy (neg_injective hxy)
   have hnot := hf hfinjNeg q hq
-  change q ∉ heightSingularPoints R.space (fun x => (-f) x) at hnot
-  have hnegfun : (fun x => (-f) x) = fun x => -f x := by
-    funext x
-    exact neg_apply f x
-  rw [hnegfun, heightSingularPoints_neg] at hnot
+  change q ∉ heightSingularPoints R.space (fun x => -f x) at hnot
+  rw [heightSingularPoints_neg] at hnot
   exact hnot
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -77,7 +77,7 @@ theorem min_unique_of_mid {X : Type*} {join : X -> X -> Real -> X}
   have hφeq : φ x = φ y := le_antisymm hxy_le hyx_le
   rw [hφeq, max_self] at hm_lt
   have hy_le_m := hymin (join x y (1 / 2 : Real)) hmS
-  linarith
+  exact (not_lt_of_ge hy_le_m) hm_lt
 
 section Metric
 
@@ -91,7 +91,7 @@ def metricEnergy (μ : ι -> Real) (points : ι -> X) (q : X) : Real :=
 
 theorem metricEnergy_half (μ : ι -> Real) (points : ι -> X) (q : X) :
     metricEnergy μ points q = ∑ i : ι, μ i * halfSqDist (points i) q := by
-  simp [metricEnergy, halfSqDist, Finset.mul_sum, mul_assoc, mul_comm]
+  simp only [metricEnergy, halfSqDist, Finset.mul_sum, mul_assoc, mul_comm]
 
 theorem metricEnergy_cont (μ : ι -> Real) (points : ι -> X) :
     Continuous (metricEnergy μ points) := by
@@ -266,11 +266,8 @@ theorem metricEnergy_strict (μ : ι -> Real) (points : ι -> X)
   have havg_le :
       (metricEnergy μ points a + metricEnergy μ points b) / 2 ≤
         max (metricEnergy μ points a) (metricEnergy μ points b) := by
-    have ha_le : metricEnergy μ points a ≤
-        max (metricEnergy μ points a) (metricEnergy μ points b) := le_max_left _ _
-    have hb_le : metricEnergy μ points b ≤
-        max (metricEnergy μ points a) (metricEnergy μ points b) := le_max_right _ _
-    linarith
+    exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).2
+      ((add_le_add (le_max_left _ _) (le_max_right _ _)).trans_eq (mul_two _).symm)
   exact lt_of_lt_of_le hmid havg_le
 
 theorem exists_unique_metricEnergy_minimizer (μ : ι -> Real) (points : ι -> X)
@@ -323,36 +320,19 @@ theorem metricEnergy_lt_far (μ : ι -> Real) (points : ι -> X) {p q : X} {r : 
     (hμ_pos : ∃ i : ι, 0 < μ i) :
     metricEnergy μ points p < metricEnergy μ points q := by
   classical
-  have hsquares_le : ∀ i : ι, μ i * dist p (points i) ^ 2 ≤
-      μ i * dist q (points i) ^ 2 := by
-    intro i
+  have hsquares (i : ι) : dist p (points i) ^ 2 < dist q (points i) ^ 2 := by
     have htri : dist p q ≤ dist p (points i) + dist (points i) q :=
       dist_triangle p (points i) q
-    have hqdist : r < dist q (points i) := by
-      rw [dist_comm q (points i)]
-      linarith [hpts i, hq, htri]
-    have hp_sq : dist p (points i) ^ 2 < r ^ 2 :=
-      (sq_lt_sq₀ dist_nonneg hr.le).mpr (hpts i)
-    have hq_sq : r ^ 2 < dist q (points i) ^ 2 :=
-      (sq_lt_sq₀ hr.le dist_nonneg).mpr hqdist
-    exact mul_le_mul_of_nonneg_left (le_trans hp_sq.le hq_sq.le) (hμ_nonneg i)
-  have hsquares_lt : ∃ i ∈ (Finset.univ : Finset ι), μ i * dist p (points i) ^ 2 <
-      μ i * dist q (points i) ^ 2 := by
-    rcases hμ_pos with ⟨i, hμi⟩
-    have htri : dist p q ≤ dist p (points i) + dist (points i) q :=
-      dist_triangle p (points i) q
-    have hqdist : r < dist q (points i) := by
-      rw [dist_comm q (points i)]
-      linarith [hpts i, hq, htri]
-    have hp_sq : dist p (points i) ^ 2 < r ^ 2 :=
-      (sq_lt_sq₀ dist_nonneg hr.le).mpr (hpts i)
-    have hq_sq : r ^ 2 < dist q (points i) ^ 2 :=
-      (sq_lt_sq₀ hr.le dist_nonneg).mpr hqdist
-    refine ⟨i, Finset.mem_univ i, ?_⟩
-    exact mul_lt_mul_of_pos_left (lt_trans hp_sq hq_sq) hμi
+    rw [dist_comm (points i) q] at htri
+    have hd : r < dist q (points i) := by
+      linarith only [hpts i, hq, htri]
+    exact (sq_lt_sq₀ dist_nonneg (hr.trans hd).le).2 ((hpts i).trans hd)
   have hsum : (∑ i : ι, μ i * dist p (points i) ^ 2) <
-      ∑ i : ι, μ i * dist q (points i) ^ 2 :=
-    Finset.sum_lt_sum (fun i _ => hsquares_le i) hsquares_lt
+      ∑ i : ι, μ i * dist q (points i) ^ 2 := by
+    apply Finset.sum_lt_sum
+    · exact fun i _ => mul_le_mul_of_nonneg_left (hsquares i).le (hμ_nonneg i)
+    · obtain ⟨i, hi⟩ := hμ_pos
+      exact ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left (hsquares i) hi⟩
   exact mul_lt_mul_of_pos_left hsum (by norm_num : (0 : Real) < 1 / 2)
 
 theorem exists_global_of_lt (μ : ι -> Real) (points : ι -> X)
@@ -559,7 +539,7 @@ theorem centerEnergy_eq_dist [T3Space M] (g : SmoothRiemannianMetric I M)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  simp [centerEnergy, metricEnergy, HopfRinow.riemMetric_dist_eq (I := I) (M := M)]
+  simp only [centerEnergy, metricEnergy, HopfRinow.riemMetric_dist_eq (I := I) (M := M)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
@@ -872,8 +852,9 @@ theorem exists_global_min [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   intro p r hr hpts hμ_nonneg hμ_pos
+  have hR : (0 : Real) ≤ 2 * r := mul_nonneg (by norm_num) hr.le
   obtain ⟨q, hqball, hqmin⟩ :=
-    exists_minOn_ball (I := I) g hcomplete hEnorm μ points p (R := 2 * r) (by linarith)
+    exists_minOn_ball (I := I) g hcomplete hEnorm μ points p (R := 2 * r) hR
   refine ⟨q, hqball, fun y => ?_⟩
   by_cases hy : y ∈ Metric.closedBall p (2 * r)
   · exact hqmin y hy
@@ -882,7 +863,7 @@ theorem exists_global_min [T3Space M] (g : SmoothRiemannianMetric I M)
       exact (le_of_lt (by rwa [dist_comm] at hy))
     have hpball : p ∈ Metric.closedBall p (2 * r) := by
       rw [Metric.mem_closedBall]
-      simpa [dist_self] using (by linarith : (0 : Real) ≤ 2 * r)
+      simpa only [dist_self] using hR
     have hq_le_p := hqmin p hpball
     have hp_lt_y :=
       centerEnergy_lt_far (I := I) g μ points hr hpts hyfar hμ_nonneg hμ_pos
@@ -972,8 +953,7 @@ theorem exists_unique_min [T3Space M] (g : SmoothRiemannianMetric I M)
       exact le_of_lt (by rwa [dist_comm] at hy)
     have hp_lt_y :=
       centerEnergy_lt_far (I := I) g μ points hr hpts hyfar hμ_nonneg hμ_pos
-    have hy_le_p := hymin p
-    linarith
+    exact (not_lt_of_ge (hymin p)) hp_lt_y
   exact min_unique_of_mid hstrict hyball hqball
     (fun z _ => hymin z) (fun z _ => hqmin z)
 

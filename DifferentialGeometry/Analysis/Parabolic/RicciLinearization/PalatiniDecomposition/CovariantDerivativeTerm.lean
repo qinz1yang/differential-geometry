@@ -67,7 +67,7 @@ lemma metricCauchySchwarzBound_nonneg (g₀ : SmoothRiemannianMetric I M) (x₀ 
   have hrhs_neg : δ * Real.sqrt (g₀.inner x₀ v v) * Real.sqrt (g₀.inner x₀ v v) < 0 := by
     have h1 : δ * Real.sqrt (g₀.inner x₀ v v) < 0 := mul_neg_of_neg_of_pos hδc' hsqrt_pos
     exact mul_neg_of_neg_of_pos h1 hsqrt_pos
-  linarith [le_trans habs_nn hbound]
+  exact (not_le_of_gt hrhs_neg) (habs_nn.trans hbound)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma smoothCcTensor_norm_eq_zero_of_isEmpty [IsEmpty M] (g₀ : SmoothRiemannianMetric I M)
@@ -568,7 +568,7 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hW1 : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (l + 1) :=
     Combinatorics.one_le_antidiagonalTupleGridWindow b hb (by omega)
-  have hW_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (l + 1) := by linarith
+  have hW_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (l + 1) := zero_le_one.trans hW1
   rw [palatiniOmRecover_eq_idEndo_add_raise (I := I) (M := M) g₀ g₁ T htie]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 1 1 l _ _ x) ?_
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
@@ -597,7 +597,7 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
           x
         have hδle : δ ^ 2 ≤ (max δ₀ 0) ^ 2 := by
           have h2 : δ ≤ max δ₀ 0 := le_trans hδ_le (le_max_left _ _)
-          nlinarith [hδ0]
+          exact (sq_le_sq₀ hδ0 (le_max_right _ _)).2 h2
         have h3 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
             ((iteratedCovGrad (I := I) g₀ 0 2 0
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤
@@ -605,8 +605,8 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
           rw [iteratedCovGrad_zero]
           refine le_trans h1 ?_
           have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by positivity
-          nlinarith [hδle, hfr]
-        linarith [h3, hW_nn]
+          exact mul_le_mul_of_nonneg_left hδle hfr
+        exact h3.trans (le_add_of_nonneg_right hW_nn)
     | (m + 1) =>
         have h1 := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T (m + 1) x
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := by
@@ -625,14 +625,14 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
             ≤ b (m + 1) := h1
           _ ≤ Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := h2
           _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (max δ₀ 0) ^ 2 +
-              Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := by linarith
+              Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := le_add_of_nonneg_left hnn
   have hfrδ_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (max δ₀ 0) ^ 2 := by positivity
   have hstep : 2 * cid + 2 * ((Module.finrank ℝ E : ℝ) ^ 2 * (max δ₀ 0) ^ 2) +
       2 * Combinatorics.antidiagonalTupleGridWindow b (l + 1) ≤
       (2 * cid + 2 * ((Module.finrank ℝ E : ℝ) ^ 2 * (max δ₀ 0) ^ 2) + 2) *
         Combinatorics.antidiagonalTupleGridWindow b (l + 1) := by
-    nlinarith [hW1, hcid_nn, hfrδ_nn]
-  linarith [hA, hB, hstep]
+    nlinarith only [hW1, hcid_nn, hfrδ_nn]
+  linarith only [hA, hB, hstep]
 
 private theorem palatiniLambdaSlotInsert3_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} :
@@ -2329,7 +2329,7 @@ private theorem palatiniLow0_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
       4 * CF l + 2 * CF l,
     fun l => by
       have h1 := hcF_nn l; have h2 := hcQ_nn l; have h3 := hCE_nn l; have h4 := hCF_nn l
-      linarith, ?_⟩
+      linarith only [h1, h2, h3, h4], ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound l x
   set b : ℕ → ℝ := fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
     ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x) with hb_def
@@ -2338,7 +2338,7 @@ private theorem palatiniLow0_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
   set W : ℝ := Combinatorics.antidiagonalTupleGridWindow b (l + 2) with hW_def
   have hW1 : (1 : ℝ) ≤ W :=
     Combinatorics.one_le_antidiagonalTupleGridWindow b hb (by omega)
-  have hW_nn : (0 : ℝ) ≤ W := by linarith
+  have hW_nn : (0 : ℝ) ≤ W := zero_le_one.trans hW1
   set A := (-1 : ℝ) • palatiniFixLoweredCc (I := I) (M := M) g₀ g_bg g₀ with hA_def
   set B := domDomCongrSection (I := I) g₀ palatiniSigma2
     (connectionDifferenceQuadraticLoweredCc (I := I) (M := M) g₀ g_bg g_bg) with hB_def
@@ -2372,7 +2372,7 @@ private theorem palatiniLow0_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
       ((iteratedCovGrad (I := I) g₀ 0 4 l
         (connectionDifferenceQuadraticLoweredCc (I := I) (M := M) g₀ g_bg g_bg)).toSection x) ≤ cQ l * W := by
     exact (hcQ l x).trans (by
-      simpa using mul_le_mul_of_nonneg_left hW1 (hcQ_nn l))
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left hW1 (hcQ_nn l))
   have hB' : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
       ((iteratedCovGrad (I := I) g₀ 0 4 l B).toSection x) ≤ cQ l * W := by
     rw [hB_def, hddc]; exact hQfix
@@ -2434,7 +2434,7 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
           (Finset.sum_nonneg fun i' _ => mul_nonneg (hCΛ_nn i')
             (Finset.sum_nonneg fun l' _ => mul_nonneg (hCL_nn l')
               (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)))
-      linarith, ?_⟩
+      exact mul_nonneg (by norm_num) h, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound l x
   set b : ℕ → ℝ := fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
     ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x) with hb_def
@@ -2514,7 +2514,7 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
           = (CΛ i' * CL l') * (Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
               Combinatorics.antidiagonalTupleGridWindow b (l' + 1 + 1)) := by
             rw [show l' + 2 = l' + 1 + 1 from rfl]
-            ring
+            exact mul_mul_mul_comm _ _ _ _
         _ ≤ (CΛ i' * CL l') *
               (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l' + 1) *
                 Combinatorics.antidiagonalTupleGridWindow b (i' + (l' + 1) + 1)) := by
@@ -2527,7 +2527,7 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
               (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)
         _ = (CΛ i' * (CL l' *
               Combinatorics.antidiagonalTupleGridWindowMulConst i' (l' + 1))) * W := by
-            ring
+            simp only [mul_assoc]
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
       (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
     rw [← Finset.sum_mul, ← mul_assoc]
@@ -2770,7 +2770,8 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_perOrder_l
     rw [hz]
     have hK_nn : 0 ≤ C i * ∑ k ∈ Finset.range (i + 2), Kg k :=
       mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k)
-    nlinarith [hwin_nn, hK_nn]
+    rw [zero_pow (by decide : 2 ≠ 0)]
+    exact mul_nonneg hK_nn hwin_nn
 
 theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindow
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -2814,7 +2815,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindo
     intro y v w
     have hraw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T 0 hδ hδZ s y v w
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - s), abs_of_nonneg hs0]
+      rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0]
       ring
     rwa [heq] at hraw
   have hcP : convexPerturbation (I := I) g₀ T 0 s = s • T := by
@@ -2834,9 +2835,9 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindo
   refine add_le_add le_rfl ?_
   refine Finset.sum_le_sum (fun j _ => ?_)
   rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, mul_pow]
-  have h1 : |s| ^ 2 ≤ 1 := by nlinarith [abs_nonneg s]
-  nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖, h1,
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j T)]
+  have h1 : |s| ^ 2 ≤ 1 := by
+    simpa only [one_pow] using (sq_le_sq₀ (abs_nonneg s) zero_le_one).2 habs
+  exact mul_le_of_le_one_left (sq_nonneg _) h1
 
 def deTurckLieCovariantDerivativeDecompositionPairTraceFamily (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}

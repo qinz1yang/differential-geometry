@@ -49,11 +49,12 @@ theorem tendsto_timeL2_parabolic_forcing
         scalarHsMul g m (by simpa using hm) (a₀ t)
           (parameterSecondDerivativeHs g m (f₀ i + V₀ t i)) + b₀ t i) :
     Tendsto F l (𝓝 F₀) := by
+  have hm' : Module.finrank ℝ ℝ / 2 + 1 ≤ m := by simpa using hm
   let H := PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ))
   let H₂ := PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 2))
   let M : TensorHs g 0 0 (m : ℝ) →L[ℝ] H →L[ℝ] H :=
     (ContinuousLinearMap.piLpMapL 2).comp
-      (ContinuousLinearMap.pi fun _ : ι => scalarHsMul g m (by simpa using hm))
+      (ContinuousLinearMap.pi fun _ : ι => scalarHsMul g m hm')
   let ML := M.holderL (timeMeasure T) ∞ 2 2
   let Q : H₂ →L[ℝ] H := ContinuousLinearMap.piLpMap 2
     (fun _ : ι => parameterSecondDerivativeHs g m)
@@ -68,7 +69,7 @@ theorem tendsto_timeL2_parabolic_forcing
       (a' : Lp (TensorHs g 0 0 (m : ℝ)) ∞ (timeMeasure T)) (b' F' : timeL2 H T)
       (heq : ∀ᵐ t ∂timeMeasure T, ∀ i,
         tensorScaleLaplacian (g := g) (r := 0) (s := 0) (m : ℝ) (V' t i) + F' t i =
-          scalarHsMul g m (by simpa using hm) (a' t)
+          scalarHsMul g m hm' (a' t)
             (parameterSecondDerivativeHs g m (f' i + V' t i)) + b' t i) :
       F' = source f' V' a' b' := by
     apply Lp.ext
@@ -91,7 +92,7 @@ theorem tendsto_timeL2_parabolic_forcing
     rw [hconst]
     apply PiLp.ext
     intro i
-    change F' t i = scalarHsMul g m (by simpa using hm) (a' t)
+    change F' t i = scalarHsMul g m hm' (a' t)
       (parameterSecondDerivativeHs g m (f' i + V' t i)) + b' t i -
         tensorScaleLaplacian (g := g) (r := 0) (s := 0) (m : ℝ) (V' t i)
     exact eq_sub_of_add_eq' (ht i)
