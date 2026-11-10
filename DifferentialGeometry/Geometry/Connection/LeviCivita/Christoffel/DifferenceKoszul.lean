@@ -102,8 +102,6 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
   set nYZ := (leviCivitaConnection (I := I) g₀).toFun Z x (Y x) with hnYZ
   set nZY := (leviCivitaConnection (I := I) g₀).toFun Y x (Z x) with hnZY
   rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ hY (X x)]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g₁,
-    LeviCivita_eq_leviCivitaConnection (I := I) g₀]
   unfold metricCovDeriv
   simp only [directionalDeriv_eq, ← hnXY, ← hnYX, ← hnXZ, ← hnZX, ← hnYZ, ← hnZY]
   simp only [directionalDeriv_eq] at hK1

@@ -81,7 +81,6 @@ theorem connectionDifference_conformalMetricOfContDiff
     (X.contMDiff.mdifferentiable (by simp) x)
     (Y.contMDiff.mdifferentiable (by simp) x)
     (Z.contMDiff.mdifferentiable (by simp) x)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hk
   rw [metricCovDeriv_conformalMetric, metricCovDeriv_conformalMetric,
     metricCovDeriv_conformalMetric, hX, hY, hZ] at hk
   simp only [conformalMetricOfContDiff_inner, map_sub, map_add, map_smul, sub_apply,
@@ -105,7 +104,6 @@ theorem leviCivita_conformalMetricOfContDiff
           g.inner x (Y x) v • gradFun g F x) := by
   have h := connectionDifference_conformalMetricOfContDiff g F hF x (Y x) v
   rw [RicciFlow.DeTurck.connectionDifference_apply _ _ hY v] at h
-  simp only [LeviCivita_eq_leviCivitaConnection] at h
   exact (sub_eq_iff_eq_add.mp h).trans (add_comm _ _)
 
 end DifferentialGeometry.Geometry.Connection

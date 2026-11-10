@@ -92,7 +92,6 @@ theorem metricTracePair0SAt_nablaCov_eq_divergence
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   have hx_source : x ∈ (chartAt H x).source := mem_chart_source H x
   rw [metricTracePair0SAt_nablaCov_eq_chartSum (I := I) g x Z hx_base]
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [metricTrace_eq_coord_covariant_divergence (I := I) g x Z hx_good]
   rw [voss_weyl_divergence_formula (I := I) g x Z hx_source]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hx_good]

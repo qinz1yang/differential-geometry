@@ -160,7 +160,6 @@ theorem covGrad_inverseMetricSharpFib_cross
       (leviCivitaConnection (I := I) g₁).toFun X x v -
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X x) v := by
     have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := X) hβ v
-    rw [LeviCivita_eq_leviCivitaConnection, LeviCivita_eq_leviCivitaConnection] at h
     rw [h]; abel
   have hpar := inverseMetricSharpField_covGrad_eq_zero (I := I) g₁ β hβ v
   have hbridge :

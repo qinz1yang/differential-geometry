@@ -32,8 +32,7 @@ theorem isConformalVectorField_iff_lieDerivMetric [T2Space M] [BoundarylessManif
     IsConformalVectorField g X ↔
       ∃ φ : M → Real, ∀ (x : M) (v w : TangentSpace I x),
         RicciFlow.DeTurck.lieDerivMetric g X x v w = φ x * g.inner x v w := by
-  simp only [IsConformalVectorField, DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric,
-    Connection.LeviCivita_eq_leviCivitaConnection]
+  simp only [IsConformalVectorField, DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
 
 theorem isConformalVectorField_of_finrank_eq_zero
     (hn : Module.finrank Real E = 0) (g : SmoothRiemannianMetric I M)

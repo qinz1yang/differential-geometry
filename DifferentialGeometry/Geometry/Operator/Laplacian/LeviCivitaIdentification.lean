@@ -93,7 +93,6 @@ theorem divergence_levi_eq
   intro j _
   rw [nablaCovTensor_apply]
   simp only [vec2]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   norm_num
 
 omit [NeZero (Module.finrank Real E)] in

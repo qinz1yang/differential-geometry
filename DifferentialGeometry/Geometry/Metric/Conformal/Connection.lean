@@ -76,7 +76,6 @@ theorem connectionDifference_conformalMetric
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x z
   have hk := connectionDifference_koszul (conformalMetric g u) g
     (x := x) X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
-  simp only [LeviCivita_eq_leviCivitaConnection] at hk
   rw [metricCovDeriv_conformalMetric, metricCovDeriv_conformalMetric,
     metricCovDeriv_conformalMetric, hX, hY, hZ] at hk
   simp only [conformalMetric_inner, map_sub, map_add, map_smul, sub_apply,
@@ -93,7 +92,6 @@ theorem LeviCivita_conformalMetric
         g.inner x v (Y x) • gradientFun g u x := by
   have h := connectionDifference_conformalMetric g u x v (Y x)
   rw [RicciFlow.DeTurck.connectionDifference_apply _ _ hY] at h
-  simp only [LeviCivita_eq_leviCivitaConnection] at h
   calc
     _ = leviCivitaConnection g Y x v +
         (mvfderiv I (u : M → Real) x v • Y x +
