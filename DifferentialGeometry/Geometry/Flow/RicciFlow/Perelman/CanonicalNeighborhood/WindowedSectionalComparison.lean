@@ -9,8 +9,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 set_option autoImplicit false
 noncomputable section
+
 open Bundle Set
 open scoped Manifold ContDiff Topology
+
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -35,8 +37,8 @@ private theorem riemannOp_norm_le_of_rmNormSq_le
     (g : SmoothRiemannianMetric ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
     (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2)
     (a b c : TangentSpace ThreeSpaceModel z) :
-    Real.sqrt (g.inner z (riemannOp (LeviCivita g) z a b c)
-      (riemannOp (LeviCivita g) z a b c)) ≤
+    Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) z a b c)
+      (riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) z a b c)) ≤
       K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
         Real.sqrt (g.inner z c c) := by
   have hn := riemannOp_normSq_le_of_rmNormSq_le g z hrm a b c
@@ -90,13 +92,13 @@ theorem secLower_of_metricCovDerivClose
       |ĝ.inner y u v - g.inner y u v| ≤
         δ * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v))
     (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace ThreeSpaceModel y,
-      let d := riemannOp (LeviCivita ĝ) y u v w -
-        riemannOp (LeviCivita g) y u v w
+      let d := riemannOp (cov := leviCivitaConnection ĝ) (hcov := LeviCivita_isContMDiff ĝ) y u v w -
+        riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) y u v w
       Real.sqrt (g.inner y d d) ≤
         R * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
           Real.sqrt (g.inner y w w))
     (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace ThreeSpaceModel y,
-      let r := riemannOp (LeviCivita g) y u v w
+      let r := riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) y u v w
       Real.sqrt (g.inner y r r) ≤
         K * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
           Real.sqrt (g.inner y w w))
@@ -155,8 +157,8 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
       (W.canonical_domain_subset_comparison_ball K hbuffer hy) u v
   have hdiff : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
       ∀ u v w : TangentSpace ThreeSpaceModel y,
-      let d := riemannOp (LeviCivita (witnessPullbackMetric F ghat 0)) y u v w -
-        riemannOp (LeviCivita (witnessModelMetric F h 0)) y u v w
+      let d := riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F ghat 0)) (hcov := LeviCivita_isContMDiff (witnessPullbackMetric F ghat 0)) y u v w -
+        riemannOp (cov := leviCivitaConnection (witnessModelMetric F h 0)) (hcov := LeviCivita_isContMDiff (witnessModelMetric F h 0)) y u v w
       Real.sqrt ((witnessModelMetric F h 0).inner y d d) ≤
         witnessRiemannC delta * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
           Real.sqrt ((witnessModelMetric F h 0).inner y v v) *
@@ -167,7 +169,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
       (W.canonical_domain_subset_comparison_ball K hbuffer hy) u v w
   have hmodel : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
       ∀ u v w : TangentSpace ThreeSpaceModel y,
-      let r := riemannOp (LeviCivita (witnessModelMetric F h 0)) y u v w
+      let r := riemannOp (cov := leviCivitaConnection (witnessModelMetric F h 0)) (hcov := LeviCivita_isContMDiff (witnessModelMetric F h 0)) y u v w
       Real.sqrt ((witnessModelMetric F h 0).inner y r r) ≤
         C2 * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
           Real.sqrt ((witnessModelMetric F h 0).inner y v v) *

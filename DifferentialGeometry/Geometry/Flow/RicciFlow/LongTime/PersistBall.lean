@@ -8,12 +8,14 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
 set_option autoImplicit false
 
 noncomputable section
+
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
+
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -21,6 +23,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+local instance leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem sb_mono (g : SmoothRiemannianMetric I M) (x : M) {K1 K2 : ℝ} (h : K1 ≤ K2)
@@ -111,7 +119,7 @@ theorem exists_ball_measure [MeasurableSpace M] (g : SmoothRiemannianMetric I M)
 omit [SigmaCompactSpace M] in
 theorem exists_riemann_bound [CompactSpace M] (g : SmoothRiemannianMetric I M) (x₀ : M) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (x : M) (u v w : TangentSpace I x),
-      Real.sqrt (g.inner x (riemannOp (LeviCivita g) x u v w) (riemannOp (LeviCivita g) x u v w)) ≤
+      Real.sqrt (g.inner x (riemannOp (leviCivitaConnection g) x u v w) (riemannOp (leviCivitaConnection g) x u v w)) ≤
         K * Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   obtain ⟨K, -, hKbound⟩ :=
     exists_bound_curvatureDerivativeNorm_of_compactSpace (I := I) g 0

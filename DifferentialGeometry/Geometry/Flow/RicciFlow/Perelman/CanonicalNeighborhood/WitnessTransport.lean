@@ -17,10 +17,12 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
+
 universe u uE uH
 
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+
 
 def witnessLambda (eps : ℝ) : ℝ := (1 - eps)⁻¹
 
@@ -312,12 +314,12 @@ theorem modelComparison_riemannOp_sub_sq_le
     {y : sourceOpen (I := I) F} (hy : y ∈ witnessWindow (I := I) F eps h p)
     (v w u : TangentSpace I y) :
     (witnessModelMetric (I := I) F h s).inner y
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessModelMetric (I := I) F h s))
             y v w u) ≤
       witnessRiemannC eps ^ 2 *
         (witnessModelMetric (I := I) F h s).inner y v v *
@@ -342,12 +344,12 @@ theorem modelComparison_riemannOp_sub_norm_le
     {y : sourceOpen (I := I) F} (hy : y ∈ witnessWindow (I := I) F eps h p)
     (v w u : TangentSpace I y) :
     Real.sqrt ((witnessModelMetric (I := I) F h s).inner y
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessModelMetric (I := I) F h s))
             y v w u)) ≤
       witnessRiemannC eps *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y v v) *
@@ -397,17 +399,17 @@ theorem modelComparison_riemannOp_norm_le
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ a b c : TangentSpace I y,
       (witnessModelMetric (I := I) F h s).inner y
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y a b c)
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          (riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessModelMetric (I := I) F h s)) y a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessModelMetric (I := I) F h s))
             y a b c) ≤
         Kb * (witnessModelMetric (I := I) F h s).inner y a a *
           (witnessModelMetric (I := I) F h s).inner y b b *
           (witnessModelMetric (I := I) F h s).inner y c c)
     (v w u : TangentSpace I y) :
     Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessPullbackMetric (I := I) F ghat s))
           y v w u)
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := LeviCivita_isContMDiff (I := I) (witnessPullbackMetric (I := I) F ghat s))
           y v w u)) ≤
       witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt Kb) *
         Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y v v) *
@@ -436,8 +438,8 @@ theorem modelComparison_riemannOp_norm_le
       exact hmul
     calc Real.sqrt (hU.inner y t t) ≤ Real.sqrt (L * pb.inner y t t) := Real.sqrt_le_sqrt hup
       _ = Real.sqrt L * Real.sqrt (pb.inner y t t) := Real.sqrt_mul hL0 _
-  set R := riemannOp (cov := LeviCivita (I := I) pb) y v w u with hRdef
-  set Rh := riemannOp (cov := LeviCivita (I := I) hU) y v w u with hRhdef
+  set R := riemannOp (cov := leviCivitaConnection (I := I) pb) (hcov := LeviCivita_isContMDiff (I := I) pb) y v w u with hRdef
+  set Rh := riemannOp (cov := leviCivitaConnection (I := I) hU) (hcov := LeviCivita_isContMDiff (I := I) hU) y v w u with hRhdef
   have htri : Real.sqrt (hU.inner y R R) ≤
       Real.sqrt (hU.inner y (R - Rh) (R - Rh)) + Real.sqrt (hU.inner y Rh Rh) := by
     have h := Geometry.Riemannian.sqrt_inner_add_le (I := I) hU y (R - Rh) Rh
@@ -520,8 +522,8 @@ theorem modelComparison_ricciTensor_sub_le
         witnessRiemannC eps * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) := by
     intro i
     have hval : (ricciEndo (I := I) pb y v w - ricciEndo (I := I) hU y v w) (B i) =
-        riemannOp (cov := LeviCivita (I := I) pb) y (B i) v w -
-          riemannOp (cov := LeviCivita (I := I) hU) y (B i) v w := rfl
+        riemannOp (cov := leviCivitaConnection (I := I) pb) (hcov := LeviCivita_isContMDiff (I := I) pb) y (B i) v w -
+          riemannOp (cov := leviCivitaConnection (I := I) hU) (hcov := LeviCivita_isContMDiff (I := I) hU) y (B i) v w := rfl
     have hnorm := modelComparison_riemannOp_sub_norm_le (I := I) heps0 heps1 C hs hy (B i) v w
     rw [← hUdef, ← hpbdef] at hnorm
     rw [hBii i, Real.sqrt_one, mul_one] at hnorm

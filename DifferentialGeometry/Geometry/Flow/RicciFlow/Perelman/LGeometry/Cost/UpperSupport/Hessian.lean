@@ -284,7 +284,7 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
     let W := mfderiv I 𝓘(Real, E) hloc.localInverse (alpha (A0, b)) Y
     let J : ∀ s, TangentSpace I (alpha (A0, s)) := fun s ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, s)) A0 W
-    (LeviCivita (I := I) (S.base.metric (T - b ^ 2))).toFun
+    (leviCivitaConnection (I := I) (S.base.metric (T - b ^ 2))).toFun
         (fun y ↦ gradientFun (I := I) (S.base.metric (T - b ^ 2))
           (fun q : M ↦ lRegularizedAction S T
             (fun s ↦ alpha (hloc.localInverse q, s)) a b) y)
@@ -419,12 +419,12 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
   have hchain' :
       covDerivAlong (I := I) g eta
           (fun u ↦ gradientFun (I := I) g branch (eta u)) 0 =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g branch q) y Y := by
     rw [heta0] at hchain
     exact hchain.trans (congrArg
       (fun Q : TangentSpace I y ↦
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g branch q) y Q) hetaVelocity)
   have hcomm := commute_ds_dt_intrinsic (I := I) g F hF b
   have hbase : (fun s : Real ↦ F 0 s) =ᶠ[nhds b]

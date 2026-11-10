@@ -44,7 +44,7 @@ noncomputable def lHamilton
     (S : SolutionOn (I := I) (M := M) D) (T tau : Real)
     (x : M) (X : TangentSpace I x) : Real :=
   let g := S.base.metric (T - tau)
-  laplacian (I := I) (LeviCivita (I := I) g) g
+  laplacian (I := I) (leviCivitaConnection (I := I) g) g
       (S.scalar (T - tau)) x +
     2 * normSq0S (I := I) g x 2 (S.ricci (T - tau) x) -
     S.scalar (T - tau) x / tau -
@@ -81,14 +81,14 @@ theorem lHamilton_eq
   have hrev := hbase.comp tau hsub
   have hderiv :
       deriv (fun r : Real ↦ S.scalar (T - r) x) tau =
-        -(laplacian (I := I) (LeviCivita (I := I)
+        -(laplacian (I := I) (leviCivitaConnection (I := I)
               (S.base.metric (T - tau))) (S.base.metric (T - tau))
             (S.scalar (T - tau)) x +
           2 * normSq0S (I := I) (S.base.metric (T - tau)) x 2
             (S.ricci (T - tau) x)) := by
     have h :
         deriv (fun r : Real ↦ S.scalar (T - r) x) tau =
-          (laplacian (I := I) (LeviCivita (I := I)
+          (laplacian (I := I) (leviCivitaConnection (I := I)
                 (S.base.metric (T - tau))) (S.base.metric (T - tau))
               (S.scalar (T - tau)) x +
             2 * normSq0S (I := I) (S.base.metric (T - tau)) x 2
@@ -96,7 +96,7 @@ theorem lHamilton_eq
       have hr := hrev.deriv
       change deriv (fun r : Real ↦ S.scalar (T - r) x) tau = _ at hr
       simpa only [G, laplacianAt, flowG, SolutionOn.family,
-        SolutionFamily.connection, LeviCivita] using hr
+        SolutionFamily.connection, leviCivitaConnection] using hr
     calc
       deriv (fun r : Real ↦ S.scalar (T - r) x) tau = _ := h
       _ = _ := by ring
@@ -112,7 +112,7 @@ noncomputable def lHamSq
   let g := S.base.metric t
   let A := lVelocity (I := I) alpha s
   s ^ 4 *
-      (laplacian (I := I) (LeviCivita (I := I) g) g (S.scalar t) x +
+      (laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x +
         2 * normSq0S (I := I) g x 2 (S.ricci t x)) -
     s ^ 2 * S.scalar t x -
     s ^ 3 * g.inner x (gradientFun (I := I) g (S.scalar t) x) A +
@@ -165,7 +165,7 @@ theorem lScalar_path_deriv
     (halpha : MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s) :
     HasDerivAt (fun r : Real ↦ S.scalar (T - r ^ 2) (alpha r))
       (-2 * s *
-          (laplacian (I := I) (LeviCivita (I := I)
+          (laplacian (I := I) (leviCivitaConnection (I := I)
               (S.base.metric (T - s ^ 2))) (S.base.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (alpha s) +
             2 * normSq0S (I := I) (S.base.metric (T - s ^ 2))
@@ -343,14 +343,14 @@ theorem lScalar_path_deriv
                   (modelWithCornersSelf Real Real) (fun r ↦ F (r, alpha s))
                   (T - s ^ 2)) 1)
       _ = -2 * s *
-          (laplacian (I := I) (LeviCivita (I := I)
+          (laplacian (I := I) (leviCivitaConnection (I := I)
               (S.base.metric (T - s ^ 2))) (S.base.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (alpha s) +
             2 * normSq0S (I := I) (S.base.metric (T - s ^ 2))
               (alpha s) 2 (S.ricci (T - s ^ 2) (alpha s))) := by
         rw [← hd]
         simpa only [F, laplacianAt, flowG, SolutionOn.family,
-          SolutionFamily.connection, LeviCivita] using
+          SolutionFamily.connection, leviCivitaConnection] using
           congrArg (fun q : Real ↦ (-2 * s) * q) hbase.deriv
   · have hinner := inner_gradientFun (I := I)
         (S.base.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s)

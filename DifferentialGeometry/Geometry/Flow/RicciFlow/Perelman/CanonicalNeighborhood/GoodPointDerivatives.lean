@@ -23,10 +23,12 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
+
 universe u uE uH
 
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -169,8 +171,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M)
     {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ a b c : TangentSpace I z,
-      Real.sqrt (g.inner z (riemannOp (cov := LeviCivita (I := I) g) z a b c)
-          (riemannOp (cov := LeviCivita (I := I) g) z a b c)) ≤
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := LeviCivita_isContMDiff (I := I) g) z a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := LeviCivita_isContMDiff (I := I) g) z a b c)) ≤
         C * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
           Real.sqrt (g.inner z c c)) :
     normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤
@@ -187,8 +189,8 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
     intro v
     have heq : metricRm04At (I := I) g z v =
         g.inner z (v 3)
-          (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2)) := by
-      rw [← metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := LeviCivita_isContMDiff (I := I) g) z (v 0) (v 1) (v 2)) := by
+      erw [← metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
         (v 0) (v 1) (v 2) (v 3)]
       change metricRm04At (I := I) g z v =
         metricRm04At (I := I) g z (vec4 (v 0) (v 1) (v 2) (v 3))
@@ -198,12 +200,12 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
     calc
       |metricRm04At (I := I) g z v|
           = |g.inner z (v 3)
-              (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2))| := by
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := LeviCivita_isContMDiff (I := I) g) z (v 0) (v 1) (v 2))| := by
             rw [heq]
       _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
             Real.sqrt (g.inner z
-              (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2))
-              (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2))) :=
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := LeviCivita_isContMDiff (I := I) g) z (v 0) (v 1) (v 2))
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := LeviCivita_isContMDiff (I := I) g) z (v 0) (v 1) (v 2))) :=
             abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _
       _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
             (C * Real.sqrt (g.inner z (v 0) (v 0)) *
@@ -334,18 +336,18 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionOn (I := I) (M := M) D) (
     rfl
   have hstep2 : nablaScalar (I := I) g V x =
       ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (nablaCurvSec (LeviCivita (I := I) g) V (B i) (B k) (B k) x) (B i x) := by
+        g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) V (B i) (B k) (B k) x) (B i x) := by
     rw [nablaScalar_eq_frame_trace_nablaRicci (I := I) g]
     exact Finset.sum_congr rfl fun k _ =>
       nablaRicci_eq_frame_trace_nablaCurvSec (I := I) g hVsm (hBsm k) (hBsm k)
   have hterm : ∀ k i : Fin (Module.finrank ℝ E),
-      g.inner x (nablaCurvSec (LeviCivita (I := I) g) V (B i) (B k) (B k) x) (B i x) =
+      g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) V (B i) (B k) (B k) x) (B i x) =
         nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) v (B i x) (B k x) (B k x) (B i x)) := by
     intro k i
-    have hsec : nablaCurvSec (LeviCivita (I := I) g) V (B i) (B k) (B k) x =
+    have hsec : nablaCurvSec (leviCivitaConnection (I := I) g) V (B i) (B k) (B k) x =
         nablaRiemannOp (I := I) g x v (B i x) (B k x) (B k x) := by
-      rw [LeviCivita_eq_leviCivitaConnection, ← hVx]
+      rw [← hVx]
       exact (nablaRiemannOp_sec (I := I) g (ContMDiffSection.mk V hVsm)
         (ContMDiffSection.mk (B i) (hBsm i)) (ContMDiffSection.mk (B k) (hBsm k))
         (ContMDiffSection.mk (B k) (hBsm k)) x).symm

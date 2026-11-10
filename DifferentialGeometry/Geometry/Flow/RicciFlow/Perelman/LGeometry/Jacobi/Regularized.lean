@@ -45,6 +45,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
+  [SigmaCompactSpace M] in
+local instance leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 noncomputable def lRegularizedJacobiPair
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
     (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
@@ -72,18 +80,21 @@ private theorem lRegularized_curv_pair
     (S : SolutionOn (I := I) (M := M) D) (T s : Real) (x : M)
     (Y A W : TangentSpace I x) :
     (S.base.metric (T - s ^ 2)).inner x W
-        (riemannOp (LeviCivita (I := I) (S.base.metric (T - s ^ 2))) x Y A A) =
+        (riemannOp (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) x Y A A) =
       S.base.rm04 (T - s ^ 2) x (vec4 Y A A W) := by
   let g := S.base.metric (T - s ^ 2)
-  have hcov :=
-    leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+  have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) g) ∞ :=
+    (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+      leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
   symm
   change metricRm04 (I := I) (M := M) g x (vec4 Y A A W) = _
   rw [metricRm04_apply,
     metricRm04At_eq_riemannCurvature04At,
-    CovariantDerivative.riemannCurvature04At_apply_const,
-    connectionRiemannCurvatureField_tangentConst_eq_riemannOp
-      (cov := LeviCivita (I := I) g) (hcov := hcov)]
+    CovariantDerivative.riemannCurvature04At_apply_const]
+  rw [LeviCivita_eq_leviCivitaConnection]
+  rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp
+    (cov := leviCivitaConnection (I := I) g) (hcov := hcov)]
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -94,7 +105,7 @@ private theorem lRegularized_accel_var
         (varSnd (I := I) f) 0 s =
       covSnd2 (I := I) g f
           (varFst (I := I) f) 0 s +
-        riemannOp (LeviCivita (I := I) g) (f 0 s)
+        riemannOp (leviCivitaConnection (I := I) g) (f 0 s)
           (varFst (I := I) f 0 s)
           (varSnd (I := I) f 0 s)
           (varSnd (I := I) f 0 s) := by
@@ -114,7 +125,7 @@ private theorem lRegularized_accel_var
   change
     covFstSnd (I := I) g f (varSnd (I := I) f) 0 s -
         covSndFst (I := I) g f (varSnd (I := I) f) 0 s =
-      riemannOp (LeviCivita (I := I) g) (f 0 s)
+      riemannOp (leviCivitaConnection (I := I) g) (f 0 s)
         (varFst (I := I) f 0 s) (varSnd (I := I) f 0 s)
         (varSnd (I := I) f 0 s) at hraw
   have hswap :
@@ -214,7 +225,7 @@ private theorem lRegularized_du_deriv
           (scalarSmoothOfSolution (I := I) S (T - s ^ 2)) (beta u)
           (fun _ : Fin 1 ↦ W u))
       (hessianSec (I := I)
-          (LeviCivita (I := I) (S.base.metric (T - s ^ 2)))
+          (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2)))
           (leviCivita_contMDiffCovariantDerivativeLocally
             (I := I) (S.base.metric (T - s ^ 2)))
           (S.scalar (T - s ^ 2))
@@ -229,11 +240,15 @@ private theorem lRegularized_du_deriv
     (duSec (I := I) (S.scalar (T - s ^ 2))
       (scalarSmoothOfSolution (I := I) S (T - s ^ 2)))
     beta (fun _ : Fin 1 ↦ W) 0 hbeta (fun _ ↦ hW)
-  convert h using 1
-  rw [← hessianSec_apply (cov :=
-    LeviCivita (I := I) (S.base.metric (T - s ^ 2))) (hcov :=
+  have hcovNew : CovariantDerivative.ContMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) ∞ :=
+    (LeviCivita_eq_leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) ▸
       leviCivita_contMDiffCovariantDerivativeLocally
-        (I := I) (S.base.metric (T - s ^ 2)))]
+        (I := I) (S.base.metric (T - s ^ 2))
+  convert h using 1
+  rw [LeviCivita_eq_leviCivitaConnection]
+  rw [← hessianSec_apply (cov :=
+    leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) (hcov := hcovNew)]
   congr 1
   · apply congrArg
     funext q
@@ -525,7 +540,7 @@ private theorem lRegularized_accel_var_at
       (0, s)) :
     covFstSnd (I := I) g f (varSnd (I := I) f) 0 s =
       covSnd2 (I := I) g f (varFst (I := I) f) 0 s +
-        riemannOp (LeviCivita (I := I) g) (f 0 s)
+        riemannOp (leviCivitaConnection (I := I) g) (f 0 s)
           (varFst (I := I) f 0 s)
           (varSnd (I := I) f 0 s)
           (varSnd (I := I) f 0 s) := by
@@ -534,7 +549,7 @@ private theorem lRegularized_accel_var_at
   change
     covFstSnd (I := I) g f (varSnd (I := I) f) 0 s -
         covSndFst (I := I) g f (varSnd (I := I) f) 0 s =
-      riemannOp (LeviCivita (I := I) g) (f 0 s)
+      riemannOp (leviCivitaConnection (I := I) g) (f 0 s)
         (varFst (I := I) f 0 s) (varSnd (I := I) f 0 s)
         (varSnd (I := I) f 0 s) at hraw
   let F : Real × Real → M := fun q ↦ f q.1 q.2
@@ -712,7 +727,7 @@ theorem lRegularizedEuler_deriv
       covDerivAlong (I := I) g beta B 0 =
         covDerivAlong (I := I) g alpha
             (fun r ↦ covDerivAlong (I := I) g alpha Y r) s +
-          riemannOp (LeviCivita (I := I) g) (beta 0)
+          riemannOp (leviCivitaConnection (I := I) g) (beta 0)
             (Y s) (A 0) (A 0) := by
     exact lRegularized_accel_var_at (I := I) g f s (hf.of_le (by norm_num)) hVsnd
   have hinner := inner_deriv_at
@@ -749,7 +764,7 @@ theorem lRegularizedEuler_deriv
           (scalarSmoothOfSolution (I := I) S (T - s ^ 2)) (f 0 s)
           (vec2 (lVelocity (I := I) (fun u ↦ f u s) 0) (W 0)) =
         hessianSec (I := I)
-          (LeviCivita (I := I) (S.base.metric (T - s ^ 2)))
+          (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2)))
           (leviCivita_contMDiffCovariantDerivativeLocally
             (I := I) (S.base.metric (T - s ^ 2)))
           (S.scalar (T - s ^ 2))

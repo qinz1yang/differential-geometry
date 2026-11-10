@@ -147,7 +147,7 @@ def AdmissibleLCalculus (R : RetainedCoreHistory.{u}) : Prop :=
         gradientFun g (fun y => F (y, v)) q = V ∧
         HasDerivAt (fun w => F (q, w))
           (2 * v ^ 2 * metricScalarAt g q - (1 / 2 : ℝ) * g.inner q V V) v ∧
-        laplacian (LeviCivita g) g (fun y => F (y, v)) q <
+        laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q <
           3 / v - v * metricScalarAt g q - L / (2 * v ^ 2) + g.inner q V V / (4 * v) + ε)
 
 def LocalizedLCutoffInequality {P : OrientedThreeStage.{u}} {g : P.Metric}

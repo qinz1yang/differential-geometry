@@ -117,22 +117,22 @@ private theorem sum_hessian_diag
     (hf : ContMDiff I (modelWithCornersSelf Real Real) ∞ f)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    ∑ i, hessianSec (I := I) (LeviCivita (I := I) g)
+    ∑ i, hessianSec (I := I) (leviCivitaConnection (I := I) g)
         (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
         f hf x (vec2 (e i) (e i)) =
-      laplacian (I := I) (LeviCivita (I := I) g) g f x := by
-  have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
-    simpa [LeviCivita] using
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
+  have hmc : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) g) g := by
+    simpa [leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hreal := scalarLap_smooth (I := I) (M := M)
-    (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g)
     (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
     g hmc f hf (x := x)
   exact (sum_diag_eq_trace (I := I) g x e hON
-    (hessianSec (I := I) (LeviCivita (I := I) g)
+    (hessianSec (I := I) (leviCivitaConnection (I := I) g)
       (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) f hf x)).trans
     (ScalarLaplacianRealizesTraceAt.eq_trace
-      (I := I) (LeviCivita (I := I) g) g f _ hreal).symm
+      (I := I) (leviCivitaConnection (I := I) g) g f _ hreal).symm
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
@@ -140,20 +140,21 @@ private theorem totalNabla_ricci_apply
     (g : SmoothRiemannianMetric I M)
     (X V W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) :
-    totalNabla0SFun (𝕜 := Real) (I := I) 2 (LeviCivita (I := I) g)
+    totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
         (metricRicci (I := I) (M := M) g) x (vec3 (X x) (V x) (W x)) =
       nablaRicci (I := I) g X V W x := by
   have htotal := totalNabla0SFun_apply_section (𝕜 := Real) (I := I) 2
-    (LeviCivita (I := I) g) X (metricRicci (I := I) (M := M) g) x
+    (leviCivitaConnection (I := I) g) X (metricRicci (I := I) (M := M) g) x
     (vec2 (V x) (W x))
   have hslots : Fin.cons (X x) (vec2 (V x) (W x)) =
       vec3 (X x) (V x) (W x) := by
     funext i
     fin_cases i <;> rfl
   rw [← hslots, htotal]
-  rw [nabla0S_two_apply (I := I) (LeviCivita (I := I) g) X V W
+  rw [nabla0S_two_apply (I := I) (leviCivitaConnection (I := I) g) X V W
     (metricRicci (I := I) (M := M) g) x]
   unfold nablaRicci
+  rw [LeviCivita_eq_leviCivitaConnection]
   have hfun :
       (fun p : M => metricRicci (I := I) (M := M) g p
         (vec2 (V p) (W p))) =
@@ -168,7 +169,7 @@ private theorem sum_nablaRicci_first
     (g : SmoothRiemannianMetric I M) (x : M) (A : TangentSpace I x)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    ∑ i, totalNabla0SFun (𝕜 := Real) (I := I) 2 (LeviCivita (I := I) g)
+    ∑ i, totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
         (metricRicci (I := I) (M := M) g) x (vec3 A (e i) (e i)) =
       nablaScalar (I := I) g
         (ContMDiffSection.exists_eq_at
@@ -178,7 +179,7 @@ private theorem sum_nablaRicci_first
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose
   have hX : X x = A := (ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose_spec
-  let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2 (LeviCivita (I := I) g)
+  let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
     (metricRicci (I := I) (M := M) g) x
   let Q : Tensor0SSpace 2 I x := tensor0SCurry (I := I) 2 x dRic A
   let B : Fin (Module.finrank Real E) → TangentSpace I x :=
@@ -210,7 +211,7 @@ private theorem sum_nablaRicci_div
     (g : SmoothRiemannianMetric I M) (x : M) (A : TangentSpace I x)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    ∑ i, totalNabla0SFun (𝕜 := Real) (I := I) 2 (LeviCivita (I := I) g)
+    ∑ i, totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
         (metricRicci (I := I) (M := M) g) x (vec3 (e i) (e i) A) =
       (1 / 2 : Real) * nablaScalar (I := I) g
         (ContMDiffSection.exists_eq_at
@@ -220,7 +221,7 @@ private theorem sum_nablaRicci_div
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose
   have hX : X x = A := (ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose_spec
-  let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2 (LeviCivita (I := I) g)
+  let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2 (leviCivitaConnection (I := I) g)
     (metricRicci (I := I) (M := M) g) x
   let dRic' : Tensor0SSpace 3 I x := dRic.domDomCongr (Equiv.swap 0 2)
   let Q : Tensor0SSpace 2 I x := tensor0SCurry (I := I) 2 x dRic' A
@@ -270,7 +271,7 @@ theorem lRegularizedIndexIntegrand_trace
         (1 / 2 : Real) * S.ricciAt (T - s ^ 2) (alpha s)
           (vec2 (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) +
         s ^ 2 * laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric (T - s ^ 2)))
+          (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2)))
           (S.base.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s) := by
   classical
   let t := T - s ^ 2
@@ -309,12 +310,12 @@ theorem lRegularizedIndexIntegrand_trace
       ∑ i, hessianSec (I := I) (S.base.connection t)
           (metricCov_smooth (I := I) g) (S.scalar t)
           (scalarSmoothOfSolution (I := I) S t) x (vec2 (P i s) (P i s)) =
-        laplacian (I := I) (LeviCivita (I := I) g) g (S.scalar t) x := by
-    change ∑ i, hessianSec (I := I) (LeviCivita (I := I) g)
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x := by
+    change ∑ i, hessianSec (I := I) (leviCivitaConnection (I := I) g)
         (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x
         (vec2 (P i s) (P i s)) =
-      laplacian (I := I) (LeviCivita (I := I) g) g (S.scalar t) x
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x
     exact sum_hessian_diag (I := I) g x (S.scalar t)
       (scalarSmoothOfSolution (I := I) S t) (fun i ↦ P i s) hON
   have hFirst :
@@ -323,7 +324,7 @@ theorem lRegularizedIndexIntegrand_trace
           (ContMDiffSection.exists_eq_at
             (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose x := by
     change ∑ i, totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (LeviCivita (I := I) g) (metricRicci (I := I) (M := M) g) x
+        (leviCivitaConnection (I := I) g) (metricRicci (I := I) (M := M) g) x
         (vec3 A (P i s) (P i s)) = _
     exact sum_nablaRicci_first (I := I) g x A (fun i ↦ P i s) hON
   have hDiv :
@@ -332,16 +333,16 @@ theorem lRegularizedIndexIntegrand_trace
           (ContMDiffSection.exists_eq_at
             (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A).choose x := by
     change ∑ i, totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (LeviCivita (I := I) g) (metricRicci (I := I) (M := M) g) x
+        (leviCivitaConnection (I := I) g) (metricRicci (I := I) (M := M) g) x
         (vec3 (P i s) (P i s) A) = _
     exact sum_nablaRicci_div (I := I) g x A (fun i ↦ P i s) hON
   have hSymm (i : Fin (Module.finrank Real E)) :
       dRic (vec3 (P i s) A (P i s)) = dRic (vec3 (P i s) (P i s) A) := by
     change totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (LeviCivita (I := I) g) (metricRicci (I := I) (M := M) g) x
+        (leviCivitaConnection (I := I) g) (metricRicci (I := I) (M := M) g) x
           (vec3 (P i s) A (P i s)) =
       totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (LeviCivita (I := I) g) (metricRicci (I := I) (M := M) g) x
+        (leviCivitaConnection (I := I) g) (metricRicci (I := I) (M := M) g) x
           (vec3 (P i s) (P i s) A)
     exact metricNablaSymm (I := I) (M := M) g x (P i s) A (P i s)
   have hMid :
@@ -368,7 +369,7 @@ theorem lRegularizedIndexIntegrand_trace
           dRic (vec3 (P i s) A (P i s)))) =
       2 * s ^ 2 * ricciNorm (I := I) S t x -
         (1 / 2 : Real) * S.ricciAt t x (vec2 A A) +
-        s ^ 2 * laplacian (I := I) (LeviCivita (I := I) g) g (S.scalar t) x
+        s ^ 2 * laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [Finset.sum_sub_distrib, ← Finset.mul_sum]
   rw [hD, hRm, hHess, hDeriv]

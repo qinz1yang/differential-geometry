@@ -44,7 +44,7 @@ theorem exists_curvatureNormalizedSolution_redLength_upper_support_laplacian_lt
         gradientFun (I := I) (Sres.base.metric (-tau)) phi y =
           gradientFun (I := I) (Sres.base.metric (-tau))
             (fun z ↦ redLength Sres 0 x z tau) y ∧
-        laplacian (I := I) (LeviCivita (I := I) (Sres.base.metric (-tau)))
+        laplacian (I := I) (leviCivitaConnection (I := I) (Sres.base.metric (-tau)))
           (Sres.base.metric (-tau)) phi y <
           (1 / 2 : Real) * (Sres.base.metric (-tau)).inner y
             (gradientFun (I := I) (Sres.base.metric (-tau))
@@ -71,7 +71,8 @@ theorem exists_curvatureNormalizedSolution_redLength_upper_support_laplacian_lt
     (I := I) (Sres.base.metric (-tau)) hdiff
     (hphiAt.mdifferentiableAt (by simp)) hphicontact hupperEv
   refine ⟨U, hUopen, hyU, phi, hphism, hphicontact, hupper, hgradEq.symm, ?_⟩
-  rw [laplacian_eq_sum_hessFun_of_contMDiffOn_orthonormal
+  rw [← LeviCivita_eq_leviCivitaConnection,
+    laplacian_eq_sum_hessFun_of_contMDiffOn_orthonormal
     (I := I) (Sres.base.metric (-tau)) hUopen hphism hyU
     (fun i ↦ P i (Real.sqrt tau)) hON]
   rw [← hgradEq] at htrace

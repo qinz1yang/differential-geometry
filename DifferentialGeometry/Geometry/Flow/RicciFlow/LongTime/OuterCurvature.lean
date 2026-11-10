@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 
 set_option autoImplicit false
 noncomputable section
+
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -17,6 +18,7 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
 open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal Topology
+
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -106,8 +108,10 @@ theorem not_sectionalBoundedBelow_neg_one_eighth {P : OrientedThreeStage.{u}} {g
   have hcurv : metricRm04StandardAt (B.model i).metric y u v v u ≤ -(1 / 4 : ℝ) := by
     rw [href u v, hu, hv, huv]; norm_num
   have hmodel : Real.sqrt ((B.model i).metric.inner y
-      (riemannOp (LeviCivita (B.model i).metric) y u v v)
-      (riemannOp (LeviCivita (B.model i).metric) y u v v)) ≤ 2 :=
+      (riemannOp (cov := leviCivitaConnection (I := 𝓡 3) (B.model i).metric)
+        (hcov := LeviCivita_isContMDiff (I := 𝓡 3) (B.model i).metric) y u v v)
+      (riemannOp (cov := leviCivitaConnection (I := 𝓡 3) (B.model i).metric)
+        (hcov := LeviCivita_isContMDiff (I := 𝓡 3) (B.model i).metric) y u v v)) ≤ 2 :=
     (sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
       (B.model i).metric y (-(1 / 4 : ℝ)) href u v hu hv huv).trans_le (by norm_num)
   have hnot := not_sectionalBoundedBelowAt_neg_one_eighth_of_small_metric_derivatives q

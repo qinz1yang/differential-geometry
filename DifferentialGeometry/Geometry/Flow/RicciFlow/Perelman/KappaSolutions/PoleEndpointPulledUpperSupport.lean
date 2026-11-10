@@ -63,7 +63,7 @@ theorem eventually_exists_poleEndpoint_redLength_upper_support_laplacian_lt
         ∃ f : P.M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V ∧
           f y = redLength ((U).term (phi k)).S 0 p (Phi.map k y) s ∧
           (∀ z ∈ V, redLength ((U).term (phi k)).S 0 p (Phi.map k z) s ≤ f z) ∧
-          laplacian (LeviCivita (gSeqExt Phi R bf hsrc htgt k (1 - s)))
+          laplacian (leviCivitaConnection (gSeqExt Phi R bf hsrc htgt k (1 - s)))
             (gSeqExt Phi R bf hsrc htgt k (1 - s)) f y <
               (1 / 2 : ℝ) * normGradSqFun (gSeqExt Phi R bf hsrc htgt k (1 - s))
                 (fun z => redLength ((U).term (phi k)).S 0 p (Phi.map k z) s) y -

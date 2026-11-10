@@ -38,7 +38,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
     (hphi : ContMDiffAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ) 2 phi (theta, x))
     (hmin : IsLocalMin (fun z : ℝ × M =>
       redLength F.S 0 p (Φ z.2) (c * z.1) - phi z) (theta, x)) :
-    deriv (fun t => phi (t, x)) theta + laplacian (LeviCivita g) g (fun y => phi (theta, y)) x ≤
+    deriv (fun t => phi (t, x)) theta + laplacian (leviCivitaConnection g) g (fun y => phi (theta, y)) x ≤
       ((Module.finrank ℝ E' : ℝ) / 2 - redLength F.S 0 p (Φ x) (c * theta)) / theta := by
   let psi : ℝ × F.M → ℝ := fun z => phi (z.1 / c, Φ.symm z.2)
   have hleft : Φ.symm (Φ x) = x := Φ.left_inv' hx
@@ -118,7 +118,7 @@ theorem ancient_redLength_conjugate_heat_lower_test_pullback
     (hphi : ContMDiffAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ) 2 phi (theta, x))
     (hmin : IsLocalMin (fun z : ℝ × M =>
       redLength F.S 0 p (Φ z.2) (c * z.1) - phi z) (theta, x)) :
-    0 ≤ deriv (fun t => phi (t, x)) theta - laplacian (LeviCivita g) g (fun y => phi (theta, y)) x +
+    0 ≤ deriv (fun t => phi (t, x)) theta - laplacian (leviCivitaConnection g) g (fun y => phi (theta, y)) x +
       normGradSqFun g (fun y => phi (theta, y)) x - c * F.S.scalar (-(c * theta)) (Φ x) +
       (Module.finrank ℝ E' : ℝ) / (2 * theta) := by
   have hheat := ancient_redLength_time_deriv_add_laplacian_lower_test_pullback F hF p Φ hx hc htheta g hg phi hphi hmin

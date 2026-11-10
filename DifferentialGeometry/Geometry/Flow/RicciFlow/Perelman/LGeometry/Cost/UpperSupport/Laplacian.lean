@@ -81,7 +81,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
     let beta : Real → M := fun s ↦ alpha (A0, s)
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
-    laplacian (I := I) (LeviCivita (I := I)
+    laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
         branch (alpha (A0, b)) ≤
       2 * ∑ i : Fin (Module.finrank Real E),
@@ -119,12 +119,12 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
       branch U := by
     exact hFsmooth.congr (fun q hq ↦ (hFeq q hq).symm)
   have hlap :
-      laplacian (I := I) (LeviCivita (I := I) g) g branch y =
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g branch y =
         ∑ i : Fin (Module.finrank Real E),
           hessFun (I := I) g branch y (P i b) (P i b) := by
     have h := DifferentialGeometry.Geometry.Operator.laplacian_eq_sum_hess_of_orthonormal
       (I := I) g hUopen hsmooth hyU basis hONbasis
-    simpa only [hbasis] using h
+    simpa only [hbasis, LeviCivita_eq_leviCivitaConnection] using h
   have hfield (i : Fin (Module.finrank Real E)) :
       hessFun (I := I) g branch y (P i b) (P i b) ≤
         2 * lRegularizedIndex S T beta (W i) (W i) a b := by

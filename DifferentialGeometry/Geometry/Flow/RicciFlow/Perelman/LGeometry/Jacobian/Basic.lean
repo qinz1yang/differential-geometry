@@ -572,7 +572,7 @@ theorem lExpTrace_hess
     (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau) :
     trace ((lExpGram S T x Z tau)⁻¹ * lExpHess S T x Z tau) =
-      laplacian (I := I) (LeviCivita (I := I)
+      laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun y : M => redLength S T x y tau) (lExp S T x Z tau) := by
   classical
@@ -619,7 +619,7 @@ theorem lExpTrace_hess
   obtain ⟨U, hUopen, hyU, hsmooth⟩ :=
     redLength_smooth S hS T x htau hZ
   have hlap := lap_eq_hess_on (I := I) g hUopen hsmooth hyU
-  exact htrace'.trans (by simpa only [g, y] using hlap.symm)
+  exact htrace'.trans (by simpa only [g, y, LeviCivita_eq_leviCivitaConnection] using hlap.symm)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -682,7 +682,7 @@ theorem lExpTrace_eq
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau) :
     (1 / 2) * trace
         ((lExpGram S T x Z tau)⁻¹ * lExpGramDeriv S T x Z tau) =
-      laplacian (I := I) (LeviCivita (I := I)
+      laplacian (I := I) (leviCivitaConnection (I := I)
         (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
       S.scalar (T - tau) (lExp S T x Z tau) := by
@@ -807,7 +807,7 @@ theorem lExpJacobian_hasDeriv
     (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau) :
     HasDerivAt (lExpJacobian S T x Z)
-      ((laplacian (I := I) (LeviCivita (I := I)
+      ((laplacian (I := I) (leviCivitaConnection (I := I)
           (S.base.metric (T - tau))) (S.base.metric (T - tau))
           (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau)) *
@@ -820,12 +820,12 @@ theorem lExpJacobian_hasDeriv
         lExpJacobian S T x Z := rfl
   rw [hfun] at hout
   have hcoef :
-      ((laplacian (I := I) (LeviCivita (I := I)
+      ((laplacian (I := I) (leviCivitaConnection (I := I)
           (S.base.metric (T - tau))) (S.base.metric (T - tau))
           (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau)) *
         lExpDensity S T x Z tau / lSourceDensity S T x) =
-      ((laplacian (I := I) (LeviCivita (I := I)
+      ((laplacian (I := I) (leviCivitaConnection (I := I)
           (S.base.metric (T - tau))) (S.base.metric (T - tau))
           (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau)) *
@@ -844,7 +844,7 @@ theorem lExpLog_hasDeriv
     (htau : 0 < tau)
     (hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau) :
     HasDerivAt (fun q => Real.log (lExpJacobian S T x Z q))
-      (laplacian (I := I) (LeviCivita (I := I)
+      (laplacian (I := I) (leviCivitaConnection (I := I)
           (S.base.metric (T - tau))) (S.base.metric (T - tau))
           (fun y : M => redLength S T x y tau) (lExp S T x Z tau) +
         S.scalar (T - tau) (lExp S T x Z tau)) tau := by
@@ -904,7 +904,7 @@ theorem lExpLog_deriv_le
             (2 * tau * Real.sqrt tau)) +
         S.scalar (T - tau) (lExp S T x Z tau) :=
       by
-        simpa only [add_comm] using
+        simpa only [add_comm, LeviCivita_eq_leviCivitaConnection] using
           add_le_add_right
             (redLength_lap_K S hS T x htau hZ P hΩ hΩsegment hW hP hDP
               hON hIint hRint)

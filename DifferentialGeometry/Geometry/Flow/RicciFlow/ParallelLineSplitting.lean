@@ -29,7 +29,7 @@ theorem exists_local_product_from_common_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hunit : ∀ y ∈ U, (S.family.metric t₀).inner y (s y) (s y) = 1)
     (hparallel : ∀ a ∈ T, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (S.family.metric a)) s y v = 0)
+      (leviCivitaConnection (I := I) (S.family.metric a)) s y v = 0)
     (hdual : ∀ a ∈ T, ∀ y ∈ U, ∀ v : TangentSpace I y,
       (S.family.metric a).inner y (s y) v = (S.family.metric t₀).inner y (s y) v) :
     ∃ (K : TopologicalSpace.Opens (perpSpace (S.family.metric t₀) x (s x)))

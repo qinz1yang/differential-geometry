@@ -54,7 +54,7 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Ico 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M => (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M)) (Ico 0 T ×ˢ (Set.univ : Set M)))
-    (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = LeviCivita (I := I) (G.metric q))
+    (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
@@ -174,7 +174,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_on_Ioo
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Ico 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M => (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M)) (Ico 0 T ×ˢ (Set.univ : Set M)))
-    (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = LeviCivita (I := I) (G.metric q))
+    (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
  :
     (∀ t ∈ Ioo 0 T, ∀ x y,
@@ -232,7 +232,7 @@ theorem rank_finite_interval_partition_on_Ioo
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Ico 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M => (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M)) (Ico 0 T ×ˢ (Set.univ : Set M)))
-    (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = LeviCivita (I := I) (G.metric q))
+    (hGconnClosed : ∀ q ∈ Ico 0 T, G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hevolution : ∀ q ∈ Ioo 0 T, ∀ z, HasDerivAt (fun r ↦ A r z) (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q) (fun w ↦ A q w) z + HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V (cov q) (cov q) (fun w ↦ A q w) z (X q z) + reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < T) :
     ∃ Q : Finset ℕ,

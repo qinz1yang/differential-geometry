@@ -97,7 +97,7 @@ theorem finiteJointAction_endpoint_branch_jets
         2 * ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
           (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
-    laplacian (LeviCivita g) g (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
@@ -292,14 +292,15 @@ theorem finiteJointAction_endpoint_branch_jets
     rw [(hray ξ).deriv.deriv_eq, deriv_const_add']
     exact (hasDerivAt_deriv_finiteJointAction_line S hS T f hf a b hgeo Phi hmetric
       hjoin hvelocity p hfirst q B.toContinuousLinearMap hexp ξ).deriv
-  have hlap : laplacian (LeviCivita g) g (fun y => F (y, v)) q =
+  have hlap : laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
           (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) := by
     let frame : Module.Basis Idx ℝ (TangentSpace I q) := basis.map B.toLinearEquiv
     have hframe : ∀ i j, g.inner q (frame i) (frame j) = if i = j then 1 else 0 := hON
-    rw [laplacian_eq_sum_abstractHessian_of_contMDiffAt_two g hslice frame hframe]
+    rw [← LeviCivita_eq_leviCivitaConnection,
+      laplacian_eq_sum_abstractHessian_of_contMDiffAt_two g hslice frame hframe]
     change (∑ k : Idx, abstractHessian g (fun y => F (y, v)) q
       (show TangentSpace I q from B (basis k)) (show TangentSpace I q from B (basis k))) = _
     simp_rw [hhessian]
@@ -374,7 +375,7 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
         2 * ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0)
           (fun r => lVelocity (I := I) (fun u => f i (u • ξ, r)) 0) (a i) (b i)) ∧
-    laplacian (LeviCivita g) g (fun y => F (y, v)) q =
+    laplacian (leviCivitaConnection g) g (fun y => F (y, v)) q =
       2 * ∑ i : Fin (n + 1), ∑ k : Idx,
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0)
