@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Set.Inclusion
 public import Mathlib.Topology.Defs.Induced
 public import Mathlib.Topology.Maps.Basic
 public import Mathlib.Topology.Separation.Hausdorff
@@ -60,26 +61,36 @@ theorem continuous_beltSphereInclusionBeltRegion (k l : ℕ) :
 
 theorem injective_attachingInclusion (k l : ℕ) : Injective (attachingInclusion k l) := by
   change Injective (Prod.map (cellBoundaryInclusion k) (id : ClosedCell l → ClosedCell l))
-  exact Injective.prodMap (injective_cellBoundaryInclusion k)
+  exact Injective.prodMap
+    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
     (injective_id : Injective (id : ClosedCell l → ClosedCell l))
 
 theorem injective_beltInclusion (k l : ℕ) : Injective (beltInclusion k l) := by
   change Injective (Prod.map (id : ClosedCell k → ClosedCell k) (cellBoundaryInclusion l))
   exact Injective.prodMap (injective_id : Injective (id : ClosedCell k → ClosedCell k))
-    (injective_cellBoundaryInclusion l)
+    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
 
 theorem injective_cornerInclusion (k l : ℕ) : Injective (cornerInclusion k l) := by
   change Injective (Prod.map (cellBoundaryInclusion k) (cellBoundaryInclusion l))
-  exact Injective.prodMap (injective_cellBoundaryInclusion k) (injective_cellBoundaryInclusion l)
+  exact Injective.prodMap
+    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
+    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
 
 theorem injective_attachingCornerInclusion (k l : ℕ) : Injective (attachingCornerInclusion k l) := by
   change Injective (Prod.map (id : CellBoundary k → CellBoundary k) (cellBoundaryInclusion l))
   exact Injective.prodMap (injective_id : Injective (id : CellBoundary k → CellBoundary k))
-    (injective_cellBoundaryInclusion l)
+    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
 
 theorem injective_beltCornerInclusion (k l : ℕ) : Injective (beltCornerInclusion k l) := by
   change Injective (Prod.map (cellBoundaryInclusion k) (id : CellBoundary l → CellBoundary l))
-  exact Injective.prodMap (injective_cellBoundaryInclusion k)
+  exact Injective.prodMap
+    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
     (injective_id : Injective (id : CellBoundary l → CellBoundary l))
 
 theorem injective_coreDiskInclusion (k l : ℕ) : Injective (coreDiskInclusion k l) := by

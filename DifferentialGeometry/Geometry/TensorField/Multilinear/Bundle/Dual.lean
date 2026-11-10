@@ -343,43 +343,6 @@ noncomputable instance dualBundleFiberBundle (r : ℕ) :
     𝕜
     (fun _ : B => 𝕜)
 
-noncomputable instance dualBundleVectorBundle (r : ℕ) :
-    @VectorBundle 𝕜 B
-      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
-      (fun x : B => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜)
-      _
-      (fun x => by infer_instance) (fun x => by infer_instance)
-      inferInstance inferInstance _
-      (dualBundleTopology r) _
-      (dualBundleFiberBundle r) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id 𝕜)
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
-    (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x)
-    𝕜
-    (fun _ : B => 𝕜)
-
-section smooth
-
-variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
-variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
-variable {HB : Type*} [TopologicalSpace HB]
-variable (IB : ModelWithCorners 𝕜 EB HB)
-variable [ChartedSpace HB B]
-variable (n : WithTop ℕ∞)
-variable [ContMDiffVectorBundle n F E IB]
-
-noncomputable instance dualBundleSmoothVectorBundle (r : ℕ) :
-    @ContMDiffVectorBundle n 𝕜 B
-      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
-      (fun x : B => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜)
-      _ EB _ _ HB _ IB _ _ _ _ _ _
-      (dualBundleTopology r) _
-      (dualBundleFiberBundle r)
-      (dualBundleVectorBundle r) :=
-  ContMDiffVectorBundle.continuousLinearMap
-
-end smooth
-
 theorem dualBundleFiber_type_eq (r : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) =
     (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => E x) 𝕜 →L[𝕜] 𝕜) := by
@@ -402,11 +365,6 @@ instance dualBundleFiberInstNormedAddCommGroup (r : ℕ) (x : B) :
 instance dualBundleFiberInstNormedSpace (r : ℕ) (x : B) :
     NormedSpace 𝕜 (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) :=
   (dualBundleFiber_normedInstances (𝕜 := 𝕜) (F := F) (E := E) r x).2
-
-instance dualBundleFiber_instContinuousSMul (r : ℕ) (x : B) :
-    ContinuousSMul 𝕜 (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) :=
-  inferInstanceAs (ContinuousSMul 𝕜
-    (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜))
 
 def dualBundleContinuousLinearEquivAt (r : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) ≃L[𝕜]
@@ -974,12 +932,6 @@ theorem fromDualBundleSection_toDualBundleSection {r : ℕ}
     fromDualBundleSection n (toDualBundleSection n α) = α := by
   apply ContMDiffSection.ext; intro x
   exact (Bundle.continuousMultilinearMap.dualMultilinearFiberwiseEquiv r x).apply_symm_apply (α x)
-
-theorem fromDualBundleSection_add {r : ℕ}
-    (ψ₁ ψ₂ : DualBundleSection 𝕜 F IB E n r) (x : B) :
-    (fromDualBundleSection n (ψ₁ + ψ₂)).1 x =
-    (fromDualBundleSection n ψ₁).1 x + (fromDualBundleSection n ψ₂).1 x :=
-  map_add _ (ψ₁ x) (ψ₂ x)
 
 theorem toDualBundleSection_add {r : ℕ}
     (α β : MultilinearSection 𝕜 (F →L[𝕜] 𝕜) IB (Bundle.dual 𝕜 E) n r) (x : B) :

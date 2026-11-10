@@ -90,10 +90,6 @@ instance instContinuousSMul (s : ℕ) (x : B) :
     inferInstanceAs (@ContinuousSMul 𝕜
       (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => E x) 𝕜) _ _ _)
 
-instance instContinuousAdd (s : ℕ) (x : B) :
-    @ContinuousAdd (Bundle.continuousMultilinearMap 𝕜 s F E x) inferInstance _ :=
-  @IsTopologicalAddGroup.toContinuousAdd _ inferInstance _ (instIsTopologicalAddGroup s x)
-
 def continuousLinearEquivAt (s : ℕ) (x : B) :
     Bundle.continuousMultilinearMap 𝕜 s F E x ≃L[𝕜]
     ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜 where
@@ -237,13 +233,6 @@ theorem toModel_neg {s : ℕ} {x : B}
     (T : Bundle.continuousMultilinearMap 𝕜 s F E x) :
     toModel (F := F) (E := E) (-T) = -toModel T :=
   map_neg (continuousLinearEquivAt (F := F) (E := E) s x) T
-
-@[simp]
-theorem toModel_sub {s : ℕ} {x : B}
-    (T₁ T₂ : Bundle.continuousMultilinearMap 𝕜 s F E x) :
-    toModel (F := F) (E := E) (T₁ - T₂) =
-      toModel T₁ - toModel T₂ :=
-  map_sub (continuousLinearEquivAt (F := F) (E := E) s x) T₁ T₂
 
 @[simp]
 theorem ofModel_toModel {s : ℕ} {x : B}

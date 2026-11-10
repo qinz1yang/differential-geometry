@@ -50,11 +50,6 @@ noncomputable def smoothVectorFieldActionSmooth
       trivializationAt_model_space_apply]
     rfl⟩
 
-omit [IsManifold I ∞ M] in
-private theorem contMDiffMap_mdifferentiableAt (f : C^∞⟮I, M; ℝ⟯) (x : M) :
-    MDifferentiableAt I 𝓘(ℝ, ℝ) f x :=
-  f.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-
 theorem smoothVectorFieldActionSmooth_add
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (f g : C^∞⟮I, M; ℝ⟯) :
@@ -65,8 +60,8 @@ theorem smoothVectorFieldActionSmooth_add
     smoothVectorFieldAction I M X f x + smoothVectorFieldAction I M X g x
   unfold smoothVectorFieldAction
   rw [show ((f + g : C^∞⟮I, M; ℝ⟯) : M → ℝ) = (f : M → ℝ) + (g : M → ℝ) from rfl]
-  rw [mvfderiv_add (contMDiffMap_mdifferentiableAt I M f x)
-    (contMDiffMap_mdifferentiableAt I M g x)]
+  rw [mvfderiv_add (f.mdifferentiableAt (x := x))
+    (g.mdifferentiableAt (x := x))]
   simp [add_apply]
 
 theorem smoothVectorFieldActionSmooth_smul
@@ -79,7 +74,7 @@ theorem smoothVectorFieldActionSmooth_smul
   unfold smoothVectorFieldAction
   rw [show ((c • f : C^∞⟮I, M; ℝ⟯) : M → ℝ) = c • (f : M → ℝ) from by
     ext y; simp [Pi.smul_apply, smul_eq_mul]]
-  have hf := contMDiffMap_mdifferentiableAt I M f x
+  have hf := f.mdifferentiableAt (x := x)
   have hmfderiv : mfderiv I 𝓘(ℝ, ℝ) (c • (f : M → ℝ)) x = c • mfderiv I 𝓘(ℝ, ℝ) f x :=
     (hf.hasMFDerivAt.const_smul c).mfderiv
   simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
@@ -99,8 +94,8 @@ theorem smoothVectorFieldActionSmooth_leibniz
     (f : M → ℝ) x * smoothVectorFieldAction I M X g x +
     (g : M → ℝ) x * smoothVectorFieldAction I M X f x
   unfold smoothVectorFieldAction
-  have hf := contMDiffMap_mdifferentiableAt I M f x
-  have hg := contMDiffMap_mdifferentiableAt I M g x
+  have hf := f.mdifferentiableAt (x := x)
+  have hg := g.mdifferentiableAt (x := x)
   rw [show ((f * g : C^∞⟮I, M; ℝ⟯) : M → ℝ) = (f : M → ℝ) • (g : M → ℝ) from by
     ext y; simp [Pi.mul_apply, smul_eq_mul]]
   change (mvfderiv (I := I) ((f : M → ℝ) • (g : M → ℝ)) x) (X x) =

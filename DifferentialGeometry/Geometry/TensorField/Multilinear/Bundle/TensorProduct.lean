@@ -765,13 +765,6 @@ theorem fromTensorProduct_add
     fromTensor s q x (γ₁ x + γ₂ x) = fromTensor s q x (γ₁ x) + fromTensor s q x (γ₂ x) :=
   map_add _ _ _
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] in
-theorem fromTensorProduct_smul
-    (c : 𝕜) (γ : ∀ x : B, Bundle.continuousMultilinearMap 𝕜 s F E x ⊗[𝕜]
-                    Bundle.continuousMultilinearMap 𝕜 q F E x) (x : B) :
-    fromTensor s q x (c • γ x) = c • fromTensor s q x (γ x) :=
-  (fromTensor s q x).map_smul c (γ x)
-
 end BundleEquiv
 
 end TensorProductInstances

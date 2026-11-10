@@ -115,7 +115,7 @@ instance : ContMDiffConstSMul (𝓡 3) ∞ TorusLattice E3 :=
     TorusLattice.translationPart TorusLattice.smul_def
 
 instance : IsCancelSMul TorusLattice E3 :=
-  isCancelSMul_of_free TorusLattice.eq_one_of_smul_eq
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr TorusLattice.eq_one_of_smul_eq
 
 abbrev TorusThree := MulAction.orbitRel.Quotient TorusLattice E3
 

@@ -316,7 +316,7 @@ instance : ContMDiffConstSMul (𝓡 3) ∞ (ScrewGroup θ ℓ) ModelCoordinates 
   contMDiffConstSMul_of_affine linearPart translationPart smul_def
 
 instance [Fact (ℓ ≠ 0)] : IsCancelSMul (ScrewGroup θ ℓ) ModelCoordinates :=
-  isCancelSMul_of_free eq_one_of_smul_eq
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr eq_one_of_smul_eq
 
 end ScrewGroup
 

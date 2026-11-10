@@ -48,14 +48,6 @@ theorem continuous_cellBoundaryInclusion (n : ℕ) : Continuous (cellBoundaryInc
   exact continuous_subtype_val.subtype_mk (p := fun y : EuclideanSpace ℝ (Fin n) => ‖y‖ ≤ 1)
     (fun x : CellBoundary n => le_of_eq x.2)
 
-theorem injective_cellBoundaryInclusion (n : ℕ) : Function.Injective (cellBoundaryInclusion n) := by
-  intro x y h
-  have hval : (x : EuclideanSpace ℝ (Fin n)) = (y : EuclideanSpace ℝ (Fin n)) := by
-    simpa [cellBoundaryInclusion] using
-      congrArg (fun z : ClosedCell n => (z : EuclideanSpace ℝ (Fin n))) h
-  apply Subtype.ext
-  exact hval
-
 theorem range_closedCell (n : ℕ) :
     Set.range (fun x : ClosedCell n => (x : EuclideanSpace ℝ (Fin n))) =
       Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 := by

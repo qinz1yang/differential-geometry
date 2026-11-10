@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Set.Inclusion
 public import DifferentialGeometry.Topology.Collar.Rescaling
 public import DifferentialGeometry.Topology.Order.IntervalPush
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
@@ -277,11 +278,13 @@ theorem embeddedCellConnectedSum_homeomorph_connectedSumQuotient
   let _ : CompactSpace BN.complement := hcompN
   have hinjM : Function.Injective BM.boundaryMap := by
     intro b b' h
-    exact injective_cellBoundaryInclusion 3
+    exact Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx)
       (BM.injective_toFun (congrArg Subtype.val h))
   have hinjN : Function.Injective BN.boundaryMap := by
     intro b b' h
-    exact injective_cellBoundaryInclusion 3
+    exact Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ = 1})
+      (t := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx)
       (BN.injective_toFun (congrArg Subtype.val h))
   have hφN : Continuous (fun b => BN.boundaryMap (glue b)) :=
     BN.continuous_boundaryMap.comp glue.continuous

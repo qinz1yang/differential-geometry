@@ -353,7 +353,7 @@ instance : ContMDiffConstSMul (𝓡 3) ∞ (pantsGroup × Multiplicative ℤ) Mo
   ⟨fun γ => (contDiff_mobiusLogMap (det_coe_sl_pos γ.1) _).contMDiff⟩
 
 instance : IsCancelSMul (pantsGroup × Multiplicative ℤ) ModelCoordinates :=
-  isCancelSMul_of_free eq_one_of_pants_smul_eq
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr eq_one_of_pants_smul_eq
 
 instance : ProperlyDiscontinuousSMul (pantsGroup × Multiplicative ℤ) ModelCoordinates := by
   refine ⟨fun {K L} hK hL => ?_⟩

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import DifferentialGeometry.Geometry.Metric.Quotient
@@ -327,12 +328,6 @@ theorem euclideanModelMetric_pullback_affine (Φ : E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯
   rw [Diffeomorph.pullbackMetric_inner, hder]
   exact A.inner_map_map v w
 
-theorem isCancelSMul_of_free {Γ X : Type*} [Group Γ] [MulAction Γ X]
-    (hfree : ∀ (γ : Γ) (x : X), γ • x = x → γ = 1) : IsCancelSMul Γ X where
-  right_cancel' a b x h := by
-    have h1 : (b⁻¹ * a) • x = x := by rw [mul_smul, h, inv_smul_smul]
-    rw [← mul_inv_cancel_left b a, hfree _ x h1, mul_one]
-
 section Affine
 
 variable {Γ : Type*} [Group Γ] [MulAction Γ E3]
@@ -577,7 +572,7 @@ instance : ContMDiffConstSMul (𝓡 3) ∞ KleinBottleGroup E3 :=
     KleinBottleGroup.translationPart KleinBottleGroup.smul_def
 
 instance : IsCancelSMul KleinBottleGroup E3 :=
-  isCancelSMul_of_free KleinBottleGroup.eq_one_of_smul_eq
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr KleinBottleGroup.eq_one_of_smul_eq
 
 def torusTranslations : Subgroup KleinBottleGroup where
   carrier := {γ | Even γ.glide}
@@ -611,7 +606,7 @@ instance : ContMDiffConstSMul (𝓡 3) ∞ torusTranslations E3 :=
     (fun γ => (γ : KleinBottleGroup).translationPart) (fun γ x => KleinBottleGroup.smul_def γ x)
 
 instance : IsCancelSMul torusTranslations E3 :=
-  isCancelSMul_of_free fun γ x h =>
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr fun γ x h =>
     Subtype.ext (KleinBottleGroup.eq_one_of_smul_eq (γ : KleinBottleGroup) x h)
 
 abbrev TwistedKleinBundle := MulAction.orbitRel.Quotient KleinBottleGroup E3
