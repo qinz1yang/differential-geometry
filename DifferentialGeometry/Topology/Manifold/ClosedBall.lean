@@ -49,7 +49,7 @@ private theorem boundaryForward_contDiff (m : ℕ) (e : Fin (m + 1) ≃ Fin (m +
     ContDiff ℝ (⊤ : ℕ∞) (boundaryForward m e) :=
   closedCellCons_contDiff.comp
     ((contDiff_const.sub (contDiff_norm_sq ℝ)).prodMk
-      ((closedCellTail_contDiff (m := m)).comp (closedCellPermute_contDiff e)))
+      ((closedCellTail_contDiff (m := m)).comp ((closedCellPermute e).contDiff)))
 
 private theorem boundaryForward_radicand (m : ℕ) (e : Fin (m + 1) ≃ Fin (m + 1))
     (x : EuclideanSpace ℝ (Fin (m + 1))) :

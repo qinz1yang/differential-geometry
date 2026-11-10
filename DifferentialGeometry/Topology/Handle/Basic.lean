@@ -59,19 +59,6 @@ theorem continuous_beltSphereInclusionBeltRegion (k l : ℕ) :
   change Continuous (fun v : CellBoundary l => (closedCellCenter k, v))
   exact continuous_const.prodMk continuous_id
 
-theorem injective_attachingInclusion (k l : ℕ) : Injective (attachingInclusion k l) := by
-  change Injective (Prod.map (cellBoundaryInclusion k) (id : ClosedCell l → ClosedCell l))
-  exact Injective.prodMap
-    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ = 1})
-      (t := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
-    (injective_id : Injective (id : ClosedCell l → ClosedCell l))
-
-theorem injective_beltInclusion (k l : ℕ) : Injective (beltInclusion k l) := by
-  change Injective (Prod.map (id : ClosedCell k → ClosedCell k) (cellBoundaryInclusion l))
-  exact Injective.prodMap (injective_id : Injective (id : ClosedCell k → ClosedCell k))
-    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ = 1})
-      (t := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
-
 theorem injective_cornerInclusion (k l : ℕ) : Injective (cornerInclusion k l) := by
   change Injective (Prod.map (cellBoundaryInclusion k) (cellBoundaryInclusion l))
   exact Injective.prodMap
@@ -79,19 +66,6 @@ theorem injective_cornerInclusion (k l : ℕ) : Injective (cornerInclusion k l) 
       (t := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
     (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ = 1})
       (t := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
-
-theorem injective_attachingCornerInclusion (k l : ℕ) : Injective (attachingCornerInclusion k l) := by
-  change Injective (Prod.map (id : CellBoundary k → CellBoundary k) (cellBoundaryInclusion l))
-  exact Injective.prodMap (injective_id : Injective (id : CellBoundary k → CellBoundary k))
-    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ = 1})
-      (t := {x : EuclideanSpace ℝ (Fin l) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
-
-theorem injective_beltCornerInclusion (k l : ℕ) : Injective (beltCornerInclusion k l) := by
-  change Injective (Prod.map (cellBoundaryInclusion k) (id : CellBoundary l → CellBoundary l))
-  exact Injective.prodMap
-    (Set.inclusion_injective (s := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ = 1})
-      (t := {x : EuclideanSpace ℝ (Fin k) | ‖x‖ ≤ 1}) (fun _ hx => le_of_eq hx))
-    (injective_id : Injective (id : CellBoundary l → CellBoundary l))
 
 theorem injective_coreDiskInclusion (k l : ℕ) : Injective (coreDiskInclusion k l) := by
   intro x y h
@@ -133,14 +107,9 @@ theorem isClosedEmbedding_cornerInclusion (k l : ℕ) : Topology.IsClosedEmbeddi
 theorem isClosedEmbedding_attachingCornerInclusion (k l : ℕ) :
     Topology.IsClosedEmbedding (attachingCornerInclusion k l) := by
   exact Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
-    (continuous_attachingCornerInclusion k l) (injective_attachingCornerInclusion k l)
+    (continuous_attachingCornerInclusion k l)
+    (Isometry.injective (fun _ _ => rfl))
     ((continuous_attachingCornerInclusion k l).isClosedMap)
-
-theorem isClosedEmbedding_beltCornerInclusion (k l : ℕ) :
-    Topology.IsClosedEmbedding (beltCornerInclusion k l) := by
-  exact Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
-    (continuous_beltCornerInclusion k l) (injective_beltCornerInclusion k l)
-    ((continuous_beltCornerInclusion k l).isClosedMap)
 
 theorem isClosedEmbedding_coreDiskInclusion (k l : ℕ) : Topology.IsClosedEmbedding (coreDiskInclusion k l) := by
   exact Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
@@ -174,9 +143,6 @@ theorem isEmbedding_beltInclusion (k l : ℕ) : Topology.IsEmbedding (beltInclus
 
 theorem isEmbedding_cornerInclusion (k l : ℕ) : Topology.IsEmbedding (cornerInclusion k l) :=
   (isClosedEmbedding_cornerInclusion k l).isEmbedding
-
-theorem isEmbedding_attachingCornerInclusion (k l : ℕ) : Topology.IsEmbedding (attachingCornerInclusion k l) :=
-  (isClosedEmbedding_attachingCornerInclusion k l).isEmbedding
 
 theorem isEmbedding_coreDiskInclusion (k l : ℕ) : Topology.IsEmbedding (coreDiskInclusion k l) :=
   (isClosedEmbedding_coreDiskInclusion k l).isEmbedding

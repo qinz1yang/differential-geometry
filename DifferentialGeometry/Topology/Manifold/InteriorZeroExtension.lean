@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Subtype
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Topology.Algebra.Support
 
@@ -21,11 +22,6 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [ChartedSpace HM M] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 omit [TopologicalSpace M] [NormedSpace ℝ V] in
-theorem extend_zero_val {O : Set M} (f : O → V) (x : O) :
-    Subtype.val.extend f 0 (x : M) = f x :=
-  Subtype.val_injective.extend_apply f 0 x
-
-omit [TopologicalSpace M] [NormedSpace ℝ V] in
 theorem extend_zero_eq_zero_of_notMem {O : Set M} (f : O → V) {y : M} (hy : y ∉ O) :
     Subtype.val.extend f 0 y = 0 :=
   extend_apply' f (0 : M → V) y fun ⟨a, ha⟩ => hy (ha ▸ a.2)
@@ -38,7 +34,8 @@ theorem extend_zero_eq_zero_of_notMem_of_tsupport {O : Set M} {f : O → V} {K :
   · have h0 : f ⟨y, hyO⟩ = 0 := by
       by_contra hne
       exact hy (hsupp (subset_tsupport f hne))
-    rw [show y = ((⟨y, hyO⟩ : O) : M) from rfl, extend_zero_val, h0]
+    rw [show y = ((⟨y, hyO⟩ : O) : M) from rfl,
+      Function.extend_val_apply (g := f) (j := (0 : M → V)) hyO, h0]
   · exact extend_zero_eq_zero_of_notMem f hyO
 
 theorem contMDiff_extend_zero_of_tsupport_subset [T2Space M] {n : ℕ∞ω} {O : Opens M}
@@ -51,7 +48,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset [T2Space M] {n : ℕ∞ω} {O :
   · lift x to O using hUO (hKU hx)
     rw [← contMDiffAt_subtype_iff]
     have hfun : (fun y : O => Subtype.val.extend f 0 (y : M)) = f :=
-      funext (extend_zero_val f)
+      funext fun x => Function.extend_val_apply (g := f) (j := (0 : M → V)) x.2
     rw [hfun]
     exact hf.contMDiffAt ((hU.preimage continuous_subtype_val).mem_nhds (hKU hx))
   · refine (contMDiffAt_const (c := (0 : V))).congr_of_eventuallyEq ?_

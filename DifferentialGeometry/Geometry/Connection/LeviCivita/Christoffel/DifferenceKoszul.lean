@@ -84,6 +84,10 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
     simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv, hcast] at h
     change 2 * g₁.inner x (leviCivitaConnection g₁ Y x (X x)) (Z x) = _
     simp only [directionalDeriv_eq]
+    have hfrom : ∀ (v : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) v),
+        NormedSpace.fromTangentSpace (𝕜 := ℝ) (v := v) w = (w : ℝ) :=
+      fun v w => rfl
+    simp only [hfrom] at h
     linarith [h]
   have hTF : ∀ ⦃A B : Π y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDiffAt (T% A) y → MDiffAt (T% B) y →

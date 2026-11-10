@@ -958,10 +958,6 @@ theorem closedCellShiftSucc_contDiff {m : ℕ} (c : ℝ) :
     contDiff_id.add contDiff_const
   simpa [closedCellShiftSucc_eq_add] using hlin
 
-theorem closedCellPermute_contDiff {m : ℕ} (e : Fin (m + 1) ≃ Fin (m + 1)) :
-    ContDiff ℝ (⊤ : ℕ∞) (closedCellPermute e) := by
-  exact (closedCellPermute e).toContinuousLinearEquiv.contDiff
-
 theorem closedCellTail_contDiff {m : ℕ} :
     ContDiff ℝ (⊤ : ℕ∞) (fun x : EuclideanSpace ℝ (Fin (m + 1)) => closedCellTail m x) := by
   unfold closedCellTail
@@ -997,7 +993,7 @@ theorem closedCellInteriorBoundaryTransition_contDiff {m : ℕ} (i : Fin (m + 1)
   have hshift : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       closedCellShiftSucc m (-1) y) := closedCellShiftSucc_contDiff (-1)
   have hperm : ContDiff ℝ (⊤ : ℕ∞) (closedCellPermute (Equiv.swap i (0 : Fin (m + 1)))) :=
-    closedCellPermute_contDiff (Equiv.swap i (0 : Fin (m + 1)))
+    (closedCellPermute (Equiv.swap i (0 : Fin (m + 1)))).contDiff
   have hnorm : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       1 - ‖closedCellShiftSucc m (-1) y‖ ^ 2) := by
     exact (contDiff_const.sub ((contDiff_norm_sq ℝ).comp hshift))
@@ -1054,7 +1050,7 @@ theorem closedCellBoundaryInteriorTransition_contDiffOn {m : ℕ} (i : Fin (m + 
       closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
         (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
           (closedCellTail m y))) s :=
-    (closedCellPermute_contDiff (Equiv.swap i (0 : Fin (m + 1))).symm).contDiffOn.comp hcons
+    ((closedCellPermute ((Equiv.swap i (0 : Fin (m + 1))).symm)).contDiff).contDiffOn.comp hcons
       (by intro y hy; exact Set.mem_univ _)
   have hshift : ContDiffOn ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       closedCellShiftSucc m 1 (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
@@ -1110,14 +1106,14 @@ theorem closedCellBoundaryBoundaryTransition_contDiffOn {m : ℕ} (i : Fin (m + 
       closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
         (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
           (closedCellTail m y))) s :=
-    (closedCellPermute_contDiff (Equiv.swap i (0 : Fin (m + 1))).symm).contDiffOn.comp hcons
+    ((closedCellPermute ((Equiv.swap i (0 : Fin (m + 1))).symm)).contDiff).contDiffOn.comp hcons
       (by intro y hy; exact Set.mem_univ _)
   have hperm' : ContDiffOn ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       closedCellPermute (Equiv.swap i' (0 : Fin (m + 1)))
         (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
           (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
             (closedCellTail m y)))) s :=
-    (closedCellPermute_contDiff (Equiv.swap i' (0 : Fin (m + 1)))).contDiffOn.comp hperm
+    ((closedCellPermute (Equiv.swap i' (0 : Fin (m + 1)))).contDiff).contDiffOn.comp hperm
       (by intro y hy; exact Set.mem_univ _)
   have htail' : ContDiffOn ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       closedCellTail m (closedCellPermute (Equiv.swap i' (0 : Fin (m + 1)))
@@ -1419,36 +1415,6 @@ theorem closedCellBoundaryChart_trans_source_mem_sqrt_domain {m : ℕ} (i : Fin 
   have hz1' : 0 < 1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2 := hz1.2
   simpa [z] using hz1'
 
-theorem closedCellInteriorInterior_transition_mem_groupoid {m : ℕ} :
-    ((closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m)) ∈
-      contDiffGroupoid (⊤ : ℕ∞) (modelWithCornersEuclideanHalfSpace (m + 1)) := by
-  rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
-  constructor
-  · let I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) (EuclideanHalfSpace (m + 1)) :=
-      modelWithCornersEuclideanHalfSpace (m + 1)
-    let t : OpenPartialHomeomorph (EuclideanHalfSpace (m + 1)) (EuclideanHalfSpace (m + 1)) :=
-      (closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m)
-    exact (contDiff_id.contDiffOn : ContDiffOn ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) => y)
-      (I.symm ⁻¹' t.source ∩ Set.range I)).congr (by
-        intro y hy
-        exact closedCellInteriorInterior_transition_reduce hy)
-  · rw [show ((closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m)).symm =
-        (closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m) from by
-        rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm]
-        simp]
-    rw [show ((closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m)).target =
-        ((closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m)).source from by
-        rw [OpenPartialHomeomorph.trans_target, OpenPartialHomeomorph.trans_source]
-        rfl]
-    let I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) (EuclideanHalfSpace (m + 1)) :=
-      modelWithCornersEuclideanHalfSpace (m + 1)
-    let t : OpenPartialHomeomorph (EuclideanHalfSpace (m + 1)) (EuclideanHalfSpace (m + 1)) :=
-      (closedCellInteriorChart m).symm ≫ₕ (closedCellInteriorChart m)
-    exact (contDiff_id.contDiffOn : ContDiffOn ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) => y)
-      (I.symm ⁻¹' t.source ∩ Set.range I)).congr (by
-        intro y hy
-        exact closedCellInteriorInterior_transition_reduce hy)
-
 theorem closedCellInteriorBoundary_transition_mem_groupoid {m : ℕ} (i : Fin (m + 1)) (σ : Bool) :
     ((closedCellInteriorChart m).symm ≫ₕ (closedCellBoundaryChart m i σ)) ∈
       contDiffGroupoid (⊤ : ℕ∞) (modelWithCornersEuclideanHalfSpace (m + 1)) := by
@@ -1547,7 +1513,7 @@ theorem closedCellChart_transition_mem_groupoid {m : ℕ} (x₁ x₂ : ClosedCel
   · by_cases hx₂ : ‖x₂.1‖ < 1
     · unfold closedCellChartAt
       rw [dite_eq_left hx₁, dite_eq_left hx₂]
-      exact closedCellInteriorInterior_transition_mem_groupoid
+      exact symm_trans_mem_contDiffGroupoid (closedCellInteriorChart m)
     · unfold closedCellChartAt
       rw [dite_eq_left hx₁, dite_eq_right hx₂]
       exact closedCellInteriorBoundary_transition_mem_groupoid
@@ -1650,7 +1616,7 @@ theorem closedCellBoundaryInvValue_contDiffOn {m : ℕ} (e : Fin (m + 1) ≃ Fin
   have hperm : ContDiffOn ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       closedCellPermute e.symm (closedCellCons m (s * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
         (closedCellTail m y))) {y | 0 < 1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2} :=
-    (closedCellPermute_contDiff e.symm).contDiffOn.comp hcons (by intro y hy; exact Set.mem_univ _)
+    ((closedCellPermute e.symm).contDiff).contDiffOn.comp hcons (by intro y hy; exact Set.mem_univ _)
   have hdef : (fun y : EuclideanSpace ℝ (Fin (m + 1)) =>
       (closedCellBoundaryInvValue m e s y : EuclideanSpace ℝ (Fin (m + 1)))) =
       fun y => closedCellPermute e.symm
@@ -1677,21 +1643,6 @@ theorem closedCellBoundaryChart_symm_val {m : ℕ} (i : Fin (m + 1)) (σ : Bool)
     (by
       dsimp [closedCellSign]
       exact closedCellSign_sq σ) y.1 hy.2 y.2)]
-
-theorem modelWithCornersEuclideanHalfSpace_symm_range {m : ℕ}
-    (z : EuclideanSpace ℝ (Fin (m + 1)))
-    (hz : z ∈ Set.range (modelWithCornersEuclideanHalfSpace (m + 1))) :
-    (modelWithCornersEuclideanHalfSpace (m + 1)).symm z =
-      (⟨z, by
-        rcases hz with ⟨w, hw⟩
-        rw [← hw]
-        exact w.2⟩ : EuclideanHalfSpace (m + 1)) := by
-  apply Subtype.ext
-  rcases hz with ⟨w, hw⟩
-  have hz' : z = (modelWithCornersEuclideanHalfSpace (m + 1)) w := hw.symm
-  subst hz'
-  exact congrArg (fun t : EuclideanHalfSpace (m + 1) => t.1)
-    ((modelWithCornersEuclideanHalfSpace (m + 1)).left_inv w)
 
 theorem closedCellInteriorChart_symm_smooth {m : ℕ} :
     ContMDiffOn (modelWithCornersEuclideanHalfSpace (m + 1))
@@ -1729,7 +1680,8 @@ theorem closedCellInteriorChart_symm_smooth {m : ℕ} :
     have hzmem : z ∈ (I.symm ⁻¹' (closedCellInteriorChart m).target) ∩ Set.range I := hz
     have hzt : I.symm z ∈ (closedCellInteriorChart m).target := hzmem.1
     have hzrange : z ∈ Set.range I := hzmem.2
-    have hI := modelWithCornersEuclideanHalfSpace_symm_range z hzrange
+    have hI := modelWithCornersEuclideanHalfSpace_symm_apply_of_le (n := m + 1) (x := z)
+      (by rcases hzrange with ⟨w, rfl⟩; exact w.2)
     have hcoord : (I.symm z).1 = z := by
       rw [hI]
     have hsymm := closedCellInteriorChart_symm_val (m := m) (I.symm z) hzt
@@ -1855,7 +1807,8 @@ theorem closedCellBoundaryChart_symm_smooth {m : ℕ} (i : Fin (m + 1)) (σ : Bo
     intro z hz
     have hzt : I.symm z ∈ (closedCellBoundaryChart m i σ).target := hz.1
     have hzrange : z ∈ Set.range I := hz.2
-    have hI := modelWithCornersEuclideanHalfSpace_symm_range z hzrange
+    have hI := modelWithCornersEuclideanHalfSpace_symm_apply_of_le (n := m + 1) (x := z)
+      (by rcases hzrange with ⟨w, rfl⟩; exact w.2)
     have hcoord : (I.symm z).1 = z := by
       rw [hI]
     have hsymm := closedCellBoundaryChart_symm_val (m := m) i σ (I.symm z) hzt
@@ -2159,15 +2112,6 @@ theorem standardHandleHasGroupoid (m n : ℕ) :
   let : HasGroupoid (ClosedCell (n + 1)) (contDiffGroupoid (⊤ : ℕ∞)
       (modelWithCornersEuclideanHalfSpace (n + 1))) := closedCellHasGroupoid n
   exact hasGroupoid_prod
-
-theorem standardHandleIsManifold (m n : ℕ) :
-    @IsManifold ℝ _ (EuclideanSpace ℝ (Fin (m + 1)) × EuclideanSpace ℝ (Fin (n + 1))) _ _
-      (ModelProd (EuclideanHalfSpace (m + 1)) (EuclideanHalfSpace (n + 1))) _
-      ((modelWithCornersEuclideanHalfSpace (m + 1)).prod
-        (modelWithCornersEuclideanHalfSpace (n + 1))) (⊤ : ℕ∞)
-      (ClosedCell (m + 1) × ClosedCell (n + 1)) _ (standardHandleChartedSpaceSucc m n) := by
-  let := standardHandleChartedSpaceSucc m n
-  exact { toHasGroupoid := standardHandleHasGroupoid m n }
 
 noncomputable def cellBoundarySphereHomeomorph (k : ℕ) :
     CellBoundary k ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 where
@@ -2482,28 +2426,6 @@ noncomputable def closedCellZeroHomeo : ClosedCell 0 ≃ₜ EuclideanSpace ℝ (
 noncomputable def closedCellZeroChartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin 0)) (ClosedCell 0) :=
   chartedSpaceOfHomeomorph closedCellZeroHomeo
 
-theorem closedCellZeroInclusion_contMDiff :
-    @ContMDiff ℝ _ (EuclideanSpace ℝ (Fin 0)) _ _
-      (EuclideanSpace ℝ (Fin 0)) _ (𝓘(ℝ, EuclideanSpace ℝ (Fin 0)))
-      (ClosedCell 0) _ (closedCellZeroChartedSpace)
-      (EuclideanSpace ℝ (Fin 0)) _ _ (EuclideanSpace ℝ (Fin 0)) _
-      (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (EuclideanSpace ℝ (Fin 0)) _ _
-      (⊤ : ℕ∞)
-      (fun x : ClosedCell 0 => (x : EuclideanSpace ℝ (Fin 0))) := by
-  classical
-  let : ChartedSpace (EuclideanSpace ℝ (Fin 0)) (ClosedCell 0) :=
-    closedCellZeroChartedSpace
-  let : IsManifold (𝓡 0) (⊤ : ℕ∞) (ClosedCell 0) :=
-    isManifoldOfHomeomorph (𝓡 0) closedCellZeroHomeo
-  rw [contMDiff_iff]
-  constructor
-  · exact continuous_subtype_val
-  · intro x y
-    apply (contDiffOn_const (𝕜 := ℝ) (n := (⊤ : ℕ∞))
-      (c := (0 : EuclideanSpace ℝ (Fin 0)))).congr
-    intro z hz
-    exact Subsingleton.elim _ _
-
 @[reducible]
 noncomputable def standardHandleZeroChartedSpace (l : ℕ) [Fact (l = (l - 1) + 1)] :
     ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 0)) (EuclideanHalfSpace ((l - 1) + 1)))
@@ -2584,7 +2506,7 @@ theorem closedCellSubSelfInclusion_contMDiff (n : ℕ) :
       (h := h) (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (⊤ : ℕ∞)
   have hz : ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (⊤ : ℕ∞)
       (fun x : ClosedCell 0 => (x : EuclideanSpace ℝ (Fin 0))) :=
-    closedCellZeroInclusion_contMDiff
+    contMDiff_of_subsingleton
   have he : ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (𝓘(ℝ, EuclideanSpace ℝ (Fin (n - n)))) (⊤ : ℕ∞)
       (fun x : EuclideanSpace ℝ (Fin 0) => e x) := by
     exact contMDiff_iff_contDiff.mpr (e.contDiff)

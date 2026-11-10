@@ -43,12 +43,11 @@ lemma range_supSub_ι_comp :
   rw [← SSet.Subcomplex.image_eq_range, image_sup,
     image_singSub_incl Set.subset_union_left, image_singSub_incl Set.subset_union_right]
 
-instance mono_supSub_ι_comp : Mono ((supSub P Q).ι ≫ TopCat.toSSet.map (incl X (P ∪ Q))) :=
-  mono_comp _ _
-
 def supTransportIso :
     ((supSub P Q : (TopCat.toSSet.obj (TopCat.of (P ∪ Q : Set X))).Subcomplex) : SSet.{u}) ≅
       ((singSub X P ⊔ singSub X Q : (TopCat.toSSet.obj X).Subcomplex) : SSet.{u}) :=
+  haveI : Mono ((supSub P Q).ι ≫ TopCat.toSSet.map (incl X (P ∪ Q))) :=
+    mono_comp _ _
   asIso (SSet.Subcomplex.toRange ((supSub P Q).ι ≫ TopCat.toSSet.map (incl X (P ∪ Q)))) ≪≫
     SSet.Subcomplex.eqToIso (range_supSub_ι_comp P Q)
 

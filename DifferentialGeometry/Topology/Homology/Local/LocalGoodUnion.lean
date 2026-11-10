@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Set.Function
 public import DifferentialGeometry.Topology.Homology.Local.LocalGood
 
 @[expose] public section
@@ -17,7 +18,7 @@ variable {R : ModuleCat.{u} ℤ} {X : TopCat.{u}}
 lemma relativeHomologyMap_id_apply_relativeHomologyMap_id_apply {A B C : Set X} (h₁ : Set.MapsTo (𝟙 X) A B)
     (h₂ : Set.MapsTo (𝟙 X) B C) (h₃ : Set.MapsTo (𝟙 X) A C) (k : ℕ) (α : relativeHomology R X A k) :
     relativeHomologyMap R (𝟙 X) h₂ k (relativeHomologyMap R (𝟙 X) h₁ k α) = relativeHomologyMap R (𝟙 X) h₃ k α := by
-  rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) h₁ h₂ (mapsTo_comp h₁ h₂) k]
+  rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) h₁ h₂ ((by simpa using Set.MapsTo.comp h₂ h₁)) k]
   exact congrArg (fun f : relativeHomology R X A k ⟶ relativeHomology R X C k => f α)
     (relativeHomologyMap_eq_of_eq R (Category.id_comp (𝟙 X)) _ k)
 

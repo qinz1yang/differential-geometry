@@ -56,7 +56,6 @@ structure LocalSmoothSection (E : Type*) [NormedAddCommGroup E] [InnerProductSpa
   sphereNeighborhood : TopologicalSpace.Opens (sphere (0 : E) 1)
   [baseSigmaCompact : SigmaCompactSpace baseNeighborhood]
   [baseT2 : T2Space baseNeighborhood]
-  [baseBoundaryless : BoundarylessManifold (𝓡 n) baseNeighborhood]
   [sphereSigmaCompact : SigmaCompactSpace sphereNeighborhood]
   [sphereT2 : T2Space sphereNeighborhood]
   [sphereBoundaryless : BoundarylessManifold (𝓡 n) sphereNeighborhood]
@@ -93,7 +92,7 @@ attribute [instance] RoundSphereQuotient.topos RoundSphereQuotient.charted Round
   RoundSphereQuotient.sigmaCompact RoundSphereQuotient.boundaryless RoundSphereQuotient.grp
   RoundSphereQuotient.finite
   LocalSmoothSection.baseSigmaCompact LocalSmoothSection.baseT2
-  LocalSmoothSection.baseBoundaryless LocalSmoothSection.sphereSigmaCompact
+  LocalSmoothSection.sphereSigmaCompact
   LocalSmoothSection.sphereT2 LocalSmoothSection.sphereBoundaryless
 
 noncomputable def tangentOpenEquiv

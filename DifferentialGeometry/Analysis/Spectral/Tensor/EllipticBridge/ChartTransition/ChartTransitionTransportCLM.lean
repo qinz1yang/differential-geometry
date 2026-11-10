@@ -229,7 +229,7 @@ theorem contMDiff_transportCoeffManifold
   have hext : Function.extend Subtype.val f 0 = g := by
     funext y
     by_cases hy : y ∈ (O : Set M)
-    · exact DifferentialGeometry.Manifold.extend_zero_val f ⟨y, hy⟩
+    · exact Function.extend_val_apply (g := f) (j := (0 : M → ℝ)) hy
     · have hg0 : g y = 0 := by
         by_contra hgy
         have hysupp : y ∈ tsupport g := subset_tsupport g hgy

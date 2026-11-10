@@ -14,23 +14,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem contMDiff_codRestrict_opens
-    {E H M M' : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I J : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace M'] [ChartedSpace H M']
-    (U' : Opens M') (F : M → U')
-    (hF : ContMDiff I J ∞ (fun x => (F x : M'))) :
-    ContMDiff I J ∞ F := by
-  intro x
-  rw [contMDiffAt_iff_target]
-  refine ⟨(continuous_induced_rng.2 hF.continuous).continuousAt, ?_⟩
-  have h2 := (contMDiffAt_iff_target.1 (hF x)).2
-  convert h2 using 1
-  funext y
-  rfl
-
 private theorem isSmoothEmbedding_restrict_open
     {E H M N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -76,7 +59,7 @@ theorem isSmoothEmbedding_comp_invFunOn
     ⟨Function.invFunOn phi (U' : Set M') (f x), Function.invFunOn_mem (hmem x x.2)⟩
   have hval : ContMDiff I J ∞ (fun x : V => (F' x : M')) :=
     hsm.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
-  have hF' : ContMDiff I J ∞ F' := contMDiff_codRestrict_opens U' F' hval
+  have hF' : ContMDiff I J ∞ F' := (ContMDiff.subtypeVal_comp_iff U' F').mp hval
   have hcomp : ((fun x : U' => phi x) ∘ F') = fun x : V => f x := by
     funext x
     exact Function.invFunOn_eq (hmem x x.2)

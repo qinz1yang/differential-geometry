@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Function
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Analysis.ODE.Basic
@@ -28,6 +30,8 @@ open scoped Manifold ContDiff _root_.Topology
 
 noncomputable section
 
+universe u
+
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
 
@@ -35,7 +39,17 @@ namespace Handle
 
 open CategoryTheory Limits SingularPair
 
-universe u
+lemma mapsTo_incl_subtype {X : TopCat.{u}} (U V : Set X) :
+    Set.MapsTo (incl X U) (Subtype.val ⁻¹' V) V := by
+  change Set.MapsTo (Subtype.val : (TopCat.of U) → X) (Subtype.val ⁻¹' V) V
+  exact Set.mapsTo_preimage (Subtype.val : (TopCat.of U) → X) V
+
+lemma mapsTo_comp_topCat {X Y Z : TopCat.{u}} {A : Set X} {B : Set Y} {C : Set Z}
+    {f : X ⟶ Y} {g : Y ⟶ Z} (hf : Set.MapsTo f A B) (hg : Set.MapsTo g B C) :
+    Set.MapsTo (f ≫ g) A C := by
+  intro x hx
+  exact hg (hf hx)
+
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -529,9 +543,9 @@ theorem relativeHomologyPair_iUnion_basis {ι : Type*} (s : Finset ι) (U : ι �
   have hsubA : ∀ i ∈ s, U i \ K ⊆ Xs \ K := fun i hi => Set.sdiff_subset_sdiff_left (hsub i hi)
   have hcomp : ∀ {P Q W : TopCat.{u}} {A : Set P} {B : Set Q} {D : Set W} (f : P ⟶ Q)
       (f' : Q ⟶ W) (hf : Set.MapsTo f A B) (hf' : Set.MapsTo f' B D) (x : relativeHomology integerCoefficients P A j),
-      relativeHomologyMap integerCoefficients f' hf' j (relativeHomologyMap integerCoefficients f hf j x) = relativeHomologyMap integerCoefficients (f ≫ f') (mapsTo_comp hf hf') j x := by
+      relativeHomologyMap integerCoefficients f' hf' j (relativeHomologyMap integerCoefficients f hf j x) = relativeHomologyMap integerCoefficients (f ≫ f') ((by simpa using Set.MapsTo.comp hf' hf)) j x := by
     intro P Q W A B D f f' hf hf' x
-    rw [relativeHomologyMap_comp integerCoefficients f f' hf hf' (mapsTo_comp hf hf') j]
+    rw [relativeHomologyMap_comp integerCoefficients f f' hf hf' ((by simpa using Set.MapsTo.comp hf' hf)) j]
     rfl
   have hzero : ∀ (W : TopCat.{u}) (k : ℕ), IsZero (relativeHomology integerCoefficients W Set.univ k) := by
     intro W k
@@ -719,7 +733,6 @@ namespace Handle
 
 open CategoryTheory Limits SingularPair
 
-universe u
 
 theorem relativeHomologyMap_eq_of_homotopy {X Y : TopCat.{u}} {A : Set X} {B : Set Y} (f₀ f₁ : X ⟶ Y)
     (h₀ : MapsTo f₀ A B) (h₁ : MapsTo f₁ A B) (F : ContinuousMap.Homotopy f₀.hom f₁.hom)
@@ -975,7 +988,6 @@ namespace Handle
 
 open CategoryTheory SingularPair
 
-universe u
 
 def euMap {μ : ℕ} (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ)) :
     TopCat.of (EuclideanSpaceULift.{u} μ) ⟶ TopCat.of (EuclideanSpaceULift.{u} μ) :=
@@ -1652,7 +1664,7 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         isIso_relativeHomologyMap_of_pairHomotopyEquiv f g hf hg F hF G hG (k + 1)
       have hiso2 := excision_closed integerCoefficients.{u} Zc A' hZc (k + 1)
       have hsurj : Function.Surjective (relativeHomologyMap integerCoefficients.{u} f hf (k + 1) ≫
-          relativeHomologyMap integerCoefficients.{u} (incl (TopCat.of P) Zcᶜ) (mapsTo_incl Zcᶜ A') (k + 1)) := by
+          relativeHomologyMap integerCoefficients.{u} (incl (TopCat.of P) Zcᶜ) (mapsTo_incl_subtype Zcᶜ A') (k + 1)) := by
         rw [← ModuleCat.epi_iff_surjective]
         infer_instance
       obtain ⟨w, hw⟩ := hsurj (relπ integerCoefficients.{u} (TopCat.of P) A' (k + 1)
@@ -1669,18 +1681,18 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
         | last => rw [show Fin.last (k + 1) = lst from rfl, hRl, hJl, hJl]
         | cast i => rw [hRc, hJc, hJc, hRf]
       have hcomm : relativeHomologyMap integerCoefficients.{u} f hf (k + 1) ≫
-          relativeHomologyMap integerCoefficients.{u} (incl (TopCat.of P) Zcᶜ) (mapsTo_incl Zcᶜ A') (k + 1) ≫
+          relativeHomologyMap integerCoefficients.{u} (incl (TopCat.of P) Zcᶜ) (mapsTo_incl_subtype Zcᶜ A') (k + 1) ≫
             relativeHomologyMap integerCoefficients.{u} r' hr'A (k + 1) =
           relativeHomologyMap integerCoefficients.{u} (euMap.{u} (Rf k)) (euMap_mapsTo (Rf k)) (k + 1) ≫
             relativeHomologyMap integerCoefficients.{u} f hf (k + 1) ≫
-              relativeHomologyMap integerCoefficients.{u} (incl (TopCat.of P) Zcᶜ) (mapsTo_incl Zcᶜ A') (k + 1) := by
-        rw [← relativeHomologyMap_comp integerCoefficients.{u} _ _ (mapsTo_incl Zcᶜ A') hr'A
-            (mapsTo_comp (mapsTo_incl Zcᶜ A') hr'A),
-          ← relativeHomologyMap_comp integerCoefficients.{u} _ _ hf (mapsTo_comp (mapsTo_incl Zcᶜ A') hr'A)
-            (mapsTo_comp hf (mapsTo_comp (mapsTo_incl Zcᶜ A') hr'A)),
-          ← relativeHomologyMap_comp integerCoefficients.{u} _ _ hf (mapsTo_incl Zcᶜ A') (mapsTo_comp hf (mapsTo_incl Zcᶜ A')),
-          ← relativeHomologyMap_comp integerCoefficients.{u} _ _ (euMap_mapsTo (Rf k)) (mapsTo_comp hf (mapsTo_incl Zcᶜ A'))
-            (mapsTo_comp (euMap_mapsTo (Rf k)) (mapsTo_comp hf (mapsTo_incl Zcᶜ A')))]
+              relativeHomologyMap integerCoefficients.{u} (incl (TopCat.of P) Zcᶜ) (mapsTo_incl_subtype Zcᶜ A') (k + 1) := by
+        rw [← relativeHomologyMap_comp integerCoefficients.{u} _ _ (mapsTo_incl_subtype Zcᶜ A') hr'A
+            (mapsTo_comp_topCat (mapsTo_incl_subtype Zcᶜ A') hr'A),
+          ← relativeHomologyMap_comp integerCoefficients.{u} _ _ hf (mapsTo_comp_topCat (mapsTo_incl_subtype Zcᶜ A') hr'A)
+            (mapsTo_comp_topCat hf (mapsTo_comp_topCat (mapsTo_incl_subtype Zcᶜ A') hr'A)),
+          ← relativeHomologyMap_comp integerCoefficients.{u} _ _ hf (mapsTo_incl_subtype Zcᶜ A') (mapsTo_comp_topCat hf (mapsTo_incl_subtype Zcᶜ A')),
+          ← relativeHomologyMap_comp integerCoefficients.{u} _ _ (euMap_mapsTo (Rf k)) (mapsTo_comp_topCat hf (mapsTo_incl_subtype Zcᶜ A'))
+            (mapsTo_comp_topCat (euMap_mapsTo (Rf k)) (mapsTo_comp_topCat hf (mapsTo_incl_subtype Zcᶜ A')))]
         exact relativeHomologyMap_eq_of_eq integerCoefficients.{u} hmor _ _
       have hw2 := congrArg (fun φ => φ w) hcomm
       simp only [ModuleCat.comp_apply] at hw2
@@ -2167,7 +2179,6 @@ namespace Handle
 
 open CategoryTheory SingularPair
 
-universe u
 
 def bigDisc (ℓ : ℕ) (ρ : ℝ) (y : EuclideanSpace ℝ (Fin ℓ)) : EuclideanSpace ℝ (Fin (ℓ + 1)) :=
   WithLp.toLp 2 fun i =>
@@ -2840,8 +2851,8 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
     have hI3 := excision integerCoefficients hcover ℓ
     have hfac : bm ρ' h' = 𝟙 _ ≫ (homeoHom hh ≫ incl (Sphere.liftedSphere.{u} ℓ) U) := rfl
     rw [relativeHomologyMap_eq_of_eq integerCoefficients hfac,
-      relativeHomologyMap_comp integerCoefficients _ _ h1 (mapsTo_comp h2 (mapsTo_incl U (V ρ))),
-      relativeHomologyMap_comp integerCoefficients _ _ h2 (mapsTo_incl U (V ρ))]
+      relativeHomologyMap_comp integerCoefficients _ _ h1 ((by simpa using Set.MapsTo.comp ((mapsTo_incl_subtype U (V ρ))) h2)),
+      relativeHomologyMap_comp integerCoefficients _ _ h2 ((mapsTo_incl_subtype U (V ρ)))]
     infer_instance
   let e : ∀ ρ : ℝ, relativeHomology integerCoefficients (Sphere.liftedSphere.{u} ℓ) (V ρ) ℓ := fun ρ => relπ integerCoefficients (Sphere.liftedSphere.{u} ℓ) (V ρ) ℓ gS
   let b : ∀ ρ : ℝ, ρ ∈ Ioo (0 : ℝ) 1 → relativeHomology integerCoefficients (Sphere.liftedSphere.{u} ℓ) (V ρ) ℓ := fun ρ h =>
@@ -2901,8 +2912,7 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
       rw [hn]
     · change (relativeHomologyMap integerCoefficients (bm ρ₂ h₂) (hbmV ρ₂ ρ₂ h₂ h₂.1.le le_rfl) ℓ ≫ relativeHomologyMap integerCoefficients (𝟙 (Sphere.liftedSphere.{u} ℓ))
           ((by simpa using (Set.mapsTo_id _).mono_right (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le))) ℓ) gD = _
-      rw [← relativeHomologyMap_comp integerCoefficients _ _ _ _ (mapsTo_comp (hbmV ρ₂ ρ₂ h₂ h₂.1.le le_rfl)
-        ((by simpa using (Set.mapsTo_id _).mono_right (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)))),
+      rw [← relativeHomologyMap_comp integerCoefficients _ _ _ _ (mapsTo_comp_topCat (hbmV ρ₂ ρ₂ h₂ h₂.1.le le_rfl) ((by simpa using (Set.mapsTo_id _).mono_right (hVsub ρ₁ ρ₂ h₁.1.le h₁₂ h₂.2.le)))),
         relativeHomologyMap_eq_of_eq integerCoefficients (Category.comp_id (bm ρ₂ h₂))]
       exact congrArg (fun φ => φ gD) (hG ρ₁ ρ₂ h₁ h₂ h₁₂)
   have hmain : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ ∀ ρ (h : ρ ∈ Ioo (0 : ℝ) 1), e ρ = s • b ρ h := by
@@ -2985,7 +2995,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) h₂ m (relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) h₁ m α) =
         relativeHomologyMap integerCoefficients (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m))) h₃ m α := by
     intro A A' A'' h₁ h₂ h₃ α
-    rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (𝟙 _) (𝟙 _) h₁ h₂ (mapsTo_comp h₁ h₂) m]
+    rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (𝟙 _) (𝟙 _) h₁ h₂ ((by simpa using Set.MapsTo.comp h₂ h₁)) m]
     exact congrArg (fun f : relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) A m ⟶ relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) A'' m =>
       f α) (relativeHomologyMap_eq_of_eq integerCoefficients (Category.id_comp (𝟙 (TopCat.of (EuclideanSpaceULift.{u} m)))) _ m)
   have hstep : ∀ (A : Set (TopCat.of (EuclideanSpaceULift.{u} m))) (p : TopCat.of (EuclideanSpaceULift.{u} m)), IsClosed A → p ∉ A →
@@ -3115,7 +3125,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
       refine ⟨hFB (hD y hyD), fun hc => ?_⟩
       exact h (x := ULift.up ⟨y, hyD⟩) hy (hC _ (hD y hyD) hc)
     rw [discClass, dite_eq_left ⟨hcont, hmB, hmA⟩, ← ModuleCat.comp_apply,
-      ← relativeHomologyMap_comp integerCoefficients (aff a s) Ft h hFt (mapsTo_comp h hFt) m]
+      ← relativeHomologyMap_comp integerCoefficients (aff a s) Ft h hFt ((by simpa using Set.MapsTo.comp hFt h)) m]
     refine congrArg (fun φ : relativeHomology integerCoefficients (TopCat.of (ULift.{u} (Disk m))) (ULift.down ⁻¹' diskSphere m) m ⟶
       relativeHomologyPair B (B \ C) m => φ g) (relativeHomologyMap_eq_of_eq integerCoefficients ?_ _ m)
     ext x
@@ -3163,7 +3173,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
         relativeHomologyMap integerCoefficients (aff a s) h' m g := by
     intro a s h x hx h'
     rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (aff a s) (𝟙 _) h (compl_mapsTo hx)
-      (mapsTo_comp h (compl_mapsTo hx)) m]
+      ((by simpa using Set.MapsTo.comp (compl_mapsTo hx) h)) m]
     exact congrArg (fun φ : relativeHomology integerCoefficients (TopCat.of (ULift.{u} (Disk m))) (ULift.down ⁻¹' diskSphere m) m ⟶
       relativeHomology integerCoefficients (TopCat.of (EuclideanSpaceULift.{u} m)) {x}ᶜ m => φ g) (relativeHomologyMap_eq_of_eq integerCoefficients (Category.comp_id _) _ m)
   have hzero : ∀ (a : EuclideanSpace ℝ (Fin m)) (s : ℝ) (x : TopCat.of (EuclideanSpaceULift.{u} m))
@@ -3703,7 +3713,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
           have hidP : MapsTo (𝟙 𝕏) P P := fun x hx => hx
           intro a b hab
           rw [HrelMap_congr φz _ hφzP hcomp hfac,
-            relativeHomologyMap_comp integerCoefficients e (SingularPair.incl (TopCat.of ↥B2) Zsᶜ) heP (mapsTo_incl Zsᶜ As) hcomp,
+            relativeHomologyMap_comp integerCoefficients e (SingularPair.incl (TopCat.of ↥B2) Zsᶜ) heP ((mapsTo_incl_subtype Zsᶜ As)) hcomp,
             ModuleCat.comp_apply, ModuleCat.comp_apply] at hab
           have h1 := (ModuleCat.mono_iff_injective _).1 inferInstance hab
           have h2 := congrArg (relativeHomologyMap integerCoefficients e' he'P (μ + 1)) h1

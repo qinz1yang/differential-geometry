@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Function
 public import DifferentialGeometry.Topology.Homology.Local.CompactEuclidean
 
 @[expose] public section
@@ -17,7 +19,7 @@ variable (R : ModuleCat.{u} ℤ)
 lemma relativeHomologyMap_id_comp_relativeHomologyMap_id {X : TopCat.{u}} {A B C : Set X} (h₁ : Set.MapsTo (𝟙 X) A B)
     (h₂ : Set.MapsTo (𝟙 X) B C) (h₃ : Set.MapsTo (𝟙 X) A C) (k : ℕ) :
     relativeHomologyMap R (𝟙 X) h₁ k ≫ relativeHomologyMap R (𝟙 X) h₂ k = relativeHomologyMap R (𝟙 X) h₃ k := by
-  rw [← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) h₁ h₂ (mapsTo_comp h₁ h₂) k]
+  rw [← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) h₁ h₂ ((by simpa using Set.MapsTo.comp h₂ h₁)) k]
   exact relativeHomologyMap_eq_of_eq R (Category.id_comp (𝟙 X)) _ k
 
 lemma iso_inv_comp_eq_comp_inv {𝒞 : Type*} [Category 𝒞] {a b c d : 𝒞} (i : a ≅ b) (i' : c ≅ d)
@@ -44,7 +46,7 @@ def excisionCompactIso {U A : Set X} (hU : IsOpen U) (hA : IsCompact A) (hAU : A
 lemma excisionCompactIso_hom {U A : Set X} (hU : IsOpen U) (hA : IsCompact A) (hAU : A ⊆ U)
     (k : ℕ) :
     (excisionCompactIso R hU hA hAU k).hom =
-      relativeHomologyMap R (incl (TopCat.of X) U) (mapsTo_incl (X := TopCat.of X) U Aᶜ) k :=
+      relativeHomologyMap R (incl (TopCat.of X) U) (Set.mapsTo_preimage (incl (TopCat.of X) U) Aᶜ) k :=
   rfl
 
 omit [T2Space X] in

@@ -137,9 +137,6 @@ abbrev quotπ (A : K.Subcomplex) : K.chainComplex R ⟶ A.pair.chainComplex R :=
 abbrev subι (A : K.Subcomplex) : (A : SSet.{u}).chainComplex R ⟶ K.chainComplex R :=
   SSet.chainComplexMap A.ι R
 
-instance mono_subι (A : K.Subcomplex) : Mono (subι R A) :=
-  inferInstanceAs (Mono (SSet.chainComplexMap A.pair.hom R))
-
 @[reassoc (attr := simp)]
 lemma subι_quotπ (A : K.Subcomplex) : subι R A ≫ quotπ R A = 0 :=
   A.pair.chainComplex_condition R

@@ -1831,7 +1831,7 @@ theorem standardHandleZeroContMDiff_of {n : ℕ}
   have h1 : ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (𝓘(ℝ, EuclideanSpace ℝ (Fin 0)))
       (⊤ : ℕ∞)
       (fun u : ClosedCell 0 => (u : EuclideanSpace ℝ (Fin 0))) :=
-    closedCellZeroInclusion_contMDiff
+    contMDiff_of_subsingleton
   have h2 : ContMDiff (modelWithCornersEuclideanHalfSpace ((n - 1) + 1))
       (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (⊤ : ℕ∞)
       (fun v : ClosedCell n => (v : EuclideanSpace ℝ (Fin n))) :=
@@ -1885,7 +1885,7 @@ theorem standardHandleZeroContMDiffOn_of {n : ℕ}
   have h1 : ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin 0))) (𝓘(ℝ, EuclideanSpace ℝ (Fin 0)))
       (⊤ : ℕ∞)
       (fun u : ClosedCell 0 => (u : EuclideanSpace ℝ (Fin 0))) :=
-    closedCellZeroInclusion_contMDiff
+    contMDiff_of_subsingleton
   have h2 : ContMDiff (modelWithCornersEuclideanHalfSpace ((n - 1) + 1))
       (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (⊤ : ℕ∞)
       (fun v : ClosedCell n => (v : EuclideanSpace ℝ (Fin n))) :=

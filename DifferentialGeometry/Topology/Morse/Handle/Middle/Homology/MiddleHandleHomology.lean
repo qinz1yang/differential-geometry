@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Function
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHomology
 public import DifferentialGeometry.Analysis.Calculus.RegularValue
@@ -821,7 +823,7 @@ theorem isIso_excise_tubes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
   unfold Handle.inclPair
   rw [SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hcomp,
     SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients _ _ (SingularPair.mapsTo_homeoHom e himg)
-      (SingularPair.mapsTo_incl U V)]
+      ((Handle.mapsTo_incl_subtype U V))]
   infer_instance
 
 theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
@@ -2618,9 +2620,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         (D.smallDiscMap x (D.chart x hx).k (δ / 2)) g) = Handle.euDiscClass (fun y => y) g := by
     rw [← Handle.hrelMap_euMap_of_det_pos hk1x A hAdet (Handle.euDiscClass (fun y => y) g), e1, e2,
       ← CategoryTheory.ConcreteCategory.comp_apply, ← CategoryTheory.ConcreteCategory.comp_apply,
-      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψ Φ hψ hΦ (SingularPair.mapsTo_comp hψ hΦ),
+      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψ Φ hψ hΦ ((by simpa using Set.MapsTo.comp hΦ hψ)),
       ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ι (Handle.euMap A) hι (Handle.euMap_mapsTo A)
-        (SingularPair.mapsTo_comp hι (Handle.euMap_mapsTo A)),
+        ((by simpa using Set.MapsTo.comp (Handle.euMap_mapsTo A) hι)),
       SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hmor]
   have := hiso (D.chart x hx).k
   have hinj : Function.Injective (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k) :=
@@ -2751,7 +2753,7 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
         (fun y => F (z₀ + r • y)) g) = Handle.euDiscClass (fun y => Gt (r • y)) g := by
     rw [e1F, e2F, ← CategoryTheory.ConcreteCategory.comp_apply,
-      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψF Φ hψF hΦ (SingularPair.mapsTo_comp hψF hΦ),
+      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψF Φ hψF hΦ ((by simpa using Set.MapsTo.comp hΦ hψF)),
       SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hmorF]
   have hloc : Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
       ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) (fun y => F (z₀ + r • y)) g =
@@ -3220,9 +3222,9 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
           (D.smallDiscMap x (D.chart x hx).k (δ / 2)) g) = Handle.euDiscClass (fun y => y) g := by
       rw [← Handle.hrelMap_euMap_of_det_pos hk1x A hAdet (Handle.euDiscClass (fun y => y) g), e1, e2,
         ← CategoryTheory.ConcreteCategory.comp_apply, ← CategoryTheory.ConcreteCategory.comp_apply,
-        ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψ Φ hψ hΦ (SingularPair.mapsTo_comp hψ hΦ),
+        ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψ Φ hψ hΦ ((by simpa using Set.MapsTo.comp hΦ hψ)),
         ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ι (Handle.euMap A) hι (Handle.euMap_mapsTo A)
-          (SingularPair.mapsTo_comp hι (Handle.euMap_mapsTo A)),
+          ((by simpa using Set.MapsTo.comp (Handle.euMap_mapsTo A) hι)),
         SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hmor]
     obtain ⟨hgen, hind⟩ := Handle.euDiscClass_isGen hk1x g hg
     have := hiso (D.chart x hx).k
