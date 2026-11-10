@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossDifferential
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
 

@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.Metric
-import all DifferentialGeometry.Geometry.Flow.Metric
+public import DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
+import all DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 
 @[expose] public section
 

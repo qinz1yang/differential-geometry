@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecove
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.FlowRegularity
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
-import all DifferentialGeometry.Geometry.Flow.Metric
+import all DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 
 @[expose] public section
 

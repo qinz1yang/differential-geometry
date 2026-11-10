@@ -27,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M]
 
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 private theorem spatial_pushforward_chartCoord_contMDiffAt
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
@@ -246,8 +245,6 @@ private theorem flow_pairing_hasDerivWithinAt
     lieDerivMetric_smul_vectorField]
   ring
 
-
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I ∞ M] in
 private theorem contMDiff_shift_flow
     {Φ : ℝ → (M ≃ₘ⟮I, I⟯ M)}
@@ -329,6 +326,5 @@ theorem hasDerivAt_metricPairing_comp_flow
     rw [add_sub_cancel_right]
   convert hat using 1
   rw [add_sub_cancel_right]
-
 
 end DifferentialGeometry.Geometry

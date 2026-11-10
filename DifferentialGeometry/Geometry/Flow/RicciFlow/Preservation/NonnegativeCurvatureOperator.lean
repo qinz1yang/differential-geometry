@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
@@ -151,16 +152,6 @@ private def ricciUpperBoundCoordReact
       (S.family.metric t).inner x v v -
     S.scalar t x * S.ricciAt t x (vec2 (I := I) v v) -
       ricciCoordReact (I := I) S t x v
-
-noncomputable def ricciUpperBoundReactAt
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (A : Tensor02At (I := I) (M := M) x) :
-    Tensor02At (I := I) (M := M) x :=
-  let trA := metricTracePair0SAt (I := I) g A
-  let Ric := trA • metricTensorField (I := I) g x - A
-  let sc := metricTracePair0SAt (I := I) g Ric
-  inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x -
-    sc • Ric - ricciReaction3At (I := I) (M := M) g Ric
 
 noncomputable def ricciUpperBoundReact : TwoTensorReaction (I := I) (M := M) :=
   Tensor02ReactionAt.toRawSymm (I := I) (M := M)

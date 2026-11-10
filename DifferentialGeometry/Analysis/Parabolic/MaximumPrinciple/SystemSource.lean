@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.MaximumPrinciple.SystemRank
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank.Interior
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section

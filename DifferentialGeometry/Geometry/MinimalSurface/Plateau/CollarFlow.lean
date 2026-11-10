@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
 public import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
-public import DifferentialGeometry.Geometry.Flow.Metric
+public import DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 
 @[expose] public section
 

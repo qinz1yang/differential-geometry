@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan.Cancellation
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
 @[expose] public section

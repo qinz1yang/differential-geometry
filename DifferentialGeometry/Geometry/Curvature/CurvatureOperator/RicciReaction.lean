@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciUpperReaction
 
 @[expose] public section
 
