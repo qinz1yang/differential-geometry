@@ -31,12 +31,16 @@ theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
     (hJ : IsOpen J) (hJreg : J ⊆ D.regular) {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => laplacian (LeviCivita (g p.1)) (g p.1) (u p.1) p.2) (J ×ˢ univ) := by
+      (fun p : ℝ × M => laplacian (leviCivitaConnection (g p.1)) (g p.1) (u p.1) p.2) (J ×ˢ univ) := by
   classical
   intro z hz
   set α := z.2 with hα
   have hus : ∀ s ∈ J, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u s) := fun s hs q =>
     (hu.contMDiffAt ((hJ.prod isOpen_univ).mem_nhds ⟨hs, mem_univ q⟩)).curry_right
+  have hlap (s : ℝ) (hs : s ∈ J) (y : M) :
+      laplacian (leviCivitaConnection (g s)) (g s) (u s) y = ΔG (g s) ⟨u s, hus s hs⟩ y := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      laplacian_levi_eq (g s) (hus s hs) y
   have hy₀ : extChartAt I α α ∈ interior (extChartAt I α).target := by
     rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
     exact mem_extChartAt_target α
@@ -93,11 +97,11 @@ theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
     have hsrc' : r.2 ∈ (chartAt H α).source := by
       rwa [extChartAt_source (I := I) α] at hsrc
     simp only [Function.comp_apply]
-    rw [laplacian_levi_eq (g r.1) (hus r.1 hr.1) r.2,
+    rw [hlap r.1 hr.1 r.2,
       voss_weyl_laplacian_formula_of_closed (g r.1) α (hus r.1 hr.1) hsrc',
       chartVossWeylLaplacian_def, chartDensityOnE, (extChartAt I α).left_inv hsrc]
   · simp only [Function.comp_apply]
-    rw [laplacian_levi_eq (g z.1) (hus z.1 hz.1) z.2,
+    rw [hlap z.1 hz.1 z.2,
       voss_weyl_laplacian_formula_of_closed (g z.1) α (hus z.1 hz.1) (mem_chart_source H α),
       chartVossWeylLaplacian_def, chartDensityOnE,
       (extChartAt I α).left_inv (mem_extChartAt_source α)]
@@ -105,7 +109,7 @@ theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
 theorem normSq0S_tracelessHessAt_eq (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (x : M) :
     normSq0S g x 2 (tracelessHessAt g f x) =
-      laplacian (LeviCivita g) g
+      laplacian (leviCivitaConnection g) g
           (fun y => g.inner y (gradientFun g f y) (gradientFun g f y)) x / 2 -
         metricScalarAt g x / 2 * g.inner x (gradientFun g f x) (gradientFun g f x) -
         g.inner x (gradientFun g f x) (gradientFun g (ΔG g f) x) - (ΔG g f x) ^ 2 / 2 := by

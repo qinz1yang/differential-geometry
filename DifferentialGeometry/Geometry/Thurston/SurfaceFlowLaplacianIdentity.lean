@@ -29,24 +29,32 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem laplacian_eq_metricTracePair (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; ℝ⟯)
     (x : M) :
     ΔG g u x = metricTracePair0SAt g
-      (hessianSec (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
+      (hessianSec (leviCivitaConnection g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
         u.contMDiff x) := by
   let _ : SigmaCompactSpace M := inferInstance
-  have h1 : laplacian (LeviCivita g) g u x = metricTracePair0SAt g
-      (hessianSec (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
+  have h1 : laplacian (leviCivitaConnection g) g u x = metricTracePair0SAt g
+      (hessianSec (leviCivitaConnection g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
         u.contMDiff x) :=
-    (scalarLap_smooth (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) g
+    (scalarLap_smooth (leviCivitaConnection g) (leviCivita_contMDiffCovariantDerivativeLocally g) g
       (leviCivitaConnection_isMetricCompatible g) u u.contMDiff).eq_trace
   exact (laplacian_levi_eq g u.contMDiff x).symm.trans h1
 
 theorem inner_metricRicci_hessianSec_of_finrank_eq_two (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; ℝ⟯) (x : M) :
     inner0S g x 2 (metricRicci g x)
-        (hessianSec (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
+        (hessianSec (leviCivitaConnection g) (leviCivita_contMDiffCovariantDerivativeLocally g) u
           u.contMDiff x) =
       metricScalarAt g x / 2 * ΔG g u x := by
+  have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
+      (leviCivitaConnection g) ∞ := leviCivita_contMDiffCovariantDerivativeLocally g
+  change inner0S g x 2 (metricRicci g x)
+      (hessianSec (leviCivitaConnection g) hcov u u.contMDiff x) =
+    metricScalarAt g x / 2 * ΔG g u x
+  have htr : ΔG g u x = metricTracePair0SAt g
+      (hessianSec (leviCivitaConnection g) hcov u u.contMDiff x) :=
+    laplacian_eq_metricTracePair g u x
   rw [metricRicci_apply, metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two g hdim,
-    inner0S_smul_left, laplacian_eq_metricTracePair]
+    inner0S_smul_left, htr]
   rfl
 
 end DifferentialGeometry.Geometry

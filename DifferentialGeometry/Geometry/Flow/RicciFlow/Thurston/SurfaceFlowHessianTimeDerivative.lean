@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem surfaceFlow_nablaRicci_eq (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (t : ℝ) (x : M)
     (a b c : TangentSpace I x) :
-    totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x (Fin.cons a (vec2 b c)) =
+    totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x (Fin.cons a (vec2 b c)) =
       mvfderiv (I := I) (S.scalar t) x a / 2 * (S.family.metric t).inner x b c := by
   have hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => S.scalar t y / 2) :=
     (scalarSmoothOfSolution S t).div_const 2
@@ -65,11 +65,11 @@ theorem surfaceFlow_leviCivitaVariation_pair (hdim : Module.finrank ℝ E = 2)
         mvfderiv (I := I) (S.scalar t) x z * (S.family.metric t).inner x v w) / 2 := by
   have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
   have h := leviCivita_variation_pair_eq_neg_ricci_cov_deriv S hS ⟨t, hreg⟩ x v w z
-  change _ = -totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x
+  change _ = -totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
         (Fin.cons v (vec2 w z)) -
-      totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x
+      totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
         (Fin.cons w (vec2 v z)) +
-      totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x
+      totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
         (Fin.cons z (vec2 v w)) at h
   rw [h, surfaceFlow_nablaRicci_eq hdim, surfaceFlow_nablaRicci_eq hdim,
     surfaceFlow_nablaRicci_eq hdim]
@@ -106,11 +106,14 @@ theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
     hf.contMDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, mem_univ y⟩)
   have h := hessianSec_leviCivita_hasDerivAt S.family.metric ((-2 : ℝ) • S.ricci t) t hg hgs
     (fun s y => f s y) (fun r => (f r).contMDiff) ft hft hfj hderiv x (vec2 v w)
+  have hcov (g : SmoothRiemannianMetric I M) :
+      CovariantDerivative.ContMDiffCovariantDerivativeLocally (leviCivitaConnection g) ∞ :=
+    leviCivita_contMDiffCovariantDerivativeLocally g
   have hconv : ∀ (g : SmoothRiemannianMetric I M) (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u),
-      hessianSec (LeviCivita g) (leviCivita_contMDiffCovariantDerivativeLocally g) u hu x
+      hessianSec (leviCivitaConnection g) (hcov g) u hu x
         (vec2 v w) = hessFun g u x v w := fun g u hu =>
     hessianSec_metricCov_eq_hessFun g hu x v w
-  simp only [hconv] at h
+  simp only [LeviCivita_eq_leviCivitaConnection, hconv] at h
   rw [Tensor0SSpace.sub_apply, hconv] at h
   convert h using 1
   have hcomp := bilinearCovectorComp_apply (leviCivitaVariation S.family.metric t x)
