@@ -586,7 +586,7 @@ theorem lieFirstOrder_cometricRaiseSlot0Field_bounds (g₀ : SmoothRiemannianMet
     simp only [iteratedCovGrad_zero] at h0
     rw [h0]
     refine le_trans (riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ P hδ0 hδ x) ?_
-    refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+    refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
     have hδmax : δ ≤ max δ₀ 0 := le_trans hδ_le (le_max_left _ _)
     exact pow_le_pow_left₀ hδ0 hδmax 2
   · intro l hl
@@ -781,7 +781,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
       (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)
   obtain ⟨C2b, hC2b_nn, hC2b⟩ := lieFirstOrder_twoFactor_product_bound (I := I) (M := M) g₀ a
   set nQ : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * max δ₀ 0 ^ 2 with hnQ_def
-  have hnQ_nn : 0 ≤ nQ := by rw [hnQ_def]; positivity
+  have hnQ_nn : 0 ≤ nQ := by exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
   set FB : ℕ → ℝ := fun i => ∑ q ∈ Finset.range (i + 1),
     ‖iteratedCovGrad (I := I) g₀ 0 3 q (lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg)‖ ^ 2
     with hFB_def
@@ -797,7 +797,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
     intro i
     refine Finset.sum_nonneg fun q _ => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) q)
       (mul_nonneg (hC2b_nn q) (add_nonneg (mul_nonneg hnQ_nn (hFcd_nn q))
-        (mul_nonneg hΛcd_nn (by positivity))))
+        (mul_nonneg hΛcd_nn (mul_nonneg (add_nonneg (Nat.cast_nonneg q) zero_le_one) (sq_nonneg R)))))
   set FD : ℕ → ℝ := fun i => ∑ q ∈ Finset.range (i + 1),
     diagonalGridGrowthFactor (E := E) q * (C2b q * (nQ * Ffx q + Λfx * (((q : ℝ) + 1) * R ^ 2)))
     with hFD_def
@@ -805,7 +805,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
     intro i
     refine Finset.sum_nonneg fun q _ => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) q)
       (mul_nonneg (hC2b_nn q) (add_nonneg (mul_nonneg hnQ_nn (hFfx_nn q))
-        (mul_nonneg hΛfx_nn (by positivity))))
+        (mul_nonneg hΛfx_nn (mul_nonneg (add_nonneg (Nat.cast_nonneg q) zero_le_one) (sq_nonneg R)))))
   refine ⟨8 * Λcd + 8 * Λlow + 4 * (Λcd * nQ) + 2 * (Λfx * nQ),
     fun i => 8 * Fcd i + 8 * FB i + 4 * FC i + 2 * FD i,
     add_nonneg

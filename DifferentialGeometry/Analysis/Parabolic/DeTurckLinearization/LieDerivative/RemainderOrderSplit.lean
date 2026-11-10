@@ -56,7 +56,7 @@ private lemma partialDeriv_invGramCoeff_split
           chartInvGramOnE (I := I) g₀ α q b y')) =
       (fun y' => (-1 : ℝ) * ∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g₀ α a p y' * h p q y' *
-          chartInvGramOnE (I := I) g₀ α q b y') from by funext y'; ring]
+          chartInvGramOnE (I := I) g₀ α q b y') from by funext y'; exact (neg_one_mul _).symm]
   rw [partialDeriv_const_mul (E := E) (-1 : ℝ) _
         (DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun p _ => hdiff q p)))]
   rw [partialDeriv_sum Finset.univ _ (fun q _ => DifferentiableAt.fun_sum (fun p _ => hdiff q p))]
@@ -115,8 +115,8 @@ private lemma partialDeriv_invGramCoeff_split
     refine Finset.sum_congr rfl (fun q _ => ?_)
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun p _ => ?_)
-    ring
-  rw [hsplit]; ring
+    exact add_right_comm _ _ _
+  rw [hsplit, neg_one_mul, neg_add]
 
 def deTurckVFFirstOrderCorrectionDeriv1 (g₀ g_bg : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (m k : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
@@ -761,7 +761,7 @@ private lemma partialDeriv_invGramCoeff_splitRaw
           chartInvGramOnE (I := I) g₀ α q b y')) =
       (fun y' => (-1 : ℝ) * ∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g₀ α a p y' * f p q y' *
-          chartInvGramOnE (I := I) g₀ α q b y') from by funext y'; ring]
+          chartInvGramOnE (I := I) g₀ α q b y') from by funext y'; exact (neg_one_mul _).symm]
   rw [partialDeriv_const_mul (E := E) (-1 : ℝ) _
         (DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun p _ => hdiff q p)))]
   rw [partialDeriv_sum Finset.univ _ (fun q _ => DifferentiableAt.fun_sum (fun p _ => hdiff q p))]
@@ -820,8 +820,8 @@ private lemma partialDeriv_invGramCoeff_splitRaw
     refine Finset.sum_congr rfl (fun q _ => ?_)
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun p _ => ?_)
-    ring
-  rw [hsplit]; ring
+    exact add_right_comm _ _ _
+  rw [hsplit, neg_one_mul, neg_add]
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
