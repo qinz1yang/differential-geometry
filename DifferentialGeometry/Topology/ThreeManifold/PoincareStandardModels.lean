@@ -28,9 +28,6 @@ theorem isPoincareStandard_finiteConnectedSum_sphereTwoTimesCircleLift :
   subst hF
   exact isStandardFactor_sphereTwoTimesCircleLift
 
-theorem nonempty_standardThreeSphereLift : Nonempty standardThreeSphereLift.Carrier :=
-  inferInstance
-
 theorem nonempty_sphereTwoTimesCircleLift : Nonempty sphereTwoTimesCircleLift.Carrier :=
   inferInstance
 

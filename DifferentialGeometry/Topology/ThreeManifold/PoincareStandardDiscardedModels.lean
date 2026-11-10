@@ -28,9 +28,6 @@ theorem isPoincareStandard_projectiveThreeSpaceLift :
   isPoincareStandard_of_standard_factor projectiveThreeSpaceLift.{u}
     isStandardFactor_projectiveThreeSpaceLift
 
-theorem nonempty_projectiveThreeSpaceLift :
-    Nonempty projectiveThreeSpaceLift.{u}.Carrier := inferInstance
-
 def isProjectiveThreeSpaceConnectedSum
     (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
