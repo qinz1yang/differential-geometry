@@ -116,12 +116,12 @@ theorem sphereDown_sphereOfPair (z w : ℂ) (h : ‖z‖ ^ 2 + ‖w‖ ^ 2 = 1) 
   exact congrArg Subtype.val h'
 
 @[simp] theorem sphereFirst_sphereOfPair (z w : ℂ) (h : ‖z‖ ^ 2 + ‖w‖ ^ 2 = 1) :
-    sphereFirst (sphereOfPair.{u} z w h) = z := by
-  rw [sphereFirst, sphereDown_sphereOfPair, ContinuousLinearEquiv.apply_symm_apply]
+    sphereFirst (sphereOfPair.{u} z w h) = z :=
+  congrArg Prod.fst (ContinuousLinearEquiv.apply_symm_apply pairCoordinates (z, w))
 
 @[simp] theorem sphereSecond_sphereOfPair (z w : ℂ) (h : ‖z‖ ^ 2 + ‖w‖ ^ 2 = 1) :
-    sphereSecond (sphereOfPair.{u} z w h) = w := by
-  rw [sphereSecond, sphereDown_sphereOfPair, ContinuousLinearEquiv.apply_symm_apply]
+    sphereSecond (sphereOfPair.{u} z w h) = w :=
+  congrArg Prod.snd (ContinuousLinearEquiv.apply_symm_apply pairCoordinates (z, w))
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 

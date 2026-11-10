@@ -35,7 +35,7 @@ theorem section34CompactFaceTorus_compactDual_eq
       rw [← singleton_centroid_eq_compactVertexIndex w]
       simp only [Finset.centroid_singleton, id_eq, Finset.mem_singleton]
     have hws : Incident w.1 s.1 := ha ▸ a.2
-    have hvs := mem_of_mem_convexHull_of_singleton_mem K hvK s.2.1 (hws hvw)
+    have hvs := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK s.2.1).mp (hws hvw)
     exact image_mono (subset_iUnion₂_of_subset (w.1.centroid ℝ id) hvs subset_rfl) hy
   · rintro y ⟨x, hx, rfl⟩
     obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hx

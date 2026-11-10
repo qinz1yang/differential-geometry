@@ -25,9 +25,8 @@ omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem finite_setOf_section34Incident (t : SimplexIndex 𝒦 4) :
     {s : SimplexIndex 𝒦 3 | Incident s.1 t.1}.Finite := by
   have hsub : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → s.1 ⊆ t.1 :=
-    fun s hs v hv => mem_of_mem_convexHull_of_singleton_mem 𝒦.complex
-      (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
-        (Finset.singleton_nonempty v)) t.2.1 (hs (Finset.mem_coe.mpr hv))
+    fun s hs v hv => (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
+        (Finset.singleton_nonempty v)) t.2.1).mp (hs (Finset.mem_coe.mpr hv))
   exact (t.1.powerset.finite_toSet.preimage Subtype.val_injective.injOn).subset
     fun s hs => Finset.mem_coe.mpr (Finset.mem_powerset.mpr (hsub s hs))
 

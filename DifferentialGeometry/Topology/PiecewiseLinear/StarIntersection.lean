@@ -31,7 +31,7 @@ theorem closedStar_barycentricSubdivision_inter_space_eq
   · rintro y ⟨hyK, hyL⟩
     obtain ⟨u, ⟨hu, hxu⟩, hyu⟩ := mem_iUnion₂.mp hyK
     have hxu' : x ∈ u :=
-      mem_of_mem_convexHull_of_singleton_mem (barycentricSubdivision K) hxKb hu hxu
+      (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := (barycentricSubdivision K)) hxKb hu).mp hxu
     have hyLb : y ∈ (barycentricSubdivision L).space := by
       rw [(barycentricSubdivision_isSubdivision L).space_eq]
       exact hyL

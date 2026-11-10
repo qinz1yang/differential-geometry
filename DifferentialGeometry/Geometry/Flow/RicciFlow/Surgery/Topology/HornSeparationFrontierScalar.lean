@@ -159,8 +159,7 @@ theorem exists_neck_coordinates_in_horn_of_frontier_scalar_lt
       (P.positiveHornDiffeomorph c e).symm) hF (by simp)
   refine ⟨Θ, hΘ, ?_⟩
   intro q
-  exact diffeomorphOntoImage_symm_apply (P.positiveHornMap c e) (P.positiveHornMap_local c e)
-    (P.horn_interior_embedding c e).isEmbedding.injective (F q)
+  exact Equiv.apply_ofInjective_symm (P.horn_interior_embedding c e).isEmbedding.injective (F q)
 
 theorem exists_horn_centralSphere_side_points_of_frontier_scalar_lt :
     ∃ eta : ℝ, 0 < eta ∧

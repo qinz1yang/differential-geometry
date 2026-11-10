@@ -59,7 +59,7 @@ theorem LocallyFinitePLPieceIn.closedStar_mem_nhdsWithin
     intro h
     obtain ⟨i, hi⟩ := mem_iUnion.mp h
     change v ∈ convexHull ℝ ((i.val : Finset E) : Set E) at hi
-    exact i.property (mem_of_mem_convexHull_of_singleton_mem T.complex hv i.val.property hi)
+    exact i.property ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := T.complex) hv i.val.property).mp hi)
   have hpre : (Subtype.val : T.complex.space → E) ⁻¹' closedStar T.complex v ∈
       𝓝 (⟨v, hvspace⟩ : T.complex.space) := by
     refine Filter.mem_of_superset (hWclosed.isOpen_compl.mem_nhds hvnot) ?_

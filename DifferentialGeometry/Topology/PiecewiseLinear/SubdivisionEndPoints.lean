@@ -34,7 +34,7 @@ theorem exists_pair_mem_faces_of_forall_add_smul_mem_space
       _ = r / 2 := by rw [div_mul_eq_mul_div, mul_div_mul_right _ _ hdpos.ne']
       _ < r := half_lt_self hr
   obtain ⟨σ, ⟨hσ, hvσ⟩, hpσ⟩ := mem_iUnion₂.mp (hball ⟨hdist, hray _ ⟨htpos, htle⟩⟩)
-  have hvσ' : v ∈ σ := mem_of_mem_convexHull_of_singleton_mem L hv hσ hvσ
+  have hvσ' : v ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := L) hv hσ).mp hvσ
   have hσne : ∃ x ∈ σ, x ≠ v := by
     by_contra hcon
     have hσv : σ = {v} := Finset.eq_singleton_iff_unique_mem.mpr

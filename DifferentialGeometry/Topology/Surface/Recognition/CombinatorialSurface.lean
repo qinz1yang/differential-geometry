@@ -110,8 +110,6 @@ private theorem range_vecCons_triple (a b c : E) : range ![a, b, c] = ↑({a, b,
     exacts [⟨0, rfl⟩, ⟨1, rfl⟩, ⟨2, rfl⟩]
 end Complex3
 
-
-
 section Chart
 
 variable {E : Type*} [TopologicalSpace E]
@@ -617,7 +615,7 @@ private theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.Simp
   have hcover : closedStar K v ⊆ Z (· ∈ A) ∪ Z (· ∉ A) := by
     intro z hz
     obtain ⟨σ, ⟨hσ, hvσ⟩, hzσ⟩ := mem_iUnion₂.mp hz
-    have hvσ' : v ∈ σ := mem_of_mem_convexHull_of_singleton_mem K hv hσ hvσ
+    have hvσ' : v ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hσ).mp hvσ
     by_cases hex : ∃ x ∈ σ, x ≠ v ∧ x ∈ A
     · obtain ⟨x, hx, hxv, hxA⟩ := hex
       exact Or.inl (mem_iUnion₂.mpr ⟨σ, ⟨hσ, hvσ', fun x' hx' hx'v =>

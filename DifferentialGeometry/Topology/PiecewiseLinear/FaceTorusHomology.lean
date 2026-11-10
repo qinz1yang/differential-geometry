@@ -230,9 +230,8 @@ theorem exists_section34FaceTorusAuxiliary (hh : IsEmbedding (U.domRestrict h))
   have hΦinj : InjOn (fun z => h (𝒦.map z)) 𝒦.complex.space := fun z hz z' hz' hzz =>
     𝒦.bijOn.injOn hz hz' (hhinj (𝒦.bijOn.mapsTo hz) (𝒦.bijOn.mapsTo hz') hzz)
   obtain ⟨t, hst⟩ := hcof s
-  have hsub : s.1 ⊆ t.1 := fun v hv => mem_of_mem_convexHull_of_singleton_mem _
-    (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
-      (Finset.singleton_nonempty v)) t.2.1 (hst (Finset.mem_coe.mpr hv))
+  have hsub : s.1 ⊆ t.1 := fun v hv => (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := _) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
+      (Finset.singleton_nonempty v)) t.2.1).mp (hst (Finset.mem_coe.mpr hv))
   obtain ⟨d, hdt, hds⟩ : ∃ d ∈ t.1, d ∉ s.1 := by
     by_contra hcon
     have hts : t.1 ⊆ s.1 := fun v hv => by

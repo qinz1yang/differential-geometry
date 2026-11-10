@@ -157,7 +157,7 @@ theorem compactDualCutBoundary_faceDisk_eq_iUnion_faceArc
       rw [← singleton_centroid_eq_compactVertexIndex a.1.2]
       exact Finset.mem_singleton_self _)
     have hvs : v ∈ s.1 := by
-      have hv := mem_of_mem_convexHull_of_singleton_mem K hvK a.1.1.2.1 hvConv
+      have hv := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK a.1.1.2.1).mp hvConv
       simpa only [ha] using hv
     refine mem_iUnion₂.mpr ⟨v, hvs, ?_⟩
     rw [compactDualFaceArc_eq_localTrace M K hKM a] at hxa

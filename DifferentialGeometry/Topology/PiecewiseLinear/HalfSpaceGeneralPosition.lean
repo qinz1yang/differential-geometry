@@ -648,7 +648,7 @@ theorem exists_small_homeomorph_generalPosition_off_polyhedron_in_halfSpace
     have hvK : v ∈ K.space := hTspace ▸ T.subset_space hv (Finset.mem_singleton_self v)
     have hvBspace : v ∈ B.space := hBspace.symm ▸ ⟨hvK, hKzero ⟨hvK, hvzero⟩⟩
     obtain ⟨t, ht, hvt⟩ := B.mem_space_iff.mp hvBspace
-    have hvt' := mem_of_mem_convexHull_of_singleton_mem T hv (hBT ht) hvt
+    have hvt' := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := T) hv (hBT ht)).mp hvt
     have hvB : v ∈ B.vertices := B.down_closed ht
       (Finset.singleton_subset_iff.mpr hvt') (Finset.singleton_nonempty v)
     rw [hφfix hvB]

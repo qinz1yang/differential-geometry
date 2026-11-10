@@ -23,7 +23,7 @@ private theorem compact_subset_of_incident (K : Geometry.SimplicialComplex ℝ E
   intro v hv
   have hvK := K.down_closed hs (Finset.singleton_subset_iff.mpr hv)
     (Finset.singleton_nonempty v)
-  exact mem_of_mem_convexHull_of_singleton_mem K hvK ht (h hv)
+  exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK ht).mp (h hv)
 
 open Classical in
 private theorem compact_edge_other_vertex (e : Finset E3) (hc : e.card = 2)

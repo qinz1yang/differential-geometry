@@ -85,7 +85,8 @@ theorem walkParity_eq_of_homotopic {u w : K.vertices}
   let eyp : ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {vertexPoint K w} := ⟨eyp0, rfl⟩
   let eyq : ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {vertexPoint K w} := ⟨eyq0, rfl⟩
   let f : C(ε.toBoolCocycle.toFiberBundleCore.TotalSpace, K.space) :=
-    ⟨ε.toBoolCocycle.toFiberBundleCore.proj, ε.isCoveringMap.continuous⟩
+    ⟨ε.toBoolCocycle.toFiberBundleCore.proj, (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).continuous⟩
   have hmapP : (Path.Homotopic.Quotient.mk Γp).map f =
       Path.Homotopic.Quotient.mk (walkPath p) := by
     rw [← Path.Homotopic.Quotient.mk_map Γp f]
@@ -100,12 +101,16 @@ theorem walkParity_eq_of_homotopic {u w : K.vertices}
     rw [show Γq.map f.continuous = walkPath q by
       ext t
       exact congrArg Subtype.val (hΓq t)]
-  have hp : ε.isCoveringMap.monodromy (Path.Homotopic.Quotient.mk (walkPath p)) ex = eyp := by
-    refine ε.isCoveringMap.monodromy_eq_of_map_eq
+  have hp : (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).monodromy (Path.Homotopic.Quotient.mk (walkPath p)) ex = eyp := by
+    refine (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).monodromy_eq_of_map_eq
       (Γ := Path.Homotopic.Quotient.mk Γp) ?_
     rw [hmapP, Path.Homotopic.Quotient.cast_rfl_rfl]
-  have hq : ε.isCoveringMap.monodromy (Path.Homotopic.Quotient.mk (walkPath q)) ex = eyq := by
-    refine ε.isCoveringMap.monodromy_eq_of_map_eq
+  have hq : (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).monodromy (Path.Homotopic.Quotient.mk (walkPath q)) ex = eyq := by
+    refine (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).monodromy_eq_of_map_eq
       (Γ := Path.Homotopic.Quotient.mk Γq) ?_
     rw [hmapQ, Path.Homotopic.Quotient.cast_rfl_rfl]
   have hclasses : Path.Homotopic.Quotient.mk (walkPath p) =

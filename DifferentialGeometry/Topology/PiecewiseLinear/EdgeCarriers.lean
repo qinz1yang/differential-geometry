@@ -113,9 +113,8 @@ theorem exists_other_section34_face_of_edge_subset
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, htetra⟩ := hcut
   obtain ⟨T, hsT⟩ := htetra s
   have hsT' : s.1 ⊆ T.1 := fun x hx =>
-    mem_of_mem_convexHull_of_singleton_mem 𝒦.complex
-      (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hx)
-        (Finset.singleton_nonempty x)) T.2.1 (hsT hx)
+    (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hx)
+        (Finset.singleton_nonempty x)) T.2.1).mp (hsT hx)
   have hnot : ¬ T.1 ⊆ s.1 := by
     intro h
     have := Finset.card_le_card h

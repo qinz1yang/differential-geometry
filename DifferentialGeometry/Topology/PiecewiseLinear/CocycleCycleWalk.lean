@@ -22,9 +22,6 @@ theorem ofNat_fin_zero (m : ℕ) [NeZero m] : Fin.ofNat m 0 = (0 : Fin m) := rfl
 theorem ofNat_fin_self (m : ℕ) [NeZero m] : Fin.ofNat m m = (0 : Fin m) :=
   Fin.ext (by simp)
 
-theorem ofNat_fin_val {m : ℕ} [NeZero m] (i : Fin m) : Fin.ofNat m (i : ℕ) = i :=
-  Fin.ext (Nat.mod_eq_of_lt i.isLt)
-
 theorem ofNat_fin_add_one (m : ℕ) [NeZero m] (k : ℕ) :
     Fin.ofNat m (k + 1) = Fin.ofNat m k + 1 :=
   Fin.ext (Nat.add_mod k 1 m)
@@ -201,7 +198,7 @@ theorem walkMonodromy_cycleWalk (ε : SimplicialBoolCocycle K)
   rw [cycleWalk, walkMonodromy_copy, walkMonodromy_natChainWalk, ε.loopMonodromy_eq_sum,
     ← Fin.sum_univ_eq_sum_range]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [ofNat_fin_add_one, ofNat_fin_val]
+  rw [ofNat_fin_add_one, Fin.ofNat_val_eq_self]
 
 end Cycle
 

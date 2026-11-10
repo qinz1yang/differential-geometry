@@ -107,10 +107,6 @@ noncomputable def toBoolCocycle [Finite K.faces] (ε : SimplicialBoolCocycle K) 
     · exact hx.1.2
     · exact hx.2
 
-theorem isCoveringMap [Finite K.faces] (ε : SimplicialBoolCocycle K) :
-    IsCoveringMap ε.toBoolCocycle.toFiberBundleCore.proj :=
-  FiberBundle.isCoveringMap
-
 theorem card_fiber [Finite K.faces] (ε : SimplicialBoolCocycle K) (x : K.space) :
     Nat.card (ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {x}) = 2 := by
   rw [Nat.card_congr
@@ -161,7 +157,8 @@ theorem deck_continuous [Finite K.faces] (ε : SimplicialBoolCocycle K) :
   rw [continuous_iff_continuousAt]
   intro z
   rw [FiberBundle.continuousAt_totalSpace Bool]
-  refine ⟨ε.isCoveringMap.continuous.continuousAt, ?_⟩
+  refine ⟨(FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).continuous.continuousAt, ?_⟩
   let T := ε.toBoolCocycle.toFiberBundleCore.localTrivAt z.1
   have hT : ContinuousAt
       (fun w : ε.toBoolCocycle.toFiberBundleCore.TotalSpace => (T w).2) z :=
@@ -266,7 +263,8 @@ theorem not_connectedSpace_of_isCoboundary [Finite K.faces] [Nonempty K.space]
     ¬ ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace := by
   obtain ⟨s, hs⟩ := ε.exists_section_of_isCoboundary hε
   exact DifferentialGeometry.Topology.Covering.not_connected_of_double_cover_section
-    ε.isCoveringMap ε.deck ε.deck_continuous ε.deck_projects ε.deck_ne_self ε.fiber_cases s hs
+    (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) ε.deck ε.deck_continuous ε.deck_projects ε.deck_ne_self ε.fiber_cases s hs
 
 open Classical in
 theorem isCoboundary_of_not_connectedSpace [Finite K.faces] [ConnectedSpace K.space]
@@ -277,7 +275,8 @@ theorem isCoboundary_of_not_connectedSpace [Finite K.faces] [ConnectedSpace K.sp
     ⟨⟨Classical.choice inferInstance, false⟩⟩
   obtain ⟨s, hs⟩ :=
     DifferentialGeometry.Topology.Covering.exists_section_of_not_connected_double_cover
-      ε.isCoveringMap
+      (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
       (DifferentialGeometry.Topology.FiberBundle.isClosedMap_projection_of_finite
         ε.toBoolCocycle.toFiberBundleCore)
       ε.deck ε.fiber_cases hnot

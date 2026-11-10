@@ -22,7 +22,7 @@ theorem singleton_mem_graphComponentComplex_of_mem_space (K : Geometry.Simplicia
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) {x : E} (hxK : {x} ∈ K.faces)
     (hxc : x ∈ (graphComponentComplex K c).space) : {x} ∈ (graphComponentComplex K c).faces := by
   obtain ⟨t, ht, hxt⟩ := (graphComponentComplex K c).mem_space_iff.mp hxc
-  have hxt' : x ∈ t := mem_of_mem_convexHull_of_singleton_mem K hxK ht.1 hxt
+  have hxt' : x ∈ t := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hxK ht.1).mp hxt
   refine ⟨hxK, ?_⟩
   rw [Finset.coe_singleton, singleton_subset_iff]
   exact ht.2 hxt'

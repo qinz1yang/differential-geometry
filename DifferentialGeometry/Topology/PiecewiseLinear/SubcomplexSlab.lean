@@ -41,7 +41,7 @@ theorem isPLBall_frontier_slab_inter_cell_of_isFreeDiskCell
     by_cases hx : x ∈ convexHull ℝ (T : Set E) ∩ {x | ℓ x = r}
     · have hxnot : x ∉ K.vertices := by
         intro hxv
-        have hxT := mem_of_mem_convexHull_of_singleton_mem K hxv (hAK hT) hx.1
+        have hxT := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hxv (hAK hT)).mp hx.1
         rcases hvertices x hxT with hxa | hbx
         · exact hxa.not_ge (hx.2.symm ▸ hr.1)
         · exact hbx.not_ge (hx.2.symm ▸ hr.2)

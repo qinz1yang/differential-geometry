@@ -121,7 +121,8 @@ theorem exists_connected_double_cover_of_not_is_coboundary
     IsCoveringMapOn.of_isCoveringMap_subtype hO (fun y => (pO y).2) hcov
   let Z := ε.toBoolCocycle.toFiberBundleCore
   have hAconn : ConnectedSpace Z.TotalSpace := (ε.connectedSpace_iff).mpr hε
-  have hprojc : Continuous Z.proj := ε.isCoveringMap.continuous
+  have hprojc : Continuous Z.proj := (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).continuous
   let ι₀ : Z.TotalSpace → O := fun z => ⟨(e (Z.proj z) : M), hNO (e (Z.proj z)).2⟩
   have hι₀ : Continuous ι₀ :=
     (continuous_subtype_val.comp (e.continuous.comp hprojc)).subtype_mk _

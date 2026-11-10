@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.MetricSpace.Isometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
 public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
 
@@ -51,14 +52,6 @@ def graphComponentVertex (K : Geometry.SimplicialComplex ℝ E)
   subst x
   exact ⟨v.1, v.2, rfl⟩
 
-theorem graphComponentVertex_injective (K : Geometry.SimplicialComplex ℝ E)
-    (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
-    Function.Injective (graphComponentVertex K c) := by
-  intro u v huv
-  apply Subtype.ext
-  apply Subtype.ext
-  exact congrArg (fun z : (graphComponentComplex K c).vertices => (z : E)) huv
-
 theorem graphComponentVertex_surjective (K : Geometry.SimplicialComplex ℝ E)
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
     Function.Surjective (graphComponentVertex K c) := by
@@ -73,7 +66,8 @@ noncomputable def graphComponentVertexEquiv (K : Geometry.SimplicialComplex ℝ 
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
     c.supp ≃ (graphComponentComplex K c).vertices :=
   Equiv.ofBijective (graphComponentVertex K c)
-    ⟨graphComponentVertex_injective K c, graphComponentVertex_surjective K c⟩
+    ⟨Isometry.injective (show Isometry (graphComponentVertex K c) from fun _ _ => rfl),
+      graphComponentVertex_surjective K c⟩
 
 noncomputable def graphComponentNeighborEquiv (K : Geometry.SimplicialComplex ℝ E)
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) (v : c.supp) :

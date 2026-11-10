@@ -178,8 +178,7 @@ theorem closedStar_barycentricSubdivision_eq_dualCell (K : Geometry.SimplicialCo
   apply Subset.antisymm
   · intro x hx
     obtain ⟨u, ⟨hu, hvu⟩, hxu⟩ := mem_iUnion₂.mp hx
-    have hvu' := mem_of_mem_convexHull_of_singleton_mem (barycentricSubdivision K)
-      ((barycentricSubdivision_isSubdivision K).singleton_mem hv) hu hvu
+    have hvu' := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := (barycentricSubdivision K)) ((barycentricSubdivision_isSubdivision K).singleton_mem hv) hu).mp hvu
     obtain ⟨d, hd, hne, himage⟩ := hu
     obtain ⟨s, hs, hcs⟩ := Finset.mem_image.mp (himage ▸ hvu')
     have hseq : s = {v} := injOn_faces_of_mem_openSimplex K

@@ -116,7 +116,7 @@ theorem section34CompactSimplexRim_subset_iUnion_graphDualCells
   obtain ⟨v, hxv⟩ := mem_iUnion.mp hxH
   have hvK := hFK (hHF v.property)
   have hvF : v.val ∈ F.space := F.subset_space (hHF v.property) (by simp)
-  have hvs : v.val ∈ s.1 := mem_of_mem_convexHull_of_singleton_mem K hvK s.2.1
+  have hvs : v.val ∈ s.1 := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK s.2.1).mp
     (hFspace ▸ hvF)
   have htrace := graphDualCell_inter_subcomplex_eq_dualCell M H L
     (hHF.trans (hFK.trans hKM)) hLM hFL v.property

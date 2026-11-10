@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Bool.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionRounding
@@ -79,19 +80,15 @@ theorem range_cycleHandle (j : Fin P.cnt) (k : Fin (P.len j)) :
     range (P.cycleHandle j k).map = range (D.handle (P.handle j k)).map :=
   EdgeHandle.orient_range _ _
 
-theorem xor_xor_orientation (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
-    xor (xor b (P.orientation j k)) (P.orientation j k) = b := by
-  cases b <;> cases P.orientation j k <;> rfl
-
 theorem handleEnd_handle_eq (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     D.handleEnd (P.handle j k) b =
       P.ball j (rimBall (P.len j) k (xor b (P.orientation j k))) := by
   have h := P.handleEnd_handle j k (xor b (P.orientation j k))
-  rwa [P.xor_xor_orientation] at h
+  simpa only [← Bool.bne_eq_xor, Bool.bne_self_right] using h
 
 theorem rimChart_handle_eq (j : Fin P.cnt) (k : Fin (P.len j)) (b : Bool) :
     D.rimChart (P.handle j k) b = P.cycleRimChart j k (xor b (P.orientation j k)) := by
-  rw [cycleRimChart, P.xor_xor_orientation]
+  simp only [cycleRimChart, ← Bool.bne_eq_xor, Bool.bne_self_right]
 
 theorem exists_handle_eq_of_handleEnd_eq (j : Fin P.cnt) (k : Fin (P.len j))
     {h : Fin D.handleCount} {b : Bool} (hb : D.handleEnd h b = P.ball j k) :

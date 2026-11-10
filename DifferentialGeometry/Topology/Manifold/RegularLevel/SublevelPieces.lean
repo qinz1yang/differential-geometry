@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
@@ -45,12 +46,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.Manifold
-
-theorem locallyConnectedSpace_euclideanHalfSpace_three :
-    LocallyConnectedSpace (EuclideanHalfSpace 3) := by
-  have : LocallyPathConnectedSpace (range (𝓡∂ 3)) :=
-    (𝓡∂ 3).convex_range.locallyPathConnectedSpace
-  exact (𝓡∂ 3).isClosedEmbedding.isEmbedding.toHomeomorph.locallyConnectedSpace
 
 section Sublevel
 
@@ -163,7 +158,6 @@ include hf hreg hint in
 theorem locallyConnectedSpace_regularSublevel :
     LocallyConnectedSpace {x : W.Carrier // f x ≤ c} := by
   let _ := regularSublevelChartedSpace W f c hf hreg hint
-  have := locallyConnectedSpace_euclideanHalfSpace_three
   exact ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) _
 
 include hf hreg hint in
@@ -269,7 +263,6 @@ theorem exists_pieces_of_regular_sublevel (W : CompactCarrier.{u}) (f : W.Carrie
     exact disjoint_singleton.mpr (fun h => hkk' (e.symm.injective h))
   · intro k q
     exact regularSublevelPiece_isBoundaryPoint_iff (i := e.symm k) (q := q)
-
 
 section Local
 
@@ -395,6 +388,5 @@ theorem exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt (W : CompactCarri
       have hi : W.model.IsInteriorPoint ((regularSublevelPiece W f c hf hreg hint (e.symm k)).map q) :=
         hint _ heq
       exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
-
 
 end DifferentialGeometry.Topology.Manifold

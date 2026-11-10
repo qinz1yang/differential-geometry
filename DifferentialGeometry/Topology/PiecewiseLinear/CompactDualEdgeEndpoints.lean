@@ -32,7 +32,7 @@ theorem compactDualCutBoundary_edgeArc_eq_pair
     intro v hv
     have hvK := K.down_closed ha (Finset.singleton_subset_iff.mpr hv)
       (Finset.singleton_nonempty _)
-    exact mem_of_mem_convexHull_of_singleton_mem K hvK hb (hab hv)
+    exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK hb).mp (hab hv)
   let t := i.1.1
   let e := i.1.2
   let S := restrict M (convexHull ℝ (t.1 : Set E3))

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
@@ -168,7 +169,7 @@ def gL (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) : c.toBallChart.interior :=
 theorem gL_spec (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
     interiorLeft c.toBallChart d.toBallChart aD (gL c d aD hLq x)
       = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) :=
-  Classical.choose_spec x.2
+  Set.apply_rangeSplitting (interiorLeft c.toBallChart d.toBallChart aD) x
 
 def gR (hRq : AtlasRight c d aD) (x : qR c d aD hRq) : d.toBallChart.interior :=
   Classical.choose x.2
@@ -756,18 +757,6 @@ end LeftAgreement
 
 section SeamDifferential
 
-theorem mdifferentiableAt_seamChartX_of_atlas
-    (hS : seamChartX c.toBallChart d.toBallChart aD.toHomeomorph ∈
-      atlas csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph))
-    (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)
-    (hx : x ∈ (seamChartX c.toBallChart d.toBallChart aD.toHomeomorph).source) :
-    MDifferentiableAt (𝓡 3) (𝓡 3)
-      (seamChartX c.toBallChart d.toBallChart aD.toHomeomorph) x :=
-  (PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-    (chartPartialDiffeomorph c d aD
-      (seamChartX c.toBallChart d.toBallChart aD.toHomeomorph) hS) hx).mdifferentiableAt
-    (show (∞ : ℕ∞ω) ≠ 0 by simp)
-
 theorem seam_interiorLeft_chain (hLq : AtlasLeft c d aD)
     (hS : seamChartX c.toBallChart d.toBallChart aD.toHomeomorph ∈
       atlas csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph))
@@ -786,7 +775,7 @@ theorem seam_interiorLeft_chain (hLq : AtlasLeft c d aD)
       (seamChartX c.toBallChart d.toBallChart aD.toHomeomorph)
       (interiorLeft c.toBallChart d.toBallChart aD (gL c d aD hLq x)) := by
     rw [gL_spec c d aD hLq x]
-    exact mdifferentiableAt_seamChartX_of_atlas c d aD hS _ hxsrc
+    exact mdifferentiableAt_atlas hS hxsrc
   have hIL : MDifferentiableAt (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD)
       (gL c d aD hLq x) :=
     ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq)
@@ -1233,7 +1222,7 @@ theorem seam_interiorRight_chain
     rw [show interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
       = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) from
       Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x]
-    exact mdifferentiableAt_seamChartX_of_atlas c d aD hS _ hxsrc
+    exact mdifferentiableAt_atlas hS hxsrc
   have hIR : MDifferentiableAt (𝓡 3) (𝓡 3)
       (interiorRight c.toBallChart d.toBallChart aD) (gR c d aD hRq x) :=
     ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq)

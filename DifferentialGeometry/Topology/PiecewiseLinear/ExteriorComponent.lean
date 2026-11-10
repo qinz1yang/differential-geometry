@@ -511,9 +511,8 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
       · intro z hz
         obtain ⟨_, ⟨z', hz', rfl⟩, rfl⟩ := hfblS s hz
         obtain ⟨v, hv, hz'v⟩ := mem_iUnion₂.mp hz'
-        have hvt : v ∈ t.1 := mem_of_mem_convexHull_of_singleton_mem _
-          (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
-            (Finset.singleton_nonempty v)) t.2.1 (hs (Finset.mem_coe.mpr hv))
+        have hvt : v ∈ t.1 := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := _) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
+            (Finset.singleton_nonempty v)) t.2.1).mp (hs (Finset.mem_coe.mpr hv))
         exact ⟨z', mem_iUnion₂.mpr ⟨v, hvt, hz'v⟩, rfl⟩
     have hK0 : ∀ z ∈ 𝒦.complex.space, z ∉ (⋃ v ∈ t.1, openStar 𝒦.complex v) →
         h (𝒦.map z) ∉ Ob := by

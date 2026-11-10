@@ -48,11 +48,6 @@ theorem diffeomorphOntoImage_apply (f : M → N) (hf : IsLocalDiffeomorph I J �
     (hinj : Injective f) (x : M) : (diffeomorphOntoImage f hf hinj x : N) = f x :=
   rfl
 
-theorem diffeomorphOntoImage_symm_apply (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
-    (hinj : Injective f) (y : hf.image) :
-    f ((diffeomorphOntoImage f hf hinj).symm y) = (y : N) :=
-  Equiv.apply_ofInjective_symm hinj y
-
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
@@ -84,6 +79,6 @@ theorem exists_diffeomorph_onto_range_of_injective_immersion
         ∀ y : V, f (Φ.symm y) = (y : N) := by
   let hloc := isLocalDiffeomorph_of_injective_mfderiv f hf himm hdim
   exact ⟨hloc.image, diffeomorphOntoImage f hloc hinj, rfl,
-    diffeomorphOntoImage_apply f hloc hinj, diffeomorphOntoImage_symm_apply f hloc hinj⟩
+    diffeomorphOntoImage_apply f hloc hinj, Equiv.apply_ofInjective_symm hinj⟩
 
 end DifferentialGeometry.Topology.Manifold

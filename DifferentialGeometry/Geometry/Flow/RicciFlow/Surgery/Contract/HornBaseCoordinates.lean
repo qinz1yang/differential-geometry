@@ -109,8 +109,7 @@ theorem exists_neck_coordinates_in_horn_of_base_scalar_bound
         (P.positiveHornDiffeomorph c e).symm) hF (by simp)
   refine ⟨Θ,hΘ,?_⟩
   intro q
-  exact diffeomorphOntoImage_symm_apply (P.positiveHornMap c e) (P.positiveHornMap_local c e)
-    (P.horn_interior_embedding c e).isEmbedding.injective (F q)
+  exact Equiv.apply_ofInjective_symm (P.horn_interior_embedding c e).isEmbedding.injective (F q)
 
 private theorem exists_pos_height_lower_on_neck_compact
     {δ : ℝ} (Θ : neckCentralOpen δ → positiveHornDomain)

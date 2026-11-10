@@ -39,7 +39,7 @@ theorem exists_contMDiff_interval_lift_of_injective_localDiffeomorph
   refine ⟨e.symm ∘ η, (e.symm.contMDiff.of_le (by norm_num)).comp hη, ?_⟩
   intro t ht
   change f (e.symm (η t)) = γ t
-  rw [show f (e.symm (η t)) = (η t).val from diffeomorphOntoImage_symm_apply f hf hinj (η t)]
+  rw [show f (e.symm (η t)) = (η t).val from Equiv.apply_ofInjective_symm hinj (η t)]
   change γ (ρ t) = γ t
   rw [hρid ⟨hlo.le.trans ht.1, ht.2.trans hhi.le⟩]
   rfl
@@ -229,7 +229,7 @@ theorem exists_absolutelyContinuousOnInterval_lift_of_injective_localDiffeomorph
     _root_.Manifold.absolutelyContinuousOnInterval_comp_contMDiff heta
       (e.symm.contMDiff.of_le (by norm_num)), ?_⟩
   intro r hr
-  exact (diffeomorphOntoImage_symm_apply f hf hinj (eta r)).trans (heq hr)
+  exact (Equiv.apply_ofInjective_symm hinj (eta r)).trans (heq hr)
 
 end DifferentialGeometry.Topology.Manifold
 

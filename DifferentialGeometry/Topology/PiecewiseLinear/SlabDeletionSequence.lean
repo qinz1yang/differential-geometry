@@ -105,7 +105,7 @@ theorem exists_isPLHomeomorphOn_frontier_slab_closedStar (I : SchoenfliesInput)
   have hstar : closedStar K p ⊆ B.space := by
     intro x hx
     obtain ⟨T, ⟨hT, hpT⟩, hxT⟩ := mem_iUnion₂.mp hx
-    exact B.convexHull_subset_space (hkeep T hT (mem_of_mem_convexHull_of_singleton_mem K hp hT
+    exact B.convexHull_subset_space (hkeep T hT ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp hT).mp
         hpT)) hxT
   have hfiber' : B.space ∩ {x | ℓ.toLinearMap x = ℓ.toLinearMap p} ⊆ closedStar K p := by
     intro x hx

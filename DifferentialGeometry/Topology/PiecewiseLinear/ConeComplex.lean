@@ -282,7 +282,7 @@ theorem closedStar_eq_coneComplex_space (hp : {p} ∈ K.faces) :
   constructor
   · intro hx
     obtain ⟨t, ⟨ht, hpt⟩, hxt⟩ := mem_iUnion₂.mp hx
-    have hpt' : p ∈ t := mem_of_mem_convexHull_of_singleton_mem K hp ht hpt
+    have hpt' : p ∈ t := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp hpt
     rw [← Finset.insert_erase hpt'] at hxt
     rcases exists_combo_of_mem_convexHull_insert (Finset.notMem_erase p t) hxt with hxp | ⟨z, hz, s,
         hs, hs', hxz⟩

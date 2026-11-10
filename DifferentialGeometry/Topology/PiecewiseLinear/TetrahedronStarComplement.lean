@@ -137,7 +137,7 @@ theorem LocallyFinitePLPieceIn.isPreconnected_iUnion_closedStar_sdiff_convexHull
       have hzv : ({z} : Finset E) ∈ 𝒦.complex.faces :=
         𝒦.complex.down_closed hzins (Finset.singleton_subset_iff.mpr (Finset.mem_insert_self z _))
           (Finset.singleton_nonempty z)
-      have hzt' := mem_of_mem_convexHull_of_singleton_mem _ hzv ht hz
+      have hzt' := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := _) hzv ht).mp hz
       exact hzs (Finset.mem_erase.mpr ⟨hzd, hzt'⟩)
     have hzhull : z ∈ convexHull ℝ ((insert z (t.erase d) : Finset E) : Set E) :=
       subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self z _))

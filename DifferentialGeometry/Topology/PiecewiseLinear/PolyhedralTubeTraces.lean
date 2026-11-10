@@ -417,7 +417,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_traceCircles
       have hstar : closedStar G v ⊆ convexHull ℝ ({v, w₀} : Set E3) := by
         intro y hy
         obtain ⟨s, ⟨hs, hvs⟩, hys⟩ := mem_iUnion₂.mp hy
-        have hvs' : v ∈ s := mem_of_mem_convexHull_of_singleton_mem G hv hs hvs
+        have hvs' : v ∈ s := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := G) hv hs).mp hvs
         apply convexHull_mono _ hys
         intro z hz
         by_cases hzv : z = v

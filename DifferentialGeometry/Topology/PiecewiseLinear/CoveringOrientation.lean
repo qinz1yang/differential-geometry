@@ -127,21 +127,24 @@ theorem SimplicialBoolCocycle.coveringComplex_isCombinatorialManifoldWithBoundar
     IsCombinatorialManifoldWithBoundary n
       (coveringComplex K ε.toBoolCocycle.toFiberBundleCore.proj) :=
   isCombinatorialManifoldWithBoundary_coveringComplex K
-    ε.toBoolCocycle.toFiberBundleCore.proj ε.isCoveringMap hK
+    ε.toBoolCocycle.toFiberBundleCore.proj (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) hK
 
 open Classical in
 theorem SimplicialBoolCocycle.coveringComplex_isCombinatorialManifold
     (ε : SimplicialBoolCocycle K) {n : ℕ} (hK : IsCombinatorialManifold n K) :
     IsCombinatorialManifold n
       (coveringComplex K ε.toBoolCocycle.toFiberBundleCore.proj) :=
-  hK.coveringComplex ε.isCoveringMap
+  hK.coveringComplex (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
 
 open Classical in
 noncomputable def SimplicialBoolCocycle.coveringComplexHomeomorph
     (ε : SimplicialBoolCocycle K) :
     (coveringComplex K ε.toBoolCocycle.toFiberBundleCore.proj).space ≃ₜ
       ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
-  coveringSpaceHomeomorph K ε.toBoolCocycle.toFiberBundleCore.proj ε.isCoveringMap
+  coveringSpaceHomeomorph K ε.toBoolCocycle.toFiberBundleCore.proj (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
 
 open Classical in
 theorem SimplicialBoolCocycle.isOrientable_coveringComplex_vertexLink
@@ -156,7 +159,8 @@ theorem SimplicialBoolCocycle.isOrientable_coveringComplex_vertexLink
       {coveringVertexPoint K ε.toBoolCocycle.toFiberBundleCore.proj v}) := by
   dsimp only
   exact isOrientable_coveringVertexLink_of_isCombinatorialManifoldWithBoundary
-    ε.isCoveringMap hK v
+    (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) hK v
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
@@ -267,14 +271,17 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
     (ε : SimplicialBoolCocycle K)
     (v : coveringVertex K ε.toBoolCocycle.toFiberBundleCore.proj)
     (w : E) (hvw : {coveringVertex.base v, w} ∈ K.faces) :
-    (coveringNeighbor ε.isCoveringMap v w).1.2 =
+    (coveringNeighbor (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w).1.2 =
       Bool.xor v.1.2 (ε.parity (coveringVertex.base v) w) := by
   let a := coveringVertex.base v
   let s : Finset E := {a, w}
   let C := ε.toBoolCocycle
   let Z := C.toFiberBundleCore
-  let g := coveringEdgeLift ε.isCoveringMap v w hvw
-  let u := coveringNeighbor ε.isCoveringMap v w
+  let g := coveringEdgeLift (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
+  let u := coveringNeighbor (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w
   let sideV : Bool := v.1.2
   let sideU : Bool := u.1.2
   have ha : {a} ∈ K.faces := coveringVertex.singleton_base_mem_faces v
@@ -282,7 +289,8 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
     K.down_closed hvw (by simp) (Finset.singleton_nonempty w)
   have hs : s ∈ K.faces := by simpa [s, a] using hvw
   have huBase : coveringVertex.base u = w :=
-    coveringNeighbor_base_of_face ε.isCoveringMap v w hvw
+    coveringNeighbor_base_of_face (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
   let i : {x // {x} ∈ K.faces} := ⟨a, ha⟩
   let j : {x // {x} ∈ K.faces} := ⟨w, hw⟩
   let m : E := s.centroid ℝ id
@@ -310,7 +318,8 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hγaBase : ∀ t, (γa t).1 ∈ C.baseSet i := by
     intro t
     change ((g (α t)).1 : E) ∈ openStar K a
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) (α t)
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) (α t)
     have hval : ((g (α t)).1 : E) = (α t : E) := congrArg Subtype.val hproj
     rw [hval]
     apply (SimplicialBoolCocycle.starConvex_openStar ha).segment_subset hmStarA
@@ -318,7 +327,8 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hγwBase : ∀ t, (γw t).1 ∈ C.baseSet j := by
     intro t
     change ((g (β t)).1 : E) ∈ openStar K w
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) (β t)
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) (β t)
     have hval : ((g (β t)).1 : E) = (β t : E) := congrArg Subtype.val hproj
     rw [hval]
     apply (SimplicialBoolCocycle.starConvex_openStar hw).segment_subset hmStarW
@@ -326,14 +336,16 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hγaStart : γa 0 = v.1 := by
     change g (α 0) = v.1
     rw [α.source]
-    exact coveringEdgeLift_source ε.isCoveringMap v w hvw
+    exact coveringEdgeLift_source (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
   have hγaEnd : γa 1 = g xm := by
     change g (α 1) = g xm
     rw [α.target]
   have hγwStart : γw 0 = u.1 := by
     change g (β 0) = u.1
     rw [β.source]
-    exact coveringEdgeLift_target ε.isCoveringMap v w hvw
+    exact coveringEdgeLift_target (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
   have hγwEnd : γw 1 = g xm := by
     change g (β 1) = g xm
     rw [β.target]
@@ -341,13 +353,15 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hconstW := ε.localTriv_side_eq_of_path j γw hγwBase
   have hmidI : (g xm).1 ∈ C.baseSet i := by
     change ((g xm).1 : E) ∈ openStar K a
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) xm
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) xm
     have hval : ((g xm).1 : E) = (xm : E) := congrArg Subtype.val hproj
     rw [hval]
     exact hmStarA
   have hmidJ : (g xm).1 ∈ C.baseSet j := by
     change ((g xm).1 : E) ∈ openStar K w
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) xm
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) xm
     have hval : ((g xm).1 : E) = (xm : E) := congrArg Subtype.val hproj
     rw [hval]
     exact hmStarW
@@ -685,8 +699,10 @@ theorem orientationCocycleCoveringSign_eq_of_point_mem
       · exact Finset.mem_image.mpr ⟨a, haSource, rfl⟩
       · exact Finset.mem_image.mpr ⟨v, hvSource, rfl⟩
     · exact Finset.insert_nonempty _ _
-  have hneighbor : coveringNeighbor ε.isCoveringMap a (coveringVertex.base v) = v :=
-    coveringNeighbor_eq_of_mem_faceData ε.isCoveringMap d.data haSource hvSource
+  have hneighbor : coveringNeighbor (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) a (coveringVertex.base v) = v :=
+    coveringNeighbor_eq_of_mem_faceData (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) d.data haSource hvSource
   have hside := ε.coveringNeighbor_side a (coveringVertex.base v) hedge
   rw [hneighbor] at hside
   have hparity : ε.parity (coveringVertex.base a) (coveringVertex.base v) =
@@ -868,7 +884,8 @@ noncomputable def orientationCocycleCoveringOrientation
         have hqrB : qB ≠ rB := by
           intro hbase
           apply hqr
-          apply coveringBaseFace_injective_of_inter_nonempty ε.isCoveringMap hq hr
+          apply coveringBaseFace_injective_of_inter_nonempty (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) hq hr
           · exact ⟨coveringVertexPoint B p u, Finset.mem_inter.mpr ⟨huq, hur⟩⟩
           · exact hbase
         have huBase : coveringVertex.base u ∈ fB := by

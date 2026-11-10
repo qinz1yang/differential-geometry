@@ -94,7 +94,7 @@ private noncomputable def partialDiffeomorphOfInjectiveLocalDiffeomorph
       rw [hgz]
       exact hinj (by
         rw [@Function.invFun_eq M N hM f z hz]
-        exact (diffeomorphOntoImage_symm_apply f hf hinj ⟨z, hz⟩).symm) }
+        exact (Equiv.apply_ofInjective_symm hinj ⟨z, hz⟩).symm) }
 
 theorem riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

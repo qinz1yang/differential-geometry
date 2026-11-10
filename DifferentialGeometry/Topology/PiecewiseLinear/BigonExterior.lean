@@ -42,9 +42,8 @@ theorem exists_isOpen_section34BigonCarrierInterior [FiniteDimensional ℝ Ea]
   have hfin : {t : SimplexIndex 𝒦 4 | Incident s.1 t.1}.Finite := by
     apply ((𝒦.cofaces_finite s.2.1).preimage hj.injOn).subset
     intro t hst a ha
-    exact mem_of_mem_convexHull_of_singleton_mem 𝒦.complex
-      (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr ha)
-        (Finset.singleton_nonempty a)) t.2.1 (hst (Finset.mem_coe.mpr ha))
+    exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr ha)
+        (Finset.singleton_nonempty a)) t.2.1).mp (hst (Finset.mem_coe.mpr ha))
   refine ⟨⋂ t ∈ {t : SimplexIndex 𝒦 4 | Incident s.1 t.1},
     interior (H t.1), hfin.isOpen_biInter (fun _ _ => isOpen_interior), ?_, ?_⟩
   · intro x hx

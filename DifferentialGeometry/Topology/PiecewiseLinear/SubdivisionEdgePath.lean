@@ -187,10 +187,8 @@ theorem IsSubdivision.exists_path_of_edge [DecidableEq E] {K K' : Geometry.Simpl
     have htv' : c (i + 1) ≤ tv := by
       by_contra h
       exact hgap i hi tv htvΛ ⟨hm1.trans_le htvm, lt_of_not_ge h⟩
-    have hpi : L (c i) ∈ σ := mem_of_mem_convexHull_of_singleton_mem K'
-      (hvert i hi.le) hσK (hbetween htu' (hci.le.trans htv') hu hv)
-    have hpi1 : L (c (i + 1)) ∈ σ := mem_of_mem_convexHull_of_singleton_mem K'
-      (hvert (i + 1) hi) hσK (hbetween (htu'.trans hci.le) htv' hu hv)
+    have hpi : L (c i) ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K') (hvert i hi.le) hσK).mp (hbetween htu' (hci.le.trans htv') hu hv)
+    have hpi1 : L (c (i + 1)) ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K') (hvert (i + 1) hi) hσK).mp (hbetween (htu'.trans hci.le) htv' hu hv)
     refine K'.down_closed hσK ?_ (Finset.insert_nonempty _ _)
     intro z hz
     rcases Finset.mem_insert.mp hz with rfl | hz
@@ -221,8 +219,7 @@ theorem IsSubdivision.exists_path_of_edge [DecidableEq E] {K K' : Geometry.Simpl
         (by simp only [mem_Iic]; omega) (by omega)
       have h2' : c (i + 1) < c j := hmono (by simp only [mem_Iic]; omega)
         (by simp only [mem_Iic]; omega) hlt
-      have hmem := mem_of_mem_convexHull_of_singleton_mem K'
-        (hvert (i + 1) (by omega)) hK (hbetween h1'.le h2'.le (by simp) (by simp))
+      have hmem := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K') (hvert (i + 1) (by omega)) hK).mp (hbetween h1'.le h2'.le (by simp) (by simp))
       rcases Finset.mem_insert.mp hmem with h | h
       · exact absurd (hLinj h) h1'.ne'
       · exact absurd (hLinj (Finset.mem_singleton.mp h)) h2'.ne

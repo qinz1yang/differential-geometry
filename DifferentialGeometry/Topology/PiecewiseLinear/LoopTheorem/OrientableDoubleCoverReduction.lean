@@ -212,7 +212,8 @@ theorem orientableCoverReductionStatement : OrientableCoverReductionStatement :=
   let _ : ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
     ε.connectedSpace_iff.mpr hε
   apply S.exists_doubleCoverReduction_isOrientableManifold_of_isCoveringMap hproper hbase hor
-    ε.toBoolCocycle.toFiberBundleCore.proj ε.isCoveringMap
+    ε.toBoolCocycle.toFiberBundleCore.proj (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
   intro y
   rw [← (ε.finite_fiber y).cast_ncard_eq, ← Nat.card_coe_set_eq, ε.card_fiber]
   rfl

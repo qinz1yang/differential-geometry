@@ -37,7 +37,7 @@ theorem fiber_subcomplexGeneratedBy_eq_closure_sdiff
     by_cases hxT : x ∈ convexHull ℝ (T : Set E)
     · have hxnot : x ∉ K.vertices := by
         intro hxv
-        exact havoid x (mem_of_mem_convexHull_of_singleton_mem K hxv hT hxT) hxr
+        exact havoid x ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hxv hT).mp hxT) hxr
       obtain ⟨U, hU, hUcard, hxU⟩ := exists_face_card_eq_finrank_succ_of_mem_closure R
         isOpen_interior interior_subset (hRreg.symm.subset hxR)
       have hUcard' : U.card = 4 := by simpa only [hdim] using hUcard

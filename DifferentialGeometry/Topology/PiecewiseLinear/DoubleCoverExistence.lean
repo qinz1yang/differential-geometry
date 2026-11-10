@@ -47,7 +47,8 @@ theorem exists_lift_simplicialComplex [FiniteDimensional ℝ E] [Finite K.faces]
           A '' convexHull ℝ (q : Set _) = convexHull ℝ (t : Set E)) ∧
       ∀ n, IsCombinatorialManifoldWithBoundary n K →
         IsCombinatorialManifoldWithBoundary n K' :=
-  PiecewiseLinear.exists_lift_simplicialComplex K ε.isCoveringMap ε.finite_fiber
+  PiecewiseLinear.exists_lift_simplicialComplex K (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) ε.finite_fiber
 
 open Classical in
 theorem exists_connected_double_cover_complex [FiniteDimensional ℝ E]
@@ -63,7 +64,8 @@ theorem exists_connected_double_cover_complex [FiniteDimensional ℝ E]
       (∀ x, Nat.card (ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {x}) = 2) ∧
       ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace := by
   obtain ⟨N, K', e, hfinite, -, hmanifold⟩ := ε.exists_lift_simplicialComplex
-  exact ⟨N, K', e, hfinite, hmanifold n hK, ε.isCoveringMap,
+  exact ⟨N, K', e, hfinite, hmanifold n hK, (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)),
     ε.card_fiber, ε.connectedSpace_iff.mpr hε⟩
 
 end SimplicialBoolCocycle

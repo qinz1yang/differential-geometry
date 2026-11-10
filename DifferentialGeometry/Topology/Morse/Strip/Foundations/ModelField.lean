@@ -30,9 +30,6 @@ def posPartL : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin (n - k)) :=
 theorem negPart_apply (y : Fin n → ℝ) (i : Fin k) : negPart hk y i = y (negIdx hk i) := rfl
 theorem posPart_apply (y : Fin n → ℝ) (j : Fin (n - k)) : posPart hk y j = y (posIdx hk j) := rfl
 
-protected theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
-  (posPartL hk).map_neg y
-
 theorem morseNorm_sq_eq (y : Fin n → ℝ) :
     morseNorm n y ^ 2 = ‖(EuclideanSpace.equiv (Fin n) ℝ).symm y‖ ^ 2 := rfl
 

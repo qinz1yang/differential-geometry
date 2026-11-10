@@ -88,7 +88,7 @@ theorem CompactCutFrame.eq_on_incident_edges_of_eq_on_other_faces
   have hsurj : ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 → ∃ x, e = f x := by
     intro e hwe
     obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_compact_edge hsub e
-    have hvE : v ∈ E := mem_of_mem_convexHull_of_singleton_mem K hv hE
+    have hvE : v ∈ E := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hE).mp
       (heE (hwe (hwv.symm ▸ Finset.mem_singleton_self v)))
     have hcard : (E.erase v).card = 1 := by rw [Finset.card_erase_of_mem hvE, hEcard]
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hcard
@@ -100,7 +100,7 @@ theorem CompactCutFrame.eq_on_incident_edges_of_eq_on_other_faces
       · simpa only [Finset.mem_singleton] using (Finset.mem_erase.mp hAE).1.symm
       · simpa only [hEa] using hE
     exact ⟨⟨a, haL⟩, hfuniq ⟨a, haL⟩ e hwe (by rwa [← hEa])⟩
-  have hvs : v ∈ s.1 := mem_of_mem_convexHull_of_singleton_mem K hv s.2.1
+  have hvs : v ∈ s.1 := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv s.2.1).mp
     (hws (hwv.symm ▸ Finset.mem_singleton_self v))
   have hcard : (s.1.erase v).card = 2 := by rw [Finset.card_erase_of_mem hvs, s.2.2]
   obtain ⟨a, b, hab, hsab⟩ := Finset.card_eq_two.mp hcard

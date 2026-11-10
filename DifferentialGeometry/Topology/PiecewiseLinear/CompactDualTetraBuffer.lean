@@ -98,7 +98,7 @@ theorem exists_compactTetraExteriorBuffer
   have hAF : Disjoint A F := by
     rw [Set.disjoint_left]
     rintro x (hxt | hxV) hxF
-    · exact hxF.2 (mem_of_mem_convexHull_of_singleton_mem K hxF.1 t.2.1 hxt)
+    · exact hxF.2 ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hxF.1 t.2.1).mp hxt)
     · obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hxV
       have hvK : {v} ∈ K.faces := K.down_closed t.2.1
         (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)

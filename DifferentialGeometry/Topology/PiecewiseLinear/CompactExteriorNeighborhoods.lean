@@ -99,7 +99,7 @@ theorem exists_compactExteriorNeighborhoods
         rw [← singleton_centroid_eq_compactVertexIndex w]
         exact Finset.mem_singleton_self _
       have hvt : v ∈ t.1 :=
-        mem_of_mem_convexHull_of_singleton_mem K hvK t.2.1 (hwt hvw)
+        (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK t.2.1).mp (hwt hvw)
       change f '' (graphDualCell M L v).space ⊆ h '' B t
       exact (hf v hvK).trans ((iInter_subset_of_subset t
         (iInter_subset_of_subset hvt subset_rfl)).trans interior_subset)

@@ -86,7 +86,7 @@ def toBallHandleCycle (j : Fin P.cnt) : BallHandleCycle W where
     apply hne
     have : b = b' := by
       have h3 := congrArg (fun c => xor c (P.orientation j k)) h2
-      simpa only [P.xor_xor_orientation] using h3
+      simpa only [← Bool.bne_eq_xor, Bool.bne_self_right] using h3
     rw [this]
   roundingFn x := -D.circ.roundedFunction x
   rimScale k b := D.circ.cornerScale (D.handleCorner (P.handle j k) (xor b (P.orientation j k)))

@@ -37,7 +37,7 @@ theorem biUnion_heightSectionCells_subset_closedStar_eq
     obtain ⟨s, ⟨hs, hps⟩, hxs⟩ := mem_iUnion₂.mp hx
     obtain ⟨t, ht, hst, hcard⟩ :=
       exists_face_superset_card_eq_finrank_succ K isOpen_interior hK.symm hs
-    have hpt : p ∈ t := hst (mem_of_mem_convexHull_of_singleton_mem K hp hs hps)
+    have hpt : p ∈ t := hst ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp hs).mp hps)
     have hxt := convexHull_mono (Finset.coe_subset.mpr hst) hxs
     have htverts : (t : Set E) ⊆ K.vertices := fun v hv =>
       K.down_closed ht (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)

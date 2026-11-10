@@ -213,7 +213,7 @@ theorem mem_openStar_iff (K : Geometry.SimplicialComplex ℝ E) {p : E} (hp : {p
       rw [hxp]
       intro h
       obtain ⟨t, ⟨ht, hpt⟩, hpt'⟩ := mem_iUnion₂.mp h
-      exact hpt (mem_of_mem_convexHull_of_singleton_mem K hp ht hpt')
+      exact hpt ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp hpt')
     · obtain ⟨σ, hσ, hzσ⟩ := Geometry.SimplicialComplex.mem_space_iff.mp hz
       obtain ⟨-, hpσ, hins⟩ := (SimplicialComplex.mem_geometricLink_singleton K p σ).mp hσ
       have hxins : x ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) := by

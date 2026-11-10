@@ -59,7 +59,8 @@ theorem exists_doubleCoverReduction_boundary_mem_nhdsWithin_of_not_isOrientable
   let _ : ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
     ε.connectedSpace_iff.mpr hε
   apply S.exists_doubleCoverReduction_boundary_mem_nhdsWithin_of_isCoveringMap hproper hbase p
-    (ε.isCoveringMap.homeomorph_comp e)
+    ((FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).homeomorph_comp e)
   intro y
   have hfiber : p ⁻¹' {y} =
       ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {e.symm y} := by
@@ -103,7 +104,8 @@ theorem exists_doubleCoverReduction_boundary_mem_nhdsWithin_of_isOrientable_of_n
   let _ : ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
     ε.connectedSpace_iff.mpr hε
   apply S.exists_doubleCoverReduction_boundary_mem_nhdsWithin_of_isCoveringMap hproper hbase
-    ε.toBoolCocycle.toFiberBundleCore.proj ε.isCoveringMap
+    ε.toBoolCocycle.toFiberBundleCore.proj (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
   intro y
   rw [← (ε.finite_fiber y).cast_ncard_eq, ← Nat.card_coe_set_eq, ε.card_fiber]
   rfl

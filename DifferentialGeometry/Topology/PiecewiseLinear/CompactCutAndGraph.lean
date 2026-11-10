@@ -133,7 +133,7 @@ theorem exists_compactCutAndGraph (h331 : PLTubeApproximationExtension) (hC : Is
     have hvw : v ∈ w.1 := by
       rw [← singleton_centroid_eq_compactVertexIndex w]
       exact Finset.mem_singleton_self _
-    have hvt : v ∈ t := mem_of_mem_convexHull_of_singleton_mem K hvK ht (hwt hvw)
+    have hvt : v ∈ t := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK ht).mp (hwt hvw)
     exact union_subset (hHC t ht v hvt) ((hf₁W₀ v hvK).trans (hW₀H v t ht hvt))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

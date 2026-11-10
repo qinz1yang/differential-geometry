@@ -265,7 +265,9 @@ theorem hasDerivAt_modelLift {c₀ s r₀ : ℝ} (hr₀ : 0 < r₀) (hs : s < c�
     field_simp
   have hpos : posPart hk (-(ModelField.modelField k r₀ (modelLift hk c₀ s y))) =
       (-(w * (-L / (2 * R))) / L ^ 2) • v := by
-    rw [ModelField.posPart_neg, ModelField.posPart_modelField, neg_neg, htheta, hlift,
+    rw [← ModelField.posPartL_apply
+        (y := -(ModelField.modelField k r₀ (modelLift hk c₀ s y))),
+      map_neg, ModelField.posPartL_apply, ModelField.posPart_modelField, neg_neg, htheta, hlift,
       Morse.CellAttachment.posPart_recombine, smul_smul]
     congr 1
     field_simp

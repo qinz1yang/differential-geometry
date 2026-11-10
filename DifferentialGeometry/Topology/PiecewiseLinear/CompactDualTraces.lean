@@ -26,7 +26,7 @@ theorem face_subset_of_incident {K : Geometry.SimplicialComplex ℝ E3}
   intro v hv
   have hvK := K.down_closed he (Finset.singleton_subset_iff.mpr hv)
     (Finset.singleton_nonempty v)
-  exact mem_of_mem_convexHull_of_singleton_mem K hvK hs (h hv)
+  exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hvK hs).mp (h hv)
 
 open Classical in
 theorem exists_subcomplex_compactDualFaceArc

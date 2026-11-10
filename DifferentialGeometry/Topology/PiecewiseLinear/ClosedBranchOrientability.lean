@@ -33,9 +33,6 @@ theorem zmodFour_quarterTurn_sq_ne_self {k : ZMod 4} (h0 : k ≠ 0) (h2 : k ≠ 
   rw [zmodFour_quarterTurn_sq h0 h2 i]
   exact zmodFour_add_two_ne_self i
 
-theorem loopCircle_coe_add_one (x : ℝ) : ((x + 1 : ℝ) : loopCircle) = (x : loopCircle) :=
-  (loopCircle_coe_eq_coe_iff _ _).mpr ⟨1, by push_cast; ring⟩
-
 theorem loopCircle_coe_ne_coe_of_lt_of_lt_add_one {x y : ℝ} (hxy : x < y) (hy : y < x + 1) :
     (y : loopCircle) ≠ (x : loopCircle) := by
   intro h
@@ -119,7 +116,7 @@ theorem HasIncreasingCircleLift.apply_apply_eq_of_sheetExchange {ψ : loopCircle
       have hdα : ψ (δ : loopCircle) = (α : loopCircle) :=
         hd.resolve_right fun hd' => hbd (hb.trans hd'.symm)
       have hdα' : ψ (δ : loopCircle) = ((α + 1 : ℝ) : loopCircle) := by
-        rw [hdα, loopCircle_coe_add_one]
+        rw [hdα, AddCircle.coe_add_period]
       exact hψ.apply_ne_of_interleaved hβγ hγδ hδα (by linarith) hb hdα' hcβ
 
 namespace PiecewiseLinear

@@ -86,7 +86,7 @@ theorem LocallyFinitePLPieceIn.exists_isPLBall_nhdsWithin_space_of_isPLBall_two
       fun i : 𝒦.complex.faces => (i : Finset Ea)).subset ?_
     rintro s ⟨hs, hvs⟩
     exact ⟨⟨s, hs⟩, Finset.singleton_subset_iff.mpr
-      (mem_of_mem_convexHull_of_singleton_mem 𝒦.complex (hV₁v v hv) hs hvs), rfl⟩
+      ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) (hV₁v v hv) hs).mp hvs), rfl⟩
   have hXc : IsCompact X := by
     rw [hX]
     refine hV₁fin.isCompact_biUnion fun v hv => ?_

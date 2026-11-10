@@ -103,7 +103,7 @@ theorem exists_tetra_section34Incident_not_incident [FiniteDimensional ℝ Ea]
     have hvs : ({v} : Finset Ea) ∈ 𝒦.complex.faces :=
       𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
         (Finset.singleton_nonempty v)
-    exact mem_of_mem_convexHull_of_singleton_mem 𝒦.complex hvs t₁.2.1
+    exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) hvs t₁.2.1).mp
       (hst₁ (Finset.mem_coe.mpr hv))
   obtain ⟨d, hdt, hds⟩ : ∃ d ∈ t₁.1, d ∉ s.1 := by
     by_contra hcon

@@ -132,8 +132,7 @@ theorem finite_setOf_depthSubdivision_faces_subset {σ : Finset E} (hσ : σ ∈
     rintro f ⟨hf, hfσ⟩
     rw [Finset.coe_powerset, mem_preimage, mem_powerset_iff, Finset.coe_subset]
     intro v hv
-    exact mem_of_mem_convexHull_of_singleton_mem K
-      (K.down_closed hf (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)) hσ
+    exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) (K.down_closed hf (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)) hσ).mp
       (hfσ (subset_convexHull ℝ _ (Finset.mem_coe.mpr hv)))
   | succ k ih =>
     refine ((((insert ∅ ih.toFinset) ×ˢ ih.toFinset.powerset :

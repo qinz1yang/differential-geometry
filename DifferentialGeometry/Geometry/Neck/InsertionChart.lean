@@ -65,8 +65,7 @@ theorem controlledChart_apply (d : normalizedDatum g x₀ δ k) (q : openCylinde
 theorem controlledChart_symm_apply (d : normalizedDatum g x₀ δ k)
     (p : d.controlledImage) :
     d.controlledMap (d.controlledChart.symm p) = p.val :=
-  diffeomorphOntoImage_symm_apply d.controlledMap d.controlledMap_isLocalDiffeomorph
-    d.controlledMap_isOpenEmbedding.injective p
+  Equiv.apply_ofInjective_symm d.controlledMap_isOpenEmbedding.injective p
 
 theorem controlledChart_symm_controlledMap (d : normalizedDatum g x₀ δ k)
     (q : openCylinder δ⁻¹) :

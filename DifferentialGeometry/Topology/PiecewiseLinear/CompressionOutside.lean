@@ -153,7 +153,7 @@ theorem finite_setOf_faceBall_inter_nonempty (hcut : CutFrame U 𝒦 𝒦' src s
     have hvs : ({v} : Finset Ea) ∈ 𝒦.complex.faces :=
       𝒦.complex.down_closed s'.2.1 (Finset.singleton_subset_iff.mpr hv)
         (Finset.singleton_nonempty v)
-    exact mem_of_mem_convexHull_of_singleton_mem 𝒦.complex hvs t'.2.1
+    exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) hvs t'.2.1).mp
       (hst' (Finset.mem_coe.mpr hv))
   have hfin2 : (⋃ t' ∈ {t' | t' ∈ 𝒦.complex.faces ∧ (H t' ∩ H t).Nonempty},
       {s' : SimplexIndex 𝒦 3 | s'.1 ⊆ t'}).Finite :=
@@ -208,7 +208,7 @@ theorem subset_interior_carrier_of_section34Pocket (hcut : CutFrame U 𝒦 𝒦'
         have hvs : ({v} : Finset Ea) ∈ 𝒦.complex.faces :=
           𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
             (Finset.singleton_nonempty v)
-        exact mem_of_mem_convexHull_of_singleton_mem 𝒦.complex hvs t'.2.1
+        exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) hvs t'.2.1).mp
           (hst' (Finset.mem_coe.mpr hv))
     obtain ⟨d, hdt₀, hds⟩ : ∃ d ∈ t₀.1, d ∉ s.1 := by
       by_contra hcon
@@ -237,7 +237,7 @@ theorem subset_interior_carrier_of_section34Pocket (hcut : CutFrame U 𝒦 𝒦'
     have hnotinc : ∀ t' : Finset Ea, t' ∈ 𝒦.complex.faces → d ∉ t' →
         ¬ Incident ud.1 t' := by
       intro t' ht' hdt' hinc
-      exact hdt' (mem_of_mem_convexHull_of_singleton_mem 𝒦.complex hdK ht'
+      exact hdt' ((Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) hdK ht').mp
         (hinc (by simp [ud])))
     have hyd : h (𝒦.map d) ∈ h '' simplexBody 𝒦' ud.1 :=
       ⟨𝒦.map d, ⟨d, subset_convexHull ℝ _ (by simp [ud]), by rw [hmap]⟩, rfl⟩

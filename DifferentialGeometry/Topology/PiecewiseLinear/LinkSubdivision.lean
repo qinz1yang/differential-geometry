@@ -25,7 +25,7 @@ theorem IsSubdivision.singleton_mem {K' K : Geometry.SimplicialComplex ℝ E}
   have hpσ := mem_openSimplex_carrierFace hpK'
   obtain ⟨t, ht, hsub⟩ := h.exists_face_subset hσ
   have hpt : p ∈ t :=
-    mem_of_mem_convexHull_of_singleton_mem K hp ht
+    (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp
       (hsub (openSimplex_subset_convexHull _ hpσ))
   have hvert : ((carrierFace K' p : Finset E) : Set E) ⊆ convexHull ℝ (t : Set E) :=
     (subset_convexHull ℝ _).trans hsub
@@ -63,7 +63,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision [FiniteDimensiona
   · intro σ hσ
     obtain ⟨hσne, hpσ, hins⟩ := (SimplicialComplex.mem_geometricLink_singleton K' p σ).mp hσ
     obtain ⟨t, ht, hsub⟩ := h.exists_face_subset hins
-    have hpt : p ∈ t := mem_of_mem_convexHull_of_singleton_mem K hp ht
+    have hpt : p ∈ t := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp
       (hsub (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self p σ))))
     refine ⟨t.erase p, ?_, fun w hw => ?_⟩
     · refine (SimplicialComplex.mem_geometricLink_singleton K p _).mpr

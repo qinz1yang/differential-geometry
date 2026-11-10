@@ -98,7 +98,7 @@ theorem exists_compact_edge_parametrization_of_vertex_link [DecidableEq E3]
     · exact ((hneighbor y).1 hvy.symm).elim
   · intro e hwe
     obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_compact_edge hsub e
-    have hvE : v ∈ E := mem_of_mem_convexHull_of_singleton_mem K hv hE
+    have hvE : v ∈ E := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hE).mp
       (heE (hwe (hwv.symm ▸ Finset.mem_singleton_self v)))
     have hcard : (E.erase v).card = 1 := by rw [Finset.card_erase_of_mem hvE, hEcard]
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hcard

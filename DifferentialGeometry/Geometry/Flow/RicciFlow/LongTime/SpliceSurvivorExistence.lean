@@ -161,7 +161,7 @@ theorem nonempty_spliceSurvivor (D : IncomingBackwardNeckDeep H i neck r θ)
   let g' : U → hπ.image := fun u => ⟨g u.1, u.2⟩
   let Ψ : U → H.backwardSurvivorDomain first k hfk := fun u => Φ.symm (g' u)
   have hπΨ : ∀ u, π (Ψ u) = g u.1 := fun u =>
-    Topology.Manifold.diffeomorphOntoImage_symm_apply π hπ hπi (g' u)
+    Equiv.apply_ofInjective_symm hπi (g' u)
   have hc : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ neck.chart := fun y =>
     Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
       (by simp [ThreeSpace, Module.finrank_prod]) (neck.chart_smooth.isImmersion.isImmersionAt y)

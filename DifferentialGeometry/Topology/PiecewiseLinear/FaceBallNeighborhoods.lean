@@ -97,9 +97,8 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
       Incident s.1 t.1 → h '' simplexBody 𝒦 s.1 ⊆ interior (H t.1) := by
     intro s t hst
     obtain ⟨v, hv⟩ := 𝒦.complex.nonempty_of_mem_faces s.2.1
-    have hvt : v ∈ t.1 := mem_of_mem_convexHull_of_singleton_mem _
-      (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
-        (Finset.singleton_nonempty v)) t.2.1 (hst (Finset.mem_coe.mpr hv))
+    have hvt : v ∈ t.1 := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := _) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
+        (Finset.singleton_nonempty v)) t.2.1).mp (hst (Finset.mem_coe.mpr hv))
     exact (image_mono (hbodyCS s.1 t.1 ⟨v, hv, hvt⟩ s.2.1)).trans (hcarrier t.1 t.2.1)
   have hbodyHs : ∀ s : SimplexIndex 𝒦 3, h '' simplexBody 𝒦 s.1 ⊆ H s.1 := by
     intro s
@@ -178,9 +177,8 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
     · rintro _ ⟨t, hst, rfl⟩
       change s.1 ⊆ t.1
       intro v hv
-      exact mem_of_mem_convexHull_of_singleton_mem _
-        (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
-          (Finset.singleton_nonempty v)) t.2.1 (hst (Finset.mem_coe.mpr hv))
+      exact (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := _) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
+          (Finset.singleton_nonempty v)) t.2.1).mp (hst (Finset.mem_coe.mpr hv))
     · intro t _ t' _ htt
       have htt' : (⟨t.1, t.2.1⟩ : 𝒦.complex.faces) = ⟨t'.1, t'.2.1⟩ := htt
       exact Subtype.ext (Subtype.mk.inj htt')
