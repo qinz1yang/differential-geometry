@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.DualNorm
+public import DifferentialGeometry.Geometry.Curvature.RicciDualNorm
 
 @[expose] public section
 

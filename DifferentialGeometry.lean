@@ -1521,7 +1521,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.Smooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.NirenbergCrossBound
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.DualNorm
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Cauchy
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.CauchySecondOrder
@@ -10334,6 +10333,7 @@ public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLea
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderRicciGap
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
 public import DifferentialGeometry.Geometry.Curvature.RicciAction
+public import DifferentialGeometry.Geometry.Curvature.RicciDualNorm
 public import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
 public import DifferentialGeometry.Geometry.Curvature.RicciJetContinuity
 public import DifferentialGeometry.Geometry.Curvature.RicciJetEstimate
