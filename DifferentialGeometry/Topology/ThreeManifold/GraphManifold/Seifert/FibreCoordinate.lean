@@ -591,7 +591,7 @@ theorem FibreCoordinate.mfderiv_toDiffeo_apply (τ : FibreCoordinate F V)
   have hval : MDifferentiableAt (SurfaceModel.model F.base.kind) (SurfaceModel.model F.base.kind)
       (Subtype.val : V → F.base.Carrier) (τ.toDiffeo x).1 :=
     ((contMDiff_subtype_val (I := SurfaceModel.model F.base.kind) (U := V)
-      (n := ∞)).mdifferentiable (by simp)) _
+      (n := ∞)).mdifferentiable (by decide)) _
   have hid : MDifferentiableAt (𝓡 1) (𝓡 1) (id : Circle → Circle) (τ.toDiffeo x).2 :=
     mdifferentiableAt_id
   have hg : MDifferentiableAt ((SurfaceModel.model F.base.kind).prod (𝓡 1))
@@ -599,7 +599,7 @@ theorem FibreCoordinate.mfderiv_toDiffeo_apply (τ : FibreCoordinate F V)
       (Prod.map (Subtype.val : V → F.base.Carrier) (id : Circle → Circle)) (τ.toDiffeo x) :=
     hval.prodMap hid
   have hτ : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      τ.toDiffeo x := (τ.toDiffeo.contMDiff.mdifferentiable (by simp)) x
+      τ.toDiffeo x := (τ.toDiffeo.contMDiff.mdifferentiable (by decide)) x
   have hcomp : Prod.map (Subtype.val : V → F.base.Carrier) (id : Circle → Circle) ∘ τ.toDiffeo =
       fun y : TopologicalSpace.Opens.comap F.projection V => (F.projection y.val, τ.angle y.val) :=
     funext fun y => by
@@ -1480,12 +1480,12 @@ theorem orientation_map_fibrewise_lift
   let hb : Circle → Circle := fun z => h (b, z)
   have hA : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, τ.angle y)) x :=
-    (F.smooth.mdifferentiableAt (by simp)).prodMk
+    (F.smooth.mdifferentiableAt (by decide)).prodMk
       ((τ.contMDiffOn_angle.contMDiffAt ((isOpen_preimage V).mem_nhds hx)).mdifferentiableAt
-        (by simp))
+        (by decide))
   let La : TangentSpace C.model x ≃ₗ[ℝ]
       (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :=
-    (τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp) ⟨x, hx⟩).toLinearEquiv
+    (τ.toDiffeo.mfderivToContinuousLinearEquiv (by decide) ⟨x, hx⟩).toLinearEquiv
   have hLa : ∀ v, La v = mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, τ.angle y)) x v :=
     fun v => τ.mfderiv_toDiffeo_apply ⟨x, hx⟩ v

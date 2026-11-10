@@ -331,10 +331,7 @@ private def semicircle (R b : ℝ) : Set Plane := {x | ‖x‖ = R ∧ 0 ≤ b *
 def axisSegment (R : ℝ) : Set Plane := {x | x 1 = 0 ∧ |x 0| ≤ R}
 
 private theorem sq_eq_one_cases {b : ℝ} (hb : b ^ 2 = 1) : b = 1 ∨ b = -1 := by
-  have : (b - 1) * (b + 1) = 0 := by ring_nf; linarith
-  rcases mul_eq_zero.mp this with h | h
-  · left; linarith
-  · right; linarith
+  exact sq_eq_one_iff.mp hb
 
 private theorem interior_halfDisc {R b : ℝ} (hR : 0 < R) (hb : b ^ 2 = 1) :
     interior (halfDisc R b) = {x | ‖x‖ < R ∧ 0 < b * x 1} := by
@@ -1217,21 +1214,21 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
       ∀ s, Q (Schoenflies.Plane.mk s 0) = Γ s := by
   classical
   obtain ⟨R, hR4, hRs, hΓs, c, hcK, hcΩ, hcax, hcid⟩ := exists_axis_germ hΓ hinj himm hs₀ hend
-  have hR0 : 0 < R := by linarith
+  have hR0 : 0 < R := by linarith only [hR4]
   have hΓR : ∀ s, |s| ≤ R → ‖Γ s‖ ≤ R := by
     intro s hs
     by_cases h : s₀ ≤ |s|
     · rw [hend s h, norm_eq_abs_of_coord_one_eq_zero rfl]
       exact hs
-    · exact (hΓs s (not_le.mp h).le).le.trans (by linarith)
+    · exact (hΓs s (not_le.mp h).le).le.trans (by linarith only)
   have hΓlt : ∀ s, |s| < R → ‖Γ s‖ < R := by
     intro s hs
     by_cases h : s₀ ≤ |s|
     · rw [hend s h, norm_eq_abs_of_coord_one_eq_zero rfl]
       exact hs
-    · exact (hΓs s (not_le.mp h).le).trans (by linarith)
+    · exact (hΓs s (not_le.mp h).le).trans (by linarith only)
   have hΓpm : ∀ a : ℝ, |a| = R → Γ a = Schoenflies.Plane.mk a 0 :=
-    fun a ha => hend a (by rw [ha]; linarith)
+    fun a ha => hend a (by rw [ha]; linarith only [hRs])
   obtain ⟨F₁, hF₁J, hF₁D, U₁, hU₁o, hJU₁, hU₁s, hF₁U⟩ :=
     exists_half_extension (b := 1) hR4 (by norm_num) hΓR c hcK hcΩ hcax hcid
   obtain ⟨F₂, hF₂J, hF₂D, U₂, hU₂o, hJU₂, hU₂s, hF₂U⟩ :=
@@ -1417,9 +1414,9 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
             ⟨(mem_ball_zero_iff.mp hy.1).le, (show 0 < y 1 from hy.2).le⟩
           simp only [hQfdef, hy1, ↓reduceIte]
         exact hF₁cd.contDiffAt.congr_of_eventuallyEq hev
-    · have hxΩ : x ∈ Ω := by change R - 1 < ‖x‖; linarith
+    · have hxΩ : x ∈ Ω := by change R - 1 < ‖x‖; linarith only [hxR]
       rcases lt_trichotomy (x 1) 0 with hx1 | hx1 | hx1
-      · have hxs : x ∈ semicircle R (-1) := ⟨hxR, by linarith⟩
+      · have hxs : x ∈ semicircle R (-1) := ⟨hxR, by linarith only [hx1]⟩
         have hev : Qf =ᶠ[𝓝 x] c := by
           filter_upwards [hU₂o.mem_nhds (hJ₀₂U (Or.inl hxs)), hΩo.mem_nhds hxΩ,
             hlo.mem_nhds hx1] with y hy1 hy2 hy3
@@ -1432,7 +1429,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
             hU₂o.mem_nhds (hJ₀₂U (Or.inr hxax)), hΩo.mem_nhds hxΩ] with y hy1 hy2 hy3
           exact hQfc y (fun _ => hy1) (fun _ _ => hy2) fun _ _ => hy3
         exact (hcCD x (hU₁s (hJ₀₁U (Or.inr hxax)))).congr_of_eventuallyEq hev
-      · have hxs : x ∈ semicircle R 1 := ⟨hxR, by linarith⟩
+      · have hxs : x ∈ semicircle R 1 := ⟨hxR, by linarith only [hx1]⟩
         have hev : Qf =ᶠ[𝓝 x] c := by
           filter_upwards [hU₁o.mem_nhds (hJ₀₁U (Or.inl hxs)), hΩo.mem_nhds hxΩ,
             hup.mem_nhds hx1] with y hy1 hy2 hy3
@@ -1453,7 +1450,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
     intro z hz h
     have : z ∈ D₁₁ ∩ sphere 0 R := ⟨h, mem_sphere_zero_iff_norm.mpr hz⟩
     rw [hD₁trace₁] at this
-    simpa using this.2
+    simpa only [one_mul] using this.2
   have hD₁₂sph : ∀ z, ‖z‖ = R → z ∈ D₁₂ → z 1 ≤ 0 := by
     intro z hz h
     have : z ∈ D₁₂ ∩ sphere 0 R := ⟨h, mem_sphere_zero_iff_norm.mpr hz⟩
@@ -1505,9 +1502,9 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
             · exact h1 h
             · exact h2 h
           exact (hcsCD y (hFU₁t hy₁)).congr_of_eventuallyEq hev
-    · have hyΩ : y ∈ Ω := by change R - 1 < ‖y‖; linarith
+    · have hyΩ : y ∈ Ω := by change R - 1 < ‖y‖; linarith only [hyR]
       rcases lt_trichotomy (y 1) 0 with hy1 | hy1 | hy1
-      · have hys : y ∈ semicircle R (-1) := ⟨hyR, by linarith⟩
+      · have hys : y ∈ semicircle R (-1) := ⟨hyR, by linarith only [hy1]⟩
         have hy₂ : y ∈ F₂ '' U₂ := hJ₁₂FU (hsemi₂J hys)
         have hyD : y ∉ D₁₁ := fun h => absurd (hD₁₁sph y hyR h) (not_le.mpr hy1)
         have hev : Qg =ᶠ[𝓝 y] c.toPartialEquiv.symm := by
@@ -1515,8 +1512,8 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
             hD₁₁c.isOpen_compl.mem_nhds hyD] with z hz1 hz2 hz3
           exact hQgc z (fun h => absurd h hz3) (fun _ _ => hz1) fun _ _ => hz2
         exact (hcsCD y (hFU₂t hy₂)).congr_of_eventuallyEq hev
-      · have hys₁ : y ∈ semicircle R 1 := ⟨hyR, by rw [hy1]; simp⟩
-        have hys₂ : y ∈ semicircle R (-1) := ⟨hyR, by rw [hy1]; simp⟩
+      · have hys₁ : y ∈ semicircle R 1 := ⟨hyR, by rw [hy1]; simp only [mul_zero, le_refl]⟩
+        have hys₂ : y ∈ semicircle R (-1) := ⟨hyR, by rw [hy1]; simp only [mul_zero, le_refl]⟩
         have hy₁ : y ∈ F₁ '' U₁ := hJ₁₁FU (hsemi₁J hys₁)
         have hy₂ : y ∈ F₂ '' U₂ := hJ₁₂FU (hsemi₂J hys₂)
         have hev : Qg =ᶠ[𝓝 y] c.toPartialEquiv.symm := by
@@ -1524,7 +1521,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
             z hz1 hz2 hz3
           exact hQgc z (fun _ => hz1) (fun _ _ => hz2) fun _ _ => hz3
         exact (hcsCD y (hFU₁t hy₁)).congr_of_eventuallyEq hev
-      · have hys : y ∈ semicircle R 1 := ⟨hyR, by linarith⟩
+      · have hys : y ∈ semicircle R 1 := ⟨hyR, by linarith only [hy1]⟩
         have hy₁ : y ∈ F₁ '' U₁ := hJ₁₁FU (hsemi₁J hys)
         have hyD : y ∉ D₁₂ := fun h => absurd (hD₁₂sph y hyR h) (not_le.mpr hy1)
         have hev : Qg =ᶠ[𝓝 y] c.toPartialEquiv.symm := by
@@ -1570,7 +1567,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
           rw [F₂.injective hzx] at hz
           rcases hz with hz | hz
           · have hxU : x ∈ U₂ := hJ₀₂U (Or.inl hz)
-            have hxΩ : x ∈ Ω := by change R - 1 < ‖x‖; rw [hz.1]; linarith
+            have hxΩ : x ∈ Ω := by change R - 1 < ‖x‖; rw [hz.1]; linarith only
             rw [hF₂c x hxU, hcΩid x hxΩ] at hP
             have h0 := hP₁corner x hP hz.1.ge
             exact hx1 (hax₁ (hcornerax x hz.1 h0))
@@ -1638,7 +1635,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
       have h2 : Schoenflies.Plane.mk s 0 ∉ D₀₂ := fun h =>
         absurd (mem_closedBall_zero_iff.mp (hD₀₂ball h)) (not_le.mpr hn)
       simp only [hQfdef, h1, h2, ↓reduceIte]
-      exact (hend s (by linarith)).symm
+      exact (hend s (by linarith only [hRs, hsR])).symm
 
 def sqCoord (X : ℝ) : ℝ := Real.tan (Real.pi * (X - 1 / 2))
 

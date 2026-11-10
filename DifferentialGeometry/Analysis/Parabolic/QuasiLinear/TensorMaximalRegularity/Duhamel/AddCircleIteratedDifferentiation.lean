@@ -118,9 +118,9 @@ theorem iteratedParameterDerivative_duhamel_vector_eq
   intro i
   simp only [D, Dh, ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply]
   have hi := AddCircle.iteratedParameterDerivativeHs_tensorHsInclusion g
-    (show n ≤ n + 2 by omega) m
+    (Nat.le_add_right n 2) m
     (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; linarith :
+      (by simp only [Nat.cast_add, Nat.cast_ofNat]; exact le_of_eq (by ac_rfl) :
         ((n + 2 + m : ℕ) : ℝ) ≤ ((m + n : ℕ) : ℝ) + 2) (f i))
   rw [← tensorHsInclusion_trans_apply] at hi
   rw [← tensorHsInclusion_trans_apply, ← tensorHsInclusion_trans_apply]

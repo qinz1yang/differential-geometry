@@ -104,7 +104,7 @@ theorem mfderiv_seamReflection_apply (y : Torus × ℝ) (w : TangentSpace signed
     mfderiv signedCollarModel signedCollarModel seamReflection y w = (w.1, -w.2) := by
   have h : seamReflection = Prod.map id (fun s : ℝ => -s) := rfl
   rw [h, mfderiv_prodMap mdifferentiableAt_id
-    ((contDiff_neg.contMDiff (n := ∞)).mdifferentiableAt (by simp))]
+    ((contDiff_neg.contMDiff (n := ∞)).mdifferentiableAt (by decide))]
   change (mfderiv torusModel torusModel id y.1 w.1,
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => -s) y.2 w.2) = (w.1, -w.2)
   rw [mfderiv_id, mfderiv_neg_real_apply]
@@ -257,18 +257,18 @@ theorem mfderiv_cliffordFold_leftCollar_apply (t : Torus)
     exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hy0 := halfCollarHeight_mem_cliffordSeam_source.{u} t
   have hfold : MDifferentiableAt (𝓡∂ 3) (𝓡 3) cliffordFold (cliffordLeftCollar.{u} (t, halfZero)) :=
-    contMDiff_cliffordFold.mdifferentiableAt (by simp)
+    contMDiff_cliffordFold.mdifferentiableAt (by decide)
   have hl : MDifferentiableAt halfCollarModel (𝓡∂ 3) cliffordLeftCollar.{u} (t, halfZero) :=
-    cliffordLeftCollar.mdifferentiableAt (by simp) hq0
+    cliffordLeftCollar.mdifferentiableAt (by decide) hq0
   have hj : MDifferentiableAt halfCollarModel signedCollarModel halfCollarHeight (t, halfZero) :=
-    contMDiff_halfCollarHeight.mdifferentiableAt (by simp)
+    contMDiff_halfCollarHeight.mdifferentiableAt (by decide)
   have hρ : MDifferentiableAt signedCollarModel signedCollarModel seamReflection
       (halfCollarHeight (t, halfZero)) :=
-    contMDiff_seamReflection.mdifferentiableAt (by simp)
+    contMDiff_seamReflection.mdifferentiableAt (by decide)
   have hS : MDifferentiableAt signedCollarModel (𝓡 3) cliffordSeam.{u}
       (seamReflection (halfCollarHeight (t, halfZero))) := by
     rw [seamReflection_halfCollarHeight_zero]
-    exact cliffordSeam.mdifferentiableAt (by simp) hy0
+    exact cliffordSeam.mdifferentiableAt (by decide) hy0
   have e1 := DFunLike.congr_fun (mfderiv_comp (t, halfZero) hfold hl) v
   have e2 := DFunLike.congr_fun (mfderiv_comp (t, halfZero) hS (hρ.comp (t, halfZero) hj)) v
   have e3 := DFunLike.congr_fun (mfderiv_comp (t, halfZero) hρ hj) v
@@ -292,15 +292,15 @@ theorem mfderiv_cliffordFold_rightCollar_apply (t : Torus)
   have hy0 := halfCollarHeight_mem_cliffordSeam_source.{u} t
   have hfold : MDifferentiableAt (𝓡∂ 3) (𝓡 3) cliffordFold
       (cliffordRightCollarSwapped.{u} (t, halfZero)) :=
-    contMDiff_cliffordFold.mdifferentiableAt (by simp)
+    contMDiff_cliffordFold.mdifferentiableAt (by decide)
   have hr : MDifferentiableAt halfCollarModel (𝓡∂ 3) cliffordRightCollarSwapped.{u}
       (t, halfZero) :=
-    cliffordRightCollarSwapped.mdifferentiableAt (by simp) hq0
+    cliffordRightCollarSwapped.mdifferentiableAt (by decide) hq0
   have hj : MDifferentiableAt halfCollarModel signedCollarModel halfCollarHeight (t, halfZero) :=
-    contMDiff_halfCollarHeight.mdifferentiableAt (by simp)
+    contMDiff_halfCollarHeight.mdifferentiableAt (by decide)
   have hS : MDifferentiableAt signedCollarModel (𝓡 3) cliffordSeam.{u}
       (halfCollarHeight (t, halfZero)) :=
-    cliffordSeam.mdifferentiableAt (by simp) hy0
+    cliffordSeam.mdifferentiableAt (by decide) hy0
   have e1 := DFunLike.congr_fun (mfderiv_comp (t, halfZero) hfold hr) v
   have e2 := DFunLike.congr_fun (mfderiv_comp (t, halfZero) hS hj) v
   have e4 := DFunLike.congr_fun (Filter.EventuallyEq.mfderiv_eq (I := halfCollarModel)
@@ -335,34 +335,12 @@ private theorem orientation_pullback_reflection {V T W : Type*}
       LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) = LinearMap.det P :=
         det_trans_symm_eq_det A B J P S.toLinearMap hA hB
       _ < 0 := hP
-  have hdetBA : LinearMap.det ((B.trans A.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) < 0 := by
-    have hsymm : (B.trans A.symm : V ≃ₗ[ℝ] V) = (A.trans B.symm).symm := by
-      ext v
-      rfl
-    rw [hsymm, LinearEquiv.det_coe_symm]
-    exact inv_lt_zero.mpr hdet
-  have key := (Orientation.map_eq_neg_iff_det_neg
-    (x := Orientation.map (Fin n) B.symm o) (f := B.trans A.symm) hV).mpr hdetBA
   have hA' : A.symm = D₁.symm.trans L.symm := LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = D₂.symm.trans R.symm := LinearEquiv.ext fun _ => rfl
-  have hleft : Orientation.map (Fin n) (B.trans A.symm)
-      (Orientation.map (Fin n) B.symm o) =
-      Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) := by
-    calc
-      Orientation.map (Fin n) (B.trans A.symm) (Orientation.map (Fin n) B.symm o)
-          = Orientation.map (Fin n) A.symm
-              (Orientation.map (Fin n) B (Orientation.map (Fin n) B.symm o)) :=
-            DifferentialGeometry.orientation_map_trans B A.symm _
-      _ = Orientation.map (Fin n) A.symm o := by
-            congr 1
-            simpa only [Orientation.map_symm] using
-              (Orientation.map (Fin n) B).apply_symm_apply o
-      _ = Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) := by
-            rw [hA', DifferentialGeometry.orientation_map_trans]
-  have hright : Orientation.map (Fin n) B.symm o =
-      Orientation.map (Fin n) R.symm (Orientation.map (Fin n) D₂.symm o) := by
-    rw [hB', DifferentialGeometry.orientation_map_trans]
-  exact hleft.symm.trans (key.trans (congrArg Neg.neg hright))
+  have key := orientation_map_symm_eq_neg_of_det_neg hV A B o hdet
+  rw [hA', hB', DifferentialGeometry.orientation_map_trans,
+    DifferentialGeometry.orientation_map_trans] at key
+  exact key
 
 theorem cliffordReversing :
     ReversesBoundaryOrientation cliffordCutCarrier.{u} cliffordLeftCollar

@@ -387,10 +387,6 @@ theorem hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
    ) : EuclN → ℝ) with hf_def
   set g_chart := chosenSecondPartialChartPushedU
     (I := I) (M := M) g α u_h i k with hg_chart_def
-  have h_chartTarget_meas :
-      MeasurableSet (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) := hΩ_open.measurableSet
-  have hΩ'_meas : MeasurableSet Ω' := hΩ'_open.measurableSet
   have h_fderiv_zero : ∀ x ∉ tsupport ψ, fderiv ℝ ψ x = 0 := by
     intro x hx
     have h_compl_open : IsOpen ((tsupport ψ)ᶜ) :=
@@ -404,101 +400,25 @@ theorem hasWeakPartialDeriv_chosenSecond_of_chartPushedWeakPartialLp
       filter_upwards [hψ_zero_neighborhood] with y hy
       rw [hy]
     rw [hψ_const_zero]; simp
-  have h_LHS_eq :
-      ∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α,
-        f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1) =
-      ∫ x in Ω', f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1) := by
-    rw [show ∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α,
-          f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1) =
-        ∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α,
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α).indicator
-            (fun x => f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1)) x
-        from by
-      refine (MeasureTheory.setIntegral_congr_fun h_chartTarget_meas (fun x hx => ?_)).symm
-      rw [Set.indicator_of_mem hx]]
-    rw [show ∫ x in Ω', f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1) =
-        ∫ x in Ω', (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α).indicator
-            (fun x => f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1)) x from by
-      refine (MeasureTheory.setIntegral_congr_fun hΩ'_meas (fun x hx => ?_)).symm
-      rw [Set.indicator_of_mem (hΩ'_subset_chartTarget hx)]]
-    have h_outside_Ω' :
-        ∀ x ∈ (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α) \ Ω',
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α).indicator
-          (fun x => f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1)) x = 0 := by
-      intro x ⟨hx_in_chart, hx_notin_Ω'⟩
-      rw [Set.indicator_of_mem hx_in_chart]
-      have hx_notin_tsupport : x ∉ tsupport ψ := fun hx => hx_notin_Ω' (h_tsupport_in_Ω' hx)
-      rw [h_fderiv_zero x hx_notin_tsupport]; simp
-    rw [MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
-      (μ := volume) (f := _) (s := Ω')]
-    · rw [MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
-        (μ := volume) (f := _)
-        (s := DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
+  have h_restrict (φ : EuclN → ℝ)
+      (hφ : ∀ x ∉ tsupport ψ, φ x = 0) :
+      (∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
+        (I := I) (M := M) α, φ x) = ∫ x in Ω', φ x := by
+    trans ∫ x, φ x
+    · apply MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
       intro x hx
-      by_cases hx_in_chart : x ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α
-      · exact absurd hx_in_chart hx
-      · rw [Set.indicator_of_notMem hx_in_chart]
-    intro x hx
-    by_cases hx_in_chart : x ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-    · exact h_outside_Ω' x ⟨hx_in_chart, hx⟩
-    · rw [Set.indicator_of_notMem hx_in_chart]
-  have h_RHS_eq :
-      ∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α,
-        g_chart x * ψ x =
-      ∫ x in Ω', g_chart x * ψ x := by
-    rw [show ∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α,
-          g_chart x * ψ x =
-        ∫ x in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α,
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α).indicator
-            (fun x => g_chart x * ψ x) x
-        from by
-      refine (MeasureTheory.setIntegral_congr_fun h_chartTarget_meas (fun x hx => ?_)).symm
-      rw [Set.indicator_of_mem hx]]
-    rw [show ∫ x in Ω', g_chart x * ψ x =
-        ∫ x in Ω', (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α).indicator
-            (fun x => g_chart x * ψ x) x from by
-      refine (MeasureTheory.setIntegral_congr_fun hΩ'_meas (fun x hx => ?_)).symm
-      rw [Set.indicator_of_mem (hΩ'_subset_chartTarget hx)]]
-    have h_outside_Ω' :
-        ∀ x ∈ (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α) \ Ω',
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α).indicator
-          (fun x => g_chart x * ψ x) x = 0 := by
-      intro x ⟨hx_in_chart, hx_notin_Ω'⟩
-      rw [Set.indicator_of_mem hx_in_chart]
-      have hx_notin_tsupport : x ∉ tsupport ψ := fun hx => hx_notin_Ω' (h_tsupport_in_Ω' hx)
-      have hψ_x_zero : ψ x = 0 := image_eq_zero_of_notMem_tsupport hx_notin_tsupport
-      rw [hψ_x_zero, mul_zero]
-    rw [MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
-      (μ := volume) (f := _) (s := Ω')]
-    · rw [MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
-        (μ := volume) (f := _)
-        (s := DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
+      exact hφ x (fun h => hx (hψ_support h))
+    · symm
+      apply MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
       intro x hx
-      by_cases hx_in_chart : x ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α
-      · exact absurd hx_in_chart hx
-      · rw [Set.indicator_of_notMem hx_in_chart]
+      exact hφ x (fun h => hx (h_tsupport_in_Ω' h))
+  have h_LHS_eq := h_restrict
+    (fun x => f x * (fderiv ℝ ψ x) (EuclideanSpace.single k 1)) (by
+      intro x hx
+      rw [h_fderiv_zero x hx, zero_apply, mul_zero])
+  have h_RHS_eq := h_restrict (fun x => g_chart x * ψ x) (by
     intro x hx
-    by_cases hx_in_chart : x ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-    · exact h_outside_Ω' x ⟨hx_in_chart, hx⟩
-    · rw [Set.indicator_of_notMem hx_in_chart]
+    rw [image_eq_zero_of_notMem_tsupport hx, mul_zero])
   rw [h_LHS_eq, h_RHS_eq]
   exact h_identity
 

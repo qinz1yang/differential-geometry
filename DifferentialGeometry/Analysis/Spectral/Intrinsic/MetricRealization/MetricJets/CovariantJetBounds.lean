@@ -123,7 +123,7 @@ theorem tensorChartComponentRaw_abs_le_riemannianFibreNorm
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx‖ * ‖v‖ := by
     have h := (tensorChartComponentProjection (E := E) 0 s
         (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx).le_opNorm v
-    simpa [Real.norm_eq_abs] using h
+    simpa only [Real.norm_eq_abs] using h
   have h_proj_norm_le :
       ‖tensorChartComponentProjection (E := E) 0 s
           (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx‖ ≤ Cproj :=
@@ -139,7 +139,7 @@ theorem tensorChartComponentRaw_abs_le_riemannianFibreNorm
         mul_le_mul_of_nonneg_right h_proj_norm_le (norm_nonneg _)
     _ ≤ Cproj * (Cop * ‖T.toSection b‖) :=
         mul_le_mul_of_nonneg_left h_v_le hCproj_nn
-    _ = Cproj * Cop * ‖T.toSection b‖ := by ring
+    _ = Cproj * Cop * ‖T.toSection b‖ := (mul_assoc _ _ _).symm
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

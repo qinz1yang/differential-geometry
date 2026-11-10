@@ -110,8 +110,7 @@ theorem curvatureQuadraticPairing_zero_one_two_three_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroOneTwoThree i)) ∘ Fin.castAdd 4 =
         fun p => basis (![m 0, e, m 1, f] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroOneTwoThree, Equiv.ofBijective, Fin.castAdd, Fin.castLE, metricTraceInput_apply]
+    fin_cases p <;> rfl
   have hB :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -119,10 +118,9 @@ theorem curvatureQuadraticPairing_zero_one_two_three_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroOneTwoThree i)) ∘ Fin.natAdd 4 =
         fun p => basis (![m 2, q, m 3, r] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroOneTwoThree, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
+    fin_cases p <;> rfl
   rw [hA, hB]
-  ring
+  simp only [mul_assoc]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -185,8 +183,7 @@ theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroOneThreeTwo i)) ∘ Fin.castAdd 4 =
         fun p => basis (![m 0, e, m 1, f] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroOneThreeTwo, Equiv.ofBijective, Fin.castAdd, Fin.castLE, metricTraceInput_apply]
+    fin_cases p <;> rfl
   have hB :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -194,10 +191,9 @@ theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroOneThreeTwo i)) ∘ Fin.natAdd 4 =
         fun p => basis (![m 3, q, m 2, r] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroOneThreeTwo, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
+    fin_cases p <;> rfl
   rw [hA, hB]
-  ring
+  simp only [mul_assoc]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -260,8 +256,7 @@ theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroTwoOneThree i)) ∘ Fin.castAdd 4 =
         fun p => basis (![m 0, e, m 2, f] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroTwoOneThree, Equiv.ofBijective, Fin.castAdd, Fin.castLE, metricTraceInput_apply]
+    fin_cases p <;> rfl
   have hB :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -269,10 +264,9 @@ theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroTwoOneThree i)) ∘ Fin.natAdd 4 =
         fun p => basis (![m 1, q, m 3, r] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroTwoOneThree, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
+    fin_cases p <;> rfl
   rw [hA, hB]
-  ring
+  simp only [mul_assoc]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -335,8 +329,7 @@ theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroThreeOneTwo i)) ∘ Fin.castAdd 4 =
         fun p => basis (![m 0, e, m 3, f] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroThreeOneTwo, Equiv.ofBijective, Fin.castAdd, Fin.castLE, metricTraceInput_apply]
+    fin_cases p <;> rfl
   have hB :
       (fun i : Fin 8 =>
         metricTraceInput (I := I) (basis e) (basis q)
@@ -344,10 +337,9 @@ theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fi
           (curvatureQuadraticPairingPermutationZeroThreeOneTwo i)) ∘ Fin.natAdd 4 =
         fun p => basis (![m 1, q, m 2, r] p) := by
     funext p
-    fin_cases p <;>
-      simp [curvatureQuadraticPairingPermutationZeroThreeOneTwo, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
+    fin_cases p <;> rfl
   rw [hA, hB]
-  ring
+  simp only [mul_assoc]
 
 def curvatureQuadraticCombination (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
