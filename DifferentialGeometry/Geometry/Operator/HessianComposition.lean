@@ -57,7 +57,6 @@ theorem hessFun_comp (g : SmoothRiemannianMetric I M)
     (hu.mdifferentiable (by simp) x)] at hc
   have hcompCov := hessFun_eq_cov_grad g hcomp x v w
   have huCov := hessFun_eq_cov_grad g hu x v w
-  rw [LeviCivita_eq_leviCivitaConnection] at hcompCov huCov
   rw [hcompCov, hgrad, hc]
   simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul]
   rw [← huCov, inner_gradFun]

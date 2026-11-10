@@ -44,7 +44,6 @@ theorem lieDerivMetric_gradField_eq_two_hess
       (smulGradSection G ρ φ hρ hφ) x w w =
       2 * (φ x * hessFun (I := I) G ρ x w w) := by
   rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
-  simp only [Connection.LeviCivita_eq_leviCivitaConnection]
   have hgrad :
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun y : N => TotalSpace.mk' E y (gradFun G ρ y)) x :=
@@ -69,7 +68,6 @@ theorem lieDerivMetric_gradField_eq_two_hess
         ((Connection.leviCivitaConnection G) (fun y : N => gradFun G ρ y) x w) w +
       mvfderiv I φ x w * G.inner x (gradFun G ρ x) w) = _
   have hhess := Connection.hessFun_eq_cov_grad G hρ x w w
-  simp only [Connection.LeviCivita_eq_leviCivitaConnection] at hhess
   rw [← hhess, inner_gradFun, hw]
   change φ x * hessFun G ρ x w w + mvfderiv I φ x w * 0 +
     (φ x * hessFun G ρ x w w + mvfderiv I φ x w * 0) = _

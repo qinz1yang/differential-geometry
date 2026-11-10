@@ -761,7 +761,6 @@ theorem chartHessianMatrixIdentity_holds [I.Boundaryless]
           θ x ((leviCivitaConnection (I := I) g).toFun Y x
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) := by
     linarith [hpair]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hkey]
   rw [hLHS, hRHS_2]
   rw [chartHessianTensor_def]
@@ -1376,7 +1375,6 @@ theorem chartAlphaMatrixIdentity_holds_on_goodSet [I.Boundaryless]
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) := by
     rw [← hYx]
     linarith [hpair]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hkey]
   have hLHS := mvfderiv_pairing_chartBasisVec_alpha_apply (I := I) hf α i j hx
   have hRHS_2 := mvfderiv_LeviCivita_chartBasisVec_alpha_basis (I := I) g hf α i j hx

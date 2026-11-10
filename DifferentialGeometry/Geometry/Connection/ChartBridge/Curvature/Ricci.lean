@@ -320,11 +320,6 @@ theorem ricciTensor_eq_chartRicciSwap_of_basis_identity
               chartRiemannTensor (I := I) g x i t k t (extChartAt I x x) := by
     intro t
     rw [hrewrite_term t, h_chart_term t]
-  have hOp : riemannOp (LeviCivita (I := I) g) x =
-      riemannOp (leviCivitaConnection (I := I) g) x :=
-    riemannOp_congr (LeviCivita (I := I) g) (leviCivitaConnection (I := I) g)
-      (fun σ y _ => rfl) x
-  rw [hOp]
   rw [Finset.sum_congr rfl (fun t _ => h_combined t)]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_

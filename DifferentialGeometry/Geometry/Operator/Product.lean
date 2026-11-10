@@ -187,7 +187,7 @@ theorem Operator.hessFun_prod
           (Operator.gradFun (I := I) g f p.1,
             Operator.gradFun (I := J) h k p.2)) x (X x.1, Y x.2) =
       (A x.1, B x.2)
-    simpa only [A, B, Connection.LeviCivita_eq_leviCivitaConnection] using
+    simpa only [A, B] using
       Connection.leviCivita_prod (I := I) (J := J) g h
       X (fun p => Operator.gradFun (I := I) g f p)
       Y (fun p => Operator.gradFun (I := J) h k p)
@@ -209,9 +209,6 @@ theorem Operator.hessFun_prod
   rw [Connection.hessFun_eq_cov_grad (I := I.prod J) (g.prod h) hF x u v]
   rw [Connection.hessFun_eq_cov_grad (I := I) g f.contMDiff x.1 uM vM]
   rw [Connection.hessFun_eq_cov_grad (I := J) h k.contMDiff x.2 uN vN]
-  rw [Connection.LeviCivita_eq_leviCivitaConnection (I := I.prod J) (g.prod h),
-    Connection.LeviCivita_eq_leviCivitaConnection (I := I) g,
-    Connection.LeviCivita_eq_leviCivitaConnection (I := J) h]
   rw [hconn, SmoothRiemannianMetric.prod_inner_mfderiv,
     hfstConn, hsndConn, hfstv, hsndv]
   change g.inner x.1

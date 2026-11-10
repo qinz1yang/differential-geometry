@@ -1168,7 +1168,6 @@ theorem chartCovDerivAlong_commutator_eq_riemannOp_on_variation
       (I := I) g (f s t)
       (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
         (I := I) g (f s t))]
-  simp only [LeviCivita_eq_leviCivitaConnection]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem mixed_partialFderivWithin_comm (Φ : ℝ × ℝ → E) (x t : ℝ) {J : Set ℝ}

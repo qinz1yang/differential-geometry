@@ -95,8 +95,7 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
       ((leviCivitaConnection (I := I) g) (fun y => chartBasisVecFiber a j y) x (chartBasisVecFiber a i x)) =
       ∑ k : Fin (Module.finrank ℝ E), chartChristoffel (I := I) g a i j k (extChartAt I a x) *
         fderiv ℝ f (extChartAt I a x) (chartModelBasis E k) := by
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-      inner_gradientFun, LeviCivita_chartBasisVec_alpha_basis_apply g a i j hxgood]
+    rw [inner_gradientFun, LeviCivita_chartBasisVec_alpha_basis_apply g a i j hxgood]
     change (mfderiv I 𝓘(ℝ, ℝ) (f ∘ extChartAt I a) x : TangentSpace I x →L[ℝ] ℝ)
       (∑ k : Fin (Module.finrank ℝ E), chartChristoffel (I := I) g a i j k (extChartAt I a x) •
         chartBasisVecFiber a k x) = _

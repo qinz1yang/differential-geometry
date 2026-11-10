@@ -59,11 +59,9 @@ theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
   have hdual := cotangentCov_metricDuality g ((gradientFun_contMDiffAt_one g hf).mdifferentiableAt one_ne_zero)
     (frame i) (frame i)
   rw [hflat] at hdual
-  have hdual' := hdual
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hdual'
   change mvfderiv I (fun y => mvfderiv I f y (smoothOrthoFrame g x i y)) x (frame i) -
     mvfderiv I f x (leviCivitaConnection g (smoothOrthoFrame g x i) x (frame i)) = _
-  rw [hpair, hdual', add_sub_cancel_right]
+  rw [hpair, hdual, add_sub_cancel_right]
   change g.inner x _ (frame i) = g.inner x (b i) _
   have hb : b i = frame i := congrFun (OrthonormalBasis.coe_mk _ _) i
   rw [hb, g.symm]

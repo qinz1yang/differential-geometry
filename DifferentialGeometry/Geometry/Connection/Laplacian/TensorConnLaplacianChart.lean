@@ -92,9 +92,7 @@ theorem rawTensorConnLap_eq_chart
     rw [hBi_def]
     rfl
   rw [hBi_toFun] at hSecond
-  have hSecond' := hSecond
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hSecond'
-  rw [hSecond']
+  rw [hSecond]
 
 end Connection
 end Geometry

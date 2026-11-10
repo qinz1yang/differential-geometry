@@ -52,8 +52,7 @@ private theorem mvfderiv_normGradSqFun_eq_two_hess
       ((leviCivitaConnection (I := I) g).toFun
         (fun y : M => gradFun (I := I) g f y) x v) (gradFun (I := I) g f x) =
       hessFun (I := I) g f x v (gradFun (I := I) g f x) := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
-      (hessFun_eq_cov_grad (I := I) g hf x v (gradFun (I := I) g f x)).symm
+    exact (hessFun_eq_cov_grad (I := I) g hf x v (gradFun (I := I) g f x)).symm
   rw [hhess]
   simp only [gradient_eq_gradFun]
   ring
