@@ -14,6 +14,9 @@ noncomputable section
 open Bundle Manifold Set Function MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open Connection Curvature
@@ -56,7 +59,7 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 theorem flat_expMapIntrinsic_eq_iff_forall_add (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) (M := M) g}
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     {p : M} {y z : E} :
     expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from y) =
         expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z) ↔
@@ -86,7 +89,7 @@ theorem flat_expMapIntrinsic_eq_iff_forall_add (hdim : Module.finrank ℝ E = 2)
 theorem flat_exists_translationLattice (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     ∃ Λ : AddSubgroup E, DiscreteTopology Λ ∧
       ∀ y z : E,
@@ -130,7 +133,7 @@ theorem flat_exists_translationLattice (hdim : Module.finrank ℝ E = 2) [Connec
 theorem flat_exists_translation_isometryEquiv (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u : E) :
     ∃ τ : M ≃ᵢ M, ∀ w : E,
       τ (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from w)) =

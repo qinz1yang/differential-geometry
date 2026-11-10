@@ -18,6 +18,9 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -41,7 +44,7 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 theorem exists_exp_lattice_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     ∃ v₁ v₂ : E,
       IsLocalDiffeomorph 𝓘(ℝ, E) I ∞

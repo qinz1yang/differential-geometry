@@ -20,6 +20,9 @@ noncomputable section
 open Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
@@ -703,7 +706,7 @@ theorem branchEnergy_hess
       covDerivAlong (I := I) g η
           (fun s => gradientFun (I := I) g
             (branchEnergy (I := I) g B) (η s)) 0 =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun z => gradientFun (I := I) g
             (branchEnergy (I := I) g B) z)
           q (J w₁ 1) := by
@@ -711,7 +714,7 @@ theorem branchEnergy_hess
     exact hchain.trans
       (congrArg
         (fun Z : TangentSpace I q =>
-          (LeviCivita (I := I) g).toFun
+          (leviCivitaConnection (I := I) g).toFun
             (fun z => gradientFun (I := I) g
               (branchEnergy (I := I) g B) z) q Z)
         hηvelocity)
@@ -742,7 +745,7 @@ theorem branchEnergy_hess
           (intrinsicJacobi (I := I) g hEnorm p u w₁) 1
     exact hcomm
   have hvec :
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
           (fun z => gradientFun (I := I) g
             (branchEnergy (I := I) g B) z)
           q (J w₁ 1) =
@@ -752,7 +755,7 @@ theorem branchEnergy_hess
     hchain'.symm.trans (hcov_grad.trans hcomm')
   have hpair :
       g.inner q
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (fun z => gradientFun (I := I) g
               (branchEnergy (I := I) g B) z)
             q (J w₁ 1))
@@ -906,7 +909,7 @@ theorem branchHess_eq_covDeriv_endpoint
       covDerivAlong (I := I) g η
           (fun s => gradientFun (I := I) g
             (branchRadius (I := I) g B) (η s)) 0 =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun z => gradientFun (I := I) g
             (branchRadius (I := I) g B) z)
           q (J w₁ 1) := by
@@ -914,7 +917,7 @@ theorem branchHess_eq_covDeriv_endpoint
     exact hchain.trans
       (congrArg
         (fun Z : TangentSpace I q =>
-          (LeviCivita (I := I) g).toFun
+          (leviCivitaConnection (I := I) g).toFun
             (fun z => gradientFun (I := I) g
               (branchRadius (I := I) g B) z) q Z)
         hηvelocity)
@@ -945,7 +948,7 @@ theorem branchHess_eq_covDeriv_endpoint
         g.inner p u w₂
     exact intrinsicJacobi_perp (I := I) g hEnorm p u w₂
   have hvec :
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
           (fun z => gradientFun (I := I) g
             (branchRadius (I := I) g B) z)
           q (J w₁ 1) =
@@ -965,7 +968,7 @@ theorem branchHess_eq_covDeriv_endpoint
       (g.inner q Z).map_smul r X
   have hpair :
       g.inner q
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (fun z => gradientFun (I := I) g
               (branchRadius (I := I) g B) z)
             q (J w₁ 1))
@@ -1019,6 +1022,7 @@ theorem branchHess_eq_covDeriv_endpoint
   refine hhess.trans ?_
   have hpair' := hpair
   simp only [gradient_eq_gradFun] at hpair'
+  rw [Connection.LeviCivita_eq_leviCivitaConnection]
   rw [hpair']
   have hroot_ne : Real.sqrt (g.inner p u u) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.2 hu_pos)
@@ -1110,7 +1114,7 @@ theorem branchEnergy_hess_pos
       ∀ t ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace I (γ t),
         g.inner (γ t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
             v (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) v ≤
           κ * g.inner (γ t) v v)
     (Y : TangentSpace I (expMapIntrinsic (I := I) g hEnorm p u)) (hY : Y ≠ 0) :

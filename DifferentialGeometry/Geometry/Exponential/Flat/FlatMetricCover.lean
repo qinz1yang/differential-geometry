@@ -15,6 +15,9 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.FlatSurface
 
 variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
@@ -37,7 +40,7 @@ local notation "T" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem exists_isometric_flat_cover (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita g) x X Y Z = 0) :
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection g) x X Y Z = 0) :
     ∃ p : T → M, IsLocalDiffeomorph 𝓘(ℝ, T) I ∞ p ∧ IsCoveringMap p ∧
       Function.Surjective p ∧ ∀ γ : coveringDeckGroup p, Isometry (γ.1 : T → T) := by
   classical

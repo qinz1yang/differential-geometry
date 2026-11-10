@@ -8,6 +8,9 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection DifferentialGeometry.Topology.ThreeManifold
@@ -42,11 +45,19 @@ theorem exists_exp_lattice_torusT_rays (g : SmoothRiemannianMetric torusModel To
       linarith
     exact metricRm04StandardAt_eq_zero_of_scalar_eq_zero_of_finrank_eq_two g hdim hs v w z u
   have hR : ∀ x (X Y W : TangentSpace torusModel x),
-      riemannOp (LeviCivita (I := torusModel) g) x X Y W = 0 := by
+      riemannOp (leviCivitaConnection (I := torusModel) g) x X Y W = 0 := by
     intro x X Y W
     by_contra hne
     have hpos := g.pos x _ hne
-    rw [← eq_inner_riem g x X Y W, hfull] at hpos
+    have hEq :
+        metricRm04StandardAt (I := torusModel) g x X Y W
+            (((riemannOp (leviCivitaConnection (I := torusModel) g) x) X) Y W) =
+          g.inner x
+            (((riemannOp (leviCivitaConnection (I := torusModel) g) x) X) Y W)
+            (((riemannOp (leviCivitaConnection (I := torusModel) g) x) X) Y W) :=
+      eq_inner_riem g x X Y W
+        (((riemannOp (leviCivitaConnection (I := torusModel) g) x) X) Y W)
+    rw [← hEq, hfull] at hpos
     exact lt_irrefl 0 hpos
   let : IsManifold torusModel 1 TorusT :=
     IsManifold.of_le (I := torusModel) (M := TorusT) (n := (∞ : WithTop ℕ∞)) (by decide)

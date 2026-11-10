@@ -187,7 +187,7 @@ private theorem flow_pairing_hasDerivWithinAt_of_neg
   have hG2w := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
   have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
       = -g.inner ((Φ_fam t : M → M) x)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+          ((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
             ((Φ_fam t : M → M) x)
             (mfderiv I I (Φ_fam t : M → M) x v))
           (mfderiv I I (Φ_fam t : M → M) x w) := by
@@ -195,10 +195,11 @@ private theorem flow_pairing_hasDerivWithinAt_of_neg
   have hBval : g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
       = -g.inner ((Φ_fam t : M → M) x)
           (mfderiv I I (Φ_fam t : M → M) x v)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+          ((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
             ((Φ_fam t : M → M) x)
             (mfderiv I I (Φ_fam t : M → M) x w)) := by
     rw [hW, hG2w, map_neg]
+    rfl
   have hsumval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
         + g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
       = -lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)

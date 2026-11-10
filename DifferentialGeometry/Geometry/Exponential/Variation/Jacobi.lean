@@ -15,6 +15,9 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
@@ -43,9 +46,9 @@ private lemma riemannOp_congr_point (g : SmoothRiemannianMetric I M)
     (hA : (A : E) = (A' : E)) (hB : (B : E) = (B' : E))
     (hC : (C : E) = (C' : E)) :
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x) A B C : E)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) x) A B C : E)
     = ((DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) y) A' B' C' : E) := by
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) y) A' B' C' : E) := by
   subst y
   rw [show A = A' from hA, show B = B' from hB, show C = C' from hC]
 
@@ -613,22 +616,22 @@ theorem radial_jacobi_of_lt (g : SmoothRiemannianMetric I M) (p : M)
     rfl
   have hcurv :
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (F 0 t₀))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (F 0 t₀))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u t₀) 0 (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) t₀ (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) t₀ (1 : ℝ)) : E) =
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t₀))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t₀))
         (J t₀) (curveVelocity (I := I) γ t₀) (curveVelocity (I := I) γ t₀) : E) :=
     riemannOp_congr_point (I := I) g hfoot0 _ _ _ _ _ _ hS_eq hT_eq hT_eq
   change covDerivAlong (I := I) g γ (fun v : ℝ => covDerivAlong (I := I) g γ J v) t₀
       + (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t₀))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t₀))
           (J t₀) (curveVelocity (I := I) γ t₀) (curveVelocity (I := I) γ t₀) = 0
   have hfinal : (covDerivAlong (I := I) g γ
       (fun v : ℝ => covDerivAlong (I := I) g γ J v) t₀ : E)
       = - ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t₀))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t₀))
           (J t₀) (curveVelocity (I := I) γ t₀) (curveVelocity (I := I) γ t₀) : E) := by
     rw [← houter_eq, hcomm]
     exact congrArg Neg.neg hcurv
@@ -1209,22 +1212,22 @@ theorem jacobi_zero_of_lt
     rfl
   have hcurv :
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (F 0 0))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (F 0 0))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u 0) 0 (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) 0 (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) 0 (1 : ℝ)) : E) =
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ 0))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ 0))
         (J 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0) : E) :=
     riemannOp_congr_point (I := I) g hfoot0 _ _ _ _ _ _ hS_eq hT_eq hT_eq
   change covDerivAlong (I := I) g γ (fun v : ℝ => covDerivAlong (I := I) g γ J v) 0
       + (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ 0))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ 0))
           (J 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0) = 0
   have hfinal : (covDerivAlong (I := I) g γ
       (fun v : ℝ => covDerivAlong (I := I) g γ J v) 0 : E)
       = - ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ 0))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ 0))
           (J 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0) : E) := by
     rw [← houter_eq, hcomm]
     exact congrArg Neg.neg hcurv

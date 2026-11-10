@@ -12,6 +12,9 @@ noncomputable section
 
 open Bundle Manifold
 open scoped Manifold ContDiff Topology
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -27,10 +30,18 @@ omit [CompactSpace Z] [ConnectedSpace Z] in
 theorem riemannOp_eq_zero_of_flat (h : SmoothRiemannianMetric (𝓡 2) Z)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt h x v w z u = 0)
     (x : Z) (X Y W : TangentSpace (𝓡 2) x) :
-    riemannOp (LeviCivita (I := 𝓡 2) h) x X Y W = 0 := by
+    riemannOp (leviCivitaConnection (I := 𝓡 2) h) x X Y W = 0 := by
   by_contra hne
   have hpos := h.pos x _ hne
-  rw [← eq_inner_riem h x X Y W, hflat] at hpos
+  have hEq :
+      metricRm04StandardAt (I := 𝓡 2) h x X Y W
+          (((riemannOp (leviCivitaConnection (I := 𝓡 2) h) x) X) Y W) =
+        h.inner x
+          (((riemannOp (leviCivitaConnection (I := 𝓡 2) h) x) X) Y W)
+          (((riemannOp (leviCivitaConnection (I := 𝓡 2) h) x) X) Y W) :=
+    eq_inner_riem h x X Y W
+      (((riemannOp (leviCivitaConnection (I := 𝓡 2) h) x) X) Y W)
+  rw [← hEq, hflat] at hpos
   exact lt_irrefl 0 hpos
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

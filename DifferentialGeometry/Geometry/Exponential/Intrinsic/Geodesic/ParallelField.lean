@@ -26,7 +26,7 @@ theorem isMIntegralCurve_intrinsicGeodesic_of_parallel
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (hX : ∀ y : M, (LeviCivita g).toFun (fun z : M => X z) y = 0) (x : M) :
+    (hX : ∀ y : M, (leviCivitaConnection g).toFun (fun z : M => X z) y = 0) (x : M) :
     IsMIntegralCurve (intrinsicGeodesic g hEnorm x (X x)) (fun y : M => X y) := by
   apply (intrinsicGeodesic_isGeodesic g hEnorm x (X x)).isMIntegralCurve_of_parallel
     (intrinsicGeodesic_continuous g hEnorm x (X x)) X hX (t₀ := 0)

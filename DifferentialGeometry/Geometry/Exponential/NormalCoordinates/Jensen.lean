@@ -10,6 +10,9 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped ContDiff ENNReal Manifold Topology
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 open Exponential Geodesic Variation
@@ -30,7 +33,7 @@ private theorem branch_hessian_pos
     (hcomplete : RiemannianMetricComplete g) {B K : ℝ}
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       g.inner z (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita g) z v w w) v ≤
+        (Geometry.Connection.leviCivitaConnection g) z v w w) v ≤
         K * g.inner z v v * g.inner z w w)
     (x : E) (u : TangentSpace 𝓘(ℝ, E) x)
     (hsmall : K * g.inner x u u < (Real.pi / 2) ^ 2) :
@@ -92,7 +95,7 @@ private theorem exists_jensen_of_pullback_extension
     (h3aB : 3 * a < B) (hsmall : K * (2 * a) ^ 2 < (Real.pi / 2) ^ 2)
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita gExt) z v w w) v ≤
+        (Geometry.Connection.leviCivitaConnection gExt) z v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w) :
     let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
       (isLocalDiffeomorph_restrict_open U hloc)
@@ -306,7 +309,7 @@ theorem exists_geodesic_join_strictMidJensenOn_of_pullback_extension
     (h3aB : 3 * a < B) (hsmall : K * (2 * a) ^ 2 < (Real.pi / 2) ^ 2)
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita gExt) z v w w) v ≤
+        (Geometry.Connection.leviCivitaConnection gExt) z v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w) :
     let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
       (isLocalDiffeomorph_restrict_open U hloc)

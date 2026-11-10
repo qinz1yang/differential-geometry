@@ -16,6 +16,9 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.FlatSurface
 
 universe u
@@ -33,7 +36,7 @@ theorem exists_isometricCover_of_euclidean (P : ConnectedClosedOrientedManifold.
   have hsec := DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean
     (hg ▸ g.atlas)
   have hR : ∀ x (X Y Z : TangentSpace (𝓡 3) x),
-      riemannOp (LeviCivita g.metric) x X Y Z = 0 := by
+      riemannOp (leviCivitaConnection g.metric) x X Y Z = 0 := by
     intro x X Y Z
     exact (DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z).trans
       (zero_smul ℝ _)

@@ -18,6 +18,9 @@ noncomputable section
 open Bundle Manifold Set TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 open Exponential Geodesic
@@ -537,7 +540,7 @@ theorem injective_mfderiv_expMap_minimizingVec_of_pullback_extension
     (hsmall : K * (riemannianEDistOf gExt x y).toReal ^ 2 < (Real.pi / 2) ^ 2)
     (hcurv : ∀ z : V, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, V) z,
       gExt.inner z (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita gExt) z v w w) v ≤
+        (Geometry.Connection.leviCivitaConnection gExt) z v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w) :
     let : RiemannianBundle (TangentSpace 𝓘(ℝ, V) : V → Type _) :=
       ⟨gExt.toRiemannianMetric⟩

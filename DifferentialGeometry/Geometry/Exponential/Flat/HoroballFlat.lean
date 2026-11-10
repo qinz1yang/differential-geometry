@@ -13,6 +13,9 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
@@ -40,7 +43,7 @@ variable [instR : RiemannianBundle (fun x : M => TangentSpace I x)]
 theorem exists_flat_cover_metric {n : ℕ} (hn : Module.finrank ℝ E = n)
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0) :
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     ∃ p : EuclideanSpace ℝ (Fin n) → M,
       IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ p ∧ IsCoveringMap p ∧
       Function.Surjective p ∧
@@ -88,12 +91,17 @@ private instance finrankTorusModelNeZero : NeZero (Module.finrank ℝ (Euclidean
 
 theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (x : Topology.Torus)
     (X Y Z : TangentSpace torusModel x) :
-    riemannOp (LeviCivita (I := torusModel) C.torusMetric) x X Y Z = 0 := by
+    riemannOp (leviCivitaConnection (I := torusModel) C.torusMetric) x X Y Z = 0 := by
   have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature C.torusMetric (0 : ℝ) := by
     intro p v w _
     exact sectionalCurvature_eq_zero_of_metricRm04StandardAt_eq_zero C.torusMetric p v w
       (C.torus_flat p v w)
-  rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
+  have hEq :
+      riemannOp (leviCivitaConnection (I := torusModel) C.torusMetric) x X Y Z =
+        (0 : ℝ) • (C.torusMetric.inner x Y Z • X - C.torusMetric.inner x X Z • Y) :=
+    DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature
+      hsec x X Y Z
+  rw [hEq, zero_smul]
 
 def TorusSyn : Type := Topology.Torus
 

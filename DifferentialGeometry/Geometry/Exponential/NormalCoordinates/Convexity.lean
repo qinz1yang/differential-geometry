@@ -11,6 +11,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped ContDiff ENNReal Manifold Topology
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -231,7 +234,7 @@ theorem norm_intrinsicGeodesic_le_of_pullback_extension
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (hbudget : a + L < B)
     (hsmall : K * (a + L / 2) ^ 2 < (Real.pi / 2) ^ 2)
@@ -340,7 +343,7 @@ private theorem extension_launch_derivative_injective
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (x u : E) (hsmall : K * gExt.inner x u u < (Real.pi / 2) ^ 2) :
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
@@ -401,7 +404,7 @@ private theorem extension_launch_not_conj
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (x u : E) (hsmall : K * gExt.inner x u u < (Real.pi / 2) ^ 2) :
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
@@ -470,7 +473,7 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (hbudget : a + L < B) (h2aL : 2 * a < L)
     (hsmall : K * L ^ 2 < (Real.pi / 2) ^ 2) :
@@ -586,7 +589,7 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (hbudget : a + L < B) (h2aL : 2 * a < L)
     (hsmall : K * L ^ 2 < (Real.pi / 2) ^ 2)

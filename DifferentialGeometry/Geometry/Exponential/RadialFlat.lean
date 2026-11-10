@@ -64,6 +64,9 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Bundle Manifold ContDiff Topology
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open Connection Curvature
@@ -120,7 +123,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
     (p : M) (u v w : TangentSpace I p)
     (hR : ∀ t ∈ Set.Icc (0 : Real) 1,
       ∀ X : TangentSpace I (intrinsicGeodesic (I := I) g hEnorm p u t),
-        riemannOp (LeviCivita (I := I) g)
+        riemannOp (leviCivitaConnection (I := I) g)
           (intrinsicGeodesic (I := I) g hEnorm p u t) X
           (curveVelocity (I := I)
             (intrinsicGeodesic (I := I) g hEnorm p u) t)
@@ -247,7 +250,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
         exact hPpar' t ht
       change covDerivAlong (I := I) g γ
           (fun s => covDerivAlong (I := I) g γ Z s) t +
-        riemannOp (LeviCivita (I := I) g) (γ t) (Z t)
+        riemannOp (leviCivitaConnection (I := I) g) (γ t) (Z t)
           (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) = 0
       rw [hD2]
       have hcurv := hR t ht (Z t)
@@ -255,15 +258,15 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
     have hCbound (t : Real) (ht : t ∈ Set.Icc (0 : Real) 1)
         (i j : Fin (Module.finrank Real (TangentSpace I (γ 0)))) :
         |g.inner (γ t) (F i t)
-          (riemannOp (LeviCivita (I := I) g) (γ t)
+          (riemannOp (leviCivitaConnection (I := I) g) (γ t)
             (F j t) (curveVelocity (I := I) γ t)
               (curveVelocity (I := I) γ t))| ≤ 0 := by
       have hcurv := hR t ht (F j t)
       change |g.inner (γ t) (F i t)
-        (riemannOp (LeviCivita (I := I) g) (γ t)
+        (riemannOp (leviCivitaConnection (I := I) g) (γ t)
           (F j t) (curveVelocity (I := I) γ t)
             (curveVelocity (I := I) γ t))| ≤ 0
-      rw [show riemannOp (LeviCivita (I := I) g) (γ t)
+      rw [show riemannOp (leviCivitaConnection (I := I) g) (γ t)
           (F j t) (curveVelocity (I := I) γ t)
             (curveVelocity (I := I) γ t) = 0 by
         simpa only [γ] using hcurv]
@@ -328,7 +331,7 @@ theorem expMapIntrinsic_isLocalDiffeomorphAt_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u : E) :
     IsLocalDiffeomorphAt (modelWithCornersSelf Real E) I 1
       (fun z : E => expMapIntrinsic (I := I) g hEnorm p
@@ -391,7 +394,7 @@ theorem expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     IsLocalDiffeomorph (modelWithCornersSelf Real E) I ∞
       (fun z : E => expMapIntrinsic (I := I) g hEnorm p
@@ -465,7 +468,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u v w : E) :
     (inner Real (show TangentSpace I p from v)
       (show TangentSpace I p from w) : Real) =
@@ -488,7 +491,7 @@ private theorem exists_flat_exp_deck_diffeomorph
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u v : E)
     (huv : expMapIntrinsic (I := I) g hEnorm p
         (show TangentSpace I p from u) =
@@ -644,7 +647,7 @@ private theorem flat_exp_deck_diffeomorph_eq_of_eq
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M)
     (A B : Diffeomorph (modelWithCornersSelf Real E)
       (modelWithCornersSelf Real E) E E ∞)
@@ -763,7 +766,7 @@ theorem expMapIntrinsic_isCoveringMap_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     IsCoveringMap
       (fun z : E => expMapIntrinsic (I := I) g hEnorm p
@@ -940,7 +943,7 @@ noncomputable def expMapIntrinsicDiffeomorphOfRiemannOpEqZero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     Diffeomorph (modelWithCornersSelf Real E) I E M ∞ := by
   have hlocal_infty := expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero
@@ -955,7 +958,7 @@ noncomputable def expMapIntrinsicDiffeomorphOfRiemannOpEqZero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (z : E) :
     expMapIntrinsicDiffeomorphOfRiemannOpEqZero
         (I := I) g hEnorm hR p z =
@@ -978,7 +981,7 @@ theorem expMapIntrinsic_diffeomorph_isometry_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (z : E)
     (a b : TangentSpace (modelWithCornersSelf Real E) z) :
     g.inner

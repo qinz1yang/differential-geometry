@@ -10,19 +10,29 @@ noncomputable section
 
 open scoped Manifold ContDiff Bundle
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 private theorem hyperboloid_riemannOp {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (x : Hyperboloid E)
     (X Y Z : TangentSpace 𝓘(ℝ, E) x) :
-    Curvature.riemannOp (Connection.LeviCivita Hyperboloid.riemannianMetric) x X Y Z =
+    Curvature.riemannOp (Connection.leviCivitaConnection Hyperboloid.riemannianMetric) x X Y Z =
       (-1 : ℝ) • (Hyperboloid.riemannianMetric.inner x Y Z • X -
         Hyperboloid.riemannianMetric.inner x X Z • Y) := by
   let g := Hyperboloid.riemannianMetric (E := E)
-  let A := Curvature.riemannOp (Connection.LeviCivita g) x X Y Z
+  let A := Curvature.riemannOp (Connection.leviCivitaConnection g) x X Y Z
   let B := (-1 : ℝ) • (g.inner x Y Z • X - g.inner x X Z • Y)
   have hp (W : TangentSpace 𝓘(ℝ, E) x) : g.inner x W A = g.inner x W B := by
-    rw [← CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+    dsimp only [A]
+    have hmetric :
+        DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt
+            (I := 𝓘(ℝ, E)) g x X Y Z W =
+          g.inner x W (Curvature.riemannOp (Connection.leviCivitaConnection g) x X Y Z) :=
+      CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp
+        (I := 𝓘(ℝ, E)) g x X Y Z W
+    rw [← hmetric]
     rw [Hyperboloid.metricRm04StandardAt_riemannianMetric]
     simp only [B, map_smul, map_sub, smul_eq_mul]
     rw [g.symm x W X, g.symm x W Y]
@@ -153,7 +163,7 @@ theorem hyperbolicComparison_inner_of_radial_curvature (g : SmoothRiemannianMetr
         let q := intrinsicGeodesic g hEnorm p
           (i (Hyperboloid.expMapIntrinsicOriginDiffeomorph.symm x)) t
         ∀ (X Y Z : TangentSpace I q),
-          Curvature.riemannOp (Connection.LeviCivita g) q X Y Z =
+          Curvature.riemannOp (Connection.leviCivitaConnection g) q X Y Z =
             (-1 : ℝ) • (g.inner q Y Z • X - g.inner q X Z • Y)) →
       ∀ (Y Z : TangentSpace 𝓘(ℝ, E) x),
       g.inner (hyperbolicComparison g hg p i x)
@@ -244,7 +254,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem hyperbolicComparison_inner (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
-      Curvature.riemannOp (Connection.LeviCivita g) q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g) q X Y Z =
         (-1 : ℝ) • (g.inner q Y Z • X - g.inner q X Z • Y)) :
     letI : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -281,7 +291,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem isLocalDiffeomorph_hyperbolicComparison (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
-      Curvature.riemannOp (Connection.LeviCivita g) q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g) q X Y Z =
         (-1 : ℝ) • (g.inner q Y Z • X - g.inner q X Z • Y)) :
     letI : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M

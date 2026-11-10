@@ -12,6 +12,9 @@ noncomputable section
 open Bundle
 open scoped Bundle Manifold ContDiff ENNReal Topology
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
@@ -1098,7 +1101,7 @@ theorem intrinsicLaunch_dmix0
     intrinsicLaunchJ_time0 (I := I) g hEnorm p u a b 0
   have hcurv :
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (f 0 0))
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun r : Real => f r 0) 0 (1 : Real))
@@ -1113,8 +1116,18 @@ theorem intrinsicLaunch_dmix0
       (Variation.covSnd (I := I) g f
         (fun r t => Variation.covFst (I := I) g f V r t) 0 0 : E) =
       _ at hcomm
-  rw [hleft, hcurv] at hcomm
-  simpa only [zero_sub, neg_eq_zero] using hcomm
+  have hcomm_new := hcomm
+  change
+    (Variation.covFst (I := I) g f
+        (fun r t => Variation.covSnd (I := I) g f V r t) 0 0 : E) -
+      (Variation.covSnd (I := I) g f
+        (fun r t => Variation.covFst (I := I) g f V r t) 0 0 : E) =
+      (((Curvature.riemannOp (Connection.leviCivitaConnection g) (f 0 0))
+          (((mfderiv% fun r ↦ f r 0) 0) 1))
+        (((mfderiv% fun t ↦ f 0 t) 0) 1)) (V 0 0) at hcomm_new
+  rw [hleft] at hcomm_new
+  have hzero := hcomm_new.trans hcurv
+  simpa only [zero_sub, neg_eq_zero] using hzero
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
