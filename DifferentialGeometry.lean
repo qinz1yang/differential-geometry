@@ -11692,6 +11692,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.PositiveTimeUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SectionalFromCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SlidingRegularWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.DerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.TimeTruncation
