@@ -2555,7 +2555,7 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
       rcases Nat.eq_zero_or_pos k with hk | hk
       · subst hk
         rw [(les_red_exact₃ integerCoefficients (Sphere.liftedSphere.{u} (0 + 1)) V).epi_f_iff]
-        exact (isZero_reducedHomologyZero_of_contractible integerCoefficients V).eq_of_tgt _ _
+        exact (CategoryTheory.Limits.isZero_kernel_of_mono (ε integerCoefficients (TopCat.of V))).eq_of_tgt _ _
       · rw [(les_exact₃ integerCoefficients (Sphere.liftedSphere.{u} (k + 1)) V k).epi_f_iff]
         exact (isZero_of_contractible integerCoefficients V k (by omega)).eq_of_tgt _ _
     exact ⟨(ModuleCat.mono_iff_injective _).1 hmono, (ModuleCat.epi_iff_surjective _).1 hepi⟩

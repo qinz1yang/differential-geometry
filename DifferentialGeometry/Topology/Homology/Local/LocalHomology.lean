@@ -20,7 +20,7 @@ theorem isZero_singularHomology (n k : ℕ) (hk : k ≠ 0) : IsZero (singularHom
   isZero_of_contractible R (EuclideanSpaceULift n) k hk
 
 theorem isZero_reducedHomologyZero (n : ℕ) : IsZero (reducedHomologyZero R (TopCat.of (EuclideanSpaceULift.{u} n))) :=
-  isZero_reducedHomologyZero_of_contractible R (EuclideanSpaceULift n)
+  isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift n)))
 
 lemma compl_mapsTo {X : TopCat.{u}} {A : Set X} {x : X} (hx : x ∈ A) :
     Set.MapsTo (𝟙 X) Aᶜ {x}ᶜ :=

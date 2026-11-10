@@ -31,7 +31,7 @@ theorem acyclic_of_homotopyEquivInclusion {M : Type u} [TopologicalSpace M] {A B
 
 theorem acyclic.of_contractible (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     acyclic R (TopCat.of X) :=
-  ⟨fun k hk => isZero_of_contractible R X k (by omega), isZero_reducedHomologyZero_of_contractible R X⟩
+  ⟨fun k hk => isZero_of_contractible R X k (by omega), isZero_kernel_of_mono (ε R (TopCat.of X))⟩
 
 theorem isIso_ε_of_isZero_reducedHomologyZero (X : TopCat.{u}) [Nonempty X] (h0 : IsZero (reducedHomologyZero R X)) :
     IsIso (ε R X) := by
@@ -57,7 +57,7 @@ theorem isZero_relativeHomology_of_contractible_of_acyclic {X : TopCat.{u}} {A :
   rcases k with _ | _ | i
   · exact isZero_relativeHomology_zero_of_epi R X A (epi_inclMap_zero_of_contractible R X A h0)
   · exact (les_red_exact₃ R X A).isZero_X₂ ((h 1 le_rfl).eq_zero_of_src _)
-      ((isZero_reducedHomologyZero_of_contractible R A).eq_zero_of_tgt _)
+      ((isZero_kernel_of_mono (ε R (TopCat.of A))).eq_zero_of_tgt _)
   · exact (les_exact₃ R X A (i + 1)).isZero_X₂ ((h (i + 2) (by omega)).eq_zero_of_src _)
       ((isZero_of_contractible R A (i + 1) i.succ_ne_zero).eq_zero_of_tgt _)
 

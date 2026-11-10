@@ -247,10 +247,6 @@ theorem isZero_reducedHomologyZero_of_pathConnected (X : TopCat.{u}) [PathConnec
     IsZero (reducedHomologyZero R X) :=
   (isZero_zero _).of_iso (kernel.ofMono (ε R X))
 
-theorem isZero_reducedHomologyZero_of_contractible (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
-    IsZero (reducedHomologyZero R (TopCat.of X)) :=
-  isZero_reducedHomologyZero_of_pathConnected R (TopCat.of X)
-
 section two
 
 variable {ι : Type u} (a b : ι)

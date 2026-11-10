@@ -201,11 +201,6 @@ theorem prismCornerHomeomorph_corner_iff (p : prismCornerSource) :
 noncomputable def prismCornerChartedSpace : ChartedSpace (EuclideanHalfSpace 3) prismCornerSource :=
   DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace prismCornerHomeomorph
 
-theorem prismCorner_isManifold :
-    let _ := prismCornerChartedSpace
-    IsManifold (𝓡∂ 3) ∞ prismCornerSource :=
-  DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback prismCornerHomeomorph
-
 noncomputable def prismCornerDiffeomorph :
     let _ := prismCornerChartedSpace
     Diffeomorph (𝓡∂ 3) (𝓡∂ 3) prismCornerSource prismCornerTarget ∞ :=
