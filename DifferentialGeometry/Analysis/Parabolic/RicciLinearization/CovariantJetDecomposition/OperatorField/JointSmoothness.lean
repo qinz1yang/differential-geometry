@@ -45,6 +45,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffJointSmoothness (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 private abbrev modelTangent (x : M) (v : E) : TangentSpace I x :=
   (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v
 
@@ -417,7 +422,7 @@ private lemma riemannBiContrFib_toModel_chartα
     Tensor0SSpace.toModel (riemannBiContrFib (I := I) g x D) v =
       2 * ∑ m, ∑ n, chartInvGramMatrix (I := I) g α x m n *
         (∑ k, ∑ l, chartInvGramMatrix (I := I) g α x k l *
-          (g.inner x (riemannOp (LeviCivita (I := I) g) x (modelTangent (I := I) x (v 0))
+          (g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (modelTangent (I := I) x (v 0))
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x))
               (modelTangent (I := I) x (v 1)) *
             Tensor0SSpace.toModel D
@@ -430,9 +435,10 @@ private lemma riemannBiContrFib_toModel_chartα
       g.inner x (Bf i) (Bf j) = if i = j then (1 : ℝ) else 0 := fun i j =>
     smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
   rw [riemannBiContrFib, riemannBiContrFibFixedFrame_toModel]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   refine congrArg (fun t => (2 : ℝ) * t) ?_
   have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x (modelTangent (I := I) x (v 0))
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (modelTangent (I := I) x (v 0))
           (Bf a) (Bf b)) (modelTangent (I := I) x (v 1)) *
           Tensor0SSpace.toModel D
             ![tangentModel (I := I) x (Bf a), tangentModel (I := I) x (Bf b)] =
@@ -472,7 +478,7 @@ private lemma riemannChartLoweredScalar_metricPerturbationPath_jointContMDiffOn
     (α : M) (i j k l : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2).inner p.1
-        (riemannOp (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)) p.1
+        (riemannOp (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)) p.1
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p.1)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p.1)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k p.1))
@@ -495,6 +501,7 @@ private lemma riemannChartLoweredScalar_metricPerturbationPath_jointContMDiffOn
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
     exact hx
   set gs := metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2 with hgs
+  simp only [← LeviCivita_eq_leviCivitaConnection]
   rw [riemannOp_chartBasisVec_alpha_eq (I := I) gs α k i j hxgood]
   rw [map_sum]
   rw [sum_apply]
@@ -561,7 +568,7 @@ private lemma riemannBiContrFibAppY_chartCoord_jointContMDiffOn
         (∑ k, ∑ l, chartInvGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 k l *
           ((metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2).inner p.1
-              (riemannOp (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)) p.1
+              (riemannOp (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)) p.1
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 0) p.1)
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m p.1) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k p.1))
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 1) p.1) *

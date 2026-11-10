@@ -155,7 +155,7 @@ theorem lowerKyFanSum_first_contact_impossible
     (ha_lt : -a t x < f)
     (hscalar : c * f ≤
       parabolicOperatorWithDrift (I := I) G T X a t x)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hAt : DifferentiableAt Real (fun q ↦ A q x) t)
     (hevolution :
       deriv (fun q ↦ A q x) t =
@@ -426,7 +426,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
     (hfSubsolution : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset, 0 < f q y →
       parabolicOperatorWithDrift (I := I) G T X f q y ≤ -c * f q y)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
       DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
@@ -630,7 +630,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution
     (hfSubsolution : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset, 0 < f q y →
       parabolicOperatorWithDrift (I := I) G T X f q y ≤ -c * f q y)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
       DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
@@ -711,7 +711,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution_on_Ioo
     (hfSubsolution : ∀ q ∈ Ioo s t, ∀ y ∈ interior Kset, 0 < f q y →
       parabolicOperatorWithDrift (I := I) G T X f q y ≤ -c * f q y)
     (hGconn : ∀ q ∈ Ioo s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioo s t, ∀ y ∈ interior Kset,
       DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioo s t, ∀ y ∈ interior Kset,
@@ -810,7 +810,7 @@ theorem lowerKyFanSum_dirichlet_barrier_pos_on_compact_set
     (hfEquation : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
       parabolicOperatorWithDrift (I := I) G T X f q y = -c * f q y)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
       DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
@@ -883,7 +883,7 @@ theorem lowerKyFanSum_pos_on_compact_set_of_dirichlet_solution
     (hfEquation : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
       parabolicOperatorWithDrift (I := I) G T X f q y = -c * f q y)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,
       DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ y ∈ interior Kset,

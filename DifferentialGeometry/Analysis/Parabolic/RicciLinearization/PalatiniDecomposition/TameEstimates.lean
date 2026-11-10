@@ -52,6 +52,11 @@ private lemma real_sq_add_three_le {a b c K0 K1 K2 W : ℝ}
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffTameEstimates (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
@@ -1295,7 +1300,7 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
         (fun b => X b) (fun b => Y b) (fun b => Z b) x =
       s •
-        ((LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)).toFun
+        ((leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)).toFun
             (fun b : M =>
               DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) b
@@ -1305,13 +1310,13 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x
             (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
               (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) x (Z x)
-              (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+              (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
                 (fun b => X b) (fun b => Y b) x))
           - DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x
             (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
               (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) x
-              (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+              (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
                 (fun b => X b) (fun b => Z b) x) (Y x))) := by
   classical
   have h0_mem : (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
@@ -1321,17 +1326,17 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
   have hexpand : covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (fun b => X b) (fun b => Y b) (fun b => Z b) x =
-      (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)).toFun
-          (diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
-            (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+      (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)).toFun
+          (diffSec (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+            (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
             (fun b => Y b) (fun b => Z b)) x (X x)
         - RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) x (Z x)
-            (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+            (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
               (fun b => X b) (fun b => Y b) x)
         - RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) x
-            (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+            (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
               (fun b => X b) (fun b => Z b) x) (Y x) := rfl
   rw [hexpand]
   have hpoint : ∀ (b : M) (u ζ : TangentSpace I b),
@@ -1353,8 +1358,8 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
       intro b u ζ
       rw [RicciFlow.DeTurck.connectionDifference_self]
       rfl
-    have hdz : diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+    have hdz : diffSec (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+        (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
         (fun b => Y b) (fun b => Z b) =
         (0 : ℝ) • fun b : M => X b := by
       funext b
@@ -1364,13 +1369,13 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
     have hσX : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (X b)) x :=
       (X.contMDiff x).mdifferentiableAt (by simp)
-    have hsmul := (LeviCivita (I := I)
+    have hsmul := (leviCivitaConnection (I := I)
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)).isCovariantDerivativeOnUniv.smul_const
       (σ := fun b => X b) (x := x) (0 : ℝ) hσX (Set.mem_univ x)
     rw [hsmul, smul_apply]
-    rw [hconn0 x (Z x) (covApply (LeviCivita (I := I)
+    rw [hconn0 x (Z x) (covApply (leviCivitaConnection (I := I)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)) (fun b => X b) (fun b => Y b) x),
-      hconn0 x (covApply (LeviCivita (I := I)
+      hconn0 x (covApply (leviCivitaConnection (I := I)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)) (fun b => X b) (fun b => Z b) x) (Y x)]
     rw [zero_smul, zero_smul]
     simp
@@ -1419,8 +1424,8 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
             (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
               (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b)))) x :=
       (hΨ_smooth x).mdifferentiableAt (by simp)
-    have hdiffSec : diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+    have hdiffSec : diffSec (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0))
+        (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
         (fun b => Y b) (fun b => Z b) =
         s • (fun b : M =>
           DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
@@ -1431,7 +1436,7 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
       rw [Pi.smul_apply]
       exact hpoint b (Z b) (Y b)
     rw [hdiffSec]
-    have hsmul := (LeviCivita (I := I)
+    have hsmul := (leviCivitaConnection (I := I)
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)).isCovariantDerivativeOnUniv.smul_const
       (σ := fun b : M =>
         DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
@@ -1440,9 +1445,9 @@ theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smu
             (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) b (Z b) (Y b)))
       (x := x) s hσ (Set.mem_univ x)
     rw [hsmul, smul_apply]
-    rw [hpoint x (Z x) (covApply (LeviCivita (I := I)
+    rw [hpoint x (Z x) (covApply (leviCivitaConnection (I := I)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)) (fun b => X b) (fun b => Y b) x),
-      hpoint x (covApply (LeviCivita (I := I)
+      hpoint x (covApply (leviCivitaConnection (I := I)
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)) (fun b => X b) (fun b => Z b) x) (Y x)]
     module
 

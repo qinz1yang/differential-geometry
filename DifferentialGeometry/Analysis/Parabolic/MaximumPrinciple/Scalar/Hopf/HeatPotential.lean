@@ -175,7 +175,7 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
     (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (L : Real)
     (rho : M → Real)
     (hrho : ContMDiff I (modelWithCornersSelf Real Real) ∞ rho)
@@ -299,7 +299,7 @@ theorem heat_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
     (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (rho : M → Real)
     (hrho : ContMDiff I (modelWithCornersSelf Real Real) ∞ rho)
     {r R eta : Real}

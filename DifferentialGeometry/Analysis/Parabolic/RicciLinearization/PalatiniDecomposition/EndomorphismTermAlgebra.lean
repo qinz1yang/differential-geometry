@@ -43,6 +43,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffEndomorphism (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField
@@ -361,7 +366,7 @@ private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
     (hV : TensorSectionMDiffAt (I := I) 1 V x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀) V x v)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀) V x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           (fun i => Fin.elim0 i)) =
       directionalDeriv (I := I)
@@ -371,13 +376,14 @@ private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
                 (fun i => Fin.elim0 i))) x v
         - Tensor0SSpace.toModel (V x)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v))
+                ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v))
               (fun i => Fin.elim0 i)) := by
   classical
   have hpeel := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 V hV Y v (fun i => Fin.elim0 i)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel
   have hbase : Tensor0SSpace.toModel
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
         (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
       (fun i => Fin.elim0 i) =
       directionalDeriv (I := I)
@@ -385,6 +391,7 @@ private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
           Tensor0SSpace.toModel (V b)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
               (fun i => Fin.elim0 i))) x v := by
+    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) x v]
     have hfun : Tensor0SNabla.scalarFn I M
@@ -478,7 +485,7 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
           tangentSpaceModelContinuousLinearEquiv (I := I) x w] =
       g₀.inner x
-        ((LeviCivita (I := I) g₀).toFun
+        ((leviCivitaConnection (I := I) g₀).toFun
           (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w) u := by
   classical
   obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
@@ -527,6 +534,7 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
     funext k
     refine Fin.cases ?_ (fun j => j.elim0) k
     rw [hYx]; rfl]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [palatiniTensor0SCovDeriv01_consEval_leibnizDefect (I := I) (M := M) g₀
     (unitEvalSection (I := I) (M := M) g₀ 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg)) hV Y w]
   have hscal : (fun b : M =>
@@ -541,14 +549,15 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
   have hlei := leibniz_inner (I := I) (M := M) g₀
     (V := fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) (W := fun b => Y b)
     (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀).contMDiff Y.contMDiff (x := x) w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hlei
   rw [hlei]
   rw [show Tensor0SSpace.toModel
       (unitEvalSection (I := I) (M := M) g₀ 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x)
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x w))
+          ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x w))
         (fun i => Fin.elim0 i)) =
       g₀.inner x (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x)
-        ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x w) from
+        ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x w) from
     palatiniUnitEvalSection_bdOmega_toModel (I := I) (M := M) g₀ g₁ g_bg x _]
   rw [hYx]
   ring
@@ -620,18 +629,18 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 private lemma palatiniLeviCivita_toFun_sub (g₀ : SmoothRiemannianMetric I M)
     (A B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (w : TangentSpace I x) :
-    (LeviCivita (I := I) g₀).toFun (fun b => A b - B b) x w =
-      (LeviCivita (I := I) g₀).toFun (fun b => A b) x w -
-        (LeviCivita (I := I) g₀).toFun (fun b => B b) x w := by
+    (leviCivitaConnection (I := I) g₀).toFun (fun b => A b - B b) x w =
+      (leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x w -
+        (leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x w := by
   have hsub : (fun b : M => A b - B b) =
       (fun b : M => A b) + (fun b : M => ((-1 : ℝ) • B) b) := by
     funext b
     rw [Pi.add_apply, ContMDiffSection.coe_smul, Pi.smul_apply, neg_one_smul,
       sub_eq_add_neg]
-  have hadd := (LeviCivita (I := I) g₀).isCovariantDerivativeOnUniv.add
+  have hadd := (leviCivitaConnection (I := I) g₀).isCovariantDerivativeOnUniv.add
     (σ := fun b : M => A b) (σ' := fun b : M => ((-1 : ℝ) • B) b) (x := x)
     (A.mdifferentiableAt (x := x)) (((-1 : ℝ) • B).mdifferentiableAt (x := x))
-  have hsmul := (LeviCivita (I := I) g₀).isCovariantDerivativeOnUniv.smul_const
+  have hsmul := (leviCivitaConnection (I := I) g₀).isCovariantDerivativeOnUniv.smul_const
     (σ := fun b : M => B b) (a := (-1 : ℝ)) (x := x) (B.mdifferentiableAt (x := x))
   have hcoe : (fun b : M => ((-1 : ℝ) • B) b) = (-1 : ℝ) • (fun b : M => B b) := by
     funext b
@@ -647,7 +656,7 @@ omit [SigmaCompactSpace M] in
 private lemma palatiniWEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ gc : SmoothRiemannianMetric I M)
     (x : M) (w : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ gc x w =
-      (LeviCivita (I := I) g₀).toFun
+      (leviCivitaConnection (I := I) g₀).toFun
           (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w +
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -658,8 +667,9 @@ private lemma palatiniWEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ gc :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) (x := x)
     (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯).mdifferentiableAt w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hcd
   have hEndo : deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ gc x w =
-      (LeviCivita (I := I) g₁).toFun
+      (leviCivitaConnection (I := I) g₁).toFun
         (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gc :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w := rfl
   rw [hEndo, hcd]
@@ -671,18 +681,18 @@ omit [SigmaCompactSpace M] in
 private lemma palatiniWEndo_sub_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (w : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w =
-      (LeviCivita (I := I) g₀).toFun
+      (leviCivitaConnection (I := I) g₀).toFun
           (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w +
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
           (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w := by
   rw [palatiniWEndo_eq_covDeriv_add_connectionDifference (I := I) (M := M) g₀ g₁ g_bg x w,
     palatiniWEndo_eq_covDeriv_add_connectionDifference (I := I) (M := M) g₀ g₁ g₀ x w]
-  have hLC : (LeviCivita (I := I) g₀).toFun
+  have hLC : (leviCivitaConnection (I := I) g₀).toFun
       (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w =
-      (LeviCivita (I := I) g₀).toFun
+      (leviCivitaConnection (I := I) g₀).toFun
           (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w -
-        (LeviCivita (I := I) g₀).toFun
+        (leviCivitaConnection (I := I) g₀).toFun
           (fun b => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x w := by
     have h := palatiniLeviCivita_toFun_sub (I := I) (M := M) g₀

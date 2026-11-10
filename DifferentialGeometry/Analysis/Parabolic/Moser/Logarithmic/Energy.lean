@@ -143,7 +143,7 @@ theorem log_supersolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_log (I := I)
-    (LeviCivita (I := I) g) g
+    (leviCivitaConnection (I := I) g) g
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -156,9 +156,9 @@ theorem log_supersolution
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g logut.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g
+    change laplacian (leviCivitaConnection (I := I) g) g
         (fun y : M => Real.log (u t y)) x =
-      (u t x)⁻¹ * laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x -
+      (u t x)⁻¹ * laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x -
         (u t x ^ 2)⁻¹ *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)

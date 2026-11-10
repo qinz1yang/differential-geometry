@@ -36,7 +36,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_of_metricFamilySmo
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (spacetimeSlab (M := M) T))
@@ -70,7 +70,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_positive_of_metric
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (spacetimeSlab (M := M) T))
@@ -105,7 +105,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_potential_of_
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (V : Real → M → Real) (L : Real)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -141,7 +141,7 @@ theorem scalar_strong_maximum_principle_with_potential_positive_of_metricFamilyS
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (V : Real → M → Real) (L : Real)
     (u : Real → M → Real)
     (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
@@ -178,7 +178,7 @@ theorem scalar_strong_maximum_principle_with_drift_and_potential_of_metricFamily
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : Real → (x : M) → TangentSpace I x)
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
@@ -221,7 +221,7 @@ theorem scalar_strong_maximum_principle_with_drift_and_potential_positive_of_met
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : Real → (x : M) → TangentSpace I x)
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
@@ -265,7 +265,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_of_metr
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : Real → (x : M) → TangentSpace I x)
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →
@@ -306,7 +306,7 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_positiv
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : Real → (x : M) → TangentSpace I x)
     (hdrift : ∀ (rho : M → Real),
       ContMDiff I 𝓘(Real, Real) ∞ rho →

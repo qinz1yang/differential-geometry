@@ -40,7 +40,7 @@ theorem nonempty_parabolicUpperSupportAt_lowerKyFanSum_of_evolution
     (x : M) (hx : I.IsInteriorPoint x)
     (X : ℝ → (y : M) → TangentSpace I y)
     (reaction : V x →L[ℝ] V x) (hreaction : reaction.IsPositive)
-    (hGconn : G.connection t = LeviCivita (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (G.metric t))
     (hAt : DifferentiableAt ℝ (fun q => A q x) t)
     (hevolution : deriv (fun q => A q x) t =
       rawBundleEndomorphismConnLap (G.metric t) cov (fun y => A t y) x +

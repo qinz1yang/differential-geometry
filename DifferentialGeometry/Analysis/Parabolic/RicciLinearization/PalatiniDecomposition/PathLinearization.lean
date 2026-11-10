@@ -86,6 +86,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffPathLinearization (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 section NormedLinearizedKoszulCovector
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -226,12 +231,12 @@ lemma inner_linearizedConnSharp (g' : SmoothRiemannianMetric I M) (S : SmoothCcT
 
 def covDerivLinearizedConn (g' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g' 0 2)
     (X Y Z : Π b : M, TangentSpace I b) (x : M) : TangentSpace I x :=
-  (LeviCivita (I := I) g').toFun
+  (leviCivitaConnection (I := I) g').toFun
       (fun b : M => linearizedConnSharp (I := I) g' S b (Z b) (Y b)) x (X x)
     - linearizedConnSharp (I := I) g' S x (Z x)
-        (covApply (LeviCivita (I := I) g') X Y x)
+        (covApply (leviCivitaConnection (I := I) g') X Y x)
     - linearizedConnSharp (I := I) g' S x
-        (covApply (LeviCivita (I := I) g') X Z x) (Y x)
+        (covApply (leviCivitaConnection (I := I) g') X Z x) (Y x)
 
 section NormedRealizedVelocity
 
@@ -388,8 +393,9 @@ private lemma metricDiffCovDeriv_metricPerturbationPath_affine
     show (fun b : M => gT.inner b (Y b) (Z b)) = FT from hFT.symm,
     show (fun b : M => gT'.inner b (Y b) (Z b)) = FT' from hFT'.symm]
   rw [hmfapp]
-  rw [hval ((LeviCivita (I := I) gs0).toFun (fun b => Y b) x (X x)) (Z x),
-    hval (Y x) ((LeviCivita (I := I) gs0).toFun (fun b => Z b) x (X x))]
+  simp only [LeviCivita_eq_leviCivitaConnection]
+  rw [hval ((leviCivitaConnection (I := I) gs0).toFun (fun b => Y b) x (X x)) (Z x),
+    hval (Y x) ((leviCivitaConnection (I := I) gs0).toFun (fun b => Z b) x (X x))]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -680,7 +686,7 @@ private lemma continuousAt_leviCivita_toFun_slice
       ((Set.univ : Set M) ×ˢ S))
     (x : M) (e : TangentSpace I x) :
     ContinuousAt (fun s : ℝ =>
-      (LeviCivita (I := I) g').toFun (fun b : M => Φ (b, s)) x e) s₀ := by
+      (leviCivitaConnection (I := I) g').toFun (fun b : M => Φ (b, s)) x e) s₀ := by
   classical
   set xhat : E := extChartAt I x x with hxhat
   set F : ℝ × E → E := fun q =>
@@ -751,12 +757,14 @@ private lemma continuousAt_leviCivita_toFun_slice
     exact contMDiffAt_iff_contDiffAt.mp hfib'
   set u₀ : E := trivToE (I := I) x x e with hu₀
   have hkey : ∀ᶠ s in 𝓝 s₀,
-      (LeviCivita (I := I) g').toFun (fun b : M => Φ (b, s)) x e =
+      (leviCivitaConnection (I := I) g').toFun (fun b : M => Φ (b, s)) x e =
         trivFromE (I := I) x x
           ((fderiv ℝ (fun y : E => F (s, y)) xhat) u₀
             + christoffelCorrection (I := I) g' x x (F (s, xhat)) e) := by
     filter_upwards [hSopen.mem_nhds hs₀S] with s hs
-    rw [LeviCivita_chart_apply (I := I) g' x hgood (hσMD hs) e]
+    have hchart := LeviCivita_chart_apply (I := I) g' x hgood (hσMD hs) e
+    simp only [LeviCivita_eq_leviCivitaConnection] at hchart
+    rw [hchart]
     rw [chartLeviCivita_apply (I := I) g' x (fun b : M => Φ (b, s)) hgood e]
     have hfun_eq : (chartESectionRepr (I := I) x (fun b : M => Φ (b, s)) ∘
         (extChartAt I x).symm) = fun y : E => F (s, y) := rfl
@@ -932,18 +940,18 @@ private def covDerivSharp
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s₀ s : ℝ) (X Y Z : Π b : M, TangentSpace I b) : TangentSpace I x :=
-  (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
+  (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
       (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s Y Z) x (X x)
     - DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
         (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) x (Z x)
-          (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)) X Y x))
+          (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)) X Y x))
     - DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
         (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) x
-          (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)) X Z x) (Y x))
+          (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)) X Z x) (Y x))
 
 private def slopeCore
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -1026,21 +1034,21 @@ private lemma covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDer
   have hexpand : covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (fun b => X b) (fun b => Y b) (fun b => Z b) x =
-      (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
-          (diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
-            (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+      (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
+          (diffSec (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
+            (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
             (fun b => Y b) (fun b => Z b)) x (X x)
         - RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x (Z x)
-            (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
+            (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
               (fun b => X b) (fun b => Y b) x)
         - RicciFlow.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x
-            (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
+            (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
               (fun b => X b) (fun b => Z b) x) (Y x) := rfl
   rw [hexpand]
-  have hdiffSec : diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
-      (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+  have hdiffSec : diffSec (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
+      (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
       (fun b => Y b) (fun b => Z b) =
       (s - s₀) • linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
         (fun b => Y b) (fun b => Z b) := by
@@ -1055,18 +1063,18 @@ private lemma covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDer
           b)) x :=
     ((sharpPsiField_contMDiff (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs₀ s Y Z)
       x).mdifferentiableAt (by simp)
-  have hsmul := (LeviCivita (I := I)
+  have hsmul := (leviCivitaConnection (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).isCovariantDerivativeOnUniv.smul_const
     (σ := linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s (fun b => Y b) (fun b => Z b))
     (x := x) (s - s₀) hσ (Set.mem_univ x)
   rw [hsmul, smul_apply]
   rw [connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       hs₀mem hs x (Z x)
-      (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
+      (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
         (fun b => X b) (fun b => Y b) x),
     connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       hs₀mem hs x
-      (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
+      (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
         (fun b => X b) (fun b => Z b) x) (Y x)]
   rw [covDerivSharp]
   rw [smul_sub, smul_sub]
@@ -1135,16 +1143,16 @@ private lemma pathValue_sub_eq_mul_slopeCore
       RicciFlow.DeTurck.connectionDifference (I := I)
         (gpath)
         (gbase) x
-        (diffSec (LeviCivita (I := I) (gbase))
-          (LeviCivita (I := I) (gpath)) Y Z x) e =
+        (diffSec (leviCivitaConnection (I := I) (gbase))
+          (leviCivitaConnection (I := I) (gpath)) Y Z x) e =
       (s - s₀) • ((s - s₀) •
         DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
           (gpath) x
           (linearizedKoszulCovec (I := I) (gbase)
             (velocity) x
             (sharp Y Z x) e)) := by
-    have h1 : diffSec (LeviCivita (I := I) (gbase))
-        (LeviCivita (I := I) (gpath)) Y Z x =
+    have h1 : diffSec (leviCivitaConnection (I := I) (gbase))
+        (leviCivitaConnection (I := I) (gpath)) Y Z x =
         (s - s₀) • sharp Y Z x :=
       connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
         hs₀mem hsmem x (Z x) (Y x)
@@ -1152,6 +1160,7 @@ private lemma pathValue_sub_eq_mul_slopeCore
     exact congrArg (fun u : TangentSpace I x => (s - s₀) • u)
       (connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
         hs₀mem hsmem x (sharp Y Z x) e)
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hA, hB, hQ, hQ]
   rw [show ∀ (A B qa qb : TangentSpace I x),
       ((s - s₀) • A - (s - s₀) • B) + ((s - s₀) • ((s - s₀) • qa) - (s - s₀) • ((s - s₀) • qb))
@@ -1179,11 +1188,11 @@ private lemma slopeCore_tendsto
       smoothExtensionTangent_contMDiff (I := I) x w⟩ with hWf
   have hterm1 : ∀ (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (e : TangentSpace I x),
       Filter.Tendsto (fun s : ℝ =>
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
+        (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
           (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s (fun b => Y b) (fun b => Z b)) x
             e)
         (𝓝 s₀)
-        (𝓝 ((LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
+        (𝓝 ((leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)).toFun
           (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s₀ (fun b => Y b) (fun b => Z b)) x
             e)) := by
     intro Y Z e

@@ -45,6 +45,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffRicciContractionKernel (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_addsub4_le (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (x : M) (u v w z : TensorRSSpace r s I x) :
@@ -111,14 +116,15 @@ private lemma palatiniBackgroundRTermWeight_toModel (g₀ : SmoothRiemannianMetr
         Tensor0SSpace.toModel D
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₀ x e x), m 1] *
-          g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
+          g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3)))
             (smoothOrthoFrame (I := I) g₀ x e x) := by
   rw [backgroundRiemannCommWeightKernel_eq]
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply,
-    tangentSpaceModelContinuousLinearEquiv_symm_apply] using
+    tangentSpaceModelContinuousLinearEquiv_symm_apply,
+    LeviCivita_eq_leviCivitaConnection] using
     bgRTermWeight_toModel (I := I) (M := M) g₀ x D m
 
 set_option backward.isDefEq.respectTransparency false in
@@ -171,12 +177,13 @@ private lemma palatiniRicciContractionWeights_unitModel_eq_kernel (g₀ : Smooth
         (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S +
           palatiniRicciContractionWeightB (I := I) (M := M) g₀ S) x
         ![(v0 : E), (v1 : E), (p : E), (q : E)] =
-      smoothCcTensorBilinForm (I := I) g₀ S x (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1 +
+      smoothCcTensorBilinForm (I := I) g₀ S x (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p q) v1 +
         smoothCcTensorBilinForm (I := I) g₀ S x q
-          (riemannOp (LeviCivita (I := I) g₀) x v0 p v1) := by
+          (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p v1) := by
   rw [palatiniRicciContractionWeightA_eq, palatiniRicciContractionWeightB_eq]
-  exact DifferentialGeometry.Geometry.Operator.ricciContractionWeights_unitModel_eq_riemannKernel
-    (I := I) (M := M) g₀ S x p q v0 v1
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    DifferentialGeometry.Geometry.Operator.ricciContractionWeights_unitModel_eq_riemannKernel
+      (I := I) (M := M) g₀ S x p q v0 v1
 
 set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in
@@ -250,6 +257,7 @@ lemma palatiniRicciContraction_eq_decomposition (g₀ g₁ : SmoothRiemannianMet
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)
   have hkernel := ricciContractionKernelBilin_apply (I := I) g₀ S x
     (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) v0 v1
+  simp only [LeviCivita_eq_leviCivitaConnection] at hkernel
   with_unfolding_all
     change
       D.toModel
@@ -284,12 +292,12 @@ lemma palatiniRicciContraction_eq_decomposition (g₀ g₁ : SmoothRiemannianMet
         tangentSpaceModelContinuousLinearEquiv (I := I) x
           (smoothOrthoFrame (I := I) g₁ x b x)] =
       smoothCcTensorBilinForm (I := I) g₀ S x
-          (riemannOp (LeviCivita (I := I) g₀) x v0
+          (riemannOp (leviCivitaConnection (I := I) g₀) x v0
             (smoothOrthoFrame (I := I) g₁ x a x)
             (smoothOrthoFrame (I := I) g₁ x b x)) v1 +
         smoothCcTensorBilinForm (I := I) g₀ S x
           (smoothOrthoFrame (I := I) g₁ x b x)
-          (riemannOp (LeviCivita (I := I) g₀) x v0
+          (riemannOp (leviCivitaConnection (I := I) g₀) x v0
             (smoothOrthoFrame (I := I) g₁ x a x) v1) := by
     have h := palatiniRicciContractionWeights_unitModel_eq_kernel g₀ S x
       (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)

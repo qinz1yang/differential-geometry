@@ -66,10 +66,10 @@ private def globalStrongStaticMetricFamily
     (g : SmoothRiemannianMetric I M) :
     MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun _ => g
-  connection := fun _ => LeviCivita (I := I) g
+  connection := fun _ => leviCivitaConnection (I := I) g
   metricCompatible := by
     intro t
-    simpa [LeviCivita] using
+    simpa using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
 
 private def shiftedStrongMetricFamily

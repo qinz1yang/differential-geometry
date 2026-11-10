@@ -40,6 +40,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffKoszulResidual (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 def koszulCovGradRaw (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) :
     SmoothCcTensor g₀ 0 3 :=
   (1 / 2 : ℝ) •
@@ -58,7 +63,7 @@ private lemma unitModel_covGrad_eq_totalNabla
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) =
       Tensor0SSpace.toModel
         (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-          2 (LeviCivita (I := I) g)
+          2 (leviCivitaConnection (I := I) g)
           (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -82,14 +87,14 @@ private lemma unitModel_covGrad_eq_totalNabla
     (X.contMDiff.contMDiffAt).mdifferentiableAt (by simp)
   have hsplit :=
     DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
-      (I := I) (M := M) 0 2 (LeviCivita (I := I) g) (fun y => S.toSection y)
+      (I := I) (M := M) 0 2 (leviCivitaConnection (I := I) g) (fun y => S.toSection y)
       (fun y => unitZeroSec (I := I) (M := M) y)
       X hτ hunit hV
   rw [hXx] at hsplit
   rw [show DifferentialGeometry.Tensor0SNabla.tensor0SCovariantDerivative I M 0
-        (LeviCivita (I := I) g) (fun y => unitZeroSec (I := I) (M := M) y) x v0 = 0 from
+        (leviCivitaConnection (I := I) g) (fun y => unitZeroSec (I := I) (M := M) y) x v0 = 0 from
       DifferentialGeometry.Tensor0SNabla.tensor0SCovariantDerivative_unitZero_eq_zero
-        (I := I) (M := M) (LeviCivita (I := I) g) x v0] at hsplit
+        (I := I) (M := M) (leviCivitaConnection (I := I) g) x v0] at hsplit
   rw [map_zero, sub_zero] at hsplit
   rw [unitModel, covGrad_toSection_apply_eval (I := I) (M := M) g 0 2 S x
     (unitTensor (I := I) (M := M) x) m]
@@ -99,12 +104,12 @@ private lemma unitModel_covGrad_eq_totalNabla
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
         DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative I M 0 2
-          (LeviCivita (I := I) g) (fun y => S.toSection y) x v0)
+          (leviCivitaConnection (I := I) g) (fun y => S.toSection y) x v0)
         (unitZeroSec (I := I) (M := M) x))
       (fun i => e (Fin.tail v i)) =
     Tensor0SSpace.toModel
       (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-        2 (LeviCivita (I := I) g)
+        2 (leviCivitaConnection (I := I) g)
         (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)
       (fun i => e (v i))
   rw [hsplit]
@@ -117,11 +122,14 @@ private lemma unitModel_covGrad_eq_totalNabla
     rw [Tensor0SSpace.eval_eq]
     rw [show v0 = X x from hXx.symm]
     rw [Tensor0SBundle.totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) 2 (LeviCivita (I := I) g) X
+      (I := I) (M := M) 2 (leviCivitaConnection (I := I) g) X
       (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x (Fin.tail v)]
-  rw [DifferentialGeometry.Geometry.Connection.nabla0SFun_eq_tensor0SCovariantDerivative
-    (I := I) (g := g) (s := 2) (X := X)
-    (α := TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) (x := x)]
+  have hnabla :=
+    DifferentialGeometry.Geometry.Connection.nabla0SFun_eq_tensor0SCovariantDerivative
+      (I := I) (g := g) (s := 2) (X := X)
+      (α := TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) (x := x)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hnabla
+  rw [hnabla]
   have hunitOne : ∀ y : M,
       unitZeroSec (I := I) (M := M) y =
         Tensor0SBundle.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
@@ -136,7 +144,7 @@ private lemma unitModel_covGrad_eq_totalNabla_model
     unitModel (I := I) (M := M) g 3 (covGrad (I := I) (M := M) g 0 2 S) x m =
       Tensor0SSpace.toModel
         (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-          2 (LeviCivita (I := I) g)
+          2 (leviCivitaConnection (I := I) g)
           (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x) m := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   let v : Fin 3 → TangentSpace I x := fun i => e.symm (m i)

@@ -64,7 +64,7 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
     (hq_space : ∀ t, t ∈ Ioo 0 T → ContMDiff I 𝓘(Real, Real) 2 (q t))
     (hq_time : ∀ t, t ∈ Ioo 0 T → ∀ x, DifferentiableAt Real (fun s => q s x) t)
     (hineq : ∀ t (_ht : t ∈ Ioo 0 T) (x : M),
-      deriv (fun s => q s x) t - laplacian (LeviCivita g) g (q t) x ≤
+      deriv (fun s => q s x) t - laplacian (leviCivitaConnection g) g (q t) x ≤
         2 * g.inner x (gradientFun g (f t) x) (gradientFun g (q t) x) -
           (2 / (Module.finrank Real E : Real)) * (q t x) ^ 2) :
     ∀ t, t ∈ Ioo 0 T → ∀ x, q t x ≤
@@ -175,16 +175,16 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
       exact h
     rw [hHdef, hsub, hscaled, gradientFun_const, sub_zero] at hgradH
     exact (smul_eq_zero.mp hgradH).resolve_left (ne_of_gt hspos)
-  have hlapH : laplacian (LeviCivita g) g (H s) y =
-      s * laplacian (LeviCivita g) g (q s) y := by
+  have hlapH : laplacian (leviCivitaConnection g) g (H s) y =
+      s * laplacian (leviCivitaConnection g) g (q s) y := by
     have hHdef : H s = fun z : M => s * q s z - (n / 2 + eps * s) := rfl
-    have hsub := laplacian_sub_const (I := I) (LeviCivita g) g
+    have hsub := laplacian_sub_const (I := I) (leviCivitaConnection g) g
       (f := fun z : M => s * q s z) (n / 2 + eps * s)
       (fun z => mdifferentiableAt_const.mul (hqmd z)) y
-    have hsmul := laplacian_const_smul (I := I) (LeviCivita g) g s
+    have hsmul := laplacian_const_smul (I := I) (leviCivitaConnection g) g s
       (f := q s) hqmd hqgrad
-    change laplacian (LeviCivita g) g (fun z : M => s * q s z) y =
-      s * laplacian (LeviCivita g) g (q s) y at hsmul
+    change laplacian (leviCivitaConnection g) g (fun z : M => s * q s z) y =
+      s * laplacian (leviCivitaConnection g) g (q s) y at hsmul
     rw [hHdef, hsub]
     exact hsmul
   have hmin : IsLocalMin (fun z : M => -H s z) y := hspatial.neg
@@ -205,20 +205,20 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
         TotalSpace.mk' E z (-gradientFun g (H s) z)
       rw [hz]
     exact (mdifferentiableAt_neg_section hHgrad).congr_of_eventuallyEq htotal
-  have hlapneg : 0 ≤ laplacian (LeviCivita g) g (fun z : M => -H s z) y :=
+  have hlapneg : 0 ≤ laplacian (leviCivitaConnection g) g (fun z : M => -H s z) y :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible (I := I)
-      (LeviCivita g) g (LeviCivita_isMetricCompatible g) hmin hHnegmd
+      (leviCivitaConnection g) g (LeviCivita_isMetricCompatible g) hmin hHnegmd
       hHnegnear hHneggrad
   have hnegfun : (fun z : M => -H s z) = (-1 : Real) • H s := by
     funext z
     exact (neg_one_smul Real (H s z)).symm
-  have hlapneg' : laplacian (LeviCivita g) g (fun z : M => -H s z) y =
-      -laplacian (LeviCivita g) g (H s) y := by
+  have hlapneg' : laplacian (leviCivitaConnection g) g (fun z : M => -H s z) y =
+      -laplacian (leviCivitaConnection g) g (H s) y := by
     rw [hnegfun]
-    have h := laplacian_const_smul (I := I) (LeviCivita g) g (-1)
+    have h := laplacian_const_smul (I := I) (leviCivitaConnection g) g (-1)
       (f := H s) (fun z => hHslice.mdifferentiable (by norm_num) z) hHgrad
     simpa only [neg_one_mul] using h
-  have hlapHnonpos : laplacian (LeviCivita g) g (H s) y ≤ 0 := by
+  have hlapHnonpos : laplacian (leviCivitaConnection g) g (H s) y ≤ 0 := by
     rw [hlapneg'] at hlapneg
     linarith
   have hqineq := hineq s hreg y
@@ -226,7 +226,7 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
     rw [hgradq]
     simp
   have hdq : deriv (fun r : Real => q r y) s -
-      laplacian (LeviCivita g) g (q s) y ≤
+      laplacian (leviCivitaConnection g) g (q s) y ≤
       -((2 / n) * (q s y) ^ 2) := by
     simpa only [hgradinner, mul_zero, zero_sub] using hqineq
   have hqdiff : DifferentiableAt Real (fun r : Real => q r y) s :=
@@ -267,10 +267,10 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
     DifferentialGeometry.Analysis.Calculus.deriv_nonneg_at_right_endpoint_of_isMaxOn_Icc
       hspos htimemax hHder'
   have hnonneg : 0 ≤ deriv (fun r : Real => H r y) s -
-      laplacian (LeviCivita g) g (H s) y := by
+      laplacian (leviCivitaConnection g) g (H s) y := by
     linarith
   have hineqH : deriv (fun r : Real => H r y) s -
-      laplacian (LeviCivita g) g (H s) y ≤
+      laplacian (leviCivitaConnection g) g (H s) y ≤
       q s y - (2 * s / n) * (q s y) ^ 2 - eps := by
     rw [hHder.deriv, hlapH]
     have hmul := mul_le_mul_of_nonneg_left hdq hspos.le

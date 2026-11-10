@@ -36,6 +36,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance leviCivitaConnection_contMDiffResidualRicciContraction (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 def ricciContractionKernelBilin (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (p q : TangentSpace I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -44,22 +48,22 @@ def ricciContractionKernelBilin (g₀ : SmoothRiemannianMetric I M) (S : SmoothC
     { toFun := fun v0 =>
         (-(1 / 2) : ℝ) •
           (smoothCcTensorBilinForm (I := I) g₀ S x
-              (riemannOp (LeviCivita (I := I) g₀) x v0 p q)
+              (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p q)
             + (smoothCcTensorBilinForm (I := I) g₀ S x q).comp
-                (riemannOp (LeviCivita (I := I) g₀) x v0 p))
+                (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p))
       map_add' := fun v0 v0' => by
-        rw [show riemannOp (LeviCivita (I := I) g₀) x (v0 + v0') =
-            riemannOp (LeviCivita (I := I) g₀) x v0 +
-              riemannOp (LeviCivita (I := I) g₀) x v0' from
-          (riemannOp (LeviCivita (I := I) g₀) x).map_add v0 v0']
+        rw [show riemannOp (leviCivitaConnection (I := I) g₀) x (v0 + v0') =
+            riemannOp (leviCivitaConnection (I := I) g₀) x v0 +
+              riemannOp (leviCivitaConnection (I := I) g₀) x v0' from
+          (riemannOp (leviCivitaConnection (I := I) g₀) x).map_add v0 v0']
         simp only [add_apply, map_add, ContinuousLinearMap.comp_add,
           smul_add]
         abel
       map_smul' := fun c v0 => by
         rw [RingHom.id_apply,
-          show riemannOp (LeviCivita (I := I) g₀) x (c • v0) =
-            c • riemannOp (LeviCivita (I := I) g₀) x v0 from
-          (riemannOp (LeviCivita (I := I) g₀) x).map_smul c v0]
+          show riemannOp (leviCivitaConnection (I := I) g₀) x (c • v0) =
+            c • riemannOp (leviCivitaConnection (I := I) g₀) x v0 from
+          (riemannOp (leviCivitaConnection (I := I) g₀) x).map_smul c v0]
         simp only [smul_apply, map_smul, ContinuousLinearMap.comp_smul]
         rw [← smul_add, smul_comm] }
 
@@ -71,9 +75,9 @@ omit [SigmaCompactSpace M] in
     ricciContractionKernelBilin (I := I) g₀ S x p q v0 v1 =
       (-(1 / 2) : ℝ) *
         (smoothCcTensorBilinForm (I := I) g₀ S x
-            (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1
+            (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p q) v1
           + smoothCcTensorBilinForm (I := I) g₀ S x q
-              (riemannOp (LeviCivita (I := I) g₀) x v0 p v1)) := by
+              (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p v1)) := by
   rw [ricciContractionKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, smul_apply, add_apply,
     ContinuousLinearMap.comp_apply, smul_eq_mul]
@@ -84,9 +88,9 @@ def frameRicciContractionKernel (g₀ : SmoothRiemannianMetric I M) (S : SmoothC
   (-(1 / 2) : ℝ) •
     ((ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x) ℝ
         ((smoothCcTensorBilinForm (I := I) g₀ S x).flip v1)).comp
-        (riemannOp (LeviCivita (I := I) g₀) x v0)
+        (riemannOp (leviCivitaConnection (I := I) g₀) x v0)
       + (smoothCcTensorBilinForm (I := I) g₀ S x).flip.comp
-          ((riemannOp (LeviCivita (I := I) g₀) x v0).flip v1))
+          ((riemannOp (leviCivitaConnection (I := I) g₀) x v0).flip v1))
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -180,24 +184,24 @@ theorem ricciContractionKernelBilin_homSection_contMDiff (g₀ : SmoothRiemannia
   intro W
   have hs1 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => smoothCcTensorBilinForm (I := I) g₀ S x
-        (riemannSec (LeviCivita (I := I) g₀) V0 p q x) (W x)) :=
+        (riemannSec (leviCivitaConnection (I := I) g₀) V0 p q x) (W x)) :=
     ccTensorBilin_scalar_contMDiff (I := I) g₀ S
-      ⟨fun b => riemannSec (LeviCivita (I := I) g₀) V0 p q b,
-        riemannSec_contMDiff (cov := LeviCivita (I := I) g₀) V0.contMDiff hp hq⟩
+      ⟨fun b => riemannSec (leviCivitaConnection (I := I) g₀) V0 p q b,
+        riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g₀) V0.contMDiff hp hq⟩
       ⟨fun b => W b, W.contMDiff⟩
   have hs2 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => smoothCcTensorBilinForm (I := I) g₀ S x (q x)
-        (riemannSec (LeviCivita (I := I) g₀) V0 p W x)) :=
+        (riemannSec (leviCivitaConnection (I := I) g₀) V0 p W x)) :=
     ccTensorBilin_scalar_contMDiff (I := I) g₀ S
       ⟨fun b => q b, hq⟩
-      ⟨fun b => riemannSec (LeviCivita (I := I) g₀) V0 p W b,
-        riemannSec_contMDiff (cov := LeviCivita (I := I) g₀) V0.contMDiff hp W.contMDiff⟩
+      ⟨fun b => riemannSec (leviCivitaConnection (I := I) g₀) V0 p W b,
+        riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g₀) V0.contMDiff hp W.contMDiff⟩
   have h_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => (-(1 / 2) : ℝ) *
         (smoothCcTensorBilinForm (I := I) g₀ S x
-            (riemannSec (LeviCivita (I := I) g₀) V0 p q x) (W x)
+            (riemannSec (leviCivitaConnection (I := I) g₀) V0 p q x) (W x)
           + smoothCcTensorBilinForm (I := I) g₀ S x (q x)
-              (riemannSec (LeviCivita (I := I) g₀) V0 p W x))) :=
+              (riemannSec (leviCivitaConnection (I := I) g₀) V0 p W x))) :=
     contMDiff_const.mul (hs1.add hs2)
   intro x
   rw [contMDiffAt_section]
@@ -206,8 +210,8 @@ theorem ricciContractionKernelBilin_homSection_contMDiff (g₀ : SmoothRiemannia
   change ricciContractionKernelBilin (I := I) g₀ S y (p y) (q y) (V0 y) (W y) =
     (trivializationAt ℝ (Bundle.Trivial M ℝ) x ⟨y, _⟩).2
   rw [ricciContractionKernelBilin_apply,
-    riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀) V0.contMDiff hp hq,
-    riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀) V0.contMDiff hp W.contMDiff]
+    riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀) V0.contMDiff hp hq,
+    riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀) V0.contMDiff hp W.contMDiff]
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] in

@@ -52,10 +52,9 @@ private def strongStaticMetricFamily
     (g : SmoothRiemannianMetric I M) :
     MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun _ => g
-  connection := fun _ => LeviCivita (I := I) g
+  connection := fun _ => leviCivitaConnection (I := I) g
   metricCompatible := by
     intro _
-    rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
     exact leviCivitaConnection_isMetricCompatible (I := I) g
 
 @[simp] private theorem strongStaticMetricFamily_metric

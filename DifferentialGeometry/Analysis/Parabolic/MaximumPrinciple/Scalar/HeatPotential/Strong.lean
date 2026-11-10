@@ -211,7 +211,7 @@ theorem heat_pot_pos_of_initial_pos_of_metricFamilySmoothOn
     (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (L : Real) (hV_lower : ∀ t ∈ Set.Icc 0 tau, ∀ x : M, L ≤ V t x)
     (y : M) :
     0 < u tau y := by
@@ -236,7 +236,7 @@ theorem heat_pos_of_initial_pos_of_metricFamilySmoothOn
     (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (y : M) :
     0 < u tau y := by
   exact heat_pot_pos_of_initial_pos_of_metricFamilySmoothOn

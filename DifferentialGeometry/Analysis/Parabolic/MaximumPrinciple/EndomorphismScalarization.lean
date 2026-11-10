@@ -41,7 +41,7 @@ theorem parabolicOperatorWithDrift_inner_endomorphism_apply_of_normal_eigenvecto
     (hx : I.IsInteriorPoint x)
     (X : Real → (y : M) → TangentSpace I y)
     {eigenvalue : Real}
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hAt : DifferentiableWithinAt Real (fun q ↦ A q x) (Icc 0 T) t)
     (hA : ((A t x : V x →L[Real] V x) : V x →ₗ[Real] V x).IsSymmetric)
     (heigen : A t x (v x) = eigenvalue • v x)
@@ -107,7 +107,7 @@ theorem derivWithin_sub_heatOperatorWithDrift_inner_endomorphism_apply_of_normal
     (hx : I.IsInteriorPoint x)
     (X : Real → (y : M) → TangentSpace I y)
     {eigenvalue : Real}
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hAt : DifferentiableAt Real (fun q ↦ A q x) t)
     (hA : ((A t x : V x →L[Real] V x) : V x →ₗ[Real] V x).IsSymmetric)
     (heigen : A t x (v x) = eigenvalue • v x)
@@ -138,7 +138,7 @@ theorem parabolicOperatorWithDrift_sum_inner_endomorphism_apply_of_normal_eigenf
     (hx : I.IsInteriorPoint x)
     (X : Real → (y : M) → TangentSpace I y)
     (eigenvalue : Fin k → Real)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hAt : DifferentiableAt Real (fun q ↦ A q x) t)
     (hA : ((A t x : V x →L[Real] V x) : V x →ₗ[Real] V x).IsSymmetric)
     (heigen : ∀ i, A t x (v i x) = eigenvalue i • v i x)

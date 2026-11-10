@@ -234,7 +234,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_me
     (hG : MetricFamilySmoothOn (I := I) (M := M) D (G.restrict D).metric)
     (hslab : Set.Icc 0 T ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : Real → (x : M) → TangentSpace I x)
     (rho : M → Real)
     (hrho : ContMDiff I (modelWithCornersSelf Real Real) ∞ rho)

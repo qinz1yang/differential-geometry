@@ -88,7 +88,7 @@ theorem rpow_subsolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_rpow (I := I)
-    (LeviCivita (I := I) g) g q
+    (leviCivitaConnection (I := I) g) g q
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -101,9 +101,9 @@ theorem rpow_subsolution
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g uqt.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g (fun y : M => u t y ^ q) x =
+    change laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y ^ q) x =
       q * u t x ^ (q - 1) *
-          laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x +
+          laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x +
         q * (q - 1) * u t x ^ (q - 2) *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)
@@ -163,7 +163,7 @@ theorem rpow_subsolution_of_supersolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_rpow (I := I)
-    (LeviCivita (I := I) g) g q
+    (leviCivitaConnection (I := I) g) g q
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -176,9 +176,9 @@ theorem rpow_subsolution_of_supersolution
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g uqt.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g (fun y : M => u t y ^ q) x =
+    change laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y ^ q) x =
       q * u t x ^ (q - 1) *
-          laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x +
+          laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x +
         q * (q - 1) * u t x ^ (q - 2) *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)
@@ -244,7 +244,7 @@ theorem rpow_supersolution_with_gradient_term
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_rpow (I := I)
-    (LeviCivita (I := I) g) g q
+    (leviCivitaConnection (I := I) g) g q
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -257,9 +257,9 @@ theorem rpow_supersolution_with_gradient_term
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g uqt.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g (fun y : M => u t y ^ q) x =
+    change laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y ^ q) x =
       q * u t x ^ (q - 1) *
-          laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x +
+          laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x +
         q * (q - 1) * u t x ^ (q - 2) *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)
@@ -464,9 +464,9 @@ theorem localized_energy_positive_rpow_of_supersolution
         (gradientFun (I := I) g cutoff.toFun x)
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ => by
-        simpa [LeviCivita] using
+        simpa using
           (leviCivitaConnection_isMetricCompatible (I := I) g) }
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞

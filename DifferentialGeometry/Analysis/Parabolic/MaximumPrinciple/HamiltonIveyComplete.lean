@@ -29,7 +29,7 @@ theorem hamilton_ivey_inequality_of_complete_endomorphism_evolution
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (R : ℝ → M → ℝ)
     {T : ℝ} (hT : 0 < T)
-    (hconn : ∀ t ∈ Ioc 0 T, G.connection t = LeviCivita (I := I) (G.metric t))
+    (hconn : ∀ t ∈ Ioc 0 T, G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hscalar : ∀ t ∈ Ioc 0 T, ∀ x, -3 ≤ t * R t x)
     (O : M)
     (χ : ℝ → M → ℝ) {K : Set M} (hK : IsCompact K)

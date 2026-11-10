@@ -166,7 +166,7 @@ theorem properCone_dualScalarization_eq_zero_of_terminal_eq_zero_of_metricFamily
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
     {x₀ : M} (hzero : dualScalarization u phi tau x₀ = 0) :
@@ -201,7 +201,7 @@ theorem properCone_mem_dualZeroFace_of_terminal_eq_zero_of_metricFamilySmoothOn
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
     {x₀ : M} (hzero : dualScalarization u phi tau x₀ = 0) :

@@ -31,7 +31,7 @@ theorem parabolicOperatorWithDrift_trace
     {T : ℝ} (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc 0 T)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hAt : DifferentiableWithinAt ℝ (fun q => A q x) (Icc 0 T) t) :
     parabolicOperatorWithDrift (I := I) G T X
       (fun q y => LinearMap.trace ℝ (V y) (A q y).toLinearMap) t x =

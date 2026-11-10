@@ -112,7 +112,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_continuous_endo
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Icc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)
@@ -176,7 +176,7 @@ theorem rank_finite_interval_partition_of_continuous_endomorphism
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Icc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov q)

@@ -521,7 +521,7 @@ theorem lowerKyFanSum_pos_on_annulus
       (Icc s t ×ˢ {x : M | r ≤ rho x ∧ rho x ≤ R}))
     (hinner : ∀ y, rho y = r → 0 < (hAsymm t y).lowerKyFanSum k)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ interior {y : M | r ≤ rho y ∧ rho y ≤ R},
       DifferentiableAt Real (fun a ↦ A a y) q)
     (hevolution : ∀ q ∈ Ioc s t,
@@ -637,7 +637,7 @@ theorem exists_lowerKyFanSum_positive_propagation_neighborhood
       ContinuousOn (fun p : Real × M =>
         heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2) (Icc s t ×ˢ Omega))
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ Omega, DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ y ∈ Omega,
       deriv (fun r ↦ A r y) q =
@@ -717,7 +717,7 @@ theorem lowerKyFanSum_pos_on_preconnected_open_set
       ContinuousOn (fun p : Real × M =>
         heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2) (Icc s t ×ˢ Omega))
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ y ∈ Omega, DifferentiableAt Real (fun r ↦ A r y) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ y ∈ Omega,
       deriv (fun r ↦ A r y) q =
@@ -770,7 +770,7 @@ theorem lowerKyFanSum_pos_at_of_local_dirichlet_solution_exists
     (hdirichlet : HasLocalScalarDirichletSolution
       (I := I) G T X s t Kset)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ z ∈ interior Kset,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ z ∈ interior Kset,
@@ -854,7 +854,7 @@ theorem finrank_range_le_at_of_local_dirichlet_solution_exists
     (hdirichlet : HasLocalScalarDirichletSolution
       (I := I) G T X s t Kset)
     (hGconn : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc s t, ∀ z ∈ interior Kset,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc s t, ∀ z ∈ interior Kset,
@@ -920,7 +920,7 @@ theorem finrank_range_le_of_local_dirichlet_solution_exists
         IsConnected (interior Kset) →
         HasLocalScalarDirichletSolution (I := I) G T X s t Kset)
     (hGconn : ∀ q ∈ Ioc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,
@@ -963,7 +963,7 @@ theorem finrank_range_le_of_local_dirichlet_solution_exists
     exact (hphiCont k hk).mono fun p hp ↦
       ⟨⟨hs.trans hp.1.1, hp.1.2.trans ht⟩, Set.mem_univ p.2⟩
   have hGconn' : ∀ q ∈ Ioc s t,
-      G.connection q = LeviCivita (I := I) (G.metric q) := by
+      G.connection q = leviCivitaConnection (I := I) (G.metric q) := by
     intro q hq
     exact hGconn q ⟨hs.trans_lt hq.1, hq.2.trans ht⟩
   have hAt' : ∀ q ∈ Ioc s t, ∀ z ∈ interior Kset,
@@ -1022,7 +1022,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_local_dirichlet
         IsConnected (interior Kset) →
         HasLocalScalarDirichletSolution (I := I) G T X s t Kset)
     (hGconn : ∀ q ∈ Ioc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,
@@ -1100,7 +1100,7 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
         heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ q ∈ Ioo 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioo 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioo 0 T, ∀ z,
@@ -1281,7 +1281,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_interior_evolution
         heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ q ∈ Ioo 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioo 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioo 0 T, ∀ z,
@@ -1364,7 +1364,7 @@ theorem finrank_range_le_at_later_time_of_interior_evolution
         heatOperatorWithDrift (I := I) G p.1 (X p.1) rho p.2)
         (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ q ∈ Ioo 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioo 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioo 0 T, ∀ z,
@@ -1432,7 +1432,7 @@ theorem lowerKyFanSum_pos_at_later_time_of_metricFamilySmoothOn
       (TotalSpace.mk' EModel p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Icc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,
@@ -1493,7 +1493,7 @@ theorem finrank_range_le_at_later_time_of_metricFamilySmoothOn
       (TotalSpace.mk' EModel p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Icc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,
@@ -1554,7 +1554,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_metricFamilySmo
       (TotalSpace.mk' EModel p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconnClosed : ∀ q ∈ Icc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ q ∈ Ioc 0 T, ∀ z,
       DifferentiableAt ℝ (fun r ↦ A r z) q)
     (hevolution : ∀ q ∈ Ioc 0 T, ∀ z,

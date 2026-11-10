@@ -32,7 +32,7 @@ theorem cutoff_hamilton_ivey_inequality_of_compact_support
     {T : ℝ}
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : ∀ t ∈ Ioc 0 T, G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : ∀ t ∈ Ioc 0 T, G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : ∀ x, Module.finrank ℝ (V x) = 3)
     (hPDE : ∀ t ∈ Ioc 0 T, ∀ x,
       letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -240,7 +240,7 @@ theorem hamilton_ivey_inequality_of_compactly_supported_cutoff
     {T : ℝ}
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : ∀ t ∈ Ioc 0 T, G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : ∀ t ∈ Ioc 0 T, G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : ∀ x, Module.finrank ℝ (V x) = 3)
     (hPDE : ∀ t ∈ Ioc 0 T, ∀ x,
       letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x

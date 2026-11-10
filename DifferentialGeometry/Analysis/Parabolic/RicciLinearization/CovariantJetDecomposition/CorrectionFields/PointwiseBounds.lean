@@ -90,6 +90,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance leviCivitaConnection_contMDiffPointwiseBounds (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
+
 local instance PointwiseBounds.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
     [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
@@ -397,7 +402,7 @@ def backgroundRiemannKernelBilin (g₀ : SmoothRiemannianMetric I M) (x : M)
   (ContinuousLinearMap.compL ℝ (TangentSpace I x) (TangentSpace I x) ℝ
       (((DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)).symm
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)).flip p)).comp
-    (riemannOp (LeviCivita (I := I) g₀) x p)
+    (riemannOp (leviCivitaConnection (I := I) g₀) x p)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -406,12 +411,12 @@ omit [SigmaCompactSpace M] in
     (p : TangentSpace I x) (D : Tensor0SSpace 2 I x) (v0 v1 : TangentSpace I x) :
     backgroundRiemannKernelBilin (I := I) g₀ x p D v0 v1 =
       Tensor0SSpace.eval D
-        ![riemannOp (LeviCivita (I := I) g₀) x p v0 v1, p] := by
+        ![riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1, p] := by
   rw [backgroundRiemannKernelBilin, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
   exact DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply (TangentSpace I x)
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)
-    (riemannOp (LeviCivita (I := I) g₀) x p v0 v1) p
+    (riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1) p
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -463,7 +468,7 @@ omit [SigmaCompactSpace M] in
     (v : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.eval (backgroundRiemannSummandFib (I := I) g₀ x p D) v =
       Tensor0SSpace.eval D
-        ![riemannOp (LeviCivita (I := I) g₀) x p (v 0) (v 1), p] := by
+        ![riemannOp (leviCivitaConnection (I := I) g₀) x p (v 0) (v 1), p] := by
   rw [backgroundRiemannSummandFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
   change (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)
@@ -478,7 +483,7 @@ omit [SigmaCompactSpace M] in
     Tensor0SSpace.toModel (backgroundRiemannSummandFib (I := I) g₀ x p D) v =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (riemannOp (LeviCivita (I := I) g₀) x p
+            (riemannOp (leviCivitaConnection (I := I) g₀) x p
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))),
           tangentSpaceModelContinuousLinearEquiv (I := I) x p] := by
@@ -502,7 +507,7 @@ theorem backgroundRiemannBiContrFibFixedFrame_toModel (g₀ : SmoothRiemannianMe
       ∑ c : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (riemannOp (LeviCivita (I := I) g₀) x (B c x)
+              (riemannOp (leviCivitaConnection (I := I) g₀) x (B c x)
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))),
             tangentSpaceModelContinuousLinearEquiv (I := I) x (B c x)] := by
@@ -522,7 +527,7 @@ theorem backgroundRiemannBiContrFibFixedFrame_eval (g₀ : SmoothRiemannianMetri
     Tensor0SSpace.eval (backgroundRiemannBiContrFibFixedFrame (I := I) g₀ B x D) v =
       ∑ c : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval D
-          ![riemannOp (LeviCivita (I := I) g₀) x (B c x) (v 0) (v 1), B c x] := by
+          ![riemannOp (leviCivitaConnection (I := I) g₀) x (B c x) (v 0) (v 1), B c x] := by
   rw [backgroundRiemannBiContrFibFixedFrame, sum_apply]
   change Tensor0SSpace.eval
     (∑ c : Fin (Module.finrank ℝ E),
@@ -552,14 +557,14 @@ theorem backgroundRiemannKernelBilin_homSection_contMDiff (g₀ : SmoothRiemanni
     (φ := fun x : M => backgroundRiemannKernelBilin (I := I) g₀ x (p x) (Y x) (V0 x))
   intro W
   have hRsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (LeviCivita (I := I) g₀) p V0 W b)) :=
-    riemannSec_contMDiff (cov := LeviCivita (I := I) g₀) hp V0.contMDiff W.contMDiff
+      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g₀) p V0 W b)) :=
+    riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g₀) hp V0.contMDiff W.contMDiff
   have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => Tensor0SSpace.toModel (Y x)
-        ![(riemannSec (LeviCivita (I := I) g₀) p V0 W x : E), (p x : E)]) := by
+        ![(riemannSec (leviCivitaConnection (I := I) g₀) p V0 W x : E), (p x : E)]) := by
     have h := TensorMultilinear.contMDiff_section_apply (n := 2)
       (fun b => Y b) Y.contMDiff
-      (![fun z => riemannSec (LeviCivita (I := I) g₀) p V0 W z, fun z => p z])
+      (![fun z => riemannSec (leviCivitaConnection (I := I) g₀) p V0 W z, fun z => p z])
       (by
         intro i
         fin_cases i
@@ -577,7 +582,7 @@ theorem backgroundRiemannKernelBilin_homSection_contMDiff (g₀ : SmoothRiemanni
   change backgroundRiemannKernelBilin (I := I) g₀ y (p y) (Y y) (V0 y) (W y) =
     (trivializationAt ℝ (Bundle.Trivial M ℝ) x ⟨y, _⟩).2
   rw [backgroundRiemannKernelBilin_apply,
-    riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀) hp V0.contMDiff W.contMDiff]
+    riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀) hp V0.contMDiff W.contMDiff]
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -656,18 +661,18 @@ def backgroundRiemannTraceKernel (g₀ : SmoothRiemannianMetric I M) (x : M)
     { toFun := fun p =>
         ((DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)).symm
           (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D))
-          (riemannOp (LeviCivita (I := I) g₀) x p v0 v1)
+          (riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1)
       map_add' := fun p p' => by
-        have hr : riemannOp (LeviCivita (I := I) g₀) x (p + p') v0 v1 =
-            riemannOp (LeviCivita (I := I) g₀) x p v0 v1 +
-              riemannOp (LeviCivita (I := I) g₀) x p' v0 v1 := by
-          rw [(riemannOp (LeviCivita (I := I) g₀) x).map_add p p',
+        have hr : riemannOp (leviCivitaConnection (I := I) g₀) x (p + p') v0 v1 =
+            riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1 +
+              riemannOp (leviCivitaConnection (I := I) g₀) x p' v0 v1 := by
+          rw [(riemannOp (leviCivitaConnection (I := I) g₀) x).map_add p p',
             add_apply, add_apply]
         rw [hr, map_add]
       map_smul' := fun c p => by
-        have hr : riemannOp (LeviCivita (I := I) g₀) x (c • p) v0 v1 =
-            c • riemannOp (LeviCivita (I := I) g₀) x p v0 v1 := by
-          rw [(riemannOp (LeviCivita (I := I) g₀) x).map_smul c p,
+        have hr : riemannOp (leviCivitaConnection (I := I) g₀) x (c • p) v0 v1 =
+            c • riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1 := by
+          rw [(riemannOp (leviCivitaConnection (I := I) g₀) x).map_smul c p,
             smul_apply, smul_apply]
         rw [hr, map_smul, RingHom.id_apply] }
 
@@ -678,12 +683,12 @@ theorem backgroundRiemannTraceKernel_apply (g₀ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 2 I x) (v0 v1 p q : TangentSpace I x) :
     backgroundRiemannTraceKernel (I := I) g₀ x D v0 v1 p q =
       Tensor0SSpace.eval D
-        ![riemannOp (LeviCivita (I := I) g₀) x p v0 v1, q] := by
+        ![riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1, q] := by
   rw [backgroundRiemannTraceKernel, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
   exact DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply (TangentSpace I x)
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D)
-    (riemannOp (LeviCivita (I := I) g₀) x p v0 v1) q
+    (riemannOp (leviCivitaConnection (I := I) g₀) x p v0 v1) q
 
 def backgroundRiemannBiContrFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
@@ -711,7 +716,7 @@ theorem backgroundRiemannBiContrFib_eq_fixedFrame_on_neighborhood (g₀ g₁ : S
   have hrewrite : ∀ (Bf : Fin (Module.finrank ℝ E) → TangentSpace I y),
       ∑ c : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval D
-          ![riemannOp (LeviCivita (I := I) g₀) y (Bf c) (v 0) (v 1), Bf c] =
+          ![riemannOp (leviCivitaConnection (I := I) g₀) y (Bf c) (v 0) (v 1), Bf c] =
       ∑ c : Fin (Module.finrank ℝ E),
         backgroundRiemannTraceKernel (I := I) g₀ y D (v 0) (v 1) (Bf c) (Bf c) := by
     intro Bf
@@ -782,7 +787,7 @@ private lemma fiberNormSqComponent_bgRBiContrFib
           TensorRSSpace.ofCLM (backgroundRiemannBiContrFib (I := I) g₀ g₁ x)) n e K J =
       ∑ c : Fin (Module.finrank ℝ E),
         g₀.inner x (e (K 0))
-            (riemannOp (LeviCivita (I := I) g₀) x
+            (riemannOp (leviCivitaConnection (I := I) g₀) x
               (smoothOrthoFrame (I := I) g₁ x c x) (e (J 0)) (e (J 1))) *
           g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x c x) := by
   classical
@@ -800,11 +805,11 @@ private lemma fiberNormSqComponent_bgRBiContrFib
   rw [backgroundRiemannBiContrFibFixedFrame_eval]
   refine Finset.sum_congr rfl (fun c _ => ?_)
   have hcf : Tensor0SSpace.eval (coframeS (I := I) (M := M) g₀ x 2 e K)
-        ![riemannOp (LeviCivita (I := I) g₀) x (smoothOrthoFrame (I := I) g₁ x c x)
+        ![riemannOp (leviCivitaConnection (I := I) g₀) x (smoothOrthoFrame (I := I) g₁ x c x)
               (e (J 0)) (e (J 1)),
           smoothOrthoFrame (I := I) g₁ x c x]
       = g₀.inner x (e (K 0))
-          (riemannOp (LeviCivita (I := I) g₀) x
+          (riemannOp (leviCivitaConnection (I := I) g₀) x
             (smoothOrthoFrame (I := I) g₁ x c x) (e (J 0)) (e (J 1))) *
           g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x c x) := by
     rw [Tensor0SSpace.eval_eq]
@@ -829,6 +834,7 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
   classical
   obtain ⟨Kbase, hKbase0, hKbase⟩ :=
     exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) g₀
+  simp only [LeviCivita_eq_leviCivitaConnection] at hKbase
   have h1mδ₀ : 0 < 1 - δ₀ := by linarith
   set Bt : ℝ := Real.sqrt Kbase * (1 / (1 - δ₀)) with hBt_def
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 4) * ((Module.finrank ℝ E : ℝ) * Bt) ^ 2,
@@ -879,14 +885,14 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
     have hK1 : g₀.inner x (e (K 1)) (e (K 1)) = 1 := by rw [horth (K 1) (K 1)]; simp
     have hterm : ∀ c : Fin (Module.finrank ℝ E),
         |g₀.inner x (e (K 0))
-            (riemannOp (LeviCivita (I := I) g₀) x
+            (riemannOp (leviCivitaConnection (I := I) g₀) x
               (smoothOrthoFrame (I := I) g₁ x c x) (e (J 0)) (e (J 1))) *
           g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x c x)| ≤ Bt := by
       intro c
       set f : TangentSpace I x := smoothOrthoFrame (I := I) g₁ x c x with hf_def
       have hff_nn : 0 ≤ g₀.inner x f f := metric_inner_self_nonneg (I := I) (M := M) g₀ x f
       set R0 : TangentSpace I x :=
-        riemannOp (LeviCivita (I := I) g₀) x f (e (J 0)) (e (J 1)) with hR0_def
+        riemannOp (leviCivitaConnection (I := I) g₀) x f (e (J 0)) (e (J 1)) with hR0_def
       have hRquad : g₀.inner x R0 R0 ≤ Kbase * g₀.inner x f f := by
         have hk := hKbase x f (e (J 0)) (e (J 1))
         rw [hJ0, hJ1, mul_one, mul_one] at hk
@@ -910,7 +916,7 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
         _ = Bt := by rw [hBt_def]
     have habs : |∑ c : Fin (Module.finrank ℝ E),
           g₀.inner x (e (K 0))
-              (riemannOp (LeviCivita (I := I) g₀) x
+              (riemannOp (leviCivitaConnection (I := I) g₀) x
                 (smoothOrthoFrame (I := I) g₁ x c x) (e (J 0)) (e (J 1))) *
             g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x c x)| ≤
         (Module.finrank ℝ E : ℝ) * Bt := by
