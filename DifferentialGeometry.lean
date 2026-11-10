@@ -1,5 +1,4 @@
 module
-
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
 public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
@@ -4635,7 +4634,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaximalRegularity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.SecondOrderExtensions
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.TameBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.DeTurckPrincipalCoefficientIdentity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.FirstOrder
@@ -17029,6 +17027,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Non
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceBallVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowAreaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowMaximalTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedDiameterAndScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
@@ -17102,6 +17101,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrderPerIndex
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SelfBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.TameBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Absorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.AllOrderMassBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Bootstrap
@@ -18516,7 +18516,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Worl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowCovariantTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowGaugeLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowHessianTimeDerivative
@@ -21940,9 +21942,7 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowBarrierDerivativ
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionRestart
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtinctionTime
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
@@ -21952,7 +21952,6 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovarian
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianIdentity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowMaximalTime
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowParametricIntegral
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowPotential
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator

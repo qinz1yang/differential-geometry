@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
 
 @[expose] public section
 

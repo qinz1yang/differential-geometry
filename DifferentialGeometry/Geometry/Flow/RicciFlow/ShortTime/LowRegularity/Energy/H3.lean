@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingTerms
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.TameBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.TameBound
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
 
 @[expose] public section

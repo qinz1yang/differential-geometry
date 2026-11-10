@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.FlowToBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceSectionalLowerBound
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtension
 
 @[expose] public section
 
