@@ -45,6 +45,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -54,7 +58,7 @@ noncomputable def tensorCovDerivAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (x : M) (v : E) :
     TensorRSSpace r s I x :=
-  tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
     (fun y : M => S.toSection y) x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
 
@@ -65,7 +69,7 @@ lemma tensorCovDerivAt_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (x : M) (v : E) :
     tensorCovDerivAt (I := I) (M := M) g r s S x v =
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun y : M => S.toSection y) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) := rfl
 
@@ -86,19 +90,19 @@ lemma tensorCovDerivAt_add
     rfl
   rw [hpt]
   have hadd := (tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g)).isCovariantDerivativeOn.add
+    (leviCivitaConnection (I := I) g)).isCovariantDerivativeOn.add
     (σ := fun y : M => S₁.toSection y)
     (σ' := fun y : M => S₂.toSection y)
     (S₁.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
     (S₂.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
     (by trivial : x ∈ (Set.univ : Set M))
-  have hclm : (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+  have hclm : (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => S₁.toSection y + S₂.toSection y) x =
-      (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => S₁.toSection y) x +
-      (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => S₂.toSection y) x := hadd
-  change (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+  change (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
       (fun y : M => S₁.toSection y + S₂.toSection y) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) = _
   rw [hclm]
@@ -124,7 +128,7 @@ lemma tensorCovDerivAt_smul
     (hf_smooth.mdifferentiable (by norm_num)).mdifferentiableAt
   have hcov_leibniz :=
     (tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).isCovariantDerivativeOn.leibniz
+        (leviCivitaConnection (I := I) g)).isCovariantDerivativeOn.leibniz
       (σ := fun y : M => S.toSection y)
       (g := fun _ : M => c)
       (hσ := (S.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt)
@@ -133,7 +137,7 @@ lemma tensorCovDerivAt_smul
   have hext_zero : mvfderiv (I := I) (fun _ : M => c) x = 0 := by
     unfold mvfderiv
     simp [mfderiv_const]
-  change (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+  change (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
       ((fun _ : M => c) • fun y : M => S.toSection y) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) = _
   rw [hcov_leibniz]
@@ -153,7 +157,7 @@ private lemma tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
   rw [tensorCovDerivAt_def]
   exact CovariantDerivative.eq_zero_of_eventuallyEq_zero
     (I := I) (M := M)
-    (nabla := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+    (nabla := tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g))
     (sigma := fun y : M => S.toSection y) hx_nhds _
 
 omit [CompactSpace M] in
@@ -188,7 +192,7 @@ noncomputable def covGradGradSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) :
     Π x : M, TangentSpace I x →L[ℝ] TensorRSSpace r s I x :=
-  fun x => tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  fun x => tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
     (fun y : M => w.toSection y) x
 
 omit [CompactSpace M] in
@@ -215,7 +219,7 @@ lemma covGradGradSection_contMDiff
           TotalSpace (E →L[ℝ] TensorRSModel r s ℝ E)
             fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r s I y)) := by
   classical
-  set covLC := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g) with hcovLC
+  set covLC := tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) with hcovLC
   have hcovLC_inst : CovariantDerivative.ContMDiffCovariantDerivative covLC ∞ :=
     inferInstance
   have hop : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞
@@ -339,7 +343,7 @@ lemma covGradSmoothSection_hasCompactSupport
     (by
       simpa [covGradGradSection] using
         covariantDerivative_tsupport_subset
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g))
           w.toSection)
 
 noncomputable def covGrad (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -362,7 +366,7 @@ theorem covGrad_toSection_apply
     (w : SmoothCcTensor g r s) (x : M) :
     (covGrad (I := I) (M := M) g r s w).toSection x =
       covGradBundleEquiv (I := I) (M := M) r s x
-        (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+        (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
           (fun y : M => w.toSection y) x) := by
   rw [covGrad_toSection, covGradSmoothSection_apply]
   rfl
@@ -443,13 +447,13 @@ theorem covGrad_add
       (covGrad (I := I) (M := M) g r s w₁).toSection x +
         (covGrad (I := I) (M := M) g r s w₂).toSection x from rfl]
   rw [covGrad_toSection_apply, covGrad_toSection_apply, covGrad_toSection_apply]
-  rw [show (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  rw [show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun y : M => (w₁ + w₂).toSection y) x) =
       covGradGradSection (I := I) (M := M) g r s (w₁ + w₂) x from rfl,
-    show (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+    show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun y : M => w₁.toSection y) x) =
       covGradGradSection (I := I) (M := M) g r s w₁ x from rfl,
-    show (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+    show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun y : M => w₂.toSection y) x) =
       covGradGradSection (I := I) (M := M) g r s w₂ x from rfl,
     covGradGradSection_add (I := I) (M := M) g r s w₁ w₂ x, map_add]
@@ -466,10 +470,10 @@ theorem covGrad_smul
   rw [show ((c • covGrad (I := I) (M := M) g r s w).toSection x) =
       c • (covGrad (I := I) (M := M) g r s w).toSection x from rfl]
   rw [covGrad_toSection_apply, covGrad_toSection_apply]
-  rw [show (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  rw [show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun y : M => (c • w).toSection y) x) =
       covGradGradSection (I := I) (M := M) g r s (c • w) x from rfl,
-    show (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+    show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun y : M => w.toSection y) x) =
       covGradGradSection (I := I) (M := M) g r s w x from rfl,
     covGradGradSection_smul (I := I) (M := M) g r s c w x, map_smul]

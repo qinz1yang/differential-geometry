@@ -74,9 +74,11 @@ theorem mdifferentiableAt_chartConstField {α x : M}
 
 theorem leviCivita_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) (X : TangentSpace I x) :
-    (LeviCivita g) (chartConstField I α w) x X =
+    (leviCivitaConnection g) (chartConstField I α w) x X =
       trivFromE I α x (christoffelCorrection g α x w X) := by
-  rw [LeviCivita_chart_apply g α hx (mdifferentiableAt_chartConstField hx w) X,
+  have hLC_chart := LeviCivita_chart_apply g α hx (mdifferentiableAt_chartConstField hx w) X
+  rw [LeviCivita_eq_leviCivitaConnection] at hLC_chart
+  rw [hLC_chart,
     chartLeviCivita_apply g α _ hx X,
     (chartESectionRepr_chartConstField_eventuallyEq
       (chartLeviCivitaGoodSet_extChartAt_mem_interior hx) w).fderiv_eq,
@@ -86,7 +88,7 @@ theorem leviCivita_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) 
 theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) {f : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (X : TangentSpace I x) (w : E) :
-    (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) f x X (chartConstField I α w x) =
+    (CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g) f x X (chartConstField I α w x) =
       fderiv ℝ (fderiv ℝ (f ∘ (extChartAt I α).symm)) (extChartAt I α x) (trivToE I α x X) w -
         fderiv ℝ (f ∘ (extChartAt I α).symm) (extChartAt I α x)
           (christoffelCorrection g α x w X) := by
@@ -101,7 +103,7 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
     (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   rw [(CovariantDerivative.trivial I M ℝ).hessian_apply_of_contMDiffAt inferInstance
-    (LeviCivita g) hσ (mdifferentiableAt_chartConstField hx w) X]
+    (leviCivitaConnection g) hσ (mdifferentiableAt_chartConstField hx w) X]
   simp only [CovariantDerivative.trivial_apply]
   have hfd : MDiffAt f x := hf.mdifferentiableAt (by norm_num)
   rw [leviCivita_chartConstField g hx w X, mfderiv_scalar_eq_chart_fderiv I α f hsrc hint hfd,
@@ -209,7 +211,7 @@ theorem norm_christoffelCorrection_le (g : SmoothRiemannianMetric I M) (α x : M
 theorem abs_hessian_le_chart [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) {f : M → ℝ}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (X Y : TangentSpace I x) :
-    |(CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) f x X Y| ≤
+    |(CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g) f x X Y| ≤
       (‖fderiv ℝ (fderiv ℝ (f ∘ (extChartAt I α).symm)) (extChartAt I α x)‖ +
         ‖fderiv ℝ (f ∘ (extChartAt I α).symm) (extChartAt I α x)‖ *
           christoffelBound g α (extChartAt I α x)) *

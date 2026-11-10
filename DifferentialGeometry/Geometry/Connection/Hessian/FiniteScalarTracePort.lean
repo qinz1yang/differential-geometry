@@ -32,7 +32,7 @@ theorem abstractHessian_eq_inner_cov_gradientFun_of_contMDiffAt_two
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (v w : TangentSpace I x) :
     abstractHessian g f x v w =
-      g.inner x ((LeviCivita g).toFun (fun y => gradientFun g f y) x v) w := by
+      g.inner x ((leviCivitaConnection g).toFun (fun y => gradientFun g f y) x v) w := by
   have hflat : metricFlat g (gradientFun g f) = mvfderiv I f := by
     funext y
     ext z
@@ -48,7 +48,7 @@ theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x)
     (basis : Module.Basis Idx ℝ (TangentSpace I x))
     (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then 1 else 0) :
-    laplacian (LeviCivita g) g f x =
+    laplacian (leviCivitaConnection g) g f x =
       ∑ i : Idx, abstractHessian g f x (basis i) (basis i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal g basis hON
@@ -56,7 +56,7 @@ theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
   unfold laplacian divergence
   rw [linearMap_trace_eq_sum_inv_inner_apply g x basis
     (fun i j => if i = j then 1 else 0) hinv
-    ((LeviCivita g).toFun (fun y => gradientFun g f y) x).toLinearMap]
+    ((leviCivitaConnection g).toFun (fun y => gradientFun g f y) x).toLinearMap]
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.sum_eq_single i]

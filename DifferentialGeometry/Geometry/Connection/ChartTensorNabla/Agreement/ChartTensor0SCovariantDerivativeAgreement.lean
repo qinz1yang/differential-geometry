@@ -29,6 +29,10 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor0SNabla
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 lemma tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
@@ -98,7 +102,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_zero
     {b : M} :
     chartTensor0SCovariantDerivative (I := I) 0 g α T X b =
       Tensor0SNabla.tensor0SCovariantDerivative I M 0
-          (LeviCivita (I := I) g) T b (X b) := by
+          (leviCivitaConnection (I := I) g) T b (X b) := by
   classical
   apply tensor0SSpace_ext
   intro m
@@ -106,14 +110,14 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_zero
       (chartTensor0SCovariantDerivative (I := I) 0 g α T X b) m =
     Tensor0SSpace.eval
       (Tensor0SNabla.tensor0SCovariantDerivative I M 0
-        (LeviCivita (I := I) g) T b (X b)) m
+        (leviCivitaConnection (I := I) g) T b (X b)) m
   have hm : m = (fun i : Fin 0 => Fin.elim0 i) := by
     funext i; exact i.elim0
   subst hm
   rw [chartTensor0SCovariantDerivative_zero_apply
       (I := I) g α T X b (fun i : Fin 0 => Fin.elim0 i)]
   rw [tensor0SCovariantDerivative_apply_zero
-      (I := I) (M := M) (LeviCivita (I := I) g) T b (X b)]
+      (I := I) (M := M) (leviCivitaConnection (I := I) g) T b (X b)]
   calc
     tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(ℝ)) (Tensor0SSpace.eval (T b) (fun i => Fin.elim0 i))

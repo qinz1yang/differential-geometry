@@ -24,6 +24,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -41,7 +45,7 @@ private lemma covApply_covRS_contMDiff
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)) X T y)) := by
+            (leviCivitaConnection (I := I) g)) X T y)) := by
   classical
   have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       ((∞ : WithTop ℕ∞) + 1)
@@ -54,10 +58,10 @@ private lemma covApply_covRS_contMDiff
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
           (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)) X T y)) Set.univ :=
+              (leviCivitaConnection (I := I) g)) X T y)) Set.univ :=
     covApply_contMDiffOn
       (cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)) hX hT_plus
+        (leviCivitaConnection (I := I) g)) hX hT_plus
   intro b
   exact hOn.contMDiffAt (Filter.univ_mem)
 
@@ -79,12 +83,12 @@ theorem chartTensorRSSecondCovariantDerivative_eq_abstract
     (X' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {y : M} (hy : y ∈ chartLeviCivitaGoodSet (I := I) α) :
     (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
+        (leviCivitaConnection (I := I) g)).toFun
       (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)) X.toFun T.toFun) y (X'.toFun y) =
+        (leviCivitaConnection (I := I) g)) X.toFun T.toFun) y (X'.toFun y) =
       chartTensorRSCovariantDerivative (I := I) r s g α
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)) X.toFun T.toFun) X'.toFun y := by
+          (leviCivitaConnection (I := I) g)) X.toFun T.toFun) X'.toFun y := by
   classical
   let _h_top : TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E)
@@ -98,19 +102,19 @@ theorem chartTensorRSSecondCovariantDerivative_eq_abstract
         (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) y
           (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)) X.toFun T.toFun y)) :=
+              (leviCivitaConnection (I := I) g)) X.toFun T.toFun y)) :=
     covApply_covRS_contMDiff (I := I) g r s T.contMDiff X.contMDiff
   set S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
       fun b : M => TensorRSSpace r s I b⟯ :=
     { toFun := covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)) X.toFun T.toFun
+        (leviCivitaConnection (I := I) g)) X.toFun T.toFun
       contMDiff_toFun := hCovApply_smooth } with hS_def
   have hFirst :=
     chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet (I := I) (M := M)
       g r s α S X' (b := y) hy
   have hS_toFun : S.toFun =
       covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)) X.toFun T.toFun := by
+        (leviCivitaConnection (I := I) g)) X.toFun T.toFun := by
     rw [hS_def]
   rw [hS_toFun] at hFirst
   exact hFirst.symm

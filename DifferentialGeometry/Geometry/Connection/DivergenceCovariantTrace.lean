@@ -178,7 +178,7 @@ lemma chartCoord_leviCivita_chartBasis
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         (trivToE (I := I) α b
-          ((LeviCivita (I := I) g).toFun Z.toFun b
+          ((leviCivitaConnection (I := I) g).toFun Z.toFun b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) k =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartCoeffOnE (I := I) α Z k) (extChartAt I α b) +
         ∑ j : Fin (Module.finrank ℝ E),
@@ -193,8 +193,10 @@ lemma chartCoord_leviCivita_chartBasis
         (fun y : M => TotalSpace.mk' E
           (E := fun z : M => TangentSpace I z) y (Z.toFun y)) b :=
     (Z.contMDiff b).mdifferentiableAt (by simp)
-  rw [LeviCivita_chart_apply (I := I) g α hb hZ_mdiff
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
+  have hLC_chart := LeviCivita_chart_apply (I := I) g α hb hZ_mdiff
+    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)
+  rw [LeviCivita_eq_leviCivitaConnection] at hLC_chart
+  rw [hLC_chart]
   rw [chartLeviCivita_apply (I := I) g α Z.toFun hb
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
   rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
@@ -329,7 +331,7 @@ lemma inner_leviCivita_chartBasis_eq
     (m n : Fin (Module.finrank ℝ E)) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     g.inner b
-        ((LeviCivita (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
+        ((leviCivitaConnection (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b) =
       ∑ k : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartCoeffOnE (I := I) α Z k) (extChartAt I α b) +
@@ -341,7 +343,7 @@ lemma inner_leviCivita_chartBasis_eq
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
   rw [eq_sum_repr_smul_chartBasisVecFiber (I := I) α hb_base
-    ((LeviCivita (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))]
+    ((leviCivitaConnection (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))]
   rw [map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [map_smul, smul_apply, smul_eq_mul]
@@ -357,19 +359,19 @@ lemma frameTrace_eq_metricTrace
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     (∑ i : Fin (Module.finrank ℝ E),
         g.inner b
-          ((LeviCivita (I := I) g).toFun Z.toFun b
+          ((leviCivitaConnection (I := I) g).toFun Z.toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)) =
       ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α b m n *
           g.inner b
-            ((LeviCivita (I := I) g).toFun Z.toFun b
+            ((leviCivitaConnection (I := I) g).toFun Z.toFun b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b) := by
   classical
   set C : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i k => chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b with hC_def
-  set L := (LeviCivita (I := I) g).toFun Z.toFun b with hL_def
+  set L := (leviCivitaConnection (I := I) g).toFun Z.toFun b with hL_def
   have hsummand : ∀ i : Fin (Module.finrank ℝ E),
       g.inner b (L ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) =
@@ -426,7 +428,7 @@ lemma metricTrace_eq_coord_covariant_divergence
     (∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α b m n *
           g.inner b
-            ((LeviCivita (I := I) g).toFun Z.toFun b
+            ((leviCivitaConnection (I := I) g).toFun Z.toFun b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b)) =
       ∑ m : Fin (Module.finrank ℝ E),
@@ -446,7 +448,7 @@ lemma metricTrace_eq_coord_covariant_divergence
   have hstep1 : (∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α b m n *
           g.inner b
-            ((LeviCivita (I := I) g).toFun Z.toFun b
+            ((leviCivitaConnection (I := I) g).toFun Z.toFun b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b)) =
       ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
@@ -609,12 +611,11 @@ theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
   rw [divergence_g_def]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hxgood]
   rw [divergence]
-  rw [← LeviCivita_eq_leviCivitaConnection]
   rw [trace_eq_sum_chartBasis_repr (I := I) x hxbase]
   have hdiag : ∀ i : Fin (Module.finrank ℝ E),
       ((chartModelBasis E).repr
         ((trivializationAt E (TangentSpace I : M → Type _) x).continuousLinearMapAt ℝ x
-          ((LeviCivita (I := I) g) (fun y => Z y) x
+          ((leviCivitaConnection (I := I) g) (fun y => Z y) x
             (chartBasisVecFiber (I := I) x i x)))) i =
         partialDeriv (E := E) i (chartCoeffOnE (I := I) x Z i) (extChartAt I x x) +
           ∑ j : Fin (Module.finrank ℝ E),
@@ -625,7 +626,7 @@ theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
   rw [show (∑ i : Fin (Module.finrank ℝ E),
       ((chartModelBasis E).repr
         ((trivializationAt E (TangentSpace I : M → Type _) x).continuousLinearMapAt ℝ x
-          ((LeviCivita (I := I) g) (fun y => Z y) x
+          ((leviCivitaConnection (I := I) g) (fun y => Z y) x
             (chartBasisVecFiber (I := I) x i x)))) i) =
       ∑ i : Fin (Module.finrank ℝ E),
         (partialDeriv (E := E) i (chartCoeffOnE (I := I) x Z i) (extChartAt I x x) +
@@ -660,7 +661,7 @@ theorem voss_weyl_divergence_eq_leviCivita_frameTrace
     divergenceG (I := I) g Z b =
       ∑ i : Fin (Module.finrank ℝ E),
         g.inner b
-          ((LeviCivita (I := I) g).toFun Z.toFun b
+          ((leviCivitaConnection (I := I) g).toFun Z.toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) := by
   classical

@@ -244,10 +244,10 @@ theorem hessian_add_apply_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f₁ f₂ : M → ℝ} {x : M}
     (h₁ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f₁ x)
     (h₂ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f₂ x) (u w : TangentSpace I x) :
-    (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g)
+    (CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g)
         (fun y => f₁ y + f₂ y) x u w =
-      (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) f₁ x u w +
-        (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) f₂ x u w := by
+      (CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g) f₁ x u w +
+        (CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g) f₂ x u w := by
   let W : (y : M) → TangentSpace I y := FiberBundle.extend E w
   have hW : MDiffAt (T% W) x := FiberBundle.mdifferentiableAt_extend ..
   have hWx : W x = w := FiberBundle.extend_apply_self E w
@@ -274,21 +274,21 @@ theorem hessian_add_apply_of_contMDiffAt
         (hy₂.mdifferentiableAt (by simp)))
   rw [← hWx]
   rw [CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
-        (base := LeviCivita g) (σ := fun y => f₁ y + f₂ y) hD₁₂ hW u,
+        (base := leviCivitaConnection g) (σ := fun y => f₁ y + f₂ y) hD₁₂ hW u,
     CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
-        (base := LeviCivita g) (σ := f₁) hD₁ hW u,
+        (base := leviCivitaConnection g) (σ := f₁) hD₁ hW u,
     CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
-        (base := LeviCivita g) (σ := f₂) hD₂ hW u]
+        (base := leviCivitaConnection g) (σ := f₂) hD₂ hW u]
   simp only [CovariantDerivative.trivial_apply]
   rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually u houter]
   change (mvfderiv (I := I)
       ((fun y => mvfderiv (I := I) f₁ y (W y)) +
         (fun y => mvfderiv (I := I) f₂ y (W y))) x) u -
-      mvfderiv (I := I) (fun y => f₁ y + f₂ y) x ((LeviCivita g) W x u) =
+      mvfderiv (I := I) (fun y => f₁ y + f₂ y) x ((leviCivitaConnection g) W x u) =
     ((mvfderiv (I := I) (fun y => mvfderiv (I := I) f₁ y (W y)) x) u -
-      mvfderiv (I := I) f₁ x ((LeviCivita g) W x u)) +
+      mvfderiv (I := I) f₁ x ((leviCivitaConnection g) W x u)) +
     ((mvfderiv (I := I) (fun y => mvfderiv (I := I) f₂ y (W y)) x) u -
-      mvfderiv (I := I) f₂ x ((LeviCivita g) W x u))
+      mvfderiv (I := I) f₂ x ((leviCivitaConnection g) W x u))
   rw [mvfderiv_add hpair₁ hpair₂,
     show (fun y => f₁ y + f₂ y) = f₁ + f₂ from rfl,
     mvfderiv_add (h₁.mdifferentiableAt (by simp)) (h₂.mdifferentiableAt (by simp))]

@@ -39,7 +39,7 @@ theorem exists_global_gradient_potential_of_parallel_section
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0) :
+      (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ f : M → ℝ,
       ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧
       ∀ x, ∀ v : TangentSpace I x,
@@ -358,7 +358,7 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     (hcomplete : ∀ x : M, ∃ gamma : ℝ → M,
       And (gamma 0 = x) (IsMIntegralCurve gamma X))
     (hparallel : ∀ x, ∀ q : TangentSpace I x,
-      (LeviCivita (I := I) g) X x q = 0)
+      (leviCivitaConnection (I := I) g) X x q = 0)
     (t : ℝ) (x : M) (v w : TangentSpace I x) :
     g.inner (DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t)
         (mfderiv I I
@@ -378,6 +378,7 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
       g X hcomplete r x v w
     apply h.congr_deriv
     rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    simp only [LeviCivita_eq_leviCivitaConnection]
     rw [hparallel, hparallel]
     simp
   have hzero : DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x 0 = x :=
@@ -600,7 +601,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
       TangentSpace I⟯)
     (hunit : ∀ x, g.inner x (X x) (X x) = 1)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0) :
+      (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ (f : M → ℝ)
       (_ : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
       (_ : ∀ x, ∀ v : TangentSpace I x,
@@ -1007,7 +1008,7 @@ theorem exists_global_product_diffeomorph_from_parallel_unit_section
       TangentSpace I⟯)
     (hunit : ∀ x, g.inner x (X x) (X x) = 1)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0) :
+      (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
       (hcs : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),

@@ -26,6 +26,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor0SNabla
@@ -66,7 +70,7 @@ private lemma LeviCivita_chartParallelExtend_eq_parallelCLM
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (v : TangentSpace I b)
     (X : Π b' : M, TangentSpace I b') :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
       (chartParallelExtend (I := I) α b v) b (X b) =
       chartLeviCivitaParallelCLM (I := I) g α b X v := by
   classical
@@ -76,7 +80,9 @@ private lemma LeviCivita_chartParallelExtend_eq_parallelCLM
           (E := fun x : M => TangentSpace I x) b'
           (chartParallelExtend (I := I) α b v b')) b :=
     chartParallelExtend_mdifferentiableAt (I := I) α hb v
-  rw [LeviCivita_chart_apply (I := I) g α hb hY_at (X b)]
+  have hLC_chart := LeviCivita_chart_apply (I := I) g α hb hY_at (X b)
+  rw [LeviCivita_eq_leviCivitaConnection] at hLC_chart
+  rw [hLC_chart]
   rw [chartLeviCivita_chartParallelExtend_symm (I := I) g α hb v X]
   rw [chartLeviCivitaParallelCLM_apply (I := I) g α b X v]
 
@@ -94,7 +100,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
           (E := fun x : M => TangentSpace I x) b' (X b')) b),
       chartTensor0SCovariantDerivative (I := I) (s + 1) g α T X b =
         Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g) T b (X b) := by
+          (leviCivitaConnection (I := I) g) T b (X b) := by
   intro s
   induction s with
   | zero =>
@@ -105,7 +111,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         (chartTensor0SCovariantDerivative (I := I) (0 + 1) g α T X b) m =
       Tensor0SSpace.eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M (0 + 1)
-          (LeviCivita (I := I) g) T b (X b)) m
+          (leviCivitaConnection (I := I) g) T b (X b)) m
     set v : TangentSpace I b := m 0 with hv_def
     have hm_decomp : m = Fin.cons v (Fin.tail m) := by
       rw [hv_def]; exact (Fin.cons_self_tail m).symm
@@ -119,18 +125,18 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
     rw [chartTensor0SCovariantDerivative_succ_apply (I := I) 0 g α T X b
         (Fin.cons v m₀)]
     rw [tensor0SCovariantDerivative_succ_eq I M (s := 0)
-        (cov := LeviCivita (I := I) g)]
+        (cov := leviCivitaConnection (I := I) g)]
     rw [tensor0SCovariantDerivative_succ_apply I M
         (s := 0)
-        (cov_TM := LeviCivita (I := I) g)
-        (cov_s := tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+        (cov_TM := leviCivitaConnection (I := I) g)
+        (cov_s := tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
         T b (X b)]
     rw [tensor0S_curry_symm_apply_cons (I := I) (M := M) 0
         (Φ := HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
           (Tensor0SModel 0 ℝ E)
           (fun x : M => Tensor0SSpace 0 I x)
-          (LeviCivita (I := I) g)
-          (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+          (leviCivitaConnection (I := I) g)
+          (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
           (curriedSection I M T) b (X b))
         v m₀]
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -153,8 +159,8 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
     have hPsi := HomConnection.homBundleCovariantDerivativeFun_apply_eq
       (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel 0 ℝ E)
       (V := fun x : M => Tensor0SSpace 0 I x)
-      (cov_U := LeviCivita (I := I) g)
-      (cov_V := tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+      (cov_U := leviCivitaConnection (I := I) g)
+      (cov_V := tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
       (τ := curriedSection I M T)
       (x := b) hτ_at
       (V_field := X) (Y := chartParallelExtend (I := I) α b v)
@@ -164,14 +170,14 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         (HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
             (Tensor0SModel 0 ℝ E)
             (fun x : M => Tensor0SSpace 0 I x)
-            (LeviCivita (I := I) g)
-            (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+            (leviCivitaConnection (I := I) g)
+            (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
             (curriedSection I M T) b (X b)) v =
-        ((tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+        ((tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
             (fun y : M => (curriedSection I M T) y
               (chartParallelExtend (I := I) α b v y)) b (X b) -
           curriedSection I M T b
-            ((LeviCivita (I := I) g) (chartParallelExtend (I := I) α b v) b
+            ((leviCivitaConnection (I := I) g) (chartParallelExtend (I := I) α b v) b
               (X b)) :
           Tensor0SSpace 0 I b) := hPsi
     rw [hPsi_explicit]
@@ -208,7 +214,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       refine Fin.cases ?_ ?_ i
       · simp [Fin.cons_zero, localSlotCLM]
       · intro k; exact k.elim0
-    have h_cov_TM_eq : (LeviCivita (I := I) g).toFun
+    have h_cov_TM_eq : (leviCivitaConnection (I := I) g).toFun
         (chartParallelExtend (I := I) α b v) b (X b) =
         chartLeviCivitaParallelCLM (I := I) g α b X v :=
       LeviCivita_chartParallelExtend_eq_parallelCLM (I := I) g α hb v X
@@ -225,7 +231,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
             (Tensor0SSpace.eval_eq _ _).symm)
     rw [hSlot0_tuple]
     rw [h_curry_eval_slot0]
-    rw [show (LeviCivita (I := I) g) (chartParallelExtend (I := I) α b v) b
+    rw [show (leviCivitaConnection (I := I) g) (chartParallelExtend (I := I) α b v) b
             (X b) = chartLeviCivitaParallelCLM (I := I) g α b X v from
       h_cov_TM_eq]
     have hRank0 :=
@@ -268,7 +274,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         (chartTensor0SCovariantDerivative (I := I) (s + 1 + 1) g α T X b) m =
       Tensor0SSpace.eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1 + 1)
-          (LeviCivita (I := I) g) T b (X b)) m
+          (leviCivitaConnection (I := I) g) T b (X b)) m
     set v : TangentSpace I b := m 0 with hv_def
     have hm_decomp : m = Fin.cons v (Fin.tail m) := by
       rw [hv_def]; exact (Fin.cons_self_tail m).symm
@@ -278,19 +284,19 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
     rw [chartTensor0SCovariantDerivative_succ_apply (I := I) (s + 1) g α T X b
         (Fin.cons v mt)]
     rw [tensor0SCovariantDerivative_succ_eq I M (s := s + 1)
-        (cov := LeviCivita (I := I) g)]
+        (cov := leviCivitaConnection (I := I) g)]
     rw [tensor0SCovariantDerivative_succ_apply I M
         (s := s + 1)
-        (cov_TM := LeviCivita (I := I) g)
+        (cov_TM := leviCivitaConnection (I := I) g)
         (cov_s := tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g))
+          (leviCivitaConnection (I := I) g))
         T b (X b)]
     rw [tensor0S_curry_symm_apply_cons (I := I) (M := M) (s + 1)
         (Φ := HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
           (Tensor0SModel (s + 1) ℝ E)
           (fun x : M => Tensor0SSpace (s + 1) I x)
-          (LeviCivita (I := I) g)
-          (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+          (leviCivitaConnection (I := I) g)
+          (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
           (curriedSection I M T) b (X b))
         v mt]
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -315,9 +321,9 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
     have hPsi := HomConnection.homBundleCovariantDerivativeFun_apply_eq
       (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel (s + 1) ℝ E)
       (V := fun x : M => Tensor0SSpace (s + 1) I x)
-      (cov_U := LeviCivita (I := I) g)
+      (cov_U := leviCivitaConnection (I := I) g)
       (cov_V := tensor0SCovariantDerivative I M (s + 1)
-        (LeviCivita (I := I) g))
+        (leviCivitaConnection (I := I) g))
       (τ := curriedSection I M T)
       (x := b) hτ_at
       (V_field := X) (Y := chartParallelExtend (I := I) α b v)
@@ -327,14 +333,14 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         (HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
             (Tensor0SModel (s + 1) ℝ E)
             (fun x : M => Tensor0SSpace (s + 1) I x)
-            (LeviCivita (I := I) g)
-            (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+            (leviCivitaConnection (I := I) g)
+            (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (curriedSection I M T) b (X b)) v =
-        ((tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+        ((tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (fun y : M => (curriedSection I M T) y
               (chartParallelExtend (I := I) α b v y)) b (X b) -
           curriedSection I M T b
-            ((LeviCivita (I := I) g) (chartParallelExtend (I := I) α b v) b
+            ((leviCivitaConnection (I := I) g) (chartParallelExtend (I := I) α b v) b
               (X b)) :
           Tensor0SSpace (s + 1) I b) := hPsi
     rw [hPsi_explicit]
@@ -400,7 +406,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         (tensor0SPartialEval I M T (chartParallelExtend (I := I) α b v))
         X b mt]
     have h_cov_TM_eq :
-        (LeviCivita (I := I) g) (chartParallelExtend (I := I) α b v) b (X b) =
+        (leviCivitaConnection (I := I) g) (chartParallelExtend (I := I) α b v) b (X b) =
           chartLeviCivitaParallelCLM (I := I) g α b X v :=
       LeviCivita_chartParallelExtend_eq_parallelCLM (I := I) g α hb v X
     have hT_pull :
@@ -452,7 +458,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     chartTensor0SCovariantDerivative (I := I) (s + 1) g α T.toFun X.toFun b =
       Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g) T.toFun b (X.toFun b) := by
+          (leviCivitaConnection (I := I) g) T.toFun b (X.toFun b) := by
   classical
   let _h_top : TopologicalSpace (TotalSpace (Tensor0SModel (s + 1) ℝ E)
       (fun x : M => Tensor0SSpace (s + 1) I x)) :=

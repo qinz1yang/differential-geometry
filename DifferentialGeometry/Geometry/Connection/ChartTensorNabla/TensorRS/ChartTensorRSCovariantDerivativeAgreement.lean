@@ -26,6 +26,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -358,7 +362,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
         (E := fun x : M => TangentSpace I x) b' (X b')) b) :
     chartTensorRSCovariantDerivative (I := I) r s g α T X b =
       TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g) T b (X b) := by
+        (leviCivitaConnection (I := I) g) T b (X b) := by
   classical
   let _h_top : TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E)
@@ -391,7 +395,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
       hT_at
   have hRHS_psi :=
     TensorRSNabla.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
-      (I := I) (M := M) r s (LeviCivita (I := I) g) T w X
+      (I := I) (M := M) r s (leviCivitaConnection (I := I) g) T w X
       (x := b) hT_at hw_at hX_at
   rw [hwb_eq] at hRHS_psi
   rw [hRHS_psi]
@@ -403,7 +407,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
     funext y; rfl
   rw [hpartialEval_def]
   have hLayerB_first :
-      Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+      Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (tensorPartialEval (I := I) (M := M) r s T w) b (X b) =
       chartTensor0SCovariantDerivative (I := I) s g α
         (tensorPartialEval (I := I) (M := M) r s T w) X b := by
@@ -416,7 +420,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
             X hb hPartialEval_at hX_at).symm
   rw [hLayerB_first]
   have hLayerB_second :
-      Tensor0SNabla.tensor0SCovariantDerivative I M r (LeviCivita (I := I) g) w b
+      Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g) w b
         (X b) =
       chartTensor0SCovariantDerivative (I := I) r g α w X b := by
     rcases r with _ | n
@@ -522,7 +526,7 @@ theorem chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     chartTensorRSCovariantDerivative (I := I) r s g α T.toFun X.toFun b =
       TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g) T.toFun b (X.toFun b) := by
+          (leviCivitaConnection (I := I) g) T.toFun b (X.toFun b) := by
   classical
   let _h_top : TopologicalSpace
       (TotalSpace (TensorRSModel r s ℝ E)

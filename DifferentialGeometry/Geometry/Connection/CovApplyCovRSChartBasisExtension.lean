@@ -24,6 +24,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.L2
@@ -87,7 +91,7 @@ theorem covApply_covRS_chartBasis_globalSmoothExtension
         ∀ y ∈ U,
           (S_k_ext : Π b : M, TensorRSSpace r s I b) y =
             covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g))
+                (leviCivitaConnection (I := I) g))
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection y := by
   classical
   let _h_top : TopologicalSpace
@@ -98,7 +102,7 @@ theorem covApply_covRS_chartBasis_globalSmoothExtension
       (fun x : M => TensorRSSpace r s I x) :=
     tensorRSBundleFiber r s
   set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
+    (leviCivitaConnection (I := I) g) with hcov_def
   have hT_smooth : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (T% (fun y : M => T₀.toSection y)) :=
     T₀.toSection.contMDiff

@@ -48,7 +48,7 @@ private theorem inner_product_product_formula_of_parallel_section_of_metric_dual
     (hdual : ∀ x, ∀ v : TangentSpace I x,
       g.inner x (X x) v = g₀.inner x (X x) v)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0)
+      (leviCivitaConnection (I := I) g) X x v = 0)
     (y : N) (t : ℝ) (u v : TangentSpace J y) (r q : ℝ) :
     g.inner (F (y, t))
       (mfderiv (J.prod 𝓘(ℝ, ℝ)) I F (y, t) (u, r))
@@ -165,7 +165,7 @@ theorem exists_global_product_metric_family_from_common_parallel_unit_section
       TangentSpace I⟯)
     (hunit : ∀ x, (g a₀).inner x (X x) (X x) = 1)
     (hparallel : ∀ a x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) (g a)) X x v = 0)
+      (leviCivitaConnection (I := I) (g a)) X x v = 0)
     (hdual : ∀ a x, ∀ v : TangentSpace I x,
       (g a).inner x (X x) v = (g a₀).inner x (X x) v) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)

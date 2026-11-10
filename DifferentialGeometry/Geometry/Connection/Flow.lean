@@ -26,7 +26,7 @@ theorem covDerivAlong_mfderiv_curveAt_eq_zero_of_parallel
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M,
       γ 0 = x ∧ IsMIntegralCurve γ (fun y : M ↦ X y))
     (hpar : ∀ x : M,
-      (LeviCivita (I := I) g).toFun (fun y : M ↦ X y) x = 0)
+      (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y) x = 0)
     (x : M) (v : TangentSpace I x) (t : ℝ) :
     covDerivAlong (I := I) g
       (fun s ↦ curveAt (fun y : M ↦ X y) hcomplete x s)

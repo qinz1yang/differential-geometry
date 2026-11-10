@@ -41,7 +41,7 @@ theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u :
       (∀ X : TangentSpace I y,
         |mvfderiv I (fun y => η y - u y) y X| ≤ ε * Real.sqrt (g.inner y X X)) ∧
       ∀ X Y : TangentSpace I y,
-        |(CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) (fun y => η y - u y) y X Y| ≤
+        |(CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g) (fun y => η y - u y) y X Y| ≤
           ε * Real.sqrt (g.inner y X X) * Real.sqrt (g.inner y Y Y) := by
   obtain ⟨v, V, O, O', hV, hBV, -, hvu, hv, hO, hbO', hO'O, hvO⟩ :=
     exists_C2_extension_eq_near_compact hU hUi hu hB hBU
@@ -55,7 +55,7 @@ theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u :
       (∀ X : TangentSpace I y,
         |mvfderiv I (fun y => us j y - u y) y X| ≤ ε * Real.sqrt (g.inner y X X)) ∧
       ∀ X Y : TangentSpace I y,
-        |(CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g)
+        |(CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g)
             (fun y => us j y - u y) y X Y| ≤
           ε * Real.sqrt (g.inner y X X) * Real.sqrt (g.inner y Y Y) := by
     intro y₀ hy₀
@@ -148,7 +148,7 @@ theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u :
             rw [← mul_assoc]
             exact mul_le_mul_of_nonneg_right hδCg (Real.sqrt_nonneg _)
     · have hcb := christoffelBound_nonneg g y₀ z
-      calc |(CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g)
+      calc |(CovariantDerivative.trivial I M ℝ).hessian (leviCivitaConnection g)
               (fun y => us k y - u y) y X Y|
           ≤ (‖fderiv ℝ (fderiv ℝ ((fun y => us k y - u y) ∘ ψ.symm)) z‖ +
               ‖fderiv ℝ ((fun y => us k y - u y) ∘ ψ.symm) z‖ * christoffelBound g y₀ z) *

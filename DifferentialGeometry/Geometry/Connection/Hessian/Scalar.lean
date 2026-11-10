@@ -88,12 +88,12 @@ theorem abstractHessian_congr_of_eventuallyEq
   by_cases hdf : MDiffAtCotangent (mvfderiv I f) x
   · have hdh : MDiffAtCotangent (mvfderiv I h) x :=
       hdf.congr_of_eventuallyEq htotal.symm
-    exact (cotangentCov (LeviCivita g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    exact (cotangentCov (leviCivitaConnection g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hdf hdh Filter.univ_mem hdeq
   · have hdh : ¬MDiffAtCotangent (mvfderiv I h) x :=
       fun hh => hdf (hh.congr_of_eventuallyEq htotal)
-    change cotangentCovAt (LeviCivita g) (mvfderiv I f) x =
-      cotangentCovAt (LeviCivita g) (mvfderiv I h) x
+    change cotangentCovAt (leviCivitaConnection g) (mvfderiv I f) x =
+      cotangentCovAt (leviCivitaConnection g) (mvfderiv I h) x
     rw [cotangentCovAt_of_not_diff _ hdf, cotangentCovAt_of_not_diff _ hdh]
 
 end DifferentialGeometry.Geometry.Connection

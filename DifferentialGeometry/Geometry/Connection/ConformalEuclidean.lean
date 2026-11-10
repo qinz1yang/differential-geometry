@@ -74,7 +74,7 @@ private theorem conformal_koszulVec {f : V → ℝ} {z : V}
 
 theorem leviCivita_conformalEuclidean {f : V → ℝ} (hf : ContDiff ℝ ∞ f)
     {Y : V → V} {z : V} (hY : DifferentiableAt ℝ Y z) (v : V) :
-    LeviCivita (conformalEuclideanMetric f hf) Y z v =
+    leviCivitaConnection (conformalEuclideanMetric f hf) Y z v =
       fderiv ℝ Y z v + conformalEuclideanCorrection f z v (Y z) := by
   let B : V → V →L[ℝ] V →L[ℝ] ℝ :=
     fun y => Real.exp (2 * f y) • innerSL ℝ
@@ -93,7 +93,7 @@ theorem leviCivita_conformalEuclidean {f : V → ℝ} (hf : ContDiff ℝ ∞ f)
     (Filter.EventuallyEq.of_eq hB)
     (conformal_bilinear_hasFDerivAt (hf.differentiable (by simp) z)).differentiableAt
     (conformal_bilinear_coercive f z) Y hYs v
-  change LeviCivita (conformalEuclideanMetric f hf) Y z v = _ at h
+  change leviCivitaConnection (conformalEuclideanMetric f hf) Y z v = _ at h
   rw [conformal_koszulVec (hf.differentiable (by simp) z)] at h
   exact h
 

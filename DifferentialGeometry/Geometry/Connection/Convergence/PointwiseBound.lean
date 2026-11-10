@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem connectionDifference_inner_metricCovDeriv
     (h g : SmoothRiemannianMetric I M) (x : M) (v w z : TangentSpace I x) :
-    h.inner x (CovariantDerivative.difference (LeviCivita h) (LeviCivita g) x w v) z =
+    h.inner x (CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v) z =
       (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![v, w, z] +
         (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![w, v, z] -
         (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![z, v, w] := by
@@ -37,10 +37,10 @@ private theorem connectionDifference_inner_metricCovDeriv
     funext q
     fin_cases q <;> rfl
   have hk := connectionDifference_koszul_nabla h g X Y Z (x := x)
-  simp only [hvec] at hk
+  simp only [hvec, LeviCivita_eq_leviCivitaConnection] at hk
   have hD (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I))
       (a b : TangentSpace I x) :
-      Tensor0SBundle.nabla0SFun 2 (LeviCivita g) W
+      Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
           (Tensor0SBundle.metricTensorField h) x ![a, b] =
         metricCovDeriv h g 1 x ![W x, a, b] := by
     change Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
@@ -53,12 +53,12 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
     (h g : SmoothRiemannianMetric I M) (x : M) {c : ℝ} (hc : 0 < c)
     (hcg : ∀ z : TangentSpace I x, c * g.inner x z z ≤ h.inner x z z)
     (v w : TangentSpace I x) :
-    let A := CovariantDerivative.difference (LeviCivita h) (LeviCivita g) x w v
+    let A := CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v
     Real.sqrt (g.inner x A A) ≤
       (3 / (2 * c)) * metricCovDerivNorm 1 h g x *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let A := CovariantDerivative.difference (LeviCivita h) (LeviCivita g) x w v
+  let A := CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v
   let N := metricCovDerivNorm 1 h g x
   let S (z : TangentSpace I x) := Real.sqrt (g.inner x z z)
   have hg (z : TangentSpace I x) : 0 ≤ g.inner x z z := by

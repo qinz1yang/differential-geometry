@@ -30,6 +30,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def ccTensorOneForm (g : SmoothRiemannianMetric I M) (σ : SmoothCcTensor g 0 1) :
@@ -43,21 +47,21 @@ lemma tensorCovDerivAt_unitEval
     (g : SmoothRiemannianMetric I M) (σ : SmoothCcTensor g 0 1)
     (x : M) (v : TangentSpace I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
-        tensorRSCovariantDerivative I M 0 1 (LeviCivita (I := I) g)
+        tensorRSCovariantDerivative I M 0 1 (leviCivitaConnection (I := I) g)
           (fun y : M => σ.toSection y) x v) (unitZeroSec (I := I) (M := M) x) =
-      tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)
+      tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g)
         (fun y : M =>
           (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 1 I y from
             σ.toSection y) (unitZeroSec (I := I) (M := M) y))
         x v := by
   classical
   have happ := tensorRSCovariantDerivative_apply (I := I) (M := M) 0 1
-    (LeviCivita (I := I) g) σ.toSection (unitZeroSec (I := I) (M := M)) x v
+    (leviCivitaConnection (I := I) g) σ.toSection (unitZeroSec (I := I) (M := M)) x v
   refine happ.trans ?_
   refine sub_eq_self.mpr ?_
   refine (congrArg (σ.toSection x) ?_).trans (map_zero _)
   exact tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-    (LeviCivita (I := I) g) x v
+    (leviCivitaConnection (I := I) g) x v
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -68,9 +72,9 @@ lemma tensor0SCovariantDerivative_one_cotangentToCLM
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (v : TangentSpace I x) :
     cotangentToCLM (I := I)
-        (tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g) α x v) (Y x) =
+        (tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g) α x v) (Y x) =
       mvfderiv (I := I) (fun b : M => cotangentToCLM (I := I) (α b) (Y b)) x v -
-        cotangentToCLM (I := I) (α x) ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) := by
+        cotangentToCLM (I := I) (α x) ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) := by
   classical
   have hCLM : ∀ {b : M} (β : Tensor0SSpace 1 I b) (u : TangentSpace I b),
       cotangentToCLM (I := I) β u = Tensor0SSpace.eval β (fun _ : Fin 1 => u) := by
@@ -116,7 +120,7 @@ lemma tensor0SCovariantDerivative_one_cotangentToCLM
     rfl
   · rw [hCLM]
     congr 1
-    exact hconsEq ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)
+    exact hconsEq ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -125,7 +129,7 @@ theorem cotangentCov_eq_tensorCovDerivAt_ccTensor01
     (hθ : MDiffAtCotangent (ccTensorOneForm g σ) x)
     (hUz : TensorSectionMDiffAt (I := I) 1 (unitEvalSection (I := I) (M := M) g 1 σ) x)
     (v w : TangentSpace I x) :
-    cotangentCov (LeviCivita (I := I) g) (ccTensorOneForm g σ) x v w =
+    cotangentCov (leviCivitaConnection (I := I) g) (ccTensorOneForm g σ) x v w =
       cotangentToCLM (I := I)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
             tensorCovDerivAt g 0 1 σ x
@@ -140,14 +144,14 @@ theorem cotangentCov_eq_tensorCovDerivAt_ccTensor01
     X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hYmd : MDiffAt (T% (fun b : M => Y b)) x :=
     Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hcov : cotangentCov (LeviCivita (I := I) g) (ccTensorOneForm g σ) x v w =
-      cotangentScalar ((LeviCivita (I := I) g).toFun) (ccTensorOneForm g σ) x
+  have hcov : cotangentCov (leviCivitaConnection (I := I) g) (ccTensorOneForm g σ) x v w =
+      cotangentScalar ((leviCivitaConnection (I := I) g).toFun) (ccTensorOneForm g σ) x
         (fun b : M => X b) (fun b : M => Y b) := by
-    have hco : cotangentCov (LeviCivita (I := I) g) (ccTensorOneForm g σ) x v w =
-        cotangentCovAt (LeviCivita (I := I) g) (ccTensorOneForm g σ) x v w := by
+    have hco : cotangentCov (leviCivitaConnection (I := I) g) (ccTensorOneForm g σ) x v w =
+        cotangentCovAt (leviCivitaConnection (I := I) g) (ccTensorOneForm g σ) x v w := by
       rw [cotangentCov_toFun, cotangentCovFun_apply]
     rw [hco, ← hXx, ← hYx]
-    exact cotangentCovAt_apply_of_diff (LeviCivita (I := I) g) hθ hXmd hYmd
+    exact cotangentCovAt_apply_of_diff (leviCivitaConnection (I := I) g) hθ hXmd hYmd
   rw [hcov, cotangentScalar_def]
   simp only []
   rw [hXx]
@@ -158,9 +162,9 @@ theorem cotangentCov_eq_tensorCovDerivAt_ccTensor01
         (unitEvalSection (I := I) (M := M) g 1 σ b) (Y b)) := rfl
   rw [hθeq]
   rw [show (ccTensorOneForm g σ x)
-        ((LeviCivita (I := I) g).toFun (fun b : M => Y b) x v) =
+        ((leviCivitaConnection (I := I) g).toFun (fun b : M => Y b) x v) =
       cotangentToCLM (I := I) (unitEvalSection (I := I) (M := M) g 1 σ x)
-        ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) from rfl]
+        ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) from rfl]
   rw [← hpair]
   rw [← hYx]
   congr 2

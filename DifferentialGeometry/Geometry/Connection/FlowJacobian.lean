@@ -35,7 +35,7 @@ theorem covDerivAlong_mfderiv_curveAt_leviCivita
       (fun s ↦ curveAt (fun y : M ↦ X y) hcomplete x s)
       (fun s ↦ mfderiv I I
         (fun y ↦ curveAt (fun z : M ↦ X z) hcomplete y s) x v) t =
-      (LeviCivita (I := I) g).toFun (fun y : M ↦ X y)
+      (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y)
         (curveAt (fun y : M ↦ X y) hcomplete x t)
         (mfderiv I I (fun y ↦ curveAt (fun z : M ↦ X z) hcomplete y t) x v) := by
   classical
@@ -173,10 +173,10 @@ theorem covDerivAlong_mfderiv_flow
   have he : γ t ∈ e.baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)
   have hform : cov.connectionForm e (γ t) =
-      (LeviCivita (I := I) g).connectionForm e (γ t) := by
+      (leviCivitaConnection (I := I) g).connectionForm e (γ t) := by
     ext X w
     rw [cov.connectionForm_apply e he X w,
-      (LeviCivita (I := I) g).connectionForm_apply e he X w]
+      (leviCivitaConnection (I := I) g).connectionForm_apply e he X w]
     have hsec : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun y : M ↦ (⟨y, e.symmL ℝ y w⟩ : TangentBundle I M)) (γ t) := by
       have hcont : ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
@@ -191,28 +191,28 @@ theorem covDerivAlong_mfderiv_flow
       (LeviCivita_unique (I := I) g cov hT hMC
         (σ := fun y : M ↦ e.symmL ℝ y w) hsec X)
   have hcomp : cov.derivAlongWithin γ Z Set.univ t =
-      (LeviCivita (I := I) g).derivAlongWithin γ Z Set.univ t := by
+      (leviCivitaConnection (I := I) g).derivAlongWithin γ Z Set.univ t := by
     rw [cov.derivAlongWithin_eq e he hZ,
-      (LeviCivita (I := I) g).derivAlongWithin_eq e he hZ, hform]
-  have hLC : (LeviCivita (I := I) g).derivAlongWithin γ Z Set.univ t =
+      (leviCivitaConnection (I := I) g).derivAlongWithin_eq e he hZ, hform]
+  have hLC : (leviCivitaConnection (I := I) g).derivAlongWithin γ Z Set.univ t =
       covDerivAlong (I := I) g γ Z t :=
     derivAlongWithin_leviCivita_eq_covDerivAlong (I := I) g γ Z
       (J := Set.univ) (t := t) (by simp) hγmd
       BoundarylessManifold.isInteriorPoint
   have haux : covDerivAlong (I := I) g γ Z t =
-      (LeviCivita (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) := by
+      (leviCivitaConnection (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) := by
     simpa only [γ, Z] using
       covDerivAlong_mfderiv_curveAt_leviCivita
         (I := I) g X hcomplete x v t
-  have huniq : (LeviCivita (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) =
+  have huniq : (leviCivitaConnection (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) =
       cov (fun y : M ↦ X y) (γ t) (Z t) :=
     (LeviCivita_unique (I := I) g cov hT hMC
       (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) (Z t)).symm
   calc
     cov.derivAlongWithin γ Z Set.univ t
-        = (LeviCivita (I := I) g).derivAlongWithin γ Z Set.univ t := hcomp
+        = (leviCivitaConnection (I := I) g).derivAlongWithin γ Z Set.univ t := hcomp
     _ = covDerivAlong (I := I) g γ Z t := hLC
-    _ = (LeviCivita (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) := haux
+    _ = (leviCivitaConnection (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) := haux
     _ = cov (fun y : M ↦ X y) (γ t) (Z t) := huniq
 
 end DifferentialGeometry.Geometry.Connection

@@ -23,6 +23,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
 lemma chartLeviCivitaGoodSet_mem_tensorRS_baseSet
@@ -60,7 +64,7 @@ theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     tensorRSChartESectionRepr (I := I) r s α
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)) B.toFun T.toFun) b =
+          (leviCivitaConnection (I := I) g)) B.toFun T.toFun) b =
       fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α T.toFun ∘
           (extChartAt I α).symm)
@@ -94,7 +98,7 @@ theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections
   have hLHS_eq :
       tensorRSChartESectionRepr (I := I) r s α
           (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)) B.toFun T.toFun) b =
+            (leviCivitaConnection (I := I) g)) B.toFun T.toFun) b =
         (trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
           (chartTensorRSCovariantDerivative (I := I) r s g α
@@ -102,11 +106,11 @@ theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections
     change (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         ((covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)) B.toFun T.toFun) b) = _
+            (leviCivitaConnection (I := I) g)) B.toFun T.toFun) b) = _
     change (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)).toFun T.toFun b (B.toFun b)) = _
+            (leviCivitaConnection (I := I) g)).toFun T.toFun b (B.toFun b)) = _
     rw [hAgree.symm]
   rw [hLHS_eq]
   rw [chartTensorRSCovariantDerivative_def (I := I) r s g α T.toFun B.toFun b]
@@ -160,7 +164,7 @@ theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections_target
     (hy_good : (extChartAt I α).symm y ∈ chartLeviCivitaGoodSet (I := I) α) :
     (tensorRSChartESectionRepr (I := I) r s α
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)) B.toFun T.toFun) ∘
+          (leviCivitaConnection (I := I) g)) B.toFun T.toFun) ∘
           (extChartAt I α).symm) y =
       fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α T.toFun ∘

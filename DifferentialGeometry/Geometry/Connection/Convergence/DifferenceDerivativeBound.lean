@@ -174,7 +174,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private theorem field_eq_mcd1
     (g₁ g₂ : SmoothRiemannianMetric I M) :
     (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₂)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂)
         (Tensor0SBundle.metricTensorField (I := I) g₁)
         (DifferentialGeometry.Geometry.Connection.metricField_totalRegularized (I := I) g₁ g₂))
       = metricCovDeriv (I := I) g₁ g₂ 1 := by
@@ -183,7 +183,8 @@ private theorem field_eq_mcd1
   have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by change IsManifold I ∞ M; infer_instance
   apply DFunLike.ext
   intro x
-  rw [Tensor0SBundle.totalNabla0S_apply]
+  change Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
+    (leviCivitaConnection (I := I) g₂) (Tensor0SBundle.metricTensorField (I := I) g₁) x = _
   exact (metricCovDerivStep_apply (I := I) g₂ 0
     (Tensor0SBundle.metricTensorField (I := I) g₁) x).symm
 
@@ -194,9 +195,9 @@ private theorem nabla3_eq_mcd2
     (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (x : M) (slots : Fin 3 → TangentSpace I x) :
     Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₂) W
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂) W
         (Tensor0SBundle.totalNabla0S (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₂)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂)
           (Tensor0SBundle.metricTensorField (I := I) g₁)
           (DifferentialGeometry.Geometry.Connection.metricField_totalRegularized (I := I) g₁ g₂)) x slots
       = metricCovDeriv (I := I) g₁ g₂ 2 x (Fin.cons (W x) slots) := by
@@ -205,7 +206,7 @@ private theorem nabla3_eq_mcd2
         = metricCovDerivStep (I := I) g₂ 1 (metricCovDeriv (I := I) g₁ g₂ 1) from rfl,
     metricCovDerivStep_apply]
   exact (Tensor0SBundle.totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    3 (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₂) W
+    3 (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂) W
     (metricCovDeriv (I := I) g₁ g₂ 1) x slots).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -346,15 +347,16 @@ theorem covDerivConnectionDifference_g1_le
   have hkos := DifferentialGeometry.Geometry.Connection.connectionDifference_koszul_deriv
     (I := I) g₁ g₂ Wsec Xsec Ysec Zsec x
   rw [hAbr, hXx, hYx, hZx] at hkos
+  simp only [LeviCivita_eq_leviCivitaConnection] at hkos
   rw [nabla3_eq_mcd2 (I := I) g₁ g₂ Wsec x ![w, u, B],
     nabla3_eq_mcd2 (I := I) g₁ g₂ Wsec x ![u, w, B],
     nabla3_eq_mcd2 (I := I) g₁ g₂ Wsec x ![B, w, u], hWx] at hkos
   set Avec : TangentSpace I x :=
     CovariantDerivative.difference
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₁)
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₂) x u w with hAvec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₁)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂) x u w with hAvec
   have h4 : Tensor0SBundle.nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₂) Wsec
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₂) Wsec
         (Tensor0SBundle.metricTensorField (I := I) g₁) x ![Avec, B]
       = metricCovDeriv (I := I) g₁ g₂ 1 x (Fin.cons v ![Avec, B]) := by
     have h := (metricCovDeriv_one_apply_section (I := I) g₁ g₂ Wsec x ![Avec, B]).symm

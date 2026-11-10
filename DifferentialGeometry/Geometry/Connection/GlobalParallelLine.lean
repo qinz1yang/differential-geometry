@@ -112,7 +112,7 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
       (∀ x, X x ∈ S.fiber x) ∧
       (∀ x, g.inner x (X x) (X x) = 1) ∧
       ∀ x, ∀ v : TangentSpace I x,
-        (LeviCivita (I := I) g) X x v = 0 := by
+        (leviCivitaConnection (I := I) g) X x v = 0 := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M :=
@@ -153,10 +153,11 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
         And (IsOpen U) <| And (x ∈ U) <|
         And (∀ y ∈ U, X y = s y) <|
         ∀ y ∈ U, ∀ v : TangentSpace I y,
-          (LeviCivita (I := I) g) s y v = 0 := by
+          (leviCivitaConnection (I := I) g) s y v = 0 := by
     obtain ⟨U, s, hUopen, hxU, hsmem, hsunit, hsparallel⟩ :=
       ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one
         g S hSrank hS x
+    simp only [LeviCivita_eq_leviCivitaConnection] at hsparallel
     have hcases : ∀ y ∈ U, X y = s y ∨ X y = -s y := by
       intro y hy
       have hpU : unitLineProj g S (L y) ∈ U := by
@@ -216,7 +217,7 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
             ((-1 : ℝ) • fun z => s z) by
           funext z
           simp]
-        rw [(LeviCivita (I := I) g).isCovariantDerivativeOnUniv.smul_const
+        rw [(leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.smul_const
           (-1) (s.contMDiff.mdifferentiableAt (by simp))]
         simp [hsparallel y hy.2 v]
   have hXsmooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -234,11 +235,11 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
   have hevent : (fun y => Xs y) =ᶠ[𝓝 x] fun y => s y := by
     filter_upwards [hUopen.mem_nhds hxU] with y hy
     exact hXs y hy
-  have hc := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  have hc := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     Xs.mdifferentiableAt s.mdifferentiableAt
     (Filter.univ_mem : (Set.univ : Set M) ∈ 𝓝 x) hevent
-  have hc' : (LeviCivita (I := I) g) Xs x =
-      (LeviCivita (I := I) g) s x := by
+  have hc' : (leviCivitaConnection (I := I) g) Xs x =
+      (leviCivitaConnection (I := I) g) s x := by
     simpa using hc
   rw [hc']
   exact hsparallel x hxU v

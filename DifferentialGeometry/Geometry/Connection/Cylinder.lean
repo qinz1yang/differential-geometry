@@ -61,7 +61,7 @@ theorem leviCivita_cylinderAxis (g : SmoothRiemannianMetric I M) (x : M × ℝ)
     (leviCivitaConnection g (0 : ∀ y, TangentSpace I y) x.1 v.1,
       leviCivitaConnection standardLine (lineConst 1) x.2 v.2) at h
   rw [h, lineConst_one_parallel]
-  have hzero := (LeviCivita g).zero
+  have hzero := (leviCivitaConnection g).zero
   change leviCivitaConnection g (0 : ∀ y, TangentSpace I y) = 0 at hzero
   rw [hzero]
   rfl
