@@ -46,12 +46,12 @@ theorem laplacian_eq_chartVossWeyl_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) (a : M) {f : M → ℝ} {U : Set M} {x : M}
     (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hx : x ∈ (chartAt H a).source) :
-    laplacian (Connection.LeviCivita g) g f x = chartVossWeylLaplacian g a f x := by
+    laplacian (Connection.leviCivitaConnection g) g f x = chartVossWeylLaplacian g a f x := by
   obtain ⟨F, hF, hFf⟩ := exists_smooth_germ hU hxU hf
   calc
-    laplacian (Connection.LeviCivita g) g f x =
-        laplacian (Connection.LeviCivita g) g F x :=
-      laplacian_congr_of_eventuallyEq (Connection.LeviCivita g) g
+    laplacian (Connection.leviCivitaConnection g) g f x =
+        laplacian (Connection.leviCivitaConnection g) g F x :=
+      laplacian_congr_of_eventuallyEq (Connection.leviCivitaConnection g) g
         (hf.contMDiffAt (hU.mem_nhds hxU)) hF.contMDiffAt hFf.symm
     _ = ΔG g ⟨F, hF⟩ x := laplacian_levi_eq g hF x
     _ = chartVossWeylLaplacian g a F x :=

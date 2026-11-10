@@ -253,7 +253,8 @@ theorem metricCov_const_eq_chartChristoffel
   have hzgood : x ∈ chartLeviCivitaGoodSet (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x :=
     self_mem_chartLeviCivitaGoodSet x
   rw [show (metricCov (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h) =
-      LeviCivita (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h from rfl]
+      leviCivitaConnection (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h from rfl]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) h]
   rw [LeviCivita_chart_apply (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) h x hzgood
     (mdifferentiableAt_const_section U x Y) X]
   rw [chartLeviCivita_apply (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) h x

@@ -37,10 +37,10 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
     (v w : TangentSpace I x) :
     weightedRoughLaplacian0S (I := I) g f
         (metricRicci (I := I) (M := M) g) x (vec2 (I := I) v w) =
-      let cov := LeviCivita (I := I) g
+      let cov := leviCivitaConnection (I := I) g
       let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
           (∞ : WithTop ℕ∞) := by
-        simpa [cov, LeviCivita] using
+        simpa [cov, leviCivitaConnection] using
           (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (M := M) g)
       let Ric := metricRicci (I := I) (M := M) g
@@ -63,23 +63,23 @@ theorem weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
   unfold metricTrace0S2InBasis
   rw [show (∑ i : Idx, ∑ j : Idx,
       identityInvMetric i j *
-        totalNabla0SFun (I := I) 3 (LeviCivita (I := I) g)
-          (totalNabla0S (I := I) 2 (LeviCivita (I := I) g)
+        totalNabla0SFun (I := I) 3 (leviCivitaConnection (I := I) g)
+          (totalNabla0S (I := I) 2 (leviCivitaConnection (I := I) g)
             (metricRicci (I := I) (M := M) g)
-            (totalNabla0S_regularity (I := I) 2 (LeviCivita (I := I) g)
+            (totalNabla0S_regularity (I := I) 2 (leviCivitaConnection (I := I) g)
               (by
-                simpa [LeviCivita] using
+                simpa [leviCivitaConnection] using
                   (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g))
               (metricRicci (I := I) (M := M) g))) x
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 (I := I) v w))) =
       ∑ i : Idx,
-        totalNabla0SFun (I := I) 3 (LeviCivita (I := I) g)
-          (totalNabla0S (I := I) 2 (LeviCivita (I := I) g)
+        totalNabla0SFun (I := I) 3 (leviCivitaConnection (I := I) g)
+          (totalNabla0S (I := I) 2 (leviCivitaConnection (I := I) g)
             (metricRicci (I := I) (M := M) g)
-            (totalNabla0S_regularity (I := I) 2 (LeviCivita (I := I) g)
+            (totalNabla0S_regularity (I := I) 2 (leviCivitaConnection (I := I) g)
               (by
-                simpa [LeviCivita] using
+                simpa [leviCivitaConnection] using
                   (leviCivitaConnection_contMDiffCovariantDerivativeLocally
                     (I := I) (M := M) g))
               (metricRicci (I := I) (M := M) g))) x

@@ -94,18 +94,19 @@ theorem gradientFun_parameterTangent
 theorem divergence_parameterTangent
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (z : AddCircle (1 : ℝ)) :
-    divergence (LeviCivita g) parameterTangent z =
+    divergence (leviCivitaConnection g) parameterTangent z =
       (show ℝ from mvfderiv 𝓘(ℝ, ℝ)
         (fun y => g.inner y (parameterTangent y) (parameterTangent y)) z
         (parameterTangent z)) / (2 * g.inner z (parameterTangent z) (parameterTangent z)) := by
   let q : AddCircle (1 : ℝ) → ℝ := fun y =>
     g.inner y (parameterTangent y) (parameterTangent y)
-  have heq : ((LeviCivita g).toFun parameterTangent z).toLinearMap =
+  have heq : ((leviCivitaConnection g).toFun parameterTangent z).toLinearMap =
       (((2 * q z)⁻¹ • mvfderiv 𝓘(ℝ, ℝ) q z).toLinearMap).smulRight
         (parameterTangent z) := by
     apply LinearMap.ext
     intro v
-    change (LeviCivita g).toFun parameterTangent z v = _
+    change (leviCivitaConnection g).toFun parameterTangent z v = _
+    rw [← LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ, ℝ)) g]
     rw [LeviCivita_parameterTangent]
     change (_ / (2 * q z)) • parameterTangent z =
       ((2 * q z)⁻¹ * _) • parameterTangent z
@@ -120,7 +121,7 @@ theorem laplacian_parameterTangent
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {f : AddCircle (1 : ℝ) → ℝ} {z : AddCircle (1 : ℝ)}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f z) :
-    laplacian (LeviCivita g) g f z =
+    laplacian (leviCivitaConnection g) g f z =
       (g.inner z (parameterTangent z) (parameterTangent z))⁻¹ *
         (show ℝ from mvfderiv 𝓘(ℝ, ℝ)
           (fun y => mvfderiv 𝓘(ℝ, ℝ) f y (parameterTangent y)) z
@@ -162,8 +163,8 @@ theorem laplacian_parameterTangent
     exact lineMetric_isometry g y v w
   have hfΦ : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f (Φ x) := by
     simpa only [hΦfun] using hf
-  have hlip : laplacian (LeviCivita (lineMetric g)) (lineMetric g) F x =
-      laplacian (LeviCivita g) g f (x : AddCircle (1 : ℝ)) := by
+  have hlip : laplacian (leviCivitaConnection (lineMetric g)) (lineMetric g) F x =
+      laplacian (leviCivitaConnection g) g f (x : AddCircle (1 : ℝ)) := by
     simpa only [F, hΦfun, Function.comp_def] using
       DifferentialGeometry.Geometry.Operator.laplacian_eq_of_partialDiffeomorph_inner (g := lineMetric g) (h := g)
         Φ hxΦ hmetric (f := f) hfΦ
@@ -171,8 +172,8 @@ theorem laplacian_parameterTangent
     (fun t v w => lineMetric_coefficient g t v w)
     (fun t => parameterTangent_inner_pos g (t : AddCircle (1 : ℝ))) hF
   calc
-    laplacian (LeviCivita g) g f (x : AddCircle (1 : ℝ)) =
-        laplacian (LeviCivita (lineMetric g)) (lineMetric g) F x := hlip.symm
+    laplacian (leviCivitaConnection g) g f (x : AddCircle (1 : ℝ)) =
+        laplacian (leviCivitaConnection (lineMetric g)) (lineMetric g) F x := hlip.symm
     _ = (q (x : AddCircle (1 : ℝ)))⁻¹ * deriv (deriv F) x -
         deriv (fun t : ℝ => q (t : AddCircle (1 : ℝ))) x /
         (2 * (q (x : AddCircle (1 : ℝ))) ^ 2) * deriv F x := h1
@@ -198,7 +199,7 @@ theorem laplacian_coe
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {f : AddCircle (1 : ℝ) → ℝ} {x : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f (x : AddCircle (1 : ℝ))) :
-    laplacian (LeviCivita g) g f (x : AddCircle (1 : ℝ)) =
+    laplacian (leviCivitaConnection g) g f (x : AddCircle (1 : ℝ)) =
       (g.inner (x : AddCircle (1 : ℝ)) (parameterTangent (x : AddCircle (1 : ℝ)))
         (parameterTangent (x : AddCircle (1 : ℝ))))⁻¹ *
           deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x -
@@ -258,7 +259,7 @@ theorem laplacian_eq_principal_add_drift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {f : AddCircle (1 : ℝ) → ℝ} {z : AddCircle (1 : ℝ)}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f z) :
-    laplacian (LeviCivita g) g f z =
+    laplacian (leviCivitaConnection g) g f z =
       laplacianPrincipalCoefficient g z *
         (show ℝ from mvfderiv 𝓘(ℝ, ℝ)
           (fun y => mvfderiv 𝓘(ℝ, ℝ) f y (parameterTangent y)) z (parameterTangent z)) +
@@ -278,7 +279,7 @@ theorem gradientFun_flatMetric (f : AddCircle (1 : ℝ) → ℝ) (z : AddCircle 
 theorem laplacian_flatMetric
     {f : AddCircle (1 : ℝ) → ℝ} (hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f)
     (z : AddCircle (1 : ℝ)) :
-    laplacian (LeviCivita flatMetric) flatMetric f z =
+    laplacian (leviCivitaConnection flatMetric) flatMetric f z =
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
         (fun y => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f y (parameterTangent y)) z (parameterTangent z) := by
   rw [laplacian_parameterTangent flatMetric (hf z)]
@@ -291,7 +292,7 @@ theorem laplacian_flatMetric
 
 theorem laplacian_flatMetric_coe
     {f : AddCircle (1 : ℝ) → ℝ} (hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f) (x : ℝ) :
-    laplacian (LeviCivita flatMetric) flatMetric f (x : AddCircle (1 : ℝ)) =
+    laplacian (leviCivitaConnection flatMetric) flatMetric f (x : AddCircle (1 : ℝ)) =
       deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
   rw [laplacian_flatMetric hf]
   exact (deriv_deriv_comp_coe hf x).symm

@@ -36,7 +36,7 @@ omit [SigmaCompactSpace M] in
 theorem divergence_levi_eq
     (g : SmoothRiemannianMetric I M)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergence (I := I) (LeviCivita (I := I) g) Z.toFun x =
+    divergence (I := I) (leviCivitaConnection (I := I) g) Z.toFun x =
       divergenceG (I := I) g Z x := by
   classical
   by_cases hdim : Module.finrank Real E = 0
@@ -44,7 +44,7 @@ theorem divergence_levi_eq
     let : Subsingleton (TangentSpace I x) :=
       Module.finrank_zero_iff.mp htang
     rw [divergence_eq]
-    rw [Subsingleton.elim (LeviCivita (I := I) g Z.toFun x).toLinearMap 0]
+    rw [Subsingleton.elim (leviCivitaConnection (I := I) g Z.toFun x).toLinearMap 0]
     simp only [map_zero, divergence_g_def, localDivergence_def]
     change 0 = (∑ _i : Fin (Module.finrank Real E), _) / _
     have huniv : (Finset.univ : Finset (Fin (Module.finrank Real E))) = ∅ := by
@@ -93,6 +93,7 @@ theorem divergence_levi_eq
   intro j _
   rw [nablaCovTensor_apply]
   simp only [vec2]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   norm_num
 
 omit [NeZero (Module.finrank Real E)] in
@@ -101,7 +102,7 @@ omit [SigmaCompactSpace M] in
 theorem laplacian_levi_eq
     (g : SmoothRiemannianMetric I M) {f : M → Real}
     (hf : ContMDiff I 𝓘(Real, Real) ∞ f) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       ΔG (I := I) g ⟨_, hf⟩ x := by
   have hdiv := divergence_levi_eq (I := I) g (gradG (I := I) g ⟨_, hf⟩) x
   unfold laplacian ΔG
@@ -124,7 +125,7 @@ theorem Δ_g_congr_of_eventuallyEq
   rw [← laplacian_levi_eq (I := I) g hf x]
   rw [← laplacian_levi_eq (I := I) g hh x]
   exact laplacian_congr_of_eventuallyEq (I := I)
-    (LeviCivita (I := I) g) g hf.contMDiffAt hh.contMDiffAt heq
+    (leviCivitaConnection (I := I) g) g hf.contMDiffAt hh.contMDiffAt heq
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
@@ -150,7 +151,7 @@ omit [SigmaCompactSpace M] in
 theorem laplacianAt_eq_delta
     (G : MetricConnectionFamily (I := I) (M := M) Real) (t : Real)
     {f : M → Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
-    (hconn : G.connection t = LeviCivita (I := I) (G.metric t)) (x : M) :
+    (hconn : G.connection t = leviCivitaConnection (I := I) (G.metric t)) (x : M) :
     laplacianAt (I := I) G t f x = ΔG (I := I) (G.metric t) ⟨_, hf⟩ x := by
   unfold laplacianAt
   rw [hconn]

@@ -23,7 +23,7 @@ theorem laplacian_eq_sum_hessFun_of_contMDiffOn_orthonormal
     {x : M} (hx : x ∈ U)
     (P : Fin (Module.finrank Real E) → TangentSpace I x)
     (hP : ∀ i j, g.inner x (P i) (P j) = if i = j then (1 : Real) else 0) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       ∑ i : Fin (Module.finrank Real E), hessFun (I := I) g f x (P i) (P i) := by
   classical
   have hlin : LinearIndependent Real P := by

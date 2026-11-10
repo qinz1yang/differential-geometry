@@ -43,7 +43,7 @@ private lemma euclidean_chartHessian_apply
 private lemma euclidean_laplacian_chart_formula
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {F : E → ℝ} {z : E} (hF : ContDiffAt ℝ 2 F z) :
-    laplacian (LeviCivita (euclideanMetric (E := E))) (euclideanMetric (E := E)) F z =
+    laplacian (leviCivitaConnection (euclideanMetric (E := E))) (euclideanMetric (E := E)) F z =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) z z i j *
           fderiv ℝ (fderiv ℝ F) z
@@ -61,7 +61,7 @@ private lemma euclidean_laplacian_chart_formula
 theorem laplacian_euclideanMetric
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {F : E → ℝ} {z : E} (hF : ContDiffAt ℝ 2 F z) :
-    laplacian (LeviCivita (euclideanMetric (E := E))) (euclideanMetric (E := E)) F z =
+    laplacian (leviCivitaConnection (euclideanMetric (E := E))) (euclideanMetric (E := E)) F z =
       Laplacian.laplacian F z := by
   let I := 𝓘(ℝ, E)
   let g := euclideanMetric (E := E)

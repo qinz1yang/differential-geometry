@@ -85,7 +85,7 @@ private theorem LeviCivita_lineField
     (hg : ∀ t (v w : TangentSpace 𝓘(ℝ) t),
       g.inner t v w = a t * toR v * toR w)
     (ha : ∀ t, 0 < a t) (t : ℝ) (v : TangentSpace 𝓘(ℝ) t) :
-    (LeviCivita g) lineField t v =
+    (leviCivitaConnection g) lineField t v =
       ((2 * a t)⁻¹ * (d% a t) v) • lineField t := by
   have hq := lineField_inner_eq g a hg
   have h := (LeviCivita_isMetricCompatible g).covariantDerivative_eq_smul_of_finrank_eq_one
@@ -95,6 +95,7 @@ private theorem LeviCivita_lineField
   rw [hq'] at h
   have hqa : g.inner t (lineField t) (lineField t) = a t := congrFun hq' t
   rw [hqa] at h
+  rw [LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ)) g] at h
   rw [h]
   congr 1
   change toR (mfderiv 𝓘(ℝ) 𝓘(ℝ) a t v) / (2 * a t) =
@@ -106,10 +107,10 @@ private theorem divergence_smul_lineField
     (hg : ∀ t (v w : TangentSpace 𝓘(ℝ) t),
       g.inner t v w = a t * toR v * toR w)
     (ha : ∀ t, 0 < a t) {h : ℝ → ℝ} {t : ℝ} (hh : MDiffAt h t) :
-    divergence (LeviCivita g) (fun y => h y • lineField y) t =
+    divergence (leviCivitaConnection g) (fun y => h y • lineField y) t =
       deriv h t + h t * (deriv a t / (2 * a t)) := by
   let L : TangentSpace 𝓘(ℝ) t →L[ℝ] ℝ := (2 * a t)⁻¹ • (d% a t)
-  have hcov : (LeviCivita g) lineField t = L.smulRight (lineField t) := by
+  have hcov : (leviCivitaConnection g) lineField t = L.smulRight (lineField t) := by
     apply ContinuousLinearMap.ext
     intro v
     rw [ContinuousLinearMap.smulRight_apply]
@@ -117,10 +118,10 @@ private theorem divergence_smul_lineField
     change ((2 * a t)⁻¹ * (d% a t) v) • lineField t =
       (((2 * a t)⁻¹ • (d% a t)) v) • lineField t
     rw [smul_apply, smul_eq_mul]
-  have hleib := (LeviCivita g).isCovariantDerivativeOnUniv.leibniz
+  have hleib := (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz
     (σ := lineField) (g := h) lineField.mdifferentiableAt hh
   change LinearMap.trace ℝ (TangentSpace 𝓘(ℝ) t)
-      (((LeviCivita g) (h • lineField) t).toLinearMap) =
+      (((leviCivitaConnection g) (h • lineField) t).toLinearMap) =
     deriv h t + h t * (deriv a t / (2 * a t))
   rw [hleib, hcov]
   have hsplit : h t • L.smulRight (lineField t) + (d% h t).smulRight (lineField t) =
@@ -153,7 +154,7 @@ theorem laplacian_of_metricCoefficient
     (hg : ∀ t (v w : TangentSpace 𝓘(ℝ) t),
       g.inner t v w = a t * toR v * toR w)
     (ha : ∀ t, 0 < a t) {f : ℝ → ℝ} {t : ℝ} (hf : ContDiffAt ℝ 2 f t) :
-    laplacian (LeviCivita g) g f t =
+    laplacian (leviCivitaConnection g) g f t =
       (a t)⁻¹ * deriv (deriv f) t - deriv a t / (2 * a t ^ 2) * deriv f t := by
   let h : ℝ → ℝ := fun y => deriv f y / a y
   have hq_smooth : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞

@@ -20,9 +20,9 @@ theorem laplacian_restrictOpen_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     {f : M → ℝ} {V : Set M} (hV : IsOpen V)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V) (x : U) (hxV : (x : M) ∈ V) :
-    laplacian (Connection.LeviCivita (g.restrictOpen U)) (g.restrictOpen U)
+    laplacian (Connection.leviCivitaConnection (g.restrictOpen U)) (g.restrictOpen U)
       (fun y : U => f (y : M)) x =
-        laplacian (Connection.LeviCivita g) g f (x : M) := by
+        laplacian (Connection.leviCivitaConnection g) g f (x : M) := by
   obtain ⟨F, hF, heq⟩ := exists_smooth_germ hV hxV hf
   have hinc : ContMDiffAt I I ∞ (Subtype.val : U → M) x :=
     (contMDiff_subtype_val (I := I) (U := U)).contMDiffAt
@@ -31,15 +31,15 @@ theorem laplacian_restrictOpen_of_contMDiffOn
   have hFU : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : U => F (y : M)) :=
     hF.comp (contMDiff_subtype_val (I := I) (U := U))
   calc
-    laplacian (Connection.LeviCivita (g.restrictOpen U)) (g.restrictOpen U)
+    laplacian (Connection.leviCivitaConnection (g.restrictOpen U)) (g.restrictOpen U)
         (fun y : U => f (y : M)) x =
-      laplacian (Connection.LeviCivita (g.restrictOpen U)) (g.restrictOpen U)
+      laplacian (Connection.leviCivitaConnection (g.restrictOpen U)) (g.restrictOpen U)
         (fun y : U => F (y : M)) x :=
       laplacian_congr_of_eventuallyEq _ _ hfU hFU.contMDiffAt
         (heq.symm.comp_tendsto hinc.continuousAt.tendsto)
-    _ = laplacian (Connection.LeviCivita g) g F (x : M) :=
+    _ = laplacian (Connection.leviCivitaConnection g) g F (x : M) :=
       laplacian_restrictOpen g U F hF x
-    _ = laplacian (Connection.LeviCivita g) g f (x : M) :=
+    _ = laplacian (Connection.leviCivitaConnection g) g f (x : M) :=
       laplacian_congr_of_eventuallyEq _ _ hF.contMDiffAt
         (hf.contMDiffAt (hV.mem_nhds hxV)) heq
 

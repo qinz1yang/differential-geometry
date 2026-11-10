@@ -39,7 +39,7 @@ theorem exists_affine_line_upper_supports_of_contMDiffOn
       (∀ k, scalarOnE (I := I) a f y = ψ k 0) ∧
       (∑ k, w k * deriv (deriv (ψ k)) 0) =
         chartDensityOnE g a y *
-          laplacian (Connection.LeviCivita g) g phi ((extChartAt I a).symm y) -
+          laplacian (Connection.leviCivitaConnection g) g phi ((extChartAt I a).symm y) -
           ∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
             iteratedFDeriv ℝ 1
               (fun z => chartDensityOnE g a z * chartInvGramOnE g a ij.1 ij.2 z) y

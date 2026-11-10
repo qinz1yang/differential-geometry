@@ -44,10 +44,17 @@ private theorem mvfderiv_normGradSqFun_eq_two_hess
     (LeviCivita_isMetricCompatible (I := I) g).mvfderiv_inner
       (x := x) (v := v) (Y := fun y : M => gradFun (I := I) g f y)
       (Z := fun y : M => gradFun (I := I) g f y) hgrad_at hgrad_at
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hcompat
   rw [hcompat]
   rw [g.symm x (gradFun (I := I) g f x)
-    ((LeviCivita (I := I) g).toFun (fun y : M => gradFun (I := I) g f y) x v)]
-  rw [← hessFun_eq_cov_grad (I := I) g hf x v (gradFun (I := I) g f x)]
+    ((leviCivitaConnection (I := I) g).toFun (fun y : M => gradFun (I := I) g f y) x v)]
+  have hhess : g.inner x
+      ((leviCivitaConnection (I := I) g).toFun
+        (fun y : M => gradFun (I := I) g f y) x v) (gradFun (I := I) g f x) =
+      hessFun (I := I) g f x v (gradFun (I := I) g f x) := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (hessFun_eq_cov_grad (I := I) g hf x v (gradFun (I := I) g f x)).symm
+  rw [hhess]
   simp only [gradient_eq_gradFun]
   ring
 

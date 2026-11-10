@@ -96,7 +96,7 @@ theorem verticalField_apply (p : SpatialNeckCylinder) :
     (verticalField p : E2 × ℝ) = (0, 1) := rfl
 
 theorem leviCivita_lineUnitField (t : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) t) :
-    (LeviCivita (DifferentialGeometry.euclideanMetric (E := ℝ))) lineUnitField t v = 0 := by
+    (leviCivitaConnection (DifferentialGeometry.euclideanMetric (E := ℝ))) lineUnitField t v = 0 := by
   let g := DifferentialGeometry.euclideanMetric (E := ℝ)
   have hY : MDiffAt (T% (lineUnitField : (t : ℝ) → TangentSpace 𝓘(ℝ, ℝ) t)) t :=
     lineUnitField.mdifferentiableAt
@@ -107,25 +107,24 @@ theorem leviCivita_lineUnitField (t : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) t) :
     change inner ℝ (1 : ℝ) (1 : ℝ) = 1
     simp
   rw [hconst, mfderiv_const] at hmetric
-  set c : ℝ := (LeviCivita g) lineUnitField t v
+  set c : ℝ := (leviCivitaConnection g) lineUnitField t v
   change (0 : ℝ) = inner ℝ c (1 : ℝ) + inner ℝ (1 : ℝ) c at hmetric
   simp only [RCLike.inner_apply, conj_trivial] at hmetric
   change c = 0
   linarith
 
 theorem leviCivita_verticalField (p : SpatialNeckCylinder) (v : TangentSpace CI p) :
-    (LeviCivita sphericalProductModelMetric) verticalField p v = 0 := by
+    (leviCivitaConnection sphericalProductModelMetric) verticalField p v = 0 := by
   have h := leviCivita_productVectorField_apply gS (DifferentialGeometry.euclideanMetric (E := ℝ))
     0 lineUnitField p v
-  rw [sphericalProductModelMetric_eq_prod, LeviCivita_eq_leviCivitaConnection]
+  rw [sphericalProductModelMetric_eq_prod]
   change leviCivitaConnection ((gS).prod (DifferentialGeometry.euclideanMetric (E := ℝ)))
     (VectorField.productVectorField 0 lineUnitField) p v = 0
   rw [h]
   refine Prod.ext ?_ ?_
   · change leviCivitaConnection gS ((0 : ContMDiffSection (𝓡 2) E2 ∞
       (TangentSpace (𝓡 2) : SpatialNeckSphere → Type _)) : _) p.1 v.1 = 0
-    rw [ContMDiffSection.coe_zero, ← LeviCivita_eq_leviCivitaConnection,
-      CovariantDerivative.zero]
+    rw [ContMDiffSection.coe_zero, CovariantDerivative.zero]
     rfl
   · exact leviCivita_lineUnitField p.2 v.2
 

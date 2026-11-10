@@ -38,7 +38,7 @@ def isWeightedLaplacianUpperSupportAt
     Real.sqrt
         (g.inner x (gradientFun (I := I) g phi x)
           (gradientFun (I := I) g phi x)) ≤ A ∧
-    laplacian (I := I) (LeviCivita (I := I) g) g phi x -
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g phi x -
         g.inner x (gradFun (I := I) g f x)
           (gradientFun (I := I) g phi x) ≤ B
 
@@ -127,13 +127,13 @@ theorem weightedOmoriYau_of_upperSupports
   have hgrad_v : MDifferentiableAt I (I.prod 𝓘(Real, E))
       (T% fun z : M => gradientFun (I := I) g v z) x :=
     (gradientFun_contMDiffAt (I := I) g hv_inf).mdifferentiableAt (by simp)
-  have hmetric : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
-    simpa [LeviCivita] using
+  have hmetric : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) g) g := by
+    simpa [leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap_v_nonneg :
-      0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g v x :=
+      0 ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g v x :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible
-      (I := I) (LeviCivita (I := I) g) g hmetric
+      (I := I) (leviCivitaConnection (I := I) g) g hmetric
         hv_min hv_mdiff hv_eventually hgrad_v
   have hgrad_v_zero : gradientFun (I := I) g v x = 0 :=
     gradientFun_eq_zero_of_isLocalMin (I := I) g hv_min hv_mdiff
@@ -181,14 +181,14 @@ theorem weightedOmoriYau_of_upperSupports
       (T% fun z : M => gradientFun (I := I) g (delta • phi) z) x :=
     (gradientFun_contMDiffAt (I := I) g hscaled_inf).mdifferentiableAt (by simp)
   have hlap_v :
-      laplacian (I := I) (LeviCivita (I := I) g) g v x =
-        laplacian (I := I) (LeviCivita (I := I) g) g u x +
-          delta * laplacian (I := I) (LeviCivita (I := I) g) g phi x := by
-    change laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g v x =
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g u x +
+          delta * laplacian (I := I) (leviCivitaConnection (I := I) g) g phi x := by
+    change laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun z : M => u z + (delta • phi) z) x = _
-    rw [laplacian_add_at (I := I) (LeviCivita (I := I) g) g
+    rw [laplacian_add_at (I := I) (leviCivitaConnection (I := I) g) g
       hu_eventually hscaled_eventually hgrad_u_mdiff hgrad_scaled,
-      laplacian_smul_at (I := I) (LeviCivita (I := I) g) g
+      laplacian_smul_at (I := I) (leviCivitaConnection (I := I) g) g
         delta hphi_eventually hgrad_phi]
   have hinner_u :
       g.inner x (gradFun (I := I) g f x)
@@ -198,11 +198,11 @@ theorem weightedOmoriYau_of_upperSupports
     rw [hgrad_u, map_smul, smul_eq_mul]
   have hweighted_sum :
       0 ≤
-        (laplacian (I := I) (LeviCivita (I := I) g) g u x -
+        (laplacian (I := I) (leviCivitaConnection (I := I) g) g u x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g u x)) +
         delta *
-          (laplacian (I := I) (LeviCivita (I := I) g) g phi x -
+          (laplacian (I := I) (leviCivitaConnection (I := I) g) g phi x -
             g.inner x (gradFun (I := I) g f x)
               (gradientFun (I := I) g phi x)) := by
     rw [hlap_v] at hlap_v_nonneg
@@ -210,14 +210,14 @@ theorem weightedOmoriYau_of_upperSupports
     nlinarith
   have hu_weighted :
       -delta * B ≤
-        laplacian (I := I) (LeviCivita (I := I) g) g u x -
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g u x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g u x) := by
     have hscaled := mul_le_mul_of_nonneg_left hphi_weighted hdelta.le
     nlinarith
   have hepsilon_weighted :
       -epsilon * B ≤
-        laplacian (I := I) (LeviCivita (I := I) g) g u x -
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g u x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g u x) := by
     have hmul := mul_le_mul_of_nonneg_right hdelta_le hB
@@ -225,7 +225,7 @@ theorem weightedOmoriYau_of_upperSupports
   refine ⟨x, hu_value, hu_norm, ?_⟩
   rw [weightedLaplacian_apply]
   have hbridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g u x =
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g u x =
         ΔG (I := I) g u x := by
     have h := laplacian_levi_eq (I := I) g u.contMDiff x
     have hu : (⟨(u : M → Real), u.contMDiff⟩ : C^∞⟮I, M; Real⟯) = u := by

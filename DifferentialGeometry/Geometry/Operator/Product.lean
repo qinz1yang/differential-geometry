@@ -172,22 +172,23 @@ theorem Operator.hessFun_prod
     rw [productLift_apply, hXx, hYx]
     exact (Prod.eta u).symm
   let A : (q : M) → TangentSpace I q := fun q =>
-    (Connection.LeviCivita (I := I) g).toFun
+    (Connection.leviCivitaConnection (I := I) g).toFun
       (fun p => Operator.gradFun (I := I) g f p) q (X q)
   let B : (q : N) → TangentSpace J q := fun q =>
-    (Connection.LeviCivita (I := J) h).toFun
+    (Connection.leviCivitaConnection (I := J) h).toFun
       (fun p => Operator.gradFun (I := J) h k p) q (Y q)
-  have hconn : (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+  have hconn : (Connection.leviCivitaConnection (I := I.prod J) (g.prod h)).toFun
       (fun q : M × N => Operator.gradFun (I := I.prod J) (g.prod h)
         (fun p : M × N => f p.1 + k p.2) q) x u =
       productLift (I := I) (J := J) A B x := by
     rw [hgrad, hu]
-    change (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+    change (Connection.leviCivitaConnection (I := I.prod J) (g.prod h)).toFun
         (fun p : M × N =>
           (Operator.gradFun (I := I) g f p.1,
             Operator.gradFun (I := J) h k p.2)) x (X x.1, Y x.2) =
       (A x.1, B x.2)
-    simpa only [A, B] using Connection.leviCivita_prod (I := I) (J := J) g h
+    simpa only [A, B, Connection.LeviCivita_eq_leviCivitaConnection] using
+      Connection.leviCivita_prod (I := I) (J := J) g h
       X (fun p => Operator.gradFun (I := I) g f p)
       Y (fun p => Operator.gradFun (I := J) h k p)
       hX hgradM hY hgradN x
@@ -208,23 +209,26 @@ theorem Operator.hessFun_prod
   rw [Connection.hessFun_eq_cov_grad (I := I.prod J) (g.prod h) hF x u v]
   rw [Connection.hessFun_eq_cov_grad (I := I) g f.contMDiff x.1 uM vM]
   rw [Connection.hessFun_eq_cov_grad (I := J) h k.contMDiff x.2 uN vN]
+  rw [Connection.LeviCivita_eq_leviCivitaConnection (I := I.prod J) (g.prod h),
+    Connection.LeviCivita_eq_leviCivitaConnection (I := I) g,
+    Connection.LeviCivita_eq_leviCivitaConnection (I := J) h]
   rw [hconn, SmoothRiemannianMetric.prod_inner_mfderiv,
     hfstConn, hsndConn, hfstv, hsndv]
   change g.inner x.1
-      ((Connection.LeviCivita (I := I) g).toFun
+      ((Connection.leviCivitaConnection (I := I) g).toFun
         (fun p => Operator.gradFun (I := I) g f p) x.1 (X x.1)) vM +
     h.inner x.2
-      ((Connection.LeviCivita (I := J) h).toFun
+      ((Connection.leviCivitaConnection (I := J) h).toFun
         (fun p => Operator.gradFun (I := J) h k p) x.2 (Y x.2)) vN = _
   rw [hXx, hYx]
 
 theorem Operator.laplacian_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : C^∞⟮I, M; Real⟯) (k : C^∞⟮J, N; Real⟯) (x : M × N) :
-    Operator.laplacian (Connection.LeviCivita (g.prod h)) (g.prod h)
+    Operator.laplacian (Connection.leviCivitaConnection (g.prod h)) (g.prod h)
         (fun q : M × N => f q.1 + k q.2) x =
-      Operator.laplacian (Connection.LeviCivita g) g f x.1 +
-        Operator.laplacian (Connection.LeviCivita h) h k x.2 := by
+      Operator.laplacian (Connection.leviCivitaConnection g) g f x.1 +
+        Operator.laplacian (Connection.leviCivitaConnection h) h k x.2 := by
   let Pf : M × N → Real := fun q => f q.1 + k q.2
   have hPf : ContMDiff (I.prod J) 𝓘(Real) ∞ Pf :=
     (f.contMDiff.comp contMDiff_fst).add (k.contMDiff.comp contMDiff_snd)
@@ -240,42 +244,41 @@ theorem Operator.laplacian_prod
     rw [Connection.gradient_eq_gradFun]
     exact Operator.gradFun_prod (I := I) (J := J) g h f k p
   have hprod : ∀ v : TangentSpace (I.prod J) x,
-      (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+      (Connection.leviCivitaConnection (I := I.prod J) (g.prod h)).toFun
           (fun p : M × N => (Z p.1, W p.2)) x v =
-        ((Connection.LeviCivita (I := I) g).toFun Z x.1 v.1,
-          (Connection.LeviCivita (I := J) h).toFun W x.2 v.2) := by
+        ((Connection.leviCivitaConnection (I := I) g).toFun Z x.1 v.1,
+          (Connection.leviCivitaConnection (I := J) h).toFun W x.2 v.2) := by
     intro v
-    rw [Connection.LeviCivita_eq_leviCivitaConnection]
     exact Connection.leviCivita_productVectorField_apply g h Z W x v
   have hclm :
-      (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+      (Connection.leviCivitaConnection (I := I.prod J) (g.prod h)).toFun
           (fun p : M × N => (Z p.1, W p.2)) x =
-        ((Connection.LeviCivita (I := I) g).toFun Z x.1).prodMap
-          ((Connection.LeviCivita (I := J) h).toFun W x.2) := by
+        ((Connection.leviCivitaConnection (I := I) g).toFun Z x.1).prodMap
+          ((Connection.leviCivitaConnection (I := J) h).toFun W x.2) := by
     ext v
     exact hprod v
   have hlap :
-      Operator.laplacian (Connection.LeviCivita (I := I.prod J) (g.prod h))
+      Operator.laplacian (Connection.leviCivitaConnection (I := I.prod J) (g.prod h))
           (g.prod h) Pf x =
-        Operator.laplacian (Connection.LeviCivita (I := I) g) g f x.1 +
-          Operator.laplacian (Connection.LeviCivita (I := J) h) h k x.2 := by
+        Operator.laplacian (Connection.leviCivitaConnection (I := I) g) g f x.1 +
+          Operator.laplacian (Connection.leviCivitaConnection (I := J) h) h k x.2 := by
     change LinearMap.trace Real (TangentSpace (I.prod J) x)
-        ((Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+        ((Connection.leviCivitaConnection (I := I.prod J) (g.prod h)).toFun
           (fun p : M × N => Operator.gradientFun (I := I.prod J) (g.prod h) Pf p) x).toLinearMap =
       LinearMap.trace Real (TangentSpace I x.1)
-          ((Connection.LeviCivita (I := I) g).toFun Z x.1).toLinearMap +
+          ((Connection.leviCivitaConnection (I := I) g).toFun Z x.1).toLinearMap +
         LinearMap.trace Real (TangentSpace J x.2)
-          ((Connection.LeviCivita (I := J) h).toFun W x.2).toLinearMap
+          ((Connection.leviCivitaConnection (I := J) h).toFun W x.2).toLinearMap
     rw [hgrad]
     rw [hclm]
     change LinearMap.trace Real (E × F)
         (LinearMap.prodMap
-          ((Connection.LeviCivita (I := I) g).toFun Z x.1).toLinearMap
-          ((Connection.LeviCivita (I := J) h).toFun W x.2).toLinearMap) =
+          ((Connection.leviCivitaConnection (I := I) g).toFun Z x.1).toLinearMap
+          ((Connection.leviCivitaConnection (I := J) h).toFun W x.2).toLinearMap) =
       LinearMap.trace Real E
-          ((Connection.LeviCivita (I := I) g).toFun Z x.1).toLinearMap +
+          ((Connection.leviCivitaConnection (I := I) g).toFun Z x.1).toLinearMap +
         LinearMap.trace Real F
-          ((Connection.LeviCivita (I := J) h).toFun W x.2).toLinearMap
+          ((Connection.leviCivitaConnection (I := J) h).toFun W x.2).toLinearMap
     exact LinearMap.trace_prodMap' _ _
   exact hlap
 

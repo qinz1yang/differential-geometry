@@ -30,7 +30,7 @@ theorem laplacian_eq_sum_hess_of_orthonormal
     (hU : IsOpen U) (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) {x : M} (hx : x ∈ U)
     (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       ∑ i, hessFun (I := I) g f x (e i) (e i) := by
   classical
   obtain ⟨basis, hbasis⟩ :=
@@ -45,7 +45,8 @@ theorem laplacian_eq_sum_hess_of_orthonormal
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) :=
     DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
       (I := I) g basis hONbasis
-  rw [DifferentialGeometry.Geometry.Connection.lap_eq_hess_on
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    DifferentialGeometry.Geometry.Connection.lap_eq_hess_on
     (I := I) g hU hf hx]
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
     (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) hinv

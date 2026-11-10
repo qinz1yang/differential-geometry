@@ -35,28 +35,28 @@ theorem laplacian_leviCivita_hasDerivAt
     (hf : ∀ y, ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) (t, y))
     (ht : ∀ y, HasDerivAt (fun r => f r y) (ft y) t) (x : M) :
-    HasDerivAt (fun r => laplacian (LeviCivita (g r)) (g r) (f r) x)
-      (laplacian (LeviCivita (g t)) (g t) ft x -
+    HasDerivAt (fun r => laplacian (leviCivitaConnection (g r)) (g r) (f r) x)
+      (laplacian (leviCivitaConnection (g t)) (g t) ft x -
         inner0S (g t) x 2 (h x)
-          (hessianSec (LeviCivita (g t))
+          (hessianSec (leviCivitaConnection (g t))
             (leviCivita_contMDiffCovariantDerivativeLocally (g t)) (f t) (hfs t) x) -
         metricTracePair0SAt (g t)
           (bilinearCovectorComp (leviCivitaVariation g t x) (duSec (f t) (hfs t) x))) t := by
-  let H := fun r => hessianSec (I := I) (LeviCivita (g r))
+  let H := fun r => hessianSec (I := I) (leviCivitaConnection (g r))
     (leviCivita_contMDiffCovariantDerivativeLocally (g r)) (f r) (hfs r) x
-  let Ht := hessianSec (I := I) (LeviCivita (g t))
+  let Ht := hessianSec (I := I) (leviCivitaConnection (g t))
     (leviCivita_contMDiffCovariantDerivativeLocally (g t)) ft hft x
   let C := bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
     (duSec (I := I) (f t) (hfs t) x)
   have hH := hessianSec_leviCivita_hasDerivAt g h t hg hgs f hfs ft hft hf ht x
   have hmain := hasDerivAt_metricTracePair0SAt (I := I) g (h x) H (Ht - C) (hg x) hH
-  have heq (r : ℝ) : laplacian (LeviCivita (g r)) (g r) (f r) x =
+  have heq (r : ℝ) : laplacian (leviCivitaConnection (g r)) (g r) (f r) x =
       metricTracePair0SAt (g r) (H r) :=
-    (scalarLap_smooth (LeviCivita (g r)) (leviCivita_contMDiffCovariantDerivativeLocally (g r))
+    (scalarLap_smooth (leviCivitaConnection (g r)) (leviCivita_contMDiffCovariantDerivativeLocally (g r))
       (g r) (leviCivitaConnection_isMetricCompatible (g r)) (f r) (hfs r)).eq_trace
-  have htEq : laplacian (LeviCivita (g t)) (g t) ft x =
+  have htEq : laplacian (leviCivitaConnection (g t)) (g t) ft x =
       metricTracePair0SAt (g t) Ht :=
-    (scalarLap_smooth (LeviCivita (g t)) (leviCivita_contMDiffCovariantDerivativeLocally (g t))
+    (scalarLap_smooth (leviCivitaConnection (g t)) (leviCivita_contMDiffCovariantDerivativeLocally (g t))
       (g t) (leviCivitaConnection_isMetricCompatible (g t)) ft hft).eq_trace
   apply (hmain.congr_of_eventuallyEq (Filter.Eventually.of_forall heq)).congr_deriv
   rw [metricTracePair0SAt_sub, ← htEq]
@@ -94,10 +94,10 @@ theorem laplacian_leviCivita_hasDerivAt_of_ricci_deriv
     (hf : ∀ y, ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) (t, y))
     (ht : ∀ y, HasDerivAt (fun r => f r y) (ft y) t) (x : M) :
-    HasDerivAt (fun r => laplacian (LeviCivita (g r)) (g r) (f r) x)
-      (laplacian (LeviCivita (g t)) (g t) ft x -
+    HasDerivAt (fun r => laplacian (leviCivitaConnection (g r)) (g r) (f r) x)
+      (laplacian (leviCivitaConnection (g t)) (g t) ft x -
         c * inner0S (g t) x 2 (metricRicci (g t) x)
-          (hessianSec (LeviCivita (g t))
+          (hessianSec (leviCivitaConnection (g t))
             (leviCivita_contMDiffCovariantDerivativeLocally (g t)) (f t) (hfs t) x)) t := by
   let h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2 := c • metricRicci (g t)
   have hd (y : M) (v w : TangentSpace I y) :
@@ -108,7 +108,7 @@ theorem laplacian_leviCivita_hasDerivAt_of_ricci_deriv
   have hz := metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_zero_of_ricci_deriv
     g c t hg hgs x (duSec (I := I) (f t) (hfs t) x)
   rw [hz, sub_zero] at hl
-  change HasDerivAt _ (laplacian (LeviCivita (g t)) (g t) ft x -
+  change HasDerivAt _ (laplacian (leviCivitaConnection (g t)) (g t) ft x -
     inner0S (g t) x 2 (c • metricRicci (g t) x) _) t at hl
   simpa only [_root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left] using hl
 

@@ -238,7 +238,9 @@ theorem exists_isCoveringMap_of_euclidean (P : ConnectedClosedOrientedManifold.{
   have hA : DifferentialGeometry.Geometry.HasThurstonAtlas g.metric .euclidean := hg ▸ g.atlas
   have hsec := DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean hA
   have hR : ∀ (x : P.Carrier) (X Y Z : TangentSpace (𝓡 3) x),
-      riemannOp (LeviCivita (I := 𝓡 3) g.metric) x X Y Z = 0 := by
+      riemannOp (leviCivitaConnection (I := 𝓡 3) g.metric)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g.metric)
+        x X Y Z = 0 := by
     intro x X Y Z
     rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
   let : IsManifold (𝓡 3) 1 P.Carrier :=

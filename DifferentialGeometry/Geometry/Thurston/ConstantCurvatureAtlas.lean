@@ -15,6 +15,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -73,12 +74,14 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x)
         X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I') g') x)
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y)) :
     g'.inner
@@ -268,8 +271,8 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hcoef : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       g.inner (γ t) (frame a t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-              (γ t))
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+              (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) (γ t))
             (frame b t) (V t) (V t))
         = a0 a b := by
     intro t ht a b
@@ -279,8 +282,8 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hcoef' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       g'.inner (γ' t) (frame' a t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g')
-              (γ' t))
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
+              (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I') g') (γ' t))
             (frame' b t) (V' t) (V' t))
         = a0 a b := by
     intro t ht a b
@@ -293,8 +296,8 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hCbound : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       |g.inner (γ t) (frame a t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-            (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+            (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) (γ t))
           (frame b t) (V t) (V t))| ≤ C := by
     intro t ht a b
     rw [hcoef t ht a b]
@@ -428,12 +431,14 @@ theorem cartanMap_sq_smul (κ : ℝ)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x)
         X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I') g') x)
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
     {x : M} (hx : (p, x) ∈ B.dom) (Y : TangentSpace I x) :
@@ -562,12 +567,14 @@ theorem cartanMap_inner_smul (κ : ℝ)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x)
         X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I') g') x)
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
     {x : M} (hx : (p, x) ∈ B.dom)
@@ -592,12 +599,14 @@ theorem cartanPartialDiffeomorph_inner_smul (κ : ℝ)
     (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x)
         X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
+          (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I') g') x)
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
     {x : M} (hx : x ∈ (cartanPartialDiffeomorph B B' i).source)
@@ -633,10 +642,12 @@ theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
     (hRg : ∀ (x : M) (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z =
+      riemannOp (leviCivitaConnection (I := I) g)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x X Y Z =
         κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hRh : ∀ (y : N) (X Y Z : TangentSpace J y),
-      riemannOp (LeviCivita (I := J) h) y X Y Z =
+      riemannOp (leviCivitaConnection (I := J) h)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := J) h) y X Y Z =
         κ • (h.inner y Y Z • X - h.inner y X Z • Y)) :
     ModelAtlas g h := by
   intro x
@@ -746,7 +757,8 @@ theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
 theorem riemannOp_eq_smul_of_hasConstantSectionalCurvature [I.Boundaryless] [T2Space M]
     {g : SmoothRiemannianMetric I M} {κ : ℝ} (hg : HasConstantSectionalCurvature g κ)
     (x : M) (X Y Z : TangentSpace I x) :
-    riemannOp (LeviCivita (I := I) g) x X Y Z =
+    riemannOp (leviCivitaConnection (I := I) g)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x X Y Z =
       κ • (g.inner x Y Z • X - g.inner x X Z • Y) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -804,7 +816,7 @@ private def lineUnit : Cₛ^∞⟮𝓡 1; EuclideanSpace ℝ (Fin 1),
     exact contMDiffAt_const
 
 private theorem lineUnit_parallel (p : EuclideanSpace ℝ (Fin 1))
-    (v : TangentSpace (𝓡 1) p) : (LeviCivita lineMetric) lineUnit p v = 0 := by
+    (v : TangentSpace (𝓡 1) p) : (leviCivitaConnection lineMetric) lineUnit p v = 0 := by
   have h := (leviCivitaConnection_isMetricCompatible lineMetric).mvfderiv_inner v
     lineUnit.mdifferentiableAt lineUnit.mdifferentiableAt
   have he : (fun x => lineMetric.inner x (lineUnit x) (lineUnit x)) =
@@ -815,7 +827,7 @@ private theorem lineUnit_parallel (p : EuclideanSpace ℝ (Fin 1))
     exact mul_one 1
   rw [he, mvfderiv_const] at h
   erw [lineMetric_inner, lineMetric_inner] at h
-  let a : EuclideanSpace ℝ (Fin 1) := (LeviCivita lineMetric) lineUnit p v
+  let a : EuclideanSpace ℝ (Fin 1) := (leviCivitaConnection lineMetric) lineUnit p v
   change (0 : ℝ) = a 0 * 1 + 1 * a 0 at h
   have hz : a 0 = 0 := by linarith
   change a = 0
@@ -900,14 +912,14 @@ private theorem lineExp_coefficient_deriv (κ : ℝ) (p : EuclideanSpace ℝ (Fi
 
 private theorem lineExp_cov_grad (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1))
     (v : EuclideanSpace ℝ (Fin 1)) :
-    (LeviCivita lineMetric) (gradFun lineMetric (lineExp κ)) p v =
+    (leviCivitaConnection lineMetric) (gradFun lineMetric (lineExp κ)) p v =
       (κ ^ 2 * Real.exp (-κ * p 0) * v 0) • lineUnit p := by
   let a : EuclideanSpace ℝ (Fin 1) → ℝ := fun q => -κ * lineExp κ q
   let σ : (q : EuclideanSpace ℝ (Fin 1)) → TangentSpace (𝓡 1) q :=
     fun q => lineUnit q
   let C : CovariantDerivative (𝓡 1) (EuclideanSpace ℝ (Fin 1))
       (TangentSpace (𝓡 1) : EuclideanSpace ℝ (Fin 1) → Type _) :=
-    LeviCivita lineMetric
+    leviCivitaConnection lineMetric
   let v₀ : TangentSpace (𝓡 1) p := v
   let b : ℝ := κ ^ 2 * lineExp κ p * v 0
   have hg : gradFun lineMetric (lineExp κ) = a • σ :=
@@ -966,6 +978,7 @@ private theorem lineExp_mixed_curvature
     congr 1
     ring
   refine hm.trans ?_
+  simp only [LeviCivita_eq_leviCivitaConnection (I := 𝓡 1) lineMetric]
   rw [hp.trans hs]
   change -(Real.exp (-κ * p.1 0) * h.inner p.2 v w) *
     (z 0 * (κ ^ 2 * Real.exp (-κ * p.1 0) * u 0)) = _
@@ -1216,7 +1229,8 @@ private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
     (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,
       LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g q v w = κ)
     {q : M} (hq : q ∈ W) (X Y Z : TangentSpace I q) :
-    Curvature.riemannOp (Connection.LeviCivita g') q X Y Z =
+    Curvature.riemannOp (Connection.leviCivitaConnection g')
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') q X Y Z =
       κ • (g'.inner q Y Z • X - g'.inner q X Z • Y) := by
   let _ : CompleteSpace E₃ := FiniteDimensional.complete ℝ E₃
   let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
@@ -1239,7 +1253,8 @@ private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
   obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
     exists_riemannianMetricComplete_eqOn_of_isCompact g (isCompact_singleton (x := p))
   have hR (q : M) (hq : q ∈ W) (X Y Z : TangentSpace I q) :
-      Curvature.riemannOp (Connection.LeviCivita g') q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g')
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') q X Y Z =
         (-1 : ℝ) • (g'.inner q Y Z • X - g'.inner q X Z • Y) :=
     riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq g g' hW heq (-1)
       (fun z _ => hsec z) hq X Y Z

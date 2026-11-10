@@ -40,7 +40,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem framedExpMap_isLocalDiffeomorph_of_nonpos (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (hR : ∀ (x : M) (v Y : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v Y Y) v ≤ 0) :
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x v Y Y) v ≤ 0) :
     IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ (framedExpMap (I := I) g p) := by
   have hdom : ∀ z : E, normalFrame (I := I) g p z ∈ expDomain (I := I) g p := fun z => by
     rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
@@ -67,7 +68,8 @@ theorem framedExpMap_surjective [ConnectedSpace M] (g : SmoothRiemannianMetric I
 theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (hR : ∀ (x : M) (v Y : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v Y Y) v ≤ 0) :
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x v Y Y) v ≤ 0) :
     IsCoveringMap (framedExpMap (I := I) g p) := by
   let F := framedExpMap (I := I) g p
   have hloc := framedExpMap_isLocalDiffeomorph_of_nonpos g hEnorm p hR
@@ -131,7 +133,8 @@ theorem exists_isCoveringMap_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
     (hc : DifferentialGeometry.RiemannianMetricComplete g)
     (hR : ∀ (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x),
-      g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
+      g.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p := by
   let : IsManifold (𝓡 3) 1 P.Carrier :=
@@ -156,7 +159,8 @@ theorem isIrreducible_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier)
     (hc : DifferentialGeometry.RiemannianMetricComplete g)
     (hR : ∀ (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x),
-      g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
+      g.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
     ThreeManifold.IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_nonpos P g hc hR
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
@@ -165,7 +169,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Conne
 theorem inner_riemannOp_le_zero_of_hyperbolic {P : ConnectedClosedOrientedManifold.{u} 3}
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic)
     (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x) :
-    g.metric.inner x (riemannOp (LeviCivita (I := 𝓡 3) g.metric) x v Y Y) v ≤ 0 := by
+    g.metric.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g.metric)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g.metric) x v Y Y) v ≤ 0 := by
   have hA : DifferentialGeometry.Geometry.HasThurstonAtlas g.metric .hyperbolic := hg ▸ g.atlas
   have hsec := DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA
   rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]

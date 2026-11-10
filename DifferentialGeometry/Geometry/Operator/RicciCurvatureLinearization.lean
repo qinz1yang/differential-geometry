@@ -90,6 +90,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+private local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := by
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    (LeviCivita_isContMDiff (I := I) g)
+
 section NormedVelocitySecondCovGrad
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -451,7 +457,7 @@ private lemma unitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
     unitTensorEval (I := I) (M := M) g (n + 1) (covGrad (I := I) (M := M) g 0 n W) x v =
       Tensor0SBundle.Tensor0SSpace.eval
         (show Tensor0SBundle.Tensor0SSpace n I x from
-          Tensor0SNabla.tensor0SCovariantDerivative I M n (LeviCivita (I := I) g)
+          Tensor0SNabla.tensor0SCovariantDerivative I M n (leviCivitaConnection (I := I) g)
             (fun y : M =>
               (show Tensor0SBundle.Tensor0SSpace 0 I y →L[ℝ]
                   Tensor0SBundle.Tensor0SSpace n I y from
@@ -467,12 +473,13 @@ private lemma unitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
   congr 1
   rw [tensorCovDerivAt_def]
   rw [ContinuousLinearEquiv.symm_apply_apply]
+  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) 0 n
-    (LeviCivita (I := I) g) W.toSection (unitZeroSec (I := I) (M := M)) x (v 0)]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g) W.toSection (unitZeroSec (I := I) (M := M)) x (v 0)]
+  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)
       (fun y : M => unitZeroSec (I := I) (M := M) y) x (v 0)) = 0 from
     Tensor0SNabla.tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x (v 0)]
+      (leviCivitaConnection (I := I) g) x (v 0)]
   rw [map_zero, sub_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -520,7 +527,7 @@ private theorem cotangentCov_linearizedKoszul_eval
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     {s : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (ζ : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))).toFun
+    ((cotangentCov (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))).toFun
         (fun b : M => cotangentToCLM (I := I)
           (dualToCotangent (I := I)
             (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -539,32 +546,32 @@ private theorem cotangentCov_linearizedKoszul_eval
           (unitTensorEval (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
               (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                 (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-              ![(LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
+              ![(leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                   (fun b => Z b) x (X x), Y x, ζ]
             + unitTensorEval (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                ![Z x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
+                ![Z x, (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Y b) x (X x), ζ]
             + unitTensorEval (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                ![(LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
+                ![(leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Y b) x (X x), Z x, ζ]
             + unitTensorEval (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                ![Y x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
+                ![Y x, (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Z b) x (X x), ζ]
             - unitTensorEval (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                ![ζ, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
+                ![ζ, (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Z b) x (X x), Y x]
             - unitTensorEval (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                ![ζ, Z x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
+                ![ζ, Z x, (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Y b) x (X x)]) := by
   classical
   have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
@@ -601,7 +608,7 @@ private theorem cotangentCov_linearizedKoszul_eval
       koszulPair_eq_smul_dual_linearizedKoszul (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Z Y b,
       cotangentToCLM_smul_c, smul_smul, inv_mul_cancel₀ hsne, one_smul]
   have hsc := (cotangentCov
-      (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ'
+      (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ'
         s))).isCovariantDerivativeOnUniv.smul_const
     (σ := fun b : M => cotangentToCLM (I := I)
       (koszulCovGradCovec (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -612,6 +619,8 @@ private theorem cotangentCov_linearizedKoszul_eval
     (Set.mem_univ x)
   rw [ContinuousLinearMap.coe_coe] at h996
   rw [hθ₀, hsc, smul_apply, smul_apply, smul_eq_mul]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I)
+    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)] at h996
   rw [h996]
   simp_rw [unitEvalSection_eval_eq_unitTensorEval]
   simp_rw [iteratedCovGrad_smul_c, covGrad_smul, unitTensorEval_smul_gen]
@@ -658,7 +667,7 @@ private lemma velocity_covGrad_swap12
   have happ' : Tensor0SBundle.Tensor0SSpace.eval
       (show Tensor0SBundle.Tensor0SSpace 2 I x from
         Tensor0SNabla.tensor0SCovariantDerivative I M 2
-          (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+          (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
           (fun y : M =>
             (show Tensor0SBundle.Tensor0SSpace 0 I y →L[ℝ]
                 Tensor0SBundle.Tensor0SSpace 2 I y from
@@ -667,7 +676,7 @@ private lemma velocity_covGrad_swap12
     Tensor0SBundle.Tensor0SSpace.eval
       (show Tensor0SBundle.Tensor0SSpace 2 I x from
         Tensor0SNabla.tensor0SCovariantDerivative I M 2
-          (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+          (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
           (fun y : M =>
             (show Tensor0SBundle.Tensor0SSpace 0 I y →L[ℝ]
                 Tensor0SBundle.Tensor0SSpace 2 I y from
@@ -788,7 +797,7 @@ private lemma velocity_secondCovGrad_swap23
   have happ' : Tensor0SBundle.Tensor0SSpace.eval
       (show Tensor0SBundle.Tensor0SSpace 3 I x from
         Tensor0SNabla.tensor0SCovariantDerivative I M 3
-          (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+          (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
           (fun y : M =>
             (show Tensor0SBundle.Tensor0SSpace 0 I y →L[ℝ]
                 Tensor0SBundle.Tensor0SSpace 3 I y from
@@ -798,7 +807,7 @@ private lemma velocity_secondCovGrad_swap23
     Tensor0SBundle.Tensor0SSpace.eval
       (show Tensor0SBundle.Tensor0SSpace 3 I x from
         Tensor0SNabla.tensor0SCovariantDerivative I M 3
-          (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+          (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
           (fun y : M =>
             (show Tensor0SBundle.Tensor0SSpace 0 I y →L[ℝ]
                 Tensor0SBundle.Tensor0SSpace 3 I y from
@@ -1006,26 +1015,28 @@ private theorem covDerivLinearizedConn_inner_towers
   rw [hfield, hpar]
   rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_dualToCotangent,
     ContinuousLinearMap.coe_coe]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I)
+    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)]
   rw [cotangentCov_linearizedKoszul_eval (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs X Z Y x ζ]
   rw [show linearizedConnSharp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) x (Z x)
-      (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+      (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
         (fun b => X b) (fun b => Y b) x) =
     DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
       (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) x (Z x)
-        (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+        (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
           (fun b => X b) (fun b => Y b) x)) from rfl]
   rw [show linearizedConnSharp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) x
-      (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+      (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
         (fun b => X b) (fun b => Z b) x) (Y x) =
     DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
       (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) x
-        (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+        (covApply (leviCivitaConnection (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
           (fun b => X b) (fun b => Z b) x) (Y x)) from rfl]
   rw [DifferentialGeometry.Geometry.Operator.inner_metricSharp,
     DifferentialGeometry.Geometry.Operator.inner_metricSharp]
@@ -1652,7 +1663,7 @@ private theorem cotangentCov_linearizedKoszul_eval_general
     (hD : ∀ (b : M) (u w : TangentSpace I b),
       smoothCcTensorBilinForm (I := I) g D b u w = G.inner b u w - g.inner b u w)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (ζ : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g)).toFun
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun
         (fun b : M => cotangentToCLM (I := I)
           (dualToCotangent (I := I)
             (linearizedKoszulCovec (I := I) g D b (Y b) (Z b)))) x (X x)) ζ =
@@ -1666,22 +1677,22 @@ private theorem cotangentCov_linearizedKoszul_eval_general
         + (1 / 2 : ℝ) *
           (unitTensorEval (I := I) (M := M) g 3
               (covGrad (I := I) (M := M) g 0 2 D) x
-              ![(LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), Y x, ζ]
+              ![(leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), Y x, ζ]
             + unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![Z x, (LeviCivita (I := I) g).toFun (fun b => Y b) x (X x), ζ]
+                ![Z x, (leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x), ζ]
             + unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![(LeviCivita (I := I) g).toFun (fun b => Y b) x (X x), Z x, ζ]
+                ![(leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x), Z x, ζ]
             + unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![Y x, (LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), ζ]
+                ![Y x, (leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), ζ]
             - unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![ζ, (LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), Y x]
+                ![ζ, (leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), Y x]
             - unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![ζ, Z x, (LeviCivita (I := I) g).toFun (fun b => Y b) x (X x)]) := by
+                ![ζ, Z x, (leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x)]) := by
   classical
   have hθ₀ : (fun b : M => cotangentToCLM (I := I)
         (dualToCotangent (I := I)
@@ -1693,11 +1704,11 @@ private theorem cotangentCov_linearizedKoszul_eval_general
   have h996 := koszulCovGradCovec_covDeriv_eq_secondCovGrad (I := I) (M := M) g G D hD X Y Z x ζ
   rw [cotangentToDual_dualToCotangent] at h996
   calc
-    ((cotangentCov (LeviCivita (I := I) g)).toFun
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun
         (fun b : M => cotangentToCLM (I := I)
           (dualToCotangent (I := I)
             (linearizedKoszulCovec (I := I) g D b (Y b) (Z b)))) x (X x)) ζ
-        = ((cotangentCov (LeviCivita (I := I) g)).toFun
+        = ((cotangentCov (leviCivitaConnection (I := I) g)).toFun
             (fun b : M => cotangentToCLM (I := I)
               (koszulCovGradCovec (I := I) (M := M) g G Z Y b)) x (X x)) ζ := by
           rw [hθ₀]
@@ -1711,22 +1722,22 @@ private theorem cotangentCov_linearizedKoszul_eval_general
         + (1 / 2 : ℝ) *
           ((unitEvalSection (I := I) (M := M) g 3
               (covGrad (I := I) (M := M) g 0 2 D) x).eval
-              ![(LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), Y x, ζ]
+              ![(leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), Y x, ζ]
             + (unitEvalSection (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x).eval
-                ![Z x, (LeviCivita (I := I) g).toFun (fun b => Y b) x (X x), ζ]
+                ![Z x, (leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x), ζ]
             + (unitEvalSection (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x).eval
-                ![(LeviCivita (I := I) g).toFun (fun b => Y b) x (X x), Z x, ζ]
+                ![(leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x), Z x, ζ]
             + (unitEvalSection (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x).eval
-                ![Y x, (LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), ζ]
+                ![Y x, (leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), ζ]
             - (unitEvalSection (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x).eval
-                ![ζ, (LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), Y x]
+                ![ζ, (leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), Y x]
             - (unitEvalSection (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x).eval
-                ![ζ, Z x, (LeviCivita (I := I) g).toFun (fun b => Y b) x (X x)]) := h996
+                ![ζ, Z x, (leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x)]) := h996
     _ = (1 / 2 : ℝ) *
           (unitTensorEval (I := I) (M := M) g 4
               (iteratedCovGrad (I := I) g 0 2 2 D) x ![X x, Z x, Y x, ζ]
@@ -1737,22 +1748,22 @@ private theorem cotangentCov_linearizedKoszul_eval_general
         + (1 / 2 : ℝ) *
           (unitTensorEval (I := I) (M := M) g 3
               (covGrad (I := I) (M := M) g 0 2 D) x
-              ![(LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), Y x, ζ]
+              ![(leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), Y x, ζ]
             + unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![Z x, (LeviCivita (I := I) g).toFun (fun b => Y b) x (X x), ζ]
+                ![Z x, (leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x), ζ]
             + unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![(LeviCivita (I := I) g).toFun (fun b => Y b) x (X x), Z x, ζ]
+                ![(leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x), Z x, ζ]
             + unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![Y x, (LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), ζ]
+                ![Y x, (leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), ζ]
             - unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![ζ, (LeviCivita (I := I) g).toFun (fun b => Z b) x (X x), Y x]
+                ![ζ, (leviCivitaConnection (I := I) g).toFun (fun b => Z b) x (X x), Y x]
             - unitTensorEval (I := I) (M := M) g 3
                 (covGrad (I := I) (M := M) g 0 2 D) x
-                ![ζ, Z x, (LeviCivita (I := I) g).toFun (fun b => Y b) x (X x)]) := by
+                ![ζ, Z x, (leviCivitaConnection (I := I) g).toFun (fun b => Y b) x (X x)]) := by
           rfl
 
 omit [SigmaCompactSpace M] in

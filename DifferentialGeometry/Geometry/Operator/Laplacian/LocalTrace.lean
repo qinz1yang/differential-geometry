@@ -24,11 +24,12 @@ theorem laplacian_eq_sum_hessFun_of_contMDiffOn
     {x : M} (hx : x ∈ U) {n : Nat}
     (B : Module.Basis (Fin n) Real (TangentSpace I x))
     (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : Real) else 0) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       ∑ i : Fin n, hessFun (I := I) g f x (B i) (B i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal (I := I) g B hB
-  rw [lap_eq_hess_on (I := I) g hU hf hx,
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    lap_eq_hess_on (I := I) g hU hf hx,
     metricTracePair0SAt_eq_sum_basis (I := I) g B _ hinv (hessTensorAt (I := I) g f x)]
   simp [identityInvMetric, diagonalInvMetric, hessTensorAt_apply]
 

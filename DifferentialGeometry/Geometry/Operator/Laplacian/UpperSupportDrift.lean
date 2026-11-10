@@ -32,7 +32,7 @@ theorem sum_chartDensity_invGram_mul_iteratedFDeriv_two_upper_support
         iteratedFDeriv ℝ 2 (scalarOnE (I := I) a phi) y
           ![chartModelBasis E ij.1, chartModelBasis E ij.2]) =
       chartDensityOnE g a y *
-        laplacian (Connection.LeviCivita g) g phi ((extChartAt I a).symm y) -
+        laplacian (Connection.leviCivitaConnection g) g phi ((extChartAt I a).symm y) -
         ∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
           iteratedFDeriv ℝ 1
             (fun z => chartDensityOnE g a z * chartInvGramOnE g a ij.1 ij.2 z) y

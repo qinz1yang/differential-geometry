@@ -24,9 +24,9 @@ theorem laplacian_localPull_smooth
     (g : SmoothRiemannianMetric I N) (Phi : M → N)
     (hPhi : IsLocalDiffeomorph I I ∞ Phi)
     (f : C^∞⟮I, N; ℝ⟯) (x : M) :
-    laplacian (Connection.LeviCivita (localPullMetric g Phi hPhi))
+    laplacian (Connection.leviCivitaConnection (localPullMetric g Phi hPhi))
         (localPullMetric g Phi hPhi) (f ∘ Phi) x =
-      laplacian (Connection.LeviCivita g) g f (Phi x) := by
+      laplacian (Connection.leviCivitaConnection g) g f (Phi x) := by
   classical
   obtain ⟨B, hB⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g (Phi x)
@@ -59,28 +59,28 @@ theorem laplacian_localPull_of_contMDiffOn
     (hPhi : IsLocalDiffeomorph I I ∞ Phi)
     {f : N → ℝ} {U : Set N} (hU : IsOpen U)
     (hf : ContMDiffOn I 𝓘(ℝ) ∞ f U) (x : M) (hx : Phi x ∈ U) :
-    laplacian (Connection.LeviCivita (localPullMetric g Phi hPhi))
+    laplacian (Connection.leviCivitaConnection (localPullMetric g Phi hPhi))
         (localPullMetric g Phi hPhi) (f ∘ Phi) x =
-      laplacian (Connection.LeviCivita g) g f (Phi x) := by
+      laplacian (Connection.leviCivitaConnection g) g f (Phi x) := by
   obtain ⟨F, hF, hFf⟩ := exists_smooth_germ hU hx hf
   have hfx : ContMDiffAt I 𝓘(ℝ) ∞ f (Phi x) :=
     hf.contMDiffAt (hU.mem_nhds hx)
   have hcomp : (F ∘ Phi) =ᶠ[𝓝 x] (f ∘ Phi) :=
     hFf.comp_tendsto hPhi.contMDiff.continuous.continuousAt
   calc
-    laplacian (Connection.LeviCivita (localPullMetric g Phi hPhi))
+    laplacian (Connection.leviCivitaConnection (localPullMetric g Phi hPhi))
         (localPullMetric g Phi hPhi) (f ∘ Phi) x =
-        laplacian (Connection.LeviCivita (localPullMetric g Phi hPhi))
+        laplacian (Connection.leviCivitaConnection (localPullMetric g Phi hPhi))
           (localPullMetric g Phi hPhi) (F ∘ Phi) x :=
       (laplacian_congr_of_eventuallyEq
-        (Connection.LeviCivita (localPullMetric g Phi hPhi))
+        (Connection.leviCivitaConnection (localPullMetric g Phi hPhi))
         (localPullMetric g Phi hPhi)
         (hF.contMDiffAt.comp x hPhi.contMDiff.contMDiffAt)
         (hfx.comp x hPhi.contMDiff.contMDiffAt) hcomp).symm
-    _ = laplacian (Connection.LeviCivita g) g F (Phi x) :=
+    _ = laplacian (Connection.leviCivitaConnection g) g F (Phi x) :=
       laplacian_localPull_smooth g Phi hPhi ⟨F, hF⟩ x
-    _ = laplacian (Connection.LeviCivita g) g f (Phi x) :=
-      laplacian_congr_of_eventuallyEq (Connection.LeviCivita g) g
+    _ = laplacian (Connection.leviCivitaConnection g) g f (Phi x) :=
+      laplacian_congr_of_eventuallyEq (Connection.leviCivitaConnection g) g
         hF.contMDiffAt hfx hFf
 
 end DifferentialGeometry.Geometry.Operator

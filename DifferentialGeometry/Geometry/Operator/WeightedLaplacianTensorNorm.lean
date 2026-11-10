@@ -34,9 +34,9 @@ theorem weightedLaplacian_normSq0S
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) {s : Nat}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
+      simpa [cov, leviCivitaConnection] using
         (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let nablaA := totalNabla0S (I := I) s cov A
@@ -48,13 +48,13 @@ theorem weightedLaplacian_normSq0S
           (weightedRoughLaplacian0S (I := I) g f A x) (A x) +
         2 * normSq0S (I := I) g x (s + 1) (nablaA x) := by
   classical
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   let nablaA := totalNabla0S (I := I) s cov A
     (totalNabla0S_regularity (I := I) s cov hcov A)

@@ -31,7 +31,7 @@ def IsLaplacianLEViscosityAt
     ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞) ψ x →
     ψ x = u x →
     (∀ᶠ y in 𝓝 x, ψ y ≤ u y) →
-    laplacian (I := I) (LeviCivita (I := I) g) g ψ x ≤ c
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g ψ x ≤ c
 
 def IsLaplacianLEViscosityOn
     (g : SmoothRiemannianMetric I M) (u b : M → Real) (s : Set M) : Prop :=
@@ -65,14 +65,14 @@ theorem IsLaplacianLEBarrierAt.to_viscosity
   have hgrad :=
     (gradientFun_contMDiffAt (I := I) g hsub).mdifferentiableAt (by simp)
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-      (I := I) (LeviCivita (I := I) g) g := by
-    simpa only [LeviCivita] using
+      (I := I) (leviCivitaConnection (I := I) g) g := by
+    simpa only [leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap_sub :=
     laplacian_nonneg_of_isLocalMin
-      (I := I) (LeviCivita (I := I) g) g hmc hmin hx hsub_diff
+      (I := I) (leviCivitaConnection (I := I) g) g hmc hmin hx hsub_diff
         hsub_diff_near hgrad
-  rw [laplacian_sub_at_of_contMDiffAt (I := I) (LeviCivita (I := I) g) g hφ hψ] at hlap_sub
+  rw [laplacian_sub_at_of_contMDiffAt (I := I) (leviCivitaConnection (I := I) g) g hφ hψ] at hlap_sub
   exact (sub_nonneg.mp hlap_sub).trans hlapφ
 
 end DifferentialGeometry.Geometry.Operator

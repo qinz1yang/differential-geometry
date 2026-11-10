@@ -37,6 +37,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+private local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := by
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    (LeviCivita_isContMDiff (I := I) g)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma tensor00Scalar_unitZeroSec (x : M) :
@@ -159,7 +165,7 @@ theorem tensor0S_curry_covApply_slot0_leibniz_fib
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           Z.toSection x) (unitZeroSec (I := I) (M := M) x)))
-        ((LeviCivita (I := I) g).toFun X x (V x)) := by
+        ((leviCivitaConnection (I := I) g).toFun X x (V x)) := by
   classical
   let U := fun y : M =>
     (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
@@ -171,13 +177,13 @@ theorem tensor0S_curry_covApply_slot0_leibniz_fib
   have hVAt := (hV x).mdifferentiableAt (by simp)
   have hunitAt :=
     ((contMDiff_unitZeroSection (I := I) (M := M)) x).mdifferentiableAt (by simp)
-  have hunit : Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
+  have hunit : Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)
       (fun y : M => unitZeroSec (I := I) (M := M) y) x (V x) = 0 :=
     tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x (V x)
+      (leviCivitaConnection (I := I) g) x (V x)
   have hZAt := (Z.toSection.contMDiff x).mdifferentiableAt (by simp)
   have hA := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
-    0 (s + 1) (LeviCivita (I := I) g) (fun y : M => Z.toSection y)
+    0 (s + 1) (leviCivitaConnection (I := I) g) (fun y : M => Z.toSection y)
     (fun y : M => unitZeroSec (I := I) (M := M) y) V hZAt hunitAt hVAt
   simp only [hunit, map_zero, sub_zero] at hA
   have hUzAt :=
@@ -186,21 +192,22 @@ theorem tensor0S_curry_covApply_slot0_leibniz_fib
   have hB := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M)
     g s U hUzAt ⟨X, hX⟩ (V x)
   have hB' := eq_sub_of_add_eq hB.symm
-  simp only [ContMDiffSection.coeFn_mk, Tensor0SNabla.curriedSection_apply] at hB'
+  simp only [ContMDiffSection.coeFn_mk, Tensor0SNabla.curriedSection_apply,
+    LeviCivita_eq_leviCivitaConnection] at hB'
   have hρAt :=
     ((contMDiff_slot0Read (I := I) (M := M) g s Z hX) x).mdifferentiableAt (by simp)
   have hsec : (fun y : M => (ρ y) (unitZeroSec (I := I) (M := M) y)) = C := by
     funext y
     exact tensor0SAsRS_unit_eval (I := I) (M := M) s y (C y)
   have hC := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
-    0 s (LeviCivita (I := I) g) ρ
+    0 s (leviCivitaConnection (I := I) g) ρ
     (fun y : M => unitZeroSec (I := I) (M := M) y) V hρAt hunitAt hVAt
   simp only [hunit, map_zero, sub_zero, hsec] at hC
   exact (congrArg (fun T =>
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x T) (X x)) hA).trans
     (hB'.trans (congrArg (fun T =>
       T - (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (U x))
-        ((LeviCivita (I := I) g).toFun X x (V x))) hC.symm))
+        ((leviCivitaConnection (I := I) g).toFun X x (V x))) hC.symm))
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -230,7 +237,7 @@ theorem tensor0S_curry_covApply_slot0_leibniz
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
             Z.toSection x) (unitZeroSec (I := I) (M := M) x)))
-          ((LeviCivita (I := I) g).toFun X x (V x))) m := by
+          ((leviCivitaConnection (I := I) g).toFun X x (V x))) m := by
   rw [tensor0S_curry_covApply_slot0_leibniz_fib (I := I) (M := M) g s Z hV hX x]
   rw [Tensor0SSpace.toModel_sub]
   rfl

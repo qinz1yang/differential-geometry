@@ -104,7 +104,7 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
       hessFun g0 f x v v ≤ C0 * g0.inner x v v) :
     Real.sqrt (gt.inner x (gradientFun gt f x) (gradientFun gt f x)) ≤
         Real.sqrt (Lambda * C0) ∧
-      laplacian (LeviCivita gt) gt f x ≤
+      laplacian (leviCivitaConnection gt) gt f x ≤
         (Module.finrank ℝ E : ℝ) *
           (C0 * Lambda + Real.sqrt C0 *
             ((3 / 2 : ℝ) * Lambda ^ 3 * C1 * Lambda)) := by
@@ -129,10 +129,11 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
     DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
       (I := I) gt basis hON
   have hlap :
-      laplacian (I := I) (LeviCivita (I := I) gt) gt f x =
+      laplacian (I := I) (leviCivitaConnection (I := I) gt) gt f x =
         ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
           hessFun (I := I) gt f x (basis i) (basis i) := by
-    rw [DifferentialGeometry.Geometry.Connection.lap_eq_hess_on (I := I) gt hU hf hx,
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) gt,
+      DifferentialGeometry.Geometry.Connection.lap_eq_hess_on (I := I) gt hU hf hx,
       DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I) gt
         basis
         (DifferentialGeometry.Tensor0SBundle.identityInvMetric
@@ -165,7 +166,7 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
     let e : TangentSpace I x := basis i
     let Dv : TangentSpace I x :=
       (CovariantDerivative.difference
-        (LeviCivita (I := I) gt) (LeviCivita (I := I) g0) x e) e
+        (leviCivitaConnection (I := I) gt) (leviCivitaConnection (I := I) g0) x e) e
     have he0 : 0 ≤ g0.inner x e e := metric_inner_self_nonneg (I := I) g0 x e
     have he_le : g0.inner x e e ≤ Lambda := by
       have h := (hsymm.2 x (Set.mem_univ x) e).2

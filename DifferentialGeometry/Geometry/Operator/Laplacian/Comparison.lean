@@ -36,12 +36,12 @@ theorem laplacian_le_of_metric_le_of_hessian_le_of_connectionDifference_le
       hessFun (I := I) g₀ rho x v v ≤ Chess * g₀.inner x v v)
     (hconn : ∀ u w : TangentSpace I x,
       Real.sqrt (g₀.inner x
-          (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-            (LeviCivita (I := I) g₀) x u w)
-          (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-            (LeviCivita (I := I) g₀) x u w)) ≤
+          (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₀) x u w)
+          (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+            (leviCivitaConnection (I := I) g₀) x u w)) ≤
         Cd * Real.sqrt (g₀.inner x u u) * Real.sqrt (g₀.inner x w w)) :
-    laplacian (I := I) (LeviCivita (I := I) g₁) g₁ rho x ≤
+    laplacian (I := I) (leviCivitaConnection (I := I) g₁) g₁ rho x ≤
       (Module.finrank ℝ E : ℝ) * ((Chess + Cd) * Lambda) := by
   classical
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g₁ x
@@ -50,10 +50,11 @@ theorem laplacian_le_of_metric_le_of_hessian_le_of_connectionDifference_le
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
     metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
   have hlap :
-      laplacian (I := I) (LeviCivita (I := I) g₁) g₁ rho x =
+      laplacian (I := I) (leviCivitaConnection (I := I) g₁) g₁ rho x =
         ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
           hessFun (I := I) g₁ rho x (basis i) (basis i) := by
-    rw [lap_eq_hess_on (I := I) g₁ hU hrho hx,
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g₁,
+      lap_eq_hess_on (I := I) g₁ hU hrho hx,
       metricTracePair0SAt_eq_sum_basis (I := I) g₁ basis
         (identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x))))
@@ -77,8 +78,8 @@ theorem laplacian_le_of_metric_le_of_hessian_le_of_connectionDifference_le
     intro i
     let e : TangentSpace I x := basis i
     let Dv : TangentSpace I x :=
-      (CovariantDerivative.difference (LeviCivita (I := I) g₁)
-        (LeviCivita (I := I) g₀) x e) e
+      (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+        (leviCivitaConnection (I := I) g₀) x e) e
     have hone : g₁.inner x e e = 1 := by simpa [e] using hON i i
     have he0 : 0 ≤ g₀.inner x e e :=
       DifferentialGeometry.metric_inner_self_nonneg

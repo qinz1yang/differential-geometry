@@ -20,7 +20,7 @@ theorem metricCoefficient_scaleMetric_flatMetric
 theorem laplacian_scaleMetric_flatMetric_coe
     (a : ℝ) (ha : 0 < a) {f : AddCircle (1 : ℝ) → ℝ}
     {x : ℝ} (hf : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f (x : AddCircle (1 : ℝ))) :
-    laplacian (LeviCivita (scaleMetric a ha flatMetric)) (scaleMetric a ha flatMetric)
+    laplacian (leviCivitaConnection (scaleMetric a ha flatMetric)) (scaleMetric a ha flatMetric)
       f (x : AddCircle (1 : ℝ)) =
         a⁻¹ * deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
   rw [laplacian_coe _ hf]

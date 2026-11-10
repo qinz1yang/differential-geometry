@@ -28,8 +28,8 @@ theorem laplacian_comp_of_local_isometry_on
       g.inner x v w = h.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x w))
     {f : N → ℝ} {V : Set N} (hV : IsOpen V)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V) {x : M} (hx : x ∈ U) (hfx : Phi x ∈ V) :
-    laplacian (Connection.LeviCivita g) g (f ∘ Phi) x =
-      laplacian (Connection.LeviCivita h) h f (Phi x) := by
+    laplacian (Connection.leviCivitaConnection g) g (f ∘ Phi) x =
+      laplacian (Connection.leviCivitaConnection h) h f (Phi x) := by
   let O : Opens M := ⟨U, hU⟩
   let _ : SigmaCompactSpace O :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -58,15 +58,15 @@ theorem laplacian_comp_of_local_isometry_on
     hf.comp (hPhiSm.mono inter_subset_left) (fun _ hz => hz.2)
   let xO : O := ⟨x, hx⟩
   calc
-    laplacian (Connection.LeviCivita g) g (f ∘ Phi) x =
-        laplacian (Connection.LeviCivita (g.restrictOpen O)) (g.restrictOpen O)
+    laplacian (Connection.leviCivitaConnection g) g (f ∘ Phi) x =
+        laplacian (Connection.leviCivitaConnection (g.restrictOpen O)) (g.restrictOpen O)
           (fun z : O => (f ∘ Phi) (z : M)) xO :=
       (laplacian_restrictOpen_of_contMDiffOn g O hUV hfComp xO ⟨hx, hfx⟩).symm
-    _ = laplacian (Connection.LeviCivita (localPullMetric h PhiO hPhiO))
+    _ = laplacian (Connection.leviCivitaConnection (localPullMetric h PhiO hPhiO))
         (localPullMetric h PhiO hPhiO) (f ∘ PhiO) xO := by
       rw [hmetricO]
       rfl
-    _ = laplacian (Connection.LeviCivita h) h f (Phi x) :=
+    _ = laplacian (Connection.leviCivitaConnection h) h f (Phi x) :=
       laplacian_localPull_of_contMDiffOn h PhiO hPhiO hV hf xO hfx
 
 end DifferentialGeometry.Geometry.Operator

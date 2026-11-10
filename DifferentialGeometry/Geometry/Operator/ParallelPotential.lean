@@ -25,7 +25,7 @@ theorem abs_laplacian_le_of_parallel_unit_gradient
     (hsmall : ∀ k : ℕ, k ≤ 1 → metricDerivNorm k h g g x ≤ ε)
     (hunit : g.inner x (gradFun g u x) (gradFun g u x) = 1)
     (hparallel : ∀ v w : TangentSpace I x, hessFun g u x v w = 0) :
-    |laplacian (LeviCivita h) h u x| ≤ 24 * (Module.finrank ℝ E : ℝ) * ε := by
+    |laplacian (leviCivitaConnection h) h u x| ≤ 24 * (Module.finrank ℝ E : ℝ) * ε := by
   classical
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x
@@ -53,7 +53,7 @@ theorem abs_laplacian_comp_sub_le_of_parallel_unit_gradient
     (hsmall : ∀ k : ℕ, k ≤ 1 → metricDerivNorm k h g g x ≤ ε)
     (hunit : g.inner x (gradFun g u x) (gradFun g u x) = 1)
     (hparallel : ∀ v w : TangentSpace I x, hessFun g u x v w = 0) :
-    |laplacian (LeviCivita h) h (fun y => f (u y)) x - deriv (deriv f) (u x)| ≤
+    |laplacian (leviCivitaConnection h) h (fun y => f (u y)) x - deriv (deriv f) (u x)| ≤
       2 * ε * |deriv (deriv f) (u x)| +
         24 * (Module.finrank ℝ E : ℝ) * ε * |deriv f (u x)| := by
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
@@ -71,12 +71,12 @@ theorem abs_laplacian_comp_sub_le_of_parallel_unit_gradient
     simpa only [gradient_eq_gradFun] using
       (gradFun_contMDiff_total h hu).mdifferentiable (by simp) x
   have hf' := (contDiff_infty_iff_deriv.mp hf).2
-  have hc := laplacian_comp (LeviCivita h) h (hf.differentiable (by simp))
+  have hc := laplacian_comp (leviCivitaConnection h) h (hf.differentiable (by simp))
     ((hf'.differentiable (by simp)) (u x)) (hu.mdifferentiable (by simp)) hgrad
   simp only [gradient_eq_gradFun] at hc
-  have heq : laplacian (LeviCivita h) h (fun y => f (u y)) x - deriv (deriv f) (u x) =
+  have heq : laplacian (leviCivitaConnection h) h (fun y => f (u y)) x - deriv (deriv f) (u x) =
       deriv (deriv f) (u x) * (h.inner x (gradFun h u x) (gradFun h u x) - 1) +
-        deriv f (u x) * laplacian (LeviCivita h) h u x := by
+        deriv f (u x) * laplacian (leviCivitaConnection h) h u x := by
     rw [hc]
     ring
   rw [heq]

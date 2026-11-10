@@ -52,10 +52,11 @@ theorem laplacian_eq_sum_hessFun
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) {n : ℕ} (B : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
-    laplacian (LeviCivita g) g F x = ∑ i, hessFun g F x (B i) (B i) := by
+    laplacian (leviCivitaConnection g) g F x = ∑ i, hessFun g F x (B i) (B i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal g B hB
-  rw [lap_eq_hess_on g isOpen_univ hF.contMDiffOn (mem_univ x),
+  rw [← LeviCivita_eq_leviCivitaConnection g,
+    lap_eq_hess_on g isOpen_univ hF.contMDiffOn (mem_univ x),
     metricTracePair0SAt_eq_sum_basis g B _ hinv (hessTensorAt g F x)]
   simp [identityInvMetric, diagonalInvMetric, hessTensorAt_apply]
 

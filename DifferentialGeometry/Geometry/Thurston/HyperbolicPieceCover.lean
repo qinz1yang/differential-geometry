@@ -25,7 +25,9 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 theorem inner_riemannOp_le_zero_of_hyperbolic' (g : GeometricStructure (𝓡 3) N)
     (hg : g.model = .hyperbolic) (x : N) (v Y : TangentSpace (𝓡 3) x) :
-    g.metric.inner x (riemannOp (LeviCivita (I := 𝓡 3) g.metric) x v Y Y) v ≤ 0 := by
+    g.metric.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g.metric)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) g.metric)
+      x v Y Y) v ≤ 0 := by
   have hA : HasThurstonAtlas g.metric .hyperbolic := hg ▸ g.atlas
   exact inner_riemannOp_le_zero_of_hasConstantSectionalCurvature_nonpos
     (hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA) (by norm_num) x v Y

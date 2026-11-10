@@ -22,24 +22,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem contMDiffOn_laplacian_leviCivita
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {U : Set M}
     (hU : IsOpen U) (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (laplacian (Connection.LeviCivita g) g f) U := by
+    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (laplacian (Connection.leviCivitaConnection g) g f) U := by
   intro x hx
   obtain ⟨F, hF, hFf⟩ := exists_smooth_germ hU hx hf
-  have hLF : ContMDiff I 𝓘(ℝ, ℝ) ∞ (laplacian (Connection.LeviCivita g) g F) := by
+  have hLF : ContMDiff I 𝓘(ℝ, ℝ) ∞ (laplacian (Connection.leviCivitaConnection g) g F) := by
     apply (Δ_g_contMDiff g ⟨F, hF⟩).congr
     intro y
     exact laplacian_levi_eq g hF y
-  have heq : laplacian (Connection.LeviCivita g) g F =ᶠ[𝓝 x]
-      laplacian (Connection.LeviCivita g) g f := by
+  have heq : laplacian (Connection.leviCivitaConnection g) g F =ᶠ[𝓝 x]
+      laplacian (Connection.leviCivitaConnection g) g f := by
     filter_upwards [hFf.eventuallyEq_nhds, hU.mem_nhds hx] with y hy hyU
-    exact laplacian_congr_of_eventuallyEq (Connection.LeviCivita g) g hF.contMDiffAt
+    exact laplacian_congr_of_eventuallyEq (Connection.leviCivitaConnection g) g hF.contMDiffAt
       (hf.contMDiffAt (hU.mem_nhds hyU)) hy
   exact (hLF.contMDiffAt.congr_of_eventuallyEq heq.symm).contMDiffWithinAt
 
 theorem contMDiff_laplacian_leviCivita
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (laplacian (Connection.LeviCivita g) g f) := by
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (laplacian (Connection.leviCivitaConnection g) g f) := by
   rw [← contMDiffOn_univ]
   exact contMDiffOn_laplacian_leviCivita g isOpen_univ hf.contMDiffOn
 
@@ -50,7 +50,7 @@ private theorem contMDiffOn_laplacian_leviCivita_euclidean_prod
     (hf : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) ∞
       (Function.uncurry f) (S ×ˢ univ)) :
     ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : P × M => laplacian (Connection.LeviCivita g) g (f z.1) z.2)
+      (fun z : P × M => laplacian (Connection.leviCivitaConnection g) g (f z.1) z.2)
       (S ×ˢ univ) := by
   intro z hz
   have hfs (p : P) (hp : p ∈ S) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (f p) := by
@@ -86,7 +86,7 @@ private theorem contMDiff_laplacian_leviCivita_prod
     (g : SmoothRiemannianMetric I M) (f : P → M → ℝ)
     (hf : ContMDiff (IP.prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry f)) :
     ContMDiff (IP.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : P × M => laplacian (Connection.LeviCivita g) g (f z.1) z.2) := by
+      (fun z : P × M => laplacian (Connection.leviCivitaConnection g) g (f z.1) z.2) := by
   intro z
   let S := (extChartAt IP z.1).target
   let F : EP → M → ℝ := fun p q => f ((extChartAt IP z.1).symm p) q
@@ -118,14 +118,14 @@ theorem contMDiffOn_laplacian_leviCivita_prod_of_isOpen
     (hD : IsOpen D)
     (hf : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry f) D) :
     ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : P × M => laplacian (Connection.LeviCivita g) g (f z.1) z.2) D := by
+      (fun z : P × M => laplacian (Connection.leviCivitaConnection g) g (f z.1) z.2) D := by
   intro z hz
   obtain ⟨F, hF, hFf⟩ := exists_smooth_germ hD hz hf
   have hLF := contMDiff_laplacian_leviCivita_prod (I := I) (IP := IP) g
     (fun p q => F (p, q)) hF
   have hEq : ∀ᶠ r in 𝓝 z,
-      laplacian (Connection.LeviCivita g) g (f r.1) r.2 =
-        laplacian (Connection.LeviCivita g) g (fun q => F (r.1, q)) r.2 := by
+      laplacian (Connection.leviCivitaConnection g) g (f r.1) r.2 =
+        laplacian (Connection.leviCivitaConnection g) g (fun q => F (r.1, q)) r.2 := by
     obtain ⟨U, hU, V, hV, hUV⟩ := mem_nhds_prod_iff.mp hFf
     obtain ⟨Uo, hUsub, hUo, hzU⟩ := mem_nhds_iff.mp hU
     obtain ⟨Vo, hVsub, hVo, hzV⟩ := mem_nhds_iff.mp hV
@@ -136,7 +136,7 @@ theorem contMDiffOn_laplacian_leviCivita_prod_of_isOpen
       filter_upwards [hVo.mem_nhds hr.2] with q hq
       exact (show F (r.1, q) = f r.1 q from
         hUV (show (r.1, q) ∈ U ×ˢ V from ⟨hUsub hr.1, hVsub hq⟩)).symm
-    exact (laplacian_congr_of_eventuallyEq (Connection.LeviCivita g) g
+    exact (laplacian_congr_of_eventuallyEq (Connection.leviCivitaConnection g) g
       ((hf.curry_right).contMDiffAt
         ((continuousAt_const.prodMk continuousAt_id).eventually (hD.mem_nhds hrD)))
       (hF.contMDiffAt.comp r.2 (contMDiffAt_const.prodMk contMDiffAt_id)) hqeq)

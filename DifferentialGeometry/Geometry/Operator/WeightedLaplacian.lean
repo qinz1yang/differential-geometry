@@ -90,15 +90,15 @@ theorem weightedLaplacian_const_smul
       (T% fun y : M => gradientFun (I := I) g u y) x :=
     (gradientFun_contMDiffAt (I := I) g (u.contMDiff x)).mdifferentiableAt
       (by simp)
-  have hlap := laplacian_const_smul (I := I) (LeviCivita (I := I) g) g a
+  have hlap := laplacian_const_smul (I := I) (leviCivitaConnection (I := I) g) g a
     (fun y => (u.contMDiff y).mdifferentiableAt (by simp)) hgrad
   have hscaled :
       ΔG (I := I) g (a • u) x =
-        laplacian (I := I) (LeviCivita (I := I) g) g (a • u : M → Real) x :=
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g (a • u : M → Real) x :=
     (laplacian_levi_eq (I := I) g (a • u).contMDiff x).symm
   have hraw :
       ΔG (I := I) g u x =
-        laplacian (I := I) (LeviCivita (I := I) g) g (u : M → Real) x :=
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g (u : M → Real) x :=
     (laplacian_levi_eq (I := I) g u.contMDiff x).symm
   rw [weightedLaplacian_apply, weightedLaplacian_apply,
     hscaled, hraw, hlap]
@@ -151,7 +151,7 @@ theorem weightedLaplacian_mul
     (gradientFun_contMDiffAt (I := I) g (u.contMDiff x)).mdifferentiableAt (by simp)
   have hgradv : MDiffAt (T% fun y : M => gradientFun (I := I) g v y) x :=
     (gradientFun_contMDiffAt (I := I) g (v.contMDiff x)).mdifferentiableAt (by simp)
-  have hlap := laplacian_mul_at (I := I) (LeviCivita (I := I) g) g
+  have hlap := laplacian_mul_at (I := I) (leviCivitaConnection (I := I) g) g
     hu hv hgradu hgradv
   let uv : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => u y * v y, (u * v).contMDiff⟩
@@ -159,20 +159,20 @@ theorem weightedLaplacian_mul
     ext y
     rfl
   have huvBridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (fun y : M => u y * v y) x =
         ΔG (I := I) g (u * v) x := by
     calc
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g (uv : M → Real) x := rfl
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) g) g (uv : M → Real) x := rfl
       _ = ΔG (I := I) g uv x :=
         laplacian_levi_eq (I := I) g uv.contMDiff x
       _ = ΔG (I := I) g (u * v) x := by rw [huv]
   have huBridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g (u : M → Real) x =
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (u : M → Real) x =
         ΔG (I := I) g u x :=
     laplacian_levi_eq (I := I) g u.contMDiff x
   have hvBridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g (v : M → Real) x =
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (v : M → Real) x =
         ΔG (I := I) g v x :=
     laplacian_levi_eq (I := I) g v.contMDiff x
   have hlap' :
@@ -182,10 +182,10 @@ theorem weightedLaplacian_mul
             (gradFun (I := I) g v x) := by
     calc
       ΔG (I := I) g (u * v) x =
-          laplacian (I := I) (LeviCivita (I := I) g) g
+          laplacian (I := I) (leviCivitaConnection (I := I) g) g
             (fun y : M => u y * v y) x := huvBridge.symm
-      _ = u x * laplacian (I := I) (LeviCivita (I := I) g) g v x +
-            v x * laplacian (I := I) (LeviCivita (I := I) g) g u x +
+      _ = u x * laplacian (I := I) (leviCivitaConnection (I := I) g) g v x +
+            v x * laplacian (I := I) (leviCivitaConnection (I := I) g) g u x +
               2 * g.inner x (gradientFun (I := I) g u x)
                 (gradientFun (I := I) g v x) := hlap
       _ = _ := by rw [huBridge, hvBridge, Connection.gradient_eq_gradFun,
@@ -231,17 +231,17 @@ theorem weightedLaplacian_rpow
     fun y => (u.contMDiff y).mdifferentiableAt (by simp)
   have hgradu : MDiffAt (T% fun y : M => gradientFun (I := I) g u y) x :=
     (gradientFun_contMDiffAt (I := I) g (u.contMDiff x)).mdifferentiableAt (by simp)
-  have hlap := laplacian_rpow (I := I) (LeviCivita (I := I) g) g p hu hpos hgradu
+  have hlap := laplacian_rpow (I := I) (leviCivitaConnection (I := I) g) g p hu hpos hgradu
   have hupBridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (fun y : M => u y ^ p) x =
         ΔG (I := I) g up x := by
     calc
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g (up : M → Real) x := rfl
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) g) g (up : M → Real) x := rfl
       _ = ΔG (I := I) g up x :=
         laplacian_levi_eq (I := I) g up.contMDiff x
   have huBridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g (u : M → Real) x =
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (u : M → Real) x =
         ΔG (I := I) g u x :=
     laplacian_levi_eq (I := I) g u.contMDiff x
   have hlap' :
@@ -252,10 +252,10 @@ theorem weightedLaplacian_rpow
               (gradFun (I := I) g u x) := by
     calc
       ΔG (I := I) g up x =
-          laplacian (I := I) (LeviCivita (I := I) g) g
+          laplacian (I := I) (leviCivitaConnection (I := I) g) g
             (fun y : M => u y ^ p) x := hupBridge.symm
       _ = (p * u x ^ (p - 1)) *
-            laplacian (I := I) (LeviCivita (I := I) g) g u x +
+            laplacian (I := I) (leviCivitaConnection (I := I) g) g u x +
           (p * (p - 1) * u x ^ (p - 2)) *
             g.inner x (gradientFun (I := I) g u x)
               (gradientFun (I := I) g u x) := hlap
@@ -329,10 +329,10 @@ def weightedRoughLaplacian0S
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x := by
-  let cov := DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g
+  let cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞) := by
-    simpa [cov, DifferentialGeometry.Geometry.Connection.LeviCivita] using
+    simpa [cov, DifferentialGeometry.Geometry.Connection.leviCivitaConnection] using
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) g)
   let hA := totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) s cov hcov A
@@ -357,9 +357,9 @@ theorem weightedRoughLaplacian0S_sub
     weightedRoughLaplacian0S (I := I) g f (A - B) x =
       weightedRoughLaplacian0S (I := I) g f A x -
         weightedRoughLaplacian0S (I := I) g f B x := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let C := A - B
@@ -431,13 +431,13 @@ theorem weightedRoughLaplacian0S_smul_metric
           (u : M → Real) u.contMDiff (metricTensorField (I := I) g)) x =
       weightedLaplacian (I := I) g f u x • metricTensorField (I := I) g x := by
   classical
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   let metric := metricTensorField (I := I) g
   let U := tensor0SFieldSmulByFun (I := I) (n := (∞ : WithTop ℕ∞)) (s := 2)
@@ -562,10 +562,10 @@ theorem weightedRoughLaplacian0S_sub_const_smul_metric
     weightedRoughLaplacian0S (I := I) g f
         (A - c • metricTensorField (I := I) g) x =
       weightedRoughLaplacian0S (I := I) g f A x := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞) := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let metric := metricTensorField (I := I) g
@@ -575,7 +575,7 @@ theorem weightedRoughLaplacian0S_sub_const_smul_metric
   let nablaB := totalNabla0S (I := I) 2 cov B
     (totalNabla0S_regularity (I := I) 2 cov hcov B)
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hAreal : TotalNabla0SRealizes (I := I) 2 cov A nablaA :=
     totalNabla0S_realizes (I := I) 2 cov A _

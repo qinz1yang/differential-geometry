@@ -39,7 +39,7 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
     (g : SmoothRiemannianMetric I M) (a : M) {f : E → ℝ} {x : M}
     (hx : x ∈ (chartAt H a).source) (hf : ContDiffAt ℝ 2 f (extChartAt I a x))
     (i j : Fin (Module.finrank ℝ E)) :
-    g.inner x ((LeviCivita (I := I) g)
+    g.inner x ((leviCivitaConnection (I := I) g)
         (fun y => gradientFun g (f ∘ extChartAt I a) y) x (chartBasisVecFiber a i x))
         (chartBasisVecFiber a j x) =
       fderiv ℝ (fderiv ℝ f) (extChartAt I a x) (chartModelBasis E i) (chartModelBasis E j) -
@@ -92,10 +92,11 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
           zero_apply, map_zero, zero_add, ContinuousLinearMap.flip_apply]
         rfl
   have hconnection : g.inner x (gradientFun g (f ∘ extChartAt I a) x)
-      ((LeviCivita (I := I) g) (fun y => chartBasisVecFiber a j y) x (chartBasisVecFiber a i x)) =
+      ((leviCivitaConnection (I := I) g) (fun y => chartBasisVecFiber a j y) x (chartBasisVecFiber a i x)) =
       ∑ k : Fin (Module.finrank ℝ E), chartChristoffel (I := I) g a i j k (extChartAt I a x) *
         fderiv ℝ f (extChartAt I a x) (chartModelBasis E k) := by
-    rw [inner_gradientFun, LeviCivita_chartBasisVec_alpha_basis_apply g a i j hxgood]
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+      inner_gradientFun, LeviCivita_chartBasisVec_alpha_basis_apply g a i j hxgood]
     change (mfderiv I 𝓘(ℝ, ℝ) (f ∘ extChartAt I a) x : TangentSpace I x →L[ℝ] ℝ)
       (∑ k : Fin (Module.finrank ℝ E), chartChristoffel (I := I) g a i j k (extChartAt I a x) •
         chartBasisVecFiber a k x) = _
@@ -105,13 +106,14 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
     rw [map_smul]
     rw [mfderiv_comp_extChartAt_basis a hx hxint (hf.differentiableAt (by norm_num)) k]
     rfl
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hmc
   rw [hsecond, hconnection] at hmc
   exact (eq_sub_iff_add_eq).mpr hmc.symm
 
 theorem laplacian_comp_extChartAt
     (g : SmoothRiemannianMetric I M) (a : M) {f : E → ℝ} {x : M}
     (hx : x ∈ (chartAt H a).source) (hf : ContDiffAt ℝ 2 f (extChartAt I a x)) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (f ∘ extChartAt I a) x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (f ∘ extChartAt I a) x =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g a i j (extChartAt I a x) *
           (fderiv ℝ (fderiv ℝ f) (extChartAt I a x) (chartModelBasis E i) (chartModelBasis E j) -
@@ -140,7 +142,7 @@ theorem laplacian_comp_extChartAt
   apply Finset.sum_congr rfl
   intro j _
   change gInv i j * g.inner x
-    ((LeviCivita (I := I) g) (fun y => gradientFun g (f ∘ extChartAt I a) y) x (basis i))
+    ((leviCivitaConnection (I := I) g) (fun y => gradientFun g (f ∘ extChartAt I a) y) x (basis i))
     (basis j) = _
   dsimp only [gInv, basis]
   rw [chartBasisFamily_apply, chartBasisFamily_apply]
@@ -150,7 +152,7 @@ theorem laplacian_time_slice_comp_extChartAt
     (g : SmoothRiemannianMetric I M) (a : M) {t : ℝ} {x : M}
     (hx : x ∈ (chartAt H a).source) (phi : ℝ × E → ℝ)
     (hphi : ContDiffAt ℝ 2 phi (t, extChartAt I a x)) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun y => phi (t, extChartAt I a y)) x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => phi (t, extChartAt I a y)) x =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g a i j (extChartAt I a x) *
           (fderiv ℝ (fderiv ℝ phi) (t, extChartAt I a x) (0, chartModelBasis E i) (0, chartModelBasis E j) -
@@ -162,7 +164,7 @@ theorem laplacian_time_slice_comp_extChartAt
     ((hasFDerivAt_const t (extChartAt I a x)).prodMk (hasFDerivAt_id (extChartAt I a x)))
   simp only [Function.comp_def] at hd
   have hh := laplacian_comp_extChartAt g a hx hs
-  change laplacian (I := I) (LeviCivita (I := I) g) g
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g
     ((fun y => phi (t, y)) ∘ extChartAt I a) x = _
   rw [hh]
   simp only [Analysis.fderiv_fderiv_const_prod_apply hphi, hd.fderiv, ContinuousLinearMap.comp_apply,
