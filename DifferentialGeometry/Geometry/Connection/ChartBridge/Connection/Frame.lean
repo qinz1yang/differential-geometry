@@ -25,7 +25,7 @@ theorem christoffelSymbolInFrame_chartBasisVecFiber
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (i j k : Fin (Module.finrank ℝ E)) :
-    christoffelSymbolInFrame (LeviCivita (I := I) g)
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
       (chartBasisVecFiber (I := I) α) (chartBasisVecFiber_isLocalFrame α) x i j k =
       chartChristoffel g α i j k (extChartAt I α x) := by
   classical
@@ -51,13 +51,13 @@ theorem chartChristoffel_eq_sum_coordinateFrame
         ((Module.finBasis ℝ E).repr (chartModelBasis E j) a *
           (Module.finBasis ℝ E).repr (chartModelBasis E i) d *
           (chartModelBasis E).repr (Module.finBasis ℝ E m) k) *
-        christoffelSymbolInFrame (LeviCivita (I := I) g)
+        christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
           (coordinateFrameAt (I := I) α) (coordinateFrameAt_isLocalFrame_one α)
           x d a m := by
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source, extChartAt_source]
     exact hx
-  have hmodel : christoffelSymbolInFrame (LeviCivita (I := I) g)
+  have hmodel : christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
       ((trivializationAt E (TangentSpace I) α).localFrame (chartModelBasis E))
       ((trivializationAt E (TangentSpace I) α).isLocalFrameOn_localFrame_baseSet
         I 1 (chartModelBasis E)) x i j k =
@@ -65,7 +65,7 @@ theorem chartChristoffel_eq_sum_coordinateFrame
     simpa only [chartBasisVecFiber_eq_localFrame] using
       christoffelSymbolInFrame_chartBasisVecFiber g α hxgood i j k
   rw [← hmodel]
-  exact christoffelSymbolInFrame_change_basis (LeviCivita (I := I) g)
+  exact christoffelSymbolInFrame_change_basis (leviCivitaConnection (I := I) g)
     (trivializationAt E (TangentSpace I) α) (Module.finBasis ℝ E) (chartModelBasis E)
     (chartLeviCivitaGoodSet_mem_baseSet hxgood) i j k
 

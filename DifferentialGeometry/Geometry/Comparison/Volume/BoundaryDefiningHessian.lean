@@ -31,7 +31,7 @@ theorem boundary_defining_hessian (g : SmoothRiemannianMetric I M) (u : M → �
       abstractHessian g u p v w - 2 * C * mvfderiv I u p v * mvfderiv I u p w := by
   let F : M → ℝ := fun y => u y - C * (u y * u y)
   let a : M → ℝ := fun y => 1 - 2 * C * u y
-  let D := cotangentCov (LeviCivita g)
+  let D := cotangentCov (leviCivitaConnection g)
   have hdu (y : M) : MDifferentiableAt I 𝓘(ℝ) u y :=
     hu.mdifferentiable (by simp) y
   have hDF : mvfderiv I F = a • mvfderiv I u := by

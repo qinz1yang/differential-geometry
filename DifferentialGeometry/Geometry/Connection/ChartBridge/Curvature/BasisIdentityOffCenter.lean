@@ -24,6 +24,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance basisIdentityOffCenter_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -135,8 +142,8 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv_alpha [I.Boundaryless]
     (hXa_eq : ∀ y ∈ U, Xa y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a y)
     (hXb_eq : ∀ y ∈ U, Xb y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b y)
     (hXi_eq : ∀ y ∈ U, Xi y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y) :
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) Xb Xi) x (Xa x) =
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) Xb Xi) x (Xa x) =
       ∑ l : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartChristoffel (I := I) g α b i l) (extChartAt I α x) +
           ∑ m : Fin (Module.finrank ℝ E),
@@ -144,7 +151,7 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv_alpha [I.Boundaryless]
               chartChristoffel (I := I) g α b i m (extChartAt I α x)) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hXa_x : Xa x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x := hXa_eq x hxU
   set S : Π y : M, TangentSpace I y := covApply cov Xb Xi with hS_def
   have hXi_plus : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% Xi) := by
@@ -368,14 +375,14 @@ lemma riemannOp_chartBasisVec_alpha_eq [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    riemannOp (cov := LeviCivita (I := I) g) x
+    riemannOp (cov := leviCivitaConnection (I := I) g) x
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
       ∑ l : Fin (Module.finrank ℝ E),
         chartRiemannTensor (I := I) g α i j k l (extChartAt I α x) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   obtain ⟨Xj, Uj, hXj_sm, hUj_open, hxUj, hUj_good, hXj_eq⟩ :=
     exists_globalSmooth_chartBasisVec_ext_alpha (I := I) α j hx
   obtain ⟨Xk, Uk, hXk_sm, hUk_open, hxUk, hUk_good, hXk_eq⟩ :=
@@ -496,7 +503,7 @@ theorem ricciTensor_chartBasisVec_alpha_eq [I.Boundaryless]
     rw [show (ricciEndo (I := I) g x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q x))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α t x) =
-        riemannOp (cov := LeviCivita (I := I) g) x
+        riemannOp (cov := leviCivitaConnection (I := I) g) x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α t x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q x) from rfl]

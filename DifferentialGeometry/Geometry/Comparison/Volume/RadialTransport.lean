@@ -50,14 +50,14 @@ theorem branchEnergy_laplacian_eq_curveMean
     (B : ExponentialInverseBranch g hEnorm p) {u : TangentSpace I p}
     (hu : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
     (b : Module.Basis ι ℝ (TangentSpace I p)) :
-    laplacian (LeviCivita g) g (branchEnergy g B) (expMapIntrinsic g hEnorm p u) =
+    laplacian (leviCivitaConnection g) g (branchEnergy g B) (expMapIntrinsic g hEnorm p u) =
       curveMean g (intrinsicGeodesic g hEnorm p u)
         (fun i => intrinsicJacobi g hEnorm p u (b i)) 1 := by
   classical
   let γ := intrinsicGeodesic g hEnorm p u
   let V := fun i => intrinsicJacobi g hEnorm p u (b i)
   let q := γ 1
-  change laplacian (LeviCivita g) g (branchEnergy g B) q = _
+  change laplacian (leviCivitaConnection g) g (branchEnergy g B) q = _
   have hq : q ∈ B.dom := by
     rw [show q = B.hom (tangentSpaceModelContinuousLinearEquiv (I := I) p u) by
       exact (expMapIntrinsic_def g hEnorm p u).symm.trans
@@ -107,7 +107,7 @@ theorem hasDerivAt_curveDensity_intrinsicJacobi
     HasDerivAt
       (curveDensity g (intrinsicGeodesic g hEnorm p u)
         (fun i => intrinsicJacobi g hEnorm p u (b i)))
-      (laplacian (LeviCivita g) g (branchEnergy g B) (expMapIntrinsic g hEnorm p u) *
+      (laplacian (leviCivitaConnection g) g (branchEnergy g B) (expMapIntrinsic g hEnorm p u) *
         curveDensity g (intrinsicGeodesic g hEnorm p u)
           (fun i => intrinsicJacobi g hEnorm p u (b i)) 1) 1 := by
   let γ := intrinsicGeodesic g hEnorm p u

@@ -19,6 +19,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
 
+local instance radialGramJets_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 theorem radialJacobi_inner_second_derivative
     (g : SmoothRiemannianMetric I M) (p : M) (x v w : E) :
     iteratedDeriv 2 (fun t => g.inner (radialCurve g p x t)
@@ -65,7 +72,10 @@ theorem radialJacobi_inner_fourth_derivative
     (g : SmoothRiemannianMetric I M) (p : M) (x v w : E) :
     iteratedDeriv 4 (fun t => g.inner (radialCurve g p x t)
       (radialJacobiField g p x v t) (radialJacobiField g p x w t)) 0 =
-      -8 * g.inner p (Curvature.riemannOp (Connection.LeviCivita g) p v x x) w := by
+      -8 * g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p v x x) w := by
+  change iteratedDeriv 4 (fun t => g.inner (radialCurve g p x t)
+      (radialJacobiField g p x v t) (radialJacobiField g p x w t)) 0 =
+    -8 * g.inner p (Curvature.riemannOpFun (Connection.leviCivitaConnection g) p v x x) w
   have h := iteratedDeriv_inner g 4
     ((contMDiffAt_radialJacobiField_zero g p x v).of_le
       (ENat.natCast_le_of_coe_top_le_withTop le_rfl 4))
@@ -84,11 +94,14 @@ theorem radialJacobi_inner_fourth_derivative
     radialCurve_zero, map_zero, zero_apply, zero_add, add_zero, zero_mul,
     mul_zero, Nat.choose, map_neg, neg_apply, smul_zero, nsmul_eq_mul, Nat.cast_ofNat]
   have hmetric := congrArg
-    (fun q : M => (4 : ℝ) * -g.inner q v (Curvature.riemannOp (Connection.LeviCivita g) p w x x) +
-      4 * -g.inner q (Curvature.riemannOp (Connection.LeviCivita g) p v x x) w)
+    (fun q : M => (4 : ℝ) * -g.inner q v (Curvature.riemannOpFun (Connection.leviCivitaConnection g) p w x x) +
+      4 * -g.inner q (Curvature.riemannOpFun (Connection.leviCivitaConnection g) p v x x) w)
     (radialCurve_zero g p x)
   refine hmetric.trans ?_
-  have hsymm := Curvature.riemannOp_diag_symm g p x v w
+  have hsymm := by
+    simpa only [Curvature.riemannOp_apply_fun,
+      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+      Curvature.riemannOp_diag_symm g p x v w
   linear_combination 4 * hsymm
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

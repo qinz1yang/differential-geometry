@@ -42,6 +42,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
+local instance polarTwoJet_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
@@ -249,7 +256,7 @@ theorem intrinsicLaunchJet_one_zero
     unfold Variation.jacobianCurv Variation.curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (f 0 1)) (W 0 1) (Variation.varSnd (I := I) f 0 1)
           (Variation.varSnd (I := I) f 0 1) = 0
     rw [hT]
@@ -495,13 +502,13 @@ theorem intrJetResidual_two_zero_internal
     (intrinsicJetResidual (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
       (-2 : ℝ) •
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p)
           (show TangentSpace I p from b)
           (show TangentSpace I p from a)
           (show TangentSpace I p from a) := by
   let R : E := show E from
     (DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p)
       (show TangentSpace I p from b)
       (show TangentSpace I p from a)
       (show TangentSpace I p from a)
@@ -676,7 +683,7 @@ theorem intrJetResidual_two_zero_internal
       termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
         (s3 x y z)) =
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1)))
           (termEval x) (termEval y) (termEval z) := by
     rw [hcurvUnfold 0 (s3 x y z)]
@@ -691,13 +698,17 @@ theorem intrJetResidual_two_zero_internal
             from termEval z) := by
       funext i
       fin_cases i <;> rfl
-    rw [hslots, DifferentialGeometry.CheegerGromovCompactness.curvOpN_zero]
+    rw [hslots]
+    convert DifferentialGeometry.CheegerGromovCompactness.curvOpN_zero
+      (I := I) g (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
+      (termEval x) (termEval y) (termEval z) using 1
+    rfl
   have hcurvRepeated (X Z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
       termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
         (s3 X X Z)) = 0 := by
     rw [hcurvEval]
     exact heqNegZero _ (DifferentialGeometry.Geometry.Curvature.riemannOp_swap
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
       (termEval X) (termEval X) (termEval Z))
   have hcurvAdA (Z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
@@ -976,7 +987,7 @@ theorem intrinsicLaunchJet_two_zero
     intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) =
       -(1 / 3 : ℝ) •
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p)
           (show TangentSpace I p from b)
           (show TangentSpace I p from a)
           (show TangentSpace I p from a) := by
@@ -984,7 +995,7 @@ theorem intrinsicLaunchJet_two_zero
     (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E)
   let R : E := show E from
     (DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) p)
       (show TangentSpace I p from b)
       (show TangentSpace I p from a)
       (show TangentSpace I p from a)

@@ -21,6 +21,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
 
+local instance radialJacobiJets_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 omit [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)] in
 theorem radialJacobiField_smul_smul
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) (c t : ℝ) :
@@ -210,7 +217,7 @@ theorem radialJacobiField_third_covariant_derivative
       (fun t => covDerivAlong g (radialCurve g p x)
         (fun s => covDerivAlong g (radialCurve g p x) (radialJacobiField g p x w) s) t) 0 =
       -DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita g) p w x x := by
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) p w x x := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (radialCurve g p x) 0 :=
     radialCurve_contMDiffAt2 (I := I) g p x 0

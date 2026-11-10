@@ -145,6 +145,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
+local instance polarJacobianJets_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
@@ -351,13 +358,13 @@ theorem intrinsicMetricJet_two_zero_of_launch_jets
     (hone : (intrinsicLaunchJet (I := I) g hEnorm p 0 u b 1 (0, 1) : E) = 0)
     (htwo : (intrinsicLaunchJet (I := I) g hEnorm p 0 u b 2 (0, 1) : E) =
       -(1 / 3 : ℝ) •
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from u)
           (show TangentSpace I p from u) : E)) :
     intrinsicMetricJet (I := I) g hEnorm p 0 u b 2 0 =
       -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from u)
           (show TangentSpace I p from u))
@@ -382,14 +389,14 @@ theorem intrinsicMetricJet_two_zero_of_launch_jets
           (intrinsicLaunchJet (I := I) g hEnorm p 0 u b 2 (0, 1) : E))
         (show TangentSpace I p from b) =
       -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from u)
           (show TangentSpace I p from u))
         (show TangentSpace I p from b)
   rw [hone, htwo]
   let R : TangentSpace I p :=
-    riemannOp (LeviCivita (I := I) g) p
+    riemannOp (leviCivitaConnection (I := I) g) p
       (show TangentSpace I p from b)
       (show TangentSpace I p from u)
       (show TangentSpace I p from u)
@@ -423,14 +430,14 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
     iteratedDeriv 2 (fun t : ℝ ↦
       intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) 0 =
       -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
           (normalFrame (I := I) g p u)
           (normalFrame (I := I) g p u))
@@ -478,13 +485,13 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
         (fun _ ↦ u) e e := hambient
     _ = intrinsicMetricJet (I := I) g hEnorm p 0 a b 2 0 := hmetricJet
     _ = -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from a)
           (show TangentSpace I p from a))
         (show TangentSpace I p from b) := hexpand
     _ = -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
           (normalFrame (I := I) g p u)
           (normalFrame (I := I) g p u))
@@ -497,7 +504,7 @@ theorem normalFrame_curvature_trace_eq_ricci
     (g : SmoothRiemannianMetric I M) (p : M) (u : E) :
     ∑ i : Fin (Module.finrank ℝ E),
         g.inner p
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
             (normalFrame (I := I) g p u)
             (normalFrame (I := I) g p u))
@@ -527,7 +534,7 @@ theorem intrinsicFrameGram_radial_second_trace_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
@@ -558,7 +565,7 @@ theorem intrinsicFrameMetric_radial_second_trace_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
@@ -587,7 +594,7 @@ theorem normalExpJacobian_radial_jets_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
@@ -670,7 +677,7 @@ theorem normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :

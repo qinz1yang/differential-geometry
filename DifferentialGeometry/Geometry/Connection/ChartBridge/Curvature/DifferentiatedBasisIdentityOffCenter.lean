@@ -30,6 +30,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance differentiatedBasisIdentityOffCenter_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def nablaChartRiemannCoeff (g : SmoothRiemannianMetric I M) (α : M)
@@ -137,8 +144,8 @@ private lemma nablaCurvSec_chartBasisVec_alpha_leadingTerm
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
     (hXs_eq : ∀ y ∈ U, Xs y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s y) :
-    (LeviCivita (I := I) g).toFun
-        (fun b => riemannSec (LeviCivita (I := I) g) Xq Xr Xs b) x (Xp x) =
+    (leviCivitaConnection (I := I) g).toFun
+        (fun b => riemannSec (leviCivitaConnection (I := I) g) Xq Xr Xs b) x (Xp x) =
       ∑ l : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartRiemannTensor (I := I) g α s q r l) (extChartAt I α x) +
           ∑ m : Fin (Module.finrank ℝ E),
@@ -146,7 +153,7 @@ private lemma nablaCurvSec_chartBasisVec_alpha_leadingTerm
               chartChristoffel (I := I) g α p m l (extChartAt I α x)) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hXp_x : Xp x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x := hXp_eq x hxU
   set S : Π y : M, TangentSpace I y := fun b => riemannSec cov Xq Xr Xs b with hS_def
   have hS_diff : MDiffAt (T% S) x :=
@@ -291,7 +298,7 @@ private lemma riemannOp_chartFrame_triple
     (g : SmoothRiemannianMetric I M) (α : M)
     (m' r s : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    riemannOp (cov := LeviCivita (I := I) g) x
+    riemannOp (cov := leviCivitaConnection (I := I) g) x
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m' x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r x)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) =
       ∑ l : Fin (Module.finrank ℝ E),
@@ -311,12 +318,12 @@ private lemma covApply_chartFrame_value
     (hU_open : IsOpen U) (hxU : x ∈ U)
     (hXp_eq : ∀ y ∈ U, Xp y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p y)
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y) :
-    covApply (LeviCivita (I := I) g) Xp Xq x =
+    covApply (leviCivitaConnection (I := I) g) Xp Xq x =
       ∑ m : Fin (Module.finrank ℝ E),
         chartChristoffel (I := I) g α p q m (extChartAt I α x) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [covApply_apply]
   have hXq_diff : MDiffAt (T% Xq) x := (hXq x).mdifferentiableAt (by simp)
   have hchart_q_diff : MDiffAt (T% (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q z)) x :=
@@ -348,14 +355,14 @@ private lemma nablaCurvSec_chartBasisVec_alpha_correction_firstAntisym
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
     (hXs_eq : ∀ y ∈ U, Xs y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s y) :
-    riemannSec (LeviCivita (I := I) g) (covApply (LeviCivita (I := I) g) Xp Xq) Xr Xs x =
+    riemannSec (leviCivitaConnection (I := I) g) (covApply (leviCivitaConnection (I := I) g) Xp Xq) Xr Xs x =
       ∑ l : Fin (Module.finrank ℝ E),
         (∑ m : Fin (Module.finrank ℝ E),
           chartChristoffel (I := I) g α p q m (extChartAt I α x) *
             chartRiemannTensor (I := I) g α s m r l (extChartAt I α x)) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hcXpXq := covApply_contMDiff (cov := cov) hXp hXq
   rw [← riemannOp_apply_smooth (cov := cov) hcXpXq hXr hXs]
   rw [covApply_chartFrame_value (I := I) g α p q hx hXq hU_open hxU hXp_eq hXq_eq,
@@ -406,14 +413,14 @@ private lemma nablaCurvSec_chartBasisVec_alpha_correction_secondAntisym
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
     (hXs_eq : ∀ y ∈ U, Xs y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s y) :
-    riemannSec (LeviCivita (I := I) g) Xq (covApply (LeviCivita (I := I) g) Xp Xr) Xs x =
+    riemannSec (leviCivitaConnection (I := I) g) Xq (covApply (leviCivitaConnection (I := I) g) Xp Xr) Xs x =
       ∑ l : Fin (Module.finrank ℝ E),
         (∑ m : Fin (Module.finrank ℝ E),
           chartChristoffel (I := I) g α p r m (extChartAt I α x) *
             chartRiemannTensor (I := I) g α s q m l (extChartAt I α x)) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hcXpXr := covApply_contMDiff (cov := cov) hXp hXr
   rw [← riemannOp_apply_smooth (cov := cov) hXq hcXpXr hXs]
   rw [hXq_eq x hxU,
@@ -465,14 +472,14 @@ private lemma nablaCurvSec_chartBasisVec_alpha_correction_acted
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
     (hXs_eq : ∀ y ∈ U, Xs y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s y) :
-    riemannSec (LeviCivita (I := I) g) Xq Xr (covApply (LeviCivita (I := I) g) Xp Xs) x =
+    riemannSec (leviCivitaConnection (I := I) g) Xq Xr (covApply (leviCivitaConnection (I := I) g) Xp Xs) x =
       ∑ l : Fin (Module.finrank ℝ E),
         (∑ m : Fin (Module.finrank ℝ E),
           chartChristoffel (I := I) g α p s m (extChartAt I α x) *
             chartRiemannTensor (I := I) g α m q r l (extChartAt I α x)) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hcXpXs := covApply_contMDiff (cov := cov) hXp hXs
   rw [← riemannOp_apply_smooth (cov := cov) hXq hXr hcXpXs]
   rw [hXq_eq x hxU, hXr_eq x hxU,
@@ -523,7 +530,7 @@ theorem nablaCurvSec_chartBasisVec_alpha_frame_expand
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
     (hXs_eq : ∀ y ∈ U, Xs y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s y) :
-    nablaCurvSec (LeviCivita (I := I) g) Xp Xq Xr Xs x =
+    nablaCurvSec (leviCivitaConnection (I := I) g) Xp Xq Xr Xs x =
       ∑ l : Fin (Module.finrank ℝ E),
         nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by

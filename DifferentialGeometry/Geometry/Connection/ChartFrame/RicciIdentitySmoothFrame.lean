@@ -754,12 +754,12 @@ theorem bochner_identity_smoothOrthoFrame_of_inner_form [I.Boundaryless]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (x : M)
     (hInner : ∀ w : TangentSpace I x,
-      g.inner x (localConnLapVector (LeviCivita (I := I) g)
+      g.inner x (localConnLapVector (leviCivitaConnection (I := I) g)
                   (smoothOrthoFrame (I := I) g x)
                   (fun b => gradFun (I := I) g f b) x) w =
         g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) w +
           g.inner x (ricciSharp (I := I) g x (gradFun (I := I) g f x)) w) :
-    localConnLapVector (LeviCivita (I := I) g) (smoothOrthoFrame (I := I) g x)
+    localConnLapVector (leviCivitaConnection (I := I) g) (smoothOrthoFrame (I := I) g x)
         (fun b => gradFun (I := I) g f b) x =
       gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x +
         ricciSharp (I := I) g x (gradFun (I := I) g f x) :=

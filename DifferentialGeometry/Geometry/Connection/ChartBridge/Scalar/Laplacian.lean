@@ -56,16 +56,16 @@ private lemma hessianSec_leviCivita_eq_hessTensorAt
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
-    hessianSec (I := I) (LeviCivita (I := I) g)
+    hessianSec (I := I) (leviCivitaConnection (I := I) g)
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
       f hf x = hessTensorAt (I := I) g f x := by
   classical
-  let hcov : (LeviCivita (I := I) g).ContMDiffCovariantDerivativeLocally
+  let hcov : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivativeLocally
       (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
-  change hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x =
+  change hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov f hf x =
     hessTensorAt (I := I) g f x
   let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
     Module.finBasis ℝ (TangentSpace I x)
@@ -76,8 +76,9 @@ private lemma hessianSec_leviCivita_eq_hessTensorAt
     funext a
     fin_cases a <;> rfl
   simp only [component0S_apply, hslots, hessTensorAt_apply]
-  rw [hessSec_inner_cov (I := I) (LeviCivita (I := I) g) hcov
-    g (LeviCivita_isMetricCompatible (I := I) g) f hf x
+  rw [hessSec_inner_cov (I := I) (leviCivitaConnection (I := I) g) hcov
+    g ((LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+      (LeviCivita_isMetricCompatible (I := I) g)) f hf x
     (basis (slots 0)) (basis (slots 1))]
   exact (hessFun_eq_cov_grad (I := I) g hf x
     (basis (slots 0)) (basis (slots 1))).symm
@@ -89,20 +90,21 @@ theorem lap_eq_hess_on [I.Boundaryless]
     (hU : IsOpen U)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hx : x ∈ U) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       metricTracePair0SAt (I := I) g (hessTensorAt (I := I) g f x) := by
   obtain ⟨F, hF, hFf⟩ :=
     DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
   have hlap :
-      laplacian (I := I) (LeviCivita (I := I) g) g f x =
-        laplacian (I := I) (LeviCivita (I := I) g) g F x :=
-    laplacian_congr_of_eventuallyEq (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g F x :=
+    laplacian_congr_of_eventuallyEq (I := I) (leviCivitaConnection (I := I) g) g
       (hf.contMDiffAt (hU.mem_nhds hx)) hF.contMDiffAt hFf.symm
   rw [hlap, laplacian_eq_metricTrace_hessian (I := I)
-    (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g)
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g) g
-    (LeviCivita_isMetricCompatible (I := I) g) hF x]
+    ((LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+      (LeviCivita_isMetricCompatible (I := I) g)) hF x]
   rw [hessianSec_leviCivita_eq_hessTensorAt (I := I) g hF x]
   have hH : hessTensorAt (I := I) g F x = hessTensorAt (I := I) g f x := by
     unfold hessTensorAt
@@ -114,7 +116,7 @@ theorem laplacian_eq_chart_hessian_trace [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α x i j *
           chartHessianTensor (I := I) g α f i j x := by

@@ -125,14 +125,14 @@ theorem abstractHessian_normalJacobian_inv_sqrt_centre
 
 theorem laplacian_normalJacobian_inv_sqrt_centre
     (g : SmoothRiemannianMetric I M) (p : M) :
-    Operator.laplacian (LeviCivita g) g
+    Operator.laplacian (leviCivitaConnection g) g
       (fun q => (Real.sqrt (normalJacobian g p (normalChartAt g p q)))⁻¹) p =
       (1 / 6 : ℝ) * Curvature.metricScalarAt g p := by
   classical
   obtain ⟨F, hF, hFf⟩ := exists_smooth_germ
     (normalChart_ball_preimage_isOpen g p) (normalChart_ball_preimage_mem g p)
     (contMDiffOn_normalJacobian_inv_sqrt g p)
-  have hLap := Operator.laplacian_congr_of_eventuallyEq (LeviCivita g) g
+  have hLap := Operator.laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g
     hF.contMDiffAt (contMDiffAt_normalJacobian_inv_sqrt_centre g p) hFf
   have hHess : abstractHessian g F p = (1 / 6 : ℝ) • Curvature.ricciTensor g p :=
     (abstractHessian_congr_of_eventuallyEq g hFf).trans
@@ -147,7 +147,12 @@ theorem laplacian_normalJacobian_inv_sqrt_centre
   rw [hHess] at htrace
   have hscalar := (Curvature.orthonormal_basis_bilin_trace g p
     (Curvature.ricciTensor g p) B hB).trans (Curvature.metric_scalar_at_eq_chart_ricci_sum g p).symm
-  rw [← hLap, Operator.laplacian_levi_eq g hF p, ← htrace]
+  rw [← hLap,
+    show Operator.laplacian (leviCivitaConnection g) g F p =
+        Operator.ΔG g ⟨F, hF⟩ p from
+      (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+        Operator.laplacian_levi_eq g hF p,
+    ← htrace]
   simp only [smul_apply, smul_eq_mul]
   rw [← Finset.mul_sum, hscalar]
 

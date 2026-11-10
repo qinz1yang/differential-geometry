@@ -20,6 +20,16 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Curvature
 
+local instance conformalPlane_leviCivitaConnection_isContMDiff
+    (f : ℂ → ℝ) (hf : ContDiff ℝ ∞ f) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℂ))
+        (conformalEuclideanMetric f hf)) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ, ℂ))
+      (conformalEuclideanMetric f hf)) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := 𝓘(ℝ, ℂ))
+      (conformalEuclideanMetric f hf))
+
 private theorem correction_one_re (f : ℂ → ℝ) (z w : ℂ) :
     (conformalEuclideanCorrection f z 1 w).re =
       fderiv ℝ f z 1 * w.re + fderiv ℝ f z Complex.I * w.im := by
@@ -61,9 +71,9 @@ private theorem constant_field_bracket (v w z : ℂ) :
   rfl
 
 theorem riemann_conformalPlane_re {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z : ℂ) :
-    (riemannOp (LeviCivita (conformalEuclideanMetric f hf))
+    (riemannOp (leviCivitaConnection (conformalEuclideanMetric f hf))
       z (1 : ℂ) Complex.I Complex.I).re = -Laplacian.laplacian f z := by
-  let C := LeviCivita (conformalEuclideanMetric f hf)
+  let C := leviCivitaConnection (conformalEuclideanMetric f hf)
   let a : ℂ → ℝ := fun q => fderiv ℝ f q 1
   let b : ℂ → ℝ := fun q => fderiv ℝ f q Complex.I
   let A : ℂ → ℂ := fun q => -a q • (1 : ℂ) + b q • Complex.I
@@ -76,18 +86,24 @@ theorem riemann_conformalPlane_re {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z
     (hdf.clm_apply contDiff_const).differentiable (by norm_num) z
   have hA : DifferentiableAt ℝ A z := (ha.neg.smul_const 1).add (hb.smul_const Complex.I)
   have hB : DifferentiableAt ℝ B z := (hb.smul_const 1).add (ha.smul_const Complex.I)
+  have hconn : ∀ {Y : ℂ → ℂ} {q : ℂ}, DifferentiableAt ℝ Y q → ∀ v : ℂ,
+      leviCivitaConnection (conformalEuclideanMetric f hf) Y q v =
+        fderiv ℝ Y q v + conformalEuclideanCorrection f q v (Y q) := by
+    intro Y q hY v
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      leviCivita_conformalEuclidean hf hY v
   have hCA : covApply C (fun _ => Complex.I) (fun _ => Complex.I) = A := by
     funext q
-    change LeviCivita (conformalEuclideanMetric f hf) (fun _ => Complex.I) q Complex.I = _
-    rw [leviCivita_conformalEuclidean hf (differentiableAt_const _)]
+    change leviCivitaConnection (conformalEuclideanMetric f hf) (fun _ => Complex.I) q Complex.I = _
+    rw [hconn (differentiableAt_const _)]
     erw [fderiv_const]
     change (0 : ℂ) + conformalEuclideanCorrection f q Complex.I Complex.I = A q
     rw [zero_add]
     exact correction_I_I f q
   have hCB : covApply C (fun _ => (1 : ℂ)) (fun _ => Complex.I) = B := by
     funext q
-    change LeviCivita (conformalEuclideanMetric f hf) (fun _ => Complex.I) q (1 : ℂ) = _
-    rw [leviCivita_conformalEuclidean hf (differentiableAt_const _)]
+    change leviCivitaConnection (conformalEuclideanMetric f hf) (fun _ => Complex.I) q (1 : ℂ) = _
+    rw [hconn (differentiableAt_const _)]
     erw [fderiv_const]
     change (0 : ℂ) + conformalEuclideanCorrection f q 1 Complex.I = B q
     rw [zero_add]
@@ -97,9 +113,9 @@ theorem riemann_conformalPlane_re {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z
   erw [riemannSec_def, hCA, hCB, constant_field_bracket, map_zero, sub_zero] at hR
   change riemannOp C z (1 : ℂ) Complex.I Complex.I = C A z (1 : ℂ) - C B z Complex.I at hR
   rw [hR]
-  change (LeviCivita (conformalEuclideanMetric f hf) A z (1 : ℂ) -
-    LeviCivita (conformalEuclideanMetric f hf) B z Complex.I).re = _
-  rw [leviCivita_conformalEuclidean hf hA, leviCivita_conformalEuclidean hf hB]
+  change (leviCivitaConnection (conformalEuclideanMetric f hf) A z (1 : ℂ) -
+    leviCivitaConnection (conformalEuclideanMetric f hf) B z Complex.I).re = _
+  rw [hconn hA, hconn hB]
   erw [Complex.sub_re, Complex.add_re, Complex.add_re, correction_one_re, correction_I_re]
   have hdA : (fderiv ℝ A z 1).re = -fderiv ℝ a z 1 := by
     have h := ((ha.hasFDerivAt.neg.smul_const (1 : ℂ)).add

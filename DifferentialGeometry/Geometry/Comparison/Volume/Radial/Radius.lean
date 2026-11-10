@@ -33,6 +33,13 @@ section Radial
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
+local instance radialRadius_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 open Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -131,13 +138,13 @@ theorem rm04Data_jacobi
     have hcurv : ∀ t ∈ Ioo (0 : ℝ) b,
         g.inner (radialCurve (I := I) g p x t)
             ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (radialCurve (I := I) g p x t))
               (radialJacobiField (I := I) g p x w t)
               (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
               (curveVelocity (I := I) (radialCurve (I := I) g p x) t))
             ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (radialCurve (I := I) g p x t))
               (radialJacobiField (I := I) g p x w t)
               (curveVelocity (I := I) (radialCurve (I := I) g p x) t)

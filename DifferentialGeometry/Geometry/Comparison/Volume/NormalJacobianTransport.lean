@@ -91,7 +91,7 @@ theorem hasDerivAt_normalChartDensity_radial_one
     (B : ExponentialInverseBranch g hEnorm p) {x : E}
     (hx : ‖x‖ < expMapC2Radius g p) (hB : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => normalChartDensity g p (t • x))
-      ((laplacian (LeviCivita g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * normalChartDensity g p x) 1 := by
   let d := fun t : ℝ => normalChartDensity g p (t • x)
@@ -129,7 +129,7 @@ theorem hasDerivAt_normalChartDensity_radial_one
   have hden : curveDensity g γ V 1 = d 1 := by
     simpa only [one_pow, one_mul] using heq.self_of_nhds
   change Module.finrank ℝ E * d 1 + deriv d 1 =
-    laplacian (LeviCivita g) g (branchEnergy g B)
+    laplacian (leviCivitaConnection g) g (branchEnergy g B)
       (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) *
       curveDensity g γ V 1 at hval
   rw [hden, hd1] at hval
@@ -141,7 +141,7 @@ theorem hasDerivAt_normalJacobian_radial_one
     (B : ExponentialInverseBranch g hEnorm p) {x : E}
     (hx : ‖x‖ < expMapC2Radius g p) (hB : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => normalJacobian g p (t • x))
-      ((laplacian (LeviCivita g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * normalJacobian g p x) 1 := by
   have hd := (hasDerivAt_normalChartDensity_radial_one B hx hB).div_const (normalChartDensity g p 0)
@@ -152,7 +152,7 @@ theorem hasDerivAt_normalJacobian_inv_sqrt_radial_one
     (B : ExponentialInverseBranch g hEnorm p) {x : E}
     (hx : ‖x‖ < expMapC2Radius g p) (hB : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => (Real.sqrt (normalJacobian g p (t • x)))⁻¹)
-      ((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (normalJacobian g p x))⁻¹) 1 := by
   have hj := hasDerivAt_normalJacobian_radial_one B hx hB
@@ -179,7 +179,7 @@ theorem hasDerivAt_normalJacobian_inv_sqrt_intrinsicGeodesic
     HasDerivAt (fun t : ℝ => (Real.sqrt (normalJacobian g p
         (normalChartAt g p
           (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))))⁻¹)
-      ((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (normalJacobian g p x))⁻¹) 1 := by
   apply (hasDerivAt_normalJacobian_inv_sqrt_radial_one B hx hB).congr_of_eventuallyEq

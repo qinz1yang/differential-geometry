@@ -26,8 +26,13 @@ private theorem boundary_ambient_hessian_continuous
         (fun z : E => TangentSpace 𝓘(ℝ, E) z →L[ℝ]
           TangentSpace 𝓘(ℝ, E) z →L[ℝ] ℝ) p)
         ⟨y, abstractHessian g u y⟩).2) p := by
-  let D := cotangentCov (LeviCivita g)
-  let dualSmooth : CovariantDerivative.ContMDiffCovariantDerivative D ∞ := inferInstance
+  let D := cotangentCov (leviCivitaConnection g)
+  let hlev : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection g) ∞ :=
+    (LeviCivita_eq_leviCivitaConnection g) ▸
+      (LeviCivita_isContMDiff g)
+  let dualSmooth : CovariantDerivative.ContMDiffCovariantDerivative D ∞ :=
+    cotangentCov_isContMDiff (cov := leviCivitaConnection g) (hcov := hlev)
   have hdu := cotangentCov_mvfderiv_smooth (I := 𝓘(ℝ, E)) hu.contMDiff
   have hH : ContMDiff 𝓘(ℝ, E)
       (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞

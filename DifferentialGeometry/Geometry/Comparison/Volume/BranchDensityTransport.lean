@@ -98,7 +98,7 @@ theorem hasDerivAt_paramDensity_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => paramDensity g B.hom (t • x))
-      ((laplacian (LeviCivita g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * paramDensity g B.hom x) 1 := by
   let V := fun i : Fin (Module.finrank ℝ E) =>
@@ -111,7 +111,7 @@ theorem hasDerivAt_paramDensity_radial_one
   have hval : curveDensity g γ V 1 = paramDensity g B.hom x :=
     (paramDensity_eq_curveDensity_intrinsicJacobi B hx).symm
   have hd' : HasDerivAt (fun t : ℝ => curveDensity g γ V t / t ^ Module.finrank ℝ E)
-      ((laplacian (LeviCivita g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * paramDensity g B.hom x) 1 := by
     apply (hasDerivAt_mul_value_div_pow_one (n := Module.finrank ℝ E) hc).congr_deriv
@@ -130,7 +130,7 @@ theorem hasDerivAt_paramDensity_ratio_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => paramDensity g B.hom (t • x) / paramDensity g B.hom 0)
-      ((laplacian (LeviCivita g) g (branchEnergy g B)
+      ((laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * (paramDensity g B.hom x / paramDensity g B.hom 0)) 1 := by
   have hd := (hasDerivAt_paramDensity_radial_one B hx).div_const (paramDensity g B.hom 0)
@@ -156,7 +156,7 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => (Real.sqrt (paramDensity g B.hom (t • x)))⁻¹)
-      ((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (paramDensity g B.hom x))⁻¹) 1 := by
   have hasDerivAt_inv_sqrt_radialDensity_aux
@@ -174,7 +174,7 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
     ring
   have hd := hasDerivAt_paramDensity_radial_one B hx
   have hpos : 0 < paramDensity g B.hom x := paramDensity_pos_branch B hx
-  exact hasDerivAt_inv_sqrt_radialDensity_aux _ (laplacian (LeviCivita g) g (branchEnergy g B)
+  exact hasDerivAt_inv_sqrt_radialDensity_aux _ (laplacian (leviCivitaConnection g) g (branchEnergy g B)
       (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)))
     (Module.finrank ℝ E : ℝ) _ hd (by rw [one_smul]) hpos
 
@@ -184,7 +184,7 @@ theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
     (h0 : (0 : E) ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ =>
         (Real.sqrt (paramDensity g B.hom (t • x) / paramDensity g B.hom 0))⁻¹)
-      ((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (paramDensity g B.hom x / paramDensity g B.hom 0))⁻¹) 1 := by
   have hdenpos : 0 < paramDensity g B.hom 0 := paramDensity_pos_branch B (x := (0 : E)) h0

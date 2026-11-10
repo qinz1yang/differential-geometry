@@ -91,19 +91,20 @@ omit [SigmaCompactSpace M] in
 theorem abstractHessian_eq_inner_cov_gradFun_extend [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) (v w : TangentSpace I x) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x v) w =
       abstractHessian (I := I) g f x v w := by
   have hbridge :
       abstractHessian (I := I) g f x =
         (CovariantDerivative.trivial I M ℝ).hessian
-          (LeviCivita (I := I) g) f x := by
+          (leviCivitaConnection (I := I) g) f x := by
     rw [CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
-      (LeviCivita (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
+      (leviCivitaConnection (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
     rfl
   rw [hbridge]
   exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
-    (I := I) g (LeviCivita (I := I) g) (LeviCivita_isMetricCompatible (I := I) g)
+    (I := I) g (leviCivitaConnection (I := I) g) ((LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+      (LeviCivita_isMetricCompatible (I := I) g))
     hf x v w).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -113,7 +114,7 @@ theorem abstractHessian_eq_inner_cov_gradFun_smooth [I.Boundaryless]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {X Y : Π b : M, TangentSpace I b} {x : M}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
       abstractHessian (I := I) g f x (X x) (Y x) :=
   inner_cov_gradFun_eq_abstractHessian (I := I) g hf hY
@@ -282,7 +283,7 @@ theorem chartHessianTensor_eq_inner_cov_gradFun_basis_of_matrix_identity
     (hM : chartHessianMatrixIdentity (I := I) g f x)
     (i j : Fin (Module.finrank ℝ E)) :
     chartHessianTensor (I := I) g x f i j x =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
                     (fun b => gradFun (I := I) g f b) x
                     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) := by
@@ -639,7 +640,7 @@ private lemma LeviCivita_chartBasisVec_self_basis_apply
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -650,6 +651,7 @@ private lemma LeviCivita_chartBasisVec_self_basis_apply
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) x :=
     chartBasisVec_mdifferentiableAt_self (I := I) x j
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [LeviCivita_chart_apply (I := I) g x hx_good hY_at
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
   rw [chartLeviCivita_apply (I := I) g x
@@ -677,7 +679,7 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_self_basis
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     mvfderiv (I := I) f x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -743,7 +745,7 @@ theorem chartHessianMatrixIdentity_holds [I.Boundaryless]
     have hext_smooth := cotangentCov_mvfderiv_smooth (I := I) hf
     exact (hext_smooth x).mdifferentiableAt (by simp)
   have hY_at : MDiffAt (T% Y) x := chartBasisVec_mdifferentiableAt_self (I := I) x j
-  have hpair := cotangentCov_dualPairing (LeviCivita (I := I) g) hθ_at hY_at
+  have hpair := cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hθ_at hY_at
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
   have hYx : Y x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j := by
     exact chartBasisVecFiber_self (I := I) x j
@@ -751,14 +753,15 @@ theorem chartHessianMatrixIdentity_holds [I.Boundaryless]
   have hLHS := mvfderiv_pairing_chartBasisVec_apply_basis (I := I) hf x i j
   have hRHS_2 := mvfderiv_LeviCivita_chartBasisVec_self_basis (I := I) g hf x i j
   have hkey :
-      ((cotangentCov (LeviCivita (I := I) g)).toFun θ x
+      ((cotangentCov (leviCivitaConnection (I := I) g)).toFun θ x
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) =
         mvfderiv (I := I) (fun b => θ b (Y b)) x
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) -
-          θ x ((LeviCivita (I := I) g).toFun Y x
+          θ x ((leviCivitaConnection (I := I) g).toFun Y x
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) := by
     linarith [hpair]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hkey]
   rw [hLHS, hRHS_2]
   rw [chartHessianTensor_def]
@@ -783,11 +786,11 @@ private lemma hessFun_eq_trivial_hessian_of_contMDiff [I.Boundaryless]
     (v w : TangentSpace I x) :
     hessFun (I := I) g f x v w =
       (CovariantDerivative.trivial I M ℝ).hessian
-        (LeviCivita (I := I) g) f x v w := by
+        (leviCivitaConnection (I := I) g) f x v w := by
   rw [hessFun_eq_abstract (I := I) g hf x v w]
   exact congrArg (fun L => L v w)
     (CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
-      (LeviCivita (I := I) g) (hf.contMDiffAt.of_le (by norm_num))).symm
+      (leviCivitaConnection (I := I) g) (hf.contMDiffAt.of_le (by norm_num))).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -796,7 +799,7 @@ theorem hessFun_eq_cov_grad [I.Boundaryless]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (v w : TangentSpace I x) :
     hessFun (I := I) g f x v w =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x v) w := by
   rw [hessFun_eq_abstract (I := I) g hf x v w]
   exact (abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x v w).symm
@@ -867,7 +870,7 @@ theorem hessFun_eq_cov_local [I.Boundaryless]
     (hf : ContMDiffOn I 𝓘(ℝ) ∞ f U) (hx : x ∈ U)
     (v w : TangentSpace I x) :
     hessFun (I := I) g f x v w =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x v) w := by
   obtain ⟨F, hF, hFf⟩ :=
     DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
@@ -893,20 +896,20 @@ theorem hessFun_eq_cov_local [I.Boundaryless]
       (T% fun b => gradFun (I := I) g f b) x :=
     hgradF_at.congr_of_eventuallyEq hgrad_total.symm
   have hcov :
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
           (fun b => gradFun (I := I) g F b) x =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun b => gradFun (I := I) g f b) x :=
-    (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       (hgradF_at.mdifferentiableAt (by simp))
       (hgradf_at.mdifferentiableAt (by simp)) Filter.univ_mem hgrad
   calc
     hessFun (I := I) g f x v w = hessFun (I := I) g F x v w := by
       exact congrArg (fun B => B v w) (hessFun_congr (I := I) g hFf.symm)
-    _ = g.inner x ((LeviCivita (I := I) g).toFun
+    _ = g.inner x ((leviCivitaConnection (I := I) g).toFun
           (fun b => gradFun (I := I) g F b) x v) w :=
       hessFun_eq_cov_grad (I := I) g hF x v w
-    _ = g.inner x ((LeviCivita (I := I) g).toFun
+    _ = g.inner x ((leviCivitaConnection (I := I) g).toFun
           (fun b => gradFun (I := I) g f b) x v) w := by rw [hcov]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -958,7 +961,7 @@ theorem hessFun_sub_eq_neg_mvfderiv_connectionDifference [I.Boundaryless]
     hessFun (I := I) g f x v w - hessFun (I := I) g' f x v w =
       -mvfderiv (I := I) f x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) g) (LeviCivita (I := I) g') x w v) := by
+          (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g') x w v) := by
   obtain ⟨F, hF, hFf⟩ :=
     DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
   have hg := congrArg (fun B => B v w) (hessFun_congr (I := I) g hFf)
@@ -968,16 +971,16 @@ theorem hessFun_sub_eq_neg_mvfderiv_connectionDifference [I.Boundaryless]
         hessFun (I := I) g F x v w - hessFun (I := I) g' F x v w := by
       rw [hg, hg']
     _ = (CovariantDerivative.trivial I M ℝ).hessian
-          (LeviCivita (I := I) g) F x v w -
+          (leviCivitaConnection (I := I) g) F x v w -
         (CovariantDerivative.trivial I M ℝ).hessian
-          (LeviCivita (I := I) g') F x v w := by
+          (leviCivitaConnection (I := I) g') F x v w := by
       rw [hessFun_eq_trivial_hessian_of_contMDiff (I := I) g hF,
         hessFun_eq_trivial_hessian_of_contMDiff (I := I) g' hF]
     _ = -mvfderiv (I := I) F x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) g) (LeviCivita (I := I) g') x w v) :=
+            (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g') x w v) :=
       CovariantDerivative.hessian_sub_eq_neg_mvfderiv_difference
-        (I := I) (LeviCivita (I := I) g) (LeviCivita (I := I) g')
+        (I := I) (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g')
         (hF.of_le (by norm_num)) x v w
     _ = _ := by
       unfold mvfderiv
@@ -1265,7 +1268,7 @@ lemma LeviCivita_chartBasisVec_alpha_basis_apply [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) x
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -1274,6 +1277,7 @@ lemma LeviCivita_chartBasisVec_alpha_basis_apply [I.Boundaryless]
   classical
   have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) x :=
     chartBasisVec_alpha_mdifferentiableAt (I := I) α j hx
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [LeviCivita_chart_apply (I := I) g α hx hY_at
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
   rw [chartLeviCivita_apply (I := I) g α
@@ -1301,7 +1305,7 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_alpha_basis [I.Boundaryless]
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     mvfderiv (I := I) f x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -1359,19 +1363,20 @@ theorem chartAlphaMatrixIdentity_holds_on_goodSet [I.Boundaryless]
     exact (hext_smooth x).mdifferentiableAt (by simp)
   have hY_at : MDiffAt (T% Y) x :=
     chartBasisVec_alpha_mdifferentiableAt (I := I) α j hx
-  have hpair := cotangentCov_dualPairing (LeviCivita (I := I) g) hθ_at hY_at
+  have hpair := cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hθ_at hY_at
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
   have hYx : Y x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x := rfl
   have hkey :
-      ((cotangentCov (LeviCivita (I := I) g)).toFun θ x
+      ((cotangentCov (leviCivitaConnection (I := I) g)).toFun θ x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
         mvfderiv (I := I) (fun b => θ b (Y b)) x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) -
-          θ x ((LeviCivita (I := I) g).toFun Y x
+          θ x ((leviCivitaConnection (I := I) g).toFun Y x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)) := by
     rw [← hYx]
     linarith [hpair]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hkey]
   have hLHS := mvfderiv_pairing_chartBasisVec_alpha_apply (I := I) hf α i j hx
   have hRHS_2 := mvfderiv_LeviCivita_chartBasisVec_alpha_basis (I := I) g hf α i j hx

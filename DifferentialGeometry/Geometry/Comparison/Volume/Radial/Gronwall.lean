@@ -39,6 +39,13 @@ section Radial
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
+local instance radialGronwall_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] in
 omit [SigmaCompactSpace M] in
@@ -397,13 +404,13 @@ theorem radialJacobi_ode_of_curv
     (hcurv : ∀ t ∈ Ico (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (radialCurve (I := I) g p x t))
           (radialJacobiField (I := I) g p x w t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t))
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (radialCurve (I := I) g p x t))
           (radialJacobiField (I := I) g p x w t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
@@ -438,13 +445,13 @@ theorem ode_Ico_of_Ioo_zero
     (hcurv : ∀ t ∈ Ioo (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (radialCurve (I := I) g p x t))
           (radialJacobiField (I := I) g p x w t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t))
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (radialCurve (I := I) g p x t))
           (radialJacobiField (I := I) g p x w t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
@@ -494,13 +501,13 @@ theorem ode_Ico_of_Ioo_d2
     (hcurv : ∀ t ∈ Ioo (0 : ℝ) b,
       g.inner (radialCurve (I := I) g p x t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (radialCurve (I := I) g p x t))
           (radialJacobiField (I := I) g p x w t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t))
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (radialCurve (I := I) g p x t))
           (radialJacobiField (I := I) g p x w t)
           (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
@@ -558,7 +565,7 @@ theorem d2_zero_of_jacobian0
         (radialJacobiField (I := I) g p x w) s) 0 with hD_def
   set C : TangentSpace I (radialCurve (I := I) g p x 0) :=
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (radialCurve (I := I) g p x 0))
         (0 : TangentSpace I (radialCurve (I := I) g p x 0))
         (curveVelocity (I := I) (radialCurve (I := I) g p x) 0)
@@ -579,13 +586,13 @@ theorem exists_ode_Ico
       (∀ t ∈ Ioo (0 : ℝ) b,
         g.inner (radialCurve (I := I) g p x t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (radialCurve (I := I) g p x t))
             (radialJacobiField (I := I) g p x w t)
             (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
             (curveVelocity (I := I) (radialCurve (I := I) g p x) t))
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (radialCurve (I := I) g p x t))
             (radialJacobiField (I := I) g p x w t)
             (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
@@ -655,7 +662,7 @@ def radialCurvTerm
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) (t : Real) :
     TangentSpace I (radialCurve (I := I) g p x t) :=
   (DifferentialGeometry.Geometry.Curvature.riemannOp
-    (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (radialCurve (I := I) g p x t))
     (radialJacobiField (I := I) g p x w t)
     (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
@@ -699,8 +706,11 @@ private theorem radialCurvTermFlat_apply_eq_metricRm04StandardAt
         (radialJacobiField (I := I) g p x w t)
         (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
         (curveVelocity (I := I) (radialCurve (I := I) g p x) t) W := by
-  have hcov :=
-    DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+  have hcov :
+      CovariantDerivative.ContMDiffCovariantDerivativeLocally
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+      (DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
   have hflat :
       radialCurvTermFlat (I := I) g p x w t (fun _ : Fin 1 => W) =
         g.inner (radialCurve (I := I) g p x t)
@@ -723,8 +733,9 @@ private theorem radialCurvTermFlat_apply_eq_metricRm04StandardAt
     rw [DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt_apply,
       DifferentialGeometry.metricRm04At_eq_riemannCurvature04At,
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const,
+      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g,
       DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
-        (cov := DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (hcov := hcov)]
     rfl
   exact hflat.trans <| (g.symm (radialCurve (I := I) g p x t)

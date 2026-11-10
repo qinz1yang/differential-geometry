@@ -87,6 +87,10 @@ theorem curvTrace_eq_ricci
         curveCurvGram (I := I) g γ V t) =
       ricciTensor (I := I) g (γ t) u u := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+      (LeviCivita_isContMDiff (I := I) g)
   let φ : TangentSpace I (γ t) →ₗ[ℝ] ℝ := (g.inner (γ t) u).toLinearMap
   let W : Submodule ℝ (TangentSpace I (γ t)) := LinearMap.ker φ
   have hφu : 0 < φ u := hu
@@ -110,37 +114,39 @@ theorem curvTrace_eq_ricci
     have : Module.finrank ℝ ↥W = Module.finrank ℝ ↥(LinearMap.ker φ) := rfl
     rw [this]
     omega
-  have hRuu : riemannOp (LeviCivita (I := I) g) (γ t) u u u = 0 := by
-    have h := riemannOp_swap (LeviCivita (I := I) g) (γ t) u u u
-    have hsum : riemannOp (LeviCivita (I := I) g) (γ t) u u u +
-        riemannOp (LeviCivita (I := I) g) (γ t) u u u = 0 := by
+  have hRuu : riemannOp (leviCivitaConnection (I := I) g) (γ t) u u u = 0 := by
+    have h := riemannOp_swap (leviCivitaConnection (I := I) g) (γ t) u u u
+    have hsum : riemannOp (leviCivitaConnection (I := I) g) (γ t) u u u +
+        riemannOp (leviCivitaConnection (I := I) g) (γ t) u u u = 0 := by
       rw [eq_neg_iff_add_eq_zero] at h
       exact h
-    have htwo : (2 : ℝ) • riemannOp (LeviCivita (I := I) g) (γ t) u u u = 0 := by
+    have htwo : (2 : ℝ) • riemannOp (leviCivitaConnection (I := I) g) (γ t) u u u = 0 := by
       rw [two_smul]
       exact hsum
     exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
   have hRperp (z : TangentSpace I (γ t)) :
-      g.inner (γ t) u (riemannOp (LeviCivita (I := I) g) (γ t) z u u) = 0 := by
+      g.inner (γ t) u (riemannOp (leviCivitaConnection (I := I) g) (γ t) z u u) = 0 := by
     calc
-      g.inner (γ t) u (riemannOp (LeviCivita (I := I) g) (γ t) z u u) =
-          g.inner (γ t) (riemannOp (LeviCivita (I := I) g) (γ t) z u u) u :=
+      g.inner (γ t) u (riemannOp (leviCivitaConnection (I := I) g) (γ t) z u u) =
+          g.inner (γ t) (riemannOp (leviCivitaConnection (I := I) g) (γ t) z u u) u :=
         g.symm (γ t) _ _
       _ = g.inner (γ t) z
-          (riemannOp (LeviCivita (I := I) g) (γ t) u u u) :=
-        riemannOp_diag_symm (I := I) g (γ t) u z u
+          (riemannOp (leviCivitaConnection (I := I) g) (γ t) u u u) :=
+        by
+          simpa only [riemannOp_apply_fun, LeviCivita_eq_leviCivitaConnection] using
+            riemannOp_diag_symm (I := I) g (γ t) u z u
       _ = 0 := by rw [hRuu, map_zero]
   let T : W →ₗ[ℝ] W :=
     { toFun := fun z =>
-        ⟨riemannOp (LeviCivita (I := I) g) (γ t) (z : TangentSpace I (γ t)) u u,
+        ⟨riemannOp (leviCivitaConnection (I := I) g) (γ t) (z : TangentSpace I (γ t)) u u,
           hRperp z⟩
       map_add' := fun z w => by
         apply Subtype.ext
-        change (riemannOp (LeviCivita (I := I) g) (γ t)
+        change (riemannOp (leviCivitaConnection (I := I) g) (γ t)
             ((z : TangentSpace I (γ t)) + (w : TangentSpace I (γ t))) u u) =
-          riemannOp (LeviCivita (I := I) g) (γ t) (z : TangentSpace I (γ t)) u u +
-            riemannOp (LeviCivita (I := I) g) (γ t) (w : TangentSpace I (γ t)) u u
-        have hadd := (riemannOp (LeviCivita (I := I) g) (γ t)).map_add
+          riemannOp (leviCivitaConnection (I := I) g) (γ t) (z : TangentSpace I (γ t)) u u +
+            riemannOp (leviCivitaConnection (I := I) g) (γ t) (w : TangentSpace I (γ t)) u u
+        have hadd := (riemannOp (leviCivitaConnection (I := I) g) (γ t)).map_add
           (z : TangentSpace I (γ t)) (w : TangentSpace I (γ t))
         have happ := congrArg
           (fun L : TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t) →L[ℝ]
@@ -148,11 +154,11 @@ theorem curvTrace_eq_ricci
         simpa only [_root_.add_apply] using happ
       map_smul' := fun c z => by
         apply Subtype.ext
-        change (riemannOp (LeviCivita (I := I) g) (γ t)
+        change (riemannOp (leviCivitaConnection (I := I) g) (γ t)
             (c • (z : TangentSpace I (γ t))) u u) =
-          c • riemannOp (LeviCivita (I := I) g) (γ t)
+          c • riemannOp (leviCivitaConnection (I := I) g) (γ t)
             (z : TangentSpace I (γ t)) u u
-        have hsmul := (riemannOp (LeviCivita (I := I) g) (γ t)).map_smul c
+        have hsmul := (riemannOp (leviCivitaConnection (I := I) g) (γ t)).map_smul c
           (z : TangentSpace I (γ t))
         have happ := congrArg
           (fun L : TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t) →L[ℝ]
@@ -172,13 +178,13 @@ theorem curvTrace_eq_ricci
     simp only [bV, Module.Basis.coe_mk]
   let a : Matrix ι ι ℝ := fun i k => bV.repr (T (bV i)) k
   have hTexp (i : ι) :
-      riemannOp (LeviCivita (I := I) g) (γ t) (V i t) u u =
+      riemannOpFun (leviCivitaConnection (I := I) g) (γ t) (V i t) u u =
         ∑ k, a i k • V k t := by
     have hsum := bV.sum_repr (T (bV i))
     have hco := congrArg (fun z : W => (z : TangentSpace I (γ t))) hsum
     symm at hco
     calc
-      riemannOp (LeviCivita (I := I) g) (γ t) (V i t) u u =
+      riemannOpFun (leviCivitaConnection (I := I) g) (γ t) (V i t) u u =
           (T (bV i) : TangentSpace I (γ t)) := by rw [hbV]; rfl
       _ = ∑ k, bV.repr (T (bV i)) k • (bV k : TangentSpace I (γ t)) := by
         simpa only [Submodule.coe_sum, Submodule.coe_smul_of_tower] using hco
@@ -187,6 +193,8 @@ theorem curvTrace_eq_ricci
   have hC : curveCurvGram (I := I) g γ V t = a * G := by
     ext i j
     simp only [curveCurvGram, G, curveGram, Matrix.of_apply, Matrix.mul_apply]
+    simp only [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun]
+    rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g]
     rw [huvel, hTexp i, map_sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [VolumeComparison.bilin_smul_left]
@@ -245,7 +253,7 @@ theorem curvTrace_eq_ricci
   have htraceE : LinearMap.trace ℝ W T =
       ∑ i : Fin (Module.finrank ℝ E - 1),
         g.inner (γ t)
-          (riemannOp (LeviCivita (I := I) g) (γ t) (e i) u u) (e i) := by
+          (riemannOp (leviCivitaConnection (I := I) g) (γ t) (e i) u u) (e i) := by
     rw [LinearMap.trace_eq_matrix_trace ℝ bE T]
     unfold Matrix.trace
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -258,10 +266,12 @@ theorem curvTrace_eq_ricci
     _ = LinearMap.trace ℝ W T := htraceA
     _ = ∑ i : Fin (Module.finrank ℝ E - 1),
         g.inner (γ t)
-          (riemannOp (LeviCivita (I := I) g) (γ t) (e i) u u) (e i) := htraceE
+          (riemannOp (leviCivitaConnection (I := I) g) (γ t) (e i) u u) (e i) := htraceE
     _ = ricciTensor (I := I) g (γ t) u u :=
-      BonnetMyers.ricci_eq_sum_perp
-        (I := I) g (γ t) u hu e hON hEperp
+      by
+        simpa only [riemannOp_apply_fun, LeviCivita_eq_leviCivitaConnection] using
+          BonnetMyers.ricci_eq_sum_perp
+            (I := I) g (γ t) u hu e hON hEperp
 
 omit [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

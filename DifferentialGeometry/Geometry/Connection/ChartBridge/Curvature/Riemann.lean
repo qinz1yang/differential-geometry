@@ -24,6 +24,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance chartBridgeRiemann_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -465,42 +472,42 @@ theorem riemannOp_chartBasis_eq_riemannSec (g : SmoothRiemannianMetric I M) (x :
     (hX : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (X i)))
     (hXx : ∀ i, X i x = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
     (i j k : Fin (Module.finrank ℝ E)) :
-    riemannOp (cov := LeviCivita (I := I) g) x
+    riemannOp (cov := leviCivitaConnection (I := I) g) x
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) =
-      riemannSec (LeviCivita (I := I) g) (X j) (X k) (X i) x := by
+      riemannSec (leviCivitaConnection (I := I) g) (X j) (X k) (X i) x := by
   rw [show ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j : TangentSpace I x) = X j x from (hXx j).symm,
       show ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x) = X k x from (hXx k).symm,
       show ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i : TangentSpace I x) = X i x from (hXx i).symm]
-  exact riemannOp_apply_smooth (cov := LeviCivita (I := I) g) (hX j) (hX k) (hX i)
+  exact riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) (hX j) (hX k) (hX i)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem riemannSec_chartBasis_swap (g : SmoothRiemannianMetric I M) (x : M)
     (X : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (i j k : Fin (Module.finrank ℝ E)) :
-    riemannSec (LeviCivita (I := I) g) (X j) (X k) (X i) x =
-      - riemannSec (LeviCivita (I := I) g) (X k) (X j) (X i) x :=
-  riemannSec_swap (cov := LeviCivita (I := I) g) (X j) (X k) (X i) x
+    riemannSec (leviCivitaConnection (I := I) g) (X j) (X k) (X i) x =
+      - riemannSec (leviCivitaConnection (I := I) g) (X k) (X j) (X i) x :=
+  riemannSec_swap (cov := leviCivitaConnection (I := I) g) (X j) (X k) (X i) x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem riemannSec_chartBasis_diag (g : SmoothRiemannianMetric I M) (x : M)
     (X : Π b : M, TangentSpace I b) (Z : Π b : M, TangentSpace I b) :
-    riemannSec (LeviCivita (I := I) g) X X Z x = 0 :=
-  riemannSec_self_eq_zero (cov := LeviCivita (I := I) g) X Z x
+    riemannSec (leviCivitaConnection (I := I) g) X X Z x = 0 :=
+  riemannSec_self_eq_zero (cov := leviCivitaConnection (I := I) g) X Z x
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemannOp_basis_antisymm_jk (g : SmoothRiemannianMetric I M) (x : M)
     (i j k : Fin (Module.finrank ℝ E)) :
-    riemannOp (cov := LeviCivita (I := I) g) x
+    riemannOp (cov := leviCivitaConnection (I := I) g) x
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) =
-      - riemannOp (cov := LeviCivita (I := I) g) x
+      - riemannOp (cov := leviCivitaConnection (I := I) g) x
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) :=
-  riemannOp_swap (cov := LeviCivita (I := I) g) x
+  riemannOp_swap (cov := leviCivitaConnection (I := I) g) x
     ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
 
 end Connection

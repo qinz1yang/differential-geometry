@@ -64,6 +64,13 @@ private theorem contDiffAt_normalGram_radial_zero
 
 variable [T2Space M]
 
+local instance normalGramJets_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 theorem deriv_normalGram_radial_zero
     (g : SmoothRiemannianMetric I M) (p : M) (x : E)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -82,7 +89,7 @@ theorem second_derivative_normalGram_radial_zero
     (i j : Fin (Module.finrank ℝ E)) :
     iteratedDeriv 2 (fun t : ℝ => normalGramMatrix g p (t • x) i j) 0 =
       -(2 / 3 : ℝ) * g.inner p
-        (Curvature.riemannOp (Connection.LeviCivita g) p (chartModelBasis E i) x x)
+        (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
         (chartModelBasis E j) := by
   have hG := (contDiffAt_normalGram_radial_zero g p x i j).of_le
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 4)
@@ -111,7 +118,7 @@ private theorem iteratedFDeriv_two_normalGram_entry_zero
     (i j : Fin (Module.finrank ℝ E)) :
     iteratedFDeriv ℝ 2 (fun y => normalGramMatrix g p y i j) 0 (fun _ => x) =
       -(2 / 3 : ℝ) * g.inner p
-        (Curvature.riemannOp (Connection.LeviCivita g) p (chartModelBasis E i) x x)
+        (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
         (chartModelBasis E j) := by
   let L : ℝ →L[ℝ] E := (ContinuousLinearMap.id ℝ ℝ).smulRight x
   let U := Metric.ball (0 : E) (expMapC2Radius g p)
@@ -135,7 +142,7 @@ theorem iteratedFDeriv_two_normalGram_zero
     (i j : Fin (Module.finrank ℝ E)) :
     iteratedFDeriv ℝ 2 (normalGramMatrix g p) 0 (fun _ => x) i j =
       -(2 / 3 : ℝ) * g.inner p
-        (Curvature.riemannOp (Connection.LeviCivita g) p (chartModelBasis E i) x x)
+        (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
         (chartModelBasis E j) := by
   let P : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ →L[ℝ]
       (Fin (Module.finrank ℝ E) → ℝ) := ContinuousLinearMap.proj i

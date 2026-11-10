@@ -23,6 +23,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance basisIdentity_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -128,10 +135,10 @@ lemma leviCivita_finset_sum_apply
     (t : Finset ι) (σ : ι → Π y : M, TangentSpace I y)
     {x : M} (v : TangentSpace I x)
     (hσ : ∀ i, MDiffAt (T% (σ i)) x) :
-    ((LeviCivita (I := I) g).toFun (t.sum σ) x) v =
-      t.sum (fun i => ((LeviCivita (I := I) g).toFun (σ i) x) v) := by
+    ((leviCivitaConnection (I := I) g).toFun (t.sum σ) x) v =
+      t.sum (fun i => ((leviCivitaConnection (I := I) g).toFun (σ i) x) v) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   induction t using Finset.induction_on with
   | empty => simp [cov.isCovariantDerivativeOnUniv.zero]
   | insert i t hit ih =>
@@ -163,8 +170,8 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
     (hXa_eq : ∀ y ∈ U, Xa y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x a y)
     (hXb_eq : ∀ y ∈ U, Xb y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x b y)
     (hXi_eq : ∀ y ∈ U, Xi y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i y) :
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) Xb Xi) x (Xa x) =
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) Xb Xi) x (Xa x) =
       ∑ l : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartChristoffel (I := I) g x b i l) (extChartAt I x x) +
           ∑ m : Fin (Module.finrank ℝ E),
@@ -172,7 +179,7 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
               chartChristoffel (I := I) g x b i m (extChartAt I x x)) •
           DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hXa_x : Xa x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x a x := hXa_eq x hxU
   set S : Π y : M, TangentSpace I y := covApply cov Xb Xi with hS_def
   have hXi_plus : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% Xi) := by
@@ -404,7 +411,7 @@ omit [SigmaCompactSpace M] in
 lemma riemannOp_chartBasis_eq_chartRiemannCLM_basis [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j k : Fin (Module.finrank ℝ E)) :
-    riemannOp (cov := LeviCivita (I := I) g) x
+    riemannOp (cov := leviCivitaConnection (I := I) g) x
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
@@ -413,7 +420,7 @@ lemma riemannOp_chartBasis_eq_chartRiemannCLM_basis [I.Boundaryless]
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   obtain ⟨Xj, Uj, hXj_sm, hUj_open, hxUj, hUj_good, hXj_eq⟩ :=
     exists_globalSmooth_chartBasisVec_ext (I := I) x j
   obtain ⟨Xk, Uk, hXk_sm, hUk_open, hxUk, hUk_good, hXk_eq⟩ :=
@@ -507,7 +514,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemannOp_eq_chartRiemannCLM_apply [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    riemannOp (cov := LeviCivita (I := I) g) x v w u =
+    riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
       chartRiemannCLM (I := I) g x v w u :=
   riemannOp_eq_chartRiemannCLM_apply_of_basis_identity (I := I) g x
     (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) g x) v w u

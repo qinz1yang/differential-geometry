@@ -33,8 +33,8 @@ theorem boundary_normal_hessian
     (v w : E) :
     abstractHessian g u p v w =
       -mvfderiv 𝓘(ℝ, E) a p v * g.inner p (ν p) w -
-        a p * g.inner p (LeviCivita g ν p v) w := by
-  let D := cotangentCov (LeviCivita g)
+        a p * g.inner p (leviCivitaConnection g ν p v) w := by
+  let D := cotangentCov (leviCivitaConnection g)
   have hdu : MDiffAtCotangent (mvfderiv 𝓘(ℝ, E) u) p :=
     (cotangentCov_mvfderiv_smooth hu.contMDiff p).mdifferentiableAt (by simp)
   have hflat : MDiffAtCotangent (metricFlat g ν) p := metricFlat_mdiff g hν
@@ -58,6 +58,7 @@ theorem boundary_normal_hessian
   have hduality := cotangentCov_metricDuality g hν vT wT
   change D (metricFlat g ν) p vT wT = _ at hduality
   rw [hduality] at hcalc
+  rw [LeviCivita_eq_leviCivitaConnection g] at hcalc
   exact hcalc.trans (by dsimp only [vT, wT]; ring)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -71,7 +72,7 @@ theorem boundary_hessian_negative_of_normal_derivative
     (hdual : ∀ᶠ x in 𝓝 p, mvfderiv 𝓘(ℝ, E) u x = (-a x) • metricFlat g ν x)
     (hapos : 0 < a p)
     (hII : ∀ v : E, fderiv ℝ u p v = 0 → v ≠ 0 →
-      0 < g.inner p (LeviCivita g ν p v) v) :
+      0 < g.inner p (leviCivitaConnection g ν p v) v) :
     ∀ v : E, fderiv ℝ u p v = 0 → v ≠ 0 → abstractHessian g u p v v < 0 := by
   intro v htangent hv
   have hmv : mvfderiv 𝓘(ℝ, E) u p v = fderiv ℝ u p v := by

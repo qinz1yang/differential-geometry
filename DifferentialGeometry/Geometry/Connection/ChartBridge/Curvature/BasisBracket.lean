@@ -94,8 +94,17 @@ theorem mlieBracket_chartBasisVec_self_eq_zero (x₀ : M)
   rw [lieBracketWithin_const_const]
   exact ContinuousLinearMap.map_zero _
 
-variable [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+
+local instance basisBracket_leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+
+variable [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)]
+
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
@@ -132,30 +141,30 @@ theorem LeviCivita_chartBasisVec_neighborhood_formula
     (hX : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (X i)))
     (hXnhds : ∀ᶠ b in 𝓝 x, ∀ i, X i b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b)
     (i j k : Fin (Module.finrank ℝ E)) :
-    riemannOp (cov := LeviCivita (I := I) g) x
+    riemannOp (cov := leviCivitaConnection (I := I) g) x
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) =
-      (LeviCivita (I := I) g).toFun
-          (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X k)
+      (leviCivitaConnection (I := I) g).toFun
+          (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X k)
             (X i)) x (X j x) -
-        (LeviCivita (I := I) g).toFun
-          (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X j)
+        (leviCivitaConnection (I := I) g).toFun
+          (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X j)
             (X i)) x (X k x) := by
   classical
   have hXx : ∀ i, X i x = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i := by
     intro i
     have hb : ∀ i, X i x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x := hXnhds.self_of_nhds
     rw [hb i, chartBasisVecFiber_self (I := I) x i]
-  have hsec : riemannOp (cov := LeviCivita (I := I) g) x
+  have hsec : riemannOp (cov := leviCivitaConnection (I := I) g) x
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) =
-      riemannSec (LeviCivita (I := I) g) (X j) (X k) (X i) x := by
+      riemannSec (leviCivitaConnection (I := I) g) (X j) (X k) (X i) x := by
     rw [show (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j = X j x from (hXx j).symm,
         show (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k = X k x from (hXx k).symm,
         show (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i = X i x from (hXx i).symm]
-    exact riemannOp_apply_smooth (cov := LeviCivita (I := I) g) (hX j) (hX k) (hX i)
+    exact riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) (hX j) (hX k) (hX i)
   rw [hsec, riemannSec_def]
   have hXj_eq : (X j) =ᶠ[𝓝 x] DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j := by
     filter_upwards [hXnhds] with b hb using hb j
@@ -197,7 +206,7 @@ private lemma LeviCivita_covApply_firstLayer_pointwise
     (hXi_nhds : Xi =ᶠ[𝓝 b] (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i y))
     {vk : TangentSpace I b}
     (hvk : trivToE (I := I) x b vk = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) :
-    (LeviCivita (I := I) g).toFun Xi b vk =
+    (leviCivitaConnection (I := I) g).toFun Xi b vk =
       trivFromE (I := I) x b
         (∑ m : Fin (Module.finrank ℝ E),
           chartChristoffel (I := I) g x k i m (extChartAt I x b) •
@@ -216,6 +225,7 @@ private lemma LeviCivita_covApply_firstLayer_pointwise
     change (TotalSpace.mk' E y (Xi y) : TangentBundle I M)
         = TotalSpace.mk' E y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i y)
     rw [hy]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [LeviCivita_chart_apply (I := I) g x hb hXi_at vk]
   rw [chartLeviCivita_apply (I := I) g x Xi hb vk]
   have hb_source_ext : b ∈ (extChartAt I x).source :=
@@ -292,7 +302,7 @@ private lemma chartE_section_repr_covApply_eventuallyEq
     {X : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
     (hXnhds : ∀ᶠ b in 𝓝 x, ∀ p, X p b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p b) :
     (chartESectionRepr (I := I) x
-        (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X k) (X i)) ∘
+        (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X k) (X i)) ∘
           (extChartAt I x).symm)
       =ᶠ[𝓝 (extChartAt I x x)]
         (fun y : E =>
@@ -340,7 +350,7 @@ private lemma chartE_section_repr_covApply_eventuallyEq
     exact this
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
-  rw [show (LeviCivita (I := I) g).toFun (X i) b (X k b) =
+  rw [show (leviCivitaConnection (I := I) g).toFun (X i) b (X k b) =
         trivFromE (I := I) x b
           (∑ m : Fin (Module.finrank ℝ E),
             chartChristoffel (I := I) g x k i m (extChartAt I x b) •
@@ -404,8 +414,8 @@ private lemma LeviCivita_covApply_secondLayer
     {X : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
     (hX : ∀ p, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (X p)))
     (hXnhds : ∀ᶠ b in 𝓝 x, ∀ p, X p b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p b) :
-    (LeviCivita (I := I) g).toFun
-        (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X k) (X i)) x
+    (leviCivitaConnection (I := I) g).toFun
+        (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X k) (X i)) x
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) =
       ∑ l : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g x k i l)
@@ -416,12 +426,12 @@ private lemma LeviCivita_covApply_secondLayer
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l := by
   classical
   set S : Π b : M, TangentSpace I b :=
-    DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X k) (X i) with hS_def
+    DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X k) (X i) with hS_def
   have hXi1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (X i)) := by
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact hX i
   have hS_at : MDiffAt (T% S) x :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g) (hX k) hXi1
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
@@ -440,6 +450,7 @@ private lemma LeviCivita_covApply_secondLayer
       (fun m _ hm => by rw [Module.Basis.repr_self_apply, ite_eq_right hm, mul_zero])
       (fun hq => absurd (Finset.mem_univ q) hq)]
     rw [Module.Basis.repr_self_apply, ite_eq_left rfl, mul_one]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [LeviCivita_chart_apply (I := I) g x hx_good hS_at
     ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)]
   rw [chartLeviCivita_apply (I := I) g x S hx_good
@@ -553,11 +564,11 @@ theorem chartRiemannBasisIdentity_LeviCivita [I.Boundaryless]
     intro p
     rw [hXnhds.self_of_nhds p, chartBasisVecFiber_self (I := I) x p]
   have hvec :
-      (LeviCivita (I := I) g).toFun
-          (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X k)
+      (leviCivitaConnection (I := I) g).toFun
+          (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X k)
             (X i)) x (X j x) -
-        (LeviCivita (I := I) g).toFun
-          (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X j)
+        (leviCivitaConnection (I := I) g).toFun
+          (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g) (X j)
             (X i)) x (X k x) =
       ∑ l' : Fin (Module.finrank ℝ E),
         chartRiemannTensor (I := I) g x i j k l' (extChartAt I x x) •

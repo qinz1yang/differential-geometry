@@ -191,7 +191,7 @@ theorem nablaRicChartComp
     intro q
     rw [hXx]
     change
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
           (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K q.succ) y) x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x) =
         ∑ m : Fin (Module.finrank Real E),
