@@ -9,6 +9,19 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alterna
 set_option autoImplicit false
 
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_PersistGeom
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -55,7 +68,7 @@ theorem sectionalBoundedBelow_transfer (g G : SmoothRiemannianMetric I M) (x : M
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ eps)
     (hsec : SectionalBoundedBelowAt G x (-a))
     (hRm : ∀ u v w : TangentSpace I x,
-      Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v w) (riemannOp (LeviCivita G) x u v w)) ≤
+      Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w) (riemannOp (leviCivitaConnection G) x u v w)) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w)) :
     SectionalBoundedBelowAt g x (-((a + eps * (360 + K)) / (1 - eps) ^ 2)) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -130,8 +143,8 @@ theorem exists_eps_not_sectionalBoundedBelow (G : SmoothRiemannianMetric I M) (x
       rw [heq, div_lt_iff₀ (gram_determinant_pos G x u v hlin)]
       linarith
     have hK0 : 0 ≤ Real.sqrt (normSq0S G x 4 (metricRm04At G x)) := Real.sqrt_nonneg _
-    have hmodel : Real.sqrt (G.inner x (riemannOp (LeviCivita G) x p q q)
-        (riemannOp (LeviCivita G) x p q q)) ≤ Real.sqrt (normSq0S G x 4 (metricRm04At G x)) := by
+    have hmodel : Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x p q q)
+        (riemannOp (leviCivitaConnection G) x p q q)) ≤ Real.sqrt (normSq0S G x 4 (metricRm04At G x)) := by
       have := sqrt_inner_riemannOp_le G x p q q
       simpa only [hp, hq, Real.sqrt_one, mul_one] using this
     generalize Real.sqrt (normSq0S G x 4 (metricRm04At G x)) = K at hK0 hmodel

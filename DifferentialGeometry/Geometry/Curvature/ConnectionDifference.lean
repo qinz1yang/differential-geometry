@@ -10,6 +10,19 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConnectionDifference
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -33,7 +46,7 @@ theorem covStep_metricLoweredConnectionDifference_apply
     (X Y Z W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :
     covStep G 3 (metricLoweredConnectionDifferenceField G g) x
         (vec4 (X x) (Z x) (Y x) (W x)) =
-      G.inner x (covDerivDiff (LeviCivita G) (LeviCivita g) X Y Z x) (W x) := by
+      G.inner x (covDerivDiff (leviCivitaConnection G) (leviCivitaConnection g) X Y Z x) (W x) := by
   let L := metricLoweredConnectionDifferenceField G g
   let V : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := ![Z, Y, W]
   let S := differenceSection G g Z Y
@@ -50,22 +63,22 @@ theorem covStep_metricLoweredConnectionDifference_apply
     (S.contMDiff.mdifferentiable (by decide) x) (W.contMDiff.mdifferentiable (by decide) x)
   rw [hd, Fin.sum_univ_three] at h
   change covStep G 3 L x (vec4 (X x) (Z x) (Y x) (W x)) =
-    G.inner x ((LeviCivita G) S x (X x)) (W x) +
-      G.inner x (S x) ((LeviCivita G) W x (X x)) -
-      (G.inner x (RicciFlow.DeTurck.connectionDifference g G x ((LeviCivita G) Z x (X x)) (Y x)) (W x) +
-        G.inner x (RicciFlow.DeTurck.connectionDifference g G x (Z x) ((LeviCivita G) Y x (X x))) (W x) +
-        G.inner x (RicciFlow.DeTurck.connectionDifference g G x (Z x) (Y x)) ((LeviCivita G) W x (X x))) at h
+    G.inner x ((leviCivitaConnection G) S x (X x)) (W x) +
+      G.inner x (S x) ((leviCivitaConnection G) W x (X x)) -
+      (G.inner x (RicciFlow.DeTurck.connectionDifference g G x ((leviCivitaConnection G) Z x (X x)) (Y x)) (W x) +
+        G.inner x (RicciFlow.DeTurck.connectionDifference g G x (Z x) ((leviCivitaConnection G) Y x (X x))) (W x) +
+        G.inner x (RicciFlow.DeTurck.connectionDifference g G x (Z x) (Y x)) ((leviCivitaConnection G) W x (X x))) at h
   rw [h]
   change _ = G.inner x
-    (((LeviCivita G) S x (X x)) -
-      RicciFlow.DeTurck.connectionDifference g G x (Z x) ((LeviCivita G) Y x (X x)) -
-      RicciFlow.DeTurck.connectionDifference g G x ((LeviCivita G) Z x (X x)) (Y x)) (W x)
+    (((leviCivitaConnection G) S x (X x)) -
+      RicciFlow.DeTurck.connectionDifference g G x (Z x) ((leviCivitaConnection G) Y x (X x)) -
+      RicciFlow.DeTurck.connectionDifference g G x ((leviCivitaConnection G) Z x (X x)) (Y x)) (W x)
   rw [map_sub, sub_apply, map_sub, sub_apply]
-  change G.inner x ((LeviCivita G) S x (X x)) (W x) +
-      G.inner x (S x) ((LeviCivita G) W x (X x)) -
-      (G.inner x (RicciFlow.DeTurck.connectionDifference g G x ((LeviCivita G) Z x (X x)) (Y x)) (W x) +
-        G.inner x (RicciFlow.DeTurck.connectionDifference g G x (Z x) ((LeviCivita G) Y x (X x))) (W x) +
-        G.inner x (S x) ((LeviCivita G) W x (X x))) = _
+  change G.inner x ((leviCivitaConnection G) S x (X x)) (W x) +
+      G.inner x (S x) ((leviCivitaConnection G) W x (X x)) -
+      (G.inner x (RicciFlow.DeTurck.connectionDifference g G x ((leviCivitaConnection G) Z x (X x)) (Y x)) (W x) +
+        G.inner x (RicciFlow.DeTurck.connectionDifference g G x (Z x) ((leviCivitaConnection G) Y x (X x))) (W x) +
+        G.inner x (S x) ((leviCivitaConnection G) W x (X x))) = _
   ring
 
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.Geometry.Operator
@@ -162,13 +175,13 @@ theorem exists_rm04Section_connection_difference :
     fin_cases i <;> simp [vec4, hX, hY, hZ, hW]
   have hF (G₀ g₀ : SmoothRiemannianMetric I M) :
       CovariantDerivative.rm04Section G₀ (metricCov g₀) (metricCov_smooth g₀) x w =
-        G₀.inner x (riemannSec (LeviCivita g₀) X Y Z x) (W x) := by
+        G₀.inner x (riemannSec (leviCivitaConnection g₀) X Y Z x) (W x) := by
     rw [hw]
     exact (CovariantDerivative.rm04Section_apply_smooth G₀ (metricCov g₀)
       (metricCov_smooth g₀) X Y Z W x).trans (G₀.symm x _ _)
-  have hbase : metricRm04 G x w = G.inner x (riemannSec (LeviCivita G) X Y Z x) (W x) := hF G G
+  have hbase : metricRm04 G x w = G.inner x (riemannSec (leviCivitaConnection G) X Y Z x) (W x) := hF G G
   have hd₁ : Tensor0SField.domDomCongr ∞ derivativeFirstPerm (covStep G 3 L) x w =
-      G.inner x (covDerivDiff (LeviCivita G) (LeviCivita g) X Y Z x) (W x) := by
+      G.inner x (covDerivDiff (leviCivitaConnection G) (leviCivitaConnection g) X Y Z x) (W x) := by
     change covStep G 3 L x (fun i => w (derivativeFirstPerm i)) = _
     have he : (fun i => w (derivativeFirstPerm i)) = vec4 (X x) (Z x) (Y x) (W x) := by
       funext i
@@ -176,7 +189,7 @@ theorem exists_rm04Section_connection_difference :
     rw [he]
     exact covStep_metricLoweredConnectionDifference_apply G g X Y Z W x
   have hd₂ : Tensor0SField.domDomCongr ∞ derivativeSecondPerm (covStep G 3 L) x w =
-      G.inner x (covDerivDiff (LeviCivita G) (LeviCivita g) Y X Z x) (W x) := by
+      G.inner x (covDerivDiff (leviCivitaConnection G) (leviCivitaConnection g) Y X Z x) (W x) := by
     change covStep G 3 L x (fun i => w (derivativeSecondPerm i)) = _
     have he : (fun i => w (derivativeSecondPerm i)) = vec4 (Y x) (Z x) (X x) (W x) := by
       funext i
@@ -200,14 +213,14 @@ theorem exists_rm04Section_connection_difference :
       Tensor0SField.domDomCongr ∞ derivativeSecondPerm (covStep G 3 L) x w +
       connectionDifferenceQuadraticField G g x w - Tensor0SField.domDomCongr ∞ flipFirstTwoPerm (connectionDifferenceQuadraticField G g) x w
   rw [hF G g, hbase, hd₁, hd₂, hq₁, hq₂]
-  have hr := riemannSec_difference (LeviCivita G) (LeviCivita g)
+  have hr := riemannSec_difference (leviCivitaConnection G) (leviCivitaConnection g)
     X.contMDiff Y.contMDiff Z.contMDiff (LeviCivita_torsion_eq_zero G) x
   have ht := congrArg (fun v => G.inner x v (W x)) hr
   simp only [map_add, add_apply, map_sub, sub_apply] at ht
-  change G.inner x (riemannSec (LeviCivita g) X Y Z x) (W x) =
-    G.inner x (riemannSec (LeviCivita G) X Y Z x) (W x) +
-      (G.inner x (covDerivDiff (LeviCivita G) (LeviCivita g) X Y Z x) (W x) -
-        G.inner x (covDerivDiff (LeviCivita G) (LeviCivita g) Y X Z x) (W x)) +
+  change G.inner x (riemannSec (leviCivitaConnection g) X Y Z x) (W x) =
+    G.inner x (riemannSec (leviCivitaConnection G) X Y Z x) (W x) +
+      (G.inner x (covDerivDiff (leviCivitaConnection G) (leviCivitaConnection g) X Y Z x) (W x) -
+        G.inner x (covDerivDiff (leviCivitaConnection G) (leviCivitaConnection g) Y X Z x) (W x)) +
       (G.inner x (RicciFlow.DeTurck.connectionDifference g G x
         (RicciFlow.DeTurck.connectionDifference g G x (Z x) (Y x)) (X x)) (W x) -
         G.inner x (RicciFlow.DeTurck.connectionDifference g G x

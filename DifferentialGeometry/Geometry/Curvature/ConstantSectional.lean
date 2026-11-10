@@ -10,6 +10,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConstantSectional
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
@@ -92,11 +105,13 @@ theorem riemannOp_eq_of_constant_sectional_numerator
       metricRm04StandardAt g x u v v u =
         K * (g.inner x u u * g.inner x v v - g.inner x u v ^ 2))
     (u v w : TangentSpace I x) :
-    riemannOp (LeviCivita g) x u v w =
+    riemannOp (leviCivitaConnection g) x u v w =
       K • (g.inner x v w • u - g.inner x u w • v) := by
   apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro z
-  rw [g.symm x (riemannOp (LeviCivita g) x u v w) z,
+  change g.inner x (riemannOp (LeviCivita (I := I) g) x u v w) z =
+    g.inner x (K • (g.inner x v w • u - g.inner x u w • v)) z
+  rw [g.symm x (riemannOp (LeviCivita (I := I) g) x u v w) z,
     ← metricRm04StandardAt_eq_inner_riemannOp,
     metricRm04StandardAt_eq_of_constant_sectional_numerator g x K hsec]
   simp only [map_smul, smul_apply, map_sub, sub_apply, smul_eq_mul]
@@ -109,8 +124,8 @@ theorem sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
         K * (g.inner x u u * g.inner x v v - g.inner x u v ^ 2))
     (u v : TangentSpace I x) (hu : g.inner x u u = 1)
     (hv : g.inner x v v = 1) (huv : g.inner x u v = 0) :
-    Real.sqrt (g.inner x (riemannOp (LeviCivita g) x u v v)
-      (riemannOp (LeviCivita g) x u v v)) = |K| := by
+    Real.sqrt (g.inner x (riemannOp (leviCivitaConnection g) x u v v)
+      (riemannOp (leviCivitaConnection g) x u v v)) = |K| := by
   rw [riemannOp_eq_of_constant_sectional_numerator g x K hsec,
     hv, huv, one_smul, zero_smul, sub_zero,
     DifferentialGeometry.Geometry.Riemannian.sqrt_inner_smul, hu,

@@ -10,6 +10,19 @@ public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConformalOperator
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Geometry.Operator
@@ -154,10 +167,11 @@ private theorem correction_contraction (g : SmoothRiemannianMetric I M)
         (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
         (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)) =
       hessFun g F x (bivectorNormalAt x B c) (bivectorNormalAt x B c) -
-        laplacian (LeviCivita g) g F x * ‖c‖ ^ 2 -
+        laplacian (leviCivitaConnection g) g F x * ‖c‖ ^ 2 -
         (mvfderiv I F x (bivectorNormalAt x B c)) ^ 2 := by
   have hBij : ∀ i j, g.inner x (B i) (B j) = delta3 i j := hB
   have hBon : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 := hB
+  rw [show laplacian (leviCivitaConnection g) g F x = laplacian (LeviCivita g) g F x from rfl]
   rw [laplacian_eq_sum_hessFun g F hF x B hBon]
   simp only [Fin.sum_univ_three, bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte,
     kulkarni, conformalCorrection, hBij, delta3]
@@ -183,7 +197,7 @@ theorem traceNormalizedCurvatureOperatorAt_conformal_inner_self
         (conformalBasisAt F x B) c, c⟫_ℝ =
       Real.exp (-(2 * F x)) * (⟪traceNormalizedCurvatureOperatorAt g x B c, c⟫_ℝ +
         2 * (hessFun g F x (bivectorNormalAt x B c) (bivectorNormalAt x B c) -
-          laplacian (LeviCivita g) g F x * ‖c‖ ^ 2 -
+          laplacian (leviCivitaConnection g) g F x * ‖c‖ ^ 2 -
           (mvfderiv I F x (bivectorNormalAt x B c)) ^ 2)) := by
   let R := fun i j : Fin 3 => metricRm04StandardAt g x
     (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)

@@ -9,6 +9,19 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_Conformal
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
@@ -45,7 +58,7 @@ private theorem differential_field_derivative
     (u : TangentSpace I x) :
     mvfderiv (I := I) (fun y => mvfderiv (I := I) F y (Y y)) x u =
       hessFun g F x u (Y x) +
-        mvfderiv (I := I) F x ((LeviCivita g).toFun Y x u) := by
+        mvfderiv (I := I) F x ((leviCivitaConnection g).toFun Y x u) := by
   have hG := (gradFun_contMDiff_total g hF x).mdifferentiableAt (by simp)
   have hY := Y.mdifferentiableAt (x := x)
   have heq : (fun y => mvfderiv (I := I) F y (Y y)) =
@@ -58,17 +71,17 @@ private theorem differential_field_derivative
   rw [(LeviCivita_isMetricCompatible g).apply hG hY u,
     ← hessFun_eq_cov_grad g hF x u (Y x)]
   congr 1
-  exact gradFun_metricDual_mvfderiv g F x ((LeviCivita g).toFun Y x u)
+  exact gradFun_metricDual_mvfderiv g F x ((leviCivitaConnection g).toFun Y x u)
 
 omit [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem inner_cov_smul
     (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (hf : MDifferentiableAt I 𝓘(ℝ) f x) (u w : TangentSpace I x) :
-    g.inner x w ((LeviCivita g).toFun (f • (fun y => Y y)) x u) =
-      f x * g.inner x w ((LeviCivita g).toFun Y x u) +
+    g.inner x w ((leviCivitaConnection g).toFun (f • (fun y => Y y)) x u) =
+      f x * g.inner x w ((leviCivitaConnection g).toFun Y x u) +
         mvfderiv (I := I) f x u * g.inner x w (Y x) := by
-  rw [(LeviCivita g).isCovariantDerivativeOnUniv.leibniz Y.mdifferentiableAt hf]
+  rw [(leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz Y.mdifferentiableAt hf]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     map_add, map_smul, smul_eq_mul]
 
@@ -87,18 +100,18 @@ private theorem inner_cov_difference_field
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (u w : TangentSpace I x) :
-    g.inner x w ((LeviCivita g).toFun (fun y =>
+    g.inner x w ((leviCivitaConnection g).toFun (fun y =>
       mvfderiv (I := I) F y (Y y) • Z y + mvfderiv (I := I) F y (Z y) • Y y -
         g.inner y (Y y) (Z y) • gradFun g F y) x u) =
-      mvfderiv (I := I) F x (Y x) * g.inner x w ((LeviCivita g).toFun Z x u) +
-      mvfderiv (I := I) F x (Z x) * g.inner x w ((LeviCivita g).toFun Y x u) +
-      (hessFun g F x u (Y x) + mvfderiv (I := I) F x ((LeviCivita g).toFun Y x u)) *
+      mvfderiv (I := I) F x (Y x) * g.inner x w ((leviCivitaConnection g).toFun Z x u) +
+      mvfderiv (I := I) F x (Z x) * g.inner x w ((leviCivitaConnection g).toFun Y x u) +
+      (hessFun g F x u (Y x) + mvfderiv (I := I) F x ((leviCivitaConnection g).toFun Y x u)) *
         g.inner x w (Z x) +
-      (hessFun g F x u (Z x) + mvfderiv (I := I) F x ((LeviCivita g).toFun Z x u)) *
+      (hessFun g F x u (Z x) + mvfderiv (I := I) F x ((leviCivitaConnection g).toFun Z x u)) *
         g.inner x w (Y x) -
       g.inner x (Y x) (Z x) * hessFun g F x u w -
-      (g.inner x ((LeviCivita g).toFun Y x u) (Z x) +
-        g.inner x (Y x) ((LeviCivita g).toFun Z x u)) * mvfderiv (I := I) F x w := by
+      (g.inner x ((leviCivitaConnection g).toFun Y x u) (Z x) +
+        g.inner x (Y x) ((leviCivitaConnection g).toFun Z x u)) * mvfderiv (I := I) F x w := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let G : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
     ⟨gradFun g F, gradFun_contMDiff_total g hF⟩
@@ -121,22 +134,22 @@ private theorem inner_cov_difference_field
     funext y
     simp only [Pi.add_apply, Pi.neg_apply, neg_smul, sub_eq_add_neg]
     rfl
-  rw [hfield, (LeviCivita g).isCovariantDerivativeOnUniv.add (mdifferentiableAt_add_section ha hb) hc,
-    (LeviCivita g).isCovariantDerivativeOnUniv.add ha hb]
+  rw [hfield, (leviCivitaConnection g).isCovariantDerivativeOnUniv.add (mdifferentiableAt_add_section ha hb) hc,
+    (leviCivitaConnection g).isCovariantDerivativeOnUniv.add ha hb]
   simp only [add_apply, map_add]
   rw [inner_cov_smul g dY Z x hdY u w, inner_cov_smul g dZ Y x hdZ u w,
     inner_cov_smul g (-mYZ) G x hmYZ.neg u w]
   have hneg : mvfderiv (I := I) (-mYZ) x u = -mvfderiv (I := I) mYZ x u := by
     rw [mvfderiv_neg, neg_apply]
   have hmetric : mvfderiv (I := I) mYZ x u =
-      g.inner x ((LeviCivita g).toFun Y x u) (Z x) +
-        g.inner x (Y x) ((LeviCivita g).toFun Z x u) :=
+      g.inner x ((leviCivitaConnection g).toFun Y x u) (Z x) +
+        g.inner x (Y x) ((leviCivitaConnection g).toFun Z x u) :=
     (LeviCivita_isMetricCompatible g).apply Y.mdifferentiableAt Z.mdifferentiableAt u
   rw [hneg, hmetric]
   dsimp only [dY, dZ, mYZ, Pi.neg_apply]
   rw [differential_field_derivative g F hF Y x u,
     differential_field_derivative g F hF Z x u]
-  have hGcov : g.inner x w ((LeviCivita g).toFun G x u) = hessFun g F x u w := by
+  have hGcov : g.inner x w ((leviCivitaConnection g).toFun G x u) = hessFun g F x u w := by
     rw [g.symm]
     exact (hessFun_eq_cov_grad g hF x u w).symm
   have hGw : g.inner x w (G x) = mvfderiv (I := I) F x w := by
@@ -149,7 +162,7 @@ omit [I.Boundaryless] in
 private theorem conformal_diffSec
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (Y Z : ∀ y : M, TangentSpace I y) :
-    diffSec (LeviCivita g) (LeviCivita (conformalMetricOfContDiff g F hF)) Y Z = fun y =>
+    diffSec (leviCivitaConnection g) (leviCivitaConnection (conformalMetricOfContDiff g F hF)) Y Z = fun y =>
       mvfderiv (I := I) F y (Y y) • Z y + mvfderiv (I := I) F y (Z y) • Y y -
         g.inner y (Y y) (Z y) • gradFun g F y := by
   funext y
@@ -161,12 +174,12 @@ private theorem inner_covDerivDiff_conformalMetric
     (X : ∀ y : M, TangentSpace I y)
     (Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (x : M) (w : TangentSpace I x) :
-    g.inner x w (covDerivDiff (LeviCivita g) (LeviCivita (conformalMetricOfContDiff g F hF)) X Y Z x) =
+    g.inner x w (covDerivDiff (leviCivitaConnection g) (leviCivitaConnection (conformalMetricOfContDiff g F hF)) X Y Z x) =
       hessFun g F x (X x) (Y x) * g.inner x w (Z x) +
       hessFun g F x (X x) (Z x) * g.inner x w (Y x) -
       g.inner x (Y x) (Z x) * hessFun g F x (X x) w := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hA : CovariantDerivative.difference (LeviCivita (conformalMetricOfContDiff g F hF)) (LeviCivita g) =
+  have hA : CovariantDerivative.difference (leviCivitaConnection (conformalMetricOfContDiff g F hF)) (leviCivitaConnection g) =
       RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
   rw [covDerivDiff, conformal_diffSec]
   simp only [hA, connectionDifference_conformalMetricOfContDiff, map_sub]
@@ -175,8 +188,8 @@ private theorem inner_covDerivDiff_conformalMetric
     rw [g.symm]
     exact gradFun_metricDual_mvfderiv g F x w
   simp only [covApply, map_add, map_smul, smul_eq_mul, hGw]
-  rw [g.symm x (Z x) ((LeviCivita g).toFun Y x (X x)),
-    g.symm x ((LeviCivita g).toFun Z x (X x)) (Y x)]
+  rw [g.symm x (Z x) ((leviCivitaConnection g).toFun Y x (X x)),
+    g.symm x ((leviCivitaConnection g).toFun Z x (X x)) (Y x)]
   ring
 
 theorem metricRm04StdAt_conformalMetric_plane

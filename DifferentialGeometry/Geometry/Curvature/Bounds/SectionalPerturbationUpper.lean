@@ -7,6 +7,19 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_SectionalPerturbationUpper
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -75,7 +88,7 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
     (hε : ε ≤ 1 / 2) (hc' : 0 ≤ c')
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -152,7 +165,7 @@ theorem metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives
     (hε : ε ≤ 1 / 2) (hc' : c' ≤ 0)
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -234,7 +247,7 @@ theorem cusp_sectional_pinching_of_small_metric_derivatives
     (hε : ε ≤ 1 / 4000) (hK : K ≤ 10)
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))

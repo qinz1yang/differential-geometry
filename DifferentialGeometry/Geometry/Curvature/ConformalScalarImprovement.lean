@@ -10,6 +10,19 @@ open DifferentialGeometry.SmoothRiemannianMetric
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConformalScalarImprovement
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
@@ -44,8 +57,10 @@ theorem scalar_conformal_improvement_of_parallel_unit_gradient
   rw [hdim, hdabs] at hL
   norm_num only [Nat.cast_ofNat] at hL
   have hLp := (abs_le.mp hL).2
+  rw [show laplacian (LeviCivita h) h (fun y => f (u y)) x =
+    laplacian (leviCivitaConnection h) h (fun y => f (u y)) x from rfl] at hLp
   have hpε := mul_le_mul_of_nonneg_left hf1 hε0
-  have hΔ : laplacian (LeviCivita h) h (fun y => f (u y)) x ≤ -D + 74 * ε * D := by
+  have hΔ : laplacian (leviCivitaConnection h) h (fun y => f (u y)) x ≤ -D + 74 * ε * D := by
     dsimp only [D] at hLp hpε ⊢
     nlinarith only [hLp, hpε]
   have henergy := inner_gradFun_le_two_of_metricDerivNorm_le_half
@@ -60,7 +75,7 @@ theorem scalar_conformal_improvement_of_parallel_unit_gradient
     exact (mul_le_mul_of_nonneg_left henergy (sq_nonneg _)).trans_eq (mul_comm _ _)
   have heD := mul_le_mul_of_nonneg_right hε hD
   have hgain : metricScalarAt h x + 2 * D ≤
-      metricScalarAt h x - 4 * laplacian (LeviCivita h) h (fun y => f (u y)) x -
+      metricScalarAt h x - 4 * laplacian (leviCivitaConnection h) h (fun y => f (u y)) x -
         2 * h.inner x (gradFun h (fun y => f (u y)) x)
           (gradFun h (fun y => f (u y)) x) := by
     change (deriv f (u x)) ^ 2 ≤ D / 100 at hf2
@@ -69,10 +84,12 @@ theorem scalar_conformal_improvement_of_parallel_unit_gradient
     (hf.contMDiff.comp hu) hdim x
   have hfu : ContMDiff I 𝓘(ℝ) ∞ (fun y => f (u y)) := hf.contMDiff.comp hu
   rw [← laplacian_levi_eq h hfu x] at hs
+  rw [show laplacian (LeviCivita h) h (fun y => f (u y)) x =
+    laplacian (leviCivitaConnection h) h (fun y => f (u y)) x from rfl] at hs
   rw [hs]
   have ht : 1 ≤ Real.exp (-(2 * f (u x))) := Real.one_le_exp_iff.mpr (by linarith)
   have hnonneg : 0 ≤ metricScalarAt h x -
-      4 * laplacian (LeviCivita h) h (fun y => f (u y)) x -
+      4 * laplacian (leviCivitaConnection h) h (fun y => f (u y)) x -
         2 * h.inner x (gradFun h (fun y => f (u y)) x)
           (gradFun h (fun y => f (u y)) x) := by linarith
   exact hgain.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right ht hnonneg)

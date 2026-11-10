@@ -10,11 +10,27 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_RiemannTensorOperator
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
+open scoped _root_.Manifold ContDiff
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
 open scoped BigOperators _root_.Manifold ContDiff
+
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection
 
@@ -33,7 +49,7 @@ theorem eq_inner [BoundarylessManifold I M]
     (J V W : TangentSpace I q) :
     metricRm04StandardAt (I := I) (M := M) g q J V V W =
       g.inner q W
-        (riemannOp (LeviCivita (I := I) g) q J V V) := by
+        (riemannOp (leviCivitaConnection (I := I) g) q J V V) := by
   have hcov :=
     DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally
       (I := I) g
@@ -42,6 +58,7 @@ theorem eq_inner [BoundarylessManifold I M]
     CovariantDerivative.riemannCurvature04At_apply_const,
     DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (cov := LeviCivita (I := I) g) (hcov := hcov)]
+  rfl
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -58,7 +75,7 @@ theorem riemann_quad_le [BoundarylessManifold I M]
         (metricRm04At (I := I) (M := M) g q)) ≤ K)
     (J V : TangentSpace I q) :
     g.inner q
-        (riemannOp (LeviCivita (I := I) g) q J V V) J ≤
+        (riemannOp (leviCivitaConnection (I := I) g) q J V V) J ≤
       K * g.inner q J J * g.inner q V V := by
   let := Fintype.ofFinite Idx
   have hJJ : 0 ≤ g.inner q J J :=
@@ -95,7 +112,7 @@ theorem riemann_quad_le [BoundarylessManifold I M]
   rw [hprod] at hCS
   have habs :
       |g.inner q J
-          (riemannOp (LeviCivita (I := I) g) q J V V)| ≤
+          (riemannOp (leviCivitaConnection (I := I) g) q J V V)| ≤
         Real.sqrt (normSq0S (I := I) g q 4
           (metricRm04At (I := I) (M := M) g q)) *
             (g.inner q J J * g.inner q V V) := by
@@ -103,11 +120,11 @@ theorem riemann_quad_le [BoundarylessManifold I M]
     simpa only [metricRm04StandardAt_apply] using hCS
   calc
     g.inner q
-        (riemannOp (LeviCivita (I := I) g) q J V V) J =
+        (riemannOp (leviCivitaConnection (I := I) g) q J V V) J =
         g.inner q J
-          (riemannOp (LeviCivita (I := I) g) q J V V) := g.symm _ _ _
+          (riemannOp (leviCivitaConnection (I := I) g) q J V V) := g.symm _ _ _
     _ ≤ |g.inner q J
-          (riemannOp (LeviCivita (I := I) g) q J V V)| := le_abs_self _
+          (riemannOp (leviCivitaConnection (I := I) g) q J V V)| := le_abs_self _
     _ ≤ Real.sqrt (normSq0S (I := I) g q 4
           (metricRm04At (I := I) (M := M) g q)) *
             (g.inner q J J * g.inner q V V) := habs
@@ -127,8 +144,8 @@ theorem riemannOp_sq_le
         if i = j then (1 : Real) else 0)
     (J V : TangentSpace I q) :
     g.inner q
-        (riemannOp (LeviCivita (I := I) g) q J V V)
-        (riemannOp (LeviCivita (I := I) g) q J V V) <=
+        (riemannOp (leviCivitaConnection (I := I) g) q J V V)
+        (riemannOp (leviCivitaConnection (I := I) g) q J V V) <=
       (Fintype.card Idx : Real) *
         (Real.sqrt (normSq0S (I := I) g q 4
             (metricRm04At (I := I) (M := M) g q)) *
@@ -136,7 +153,7 @@ theorem riemannOp_sq_le
           (Real.sqrt (g.inner q V V)) ^ 2) ^ 2 := by
   classical
   let Rv : TangentSpace I q :=
-    riemannOp (LeviCivita (I := I) g) q J V V
+    riemannOp (leviCivitaConnection (I := I) g) q J V V
   let B : Real :=
     Real.sqrt (normSq0S (I := I) g q 4
       (metricRm04At (I := I) (M := M) g q)) *
@@ -188,13 +205,13 @@ omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpac
   [I.Boundaryless] in
 theorem sqrt_inner_riemannOp_le [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    Real.sqrt (g.inner x (riemannOp (LeviCivita g) x v w u)
-      (riemannOp (LeviCivita g) x v w u)) ≤
+    Real.sqrt (g.inner x (riemannOp (leviCivitaConnection g) x v w u)
+      (riemannOp (leviCivitaConnection g) x v w u)) ≤
       Real.sqrt (normSq0S g x 4 (metricRm04At g x)) *
         Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) * Real.sqrt (g.inner x u u) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
-  let V := riemannOp (LeviCivita g) x v w u
+  let V := riemannOp (leviCivitaConnection g) x v w u
   have h := abs_apply_le_sqrt_normSq0S g x 4 basis hON (metricRm04At g x) (vec4 v w u V)
   have he : metricRm04At g x (vec4 v w u V) = g.inner x V V :=
     (metricRm04StandardAt_apply g x v w u V).symm.trans
@@ -230,8 +247,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem riemannOp_normSq_le_of_rmNormSq_le (g : SmoothRiemannianMetric I M) (z : M)
     {Kb : ℝ} (h : normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤ Kb)
     (a b c : TangentSpace I z) :
-    g.inner z (riemannOp (cov := LeviCivita (I := I) g) z a b c)
-        (riemannOp (cov := LeviCivita (I := I) g) z a b c) ≤
+    g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) z a b c)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) z a b c) ≤
       Kb * g.inner z a a * g.inner z b b * g.inner z c c := by
   have hroot := sqrt_inner_riemannOp_le g z a b c
   have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mpr hroot

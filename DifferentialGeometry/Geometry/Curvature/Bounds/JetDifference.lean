@@ -13,6 +13,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_JetDifference
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.L2
@@ -92,7 +105,7 @@ theorem uniformRm04Sup
       fin_cases a <;> simp [vec4]
     have hval : component0S (I := I) basis (metricRm04 (I := I) (M := M) g₀ x) slots =
         g₀.inner x (basis (slots 3))
-          (riemannOp (cov := LeviCivita (I := I) g₀) x
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x
             (basis (slots 0)) (basis (slots 1)) (basis (slots 2))) := by
       rw [component0S, hvec]
       rw [show metricRm04 (I := I) (M := M) g₀ x = metricRm04At (I := I) (M := M) g₀ x from rfl]
@@ -102,7 +115,7 @@ theorem uniformRm04Sup
     have hunit : ∀ i, g₀.inner x (basis i) (basis i) = 1 := by
       intro i; rw [hON i i]; simp
     set R : TangentSpace I x :=
-      riemannOp (cov := LeviCivita (I := I) g₀) x
+      riemannOp (cov := leviCivitaConnection (I := I) g₀) x
         (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) with hR
     have hRR : g₀.inner x R R ≤ F ^ 2 := by
       have := hF x (basis (slots 0)) (basis (slots 1)) (basis (slots 2))

@@ -7,6 +7,19 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 set_option autoImplicit false
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_CanonicalCurvaturePerturbation
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
@@ -22,7 +35,7 @@ theorem riemann_difference_bound
     (g gRef : SmoothRiemannianMetric I M) (x : M) (ε : ℝ) (hε : ε ≤ 1 / 100)
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g gRef gRef x ≤ ε)
     (u v w : TangentSpace I x) :
-    let d := riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita gRef) x u v w
+    let d := riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection gRef) x u v w
     Real.sqrt (gRef.inner x d d) ≤
       5 * ε * Real.sqrt (gRef.inner x u u) *
         Real.sqrt (gRef.inner x v v) * Real.sqrt (gRef.inner x w w) := by
@@ -55,7 +68,7 @@ theorem riemann_difference_bound
     exact h.trans (hsmall (k + 1) hk)
   let N (z : TangentSpace I x) := Real.sqrt (gRef.inner x z z)
   let S (z : TangentSpace I x) := smoothExtensionTangent (I := I) x z
-  let A := CovariantDerivative.difference (LeviCivita g) (LeviCivita gRef) x
+  let A := CovariantDerivative.difference (leviCivitaConnection g) (leviCivitaConnection gRef) x
   have hA (a b : TangentSpace I x) : N (A b a) ≤ 2 * ε * N a * N b := by
     have h := connectionDifference_gJet_le (I := I) hequiv (hjet 0 (by norm_num))
       (Set.mem_singleton x) a b
@@ -89,26 +102,26 @@ theorem riemann_difference_bound
             (mul_le_mul_of_nonneg_right hc (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
           (Real.sqrt_nonneg _)
   have hsec (m : SmoothRiemannianMetric I M) :
-      riemannOp (LeviCivita m) x u v w = riemannSec (LeviCivita m) (S u) (S v) (S w) x := by
-    have h := riemannOp_apply_smooth (cov := LeviCivita m) (x := x)
+      riemannOp (leviCivitaConnection m) x u v w = riemannSec (leviCivitaConnection m) (S u) (S v) (S w) x := by
+    have h := riemannOp_apply_smooth (cov := leviCivitaConnection m) (x := x)
       (smoothExtensionTangent_contMDiff (I := I) x u)
       (smoothExtensionTangent_contMDiff (I := I) x v)
       (smoothExtensionTangent_contMDiff (I := I) x w)
     simpa only [smoothExtensionTangent_eq] using h
-  have hid : riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita gRef) x u v w =
+  have hid : riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection gRef) x u v w =
       (covDerivConnectionDifference gRef g (S u) (S v) (S w) x -
         covDerivConnectionDifference gRef g (S v) (S u) (S w) x) +
       (A (A w v) u - A (A w u) v) := by
     rw [hsec g, hsec gRef,
-      riemannSec_difference (LeviCivita gRef) (LeviCivita g)
+      riemannSec_difference (leviCivitaConnection gRef) (leviCivitaConnection g)
         (smoothExtensionTangent_contMDiff (I := I) x u)
         (smoothExtensionTangent_contMDiff (I := I) x v)
         (smoothExtensionTangent_contMDiff (I := I) x w)
         (LeviCivita_torsion_eq_zero gRef)]
     dsimp only [diffSec, S]
     simp only [smoothExtensionTangent_eq]
-    change _ = (covDerivDiff (LeviCivita gRef) (LeviCivita g) (S u) (S v) (S w) x -
-      covDerivDiff (LeviCivita gRef) (LeviCivita g) (S v) (S u) (S w) x) + _
+    change _ = (covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S u) (S v) (S w) x -
+      covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S v) (S u) (S w) x) + _
     abel
   have hsub (a b : TangentSpace I x) : N (a - b) ≤ N a + N b := by
     have h := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le gRef x a (-b)
@@ -147,8 +160,8 @@ theorem metricRm04_lower_bound
         (mul_le_mul_of_nonneg_right (hsmall 0 (by norm_num)) (Real.sqrt_nonneg _))
         (Real.sqrt_nonneg _))
   have hmodel (a b c : TangentSpace I x) :
-      Real.sqrt (G.inner x (riemannOp (LeviCivita G) x a b c)
-        (riemannOp (LeviCivita G) x a b c)) ≤
+      Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x a b c)
+        (riemannOp (leviCivitaConnection G) x a b c)) ≤
       1 * Real.sqrt (G.inner x a a) * Real.sqrt (G.inner x b b) *
         Real.sqrt (G.inner x c c) := by
     apply (sqrt_inner_riemannOp_le G x a b c).trans

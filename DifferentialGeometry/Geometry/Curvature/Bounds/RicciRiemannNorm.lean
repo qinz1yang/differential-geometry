@@ -13,6 +13,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_RicciRiemannNorm
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor0SBundle
@@ -108,8 +121,8 @@ theorem ricEndoRaisedFib_gQuadratic_le_of_riemannOp_bound
     [BoundarylessManifold I M] [T2Space M]
     (g : SmoothRiemannianMetric I M) {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (x : M) (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-        (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+        (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u)
     (x : M) (v : TangentSpace I x) :
     g.inner x (ricEndoRaisedFib (I := I) g x v) (ricEndoRaisedFib (I := I) g x v) ≤
@@ -127,15 +140,15 @@ theorem ricEndoRaisedFib_gQuadratic_le_of_riemannOp_bound
   have hgnn : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g x v
   have htrace : g.inner x Λ Λ =
       ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (bE i) v Λ) (bE i) := by
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (bE i) v Λ) (bE i) := by
     have h := inner_ricEndoRaisedFib (I := I) g x v Λ
     rw [h]
     exact ricciTensor_eq_orthonormal_trace (I := I) g x v Λ bE hbE
   have hterm : ∀ i : Fin (Module.finrank ℝ E),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x (bE i) v Λ) (bE i) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (bE i) v Λ) (bE i) ≤
         C * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x Λ Λ) := by
     intro i
-    set R := riemannOp (LeviCivita (I := I) g) x (bE i) v Λ with hRdef
+    set R := riemannOp (leviCivitaConnection (I := I) g) x (bE i) v Λ with hRdef
     have hCS : g.inner x R (bE i) ≤
         Real.sqrt (g.inner x R R) * Real.sqrt (g.inner x (bE i) (bE i)) :=
       (abs_le.mp (SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
@@ -167,7 +180,7 @@ theorem ricEndoRaisedFib_gQuadratic_le_of_riemannOp_bound
         (C * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x Λ Λ)) := by
     calc
       g.inner x Λ Λ = ∑ i : Fin (Module.finrank ℝ E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (bE i) v Λ) (bE i) := htrace
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (bE i) v Λ) (bE i) := htrace
       _ ≤ ∑ _i : Fin (Module.finrank ℝ E),
           C * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x Λ Λ) :=
         Finset.sum_le_sum fun i _ => hterm i

@@ -9,6 +9,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_Pullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped _root_.Manifold ContDiff
@@ -29,16 +42,16 @@ theorem inner_riemannOp_localPullMetric_le
       (metricRm04At g (f x))) ≤ K)
     (X Y : TangentSpace I x) :
     let gPull := localPullMetric g f hf
-    gPull.inner x (riemannOp (LeviCivita gPull) x X Y Y) X ≤
+    gPull.inner x (riemannOp (leviCivitaConnection gPull) x X Y Y) X ≤
       K * gPull.inner x X X * gPull.inner x Y Y := by
   obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis g (f x)
   have hbound := riemann_quad_le g basis hON hRm
     (mfderiv I J f x X) (mfderiv I J f x Y)
   change (localPullMetric g f hf).inner x
-    (riemannOp (LeviCivita (localPullMetric g f hf)) x X Y Y) X ≤ _
+    (riemannOp (leviCivitaConnection (localPullMetric g f hf)) x X Y Y) X ≤ _
   calc
     _ = (localPullMetric g f hf).inner x X
-        (riemannOp (LeviCivita (localPullMetric g f hf)) x X Y Y) :=
+        (riemannOp (leviCivitaConnection (localPullMetric g f hf)) x X Y Y) :=
       (localPullMetric g f hf).symm x _ _
     _ = metricRm04StandardAt (localPullMetric g f hf) x X Y Y X :=
       (eq_inner (localPullMetric g f hf) x X Y X).symm
@@ -47,7 +60,7 @@ theorem inner_riemannOp_localPullMetric_le
         (mfderiv I J f x Y) (mfderiv I J f x X) :=
       metricRm04StandardAt_localPullMetric g f hf x X Y Y X
     _ = g.inner (f x)
-        (riemannOp (LeviCivita g) (f x) (mfderiv I J f x X)
+        (riemannOp (leviCivitaConnection g) (f x) (mfderiv I J f x X)
           (mfderiv I J f x Y) (mfderiv I J f x Y))
         (mfderiv I J f x X) := by
       rw [eq_inner]

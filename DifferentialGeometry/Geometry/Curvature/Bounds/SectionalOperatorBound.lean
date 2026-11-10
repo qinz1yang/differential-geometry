@@ -10,6 +10,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_SectionalOperatorBound
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -77,7 +90,7 @@ theorem sqrt_inner_riemannOp_le_of_abs_sectional_le [BoundarylessManifold I M]
     (hk : ∀ u w : TangentSpace I x,
       |metricRm04StandardAt G x u w w u| ≤ κ * G.inner x u u * G.inner x w w)
     (u v w : TangentSpace I x) :
-    let r := riemannOp (LeviCivita G) x u v w
+    let r := riemannOp (leviCivitaConnection G) x u v w
     Real.sqrt (G.inner x r r) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (18 * κ) * Real.sqrt (G.inner x u u) *
         Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) := by

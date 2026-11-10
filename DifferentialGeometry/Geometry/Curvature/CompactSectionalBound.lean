@@ -7,6 +7,19 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_CompactSectionalBound
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open Set Bundle Manifold DifferentialGeometry
 open scoped Topology Manifold ContDiff
 
@@ -37,7 +50,7 @@ theorem exists_uniform_abs_sectionalCurvature_bound_orthogonal
     intro p v w horth
     let a := g.inner p v v
     let b := g.inner p w w
-    let R := riemannOp (LeviCivita g) p v w w
+    let R := riemannOp (leviCivitaConnection g) p v w w
     have ha : 0 ≤ a := (g.toRiemannianMetric.toCore p).re_inner_nonneg v
     have hb : 0 ≤ b := (g.toRiemannianMetric.toCore p).re_inner_nonneg w
     have hcs := sectionalCurvatureDenominator_nonneg g p v R

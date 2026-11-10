@@ -11,6 +11,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_SectionalPinching
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -30,8 +43,8 @@ private theorem riemannOp_bound_of_sectionalCurvature_eq_neg
     (G : SmoothRiemannianMetric I M) (x : M) {κ : ℝ} (hκ : 0 < κ)
     (hsec : ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
       sectionalCurvature G x u v = -κ) (u v w : TangentSpace I x) :
-    Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v w)
-      (riemannOp (LeviCivita G) x u v w)) ≤
+    Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w)
+      (riemannOp (leviCivitaConnection G) x u v w)) ≤
       (2 * κ) * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
         Real.sqrt (G.inner x w w) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -44,7 +57,7 @@ private theorem riemannOp_bound_of_sectionalCurvature_eq_neg
     intro a b
     simpa only [pow_two] using
       metricRm04StandardAt_eq_of_sectionalCurvature_eq G (-κ) x hsec a b
-  have hR : riemannOp (LeviCivita G) x u v w =
+  have hR : riemannOp (leviCivitaConnection G) x u v w =
       (-κ) • (G.inner x v w • u - G.inner x u w • v) :=
     riemannOp_eq_of_constant_sectional_numerator G x (-κ) hdiag u v w
   have htri := sqrt_inner_add_le G x (G.inner x v w • u) (-(G.inner x u w) • v)
@@ -55,8 +68,8 @@ private theorem riemannOp_bound_of_sectionalCurvature_eq_neg
   have hu := mul_le_mul_of_nonneg_right (abs_inner_le_sqrt_mul_sqrt G x u w)
     (Real.sqrt_nonneg (G.inner x v v))
   calc
-    Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v w)
-        (riemannOp (LeviCivita G) x u v w)) =
+    Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w)
+        (riemannOp (leviCivitaConnection G) x u v w)) =
         κ * Real.sqrt (G.inner x (G.inner x v w • u - G.inner x u w • v)
           (G.inner x v w • u - G.inner x u w • v)) := by
       rw [hR, sqrt_inner_smul, abs_neg, abs_of_pos hκ]

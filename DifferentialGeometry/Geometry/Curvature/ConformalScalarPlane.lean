@@ -12,6 +12,19 @@ public import DifferentialGeometry.Geometry.Metric.Conformal
 set_option autoImplicit false
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConformalScalarPlane
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature
@@ -26,7 +39,7 @@ theorem trace_complex (L : ℂ →L[ℝ] ℂ) :
   simp [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrix_apply]
 
 theorem laplacian_euclidean_complex {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
-    laplacian (LeviCivita (euclideanMetric ℂ)) (euclideanMetric ℂ) F z =
+    laplacian (leviCivitaConnection (euclideanMetric ℂ)) (euclideanMetric ℂ) F z =
       Laplacian.laplacian F z := by
   exact laplacian_euclideanMetric hF
 
@@ -74,7 +87,8 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   have hn : Module.finrank ℝ ℂ = 2 := Complex.finrank_real_complex
   have hF2 : ContDiffAt ℝ 2 F q := (hFC.contDiffAt (N.isOpen.mem_nhds q.2)).of_le
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
-  have hlap : laplacian (LeviCivita g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q := by
+  have hlap : laplacian (leviCivitaConnection g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q := by
+    change laplacian (LeviCivita g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q
     rw [laplacian_restrictOpen_of_contMDiffAt (euclideanMetric ℂ) N (f := F) (x := q)
       (contMDiffAt_iff_contDiffAt.mpr hF2)]
     exact laplacian_euclidean_complex hF2
@@ -90,9 +104,11 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
       (fun p => Real.log (lam p)) q := by
     have h := InnerProductSpace.laplacian_smul (1 / 2 : ℝ) hlog
     exact h
-  have hlap' : laplacian (LeviCivita g₀) g₀ (⇑u) q = Laplacian.laplacian F q := hlap
-  rw [hmetric, Curvature.scalarCurv_conformalMetric_of_finrank_eq_two g₀ u hn q, hflat, hlap',
-    hFlog]
+  have hlap' : laplacian (leviCivitaConnection g₀) g₀ (⇑u) q = Laplacian.laplacian F q := hlap
+  rw [hmetric, Curvature.scalarCurv_conformalMetric_of_finrank_eq_two g₀ u hn q, hflat]
+  rw [show laplacian (LeviCivita g₀) g₀ (⇑u) q =
+    laplacian (leviCivitaConnection g₀) g₀ (⇑u) q from rfl]
+  rw [hlap', hFlog]
   have huq : u q = (1 / 2) * Real.log (lam q) := rfl
   rw [huq, show -(2 * ((1 / 2) * Real.log (lam q))) = -Real.log (lam q) by ring, Real.exp_neg,
     Real.exp_log (hlamP q q.2)]

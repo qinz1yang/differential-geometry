@@ -13,6 +13,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_LowJets
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.L2
@@ -206,8 +219,8 @@ theorem ricciBilin_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -237,15 +250,15 @@ theorem ricciBilin_of
   rw [ricciTensor_eq_orthonormal_trace (I := I) g₀ x v w B hB]
   calc
     |∑ i, g₀.inner x
-        (riemannOp (cov := LeviCivita (I := I) g₀) x (B i) v w) (B i)|
+        (riemannOp (cov := leviCivitaConnection (I := I) g₀) x (B i) v w) (B i)|
         ≤ ∑ i, |g₀.inner x
-          (riemannOp (cov := LeviCivita (I := I) g₀) x (B i) v w) (B i)| :=
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x (B i) v w) (B i)| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _i : Fin (Module.finrank ℝ E),
         F * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
       refine Finset.sum_le_sum (fun i _ => ?_)
       set R : TangentSpace I x :=
-        riemannOp (cov := LeviCivita (I := I) g₀) x (B i) v w with hR
+        riemannOp (cov := leviCivitaConnection (I := I) g₀) x (B i) v w with hR
       have hBii : g₀.inner x (B i) (B i) = 1 := by
         rw [hB i i]
         simp

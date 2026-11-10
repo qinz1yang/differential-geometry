@@ -15,6 +15,19 @@ open DifferentialGeometry.SmoothRiemannianMetric
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConformalRoundCylinderComparison
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -206,7 +219,7 @@ private theorem abs_laplacian_restricted_height_comp_le
     let F := fun y : U => f (u y)
     let p := deriv f (u x)
     let d := deriv (deriv f) (u x)
-    |laplacian (LeviCivita h) h F x| ≤ 2 * |d| + 72 * ε * |p| := by
+    |laplacian (leviCivitaConnection h) h F x| ≤ 2 * |d| + 72 * ε * |p| := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
   let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
   let F := fun y : U => f (u y)
@@ -220,11 +233,11 @@ private theorem abs_laplacian_restricted_height_comp_le
     g h u hu f hf x ε hε hj hgeo.1 hgeo.2
   norm_num only [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self,
     Nat.cast_add, Nat.cast_ofNat, Nat.cast_one] at hb
-  change |laplacian (LeviCivita h) h F x - d| ≤
+  change |laplacian (leviCivitaConnection h) h F x - d| ≤
     2 * ε * |d| + 72 * ε * |p| at hb
-  have ht : |laplacian (LeviCivita h) h F x| ≤
-      |laplacian (LeviCivita h) h F x - d| + |d| := by
-    simpa only [sub_add_cancel] using abs_add_le (laplacian (LeviCivita h) h F x - d) d
+  have ht : |laplacian (leviCivitaConnection h) h F x| ≤
+      |laplacian (leviCivitaConnection h) h F x - d| + |d| := by
+    simpa only [sub_add_cancel] using abs_add_le (laplacian (leviCivitaConnection h) h F x - d) d
   have hb' := mul_le_mul_of_nonneg_right hε (abs_nonneg d)
   linarith
 
@@ -317,7 +330,7 @@ private theorem conformal_correction_bound
     let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
     let F := fun y : U => f (u y)
     let N := bivectorNormalAt x B c
-    |hessFun h F x N N - laplacian (LeviCivita h) h F x * ‖c‖ ^ 2 -
+    |hessFun h F x N N - laplacian (leviCivitaConnection h) h F x * ‖c‖ ^ 2 -
       (mvfderiv ConformalRoundCylinderComparison.IC F x N) ^ 2| ≤
       (4 * |deriv (deriv f) (u x)| + 96 * ε * |deriv f (u x)| +
         2 * (deriv f (u x)) ^ 2) * ‖c‖ ^ 2 := by
@@ -329,13 +342,13 @@ private theorem conformal_correction_bound
   have hHC := abs_hessFun_restricted_height_comp_le U h x ε hε hsmall B hB f hf c
   change |hessFun h F x N N| ≤ (2 * |d| + 24 * ε * |p|) * ‖c‖ ^ 2 at hHC
   have hLC := abs_laplacian_restricted_height_comp_le U h x ε hε hsmall f hf
-  change |laplacian (LeviCivita h) h F x| ≤ 2 * |d| + 72 * ε * |p| at hLC
+  change |laplacian (leviCivitaConnection h) h F x| ≤ 2 * |d| + 72 * ε * |p| at hLC
   have hD := sq_mvfderiv_restricted_height_comp_le U h x ε hε hsmall B hB f hf c
   change (mvfderiv ConformalRoundCylinderComparison.IC F x N) ^ 2 ≤ 2 * p ^ 2 * ‖c‖ ^ 2 at hD
-  change |hessFun h F x N N - laplacian (LeviCivita h) h F x * ‖c‖ ^ 2 - (mvfderiv ConformalRoundCylinderComparison.IC F x N) ^ 2| ≤
+  change |hessFun h F x N N - laplacian (leviCivitaConnection h) h F x * ‖c‖ ^ 2 - (mvfderiv ConformalRoundCylinderComparison.IC F x N) ^ 2| ≤
     (4 * |d| + 96 * ε * |p| + 2 * p ^ 2) * ‖c‖ ^ 2
   exact conformal_correction_scalar_bound
-    (hessFun h F x N N) (laplacian (LeviCivita h) h F x) (mvfderiv ConformalRoundCylinderComparison.IC F x N)
+    (hessFun h F x N N) (laplacian (leviCivitaConnection h) h F x) (mvfderiv ConformalRoundCylinderComparison.IC F x N)
     d p ε (‖c‖ ^ 2) (sq_nonneg ‖c‖) hHC hLC hD
 
 theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
@@ -386,7 +399,7 @@ theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
       (abs_nonneg _)) (mul_nonneg (mul_nonneg (by norm_num) ht.le) hK))
   intro c
   let N := bivectorNormalAt x B c
-  let R := hessFun h F x N N - laplacian (LeviCivita h) h F x * ‖c‖ ^ 2 -
+  let R := hessFun h F x N N - laplacian (leviCivitaConnection h) h F x * ‖c‖ ^ 2 -
     (mvfderiv ConformalRoundCylinderComparison.IC F x N) ^ 2
   have hR := conformal_correction_bound U h x ε hε hsmall B hB f hf c
   change |R| ≤ K * ‖c‖ ^ 2 at hR

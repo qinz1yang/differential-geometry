@@ -8,6 +8,19 @@ public import DifferentialGeometry.Geometry.Operator.ParallelPotential
 
 set_option autoImplicit false
 noncomputable section
+
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_ConformalOperatorIncrement
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -50,14 +63,14 @@ omit [T2Space M] [BoundarylessManifold I M] in
 private theorem laplacian_comp_eq (h : SmoothRiemannianMetric I M)
     (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (x : M) :
-    laplacian (LeviCivita h) h (fun y => f (u y)) x =
+    laplacian (leviCivitaConnection h) h (fun y => f (u y)) x =
       deriv (deriv f) (u x) * h.inner x (gradFun h u x) (gradFun h u x) +
-        deriv f (u x) * laplacian (LeviCivita h) h u x := by
+        deriv f (u x) * laplacian (leviCivitaConnection h) h u x := by
   have hgrad : MDiffAt (T% fun y : M => gradientFun h u y) x := by
     simpa only [gradient_eq_gradFun] using
       (gradFun_contMDiff_total h hu).mdifferentiable (by simp) x
   have hf' := (contDiff_infty_iff_deriv.mp hf).2
-  have hc := laplacian_comp (LeviCivita h) h (hf.differentiable (by simp))
+  have hc := laplacian_comp (leviCivitaConnection h) h (hf.differentiable (by simp))
     ((hf'.differentiable (by simp)) (u x)) (hu.mdifferentiable (by simp)) hgrad
   simpa only [gradient_eq_gradFun, add_comm] using hc
 
@@ -75,11 +88,12 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment
       t * ⟪traceNormalizedCurvatureOperatorAt h x B c, c⟫_ℝ =
         2 * t * (-deriv (deriv f) (u x) *
           (‖q‖ ^ 2 * ‖c‖ ^ 2 - (mvfderiv I u x N) ^ 2) +
-          deriv f (u x) * (hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2) -
+          deriv f (u x) * (hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2) -
           (deriv f (u x)) ^ 2 * (mvfderiv I u x N) ^ 2) := by
   dsimp only
   rw [traceNormalizedCurvatureOperatorAt_conformal_inner_self h _ _ x B hB c,
-    hessFun_comp h hf hu, laplacian_comp_eq h u hu f hf x,
+    hessFun_comp h hf hu]
+  rw [laplacian_comp_eq h u hu f hf x,
     differential_comp u hu f hf x, ← norm_sq_bivectorDifferentialAt h u x B hB]
   ring
 
@@ -136,17 +150,17 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
       Real.mul_self_sqrt hg0] at hb
     have hm := mul_le_mul_of_nonneg_left hg hε0
     nlinarith only [hb, hm]
-  have hL : |laplacian (LeviCivita h) h u x| ≤ 72 * ε := by
+  have hL : |laplacian (leviCivitaConnection h) h u x| ≤ 72 * ε := by
     have hb := abs_laplacian_le_of_parallel_unit_gradient g h u hu x ε hε hsmall hunit hparallel
     rw [hd] at hb
     norm_num only [Nat.cast_ofNat] at hb
-    convert hb using 1
-  have hX : |hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2| ≤
+    simpa only [LeviCivita_eq_leviCivitaConnection] using hb
+  have hX : |hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2| ≤
       96 * ε * ‖c‖ ^ 2 := by
-    have hb := abs_add_le (hessFun h u x N N) (-(laplacian (LeviCivita h) h u x * ‖c‖ ^ 2))
+    have hb := abs_add_le (hessFun h u x N N) (-(laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2))
     rw [abs_neg, abs_mul, abs_of_nonneg (sq_nonneg ‖c‖)] at hb
     have hm := mul_le_mul_of_nonneg_right hL (sq_nonneg ‖c‖)
-    change |hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2| ≤ _ at hb
+    change |hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2| ≤ _ at hb
     nlinarith only [hb, hH, hm]
   have hv : ‖v‖ = 1 :=
     (normalize_bivectorDifferentialAt_spec g h u x B hB hunit ε hε (hsmall 0 (by norm_num))).1
@@ -165,7 +179,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
       (mul_le_mul_of_nonneg_right hs (sq_nonneg ‖c‖))
   have hb := remainder_lower (-deriv (deriv f) (u x)) (deriv f (u x))
     (‖q‖ ^ 2) (‖c‖ ^ 2) ((mvfderiv I u x N) ^ 2)
-    (hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2) ε hz hX
+    (hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2) ε hz hX
   have ht : 0 ≤ 2 * Real.exp (-(2 * f (u x))) := by positivity
   have hscaled := mul_le_mul_of_nonneg_left hb ht
   dsimp only

@@ -8,6 +8,19 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
+open scoped _root_.Manifold ContDiff
+
+noncomputable local instance leviCivitaConnection_isContMDiff_alias015_RiemannTensorBridge
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 namespace DifferentialGeometry
 
 open Bundle Manifold Set
@@ -47,9 +60,11 @@ theorem eq_inner_riem
     (g : SmoothRiemannianMetric I M) (x : M)
     (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) g x X Y Z W =
-      g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
-  rw [metricRm04StandardAt_eq_chartRiemannCLM,
-    riemannOp_eq_chartRiemannCLM_apply]
+      g.inner x W (riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z) := by
+  rw [metricRm04StandardAt_eq_chartRiemannCLM]
+  rw [show riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z =
+    riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
+  rw [riemannOp_eq_chartRiemannCLM_apply]
 
 end DifferentialGeometry
 
@@ -71,8 +86,8 @@ theorem metricScalarAt_eq_zero_of_metricRm04At_eq_zero
     metricScalarAt (I := I) g x = 0 := by
   let _ : CompleteSpace E := FiniteDimensional.complete Real E
   have hOp (u v w : TangentSpace I x) :
-      riemannOp (LeviCivita (I := I) g) x u v w = 0 := by
-    let R := riemannOp (LeviCivita (I := I) g) x u v w
+      riemannOp (leviCivitaConnection (I := I) g) x u v w = 0 := by
+    let R := riemannOp (leviCivitaConnection (I := I) g) x u v w
     have hinner : g.inner x R R = 0 := by
       rw [← DifferentialGeometry.eq_inner_riem (I := I) g x u v w R]
       rw [metricRm04StandardAt_apply, hRm]

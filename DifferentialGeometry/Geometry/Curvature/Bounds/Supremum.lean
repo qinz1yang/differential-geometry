@@ -13,6 +13,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped _root_.Manifold ContDiff
+
+local instance leviCivitaConnection_isContMDiff_alias015_Supremum
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.L2
@@ -94,10 +107,10 @@ theorem riemannDiff_gJet_le
     (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
     {x : M} (hx : x ∈ K) (v w u : TangentSpace I x) :
     g₂.inner x
-        (riemannOp (cov := LeviCivita (I := I) g₁) x v w u -
-          riemannOp (cov := LeviCivita (I := I) g₂) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g₁) x v w u -
-          riemannOp (cov := LeviCivita (I := I) g₂) x v w u) ≤
+        (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
+          riemannOp (cov := leviCivitaConnection (I := I) g₂) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
+          riemannOp (cov := leviCivitaConnection (I := I) g₂) x v w u) ≤
       riemannDiffC Λ Λ' Λ'' ^ 2 *
         g₂.inner x v v * g₂.inner x w w * g₂.inner x u u := by
   classical
@@ -138,39 +151,39 @@ theorem riemannDiff_gJet_le
   have hYx : Y x = w := smoothExtensionTangent_eq x w
   have hZx : Z x = u := smoothExtensionTangent_eq x u
   set R1 : TangentSpace I x :=
-    riemannOp (cov := LeviCivita (I := I) g₁) x v w u with hR1
+    riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u with hR1
   set R0 : TangentSpace I x :=
-    riemannOp (cov := LeviCivita (I := I) g₂) x v w u with hR0
-  have hR1_sec : R1 = riemannSec (LeviCivita (I := I) g₁) X Y Z x := by
+    riemannOp (cov := leviCivitaConnection (I := I) g₂) x v w u with hR0
+  have hR1_sec : R1 = riemannSec (leviCivitaConnection (I := I) g₁) X Y Z x := by
     rw [hR1, ← hXx, ← hYx, ← hZx,
-      riemannOp_apply_smooth (cov := LeviCivita (I := I) g₁) hX_sm hY_sm hZ_sm]
-  have hR0_sec : R0 = riemannSec (LeviCivita (I := I) g₂) X Y Z x := by
+      riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁) hX_sm hY_sm hZ_sm]
+  have hR0_sec : R0 = riemannSec (leviCivitaConnection (I := I) g₂) X Y Z x := by
     rw [hR0, ← hXx, ← hYx, ← hZx,
-      riemannOp_apply_smooth (cov := LeviCivita (I := I) g₂) hX_sm hY_sm hZ_sm]
-  have htor : (LeviCivita (I := I) g₂).torsion = 0 :=
+      riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₂) hX_sm hY_sm hZ_sm]
+  have htor : (leviCivitaConnection (I := I) g₂).torsion = 0 :=
     LeviCivita_torsion_eq_zero (I := I) g₂
   have hdiff :=
-    riemannSec_difference (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+    riemannSec_difference (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
       hX_sm hY_sm hZ_sm htor x
   set A1 : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₂ g₁ X Y Z x with hA1
   set A2 : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₂ g₁ Y X Z x with hA2
   set S1 : TangentSpace I x :=
-    diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁) Y Z x with hS1
+    diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁) Y Z x with hS1
   set S2 : TangentSpace I x :=
-    diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁) X Z x with hS2
+    diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁) X Z x with hS2
   set Q1 : TangentSpace I x :=
-    CovariantDerivative.difference (LeviCivita (I := I) g₁)
-      (LeviCivita (I := I) g₂) x S1 (X x) with hQ1
+    CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x S1 (X x) with hQ1
   set Q2 : TangentSpace I x :=
-    CovariantDerivative.difference (LeviCivita (I := I) g₁)
-      (LeviCivita (I := I) g₂) x S2 (Y x) with hQ2
+    CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+      (leviCivitaConnection (I := I) g₂) x S2 (Y x) with hQ2
   have hRsub : R1 - R0 = (A1 - A2) + (Q1 - Q2) := by
     rw [hR1_sec, hR0_sec, hdiff]
-    rw [show covDerivDiff (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+    rw [show covDerivDiff (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
           X Y Z x = A1 from rfl,
-      show covDerivDiff (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+      show covDerivDiff (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
           Y X Z x = A2 from rfl]
     abel
   set Sv : ℝ := Real.sqrt (g₂.inner x v v) with hSv
@@ -191,17 +204,17 @@ theorem riemannDiff_gJet_le
     exact h
   have hS1_eq :
       S1 = (CovariantDerivative.difference
-          (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x u) w := by
+          (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x u) w := by
     rw [hS1]
     change (CovariantDerivative.difference
-        (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x (Z x)) (Y x) = _
+        (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x (Z x)) (Y x) = _
     rw [hZx, hYx]
   have hS2_eq :
       S2 = (CovariantDerivative.difference
-          (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x u) v := by
+          (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x u) v := by
     rw [hS2]
     change (CovariantDerivative.difference
-        (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₂) x (Z x)) (X x) = _
+        (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₂) x (Z x)) (X x) = _
     rw [hZx, hXx]
   have hS1_bd : Real.sqrt (g₂.inner x S1 S1) ≤ C0 * Sw * Su := by
     rw [hS1_eq, hC0, hSw, hSu]
@@ -272,10 +285,10 @@ theorem riemannDiff_gJet_le
     exact hmul
   calc
     g₂.inner x
-        (riemannOp (cov := LeviCivita (I := I) g₁) x v w u -
-          riemannOp (cov := LeviCivita (I := I) g₂) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g₁) x v w u -
-          riemannOp (cov := LeviCivita (I := I) g₂) x v w u) =
+        (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
+          riemannOp (cov := leviCivitaConnection (I := I) g₂) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
+          riemannOp (cov := leviCivitaConnection (I := I) g₂) x v w u) =
         g₂.inner x (R1 - R0) (R1 - R0) := by rw [hR1, hR0]
     _ ≤ (Cd * Sv * Sw * Su) ^ 2 := hsq
     _ = Cd ^ 2 * (Sv ^ 2) * (Sw ^ 2) * (Su ^ 2) := by ring
@@ -295,28 +308,28 @@ private theorem curvSup_of_diff
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     {Cd : ℝ} (hCd : 0 ≤ Cd)
     (hdiff : ∀ (x : M) (v w u : TangentSpace I x),
       gBase.inner x
-          (riemannOp (cov := LeviCivita (I := I) g₀) x v w u -
-            riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) g₀) x v w u -
-            riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u -
+            riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u -
+            riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Cd ^ 2 * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u) :
     ∀ (x : M) (v w u : TangentSpace I x),
       g₀.inner x
-          (riemannOp (cov := LeviCivita (I := I) g₀) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) g₀) x v w u) ≤
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u) ≤
         (Λ ^ 2 * (Cd + Real.sqrt Kb)) ^ 2 *
           g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
   classical
   have hΛ0 : (0 : ℝ) < Λ := lt_of_lt_of_le one_pos hΛ
   intro x v w u
-  set R0 : TangentSpace I x := riemannOp (cov := LeviCivita (I := I) g₀) x v w u with hR0
-  set Rb : TangentSpace I x := riemannOp (cov := LeviCivita (I := I) gBase) x v w u with hRb
+  set R0 : TangentSpace I x := riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u with hR0
+  set Rb : TangentSpace I x := riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u with hRb
   have hbvv0 : 0 ≤ gBase.inner x v v := metric_inner_self_nonneg (I := I) (M := M) gBase x v
   have hbww0 : 0 ≤ gBase.inner x w w := metric_inner_self_nonneg (I := I) (M := M) gBase x w
   have hbuu0 : 0 ≤ gBase.inner x u u := metric_inner_self_nonneg (I := I) (M := M) gBase x u
@@ -400,8 +413,8 @@ theorem uniformCurvSup_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb : ℝ} (hΛ : 1 ≤ Λ)
     (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -410,8 +423,8 @@ theorem uniformCurvSup_of
     (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ) :
     ∀ (x : M) (v w u : TangentSpace I x),
       g₀.inner x
-          (riemannOp (cov := LeviCivita (I := I) g₀) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) g₀) x v w u) ≤
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u) ≤
         (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb)) ^ 2 *
           g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
   have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
@@ -436,8 +449,8 @@ theorem uniformCurvSup
     ∃ F : ℝ, 0 ≤ F ∧
       ∀ (x : M) (v w u : TangentSpace I x),
         g₀.inner x
-            (riemannOp (cov := LeviCivita (I := I) g₀) x v w u)
-            (riemannOp (cov := LeviCivita (I := I) g₀) x v w u) ≤
+            (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u)
+            (riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u) ≤
           F ^ 2 * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
   have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
     ⟨hΛ, fun x _ => hcomp x⟩
