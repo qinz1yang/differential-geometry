@@ -1,8 +1,23 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotIntertwining.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -74,16 +89,16 @@ theorem covGradBundleEquiv_tensorCov_unit_curry_eq_abstractCovDeriv
     tensor0SCurry (I := I) (M := M) 2 x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
           covGradBundleEquiv (I := I) (M := M) 0 2 x
-            (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)
+            (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)
               (fun y : M => σ y) x))
           (unitZeroSec (I := I) (M := M) x)) v =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)
+      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g)
         (fun y : M =>
           (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from σ y)
             (unitZeroSec (I := I) (M := M) y))
         x v := by
   rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) x
-    (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) (fun y : M => σ y) x) v]
+    (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g) (fun y : M => σ y) x) v]
   exact DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq (I := I) (M := M) g 2 σ x v
 
 end Curvature

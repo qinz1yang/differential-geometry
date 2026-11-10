@@ -1,9 +1,24 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.CovariantDerivative.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
@@ -76,10 +91,11 @@ theorem nablaRicci_contMDiff
   have hfun : (fun b : M => nablaRicci (I := I) g (fun c => X c) (fun c => V c) (fun c => W c) b) =
       (fun b : M =>
         mvfderiv (I := I) (fun c => ricciTensor (I := I) g c (V c) (W c)) b (X b)
-        - ricciTensor (I := I) g b ((LeviCivita (I := I) g).toFun (fun c => V c) b (X b)) (W b)
+        - ricciTensor (I := I) g b ((leviCivitaConnection (I := I) g).toFun (fun c => V c) b (X b)) (W b)
         - ricciTensor (I := I) g b (V b)
-          ((LeviCivita (I := I) g).toFun (fun c => W c) b (X b))) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun c => W c) b (X b))) := by
     funext b; rw [nablaRicci_def]
+    simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hfun]
   have hricVW : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun c : M => ricciTensor (I := I) g c (V c) (W c)) :=
@@ -88,24 +104,24 @@ theorem nablaRicci_contMDiff
       (fun b : M => mvfderiv (I := I) (fun c => ricciTensor (I := I) g c (V c) (W c)) b (X b)) :=
     mvfderivApply_contMDiff (I := I) hricVW X.contMDiff
   have hcovV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (covApply (LeviCivita (I := I) g) (fun c => X c) (fun c => V c))) := by
+      (T% (covApply (leviCivitaConnection (I := I) g) (fun c => X c) (fun c => V c))) := by
     have hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun c => V c)) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]; exact V.contMDiff
-    exact contMDiffOn_univ.mp (covApply_contMDiffOn (I := I) (cov := LeviCivita (I := I) g)
+    exact contMDiffOn_univ.mp (covApply_contMDiffOn (I := I) (cov := leviCivitaConnection (I := I) g)
       (X := fun c => X c) (Z := fun c => V c) X.contMDiff hZ)
   have hcovW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (covApply (LeviCivita (I := I) g) (fun c => X c) (fun c => W c))) := by
+      (T% (covApply (leviCivitaConnection (I := I) g) (fun c => X c) (fun c => W c))) := by
     have hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun c => W c)) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]; exact W.contMDiff
-    exact contMDiffOn_univ.mp (covApply_contMDiffOn (I := I) (cov := LeviCivita (I := I) g)
+    exact contMDiffOn_univ.mp (covApply_contMDiffOn (I := I) (cov := leviCivitaConnection (I := I) g)
       (X := fun c => X c) (Z := fun c => W c) X.contMDiff hZ)
   have hterm2 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ricciTensor (I := I) g b
-        ((LeviCivita (I := I) g).toFun (fun c => V c) b (X b)) (W b)) :=
+        ((leviCivitaConnection (I := I) g).toFun (fun c => V c) b (X b)) (W b)) :=
     ricciTensor_pairing_contMDiff (I := I) g hcovV W.contMDiff
   have hterm3 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ricciTensor (I := I) g b (V b)
-        ((LeviCivita (I := I) g).toFun (fun c => W c) b (X b))) :=
+        ((leviCivitaConnection (I := I) g).toFun (fun c => W c) b (X b))) :=
     ricciTensor_pairing_contMDiff (I := I) g V.contMDiff hcovW
   exact (hterm1.sub hterm2).sub hterm3
 
@@ -358,10 +374,10 @@ omit [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    (LeviCivita (I := I) g).toFun (fun y : M => ricEndoRaisedFib (I := I) g y (Y y)) x (X x) =
+    (leviCivitaConnection (I := I) g).toFun (fun y : M => ricEndoRaisedFib (I := I) g y (Y y)) x (X x) =
       nablaRicciEndo (I := I) g X x (Y x) +
         ricEndoRaisedFib (I := I) g x
-          ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x)) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) := by
   classical
   refine SmoothRiemannianMetric.eq_of_inner_eq g (fun ζ => ?_)
   set W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -381,10 +397,10 @@ theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
     (W.contMDiff x).mdifferentiableAt (by simp)
   have hcomp : (mfderiv I 𝓘(ℝ)
         (fun b : M => g.inner b (ricEndoRaisedFib (I := I) g b (Y b)) (W b)) x) (X x) =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
           (fun y : M => ricEndoRaisedFib (I := I) g y (Y y)) x (X x)) (W x) +
         g.inner x (ricEndoRaisedFib (I := I) g x (Y x))
-          ((LeviCivita (I := I) g).toFun (fun y : M => W y) x (X x)) :=
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => W y) x (X x)) :=
     (LeviCivita_isMetricCompatible (I := I) g).apply hZ_at hW_at (X x)
   have hfun : (fun b : M => g.inner b (ricEndoRaisedFib (I := I) g b (Y b)) (W b)) =
       (fun b : M => ricciTensor (I := I) g b (Y b) (W b)) := by
@@ -398,31 +414,31 @@ theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
   have hnabla' : g.inner x (nablaRicciEndo (I := I) g X x (Y x)) (W x) =
       mvfderiv (I := I) (fun b : M => ricciTensor (I := I) g b (Y b) (W b)) x (X x)
         - ricciTensor (I := I) g x
-            ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x)) (W x)
+            ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) (W x)
         - ricciTensor (I := I) g x (Y x)
-            ((LeviCivita (I := I) g).toFun (fun y : M => W y) x (X x)) := hnabla
+            ((leviCivitaConnection (I := I) g).toFun (fun y : M => W y) x (X x)) := hnabla
   have hcomp' : mvfderiv (I := I)
         (fun b : M => ricciTensor (I := I) g b (Y b) (W b)) x (X x) =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
           (fun y : M => ricEndoRaisedFib (I := I) g y (Y y)) x (X x)) (W x) +
         g.inner x (ricEndoRaisedFib (I := I) g x (Y x))
-          ((LeviCivita (I := I) g).toFun (fun y : M => W y) x (X x)) := hcomp
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => W y) x (X x)) := hcomp
   have hcorr : g.inner x (ricEndoRaisedFib (I := I) g x (Y x))
-      ((LeviCivita (I := I) g).toFun (fun y : M => W y) x (X x)) =
+      ((leviCivitaConnection (I := I) g).toFun (fun y : M => W y) x (X x)) =
       ricciTensor (I := I) g x (Y x)
-        ((LeviCivita (I := I) g).toFun (fun y : M => W y) x (X x)) :=
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => W y) x (X x)) :=
     inner_ricEndoRaisedFib (I := I) g x (Y x) _
   have hraise : g.inner x (ricEndoRaisedFib (I := I) g x
-        ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x))) (W x) =
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x))) (W x) =
       ricciTensor (I := I) g x
-        ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x)) (W x) :=
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) (W x) :=
     inner_ricEndoRaisedFib (I := I) g x _ (W x)
   have hsplit : g.inner x (nablaRicciEndo (I := I) g X x (Y x) +
         ricEndoRaisedFib (I := I) g x
-          ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x))) ζ =
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x))) ζ =
       g.inner x (nablaRicciEndo (I := I) g X x (Y x)) ζ +
         g.inner x (ricEndoRaisedFib (I := I) g x
-          ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x))) ζ := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x))) ζ := by
     simp [map_add, add_apply]
   rw [hsplit, ← hWx]
   linarith [hcomp', hnabla', hcorr, hraise]
@@ -476,8 +492,9 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
       Φ.toSection y) (w y)) (x := x) hU_at Y (X x)
   have hCL_w := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M) g s
     (fun y : M => w y) (x := x) hw_at Z (X x)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hCL_U hCL_w
   have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (s + 1) (s + 1)
-    (LeviCivita (I := I) g) Φ.toSection w x (X x)
+    (leviCivitaConnection (I := I) g) Φ.toSection w x (X x)
   have hfun : (fun y : M =>
         (Tensor0SNabla.curriedSection I M
             (fun y' : M => (show Tensor0SSpace (s + 1) I y' →L[ℝ] Tensor0SSpace (s + 1) I y' from
@@ -493,7 +510,7 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
   rw [← hw, ← hY,
     tensorCovDerivAt_def (I := I) (M := M) g (s + 1) (s + 1) Φ x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))]
-  simp only [ContinuousLinearEquiv.symm_apply_apply]
+  simp only [ContinuousLinearEquiv.symm_apply_apply, LeviCivita_eq_leviCivitaConnection]
   rw [hHL, map_sub, sub_apply]
   rw [eq_sub_of_add_eq hCL_U.symm]
   rw [hfun]
@@ -504,21 +521,21 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
   have hcurU : (Tensor0SNabla.curriedSection I M
         (fun y' : M => (show Tensor0SSpace (s + 1) I y' →L[ℝ] Tensor0SSpace (s + 1) I y' from
           Φ.toSection y') (w y')) x)
-        ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x)) =
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (w x))
         (ricEndoRaisedFib (I := I) g x
-          ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x))) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x))) := by
     change (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           Φ.toSection x) (w x)))
-        ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x)) = _
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Y y) x (X x)) = _
     rw [hslot_curry, ContinuousLinearMap.comp_apply]
   have hΦgrad : (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from Φ.toSection x)
-          (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)
+          (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
             (fun y : M => w y) x (X x)))) (Y x) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-          (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)
+          (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)
             (fun y : M => w y) x (X x)))
         (ricEndoRaisedFib (I := I) g x (Y x)) := by
     rw [hslot_curry, ContinuousLinearMap.comp_apply]

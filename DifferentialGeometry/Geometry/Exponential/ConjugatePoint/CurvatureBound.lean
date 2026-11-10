@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.BoundaryValue
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
@@ -7,6 +9,19 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Framed
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open Set
 open scoped Manifold ContDiff
@@ -33,7 +48,7 @@ theorem injective_mfderiv_expMap_of_curvature_upper_bound
       ∀ v : TangentSpace I (radialCurve (I := I) g p x t),
         g.inner (radialCurve (I := I) g p x t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (radialCurve (I := I) g p x t)) v
             (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
             (curveVelocity (I := I) (radialCurve (I := I) g p x) t)) v ≤
@@ -88,7 +103,7 @@ end Exponential
 
 namespace VolumeComparison
 
-open CovariantDerivativeAlong Exponential Variation Curvature
+open CovariantDerivativeAlong _root_.DifferentialGeometry.Geometry.Riemannian.Exponential Variation Curvature
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -259,7 +274,7 @@ end Normed
 
 namespace NormalCoordinates
 
-open VolumeComparison Exponential Variation
+open VolumeComparison _root_.DifferentialGeometry.Geometry.Riemannian.Exponential Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Module.Finite ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

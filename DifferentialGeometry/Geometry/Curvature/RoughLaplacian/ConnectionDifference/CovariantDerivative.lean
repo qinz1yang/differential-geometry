@@ -1,11 +1,26 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -285,10 +300,10 @@ private lemma connectionDifferenceSection_tensorCovDerivAt_homSplit
           (connectionDifferenceSection (I := I) g₁ g₀) x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)))
         (om x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)
+      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)
           (fun y : M => connectionDifferencePairing (I := I) g₁ g₀ y (om y)) x (X x) -
         connectionDifferencePairing (I := I) g₁ g₀ x
-          (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+          (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
             (fun y : M => om y) x (X x)) := by
   have hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel 1 2 ℝ E))
       (fun y : M => TotalSpace.mk' (TensorRSModel 1 2 ℝ E)
@@ -307,7 +322,7 @@ private lemma connectionDifferenceSection_tensorCovDerivAt_homSplit
     (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)),
     ContinuousLinearEquiv.symm_apply_apply]
   have hsplit := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
-    1 2 (LeviCivita (I := I) g₀)
+    1 2 (leviCivitaConnection (I := I) g₀)
     (fun y : M => (connectionDifferenceSection (I := I) g₁ g₀).toSection y) (fun y : M => om y)
     (fun y : M => X y) hτ hw hV
   have hval : (fun y : M =>
@@ -317,6 +332,7 @@ private lemma connectionDifferenceSection_tensorCovDerivAt_homSplit
     funext y
     rw [connectionDifferenceSection_toSection]
     rfl
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hsplit, hval]
   rfl
 
@@ -362,16 +378,16 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
     (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, (fun x : M => Tensor0SSpace 1 I x)⟯)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)
           (fun y : M => connectionDifferencePairing (I := I) g₁ g₀ y (om y)) x (X x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]) =
       directionalDeriv (I := I)
           (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x)
         - om x (fun _ : Fin 1 =>
-            connectionDifference (I := I) g₁ g₀ x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x))
+            connectionDifference (I := I) g₁ g₀ x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x))
         - om x (fun _ : Fin 1 =>
-            connectionDifference (I := I) g₁ g₀ x (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
+            connectionDifference (I := I) g₁ g₀ x (Y x) ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)))
       := by
   classical
   have hcurry (s : ℕ) (T : Π b : M, Tensor0SSpace (s + 1) I b)
@@ -423,14 +439,17 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 W₁ hW₁_mdiff Z (X x) (fun i => Fin.elim0 i)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel1 hpeel2
   have hbase : Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
           (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x))
         (fun i => Fin.elim0 i) =
       directionalDeriv (I := I)
         (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
-    rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
-      (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x)]
+    have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
+      (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x)
+    simp only [LeviCivita_eq_leviCivitaConnection] at hzero
+    rw [hzero]
     apply congrArg (fun f : M → ℝ => directionalDeriv (I := I) f x (X x))
     funext b
     rw [scalarFn_eq_toModel_elim0 (I := I) (M := M), hcurry 0 W₁, hW_eval]
@@ -450,13 +469,13 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
     (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, (fun x : M => Tensor0SSpace 1 I x)⟯)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     connectionDifferencePairing (I := I) g₁ g₀ x
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => om y) x (X x))
         (Fin.cons (Y x) ![Z x]) =
       directionalDeriv (I := I)
           (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x)
         - om x (fun _ : Fin 1 =>
-            (LeviCivita (I := I) g₀).toFun
+            (leviCivitaConnection (I := I) g₀).toFun
               (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)) := by
   classical
   have hWYZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -468,12 +487,13 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
     om.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hpeel := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 (fun y : M => om y) hom_mdiff WYZ (X x) (fun i => Fin.elim0 i)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel
   have hLHS : connectionDifferencePairing (I := I) g₁ g₀ x
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => om y) x (X x))
         (Fin.cons (Y x) ![Z x]) =
       Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => om y) x (X x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (WYZ x))
           (fun i => Fin.elim0 i)) := by
@@ -486,13 +506,15 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
     rfl
   rw [hLHS, hpeel]
   have hbase : Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
           (fun y : M => Tensor0SNabla.curriedSection I M (fun y : M => om y) y (WYZ y)) x (X x))
         (fun i => Fin.elim0 i) =
       directionalDeriv (I := I)
         (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
-    rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
-      (fun y : M => Tensor0SNabla.curriedSection I M (fun y : M => om y) y (WYZ y)) x (X x)]
+    have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
+      (fun y : M => Tensor0SNabla.curriedSection I M (fun y : M => om y) y (WYZ y)) x (X x)
+    simp only [LeviCivita_eq_leviCivitaConnection] at hzero
+    rw [hzero]
     rw [directionalDeriv_eq]
     refine congrArg (fun f => (mfderiv I 𝓘(ℝ, ℝ) f x) (X x)) ?_
     funext b
@@ -519,15 +541,15 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
     rfl
   have hcorr : Tensor0SSpace.toModel ((fun y : M => om y) x)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g₀).toFun (fun b => WYZ b) x (X x)))
+          ((leviCivitaConnection (I := I) g₀).toFun (fun b => WYZ b) x (X x)))
           (fun i => Fin.elim0 i))
           =
       om x (fun _ : Fin 1 =>
-        (LeviCivita (I := I) g₀).toFun
+        (leviCivitaConnection (I := I) g₀).toFun
           (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)) := by
     change Tensor0SSpace.toModel (om x)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g₀).toFun (fun b => WYZ b) x (X x)))
+          ((leviCivitaConnection (I := I) g₀).toFun (fun b => WYZ b) x (X x)))
           (fun i => Fin.elim0 i)) = _
     refine congrArg _ ?_
     funext k
@@ -573,21 +595,21 @@ theorem connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))) (om x)
       = _ from connectionDifferenceSection_tensorCovDerivAt_homSplit (I := I) g₁ g₀ om X x]
   rw [show Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)
             (fun y : M => connectionDifferencePairing (I := I) g₁ g₀ y (om y)) x (X x) -
           connectionDifferencePairing (I := I) g₁ g₀ x
-            (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+            (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
               (fun y : M => om y) x (X x)))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]) =
       Tensor0SSpace.toModel
-          (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)
+          (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)
             (fun y : M => connectionDifferencePairing (I := I) g₁ g₀ y (om y)) x (X x))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
             ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)])
         - Tensor0SSpace.toModel
             (connectionDifferencePairing (I := I) g₁ g₀ x
-              (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+              (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
                 (fun y : M => om y) x (X x)))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
               ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]) from by
@@ -595,34 +617,34 @@ theorem connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference
   rw [connectionDifferencePairing_covariantDerivative02_eval (I := I) g₁ g₀ om X Y Z x]
   rw [show Tensor0SSpace.toModel
         (connectionDifferencePairing (I := I) g₁ g₀ x
-          (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+          (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
             (fun y : M => om y) x (X x)))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]) =
       connectionDifferencePairing (I := I) g₁ g₀ x
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => om y) x (X x))
         (Fin.cons (Y x) ![Z x]) from rfl]
   rw [connectionDifferencePairing_covariantDerivative01_eval (I := I) g₁ g₀ om X Y Z x]
   have hvec : covDerivConnectionDifference (I := I) g₀ g₁ X Z Y x =
-      (LeviCivita (I := I) g₀).toFun (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)
-        - connectionDifference (I := I) g₁ g₀ x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
+      (leviCivitaConnection (I := I) g₀).toFun (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)
+        - connectionDifference (I := I) g₁ g₀ x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
         - connectionDifference (I := I) g₁ g₀ x (Y x)
-            ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)) := by
+            ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)) := by
     have hexpand : covDerivConnectionDifference (I := I) g₀ g₁ X Z Y x =
-        (LeviCivita (I := I) g₀).toFun (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)
+        (leviCivitaConnection (I := I) g₀).toFun (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)
           - connectionDifference (I := I) g₁ g₀ x (Y x)
-              ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
-          - connectionDifference (I := I) g₁ g₀ x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x))
+              ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x))
+          - connectionDifference (I := I) g₁ g₀ x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x))
               (Z x) := rfl
     rw [hexpand]; abel
   rw [show (fun _ : Fin 1 => covDerivConnectionDifference (I := I) g₀ g₁ X Z Y x)
       = (fun _ : Fin 1 =>
-          (LeviCivita (I := I) g₀).toFun (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)
-            - connectionDifference (I := I) g₁ g₀ x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x))
+          (leviCivitaConnection (I := I) g₀).toFun (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)
+            - connectionDifference (I := I) g₁ g₀ x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x))
               (Z x)
             - connectionDifference (I := I) g₁ g₀ x (Y x)
-                ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
+                ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)))
       from by funext k; rw [hvec]]
   rw [tensor0SOne_apply_sub (I := I) x (om x), tensor0SOne_apply_sub (I := I) x (om x)]
   ring

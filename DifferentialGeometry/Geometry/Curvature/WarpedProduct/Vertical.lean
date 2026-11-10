@@ -8,6 +8,19 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 set_option autoImplicit false
 noncomputable section
 open Bundle
@@ -31,9 +44,9 @@ private theorem vertical_metric_identity
     (h : SmoothRiemannianMetric J N)
     (U V W : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) (x : N) :
     mvfderiv J (fun y => h.inner y (V y) (W y)) x (U x) +
-        h.inner x (U x) ((LeviCivita h) W x (V x)) -
+        h.inner x (U x) ((leviCivitaConnection h) W x (V x)) -
       mvfderiv J (fun y => h.inner y (U y) (W y)) x (V x) -
-        h.inner x (V x) ((LeviCivita h) W x (U x)) -
+        h.inner x (V x) ((leviCivitaConnection h) W x (U x)) -
         h.inner x (_root_.VectorField.mlieBracket J U V x) (W x) = 0 := by
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
   have hfirst := (leviCivitaConnection_isMetricCompatible h).mvfderiv_inner
@@ -44,14 +57,14 @@ private theorem vertical_metric_identity
     U.mdifferentiableAt V.mdifferentiableAt
   have hp := congrArg (fun v => h.inner x v (W x)) ht
   rw [map_sub, sub_apply] at hp
-  change h.inner x ((LeviCivita h) V x (U x)) (W x) -
-    h.inner x ((LeviCivita h) U x (V x)) (W x) = _ at hp
+  change h.inner x ((leviCivitaConnection h) V x (U x)) (W x) -
+    h.inner x ((leviCivitaConnection h) U x (V x)) (W x) = _ at hp
   change mvfderiv J (fun y => h.inner y (V y) (W y)) x (U x) =
-    h.inner x ((LeviCivita h) V x (U x)) (W x) +
-      h.inner x (V x) ((LeviCivita h) W x (U x)) at hfirst
+    h.inner x ((leviCivitaConnection h) V x (U x)) (W x) +
+      h.inner x (V x) ((leviCivitaConnection h) W x (U x)) at hfirst
   change mvfderiv J (fun y => h.inner y (U y) (W y)) x (V x) =
-    h.inner x ((LeviCivita h) U x (V x)) (W x) +
-      h.inner x (U x) ((LeviCivita h) W x (V x)) at hsecond
+    h.inner x ((leviCivitaConnection h) U x (V x)) (W x) +
+      h.inner x (U x) ((leviCivitaConnection h) W x (V x)) at hsecond
   rw [hfirst, hsecond]
   linarith
 
@@ -60,16 +73,16 @@ private theorem vertical_horizontal
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (p : M × N) (v : TangentSpace J p.2) :
-    (LeviCivita (g.warpedProduct h f hf hpos)) (productVectorField Y 0) p (0, v) =
+    (leviCivitaConnection (g.warpedProduct h f hf hpos)) (productVectorField Y 0) p (0, v) =
       (0, (mvfderiv I f p.1 (Y p.1) / f p.1) • v) := by
   erw [leviCivita_warpedProduct_productVectorField]
   have hm : h.inner p.2 v (0 : TangentSpace J p.2) = 0 := map_zero _
-  have hz : (LeviCivita h) (0 : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
+  have hz : (leviCivitaConnection h) (0 : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
       p.2 v = 0 := by
-    change (LeviCivita h) 0 p.2 v = 0
+    change (leviCivitaConnection h) 0 p.2 v = 0
     rw [CovariantDerivative.zero]
     rfl
-  erw [hm, hz, map_zero ((LeviCivita g) Y p.1)]
+  erw [hm, hz, map_zero ((leviCivitaConnection g) Y p.1)]
   simp only [mul_zero, zero_smul, sub_self, ContMDiffSection.coe_zero,
     Pi.zero_apply, smul_zero]
   erw [zero_add, zero_add]
@@ -119,24 +132,23 @@ private theorem vertical_second_derivative
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (U V W : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) (p : M × N) :
-    (LeviCivita (g.warpedProduct h f hf hpos))
-      (fun z => (LeviCivita (g.warpedProduct h f hf hpos))
+    (leviCivitaConnection (g.warpedProduct h f hf hpos))
+      (fun z => (leviCivitaConnection (g.warpedProduct h f hf hpos))
         (productVectorField 0 W) z (0, V z.2)) p (0, U p.2) =
       ((-f p.1 * (mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) +
-          h.inner p.2 (U p.2) ((LeviCivita h) W p.2 (V p.2)))) • gradFun g f p.1,
-        (LeviCivita h) (fun y => (LeviCivita h) W y (V y)) p.2 (U p.2) -
+          h.inner p.2 (U p.2) ((leviCivitaConnection h) W p.2 (V p.2)))) • gradFun g f p.1,
+        (leviCivitaConnection h) (fun y => (leviCivitaConnection h) W y (V y)) p.2 (U p.2) -
           (h.inner p.2 (V p.2) (W p.2) *
             g.inner p.1 (gradFun g f p.1) (gradFun g f p.1)) • U p.2) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
-  let C := LeviCivita (g.warpedProduct h f hf hpos)
+  let C := leviCivitaConnection (g.warpedProduct h f hf hpos)
   let A := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) U
   let G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨gradFun g f, DifferentialGeometry.Geometry.Operator.WithBoundary.gradFun_contMDiff_total g hf⟩
   let T : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯ :=
-    ⟨fun y => (LeviCivita h) W y (V y), fun y => by
+    ⟨fun y => (leviCivitaConnection h) W y (V y), fun y => by
       apply CovariantDerivative.cov_smooth_apply_contMDiffAt
-      rw [LeviCivita_eq_leviCivitaConnection]
       exact leviCivitaConnection_contMDiffCovariantDerivativeLocally h⟩
   let P := productVectorField G (0 : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
   let Q := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) T
@@ -175,15 +187,15 @@ private theorem vertical_second_derivative
     (f p.1) (h.inner p.2 (V p.2) (W p.2)) (h.inner p.2 (U p.2) (T p.2))
     (mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2))
     (g.inner p.1 (G p.1) (G p.1)) (ne_of_gt (hpos p.1))
-    (G p.1) (U p.2) ((LeviCivita h) T p.2 (U p.2))
+    (G p.1) (U p.2) ((leviCivitaConnection h) T p.2 (U p.2))
 
 private theorem warpedProduct_vertical_curvature
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (U V W : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) (p : M × N) :
-    connectionRiemannCurvatureField (LeviCivita (g.warpedProduct h f hf hpos))
+    connectionRiemannCurvatureField (leviCivitaConnection (g.warpedProduct h f hf hpos))
       (productVectorField 0 U) (productVectorField 0 V) (productVectorField 0 W) p =
-      (0, connectionRiemannCurvatureField (LeviCivita h) U V W p.2 -
+      (0, connectionRiemannCurvatureField (leviCivitaConnection h) U V W p.2 -
         (h.inner p.2 (V p.2) (W p.2) *
           g.inner p.1 (gradFun g f p.1) (gradFun g f p.1)) • U p.2 +
         (h.inner p.2 (U p.2) (W p.2) *
@@ -195,7 +207,7 @@ private theorem warpedProduct_vertical_curvature
     simp only [ContMDiffSection.coe_zero, _root_.VectorField.mlieBracket_zero_left,
       Pi.zero_apply]
     rfl
-  let C := LeviCivita (g.warpedProduct h f hf hpos)
+  let C := leviCivitaConnection (g.warpedProduct h f hf hpos)
   let A := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) U
   let B := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) V
   let D := productVectorField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) W
@@ -214,27 +226,27 @@ private theorem warpedProduct_vertical_curvature
   erw [hB]
   apply Prod.ext
   · change (-f p.1 * (mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) +
-        h.inner p.2 (U p.2) ((LeviCivita h) W p.2 (V p.2)))) • gradFun g f p.1 -
+        h.inner p.2 (U p.2) ((leviCivitaConnection h) W p.2 (V p.2)))) • gradFun g f p.1 -
       (-f p.1 * (mvfderiv J (fun y => h.inner y (U y) (W y)) p.2 (V p.2) +
-        h.inner p.2 (V p.2) ((LeviCivita h) W p.2 (U p.2)))) • gradFun g f p.1 -
+        h.inner p.2 (V p.2) ((leviCivitaConnection h) W p.2 (U p.2)))) • gradFun g f p.1 -
       (-(f p.1 * h.inner p.2 (_root_.VectorField.mlieBracket J U V p.2) (W p.2))) •
         gradFun g f p.1 = 0
     rw [← sub_smul, ← sub_smul]
     have hid := vertical_metric_identity h U V W p.2
     have hc : (-f p.1 * (mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) +
-        h.inner p.2 (U p.2) ((LeviCivita h) W p.2 (V p.2)))) -
+        h.inner p.2 (U p.2) ((leviCivitaConnection h) W p.2 (V p.2)))) -
       (-f p.1 * (mvfderiv J (fun y => h.inner y (U y) (W y)) p.2 (V p.2) +
-        h.inner p.2 (V p.2) ((LeviCivita h) W p.2 (U p.2)))) -
+        h.inner p.2 (V p.2) ((leviCivitaConnection h) W p.2 (U p.2)))) -
       (-(f p.1 * h.inner p.2 (_root_.VectorField.mlieBracket J U V p.2) (W p.2))) = 0 := by
       linear_combination (norm := ring) (-f p.1) * hid
     rw [hc, zero_smul]
-  · change ((LeviCivita h) (fun y => (LeviCivita h) W y (V y)) p.2 (U p.2) -
+  · change ((leviCivitaConnection h) (fun y => (leviCivitaConnection h) W y (V y)) p.2 (U p.2) -
         (h.inner p.2 (V p.2) (W p.2) *
           g.inner p.1 (gradFun g f p.1) (gradFun g f p.1)) • U p.2) -
-      ((LeviCivita h) (fun y => (LeviCivita h) W y (U y)) p.2 (V p.2) -
+      ((leviCivitaConnection h) (fun y => (leviCivitaConnection h) W y (U y)) p.2 (V p.2) -
         (h.inner p.2 (U p.2) (W p.2) *
           g.inner p.1 (gradFun g f p.1) (gradFun g f p.1)) • V p.2) -
-      (LeviCivita h) W p.2 (_root_.VectorField.mlieBracket J U V p.2) = _
+      (leviCivitaConnection h) W p.2 (_root_.VectorField.mlieBracket J U V p.2) = _
     unfold connectionRiemannCurvatureField
     module
 

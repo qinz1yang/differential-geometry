@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
@@ -19,6 +21,19 @@ import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.ScalarLaplacianRicciTerms.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 set_option autoImplicit false
 
 noncomputable section
@@ -36,17 +51,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [T2Space M] in
 def scalarEvolutionRate (g : SmoothRiemannianMetric I M) (x : M) : ℝ :=
-  laplacian (LeviCivita g) g (metricScalarAt g) x + 2 * normSq0S g x 2 (metricRicciAt g x)
+  laplacian (leviCivitaConnection g) g (metricScalarAt g) x + 2 * normSq0S g x 2 (metricRicciAt g x)
 
 theorem laplacian_scalar_eq_chart_sum (g : SmoothRiemannianMetric I M) (x : M) :
-    laplacian (LeviCivita g) g (metricScalarAt g) x =
+    laplacian (leviCivitaConnection g) g (metricScalarAt g) x =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE g x i j (extChartAt I x x) *
           (partialDeriv i (partialDeriv j (scalarOnE (I := I) x (metricScalarAt g)))
               (extChartAt I x x) -
             ∑ k : Fin (Module.finrank ℝ E), chartChristoffel g x i j k (extChartAt I x x) *
               partialDeriv k (scalarOnE (I := I) x (metricScalarAt g)) (extChartAt I x x)) := by
-  rw [laplacian_eq_chart_hessian_trace g x (metricScalar_smooth g) (mem_chart_source H x)]
+  have htrace := laplacian_eq_chart_hessian_trace g x (metricScalar_smooth g) (mem_chart_source H x)
+  simp only [LeviCivita_eq_leviCivitaConnection] at htrace
+  rw [htrace]
   simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def, chartInvGramOnE_def]
   rw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
 
@@ -97,7 +114,7 @@ theorem continuousWithinAt_laplacian_scalar_of_chartGramFamilySmoothWithinOn
     [BoundarylessManifold I M] (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (x : M) (hG : chartGramFamilySmoothWithinOn (I := I) g x J) {t₀ : ℝ}
     (ht₀ : t₀ ∈ J) :
-    ContinuousWithinAt (fun t => laplacian (LeviCivita (g t)) (g t) (metricScalarAt (g t)) x)
+    ContinuousWithinAt (fun t => laplacian (leviCivitaConnection (g t)) (g t) (metricScalarAt (g t)) x)
       J t₀ := by
   set e₀ := extChartAt I x x with he₀def
   have he₀ : e₀ ∈ interior (extChartAt I x).target := by
@@ -169,8 +186,8 @@ theorem laplacian_scalar_eq_of_local_isometry [BoundarylessManifold I M]
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f)
     (hmetric : ∀ (y : M) (v w : TangentSpace I y),
       g.inner y v w = h.inner (f y) (mfderiv I I f y v) (mfderiv I I f y w)) (x : M) :
-    laplacian (LeviCivita g) g (metricScalarAt g) x =
-      laplacian (LeviCivita h) h (metricScalarAt h) (f x) := by
+    laplacian (leviCivitaConnection g) g (metricScalarAt g) x =
+      laplacian (leviCivitaConnection h) h (metricScalarAt h) (f x) := by
   obtain ⟨Φ, hx, hEq⟩ := hf x
   have hg : g = localPullMetric h f hf := by
     apply SmoothRiemannianMetric.ext_inner
@@ -186,15 +203,17 @@ theorem laplacian_scalar_eq_of_local_isometry [BoundarylessManifold I M]
     Φ.contMDiffOn_toFun.contMDiffAt (Φ.open_source.mem_nhds hx)
   have hRh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (metricScalarAt h ∘ Φ) x :=
     (metricScalar_smooth h).contMDiffAt.comp x hΦsmooth
-  rw [laplacian_congr_of_eventuallyEq (LeviCivita g) g (metricScalar_smooth g).contMDiffAt hRh hR]
+  rw [laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g (metricScalar_smooth g).contMDiffAt hRh hR]
   have hinner : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
       g.inner y v w = h.inner (Φ y) (mfderiv I I Φ y v) (mfderiv I I Φ y w) := by
     filter_upwards [Φ.open_source.mem_nhds hx] with y hy v w
     have hdf : mfderiv I I f y = mfderiv I I Φ y := (hfΦ y hy).mfderiv_eq
     rw [← hEq hy, ← hdf]
     exact hmetric y v w
-  rw [laplacian_eq_of_partialDiffeomorph_inner g h Φ hx hinner
-    ((metricScalar_smooth h).contMDiffAt.of_le (by decide)), hEq hx]
+  have hpull := laplacian_eq_of_partialDiffeomorph_inner g h Φ hx hinner
+    ((metricScalar_smooth h).contMDiffAt.of_le (by decide))
+  simp only [LeviCivita_eq_leviCivitaConnection] at hpull
+  rw [hpull, hEq hx]
 
 theorem normSq_ricci_eq_of_local_isometry (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric I N) (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f)
@@ -236,7 +255,7 @@ theorem normSq_ricci_eq_of_local_isometry (g : SmoothRiemannianMetric I M)
 omit [I.Boundaryless] [T2Space M] in
 theorem scalarEvolutionRate_def (g : SmoothRiemannianMetric I M) (x : M) :
     scalarEvolutionRate g x =
-      laplacian (LeviCivita g) g (metricScalarAt g) x + 2 * normSq0S g x 2 (metricRicciAt g x) :=
+      laplacian (leviCivitaConnection g) g (metricScalarAt g) x + 2 * normSq0S g x 2 (metricRicciAt g x) :=
   rfl
 
 theorem scalarEvolutionRate_eq_of_local_isometry [BoundarylessManifold I M]

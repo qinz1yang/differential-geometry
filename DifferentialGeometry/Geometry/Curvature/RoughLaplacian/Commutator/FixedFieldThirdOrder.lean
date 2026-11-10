@@ -20,6 +20,19 @@ noncomputable section
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FixedFieldThirdOrder.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
@@ -38,6 +51,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
+
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma secondCovDeriv_section_contMDiff' (g : SmoothRiemannianMetric I M) (k : ℕ)
@@ -55,7 +69,7 @@ lemma secondCovDeriv_section_contMDiff' (g : SmoothRiemannianMetric I M) (k : �
   have h1 := covApplyRS_contMDiff (I := I) g 0 k
     (covApplyRS_contMDiff (I := I) g 0 k hT hB) hB
   have h2 := covApplyRS_contMDiff (I := I) g 0 k hT
-    (covApply_contMDiff (cov := LeviCivita (I := I) g) hB hB)
+    (covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hB hB)
   refine (h1.sub_section h2).congr fun y => ?_
   rfl
 
@@ -272,14 +286,14 @@ private lemma covApply_covApplyCovGradCc_slot_read
         (unitZeroSec (I := I) (M := M) x) -
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
             (fun z : M => S.toSection z)) x (V x))
         (unitZeroSec (I := I) (M := M) x) := by
   have : IsManifold I 2 M := by
     have h_le : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by norm_cast
     exact IsManifold.of_le h_le
   have hSAt := S.toSection.contMDiff
-  have hXV := covApply_contMDiff (cov := LeviCivita (I := I) g) hVs hXs
+  have hXV := covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hVs hXs
   have hρ0 := slotRead_covGrad_section (I := I) (M := M) g s S X
   have hρ1 : (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
@@ -289,7 +303,7 @@ private lemma covApply_covApplyCovGradCc_slot_read
       (fun y : M =>
         covApply (tensorCov (I := I) g 0 s) V
           (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)) y -
-        covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+        covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
           (fun z : M => S.toSection z) y) := by
     funext y
     rw [show (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
@@ -301,16 +315,17 @@ private lemma covApply_covApplyCovGradCc_slot_read
       (covGrad (I := I) (M := M) g 0 s S) hVs hXs y]
     rw [tensor0SAsRS_sub (I := I) (M := M) s y]
     rw [tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s y]
+    simp only [LeviCivita_eq_leviCivitaConnection]
     rw [show tensor0SToTensorRS (I := I) (M := M) y
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
             (covGrad (I := I) (M := M) g 0 s S).toSection y)
             (unitZeroSec (I := I) (M := M) y)))
-          ((LeviCivita (I := I) g).toFun X y (V y))) =
+          ((leviCivitaConnection (I := I) g).toFun X y (V y))) =
         (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) y
-          ((LeviCivita (I := I) g).toFun X y (V y)) from
+          ((leviCivitaConnection (I := I) g).toFun X y (V y)) from
       slotRead_covGrad_dir (I := I) (M := M) g s S y
-        ((LeviCivita (I := I) g).toFun X y (V y))]
+        ((leviCivitaConnection (I := I) g).toFun X y (V y))]
     rw [hρ0]
     rfl
   rw [show covApply (tensorCov (I := I) g 0 s) V
@@ -329,7 +344,7 @@ private lemma covApply_covApplyCovGradCc_slot_read
   rw [tensorCov_toFun_sub (I := I) (M := M) g s
     (P := covApply (tensorCov (I := I) g 0 s) V
       (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)))
-    (Q := covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+    (Q := covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
       (fun z : M => S.toSection z))
     (covApplyRS_contMDiff (I := I) g 0 s
       (covApplyRS_contMDiff (I := I) g 0 s hSAt hXs) hVs)
@@ -349,62 +364,63 @@ private lemma covApplyCovGradCc_connection_slot_read
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covApplyCovGradCc (I := I) (M := M) g s S hVs).toSection x)
           (unitZeroSec (I := I) (M := M) x)))
-        ((LeviCivita (I := I) g).toFun X x (V x)) =
+        ((leviCivitaConnection (I := I) g).toFun X x (V x)) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
             (fun z : M => S.toSection z)) x (V x))
         (unitZeroSec (I := I) (M := M) x) -
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+          ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V X) x
             (V x)))
         (unitZeroSec (I := I) (M := M) x) := by
   have : IsManifold I 2 M := by
     have h_le : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by norm_cast
     exact IsManifold.of_le h_le
-  have hXV := covApply_contMDiff (cov := LeviCivita (I := I) g) hVs hXs
+  have hXV := covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hVs hXs
   have hρ0' := slotRead_covGrad_section (I := I) (M := M) g s S
-    (covApply (LeviCivita (I := I) g) V X)
+    (covApply (leviCivitaConnection (I := I) g) V X)
   have hM3c := tensor0S_curry_covApply_slot0_leibniz_fib (I := I) (M := M) g s
     (covGrad (I := I) (M := M) g 0 s S) hVs hXV x
   have hq2pre : (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (covApplyCovGradCc (I := I) (M := M) g s S hVs).toSection x)
         (unitZeroSec (I := I) (M := M) x)))
-      ((LeviCivita (I := I) g).toFun X x (V x)) =
+      ((leviCivitaConnection (I := I) g).toFun X x (V x)) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           covApply (tensorCov (I := I) g 0 (s + 1)) V
             (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x)
           (unitZeroSec (I := I) (M := M) x)))
-        (covApply (LeviCivita (I := I) g) V X x) := rfl
+        (covApply (leviCivitaConnection (I := I) g) V X x) := rfl
   rw [hq2pre, hM3c]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [show covApply (tensorCov (I := I) g 0 s) V
       (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
             (covGrad (I := I) (M := M) g 0 s S).toSection y)
             (unitZeroSec (I := I) (M := M) y)))
-          (covApply (LeviCivita (I := I) g) V X y))) x =
+          (covApply (leviCivitaConnection (I := I) g) V X y))) x =
       (tensorCov (I := I) g 0 s).toFun
         (covApply (tensorCov (I := I) g 0 s)
-          (covApply (LeviCivita (I := I) g) V X)
+          (covApply (leviCivitaConnection (I := I) g) V X)
           (fun z : M => S.toSection z)) x (V x) from by
     rw [covApply_apply, hρ0']]
   rw [show (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (covGrad (I := I) (M := M) g 0 s S).toSection x)
         (unitZeroSec (I := I) (M := M) x)))
-      ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+      ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V X) x
         (V x)) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) V X) x (V x)))
+          ((leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) V X) x (V x)))
         (unitZeroSec (I := I) (M := M) x) from
     curry_covGrad_unit_read (I := I) (M := M) g s S x
-      ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+      ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V X) x
         (V x))]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -416,20 +432,20 @@ private lemma riemannOp_self_eq_connection_covApply
     (hXs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, X b⟩ : TotalSpace E (TangentSpace I))))
     (x : M) :
-    riemannOp (LeviCivita (I := I) g) x (V x) (X x) (V x) =
-      (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) X V) x (V x) -
-      (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V V) x (X x) -
-      ((LeviCivita (I := I) g).toFun V x (covApply (LeviCivita (I := I) g) V X x) -
-        (LeviCivita (I := I) g).toFun V x (covApply (LeviCivita (I := I) g) X V x)) := by
+    riemannOp (leviCivitaConnection (I := I) g) x (V x) (X x) (V x) =
+      (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) X V) x (V x) -
+      (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V V) x (X x) -
+      ((leviCivitaConnection (I := I) g).toFun V x (covApply (leviCivitaConnection (I := I) g) V X x) -
+        (leviCivitaConnection (I := I) g).toFun V x (covApply (leviCivitaConnection (I := I) g) X V x)) := by
   have : IsManifold I 2 M := by
     have h_le : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by norm_cast
     exact IsManifold.of_le h_le
   have hbrx : VectorField.mlieBracket I V X x =
-      covApply (LeviCivita (I := I) g) V X x - covApply (LeviCivita (I := I) g) X V x :=
-    (covApply_sub_eq_mlieBracket (LeviCivita (I := I) g)
+      covApply (leviCivitaConnection (I := I) g) V X x - covApply (leviCivitaConnection (I := I) g) X V x :=
+    (covApply_sub_eq_mlieBracket (leviCivitaConnection (I := I) g)
       (LeviCivita_torsion_eq_zero (I := I) g)
       ((hVs x).mdifferentiableAt (by simp)) ((hXs x).mdifferentiableAt (by simp))).symm
-  rw [← riemannSec_eq_riemannOp_smooth (cov := LeviCivita (I := I) g) hVs hXs hVs]
+  rw [← riemannSec_eq_riemannOp_smooth (cov := leviCivitaConnection (I := I) g) hVs hXs hVs]
   rw [riemannSec_def, hbrx, map_sub]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -459,28 +475,28 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
         (unitZeroSec (I := I) (M := M) x) -
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
             (fun z : M => S.toSection z)) x (V x))
         (unitZeroSec (I := I) (M := M) x) -
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
-            (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+            (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
               (fun z : M => S.toSection z)) x (V x))
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-            ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+            ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V X) x
               (V x)))
           (unitZeroSec (I := I) (M := M) x)) -
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
             (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)) x
-            (covApply (LeviCivita (I := I) g) V V x))
+            (covApply (leviCivitaConnection (I := I) g) V V x))
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-            ((LeviCivita (I := I) g).toFun X x
-              (covApply (LeviCivita (I := I) g) V V x)))
+            ((leviCivitaConnection (I := I) g).toFun X x
+              (covApply (leviCivitaConnection (I := I) g) V V x)))
           (unitZeroSec (I := I) (M := M) x)) -
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
@@ -490,14 +506,14 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
-            (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+            (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
               (fun z : M => S.toSection z)) x (X x))
           (unitZeroSec (I := I) (M := M) x)) := by
   have : IsManifold I 2 M := by
     have h_le : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by norm_cast
     exact IsManifold.of_le h_le
   have hSAt := S.toSection.contMDiff
-  have hW := covApply_contMDiff (cov := LeviCivita (I := I) g) hVs hVs
+  have hW := covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hVs hVs
   have hρ0 := slotRead_covGrad_section (I := I) (M := M) g s S X
   have hM3a := tensor0S_curry_covApply_slot0_leibniz_fib (I := I) (M := M) g s
     (covApplyCovGradCc (I := I) (M := M) g s S hVs) hVs hXs x
@@ -507,7 +523,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
       (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x =
       covApply (tensorCov (I := I) g 0 (s + 1)) V
         (fun y : M => (covApplyCovGradCc (I := I) (M := M) g s S hVs).toSection y) x -
-      covApply (tensorCov (I := I) g 0 (s + 1)) (covApply (LeviCivita (I := I) g) V V)
+      covApply (tensorCov (I := I) g 0 (s + 1)) (covApply (leviCivitaConnection (I := I) g) V V)
         (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x := by
     rw [tensorSecondCovDeriv_def]
     rfl
@@ -518,7 +534,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
       (fun z : M =>
         covApply (tensorCov (I := I) g 0 s) V
           (covApply (tensorCov (I := I) g 0 s) V (fun y : M => S.toSection y)) z -
-        covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+        covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
           (fun y : M => S.toSection y) z) := by
     funext z
     rw [show (secondCovDerivCc (I := I) (M := M) g s hVs S).toSection z =
@@ -531,7 +547,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
         (covApply (tensorCov (I := I) g 0 s) V
           (covApply (tensorCov (I := I) g 0 s) V (fun y : M => S.toSection y))) x -
       (tensorCov (I := I) g 0 s).toFun
-        (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+        (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
           (fun y : M => S.toSection y)) x := by
     rw [hsecP]
     exact tensorCov_toFun_sub (I := I) (M := M) g s
@@ -541,7 +557,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
   have hT1 := covApply_covApplyCovGradCc_slot_read
     (I := I) (M := M) g s S hVs hXs x
   have hT3 : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-      covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+      covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
         (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
           ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
             ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
@@ -551,9 +567,9 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) V V x))
+          (covApply (leviCivitaConnection (I := I) g) V V x))
         (unitZeroSec (I := I) (M := M) x) := by
-    rw [show covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+    rw [show covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
         (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
           ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
             ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
@@ -565,14 +581,15 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
               ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
                 (covGrad (I := I) (M := M) g 0 s S).toSection y)
                 (unitZeroSec (I := I) (M := M) y))) (X y))) x
-          (covApply (LeviCivita (I := I) g) V V x) from rfl]
+          (covApply (leviCivitaConnection (I := I) g) V V x) from rfl]
     rw [hρ0]
   have hq2 := covApplyCovGradCc_connection_slot_read
     (I := I) (M := M) g s S hVs hXs x
   have hq4 := curry_covGrad_unit_read (I := I) (M := M) g s S x
-    ((LeviCivita (I := I) g).toFun X x (covApply (LeviCivita (I := I) g) V V x))
+    ((leviCivitaConnection (I := I) g).toFun X x (covApply (leviCivitaConnection (I := I) g) V V x))
   rw [hD2split, rs_sub_apply', map_sub, sub_apply]
   rw [hM3a, hM3b]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hT1, hT3, hq2, hq4]
   rw [hL2a, hL2b, sub_apply, rs_sub_apply']
 
@@ -600,28 +617,28 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
         (unitZeroSec (I := I) (M := M) x) -
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
             (fun z : M => S.toSection z)) x (V x))
         (unitZeroSec (I := I) (M := M) x) -
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
-            (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+            (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
               (fun z : M => S.toSection z)) x (V x))
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-            ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+            ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V X) x
               (V x)))
           (unitZeroSec (I := I) (M := M) x)) -
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
             (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)) x
-            (covApply (LeviCivita (I := I) g) V V x))
+            (covApply (leviCivitaConnection (I := I) g) V V x))
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-            ((LeviCivita (I := I) g).toFun X x
-              (covApply (LeviCivita (I := I) g) V V x)))
+            ((leviCivitaConnection (I := I) g).toFun X x
+              (covApply (leviCivitaConnection (I := I) g) V V x)))
           (unitZeroSec (I := I) (M := M) x)) -
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
@@ -631,7 +648,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun
-            (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+            (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
               (fun z : M => S.toSection z)) x (X x))
           (unitZeroSec (I := I) (M := M) x)) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
@@ -645,24 +662,24 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
           (unitZeroSec (I := I) (M := M) x) +
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           riemannOp (tensorCov (I := I) g 0 s) x
-            ((LeviCivita (I := I) g).toFun X x (V x)) (V x) (S.toSection x))
+            ((leviCivitaConnection (I := I) g).toFun X x (V x)) (V x) (S.toSection x))
           (unitZeroSec (I := I) (M := M) x) +
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           riemannOp (tensorCov (I := I) g 0 s) x (X x)
-            ((LeviCivita (I := I) g).toFun V x (V x)) (S.toSection x))
+            ((leviCivitaConnection (I := I) g).toFun V x (V x)) (S.toSection x))
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
-            (riemannOp (LeviCivita (I := I) g) x (V x) (X x) (V x)))
+            (riemannOp (leviCivitaConnection (I := I) g) x (V x) (X x) (V x)))
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           tensorSecondCovDeriv (I := I) g 0 s
-            (fun y : M => (LeviCivita (I := I) g).toFun V y (X y)) V
+            (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y)) V
             (fun y : M => S.toSection y) x)
           (unitZeroSec (I := I) (M := M) x) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           tensorSecondCovDeriv (I := I) g 0 s V
-            (fun y : M => (LeviCivita (I := I) g).toFun V y (X y))
+            (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y))
             (fun y : M => S.toSection y) x)
           (unitZeroSec (I := I) (M := M) x) := by
   classical
@@ -670,25 +687,25 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
     have h_le : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by norm_cast
     exact IsManifold.of_le h_le
   have hSAt := S.toSection.contMDiff
-  have hW := covApply_contMDiff (cov := LeviCivita (I := I) g) hVs hVs
-  have hXV := covApply_contMDiff (cov := LeviCivita (I := I) g) hVs hXs
-  have hVX := covApply_contMDiff (cov := LeviCivita (I := I) g) hXs hVs
+  have hW := covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hVs hVs
+  have hXV := covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hVs hXs
+  have hVX := covApply_contMDiff (cov := leviCivitaConnection (I := I) g) hXs hVs
   have hbrx : VectorField.mlieBracket I V X x =
-      covApply (LeviCivita (I := I) g) V X x - covApply (LeviCivita (I := I) g) X V x :=
-    (covApply_sub_eq_mlieBracket (LeviCivita (I := I) g)
+      covApply (leviCivitaConnection (I := I) g) V X x - covApply (leviCivitaConnection (I := I) g) X V x :=
+    (covApply_sub_eq_mlieBracket (leviCivitaConnection (I := I) g)
       (LeviCivita_torsion_eq_zero (I := I) g)
       ((hVs x).mdifferentiableAt (by simp)) ((hXs x).mdifferentiableAt (by simp))).symm
   have hbrsec : covApply (tensorCov (I := I) g 0 s) (VectorField.mlieBracket I V X)
       (fun z : M => S.toSection z) =
       fun y : M =>
-        covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+        covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
           (fun z : M => S.toSection z) y -
-        covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) X V)
+        covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) X V)
           (fun z : M => S.toSection z) y := by
     funext y
     have hbry : VectorField.mlieBracket I V X y =
-        covApply (LeviCivita (I := I) g) V X y - covApply (LeviCivita (I := I) g) X V y :=
-      (covApply_sub_eq_mlieBracket (LeviCivita (I := I) g)
+        covApply (leviCivitaConnection (I := I) g) V X y - covApply (leviCivitaConnection (I := I) g) X V y :=
+      (covApply_sub_eq_mlieBracket (leviCivitaConnection (I := I) g)
         (LeviCivita_torsion_eq_zero (I := I) g)
         ((hVs y).mdifferentiableAt (by simp)) ((hXs y).mdifferentiableAt (by simp))).symm
     rw [covApply_apply, hbry, map_sub]
@@ -700,64 +717,64 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
         (VectorField.mlieBracket I V X x) =
         (tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) V X x) -
+          (covApply (leviCivitaConnection (I := I) g) V X x) -
         (tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) X V x) := by
+          (covApply (leviCivitaConnection (I := I) g) X V x) := by
       rw [hbrx, map_sub]
     have hsw4 : (tensorCov (I := I) g 0 s).toFun
         (covApply (tensorCov (I := I) g 0 s) (VectorField.mlieBracket I V X)
           (fun z : M => S.toSection z)) x (V x) =
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
             (fun z : M => S.toSection z)) x (V x) -
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) X V)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) X V)
             (fun z : M => S.toSection z)) x (V x) := by
       rw [hbrsec]
       rw [tensorCov_toFun_sub (I := I) (M := M) g s
-        (P := covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+        (P := covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
           (fun z : M => S.toSection z))
-        (Q := covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) X V)
+        (Q := covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) X V)
           (fun z : M => S.toSection z))
         (covApplyRS_contMDiff (I := I) g 0 s hSAt hXV)
         (covApplyRS_contMDiff (I := I) g 0 s hSAt hVX)]
       rfl
     have hanti1 := tensorSecondCovDeriv_antisymm_eq_riemannOp (I := I) g 0 s
-      (X := covApply (LeviCivita (I := I) g) V X) (Y := V)
+      (X := covApply (leviCivitaConnection (I := I) g) V X) (Y := V)
       (T := fun z : M => S.toSection z) (x := x) hXV hVs hSAt
     have hanti2 := tensorSecondCovDeriv_antisymm_eq_riemannOp (I := I) g 0 s
-      (X := X) (Y := covApply (LeviCivita (I := I) g) V V)
+      (X := X) (Y := covApply (leviCivitaConnection (I := I) g) V V)
       (T := fun z : M => S.toSection z) (x := x) hXs hW hSAt
     have ht5dir := riemannOp_self_eq_connection_covApply
       (I := I) (M := M) g hVs hXs x
     have hd31 := tensorSecondCovDeriv_def (I := I) g 0 s
-      (covApply (LeviCivita (I := I) g) V X) V (fun z : M => S.toSection z) x
+      (covApply (leviCivitaConnection (I := I) g) V X) V (fun z : M => S.toSection z) x
     have hd32 := tensorSecondCovDeriv_def (I := I) g 0 s V
-      (covApply (LeviCivita (I := I) g) V X) (fun z : M => S.toSection z) x
+      (covApply (leviCivitaConnection (I := I) g) V X) (fun z : M => S.toSection z) x
     have hd41 := tensorSecondCovDeriv_def (I := I) g 0 s X
-      (covApply (LeviCivita (I := I) g) V V) (fun z : M => S.toSection z) x
+      (covApply (leviCivitaConnection (I := I) g) V V) (fun z : M => S.toSection z) x
     have hd42 := tensorSecondCovDeriv_def (I := I) g 0 s
-      (covApply (LeviCivita (I := I) g) V V) X (fun z : M => S.toSection z) x
+      (covApply (leviCivitaConnection (I := I) g) V V) X (fun z : M => S.toSection z) x
     have hd6 : tensorSecondCovDeriv (I := I) g 0 s
-        (fun y : M => (LeviCivita (I := I) g).toFun V y (X y)) V
+        (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y)) V
         (fun y : M => S.toSection y) x =
         (tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) X V x) -
+          (covApply (leviCivitaConnection (I := I) g) X V x) -
         (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun V x
-            (covApply (LeviCivita (I := I) g) X V x)) := by
+          ((leviCivitaConnection (I := I) g).toFun V x
+            (covApply (leviCivitaConnection (I := I) g) X V x)) := by
       rw [tensorSecondCovDeriv_def]
       rfl
     have hd7 : tensorSecondCovDeriv (I := I) g 0 s V
-        (fun y : M => (LeviCivita (I := I) g).toFun V y (X y))
+        (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y))
         (fun y : M => S.toSection y) x =
         (tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) X V)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) X V)
             (fun z : M => S.toSection z)) x (V x) -
         (tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) X V) x
+          ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) X V) x
             (V x)) := by
       rw [tensorSecondCovDeriv_def]
       rfl
@@ -766,13 +783,13 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
     rw [hsw2, hsw4]
     simp only [rs_sub_apply']
     rw [show riemannOp (tensorCov (I := I) g 0 s) x
-        ((LeviCivita (I := I) g).toFun X x (V x)) (V x) (S.toSection x) =
+        ((leviCivitaConnection (I := I) g).toFun X x (V x)) (V x) (S.toSection x) =
         riemannOp (tensorCov (I := I) g 0 s) x
-          (covApply (LeviCivita (I := I) g) V X x) (V x) (S.toSection x) from rfl]
+          (covApply (leviCivitaConnection (I := I) g) V X x) (V x) (S.toSection x) from rfl]
     rw [show riemannOp (tensorCov (I := I) g 0 s) x (X x)
-        ((LeviCivita (I := I) g).toFun V x (V x)) (S.toSection x) =
+        ((leviCivitaConnection (I := I) g).toFun V x (V x)) (S.toSection x) =
         riemannOp (tensorCov (I := I) g 0 s) x (X x)
-          (covApply (LeviCivita (I := I) g) V V x) (S.toSection x) from rfl]
+          (covApply (leviCivitaConnection (I := I) g) V V x) (S.toSection x) from rfl]
     rw [← hanti1, ← hanti2]
     rw [hd31, hd32, hd41, hd42, hd6, hd7, ht5dir]
     rw [show covApply (tensorCov (I := I) g 0 s) V
@@ -799,40 +816,40 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
             (fun z : M => S.toSection z) y) x (V x)))
         (read ((tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) V X x)))
+          (covApply (leviCivitaConnection (I := I) g) V X x)))
         (read ((tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) X V x)))
+          (covApply (leviCivitaConnection (I := I) g) X V x)))
         (read ((tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V X)
             (fun z : M => S.toSection z)) x (V x)))
         (read ((tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) X V)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) X V)
             (fun z : M => S.toSection z)) x (V x)))
         (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+          ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V X) x
             (V x))))
         (read ((tensorCov (I := I) g 0 s).toFun
           (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)) x
-          (covApply (LeviCivita (I := I) g) V V x)))
+          (covApply (leviCivitaConnection (I := I) g) V V x)))
         (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun X x
-            (covApply (LeviCivita (I := I) g) V V x))))
+          ((leviCivitaConnection (I := I) g).toFun X x
+            (covApply (leviCivitaConnection (I := I) g) V V x))))
         (read ((tensorCov (I := I) g 0 s).toFun
-          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+          (covApply (tensorCov (I := I) g 0 s) (covApply (leviCivitaConnection (I := I) g) V V)
             (fun z : M => S.toSection z)) x (X x)))
         (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun V x
-            (covApply (LeviCivita (I := I) g) V X x))))
+          ((leviCivitaConnection (I := I) g).toFun V x
+            (covApply (leviCivitaConnection (I := I) g) V X x))))
         (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V V) x
+          ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) V V) x
             (X x))))
         (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) X V) x
+          ((leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) X V) x
             (V x))))
         (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
-          ((LeviCivita (I := I) g).toFun V x
-            (covApply (LeviCivita (I := I) g) X V x)))))
+          ((leviCivitaConnection (I := I) g).toFun V x
+            (covApply (leviCivitaConnection (I := I) g) X V x)))))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_eq
@@ -867,24 +884,24 @@ theorem secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_eq
             (unitZeroSec (I := I) (M := M) x) +
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             riemannOp (tensorCov (I := I) g 0 s) x
-              ((LeviCivita (I := I) g).toFun X x (V x)) (V x) (S.toSection x))
+              ((leviCivitaConnection (I := I) g).toFun X x (V x)) (V x) (S.toSection x))
             (unitZeroSec (I := I) (M := M) x) +
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             riemannOp (tensorCov (I := I) g 0 s) x (X x)
-              ((LeviCivita (I := I) g).toFun V x (V x)) (S.toSection x))
+              ((leviCivitaConnection (I := I) g).toFun V x (V x)) (S.toSection x))
             (unitZeroSec (I := I) (M := M) x) -
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
-              (riemannOp (LeviCivita (I := I) g) x (V x) (X x) (V x)))
+              (riemannOp (leviCivitaConnection (I := I) g) x (V x) (X x) (V x)))
             (unitZeroSec (I := I) (M := M) x) -
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             tensorSecondCovDeriv (I := I) g 0 s
-              (fun y : M => (LeviCivita (I := I) g).toFun V y (X y)) V
+              (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y)) V
               (fun y : M => S.toSection y) x)
             (unitZeroSec (I := I) (M := M) x) -
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             tensorSecondCovDeriv (I := I) g 0 s V
-              (fun y : M => (LeviCivita (I := I) g).toFun V y (X y))
+              (fun y : M => (leviCivitaConnection (I := I) g).toFun V y (X y))
               (fun y : M => S.toSection y) x)
             (unitZeroSec (I := I) (M := M) x)) m := by
   have hfiber :=

@@ -1,9 +1,24 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -74,13 +89,13 @@ theorem covApply_christoffel_section_contMDiff
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         ((tensorCov (I := I) g r s).toFun T y
-          ((LeviCivita (I := I) g).toFun B y (B y)))) := by
+          ((leviCivitaConnection (I := I) g).toFun B y (B y)))) := by
   have hChristoffel : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
-        ((LeviCivita (I := I) g).toFun B y (B y))) := by
+        ((leviCivitaConnection (I := I) g).toFun B y (B y))) := by
     have hBplus : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% B) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]; exact hB
-    have hOn := covApply_contMDiffOn (cov := LeviCivita (I := I) g) hB hBplus
+    have hOn := covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hB hBplus
     intro b
     exact hOn.contMDiffAt (Filter.univ_mem)
   exact covApplyRS_contMDiff (I := I) g r s hT hChristoffel
@@ -110,8 +125,9 @@ theorem tensorSecondCovDeriv_section_contMDiff
         ((tensorCov (I := I) g r s).toFun
             (covApply (tensorCov (I := I) g r s) B T) y (B y) -
           (tensorCov (I := I) g r s).toFun T y
-            ((LeviCivita (I := I) g).toFun B y (B y)))) := by
+            ((leviCivitaConnection (I := I) g).toFun B y (B y)))) := by
     funext y; rw [tensorSecondCovDeriv_def]
+    simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hpt]
   exact hSub
 

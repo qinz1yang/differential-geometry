@@ -1,11 +1,25 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.OperatorField.OrderZero
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrameIndependentOperator
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -36,6 +50,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
+
 
 private local instance tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
@@ -92,7 +107,7 @@ private theorem riemannOp_tensorCov_homNatural
     (Ξ : TensorRSSpace 0 m I x) (d : Tensor0SSpace 0 I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
         riemannOp (tensorCov (I := I) g 0 m) x v w Ξ) d =
-      riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g)) x v w
+      riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x v w
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from Ξ) d) := by
   classical
   set X : Π y : M, TangentSpace I y := smoothExtensionTangent (I := I) x v with hX_def
@@ -115,16 +130,17 @@ private theorem riemannOp_tensorCov_homNatural
   have hhom := HomConnection.riemannSec_homBundle_apply_eq I M
     (Tensor0SModel 0 ℝ E) (fun z : M => Tensor0SSpace 0 I z)
     (Tensor0SModel m ℝ E) (fun z : M => Tensor0SSpace m I z)
-    (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-    (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
+    (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
+    (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g))
     ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ Ξsec dSec x
   have hzero := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ (fun b => dSec b) dSec.contMDiff x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hzero
   rw [hzero, map_zero, sub_zero] at hhom
   have hOp := riemannOp_apply_smooth (cov := tensorCov (I := I) g 0 m)
     (X := X) (Y := Wfield) (Z := fun b => Ξsec b) (x := x) hX hW Ξsec.contMDiff
   have hEvalOp := riemannOp_apply_smooth
-    (cov := Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
+    (cov := Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g))
     (X := X) (Y := Wfield)
     (Z := fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from Ξsec y)
       (dSec y)) (x := x) hX hW hΞd_smooth
@@ -167,7 +183,7 @@ private lemma pureRDirCLMTensor_covGradEquiv_eval
             (pureRDirCLMTensor (I := I) (M := M) g m B x τ)) d) v =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
-          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g)) x
+          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
             (B i x) (v 0)
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from τ) d) (B i x)))
@@ -201,7 +217,7 @@ private lemma pureREndoOpFibVal_eval
           (unitZeroSec (I := I) (M := M) x)) v =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
-          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g)) x
+          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
             (B i x) (v 0)
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x S (B i x)))
           (Matrix.vecTail v) := by
@@ -250,7 +266,7 @@ private theorem pureREndoOpFibFun_add
     rw [map_add (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x),
       add_apply]]
   rw [map_add (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m
-    (LeviCivita (I := I) g)) x (smoothOrthoFrame (I := I) g x i x) (v 0)),
+    (leviCivitaConnection (I := I) g)) x (smoothOrthoFrame (I := I) g x i x) (v 0)),
     Tensor0SSpace.eval_add]
 
 omit [CompactSpace M] in
@@ -277,7 +293,7 @@ private theorem pureREndoOpFibFun_smul
     rw [map_smul (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x),
       smul_apply]]
   rw [map_smul (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m
-    (LeviCivita (I := I) g)) x (smoothOrthoFrame (I := I) g x i x) (v 0)),
+    (leviCivitaConnection (I := I) g)) x (smoothOrthoFrame (I := I) g x i x) (v 0)),
     Tensor0SSpace.eval_smul, smul_eq_mul]
 
 omit [CompactSpace M] in
@@ -359,7 +375,7 @@ theorem pureRGenuineDiffOp_zero_succ_toSection_unit_eval
           (unitZeroSec (I := I) (M := M) x)) v =
       ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
-          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g)) x
+          (riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (leviCivitaConnection (I := I) g)) x
             (smoothOrthoFrame (I := I) g x i x) (v 0)
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) m x
               ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from W.toSection x)

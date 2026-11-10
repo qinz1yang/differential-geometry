@@ -1,9 +1,24 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.ContractionTerms.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise)
@@ -53,28 +68,28 @@ theorem frameSummand_leadingSlot_secondOrder_commutation_orthoFrame
                 (fun z : M => S.toSection z) y) x))
           (unitZeroSec (I := I) (M := M) x)) (smoothOrthoFrame (I := I) g x i x) =
       nablaTensorCurvSec (I := I) g
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+          (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
           (smoothOrthoFrame (I := I) g x i)
           (unitEvalSection (I := I) (M := M) g s S) x
-        + (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-              (covApply (LeviCivita (I := I) g)
+        + (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+              (covApply (leviCivitaConnection (I := I) g)
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i))
               (smoothOrthoFrame (I := I) g x i)
               (unitEvalSection (I := I) (M := M) g s S) x
-            + riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+            + riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g x i)
-              (covApply (LeviCivita (I := I) g)
+              (covApply (leviCivitaConnection (I := I) g)
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i))
               (unitEvalSection (I := I) (M := M) g s S) x
             + (2 : ℝ) • riemannSec
-              (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+              (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-              (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+              (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
                 (smoothOrthoFrame (I := I) g x i)
                 (unitEvalSection (I := I) (M := M) g s S)) x)
         + secondOrderChristoffelResidual (I := I) g
-            (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+            (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (unitEvalSection (I := I) (M := M) g s S) x := by
   have hB := smoothOrthoFrame_smooth (I := I) (M := M) g x i
@@ -87,11 +102,11 @@ theorem frame_cyclic_second_bianchi_orthoFrame
     (i : Fin (Module.finrank ℝ E))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) :
-    nablaCurvSec (LeviCivita (I := I) g)
+    nablaCurvSec (leviCivitaConnection (I := I) g)
         (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) Z W x +
-      nablaCurvSec (LeviCivita (I := I) g)
+      nablaCurvSec (leviCivitaConnection (I := I) g)
         (smoothOrthoFrame (I := I) g x i) Z (smoothOrthoFrame (I := I) g x i) W x +
-      nablaCurvSec (LeviCivita (I := I) g)
+      nablaCurvSec (leviCivitaConnection (I := I) g)
         Z (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) W x = 0 := by
   have hB := smoothOrthoFrame_smooth (I := I) (M := M) g x i
   exact second_bianchi_levi_civita_metric (I := I) (M := M) g hB hB hZ hW
@@ -112,7 +127,7 @@ noncomputable def christoffelResidualPairingFib
   covariantTensorInnerPointwise (I := I) (M := M) s g x
     (Tensor0SSpace.toModel
       (secondOrderChristoffelResidual (I := I) g
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
         (unitEvalSection (I := I) (M := M) g s S) x))
     (Tensor0SSpace.toModel

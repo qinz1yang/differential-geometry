@@ -13,6 +13,19 @@ noncomputable section
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Abstract.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
@@ -42,13 +55,13 @@ noncomputable def unitGradAbstractRoughLap
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     Tensor0SSpace 3 I x :=
   ∑ i : Fin (Module.finrank ℝ E),
-    ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
-        (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g))
+    ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
+        (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g))
           (smoothOrthoFrame (I := I) g x i) (unitGradField (I := I) (M := M) g T₀)) x
         (smoothOrthoFrame (I := I) g x i x) -
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
         (unitGradField (I := I) (M := M) g T₀) x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x)))
 
@@ -57,13 +70,13 @@ lemma unitGradAbstractRoughLap_def
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     unitGradAbstractRoughLap (I := I) (M := M) g T₀ x =
       ∑ i : Fin (Module.finrank ℝ E),
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
-            (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g))
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
+            (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g x i) (unitGradField (I := I) (M := M) g T₀)) x
             (smoothOrthoFrame (I := I) g x i x) -
-          (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+          (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
             (unitGradField (I := I) (M := M) g T₀) x
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x
               (smoothOrthoFrame (I := I) g x i x))) := rfl
 
@@ -112,34 +125,34 @@ theorem abstract_succ_covDeriv_unfold_at
     (hYfield : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x) :
     (tensor0SCurry (I := I) (M := M) 2 x
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
           W x (Vfield x))) (Y x) =
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => curriedSection I M W y (Y y)) x (Vfield x) -
         curriedSection I M W x
-          ((LeviCivita (I := I) g).toFun Y x (Vfield x)) := by
+          ((leviCivitaConnection (I := I) g).toFun Y x (Vfield x)) := by
   classical
   have hHom := HomConnection.homBundleCovariantDerivativeFun_apply_eq
     (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel 2 ℝ E)
     (V := fun z : M => Tensor0SSpace 2 I z)
-    (cov_U := LeviCivita (I := I) g)
-    (cov_V := tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g))
+    (cov_U := leviCivitaConnection (I := I) g)
+    (cov_V := tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g))
     (τ := curriedSection I M W) (x := x) hC
     (V_field := fun y => Vfield y) (Y := fun y => Y y) hVfield hYfield
   have hsucc : tensor0SCurry (I := I) (M := M) 2 x
-      ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+      ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
         W x (Vfield x)) =
       HomConnection.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
         (F := Tensor0SModel 2 ℝ E)
         (V := fun z : M => Tensor0SSpace 2 I z)
-        (cov_U := LeviCivita (I := I) g)
-        (cov_V := tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g))
+        (cov_U := leviCivitaConnection (I := I) g)
+        (cov_V := tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g))
         (τ := curriedSection I M W) x (Vfield x) := by
     rw [show
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
           W x (Vfield x) =
-        (Tensor0SNabla.tensor0SCovariantDerivativeSucc I M (LeviCivita (I := I) g)
-          (tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g))).toFun
+        (Tensor0SNabla.tensor0SCovariantDerivativeSucc I M (leviCivitaConnection (I := I) g)
+          (tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g))).toFun
           W x (Vfield x) from by
       rw [tensor0SCovariantDerivative_succ_eq]]
     rw [tensor0SCovariantDerivative_succ_apply]

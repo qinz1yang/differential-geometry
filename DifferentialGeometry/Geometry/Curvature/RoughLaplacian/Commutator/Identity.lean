@@ -13,6 +13,19 @@ noncomputable section
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Identity.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
@@ -100,9 +113,9 @@ lemma curry_abstract_covDeriv_unitGrad_unfold
     (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x) :
     (tensor0SCurry (I := I) (M := M) 2 x
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
           (unitGradField (I := I) (M := M) g T₀) x (X x))) (Y x) =
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M =>
             (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from
               tensorCovDerivAt (I := I) (M := M) g 0 2 T₀ y
@@ -111,7 +124,7 @@ lemma curry_abstract_covDeriv_unitGrad_unfold
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorCovDerivAt (I := I) (M := M) g 0 2 T₀ x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun Y x (X x))))
+              ((leviCivitaConnection (I := I) g).toFun Y x (X x))))
           (unitZeroSec (I := I) (M := M) x) := by
   classical
   have hstep := abstract_succ_covDeriv_unfold_at (I := I) (M := M) g
@@ -127,15 +140,15 @@ lemma curry_abstract_covDeriv_unitGrad_unfold
     rw [curriedSection_apply]
     exact curry_unitGradField_eq (I := I) (M := M) g T₀ y (Y y)
   have hchr : curriedSection I M (unitGradField (I := I) (M := M) g T₀) x
-        ((LeviCivita (I := I) g).toFun Y x (X x)) =
+        ((leviCivitaConnection (I := I) g).toFun Y x (X x)) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
         tensorCovDerivAt (I := I) (M := M) g 0 2 T₀ x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((LeviCivita (I := I) g).toFun Y x (X x))))
+            ((leviCivitaConnection (I := I) g).toFun Y x (X x))))
         (unitZeroSec (I := I) (M := M) x) := by
     rw [curriedSection_apply]
     exact curry_unitGradField_eq (I := I) (M := M) g T₀ x
-      ((LeviCivita (I := I) g).toFun Y x (X x))
+      ((leviCivitaConnection (I := I) g).toFun Y x (X x))
   rw [hsec, hchr]
 
 omit [BoundarylessManifold I M] in
@@ -181,9 +194,9 @@ lemma curry_abstract_covDeriv_unitGrad_unfold_of_contMDiff
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
     (tensor0SCurry (I := I) (M := M) 2 x
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)).toFun
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)).toFun
           (unitGradField (I := I) (M := M) g T₀) x (X x))) (Y x) =
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M =>
             (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from
               tensorCovDerivAt (I := I) (M := M) g 0 2 T₀ y
@@ -192,7 +205,7 @@ lemma curry_abstract_covDeriv_unitGrad_unfold_of_contMDiff
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           tensorCovDerivAt (I := I) (M := M) g 0 2 T₀ x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun Y x (X x))))
+              ((leviCivitaConnection (I := I) g).toFun Y x (X x))))
           (unitZeroSec (I := I) (M := M) x) := by
   classical
   refine curry_abstract_covDeriv_unitGrad_unfold (I := I) (M := M) g T₀ ?_ ?_ ?_

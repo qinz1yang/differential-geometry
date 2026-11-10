@@ -1,8 +1,23 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -109,11 +124,11 @@ theorem connection_smoothOrthoFrame_inner_add_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) (w : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
         (smoothOrthoFrame (I := I) g x j x)
       + g.inner x
         (smoothOrthoFrame (I := I) g x i x)
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x j) x w) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x j) x w) = 0 := by
   classical
   have hEi : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
@@ -141,14 +156,14 @@ theorem cometric_diagonal_skew
     (g : SmoothRiemannianMetric I M) (x : M)
     (i : Fin (Module.finrank ℝ E)) (w : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
         (smoothOrthoFrame (I := I) g x i x) = 0 := by
   have hcore := connection_smoothOrthoFrame_inner_add_eq_zero (I := I) g x i i w
   have hsymm : g.inner x
         (smoothOrthoFrame (I := I) g x i x)
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w) =
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w) =
       g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
         (smoothOrthoFrame (I := I) g x i x) := g.symm x _ _
   rw [hsymm] at hcore
   linarith

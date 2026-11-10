@@ -1,8 +1,23 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +36,7 @@ theorem metricRm04_gram_le_of_curvatureOp_eq_smul
     (g G : SmoothRiemannianMetric I M) (x : M) {ε κ : ℝ} (hε : ε ≤ 1 / 1000) (hκ : 1 / 2 ≤ κ)
     (hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m g G G x ≤ ε)
     (u v : TangentSpace I x)
-    (hr : riemannOp (LeviCivita G) x u v v = (κ * G.inner x v v) • u) :
+    (hr : riemannOp (leviCivitaConnection G) x u v v = (κ * G.inner x v v) • u) :
     (1 / 16 : ℝ) * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) ≤
       metricRm04StandardAt g x u v v u := by
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
@@ -57,11 +72,14 @@ theorem metricRm04_gram_le_of_curvatureOp_eq_smul
       _ = (25 / 16 : ℝ) * (A * B) := by ring
       _ ≤ 2 * (A * B) := mul_le_mul_of_nonneg_right (by norm_num) hAB
   have hRm : metricRm04StandardAt G x u v v u = κ * (A * B) := by
-    rw [metricRm04StandardAt_eq_inner_riemannOp, hr, map_smul, smul_eq_mul]
+    rw [metricRm04StandardAt_eq_inner_riemannOp]
+    simp only [LeviCivita_eq_leviCivitaConnection]
+    rw [hr, map_smul, smul_eq_mul]
     dsimp only [A, B]
     ring
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x
     (show ε ≤ 1 / 2 by linarith only [hε]) hsmall u v v u
+  simp only [LeviCivita_eq_leviCivitaConnection] at herr
   rw [hRm, hr, Geometry.Riemannian.sqrt_inner_smul,
     abs_of_nonneg (mul_nonneg (by linarith only [hκ] : 0 ≤ κ) hB)] at herr
   change |metricRm04StandardAt g x u v v u - κ * (A * B)| ≤

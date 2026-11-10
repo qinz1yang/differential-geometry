@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
@@ -7,6 +9,19 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -71,13 +86,13 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
       let x := intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u) t
       ∀ (X Y Z : TangentSpace I x),
-        Curvature.riemannOp (Connection.LeviCivita g) x X Y Z =
+        Curvature.riemannOp (Connection.leviCivitaConnection g) x X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ t ∈ Icc (0 : ℝ) 1,
       let x := intrinsicGeodesic (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u) t
       ∀ (X Y Z : TangentSpace I' x),
-        Curvature.riemannOp (Connection.LeviCivita g') x X Y Z =
+        Curvature.riemannOp (Connection.leviCivitaConnection g') x X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y)) :
     g'.inner
         (expMapIntrinsic (I := I') g' hEnorm' p'
@@ -304,7 +319,7 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hcoef : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       g.inner (γ t) (frame a t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (γ t))
             (frame b t) (V t) (V t))
         = a0 a b := by
@@ -315,7 +330,7 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hcoef' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       g'.inner (γ' t) (frame' a t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g')
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
               (γ' t))
             (frame' b t) (V' t) (V' t))
         = a0 a b := by
@@ -329,7 +344,7 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hCbound : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       |g.inner (γ t) (frame a t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (frame b t) (V t) (V t))| ≤ C := by
     intro t ht a b
@@ -460,12 +475,12 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_constant_curvature
     (κ : ℝ)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) x)
         X Y Z =
           κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g') x)
         X Y Z =
           κ • (g'.inner x Y Z • X - g'.inner x X Z • Y)) :
     g'.inner

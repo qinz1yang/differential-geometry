@@ -1,10 +1,25 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Curve.ArcLengthBounds
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curve.TensorJetBounds.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 noncomputable section
 
@@ -29,25 +44,25 @@ private theorem ds_tensor_eval (g : ℝ → SmoothRiemannianMetric I M) (γ : �
     (hV : ∀ i, DifferentiableAt ℝ
       (chartRepAt (I := I) (fun y => γ y t) (fun y => V i y t) x) x) :
     ds (g t) (fun y => γ y t) (fun y => A t (γ y t) (fun i => V i y t)) x =
-      totalNabla0SFun r (LeviCivita (g t)) (A t) (γ x t)
+      totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (γ x t)
         (Fin.cons (unitTangent (g t) (fun y => γ y t) x) (fun i => V i x t)) +
       ∑ i, A t (γ x t) (Function.update (fun j => V j x t) i
         (Ds (g t) (fun y => γ y t) (fun y => V i y t) x)) := by
   classical
   have hd := tensor_eval_deriv (g t) (A t) (fun y => γ y t) (fun i y => V i y t) x hγ hV
   change HasDerivAt (fun y => A t (γ y t) (fun i => V i y t))
-    (totalNabla0SFun r (LeviCivita (g t)) (A t) (γ x t)
+    (totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (γ x t)
       (Fin.cons (Curvature.velocity (fun y => γ y t) x) (fun i => V i x t)) +
     ∑ i, A t (γ x t) (Function.update (fun j => V j x t) i
       (covDerivAlong (g t) (fun y => γ y t) (fun y => V i y t) x))) x at hd
-  have hn : totalNabla0SFun r (LeviCivita (g t)) (A t) (γ x t)
+  have hn : totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (γ x t)
       (Fin.cons (unitTangent (g t) (fun y => γ y t) x) (fun i => V i x t)) =
       (Curvature.speed (g t) (fun y => γ y t) x)⁻¹ *
-        totalNabla0SFun r (LeviCivita (g t)) (A t) (γ x t)
+        totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (γ x t)
           (Fin.cons (Curvature.velocity (fun y => γ y t) x) (fun i => V i x t)) := by
     let N : ContinuousMultilinearMap ℝ
         (fun _ : Fin (r + 1) => TangentSpace I (γ x t)) ℝ :=
-      totalNabla0SFun r (LeviCivita (g t)) (A t) (γ x t)
+      totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (γ x t)
     change N.curryLeft
       ((Curvature.speed (g t) (fun y => γ y t) x)⁻¹ •
         Curvature.velocity (fun y => γ y t) x) (fun i => V i x t) =
@@ -212,7 +227,6 @@ private theorem ds_tensorTangentJet (g : ℝ → SmoothRiemannianMetric I M)
     funext i
     exact Fin.cases rfl (fun _ => rfl) i
   simp_rw [← hv] at hh
-  simp only [LeviCivita_eq_leviCivitaConnection] at hh
   change ds (g t) (fun y => γ y t) (fun y => tensorTangentJet g γ A j v y t) x = _ at hh
   rw [hh]
   congr 1

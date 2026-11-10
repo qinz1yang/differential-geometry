@@ -1,8 +1,23 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.ActionZero
 
 @[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.UniformActionBounds.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 
 set_option autoImplicit false
 
@@ -33,8 +48,8 @@ theorem uniform_curvature_action_bounds
     (hΛ : 1 ≤ Λ)
     (hKb₀_nonneg : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁_nonneg : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,

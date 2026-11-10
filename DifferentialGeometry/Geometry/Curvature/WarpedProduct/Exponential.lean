@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
@@ -46,6 +48,19 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
+open Bundle Manifold
+open scoped ContDiff
+
+local instance DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry.Geometry.Connection
@@ -81,7 +96,7 @@ private def halfLineUnit : Cₛ^∞⟮𝓡∂ 1; EuclideanSpace ℝ (Fin 1),
     exact contMDiffAt_const
 
 private theorem halfLineUnit_parallel (p : EuclideanHalfSpace 1)
-    (v : TangentSpace (𝓡∂ 1) p) : (LeviCivita halfLineMetric) halfLineUnit p v = 0 := by
+    (v : TangentSpace (𝓡∂ 1) p) : (leviCivitaConnection halfLineMetric) halfLineUnit p v = 0 := by
   have h := (leviCivitaConnection_isMetricCompatible halfLineMetric).mvfderiv_inner v
     halfLineUnit.mdifferentiableAt halfLineUnit.mdifferentiableAt
   have he : (fun x => halfLineMetric.inner x (halfLineUnit x) (halfLineUnit x)) =
@@ -92,7 +107,7 @@ private theorem halfLineUnit_parallel (p : EuclideanHalfSpace 1)
     exact mul_one 1
   rw [he, mvfderiv_const] at h
   erw [halfLineMetric_inner, halfLineMetric_inner] at h
-  let a : EuclideanSpace ℝ (Fin 1) := (LeviCivita halfLineMetric) halfLineUnit p v
+  let a : EuclideanSpace ℝ (Fin 1) := (leviCivitaConnection halfLineMetric) halfLineUnit p v
   change (0 : ℝ) = a 0 * 1 + 1 * a 0 at h
   have hz : a 0 = 0 := by linarith
   change a = 0
@@ -179,14 +194,14 @@ private theorem halfLineExp_coefficient_deriv (κ : ℝ) (p : EuclideanHalfSpace
 
 private theorem halfLineExp_cov_grad (κ : ℝ) (p : EuclideanHalfSpace 1)
     (v : EuclideanSpace ℝ (Fin 1)) :
-    (LeviCivita halfLineMetric) (gradFun halfLineMetric (halfLineExp κ)) p v =
+    (leviCivitaConnection halfLineMetric) (gradFun halfLineMetric (halfLineExp κ)) p v =
       (κ ^ 2 * Real.exp (-κ * p.val 0) * v 0) • halfLineUnit p := by
   let a : EuclideanHalfSpace 1 → ℝ := fun q => -κ * halfLineExp κ q
   let σ : (q : EuclideanHalfSpace 1) → TangentSpace (𝓡∂ 1) q :=
     fun q => halfLineUnit q
   let C : CovariantDerivative (𝓡∂ 1) (EuclideanSpace ℝ (Fin 1))
       (TangentSpace (𝓡∂ 1) : EuclideanHalfSpace 1 → Type _) :=
-    LeviCivita halfLineMetric
+    leviCivitaConnection halfLineMetric
   let v₀ : TangentSpace (𝓡∂ 1) p := v
   let b : ℝ := κ ^ 2 * halfLineExp κ p * v 0
   have hg : gradFun halfLineMetric (halfLineExp κ) = a • σ :=
