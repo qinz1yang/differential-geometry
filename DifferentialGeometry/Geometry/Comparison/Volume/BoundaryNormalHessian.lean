@@ -58,7 +58,6 @@ theorem boundary_normal_hessian
   have hduality := cotangentCov_metricDuality g hν vT wT
   change D (metricFlat g ν) p vT wT = _ at hduality
   rw [hduality] at hcalc
-  rw [LeviCivita_eq_leviCivitaConnection g] at hcalc
   exact hcalc.trans (by dsimp only [vT, wT]; ring)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
