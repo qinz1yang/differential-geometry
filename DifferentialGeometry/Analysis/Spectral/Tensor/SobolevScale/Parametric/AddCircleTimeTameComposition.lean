@@ -220,59 +220,50 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
         ((firstJetHs g 2).comp (ContinuousLinearMap.snd ℝ ℝ X))))
   let c := (Fintype.card (Option (ι ⊕ ι)) : ℝ)
   let B := ‖H‖ * (2 + ‖f₀‖)
-  have hc₀ : 0 ≤ c := Nat.cast_nonneg _
-  have hB : 0 ≤ B := mul_nonneg (norm_nonneg _) (by positivity)
   let C := C₀ * (1 + c * B)
-  have hC : 0 ≤ C := mul_nonneg hC₀ (by positivity)
+  have hc₀ : 0 ≤ c := Nat.cast_nonneg _
+  have hB : 0 ≤ B := mul_nonneg (norm_nonneg H)
+    (add_nonneg (by norm_num) (norm_nonneg f₀))
+  have hC : 0 ≤ C := mul_nonneg hC₀ (add_nonneg zero_le_one (mul_nonneg hc₀ hB))
   refine ⟨C, hC, ?_⟩
   intro T hT u a ha hRange hBound hEval
-  have hraw := memLp_scalarHsTimeCoordinate_firstJetHs g 2 T f₀ u
-  have hmem := P.comp_memLp' hraw
-  obtain ⟨a₂, ha₂, hnorm⟩ := hc (timeMeasure T) hmem a ha hRange hBound hEval
+  obtain ⟨q, hq, hqnorm⟩ := exists_timeL2_affine_comp_norm_le H f₀ T hT u
+  have hqV : q =ᵐ[timeMeasure T] fun t => V t (f₀ + u t) := hq
+  obtain ⟨a₂, ha₂, hnorm⟩ := hc (timeMeasure T) (Lp.memLp q) a ha
+    (by
+      filter_upwards [hqV, hRange] with t hqt ht
+      rw [hqt]
+      exact ht)
+    (by
+      filter_upwards [hqV, hBound] with t hqt ht
+      rw [hqt]
+      exact ht)
+    (by
+      filter_upwards [hqV, hEval] with t hqt ht
+      rw [hqt]
+      exact ht)
   refine ⟨a₂, ha₂, ?_⟩
-  have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T :=
-    ae_restrict_mem measurableSet_Icc
-  have hpoint : ∀ᵐ t ∂timeMeasure T, ‖a₂ t‖ ≤ C * (1 + ‖u t‖) := by
-    filter_upwards [hnorm, ht] with t hnt htt
-    have hp : ‖(t, f₀ + u t)‖ ≤ 1 + ‖f₀‖ + ‖u t‖ := by
-      rw [Prod.norm_def]
-      apply max_le
-      · rw [Real.norm_eq_abs, abs_of_nonneg htt.1]
-        exact (htt.2.trans hT).trans (by linarith [norm_nonneg f₀, norm_nonneg (u t)])
-      · exact (norm_add_le _ _).trans (by linarith)
-    have hV : ‖V t (f₀ + u t)‖ ≤ B * (1 + ‖u t‖) := by
-      change ‖H (t, f₀ + u t)‖ ≤ _
+  have hpoint : ∀ᵐ t ∂timeMeasure T, ‖a₂ t‖ ≤ (C₀ * c) * ‖q t‖ + C₀ := by
+    filter_upwards [hnorm] with t ht
+    have hsum : (∑ i, ‖q t i‖) ≤ c * ‖q t‖ := by
       calc
-        _ ≤ ‖H‖ * ‖(t, f₀ + u t)‖ := H.le_opNorm _
-        _ ≤ ‖H‖ * (1 + ‖f₀‖ + ‖u t‖) :=
-          mul_le_mul_of_nonneg_left hp (norm_nonneg _)
-        _ ≤ B * (1 + ‖u t‖) := by
-          simpa only [B, mul_assoc] using
-            mul_le_mul_of_nonneg_left
-              (one_add_add_le_mul_two_add ‖f₀‖ ‖u t‖ (norm_nonneg _) (norm_nonneg _))
-              (norm_nonneg H)
-    have hsum : (∑ i, ‖V t (f₀ + u t) i‖) ≤ c * ‖V t (f₀ + u t)‖ := by
-      calc
-        _ ≤ ∑ _i : Option (ι ⊕ ι), ‖V t (f₀ + u t)‖ :=
+        _ ≤ ∑ _i : Option (ι ⊕ ι), ‖q t‖ :=
           Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
-        _ = _ := by simp [c]
+        _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, c]
     calc
-      ‖a₂ t‖ ≤ C₀ * (1 + ∑ i, ‖V t (f₀ + u t) i‖) := hnt
-      _ ≤ C₀ * (1 + c * (B * (1 + ‖u t‖))) :=
-        mul_le_mul_of_nonneg_left
-          (add_le_add le_rfl (hsum.trans (mul_le_mul_of_nonneg_left hV hc₀))) hC₀
-      _ ≤ C * (1 + ‖u t‖) := by
-        simpa only [C, mul_assoc] using
-          mul_le_mul_of_nonneg_left
-            (one_add_mul_le_mul_one_add (c * B) ‖u t‖ (norm_nonneg _)) hC₀
+      ‖a₂ t‖ ≤ C₀ * (1 + ∑ i, ‖q t i‖) := ht
+      _ ≤ C₀ * (1 + c * ‖q t‖) :=
+        mul_le_mul_of_nonneg_left (add_le_add le_rfl hsum) hC₀
+      _ = _ := by ring
   calc
-    ‖a₂‖ ≤ C * ‖u‖ + Real.sqrt T * C := by
-      apply timeL2_norm_le_of_ae_affine_bound a₂ u hC hC
-      filter_upwards [hpoint] with t htt
-      calc
-        ‖a₂ t‖ ≤ C * (1 + ‖u t‖) := htt
-        _ = C * ‖u t‖ + C := by ring
-    _ = C * (Real.sqrt T + ‖u‖) := by ring
+    ‖a₂‖ ≤ (C₀ * c) * ‖q‖ + Real.sqrt T * C₀ :=
+      timeL2_norm_le_of_ae_affine_bound a₂ q (mul_nonneg hC₀ hc₀) hC₀ hpoint
+    _ ≤ (C₀ * c) * (B * (Real.sqrt T + ‖u‖)) + Real.sqrt T * C₀ :=
+      add_le_add (mul_le_mul_of_nonneg_left hqnorm (mul_nonneg hC₀ hc₀)) le_rfl
+    _ = C₀ * (Real.sqrt T + (c * B) * (Real.sqrt T + ‖u‖)) := by ring
+    _ ≤ C * (Real.sqrt T + ‖u‖) :=
+      mul_add_mul_add_le C₀ (c * B) (Real.sqrt T) ‖u‖ (mul_nonneg hC₀ (norm_nonneg u))
+
 
 theorem scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

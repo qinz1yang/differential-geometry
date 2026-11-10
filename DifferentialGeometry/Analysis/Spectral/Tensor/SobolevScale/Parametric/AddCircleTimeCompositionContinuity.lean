@@ -284,19 +284,22 @@ private theorem exists_eventually_firstJet_lower_order_bound
         (∑ i, ‖A (H (t, f x + u x t) i)‖) ≤ R) ∧
       ∀ᵐ t ∂timeMeasure T, (∑ i, ‖A (H (t, f₀ + u₀ t) i)‖) ≤ R := by
   intro P H A B hwu hwu₀
-  let C := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
+  let Vlow := PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 1 : ℕ) : ℝ) + 1))
+  let Wlow := PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 1))
+  let Wmid := PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 1 : ℕ) : ℝ))
+  let C : Wmid →L[ℝ] Wlow := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; rfl : (k : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ)))
-  let Hlow := C.comp (scalarHsTimeFirstJet (ι := ι) g (k + 1))
-  let q := fun x t => Hlow (t, B (f x) + w x t)
-  let q₀ := fun t => Hlow (t, B f₀ + w₀ t)
+  let Hlow : ℝ × Vlow →L[ℝ] Wlow := C.comp (scalarHsTimeFirstJet (ι := ι) g (k + 1))
+  let q : X → ℝ → Wlow := fun x t => Hlow (t, B (f x) + w x t)
+  let q₀ : ℝ → Wlow := fun t => Hlow (t, B f₀ + w₀ t)
   have hq₀ : ContinuousOn q₀ (Icc 0 T) :=
     Hlow.continuous.comp_continuousOn
       (continuousOn_id.prodMk (continuousOn_const.add hw₀))
   have hstate : TendstoUniformlyOn
       (fun x t => B (f x) + w x t) (fun t => B f₀ + w₀ t) l (Icc 0 T) :=
     (((B.continuous.tendsto f₀).comp hf).tendstoUniformlyOn_const (Icc 0 T)).add hw
-  let D := Hlow.comp (ContinuousLinearMap.inr ℝ ℝ _)
+  let D : Vlow →L[ℝ] Wlow := Hlow.comp (ContinuousLinearMap.inr ℝ ℝ _)
   have htime : TendstoUniformlyOn (fun (_ : X) t => Hlow (t, 0))
       (fun t => Hlow (t, 0)) l (Icc 0 T) := by
     apply Metric.tendstoUniformlyOn_iff.mpr

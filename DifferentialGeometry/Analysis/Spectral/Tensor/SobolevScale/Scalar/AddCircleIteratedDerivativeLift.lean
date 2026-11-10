@@ -346,32 +346,20 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
   induction m with
   | zero =>
       refine ⟨v, ?_⟩
-      let K : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 2 : ℕ) : ℝ))) →L[ℝ]
-          PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ))) :=
-        ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by exact_mod_cast (show n + 1 ≤ n + 2 by omega) :
-          ((n + 1 : ℕ) : ℝ) ≤ ((n + 2 : ℕ) : ℝ)))
-      change K.compLpL 2 (timeMeasure T) v = u
+      let K := derivativePredecessorProjection (ι := ι) g n 0
       apply Lp.ext
       filter_upwards [K.coeFn_compLpL v, h] with t ht hh
+      dsimp only [K, derivativePredecessorProjection] at ht
       rw [ht]
       apply PiLp.ext
       intro i
       apply tensorHsInclusion_injective hσ
-      simpa only [K, ContinuousLinearMap.piLpMap_apply,
+      simpa only [K, derivativePredecessorProjection, ContinuousLinearMap.piLpMap_apply,
         ← tensorHsInclusion_trans_apply, iteratedParameterDerivativeHs_zero,
         ContinuousLinearMap.id_apply] using (hh i).symm
   | succ m ih =>
-      let P : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 + (m + 1) : ℕ) : ℝ))) →L[ℝ]
-          PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 + m : ℕ) : ℝ))) :=
-        ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        (parameterDerivativeHs g (n + 1 + m)).comp
-          (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by push_cast; linarith :
-              ((n + 1 + m : ℕ) : ℝ) + 1 ≤ ((n + 1 + (m + 1) : ℕ) : ℝ))))
-      let du : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 + m : ℕ) : ℝ)))) T :=
-        P.compLpL 2 (timeMeasure T) u
+      let P := derivativePredecessor (ι := ι) g n m
+      let du := P.compLpL 2 (timeMeasure T) u
       have hdu : ∀ᵐ t ∂timeMeasure T, ∀ i : ι,
           tensorHsInclusion hσ
               (iteratedParameterDerivativeHs g (n + 1) m (du t i)) =
@@ -382,12 +370,11 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
         intro i
         change du t = P (u t) at ht
         rw [ht]
-        simpa only [P, ContinuousLinearMap.piLpMap_apply,
+        simpa only [P, derivativePredecessor, ContinuousLinearMap.piLpMap_apply,
           ContinuousLinearMap.comp_apply, iteratedParameterDerivativeHs_succ_apply]
           using hh i
-      obtain ⟨wD, hwD⟩ := ih du hdu
-      simpa only [derivativeStateProjection] using
-        exists_timeL2_tensorHsInclusion_eq_of_derivative_predecessor_lift
+      rcases ih du hdu with ⟨wD, hwD⟩
+      exact exists_timeL2_tensorHsInclusion_eq_of_derivative_predecessor_lift
           g n m u wD hwD
 
 end AddCircle

@@ -855,8 +855,8 @@ private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) ≤
       ((Module.finrank ℝ E : ℝ)) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by
   classical
-  have hceil0 : 0 < 1 - δ₀ := by linarith
-  have hcoeff : 0 < 1 - δ := by linarith
+  have hceil0 : 0 < 1 - δ₀ := sub_pos.mpr hδ₀
+  have hcoeff : 0 < 1 - δ := sub_pos.mpr (hδ.trans_lt hδ₀)
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
@@ -867,8 +867,7 @@ private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
     ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) e bse hnE hbse horth]
   have hinv_le : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
-    rw [div_le_div_iff₀ hcoeff hceil0]; linarith
-  have hinv₀_nn : 0 ≤ 1 / (1 - δ₀) := by positivity
+    rw [div_le_div_iff₀ hcoeff hceil0]; simpa only [one_mul] using sub_le_sub_left hδ 1
   have heach : ∀ (K J : Fin 1 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
         ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
@@ -881,7 +880,7 @@ private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
     have hKK : g₀.inner x (e (K 0)) (e (K 0)) = 1 := by rw [horth (K 0) (K 0)]; simp
     rw [hKK, one_mul] at hcs
     have hsfib := sqrt_inner_metricComparisonEndomorphism_le (I := I) g₀ g₁
-      (ccTensorBilinSymm (I := I) g₀ T) hg₁ (by linarith : δ < 1) hδ0 hbound x (e (J 0))
+      (ccTensorBilinSymm (I := I) g₀ T) hg₁ (hδ.trans_lt hδ₀) hδ0 hbound x (e (J 0))
     have hJJ : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
     rw [hJJ, Real.sqrt_one, mul_one] at hsfib
     rw [← hu_def] at hsfib
@@ -892,8 +891,7 @@ private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
     have huu_le : g₀.inner x u u ≤ (1 / (1 - δ₀)) ^ 2 := by
       rw [← hsqrt_eq]
       have hsfib' : Real.sqrt (g₀.inner x u u) ≤ 1 / (1 - δ₀) := le_trans hsfib hinv_le
-      have := mul_self_le_mul_self hsqrt_nn hsfib'
-      nlinarith [this, hsfib', hinv₀_nn]
+      exact pow_le_pow_left₀ hsqrt_nn hsfib' 2
     calc (g₀.inner x (e (K 0)) u) ^ 2
         ≤ g₀.inner x u u := hcs
       _ ≤ (1 / (1 - δ₀)) ^ 2 := huu_le
@@ -953,8 +951,8 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) ≤
       ((Module.finrank ℝ E : ℝ)) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by
   classical
-  have hceil0 : 0 < 1 - δ₀ := by linarith
-  have hcoeff : 0 < 1 - δ := by linarith
+  have hceil0 : 0 < 1 - δ₀ := sub_pos.mpr hδ₀
+  have hcoeff : 0 < 1 - δ := sub_pos.mpr (hδ.trans_lt hδ₀)
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
@@ -964,10 +962,9 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
   rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 1 x
     ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) e bse hnE hbse horth]
-  have hinv₀_nn : 0 ≤ 1 / (1 - δ₀) := by positivity
   have hratio : δ / (1 - δ) ≤ 1 / (1 - δ₀) := by
     rw [div_le_div_iff₀ hcoeff hceil0]
-    nlinarith [mul_le_mul_of_nonneg_left hδ hδ0, sq_nonneg (1 - δ)]
+    nlinarith only [mul_le_mul_of_nonneg_left hδ hδ0, sq_nonneg (1 - δ)]
   have heach : ∀ (K J : Fin 1 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
         ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
@@ -980,7 +977,7 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
     have hKK : g₀.inner x (e (K 0)) (e (K 0)) = 1 := by rw [horth (K 0) (K 0)]; simp
     rw [hKK, one_mul] at hcs
     have hsfib := sqrt_inner_metricComparisonDifferenceEndomorphism_le (I := I) g₀ g₁
-      (ccTensorBilinSymm (I := I) g₀ T) hg₁ (by linarith : δ < 1) hδ0 hbound x (e (J 0))
+      (ccTensorBilinSymm (I := I) g₀ T) hg₁ (hδ.trans_lt hδ₀) hδ0 hbound x (e (J 0))
     have hJJ : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
     rw [hJJ, Real.sqrt_one, mul_one] at hsfib
     rw [← hu_def] at hsfib
@@ -991,8 +988,7 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
     have huu_le : g₀.inner x u u ≤ (1 / (1 - δ₀)) ^ 2 := by
       rw [← hsqrt_eq]
       have hsfib' : Real.sqrt (g₀.inner x u u) ≤ 1 / (1 - δ₀) := le_trans hsfib hratio
-      have := mul_self_le_mul_self hsqrt_nn hsfib'
-      nlinarith [this, hsfib', hinv₀_nn]
+      exact pow_le_pow_left₀ hsqrt_nn hsfib' 2
     calc (g₀.inner x (e (K 0)) u) ^ 2
         ≤ g₀.inner x u u := hcs
       _ ≤ (1 / (1 - δ₀)) ^ 2 := huu_le
@@ -1039,138 +1035,77 @@ private theorem
                   ((iteratedCovGrad (I := I) g₀ 1 1 k
                     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
                       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) := by
-  refine ⟨(Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2,
-    fun m => (Module.finrank ℝ E : ℝ) ^ (m + 1) *
-      ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2) *
-      ((m : ℝ) + 1) * 4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m,
-    by positivity, fun m => by positivity, ?_⟩
-  intro g₀ g₁ T htie δ hδ_le hδ0 hbound x
-  have hδ₀0 : 0 ≤ δ₀ := le_trans hδ0 hδ_le
-  refine ⟨?_, ?_⟩
-  · rw [iteratedCovGrad_zero]
-    exact riemannianFiberNormSq_slotInsertFULL_zero_le (I := I) (M := M) g₀ hδ₀0 hδ₀ g₁ T htie hδ_le hδ0 hbound x
-  · intro m
-    have hbase : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 0) x
-        ((iteratedCovGrad (I := I) g₀ 1 1 0
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
-        (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by
-      rw [iteratedCovGrad_zero]
-      exact riemannianFiberNormSq_slotInsertFULL_zero_le (I := I) (M := M) g₀ hδ₀0 hδ₀ g₁ T htie hδ_le hδ0 hbound x
-    have hgrid := riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound (I := I) (M := M) g₀ g₁ T htie m x
-    refine le_trans hgrid ?_
-    set SF0 : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 0) x
-      ((iteratedCovGrad (I := I) g₀ 1 1 0
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) with hSF0
-    have hSF0_nn : 0 ≤ SF0 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + 0) x _
-    set S : ℝ := ∑ k ∈ Finset.range (m + 1),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) *
-        riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-          ((iteratedCovGrad (I := I) g₀ 1 1 k
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-              (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) with hSdef
-    have hsumbnd : (m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
-          (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-              ((iteratedCovGrad (I := I) g₀ 1 1 k
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-                  (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
-        ≤ ((m : ℝ) + 1) * (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m * S) := by
-      rw [hSdef]
-      have hcast : (m + 1 : ℝ) = (m : ℝ) + 1 := by norm_num
-      rw [hcast]
-      refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  have scalar_bound (d a : ℝ) (hd : 1 ≤ d) (ha : 0 ≤ a)
+      (F G : ℕ → ℝ) (hF : ∀ j, 0 ≤ F j) (hG : ∀ j, 0 ≤ G j)
+      (hbase : F 0 ≤ a) (m : ℕ) :
+      d ^ (m + 1) * F 0 * ((m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
+        (4 ^ (m + 1) * d ^ k * G ((m - k) + 1)) * F k) ≤
+      d ^ (m + 1) * a * ((m : ℝ) + 1) * 4 ^ (m + 1) * d ^ m *
+        ∑ k ∈ Finset.range (m + 1), G ((m - k) + 1) * F k := by
+    have hd0 : 0 ≤ d := zero_le_one.trans hd
+    have h4 : 0 ≤ (4 : ℝ) ^ (m + 1) := pow_nonneg (by norm_num) _
+    have hm : 0 ≤ (m : ℝ) + 1 := add_nonneg (Nat.cast_nonneg _) zero_le_one
+    have hsum : (∑ k ∈ Finset.range (m + 1),
+        (4 ^ (m + 1) * d ^ k * G ((m - k) + 1)) * F k) ≤
+        (4 ^ (m + 1) * d ^ m) *
+          ∑ k ∈ Finset.range (m + 1), G ((m - k) + 1) * F k := by
       rw [Finset.mul_sum]
       apply Finset.sum_le_sum
       intro k hk
-      have hkm : k ≤ m := by rw [Finset.mem_range] at hk; omega
-      have hTk_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) :=
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x _
-      have hSFk_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-          ((iteratedCovGrad (I := I) g₀ 1 1 k
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-              (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) :=
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + k) x _
-      have hfk : (Module.finrank ℝ E : ℝ) ^ k ≤ (Module.finrank ℝ E : ℝ) ^ m :=
-        pow_le_pow_right₀ (by
-          have : Module.finrank ℝ E ≠ 0 := NeZero.ne _
-          exact_mod_cast Nat.one_le_iff_ne_zero.mpr this) hkm
-      calc (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-                ((iteratedCovGrad (I := I) g₀ 1 1 k
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-                    (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
-          ≤ (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-                ((iteratedCovGrad (I := I) g₀ 1 1 k
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-                    (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) := by
-            apply mul_le_mul_of_nonneg_right _ hSFk_nn
-            apply mul_le_mul_of_nonneg_right _ hTk_nn
-            exact mul_le_mul_of_nonneg_left hfk (by positivity)
-        _ = 4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m *
-              (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) *
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-                  ((iteratedCovGrad (I := I) g₀ 1 1 k
-                    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-                      (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) := by
-            exact mul_assoc _ _ _
-    have hStep : (Module.finrank ℝ E : ℝ) ^ (m + 1) * SF0 *
-          ((m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
-            (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-                ((iteratedCovGrad (I := I) g₀ 1 1 k
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-                    (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x))
-        ≤ (Module.finrank ℝ E : ℝ) ^ (m + 1) *
-            ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2) *
-            ((m : ℝ) + 1) * 4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m * S := by
-      have hSnn : 0 ≤ S := by
-        rw [hSdef]
-        apply Finset.sum_nonneg
-        intro k _
-        exact mul_nonneg
-          (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x _)
-          (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + k) x _)
-      have h1 : (Module.finrank ℝ E : ℝ) ^ (m + 1) * SF0 *
-            ((m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
-              (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
-                riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
-                  ((iteratedCovGrad (I := I) g₀ 1 1 k
-                    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-                      (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x))
-          ≤ (Module.finrank ℝ E : ℝ) ^ (m + 1) *
-              ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2) *
-              (((m : ℝ) + 1) * (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m * S)) := by
-        have hle1 : (Module.finrank ℝ E : ℝ) ^ (m + 1) * SF0 ≤
-            (Module.finrank ℝ E : ℝ) ^ (m + 1) *
-              ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2) :=
-          mul_le_mul_of_nonneg_left (by rw [hSF0] at hbase ⊢; exact hbase) (by positivity)
-        refine mul_le_mul hle1 hsumbnd ?_ (by positivity)
-        apply mul_nonneg (by positivity)
-        apply Finset.sum_nonneg
-        intro k _
-        refine mul_nonneg (mul_nonneg (by positivity)
-          (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x _)) ?_
-        exact riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + k) x _
-      refine le_trans h1 (le_of_eq ?_)
-      simp only [mul_assoc]
-    refine le_trans hStep (le_of_eq ?_)
-    rw [hSdef]
+      have hkm : k ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
+      calc
+        (4 ^ (m + 1) * d ^ k * G ((m - k) + 1)) * F k ≤
+            (4 ^ (m + 1) * d ^ m * G ((m - k) + 1)) * F k :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hd hkm) h4) (hG _)) (hF _)
+        _ = (4 ^ (m + 1) * d ^ m) * (G ((m - k) + 1) * F k) := mul_assoc _ _ _
+    have hleft := mul_le_mul_of_nonneg_left hbase (pow_nonneg hd0 (m + 1))
+    have hright := mul_le_mul_of_nonneg_left hsum hm
+    have hsum0 : 0 ≤ (m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
+        (4 ^ (m + 1) * d ^ k * G ((m - k) + 1)) * F k :=
+      mul_nonneg hm (Finset.sum_nonneg (fun k _ =>
+        mul_nonneg (mul_nonneg (mul_nonneg h4 (pow_nonneg hd0 _)) (hG _)) (hF _)))
+    calc
+      _ ≤ (d ^ (m + 1) * a) * (((m : ℝ) + 1) * ((4 ^ (m + 1) * d ^ m) *
+          ∑ k ∈ Finset.range (m + 1), G ((m - k) + 1) * F k)) :=
+        mul_le_mul hleft hright hsum0 (mul_nonneg (pow_nonneg hd0 _) ha)
+      _ = _ := by ring
+  let d : ℝ := Module.finrank ℝ E
+  let a : ℝ := d ^ 2 * (1 / (1 - δ₀)) ^ 2
+  have hd : 1 ≤ d := by
+    change (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ)
+    exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Module.finrank ℝ E))
+  have hd0 : 0 ≤ d := zero_le_one.trans hd
+  have ha : 0 ≤ a := mul_nonneg (sq_nonneg _) (sq_nonneg _)
+  refine ⟨a, fun m => d ^ (m + 1) * a * ((m : ℝ) + 1) * 4 ^ (m + 1) * d ^ m,
+    ha, fun m => ?_, ?_⟩
+  · exact mul_nonneg
+      (mul_nonneg
+        (mul_nonneg (mul_nonneg (pow_nonneg hd0 _) ha)
+          (add_nonneg (Nat.cast_nonneg _) zero_le_one)) (pow_nonneg (by norm_num) _))
+      (pow_nonneg hd0 _)
+  · intro g₀ g₁ T htie δ hδ_le hδ0 hbound x
+    let F : ℕ → ℝ := fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + j) x
+      ((iteratedCovGrad (I := I) g₀ 1 1 j
+        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
+    let G : ℕ → ℝ := fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+      ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)
+    have hF : ∀ j, 0 ≤ F j := fun j =>
+      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + j) x _
+    have hG : ∀ j, 0 ≤ G j := fun j =>
+      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
+    have hbase : F 0 ≤ a := by
+      dsimp only [F]
+      rw [iteratedCovGrad_zero]
+      exact riemannianFiberNormSq_slotInsertFULL_zero_le (I := I) (M := M) g₀
+        (hδ0.trans hδ_le) hδ₀ g₁ T htie hδ_le hδ0 hbound x
+    refine ⟨hbase, ?_⟩
+    intro m
+    exact (riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
+      (I := I) (M := M) g₀ g₁ T htie m x).trans
+      (scalar_bound d a hd ha F G hF hG hbase m)
 
 omit [SigmaCompactSpace M] in
 theorem invDiff_zero_uniform
