@@ -63,7 +63,8 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
   set D : ℝ → ℝ := fun t => (1 - τ * X t) ^ 2 + τ ^ 2 * Y t ^ 2 with hD
   have hX0 : X 0 = (σ.rotOne z).re := by rw [hX]; simp only; rw [← hrot 0, hγ0]
   have hY0 : Y 0 = -σ.wallTwo z := by
-    rw [hY]; simp only; rw [← hrot 0, hγ0, σ.rotOne_im]
+    rw [hY]; simp only; rw [← hrot 0, hγ0,
+      show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm]
   have hDpos : ∀ t, 0 < D t := by
     intro t
     have h := σ.one_sub_t_rot_pos hθ (hγim t)
@@ -134,8 +135,9 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
     rw [← discTwo, hμ t]
   have hDN : D 0 - N 0 = (1 - ‖σ.discOne z‖ ^ 2) * (1 - τ ^ 2) := by
     have hr : ‖σ.discOne z‖ ^ 2 = X 0 ^ 2 + Y 0 ^ 2 := by
-      rw [hX0, show Y 0 = (σ.rotOne z).im by rw [hY0, σ.rotOne_im], ← σ.norm_rotOne,
-        Complex.sq_norm, normSq_apply]
+      rw [hX0, show Y 0 = (σ.rotOne z).im by
+          rw [hY0, show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm],
+        ← σ.norm_rotOne, Complex.sq_norm, normSq_apply]
       ring
     rw [hr]
     simp only [hD, hN]

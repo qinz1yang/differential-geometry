@@ -223,9 +223,6 @@ theorem conj_centre_ne {z : ℂ} (hz : 0 < z.im) : conj z - σ.centre ≠ 0 := b
   simp at this
   linarith
 
-theorem refl_two_sub (z : ℂ) : σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) := by
-  simp [ConeShape.refl]
-
 theorem refl_two_im {z : ℂ} (hz : 0 < z.im) :
     (σ.refl 2 z).im = z.im / (16 * normSq (z - σ.centre)) := by
   have h1 := σ.conj_centre_ne hz
@@ -233,7 +230,8 @@ theorem refl_two_im {z : ℂ} (hz : 0 < z.im) :
     rw [show conj z - σ.centre = conj (z - σ.centre) by simp, Complex.normSq_conj]
   have hn : normSq (z - σ.centre) ≠ 0 := normSq_eq_zero.not.2 (σ.centre_ne hz)
   have e : (σ.refl 2 z).im = (σ.refl 2 z - σ.centre).im := by simp
-  rw [e, refl_two_sub, div_im, hc]
+  rw [e, show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+    add_sub_cancel_left _ _, div_im, hc]
   simp
   field_simp
 
@@ -253,8 +251,13 @@ theorem refl_refl {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : σ.refl i (σ.refl i z
   · change σ.refl 2 (σ.refl 2 z) = z
     have h2 := σ.centre_ne hz
     have e : σ.refl 2 (σ.refl 2 z) - σ.centre = z - σ.centre := by
-      rw [refl_two_sub, show conj (σ.refl 2 z) - σ.centre = conj (σ.refl 2 z - σ.centre) by simp,
-        refl_two_sub, map_div₀, map_div₀, map_sub, Complex.conj_conj, Complex.conj_ofReal]
+      rw [show σ.refl 2 (σ.refl 2 z) - σ.centre =
+            1 / 16 / (conj (σ.refl 2 z) - σ.centre) from
+          add_sub_cancel_left _ _,
+        show conj (σ.refl 2 z) - σ.centre = conj (σ.refl 2 z - σ.centre) by simp,
+        show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+          add_sub_cancel_left _ _, map_div₀, map_div₀, map_sub, Complex.conj_conj,
+        Complex.conj_ofReal]
       simp only [map_one, map_ofNat]
       field_simp
     exact sub_left_injective e
@@ -282,7 +285,8 @@ theorem refl_of_wallSide_eq_zero {z : ℂ} (hz : 0 < z.im) {i : Fin 3}
       rw [show conj z - σ.centre = conj (z - σ.centre) by simp, mul_comm, Complex.mul_conj, hw']
       norm_num
     have e : σ.refl 2 z - σ.centre = z - σ.centre := by
-      rw [refl_two_sub, key, mul_div_cancel_left₀ _ h1]
+      rw [show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+          add_sub_cancel_left _ _, key, mul_div_cancel_left₀ _ h1]
     exact sub_left_injective e
 
 theorem wallSide_refl_zero (z : ℂ) : σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z := by
@@ -297,7 +301,9 @@ theorem wallSide_refl_two {z : ℂ} (hz : 0 < z.im) :
   have hc : normSq (conj z - σ.centre) = normSq (z - σ.centre) := by
     rw [show conj z - σ.centre = conj (z - σ.centre) by simp, Complex.normSq_conj]
   have hn : normSq (z - σ.centre) ≠ 0 := normSq_eq_zero.not.2 (σ.centre_ne hz)
-  rw [wallSide_two_eq, wallSide_two_eq, refl_two_sub, map_div₀, hc]
+  rw [wallSide_two_eq, wallSide_two_eq,
+    show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+      add_sub_cancel_left _ _, map_div₀, hc]
   simp
   field_simp
 

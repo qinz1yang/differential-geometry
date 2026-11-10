@@ -39,9 +39,6 @@ theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖σ.discOne z‖ := by
   rw [rotOne, norm_mul, show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
     _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
-theorem rotOne_im (z : ℂ) : (σ.rotOne z).im = -σ.wallTwo z := by
-  rw [wallTwo, rotOne, neg_neg]
-
 theorem norm_discTwo_lt_one (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) : ‖σ.discTwo z‖ < 1 :=
   norm_coneDisc_lt_one (σ.vertexTwo_im_pos hθ) hz
 
@@ -119,10 +116,11 @@ theorem etaOne_mul_etaTwoC_sub (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
     rw [← σ.norm_rotOne, Complex.sq_norm, normSq_apply]; ring
   have hbr := bracket_identity ‖σ.discOne z‖ ‖σ.discTwo z‖ σ.tCone (σ.rotOne z).re
     (σ.rotOne z).im hr (σ.moebius_rel hθ hz.1) hz.2.1 (σ.one_sub_t_rot_pos hθ hz.1) hz.2.2
-  rw [σ.rotOne_im, neg_sq] at hbr
+  rw [show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, neg_sq] at hbr
   change σ.vertexOne.im * (1 + ‖σ.discOne z‖) / (1 - ‖σ.discOne z‖) *
     (σ.vertexTwo.im * (1 + ‖σ.discTwo z‖) / (1 - ‖σ.discTwo z‖)) - σ.constK = _
-  rw [hK, ← tCone, hprod, hbr, cofTwoC, σ.rotOne_im, neg_sq]
+  rw [hK, ← tCone, hprod, hbr, cofTwoC,
+    show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, neg_sq]
   ring
 
 theorem mu_add_pos_of_im_ne (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hY : σ.wallTwo z ≠ 0) :
@@ -136,7 +134,9 @@ theorem mu_add_pos_of_im_ne (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hY :
   set μ := ‖σ.discTwo z‖
   set t := σ.tCone
   have hY2 : 0 < Y ^ 2 := by
-    have : Y ≠ 0 := by rw [show Y = -σ.wallTwo z from σ.rotOne_im z]; exact neg_ne_zero.2 hY
+    have : Y ≠ 0 := by
+      rw [show Y = -σ.wallTwo z from (neg_neg _).symm]
+      exact neg_ne_zero.2 hY
     positivity
   have hX : X ≤ 1 := by
     have := Complex.re_le_norm (σ.rotOne z)
@@ -230,8 +230,10 @@ theorem etaTwoC_refl_two {z : ℂ} (hz : 0 < z.im) :
   rw [← discTwo, ← discTwo, σ.norm_discTwo_refl_two hz]
 
 theorem wallTwo_refl_two {z : ℂ} (hz : 0 < z.im) : σ.wallTwo (σ.refl 2 z) = -σ.wallTwo z := by
-  rw [← neg_neg (σ.wallTwo (σ.refl 2 z)), ← σ.rotOne_im, σ.rotOne_refl_two hz, conj_im,
-    σ.rotOne_im, neg_neg]
+  rw [← neg_neg (σ.wallTwo (σ.refl 2 z)),
+    show -σ.wallTwo (σ.refl 2 z) = (σ.rotOne (σ.refl 2 z)).im from
+      ((neg_neg _).symm).symm, σ.rotOne_refl_two hz, conj_im,
+    show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, neg_neg]
 
 theorem cofTwoC_refl_two {z : ℂ} (hz : 0 < z.im) :
     σ.cofTwoC (σ.refl 2 z) = σ.cofTwoC z := by

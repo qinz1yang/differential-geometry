@@ -43,10 +43,6 @@ variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
   (hmatch : ∀ t, ∀ x ∈ closedBall (0 : E3) 2,
     Ψ (c t x) = solidTubeFill (φ t) (Θ t (Y.solidChart t x)))
 
-theorem cast_side (j : Fin X.B.sphereCount) : j = Fin.cast X.h2.symm (Fin.cast X.h2 j) := by
-  ext
-  rfl
-
 theorem plug_cast_side (j : Fin Y.cut.B.sphereCount) :
     j = Fin.cast Y.cut.h2.symm (Fin.cast Y.cut.h2 j) := by
   ext
@@ -56,7 +52,8 @@ include hball h3 hφd hmatch in
 theorem mem_plugCap_of_placedMap_mem_cap {x : Y.cut.Q.Carrier} {j : Fin X.B.sphereCount}
     (hx : Y.placedMap Ψ φ Θ x ∈ range (X.capping.cap j)) :
     x ∈ ⋃ i, range (Y.cut.capping.cap i) := by
-  rw [cast_side j] at hx
+  rw [show j = Fin.cast X.h2.symm (Fin.cast X.h2 j) from
+    (Fin.cast_cast X.h2 X.h2.symm).symm] at hx
   set t := Fin.cast X.h2 j
   have hmem : Y.placedMap Ψ φ Θ x ∈ c t '' ball 0 1 := by
     rw [hball t]

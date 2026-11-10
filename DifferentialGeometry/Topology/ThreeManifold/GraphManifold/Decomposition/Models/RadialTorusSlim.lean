@@ -44,8 +44,6 @@ instance slimCompact : CompactSpace slimSet :=
     (isClosed_le (bandDefiner_smooth (-(1 / 2 : ℝ)) (-(1 / 4 : ℝ))).continuous
       continuous_const).isCompact
 
-instance slimSecondCountable : SecondCountableTopology slimSet := inferInstance
-
 private theorem slimSet_height_bounds (p : slimSet) :
     -(1 / 2 : ℝ) ≤ cliffordHeight p.val ∧ cliffordHeight p.val ≤ -(1 / 4 : ℝ) :=
   (bandDefiner_nonpos_iff (by norm_num)).mp p.property

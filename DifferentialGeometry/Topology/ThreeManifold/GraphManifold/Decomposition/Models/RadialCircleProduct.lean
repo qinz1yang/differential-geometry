@@ -166,10 +166,6 @@ theorem radialCircleProjection_height (p : radialCircleDomain) :
     height p.val = 1 - 2 * ‖(radialCircleProjection p).val.val‖ ^ 2 :=
   radialLoop_height (radialCircleToLoop p)
 
-theorem radialCircleProjection_complex (p : radialCircleDomain) :
-    modelPlaneComplex (radialCircleProjection p).val.val = sphereSecond p.val.val :=
-  modelPlaneComplex.apply_symm_apply _
-
 theorem radialCircleProduct_meridian (p : radialCircleDomain) :
     (radialCircleProduct p).2 = unitOf (sphereFirst p.val.val) := rfl
 

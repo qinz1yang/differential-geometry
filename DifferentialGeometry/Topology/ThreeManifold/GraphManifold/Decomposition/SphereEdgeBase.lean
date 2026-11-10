@@ -188,10 +188,6 @@ def edgeBasePoint (b : Bool) (t : ℝ) (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     rw [ContinuousLinearEquiv.symm_apply_apply]
     exact shift_mem_edgeBaseReal b ht⟩
 
-theorem edgeBaseCoord_basePoint (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
-    edgeBaseCoord (edgeBasePoint b t ht) = t + edgeShift b :=
-  edgeLineEquiv.symm_apply_apply _
-
 theorem edgeShift_eq_iff {b b' : Bool} {t t' : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2))
     (ht' : t' ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
     t + edgeShift b = t' + edgeShift b' ↔ b = b' ∧ t = t' := by

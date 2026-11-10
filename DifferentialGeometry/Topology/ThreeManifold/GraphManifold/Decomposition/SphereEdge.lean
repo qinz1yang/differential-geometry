@@ -32,7 +32,7 @@ def edgeInterval (b : Bool) (t : Icc (0 : ℝ) 1) : edgeBaseOpens :=
 
 theorem edgeBaseCoord_interval (b : Bool) (t : Icc (0 : ℝ) 1) :
     edgeBaseCoord (edgeInterval b t) = t.val + edgeShift b :=
-  edgeBaseCoord_basePoint b _
+  edgeLineEquiv.symm_apply_apply (t.val + edgeShift b)
 
 theorem edgeBase_ext {c c' : edgeBaseOpens} (h : edgeBaseCoord c = edgeBaseCoord c') : c = c' :=
   Subtype.ext (edgeLineEquiv.symm.injective h)

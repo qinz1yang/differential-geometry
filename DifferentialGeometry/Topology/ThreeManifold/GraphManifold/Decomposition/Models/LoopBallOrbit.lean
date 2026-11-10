@@ -79,7 +79,9 @@ theorem loopBallRotation_first {x : EuclideanSpace ℝ (Fin 3)}
   have hθ : ‖planeOfCircle θ‖ = 1 := by simp [planeOfCircle]
   simp only [norm_smul, hθ, mul_one,
     Real.norm_of_nonneg (norm_nonneg _)]
-  rw [modelFirst, map_smul, map_smul, modelPlaneComplex_planeOfCircle, smul_smul, smul_smul]
+  rw [modelFirst, map_smul, map_smul,
+    show modelPlaneComplex (planeOfCircle θ) = (θ : ℂ) from
+      LinearIsometryEquiv.symm_apply_apply _ _, smul_smul, smul_smul]
   rfl
 
 theorem loopBallRotation_second {x : EuclideanSpace ℝ (Fin 3)}

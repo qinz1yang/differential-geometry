@@ -108,8 +108,6 @@ theorem sphereCapQuotientMap_eq_iff (x y : SphereCapCut B) :
     B.sphereCapQuotientMap x = B.sphereCapQuotientMap y ↔ B.sphereCapGluing.rel x y :=
   Quotient.eq'
 
-instance sphereCapQuotientCompact : CompactSpace B.SphereCapQuotient := inferInstance
-
 instance sphereCapQuotientHausdorff : T2Space B.SphereCapQuotient := inferInstance
 
 theorem sphereCapGluing_attaching (i : Fin B.sphereCount) (z : ClosureSphere.{u}) :

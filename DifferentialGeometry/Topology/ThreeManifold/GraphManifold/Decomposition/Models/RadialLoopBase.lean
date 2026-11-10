@@ -57,7 +57,10 @@ theorem radialLoopBase_norm (c : Circle) : ‖(radialLoopBase c).val.val‖ ^ 2 
 
 theorem radialLoopBase_complex (c : Circle) :
     modelPlaneComplex (radialLoopBase c).val.val = seamSecond (-(1 / 2 : ℝ)) • (c : ℂ) := by
-  rw [radialLoopBase, radialCircleProjection_complex]
+  rw [radialLoopBase,
+    show modelPlaneComplex (radialCircleProjection (radialLoopPoint c)).val.val =
+        sphereSecond (radialLoopPoint c).val.val from
+      modelPlaneComplex.apply_symm_apply _]
   change sphereSecond (cliffordSeamMap ((1, c), -(1 / 2 : ℝ))) = _
   exact sphereSecond_cliffordSeamMap _
 

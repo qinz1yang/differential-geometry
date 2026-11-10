@@ -78,7 +78,7 @@ theorem circleRegion_eq (Z : ZeroDomains Wc) :
   constructor
   · rintro ⟨hx, hc⟩
     have hq : modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val =
-        sphereSecond x.val := RadialBand.radialCircleProjection_complex ⟨x, hx⟩
+        sphereSecond x.val := modelPlaneComplex.apply_symm_apply _
     change 5 / 8 ≤ ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
       ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
       (modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5 at hc
@@ -92,7 +92,7 @@ theorem circleRegion_eq (Z : ZeroDomains Wc) :
       constructor <;> linarith only [hl, hh]
     refine ⟨hx, ?_⟩
     have hq : modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val =
-        sphereSecond x.val := RadialBand.radialCircleProjection_complex ⟨x, hx⟩
+        sphereSecond x.val := modelPlaneComplex.apply_symm_apply _
     have hn := norm_second_sq x
     change 5 / 8 ≤ ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
       ‖modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧

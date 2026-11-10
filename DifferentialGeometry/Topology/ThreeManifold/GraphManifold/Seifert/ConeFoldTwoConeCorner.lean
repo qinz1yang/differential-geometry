@@ -101,7 +101,8 @@ theorem mem_domTwoC_of_mem_triangle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ �
   refine ⟨hz.1, hd2.2, ?_⟩
   by_cases hw : σ.wallTwo z = 0
   · have hv2 := σ.vertexTwo_im_pos hθ
-    have hY : (σ.rotOne z).im = 0 := by rw [σ.rotOne_im, hw, neg_zero]
+    have hY : (σ.rotOne z).im = 0 := by
+      rw [show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, hw, neg_zero]
     have hm := σ.discTwo_moebius hθ hz.1
     have hd := σ.one_sub_t_rot_pos hθ hz.1
     set X := (σ.rotOne z).re with hX

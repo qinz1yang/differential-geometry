@@ -203,18 +203,16 @@ def fillingSolidBasisChange (n : ℤ) :
 def fillingDiscBoundary (t : Circle) : UnitDisc.{0} :=
   ULift.up ⟨(t : ℂ), by change ‖(t : ℂ)‖ ^ 2 ≤ 1; simp⟩
 
-theorem fillingSolidBasisChange_boundary (n : ℤ) (t v : Circle) :
-    fillingSolidBasisChange n (fillingDiscBoundary t, v) =
-      (fillingDiscBoundary (v ^ n * t), v) := by
-  apply Prod.ext
-  · apply ULift.ext
-    apply Subtype.ext
-    exact Circle.coe_mul (v ^ n) t
-  · rfl
-
 theorem fillingSolidBasisChange_meridian (n : ℤ) (t : Circle) :
     fillingSolidBasisChange n (fillingDiscBoundary t, 1) = (fillingDiscBoundary t, 1) := by
-  rw [fillingSolidBasisChange_boundary, one_zpow, one_mul]
+  have hb : fillingSolidBasisChange n (fillingDiscBoundary t, 1) =
+      (fillingDiscBoundary (1 ^ n * t), 1) := by
+    apply Prod.ext
+    · apply ULift.ext
+      apply Subtype.ext
+      exact Circle.coe_mul (1 ^ n) t
+    · rfl
+  rw [hb, one_zpow, one_mul]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
@@ -393,7 +391,14 @@ theorem exists_linearSolidExtension_of_meridianStabilizer (A : GL (Fin 2) ℤ)
   let J := Diffeomorph.refl (𝓡 1) Circle ∞
   rcases h00 with h00 | h00 <;> rcases h11 with h11 | h11
   · refine ⟨fillingSolidBasisChange (A.val 0 1), fun t v => ?_⟩
-    rw [fillingSolidBasisChange_boundary, mul_comm]
+    have hb : fillingSolidBasisChange (A.val 0 1) (fillingDiscBoundary t, v) =
+        (fillingDiscBoundary (v ^ A.val 0 1 * t), v) := by
+      apply Prod.ext
+      · apply ULift.ext
+        apply Subtype.ext
+        exact Circle.coe_mul (v ^ A.val 0 1) t
+      · rfl
+    rw [hb, mul_comm]
     change (fillingDiscBoundary (t * v ^ A.val 0 1), v) =
       (fillingDiscBoundary (t ^ A.val 0 0 * v ^ A.val 0 1),
         t ^ A.val 1 0 * v ^ A.val 1 1)
@@ -402,7 +407,14 @@ theorem exists_linearSolidExtension_of_meridianStabilizer (A : GL (Fin 2) ℤ)
       (I.prodCongr fillingCircleInv), fun t v => ?_⟩
     change (I.prodCongr fillingCircleInv) (fillingSolidBasisChange (A.val 0 1)
       (fillingDiscBoundary t, v)) = _
-    rw [fillingSolidBasisChange_boundary, mul_comm]
+    have hb : fillingSolidBasisChange (A.val 0 1) (fillingDiscBoundary t, v) =
+        (fillingDiscBoundary (v ^ A.val 0 1 * t), v) := by
+      apply Prod.ext
+      · apply ULift.ext
+        apply Subtype.ext
+        exact Circle.coe_mul (v ^ A.val 0 1) t
+      · rfl
+    rw [hb, mul_comm]
     change (fillingDiscBoundary (t * v ^ A.val 0 1), v⁻¹) =
       (fillingDiscBoundary (t ^ A.val 0 0 * v ^ A.val 0 1),
         t ^ A.val 1 0 * v ^ A.val 1 1)
@@ -411,7 +423,14 @@ theorem exists_linearSolidExtension_of_meridianStabilizer (A : GL (Fin 2) ℤ)
       (fillingSolidBasisChange (A.val 0 1)), fun t v => ?_⟩
     change fillingSolidBasisChange (A.val 0 1)
       (fillingDiscConjDiffeomorph (fillingDiscBoundary t), v) = _
-    rw [fillingDiscConj_boundary, fillingSolidBasisChange_boundary, mul_comm]
+    have hb : fillingSolidBasisChange (A.val 0 1) (fillingDiscBoundary t⁻¹, v) =
+        (fillingDiscBoundary (v ^ A.val 0 1 * t⁻¹), v) := by
+      apply Prod.ext
+      · apply ULift.ext
+        apply Subtype.ext
+        exact Circle.coe_mul (v ^ A.val 0 1) t⁻¹
+      · rfl
+    rw [fillingDiscConj_boundary, hb, mul_comm]
     change (fillingDiscBoundary (t⁻¹ * v ^ A.val 0 1), v) =
       (fillingDiscBoundary (t ^ A.val 0 0 * v ^ A.val 0 1),
         t ^ A.val 1 0 * v ^ A.val 1 1)
@@ -420,7 +439,14 @@ theorem exists_linearSolidExtension_of_meridianStabilizer (A : GL (Fin 2) ℤ)
       (fillingSolidBasisChange (A.val 0 1))).trans (I.prodCongr fillingCircleInv), fun t v => ?_⟩
     change (I.prodCongr fillingCircleInv) (fillingSolidBasisChange (A.val 0 1)
       (fillingDiscConjDiffeomorph (fillingDiscBoundary t), v)) = _
-    rw [fillingDiscConj_boundary, fillingSolidBasisChange_boundary, mul_comm]
+    have hb : fillingSolidBasisChange (A.val 0 1) (fillingDiscBoundary t⁻¹, v) =
+        (fillingDiscBoundary (v ^ A.val 0 1 * t⁻¹), v) := by
+      apply Prod.ext
+      · apply ULift.ext
+        apply Subtype.ext
+        exact Circle.coe_mul (v ^ A.val 0 1) t⁻¹
+      · rfl
+    rw [fillingDiscConj_boundary, hb, mul_comm]
     change (fillingDiscBoundary (t⁻¹ * v ^ A.val 0 1), v⁻¹) =
       (fillingDiscBoundary (t ^ A.val 0 0 * v ^ A.val 0 1),
         t ^ A.val 1 0 * v ^ A.val 1 1)

@@ -72,7 +72,7 @@ theorem sphereStrongCertificate_vertex (k : Fin 3) :
 theorem sphereStrongCertificate_handleEnd (h : Fin 2) (b : Bool) :
     sphereVertexModelLinkW.index (sphereStrongCertificate.1.handleEnd h b) =
       sphereJointAdaptedEdgeRimData.labelled.handleEndOwner h b :=
-  sphereHandleEnd_index h b
+  Equiv.apply_symm_apply _ _
 
 theorem sphere_exists_arcLayer :
     Nonempty (ArcLayer sphereW sphereJointAdaptedEdgeRimData.edges sphereJointAdaptedEdgeRimData.circ

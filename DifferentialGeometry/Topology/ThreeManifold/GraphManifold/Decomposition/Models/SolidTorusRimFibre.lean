@@ -36,14 +36,16 @@ theorem mem_fibre {c : rows.circle.Base} {x : Wc.Carrier} :
     refine ⟨hy', ?_⟩
     have h1 : (RadialBand.radialCircleProjection ⟨y.val, hy'⟩) = c.1 :=
       congrArg Subtype.val hy
-    have h2 := RadialBand.radialCircleProjection_complex ⟨y.val, hy'⟩
+    have h2 : modelPlaneComplex (RadialBand.radialCircleProjection ⟨y.val, hy'⟩).val.val =
+        sphereSecond ((⟨y.val, hy'⟩ : RadialBand.radialCircleDomain)).val.val := modelPlaneComplex.apply_symm_apply _
     rw [h1] at h2
     exact h2.symm
   · rintro ⟨hx, hs⟩
     refine ⟨⟨x, (stageGeometry ballZeroDomainsL).circle.mem_restrictParent_of hx
       trivial⟩, ?_, rfl⟩
     refine Subtype.ext (Subtype.ext (Subtype.ext (modelPlaneComplex.injective ?_)))
-    have h2 := RadialBand.radialCircleProjection_complex ⟨x, hx⟩
+    have h2 : modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val =
+        sphereSecond ((⟨x, hx⟩ : RadialBand.radialCircleDomain)).val.val := modelPlaneComplex.apply_symm_apply _
     change modelPlaneComplex (RadialBand.radialCircleProjection ⟨x, hx⟩).val.val =
       modelPlaneComplex c.1.val.val
     rw [h2]
@@ -66,7 +68,10 @@ theorem fibre_re (c : rows.circle.Base) (x : Wc.Carrier)
 theorem fibre_nonempty (c : rows.circle.Base) : ∃ x, x ∈ rows.circle.fibre c :=
   ⟨(RadialBand.radialFibrePoint c.1).val, mem_fibre.2
     ⟨(RadialBand.radialFibrePoint c.1).2, by
-      have h2 := RadialBand.radialCircleProjection_complex (RadialBand.radialFibrePoint c.1)
+      have h2 : modelPlaneComplex
+          (RadialBand.radialCircleProjection (RadialBand.radialFibrePoint c.1)).val.val =
+          sphereSecond (RadialBand.radialFibrePoint c.1).val.val :=
+        modelPlaneComplex.apply_symm_apply _
       have h3 := congrArg (fun b : RadialBand.radialCircleBase => modelPlaneComplex b.val.val)
         (RadialBand.radialFibrePoint_projection c.1)
       exact h2.symm.trans h3⟩⟩

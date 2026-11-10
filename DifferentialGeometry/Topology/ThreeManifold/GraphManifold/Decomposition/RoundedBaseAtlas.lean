@@ -16,12 +16,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem locallyConnectedSpace_euclideanHalfSpace_of_neZero (n : ℕ) [NeZero n] :
-    LocallyConnectedSpace (EuclideanHalfSpace n) := by
-  have : LocallyPathConnectedSpace (range (𝓡∂ n)) :=
-    (𝓡∂ n).convex_range.locallyPathConnectedSpace
-  exact (𝓡∂ n).isClosedEmbedding.isEmbedding.toHomeomorph.locallyConnectedSpace
-
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}} (R : CircleRegion W)
@@ -42,9 +36,8 @@ instance roundedBase_isManifold : IsManifold (𝓡∂ 2) ∞ R.roundedBase :=
 instance roundedBase_compactSpace : CompactSpace R.roundedBase :=
   isCompact_iff_compactSpace.mp R.rounded_compact
 
-instance roundedBase_locallyConnectedSpace : LocallyConnectedSpace R.roundedBase := by
-  have := locallyConnectedSpace_euclideanHalfSpace_of_neZero 2
-  exact ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 2) R.roundedBase
+instance roundedBase_locallyConnectedSpace : LocallyConnectedSpace R.roundedBase :=
+  ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 2) R.roundedBase
 
 theorem rounding_le_zero_of_mem (b : R.roundedBase) : R.rounding b ≤ 0 :=
   b.2

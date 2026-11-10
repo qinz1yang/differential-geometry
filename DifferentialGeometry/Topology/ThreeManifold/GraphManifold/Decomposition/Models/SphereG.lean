@@ -142,11 +142,6 @@ theorem sphereCertificate_endOfHandle_eq_labelled_endOfCorner (h : Fin sphereAda
   rw [← sphereAdapted.components_eq]
   exact sphereAdapted.labelled.handleEnd_eq_endOfCorner h b
 
-theorem sphereCertificate_owner (h : Fin sphereAdapted.edges.handleCount) (b : Bool) :
-    sphereVertexLink.index (sphereCertificate.1.handleEnd h b) =
-      sphereAdapted.labelled.handleEndOwner h b :=
-  sphereVertexLink.index.apply_symm_apply _
-
 theorem sphereCertificate_rimProduct : sphereCertificate.1.RimProduct :=
   sphereCertificate.2
 

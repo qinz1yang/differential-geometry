@@ -54,7 +54,9 @@ theorem spherePreparedRimRegionLayer :
       sphereJointPreparedAdaptedEdgeRimData.rims :=
   rimRegionLayer_of_adaptedEdgeRim (spherePreparedGraphManifoldRows sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
-    sphereVertexModelLinkW sphereHandleEndLayer sphereHandleEnd_index
+    sphereVertexModelLinkW sphereHandleEndLayer
+    (fun h b => Equiv.apply_symm_apply _
+      (sphereJointPreparedAdaptedEdgeRimData.labelled.handleEndOwner h b))
 
 theorem sphere_prepared_cover_vertical_protection :
     CoverLayer sphereW sphereVertexLayer sphereJointPreparedAdaptedEdgeRimData.edges

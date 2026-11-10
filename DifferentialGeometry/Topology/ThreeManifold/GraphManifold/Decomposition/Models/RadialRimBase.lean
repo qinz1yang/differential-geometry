@@ -61,7 +61,10 @@ theorem radialRimBase_norm (c : Circle) : ‖(radialRimBase c).val.val‖ ^ 2 = 
 
 theorem radialRimBase_complex (c : Circle) :
     modelPlaneComplex (radialRimBase c).val.val = seamSecond (-(3 / 4 : ℝ)) • (c : ℂ) := by
-  rw [radialRimBase, radialCircleProjection_complex]
+  rw [radialRimBase,
+    show modelPlaneComplex (radialCircleProjection (radialRimPoint c)).val.val =
+        sphereSecond (radialRimPoint c).val.val from
+      modelPlaneComplex.apply_symm_apply _]
   change sphereSecond (cliffordSeamMap ((1, c), -(3 / 4 : ℝ))) = _
   exact sphereSecond_cliffordSeamMap _
 
@@ -81,7 +84,9 @@ theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
     have ht : height p.val = -(3 / 4 : ℝ) := hh.trans (by norm_num)
     refine ⟨ht, ?_⟩
     change unitOf (sphereSecond p.val.val) = c
-    have hz := radialCircleProjection_complex p
+    have hz : modelPlaneComplex (radialCircleProjection p).val.val =
+        sphereSecond p.val.val :=
+      modelPlaneComplex.apply_symm_apply _
     rw [hp, radialRimBase_complex] at hz
     rw [← hz]
     exact unitOf_smul (seamSecond_pos (by norm_num)) _
@@ -94,7 +99,9 @@ theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
     apply Subtype.ext
     apply Subtype.ext
     apply modelPlaneComplex.injective
-    rw [radialCircleProjection_complex, radialRimBase_complex]
+    rw [show modelPlaneComplex (radialCircleProjection p).val.val =
+        sphereSecond p.val.val from modelPlaneComplex.apply_symm_apply _,
+      radialRimBase_complex]
     rw [hn]
     rw [← hc]
     change sphereSecond p.val.val = ‖sphereSecond p.val.val‖ •

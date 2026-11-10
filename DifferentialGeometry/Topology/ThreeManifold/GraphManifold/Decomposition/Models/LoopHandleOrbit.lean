@@ -74,7 +74,9 @@ theorem loopHandleRotation_first {y : ModelSpace}
   simp only [loopHandleRotation_norm]
   change modelFirst (zoneRatio (1 / 16) ‖y.1‖ (zoneHeight ‖y.1‖ y.2) •
     (‖y.1‖ • planeOfCircle θ)) = _
-  rw [modelFirst, map_smul, map_smul, modelPlaneComplex_planeOfCircle, smul_smul, smul_smul]
+  rw [modelFirst, map_smul, map_smul,
+    show modelPlaneComplex (planeOfCircle θ) = (θ : ℂ) from
+      LinearIsometryEquiv.symm_apply_apply _ _, smul_smul, smul_smul]
   rfl
 
 theorem loopHandleRotation_second {y : ModelSpace}

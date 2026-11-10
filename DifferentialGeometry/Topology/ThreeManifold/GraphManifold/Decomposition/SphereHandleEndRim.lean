@@ -38,7 +38,7 @@ theorem sphereAdaptedHandleEndLayer_index (h : Fin 2) (b : Bool) :
 theorem sphereAdaptedHandleEndLayer_handleEnd (h : Fin 2) (b : Bool) :
     sphereAdaptedHandleEndLayer.handleEnd h b = sphereHandleEnd h b :=
   sphereVertexModelLinkW.index.injective
-    ((sphereAdaptedHandleEndLayer_index h b).trans (sphereHandleEnd_index h b).symm)
+    ((sphereAdaptedHandleEndLayer_index h b).trans (Equiv.apply_symm_apply _ _).symm)
 
 theorem sphereAdaptedHandleEndLayer_face (h : Fin 2) (b : Bool) :
     sphereFaceLayer.face (sphereAdaptedHandleEndLayer.handleFace h b) =
@@ -60,7 +60,7 @@ theorem sphereAdaptedHandleEndLayer_handleFace (h : Fin 2) (b : Bool) :
       sphereAdaptedHandleEndLayer_face h b⟩
   · refine ⟨?_, sphereLabelFace_face_eq_residualSet h b⟩
     rw [← sphereHandleEnd_eq]
-    exact sphereHandleEnd_index h b
+    exact Equiv.apply_symm_apply _ _
 
 theorem sphere_handleEndLayer_rimRegionLayer :
     ∃ HE : HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
@@ -86,7 +86,8 @@ theorem sphereAdaptedRimRegionLayer :
       sphereJointAdaptedEdgeRimData.circ sphereHandleEndLayer sphereJointAdaptedEdgeRimData.rims :=
   rimRegionLayer_of_labelled (spherePreparedW sphereJunctions) (sphereSafe sphereJunctions)
     sphereJointAdaptedEdgeRimData sphereVertexLayer sphereVertexModelLinkW sphereHandleEndLayer
-    sphereHandleEnd_index
+    (fun h b => Equiv.apply_symm_apply _
+      (sphereJointAdaptedEdgeRimData.labelled.handleEndOwner h b))
 
 theorem sphereAdaptedHandleEndLayer_handleCount :
     sphereJointAdaptedEdgeRimData.edges.handleCount = 2 :=

@@ -84,10 +84,6 @@ theorem sphereTwoLift_ext {b c : SphereTwoLift.{u}} (h₁ : sphereTwoPlane b = s
 def sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) : SphereTwoLift.{u} :=
   ULift.up ⟨planeHeightCoordinates.symm (w, t), planeHeightCoordinates_symm_mem_sphere h⟩
 
-@[simp] theorem sphereTwoPlane_sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) :
-    sphereTwoPlane (sphereTwoOfPair.{u} w t h) = w := by
-  rw [sphereTwoPlane, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
-
 theorem contMDiff_sphereTwoDown : ContMDiff (𝓡 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
     (fun b : SphereTwoLift.{u} => (b.down : EuclideanSpace ℝ (Fin 3))) :=
   contMDiff_coe_sphere.comp
@@ -133,7 +129,9 @@ def hopfMap (p : SphereCarrier.{u}) : SphereTwoLift.{u} :=
 
 @[simp] theorem sphereTwoPlane_hopfMap (p : SphereCarrier.{u}) :
     sphereTwoPlane (hopfMap p) = hopfPlane p :=
-  sphereTwoPlane_sphereTwoOfPair _ _ _
+  congrArg Prod.fst
+    (ContinuousLinearEquiv.apply_symm_apply planeHeightCoordinates
+      (hopfPlane p, cliffordHeight p))
 
 @[simp] theorem sphereTwoHeight_hopfMap (p : SphereCarrier.{u}) :
     sphereTwoHeight (hopfMap p) = cliffordHeight p := by

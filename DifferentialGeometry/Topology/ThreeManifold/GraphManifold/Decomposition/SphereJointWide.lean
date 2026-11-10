@@ -80,10 +80,6 @@ theorem exists_labelFace_of_partitioned {f : Fin 4} (hf : sphereFaceKind f = .pa
 def sphereHandleEnd (h : Fin 2) (b : Bool) : Fin 3 :=
   sphereRowIndex.symm (sphereJointLabelledCompatibility.handleEndOwner h b)
 
-theorem sphereHandleEnd_index (h : Fin 2) (b : Bool) :
-    sphereRowIndex (sphereHandleEnd h b) = sphereJointLabelledCompatibility.handleEndOwner h b :=
-  Equiv.apply_symm_apply _ _
-
 theorem sphereHandleEndOwner_eq (h : Fin 2) (b : Bool) :
     sphereJointLabelledCompatibility.handleEndOwner h b =
       sphereSlimPieces.residualOwner (sphereResidual (edgeEndLabel (h, b))) := by
@@ -183,7 +179,10 @@ theorem circRim_vertex_iff (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (sphereRimLayer.rimChart h b).source) :
     sphereRimLayer.rimChart h b p ∈ (sphereVertexLayer.vertex (sphereHandleEnd h b)).image ↔
       p.2.2 ≤ 0 := by
-  rw [sphereVertexLayer_image_W3, sphereHandleEnd_index]
+  rw [sphereVertexLayer_image_W3,
+    show sphereRowIndex (sphereHandleEnd h b) =
+        sphereJointLabelledCompatibility.handleEndOwner h b from
+      Equiv.apply_symm_apply _ _]
   exact circRim_vertex_side sphereJunctions h b hp
 
 theorem sphereRimRegionLayer :
