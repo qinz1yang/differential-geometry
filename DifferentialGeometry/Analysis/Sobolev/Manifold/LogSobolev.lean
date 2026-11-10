@@ -229,8 +229,10 @@ theorem logSobolev_closed_of_three_le_finrank
     ((n : Real) / 2) * tau * A - ((n : Real) / 2) * Real.log tau +
       ((n : Real) * Real.log C0 + ((n : Real) / 2) * Real.log 2 +
         ((n : Real) / 2) * tauMax - (n : Real) / 2)
-  nlinarith only [hentropyB, hlog_square, hlog_scale, htau_le,
-    mul_nonneg htau0.le hA0, hnR]
+  have hn_half : 0 ≤ (n : Real) / 2 := div_nonneg (Nat.cast_nonneg n) zero_le_two
+  linarith only [hentropyB, mul_le_mul_of_nonneg_left hlog_square hn_half,
+    mul_le_mul_of_nonneg_left hlog_scale hn_half,
+    mul_le_mul_of_nonneg_left htau_le hn_half]
 
 theorem logSobolev_closed
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -275,7 +277,8 @@ theorem logSobolev_closed
   have hcoef : ((3 : Real) / 2) * tau *
         (∫ x, energy x ∂(riemannianVolumeMeasure I M g)) ≤
       2 * tau * (∫ x, energy x ∂(riemannianVolumeMeasure I M g)) := by
-    have hfac : ((3 : Real) / 2) * tau ≤ 2 * tau := by nlinarith [htau0.le]
+    have hfac : ((3 : Real) / 2) * tau ≤ 2 * tau :=
+      mul_le_mul_of_nonneg_right (by norm_num) htau0.le
     exact mul_le_mul_of_nonneg_right hfac hA0
   calc
     (∫ x, v x ^ 2 * Real.log (v x ^ 2)
@@ -285,7 +288,8 @@ theorem logSobolev_closed
           ((3 : Real) / 2) * Real.log tau + L := h
     _ ≤ 2 * tau *
             (∫ x, energy x ∂(riemannianVolumeMeasure I M g)) -
-          ((3 : Real) / 2) * Real.log tau + L := by linarith
+          ((3 : Real) / 2) * Real.log tau + L :=
+        add_le_add (sub_le_sub_right hcoef _) le_rfl
 
 end
 

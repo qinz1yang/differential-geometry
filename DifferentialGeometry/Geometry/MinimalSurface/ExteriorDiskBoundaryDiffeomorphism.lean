@@ -149,15 +149,12 @@ theorem exists_disk_diffeomorph_of_lift {ψ : ℝ → ℝ} (hψ : ContDiff ℝ �
   rcases hsign with ⟨hm, hp⟩ | ⟨hm, hp⟩
   · exact exists_disk_diffeomorph_of_increasing_lift hψ hp
       (fun t => lt_of_le_of_ne hm.deriv_nonneg (Ne.symm (hder t)))
-  · have hm' : Monotone fun t => -ψ t := hm.neg
-    obtain ⟨D, hD, hDB⟩ := exists_disk_diffeomorph_of_increasing_lift (g := fun t => -ψ t)
+  · obtain ⟨D, hD, hDB⟩ := exists_disk_diffeomorph_of_increasing_lift (g := fun t => -ψ t)
       hψ.neg (fun t => by simp only [hp]; ring)
       (fun t => by
-        have h1 : deriv (fun t => -ψ t) t = -deriv ψ t := deriv.fun_neg
-        rw [h1]
-        have h2 : 0 ≤ deriv (fun t => -ψ t) t := hm'.deriv_nonneg
-        rw [h1] at h2
-        exact lt_of_le_of_ne (by linarith) (by have := hder t; intro h; apply this; linarith))
+        have hneg : deriv (fun t => -ψ t) t = -deriv ψ t := deriv.fun_neg
+        rw [hneg]
+        exact neg_pos.mpr (lt_of_le_of_ne hm.deriv_nonpos (hder t)))
     refine ⟨D.trans Complex.conjCLE.toDiffeomorph, fun t => ?_, ?_⟩
     · change starRingEnd ℂ (D (diskBoundary (t : loopCircle) : ℂ)) = _
       rw [hD, conj_diskBoundary, neg_neg]

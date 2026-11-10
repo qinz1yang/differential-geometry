@@ -164,7 +164,7 @@ theorem expNegPotentialDensity_hasDerivAt
         expNegPotentialDensity (potentialPath s0) x)
       s0 := by
   have h := (hpotential_deriv x).neg.exp
-  simpa [expNegPotentialDensity, mul_comm, mul_left_comm, mul_assoc] using h
+  simpa only [expNegPotentialDensity, Pi.neg_apply, mul_comm] using h
 
 def expWeightedMeasureVariationFactor
     (potentialVariation metricVariationTrace : M -> Real) : M -> Real :=

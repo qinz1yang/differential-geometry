@@ -294,13 +294,10 @@ theorem exists_ricTraceSection_fiberNormSq_bound
   refine ⟨fun s => Real.sqrt (C s), fun s => Real.sqrt_nonneg _, fun s S x => ?_⟩
   have hKsq : Real.sqrt (C s) ^ 2 = C s := Real.sq_sqrt (hC_nn s)
   rw [hKsq]
-  have hfgS_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-      ((covGrad (I := I) (M := M) g 0 s S).toSection x) :=
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (s + 1) x _
   have hfS_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 s x _
-  have h := hC s S x
-  nlinarith [h, hfgS_nn, hfS_nn, hC_nn s, mul_nonneg (hC_nn s) hfgS_nn]
+  exact (hC s S x).trans
+    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hfS_nn) (hC_nn s))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem ricTraceSection_zero_apply (g : SmoothRiemannianMetric I M) (f : SmoothCcTensor g 0 0)

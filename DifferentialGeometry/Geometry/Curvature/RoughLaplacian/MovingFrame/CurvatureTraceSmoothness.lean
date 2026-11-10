@@ -619,12 +619,10 @@ private lemma genuineCurvPureRFib_eq_fixedFrame_smoothOrthoFrame_on_neighborhood
         (smoothOrthoFrame (I := I) g x₀) y v =
       genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s (smoothExtensionTangent (I := I) y v)
         (smoothOrthoFrame (I := I) g x₀) (fun b : M => S.toSection b) y := by
-    rw [show v = (smoothExtensionTangent (I := I) y v) y from
-      (smoothExtensionTangent_eq y v).symm]
-    rw [pureRDirCLMFixedFrame_apply_smooth (I := I) (M := M) g s S
-      (smoothExtensionTangent_contMDiff y v)
-      (fun i => smoothOrthoFrame_smooth (I := I) g x₀ i) y]
-    rw [smoothExtensionTangent_eq y v]
+    simpa only [smoothExtensionTangent_eq] using
+      pureRDirCLMFixedFrame_apply_smooth (I := I) (M := M) g s S
+        (smoothExtensionTangent_contMDiff y v)
+        (fun i => smoothOrthoFrame_smooth (I := I) g x₀ i) y
   rw [genuinePureRDirCLM_apply_extend (I := I) (M := M) g s S y v, hRHS]
   exact genuineCurvTraceFixedFramePureR_frame_independent (I := I) (M := M) g s S
     (smoothExtensionTangent_contMDiff y v)
