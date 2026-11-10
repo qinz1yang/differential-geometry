@@ -353,21 +353,6 @@ lemma mdifferentiableAt_tensor03_apply_one
     (ϕ := fun b => T b) (v := fun b => Y b) hT hY
 
 omit [FiniteDimensional ℝ E] in
-lemma mdifferentiableAt_tensor03_apply_two
-    {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
-    {Y Z : Π x : M, TangentSpace I x} {x : M}
-    (hT : MDiffAtTensor03 T x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
-        (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b (T b (Y b) (Z b))) x :=
-  MDifferentiableAt.clm_bundle_apply
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-    (b := fun b : M => b)
-    (ϕ := fun b => T b (Y b)) (v := fun b => Z b)
-    (mdifferentiableAt_tensor03_apply_one hT hY) hZ
-
-omit [FiniteDimensional ℝ E] in
 lemma mdifferentiableAt_tensor03_pairing
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     {Y Z W : Π x : M, TangentSpace I x} {x : M}
@@ -381,7 +366,7 @@ lemma mdifferentiableAt_tensor03_pairing
       (E₂ := fun _ : M => ℝ)
       (b := fun b : M => b)
       (ϕ := fun b => T b (Y b) (Z b)) (v := fun b => W b)
-      (mdifferentiableAt_tensor03_apply_two hT hY hZ) hW
+      (MDifferentiableAt.clm_bundle_apply₂ hT hY hZ) hW
   rw [mdifferentiableAt_totalSpace] at h2
   exact h2.2
 

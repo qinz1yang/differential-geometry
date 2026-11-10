@@ -180,26 +180,6 @@ theorem tensor0S_one_eval_finset_sum
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
-theorem mdifferentiableAt_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> 𝕜) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x) :
-    MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      change MDifferentiableAt I 𝓘(𝕜, 𝕜) (fun _ : M => (0 : 𝕜)) x
-      exact mdifferentiableAt_const
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := ih hft
-      have hadd : MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i + t.sum f) x := hfi.add hsum
-      simpa [Finset.sum_insert, hit] using hadd
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
-omit [IsManifold I ∞ M] in
 theorem oneForm_mvfderiv_finset_sum
     {ι : Type*} (t : Finset ι) (f : ι -> M -> 𝕜)
     {x : M} (v : TangentSpace I x)
@@ -216,7 +196,7 @@ theorem oneForm_mvfderiv_finset_sum
         intro j hj
         exact hf j (by simp [hj])
       have hsum : MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := by
-        exact mdifferentiableAt_finset_sum (I := I) t f hft
+        exact MDifferentiableAt.sum hft
       calc
         mvfderiv (I := I) ((insert i t).sum f) x v
             = mvfderiv (I := I)

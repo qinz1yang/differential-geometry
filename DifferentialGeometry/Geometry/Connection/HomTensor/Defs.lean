@@ -164,15 +164,6 @@ noncomputable instance homTensorRSCovariantDerivative_contMDiff (r a c : ℕ)
     (TensorRSNabla.tensorRSCovariantDerivative I M r c cov)
 
 omit [CompleteSpace E] in
-theorem homTensorRSCovariantDerivative_contMDiffOn (r a c : ℕ)
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞] :
-    ContMDiffCovariantDerivativeOn (HomTensorRSModel r a c ℝ E) ∞
-      (homTensorRSCovariantDerivative I M r a c cov).toFun Set.univ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  exact (homTensorRSCovariantDerivative_contMDiff I M r a c cov).contMDiff
-
-omit [CompleteSpace E] in
 theorem homTensorRSCovariantDerivative_section_contMDiffOn (r a c : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
@@ -186,7 +177,7 @@ theorem homTensorRSCovariantDerivative_section_contMDiffOn (r a c : ℕ)
         ((homTensorRSCovariantDerivative I M r a c cov).toFun Ψ x)) Set.univ := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have h_le : ((∞ : WithTop ℕ∞) + 1) ≤ (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
-  exact (homTensorRSCovariantDerivative_contMDiffOn I M r a c cov).contMDiff
+  exact ((homTensorRSCovariantDerivative_contMDiff I M r a c cov).contMDiff).contMDiff
     (σ := Ψ) ((hΨ.of_le h_le).contMDiffOn)
 
 omit [CompleteSpace E] in

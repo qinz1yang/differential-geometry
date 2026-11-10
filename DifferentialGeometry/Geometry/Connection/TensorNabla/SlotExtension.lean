@@ -50,13 +50,6 @@ omit [CompleteSpace E] [T2Space M] in
   rw [tensorRSSlotExtend, LinearMap.coe_toContinuousLinearMap']
   rfl
 
-omit [CompleteSpace E] [T2Space M] in
-theorem tensor0SCurry_tensorRSSlotExtend (r s : ℕ) (x : M)
-    (A : TensorRSSpace r s I x) (D : Tensor0SSpace (r + 1) I x) :
-    tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (tensorRSSlotExtend r s x A D) =
-      A.comp (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x D) := by
-  rw [tensorRSSlotExtend_apply, ContinuousLinearEquiv.apply_symm_apply]
-
 omit [CompleteSpace E] in
 theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
@@ -103,11 +96,15 @@ theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSp
   have hcurT : (fun y : M => curriedSection I M T y (W y)) =
       (fun y : M => τ y ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r y (Dsec y)) (W y))) := by
     funext y
-    rw [curriedSection_apply, tensor0SCurry_tensorRSSlotExtend]
+    dsimp only [T]
+    rw [curriedSection_apply, tensorRSSlotExtend_apply,
+      ContinuousLinearEquiv.apply_symm_apply]
     rfl
   have hcur := tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection (I := I) (M := M) cov s T hT W v
   rw [hcurT] at hcur
-  rw [curriedSection_apply, tensor0SCurry_tensorRSSlotExtend,
+  dsimp only [T] at hcur
+  rw [curriedSection_apply, tensorRSSlotExtend_apply,
+    ContinuousLinearEquiv.apply_symm_apply,
     ContinuousLinearMap.comp_apply, hWx] at hcur
   have hcurD := tensor0SCovariantDerivative_curriedSection_hom_leibniz_of_connection (I := I) (M := M) cov r
     (fun y => Dsec y) hDsec_at W v
@@ -144,7 +141,9 @@ theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSp
         (tensor0SCovariantDerivative I M (r + 1) cov (fun y => Dsec y) x v)) =
       (τ x).comp (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x
         (tensor0SCovariantDerivative I M (r + 1) cov (fun y => Dsec y) x v)) :=
-    tensor0SCurry_tensorRSSlotExtend r s x (τ x) _
+    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).apply_symm_apply
+      ((τ x).comp (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x
+        (tensor0SCovariantDerivative I M (r + 1) cov (fun y => Dsec y) x v)))
   calc
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((tensorRSCovariantDerivative I M (r + 1) (s + 1) cov
@@ -178,8 +177,8 @@ theorem covariantDerivative_slotExtend (cov : CovariantDerivative I E (TangentSp
           exact hR.symm
     _ = tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           (tensorRSSlotExtend r s x (tensorRSCovariantDerivative I M r s cov τ x v) D) w := by
-          rw [tensor0SCurry_tensorRSSlotExtend, ContinuousLinearMap.comp_apply,
-            ← hDx, curriedSection_apply]
+          rw [tensorRSSlotExtend_apply, ContinuousLinearEquiv.apply_symm_apply,
+            ContinuousLinearMap.comp_apply, ← hDx, curriedSection_apply]
 
 end Connection
 end Geometry

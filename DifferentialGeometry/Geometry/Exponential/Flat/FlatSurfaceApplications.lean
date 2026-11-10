@@ -49,14 +49,6 @@ end DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.FlatSurface
 
-theorem isZLattice_intSpan_euclidean :
-    IsZLattice ℝ (Submodule.span ℤ (Set.range (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)) := by
-  let b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-  refine isZLattice_of_cocompact _ (R := ∑ i, ‖b i‖) fun y => ?_
-  refine ⟨ZSpan.floor b y, (ZSpan.floor b y).2, ?_⟩
-  rw [← ZSpan.fract_apply]
-  exact ZSpan.norm_fract_le b y
-
 theorem translation_apply_eq_add_example (c : EuclideanSpace ℝ (Fin 2)) (hc : c ≠ 0)
     (y : EuclideanSpace ℝ (Fin 2)) :
     (AffineIsometryEquiv.constVAdd ℝ (EuclideanSpace ℝ (Fin 2)) c) y =
