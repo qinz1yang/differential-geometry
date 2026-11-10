@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
-public import DifferentialGeometry.Geometry.Metric.MetricComparisonStability
+public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
 
 @[expose] public section
 

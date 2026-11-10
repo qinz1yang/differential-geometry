@@ -254,5 +254,4 @@ theorem cometricBasis_trace_eq_chartInvGram (g₁ : SmoothRiemannianMetric I M) 
 end TensorMetric
 end DifferentialGeometry
 
-
 end

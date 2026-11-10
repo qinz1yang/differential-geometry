@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
-public import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.ConnectionInsertionFirstOrderBounds
 
 @[expose] public section
 

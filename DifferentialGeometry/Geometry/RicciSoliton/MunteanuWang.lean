@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialComplet
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialIntegralCurve
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
-public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
+public import DifferentialGeometry.Geometry.RicciSoliton.ScalarRigidity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
 
 @[expose] public section

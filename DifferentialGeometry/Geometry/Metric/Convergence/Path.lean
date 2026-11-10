@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Holder.Path
-public import DifferentialGeometry.Analysis.Schauder.MetricDifference
+public import DifferentialGeometry.Analysis.Calculus.Holder.MetricDifference
 
 @[expose] public section
 

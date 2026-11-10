@@ -11,7 +11,6 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 public import DifferentialGeometry.Geometry.DifferentialForm.Model
 public import DifferentialGeometry.Geometry.TensorField.Defs
-public import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
 
 @[expose] public section
 

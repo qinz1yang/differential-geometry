@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.IntegratedNullity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.IntegratedNullity
 
 @[expose] public section
 

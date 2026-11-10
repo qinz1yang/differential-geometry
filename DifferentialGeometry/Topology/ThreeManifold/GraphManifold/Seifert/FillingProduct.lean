@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
+public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.PointwiseCurvatureBound
 
 @[expose] public section
 

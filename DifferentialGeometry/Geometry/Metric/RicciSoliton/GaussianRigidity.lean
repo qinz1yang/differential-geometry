@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Exponential.RadialFlat
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
-public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
+public import DifferentialGeometry.Geometry.RicciSoliton.ScalarRigidity
 public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

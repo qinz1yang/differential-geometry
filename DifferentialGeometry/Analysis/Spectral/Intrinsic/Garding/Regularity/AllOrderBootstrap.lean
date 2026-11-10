@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.IntegratedSecondOrder
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
+public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.PointwiseCurvatureBound
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums

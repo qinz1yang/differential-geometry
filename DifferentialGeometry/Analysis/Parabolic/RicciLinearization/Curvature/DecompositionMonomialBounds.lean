@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Geometry.Operator.Curvature.MonomialContraction
-public import DifferentialGeometry.Geometry.Metric.TensorInner.FrameComparison
+public import DifferentialGeometry.Geometry.Operator.Tensor.FrameComparison
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

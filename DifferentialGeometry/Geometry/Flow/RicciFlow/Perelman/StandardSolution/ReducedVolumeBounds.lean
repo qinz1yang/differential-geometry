@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
+public import DifferentialGeometry.Analysis.Integration.Gaussian.PositiveDefiniteTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.SourceGaussian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CutTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeMonotonicity

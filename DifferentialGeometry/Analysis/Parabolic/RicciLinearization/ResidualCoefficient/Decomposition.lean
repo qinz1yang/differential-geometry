@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContraction
 public import DifferentialGeometry.Geometry.Operator.Extensionality
-public import DifferentialGeometry.Geometry.Curvature.RiemannTensor.CoefficientDifference
+public import DifferentialGeometry.Geometry.Operator.Curvature.RiemannCoefficientDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.MultilinearIdentities
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 

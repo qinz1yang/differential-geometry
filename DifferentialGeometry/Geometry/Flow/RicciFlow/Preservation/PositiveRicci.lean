@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicciReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

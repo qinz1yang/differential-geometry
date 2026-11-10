@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.InfiniteVolume
-public import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWang
+public import DifferentialGeometry.Geometry.RicciSoliton.MunteanuWang
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.RiemannOperatorDifferenceBounds
-public import DifferentialGeometry.Geometry.Metric.Perturbation.MetricDifference
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
 
 @[expose] public section
 

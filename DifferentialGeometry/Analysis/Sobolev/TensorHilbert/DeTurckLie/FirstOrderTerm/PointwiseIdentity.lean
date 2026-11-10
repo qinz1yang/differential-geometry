@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
-public import DifferentialGeometry.Geometry.Metric.TensorInner.FrameComparison
+public import DifferentialGeometry.Geometry.Operator.Tensor.FrameComparison
 
 @[expose] public section
 

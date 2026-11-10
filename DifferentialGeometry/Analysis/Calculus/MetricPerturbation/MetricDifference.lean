@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearBound
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Bridge
+public import DifferentialGeometry.Geometry.Operator.Tensor.NormBridge
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
 @[expose] public section

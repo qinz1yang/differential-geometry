@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
+public import DifferentialGeometry.Analysis.Integration.Gaussian.PositiveDefiniteTail
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
