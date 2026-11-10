@@ -40,8 +40,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := I) g)
+  exact LeviCivita_isContMDiff (I := I) g
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -192,8 +191,7 @@ theorem tensor0S_curry_covApply_slot0_leibniz_fib
   have hB := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M)
     g s U hUzAt ⟨X, hX⟩ (V x)
   have hB' := eq_sub_of_add_eq hB.symm
-  simp only [ContMDiffSection.coeFn_mk, Tensor0SNabla.curriedSection_apply,
-    LeviCivita_eq_leviCivitaConnection] at hB'
+  simp only [ContMDiffSection.coeFn_mk, Tensor0SNabla.curriedSection_apply] at hB'
   have hρAt :=
     ((contMDiff_slot0Read (I := I) (M := M) g s Z hX) x).mdifferentiableAt (by simp)
   have hsec : (fun y : M => (ρ y) (unitZeroSec (I := I) (M := M) y)) = C := by

@@ -332,7 +332,6 @@ private lemma connectionDifferenceSection_tensorCovDerivAt_homSplit
     funext y
     rw [connectionDifferenceSection_toSection]
     rfl
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hsplit, hval]
   rfl
 
@@ -439,7 +438,6 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 W₁ hW₁_mdiff Z (X x) (fun i => Fin.elim0 i)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel1 hpeel2
   have hbase : Tensor0SSpace.toModel
         (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
           (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x))
@@ -448,7 +446,6 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
         (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
     have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x)
-    simp only [LeviCivita_eq_leviCivitaConnection] at hzero
     rw [hzero]
     apply congrArg (fun f : M → ℝ => directionalDeriv (I := I) f x (X x))
     funext b
@@ -487,7 +484,6 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
     om.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hpeel := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 (fun y : M => om y) hom_mdiff WYZ (X x) (fun i => Fin.elim0 i)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel
   have hLHS : connectionDifferencePairing (I := I) g₁ g₀ x
         (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => om y) x (X x))
@@ -513,7 +509,6 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
         (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
     have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun y : M => Tensor0SNabla.curriedSection I M (fun y : M => om y) y (WYZ y)) x (X x)
-    simp only [LeviCivita_eq_leviCivitaConnection] at hzero
     rw [hzero]
     rw [directionalDeriv_eq]
     refine congrArg (fun f => (mfderiv I 𝓘(ℝ, ℝ) f x) (X x)) ?_

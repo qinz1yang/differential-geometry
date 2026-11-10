@@ -51,7 +51,7 @@ theorem riemannSec_tensorCov_apply_eval
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from τ x)
             (riemannSec (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
               (fun b => X b) (fun b => W b) (fun b => Y b) x)) u := by
-  simpa [tensorCov, LeviCivita_eq_leviCivitaConnection] using
+  simpa [tensorCov] using
     riemannSec_tensorRSCov_apply_eval_of_connection (I := I) (M := M)
       (cov := leviCivitaConnection (I := I) g) r s X W τ Y x u
 

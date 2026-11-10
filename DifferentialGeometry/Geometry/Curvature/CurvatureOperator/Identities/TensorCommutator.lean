@@ -218,7 +218,6 @@ theorem rawTensorConnLap_eq_frame_trace_secondCovDeriv
   rw [rawTensorConnLap_def]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [tensorSecondCovDeriv_def]
-  simp only [tensorCov, LeviCivita_eq_leviCivitaConnection]
 
 end TensorBundle
 

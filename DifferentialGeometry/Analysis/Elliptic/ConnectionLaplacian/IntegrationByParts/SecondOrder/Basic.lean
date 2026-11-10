@@ -162,7 +162,6 @@ lemma covDerivAlong_covDerivAlongVFSection_eq
         (fun b : M => B b) (fun b : M => T b)) y (B y) = _
   rw [show tensorCov (I := I) g 0 2 =
       tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g) from rfl]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   abel
 
 omit [CompactSpace M] [I.Boundaryless] in
