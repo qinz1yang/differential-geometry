@@ -110,13 +110,6 @@ theorem existsFundamentalClassAt_sphereThree (o : TangentOrientationSection Sphe
   (absoluteToRelative_punctured_threeSphere_bijective sphereThreeNorth).2
     (localOrientationClass o sphereThreeNorth)
 
-theorem exists_unique_fundamentalClass_sphereThree_of_localClassTransport
-    (o : TangentOrientationSection SphereThree) (h : localClassTransport o) :
-    ∃! z : IntegralHomology SphereThree 3, ∀ x : SphereThree,
-      absoluteToRelative SphereThree ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocallyConstant o
-    (localClassRealizationLocallyConstant_of_localClassTransport o h)
-
 theorem not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGenerator
     (hgen : euclideanStandardSimplexClassGenerator.{0})
     (o : TangentOrientationSection ThreeSpace) :
@@ -158,7 +151,6 @@ run_cmd do
       "localizationInjective_sphereThree",
       "localizationInjective_threeSpace",
       "existsFundamentalClassAt_sphereThree",
-      "exists_unique_fundamentalClass_sphereThree_of_localClassTransport",
       "not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGenerator",
       "not_forall_surjective_absoluteToRelative_of_manifold_t2"]
   for s in decls do

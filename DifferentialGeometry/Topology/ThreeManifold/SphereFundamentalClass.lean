@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassExistenceReduction
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassLocalClassTransport
 public import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
