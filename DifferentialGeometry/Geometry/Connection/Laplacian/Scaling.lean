@@ -45,7 +45,7 @@ theorem rawBundleConnLap_scaleMetric
   rw [rawBundleConnLap_eq_sum_hessian_of_orthonormal (scaleMetric c hc g) D hDσ
     (fun i => (Real.sqrt c)⁻¹ • e i) hes,
     rawBundleConnLap_eq_sum_hessian_of_orthonormal g D hDσ e he, Finset.smul_sum]
-  have hconn : LeviCivita (scaleMetric c hc g) = LeviCivita g := lcConn_scaleMetric c hc g
+  have hconn : leviCivitaConnection (scaleMetric c hc g) = leviCivitaConnection g := lcConn_scaleMetric c hc g
   rw [hconn]
   apply Finset.sum_congr rfl
   intro i _

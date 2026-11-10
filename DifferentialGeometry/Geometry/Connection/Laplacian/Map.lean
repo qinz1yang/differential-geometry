@@ -57,7 +57,7 @@ theorem rawBundleConnLap_map
     funext y
     exact hmap R (hR.of_le (by norm_num)) y (Z y)
   change C (fun y => C (fun z => φ z (R z)) y (Z y)) x (Z x) -
-      C (fun z => φ z (R z)) x (LeviCivita g Z x (Z x)) = _
+      C (fun z => φ z (R z)) x (_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnection g Z x (Z x)) = _
   rw [hfirst, hmap _ hDZ, hmap R (hR.of_le (by norm_num)), map_sub]
   rfl
 

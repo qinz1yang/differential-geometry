@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     rawBundleConnLap g (CovariantDerivative.trivial I M ℝ) f x =
-      laplacian (LeviCivita g) g f x := by
+      laplacian (leviCivitaConnection g) g f x := by
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let targetNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
@@ -51,7 +51,7 @@ theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
   change MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
     (fun y => (⟨y, mvfderiv I f y⟩ : TotalSpace (E →L[ℝ] ℝ)
       (fun y => TangentSpace I y →L[ℝ] ℝ))) x at hθ
-  have hpair := cotangentCov_dualPairing (LeviCivita g) hθ hX (frame i)
+  have hpair := cotangentCov_dualPairing (leviCivitaConnection g) hθ hX (frame i)
   have hflat : metricFlat g (gradientFun g f) = mvfderiv I f := by
     funext y
     ext v
@@ -59,9 +59,11 @@ theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
   have hdual := cotangentCov_metricDuality g ((gradientFun_contMDiffAt_one g hf).mdifferentiableAt one_ne_zero)
     (frame i) (frame i)
   rw [hflat] at hdual
+  have hdual' := hdual
+  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hdual'
   change mvfderiv I (fun y => mvfderiv I f y (smoothOrthoFrame g x i y)) x (frame i) -
-    mvfderiv I f x (LeviCivita g (smoothOrthoFrame g x i) x (frame i)) = _
-  rw [hpair, hdual, add_sub_cancel_right]
+    mvfderiv I f x (leviCivitaConnection g (smoothOrthoFrame g x i) x (frame i)) = _
+  rw [hpair, hdual', add_sub_cancel_right]
   change g.inner x _ (frame i) = g.inner x (b i) _
   have hb : b i = frame i := congrFun (OrthonormalBasis.coe_mk _ _) i
   rw [hb, g.symm]

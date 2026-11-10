@@ -24,6 +24,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -59,12 +64,12 @@ theorem rawTensorConnLap_eq_chart
       ∑ i : Fin (Module.finrank ℝ E),
         (chartTensorRSCovariantDerivative (I := I) r s g α
             (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
+              (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g y i) T.toFun)
             (smoothOrthoFrame (I := I) g y i) y -
           (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun T.toFun y
-            ((LeviCivita (I := I) g).toFun
+              (leviCivitaConnection (I := I) g)).toFun T.toFun y
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g y i) y
               (smoothOrthoFrame (I := I) g y i y))) := by
   classical
@@ -87,7 +92,9 @@ theorem rawTensorConnLap_eq_chart
     rw [hBi_def]
     rfl
   rw [hBi_toFun] at hSecond
-  rw [hSecond]
+  have hSecond' := hSecond
+  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hSecond'
+  rw [hSecond']
 
 end Connection
 end Geometry

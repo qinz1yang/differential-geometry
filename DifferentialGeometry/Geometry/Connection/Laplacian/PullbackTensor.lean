@@ -54,7 +54,7 @@ theorem rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
   intro i hi
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  exact multilinear_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (LeviCivita g) k hT
+  exact multilinear_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (leviCivitaConnection g) k hT
     ((smoothOrthoFrame_smooth g x i).mdifferentiableAt (by simp)) (smoothOrthoFrame g x i x)
 
 theorem rawBundleConnLap_alternating_pullbackFiberwiseLinearEquiv
@@ -84,7 +84,7 @@ theorem rawBundleConnLap_alternating_pullbackFiberwiseLinearEquiv
   intro i hi
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  exact alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (LeviCivita g) k hT
+  exact alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (leviCivitaConnection g) k hT
     ((smoothOrthoFrame_smooth g x i).mdifferentiableAt (by simp)) (smoothOrthoFrame g x i x)
 
 end DifferentialGeometry.Geometry.Connection

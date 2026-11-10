@@ -53,18 +53,18 @@ theorem rawBundleConnLap_restrict_subtypeVal
       (s := fun y => σ y) (x := x) (hDσ.mdifferentiableAt (by simp)))
   have hleft' : (rawBundleConnLap g (cov.restrict S hS) σ x : V x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (((cov.restrict S hS).hessian (LeviCivita (I := I) g) σ x
+        (((cov.restrict S hS).hessian (leviCivitaConnection (I := I) g) σ x
           (smoothOrthoFrame (I := I) g x i x))
           (smoothOrthoFrame (I := I) g x i x) : V x) := by
     simpa only [Submodule.coe_sum, Submodule.coe_sub] using hleft
   calc
     (rawBundleConnLap g (cov.restrict S hS) σ x : V x) =
         ∑ i : Fin (Module.finrank ℝ E),
-          (((cov.restrict S hS).hessian (LeviCivita (I := I) g) σ x
+          (((cov.restrict S hS).hessian (leviCivitaConnection (I := I) g) σ x
             (smoothOrthoFrame (I := I) g x i x))
             (smoothOrthoFrame (I := I) g x i x) : V x) := hleft'
     _ = ∑ i : Fin (Module.finrank ℝ E),
-          cov.hessian (LeviCivita (I := I) g) (fun y => (σ y : V y)) x
+          cov.hessian (leviCivitaConnection (I := I) g) (fun y => (σ y : V y)) x
             (smoothOrthoFrame (I := I) g x i x)
             (smoothOrthoFrame (I := I) g x i x) := by
       apply Finset.sum_congr rfl
@@ -72,7 +72,7 @@ theorem rawBundleConnLap_restrict_subtypeVal
       let _ : NeZero (Module.finrank ℝ E) :=
         ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
       exact CovariantDerivative.restrict_hessian_subtypeVal cov S hS
-        (LeviCivita (I := I) g) σ x
+        (leviCivitaConnection (I := I) g) σ x
         (smoothOrthoFrame (I := I) g x i x)
         (smoothOrthoFrame (I := I) g x i x)
     _ = rawBundleConnLap g cov (fun y => (σ y : V y)) x := by

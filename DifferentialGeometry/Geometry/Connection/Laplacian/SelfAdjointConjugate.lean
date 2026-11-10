@@ -196,7 +196,7 @@ theorem map_rawBundleConnLap_selfAdjoint_conjugate
   apply Finset.sum_congr rfl
   intro i _
   exact congrArg (fun L : V₁ x →L[ℝ] V₂ x => L v)
-    (map_selfAdjoint_hessian_conjugate φ hφ D hD C hC hparallel (LeviCivita g) A x
+    (map_selfAdjoint_hessian_conjugate φ hφ D hD C hC hparallel (leviCivitaConnection g) A x
       (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x))
 
 end DifferentialGeometry.Geometry.Connection

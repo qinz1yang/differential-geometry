@@ -58,7 +58,7 @@ theorem trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
       (fun y => (⟨y, A y⟩ : TotalSpace (F →L[ℝ] F) (fun y => V y →L[ℝ] V y))))
     (x : M) :
     LinearMap.trace ℝ (V x) (rawBundleEndomorphismConnLap g cov A x).toLinearMap =
-      laplacian (LeviCivita g) g
+      laplacian (leviCivitaConnection g) g
         (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x := by
   rw [trace_rawBundleEndomorphismConnLap_of_isMetricCompatible g cov hcov hsmooth A hA x]
   exact rawBundleConnLap_trivial_eq_laplacian g (contMDiffAt_linearMap_trace A (hA x))

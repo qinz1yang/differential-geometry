@@ -31,6 +31,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance {g : SmoothRiemannianMetric I M} :
+    ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
+
 omit [SigmaCompactSpace M] in
 theorem tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -139,6 +143,10 @@ private theorem cov0SAlong_apply
 
 variable [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
+local instance (priority := 1000) {g : SmoothRiemannianMetric I M} :
+    ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private noncomputable def orthoFrameBasis
     (g : SmoothRiemannianMetric I M) (x : M) :
     Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
@@ -167,27 +175,27 @@ theorem rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative
     rawTensorConnLap (I := I) g 0 s (fun y => A.toTensorRSField ∞ y) x =
       Tensor0SSpace.toTensorRSSpace
         (∑ i : Fin (Module.finrank ℝ E), (
-          Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
-              (cov0SAlong (LeviCivita (I := I) g)
+          Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+              (cov0SAlong (leviCivitaConnection (I := I) g)
                 ⟨smoothOrthoFrame (I := I) g x i,
                   DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i⟩ A)
               x (smoothOrthoFrame (I := I) g x i x) -
             Tensor0SNabla.tensor0SCovariantDerivative I M s
-              (LeviCivita (I := I) g) A x
-              ((LeviCivita (I := I) g).toFun
+              (leviCivitaConnection (I := I) g) A x
+              ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x
                 (smoothOrthoFrame (I := I) g x i x)))) := by
   classical
-  let cov0 := Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
-  let covRS := TensorRSNabla.tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
+  let cov0 := Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
+  let covRS := TensorRSNabla.tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)
   let B : Fin (Module.finrank ℝ E) →
       ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := fun i =>
     ⟨smoothOrthoFrame (I := I) g x i, DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i⟩
   let dA : Fin (Module.finrank ℝ E) →
       Tensor0SField ∞ s (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) :=
-    fun i => cov0SAlong (LeviCivita (I := I) g) (B i) A
+    fun i => cov0SAlong (leviCivitaConnection (I := I) g) (B i) A
   let W : Fin (Module.finrank ℝ E) → TangentSpace I x := fun i =>
-    (LeviCivita (I := I) g).toFun (B i) x (B i x)
+    (leviCivitaConnection (I := I) g).toFun (B i) x (B i x)
   have hfirst (i : Fin (Module.finrank ℝ E)) :
       covApply covRS (B i) (fun y => A.toTensorRSField ∞ y) =
         fun y => (dA i).toTensorRSField ∞ y := by
@@ -195,7 +203,7 @@ theorem rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative
     calc
       covApply covRS (B i) (fun z => A.toTensorRSField ∞ z) y =
           Tensor0SSpace.toTensorRSSpace (cov0 A y (B i y)) := by
-            exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (LeviCivita (I := I) g) A y (B i y)
+            exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (leviCivitaConnection (I := I) g) A y (B i y)
       _ = (dA i).toTensorRSField ∞ y := by
         rw [Tensor0SField.toRS0_eq]
         rfl
@@ -212,12 +220,12 @@ theorem rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative
   rw [hfirst i]
   rw [show covRS (fun y => (dA i).toTensorRSField ∞ y) x (B i x) =
       Tensor0SSpace.toTensorRSSpace (cov0 (dA i) x (B i x)) by
-        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (LeviCivita (I := I) g)
+        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (leviCivitaConnection (I := I) g)
           (dA i) x (B i x)]
   rw [show covRS (fun y => A.toTensorRSField ∞ y) x (W i) =
         Tensor0SSpace.toTensorRSSpace
           (cov0 A x (W i)) by
-        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (LeviCivita (I := I) g) A x
+        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (leviCivitaConnection (I := I) g) A x
           (W i)]
   simp only [smul_sub]
   rfl
@@ -226,21 +234,21 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem cov0_diag_hess
     (g : SmoothRiemannianMetric I M)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) g) ∞)
+      (leviCivitaConnection (I := I) g) ∞)
     {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (B : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :
     Tensor0SNabla.tensor0Iso I M x
         (Tensor0SNabla.tensor0SCovariantDerivative I M 0
-              (LeviCivita (I := I) g)
-              (cov0SAlong (LeviCivita (I := I) g) B
+              (leviCivitaConnection (I := I) g)
+              (cov0SAlong (leviCivitaConnection (I := I) g) B
                 (Tensor0SField.fromScalarField ∞ f hf))
               x (B x) -
           Tensor0SNabla.tensor0SCovariantDerivative I M 0
-              (LeviCivita (I := I) g)
+              (leviCivitaConnection (I := I) g)
               (Tensor0SField.fromScalarField ∞ f hf) x
-              ((LeviCivita (I := I) g).toFun B x (B x))) =
-      hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x
+              ((leviCivitaConnection (I := I) g).toFun B x (B x))) =
+      hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov f hf x
         (vec2 (I := I) (B x) (B x)) := by
   let A : Tensor0SField ∞ 0 (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) :=
     Tensor0SField.fromScalarField ∞ f hf
@@ -251,7 +259,7 @@ private theorem cov0_diag_hess
     exact congrFun (Tensor0SField.toScalarField_fromScalarField ∞ f hf) y
   have hscalarDA :
       Tensor0SNabla.scalarFn I M
-          (fun y : M => cov0SAlong (LeviCivita (I := I) g) B A y) =
+          (fun y : M => cov0SAlong (leviCivitaConnection (I := I) g) B A y) =
         fun y : M => mvfderiv (I := I) f y (B y) := by
     funext y
     rw [Tensor0SNabla.scalarFn_apply, cov0SAlong_apply,
@@ -259,25 +267,25 @@ private theorem cov0_diag_hess
       ContinuousLinearEquiv.apply_symm_apply, hscalarA]
   change Tensor0SNabla.tensor0Iso I M x
       (Tensor0SNabla.tensor0SCovariantDerivative I M 0
-            (LeviCivita (I := I) g)
-            (cov0SAlong (LeviCivita (I := I) g) B A) x (B x) -
+            (leviCivitaConnection (I := I) g)
+            (cov0SAlong (leviCivitaConnection (I := I) g) B A) x (B x) -
         Tensor0SNabla.tensor0SCovariantDerivative I M 0
-            (LeviCivita (I := I) g) A x
-            ((LeviCivita (I := I) g).toFun B x (B x))) = _
+            (leviCivitaConnection (I := I) g) A x
+            ((leviCivitaConnection (I := I) g).toFun B x (B x))) = _
   rw [map_sub, Tensor0SNabla.tensor0SCovariantDerivative_apply_zero,
     Tensor0SNabla.tensor0SCovariantDerivative_apply_zero,
     ContinuousLinearEquiv.apply_symm_apply,
     ContinuousLinearEquiv.apply_symm_apply, hscalarDA, hscalarA]
-  rw [(hessianSec_realizesAt (I := I) (LeviCivita (I := I) g)
+  rw [(hessianSec_realizesAt (I := I) (leviCivitaConnection (I := I) g)
     hcov f hf x) B (B x)]
   change mvfderiv (I := I) (fun y : M => mvfderiv (I := I) f y (B y))
       x (B x) -
-    mvfderiv (I := I) f x ((LeviCivita (I := I) g).toFun B x (B x)) =
+    mvfderiv (I := I) f x ((leviCivitaConnection (I := I) g).toFun B x (B x)) =
       (nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-        1 (LeviCivita (I := I) g) B (duSec (I := I) f hf) x)
+        1 (leviCivitaConnection (I := I) g) B (duSec (I := I) f hf) x)
           (fun _ : Fin 1 => B x)
   rw [DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots
-    (I := I) (LeviCivita (I := I) g) B B (duSec (I := I) f hf) x]
+    (I := I) (leviCivitaConnection (I := I) g) B B (duSec (I := I) f hf) x]
   have hpairing :
       (fun y : M => duSec (I := I) f hf y (fun _ : Fin 1 => B y)) =
         fun y : M => mvfderiv (I := I) f y (B y) := by
@@ -291,34 +299,34 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem secondRS_scalar
     (g : SmoothRiemannianMetric I M)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) g) ∞)
+      (leviCivitaConnection (I := I) g) ∞)
     {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (B : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :
     (TensorRSNabla.tensorRSCovariantDerivative I M 0 0
-        (LeviCivita (I := I) g)).toFun
+        (leviCivitaConnection (I := I) g)).toFun
           (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 0
-            (LeviCivita (I := I) g)) B
+            (leviCivitaConnection (I := I) g)) B
             (fun y : M =>
               (Tensor0SField.fromScalarField ∞ f hf).toTensorRSField ∞ y)) x (B x) -
         (TensorRSNabla.tensorRSCovariantDerivative I M 0 0
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
           (fun y : M =>
             (Tensor0SField.fromScalarField ∞ f hf).toTensorRSField ∞ y) x
-          ((LeviCivita (I := I) g).toFun B x (B x)) =
+          ((leviCivitaConnection (I := I) g).toFun B x (B x)) =
       Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
-          (hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x
+          (hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov f hf x
             (vec2 (I := I) (B x) (B x)))) := by
   classical
   let A : Tensor0SField ∞ 0 (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) :=
     Tensor0SField.fromScalarField ∞ f hf
   let cov0 := Tensor0SNabla.tensor0SCovariantDerivative I M 0
-    (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g)
   let covRS := TensorRSNabla.tensorRSCovariantDerivative I M 0 0
-    (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g)
   let dA : Tensor0SField ∞ 0 (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) :=
-    cov0SAlong (LeviCivita (I := I) g) B A
+    cov0SAlong (leviCivitaConnection (I := I) g) B A
   have hfirst :
       covApply covRS B (fun y => A.toTensorRSField ∞ y) =
         fun y => dA.toTensorRSField ∞ y := by
@@ -327,15 +335,15 @@ theorem secondRS_scalar
       covApply covRS B (fun z => A.toTensorRSField ∞ z) y =
           Tensor0SSpace.toTensorRSSpace (cov0 A y (B y)) := by
             exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M)
-              (LeviCivita (I := I) g) A y (B y)
+              (leviCivitaConnection (I := I) g) A y (B y)
       _ = dA.toTensorRSField ∞ y := by
         rw [Tensor0SField.toRS0_eq]
         rfl
   have harg :
       cov0 dA x (B x) -
-          cov0 A x ((LeviCivita (I := I) g).toFun B x (B x)) =
+          cov0 A x ((leviCivitaConnection (I := I) g).toFun B x (B x)) =
         (Tensor0SNabla.tensor0Iso I M x).symm
-          (hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x
+          (hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov f hf x
             (vec2 (I := I) (B x) (B x))) := by
     apply (Tensor0SNabla.tensor0Iso I M x).injective
     rw [map_sub, ContinuousLinearEquiv.apply_symm_apply]
@@ -343,19 +351,19 @@ theorem secondRS_scalar
       (cov0_diag_hess (I := I) (M := M) g hcov hf B x)
   change covRS (covApply covRS B (fun y => A.toTensorRSField ∞ y)) x (B x) -
       covRS (fun y => A.toTensorRSField ∞ y) x
-        ((LeviCivita (I := I) g).toFun B x (B x)) = _
+        ((leviCivitaConnection (I := I) g).toFun B x (B x)) = _
   rw [hfirst]
   rw [show covRS (fun y => dA.toTensorRSField ∞ y) x (B x) =
       Tensor0SSpace.toTensorRSSpace (cov0 dA x (B x)) by
         exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M)
-          (LeviCivita (I := I) g) dA x (B x)]
+          (leviCivitaConnection (I := I) g) dA x (B x)]
   rw [show covRS (fun y => A.toTensorRSField ∞ y) x
-        ((LeviCivita (I := I) g).toFun B x (B x)) =
+        ((leviCivitaConnection (I := I) g).toFun B x (B x)) =
       Tensor0SSpace.toTensorRSSpace
-        (cov0 A x ((LeviCivita (I := I) g).toFun B x (B x))) by
+        (cov0 A x ((leviCivitaConnection (I := I) g).toFun B x (B x))) by
         exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M)
-          (LeviCivita (I := I) g) A x
-          ((LeviCivita (I := I) g).toFun B x (B x))]
+          (leviCivitaConnection (I := I) g) A x
+          ((leviCivitaConnection (I := I) g).toFun B x (B x))]
   rw [← harg]
   apply ContinuousLinearMap.ext
   intro c
@@ -371,16 +379,16 @@ theorem rawLap_scalar
           (Tensor0SField.fromScalarField ∞ f hf).toTensorRSField ∞ y) x =
       Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
-          (laplacian (I := I) (LeviCivita (I := I) g) g f x)) := by
+          (laplacian (I := I) (leviCivitaConnection (I := I) g) g f x)) := by
   classical
   let A : Tensor0SField ∞ 0 (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) :=
     Tensor0SField.fromScalarField ∞ f hf
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) g) ∞ := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) g) ∞ := by
+    simpa [leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
-  let Hess := hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf
+  let Hess := hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov f hf
   change rawTensorConnLap (I := I) g 0 0
       (fun y : M => A.toTensorRSField ∞ y) x = _
   rw [rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative (I := I) (M := M) g A x]
@@ -391,14 +399,14 @@ theorem rawLap_scalar
     ∑ i : Fin (Module.finrank ℝ E),
         Tensor0SNabla.tensor0Iso I M x
           (Tensor0SNabla.tensor0SCovariantDerivative I M 0
-                (LeviCivita (I := I) g)
-                (cov0SAlong (LeviCivita (I := I) g)
+                (leviCivitaConnection (I := I) g)
+                (cov0SAlong (leviCivitaConnection (I := I) g)
                   ⟨smoothOrthoFrame (I := I) g x i,
                     DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i⟩ A)
                 x (smoothOrthoFrame (I := I) g x i x) -
             Tensor0SNabla.tensor0SCovariantDerivative I M 0
-                (LeviCivita (I := I) g) A x
-                ((LeviCivita (I := I) g).toFun
+                (leviCivitaConnection (I := I) g) A x
+                ((leviCivitaConnection (I := I) g).toFun
                   (smoothOrthoFrame (I := I) g x i) x
                   (smoothOrthoFrame (I := I) g x i x))) =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -436,15 +444,15 @@ theorem rawLap_scalar
           diagonalInvMetric_eq_zero_of_ne (fun h => hji h.symm), zero_mul]
       · intro hi
         exact absurd (Finset.mem_univ i) hi
-    _ = laplacian (I := I) (LeviCivita (I := I) g) g f x := by
-      have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
-        simpa [LeviCivita] using
+    _ = laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
+      have hmc : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) g) g := by
+        simpa [leviCivitaConnection] using
           (leviCivitaConnection_isMetricCompatible (I := I) g)
       have hreal := scalarLap_smooth (I := I) (M := M)
-        (LeviCivita (I := I) g) hcov g hmc f hf (x := x)
+        (leviCivitaConnection (I := I) g) hcov g hmc f hf (x := x)
       simpa [Hess] using
         (ScalarLaplacianRealizesTraceAt.eq_trace
-          (I := I) (LeviCivita (I := I) g) g f (Hess x) hreal).symm
+          (I := I) (leviCivitaConnection (I := I) g) g f (Hess x) hreal).symm
 
 end Connection
 end Geometry

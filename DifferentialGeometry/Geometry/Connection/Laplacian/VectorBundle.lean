@@ -38,7 +38,7 @@ def rawBundleConnLap
     (cov (covApply cov (smoothOrthoFrame (I := I) g x i) s) x
         (smoothOrthoFrame (I := I) g x i x) -
       cov s x
-        ((LeviCivita (I := I) g)
+        ((leviCivitaConnection (I := I) g)
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x)))
 
@@ -51,7 +51,7 @@ omit [T2Space M] [FiniteDimensional ℝ F] in
         (cov (covApply cov (smoothOrthoFrame (I := I) g x i) s) x
             (smoothOrthoFrame (I := I) g x i x) -
           cov s x
-            ((LeviCivita (I := I) g)
+            ((leviCivitaConnection (I := I) g)
               (smoothOrthoFrame (I := I) g x i) x
               (smoothOrthoFrame (I := I) g x i x))) := rfl
 
@@ -104,7 +104,7 @@ private noncomputable def rawBundleConnLapFixedFrame
     (s : (x : M) → V x) (x : M) : V x :=
   ∑ i : Fin (Module.finrank ℝ E),
     (cov (covApply cov (B i) s) x (B i x) -
-      cov s x ((LeviCivita (I := I) g) (B i) x (B i x)))
+      cov s x ((leviCivitaConnection (I := I) g) (B i) x (B i x)))
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
 theorem rawBundleConnLap_eq_sum_hessian_of_mdifferentiableAt
@@ -115,7 +115,7 @@ theorem rawBundleConnLap_eq_sum_hessian_of_mdifferentiableAt
         (fun y => TangentSpace I y →L[ℝ] V y))) x) :
     rawBundleConnLap (I := I) g cov s x =
       ∑ i : Fin (Module.finrank ℝ E),
-        cov.hessian (LeviCivita (I := I) g) s x
+        cov.hessian (leviCivitaConnection (I := I) g) s x
           (smoothOrthoFrame (I := I) g x i x)
           (smoothOrthoFrame (I := I) g x i x) := by
   rw [rawBundleConnLap_def]
@@ -123,7 +123,7 @@ theorem rawBundleConnLap_eq_sum_hessian_of_mdifferentiableAt
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  exact (cov.hessian_apply (LeviCivita (I := I) g) hDs
+  exact (cov.hessian_apply (leviCivitaConnection (I := I) g) hDs
     ((smoothOrthoFrame_smooth (I := I) g x i).mdifferentiableAt (by simp)) _).symm
 
 omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] [VectorBundle ℝ F V] in
@@ -134,7 +134,7 @@ private lemma rawBundleConnLapFixedFrame_def
     rawBundleConnLapFixedFrame (I := I) g cov B s x =
       ∑ i : Fin (Module.finrank ℝ E),
         (cov (covApply cov (B i) s) x (B i x) -
-          cov s x ((LeviCivita (I := I) g) (B i) x (B i x))) := rfl
+          cov s x ((leviCivitaConnection (I := I) g) (B i) x (B i x))) := rfl
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
 private lemma rawBundleConnLap_eq_fixedFrame_of_orthonormal
@@ -152,7 +152,7 @@ private lemma rawBundleConnLap_eq_fixedFrame_of_orthonormal
   by_cases hdim : Module.finrank ℝ E = 0
   · simp [rawBundleConnLap, rawBundleConnLapFixedFrame, hdim]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let A := cov.hessian (LeviCivita (I := I) g) s x
+  let A := cov.hessian (leviCivitaConnection (I := I) g) s x
   let C : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x :=
     { toFun := fun v => (A v).toLinearMap
       map_add' := by intro v w; ext z; simp
@@ -175,16 +175,16 @@ private lemma rawBundleConnLap_eq_fixedFrame_of_orthonormal
   rw [rawBundleConnLapFixedFrame_def, hparse]
   apply Finset.sum_congr rfl
   intro i _
-  change ((cov.hessian (LeviCivita (I := I) g) s x) (B i x)) (B i x) =
+  change ((cov.hessian (leviCivitaConnection (I := I) g) s x) (B i x)) (B i x) =
     cov (covApply cov (B i) s) x (B i x) -
-      cov s x ((LeviCivita (I := I) g) (B i) x (B i x))
-  exact cov.hessian_apply (LeviCivita (I := I) g) hDs (hB i) (B i x)
+      cov s x ((leviCivitaConnection (I := I) g) (B i) x (B i x))
+  exact cov.hessian_apply (leviCivitaConnection (I := I) g) hDs (hB i) (B i x)
 
 omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
 private lemma rawBundleConnLapFixedFrame_summand_contMDiff
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞]
-    [hLC : ContMDiffCovariantDerivative (LeviCivita (I := I) g) ∞]
+    [hLC : ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞]
     {s : (x : M) → V x}
     (hs : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% s))
     {B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
@@ -193,7 +193,7 @@ private lemma rawBundleConnLapFixedFrame_summand_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun y => (⟨y,
         cov (covApply cov (B i) s) y (B i y) -
-          cov s y ((LeviCivita (I := I) g) (B i) y (B i y))⟩ :
+          cov s y ((leviCivitaConnection (I := I) g) (B i) y (B i y))⟩ :
         TotalSpace F V)) := by
   classical
   have hs_plus : ContMDiff I (I.prod 𝓘(ℝ, F)) ((∞ : WithTop ℕ∞) + 1) (T% s) := by
@@ -214,13 +214,13 @@ private lemma rawBundleConnLapFixedFrame_summand_contMDiff
     rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]
     exact hB i
   have hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y => (⟨y, (LeviCivita (I := I) g) (B i) y (B i y)⟩ :
+      (fun y => (⟨y, (leviCivitaConnection (I := I) g) (B i) y (B i y)⟩ :
         TotalSpace E (TangentSpace I))) :=
     contMDiffOn_univ.mp
-      (covApply_contMDiffOn (cov := LeviCivita (I := I) g) (hB i) hB_plus)
+      (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) (hB i) hB_plus)
   have hsecond : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun y => (⟨y, covApply cov
-        (fun z => (LeviCivita (I := I) g) (B i) z (B i z)) s y⟩ :
+        (fun z => (leviCivitaConnection (I := I) g) (B i) z (B i z)) s y⟩ :
         TotalSpace F V)) :=
     contMDiffOn_univ.mp (covApply_contMDiffOn (cov := cov) hW hs_plus)
   exact hfirst.sub_section hsecond
@@ -229,7 +229,7 @@ omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
 private lemma rawBundleConnLapFixedFrame_contMDiff
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞]
-    [hLC : ContMDiffCovariantDerivative (LeviCivita (I := I) g) ∞]
+    [hLC : ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞]
     {s : (x : M) → V x}
     (hs : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% s))
     {B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
@@ -247,7 +247,7 @@ private lemma rawBundleConnLapFixedFrame_contMDiff
 theorem rawBundleConnLap_contMDiff
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     [hcov : ContMDiffCovariantDerivative cov ∞]
-    [hLC : ContMDiffCovariantDerivative (LeviCivita (I := I) g) ∞]
+    [hLC : ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞]
     {s : (x : M) → V x}
     (hs : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% s)) :
     ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
@@ -366,19 +366,19 @@ theorem rawBundleConnLap_add
         (fun y => s y + s' y)) x
         (smoothOrthoFrame (I := I) g x i x) -
       cov.toFun (fun y => s y + s' y) x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x))) =
     (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) s) x
         (smoothOrthoFrame (I := I) g x i x) -
       cov.toFun s x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x))) +
     (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) s') x
         (smoothOrthoFrame (I := I) g x i x) -
       cov.toFun s' x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x)))
   rw [h_second_deriv_add, h_adds]
@@ -428,13 +428,13 @@ theorem rawBundleConnLap_smul
         (fun y => c • s y)) x
         (smoothOrthoFrame (I := I) g x i x) -
       cov.toFun (fun y => c • s y) x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x))) =
     c • (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) s) x
         (smoothOrthoFrame (I := I) g x i x) -
       cov.toFun s x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x)))
   rw [h_second_smul, h_smuls]
@@ -495,7 +495,7 @@ theorem rawBundleConnLap_eq_zero_of_eventually_zero_of_mdifferentiableAt
       (by simpa only [covApply_apply] using hcovApply i)
   change
     cov (covApply cov X (fun y => s y)) x (X x) -
-      cov (fun y => s y) x (LeviCivita (I := I) g X x (X x)) = 0
+      cov (fun y => s y) x (leviCivitaConnection (I := I) g X x (X x)) = 0
   rw [hcovCovApply, hcovs]
   simp
 
@@ -580,7 +580,7 @@ theorem rawBundleConnLap_eq_sum_hessian
         (fun y => TangentSpace I y →L[ℝ] V y))) x) :
     rawBundleConnLap g cov σ x =
       ∑ i : Fin (Module.finrank ℝ E),
-        cov.hessian (LeviCivita g) σ x
+        cov.hessian (leviCivitaConnection g) σ x
           (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x) := by
   exact rawBundleConnLap_eq_sum_hessian_of_mdifferentiableAt (I := I) g cov hDσ
 
@@ -592,7 +592,7 @@ theorem rawBundleConnLap_eq_sum_hessian_of_contMDiffAt
     (hσ : ContMDiffAt I (I.prod 𝓘(ℝ, F)) 2 (T% σ) x) :
     rawBundleConnLap g cov σ x =
       ∑ i : Fin (Module.finrank ℝ E),
-        cov.hessian (LeviCivita g) σ x
+        cov.hessian (leviCivitaConnection g) σ x
           (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x) := by
   exact rawBundleConnLap_eq_sum_hessian g cov
     ((hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp))
@@ -648,7 +648,7 @@ theorem rawBundleConnLap_mem_of_isCovariantlyInvariant
   apply Submodule.sub_mem
   · exact hS.covariantDerivative_mem u hU hu hxU (X x)
   · exact hS.covariantDerivative_mem s hU hs hxU
-      ((LeviCivita (I := I) g) X x (X x))
+      ((leviCivitaConnection (I := I) g) X x (X x))
 
 def rawBundleEndomorphismConnLap
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
@@ -701,7 +701,7 @@ theorem rawBundleEndomorphismConnLap_apply
     I M F V F V cov cov Z A w (x := x) (Z x)
   have hfirst := HomConnectionGen.homBundleCovariantDerivativeGen_apply
     I M F V F V cov cov A w x
-      ((LeviCivita (I := I) g) (fun y => Z y) x (Z x))
+      ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x))
   simp only [covApply_apply] at hsecond
   change
     cov (covApply cov (fun y => Z y) (fun y => A y (w y))) x (Z x) =
@@ -713,21 +713,21 @@ theorem rawBundleEndomorphismConnLap_apply
       A x (cov (covApply cov (fun y => Z y) (fun y => w y)) x (Z x)) at hsecond
   change
     (covHom (fun y => A y) x
-        ((LeviCivita (I := I) g) (fun y => Z y) x (Z x))) (w x) =
+        ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x))) (w x) =
       cov (fun y => A y (w y)) x
-          ((LeviCivita (I := I) g) (fun y => Z y) x (Z x)) -
+          ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x)) -
         A x (cov (fun y => w y) x
-          ((LeviCivita (I := I) g) (fun y => Z y) x (Z x))) at hfirst
+          ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x))) at hfirst
   change
     ((covHom (covApply covHom (fun y => Z y) (fun y => A y)) x (Z x)) (w x) -
         (covHom (fun y => A y) x
-          ((LeviCivita (I := I) g) (fun y => Z y) x (Z x))) (w x)) =
+          ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x))) (w x)) =
       (cov (covApply cov (fun y => Z y) (fun y => A y (w y))) x (Z x) -
           cov (fun y => A y (w y)) x
-            ((LeviCivita (I := I) g) (fun y => Z y) x (Z x))) -
+            ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x))) -
         (A x (cov (covApply cov (fun y => Z y) (fun y => w y)) x (Z x)) -
           A x (cov (fun y => w y) x
-            ((LeviCivita (I := I) g) (fun y => Z y) x (Z x)))) -
+            ((leviCivitaConnection (I := I) g) (fun y => Z y) x (Z x)))) -
         (2 : ℝ) • (covHom (fun y => A y) x (Z x))
           (cov (fun y => w y) x (Z x))
   rw [hsecond, hfirst, two_smul]

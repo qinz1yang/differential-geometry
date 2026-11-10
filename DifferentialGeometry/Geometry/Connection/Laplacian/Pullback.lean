@@ -80,7 +80,7 @@ theorem map_rawBundleConnLap_pullbackFiberwiseLinearEquiv
   apply Finset.sum_congr rfl
   intro i _
   exact map_secondCovDeriv_pullbackFiberwiseLinearEquiv
-    φ hφ (LeviCivita g) cov s (smoothOrthoFrame g x i) x (smoothOrthoFrame g x i x)
+    φ hφ (leviCivitaConnection g) cov s (smoothOrthoFrame g x i) x (smoothOrthoFrame g x i x)
 
 theorem rawBundleConnLap_pullbackFiberwiseLinearEquiv
     (φ : ∀ x, V₁ x ≃ₗ[ℝ] V₂ x)

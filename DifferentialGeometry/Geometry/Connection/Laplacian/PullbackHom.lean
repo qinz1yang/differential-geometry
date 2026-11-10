@@ -113,7 +113,7 @@ theorem map_rawBundleConnLap_hom_conjugate
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt ((Nat.zero_le i.val).trans_lt i.isLt)⟩
-  have h := map_secondCovDeriv_hom_conjugate φ hφ cov (LeviCivita g) A
+  have h := map_secondCovDeriv_hom_conjugate φ hφ cov (leviCivitaConnection g) A
     ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩ x
     (smoothOrthoFrame g x i x)
   simpa only [ContMDiffSection.coeFn_mk, ContinuousLinearMap.comp_apply, sub_apply, map_sub] using

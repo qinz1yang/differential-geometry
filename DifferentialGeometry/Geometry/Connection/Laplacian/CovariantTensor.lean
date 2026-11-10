@@ -23,19 +23,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 theorem rawBundleConnLap_multilinear_eq_roughLap0STensor
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (A : Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s)
-    (hreg : TotalNabla0SRegular s (LeviCivita g) A) (x : M) :
-    rawBundleConnLap g ((LeviCivita g).multilinear s) (fun y => A y) x =
-      roughLap0STensor g (totalNabla0SFun (s + 1) (LeviCivita g)
-        (totalNabla0S s (LeviCivita g) A hreg) x) := by
-  let B := totalNabla0S s (LeviCivita g) A hreg
-  have hDB := funext (totalNabla0S_curryLeft_eq_multilinear s (LeviCivita g) A hreg)
+    (hreg : TotalNabla0SRegular s (leviCivitaConnection g) A) (x : M) :
+    rawBundleConnLap g ((leviCivitaConnection g).multilinear s) (fun y => A y) x =
+      roughLap0STensor g (totalNabla0SFun (s + 1) (leviCivitaConnection g)
+        (totalNabla0S s (leviCivitaConnection g) A hreg) x) := by
+  let B := totalNabla0S s (leviCivitaConnection g) A hreg
+  have hDB := funext (totalNabla0S_curryLeft_eq_multilinear s (leviCivitaConnection g) A hreg)
   have hD : MDifferentiableAt I
       (I.prod 𝓘(ℝ, E →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ))
       (fun y => TotalSpace.mk'
         (E →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) y
-        ((LeviCivita g).multilinear s (fun z => A z) y)) x := by
+        ((leviCivitaConnection g).multilinear s (fun z => A z) y)) x := by
     change MDifferentiableAt I _ (fun y => TotalSpace.mk' _ y
-      ((fun z => (LeviCivita g).multilinear s (fun w => A w) z) y)) x
+      ((fun z => (leviCivitaConnection g).multilinear s (fun w => A w) z) y)) x
     rw [← hDB]
     exact B.mdifferentiableAt.multilinear_bundle_curry_left
   unfold rawBundleConnLap
@@ -48,10 +48,10 @@ theorem rawBundleConnLap_multilinear_eq_roughLap0STensor
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  have hH := CovariantDerivative.hessian_apply ((LeviCivita g).multilinear s)
-    (LeviCivita g) hD ((smoothOrthoFrame_smooth g x i).mdifferentiableAt (by simp))
+  have hH := CovariantDerivative.hessian_apply ((leviCivitaConnection g).multilinear s)
+    (leviCivitaConnection g) hD ((smoothOrthoFrame_smooth g x i).mdifferentiableAt (by simp))
     (smoothOrthoFrame g x i x)
-  have hTotal := totalNabla0SFun_totalNabla0S_apply_eq_hessian s (LeviCivita g) A hreg x
+  have hTotal := totalNabla0SFun_totalNabla0S_apply_eq_hessian s (leviCivitaConnection g) A hreg x
     (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x) tail
   exact (congrArg (fun T => T tail) hH).symm.trans hTotal.symm
 
@@ -72,7 +72,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 theorem rawBundleConnLap_multilinear_eq_roughLap0SField
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (A : Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s) (x : M) :
-    rawBundleConnLap g ((LeviCivita g).multilinear s) (fun y => A y) x =
+    rawBundleConnLap g ((leviCivitaConnection g).multilinear s) (fun y => A y) x =
       roughLap0SField g A x := by
   exact rawBundleConnLap_multilinear_eq_roughLap0STensor g A
     (totalNabla0S_regularity s (metricCov g) (metricCov_smooth g) A) x

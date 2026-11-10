@@ -31,14 +31,14 @@ theorem rawBundleConnLap_eq_sum_hessian_of_orthonormal
     (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
     (he : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
     rawBundleConnLap g cov σ x =
-      ∑ i, cov.hessian (LeviCivita g) σ x (e i) (e i) := by
+      ∑ i, cov.hessian (leviCivitaConnection g) σ x (e i) (e i) := by
   classical
   by_cases hdim : Module.finrank ℝ E = 0
   · let _ : IsEmpty (Fin (Module.finrank ℝ E)) := by simp [hdim]
     simp [rawBundleConnLap]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   rw [rawBundleConnLap_eq_sum_hessian g cov hDσ]
-  let A := cov.hessian (LeviCivita g) σ x
+  let A := cov.hessian (leviCivitaConnection g) σ x
   let C : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x :=
     { toFun := fun v => (A v).toLinearMap
       map_add' := by intro v w; ext z; simp
@@ -69,11 +69,11 @@ theorem rawBundleConnLap_eq_sum_covariantDerivative_of_orthonormal
     (heDiff : ∀ i, MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (e i)) x) :
     rawBundleConnLap g cov σ x =
       ∑ i, (cov (fun y => cov σ y (e i y)) x (e i x) -
-        cov σ x (LeviCivita g (e i) x (e i x))) := by
+        cov σ x (leviCivitaConnection g (e i) x (e i x))) := by
   rw [rawBundleConnLap_eq_sum_hessian_of_orthonormal g cov hDσ (fun i => e i x) he]
   apply Finset.sum_congr rfl
   intro i _
-  exact cov.hessian_apply (LeviCivita g) hDσ (heDiff i) (e i x)
+  exact cov.hessian_apply (leviCivitaConnection g) hDσ (heDiff i) (e i x)
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
@@ -85,7 +85,7 @@ theorem rawBundleConnLap_eq_sum_hessian_of_orthonormal_of_contMDiffAt
     (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
     (he : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
     rawBundleConnLap g cov σ x =
-      ∑ i, cov.hessian (LeviCivita g) σ x (e i) (e i) :=
+      ∑ i, cov.hessian (leviCivitaConnection g) σ x (e i) (e i) :=
   rawBundleConnLap_eq_sum_hessian_of_orthonormal g cov
     ((hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)) e he
 
@@ -99,7 +99,7 @@ theorem rawBundleConnLap_eq_sum_covariantDerivative_of_orthonormal_of_contMDiffA
     (heDiff : ∀ i, MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (e i)) x) :
     rawBundleConnLap g cov σ x =
       ∑ i, (cov (fun y => cov σ y (e i y)) x (e i x) -
-        cov σ x (LeviCivita g (e i) x (e i x))) :=
+        cov σ x (leviCivitaConnection g (e i) x (e i x))) :=
   rawBundleConnLap_eq_sum_covariantDerivative_of_orthonormal g cov
     ((hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)) e he heDiff
 

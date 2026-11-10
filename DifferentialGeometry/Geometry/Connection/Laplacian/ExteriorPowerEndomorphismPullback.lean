@@ -164,7 +164,7 @@ theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
   intro i _
   let : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt ((Nat.zero_le i.val).trans_lt i.isLt)⟩
-  have h := map_secondCovDeriv_hom_exteriorPower_conjugate φ hφ cov (LeviCivita g) k A
+  have h := map_secondCovDeriv_hom_exteriorPower_conjugate φ hφ cov (leviCivitaConnection g) k A
     ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩ x (smoothOrthoFrame g x i x)
   simpa only [ContMDiffSection.coeFn_mk, ContinuousLinearMap.comp_apply, sub_apply, map_sub] using
     congrArg (fun L => L a) h
