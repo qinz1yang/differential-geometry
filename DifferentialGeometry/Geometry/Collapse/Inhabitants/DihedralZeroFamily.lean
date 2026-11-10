@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
@@ -136,7 +137,8 @@ theorem exists_dihedralZeroModelFamily :
   let _modelContinuous : ∀ b : Unit ⊕ ℝ,
       IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
         (fun x : dihedralModelCarrier b => TangentSpace (𝓡 3) x) :=
-    fun b => dihedralModelContinuousBundle ε hε b
+    fun b => Bundle.instIsContinuousRiemannianBundle
+      (dihedralModelMetric ε hε b).toContinuousRiemannianMetric
   let : ∀ b : Unit ⊕ ℝ, CompleteSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelCompleteSpace ε hε b
   let : ∀ b : Unit ⊕ ℝ, ProperSpace (dihedralZeroConeCarrier ε hε b) :=

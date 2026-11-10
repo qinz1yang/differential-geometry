@@ -3,6 +3,7 @@ Authors: Jack McCarthy
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
 
 @[expose] public section
@@ -52,14 +53,6 @@ instance mixedInstNormedSpace (r s : ℕ) (x : B) :
       (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
        Bundle.continuousMultilinearMap 𝕜 s F E x) :=
   (mixed_normedInstances (𝕜 := 𝕜) (F := F) (E := E) r s x).2
-
-instance mixed_instContinuousSMul (r s : ℕ) (x : B) :
-    ContinuousSMul 𝕜
-      (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
-       Bundle.continuousMultilinearMap 𝕜 s F E x) :=
-  inferInstanceAs (ContinuousSMul 𝕜
-    (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
-     Bundle.continuousMultilinearMap 𝕜 s F E x))
 
 def mixedContinuousLinearEquivAt (r s : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]

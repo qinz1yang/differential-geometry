@@ -614,10 +614,6 @@ instance instCompleteSpace :
   (rescaleEquivL2
     (g := g) (σ := σ)).toIsometryEquiv.completeSpace
 
-theorem completeSpace :
-    CompleteSpace (DirichletHs (g := g) σ) :=
-  (weightedL2IsometryEquiv (g := g) (σ := σ)).toIsometryEquiv.completeSpace
-
 end DirichletHs
 
 abbrev DirichletHk (g : SmoothRiemannianMetric (Defs.I_half n) M) (k : ℕ) : Type _ :=

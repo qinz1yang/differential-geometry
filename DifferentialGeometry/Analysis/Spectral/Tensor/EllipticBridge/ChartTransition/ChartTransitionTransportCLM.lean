@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
@@ -118,7 +119,8 @@ def transportSupportSet (α β : M) : Set M :=
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportSupportSet_isCompact (α β : M) :
     IsCompact (transportSupportSet (I := I) (M := M) α β) :=
-  (chartKernelCutoff_hasCompactSupport (I := I) (M := M) α).inter_right
+  (HasCompactSupport.of_compactSpace
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).inter_right
     (isClosed_tsupport _)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.LeibnizDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.PrincipalCovariantComponent
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.Regularity
@@ -53,7 +54,8 @@ private def cutoffKernelM (α : M) : Set M :=
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffKernelM_isCompact (α : M) :
     IsCompact (cutoffKernelM (I := I) (M := M) α) :=
-  chartKernelCutoff_hasCompactSupport (I := I) (M := M) α
+  HasCompactSupport.of_compactSpace
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffKernelM_isClosed (α : M) :

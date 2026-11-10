@@ -10,14 +10,6 @@ open MeasureTheory Set intervalIntegral
 
 namespace DifferentialGeometry.Analysis.ODE
 
-theorem eq_zero_of_norm_deriv_le_mul_norm {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {f f' : ℝ → E} {K a b : ℝ}
-    (hf : ContinuousOn f (Icc a b))
-    (hf' : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x)
-    (ha : f a = 0) (hbound : ∀ x ∈ Ico a b, ‖f' x‖ ≤ K * ‖f x‖) :
-    ∀ x ∈ Icc a b, f x = 0 :=
-  eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right hf hf' ha hbound
-
 theorem eq_zero_of_integral_deriv_eq_neg_mul
     {y d : ℝ → ℝ} {lam T : ℝ}
     (hy : ∀ t ∈ Icc (0 : ℝ) T, y t = y 0 + ∫ τ in (0 : ℝ)..t, d τ)

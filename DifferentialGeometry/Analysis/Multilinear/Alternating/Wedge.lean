@@ -7,6 +7,7 @@ Modified by: Ziyang Qin
 -/
 module
 
+public import Mathlib.Algebra.Group.Action.Defs
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Derivative
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Placement
@@ -29,14 +30,6 @@ variable
   {N' : Type*} [NormedAddCommGroup N'] [NormedSpace 𝕜 N']
   {N'' : Type*} [NormedAddCommGroup N''] [NormedSpace 𝕜 N'']
   {m n p m' d : ℕ}
-
-instance real_smulCommClass_continuousLinearMap {E F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] :
-    SMulCommClass ℝ ℝ (E →L[ℝ] F) :=
-  ⟨by
-    intro c d f
-    ext x
-    simp [smul_smul, mul_comm]⟩
 
 def wedgeProduct (g : M [⋀^Fin m]→L[𝕜] N) (h : M [⋀^Fin n]→L[𝕜] N')
     (f : N →L[𝕜] N' →L[𝕜] N'') : M [⋀^Fin (m + n)]→L[𝕜] N'' :=

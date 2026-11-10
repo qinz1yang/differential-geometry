@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.ChartTransitionTransportCLM
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -91,7 +92,8 @@ lemma transportChartCenters_finite (α : M) :
   have hcompact : IsCompact
       (tsupport
         ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    chartKernelCutoff_hasCompactSupport (I := I) (M := M) α
+    HasCompactSupport.of_compactSpace
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   exact hlf.finite_nonempty_inter_compact hcompact
 
 def transportChartCenters (α : M) : Finset M :=

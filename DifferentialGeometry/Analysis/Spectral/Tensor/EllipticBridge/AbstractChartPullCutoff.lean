@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.MetricSpace.UniformInnerProduct
@@ -216,24 +217,6 @@ lemma chartKernelCutoff_tsupport_subset_source (α : M) :
   by_contra hx_notin
   exact hx (chartKernelCutoff_zero_off_cutoffKernelSet (I := I) (M := M) α x hx_notin)
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem chartKernelCutoff_hasCompactSupport (α : M) :
-    HasCompactSupport
-      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-  refine HasCompactSupport.of_support_subset_isCompact
-    (cutoffKernelSet_isCompact (I := I) (M := M) α) ?_
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hx_notin
-  exact hx (chartKernelCutoff_zero_off_cutoffKernelSet (I := I) (M := M) α x hx_notin)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartKernelCutoff_tsupport_isCompact (α : M) :
-    IsCompact
-      (tsupport
-        ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  chartKernelCutoff_hasCompactSupport (I := I) (M := M) α
-
 def cutoffComponentScalar
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
@@ -266,22 +249,6 @@ lemma cutoffComponentScalar_tsupport_subset_source
     (f := fun x : M => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
       M → ℝ) x)
     (g := tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma cutoffComponentScalar_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (cutoffComponentScalar (I := I) (M := M) g r s S α Idx Jdx) := by
-  refine HasCompactSupport.of_support_subset_isCompact
-    (chartKernelCutoff_tsupport_isCompact (I := I) (M := M) α) ?_
-  intro x hx
-  rw [Function.mem_support] at hx
-  refine subset_tsupport _ ?_
-  rw [Function.mem_support]
-  intro hcut_zero
-  exact hx (by unfold cutoffComponentScalar; rw [hcut_zero, zero_mul])
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma cutoffComponentScalar_contMDiff
@@ -503,7 +470,8 @@ lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
   have hKC_compact : IsCompact
       (tsupport ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
         M → ℝ)) :=
-    chartKernelCutoff_tsupport_isCompact (I := I) (M := M) α
+    HasCompactSupport.of_compactSpace
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hKC_sub : tsupport
       ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
       (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -741,7 +709,8 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma cutoffChartKernel_isCompact (α : M) :
     IsCompact (cutoffChartKernel (I := I) (M := M) α) := by
   classical
-  refine (chartKernelCutoff_tsupport_isCompact (I := I) (M := M) α).image_of_continuousOn ?_
+  refine (HasCompactSupport.of_compactSpace
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).image_of_continuousOn ?_
   refine (continuousOn_extChartAt α).mono ?_
   intro x hx
   rw [extChartAt_source]

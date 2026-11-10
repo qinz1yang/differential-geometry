@@ -470,11 +470,6 @@ theorem dihedralModelRiemannian (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     letI := dihedralModelBundle ε hε b
     IsRiemannianManifold (𝓡 3) (dihedralModelCarrier b) :=
   inducedMetricSpace_isRiemannianManifold (dihedralModelMetric ε hε b)
-theorem dihedralModelContinuousBundle (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
-    letI := dihedralModelBundle ε hε b
-    IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (fun x : dihedralModelCarrier b => TangentSpace (𝓡 3) x) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric (dihedralModelMetric ε hε b)
 theorem dihedralModelNorm (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     letI := dihedralModelBundle ε hε b
     IsMetricNorm (I := 𝓡 3) (dihedralModelMetric ε hε b) :=

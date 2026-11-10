@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Support
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
@@ -252,7 +253,8 @@ private lemma tensorChartComponentScalar_memLp_two :
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   exact (tensorChartComponentScalar_contMDiff (I := I) (M := M)
       g r s S α Idx Jdx).continuous.memLp_of_hasCompactSupport (p := 2)
-    (tensorChartComponentScalar_hasCompactSupport g r s S α Idx Jdx)
+    (HasCompactSupport.of_compactSpace
+      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma tensorChartComponentScalar_sq_integrable :

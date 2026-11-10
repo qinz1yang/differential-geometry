@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.BanachAlgebra
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
 
@@ -29,10 +30,6 @@ instance instNormedRingFibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) :
 instance instNormedAlgebraFibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) :
     NormedAlgebra ℝ (FibreOpL2Algebra (I := I) (M := M) g₀) :=
   inferInstanceAs (NormedAlgebra ℝ (Integral.L2.TensorL2 0 2 g₀ →L[ℝ] Integral.L2.TensorL2 0 2 g₀))
-
-instance instCompleteSpaceFibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) :
-    CompleteSpace (FibreOpL2Algebra (I := I) (M := M) g₀) :=
-  inferInstanceAs (CompleteSpace (Integral.L2.TensorL2 0 2 g₀ →L[ℝ] Integral.L2.TensorL2 0 2 g₀))
 
 section Neumann
 

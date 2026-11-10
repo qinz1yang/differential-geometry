@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Algebra.Support
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -47,8 +48,8 @@ theorem tensorChartComponentScalar_eLpNorm_two_lt_top
   have hsmooth :=
     tensorChartComponentScalar_contMDiff (I := I) (M := M) g r s S α Idx Jdx
   have hcc :=
-    tensorChartComponentScalar_hasCompactSupport
-      (I := I) (M := M) g r s S α Idx Jdx
+    HasCompactSupport.of_compactSpace
+      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
   have hcont : Continuous
       (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
     hsmooth.continuous

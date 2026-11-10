@@ -59,17 +59,6 @@ theorem tensorChartComponentScalar_contMDiff
       (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
   tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tensorChartComponentScalar_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport
-      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
-  HasCompactSupport.of_compactSpace
-    (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponentScalar_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
