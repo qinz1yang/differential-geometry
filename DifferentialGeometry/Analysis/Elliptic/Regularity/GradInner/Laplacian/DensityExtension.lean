@@ -34,7 +34,6 @@ open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianRhs
 open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianVariational
 open DifferentialGeometry.Analysis.Laplacian.RicciPairingCLM
 open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianDomain
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianSmooth
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩

@@ -11,7 +11,6 @@ noncomputable section
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature

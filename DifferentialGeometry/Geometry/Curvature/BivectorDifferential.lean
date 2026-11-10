@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature

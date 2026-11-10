@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBo
 public import DifferentialGeometry.Geometry.Curvature.Product
 public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 @[expose] public section
 
@@ -24,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section
 
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis.Laplacian DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.CheegerGromovCompactness
 
 theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
     (g G : SmoothRiemannianMetric I M) (x : M) {delta R K : ℝ}

@@ -14,7 +14,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric

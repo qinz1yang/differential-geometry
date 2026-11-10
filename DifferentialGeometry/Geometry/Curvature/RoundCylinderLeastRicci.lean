@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.LeastRicciDirection
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinderRicciGap
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.DualNorm
 
 @[expose] public section
 

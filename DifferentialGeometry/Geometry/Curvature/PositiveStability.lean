@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPositivity
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.VectorBundle.Hom
 
 @[expose] public section
 
@@ -19,7 +21,7 @@ open scoped Manifold ContDiff InnerProductSpace Topology
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian Bundle
+open Bundle
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {A : E → E → E → E → ℝ}

@@ -10,7 +10,6 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime

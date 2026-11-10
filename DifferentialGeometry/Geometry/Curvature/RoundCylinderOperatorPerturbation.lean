@@ -55,7 +55,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curv
 open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
