@@ -222,12 +222,8 @@ theorem normBridge (h gBase : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     (iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase h))]
   rw [riemannianFiberNormSq_eq_normSq0S_unit (I := I) gBase (2 + j) x
     (iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase h))]
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (2 + j) I x from
-        (iteratedCovGrad gBase 0 2 j
-          (metricCcTensor (I := I) (M := M) gBase h)).toSection x)
-        (unitZeroSec (I := I) (M := M) x) =
-      iterCov (I := I) gBase 2 (Tensor0SBundle.metricTensorField (I := I) h) j x from
-    congrFun (iterCovGrad_unit_eq_iterCov (I := I) h gBase j) x]
+  have hiter := congrFun (iterCovGrad_unit_eq_iterCov (I := I) h gBase j) x
+  rw [hiter]
   rw [show Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase x (j + 2)
         (metricCovDeriv (I := I) h gBase j x)) =
       metricCovDerivNorm (I := I) j h gBase x from rfl]

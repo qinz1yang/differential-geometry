@@ -61,7 +61,7 @@ theorem iterCov_metricTrace_normSq_le
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
     have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa only [identityInvMetric, diagonalInvMetric] using h i j
   have hperm := normSq0S_domDomCongr (I := I) g x basis hinv e
     (iterCov (I := I) g (r + 2) A k x)
   rw [metricTraceFirstTwoField_apply]

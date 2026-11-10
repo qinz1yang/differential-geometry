@@ -85,12 +85,6 @@ private theorem toModel_slotExtend_two_apply_local (g₀ : SmoothRiemannianMetri
         (slotExtendPointwise (I := I) (M := M) b s x (Φ.toSection x)) from rfl]
   rw [slotExtendFib_apply_eval (I := I) (M := M) (b + 1) (s + 1) x
     (slotExtendPointwise (I := I) (M := M) b s x (Φ.toSection x)) D a (Fin.cons c m)]
-  rw [show (slotExtendPointwise (I := I) (M := M) b s x (Φ.toSection x))
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (b + 1) x D
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)) =
-      slotExtendPointwise (I := I) (M := M) b s x (Φ.toSection x)
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (b + 1) x D
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)) from rfl]
   rw [slotExtendFib_apply_eval (I := I) (M := M) b s x (Φ.toSection x)
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (b + 1) x D
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)) c m]
