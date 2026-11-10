@@ -11655,7 +11655,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Constan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Estimate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.FlowBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.HalfWindowTerminalBall
@@ -15782,6 +15781,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Compactness.SmoothFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Distance.TerminalScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Cutoff.FlowBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Derivatives.Local
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallContainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
@@ -17028,7 +17028,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedDiameterAndScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarDerivativeDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
@@ -18512,6 +18511,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowScalarCurvatureRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGaugeLimitRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGradientFlowGauge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceHeatSubsolutionDecay
@@ -18519,6 +18519,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceItera
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceNormalizedMetricScalarRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialLaplacianEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceScalarDerivativeDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceScalarOdeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianDerivativeDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
@@ -21946,7 +21947,6 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowParametricIntegr
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowPotential
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureDecay
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureRate
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiTower
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian

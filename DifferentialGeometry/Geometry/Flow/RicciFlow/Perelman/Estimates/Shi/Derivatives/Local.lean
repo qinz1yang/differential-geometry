@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Curvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.FlowBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Cutoff.FlowBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Transfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Local

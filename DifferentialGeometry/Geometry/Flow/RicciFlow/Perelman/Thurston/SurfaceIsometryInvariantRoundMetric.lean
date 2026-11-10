@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureRate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowScalarCurvatureRate
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianDerivativeDecay
