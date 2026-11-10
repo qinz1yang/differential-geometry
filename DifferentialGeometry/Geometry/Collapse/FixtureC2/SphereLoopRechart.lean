@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopGeom
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurface
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

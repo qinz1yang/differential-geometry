@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTe
 public import DifferentialGeometry.Geometry.Neck.OverlapOrientation
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup

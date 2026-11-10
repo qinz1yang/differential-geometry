@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JetComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
