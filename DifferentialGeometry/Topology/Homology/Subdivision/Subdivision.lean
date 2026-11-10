@@ -185,10 +185,6 @@ variable (R : ModuleCat.{u} ℤ)
 
 open AffChain
 
-lemma sing_toSSetObjEquiv {X : TopCat.{u}} {k : ℕ} (τ : Sing X k) :
-    sing (X.toSSetObjEquiv _ τ) = τ :=
-  Equiv.symm_apply_apply _ _
-
 lemma toSSetObjEquiv_toSSet_map_app {X Y : TopCat.{u}} (f : X ⟶ Y) {k : ℕ}
     (τ : Sing X k) :
     Y.toSSetObjEquiv _ ((TopCat.toSSet.map f).app _ τ) = f.hom.comp (X.toSSetObjEquiv _ τ) :=
@@ -247,7 +243,7 @@ lemma toChain_subdivisionHomotopyComponent {X : TopCat.{u}} {m : ℕ} (σ : C(Δ
 lemma ι_eq_toChain {X : TopCat.{u}} {k : ℕ} (τ : Sing X k) :
     (TopCat.toSSet.obj X).ιChainComplex τ =
       toChain R (X.toSSetObjEquiv _ τ) k (Finsupp.single (idVerts k) 1) := by
-  rw [toChain_single_idVerts, sing_toSSetObjEquiv]
+  rw [toChain_single_idVerts, sing, Equiv.symm_apply_apply]
 
 def barycentricSubdivisionMap (X : TopCat.{u}) : simplicialChains R X ⟶ simplicialChains R X where
   f k := barycentricSubdivisionComponent R X k

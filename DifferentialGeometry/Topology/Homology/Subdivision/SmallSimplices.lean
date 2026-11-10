@@ -222,7 +222,7 @@ lemma mem_smallRange_iff {j : ℕ} (f : R ⟶ (simplicialChains R X).X j) :
 lemma ι_iteratedBarycentricSubdivisionMap_mem_smallRange {m : ℕ} (τ : Sing X m) {k : ℕ}
     (h : isSmall U (X.toSSetObjEquiv _ τ) k) {j : ℕ} (hj : k ≤ j) :
     (TopCat.toSSet.obj X).ιChainComplex τ ≫ (iteratedBarycentricSubdivisionMap R X j).f m ∈ smallRange R U m := by
-  rw [mem_smallRange_iff, ← sing_toSSetObjEquiv τ,
+  rw [mem_smallRange_iff, ← Equiv.symm_apply_apply (X.toSSetObjEquiv _) τ,
     h.ι_iteratedBarycentricSubdivisionMap_f_eq R hj (small X U) (singSub_le_small U)]
   exact ⟨_, rfl⟩
 
@@ -230,7 +230,7 @@ lemma ι_iteratedBarycentricSubdivisionMap_subdivisionHomotopyComponent_mem_smal
     (h : isSmall U (X.toSSetObjEquiv _ τ) k) {j : ℕ} (hj : k ≤ j) :
     (TopCat.toSSet.obj X).ιChainComplex τ ≫ (iteratedBarycentricSubdivisionMap R X j).f m ≫ subdivisionHomotopyComponent R X m ∈
       smallRange R U (m + 1) := by
-  rw [mem_smallRange_iff, ← sing_toSSetObjEquiv τ,
+  rw [mem_smallRange_iff, ← Equiv.symm_apply_apply (X.toSSetObjEquiv _) τ,
     h.ι_iteratedBarycentricSubdivisionMap_f_subdivisionHomotopyComponent_eq R hj (small X U) (singSub_le_small U)]
   exact ⟨_, rfl⟩
 
