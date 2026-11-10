@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Order.DenselyOrdered
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 public import DifferentialGeometry.Topology.LocallyFinite.Frontier
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 

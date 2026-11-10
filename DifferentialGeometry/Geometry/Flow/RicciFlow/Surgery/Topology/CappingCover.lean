@@ -8,7 +8,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.GroupTheory.PushoutI
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
 @[expose] public section
 

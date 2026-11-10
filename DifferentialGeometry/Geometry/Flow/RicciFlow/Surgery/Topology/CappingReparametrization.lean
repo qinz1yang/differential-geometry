@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
 @[expose] public section
 

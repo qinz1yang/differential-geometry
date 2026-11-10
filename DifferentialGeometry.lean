@@ -17950,7 +17950,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCompletion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
@@ -28970,6 +28969,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapStandardReconstr
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopological
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts

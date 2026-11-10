@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

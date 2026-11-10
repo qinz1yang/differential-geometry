@@ -40,7 +40,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 public import DifferentialGeometry.Topology.Manifold.InteriorImage
 
 @[expose] public section

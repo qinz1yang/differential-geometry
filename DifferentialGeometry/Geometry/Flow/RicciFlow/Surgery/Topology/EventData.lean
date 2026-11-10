@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
