@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalCh
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 public import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
 
 @[expose] public section
 

@@ -5,6 +5,12 @@ public import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
 public import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
 public import DifferentialGeometry.Geometry.Operator.Gradient
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 @[expose] public section
 
