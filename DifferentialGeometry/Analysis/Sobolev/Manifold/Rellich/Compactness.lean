@@ -985,14 +985,6 @@ lemma pullbackToM_chartCompact_indicator_tsupport_subset_chart_source
     (I := I) (M := M) α _ h_tsupp_indic
 
 omit [I.Boundaryless] in
-lemma pullbackToM_chartCompact_indicator_hasCompactSupport
-    (α : M)
-    (w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ) :
-    HasCompactSupport (pullbackToM (M := M) I α
-        ((chartCompact (I := I) (M := M) α).indicator w)) := by
-  exact HasCompactSupport.of_compactSpace _
-
-omit [I.Boundaryless] in
 lemma chartPushedRaw_pullbackToM_chartCompact_indicator
     (α : M)
     (w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ) :

@@ -186,7 +186,7 @@ theorem inner_singleModeTimeL2_eq_zero
     (gf hf : timeL2 ℝ T) :
     (inner ℝ (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf)
       (singleModeTimeL2 (I := I) (M := M) (σ := σ) j hf) : ℝ) = 0 := by
-  rw [TimeSobolev.inner_def]
+  rw [MeasureTheory.L2.inner_def]
   apply integral_eq_zero_of_ae
   filter_upwards [singleModeTimeL2_coeFn (I := I) (M := M)
       (σ := σ) i gf,

@@ -46,20 +46,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [CompactSpace M] [T2Space M]
-  [BoundarylessManifold I M] [ConnectedSpace M] [SigmaCompactSpace M] in
-theorem harmonicMapFlowContBundle
-    (q : SmoothRiemannianMetric I M) :
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
-      harmonicMapFlowRiemBundle (I := I) q
-    IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := by
-  let : RiemannianBundle (fun x : M => TangentSpace I x) :=
-    harmonicMapFlowRiemBundle (I := I) q
-  exact ⟨q.inner, q.contMDiff.continuous, fun _ _ _ => rfl⟩
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 @[reducible] noncomputable def harmonicMapFlowEMetric
     (q : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -68,7 +54,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
     harmonicMapFlowRiemBundle (I := I) q
   letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    harmonicMapFlowContBundle (I := I) q
+    Bundle.instIsContinuousRiemannianBundle q.toContinuousRiemannianMetric
   exact PseudoEMetricSpace.ofRiemannianMetric I M
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -96,7 +82,7 @@ noncomputable def harmonicMapFlowDiagExp
   letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
     harmonicMapFlowRiemBundle (I := I) q
   letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    harmonicMapFlowContBundle (I := I) q
+    Bundle.instIsContinuousRiemannianBundle q.toContinuousRiemannianMetric
   letI : PseudoEMetricSpace M := harmonicMapFlowEMetric (I := I) q
   exact diagExp (I := I) q (harmonicMapFlowEnorm (I := I) q)
 
@@ -111,7 +97,7 @@ theorem harmonicMapFlowDiagExp_cd_zero
   let : RiemannianBundle (fun y : M => TangentSpace I y) :=
     harmonicMapFlowRiemBundle (I := I) q
   let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    harmonicMapFlowContBundle (I := I) q
+    Bundle.instIsContinuousRiemannianBundle q.toContinuousRiemannianMetric
   let : PseudoEMetricSpace M := harmonicMapFlowEMetric (I := I) q
   change ContMDiffAt I.tangent (I.prod I) (n : ℕ∞)
     (diagExp (I := I) q (harmonicMapFlowEnorm (I := I) q))
@@ -144,7 +130,7 @@ omit [BoundarylessManifold I M] [ConnectedSpace M] in
   let : RiemannianBundle (fun y : M => TangentSpace I y) :=
     harmonicMapFlowRiemBundle (I := I) q
   let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    harmonicMapFlowContBundle (I := I) q
+    Bundle.instIsContinuousRiemannianBundle q.toContinuousRiemannianMetric
   let : PseudoEMetricSpace M := harmonicMapFlowEMetric (I := I) q
   have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm
       (I := I) (M := M) q := by

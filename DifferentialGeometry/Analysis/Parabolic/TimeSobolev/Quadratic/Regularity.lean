@@ -39,7 +39,7 @@ theorem mom_primitive
     have h := hEuler v hv0 hvT
     have hinner : inner ℝ F v.toFunL2 =
         ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) := by
-      rw [TimeSobolev.inner_def]
+      rw [MeasureTheory.L2.inner_def]
       apply MeasureTheory.integral_congr_ae
       filter_upwards [show v.toFunL2 =ᵐ[volume.restrict (Icc (0 : ℝ) T)] v.toFun by
         simpa only [timeMeasure, timeH1.toFunL2] using

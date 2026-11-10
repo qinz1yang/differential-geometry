@@ -21,7 +21,6 @@ variable {H L : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Complet
   [NormedAddCommGroup L] [InnerProductSpace ℝ L] [CompleteSpace L]
   {ι : Type*} [Countable ι]
 
-
 omit [CompleteSpace H] [Countable ι] in
 private lemma eq_of_forall_inner_e (e : HilbertBasis ι ℝ H) {x y : H}
     (h : ∀ i, inner ℝ (e i) x = inner ℝ (e i) y) : x = y := by
@@ -657,7 +656,7 @@ private lemma inner_spectralProjection_compLpL_eq_norm_sq
     {t : ℝ} (e : HilbertBasis ι ℝ H) (s : Finset ι) (u : timeL2 H t) :
     inner ℝ ((spectralProjection e s).compLpL 2 (timeMeasure t) u) u =
       ‖(spectralProjection e s).compLpL 2 (timeMeasure t) u‖ ^ 2 := by
-  rw [TimeSobolev.inner_def, TimeSobolev.norm_sq_eq_integral]
+  rw [MeasureTheory.L2.inner_def, TimeSobolev.norm_sq_eq_integral]
   apply integral_congr_ae
   have hproj := (spectralProjection e s).coeFn_compLpL
     (p := 2) (μ := timeMeasure t) u

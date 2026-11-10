@@ -29,7 +29,7 @@ theorem integration_by_parts_integral (u v : timeH1 X T) (hT : 0 ≤ T) :
     inner ℝ (u.toFun T) (v.toFun T) - inner ℝ (u.toFun 0) (v.toFun 0) =
       (∫ t, inner ℝ (u.toFun t) (v.deriv t) ∂timeMeasure T) +
         ∫ t, inner ℝ (v.toFun t) (u.deriv t) ∂timeMeasure T := by
-  rw [u.integration_by_parts v hT, TimeSobolev.inner_def, TimeSobolev.inner_def]
+  rw [u.integration_by_parts v hT, MeasureTheory.L2.inner_def, MeasureTheory.L2.inner_def]
   have hu : (u.toFunL2 : ℝ → X) =ᵐ[timeMeasure T] u.toFun :=
     TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun
   have hv : (v.toFunL2 : ℝ → X) =ᵐ[timeMeasure T] v.toFun :=

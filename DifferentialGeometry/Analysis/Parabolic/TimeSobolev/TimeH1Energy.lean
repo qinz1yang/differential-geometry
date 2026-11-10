@@ -171,7 +171,7 @@ theorem norm_sq_sub_norm_sq_eq_two_inner (u : timeH1 X T) (hT : 0 ≤ T) :
   have hTmem : T ∈ Icc (0 : ℝ) T := ⟨hT, le_rfl⟩
   rw [u.norm_sq_sub_norm_sq_eq_two_intervalIntegral h0 hTmem,
     intervalIntegral.integral_of_le hT, ← integral_Icc_eq_integral_Ioc,
-    MeasureTheory.integral_const_mul, TimeSobolev.inner_def]
+    MeasureTheory.integral_const_mul, MeasureTheory.L2.inner_def]
   congr 1
   apply MeasureTheory.integral_congr_ae
   have hae := TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun

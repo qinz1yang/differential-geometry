@@ -75,14 +75,9 @@ section Hilbert
 variable [InnerProductSpace ℝ X]
 
 omit [NormedSpace ℝ X] [CompleteSpace X] in
-theorem inner_def (f g : timeL2 X T) :
-    (inner ℝ f g : ℝ) = ∫ t in Set.Icc (0 : ℝ) T, inner ℝ (f t) (g t) := by
-  rw [L2.inner_def]; rfl
-
-omit [NormedSpace ℝ X] [CompleteSpace X] in
 theorem norm_sq_eq_integral (f : timeL2 X T) :
     ‖f‖ ^ 2 = ∫ t in Set.Icc (0 : ℝ) T, ‖f t‖ ^ 2 := by
-  rw [← real_inner_self_eq_norm_sq, inner_def]
+  rw [← real_inner_self_eq_norm_sq, MeasureTheory.L2.inner_def]
   exact integral_congr_ae (Eventually.of_forall fun t => real_inner_self_eq_norm_sq _)
 
 omit [NormedSpace ℝ X] [CompleteSpace X] in
@@ -323,7 +318,7 @@ theorem inner_ofContinuousOn_dualRepresentative
     inner ℝ u (ofContinuousOn
       (((InnerProductSpace.toDual ℝ Y).symm.continuous.comp_continuousOn hF))) =
       ∫ t in Set.Icc (0 : ℝ) T, F t (u t) := by
-  rw [inner_def]
+  rw [MeasureTheory.L2.inner_def]
   refine integral_congr_ae ?_
   filter_upwards [coeFn_ofContinuousOn
     (((InnerProductSpace.toDual ℝ Y).symm.continuous.comp_continuousOn hF))] with t ht
@@ -357,7 +352,7 @@ theorem tendsto_integral_apply_of_weakly_tendsto_of_apply_aestronglyMeasurable
   have hinner : ∀ v : timeL2 Y T,
       inner ℝ v z = ∫ t in Set.Icc (0 : ℝ) T, F t (v t) := by
     intro v
-    rw [inner_def]
+    rw [MeasureTheory.L2.inner_def]
     refine integral_congr_ae ?_
     filter_upwards [hz.coeFn_toLp] with t ht
     rw [show z t = (InnerProductSpace.toDual ℝ Y).symm (F t) from ht,

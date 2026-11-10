@@ -176,7 +176,10 @@ private theorem inner_singleModeTimeL2_eq_zero
     (gf hf : timeL2 ℝ T) :
     (inner ℝ (singleModeTimeL2 (σ := σ) i gf)
       (singleModeTimeL2 (σ := σ) j hf) : ℝ) = 0 := by
-  rw [TimeSobolev.inner_def]
+  rw [MeasureTheory.L2.inner_def]
+  change (∫ t in Set.Icc (0 : ℝ) T,
+    inner ℝ (singleModeTimeL2 (σ := σ) i gf t)
+      (singleModeTimeL2 (σ := σ) j hf t)) = 0
   rw [show (∫ t in Set.Icc (0 : ℝ) T,
         inner ℝ (singleModeTimeL2 (σ := σ) i gf t)
           (singleModeTimeL2 (σ := σ) j hf t))
