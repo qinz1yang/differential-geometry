@@ -116,7 +116,7 @@ theorem vertex_ne_centroid_of_card_eq_two {K : Geometry.SimplicialComplex ℝ E3
     (centroid_mem_openSimplex (K.nonempty_of_mem_faces hf)) hx
   have hle := Finset.card_le_card hsub
   rw [hfc, Finset.card_singleton] at hle
-  omega
+  exact Nat.not_succ_le_self 1 hle
 
 section CollarFacts
 

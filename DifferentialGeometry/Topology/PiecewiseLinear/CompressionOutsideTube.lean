@@ -241,7 +241,8 @@ private theorem compressionTubePocketSubset
     (hLoutD : Disjoint Lout D) :
     Disjoint (interior Q) P ∧ interior Q ⊆ Xc ∪ Tin := by
   classical
-  have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
+  have hdim : Module.finrank ℝ E3 = 2 + 1 := by
+    simp only [finrank_euclideanSpace, Fintype.card_fin]
   have hPcl : IsClosed P := hP.isPolyhedron.isClosed
   have hQintP : Disjoint (interior Q) P := by
     refine Set.disjoint_left.mpr fun x hxi hxP => ?_
@@ -377,7 +378,8 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
       section34CrossingCount (section34SplitDiskImage srcBd f₁) fblBd' s ≤
         section34CrossingCount (section34SplitDiskImage srcBd f₁) fblBd s := by
   classical
-  have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
+  have hdim : Module.finrank ℝ E3 = 2 + 1 := by
+    simp only [finrank_euclideanSpace, Fintype.card_fin]
   obtain ⟨hfcell, hfrim, hfV, hf4, hf5, -, hf7, -, -, hext⟩ := id hinv
   obtain ⟨-, hsubdiv, hmap, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hends, -, -⟩ := id hcut

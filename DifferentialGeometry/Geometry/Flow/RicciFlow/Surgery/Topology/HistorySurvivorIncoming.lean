@@ -158,21 +158,8 @@ theorem backwardSurvivorIncomingMetric_initial
     H.backwardSurvivorIncomingMetric first last hle G L (H.time last) =
       (H.backwardSurvivorInitialMetric first last hle last hle le_rfl).restrictOpen
         (H.backwardSurvivorIncomingDomain first last hle G) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [H.backwardSurvivorIncomingMetric_inner,
-    L.extendedMetric_before G.lt]
-  change (G.flow.base.metric (H.time last)).inner x.val.val v w =
-    (H.backwardSurvivorInitialMetric first last hle last hle le_rfl).inner x.val v w
-  rw [hinit]
-  dsimp only [backwardSurvivorInitialMetric]
-  erw [localPullMetric_inner]
-  have hmap : H.backwardSurvivorMap first last hle last hle le_rfl =
-      (Subtype.val : H.backwardSurvivorDomain first last hle →
-        (H.stage last).Carrier) :=
-    funext (H.backwardSurvivorMap_last first last hle)
-  rw [hmap, DifferentialGeometry.mfderiv_subtype_val]
-  rfl
+  rw [H.backwardSurvivorIncomingMetric_before first last hle G L G.lt,
+    hinit, H.backwardSurvivorInitialMetric_last first last hle]
 
 theorem backwardSurvivorIncomingMetric_terminal :
     H.backwardSurvivorIncomingMetric first last hle G L s =

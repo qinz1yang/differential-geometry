@@ -124,7 +124,8 @@ private theorem localFrame_eq_chartVector (P : OrientedThreeStage.{u}) (p x : P.
   rw [Trivialization.localFrame_apply_of_mem_baseSet _ _ hx]
   change _ = (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).symmL ℝ x _
   rw [Trivialization.symmL_apply _ hx]
-  simp [Trivialization.basisAt]
+  simp only [Trivialization.basisAt, Module.Basis.map_apply, OrthonormalBasis.coe_toBasis,
+    EuclideanSpace.basisFun_apply, Trivialization.linearEquivAt_symm_apply]
 
 theorem OrientedThreeStage.MetricSmoothUpTo.of_jointSmoothOn {P : OrientedThreeStage.{u}}
     {g : ℝ → P.Metric} {J : Set ℝ}
@@ -150,15 +151,15 @@ theorem OrientedThreeStage.MetricSmoothUpTo.of_jointSmoothOn {P : OrientedThreeS
   · intro s _ x hx i j
     change (g s).inner x (e.localFrame b i x) (e.localFrame b j x) =
       (g s).inner x (P.chartVector p x i) (P.chartVector p x j)
-    rw [localFrame_eq_chartVector P p x hx i, localFrame_eq_chartVector P p x hx j]
+    exact congrArg₂ (fun v w => (g s).inner x v w)
+      (localFrame_eq_chartVector P p x hx i) (localFrame_eq_chartVector P p x hx j)
 
 theorem OrientedThreeStage.MetricSmoothUpTo.const (P : OrientedThreeStage.{u}) (g : P.Metric)
     (J : Set ℝ) : P.MetricSmoothUpTo (fun _ => g) J := by
   apply MetricSmoothUpTo.of_jointSmoothOn (P := P) (g := fun _ => g) (J := J)
   intro t ht
   refine ⟨univ, isOpen_univ, mem_univ t, ?_⟩
-  simpa only [Function.comp_def] using
-    (g.contMDiff.comp contMDiff_snd).contMDiffOn
+  exact (g.contMDiff.comp contMDiff_snd).contMDiffOn
 
 namespace OrientedThreeStage
 

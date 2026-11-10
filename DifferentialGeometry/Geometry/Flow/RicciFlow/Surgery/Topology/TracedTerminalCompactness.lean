@@ -466,8 +466,8 @@ theorem exists_normalized_terminal_pointed_convergence_at_scalar_escape_radius
           (H n).time first ≤ s n - θ / Q n := by
     intro R hR hRrho
     let r := (rho - R) / 2
-    have hr : 0 < r := by dsimp [r]; linarith
-    have hS : R + r < rho := by dsimp [r]; linarith
+    have hr : 0 < r := by dsimp [r]; linarith only [hRrho]
+    have hS : R + r < rho := by dsimp [r]; linarith only [hRrho]
     have hSR : 0 < R + r := add_pos hR hr
     obtain ⟨B, hB⟩ := hinner (R + r) hSR hS
     obtain ⟨θ0, hθ0, htr⟩ := htrace (R + r) hSR hS
@@ -491,7 +491,7 @@ theorem exists_normalized_terminal_pointed_convergence_at_scalar_escape_radius
       have hQp : 0 < Q n := zero_lt_one.trans_le (hQ n)
       nlinarith
     · have hdiv := div_le_div_of_nonneg_right hθ0' (zero_lt_one.trans_le (hQ n)).le
-      linarith
+      exact hstart.trans (sub_le_sub_left hdiv _)
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
     exists_normalized_terminal_pointed_convergence_of_backward_traces_and_volume_tests
       Phi hPhi H last s G L hinit x q Q hscale hq hqQ hQ hderiv hfinal hpinch hpinchFinal
@@ -597,7 +597,7 @@ private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_
   let a := α / Real.sqrt A
   have ha : 0 < a := div_pos hα hsqrtA
   have haa0 : a ≤ a0 := (div_le_iff₀ hsqrtA).mpr hαa0
-  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith)
+  have hab : a < b := (haa0.trans ha0b).trans_lt (half_lt_self hb)
   have haJ : a * (J + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (haa0.trans ha0J)
   have ha1 : a ≤ 1 := haa0.trans ha01
   have hasmall : a ^ 4 * J ^ 2 ≤ 1 := by
@@ -606,7 +606,7 @@ private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_
       (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith)
     have hh := pow_le_pow_left₀ (mul_nonneg (sq_nonneg a) hJ) h2 2
     nlinarith only [hh]
-  refine ⟨a, κ, ha, hκ, by linarith [haa0.trans ha0R], hasmall, ?_⟩
+  refine ⟨a, κ, ha, hκ, by linarith only [haa0.trans ha0R], hasmall, ?_⟩
   filter_upwards [hbuf] with n hn y hy
   obtain ⟨first, htrace, hstart⟩ := hn.2.2
   have hQp : 0 < Q n := zero_lt_one.trans_le (hQ n)
@@ -633,7 +633,7 @@ private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
       have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
       rwa [heq] at hh
-    linarith
+    exact hstart.trans (sub_le_sub_left hh _)
   have hbudget' : 6 * C * θ ≤ 1 := (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
   obtain ⟨p, S, _, _, _, _, hslabs, hlast, B, _, hBRadius, hB, _, himage, _, _⟩ :=
     hball (H n).toHistory first (Fin.last (H n).eventCount) (Fin.le_last first) (G n) (L n) y
@@ -653,7 +653,7 @@ private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (x n) y hQp hr.le
-    (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ (htested n)
+    (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ (htested n)
 
 theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_tested_backward_traces
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -952,7 +952,7 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x hhigh hgradient hQ rho hrho hupper hfail R hR hRrho
   let r := (rho - R) / 2
   have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
-  have hRr : R + r < rho := by dsimp [r]; linarith
+  have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
   obtain ⟨B, hB⟩ := hupper (R + r) (by positivity) hRr
   let Amax := max 1 B
   have hAmax : 1 ≤ Amax := le_max_left _ _
@@ -1681,7 +1681,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
       (x (phi i)) (Fv z) < ENNReal.ofReal R := hi.2 ⟨z.val, subset_closure z.property, rfl⟩
   have himage (z : V) : Fv z ∈ interior K := by
     apply Geometry.Metric.riemannianBallOf_subset_interior_riemannianClosedBallOf _ _ _
-    exact (hnear z).trans_le (ENNReal.ofReal_le_ofReal (by linarith : R ≤ R + r))
+    exact (hnear z).trans_le (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right hr.le : R ≤ R + r))
   obtain ⟨Ψ, hΨ, gflow, S, hPsi, hmap, hS, hzero, hmetric, hslabs, hlast, hterminal⟩ :=
     (H (phi i)).exists_historical_localPullback_solution_from_incoming_slab first (last (phi i)) hle
       (G (phi i)) (L (phi i)) (hinit (phi i)) K htrace Fv hFv himage
@@ -1698,7 +1698,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
   have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z
   have hqAQ : q (phi i) ≤ A * Q (phi i) :=
-    (hqQ (phi i)).trans (le_mul_of_one_le_left (by linarith [hQ (phi i)]) hA)
+    (hqQ (phi i)).trans (le_mul_of_one_le_left (zero_le_one.trans (hQ (phi i))) hA)
   have h := (H (phi i)).curvDerivNorm_historical_localPullback_le_of_backwardPointTrace
     first (last (phi i)) hle (G (phi i)) (L (phi i)) (hinit (phi i)) K gflow hslabs hlast Ψ hΨ S
     (C := C)
@@ -2089,15 +2089,15 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
           (inf_le_right : V n ⊓ V m ≤ V m)
       rw [ein, eim, hmetric n ⟨i, hin⟩ t, hmetric m ⟨i, him⟩ t]
       have hclockn : (H (phi i)).time (first n ⟨i, hin⟩) ≤ s (phi i) + t / Q (phi i) := by
-        have ht : -(θ n) ≤ t := by linarith [htn.1, hθ n]
+        have ht : -(θ n) ≤ t := by linarith only [htn.1, hθ n]
         have hh := div_le_div_of_nonneg_right ht (zero_lt_one.trans_le (hQ (phi i))).le
         rw [neg_div] at hh
-        linarith [hstart n ⟨i, hin⟩]
+        linarith only [hh, hstart n ⟨i, hin⟩]
       have hclockm : (H (phi i)).time (first m ⟨i, him⟩) ≤ s (phi i) + t / Q (phi i) := by
-        have ht : -(θ m) ≤ t := by linarith [htm.1, hθ m]
+        have ht : -(θ m) ≤ t := by linarith only [htm.1, hθ m]
         have hh := div_le_div_of_nonneg_right ht (zero_lt_one.trans_le (hQ (phi i))).le
         rw [neg_div] at hh
-        linarith [hstart m ⟨i, him⟩]
+        linarith only [hh, hstart m ⟨i, him⟩]
       apply historical_scaled_localPullback_overlap_of_terminal_map_eq (G (phi i))
         _ _ (inf_le_left : V n ⊓ V m ≤ V n) (inf_le_right : V n ⊓ V m ≤ V m)
         (Ψ n ⟨i, hin⟩) (Ψ m ⟨i, him⟩) (hΨ n ⟨i, hin⟩) (hΨ m ⟨i, him⟩)

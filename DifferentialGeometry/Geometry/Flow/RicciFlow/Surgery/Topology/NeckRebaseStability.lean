@@ -793,7 +793,7 @@ private theorem exists_rescaled_local_solution
   have htime : t ∈ (RealTimeInterval.closed (-2) 0 (by norm_num)).carrier := by
     have hh := hwindow (show (0 : ℝ) ∈ Icc (-(9 / 8 : ℝ)) 0 from ⟨by norm_num, le_rfl⟩)
     simp only [parabolicTime_zero] at hh
-    exact ⟨by linarith [hh.1], ht⟩
+    exact ⟨by linarith only [hh.1], ht⟩
   let U := (parabolicSolution S t (S.scalar t z) hq htime).localPullback f hf
   let T := U.timeRestrict (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num))
   have hT : IsSolutionOn T := by
@@ -801,13 +801,13 @@ private theorem exists_rescaled_local_solution
       ((parabolicSolution_isSolutionOn S hS t (S.scalar t z) hq htime).localPullback f hf)
     · intro r hr
       have hh := hwindow hr
-      exact ⟨by linarith [hh.1], hh.2⟩
+      exact ⟨by linarith only [hh.1], hh.2⟩
     · intro r hr
       change (-2 : ℝ) < t + r / S.scalar t z ∧ t + r / S.scalar t z < 0
       have hh := hwindow ⟨hr.1.le, hr.2.le⟩
       constructor
       · have hlo : -(5 / 4 : ℝ) < t + r / S.scalar t z := hh.1
-        linarith
+        linarith only [hlo]
       · exact add_neg_of_nonpos_of_neg ht (div_neg_of_neg_of_pos hr.2 hq)
   refine ⟨T, hT, fun _ => rfl, ?_⟩
   change U.scalar 0 x = 1
@@ -942,11 +942,11 @@ private theorem exists_rebased_neckBuffer_solution_with_error_jets
   let jet := fun b s => pull (E b s)
   have hsub : Icc (-1 : ℝ) 0 ⊆ Icc (-(5 / 4 : ℝ)) 0 := by
     intro s hs
-    exact ⟨by linarith [hs.1], hs.2⟩
+    exact ⟨by linarith only [hs.1], hs.2⟩
   have hmap : MapsTo (parabolicTime t (S.scalar t z)) (Icc (-1 : ℝ) 0)
       (Icc (-(5 / 4 : ℝ)) 0) := by
     intro s hs
-    exact (hwindow ⟨by linarith [hs.1], hs.2⟩).imp_left le_of_lt
+    exact (hwindow ⟨by linarith only [hs.1], hs.2⟩).imp_left le_of_lt
   refine ⟨f, hf, hemb, hval, hcapture, T, hT, hmetric, hbase, jet, ?_, ?_, ?_, ?_⟩
   · intro b s x v
     exact hpull (E b s) x v
@@ -1026,7 +1026,7 @@ private theorem eventually_scalar_normalized_time_window
   have hupper := div_nonpos_of_nonpos_of_nonneg hr.2 hq.le
   constructor
   · rw [neg_div] at hlower
-    linarith
+    linarith only [hlo, hlower]
   · exact add_nonpos hz.2 hupper
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -1221,7 +1221,7 @@ private theorem exists_strongNeckWitness_of_rebased_metric_and_jets
     have hlo : -(5 / 4 : ℝ) < t - (S.scalar t z)⁻¹ := by
       simpa only [parabolicTime, neg_div, one_div, sub_eq_add_neg] using hl.1
     have hup : t ≤ 0 := by simpa only [parabolicTime_zero] using hu.2
-    exact ⟨by linarith [hv.1], hv.2.trans hup⟩
+    exact ⟨by linarith only [hlo, hv.1], hv.2.trans hup⟩
   · intro r hr x v
     rw [hnorm, strongNeckBackgroundMetric_eq_cylinder ε r hr.2]
     exact hJzero r hr x v
@@ -1292,8 +1292,8 @@ theorem eventually_exists_strongNeckWitness_of_reserved_time_jets
   have hε : 0 < ε := hδ.trans hδε
   have hfit : ε⁻¹ < δ⁻¹ := inv_strictAnti₀ hδ hδε
   let η := (δ + ε) / 2
-  have hδη : δ < η := by dsimp [η]; linarith
-  have hηε : η < ε := by dsimp [η]; linarith
+  have hδη : δ < η := by dsimp [η]; linarith only [hδε]
+  have hηε : η < ε := by dsimp [η]; linarith only [hδε]
   have hη : 0 ≤ η := (hδ.trans hδη).le
   have hboundη : ∃ b : ℝ, b < η ∧ ∀ r q : ℕ, r + 2 * q ≤ ⌈ε⁻¹⌉₊ →
       ∀ v : Icc (-(5 / 4 : ℝ)) 0, ∀ y ∈ neckClosedTest δ,

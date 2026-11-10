@@ -538,15 +538,11 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
     hf hdisj R).2
   intro oQ oRet oDisc E B a hboundary hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec
     d hmap hside w hsmall horder Qmin hscale hOutput
-  have hlowerLocal : ∀ b : Bidx, ∀ x ∈ range (w b).data.capMap,
-      metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) / 2 ≤
-        metricScalarAt (w b).data.outMetric x := fun b =>
+  have hlowerLocal (b : Bidx) :=
     hlower (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b) (horder b)
       (I := ThreeModel) E.terminal.metric
       ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b)
-  have hcap : ∀ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall) (q : Ret),
-      E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q →
-        Qmin / 2 ≤ metricScalarAt E.outputMetric q :=
+  have hcap :=
     finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric
       (M := M) (ι := ι) (precision := precision) (fixed := fixed)
       (t₀ := t₀) (t₁ := t₁) (D := D) (ε := ε) (m := m)
