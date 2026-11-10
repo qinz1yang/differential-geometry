@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
@@ -63,7 +64,9 @@ theorem exists_torusBundleRawPresentation
             G.reconstruction (G.pairing.quotientMap
               (hC.symm ▸ torusMonodromyPolar.symm p)) := by
   let P := torusMonodromyPairing.{u} f hf
-  let : ConnectedSpace P.QuotientSpace := torusMonodromyPairing_connected f hf
+  let : ConnectedSpace (productSet.{u} 2) := connectedSpace_productSet (Or.inl rfl)
+  let : ConnectedSpace P.QuotientSpace :=
+    Quotient.instConnectedSpace (s := (torusMonodromyGluing.{u} f).setoid)
   have hb : annulusCircleCarrier.{u}.model.boundary annulusCircleCarrier.Carrier =
       ⋃ j, P.gluing.block j := torusMonodromyGluing_boundary f
   let left : Fin P.count → Fin torusBundleRawComponents.{u}.count :=

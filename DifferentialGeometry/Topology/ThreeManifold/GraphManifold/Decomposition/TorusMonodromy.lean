@@ -681,7 +681,6 @@ theorem torusMonodromyNormalReflection_map
   rw [LinearMap.det_smul, LinearMap.det_id]
   norm_num
 
-
 private theorem torusMonodromyIntervalReflection_preservesOrientation_opposite
     (OI : ManifoldOrientation (𝓡∂ 1) unitInterval 1)
     (hOI : ∀ s, Orientation.map (Fin 1)
@@ -959,13 +958,5 @@ theorem torusMonodromyPairingQuotientHomeomorph_apply
     torusMonodromyPairingQuotientHomeomorph f hf
         ((torusMonodromyPairing f hf).quotientMap x) =
       Quotient.mk'' (torusMonodromyPolar x) := rfl
-
-theorem torusMonodromyPairing_connected
-    (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
-    (hf : f.preservesOrientation productTorusOrientation productTorusOrientation) :
-    ConnectedSpace (torusMonodromyPairing.{u} f hf).QuotientSpace := by
-  let : ConnectedSpace (productSet.{u} 2) := connectedSpace_productSet (Or.inl rfl)
-  change ConnectedSpace (Quotient (torusMonodromyGluing.{u} f).setoid)
-  infer_instance
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

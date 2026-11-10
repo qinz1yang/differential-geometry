@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
@@ -115,19 +116,6 @@ theorem piece_eq_of_mem {x : Q.Carrier} {j : Fin DQ.count} (hi : x ∈ DQ.piece 
   (pointComp_eq_of_mem hi).symm.trans (pointComp_eq_of_mem hj)
 
 end Pieces
-
-theorem connectedSpace_closedCell_two_prod_Icc :
-    ConnectedSpace (ClosedCell 2 × Icc (0 : ℝ) 1) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
-  have h1 : ConnectedSpace (ClosedCell 2) := isConnected_iff_connectedSpace.mp hc
-  have h2 : ConnectedSpace (Icc (0 : ℝ) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_Icc zero_le_one)
-  infer_instance
 
 theorem isPreconnected_signedCollarSource : IsPreconnected signedCollarSource := by
   have h : signedCollarSource = (univ : Set Torus) ×ˢ Ioo (-1 : ℝ) 1 := by
@@ -566,7 +554,16 @@ theorem ccV_of_transport_mem {k : Fin D.vertexCount} {y : W.Carrier} (hy : y ∈
 
 theorem ccH_of_mem {h : Fin D.handleCount} {p : ClosedCell 2 × Icc (0 : ℝ) 1}
     (hp : (D.liftHandle c X h).map p ∈ DQ.piece i) : D.ccH c X DQ i h := by
-  have := connectedSpace_closedCell_two_prod_Icc
+  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
+    ext x
+    simp
+  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
+    rw [hset]
+    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
+  let : ConnectedSpace (ClosedCell 2) := isConnected_iff_connectedSpace.mp hc
+  let : ConnectedSpace (Icc (0 : ℝ) 1) :=
+    isConnected_iff_connectedSpace.mp (isConnected_Icc zero_le_one)
+  have := (instConnectedSpaceProd : ConnectedSpace (ClosedCell 2 × Icc (0 : ℝ) 1))
   exact subset_piece_of_mem (isConnected_range (D.liftHandle c X h).smooth.continuous).isPreconnected
     ⟨p, rfl⟩ hp
 
