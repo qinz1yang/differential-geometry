@@ -63,8 +63,7 @@ theorem eventually_mem_frontier_iff_of_halfPlane_sheet {F : Type*} [NormedAddCom
       have h3 := (h1.inter h2).preimage hιc
       convert h3 using 1
       ext w
-      simp only [mem_ofPred_eq, mem_preimage, mem_inter_iff]
-      tauto
+      exact and_assoc.symm
     have hmaps : ∀ w ∈ {w | ι w ∈ V ∧ hinv (ι w) ∈ N ∧ 0 < ℓ (ι w)}, hinv (ι w) ∈ f '' C := by
       intro w hw
       refine ((hNsub hw.2.1).2).mpr ⟨?_, ?_⟩
@@ -142,11 +141,22 @@ theorem exists_boundaryCrossing_straighteningChart (L : Geometry.SimplicialCompl
     rw [LinearMap.range_eq_top.mpr hπ, finrank_top, Module.finrank_self,
       finrank_euclideanSpace_fin] at h
     omega
-  have hπA : Function.Surjective πA := fun r => ⟨Lq.symm (0, 0, r), by simp [πA]⟩
-  have hπB : Function.Surjective πB := fun r => ⟨Lq.symm (0, r, 0), by simp [πB]⟩
-  have huA : Lq.symm (1, 0, 0) ∈ LinearMap.ker πA := by simp [πA]
-  have huB : Lq.symm (1, 0, 0) ∈ LinearMap.ker πB := by simp [πB]
-  have hℓu : ℓ (Lq.symm (1, 0, 0)) ≠ 0 := by simp [ℓ]
+  have hπA : Function.Surjective πA := fun r => ⟨Lq.symm (0, 0, r), by
+    change (Lq (Lq.symm (0, 0, r))).2.2 = r
+    rw [Lq.apply_symm_apply]⟩
+  have hπB : Function.Surjective πB := fun r => ⟨Lq.symm (0, r, 0), by
+    change (Lq (Lq.symm (0, r, 0))).2.1 = r
+    rw [Lq.apply_symm_apply]⟩
+  have huA : Lq.symm (1, 0, 0) ∈ LinearMap.ker πA := by
+    change (Lq (Lq.symm (1, 0, 0))).2.2 = 0
+    rw [Lq.apply_symm_apply]
+  have huB : Lq.symm (1, 0, 0) ∈ LinearMap.ker πB := by
+    change (Lq (Lq.symm (1, 0, 0))).2.1 = 0
+    rw [Lq.apply_symm_apply]
+  have hℓu : ℓ (Lq.symm (1, 0, 0)) ≠ 0 := by
+    change (Lq (Lq.symm (1, 0, 0))).1 ≠ 0
+    rw [Lq.apply_symm_apply]
+    exact one_ne_zero
   have hlocA : ∀ᶠ z in 𝓝 ((e ∘ D) a), z ∈ U ∧
       (z ∈ (e ∘ D) '' A ↔ h z ∈ LinearMap.ker πA ∧ 0 ≤ ℓ (h z)) := by
     rw [hfa]

@@ -197,14 +197,14 @@ private theorem eventually_source_horosphere_diameter_le :
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   let _ : DiscreteTopology ρ.range :=
-    discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
+    discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
     have hρ : IsDiscrete (SetLike.coe ρ.range) := SetLike.isDiscrete_iff_discreteTopology.mpr inferInstance
     dsimp only [σ]
     rw [MonoidHom.range_comp]
     exact hρ.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
   let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
-  let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i
+  let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let C (ξ : D.centers) : Type :=
     (Quotient.mk (@MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}) H₃ _
       (EquivariantMap.subAction (by decide : 1 ≤ 3) (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val})))) ''
@@ -221,14 +221,14 @@ private theorem eventually_source_horosphere_diameter_le :
     let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}
     have hinv (γ : P) (z : H₃) :
         pH ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (γ : ProjectiveOrthogonalGroup.PO 3 1) z) = pH z := by
-      rw [← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) (by norm_num) x₀ hsec i,
-        ← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) (by norm_num) x₀ hsec i]
+      rw [← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i,
+        ← normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i]
       apply congrArg F
       exact Quotient.sound ⟨⟨γ.val, γ.property.1⟩, rfl⟩
     have hlim := HorosphereProjection.tendsto_ediam_image_horosphere (by decide : 1 ≤ 3) P ξ.val (D.level ξ)
       (CuspCrossSections.horospherical_endStabilizer (by decide : 1 ≤ 3) σ.range hΓ (D.region_nonempty ξ))
       (D.isCompact_quotient_horosphere_of_compact_core hΓ ξ) pH
-      (lipschitzWith_normalizedUniversalCoverProjection_original_metric g hg (-1 / 4) (by norm_num) x₀ hsec i) hinv
+      (lipschitzWith_normalizedUniversalCoverProjection_original_metric g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i) hinv
     exact ENNReal.tendsto_nhds_zero.mp hlim _ (by norm_num)
   exact hdiam
 
@@ -675,7 +675,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   obtain ⟨δ₀, hδ₀, hthickness⟩ := exists_pos_deck_displacement_of_metric_approximation g o
   obtain ⟨ε, hε, hgeometry⟩ := BoundaryStabilizer.exists_margulis_geometry_constant (by decide : 1 ≤ 3)
   let r : ℝ := min 1 (min (ε / 2) δ₀)
-  have hr : 0 < r := lt_min (by norm_num) (lt_min (half_pos hε) hδ₀)
+  have hr : 0 < r := lt_min zero_lt_one (lt_min (half_pos hε) hδ₀)
   have hr1 : r ≤ 1 := min_le_left _ _
   have hrε : r < ε := ((min_le_right _ _).trans (min_le_left _ _)).trans_lt (half_lt_self hε)
   have hrδ : r ≤ δ₀ := (min_le_right _ _).trans (min_le_right _ _)
@@ -745,7 +745,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   have hp : 1 ≤ n + 1 := Nat.succ_pos n
   have hbaseApprox : PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o 1) (n + 1) δ g h :=
-    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 by linarith only [Nat.cast_nonneg (α := ℝ) n])) le_rfl le_rfl
+    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 from le_add_of_nonneg_left (Nat.cast_nonneg n))) le_rfl le_rfl
   let oTarget : N := Φ o
   let _ : Inhabited N := ⟨oTarget⟩
   let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace E₃ N
@@ -843,7 +843,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       (HyperbolicBoundary.poBoundaryMulAction (by decide : 1 ≤ 3)).smul (a : PO 3 1) p.val.1 ∈ ({p.val.1, p.val.2} : Set B₃) ∧
       (HyperbolicBoundary.poBoundaryMulAction (by decide : 1 ≤ 3)).smul (a : PO 3 1) p.val.2 ∈ ({p.val.1, p.val.2} : Set B₃) := by
     have he := (ElementaryEnds.mem_setStabilizer (by decide : 1 ≤ 3) {p.val.1, p.val.2} a).mp a.property.2
-    exact ⟨he.subset ⟨p.val.1, by simp, rfl⟩, he.subset ⟨p.val.2, by simp, rfl⟩⟩
+    exact ⟨he.subset ⟨p.val.1, Or.inl rfl, rfl⟩, he.subset ⟨p.val.2, Or.inr rfl, rfl⟩⟩
   let ASection (p : Pairs) : Type :=
     {q : @MulAction.orbitRel.Quotient (AP p) H₃ _ (EquivariantMap.subAction (by decide) (AP p)) //
       AxisGeometry.quotientAxisDistance 2 (AP p) p.val.1 p.val.2 p.property (hpair p) q = Real.arsinh 1}
@@ -882,7 +882,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
       have hcenter : Φ (e ξ (c₀,d)) ∈ riemannianBallOf h (Φ (e ξ (c₀,d))) 2 := by
         change riemannianEDistOf h _ _ < ENNReal.ofReal 2
         rw [riemannianEDistOf_self]
-        norm_num
+        exact ENNReal.ofReal_pos.mpr zero_lt_two
       obtain ⟨y, hy, _⟩ := hball c₀ hcenter
       exact ⟨y, interior_subset hy⟩
     have hBex := exists_busemann_height_of_horosphereGraphChart D hΓ ξ eSource pH hrepSource

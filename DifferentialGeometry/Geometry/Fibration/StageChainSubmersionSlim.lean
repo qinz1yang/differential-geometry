@@ -29,13 +29,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem slim_rank_small {δ Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1) (hδ : δ ≤ 1 / 512) :
     δ + Ξ * (Cu + e + δ) < 1 / 2 := by
-  have hΩ1 : 0 < Ω + 1 := by linarith
+  have hΩ1 : 0 < Ω + 1 := by linarith only [hΩ]
   rw [lt_div_iff₀ (by positivity)] at hΞ
   have h1 : Ξ * (Cu + e + δ) ≤ Ξ * (3 * (Ω + 1)) := by
     apply mul_le_mul_of_nonneg_left _ hΞ0
-    linarith
-  have h2 : Ξ * (3 * (Ω + 1)) < 3 / 1000 := by nlinarith
-  linarith
+    linarith only [hCu, he, hδ]
+  have h2 : Ξ * (3 * (Ω + 1)) < 3 / 1000 := by linarith only [hΞ]
+  linarith only [hδ, h1, h2]
 
 theorem mvfderiv_clm_comp_apply {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M]
@@ -100,7 +100,7 @@ theorem slim_stage_input_close (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   rw [hsq]
   have h2 := mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
-  linarith
+  exact h2.trans_eq (mul_left_comm _ _ _)
 
 theorem slim_rank_margin (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts C) {Hd : ℝ} (hHd : Hd < c 1) :
@@ -172,9 +172,9 @@ theorem slim_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
       1 / (2 * gafGraphOmega) * ‖v‖ ≤
         ‖axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j) v‖ := by
     intro v hv
-    have h := C.slim_retained_coordinate R j hx rfl hp (by linarith) v hv
+    have h := C.slim_retained_coordinate R j hx rfl hp (by linarith only [hη, hΔ]) v hv
     rw [ContinuousLinearMap.comp_apply, div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-    linarith
+    exact h.trans_eq (mul_comm _ _)
   refine (StageOutput.ambient_injOn_tangent O ⟨_, hx⟩ hz
     (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
     (norm_slimCoord_le j) hm (R.eps_lt_margin 2).2).elim fun Tm hT =>
@@ -278,10 +278,9 @@ theorem stage_submersion_slim_of_active (C : StageChain P.toLocalChartAtlas Kj �
   have hΔ : 1 ≤ Δ := C.std.2.1
   have hpl : p ∈ gafStagePlateau P.toLocalChartAtlas 2 := ⟨j, hp, hη⟩
   have hp6 : p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) := by
-    norm_num at hp ⊢
-    exact hp
+    simpa only [show (10 : ℝ) ^ 6 = 1000000 by norm_num] using hp
   have hη7 : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤
-      7 * 10 ^ 5 * Δ := by linarith
+      7 * 10 ^ 5 * Δ := by linarith only [hη, hΔ]
   have hz := C.slim_stage_input_mem hpl
   exact surjective_mfderiv_of_eventuallyEq (C.slim_kappa_eventuallyEq j hO hpl)
     (C.slim_stage_mfderiv j O p

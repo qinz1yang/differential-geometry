@@ -85,7 +85,7 @@ private theorem exists_nat_mul_bounds_of_pos {h a b : ℝ}
   · exact (div_le_iff₀ hh).mp (Nat.le_ceil (a / h))
   · have hc := mul_lt_mul_of_pos_right (Nat.ceil_lt_add_one (div_nonneg ha.le hh.le)) hh
     have hcancel : a / h * h = a := div_mul_cancel₀ a hh.ne'
-    nlinarith
+    linarith only [hc, hcancel, hab]
 
 private theorem exists_nat_mul_step_bounds_of_lt (C : ℝ≥0) {L T : ℝ}
     (hL : 0 < L) (hLT : L < T) :
@@ -103,7 +103,7 @@ private theorem exists_nat_mul_step_bounds_of_lt (C : ℝ≥0) {L T : ℝ}
   have hh : 0 < h := by dsimp only [h]; positivity
   have hwidth : 2 * h ≤ T - L := by
     have hi : (12 * ((C' : ℝ) + 1))⁻¹ ≤ ((T - L)⁻¹)⁻¹ :=
-      inv_anti₀ (inv_pos.mpr hgap) (by nlinarith [C'.coe_nonneg])
+      inv_anti₀ (inv_pos.mpr hgap) (by linarith only [hC', C'.coe_nonneg])
     simp only [inv_inv] at hi
     dsimp only [h]
     linarith
@@ -114,7 +114,7 @@ private theorem exists_nat_mul_step_bounds_of_lt (C : ℝ≥0) {L T : ℝ}
   have hn' : (n : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hn
   have hmul := mul_le_mul_of_nonneg_right hn' hh.le
   change -T ≤ -((n : ℝ) * h) - 2 * h
-  nlinarith
+  linarith only [hmul, hupper]
 
 private theorem cylinder_reset_bounds_on_subinterval
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) {D : RealTimeInterval}
@@ -229,7 +229,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
   have he : (12 * ((C : ℝ) + 1))⁻¹ = 2 * h := by rw [hh]; ring
   have hsource : 2 * h ≤ T := by
     have hNreal : (1 : ℝ) ≤ N := by exact_mod_cast hNpos
-    nlinarith
+    exact (mul_le_mul_of_nonneg_right (by linarith only [hNreal]) hhpos.le).trans hN
   let Conv := fun (rho : ℕ → ℕ) (a : ℝ) =>
     ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a 0,
@@ -288,8 +288,10 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
       obtain ⟨rho, hrho, hconv, hcurv, hbound⟩ := ih (Nat.le_trans (Nat.le_succ k) hk)
       have hkreal : (k : ℝ) + 1 ≤ N := by exact_mod_cast hk
       have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-      have hb : -(k : ℝ) * h ≤ 0 := by nlinarith
-      have hbT : -T ≤ -(k : ℝ) * h - 2 * h := by nlinarith
+      have hb : -(k : ℝ) * h ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hk0) hhpos.le
+      have hbT : -T ≤ -(k : ℝ) * h - 2 * h := by
+        have hmul := mul_le_mul_of_nonneg_right hkreal hhpos.le
+        linarith only [hmul, hN]
       have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → @MetricCPConvergenceOn _ _ _ hModelFinite hModelComplete _ _
           NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferT2 n) (hBufferManifold n) K 2
           (fun i => (base n (rho i)).metric (-(k : ℝ) * h))
@@ -299,8 +301,9 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
         obtain ⟨j, hj⟩ := hconv n K hK 2 η hη
         exact ⟨j, fun i hi => hj i hi _ ⟨le_rfl, hb⟩⟩
       have hr := hreset rho hrho _ hb hbT hc
-      have hnew : -(k + 1 : ℝ) * h < 0 := by nlinarith
-      have hnewT : -T < -(k + 1 : ℝ) * h := by nlinarith
+      have hnew : -(k + 1 : ℝ) * h < 0 :=
+        mul_neg_of_neg_of_pos (neg_neg_of_pos (by linarith only [hk0])) hhpos
+      have hnewT : -T < -(k + 1 : ℝ) * h := by linarith only [hbT, hhpos]
       have hcurv' : Curv rho (-(k + 1 : ℝ) * h) := by
         intro n K hK p
         obtain ⟨B, hB, hBbound⟩ := (hr n).2 K hK
