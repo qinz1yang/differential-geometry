@@ -47,7 +47,7 @@ notation g "∧["𝕜"]" h => wedgeProduct g h (ContinuousLinearMap.mul 𝕜 �
 
 noncomputable def covectorWedge (α : M →L[𝕜] 𝕜) (β : M [⋀^Fin n]→L[𝕜] 𝕜) :
     M [⋀^Fin (n + 1)]→L[𝕜] 𝕜 :=
-  uncurryFin (α.smulRight β)
+  alternatizeUncurryFin (α.smulRight β)
 
 notation:70 α " ∧₁ " β => covectorWedge α β
 
@@ -122,11 +122,11 @@ theorem elementaryCovector_wedge [FiniteDimensional 𝕜 M] [CompleteSpace 𝕜]
 theorem uncurryFin_smulRight_elementaryCovector
     (b : Module.Basis (Fin d) 𝕜 (M →L[𝕜] 𝕜))
     (a : Fin d) (I : Fin m → Fin d) :
-    uncurryFin ((b a).smulRight (elementaryCovector b I)) =
+    alternatizeUncurryFin ((b a).smulRight (elementaryCovector b I)) =
       (elementaryCovector b (Fin.cons a I) :
         M [⋀^Fin (m + 1)]→L[𝕜] 𝕜) := by
   ext v
-  rw [uncurryFin_apply, elementaryCovector_apply, Matrix.det_succ_row_zero]
+  rw [alternatizeUncurryFin_apply, elementaryCovector_apply, Matrix.det_succ_row_zero]
   simp only [ContinuousLinearMap.smulRight_apply, ContinuousAlternatingMap.smul_apply,
     smul_eq_mul, Fin.cons_zero]
   apply Finset.sum_congr rfl
@@ -336,18 +336,18 @@ noncomputable def wedgeProductL (f : N →L[𝕜] N' →L[𝕜] N'') :
 theorem uncurryFin_wedge_productL_precompL_apply (f : N →L[𝕜] N' →L[𝕜] N'')
     (g' : M →L[𝕜] (M [⋀^Fin m]→L[𝕜] N)) (h : M [⋀^Fin n]→L[𝕜] N')
     (v : Fin (m + n + 1) → M) :
-    uncurryFin ((wedgeProductL f).precompL M g' h) v =
+    alternatizeUncurryFin ((wedgeProductL f).precompL M g' h) v =
       ∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
         wedgeProduct (g' (v k)) h f (k.removeNth v) := by
-  rw [uncurryFin_apply]
+  rw [alternatizeUncurryFin_apply]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp only [ContinuousLinearMap.precompL_apply, wedge_productL_apply]
 
 theorem wedge_product_uncurryFin_apply (f : N →L[𝕜] N' →L[𝕜] N'')
     (g' : M →L[𝕜] (M [⋀^Fin m]→L[𝕜] N)) (h : M [⋀^Fin n]→L[𝕜] N')
     (v : Fin (m + n + 1) → M) :
-    domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin g') h f) v =
-      (wedgeProduct (uncurryFin g') h f) (v ∘ ⇑Fin.finAddFlipAssoc) := by
+    domDomCongr Fin.finAddFlipAssoc (wedgeProduct (alternatizeUncurryFin g') h f) v =
+      (wedgeProduct (alternatizeUncurryFin g') h f) (v ∘ ⇑Fin.finAddFlipAssoc) := by
   rw [ContinuousAlternatingMap.domDomCongr_apply]
 
 private def uncurryFinLeftExpandedSummand
@@ -366,12 +366,12 @@ private theorem uncurrySum_summand_uncurryFin_left_expand_mk
     (g' : M →L[𝕜] (M [⋀^Fin m]→L[𝕜] N)) (h : M [⋀^Fin n]→L[𝕜] N')
     (w : Fin (m + 1) ⊕ Fin n → M)
     (τ : Equiv.Perm (Fin (m + 1) ⊕ Fin n)) :
-    uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h)
+    uncurrySum.summand (f.compContinuousAlternatingMap₂ (alternatizeUncurryFin g') h)
         (Quotient.mk'' τ) w =
       ∑ j : Fin (m + 1), uncurryFinLeftExpandedSummand f g' h w τ j := by
   rw [uncurrySum_summand_eval]
   simp only [ContinuousLinearMap.compContinuousAlternatingMap₂_apply]
-  rw [uncurryFin_apply]
+  rw [alternatizeUncurryFin_apply]
   let L : N →L[𝕜] N'' :=
     (ContinuousLinearMap.apply 𝕜 N'' (h fun i : Fin n => w (τ (Sum.inr i)))).comp f
   change Equiv.Perm.sign τ •
@@ -1500,8 +1500,8 @@ private theorem uncurryFin_wedge_productL_precompL_fiber
 theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
     (f : N →L[𝕜] N' →L[𝕜] N'')
     (g' : M →L[𝕜] (M [⋀^Fin m]→L[𝕜] N)) (h : M [⋀^Fin n]→L[𝕜] N') :
-    uncurryFin ((wedgeProductL f).precompL M g' h) =
-      domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin g') h f) := by
+    alternatizeUncurryFin ((wedgeProductL f).precompL M g' h) =
+      domDomCongr Fin.finAddFlipAssoc (wedgeProduct (alternatizeUncurryFin g') h f) := by
   ext v
   let w : Fin (m + 1) ⊕ Fin n → M := (v ∘ ⇑Fin.finAddFlipAssoc) ∘ ⇑finSumFinEquiv
   let summand : Equiv.Perm (Fin (m + 1) ⊕ Fin n) → Fin (m + 1) → N'' :=
@@ -1512,7 +1512,7 @@ theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
   let G : (Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) × Fin (m + 1)) → N'' :=
     fun q => summand (derivShuffleLeftInsertRankedRepresentative
       (derivShuffleEquivLeft.symm q).1 (Quot.out (derivShuffleEquivLeft.symm q).2)) q.2
-  have hleft : uncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := by
+  have hleft : alternatizeUncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := by
     rw [uncurryFin_wedge_productL_precompL_apply f g' h v]
     calc
       (∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
@@ -1548,14 +1548,14 @@ theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
       (congrArg Prod.snd (derivShuffleEquivLeft.apply_symm_apply q))
   have hfiber (τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n)) :
       (∑ j : Fin (m + 1), G (τ', j)) =
-        uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) τ' w := by
+        uncurrySum.summand (f.compContinuousAlternatingMap₂ (alternatizeUncurryFin g') h) τ' w := by
     exact (uncurryFin_wedge_productL_precompL_fiber f g' h w τ').trans
       ((uncurrySum_summand_uncurryFin_left_expand_mk f g' h w (Quot.out τ')).symm.trans
         (congrArg (fun q : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) =>
-          uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) q w)
+          uncurrySum.summand (f.compContinuousAlternatingMap₂ (alternatizeUncurryFin g') h) q w)
           (Quot.out_eq (q := τ'))))
   calc
-    uncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := hleft
+    alternatizeUncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := hleft
     _ = ∑ q, F (derivShuffleEquivLeft.symm q) :=
       (Equiv.sum_comp derivShuffleEquivLeft.symm F).symm
     _ = ∑ q, G q := Finset.sum_congr rfl fun q _ => hreindex q
@@ -1564,11 +1564,11 @@ theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
         (Finset.sum_product (s := (Finset.univ : Finset (Equiv.Perm.ModSumCongr (Fin
           (m + 1)) (Fin n)))) (t := (Finset.univ : Finset (Fin (m + 1)))) (f := G))
     _ = ∑ τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n),
-        uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) τ' w :=
+        uncurrySum.summand (f.compContinuousAlternatingMap₂ (alternatizeUncurryFin g') h) τ' w :=
       Finset.sum_congr rfl fun τ' _ => hfiber τ'
-    _ = uncurrySum (f.compContinuousAlternatingMap₂ (uncurryFin g') h) w := by
+    _ = uncurrySum (f.compContinuousAlternatingMap₂ (alternatizeUncurryFin g') h) w := by
       rw [uncurrySum_apply, _root_.sum_apply]
-    _ = domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin g') h f) v := by
+    _ = domDomCongr Fin.finAddFlipAssoc (wedgeProduct (alternatizeUncurryFin g') h f) v := by
       rw [wedge_product_uncurryFin_apply, wedge_product_def, uncurryFinAdd,
         ContinuousAlternatingMap.domDomCongr_apply]
 

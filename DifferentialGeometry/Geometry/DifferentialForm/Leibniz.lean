@@ -166,8 +166,8 @@ private lemma uncurryFin_reindex (P : M →L[𝕜] (M [⋀^Fin (n + m)]→L[𝕜
     (v : Fin (m + n + 1) → M) :
     (∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
         P (v k) ((derivFinCast m n k).removeNth (v ∘ (derivFinCast m n).symm))) =
-      uncurryFin P (v ∘ (derivFinCast m n).symm) := by
-  rw [uncurryFin_apply]
+      alternatizeUncurryFin P (v ∘ (derivFinCast m n).symm) := by
+  rw [alternatizeUncurryFin_apply]
   refine Finset.sum_bij (fun k _ => derivFinCast m n k) ?_ ?_ ?_ ?_
   · intro k hk
     simp
@@ -250,8 +250,8 @@ private lemma units_neg_pow_smul (k₁ k₂ : ℕ) (x : N'') :
 
 private theorem uncurryFin_precompR_eq (f : N →L[𝕜] N' →L[𝕜] N'')
     (a : M [⋀^Fin m]→L[𝕜] N) (L : M →L[𝕜] (M [⋀^Fin n]→L[𝕜] N')) :
-    uncurryFin ((wedgeProductL f).precompR M a L) =
-      (-1 : 𝕜) ^ m • wedgeProduct a (uncurryFin L) f := by
+    alternatizeUncurryFin ((wedgeProductL f).precompR M a L) =
+      (-1 : 𝕜) ^ m • wedgeProduct a (alternatizeUncurryFin L) f := by
   ext v
   let C : Fin (m + n + 1) ≃ Fin (n + m + 1) := derivFinCast m n
   let P : M →L[𝕜] (M [⋀^Fin (n + m)]→L[𝕜] N'') :=
@@ -276,10 +276,10 @@ private theorem uncurryFin_precompR_eq (f : N →L[𝕜] N' →L[𝕜] N'')
     ext x
     simp [sigmaPerm, flipAddCongr, Fin.finAddCongr, finCongr]
   calc
-    uncurryFin ((wedgeProductL f).precompR M a L) v
+    alternatizeUncurryFin ((wedgeProductL f).precompR M a L) v
         = ∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
             wedgeProduct a (L (v k)) f (k.removeNth v) := by
-          rw [uncurryFin_apply]
+          rw [alternatizeUncurryFin_apply]
           refine Finset.sum_congr rfl ?_
           intro k hk
           simp [ContinuousLinearMap.precompR_apply, ContinuousLinearMap.compL_apply,
@@ -308,49 +308,49 @@ private theorem uncurryFin_precompR_eq (f : N →L[𝕜] N' →L[𝕜] N'')
           congr 1
           exact map_perm_sign (wedgeProduct (L (v k)) a f.flip)
             ((C k).removeNth (v ∘ C.symm)) sigmaPerm
-    _ = Equiv.Perm.sign sigmaPerm • uncurryFin P (v ∘ C.symm) := by
+    _ = Equiv.Perm.sign sigmaPerm • alternatizeUncurryFin P (v ∘ C.symm) := by
           congr 1
           simpa [P] using uncurryFin_reindex P v
     _ = Equiv.Perm.sign sigmaPerm •
-          (domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin L) a f.flip))
+          (domDomCongr Fin.finAddFlipAssoc (wedgeProduct (alternatizeUncurryFin L) a f.flip))
             (v ∘ C.symm) := by
           congr 1
           dsimp only [P]
           exact DFunLike.congr_fun
             (uncurryFin_wedge_productL_precompL_eq_domDomCongr f.flip L a) (v ∘ C.symm)
     _ = Equiv.Perm.sign sigmaPerm •
-          wedgeProduct (uncurryFin L) a f.flip ((v ∘ C.symm) ∘ Fin.finAddFlipAssoc) := by
+          wedgeProduct (alternatizeUncurryFin L) a f.flip ((v ∘ C.symm) ∘ Fin.finAddFlipAssoc) := by
           rw [ContinuousAlternatingMap.domDomCongr_apply]
     _ = Equiv.Perm.sign sigmaPerm •
-          (wedgeProduct a (uncurryFin L) f).domDomCongr (flipAddCongr (n + 1) m)
+          (wedgeProduct a (alternatizeUncurryFin L) f).domDomCongr (flipAddCongr (n + 1) m)
             ((v ∘ C.symm) ∘ Fin.finAddFlipAssoc) := by
           congr 1
           simpa using DFunLike.congr_fun
-            (wedge_flip (m := m) (n := n + 1) (h := uncurryFin L) (g := a) (f := f))
+            (wedge_flip (m := m) (n := n + 1) (h := alternatizeUncurryFin L) (g := a) (f := f))
             ((v ∘ C.symm) ∘ Fin.finAddFlipAssoc (m := n) (p := 1) (n := m))
     _ = Equiv.Perm.sign sigmaPerm •
-          wedgeProduct a (uncurryFin L) f
+          wedgeProduct a (alternatizeUncurryFin L) f
             (((v ∘ C.symm) ∘ Fin.finAddFlipAssoc (m := n) (p := 1) (n := m)) ∘
               (flipAddCongr (n + 1) m)) := by
           rw [ContinuousAlternatingMap.domDomCongr_apply]
     _ = Equiv.Perm.sign sigmaPerm •
-          wedgeProduct a (uncurryFin L) f (v ∘ tau) := by
+          wedgeProduct a (alternatizeUncurryFin L) f (v ∘ tau) := by
           congr 1
           congr 1
           funext i
           dsimp [tau]
           exact congrArg v (flipAddCongr_composite_eq_addCasesSwapPerm_apply' m n i)
     _ = Equiv.Perm.sign sigmaPerm •
-          (Equiv.Perm.sign tau • wedgeProduct a (uncurryFin L) f v) := by
+          (Equiv.Perm.sign tau • wedgeProduct a (alternatizeUncurryFin L) f v) := by
           exact congrArg (fun z => Equiv.Perm.sign sigmaPerm • z)
-            (map_perm_sign (wedgeProduct a (uncurryFin L) f) v tau)
-    _ = (-1 : 𝕜) ^ m • wedgeProduct a (uncurryFin L) f v := by
+            (map_perm_sign (wedgeProduct a (alternatizeUncurryFin L) f) v tau)
+    _ = (-1 : 𝕜) ^ m • wedgeProduct a (alternatizeUncurryFin L) f v := by
           rw [hπ, show Equiv.Perm.sign tau = (-1 : ℤˣ) ^ ((n + 1) * m) from by
             simpa only [tau] using addCasesSwapPerm_cast_sign m n]
           have hsum : m * n + (n + 1) * m = 2 * (m * n) + m := by nlinarith
           rw [show ((-1 : ℤˣ) ^ (m * n)) • (((-1 : ℤˣ) ^ ((n + 1) * m)) •
-              (wedgeProduct a (uncurryFin L) f v)) = ((-1 : 𝕜) ^ m) •
-              (wedgeProduct a (uncurryFin L) f v) from by
+              (wedgeProduct a (alternatizeUncurryFin L) f v)) = ((-1 : 𝕜) ^ m) •
+              (wedgeProduct a (alternatizeUncurryFin L) f v) from by
             rw [units_neg_pow_smul (𝕜 := 𝕜) (m * n) ((n + 1) * m)]
             rw [hsum, pow_add, pow_mul, neg_one_sq, one_pow, one_mul]]
 
@@ -364,9 +364,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem extDeriv_eq_uncurryFin (eta : E → E [⋀^Fin n]→L[ℝ] F)
     (hω : DifferentiableAt ℝ eta x) :
-    extDeriv eta x = ContinuousAlternatingMap.uncurryFin (fderiv ℝ eta x) := by
+    extDeriv eta x = ContinuousAlternatingMap.alternatizeUncurryFin (fderiv ℝ eta x) := by
   ext v
-  rw [extDeriv_apply hω, ContinuousAlternatingMap.uncurryFin_apply]
+  rw [extDeriv_apply hω, ContinuousAlternatingMap.alternatizeUncurryFin_apply]
   refine Finset.sum_congr rfl ?_
   intro i hi
   congr 1
@@ -413,7 +413,7 @@ theorem extDeriv_wedge_at (a : E → E [⋀^Fin k]→L[ℝ] ℝ) (b : E → E [�
       (W.hasFDerivAt_of_bilinear ha.hasFDerivAt hb.hasFDerivAt).differentiableAt
   rw [extDeriv_eq_uncurryFin (fun y : E => a y ∧[ℝ] b y) hdab]
   rw [fderiv_wedge_apply a b ha hb]
-  rw [ContinuousAlternatingMap.uncurryFin_add]
+  rw [ContinuousAlternatingMap.alternatizeUncurryFin_add]
   rw [ContinuousAlternatingMap.uncurryFin_precompR_eq]
   rw [ContinuousAlternatingMap.uncurryFin_wedge_productL_precompL_eq_domDomCongr]
   rw [← extDeriv_eq_uncurryFin a ha, ← extDeriv_eq_uncurryFin b hb]

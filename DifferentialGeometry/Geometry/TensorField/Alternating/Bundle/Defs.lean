@@ -7,6 +7,7 @@ Coauthors: Jack McCarthy
 module
 
 public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
@@ -133,29 +134,6 @@ notation "𝒜⟮" 𝕜 "," ι ";" F₁ "," E₁ ";" F₂ "," E₂ "⟯" =>
   Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯
 
 end smooth
-
-namespace ContinuousAlternatingMap
-
-open scoped Manifold ContDiff
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-theorem curryLeft_contMDiff {m : ℕ} :
-    ContMDiff 𝓘(ℝ, E [⋀^Fin (m + 1)]→L[ℝ] ℝ)
-      𝓘(ℝ, E →L[ℝ] E [⋀^Fin m]→L[ℝ] ℝ) ∞
-      (fun a : E [⋀^Fin (m + 1)]→L[ℝ] ℝ => a.curryLeft) := by
-  rw [contMDiff_iff_contDiff]
-  have hlin : IsLinearMap ℝ
-      (fun a : E [⋀^Fin (m + 1)]→L[ℝ] ℝ => a.curryLeft) :=
-    { map_add := ContinuousAlternatingMap.curryLeft_add
-      map_smul := ContinuousAlternatingMap.curryLeft_smul }
-  have hbound : ∀ a : E [⋀^Fin (m + 1)]→L[ℝ] ℝ,
-      ‖a.curryLeft‖ ≤ 1 * ‖a‖ := by
-    intro a
-    simp
-  exact IsBoundedLinearMap.contDiff (n := ∞) (hlin.with_bound 1 hbound)
-
-end ContinuousAlternatingMap
 
 open scoped Topology Manifold ContDiff
 
@@ -287,14 +265,9 @@ theorem contMDiffOn_curryLeft
     (ef.contMDiffWithinAt_section W hef).mp (hform x hx)
   have hcurry : ContMDiffWithinAt I 𝓘(ℝ, F →L[ℝ] F [⋀^Fin m]→L[ℝ] ℝ) ∞
       (fun y => (ContinuousAlternatingMap.curryLeftLI (𝕜 := ℝ) (E := F)
-        (F := ℝ) (n := m)) ((ef ⟨y, form y⟩).2)) W x := by
-    have hcomp :=
-      (ContinuousAlternatingMap.curryLeft_contMDiff (E := F) (m := m)).contMDiffAt
-        |>.comp_contMDiffWithinAt x hcoord
-    apply hcomp.congr_of_eventuallyEq_of_mem
-    · filter_upwards with a
-      rfl
-    · exact hx
+        (F := ℝ) (n := m)) ((ef ⟨y, form y⟩).2)) W x :=
+    (ContinuousAlternatingMap.curryLeftLI (𝕜 := ℝ) (E := F)
+      (F := ℝ) (n := m)).contDiff.comp_contMDiffWithinAt hcoord
   apply hcurry.congr_of_eventuallyEq_of_mem
   · have heventually : ∀ᶠ y in 𝓝[W] x, y ∈ e.baseSet :=
       Filter.Eventually.filter_mono inf_le_left (e.open_baseSet.mem_nhds he)

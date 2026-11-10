@@ -85,11 +85,11 @@ theorem elementaryCovector_apply
 theorem curryFin_elementaryCovector
     (b : Module.Basis (Fin n) 𝕜 (E →L[𝕜] 𝕜))
     (I : Fin (k + 1) → Fin n) (x : E) :
-    curryFin (elementaryCovector b I) x =
+    curryLeft (elementaryCovector b I) x =
     ∑ i : Fin (k + 1), ((-1 : 𝕜) ^ i.val * b (I i) x) •
       elementaryCovector b (I ∘ Fin.succAbove i) := by
   ext v
-  simp only [curryFin, curryLeft_apply_apply, sum_apply, smul_apply, smul_eq_mul]
+  simp only [curryLeft_apply_apply, sum_apply, smul_apply, smul_eq_mul]
   rw [elementaryCovector_apply, Matrix.det_succ_column_zero]
   apply Finset.sum_congr rfl; intro i _
   congr 1; rw [elementaryCovector_apply]; congr 1

@@ -61,14 +61,14 @@ abbrev HamiltonHarnackCarrier (V : Type*) [NormedAddCommGroup V]
 noncomputable def normalizedWedge (A B : StrongDual Real V) :
     HamiltonHarnackTwoForm V :=
   (2 : Real)⁻¹ •
-    ContinuousAlternatingMap.uncurryFin
+    ContinuousAlternatingMap.alternatizeUncurryFin
       (A.smulRight
         (ContinuousAlternatingMap.ofSubsingleton Real V Real (0 : Fin 1) B))
 
 theorem normalizedWedge_apply (A B : StrongDual Real V) (v : Fin 2 -> V) :
     normalizedWedge A B v =
       (1 / 2 : Real) * (A (v 0) * B (v 1) - A (v 1) * B (v 0)) := by
-  simp [normalizedWedge, ContinuousAlternatingMap.uncurryFin_apply,
+  simp [normalizedWedge, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
     Fin.sum_univ_two, Fin.removeNth, sub_eq_add_neg]
 
 end DifferentialGeometry.RicciFlow

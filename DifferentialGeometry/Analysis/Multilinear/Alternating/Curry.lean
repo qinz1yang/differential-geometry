@@ -6,9 +6,8 @@ Coauthors: Jack McCarthy
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 public import Mathlib.LinearAlgebra.Alternating.DomCoprod
-public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Flip
@@ -28,95 +27,18 @@ variable {𝕜 E F G ι ι' : Type*} [NontriviallyNormedField 𝕜]
   [Fintype ι] [Fintype ι']
   {m n : ℕ}
 
-def uncurryFin (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) : E [⋀^Fin (n + 1)]→L[𝕜] F :=
-  AlternatingMap.mkContinuous (.alternatizeUncurryFin <| toAlternatingMapLinear ∘ₗ f)
-    ((n + 1) * ‖f‖) fun v ↦ calc
-      _ = ‖∑ k, (-1) ^ k.val • f (v k) (k.removeNth v)‖ := by
-        simp [AlternatingMap.alternatizeUncurryFin_apply]
-      _ ≤ ∑ k, ‖f‖ * ‖v k‖ * ∏ j, ‖v (k.succAbove j)‖ := by
-        refine norm_sum_le_of_le _ fun k _ ↦ ?_
-        rw [norm_isUnit_zsmul _ (.pow _ isUnit_one.neg)]
-        exact (f (v k)).le_of_opNorm_le (f.le_opNorm _) _
-      _ = _ := by
-        simp [mul_assoc, ← Fin.prod_univ_succAbove (‖v ·‖)]
-
-lemma toAlternatingMap_uncurryFin (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
-    (uncurryFin f).toAlternatingMap = .alternatizeUncurryFin (toAlternatingMapLinear ∘ₗ f) :=
-  rfl
-
-theorem norm_uncurryFin_le (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
-    ‖uncurryFin f‖ ≤ (n + 1) * ‖f‖ :=
-  AlternatingMap.mkContinuous_norm_le _ (by positivity) _
-
-theorem uncurryFin_apply (f : E →L[𝕜] (E [⋀^Fin n]→L[𝕜] F)) (v : Fin (n + 1) → E) :
-    uncurryFin f v = ∑ k, (-1) ^ k.val • f (v k) (k.removeNth v) :=
-  AlternatingMap.alternatizeUncurryFin_apply ..
-
-theorem uncurryFin_add (f g : E →L[𝕜] (E [⋀^Fin n]→L[𝕜] F)) :
-    uncurryFin (f + g) = uncurryFin f + uncurryFin g := by
-  ext v
-  simp [uncurryFin_apply, Finset.sum_add_distrib]
-
-theorem uncurryFin_smul {M : Type*} [Monoid M] [DistribMulAction M F] [ContinuousConstSMul M F]
-    [SMulCommClass 𝕜 M F] (c : M) (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
-    uncurryFin (c • f) = c • uncurryFin f := by
-  ext v
-  simp [uncurryFin_apply, smul_comm _ c, Finset.smul_sum]
-
-@[simps! apply]
-def uncurryFinCLM :
-    (E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) →L[𝕜] E [⋀^Fin (n + 1)]→L[𝕜] F :=
-  LinearMap.mkContinuous
-    { toFun := uncurryFin (𝕜 := 𝕜) (E := E) (F := F) (n := n)
-      map_add' := by exact uncurryFin_add
-      map_smul' := by exact uncurryFin_smul }
-    (n + 1) norm_uncurryFin_le
-
-theorem uncurryFin_uncurryFinCLM_comp_of_symmetric {f : E →L[𝕜] E →L[𝕜] E [⋀^Fin n]→L[𝕜] F}
-    (hf : ∀ x y, f x y = f y x) :
-    uncurryFin (uncurryFinCLM.comp f) = 0 := by
-  let g := LinearMap.compr₂ f.toLinearMap₁₂ toAlternatingMapLinear
-  have g_symm : ∀ x y, g x y = g y x := by
-    intro x y
-    have : g x y = (f x y).toAlternatingMap := rfl
-    aesop
-  let h₀ := AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric (g_symm)
-  exact toAlternatingMap_injective h₀
-
-def curryFin (f : E [⋀^Fin (n + 1)]→L[𝕜] F) : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F :=
-  f.curryLeft
-
-theorem norm_curryFin_le (f : E [⋀^Fin (n + 1)]→L[𝕜] F) :
-    ‖curryFin f‖ ≤ ‖f‖ := by
-  refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun x => ?_)
-  refine ContinuousAlternatingMap.opNorm_le_bound _
-    (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (fun m => ?_)
-  change ‖(curryLeft f x) m‖ ≤ ‖f‖ * ‖x‖ * ∏ i, ‖m i‖
-  rw [curryLeft_apply_apply]
-  exact f.1.norm_map_cons_le x m
-
 theorem curryFin_smul {M : Type*} [Monoid M] [DistribMulAction M F] [ContinuousConstSMul M F]
     [SMulCommClass 𝕜 M F] (c : M) (f : E [⋀^Fin (n + 1)]→L[𝕜] F) :
-    curryFin (c • f) = c • curryFin f := by
+    curryLeft (c • f) = c • curryLeft f := by
   ext e v
-  simp [curryFin, curryLeft_apply_apply]
-
-theorem uncurryFin_curryFin (f : E [⋀^Fin (n + 1)]→L[𝕜] F) :
-    uncurryFin (curryFin f) = (n + 1 : ℕ) • f := by
-  apply toAlternatingMap_injective
-  rw [toAlternatingMap_uncurryFin]
-  have h : toAlternatingMapLinear ∘ₗ (curryFin f).toLinearMap =
-      AlternatingMap.curryLeft f.toAlternatingMap := by
-    ext x m; rfl
-  rw [h, AlternatingMap.alternatizeUncurryFin_curryLeft]
-  rfl
+  simp [curryLeft_apply_apply]
 
 def curryFinRight
     (F : E [⋀^Fin (m + 1)]→L[𝕜] E [⋀^Fin (n + 1)]→L[𝕜] G) (x : E) :
     E [⋀^Fin (m + 1)]→L[𝕜] E [⋀^Fin n]→L[𝕜] G :=
   let g : (E [⋀^Fin (n + 1)]→L[𝕜] G) →L[𝕜] (E [⋀^Fin n]→L[𝕜] G) :=
     LinearMap.mkContinuous
-      { toFun := fun f => curryFin f x
+      { toFun := fun f => curryLeft f x
         map_add' := fun f₁ f₂ => by
           change curryLeft (f₁ + f₂) x = curryLeft f₁ x + curryLeft f₂ x
           rw [curryLeft_add]
@@ -124,11 +46,11 @@ def curryFinRight
         map_smul' := fun c f => by rw [curryFin_smul]; rfl }
       ‖x‖
       (fun f => by
-        change ‖curryFin f x‖ ≤ ‖x‖ * ‖f‖
-        calc ‖curryFin f x‖
-            ≤ ‖curryFin f‖ * ‖x‖ := (curryFin f).le_opNorm x
+        change ‖curryLeft f x‖ ≤ ‖x‖ * ‖f‖
+        calc ‖curryLeft f x‖
+            ≤ ‖curryLeft f‖ * ‖x‖ := (curryLeft f).le_opNorm x
           _ ≤ ‖f‖ * ‖x‖ := by
-              exact mul_le_mul_of_nonneg_right (norm_curryFin_le f) (norm_nonneg _)
+              exact mul_le_mul_of_nonneg_right (norm_curryLeft f).le (norm_nonneg _)
           _ = ‖x‖ * ‖f‖ := by ring)
   g.compContinuousAlternatingMap F
 
@@ -320,7 +242,7 @@ theorem summand_left_match
     (hσ' : Quotient.mk'' σ' = shuffleLeftRestrict
       ⟨Quotient.mk'' σ, shuffleLeftRestrict_subtype_of_inv σ hσ⟩) :
     uncurrySum.summand F (Quotient.mk'' σ) w =
-      uncurrySum.summand (curryFin F x) (Quotient.mk'' σ') (w ∘ Sum.map Fin.succ id) := by
+      uncurrySum.summand (curryLeft F x) (Quotient.mk'' σ') (w ∘ Sum.map Fin.succ id) := by
   have h_coset : (Quotient.mk'' σ' :
       Equiv.Perm.ModSumCongr (Fin m) (Fin (n + 1))) =
       Quotient.mk'' (shuffleLeftRestrictRepresentative σ hσ) := by
@@ -390,7 +312,7 @@ theorem summand_left_match
     simp only [ContinuousAlternatingMap.coe_toAlternatingMap] at this
     exact this
   rw [h_inr_eq]
-  rw [show (curryFin F x) (fun j => (w ∘ Sum.map Fin.succ id) (σ_can (Sum.inl j))) =
+  rw [show (curryLeft F x) (fun j => (w ∘ Sum.map Fin.succ id) (σ_can (Sum.inl j))) =
       F (Fin.cons x (fun j => (w ∘ Sum.map Fin.succ id) (σ_can (Sum.inl j)))) from rfl]
   rw [← h_first_eq]
   rw [h_alt]
@@ -514,30 +436,6 @@ theorem summand_right_match
       (fun i => w (σ (Sum.inr i)))) from by
     rw [Units.neg_smul]]
   rw [neg_neg]
-
-theorem curryFin_sum_smul_clm {κ : Type*} {p : ℕ}
-    (s : Finset κ) (c : κ → 𝕜)
-    (f : κ → E [⋀^Fin (p + 1)]→L[𝕜] F) :
-    curryFin (∑ i ∈ s, c i • f i) = ∑ i ∈ s, c i • curryFin (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    ext y v; simp [curryFin]
-  | insert a s hni ih =>
-    rw [Finset.sum_insert hni, Finset.sum_insert hni]
-    change curryLeft (c a • f a + ∑ i ∈ s, c i • f i) =
-      c a • curryLeft (f a) + ∑ i ∈ s, c i • curryLeft (f i)
-    rw [curryLeft_add, curryLeft_smul]
-    rw [show curryLeft (∑ i ∈ s, c i • f i) =
-      ∑ i ∈ s, c i • curryLeft (f i) from ih]
-
-theorem curryFin_sum_smul {κ : Type*} {p : ℕ}
-    (s : Finset κ) (c : κ → 𝕜)
-    (f : κ → E [⋀^Fin (p + 1)]→L[𝕜] F) (x : E) :
-    curryFin (∑ i ∈ s, c i • f i) x = ∑ i ∈ s, c i • curryFin (f i) x := by
-  have := congr_fun (congr_arg DFunLike.coe (curryFin_sum_smul_clm s c f)) x
-  simpa only [_root_.sum_apply, _root_.smul_apply] using this
 
 end curry
 end ContinuousAlternatingMap
