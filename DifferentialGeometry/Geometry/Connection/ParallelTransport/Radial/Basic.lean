@@ -895,15 +895,16 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem radialTransportSection_nabla_center_zero (g : SmoothRiemannianMetric I M) (p : M)
     (η₀ X : TangentSpace I p)
     (hη : MDiffAt (T% (radialTransportSection g p η₀)) p) :
-    (LeviCivita (I := I) g).toFun (radialTransportSection g p η₀) p X = 0 := by
+    (leviCivitaConnection (I := I) g).toFun (radialTransportSection g p η₀) p X = 0 := by
   obtain ⟨d, hd_pos, hd_norm⟩ := exists_pos_smul_norm_lt_radialRadius (I := I) g p X
   have hzero := covDeriv_center_eq_zero_of_chartODE (I := I) (g := g) (p := p)
     (σ := radialTransportSection (I := I) g p η₀) hd_norm hη
     (radialTransportSection_chartODE (I := I) g p η₀ hd_norm)
-  have hlin : (LeviCivita (I := I) g).toFun (radialTransportSection (I := I) g p η₀) p
+  have hlin : (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) p
         (d • X) =
-      d • (LeviCivita (I := I) g).toFun (radialTransportSection (I := I) g p η₀) p X :=
+      d • (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) p X :=
     map_smul _ d X
+  simp only [LeviCivita_eq_leviCivitaConnection] at hzero
   rw [hlin] at hzero
   exact (smul_eq_zero.mp hzero).resolve_left (ne_of_gt hd_pos)
 
@@ -912,20 +913,21 @@ theorem radialTransportSection_nabla2_center_zero
     (g : SmoothRiemannianMetric I M) (p : M) (η₀ w : TangentSpace I p)
     (hη : ContMDiffAt I I.tangent (∞ : WithTop ℕ∞)
       (T% (radialTransportSection (I := I) g p η₀)) p) :
-    (LeviCivita (I := I) g).toFun
-      (fun y : M => (LeviCivita (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
+    (leviCivitaConnection (I := I) g).toFun
+      (fun y : M => (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
         (coordExtensionTangent (I := I) p w y)) p w = 0 := by
   obtain ⟨c, hc_pos, hc_norm⟩ := exists_pos_smul_norm_lt_radialRadius (I := I) g p w
   have hmain := secondCovDeriv_center_eq_zero_of_chartODE (I := I) (g := g) (p := p)
     (σ := radialTransportSection (I := I) g p η₀) (X := c • w) (w := w) (c := c)
     hc_pos rfl hc_norm hη (fun Y hY => radialTransportSection_chartODE (I := I) g p η₀ hY)
-  have hlin : (LeviCivita (I := I) g).toFun
-        (fun y : M => (LeviCivita (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
+  have hlin : (leviCivitaConnection (I := I) g).toFun
+        (fun y : M => (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
           (coordExtensionTangent (I := I) p w y)) p (c • w) =
-      c • (LeviCivita (I := I) g).toFun
-        (fun y : M => (LeviCivita (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
+      c • (leviCivitaConnection (I := I) g).toFun
+        (fun y : M => (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
           (coordExtensionTangent (I := I) p w y)) p w :=
     map_smul _ c w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hmain
   rw [hlin] at hmain
   exact (smul_eq_zero.mp hmain).resolve_left (ne_of_gt hc_pos)
 

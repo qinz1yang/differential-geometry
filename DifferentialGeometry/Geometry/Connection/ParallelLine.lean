@@ -34,7 +34,7 @@ theorem exists_local_gradient_potential_of_parallel_section
     {x : M} (hxU : x ∈ U)
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0) :
+      (leviCivitaConnection (I := I) g) s y v = 0) :
     ∃ (V : Set M) (f : M → ℝ),
       And (IsOpen V) (And (x ∈ V) (And (V ⊆ U)
         (And (f x = 0) (And (ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V)
@@ -69,14 +69,14 @@ theorem ContMDiffVectorSubbundle.exists_local_unit_gradient_section_of_rank_eq_o
     (S : ContMDiffVectorSubbundle
       (I := I) (F := E) (V := TangentSpace I) (n := (∞ : WithTop ℕ∞)))
     (hSrank : S.rank = 1)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (LeviCivita (I := I) g) S.fiber)
+    (hS : IsCovariantlyInvariantSubmoduleFamily (leviCivitaConnection (I := I) g) S.fiber)
     (x : M) :
     ∃ (U : Set M) (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (f : M → ℝ),
       And (IsOpen U) (And (x ∈ U)
         (And (∀ y ∈ U, s y ∈ S.fiber y)
           (And (∀ y ∈ U, g.inner y (s y) (s y) = 1)
             (And (∀ y ∈ U, ∀ v : TangentSpace I y,
-              (LeviCivita (I := I) g) s y v = 0)
+              (leviCivitaConnection (I := I) g) s y v = 0)
               (And (f x = 0) (And (ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
                 (∀ y ∈ U, ∀ v : TangentSpace I y,
                   mvfderiv (I := I) f y v = g.inner y (s y) v))))))) := by

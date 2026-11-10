@@ -92,7 +92,7 @@ theorem ContMDiffVectorSubbundle.covariantDerivative_eq_zero_on_of_unit_of_rank_
     (hs_mem : ∀ y ∈ U, s y ∈ S.fiber y)
     (hs_unit : ∀ y ∈ U, g.inner y (s y) (s y) = 1) :
     ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0 := by
+      (leviCivitaConnection (I := I) g) s y v = 0 := by
   intro y hy v
   obtain ⟨eta, heta, hetaU, heta0, hetaVel⟩ :=
     Riemannian.Variation.exists_smooth_curve y v U hU hy
@@ -212,18 +212,18 @@ theorem ContMDiffVectorSubbundle.covariantDerivative_eq_zero_on_of_unit_of_rank_
     (I := I) g eta 0 ((heta2.of_le (by norm_num)).contMDiffAt)
     ((hs (eta 0) (hetaU 0)).mdifferentiableAt (hU.mem_nhds (hetaU 0))) (hV := by rfl)
   have hLC :
-      (LeviCivita (I := I) g) s (eta 0) v =
+      (leviCivitaConnection (I := I) g) s (eta 0) v =
         Riemannian.CovariantDerivativeAlong.covDerivAlong
           (I := I) g eta (fun t => s (eta t)) 0 := by
     calc
-      (LeviCivita (I := I) g) s (eta 0) v =
-          (LeviCivita (I := I) g) s (eta 0)
+      (leviCivitaConnection (I := I) g) s (eta 0) v =
+          (leviCivitaConnection (I := I) g) s (eta 0)
             (mfderiv 𝓘(ℝ, ℝ) I eta 0 (1 : ℝ)) :=
-        congrArg ((LeviCivita (I := I) g) s (eta 0)) hetaVel.symm
+        congrArg ((leviCivitaConnection (I := I) g) s (eta 0)) hetaVel.symm
       _ = Riemannian.CovariantDerivativeAlong.covDerivAlong
           (I := I) g eta (fun t => s (eta t)) 0 := hbridge.symm
   calc
-    (LeviCivita (I := I) g) s (eta 0) v =
+    (leviCivitaConnection (I := I) g) s (eta 0) v =
         Riemannian.CovariantDerivativeAlong.covDerivAlong
           (I := I) g eta (fun t => s (eta t)) 0 := hLC
     _ = Riemannian.CovariantDerivativeAlong.covDerivAlong (I := I) g eta V 0 := hcovEq
@@ -242,7 +242,7 @@ theorem ContMDiffVectorSubbundle.covariantDerivative_eq_zero_of_unit_of_rank_eq_
     (hs_mem : ∀ y ∈ U, s y ∈ S.fiber y)
     (hs_unit : ∀ y ∈ U, g.inner y (s y) (s y) = 1) :
     ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0 := by
+      (leviCivitaConnection (I := I) g) s y v = 0 := by
   exact ContMDiffVectorSubbundle.covariantDerivative_eq_zero_on_of_unit_of_rank_eq_one
     g S hSrank hS U hU s (s.contMDiff.mdifferentiable (by simp)).mdifferentiableOn
     hs_mem hs_unit
@@ -323,14 +323,14 @@ theorem ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_o
     (S : ContMDiffVectorSubbundle
       (I := I) (F := E) (V := TangentSpace I) (n := (∞ : WithTop ℕ∞)))
     (hSrank : S.rank = 1)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (LeviCivita (I := I) g) S.fiber)
+    (hS : IsCovariantlyInvariantSubmoduleFamily (leviCivitaConnection (I := I) g) S.fiber)
     (x : M) :
     ∃ (U : Set M) (s : Cₛ^∞⟮I; E, TangentSpace I⟯),
       IsOpen U ∧ x ∈ U ∧
       (∀ y ∈ U, s y ∈ S.fiber y) ∧
       (∀ y ∈ U, g.inner y (s y) (s y) = 1) ∧
       (∀ y ∈ U, ∀ v : TangentSpace I y,
-        (LeviCivita (I := I) g) s y v = 0) := by
+        (leviCivitaConnection (I := I) g) s y v = 0) := by
   obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit⟩ :=
     exists_local_unit_section_of_rank_eq_one g S hSrank x
   refine ⟨U, s, hUopen, hxU, hs_mem, hs_unit, ?_⟩
@@ -353,6 +353,7 @@ theorem ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_o
   have hinner_local : (fun z => g.inner z (s z) (s z)) =ᶠ[𝓝 y] fun _ => (1 : ℝ) := by
     filter_upwards [hUopen.mem_nhds hy] with z hz
     exact hs_unit z hz
+  simp only [LeviCivita_eq_leviCivitaConnection] at hmetric
   rw [hinner_local.mfderiv_eq, mfderiv_const] at hmetric
   rw [← hc] at hmetric
   have hc0 : c = 0 := by
@@ -375,7 +376,7 @@ theorem ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_o
       (∀ y ∈ U, s y ∈ S.fiber y) ∧
       (∀ y ∈ U, g.inner y (s y) (s y) = 1) ∧
       (∀ y ∈ U, ∀ v : TangentSpace I y,
-        (LeviCivita (I := I) g) s y v = 0) := by
+        (leviCivitaConnection (I := I) g) s y v = 0) := by
   obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit⟩ :=
     exists_local_unit_section_of_rank_eq_one g S hSrank x
   exact ⟨U, s, hUopen, hxU, hs_mem, hs_unit,
@@ -388,7 +389,7 @@ theorem ContMDiffVectorSubbundle.isParallelSubmoduleFamily_of_rank_eq_one
     (S : ContMDiffVectorSubbundle
       (I := I) (F := E) (V := TangentSpace I) (n := (∞ : WithTop ℕ∞)))
     (hSrank : S.rank = 1)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (LeviCivita (I := I) g) S.fiber) :
+    (hS : IsCovariantlyInvariantSubmoduleFamily (leviCivitaConnection (I := I) g) S.fiber) :
     IsParallelSubmoduleFamily g S.fiber := by
   intro γ hγ a b hab
   let δ : ℝ → M := fun r => γ (r + a)
@@ -466,6 +467,7 @@ theorem ContMDiffVectorSubbundle.isParallelSubmoduleFamily_of_rank_eq_one
           have hbridge := covDerivAlong_eq_leviCivita_of_eventuallyEq
             (I := I) g δ z ((hδ z).of_le (by norm_num))
             (s.contMDiff.mdifferentiableAt (by simp)) (hV := by rfl)
+          rw [LeviCivita_eq_leviCivitaConnection] at hbridge
           rw [hbridge, hs_par (δ z) (hseg z hz)
             (mfderiv 𝓘(ℝ, ℝ) I δ z (1 : ℝ))]
           simp

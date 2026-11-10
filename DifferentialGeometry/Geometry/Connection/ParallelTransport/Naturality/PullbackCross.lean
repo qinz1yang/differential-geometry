@@ -96,7 +96,7 @@ private theorem covAlong_restrict_at
       (TangentSpace I : M → Type _)) (t : ℝ)
     (hgamma : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ gamma t) :
     covDerivAlong (I := I) g gamma (fun r => Y (gamma r)) t =
-      (LeviCivita (I := I) g) (fun x : M => Y x) (gamma t)
+      (leviCivitaConnection (I := I) g) (fun x : M => Y x) (gamma t)
         ((mfderiv 𝓘(ℝ, ℝ) I gamma t : ℝ →L[ℝ] _) (1 : ℝ)) := by
   classical
   set a : M := gamma t with ha_def
@@ -119,10 +119,11 @@ private theorem covAlong_restrict_at
       chartCurve (I := I) a gamma from rfl]
     exact fderiv_apply_one_eq_deriv
   have hYmd : MDiffAt (T% (fun x : M => Y x)) a := Y.mdifferentiableAt
-  rw [show (LeviCivita (I := I) g) (fun x : M => Y x) (gamma t)
+  rw [show (leviCivitaConnection (I := I) g) (fun x : M => Y x) (gamma t)
         ((mfderiv 𝓘(ℝ, ℝ) I gamma t : ℝ →L[ℝ] _) (1 : ℝ)) =
-      (LeviCivita (I := I) g).toFun (fun x : M => Y x) a v from rfl]
-  rw [LeviCivita_chart_apply (I := I) g a hgood hYmd v]
+      (leviCivitaConnection (I := I) g).toFun (fun x : M => Y x) a v from rfl]
+  rw [← LeviCivita_eq_leviCivitaConnection,
+    LeviCivita_chart_apply (I := I) g a hgood hYmd v]
   rw [chartLeviCivita_apply (I := I) g a (fun x : M => Y x) hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
   rw [chartRepAt_restrict_eq_comp (I := I) gamma (fun x : M => Y x) t]
@@ -513,14 +514,14 @@ theorem covAlong_mapCrossAt
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma (fun s => Y (gamma s)) t) =
       mfderiv I J (Phi : M → N) (gamma t)
-        ((LeviCivita (I := I)
+        ((leviCivitaConnection (I := I)
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
           (fun x : M => Y x) (gamma t) v) := by rw [hleft]
-    _ = (LeviCivita (I := J) g) (fun x : N => Ypush x) (Phi (gamma t))
+    _ = (leviCivitaConnection (I := J) g) (fun x : N => Ypush x) (Phi (gamma t))
         (mfderiv I J (Phi : M → N) (gamma t) v) := by
-      simpa [LeviCivita, DifferentialGeometry.Geometry.Curvature.metricCov,
+      simpa [leviCivitaConnection, DifferentialGeometry.Geometry.Curvature.metricCov,
         Ypush] using hcov
-    _ = (LeviCivita (I := J) g) (fun x : N => Ypush x) (delta t)
+    _ = (leviCivitaConnection (I := J) g) (fun x : N => Ypush x) (delta t)
         ((mfderiv 𝓘(ℝ, ℝ) J delta t : ℝ →L[ℝ] TangentSpace J (delta t)) (1 : ℝ)) := by
       rw [hvel]
     _ = covDerivAlong (I := J) g delta (fun s => Ypush (delta s)) t := hright.symm

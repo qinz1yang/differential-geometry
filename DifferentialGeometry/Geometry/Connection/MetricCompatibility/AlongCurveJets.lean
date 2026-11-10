@@ -138,7 +138,7 @@ private theorem eventually_deriv_inner
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hmetric : @_root_.CovariantDerivative.IsMetricCompatible E _ _ H _ I M
       inferInstance inferInstance E inferInstance inferInstance (TangentSpace I)
-      inferInstance inferInstance inferInstance inferInstance (Connection.LeviCivita g)
+      inferInstance inferInstance inferInstance inferInstance (Connection.leviCivitaConnection g)
       inferInstance inferInstance inferInstance inferInstance := by
     apply (_root_.CovariantDerivative.isMetricCompatible_iff _).mpr
     intro x X V W hX hVs hWs
@@ -151,10 +151,14 @@ private theorem eventually_deriv_inner
     (hVs.mdifferentiableAt (by simp)).mdifferentiableWithinAt
     (hWs.mdifferentiableAt (by simp)).mdifferentiableWithinAt
   rw [derivWithin_univ,
-    Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g γ V Filter.univ_mem
-      (hγ.mdifferentiableAt (by simp)) BoundarylessManifold.isInteriorPoint,
-    Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g γ W Filter.univ_mem
-      (hγ.mdifferentiableAt (by simp)) BoundarylessManifold.isInteriorPoint] at h
+    show (Connection.leviCivitaConnection g).derivAlongWithin γ V Set.univ s =
+      covDerivAlong g γ V s from
+      Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g γ V Filter.univ_mem
+        (hγ.mdifferentiableAt (by simp)) BoundarylessManifold.isInteriorPoint,
+    show (Connection.leviCivitaConnection g).derivAlongWithin γ W Set.univ s =
+      covDerivAlong g γ W s from
+      Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g γ W Filter.univ_mem
+        (hγ.mdifferentiableAt (by simp)) BoundarylessManifold.isInteriorPoint] at h
   exact h.trans (add_comm _ _)
 
 theorem iteratedDeriv_inner

@@ -28,6 +28,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+local instance MetricCompatibility.Tensor.MixedCompatibility.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 def liftedTensorSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯) :
@@ -100,7 +105,7 @@ def loweredCovDerivAt
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) (v : TangentSpace I x) :
     Tensor0SSpace (r + s) I x :=
-  tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+  tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
     (liftedTensorSection (I := I) (M := M) g r s S) x v
 
 omit [CompleteSpace E] in
@@ -111,7 +116,7 @@ lemma loweredCovDerivAt_def
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) (v : TangentSpace I x) :
     loweredCovDerivAt (I := I) (M := M) g r s S x v =
-      tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+      tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
         (liftedTensorSection (I := I) (M := M) g r s S) x v := rfl
 
 open DifferentialGeometry.Tensor0SNabla in

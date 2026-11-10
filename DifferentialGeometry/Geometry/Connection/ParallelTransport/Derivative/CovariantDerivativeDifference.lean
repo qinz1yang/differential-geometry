@@ -65,6 +65,6 @@ theorem covAlong_diff
     ((mfderiv (modelWithCornersSelf Real Real) I gamma t :
       Real →L[Real] TangentSpace I (gamma t)) (1 : Real))
   simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference, metricCov,
-    LeviCivita, hY] using hdiff.symm
+    LeviCivita_eq_leviCivitaConnection, hY] using hdiff.symm
 
 end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

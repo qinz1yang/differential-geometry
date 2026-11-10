@@ -36,14 +36,14 @@ theorem inverseMetricSharp_covDeriv_eq (g : SmoothRiemannianMetric I M)
       (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y (X y)) x)
     (v : TangentSpace I x) :
     metricSharp (I := I) g x
-        ((cotangentCov (LeviCivita (I := I) g)).toFun (metricFlat (I := I) g X) x v) =
-      (LeviCivita (I := I) g).toFun X x v := by
+        ((cotangentCov (leviCivitaConnection (I := I) g)).toFun (metricFlat (I := I) g X) x v) =
+      (leviCivitaConnection (I := I) g).toFun X x v := by
   classical
   refine metricFlatLinear_injective (I := I) g x ?_
   ext y
   rw [metricFlatLinear_apply, metricFlatLinear_apply]
   rw [inner_metricSharp (I := I) g x
-    ((cotangentCov (LeviCivita (I := I) g)).toFun (metricFlat (I := I) g X) x v) y]
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun (metricFlat (I := I) g X) x v) y]
   exact cotangentCov_metricDuality (I := I) g hX v y
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -64,11 +64,11 @@ theorem inverseMetricSharpField_covGrad_eq_zero (g : SmoothRiemannianMetric I M)
       (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y
         ((inverseMetricSharpFib (I := I) g y) (β y))) x)
     (v : TangentSpace I x) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (fun b : M => (inverseMetricSharpFib (I := I) g b) (β b)) x v =
       inverseMetricSharpFib (I := I) g x
         (dualToCotangent (I := I)
-          ((cotangentCov (LeviCivita (I := I) g)).toFun
+          ((cotangentCov (leviCivitaConnection (I := I) g)).toFun
             (fun b : M => cotangentToCLM (I := I) (β b)) x v)) := by
   classical
   set X : Π b : M, TangentSpace I b :=
@@ -101,8 +101,8 @@ theorem cotangentCov_leviCivita_connectionDifference
     {θ : Π b : M, TangentSpace I b →L[ℝ] ℝ} {x : M}
     (hθ : MDiffAtCotangent (I := I) θ x)
     (v w : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
-        ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) w =
+    ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun θ x v) w -
+        ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) w =
       -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
   classical
   set Y : Π b : M, TangentSpace I b := FiberBundle.extend E w with hYdef
@@ -112,16 +112,16 @@ theorem cotangentCov_leviCivita_connectionDifference
   have hYx : Y x = w := by
     rw [hYdef]
     exact FiberBundle.extend_apply_self (F := E) w
-  have hpair₁ := cotangentCov_dualPairing (LeviCivita (I := I) g₁) hθ hY v
-  have hpair₀ := cotangentCov_dualPairing (LeviCivita (I := I) g₀) hθ hY v
-  have hsub : ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) (Y x) -
-        ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) (Y x) =
-      θ x ((LeviCivita (I := I) g₀).toFun Y x v) -
-        θ x ((LeviCivita (I := I) g₁).toFun Y x v) := by
+  have hpair₁ := cotangentCov_dualPairing (leviCivitaConnection (I := I) g₁) hθ hY v
+  have hpair₀ := cotangentCov_dualPairing (leviCivitaConnection (I := I) g₀) hθ hY v
+  have hsub : ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun θ x v) (Y x) -
+        ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) (Y x) =
+      θ x ((leviCivitaConnection (I := I) g₀).toFun Y x v) -
+        θ x ((leviCivitaConnection (I := I) g₁).toFun Y x v) := by
     have h := hpair₁.symm.trans hpair₀
     linarith [h]
   have hconn : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) v =
-      (LeviCivita (I := I) g₁).toFun Y x v - (LeviCivita (I := I) g₀).toFun Y x v :=
+      (leviCivitaConnection (I := I) g₁).toFun Y x v - (leviCivitaConnection (I := I) g₀).toFun Y x v :=
     RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v
   rw [hYx] at hsub hconn
   rw [hsub, hconn, map_sub]
@@ -138,11 +138,11 @@ theorem covGrad_inverseMetricSharpFib_cross
     (hβcot : MDiffAtCotangent (I := I)
       (fun b : M => cotangentToCLM (I := I) (β b)) x)
     (v : TangentSpace I x) :
-    (LeviCivita (I := I) g₀).toFun
+    (leviCivitaConnection (I := I) g₀).toFun
         (fun b : M => (inverseMetricSharpFib (I := I) g₁ b) (β b)) x v =
       inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
-            ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+            ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
               (fun b : M => cotangentToCLM (I := I) (β b)) x v))
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             ((inverseMetricSharpFib (I := I) g₁ x) (β x)) v
@@ -156,16 +156,17 @@ theorem covGrad_inverseMetricSharpFib_cross
   set D : TangentSpace I x →L[ℝ] ℝ :=
     -(cotangentToCLM (I := I) (β x)).comp
         ((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v) with hD
-  have hg₀ : (LeviCivita (I := I) g₀).toFun X x v =
-      (LeviCivita (I := I) g₁).toFun X x v -
+  have hg₀ : (leviCivitaConnection (I := I) g₀).toFun X x v =
+      (leviCivitaConnection (I := I) g₁).toFun X x v -
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X x) v := by
     have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := X) hβ v
+    rw [LeviCivita_eq_leviCivitaConnection, LeviCivita_eq_leviCivitaConnection] at h
     rw [h]; abel
   have hpar := inverseMetricSharpField_covGrad_eq_zero (I := I) g₁ β hβ v
   have hbridge :
-      ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+      ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
           (fun b : M => cotangentToCLM (I := I) (β b)) x v).toLinearMap =
-        ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+        ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
             (fun b : M => cotangentToCLM (I := I) (β b)) x v).toLinearMap
           + D.toLinearMap := by
     refine LinearMap.ext (fun w => ?_)
@@ -177,11 +178,11 @@ theorem covGrad_inverseMetricSharpFib_cross
   have hsharp_split :
       inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
-            ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+            ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
               (fun b : M => cotangentToCLM (I := I) (β b)) x v).toLinearMap) =
         inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+              ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
                 (fun b : M => cotangentToCLM (I := I) (β b)) x v).toLinearMap)
           + inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I) D.toLinearMap) := by

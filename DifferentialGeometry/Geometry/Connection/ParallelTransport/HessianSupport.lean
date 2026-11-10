@@ -137,7 +137,7 @@ theorem IsParallelSet.inner_rawBundleConnLap_nonpos_of_fiberInfDist_localMax
     inner ℝ ν (rawBundleConnLap g cov σ x) ≤ 0 := by
   rw [rawBundleConnLap_eq_sum_hessian_of_contMDiffAt g cov hcov hσ, inner_sum]
   exact Finset.sum_nonpos (fun _ _ =>
-    hK.inner_hessian_nonpos_of_fiberInfDist_localMax hcov hmetric (LeviCivita g) hx hσ p ν hν hνnorm
+    hK.inner_hessian_nonpos_of_fiberInfDist_localMax hcov hmetric (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) hx hσ p ν hν hνnorm
       hcontact hmax _)
 
 theorem IsParallelSet.exists_projection_support_of_fiberInfDist_localMax

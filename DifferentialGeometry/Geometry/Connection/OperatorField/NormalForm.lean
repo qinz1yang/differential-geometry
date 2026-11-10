@@ -41,6 +41,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 variable [CompleteSpace E]
 
+private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_finset_sum {ι : Type*} (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -302,7 +306,7 @@ theorem tensorCovDerivAt_operatorFieldComposition_eq (g : SmoothRiemannianMetric
         (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x).comp
           (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from
             tensorCovDerivAt (I := I) (M := M) g a b W x v) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   have hφ : MDifferentiableAt I
       (I.prod 𝓘(ℝ, Tensor0SModel a ℝ E →L[ℝ] Tensor0SModel b ℝ E))
       (fun y : M => (⟨y, W.toSection y⟩ :

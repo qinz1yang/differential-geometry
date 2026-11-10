@@ -29,6 +29,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+local instance MetricCompatibility.Tensor.Lowering.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)] [T2Space M]
   [BoundarylessManifold I M] in
@@ -466,13 +471,13 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
     ∀ (r : ℕ) (Y : Fin r → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
       (x : M) (v : TangentSpace I x),
       Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
             (metricFormFun (I := I) (M := M) g r Y) x v) =
         ∑ k : Fin r, TensorMetric.separableFormAt (I := I) (M := M) g x r
           (Function.update
             (fun i : Fin r ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) k
             (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun (fun y => Y k y) x v)))
+              ((leviCivitaConnection (I := I) g).toFun (fun y => Y k y) x v)))
   | 0, Y, x, v => by
       have hunit : metricFormFun (I := I) (M := M) g 0 Y =
             fun _ : M => Tensor0SSpace.ofModel
@@ -485,7 +490,7 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
         rw [toModel_metricFormFun, Tensor0SSpace.toModel_ofModel]
         exact separableFormAt_zero (I := I) (M := M) g y _
       rw [hunit, tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-        (LeviCivita (I := I) g) x v, Tensor0SSpace.toModel_zero]
+        (leviCivitaConnection (I := I) g) x v, Tensor0SSpace.toModel_zero]
       simp
   | (r + 1), Y, x, v => by
       classical
@@ -521,15 +526,15 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
       set fscal : C^∞⟮I, M; ℝ⟯ :=
         ⟨fun z : M => g.inner z (Y 0 z) (Yw z), hfscal_smooth⟩ with hfscal
       have hleibTerm :
-          tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+          tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
               (fun y : M => curriedSection I M
                 (metricFormFun (I := I) (M := M) g (r + 1) Y) y (Yw y)) x v =
-            fscal x • tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+            fscal x • tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
               (metricFormFun (I := I) (M := M) g r (fun i : Fin r => Y i.succ)) x v +
               (mvfderiv (I := I) (fun z : M => fscal z) x v) •
                 metricFormFun (I := I) (M := M) g r (fun i : Fin r => Y i.succ) x := by
         rw [hcurriedEq]
-        have hLeib := (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+        have hLeib := (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
           ).isCovariantDerivativeOn.leibniz (s := Set.univ)
           (σ := fun y : M => metricFormFun (I := I) (M := M) g r (fun i : Fin r => Y i.succ) y)
           (g := fun z : M => fscal z) (x := x)
@@ -547,8 +552,8 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
       have hY0_mdiff : MDiffAt (T% fun z => Y 0 z) x :=
         (Y 0).contMDiff.contMDiffAt.mdifferentiableAt (by simp)
       have hfscal_deriv : mvfderiv (I := I) (fun z : M => fscal z) x v =
-          g.inner x ((LeviCivita (I := I) g).toFun (fun z => Y 0 z) x v) (Yw x) +
-          g.inner x (Y 0 x) ((LeviCivita (I := I) g).toFun (fun z => Yw z) x v) := by
+          g.inner x ((leviCivitaConnection (I := I) g).toFun (fun z => Y 0 z) x v) (Yw x) +
+          g.inner x (Y 0 x) ((leviCivitaConnection (I := I) g).toFun (fun z => Yw z) x v) := by
         have hext : mvfderiv (I := I) (fun z : M => fscal z) x v =
             mfderiv I 𝓘(ℝ, ℝ) (fun z : M => g.inner z (Y 0 z) (Yw z)) x v := by
           simp only [mvfderiv, ContinuousLinearMap.comp_apply,
@@ -558,9 +563,9 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
         rw [hext]
         exact (LeviCivita_isMetricCompatible (I := I) g).apply hY0_mdiff hYw_mdiff v
       have hconsw : Fin.cons (w 0) (Fin.tail w) = w := Fin.cons_self_tail w
-      rw [show ((tensor0SCovariantDerivative I M (r + 1) (LeviCivita (I := I) g)
+      rw [show ((tensor0SCovariantDerivative I M (r + 1) (leviCivitaConnection (I := I) g)
             (metricFormFun (I := I) (M := M) g (r + 1) Y) x v)).toModel w =
-          ((tensor0SCovariantDerivative I M (r + 1) (LeviCivita (I := I) g)
+          ((tensor0SCovariantDerivative I M (r + 1) (leviCivitaConnection (I := I) g)
             (metricFormFun (I := I) (M := M) g (r + 1) Y) x v)).toModel
             (Fin.cons (w 0) (Fin.tail w)) from by rw [hconsw]]
       rw [hpeel, hleibTerm]
@@ -573,7 +578,7 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x))
           (Fin.cons
             (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun (fun z => Yw z) x v))
+              ((leviCivitaConnection (I := I) g).toFun (fun z => Yw z) x v))
             (Fin.tail w))]
       simp only [Fin.cons_zero, Fin.cons_succ]
       rw [sum_apply, sum_apply]
@@ -582,18 +587,18 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
         (Function.update
           (fun i : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) k
           (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((LeviCivita (I := I) g).toFun (fun z => Y k z) x v))) w)]
+            ((leviCivitaConnection (I := I) g).toFun (fun z => Y k z) x v))) w)]
       rw [separableFormAt_succ_cons_apply (I := I) (M := M) g x r
         (Function.update
           (fun i : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) 0
           (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((LeviCivita (I := I) g).toFun (fun z => Y 0 z) x v))) w]
+            ((leviCivitaConnection (I := I) g).toFun (fun z => Y 0 z) x v))) w]
       rw [Function.update_self]
       have hupd0_succ : (fun i : Fin r =>
             Function.update
               (fun i : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) 0
               (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                ((LeviCivita (I := I) g).toFun (fun z => Y 0 z) x v)) i.succ) =
+                ((leviCivitaConnection (I := I) g).toFun (fun z => Y 0 z) x v)) i.succ) =
           fun i : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i.succ x) := by
         funext i
         rw [Function.update_of_ne (Fin.succ_ne_zero i)]
@@ -604,14 +609,14 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
                 (fun i : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x))
                 j.succ
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                  ((LeviCivita (I := I) g).toFun (fun z => Y j.succ z) x v))) w =
+                  ((leviCivitaConnection (I := I) g).toFun (fun z => Y j.succ z) x v))) w =
             TensorMetric.modelInnerAt (I := I) (M := M) g x
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y 0 x)) (w 0) *
               TensorMetric.separableFormAt (I := I) (M := M) g x r
                 (Function.update
                   (fun i : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i.succ x)) j
                   (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                    ((LeviCivita (I := I) g).toFun (fun z => Y j.succ z) x v)))
+                    ((leviCivitaConnection (I := I) g).toFun (fun z => Y j.succ z) x v)))
                 (fun i : Fin r => w i.succ) := by
         intro j
         rw [separableFormAt_succ_cons_apply (I := I) (M := M) g x r
@@ -619,7 +624,7 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
             (fun i : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x))
             j.succ
             (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun (fun z => Y j.succ z) x v))) w]
+              ((leviCivitaConnection (I := I) g).toFun (fun z => Y j.succ z) x v))) w]
         rw [Function.update_of_ne (Fin.succ_ne_zero j).symm]
         refine congrArg (TensorMetric.modelInnerAt (I := I) (M := M) g x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y 0 x)) (w 0) * ·) ?_
@@ -628,11 +633,11 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
                 (fun i : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x))
                 j.succ
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                  ((LeviCivita (I := I) g).toFun (fun z => Y j.succ z) x v)) i.succ) =
+                  ((leviCivitaConnection (I := I) g).toFun (fun z => Y j.succ z) x v)) i.succ) =
             Function.update
               (fun i : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i.succ x)) j
               (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                ((LeviCivita (I := I) g).toFun (fun z => Y j.succ z) x v)) := by
+                ((leviCivitaConnection (I := I) g).toFun (fun z => Y j.succ z) x v)) := by
           funext i
           rw [Function.update_apply, Function.update_apply]
           by_cases hij : i = j
@@ -699,10 +704,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensor0SCovDeriv_cast_transport
     {a b : ℕ} (g : SmoothRiemannianMetric I M) (h : a = b)
     (W : Π y : M, Tensor0SSpace b I y) (x : M) (v : TangentSpace I x) :
-    tensor0SCovariantDerivative I M a (LeviCivita (I := I) g)
+    tensor0SCovariantDerivative I M a (leviCivitaConnection (I := I) g)
         (fun y : M => cast (congrArg (fun n => Tensor0SSpace n I y) h.symm) (W y)) x v =
       cast (congrArg (fun n => Tensor0SSpace n I x) h.symm)
-        (tensor0SCovariantDerivative I M b (LeviCivita (I := I) g) W x v) := by
+        (tensor0SCovariantDerivative I M b (leviCivitaConnection (I := I) g) W x v) := by
   subst h; rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
@@ -883,24 +888,24 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
       (Y : Fin r → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
       (x : M) (v : TangentSpace I x) (m : Fin s → E),
       Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
             (rawLiftFun (I := I) (M := M) g r s T) x v)
           (Fin.append
             (fun i : Fin r ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) m) =
         Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
               (fun y : M =>
                 (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from T y)
                   (metricFormSection (I := I) (M := M) g r Y y)) x v) m
           - Tensor0SSpace.toModel
               ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T x)
-                (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+                (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
                   (fun y : M => metricFormSection (I := I) (M := M) g r Y y) x v)) m := by
   intro r
   induction r with
   | zero =>
     intro s T _hLiftDiff Y x v m
-    have hcorr0 : tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
+    have hcorr0 : tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)
         (fun y : M => metricFormSection (I := I) (M := M) g 0 Y y) x v = 0 := by
       refine Tensor0SSpace.toModel_injective ?_
       beta_reduce
@@ -985,12 +990,12 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
         Fin.ext (by simp [finCongr])
       rw [hidx]
     have hLHSeq : Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M ((r + 1) + s) (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M ((r + 1) + s) (leviCivitaConnection (I := I) g)
             (rawLiftFun (I := I) (M := M) g (r + 1) s T) x v)
           (Fin.append (fun k : Fin (r + 1) ↦
             tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x)) m) =
         Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M ((r + s) + 1) (LeviCivita (I := I) g) castLift x v)
+          (tensor0SCovariantDerivative I M ((r + s) + 1) (leviCivitaConnection (I := I) g) castLift x v)
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y 0 x))
             (Fin.append (fun k : Fin r ↦
               tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k.succ x)) m)) := by
@@ -1002,7 +1007,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
       rw [hrawCast]
       rw [tensor0SCovDeriv_cast_transport g h.symm castLift x v]
       rw [toModel_cast_transport h.symm
-        (tensor0SCovariantDerivative I M ((r + s) + 1) (LeviCivita (I := I) g) castLift x v)]
+        (tensor0SCovariantDerivative I M ((r + s) + 1) (leviCivitaConnection (I := I) g) castLift x v)]
       rw [ContinuousMultilinearMap.domDomCongr_apply]
       rw [← htuple]
     rw [hLHSeq]
@@ -1038,20 +1043,20 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
     congr 1
     set nablaY : Fin (r + 1) → E :=
       fun k ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((LeviCivita (I := I) g).toFun (fun y => Y k y) x v) with hnablaY
+        ((leviCivitaConnection (I := I) g).toFun (fun y => Y k y) x v) with hnablaY
     set RHSk : Fin (r + 1) → ℝ := fun k => TensorRSSpace.toModel (T x)
       (TensorMetric.separableFormAt (I := I) (M := M) g x (r + 1)
         (Function.update (fun l : Fin (r + 1) ↦
           tangentSpaceModelContinuousLinearEquiv (I := I) x (Y l x)) k (nablaY k))) m with hRHSk
     have hgoalCorrection : Tensor0SSpace.toModel
           ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace s I x from T x)
-            (tensor0SCovariantDerivative I M (r + 1) (LeviCivita (I := I) g)
+            (tensor0SCovariantDerivative I M (r + 1) (leviCivitaConnection (I := I) g)
               (fun y : M => metricFormSection (I := I) (M := M) g (r + 1) Y y) x v)) m =
         ∑ k : Fin (r + 1), RHSk k := by
       rw [show (fun y : M => metricFormSection (I := I) (M := M) g (r + 1) Y y) =
           metricFormFun (I := I) (M := M) g (r + 1) Y from rfl]
       rw [toModel_tensorRS_apply (I := I) (M := M) (r + 1) s x (T x)
-        (tensor0SCovariantDerivative I M (r + 1) (LeviCivita (I := I) g)
+        (tensor0SCovariantDerivative I M (r + 1) (leviCivitaConnection (I := I) g)
           (metricFormFun (I := I) (M := M) g (r + 1) Y) x v)]
       rw [toModel_covDeriv_metricFormSection g (r + 1) Y x v]
       rw [map_sum, sum_apply]
@@ -1124,7 +1129,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
         (nablaY j.succ)
     have hIHcorr : Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T' x)
-            (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+            (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
               (fun y : M => metricFormSection (I := I) (M := M) g r (fun k : Fin r => Y k.succ) y)
               x v)) m =
         ∑ j : Fin r, RHSk j.succ := by
@@ -1132,7 +1137,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
         =
           metricFormFun (I := I) (M := M) g r (fun k : Fin r => Y k.succ) from rfl]
       rw [toModel_tensorRS_apply (I := I) (M := M) r s x (T' x)
-        (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+        (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
           (metricFormFun (I := I) (M := M) g r (fun k : Fin r => Y k.succ)) x v)]
       rw [toModel_covDeriv_metricFormSection g r (fun k : Fin r => Y k.succ) x v]
       rw [map_sum, sum_apply]
@@ -1156,18 +1161,18 @@ lemma loweredCovDeriv_metricForm_eval (g : SmoothRiemannianMetric I M) :
       (Y : Fin r → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
       (x : M) (v : TangentSpace I x) (m : Fin s → E),
       Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
             (rawLiftFun (I := I) (M := M) g r s T) x v)
           (Fin.append
             (fun i : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) m) =
         Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
               (fun y : M =>
                 (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from T y)
                   (metricFormSection (I := I) (M := M) g r Y y)) x v) m
           - Tensor0SSpace.toModel
               ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T x)
-                (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+                (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
                   (fun y : M => metricFormSection (I := I) (M := M) g r Y y) x v)) m := by
   intro r s T hT Y x v m
   refine loweredCovDeriv_metricForm_eval_aux (I := I) (M := M) g r s T ?_ Y x v m
@@ -1185,13 +1190,13 @@ theorem loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
       TensorMetric.separableFormAt (I := I) (M := M) g x r (fun i : Fin r => u (Fin.castAdd s i))) :
     Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g r s S x v) u =
       Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+        (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
           (fun y : M =>
             (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from S y) (w y)) x v)
         (fun j : Fin s => u (Fin.natAdd r j))
       - Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S x)
-            (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)
+            (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)
               (fun y : M => w y) x v))
           (fun j : Fin s => u (Fin.natAdd r j)) := by
   classical
@@ -1210,7 +1215,7 @@ theorem loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
     rw [hYx i]
     rw [ContinuousLinearEquiv.apply_symm_apply]
   have hlift : loweredCovDerivAt (I := I) (M := M) g r s S x v =
-      tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+      tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
         (rawLiftFun (I := I) (M := M) g r s (fun y : M => S y)) x v := by
     rw [loweredCovDerivAt_def]
     congr 1
@@ -1227,19 +1232,19 @@ theorem loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
       S.contMDiff Y x v (fun j : Fin s => u (Fin.natAdd r j))]
   have hbracket : ∀ ww : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun y : M => Tensor0SSpace r I y)⟯,
       Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
             (fun y : M => (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from S y) (ww y))
             x v) (fun j : Fin s => u (Fin.natAdd r j)) -
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S x)
-            (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g) (fun y : M => ww y) x v))
+            (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g) (fun y : M => ww y) x v))
           (fun j : Fin s => u (Fin.natAdd r j)) =
       Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-              tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g) S x v) (ww x))
+              tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) S x v) (ww x))
           (fun j : Fin s => u (Fin.natAdd r j)) := by
     intro ww
-    have hap := tensorRSCovariantDerivative_apply (I := I) M r s (LeviCivita (I := I) g) S ww x v
+    have hap := tensorRSCovariantDerivative_apply (I := I) M r s (leviCivitaConnection (I := I) g) S ww x v
     rw [← sub_apply, ← Tensor0SSpace.toModel_sub, ← hap]
   conv_rhs => rw [hbracket w]
   conv_lhs => rw [hbracket (metricFormSection (I := I) (M := M) g r Y)]
@@ -1254,7 +1259,7 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
     Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g r s S x v) =
       TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r s x
         (TensorRSSpace.toModel
-          (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g) S x v)) := by
+          (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) S x v)) := by
   classical
   refine ContinuousMultilinearMap.ext (fun u => ?_)
   rw [TensorMetric.lowerAllUpperIndices_apply]
@@ -1268,19 +1273,19 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
     rw [hw, Tensor0SSpace.toModel_ofModel]
   have hRSeval :
       (TensorRSSpace.toModel
-            (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g) S x v))
+            (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) S x v))
           (TensorMetric.separableFormAt (I := I) (M := M) g x r
             (fun i : Fin r => u (Fin.castAdd s i)))
           (fun j : Fin s => u (Fin.natAdd r j)) =
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-              tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g) S x v) (w x))
+              tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) S x v) (w x))
           (fun j : Fin s => u (Fin.natAdd r j)) := by
     rw [toModel_tensorRS_apply (I := I) (M := M) r s x
-      (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g) S x v) (w x), hw_at]
+      (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) S x v) (w x), hw_at]
   rw [hRSeval]
   rw [tensorRSCovariantDerivative_apply (I := I) (M := M) r s
-    (LeviCivita (I := I) g) S w x v]
+    (leviCivitaConnection (I := I) g) S w x v]
   rw [Tensor0SSpace.toModel_sub, sub_apply]
   rw [loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
     (I := I) (M := M) g r s S x v u w hw_at]
@@ -1294,7 +1299,7 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt
     Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g 0 2 S x v) =
       TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 2 x
         (TensorRSSpace.toModel
-          (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) S x v)) :=
+          (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g) S x v)) :=
   loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs (I := I) (M := M) g 0 2 S x v
 
 end Connection

@@ -96,9 +96,9 @@ theorem derivAlongWithin_prod [T2Space M] [T2Space N]
       (fun u => (⟨γ u, Z u⟩ : TangentBundle I M)) s x)
     (hZ' : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I'.tangent
       (fun u => (⟨γ' u, Z' u⟩ : TangentBundle I' N)) s x) :
-    (LeviCivita (g.prod g')).derivAlongWithin (fun u => (γ u, γ' u))
+    (leviCivitaConnection (g.prod g')).derivAlongWithin (fun u => (γ u, γ' u))
         (fun u => (Z u, Z' u)) s x =
-      ((LeviCivita g).derivAlongWithin γ Z s x, (LeviCivita g').derivAlongWithin γ' Z' s x) := by
+      ((leviCivitaConnection g).derivAlongWithin γ Z s x, (leviCivitaConnection g').derivAlongWithin γ' Z' s x) := by
   have hpair := mdifferentiableWithinAt_tangentBundle_prod hZ hZ'
   have hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s x := by
     have h := (mdifferentiableWithinAt_totalSpace (IB := I) (IM := 𝓘(ℝ, ℝ))
@@ -153,29 +153,29 @@ theorem derivAlongWithin_prod [T2Space M] [T2Space N]
           s x) := by
     rw [hφ.derivWithin_eq hw]
     exact derivWithin_pair _ _
-      (CovariantDerivative.hasDerivWithinAt_coord (LeviCivita g)
+      (CovariantDerivative.hasDerivWithinAt_coord (leviCivitaConnection g)
         (trivializationAt E (TangentSpace I) (γ x)) hp₁ hZ).differentiableWithinAt
-      (CovariantDerivative.hasDerivWithinAt_coord (LeviCivita g')
+      (CovariantDerivative.hasDerivWithinAt_coord (leviCivitaConnection g')
         (trivializationAt F (TangentSpace I') (γ' x)) hp₂ hZ').differentiableWithinAt
-  have hB : (LeviCivita (g.prod g')).connectionForm
+  have hB : (leviCivitaConnection (g.prod g')).connectionForm
         (trivializationAt (E × F) (TangentSpace (I.prod I')) (γ x, γ' x)) (γ x, γ' x)
         (mfderivWithin 𝓘(ℝ, ℝ) (I.prod I') (fun u => (γ u, γ' u)) s x
           ((NormedSpace.fromTangentSpace x).symm 1))
         ((trivializationAt (E × F) (TangentSpace (I.prod I')) (γ x, γ' x)).continuousLinearMapAt
           ℝ (γ x, γ' x) (Z x, Z' x)) =
-      ((LeviCivita g).connectionForm (trivializationAt E (TangentSpace I) (γ x)) (γ x)
+      ((leviCivitaConnection g).connectionForm (trivializationAt E (TangentSpace I) (γ x)) (γ x)
           (mfderivWithin 𝓘(ℝ, ℝ) I γ s x ((NormedSpace.fromTangentSpace x).symm 1))
           ((trivializationAt E (TangentSpace I) (γ x)).continuousLinearMapAt ℝ (γ x) (Z x)),
-       (LeviCivita g').connectionForm (trivializationAt F (TangentSpace I') (γ' x)) (γ' x)
+       (leviCivitaConnection g').connectionForm (trivializationAt F (TangentSpace I') (γ' x)) (γ' x)
           (mfderivWithin 𝓘(ℝ, ℝ) I' γ' s x ((NormedSpace.fromTangentSpace x).symm 1))
           ((trivializationAt F (TangentSpace I') (γ' x)).continuousLinearMapAt ℝ (γ' x) (Z' x))) :=
     (connectionForm_leviCivita_prod (I := I) (J := I') g g' (γ x, γ' x) _ _).trans
       (by rw [hX₁, hX₂, congrArg Prod.fst hw, congrArg Prod.snd hw])
-  rw [CovariantDerivative.derivAlongWithin_eq (LeviCivita (g.prod g'))
+  rw [CovariantDerivative.derivAlongWithin_eq (leviCivitaConnection (g.prod g'))
       (trivializationAt (E × F) (TangentSpace (I.prod I')) (γ x, γ' x)) hp hpair,
-    CovariantDerivative.derivAlongWithin_eq (LeviCivita g)
+    CovariantDerivative.derivAlongWithin_eq (leviCivitaConnection g)
       (trivializationAt E (TangentSpace I) (γ x)) hp₁ hZ,
-    CovariantDerivative.derivAlongWithin_eq (LeviCivita g')
+    CovariantDerivative.derivAlongWithin_eq (leviCivitaConnection g')
       (trivializationAt F (TangentSpace I') (γ' x)) hp₂ hZ',
     hA, hB, trivializationAt_symmL_prod (I := I) (J := I') (γ x, γ' x) (γ x, γ' x) hp,
     Prod.fst_add, Prod.snd_add]
@@ -211,6 +211,7 @@ theorem covDerivAlong_prod [T2Space M] [T2Space N]
   have hsplit := derivAlongWithin_prod (s := Set.univ) g g' γ γ' Z Z'
     (hZ.mdifferentiableWithinAt (s := Set.univ))
     (hZ'.mdifferentiableWithinAt (s := Set.univ))
+  rw [LeviCivita_eq_leviCivitaConnection] at h₁ h₂ h₃
   rw [← h₃, hsplit, h₁, h₂]
 
 end DifferentialGeometry.Geometry.Connection

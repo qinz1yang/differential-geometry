@@ -31,6 +31,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance MetricCompatibility.Commutation.ParallelNaturality.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -58,10 +62,10 @@ lemma covGrad_covDeriv_at_unit_eq
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (v : TangentSpace I x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        tensorRSCovariantDerivative I M 0 3 (LeviCivita (I := I) g)
+        tensorRSCovariantDerivative I M 0 3 (leviCivitaConnection (I := I) g)
           (fun y : M => (covGrad (I := I) (M := M) g 0 2 T₀).toSection y) x v)
         (unitZeroSec (I := I) (M := M) x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g)
+      Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g)
         (fun y : M =>
           (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 3 I y from
             (covGrad (I := I) (M := M) g 0 2 T₀).toSection y)
@@ -69,12 +73,12 @@ lemma covGrad_covDeriv_at_unit_eq
         x v := by
   classical
   rw [tensorRSCovariantDerivative_apply (I := I) (M := M) 0 3
-    (LeviCivita (I := I) g) (covGrad (I := I) (M := M) g 0 2 T₀).toSection
+    (leviCivitaConnection (I := I) g) (covGrad (I := I) (M := M) g 0 2 T₀).toSection
     (unitZeroSec (I := I) (M := M)) x v]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
+  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)
         (fun y : M => unitZeroSec (I := I) (M := M) y) x v) = 0 from
     tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
+      (leviCivitaConnection (I := I) g) x v]
   rw [map_zero, sub_zero]
 
 end Connection

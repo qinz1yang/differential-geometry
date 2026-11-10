@@ -80,7 +80,7 @@ private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hmetric : @_root_.CovariantDerivative.IsMetricCompatible E _ _ H _ I M
       inferInstance inferInstance E inferInstance inferInstance (TangentSpace I)
-      inferInstance inferInstance inferInstance inferInstance (Connection.LeviCivita g)
+      inferInstance inferInstance inferInstance inferInstance (Connection.leviCivitaConnection g)
       inferInstance inferInstance inferInstance inferInstance := by
     apply (_root_.CovariantDerivative.isMetricCompatible_iff _).mpr
     intro y X V W hX hVs hWs
@@ -96,6 +96,7 @@ private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
       (by simp)
   have h := hmetric.derivAlongWithin_inner (J := Set.univ)
     hVmd.mdifferentiableWithinAt hWmd.mdifferentiableWithinAt
+  simp only [← Connection.LeviCivita_eq_leviCivitaConnection] at h
   rw [derivWithin_univ,
     Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g c V Filter.univ_mem hcMD
       BoundarylessManifold.isInteriorPoint,

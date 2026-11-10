@@ -41,6 +41,10 @@ variable [NeZero (Module.finrank ℝ E)]
 variable [T2Space (TangentBundle I M)]
 variable [boundaryless : I.Boundaryless]
 
+local instance ParallelTransport.Radial.TensorExtension.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] in
@@ -1222,7 +1226,7 @@ private theorem localizedRadialTransportSection_nabla_center_zero
     (W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hW : (fun y => W y) =ᶠ[𝓝 p] radialTransportSection (I := I) g p v)
     (X : TangentSpace I p) :
-    (LeviCivita (I := I) g).toFun (fun y => W y) p X = 0 := by
+    (leviCivitaConnection (I := I) g).toFun (fun y => W y) p X = 0 := by
   have hWtotal : (T% fun y => W y) =ᶠ[𝓝 p]
       (T% fun y => radialTransportSection (I := I) g p v y) := by
     filter_upwards [hW] with y hy
@@ -1234,7 +1238,7 @@ private theorem localizedRadialTransportSection_nabla_center_zero
     W.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hRmd : MDiffAt (T% fun y => radialTransportSection (I := I) g p v y) p :=
     hRsm.mdifferentiableAt (by simp)
-  have heq := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  have heq := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hWmd hRmd Filter.univ_mem hW
   rw [heq]
   exact radialTransportSection_nabla_center_zero (I := I) g p v X hRmd
@@ -1246,13 +1250,13 @@ private theorem localizedRadialTransportSection_nabla2_center_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v w : TangentSpace I p)
     (W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hW : (fun y => W y) =ᶠ[𝓝 p] radialTransportSection (I := I) g p v) :
-    (LeviCivita (I := I) g).toFun
-      (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) p w)
+    (leviCivitaConnection (I := I) g).toFun
+      (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) p w)
         (fun y => W y)) p w = 0 := by
   let X := linearExtensionTangent (I := I) p w
   let R := radialTransportSection (I := I) g p v
-  let D := covApply (LeviCivita (I := I) g) X (fun y => W y)
-  let D0 := fun y => (LeviCivita (I := I) g).toFun R y
+  let D := covApply (leviCivitaConnection (I := I) g) X (fun y => W y)
+  let D0 := fun y => (leviCivitaConnection (I := I) g).toFun R y
     (coordExtensionTangent (I := I) p w y)
   have hWtotal : (T% fun y => W y) =ᶠ[𝓝 p] (T% fun y => R y) := by
     filter_upwards [hW] with y hy
@@ -1263,7 +1267,7 @@ private theorem localizedRadialTransportSection_nabla2_center_zero
     linearExtensionTangent_smooth (I := I) p w
   have hDsm : ContMDiff I I.tangent ∞ (T% D) := by
     rw [← contMDiffOn_univ]
-    apply covApply_contMDiffOn (cov := LeviCivita (I := I) g) hXsm
+    apply covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hXsm
     rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ by rw [ENat.coe_top_add_one]]
     exact W.contMDiff
   have hXeq : X =ᶠ[𝓝 p] coordExtensionTangent (I := I) p w := by
@@ -1290,7 +1294,7 @@ private theorem localizedRadialTransportSection_nabla2_center_zero
       W.contMDiff.contMDiffAt.congr_of_eventuallyEq hWRtotal_y.symm
     have hRmd_y : MDiffAt (T% fun z => R z) y :=
       hRsm_y.mdifferentiableAt (by simp)
-    have hcov_y := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    have hcov_y := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hWmd_y hRmd_y Filter.univ_mem hWRy
     simp only [D, D0, covApply_apply]
     rw [hcov_y, hXy]
@@ -1302,9 +1306,9 @@ private theorem localizedRadialTransportSection_nabla2_center_zero
   have hDmd : MDiffAt (T% D) p :=
     hDsm.contMDiffAt.mdifferentiableAt (by simp)
   have hD0md : MDiffAt (T% D0) p := hD0sm.mdifferentiableAt (by simp)
-  have heq := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  have heq := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hDmd hD0md Filter.univ_mem hD
-  change (LeviCivita (I := I) g).toFun D p w = 0
+  change (leviCivitaConnection (I := I) g).toFun D p w = 0
   rw [heq]
   exact radialTransportSection_nabla2_center_zero (I := I) g p v w hRsm
 
@@ -1349,7 +1353,7 @@ theorem radialTransportTensorExtension_nabla_center_zero
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (radialTransportTensorExtension g p basis η₀ W)) :
     d.nablaA p = 0 := by
   apply ext0S_basis (I := I) basis
@@ -1380,7 +1384,7 @@ theorem radialTransportTensorExtension_nabla_center_zero
       (I := I) (v := X p) (by simpa [V] using hscalar)]
     simp [mvfderiv]
   have hconn : ∀ a : Fin 4,
-      (LeviCivita (I := I) g).toFun (fun y => V a y) p (X p) = 0 := by
+      (leviCivitaConnection (I := I) g).toFun (fun y => V a y) p (X p) = 0 := by
     intro a
     have hVi : (fun y => V a y) =ᶠ[𝓝 p]
         radialTransportSection (I := I) g p (basis (idx a.succ)) := by
@@ -1394,7 +1398,7 @@ theorem radialTransportTensorExtension_nabla_center_zero
   have hsum : (∑ a : Fin 4,
       radialTransportTensorExtension g p basis η₀ W p
         (Function.update (fun b : Fin 4 => V b p) a
-          ((LeviCivita (I := I) g).toFun (fun y => V a y) p (X p)))) = 0 := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => V a y) p (X p)))) = 0 := by
     apply Finset.sum_eq_zero
     intro a _
     rw [hconn a]
@@ -1412,7 +1416,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (radialTransportTensorExtension g p basis η₀ W))
     (a : Fin 3) (J : Fin 4 → Fin 3) :
     d.nabla2A p (Fin.cons (basis a) (Fin.cons (basis a) (fun j => basis (J j)))) = 0 := by
@@ -1441,23 +1445,23 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     simp [V, hW, hy]
     rfl
   let D : Fin 4 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := fun j =>
-    ⟨covApply (LeviCivita (I := I) g) (fun y => X y) (fun y => V j y), by
+    ⟨covApply (leviCivitaConnection (I := I) g) (fun y => X y) (fun y => V j y), by
       rw [← contMDiffOn_univ]
-      apply covApply_contMDiffOn (cov := LeviCivita (I := I) g) X.contMDiff
+      apply covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) X.contMDiff
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ by rw [ENat.coe_top_add_one]]
       exact (V j).contMDiff⟩
   have hD0 : ∀ j : Fin 4, D j p = 0 := by
     intro j
-    change (LeviCivita (I := I) g).toFun (fun y => V j y) p (X p) = 0
+    change (leviCivitaConnection (I := I) g).toFun (fun y => V j y) p (X p) = 0
     exact localizedRadialTransportSection_nabla_center_zero
       (I := I) g p (basis (J j)) (V j) (hVi j) (X p)
   have hD2 : ∀ j : Fin 4,
-      (LeviCivita (I := I) g).toFun (fun y => D j y) p (X p) = 0 := by
+      (leviCivitaConnection (I := I) g).toFun (fun y => D j y) p (X p) = 0 := by
     intro j
     have hmain := localizedRadialTransportSection_nabla2_center_zero
       (I := I) g p (basis (J j)) (basis a) (V j) (hVi j)
-    change (LeviCivita (I := I) g).toFun
-      (covApply (LeviCivita (I := I) g)
+    change (leviCivitaConnection (I := I) g).toFun
+      (covApply (leviCivitaConnection (I := I) g)
         (linearExtensionTangent (I := I) p (basis a)) (fun y => V j y)) p (X p) = 0
     rw [hXp]
     exact hmain
@@ -1480,12 +1484,12 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     have hfirst := d.first.eval_smooth_slots (I := I) X Vj p
     have hsum : (∑ k : Fin 4, A p
         (Function.update (fun b : Fin 4 => Vj b p) k
-          ((LeviCivita (I := I) g).toFun (fun y => Vj k y) p (X p)))) = 0 := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Vj k y) p (X p)))) = 0 := by
       apply Finset.sum_eq_zero
       intro k _
       by_cases hkj : k = j
       · subst k
-        have hcov : (LeviCivita (I := I) g).toFun (fun y => Vj j y) p (X p) = 0 := by
+        have hcov : (leviCivitaConnection (I := I) g).toFun (fun y => Vj j y) p (X p) = 0 := by
           simpa [Vj] using hD2 j
         rw [hcov]
         exact (A p).map_update_zero (fun b => Vj b p) j
@@ -1568,7 +1572,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
   have hsecond := d.second.eval_smooth_slots (I := I) X V5 p
   have hsum2 : (∑ k : Fin 5, d.nablaA p
       (Function.update (fun b : Fin 5 => V5 b p) k
-        ((LeviCivita (I := I) g).toFun (fun y => V5 k y) p (X p)))) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (fun y => V5 k y) p (X p)))) = 0 := by
     rw [hnabla]
     simp
   rw [hslots, hsecond]
@@ -1586,7 +1590,7 @@ theorem radialTransportTensorExtension_metricTrace_center_zero
     (W : Fin 3 → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (radialTransportTensorExtension g p basis η₀ W)) :
     metricTrace0S2TensorInBasis (I := I) basis
       (identityInvMetric (Idx := Fin 3)) (d.nabla2A p) = 0 := by
@@ -1821,7 +1825,7 @@ private theorem flatTensorExtension_nabla_center_zero
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis A W)) :
     d.nablaA p = 0 := by
   classical
@@ -1853,7 +1857,7 @@ private theorem flatTensorExtension_nabla_center_zero
       (I := I) (v := X p) (by simpa [V] using hscalar)]
     simp [mvfderiv]
   have hconn : ∀ a : Fin s,
-      (LeviCivita (I := I) g).toFun (fun y => V a y) p (X p) = 0 := by
+      (leviCivitaConnection (I := I) g).toFun (fun y => V a y) p (X p) = 0 := by
     intro a
     have hVi : (fun y => V a y) =ᶠ[𝓝 p]
         radialTransportSection (I := I) g p (basis (idx a.succ)) := by
@@ -1867,7 +1871,7 @@ private theorem flatTensorExtension_nabla_center_zero
   have hsum : (∑ a : Fin s,
       flatTensorExtension (I := I) (M := M) g p basis A W p
         (Function.update (fun b : Fin s => V b p) a
-          ((LeviCivita (I := I) g).toFun (fun y => V a y) p (X p)))) = 0 := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => V a y) p (X p)))) = 0 := by
     apply Finset.sum_eq_zero
     intro a _
     rw [hconn a]
@@ -1887,7 +1891,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis η₀ W))
     (a : Idx) (J : Fin s → Idx) :
     d.nabla2A p (Fin.cons (basis a) (Fin.cons (basis a) (fun j => basis (J j)))) = 0 := by
@@ -1917,23 +1921,23 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     simp [V, hW, hy]
     rfl
   let D : Fin s → ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := fun j =>
-    ⟨covApply (LeviCivita (I := I) g) (fun y => X y) (fun y => V j y), by
+    ⟨covApply (leviCivitaConnection (I := I) g) (fun y => X y) (fun y => V j y), by
       rw [← contMDiffOn_univ]
-      apply covApply_contMDiffOn (cov := LeviCivita (I := I) g) X.contMDiff
+      apply covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) X.contMDiff
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ by rw [ENat.coe_top_add_one]]
       exact (V j).contMDiff⟩
   have hD0 : ∀ j : Fin s, D j p = 0 := by
     intro j
-    change (LeviCivita (I := I) g).toFun (fun y => V j y) p (X p) = 0
+    change (leviCivitaConnection (I := I) g).toFun (fun y => V j y) p (X p) = 0
     exact localizedRadialTransportSection_nabla_center_zero
       (I := I) g p (basis (J j)) (V j) (hVi j) (X p)
   have hD2 : ∀ j : Fin s,
-      (LeviCivita (I := I) g).toFun (fun y => D j y) p (X p) = 0 := by
+      (leviCivitaConnection (I := I) g).toFun (fun y => D j y) p (X p) = 0 := by
     intro j
     have hmain := localizedRadialTransportSection_nabla2_center_zero
       (I := I) g p (basis (J j)) (basis a) (V j) (hVi j)
-    change (LeviCivita (I := I) g).toFun
-      (covApply (LeviCivita (I := I) g)
+    change (leviCivitaConnection (I := I) g).toFun
+      (covApply (leviCivitaConnection (I := I) g)
         (linearExtensionTangent (I := I) p (basis a)) (fun y => V j y)) p (X p) = 0
     rw [hXp]
     exact hmain
@@ -1956,12 +1960,12 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     have hfirst := d.first.eval_smooth_slots (I := I) X Vj p
     have hsum : (∑ k : Fin s, A p
         (Function.update (fun b : Fin s => Vj b p) k
-          ((LeviCivita (I := I) g).toFun (fun y => Vj k y) p (X p)))) = 0 := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Vj k y) p (X p)))) = 0 := by
       apply Finset.sum_eq_zero
       intro k _
       by_cases hkj : k = j
       · subst k
-        have hcov : (LeviCivita (I := I) g).toFun (fun y => Vj j y) p (X p) = 0 := by
+        have hcov : (leviCivitaConnection (I := I) g).toFun (fun y => Vj j y) p (X p) = 0 := by
           simpa [Vj] using hD2 j
         rw [hcov]
         exact (A p).map_update_zero (fun b => Vj b p) j
@@ -2047,7 +2051,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
   have hsecond := d.second.eval_smooth_slots (I := I) X V5 p
   have hsum2 : (∑ k : Fin (s + 1), d.nablaA p
       (Function.update (fun b : Fin (s + 1) => V5 b p) k
-        ((LeviCivita (I := I) g).toFun (fun y => V5 k y) p (X p)))) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (fun y => V5 k y) p (X p)))) = 0 := by
     rw [hnabla]
     simp
   rw [hslots, hsecond]
@@ -2066,7 +2070,7 @@ private theorem flatTensorExtension_metricTrace_center_zero
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis η₀ W)) :
     metricTrace0S2TensorInBasis (I := I) basis
       (identityInvMetric (Idx := Idx)) (d.nabla2A p) = 0 := by
@@ -2312,7 +2316,7 @@ private theorem exists_tensorField_flat_at_succ
     (A : Tensor0SSpace (s + 1) I x₀) :
     ∃ (η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := ∞) (s + 1))
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η),
+      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
       HasCompactSupport (fun y : M => Tensor0SSpace.toModel (η y)) ∧
       η x₀ = A ∧
       d.nablaA x₀ = 0 ∧
@@ -2330,11 +2334,11 @@ private theorem exists_tensorField_flat_at_succ
       (n := ∞) (s + 1) :=
     flatTensorExtension (I := I) (M := M) g x₀ basis A W
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) g) (∞ : WithTop ℕ∞) := by
-    simpa [LeviCivita, metricCov] using metricCov_smooth (I := I) (M := M) g
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η :=
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g) (∞ : WithTop ℕ∞) := by
+    simpa [leviCivitaConnection, metricCov] using metricCov_smooth (I := I) (M := M) g
+  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η :=
     CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
-      (LeviCivita (I := I) g) hcov η
+      (leviCivitaConnection (I := I) g) hcov η
   have hWp : ∀ i : Fin d0, W i x₀ = basis i := by
     intro i
     rw [hW, χ.eq_one, one_smul]
@@ -2365,7 +2369,7 @@ omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M]
 private theorem eventuallyConst_nabla_at_zero
     (g : SmoothRiemannianMetric I M)
     {η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0}
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η)
     {y : M} {A : Tensor0SSpace 0 I y}
     (hη : η =ᶠ[𝓝 y] fun _ => A) :
     d.nablaA y = 0 := by
@@ -2405,7 +2409,7 @@ omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M]
 private theorem eventuallyConst_nabla2_at_zero
     (g : SmoothRiemannianMetric I M)
     {η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0}
-    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η)
+    (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η)
     {y : M} {A : Tensor0SSpace 0 I y}
     (hη : η =ᶠ[𝓝 y] fun _ => A) :
     d.nabla2A y = 0 := by
@@ -2479,7 +2483,7 @@ private theorem exists_tensorField_flat_at_zero
     (A : Tensor0SSpace 0 I x₀) :
     ∃ (η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := ∞) 0)
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η),
+      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
       HasCompactSupport (fun y : M => Tensor0SSpace.toModel (η y)) ∧
       η x₀ = A ∧
       d.nablaA x₀ = 0 ∧
@@ -2499,11 +2503,11 @@ private theorem exists_tensorField_flat_at_zero
   let η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 :=
     Tensor0SField.fromScalarField (n := ∞) f hf
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) g) (∞ : WithTop ℕ∞) := by
-    simpa [LeviCivita, metricCov] using metricCov_smooth (I := I) (M := M) g
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η :=
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g) (∞ : WithTop ℕ∞) := by
+    simpa [leviCivitaConnection, metricCov] using metricCov_smooth (I := I) (M := M) g
+  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η :=
     CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
-      (LeviCivita (I := I) g) hcov η
+      (leviCivitaConnection (I := I) g) hcov η
   have hη : η =ᶠ[𝓝 x₀] fun _ => A := by
     filter_upwards [χ.eventuallyEq_one] with y hy
     apply tensor0SSpace_ext 0 y
@@ -2553,7 +2557,7 @@ theorem exists_tensorField_flat_at {s : ℕ}
     (A : Tensor0SSpace s I x₀) :
     ∃ (η : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := ∞) s)
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) η),
+      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) η),
       HasCompactSupport (fun y : M => Tensor0SSpace.toModel (η y)) ∧
       η x₀ = A ∧
       d.nablaA x₀ = 0 ∧

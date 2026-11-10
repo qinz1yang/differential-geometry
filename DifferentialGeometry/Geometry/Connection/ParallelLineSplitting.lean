@@ -1149,7 +1149,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
     (hXcompact : IsCompact (tsupport X))
     {U : Set M}
     (hparallel : ∀ z ∈ U, ∀ q : TangentSpace I z,
-      (LeviCivita (I := I) g) X z q = 0)
+      (leviCivitaConnection (I := I) g) X z q = 0)
     {a b : ℝ} (hab : a ≤ b) (y : M) (v w : TangentSpace I y)
     (hpath : ∀ r ∈ Set.Icc a b, globalFlowDiffeomorph X hX hXcompact r y ∈ U) :
     g.inner (globalFlowDiffeomorph X hX hXcompact b y)
@@ -1182,8 +1182,8 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
       ((uniqueDiffOn_Icc hablt) r hrIcc)]
     rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
     change
-      g.inner _ ((LeviCivita (I := I) g) X _ _) _ +
-        g.inner _ _ ((LeviCivita (I := I) g) X _ _) = 0
+      g.inner _ ((leviCivitaConnection (I := I) g) X _ _) _ +
+        g.inner _ _ ((leviCivitaConnection (I := I) g) X _ _) = 0
     rw [hparallel _ (hpath r hrIcc), hparallel _ (hpath r hrIcc)]
     simp
   exact constant_of_derivWithin_zero hdiff hderiv b (right_mem_Icc.mpr hab)
@@ -1196,7 +1196,7 @@ private theorem globalFlow_pairing_eq_zero_of_parallel_on_uIcc
     (hXcompact : IsCompact (tsupport X))
     {U : Set M}
     (hparallel : ∀ z ∈ U, ∀ q : TangentSpace I z,
-      (LeviCivita (I := I) g) X z q = 0)
+      (leviCivitaConnection (I := I) g) X z q = 0)
     (t : ℝ) (y : M) (v w : TangentSpace I y)
     (hpath : ∀ r ∈ Set.uIcc 0 t, globalFlowDiffeomorph X hX hXcompact r y ∈ U) :
     g.inner (globalFlowDiffeomorph X hX hXcompact t y)
@@ -1731,7 +1731,7 @@ private theorem globalFlow_inner_product_product_formula
     {W : Set M} (hWU : W ⊆ U)
     (hWEq : Set.EqOn X (fun y => s y) W)
     (hXparallel : ∀ y ∈ W, ∀ q : TangentSpace I y,
-      (LeviCivita (I := I) g) X y q = 0)
+      (leviCivitaConnection (I := I) g) X y q = 0)
     {K : Set (perpSpace g₀ x (s x))} {J : Set ℝ}
     (hKopen : IsOpen K)
     (Y : perpSpace g₀ x (s x) → M)
@@ -1886,19 +1886,19 @@ private theorem leviCivita_parallel_of_eqOn
     {W : Set M} (hWopen : IsOpen W)
     (hXeq : Set.EqOn X (fun y => s y) W)
     (hSparallel : ∀ y ∈ W, ∀ q : TangentSpace I y,
-      (LeviCivita (I := I) g) s y q = 0) :
+      (leviCivitaConnection (I := I) g) s y q = 0) :
     ∀ y ∈ W, ∀ q : TangentSpace I y,
-      (LeviCivita (I := I) g) X y q = 0 := by
+      (leviCivitaConnection (I := I) g) X y q = 0 := by
   intro y hy q
   let Xs : Cₛ^∞⟮I; E, TangentSpace I⟯ := ⟨X, hX⟩
   have hevent : ∀ᶠ z in 𝓝 y, X z = s z := by
     filter_upwards [hWopen.mem_nhds hy] with z hz
     exact hXeq hz
-  have hc := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  have hc := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       Xs.mdifferentiableAt s.mdifferentiableAt
       (Filter.univ_mem : (Set.univ : Set M) ∈ 𝓝 y) hevent
-  have hc' : (LeviCivita (I := I) g) X y =
-      (LeviCivita (I := I) g) s y := by
+  have hc' : (leviCivitaConnection (I := I) g) X y =
+      (leviCivitaConnection (I := I) g) s y := by
     simpa [Xs] using hc
   rw [hc']
   exact hSparallel y hy q
@@ -1964,7 +1964,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ a, ∀ y ∈ U,
       (g a).inner y (s y) (s y) = 1)
     (hparallel : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) s y v = 0)
+      (leviCivitaConnection (I := I) (g a)) s y v = 0)
     (f : M → ℝ) (hfx : f x = 0)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hdf : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
@@ -2029,7 +2029,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
     rw [← hEqPhi ⟨hk, hzeroJ⟩]
     exact hlevel
   have hXparallel : ∀ a, ∀ y ∈ W, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) X y v = 0 := by
+      (leviCivitaConnection (I := I) (g a)) X y v = 0 := by
     intro a
     exact leviCivita_parallel_of_eqOn (g a) s X hX hWopen hWEq
       (fun y hy v => hparallel a y (hWU hy) v)
@@ -2113,7 +2113,7 @@ theorem exists_local_product_chart_from_parallel_unit_section_of_gradient_potent
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0)
+      (leviCivitaConnection (I := I) g) s y v = 0)
     (f : M → ℝ) (hfx : f x = 0)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
@@ -2165,7 +2165,7 @@ theorem exists_local_product_chart_from_common_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       (g a₀).inner y (s y) (s y) = 1)
     (hparallel : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) s y v = 0)
+      (leviCivitaConnection (I := I) (g a)) s y v = 0)
     (hdual : ∀ a y, y ∈ U → ∀ v : TangentSpace I y,
       (g a).inner y (s y) v = (g a₀).inner y (s y) v) :
   ∃ (K : Set (perpSpace (g a₀) x (s x))) (J : Set ℝ)
@@ -2216,7 +2216,7 @@ theorem exists_local_product_metric_family_from_common_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       (g a₀).inner y (s y) (s y) = 1)
     (hparallel : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) s y v = 0)
+      (leviCivitaConnection (I := I) (g a)) s y v = 0)
     (hdual : ∀ a y, y ∈ U → ∀ v : TangentSpace I y,
       (g a).inner y (s y) v = (g a₀).inner y (s y) v) :
     ∃ (K : TopologicalSpace.Opens (perpSpace (g a₀) x (s x)))
@@ -2261,7 +2261,7 @@ theorem exists_local_product_chart_from_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0) :
+      (leviCivitaConnection (I := I) g) s y v = 0) :
   ∃ (K : Set (perpSpace g x (s x))) (J : Set ℝ)
       (phi : PartialDiffeomorph
         ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I
@@ -2311,7 +2311,7 @@ theorem exists_local_product_from_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0) :
+      (leviCivitaConnection (I := I) g) s y v = 0) :
     HasLocalRiemannianProductAt (I := I) g x (s x) := by
   obtain ⟨K, J, phi, hproduct, -, -, -⟩ :=
     exists_local_product_chart_from_parallel_unit_section g x hUopen hxU s hunit hparallel
@@ -2323,7 +2323,7 @@ theorem exists_local_product_from_parallel_unit_section_of_gradient_potential
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0)
+      (leviCivitaConnection (I := I) g) s y v = 0)
     (f : M → ℝ) (hfx : f x = 0)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
@@ -2345,7 +2345,7 @@ theorem ContMDiffVectorSubbundle.exists_local_product_chart_of_rank_eq_one
       IsOpen U ∧ x ∈ U ∧
       (∀ y ∈ U, s y ∈ S.fiber y) ∧
       (∀ y ∈ U, g.inner y (s y) (s y) = 1) ∧
-      (∀ y ∈ U, ∀ v : TangentSpace I y, (LeviCivita (I := I) g) s y v = 0) ∧
+      (∀ y ∈ U, ∀ v : TangentSpace I y, (leviCivitaConnection (I := I) g) s y v = 0) ∧
   ∃ (K : Set (perpSpace g x (s x))) (J : Set ℝ)
       (phi : PartialDiffeomorph
         ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I
@@ -2459,7 +2459,7 @@ theorem ContMDiffVectorSubbundle.exists_local_product_of_rank_eq_one
       And (∀ y ∈ U, s y ∈ S.fiber y) <|
       And (∀ y ∈ U, g.inner y (s y) (s y) = 1) <|
       And (∀ y ∈ U, ∀ v : TangentSpace I y,
-        (LeviCivita (I := I) g) s y v = 0) <|
+        (leviCivitaConnection (I := I) g) s y v = 0) <|
       HasLocalRiemannianProductAt (I := I) g x (s x) := by
   obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel⟩ :=
     ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one

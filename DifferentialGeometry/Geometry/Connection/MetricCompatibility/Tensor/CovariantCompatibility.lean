@@ -31,6 +31,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+local instance MetricCompatibility.Tensor.CovariantCompatibility.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 lemma scalarFn_eq_toModel_elim0
@@ -62,11 +67,11 @@ lemma tensor0SCovariantDerivative_zero_toModel_apply
     (g : SmoothRiemannianMetric I M)
     (T : Π x : M, Tensor0SSpace 0 I x) (x : M) (v : TangentSpace I x) :
     (Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v))
+        (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v))
       (fun i => Fin.elim0 i) =
       mfderiv I 𝓘(ℝ, ℝ) (scalarFn I M T) x v := by
   rw [tensor0SCovariantDerivative_apply_zero (I := I) (M := M)
-    (LeviCivita (I := I) g) T x v]
+    (leviCivitaConnection (I := I) g) T x v]
   have hcoe : (Tensor0SSpace.toModel
         ((tensor0Iso I M x).symm
           (mvfderiv (I := I) (scalarFn I M T) x v)))
@@ -88,7 +93,7 @@ lemma tensor0SCovariantDerivative_zero_eval_apply
     (g : SmoothRiemannianMetric I M)
     (T : Π x : M, Tensor0SSpace 0 I x) (x : M) (v : TangentSpace I x) :
     Tensor0SSpace.eval
-        (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v)
+        (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v)
         (fun i => Fin.elim0 i) =
       mfderiv I 𝓘(ℝ, ℝ) (scalarFn I M T) x v := by
   rw [← Tensor0SSpace.toModel_apply_tangent]
@@ -121,12 +126,12 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
           (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) x v =
       TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v))
+            (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v))
           (Tensor0SSpace.toModel (T x))
         + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
           (Tensor0SSpace.toModel (W x))
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v)) := by
+            (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v)) := by
   classical
   set f : M → ℝ := scalarFn I M W with hf_def
   set h : M → ℝ := scalarFn I M T with hh_def
@@ -139,31 +144,31 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
   change mvfderiv (I := I) (fun y : M => f y * h y) x v =
     TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
         (Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v))
+          (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v))
         (Tensor0SSpace.toModel (T x))
       + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
         (Tensor0SSpace.toModel (W x))
         (Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v))
+          (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v))
   rw [DifferentialGeometry.Geometry.Connection.mvfderiv_mul_apply (I := I) (p := f) (q := h) hW hT v]
   rw [tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g
-    (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) T x,
+    (fun _ : M => tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v) T x,
     tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g
-    W (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v) x]
+    W (fun _ : M => tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v) x]
   have hWcov : scalarFn I M
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) x =
+        (fun _ : M => tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v) x =
       mvfderiv (I := I) f x v := by
     rw [hf_def,
       scalarFn_eq_toModel_elim0 (I := I) (M := M)
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) x,
+        (fun _ : M => tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v) x,
       tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g W x v]
     rfl
   have hTcov : scalarFn I M
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v) x =
+        (fun _ : M => tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v) x =
       mvfderiv (I := I) h x v := by
     rw [hh_def,
       scalarFn_eq_toModel_elim0 (I := I) (M := M)
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v) x,
+        (fun _ : M => tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v) x,
       tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g T x v]
     rfl
   rw [hWcov, hTcov]
@@ -581,11 +586,11 @@ noncomputable def tensorMetricCompatDiff
   ((DifferentialGeometry.Tensor.Tensor0SRiemannian.innerModelCLM (I := I) (M := M) g s x).flip
         (Tensor0SSpace.toModel (T x))).comp
       ((Tensor0SSpace.toModelL s x).comp
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) W x)) +
+        (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) W x)) +
     ((DifferentialGeometry.Tensor.Tensor0SRiemannian.innerModelCLM (I := I) (M := M) g s x)
         (Tensor0SSpace.toModel (W x))).comp
       ((Tensor0SSpace.toModelL s x).comp
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) T x))
+        (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) T x))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -596,12 +601,12 @@ lemma tensorMetricCompatDiff_apply
     tensorMetricCompatDiff (I := I) (M := M) g s W T x v =
       TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) W x v))
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) W x v))
           (Tensor0SSpace.toModel (T x))
         + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel (W x))
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) T x v)) := by
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) T x v)) := by
   rfl
 
 open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
@@ -612,13 +617,13 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
-    tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+    tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (fun y : M => curriedSection I M W y (Y y)) x v =
       tensor0SCurry (I := I) (M := M) s x
-          (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+          (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
           (Y x) +
         curriedSection I M W x
-          ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) := by
   classical
   have hC := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
   obtain ⟨Vfield, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -632,17 +637,17 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz
   have hHom := HomConnection.homBundleCovariantDerivativeFun_apply_eq
     (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel s ℝ E)
     (V := fun x : M => Tensor0SSpace s I x)
-    (cov_U := LeviCivita (I := I) g)
-    (cov_V := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+    (cov_U := leviCivitaConnection (I := I) g)
+    (cov_V := tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
     (τ := curriedSection I M W) (x := x) hC
     (V_field := fun y => Vfield y) (Y := fun y => Y y) hVfield hYfield
   have hsucc : tensor0SCurry (I := I) (M := M) s x
-      (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v) =
+      (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v) =
       HomConnection.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
         (F := Tensor0SModel s ℝ E)
         (V := fun x : M => Tensor0SSpace s I x)
-        (cov_U := LeviCivita (I := I) g)
-        (cov_V := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (cov_U := leviCivitaConnection (I := I) g)
+        (cov_V := tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (τ := curriedSection I M W) x v := by
     rw [tensor0SCovariantDerivative_succ_eq, tensor0SCovariantDerivative_succ_apply]
     exact (tensor0SCurry (I := I) (M := M) s x).apply_symm_apply _
@@ -661,38 +666,38 @@ lemma tensor0SCovariantDerivative_succ_consEval_peel
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x)
     (m : Fin s → E) :
     Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+        (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x)) m) =
       Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
             (fun y : M => curriedSection I M W y (Y y)) x v) m
         - Tensor0SSpace.toModel (W x)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m) := by
+              ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m) := by
   classical
   have hleib := tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (I := I) (M := M) g s W hW Y v
   have hterm1 : Tensor0SSpace.toModel
         (tensor0SCurry (I := I) (M := M) s x
-          (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v) (Y x)) m =
+          (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v) (Y x)) m =
       Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+        (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x)) m) := by
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using
       TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
         (T := tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g) W x v)
+          (leviCivitaConnection (I := I) g) W x v)
         (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x)) (vs := m)
   have hterm2 : Tensor0SSpace.toModel
-        (curriedSection I M W x ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m =
+        (curriedSection I M W x ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m =
       Tensor0SSpace.toModel (W x)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m) := by
     rw [curriedSection_apply]
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using
       TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
         (T := W x) (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) (vs := m)
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) (vs := m)
   rw [← hterm1, hleib, Tensor0SBundle.Tensor0SSpace.toModel_add,
     add_apply, hterm2]
   ring
@@ -707,26 +712,26 @@ lemma tensor0SCovariantDerivative_succ_consEval_peel_natural
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x)
     (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
-        (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+        (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
         (Fin.cons (Y x) m) =
       Tensor0SSpace.eval
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+          (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
             (fun y : M => curriedSection I M W y (Y y)) x v) m
         - Tensor0SSpace.eval (W x)
-            (Fin.cons ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) m) := by
+            (Fin.cons ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) m) := by
   classical
   have hleib := tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (I := I) (M := M) g s W hW Y v
   have hterm1 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := tensor0SCovariantDerivative I M (s + 1)
-      (LeviCivita (I := I) g) W x v) (v0 := Y x) (vs := m)
+      (leviCivitaConnection (I := I) g) W x v) (v0 := Y x) (vs := m)
   have hterm2 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := W x)
-    (v0 := (LeviCivita (I := I) g).toFun (fun y => Y y) x v) (vs := m)
+    (v0 := (leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) (vs := m)
   have hterm2' : Tensor0SSpace.eval
-        (curriedSection I M W x ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m =
+        (curriedSection I M W x ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m =
       Tensor0SSpace.eval (W x)
-        (Fin.cons ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) m) := by
+        (Fin.cons ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) m) := by
     rw [curriedSection_apply]
     exact hterm2
   rw [← hterm1, hleib, Tensor0SSpace.eval_add, hterm2']
@@ -740,13 +745,13 @@ lemma tensor0SCovariantDerivative_apply_eq_of_vanishing
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (w : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun x : M => Tensor0SSpace r I x)⟯)
     {x : M} (hw0 : w x = 0) (v : TangentSpace I x) :
-    tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+    tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (fun y : M =>
           (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from S y) (w y)) x v =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S x)
-        (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g) w x v) := by
+        (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g) w x v) := by
   have hrs := tensorRSCovariantDerivative_apply (I := I) M r s
-    (LeviCivita (I := I) g) S w x v
+    (leviCivitaConnection (I := I) g) S w x v
   rw [hw0, map_zero] at hrs
   exact sub_eq_zero.mp hrs.symm
 
@@ -755,11 +760,11 @@ private lemma smoothOrthoFrame_connection_skew
     (g : SmoothRiemannianMetric I M) (x : M)
     (a b : Fin (Module.finrank ℝ E)) (v : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
         (smoothOrthoFrame (I := I) g x b x)
       + g.inner x
         (smoothOrthoFrame (I := I) g x a x)
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) = 0 := by
   classical
   have hEa : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
@@ -855,21 +860,21 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     intro a; rw [hframeB_def, smoothOrthoBasis_apply]
   have hframeB_E : ∀ a : Fin n, frameB a = E_ a x := by
     intro a; rw [hframeB_apply a, hE_def]; rfl
-  set Pw := tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v
+  set Pw := tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v
     with hPw_def
-  set Pt := tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) T x v
+  set Pt := tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) T x v
     with hPt_def
   set omgW := fun a : Fin n =>
-    (LeviCivita (I := I) g).toFun (fun y => E_ a y) x v with homgW_def
+    (leviCivitaConnection (I := I) g).toFun (fun y => E_ a y) x v with homgW_def
   have hWleib : ∀ a : Fin n,
-      tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) (WC a) x v =
+      tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) (WC a) x v =
         tensor0SCurry (I := I) (M := M) s x Pw (E_ a x) +
           curriedSection I M W x (omgW a) := by
     intro a
     exact tensor0SCovariantDerivative_curriedSection_hom_leibniz
       (I := I) (M := M) g s W hW (E_ a) v
   have hTleib : ∀ a : Fin n,
-      tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) (TC a) x v =
+      tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) (TC a) x v =
         tensor0SCurry (I := I) (M := M) s x Pt (E_ a x) +
           curriedSection I M T x (omgW a) := by
     intro a
@@ -1039,14 +1044,14 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     have hskew : omg a b + omg b a = 0 := by
       have homg_ab : omg a b =
           g.inner x
-            ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
+            ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
             (smoothOrthoFrame (I := I) g x b x) := by
         simp only [homg_def, homgW_def, hE_def, smoothOrthoFrameSection_apply]
         rw [hframeB_apply b]
       have homg_ba : omg b a =
           g.inner x
             (smoothOrthoFrame (I := I) g x a x)
-            ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) := by
+            ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) := by
         simp only [homg_def, homgW_def, hE_def, smoothOrthoFrameSection_apply]
         rw [hframeB_apply a]
         exact g.symm x _ _
@@ -1149,12 +1154,12 @@ theorem tensorInnerPointwise_0s_mfderiv_metricCompatible
           (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) x v =
       TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) W x v))
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) W x v))
           (Tensor0SSpace.toModel (T x))
         + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel (W x))
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) T x v)) := by
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) T x v)) := by
   have hmf := (tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
     (I := I) (M := M) g s W T hW hT).mfderiv
   rw [hmf]

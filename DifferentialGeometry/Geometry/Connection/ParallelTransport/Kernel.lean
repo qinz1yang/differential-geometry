@@ -506,7 +506,7 @@ theorem isParallelContinuousAlternatingSubmoduleFamily_of_covariantly_invariant
       (V := Bundle.continuousAlternatingMap ℝ (Fin 2) E (TangentSpace I : M → Type _) ℝ
         (Bundle.Trivial M ℝ)) (n := ∞))
     (g : SmoothRiemannianMetric I M)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (LeviCivita g) 2) S.fiber) :
+    (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (leviCivitaConnection g) 2) S.fiber) :
     IsParallelContinuousAlternatingSubmoduleFamily g S.fiber := by
   intro γ hγ a b hab
   exact S.map_parallelTransportLinearEquivBetween_alternating 2 g hS γ hγ hab

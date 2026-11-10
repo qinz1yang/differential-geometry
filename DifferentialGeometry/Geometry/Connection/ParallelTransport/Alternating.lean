@@ -23,15 +23,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless]
 
+private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 theorem parallelTransportSectionOnIcc_derivAlongWithin
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {L : ℝ} (hL : 0 < L) (v₀ : TangentSpace I (γ 0))
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) L) {J : Set ℝ}
     (hJ : UniqueDiffWithinAt ℝ J t) :
-    (LeviCivita g).derivAlongWithin γ
+    (leviCivitaConnection g).derivAlongWithin γ
       (parallelTransportSectionOnIcc g γ hγ hL v₀) J t = 0 := by
-  rw [derivAlongWithin_leviCivita_eq_covDerivAlong_of_mdifferentiableAt g γ _ hJ
+  rw [← LeviCivita_eq_leviCivitaConnection,
+    derivAlongWithin_leviCivita_eq_covDerivAlong_of_mdifferentiableAt g γ _ hJ
     (parallelTransportSectionOnIcc_mdifferentiableAt g γ hγ hL v₀ ht)
     BoundarylessManifold.isInteriorPoint]
   exact parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL v₀ ht
@@ -102,9 +107,9 @@ private theorem parallelTransportFamilyOnIcc_derivAlongWithin
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {L : ℝ} (hL : 0 < L) (v : TangentSpace I (γ 0))
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) L) :
-    (LeviCivita g).derivAlongWithin γ
+    (leviCivitaConnection g).derivAlongWithin γ
       (fun s => parallelTransportFamilyOnIcc g γ hγ L s v) (Icc (0 : ℝ) L) t = 0 := by
-  rw [(LeviCivita g).derivAlongWithin_congr
+  rw [(leviCivitaConnection g).derivAlongWithin_congr
     (fun s hs => parallelTransportFamilyOnIcc_apply g γ hγ hL hs v)
     (parallelTransportFamilyOnIcc_apply g γ hγ hL ht v)]
   exact parallelTransportSectionOnIcc_derivAlongWithin g γ hγ hL v ht
@@ -122,7 +127,7 @@ theorem exists_parallel_alternating_transport_on_Icc
           (Bundle.continuousAlternatingMap ℝ (Fin k) E (TangentSpace I : M → Type _) ℝ
             (Bundle.Trivial M ℝ)))) (Icc (0 : ℝ) L) ∧
       (∀ t ∈ Icc (0 : ℝ) L,
-        (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (LeviCivita g) k).derivAlongWithin γ A (Icc (0 : ℝ) L) t = 0) ∧
+        (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (leviCivitaConnection g) k).derivAlongWithin γ A (Icc (0 : ℝ) L) t = 0) ∧
       A L = (parallelTransportLinearEquivOnIcc g γ hγ hL).toContinuousLinearEquiv.continuousAlternatingMapCongrLeft a₀ := by
   let T := parallelTransportFamilyOnIcc g γ hγ L
   refine ⟨fun t => (T t).continuousAlternatingMapCongrLeft a₀, ?_, ?_, ?_, ?_⟩
@@ -139,7 +144,7 @@ theorem exists_parallel_alternating_transport_on_Icc
       (fun v => parallelTransportFamilyOnIcc_mdifferentiable g γ hγ hL v t ht)
   · intro t ht
     exact CovariantDerivative.derivAlongWithin_alternating_congrLeft_eq_zero
-      (LeviCivita g) k γ T a₀
+      (leviCivitaConnection g) k γ T a₀
       (fun v => parallelTransportFamilyOnIcc_mdifferentiable g γ hγ hL v t ht)
       (fun v => parallelTransportFamilyOnIcc_derivAlongWithin g γ hγ hL v ht)
   · have hTL : T L = (parallelTransportLinearEquivOnIcc g γ hγ hL).toContinuousLinearEquiv := by
@@ -158,18 +163,21 @@ theorem parallel_alternating_section_endpoint_eq
         (Bundle.continuousAlternatingMap ℝ (Fin k) E (TangentSpace I : M → Type _) ℝ
           (Bundle.Trivial M ℝ)))) (Icc (0 : ℝ) L))
     (hpar : ∀ t ∈ Icc (0 : ℝ) L,
-      (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (LeviCivita g) k).derivAlongWithin γ A (Icc (0 : ℝ) L) t = 0) :
+      (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (leviCivitaConnection g) k).derivAlongWithin γ A (Icc (0 : ℝ) L) t = 0) :
     A L = (parallelTransportLinearEquivOnIcc g γ hγ hL).toContinuousLinearEquiv.continuousAlternatingMapCongrLeft (A 0) := by
   obtain ⟨B, hB₀, hB, hBpar, hBL⟩ := exists_parallel_alternating_transport_on_Icc g γ hγ k hL (A 0)
-  have hcov : CovariantDerivative.ContMDiffCovariantDerivative (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (LeviCivita g) k) ∞ :=
+  have hcov : CovariantDerivative.ContMDiffCovariantDerivative (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (leviCivitaConnection g) k) ∞ :=
     inferInstance
-  exact ((CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (LeviCivita g) k).parallel_section_eq_on_Icc hcov
+  exact ((CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (leviCivitaConnection g) k).parallel_section_eq_on_Icc hcov
     (left_mem_Icc.mpr hL.le) (hγ.contMDiffOn.of_le (by norm_num)) hA hB hpar hBpar hB₀.symm
     L (right_mem_Icc.mpr hL.le)).trans hBL
 
 end DifferentialGeometry.Geometry.Riemannian.Variation
 
 namespace ContMDiffVectorSubbundle
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Connection
@@ -187,7 +195,7 @@ theorem map_parallelTransportLinearEquivBetween_alternating
       (V := Bundle.continuousAlternatingMap ℝ (Fin k) E (TangentSpace I : M → Type _) ℝ
         (Bundle.Trivial M ℝ)) (n := ∞))
     (g : SmoothRiemannianMetric I M)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (LeviCivita g) k) S.fiber)
+    (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (leviCivitaConnection g) k) S.fiber)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) :
     Submodule.map
@@ -203,12 +211,12 @@ theorem map_parallelTransportLinearEquivBetween_alternating
     (parallelTransportLinearEquivOnIcc g δ hδ hL).toContinuousLinearEquiv.continuousAlternatingMapCongrLeft
     (ι := Fin k)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-      (CovariantDerivative.alternating (LeviCivita g) k) ∞ := inferInstance
+      (CovariantDerivative.alternating (leviCivitaConnection g) k) ∞ := inferInstance
   have hpreserves (v : TangentSpace I (δ 0) [⋀^Fin k]→L[ℝ] ℝ)
       (hv : v ∈ S.fiber (δ 0)) : e v ∈ S.fiber (δ L) := by
     obtain ⟨A, hA₀, hA, hpar, hAL⟩ := exists_parallel_alternating_transport_on_Icc g δ hδ k hL v
     have hmem := S.mem_of_parallel_section_of_covariantly_invariant
-      (CovariantDerivative.alternating (LeviCivita g) k) hS hcov ordConnected_Icc
+      (CovariantDerivative.alternating (leviCivitaConnection g) k) hS hcov ordConnected_Icc
       (left_mem_Icc.mpr hL.le) (hδ.contMDiffOn.of_le (by norm_num)) hA hpar
       (by rw [hA₀]; exact hv) L (right_mem_Icc.mpr hL.le)
     rw [hAL] at hmem

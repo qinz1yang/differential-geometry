@@ -26,18 +26,18 @@ private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
     (g : SmoothRiemannianMetric I M)
     {b : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
     (hb : ∀ x (u v w : TangentSpace I x),
-      totalNabla0SFun 2 (LeviCivita (I := I) g) b x ![u, v, w] = 0)
+      totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x ![u, v, w] = 0)
     {U : Set M}
     {X : Cₛ^∞⟮I; E, TangentSpace I⟯}
     (hX : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) X y v = 0)
+      (leviCivitaConnection (I := I) g) X y v = 0)
     {theta : ∀ y : M, TangentSpace I y →L[ℝ] ℝ}
     (htheta : ∀ (y : M) (v : TangentSpace I y), theta y v = b y ![X y, v])
     (hform : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
       (fun y : M => TotalSpace.mk' (E →L[ℝ] ℝ)
         (E := fun z : M => TangentSpace I z →L[ℝ] ℝ) y (theta y)))
     {x : M} (hx : x ∈ U) (u : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g)).toFun theta x) u = 0 := by
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta x) u = 0 := by
   ext v
   obtain ⟨Ufield, hUfieldx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x u
@@ -53,47 +53,47 @@ private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
     · simpa [V] using Y.contMDiff.contMDiffAt.of_le (by simp)
   have hθ : DifferentialGeometry.Geometry.Connection.MDiffAtCotangent theta x :=
     hform.contMDiffAt.mdifferentiableAt (by simp)
-  have hpair := cotangentCov_dualPairing (LeviCivita (I := I) g) hθ
+  have hpair := cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hθ
     (Y.contMDiff.mdifferentiableAt (by simp)) u
   have htotal := totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H) (I := I)
-    (M := M) 2 (LeviCivita (I := I) g) Ufield b x (fun a : Fin 2 => V a x)
+    (M := M) 2 (leviCivitaConnection (I := I) g) Ufield b x (fun a : Fin 2 => V a x)
   have hcons : (Fin.cons (Ufield x) (fun a : Fin 2 => V a x)) =
       ![Ufield x, X x, Y x] := by
     funext i
     fin_cases i <;> rfl
-  have hzero : totalNabla0SFun 2 (LeviCivita (I := I) g) b x
+  have hzero : totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x
       (Fin.cons (Ufield x) (fun a : Fin 2 => V a x)) = 0 := by
     rw [hcons]
     exact hb x (Ufield x) (X x) (Y x)
   have hderiv : mvfderiv (I := I) (fun y : M => b y ![X y, Y y]) x u =
-      b x ![((LeviCivita (I := I) g) X x u), Y x] +
-        b x ![X x, ((LeviCivita (I := I) g) Y x u)] := by
+      b x ![((leviCivitaConnection (I := I) g) X x u), Y x] +
+        b x ![X x, ((leviCivitaConnection (I := I) g) Y x u)] := by
     have hnabla := htotal.symm.trans hzero
     have heval := nabla0SFun_eval_C1_slots (𝕜 := ℝ) (E := E) (H := H) (I := I)
-      (M := M) (LeviCivita (I := I) g) Ufield V b x hV_at
+      (M := M) (leviCivitaConnection (I := I) g) Ufield V b x hV_at
     rw [heval] at hnabla
     have hsum : (∑ a : Fin 2,
         b x (Function.update (fun b : Fin 2 => V b x) a
-          ((LeviCivita (I := I) g) (V a) x (Ufield x)))) =
-        b x ![((LeviCivita (I := I) g) X x u), Y x] +
-          b x ![X x, ((LeviCivita (I := I) g) Y x u)] := by
+          ((leviCivitaConnection (I := I) g) (V a) x (Ufield x)))) =
+        b x ![((leviCivitaConnection (I := I) g) X x u), Y x] +
+          b x ![X x, ((leviCivitaConnection (I := I) g) Y x u)] := by
       rw [Fin.sum_univ_two]
       have h0 : Function.update (fun b : Fin 2 => V b x) 0
-          ((LeviCivita (I := I) g) (V 0) x (Ufield x)) =
-          ![((LeviCivita (I := I) g) X x u), Y x] := by
+          ((leviCivitaConnection (I := I) g) (V 0) x (Ufield x)) =
+          ![((leviCivitaConnection (I := I) g) X x u), Y x] := by
         funext i
         fin_cases i <;> simp [V, hUfieldx]
       have h1 : Function.update (fun b : Fin 2 => V b x) 1
-          ((LeviCivita (I := I) g) (V 1) x (Ufield x)) =
-          ![X x, ((LeviCivita (I := I) g) Y x u)] := by
+          ((leviCivitaConnection (I := I) g) (V 1) x (Ufield x)) =
+          ![X x, ((leviCivitaConnection (I := I) g) Y x u)] := by
         funext i
         fin_cases i <;> simp [V, hUfieldx]
       rw [h0, h1]
     rw [hsum] at hnabla
     have hnabla' : mvfderiv (I := I)
         (fun y : M => b y (fun a : Fin 2 => V a y)) x (Ufield x) =
-        b x ![((LeviCivita (I := I) g) X x u), Y x] +
-          b x ![X x, ((LeviCivita (I := I) g) Y x u)] := by
+        b x ![((leviCivitaConnection (I := I) g) X x u), Y x] +
+          b x ![X x, ((leviCivitaConnection (I := I) g) Y x u)] := by
       linarith
     have hVfun : (fun y : M => b y (fun a : Fin 2 => V a y)) =
         fun y => b y ![X y, Y y] := by
@@ -103,11 +103,11 @@ private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
       fin_cases a <;> rfl
     rw [hVfun] at hnabla'
     simpa [hUfieldx] using hnabla'
-  have hcov : ((cotangentCov (LeviCivita (I := I) g)).toFun theta x) u (Y x) =
-      b x ![((LeviCivita (I := I) g) X x u), Y x] := by
+  have hcov : ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta x) u (Y x) =
+      b x ![((leviCivitaConnection (I := I) g) X x u), Y x] := by
     have hpair' : mvfderiv (I := I) (fun y : M => b y ![X y, Y y]) x u =
-        ((cotangentCov (LeviCivita (I := I) g)).toFun theta x) u (Y x) +
-        b x ![X x, ((LeviCivita (I := I) g) Y x u)] := by
+        ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta x) u (Y x) +
+        b x ![X x, ((leviCivitaConnection (I := I) g) Y x u)] := by
       simpa [htheta] using hpair
     rw [hderiv] at hpair'
     linarith
@@ -122,7 +122,7 @@ private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
 theorem totalNabla0SFun_metricTensorField_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (u v w : TangentSpace I x) :
-    totalNabla0SFun 2 (LeviCivita (I := I) g) (metricTensorField (I := I) g) x
+    totalNabla0SFun 2 (leviCivitaConnection (I := I) g) (metricTensorField (I := I) g) x
       ![u, v, w] = 0 := by
   obtain ⟨Ufield, hUfieldx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x u
@@ -130,9 +130,9 @@ theorem totalNabla0SFun_metricTensorField_eq_zero
     funext i
     fin_cases i <;> simp [hUfieldx]
   rw [← hvec, totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H) (I := I)
-    (M := M) 2 (LeviCivita (I := I) g) Ufield (metricTensorField (I := I) g) x ![v, w]]
+    (M := M) 2 (leviCivitaConnection (I := I) g) Ufield (metricTensorField (I := I) g) x ![v, w]]
   have hzero := nabla_metric_zero (E := E) (H := H) (I := I) (M := M)
-    (LeviCivita (I := I) g) g (LeviCivita_isMetricCompatible (I := I) g) Ufield x
+    (leviCivitaConnection (I := I) g) g (LeviCivita_isMetricCompatible (I := I) g) Ufield x
   rw [hzero]
   simp
 
@@ -140,11 +140,11 @@ theorem exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
     (g : SmoothRiemannianMetric I M)
     {b : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
     (hb : ∀ x (u v w : TangentSpace I x),
-      totalNabla0SFun 2 (LeviCivita (I := I) g) b x ![u, v, w] = 0)
+      totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x ![u, v, w] = 0)
     {U : Set M}
     {X : Cₛ^∞⟮I; E, TangentSpace I⟯}
     (hX : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) X y v = 0)
+      (leviCivitaConnection (I := I) g) X y v = 0)
     {theta : ∀ y : M, TangentSpace I y →L[ℝ] ℝ}
     (htheta : ∀ (y : M) (v : TangentSpace I y), theta y v = b y ![X y, v])
     (hform : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
@@ -160,12 +160,14 @@ theorem exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
     funext i
     fin_cases i <;> rfl
   rw [hq, DifferentialForm.exteriorDerivative_ofCotangent_apply
-    (LeviCivita (I := I) g) theta hform]
+    (leviCivitaConnection (I := I) g) theta hform]
   have hcov := cotangentCov_parallelTwoTensor_dual_eq_zero g hb hX htheta hform hy
-  change ((cotangentCov (LeviCivita (I := I) g)).toFun theta y) (q 0) (q 1) -
-      ((cotangentCov (LeviCivita (I := I) g)).toFun theta y) (q 1) (q 0) +
-      theta y ((((LeviCivita (I := I) g).torsion y) (q 0)) (q 1)) = 0
-  rw [LeviCivita_torsion_eq_zero]
+  change ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta y) (q 0) (q 1) -
+      ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta y) (q 1) (q 0) +
+      theta y ((((leviCivitaConnection (I := I) g).torsion y) (q 0)) (q 1)) = 0
+  have htor := LeviCivita_torsion_eq_zero (I := I) g
+  rw [LeviCivita_eq_leviCivitaConnection] at htor
+  rw [htor]
   have h0 := hcov (q 0)
   have h1 := hcov (q 1)
   rw [h0, h1]
@@ -175,23 +177,23 @@ theorem isClosed_parallelTwoTensor_dual_of_parallel_section
     (g : SmoothRiemannianMetric I M)
     {b : Tensor0SField (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2}
     (hb : ∀ x (u v w : TangentSpace I x),
-      totalNabla0SFun 2 (LeviCivita (I := I) g) b x ![u, v, w] = 0)
+      totalNabla0SFun 2 (leviCivitaConnection (I := I) g) b x ![u, v, w] = 0)
     {X : Cₛ^∞⟮I; E, TangentSpace I⟯}
     (hX : ∀ y, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) X y v = 0)
+      (leviCivitaConnection (I := I) g) X y v = 0)
     {theta : ∀ y : M, TangentSpace I y →L[ℝ] ℝ}
     (htheta : ∀ (y : M) (v : TangentSpace I y), theta y v = b y ![X y, v])
     (hform : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
       (fun y : M => TotalSpace.mk' (E →L[ℝ] ℝ)
         (E := fun z : M => TangentSpace I z →L[ℝ] ℝ) y (theta y))) :
     (DifferentialForm.ofCotangent theta hform).isClosed := by
-  have hcov : (cotangentCov (LeviCivita (I := I) g)).toFun theta = 0 := by
+  have hcov : (cotangentCov (leviCivitaConnection (I := I) g)).toFun theta = 0 := by
     funext x
     apply ContinuousLinearMap.ext
     intro u
     exact cotangentCov_parallelTwoTensor_dual_eq_zero g hb
       (U := Set.univ) (fun y _ => hX y) htheta hform (Set.mem_univ x) u
   exact DifferentialForm.isClosed_of_cotangentCov_eq_zero_of_torsion_eq_zero
-    (LeviCivita (I := I) g) theta hform hcov (LeviCivita_torsion_eq_zero (I := I) g)
+    (leviCivitaConnection (I := I) g) theta hform hcov (LeviCivita_torsion_eq_zero (I := I) g)
 
 end DifferentialGeometry.Geometry.Connection
