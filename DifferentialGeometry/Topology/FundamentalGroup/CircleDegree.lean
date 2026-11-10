@@ -24,10 +24,10 @@ def circleFiberInteger (k : ℤ) : ((↑) : ℝ → loopCircle) ⁻¹' {(0 : loo
   ⟨k, loopCircle_coe_intCast k⟩
 
 theorem monodromy_circleDegreePath (k : ℤ) :
-    circleQuotientCovering.isCoveringMap.monodromy
+    (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy
       (Path.Homotopic.Quotient.mk (circleDegreePath k)) circleFiberZero =
         circleFiberInteger k := by
-  exact circleQuotientCovering.isCoveringMap.monodromy_eq_of_map_eq
+  exact (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy_eq_of_map_eq
     (Path.Homotopic.Quotient.mk (Path.segment 0 (k : ℝ))) (by
       apply congrArg Path.Homotopic.Quotient.mk
       ext t
@@ -36,7 +36,7 @@ theorem monodromy_circleDegreePath (k : ℤ) :
       simp only [AffineMap.lineMap_apply_ring, zero_mul, zero_add, mul_comm])
 
 theorem fundamentalGroupToMulOpposite_circleDegreePath (k : ℤ) :
-    circleQuotientCovering.fundamentalGroupToMulOpposite circleFiberZero
+    (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite circleFiberZero
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleDegreePath k))) =
         MulOpposite.op (Multiplicative.ofAdd
           (⟨(k : ℝ), intCast_mem_zmultiples_one (R := ℝ) k⟩ : zmultiples (1 : ℝ))) := by
@@ -52,7 +52,8 @@ theorem fundamentalGroupUnitAddCircleEquivInt_circleDegreePath (k : ℤ) :
   apply intEquivZMultiplesOne.toMultiplicative.injective
   change intEquivZMultiplesOne.toMultiplicative
       (intEquivZMultiplesOne.toMultiplicative.symm
-        (circleQuotientCovering.fundamentalGroupToMulOpposite circleFiberZero
+        ((AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite
+          circleFiberZero
           (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleDegreePath k)))).unop) = _
   rw [MulEquiv.apply_symm_apply, fundamentalGroupToMulOpposite_circleDegreePath]
   rfl

@@ -35,7 +35,7 @@ private theorem integer_shift_eq_one_or_neg_one_of_weaklyMonotoneOnce
     (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) : n = 1 ∨ n = -1 := by
   obtain ⟨ψ, hψc, hψlift, hψdir⟩ := hσ
   have heq : (F : ℝ → ℝ) = fun t => ψ t + (F 0 - ψ 0) :=
-    circleQuotientCovering.isCoveringMap.eq_of_comp_eq F.continuous
+    (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.eq_of_comp_eq F.continuous
       (hψc.add continuous_const) (by
         funext t
         change (F t : loopCircle) = ((ψ t + (F 0 - ψ 0) : ℝ) : loopCircle)

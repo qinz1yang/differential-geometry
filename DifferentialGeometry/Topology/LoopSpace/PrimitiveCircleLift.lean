@@ -18,7 +18,7 @@ theorem exists_real_lift_with_integer_shift (ρ : C(loopCircle, loopCircle)) :
     ∃ (F : C(ℝ, ℝ)) (n : ℤ),
       (∀ t : ℝ, (F t : loopCircle) = ρ (t : loopCircle)) ∧
         ∀ t : ℝ, F (t + 1) = F t + (n : ℝ) := by
-  have hcov := circleQuotientCovering.isCoveringMap
+  have hcov := (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap
   obtain ⟨c, hc⟩ := QuotientAddGroup.mk_surjective (ρ 0)
   obtain ⟨F, ⟨-, hFlift⟩, -⟩ := hcov.existsUnique_continuousMap_lifts
     (ρ.comp ⟨fun t : ℝ => (t : loopCircle), AddCircle.continuous_mk' (1 : ℝ)⟩)
@@ -56,11 +56,11 @@ theorem integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
       change (F 1 : loopCircle) = ρ 0
       simpa only [AddCircle.coe_period] using hlift 1⟩
   let s := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)
-  let φ := circleQuotientCovering.fundamentalGroupToMulOpposite a
+  let φ := (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite a
   let zn : zmultiples (1 : ℝ) := ⟨(n : ℝ), intCast_mem_zmultiples_one (R := ℝ) n⟩
-  have hmon : circleQuotientCovering.isCoveringMap.monodromy
+  have hmon : (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy
       (FundamentalGroup.map ρ 0 s) a = b := by
-    apply circleQuotientCovering.isCoveringMap.monodromy_eq_of_map_eq
+    apply (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy_eq_of_map_eq
       (Path.Homotopic.Quotient.mk (unitRealPath.map F.continuous))
     change Path.Homotopic.Quotient.mk _ =
       (Path.Homotopic.Quotient.mk (circleGeneratorPath.map ρ.continuous)).cast _ _
@@ -72,12 +72,14 @@ theorem integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
     exact hlift (t : ℝ)
   have himage : φ (FundamentalGroup.map ρ 0 s) =
       MulOpposite.op (Multiplicative.ofAdd zn) := by
-    apply circleQuotientCovering.fundamentalGroupToMulOpposite_apply_eq_Iff.mpr
+    apply
+      (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite_apply_eq_Iff.mpr
     rw [hmon]
     change (n : ℝ) + F 0 = F 1
     have h := hshift 0
     simpa only [zero_add, add_comm] using h.symm
-  have hφonto := circleQuotientCovering.fundamentalGroupToMulOpposite_surjective a
+  have hφonto :=
+    (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite_surjective a
   obtain ⟨v, hv⟩ := hφonto
     (MulOpposite.op (Multiplicative.ofAdd (⟨1, mem_zmultiples (1 : ℝ)⟩ : zmultiples (1 : ℝ))))
   obtain ⟨u, hu⟩ := honto v
