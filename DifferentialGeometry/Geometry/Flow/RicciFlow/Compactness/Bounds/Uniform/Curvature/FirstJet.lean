@@ -40,6 +40,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance leviCivitaConnection_isContMDiff_firstJet (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 private local instance : IsManifold I (1 + 1) M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : ((1 : WithTop ℕ∞) + 1) ≤ ∞)
@@ -61,7 +66,7 @@ noncomputable def curvConnAt
     (gBase g₀ : SmoothRiemannianMetric I M) (x : M)
     (D X Y Z : TangentSpace I x) : TangentSpace I x :=
   let A := DeTurck.connectionDifference (I := I) g₀ gBase x
-  let R := riemannOp (cov := LeviCivita (I := I) g₀) x
+  let R := riemannOp (cov := leviCivitaConnection (I := I) g₀) x
   A (R X Y Z) D -
       R (A X D) Y Z -
     R X (A Y D) Z -
@@ -249,8 +254,8 @@ private theorem curvConn_le_of
     (hΛ : 1 ≤ Λ)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -293,7 +298,7 @@ private theorem curvConn_le_of
   let L₀ : TangentSpace I x → ℝ := fun v => Real.sqrt (g₀.inner x v v)
   let LB : TangentSpace I x → ℝ := fun v => Real.sqrt (gBase.inner x v v)
   let A := DeTurck.connectionDifference (I := I) g₀ gBase x
-  let R := riemannOp (cov := LeviCivita (I := I) g₀) x
+  let R := riemannOp (cov := leviCivitaConnection (I := I) g₀) x
   let B : ℝ := S ^ 3 * C₀ * F * L₀ D * L₀ X * L₀ Y * L₀ Z
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
   have h0B : ∀ v : TangentSpace I x, L₀ v ≤ S * LB v := by
@@ -556,8 +561,8 @@ theorem uniformRmOpOne_of
     (hΛ : 1 ≤ Λ)
     {Kb₀ Kb₁ : ℝ} (hKb₀0 : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁0 : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
@@ -718,8 +723,8 @@ theorem uniformRmJetOne_of
     (hΛ : 1 ≤ Λ)
     (hKb₀0 : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁0 : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
@@ -799,8 +804,8 @@ theorem uniformRmSecOne_of
     (hΛ : 1 ≤ Λ)
     (hKb₀0 : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁0 : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,

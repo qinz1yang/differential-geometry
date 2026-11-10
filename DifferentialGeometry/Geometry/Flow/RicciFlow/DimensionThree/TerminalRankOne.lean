@@ -44,29 +44,34 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
+private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem metricRm04At_eq_zero_of_riemannOp_zero
     (g : SmoothRiemannianMetric I M) (y : M)
-    (h : ∀ u v w : TangentSpace I y, riemannOp (LeviCivita g) y u v w = 0) :
+    (h : ∀ u v w : TangentSpace I y, riemannOp (leviCivitaConnection g) y u v w = 0) :
     metricRm04At g y = 0 := by
   ext slots
   have hs : slots = vec4 (slots 0) (slots 1) (slots 2) (slots 3) := by
     funext i
     fin_cases i <;> rfl
   rw [hs,metricRm04At_inner]
-  change g.inner y (riemannOp (LeviCivita g) y _ _ _) _ = 0
+  change g.inner y (riemannOp (leviCivitaConnection g) y _ _ _) _ = 0
   rw [h]
   simp
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem riemannOp_eq_zero_of_metricRm04At_zero
     (g : SmoothRiemannianMetric I M) (y : M) (h : metricRm04At g y = 0)
-    (u v w : TangentSpace I y) : riemannOp (LeviCivita g) y u v w = 0 := by
+    (u v w : TangentSpace I y) : riemannOp (leviCivitaConnection g) y u v w = 0 := by
   by_contra hn
-  have hp := g.pos y (riemannOp (LeviCivita g) y u v w) hn
-  have hh := metricRm04At_inner g y u v w (riemannOp (LeviCivita g) y u v w)
+  have hp := g.pos y (riemannOp (leviCivitaConnection g) y u v w) hn
+  have hh := metricRm04At_inner g y u v w (riemannOp (leviCivitaConnection g) y u v w)
   rw [h] at hh
-  change 0 = g.inner y (riemannOp (LeviCivita g) y u v w) (riemannOp (LeviCivita g) y u v w) at hh
+  change 0 = g.inner y (riemannOp (leviCivitaConnection g) y u v w) (riemannOp (leviCivitaConnection g) y u v w) at hh
   linarith
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_terminal_rank_one

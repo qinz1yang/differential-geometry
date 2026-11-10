@@ -64,9 +64,9 @@ theorem surface_scalar_eq_profile_of_terminal_constant
         (hrderiv t ht.2.le)
       have hlap : laplacianAt (flowG U) t (u t) x =
           ΔG (U.family.metric t) ⟨U.scalar t, scalarSmoothOfSolution U t⟩ x := by
-        change laplacian (LeviCivita (U.family.metric t)) (U.family.metric t)
+        change laplacian (leviCivitaConnection (U.family.metric t)) (U.family.metric t)
           (fun y => U.scalar t y - r t) x = _
-        rw [laplacian_sub_const (LeviCivita (U.family.metric t)) (U.family.metric t)
+        rw [laplacian_sub_const (leviCivitaConnection (U.family.metric t)) (U.family.metric t)
           (r t) ((scalarSmoothOfSolution U t).mdifferentiable (by simp)) x]
         exact laplacian_levi_eq (U.family.metric t) (scalarSmoothOfSolution U t) x
       apply hd.congr_deriv

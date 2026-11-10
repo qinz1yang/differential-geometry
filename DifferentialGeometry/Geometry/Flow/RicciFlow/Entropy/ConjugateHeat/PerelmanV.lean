@@ -139,7 +139,7 @@ theorem perelman_v_evolution
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (f t) :=
     potential_slice Dr G (fun r y => -R r y) u (Module.finrank ℝ E)
       hu ht htpos (hpos t ⟨ht, htpos⟩)
-  have hconn : G.connection t = LeviCivita g := rfl
+  have hconn : G.connection t = leviCivitaConnection g := rfl
   have hLf : L t = ΔG g ⟨f t, hf⟩ := by
     funext y
     exact laplacianAt_eq_delta G t hf hconn y

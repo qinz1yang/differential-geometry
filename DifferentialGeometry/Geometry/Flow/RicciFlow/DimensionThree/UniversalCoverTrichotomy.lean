@@ -24,6 +24,11 @@ variable {H : Type} [TopologicalSpace H]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
+local instance leviCivitaConnection_isContMDiff_universalCoverTrichotomy (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b) (hreg : Ioo a b ⊆ D.regular)
@@ -69,7 +74,7 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       ∀ t ∈ Icc u v, S₁.solution.base.metric t = S₂.solution.base.metric t) :
     let flat := ((∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, S.family.metric s = S.family.metric t) ∧
       ∀ t ∈ Ioo a b, ∀ x u v w,
-        riemannOp (Geometry.Connection.LeviCivita (S.family.metric t))
+        riemannOp (Geometry.Connection.leviCivitaConnection (S.family.metric t))
           x u v w = 0)
     let product := (∃ (N : Type) (_ : TopologicalSpace N)
       (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),

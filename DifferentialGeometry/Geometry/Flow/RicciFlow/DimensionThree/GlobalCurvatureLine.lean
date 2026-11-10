@@ -41,7 +41,7 @@ theorem exists_global_parallel_unit_section_of_curvatureOperatorImage_rank_eq_on
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
       (∀ t ∈ J, ∀ x, (S.family.metric t).inner x (s x) (s x) = 1) ∧
       (∀ t ∈ J, ∀ x, ∀ v : TangentSpace I x,
-        (LeviCivita (S.family.metric t)) s x v = 0) ∧
+        (leviCivitaConnection (S.family.metric t)) s x v = 0) ∧
       ∀ t ∈ J, ∀ x, ∀ v : TangentSpace I x,
         (S.family.metric t).inner x (s x) v = (S.family.metric t₀).inner x (s x) v := by
   have hregJ : J ⊆ D.regular := hJsub.trans hreg
@@ -92,7 +92,7 @@ theorem exists_global_parallel_unit_section_on_interval_of_curvatureOperatorImag
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
       (∀ t ∈ J, ∀ x, (S.family.metric t).inner x (s x) (s x) = 1) ∧
       (∀ t ∈ J, ∀ x, ∀ v : TangentSpace I x,
-        (LeviCivita (S.family.metric t)) s x v = 0) ∧
+        (leviCivitaConnection (S.family.metric t)) s x v = 0) ∧
       ∀ t ∈ J, ∀ x, ∀ v : TangentSpace I x,
         (S.family.metric t).inner x (s x) v = (S.family.metric t₀).inner x (s x) v := by
   exact exists_global_parallel_unit_section_of_curvatureOperatorImage_rank_eq_one

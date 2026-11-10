@@ -26,7 +26,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
-  (LeviCivita connectionDifference_koszul_deriv
+  (leviCivitaConnection connectionDifference_koszul_deriv
    leviCivitaConnection_contMDiffCovariantDerivativeLocally)
 open DifferentialGeometry.Geometry.Curvature
   (connectionRiemannCurvatureField covDerivConnectionDifference curvCovDerivOpAt
@@ -225,57 +225,57 @@ theorem curvCovDerivOpAtOf_self
 noncomputable def palSec (gB g₀ : SmoothRiemannianMetric I M)
     (X Y Z : Π b : M, TangentSpace I b) : Π b : M, TangentSpace I b :=
   fun p =>
-    connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀) X Y Z p -
-      connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gB) X Y Z p
+    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀) X Y Z p -
+      connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gB) X Y Z p
 
 noncomputable def covDerivPal (gB g₀ : SmoothRiemannianMetric I M)
     (D X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (x : M) : TangentSpace I x :=
-  (LeviCivita (I := I) gB).toFun (palSec (I := I) gB g₀
+  (leviCivitaConnection (I := I) gB).toFun (palSec (I := I) gB g₀
       (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q)) x (D x) -
     palSec (I := I) gB g₀
-      (fun p : M => ((LeviCivita (I := I) gB) (fun q : M => X q) p) (D p))
+      (fun p : M => ((leviCivitaConnection (I := I) gB) (fun q : M => X q) p) (D p))
       (fun p : M => Y p) (fun p : M => Z p) x -
     palSec (I := I) gB g₀ (fun p : M => X p)
-      (fun p : M => ((LeviCivita (I := I) gB) (fun q : M => Y q) p) (D p))
+      (fun p : M => ((leviCivitaConnection (I := I) gB) (fun q : M => Y q) p) (D p))
       (fun p : M => Z p) x -
     palSec (I := I) gB g₀ (fun p : M => X p) (fun p : M => Y p)
-      (fun p : M => ((LeviCivita (I := I) gB) (fun q : M => Z q) p) (D p)) x
+      (fun p : M => ((leviCivitaConnection (I := I) gB) (fun q : M => Z q) p) (D p)) x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem curvCovDerivOf_sub_base (gB g₀ : SmoothRiemannianMetric I M)
     (D X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (x : M) :
-    curvCovDerivOpAtOf (I := I) (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+    curvCovDerivOpAtOf (I := I) (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
         D X Y Z x -
-      curvCovDerivOpAt (I := I) (LeviCivita (I := I) gB) D X Y Z x =
+      curvCovDerivOpAt (I := I) (leviCivitaConnection (I := I) gB) D X Y Z x =
       covDerivPal (I := I) gB g₀ D X Y Z x := by
   classical
   have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) gB) (∞ : WithTop ℕ∞) :=
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) gB) (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) gB
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) g₀) (∞ : WithTop ℕ∞) :=
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g₀) (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g₀
   have hR₁ : MDiffAt (T% (fun p : M =>
-      connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+      connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
         (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p)) x :=
     (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.curvField_contMDiffAt (I := I)
-      (LeviCivita (I := I) g₀) hcov₁ X Y Z x).mdifferentiableAt (by simp)
+      (leviCivitaConnection (I := I) g₀) hcov₁ X Y Z x).mdifferentiableAt (by simp)
   have hR₀ : MDiffAt (T% (fun p : M =>
-      connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gB)
+      connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gB)
         (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p)) x :=
     (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.curvField_contMDiffAt (I := I)
-      (LeviCivita (I := I) gB) hcov₀ X Y Z x).mdifferentiableAt (by simp)
+      (leviCivitaConnection (I := I) gB) hcov₀ X Y Z x).mdifferentiableAt (by simp)
   unfold curvCovDerivOpAtOf curvCovDerivOpAt covDerivPal
   rw [show (palSec (I := I) gB g₀ (fun q : M => X q) (fun q : M => Y q)
         (fun q : M => Z q)) =
       (fun p : M =>
-        connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+        connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
           (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p -
-        connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gB)
+        connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gB)
           (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p) from rfl,
-    cov_apply_sub (I := I) (LeviCivita (I := I) gB) hR₁ hR₀ (D x)]
+    cov_apply_sub (I := I) (leviCivitaConnection (I := I) gB) hR₁ hR₀ (D x)]
   simp only [palSec]
   abel
 

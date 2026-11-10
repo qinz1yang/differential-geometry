@@ -96,7 +96,7 @@ theorem arcLength_deriv_sub_laplacian_branchRadius_ge_of_ricci_le_near_start
     let γ := intrinsicGeodesic (I := I) (S.base.metric t) hEnorm p u;
     -((Module.finrank Real E - 1 : Real) * Analysis.CutoffProfile.derivBound ^ 2 / r + K * r) ≤
       deriv (fun s => arcLength (I := I) (S.base.metric s) γ 0 L) t -
-        laplacian (I := I) (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t)
+        laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t)
           (branchRadius (I := I) (S.base.metric t) B) (γ L) := by
   let γ := intrinsicGeodesic (I := I) (S.base.metric t) hEnorm p u
   let Ric := fun s => ricciTensor (I := I) (S.base.metric t) (γ s)
@@ -152,7 +152,7 @@ theorem arcLength_deriv_sub_laplacian_branchRadius_ge_of_ricci_le_near_start
   change (∫ s in (0 : Real)..L, ((Module.finrank Real E - 1 : Real) * deriv φ s ^ 2 + (1 - φ s ^ 2) * Ric s)) ≤ _ at hcancel
   rw [hid] at hcancel
   dsimp only at hlap
-  change laplacian (I := I) (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t)
+  change laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t)
       (branchRadius (I := I) (S.base.metric t) B) (γ L) ≤
     (∫ s in (0 : Real)..L, ((Module.finrank Real E - 1 : Real) * deriv φ s ^ 2 - φ s ^ 2 * Ric s)) at hlap
   change _ ≤ deriv (fun s => arcLength (I := I) (S.base.metric s) γ 0 L) t - _
@@ -226,7 +226,7 @@ private theorem distance_upper_support_of_tail
       -((Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / a +
         K * (tail.initialLength + a)) ≤
         deriv (fun s => ρ s x) t - laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) (ρ t) x := by
+          (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) (ρ t) x := by
   classical
   have hleft_fin : riemannianEDist I O tail.splitPoint ≠ (⊤ : ENNReal) := by
     rw [tail.initial_edist]
@@ -392,10 +392,10 @@ private theorem distance_upper_support_of_tail
   have hbrGrad : MDiffAt (T% fun y : M => gradientFun (I := I) (S.base.metric t)
       (branchRadius (I := I) (S.base.metric t) tail.branch) y) x :=
     gradientFun_mdiffOn (I := I) (S.base.metric t) hUopen hbrU hxU
-  have hlap : laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
-      (S.base.metric t) ρ₀ x = laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
+  have hlap : laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
+      (S.base.metric t) ρ₀ x = laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
       (S.base.metric t) (branchRadius (I := I) (S.base.metric t) tail.branch) x :=
-    laplacian_add_const (I := I) (LeviCivita (I := I) (S.base.metric t))
+    laplacian_add_const (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
       (S.base.metric t) tail.initialLength hbrSpace hbrGrad
   obtain ⟨_, hρ₀x, hρ₀space, hρ₀grad, hρ₀sq⟩ :=
     calabi_support_regularity (I := I) (S.base.metric t) hEnorm tail
@@ -437,7 +437,7 @@ theorem exists_distance_upper_support_of_ricci_le_on_ball
         (gradientFun (I := I) (S.base.metric t) (ρ t) x) = 1 ∧
       -(2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R + K * R) ≤
         deriv (fun s => ρ s x) t - laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) (ρ t) x := by
+          (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) (ρ t) x := by
   classical
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance

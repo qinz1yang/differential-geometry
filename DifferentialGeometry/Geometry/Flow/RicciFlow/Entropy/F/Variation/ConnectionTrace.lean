@@ -314,7 +314,7 @@ private theorem connTraceRawDiv_eq_productSum
     (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (x : M)
-    (hcov : cov = DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+    (hcov : cov = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     (hGamma : ∀ d a k : CoordinateIdx (𝕜 := Real) E,
       christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x)
@@ -402,7 +402,7 @@ private theorem connTraceRawDiv_eq_productSum
     calc
       (∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ l : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          christoffelSymbolInFrame (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x p l p *
             (coordinateFrameAt_isLocalFrame_one (I := I) x).coeff l x (Z.toFun x))
@@ -410,7 +410,7 @@ private theorem connTraceRawDiv_eq_productSum
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           (∑ p : CoordinateIdx (𝕜 := Real) E,
             christoffelSymbolInFrame
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (coordinateFrameAt (I := I) x)
               (coordinateFrameAt_isLocalFrame_one (I := I) x) x p l p) *
             (∑ i : CoordinateIdx (𝕜 := Real) E,
@@ -428,13 +428,13 @@ private theorem connTraceRawDiv_eq_productSum
               gInvFun (I := I) g x i j x * compFun (I := I) A x p i j x) *
             (∑ a : CoordinateIdx (𝕜 := Real) E,
               christoffelSymbolInFrame
-                (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (coordinateFrameAt (I := I) x)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x) x p a a) := by
           exact symmetric_trace_sum_mul
             (fun p a k =>
               christoffelSymbolInFrame
-                (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (coordinateFrameAt (I := I) x)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x) x p a k)
             (fun p =>
@@ -449,7 +449,7 @@ omit [SigmaCompactSpace M] in
 theorem connTraceRaw_eq_gamma
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (g : SmoothRiemannianMetric I M)
-    (hcov : cov = DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+    (hcov : cov = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (nablaChristoffelVariation :
@@ -553,7 +553,7 @@ omit [SigmaCompactSpace M] in
 theorem connTraceRaw_of_components
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (g : SmoothRiemannianMetric I M)
-    (hcov : cov = DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+    (hcov : cov = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
     (nablaChristoffelVariation :

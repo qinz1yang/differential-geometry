@@ -74,7 +74,7 @@ private theorem curvature_kernel_covariantly_invariant_metric_at_right_endpoint
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric b)) 2)
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric b)) 2)
         (fun x => curvatureOperatorKernelAt (S.family.metric b) x
           ⟨metricRm04At (S.family.metric b) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric b) x⟩) := by
@@ -111,7 +111,7 @@ private theorem curvature_kernel_covariantly_invariant_metric_at_right_endpoint
   have hD := CovariantDerivative.isMetricCompatible_pullback_leviCivita
     (S.family.metric b) ι₀ (hιnew.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) h₀
   have htransfer := isCovariantlyInvariantSubmoduleFamily_musical_pullback
-    (LeviCivita (S.family.metric b)) ι₀ hιnew 2 _ hD hK
+    (leviCivitaConnection (S.family.metric b)) ι₀ hιnew 2 _ hD hK
   convert htransfer using 1
   funext x
   exact (map_traceNormalizedCurvatureEndomorphism_ker
@@ -129,7 +129,7 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_at_right_endpoint
       metricAlgebraicCurvatureTensorAt (S.family.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     IsCovariantlyInvariantSubmoduleFamily
-      (CovariantDerivative.alternating (LeviCivita (S.family.metric b)) 2)
+      (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric b)) 2)
       (fun x => curvatureOperatorKernelAt (S.family.metric b) x
         (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) := by
   exact curvature_kernel_covariantly_invariant_metric_at_right_endpoint
@@ -158,7 +158,7 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_right_e
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2) K.fiber := by
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2) K.fiber := by
   let g := S.family.metric t
   let A := curvatureOperatorEndomorphismField g (metricRm04 g)
     (fun x => metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)

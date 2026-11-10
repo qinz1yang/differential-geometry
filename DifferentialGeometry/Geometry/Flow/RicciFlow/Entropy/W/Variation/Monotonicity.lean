@@ -392,7 +392,7 @@ theorem w_rev_square
           (metricCov_smooth (I := I) (M := M) g) (f s) hf x -
         (1 / (2 * s)) • metricTensor0S (I := I) g x)
   let μw := expNegPotentialWeightedMeasure μ (f s)
-  have hconn : G.connection s = LeviCivita (I := I) g := by
+  have hconn : G.connection s = leviCivitaConnection (I := I) g := by
     rfl
   have hR : ContMDiff I 𝓘(Real, Real) ∞ (R s) := by
     change ContMDiff I 𝓘(Real, Real) ∞

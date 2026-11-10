@@ -79,7 +79,7 @@ theorem positive_time_rank_spreading
         IsConnected (interior Kset) →
         HasLocalScalarDirichletSolution (I := I) G T X s t Kset)
     (hGconn : ∀ q ∈ Ioc 0 T,
-      G.connection q = LeviCivita (I := I) (G.metric q))
+      G.connection q = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric q))
     (hAt : ∀ t ∈ Ioc 0 T, ∀ x,
       DifferentiableAt Real (fun s => A s x) t)
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,

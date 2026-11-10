@@ -47,6 +47,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
+private local instance leviCivitaConnection_isContMDiff
+    (g : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ)) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
     {D : RealTimeInterval} (S : SolutionOn (I := I.prod 𝓘(ℝ)) (M := M × ℝ) D)
     (hS : IsSolutionOn S) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
@@ -67,6 +72,7 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
   have hparallel := covariantDerivative_gradFun_height_eq_zero_of_initial_cylinder S hS
     hbuffer hab hslab hreg hcomplete hcurv hRic g hinitial
   intro t ht x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hparallel
   have hdim3 : Module.finrank ℝ (E × ℝ) = 3 := by
     rw [Module.finrank_prod, hdim, Module.finrank_self]
   have hnull : gradFun (S.base.metric t) Prod.snd x ∈
@@ -77,10 +83,10 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
     unfold tensor04StandardAt metricAlgebraicCurvatureTensorAt
     rw [metricRm04At_inner]
     change (S.base.metric t).inner x
-      (riemannOp (LeviCivita (S.base.metric t)) x u v
+      (riemannOp (leviCivitaConnection (S.base.metric t)) x u v
         (gradFun (S.base.metric t) Prod.snd x)) w = 0
     have hz := riemannOp_apply_eq_zero_of_covApply_eq_smul
-      (cov := LeviCivita (S.base.metric t))
+      (cov := leviCivitaConnection (S.base.metric t))
       (LeviCivita_torsion_eq_zero (S.base.metric t))
       (Z := fun y => gradFun (S.base.metric t) Prod.snd y)
       (by simpa only [gradient_eq_gradFun] using

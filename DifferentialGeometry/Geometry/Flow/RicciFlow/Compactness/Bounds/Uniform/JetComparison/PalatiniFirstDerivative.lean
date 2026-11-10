@@ -26,6 +26,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : IsManifold I (1 + 1) M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : ((1 : WithTop ℕ∞) + 1) ≤ ∞)
@@ -295,8 +300,8 @@ theorem uniformPalatini1_le
           Real.sqrt (gBase.inner x w w) := by
     intro x v w
     have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
-    unfold DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
-      DifferentialGeometry.Geometry.Connection.LeviCivita
+    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
     rw [mul_right_comm C₀ (Real.sqrt (gBase.inner x v v))
       (Real.sqrt (gBase.inner x w w))]
     simpa only [C₀, mul_assoc] using h
@@ -337,7 +342,7 @@ theorem uniformPalatini1_le
   let AYZs : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     ContMDiffSection.mk
-      (diffSec (LeviCivita (I := I) gBase) (LeviCivita (I := I) g₀) Ys Zs)
+      (diffSec (leviCivitaConnection (I := I) gBase) (leviCivitaConnection (I := I) g₀) Ys Zs)
       (by
         apply diffSec_contMDiff
         · exact Ys.contMDiff
@@ -345,7 +350,7 @@ theorem uniformPalatini1_le
   let AXZs : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     ContMDiffSection.mk
-      (diffSec (LeviCivita (I := I) gBase) (LeviCivita (I := I) g₀) Xs Zs)
+      (diffSec (leviCivitaConnection (I := I) gBase) (leviCivitaConnection (I := I) g₀) Xs Zs)
       (by
         apply diffSec_contMDiff
         · exact Xs.contMDiff
@@ -363,11 +368,11 @@ theorem uniformPalatini1_le
   let P : TangentSpace I x :=
     covDerivConnectionDifference (I := I) gBase g₀ Ds Xs AYZs x
   let Q : TangentSpace I x :=
-    diffSec (LeviCivita (I := I) gBase) (LeviCivita (I := I) g₀) Xs Cdyzs x
+    diffSec (leviCivitaConnection (I := I) gBase) (leviCivitaConnection (I := I) g₀) Xs Cdyzs x
   let R : TangentSpace I x :=
     covDerivConnectionDifference (I := I) gBase g₀ Ds Ys AXZs x
   let S : TangentSpace I x :=
-    diffSec (LeviCivita (I := I) gBase) (LeviCivita (I := I) g₀) Ys Cdxzs x
+    diffSec (leviCivitaConnection (I := I) gBase) (leviCivitaConnection (I := I) g₀) Ys Cdxzs x
   let L : TangentSpace I x → ℝ := fun v => Real.sqrt (gBase.inner x v v)
   let prod4 : ℝ := L D * L X * L Y * L Z
   have hsplit :
@@ -398,12 +403,14 @@ theorem uniformPalatini1_le
     have h := hC₀ x Z Y
     rw [mul_right_comm C₀ (L Y) (L Z)]
     simpa only [AYZs, Ys, Zs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      diffSec, ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
+      diffSec, LeviCivita_eq_leviCivitaConnection,
+      ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hAXZ : L (AXZs x) ≤ C₀ * L X * L Z := by
     have h := hC₀ x Z X
     rw [mul_right_comm C₀ (L X) (L Z)]
     simpa only [AXZs, Xs, Zs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      diffSec, ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
+      diffSec, LeviCivita_eq_leviCivitaConnection,
+      ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hCdyz : L (Cdyzs x) ≤ C₁ * L D * L Y * L Z := by
     exact hC₁ x D Y Z
   have hCdxz : L (Cdxzs x) ≤ C₁ * L D * L X * L Z := by
@@ -443,14 +450,14 @@ theorem uniformPalatini1_le
     exact palatini_aux_q C₀ C₁ (L Q) (L (Cdyzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
       (by simpa only [Q, Cdyzs, Xs, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-        diffSec, extSec_apply] using h)
+        diffSec, LeviCivita_eq_leviCivitaConnection, extSec_apply] using h)
       hCdyz
   have hS : L S ≤ C₀ * C₁ * prod4 := by
     have h := hC₀ x (Cdxzs x) (Ys x)
     exact palatini_aux_s C₀ C₁ (L S) (L (Cdxzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
       (by simpa only [S, Cdxzs, Ys, L, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-        diffSec, extSec_apply] using h)
+        diffSec, LeviCivita_eq_leviCivitaConnection, extSec_apply] using h)
       hCdxz
   have hcore :
       Real.sqrt (gBase.inner x

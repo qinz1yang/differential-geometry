@@ -23,6 +23,11 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem mem_curvatureOperatorImageAnnihilatorAt_of_finrank_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -61,7 +66,7 @@ private theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_r
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 0) :
     ∀ t ∈ Ioo a b, S.family.metric t = S.family.metric s ∧
       ∀ (x : M) (u v w : TangentSpace I x),
-        riemannOp (LeviCivita (S.family.metric t))
+        riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hzeroPast (t : ℝ) (ht : t ∈ Ioo a b) (hts : t ≤ s) (x : M) :
@@ -129,7 +134,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete_
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 0) :
     ∀ t ∈ Ioo a b, S.family.metric t = S.family.metric s ∧
       ∀ (x : M) (u v w : TangentSpace I x),
-        riemannOp (LeviCivita (S.family.metric t))
+        riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hzeroPast (t : ℝ) (ht : t ∈ Ioo a b) (hts : t ≤ s) (x : M) :
@@ -219,7 +224,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_complete
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 0) :
     ∀ t ∈ Ioo a b, S.family.metric t = S.family.metric s ∧
       ∀ (x : N) (u v w : TangentSpace J x),
-        riemannOp (LeviCivita (S.family.metric t))
+        riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
   let _ : NeZero (Module.finrank ℝ F) := ⟨by omega⟩
   apply stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_ricci_flat_persistence
@@ -282,7 +287,7 @@ theorem stationary_flat_of_curvatureOperatorImageAt_finrank_eq_zero_of_compact
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x₀⟩) = 0) :
     ∀ t ∈ Ioo a b, S.family.metric t = S.family.metric s ∧
       ∀ (x : M) (u v w : TangentSpace I x),
-        riemannOp (LeviCivita (S.family.metric t))
+        riemannOp (leviCivitaConnection (S.family.metric t))
           x u v w = 0 := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hzeroPast (t : ℝ) (ht : t ∈ Ioo a b) (hts : t ≤ s) (x : M) :

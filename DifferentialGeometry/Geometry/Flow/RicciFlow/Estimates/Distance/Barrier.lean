@@ -22,7 +22,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
   (heatOperatorWithDrift_zero_drift heatOperator_eq_laplacianAt laplacianAt
     laplacianAt_eq)
-open DifferentialGeometry.Geometry.Connection (LeviCivita)
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
 open DifferentialGeometry.Geometry.Operator
   (gradientFun gradientFun_const_smul laplacian laplacian_smul_at)
 open scoped _root_.Manifold ContDiff _root_.Topology Bundle
@@ -206,7 +206,7 @@ private structure CalabiFlowCore
         (gradientFun (I := I) (S.base.metric t) rho0 x) = 1
   lap_upper :
     laplacian
-        (I := I) (LeviCivita (I := I) (S.base.metric t))
+        (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
         (S.base.metric t) rho0 x ≤
       2 * n / r + n * q
 
@@ -524,11 +524,12 @@ private theorem calabi_core_of_tail
     simpa only [rho0] using hgrad0_norm
   have hlap0' :
       laplacian
-          (I := I) (LeviCivita (I := I) (S.base.metric t))
+          (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) rho0 x ≤
         2 * n / r + n * q := by
     rw [hn]
-    simpa only [rho0] using hlap0
+    simpa only [rho0,
+      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using hlap0
   refine ⟨{
     rho0 := rho0
     support := vSupport
@@ -747,12 +748,12 @@ private theorem CalabiFlowCore.scale
       laplacianAt (I := I) (flowG (I := I) S) t (rho t) x =
         Real.exp (Λ * t) *
           laplacian
-            (I := I) (LeviCivita (I := I) (S.base.metric t))
+            (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
             (S.base.metric t) C.rho0 x := by
     rw [hrho_t_fun, laplacianAt_eq]
-    simpa only [flowG, SolutionFamily.connection, LeviCivita] using
+    simpa only [flowG, SolutionFamily.connection] using
       (laplacian_smul_at
-        (I := I) (LeviCivita (I := I) (S.base.metric t))
+        (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) (Real.exp (Λ * t))
           C.space_diff_nhds C.grad_diff)
   have hpar :

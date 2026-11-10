@@ -30,6 +30,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
+private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private theorem curvature_kernel_covariantly_invariant_metric
     [ConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -47,7 +52,7 @@ private theorem curvature_kernel_covariantly_invariant_metric
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ t ∈ Set.Ioc 0 T,
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2)
         (fun x => curvatureOperatorKernelAt (S.family.metric t) x
           ⟨metricRm04At (S.family.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
@@ -87,7 +92,7 @@ private theorem curvature_kernel_covariantly_invariant_metric
   have hD := CovariantDerivative.isMetricCompatible_pullback_leviCivita
     (S.family.metric t) (ι t) (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) (hm t ⟨ht.1.le, ht.2⟩)
   have htransfer := isCovariantlyInvariantSubmoduleFamily_musical_pullback
-    (LeviCivita (S.family.metric t)) (ι t) hιt 2 _ hD hK
+    (leviCivitaConnection (S.family.metric t)) (ι t) hιt 2 _ hD hK
   convert htransfer using 1
   funext x
   exact (map_traceNormalizedCurvatureEndomorphism_ker
@@ -108,7 +113,7 @@ private theorem curvature_kernel_covariantly_invariant_on_nonnegative_interval
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ t ∈ Set.Ioc 0 T,
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2)
         (fun x => curvatureOperatorKernelAt (S.family.metric t) x
           ⟨metricRm04At (S.family.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
@@ -133,7 +138,7 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_at_later_time
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     IsCovariantlyInvariantSubmoduleFamily
-      (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)
+      (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2)
       (fun x => curvatureOperatorKernelAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
@@ -148,7 +153,7 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_at_later_time
     intro r hr x
     exact hR (r + s) ⟨by linarith [hr.1], by linarith [hr.2]⟩ x
   let P (r : ℝ) := IsCovariantlyInvariantSubmoduleFamily
-    (CovariantDerivative.alternating (LeviCivita (S.family.metric r)) 2)
+    (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric r)) 2)
     (fun x => curvatureOperatorKernelAt (S.family.metric r) x
       ⟨metricRm04At (S.family.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩)
@@ -174,7 +179,7 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_later_t
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2) K.fiber := by
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2) K.fiber := by
   let g := S.family.metric t
   let A := curvatureOperatorEndomorphismField g (metricRm04 g)
     (fun x => metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)
@@ -228,8 +233,8 @@ theorem exists_parallel_curvatureOperatorKernelSubbundle_at_later_time
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2) K.fiber ∧
-      (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2).IsParallelSet
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2) K.fiber ∧
+      (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2).IsParallelSet
         {p : TotalSpace (E [⋀^Fin 2]→L[ℝ] ℝ)
           (fun x : M => TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) | p.2 ∈ K.fiber p.1} := by
   obtain ⟨K, hK, hcov⟩ :=
@@ -237,7 +242,7 @@ theorem exists_parallel_curvatureOperatorKernelSubbundle_at_later_time
       S hS hdim hst hreg hR
   refine ⟨K, hK, hcov, ?_⟩
   exact K.isParallelSet_of_covariantly_invariant
-    (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2) hcov inferInstance
+    (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2) hcov inferInstance
 
 theorem curvatureOperatorKernelAt_parallel_at_later_time
     [ConnectedSpace M]
@@ -282,7 +287,7 @@ private theorem curvature_kernel_covariantly_invariant_metric_of_constant_rank
         ⟨metricRm04At (S.family.metric r) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩) = k) :
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)
+        (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2)
         (fun x => curvatureOperatorKernelAt (S.family.metric t) x
           ⟨metricRm04At (S.family.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
@@ -326,14 +331,14 @@ private theorem curvature_kernel_covariantly_invariant_metric_of_constant_rank
   have hD := CovariantDerivative.isMetricCompatible_pullback_leviCivita
     (S.family.metric t) (ι t) (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) (hm t ht)
   have htransfer := isCovariantlyInvariantSubmoduleFamily_musical_pullback
-    (LeviCivita (S.family.metric t)) (ι t) hιt 2 _ hD hK
+    (leviCivitaConnection (S.family.metric t)) (ι t) hιt 2 _ hD hK
   have hker := funext fun x => map_traceNormalizedCurvatureEndomorphism_ker
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.family.metric t) x
     ⟨metricRm04At (S.family.metric t) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
     (ι t x) (hm t ht x)
   exact (congrArg (IsCovariantlyInvariantSubmoduleFamily
-    (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)) hker).mp htransfer
+    (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2)) hker).mp htransfer
 
 theorem curvatureOperatorKernelAt_covariantly_invariant_of_constant_rank
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -349,7 +354,7 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_of_constant_rank
         ⟨metricRm04At (S.family.metric r) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩) = q) :
     IsCovariantlyInvariantSubmoduleFamily
-      (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)
+      (CovariantDerivative.alternating (leviCivitaConnection (S.family.metric t)) 2)
       (fun x => curvatureOperatorKernelAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
@@ -406,7 +411,7 @@ theorem curvatureOperatorKernelAt_parallel_of_constant_rank
   have hcov := curvatureOperatorKernelAt_covariantly_invariant_of_constant_rank
     S hS hdim ht hreg hR q hrank
   have hcovK : IsCovariantlyInvariantSubmoduleFamily
-      (CovariantDerivative.alternating (LeviCivita g) 2) K.fiber := by
+      (CovariantDerivative.alternating (leviCivitaConnection g) 2) K.fiber := by
     rw [heq]
     exact hcov
   have h := K.isParallelContinuousAlternatingSubmoduleFamily_of_covariantly_invariant g hcovK

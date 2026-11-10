@@ -370,7 +370,7 @@ theorem exists_distance_cutoff_lower_support_of_ricci_le_on_ball
         (gradientFun (I := I) (S.base.metric t) (φ t) x) ≤
           (deriv Analysis.CutoffProfile.value (a * r)) ^ 2 * a ^ 2 ∧
       deriv (fun s => φ s x) t - laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) (φ t) x ≤
+          (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) (φ t) x ≤
         Analysis.CutoffProfile.derivBound *
           (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R +
             K * R) + a ^ 2) := by
@@ -443,10 +443,10 @@ theorem exists_distance_cutoff_lower_support_of_ricci_le_on_ball
       with_unfolding_all exact
         ((hvalue (u t x)).hasDerivAt.comp t (hρtime.hasDerivAt.const_mul a)).deriv
     have hlap := laplacian_comp_of_eventually_differentiable (I := I)
-      (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t)
+      (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t)
       (Filter.Eventually.of_forall hvalue) (hvalue' (u t x)) huspace hugrad
     have hscale := laplacian_smul_at (I := I)
-      (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) a hρspace hρgrad
+      (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) a hρspace hρgrad
     change laplacian (I := I) _ _ (φ t) x = _ at hlap
     change laplacian (I := I) _ _ (u t) x = _ at hscale
     rw [hd, hlap, hscale]
@@ -511,7 +511,7 @@ theorem exists_distance_cutoff_lower_support_at
         (gradientFun (I := I) (S.base.metric t) (φ t) x) ≤
           (deriv Analysis.CutoffProfile.value (a * r)) ^ 2 * a ^ 2 ∧
       deriv (fun s => φ s x) t - laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) (φ t) x ≤
+          (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) (φ t) x ≤
         Analysis.CutoffProfile.derivBound *
           (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R +
             K * R) + a ^ 2) := by
@@ -543,7 +543,7 @@ theorem exists_distance_cutoff_lower_support_at
           (gradientFun (I := I) (S.base.metric t) (φ t) x) ≤
             (deriv Analysis.CutoffProfile.value (a * r)) ^ 2 * a ^ 2 ∧
         deriv (fun s => φ s x) t - laplacian (I := I)
-            (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) (φ t) x ≤
+            (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) (φ t) x ≤
           Analysis.CutoffProfile.derivBound *
             (a * (2 * (Module.finrank ℝ E - 1 : ℝ) * Analysis.CutoffProfile.derivBound ^ 2 / R +
               K * R) + a ^ 2) := by

@@ -905,7 +905,7 @@ theorem exists_right_interval_common_parallel_unit_section_of_complete_existence
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
       (∀ t ∈ Icc s c, ∀ x, (S.family.metric t).inner x (X x) (X x) = 1) ∧
       (∀ t ∈ Icc s c, ∀ x, ∀ v : TangentSpace I x,
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (S.family.metric t)) X x v = 0) ∧
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (S.family.metric t)) X x v = 0) ∧
       ∀ t ∈ Icc s c, ∀ x, ∀ v : TangentSpace I x,
         (S.family.metric t).inner x (X x) v = (S.family.metric s).inner x (X x) v := by
   obtain ⟨d, hd, hq⟩ :=

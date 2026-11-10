@@ -35,7 +35,7 @@ private theorem upperSupport_of_hasDerivAt
     (hsym : ∀ s y, (A s y).toLinearMap.IsSymmetric)
     {k : ℕ} (hk : k ≤ Module.finrank ℝ F) (x : M) (hx : I.IsInteriorPoint x)
     (reaction : V x →L[ℝ] V x) (hr : reaction.IsPositive)
-    (hconn : G.connection t = LeviCivita (G.metric t))
+    (hconn : G.connection t = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (G.metric t))
     (hevol : HasDerivAt (fun s => A s x)
       (rawBundleEndomorphismConnLap (G.metric t) cov (fun y => A t y) x + reaction) t) :
     let _ : ∀ y, FiniteDimensional ℝ (V y) :=
@@ -200,7 +200,7 @@ private theorem curvature_upperSupport_of_uhlenbeck_isometry
   let cov := (CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (DifferentialGeometry.Geometry.Connection.LeviCivita (S.family.metric t))).exteriorPower 2
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (S.family.metric t))).exteriorPower 2
   have hp := traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
     (F := F) (V := V) S hS ι hJD htJ hιt (hm t htJ) hdim
     (fun y v => hode y v t htJ)

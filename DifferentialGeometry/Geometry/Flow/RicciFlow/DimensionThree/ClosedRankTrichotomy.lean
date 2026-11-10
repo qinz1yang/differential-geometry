@@ -83,7 +83,7 @@ private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
   let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι₀ y).toLinearEquiv)
     (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric b))
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (S.family.metric b))
   obtain ⟨ι, hinit, A, hA, hpos, hsmooth, hmetric, hevo⟩ :=
     exists_nonnegative_curvatureOperator_sections_terminal_evolution
       (F := F) (V := V) S hS hab hslab hreg hdim hcone ι₀ hι₀ h₀
@@ -118,7 +118,9 @@ private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
     (fun x => (curvatureOperatorReactionEndomorphism3 (A b x).toLinearMap).toContinuousLinearMap)
     (fun x v _ => (curvatureOperatorReactionEndomorphism3_isPositive
       (hpos b ⟨hab.le, le_rfl⟩ x).toLinearMap).inner_nonneg_left v)
-    (fun x => by simpa only [map_zero, add_zero] using hevo x)
+    (fun x => by
+      simpa only [cov, map_zero, add_zero,
+        DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using hevo x)
     (Module.finrank ℝ (A b x₀).ker) hker
   intro x
   have hnull : ∀ v, (A b x).toLinearMap v = 0 →

@@ -151,14 +151,15 @@ theorem revLaplacianPotential_time
   have hmain := laplacian_leviCivita_hasDerivAt_of_ricci_deriv
     G.metric 2 t hg hgs F hFs ft hft hFj hFd x
   have heq : (fun r => laplacianAt G r (f r) x) =ᶠ[𝓝 t]
-      (fun r => laplacian (LeviCivita (G.metric r)) (G.metric r) (F r) x) := by
+      (fun r => laplacian (leviCivitaConnection (G.metric r)) (G.metric r) (F r) x) := by
     filter_upwards [hFeq] with r hr
     rw [hr]
     rfl
   have hres := hmain.congr_of_eventuallyEq heq
   have hsimp := hres
-  simp only [F, ite_eq_left htU, metricRicci_apply] at hsimp
-  have hh : hessianSec (LeviCivita (G.metric t))
+  simp only [F, ite_eq_left htU, metricRicci_apply,
+    LeviCivita_eq_leviCivitaConnection] at hsimp
+  have hh : hessianSec (leviCivitaConnection (G.metric t))
       (leviCivita_contMDiffCovariantDerivativeLocally (G.metric t)) (f t) (hfs t htU) x =
       hessianSec (metricCov (G.metric t)) (metricCov_smooth (G.metric t))
         (f t) (hfs t htU) x := rfl

@@ -24,6 +24,11 @@ variable {H : Type} [TopologicalSpace H]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
+local instance leviCivitaConnection_isContMDiff_ancientUniversalCoverTrichotomy (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
@@ -64,7 +69,7 @@ theorem ancient_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       ∀ t ∈ Icc u v, S₁.solution.base.metric t = S₂.solution.base.metric t) :
     let flat := ((∀ s ∈ Iio T, ∀ t ∈ Iio T, S.family.metric s = S.family.metric t) ∧
       ∀ t ∈ Iio T, ∀ x u v w,
-        riemannOp (Geometry.Connection.LeviCivita (S.family.metric t))
+        riemannOp (Geometry.Connection.leviCivitaConnection (S.family.metric t))
           x u v w = 0)
     let product := (∃ (N : Type) (_ : TopologicalSpace N)
       (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
@@ -269,7 +274,7 @@ theorem ancient_flow_trichotomy_exclusive_of_compact
     {T : ℝ} (hreg : Iio T ⊆ D.regular) :
     let flat := ((∀ s ∈ Iio T, ∀ t ∈ Iio T, S.family.metric s = S.family.metric t) ∧
       ∀ t ∈ Iio T, ∀ x u v w,
-        riemannOp (Geometry.Connection.LeviCivita (S.family.metric t))
+        riemannOp (Geometry.Connection.leviCivitaConnection (S.family.metric t))
           x u v w = 0)
     let product := (∃ (N : Type) (_ : TopologicalSpace N)
       (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),

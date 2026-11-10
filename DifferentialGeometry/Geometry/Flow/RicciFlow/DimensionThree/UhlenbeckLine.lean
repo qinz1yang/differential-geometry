@@ -168,7 +168,7 @@ private theorem unit_curvatureOperatorImageAnnihilator_section_parallel_at_time
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) :
     ∀ x ∈ U, ∀ w : TangentSpace I x,
-      (LeviCivita (S.family.metric t)) X x w = 0 := by
+      (leviCivitaConnection (S.family.metric t)) X x w = 0 := by
   have hαt : α < (α + t) / 2 := by
     rw [lt_div_iff₀ zero_lt_two, mul_two]
     exact add_lt_add_right ht.1 α
@@ -233,7 +233,7 @@ theorem uhlenbeck_unit_section_parallel_and_fixed_on_interval
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
     (∀ t ∈ J, ∀ x ∈ U, ∀ w : TangentSpace I x,
-      (LeviCivita (S.family.metric t)) (fun y => ι t y (v y)) x w = 0) ∧
+      (leviCivitaConnection (S.family.metric t)) (fun y => ι t y (v y)) x w = 0) ∧
     (∀ s ∈ J, ∀ t ∈ J, ∀ x ∈ U, ι s x (v x) = ι t x (v x)) ∧
     (∀ s ∈ J, ∀ t ∈ J, ∀ x ∈ U, ∀ w : TangentSpace I x,
       (S.family.metric s).inner x (ι s x (v x)) w =

@@ -55,6 +55,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance leviCivitaConnection_isContMDiff_rhsFirstDerivative (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem centeredBasis
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -291,11 +296,11 @@ private theorem connLowOne_eval
         g₀.inner x ((cov (fun p : M => A p) x) (X x)) (W x) +
           g₀.inner x (A x) (DW x) := by
     rw [hfun, hpairfun,
-      metric_leibniz_extDeriv (I := I) g₀ g₀ ![A, W] X x,
-      nabla_metric_zero (I := I) (LeviCivita (I := I) g₀) g₀
+      metric_leibniz_extDeriv (I := I) g₀ g₀ ![A, W] X x]
+    simp only [LeviCivita_eq_leviCivitaConnection]
+    rw [nabla_metric_zero (I := I) (leviCivitaConnection (I := I) g₀) g₀
         (leviCivitaConnection_isMetricCompatible (I := I) g₀) X x]
-    simp [Fin.sum_univ_two, metricTensorField_apply, cov, DW,
-      LeviCivita_eq_leviCivitaConnection]
+    simp [Fin.sum_univ_two, metricTensorField_apply, cov, DW]
     rfl
   have hcorr :
       (∑ q : Fin 3,
@@ -412,11 +417,11 @@ private theorem connLowTwo_eval
         g₀.inner x ((cov (fun p : M => R p) x) (D x)) (W x) +
           g₀.inner x (R x) (DW x) := by
     rw [hfun, hpairfun,
-      metric_leibniz_extDeriv (I := I) g₀ g₀ ![R, W] D x,
-      nabla_metric_zero (I := I) (LeviCivita (I := I) g₀) g₀
+      metric_leibniz_extDeriv (I := I) g₀ g₀ ![R, W] D x]
+    simp only [LeviCivita_eq_leviCivitaConnection]
+    rw [nabla_metric_zero (I := I) (leviCivitaConnection (I := I) g₀) g₀
         (leviCivitaConnection_isMetricCompatible (I := I) g₀) D x]
-    simp [Fin.sum_univ_two, metricTensorField_apply, cov, DW,
-      LeviCivita_eq_leviCivitaConnection]
+    simp [Fin.sum_univ_two, metricTensorField_apply, cov, DW]
     rfl
   have hcorr0 :
       covStep (I := I) g₀ 3 (metricLoweredConnectionDifferenceField (I := I) g₀ gBase) x
@@ -1147,8 +1152,8 @@ private theorem uniformRicOne_of
     (hΛ : 1 ≤ Λ)
     {Kb₀ Kb₁ : ℝ} (hKb₀0 : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁0 : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
@@ -1390,8 +1395,8 @@ theorem uniformKsupOne_of
     (hΛ : 1 ≤ Λ)
     {Kb₀ Kb₁ : ℝ} (hKb₀0 : 0 ≤ Kb₀)
     (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hKb₁0 : 0 ≤ Kb₁)
     (hKb₁ : ∀ x : M,
