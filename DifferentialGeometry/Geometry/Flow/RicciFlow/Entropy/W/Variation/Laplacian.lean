@@ -157,8 +157,7 @@ theorem revLaplacianPotential_time
     rfl
   have hres := hmain.congr_of_eventuallyEq heq
   have hsimp := hres
-  simp only [F, ite_eq_left htU, metricRicci_apply,
-    LeviCivita_eq_leviCivitaConnection] at hsimp
+  simp only [F, ite_eq_left htU, metricRicci_apply] at hsimp
   have hh : hessianSec (leviCivitaConnection (G.metric t))
       (leviCivita_contMDiffCovariantDerivativeLocally (G.metric t)) (f t) (hfs t htU) x =
       hessianSec (metricCov (G.metric t)) (metricCov_smooth (G.metric t))

@@ -211,8 +211,7 @@ private lemma lieCorrectionZeroRiemannLift_sum
           g.inner x
             (riemannOp (leviCivitaConnection (I := I) g)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)) x
+          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g)) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))
@@ -228,8 +227,7 @@ private lemma lieCorrectionZeroRiemannLift_sum
           g.inner x
             (riemannOp (leviCivitaConnection (I := I) g)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)) x
+          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g)) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 4)))
@@ -307,8 +305,7 @@ theorem lieCorrectionZeroRiemannLift_eq_curvatureInsertion
   let Rv : TangentSpace I x :=
     riemannOp (leviCivitaConnection (I := I) g)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)) x
+          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g)) x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
@@ -379,8 +376,7 @@ theorem lieCorrectionZeroRiemannLift_toModel
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
             (riemannOp (leviCivitaConnection (I := I) g)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)) x
+          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g)) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))),

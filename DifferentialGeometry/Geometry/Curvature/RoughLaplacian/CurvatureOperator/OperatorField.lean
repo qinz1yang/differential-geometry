@@ -11,16 +11,6 @@ import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOpera
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection.Realization
@@ -135,7 +125,6 @@ private theorem riemannOp_tensorCov_homNatural
     ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ Ξsec dSec x
   have hzero := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ (fun b => dSec b) dSec.contMDiff x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hzero
   rw [hzero, map_zero, sub_zero] at hhom
   have hOp := riemannOp_apply_smooth (cov := tensorCov (I := I) g 0 m)
     (X := X) (Y := Wfield) (Z := fun b => Ξsec b) (x := x) hX hW Ξsec.contMDiff

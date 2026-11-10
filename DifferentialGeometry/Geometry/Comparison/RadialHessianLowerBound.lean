@@ -297,7 +297,6 @@ theorem ricci_lower_of_sectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E
   obtain ⟨e, hON, hperp⟩ := exists_perp_pos (I := I) g x v hvpos
   rw [← BonnetMyers.ricci_eq_sum_perp (I := I) g x v hvpos e hON hperp]
   have : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
     infer_instance
   have hterm : ∀ i : Fin (Module.finrank Real E - 1),
       K * g.inner x v v ≤
@@ -594,7 +593,6 @@ private theorem intrinsicJacobi_endpoint_deriv_le_of_sectional_lower_bound
       perpLift_inner (I := I) g e c c t (fun i j => hFON t ht i j)
     rw [perpCurv_inner (I := I) g γ e c c t, ← hZ]
     have : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-      rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
       infer_instance
     change K * g.inner (γ t) (perpFrameLift (I := I) e (fun _ => c) t)
         (perpFrameLift (I := I) e (fun _ => c) t) ≤
@@ -613,7 +611,6 @@ private theorem intrinsicJacobi_endpoint_deriv_le_of_sectional_lower_bound
     have hriem := eq_inner_riem (I := I) g (γ t)
       (perpFrameLift (I := I) e (fun _ => c) t) (curveVelocity (I := I) γ t)
       (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e (fun _ => c) t)
-    simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
     rw [← hriem]
     exact hsec t ht (perpFrameLift (I := I) e (fun _ => c) t)
   have hcoeff_le :

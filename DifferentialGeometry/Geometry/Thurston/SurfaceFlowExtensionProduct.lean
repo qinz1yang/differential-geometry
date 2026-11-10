@@ -26,18 +26,10 @@ namespace DifferentialGeometry.Geometry
 local notation "S1" => AddCircle (1 : ℝ)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance leviCivitaConnection_isContMDiff_surfaceFlowExtensionProduct {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ℝ N] [IsManifold 𝓘(ℝ, ℝ) ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) N) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff g
-
 theorem ricciTensor_eq_zero_of_modelReal {N : Type*} [TopologicalSpace N] [ChartedSpace ℝ N]
     [IsManifold 𝓘(ℝ, ℝ) ∞ N] [T2Space N] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) N) (y : N)
     (v w : TangentSpace 𝓘(ℝ, ℝ) y) : ricciTensor g y v w = 0 := by
   rw [ricciTensor_apply_basisSum]
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   refine Finset.sum_eq_zero (fun i _ => ?_)
   rw [riemannOp_eq_zero_of_finrank_le_one (I := 𝓘(ℝ, ℝ)) (M := N)
     (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) g)

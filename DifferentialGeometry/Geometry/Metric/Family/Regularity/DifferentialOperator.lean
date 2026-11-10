@@ -209,8 +209,7 @@ theorem leviCivitaLaplacian_continuousOn [I.Boundaryless] [T2Space M]
   refine (hlocal.congr ?_).mono ?_
   · intro q hq
     simp only [Function.comp_apply]
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g_fam q.1),
-      laplacian_eq_chart_hessian_trace (I := I) (g_fam q.1) α hρ
+    rw [laplacian_eq_chart_hessian_trace (I := I) (g_fam q.1) α hρ
       (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq.2)]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def,
       chartInvGramOnE_def]

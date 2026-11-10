@@ -43,13 +43,11 @@ private theorem covariant_derivative_lift_unit (g : SmoothRiemannianMetric I M)
       (unitZeroSec (I := I) x) slots =
         metricNabla0S (I := I) g T x (Fin.cons v slots) := by
   have hlift := tensor0SCovariantDerivative_eq_tensorRSCovariantDerivative (I := I) g s T x v
-  simp only [LeviCivita_eq_leviCivitaConnection] at hlift
   rw [← hlift]
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x v
   subst hX
   have hnabla := nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g s X T x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hnabla
   rw [← hnabla]
   exact (totalNabla0SFun_apply_section (I := I) s (leviCivitaConnection (I := I) g)
     X T x slots).symm
@@ -66,7 +64,6 @@ private theorem covariant_derivative_unit_of_eventuallyEq
   have hcov := tensorRSCovariantDerivative_congr_of_eventuallyEq (I := I) g 0 s h
     (Tc.contMDiff.mdifferentiableAt (by simp))
     ((unitScalarRSLiftCₛ (I := I) T).contMDiff.mdifferentiableAt (by simp))
-  simp only [LeviCivita_eq_leviCivitaConnection] at hcov
   rw [hcov]
   exact covariant_derivative_lift_unit g T x v slots
 

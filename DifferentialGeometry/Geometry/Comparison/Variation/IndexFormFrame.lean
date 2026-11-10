@@ -21,7 +21,6 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -134,7 +133,6 @@ private theorem sum_sectional_curvature_eq_ricciTensor
           change k.val + 1 = l.val + 1 at hval
           omega
   rw [ricciTensor_eq_orthonormal_trace (I := I) g x X X B hB_orth]
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   have hsum_split :
       ∑ i : Fin (Module.finrank ℝ E),
           g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =

@@ -30,16 +30,6 @@ section Restriction
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [InnerProductSpace ℝ E] in
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_PointedSectionalCurvature
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemannOp_restrictOpen_eq
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
@@ -69,16 +59,6 @@ private theorem riemannOp_restrictOpen_eq
   exact (ne_of_gt hpos) hz
 
 end Restriction
-
-omit [InnerProductSpace ℝ E] in
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_PointedSectionalCurvature_2
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}

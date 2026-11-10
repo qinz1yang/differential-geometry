@@ -30,10 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def ccTensorOneForm (g : SmoothRiemannianMetric I M) (σ : SmoothCcTensor g 0 1) :

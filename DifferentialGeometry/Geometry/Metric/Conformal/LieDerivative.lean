@@ -30,19 +30,18 @@ private theorem lieDerivMetric_apply_sections
       tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x -
         g.inner x (VectorField.mlieBracket I X Y x) (Z x) -
         g.inner x (Y x) (VectorField.mlieBracket I X Z x) := by
-  have hm := (Connection.LeviCivita_isMetricCompatible g).apply
+  have hm := (Connection.leviCivitaConnection_isMetricCompatible g).apply
     (x := x) Y.mdifferentiableAt Z.mdifferentiableAt (X x)
   have hY := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
-    (Connection.LeviCivita_torsion_eq_zero g)
+    (Connection.leviCivitaConnection_torsion_eq_zero g)
     (x := x) X.mdifferentiableAt Y.mdifferentiableAt
   have hZ := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
-    (Connection.LeviCivita_torsion_eq_zero g)
+    (Connection.leviCivitaConnection_torsion_eq_zero g)
     (x := x) X.mdifferentiableAt Z.mdifferentiableAt
   rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
   change tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x = _ at hm
-  simp only [Connection.LeviCivita_eq_leviCivitaConnection] at hm
   rw [hm, ← hY, ← hZ]
-  simp only [map_sub, sub_apply, Connection.LeviCivita_eq_leviCivitaConnection]
+  simp only [map_sub, sub_apply]
   ring
 
 omit [FiniteDimensional Real E] [T2Space M] [BoundarylessManifold I M] in

@@ -77,7 +77,7 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
     exact congrArg (fun A : TangentSpace I x →L[ℝ]
       TangentSpace I x →L[ℝ] TangentSpace I x => A u w) h
   change Tendsto _ _ _
-  simpa only [LeviCivita_eq_leviCivitaConnection, hzero, map_zero, zero_apply] using hlim
+  simpa only [hzero, map_zero, zero_apply] using hlim
 
 theorem initialConnectionDifferenceBound_of_metric_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

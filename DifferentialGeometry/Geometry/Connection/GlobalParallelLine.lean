@@ -157,7 +157,6 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
     obtain ⟨U, s, hUopen, hxU, hsmem, hsunit, hsparallel⟩ :=
       ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one
         g S hSrank hS x
-    simp only [LeviCivita_eq_leviCivitaConnection] at hsparallel
     have hcases : ∀ y ∈ U, X y = s y ∨ X y = -s y := by
       intro y hy
       have hpU : unitLineProj g S (L y) ∈ U := by

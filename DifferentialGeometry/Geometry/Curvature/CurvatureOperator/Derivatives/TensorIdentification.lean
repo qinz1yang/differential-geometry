@@ -30,11 +30,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-local instance (priority := 2000) (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensorCurvSec_tensor0SCov_eq_nablaTensor0SCurv

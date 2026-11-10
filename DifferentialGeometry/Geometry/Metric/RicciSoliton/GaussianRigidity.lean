@@ -90,10 +90,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [ConnectedSpace M]
 
-local instance leviCivitaConnection_isContMDiff_gaussianRigidity (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_of_scalar_eq_zero
@@ -380,7 +376,7 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
     let B : Real → TangentBundle I M := fun s =>
       TotalSpace.mk' E (δ s) (Z s)
     have hAcont : ContinuousOn A (Set.Icc 0 1) := by
-      simpa only [A, LeviCivita_eq_leviCivitaConnection] using
+      simpa only [A] using
         riemannOp_along_curve_continuousOn (I := I) g
           hδ.continuous.continuousOn hVcont hWcont hUcont
     have hBcont : ContinuousOn B (Set.Icc 0 1) := by
@@ -393,7 +389,6 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
       have hnull :=
         normalizedGradientRicciSoliton_riemannOp_gradFun_eq_zero_of_scalar_eq_zero
           (I := I) h hx (δ s) (V s) (W s)
-      simp only [LeviCivita_eq_leviCivitaConnection] at hnull
       rw [hgrad,
         (riemannOp (leviCivitaConnection (I := I) g) (δ s) (V s) (W s)).map_smul]
         at hnull
@@ -424,7 +419,6 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
   · have hnull :=
       normalizedGradientRicciSoliton_riemannOp_gradFun_eq_zero_of_scalar_eq_zero
         (I := I) h hx (γ t) v w
-    simp only [LeviCivita_eq_leviCivitaConnection] at hnull
     rw [normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_of_scalar_eq_zero
           (I := I) h hx hγ hgeo hcrit t,
       (riemannOp (leviCivitaConnection (I := I) g) (γ t) v w).map_smul] at hnull

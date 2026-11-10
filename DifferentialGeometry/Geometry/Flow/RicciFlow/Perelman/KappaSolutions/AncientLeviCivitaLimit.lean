@@ -65,8 +65,7 @@ theorem solution_leviCivita_continuousWithinAt
               (extChartAt I x x) (trivToE (I := I) x x Y) +
             christoffelCorrection (I := I) (S.base.metric s) x x
               (chartESectionRepr (I := I) x σ x) Y) := by
-    rw [← LeviCivita_eq_leviCivitaConnection,
-      LeviCivita_chart_apply (S.base.metric s) x hx hσ Y,
+    rw [leviCivitaConnection_chart_apply (S.base.metric s) x hx hσ Y,
       chartLeviCivita_apply (S.base.metric s) x σ hx Y]
   simp_rw [heq]
   exact (trivFromE (I := I) x x).continuous.continuousAt.comp_continuousWithinAt

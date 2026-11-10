@@ -28,8 +28,7 @@ theorem laplacian_eq_sum_hessFun_of_contMDiffOn
       ∑ i : Fin n, hessFun (I := I) g f x (B i) (B i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal (I := I) g B hB
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    lap_eq_hess_on (I := I) g hU hf hx,
+  rw [lap_eq_hess_on (I := I) g hU hf hx,
     metricTracePair0SAt_eq_sum_basis (I := I) g B _ hinv (hessTensorAt (I := I) g f x)]
   simp [identityInvMetric, diagonalInvMetric, hessTensorAt_apply]
 

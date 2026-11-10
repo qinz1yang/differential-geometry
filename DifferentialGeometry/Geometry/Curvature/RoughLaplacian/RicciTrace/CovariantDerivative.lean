@@ -10,16 +10,6 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.CovariantDerivative.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -95,7 +85,6 @@ theorem nablaRicci_contMDiff
         - ricciTensor (I := I) g b (V b)
           ((leviCivitaConnection (I := I) g).toFun (fun c => W c) b (X b))) := by
     funext b; rw [nablaRicci_def]
-    simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hfun]
   have hricVW : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun c : M => ricciTensor (I := I) g c (V c) (W c)) :=
@@ -401,7 +390,7 @@ theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
           (fun y : M => ricEndoRaisedFib (I := I) g y (Y y)) x (X x)) (W x) +
         g.inner x (ricEndoRaisedFib (I := I) g x (Y x))
           ((leviCivitaConnection (I := I) g).toFun (fun y : M => W y) x (X x)) :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hZ_at hW_at (X x)
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hZ_at hW_at (X x)
   have hfun : (fun b : M => g.inner b (ricEndoRaisedFib (I := I) g b (Y b)) (W b)) =
       (fun b : M => ricciTensor (I := I) g b (Y b) (W b)) := by
     funext b
@@ -492,7 +481,6 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
       Φ.toSection y) (w y)) (x := x) hU_at Y (X x)
   have hCL_w := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M) g s
     (fun y : M => w y) (x := x) hw_at Z (X x)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hCL_U hCL_w
   have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (s + 1) (s + 1)
     (leviCivitaConnection (I := I) g) Φ.toSection w x (X x)
   have hfun : (fun y : M =>
@@ -510,7 +498,7 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
   rw [← hw, ← hY,
     tensorCovDerivAt_def (I := I) (M := M) g (s + 1) (s + 1) Φ x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))]
-  simp only [ContinuousLinearEquiv.symm_apply_apply, LeviCivita_eq_leviCivitaConnection]
+  simp only [ContinuousLinearEquiv.symm_apply_apply]
   rw [hHL, map_sub, sub_apply]
   rw [eq_sub_of_add_eq hCL_U.symm]
   rw [hfun]

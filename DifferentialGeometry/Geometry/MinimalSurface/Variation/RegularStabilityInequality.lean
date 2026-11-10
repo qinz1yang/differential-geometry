@@ -8,7 +8,6 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 set_option autoImplicit false
 noncomputable section
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature

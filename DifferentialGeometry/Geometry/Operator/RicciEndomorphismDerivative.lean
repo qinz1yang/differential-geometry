@@ -44,12 +44,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := I) g)
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma mvfderivApply_contMDiff
@@ -655,7 +649,6 @@ theorem nablaRicci_symm
       (fun b => ricciTensor (I := I) g b (W b) (V b)) := by
     funext b; exact ricciTensor_symm (I := I) g b (V b) (W b)
   rw [hlead]
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [ricciTensor_symm (I := I) g x ((leviCivitaConnection (I := I) g).toFun V x (X x)) (W x),
     ricciTensor_symm (I := I) g x (V x) ((leviCivitaConnection (I := I) g).toFun W x (X x))]
   ring
@@ -685,7 +678,6 @@ private lemma nablaRicci_add_right
     nablaCurvSec_add_acted (g := g)
       X (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
         (smoothOrthoFrame_smooth (I := I) g x i)) V W W' x
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hadd, (g.inner x).map_add, add_apply]
 
 omit [I.Boundaryless] in
@@ -718,7 +710,6 @@ private lemma nablaRicci_smul_right
       rfl
     rw [hcoe] at h
     simpa only [ContMDiffSection.coeFn_mk] using h
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hsmul, (g.inner x).map_smul, smul_apply]
 
 omit [I.Boundaryless] in

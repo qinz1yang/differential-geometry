@@ -192,7 +192,6 @@ theorem exists_cutoffHeatParametrix_residual_le_rpow
   choose C hC hbound using hbounds
   obtain ⟨D, hD⟩ := hcχ.exists_bound_of_continuousOn
     (contMDiff_laplacian_leviCivita g hχ).continuous.continuousOn
-  simp only [LeviCivita_eq_leviCivitaConnection] at hD
   let A := max 1 (max D (∑ k ∈ Finset.range (N + 1), C k))
   have hA : 0 ≤ A := zero_le_one.trans (le_max_left _ _)
   have hCA (k : ℕ) (hk : k ∈ Finset.range (N + 1)) : C k ≤ A :=

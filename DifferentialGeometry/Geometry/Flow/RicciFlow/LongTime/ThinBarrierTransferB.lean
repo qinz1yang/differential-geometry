@@ -242,8 +242,8 @@ theorem hUp (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (
   have hcurv : metricRm04StandardAt (Hm).metric y u v v u ≤ -(1 / 4 : ℝ) := by
     rw [href u v, hu, hv, huv]; norm_num
   have hmodel : Real.sqrt ((Hm).metric.inner y
-      (riemannOp (cov := leviCivitaConnection (Hm).metric) (hcov := LeviCivita_isContMDiff (Hm).metric) y u v v)
-      (riemannOp (cov := leviCivitaConnection (Hm).metric) (hcov := LeviCivita_isContMDiff (Hm).metric) y u v v)) ≤ 2 :=
+      (riemannOp (cov := leviCivitaConnection (Hm).metric) (hcov := leviCivitaConnection_isContMDiff (Hm).metric) y u v v)
+      (riemannOp (cov := leviCivitaConnection (Hm).metric) (hcov := leviCivitaConnection_isContMDiff (Hm).metric) y u v v)) ≤ 2 :=
     (sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
       (Hm).metric y (-(1 / 4 : ℝ)) href u v hu hv huv).trans_le (by norm_num)
   have hnot := not_sectionalBoundedBelowAt_neg_one_eighth_of_small_metric_derivatives q

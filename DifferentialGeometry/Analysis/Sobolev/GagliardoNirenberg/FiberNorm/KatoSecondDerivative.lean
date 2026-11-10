@@ -430,8 +430,8 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
         ((covGrad (I := I) (M := M) g r p Q).toSection x) := by
     rw [covGrad_toSection_apply (I := I) (M := M) g r p Q x]
     let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-      simpa only [LeviCivita_eq_leviCivitaConnection] using
-        (LeviCivita_isContMDiff (I := I) g)
+      exact
+        (leviCivitaConnection_isContMDiff (I := I) g)
     change (∑ a : Fin n, ss a) =
       riemannianFiberNormSq (I := I) (M := M) g r (p + 1) x
         (Tensor0SBundle.covGradBundleEquiv r p x

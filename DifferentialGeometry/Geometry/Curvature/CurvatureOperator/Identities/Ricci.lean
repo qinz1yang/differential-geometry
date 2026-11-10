@@ -435,7 +435,7 @@ theorem inner_cov_gradFun_eq_abstractHessian [I.Boundaryless]
     rfl
   rw [hbridge]
   exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
-    (I := I) g (leviCivitaConnection (I := I) g) (LeviCivita_isMetricCompatible (I := I) g)
+    (I := I) g (leviCivitaConnection (I := I) g) (leviCivitaConnection_isMetricCompatible (I := I) g)
     hf x (X x) (Y x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in

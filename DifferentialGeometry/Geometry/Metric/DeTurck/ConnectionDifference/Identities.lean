@@ -222,9 +222,9 @@ theorem connectionDifference_symm (g g' : SmoothRiemannianMetric I M) (x : M) (w
   have hστ := connectionDifference_apply (I := I) g g' (σ := fun y => σ y) hσ (τ x)
   have hτσ := connectionDifference_apply (I := I) g g' (σ := fun y => τ y) hτ (σ x)
   have htor1 := (CovariantDerivative.torsion_eq_zero_iff (cov := leviCivitaConnection (I := I) g)).mp
-    (LeviCivita_torsion_eq_zero (I := I) g) (X := fun y => τ y) (Y := fun y => σ y) hτ hσ
+    (leviCivitaConnection_torsion_eq_zero (I := I) g) (X := fun y => τ y) (Y := fun y => σ y) hτ hσ
   have htor0 := (CovariantDerivative.torsion_eq_zero_iff (cov := leviCivitaConnection (I := I) g')).mp
-    (LeviCivita_torsion_eq_zero (I := I) g') (X := fun y => τ y) (Y := fun y => σ y) hτ hσ
+    (leviCivitaConnection_torsion_eq_zero (I := I) g') (X := fun y => τ y) (Y := fun y => σ y) hτ hσ
   rw [← hσx, ← hτx, hστ, hτσ]
   have hkey : (leviCivitaConnection (I := I) g).toFun (fun y => σ y) x (τ x)
         - (leviCivitaConnection (I := I) g).toFun (fun y => τ y) x (σ x)
@@ -255,9 +255,9 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
   set cov₀ := leviCivitaConnection (I := I) g_bg with hcov₀
   set cov₁ := leviCivitaConnection (I := I) g with hcov₁
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₀ ∞ :=
-    LeviCivita_isContMDiff (I := I) g_bg
+    leviCivitaConnection_isContMDiff (I := I) g_bg
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₁ ∞ :=
-    LeviCivita_isContMDiff (I := I) g
+    leviCivitaConnection_isContMDiff (I := I) g
   have hAeq : connectionDifference (I := I) g g_bg =
       CovariantDerivative.difference cov₁ cov₀ := connectionDifference_eq_difference (I := I) g_bg g
   have hYx : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)
@@ -266,7 +266,6 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
   have hdiffYZ_at : MDiffAt (T% (diffSec cov₀ cov₁ Y Z)) x :=
     ((diffSec_contMDiff cov₀ cov₁ hY hZ1) x).mdifferentiableAt (by simp)
   rw [covDerivConnectionDifference_eq (I := I) g_bg g X Y Z x]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   unfold covDerivDiff
   rw [← hcov₀, ← hcov₁]
   have hT1 : cov₁.toFun (diffSec cov₀ cov₁ Y Z) x (X x)

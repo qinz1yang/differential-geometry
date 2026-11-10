@@ -41,15 +41,6 @@ theorem multilinear_pullback_metricRicci_eq_metricNablaRic
   exact multilinear_pullback_eq_totalNabla0SFun φ hφ 2 (metricCov g)
     (metricRicci g) x X tail
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciPullbackDerivative
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 theorem rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor
     [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M)
@@ -71,7 +62,6 @@ theorem rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0STensor
     g (metricRicci g)
     (totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) (metricRicci g)) x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
   rw [hbase] at h
   exact h
 

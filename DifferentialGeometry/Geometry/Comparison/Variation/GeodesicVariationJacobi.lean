@@ -16,7 +16,6 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

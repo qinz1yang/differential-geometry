@@ -390,7 +390,7 @@ theorem ricciTensor_sub_eq_basisSum_difference (g₀ g₁ : SmoothRiemannianMetr
     smoothExtensionTangent_contMDiff x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
   have hV_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V) := smoothExtensionTangent_contMDiff x v
   have hW_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) := smoothExtensionTangent_contMDiff x w
-  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
+  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := leviCivitaConnection_torsion_eq_zero (I := I) g₀
   have hdiff := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     hB_sm hV_sm hW_sm htor x
   have hdiff_sub :

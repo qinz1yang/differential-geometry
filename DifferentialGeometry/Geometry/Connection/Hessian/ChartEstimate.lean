@@ -76,8 +76,7 @@ theorem leviCivita_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) 
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) (X : TangentSpace I x) :
     (leviCivitaConnection g) (chartConstField I α w) x X =
       trivFromE I α x (christoffelCorrection g α x w X) := by
-  have hLC_chart := LeviCivita_chart_apply g α hx (mdifferentiableAt_chartConstField hx w) X
-  rw [LeviCivita_eq_leviCivitaConnection] at hLC_chart
+  have hLC_chart := leviCivitaConnection_chart_apply g α hx (mdifferentiableAt_chartConstField hx w) X
   rw [hLC_chart,
     chartLeviCivita_apply g α _ hx X,
     (chartESectionRepr_chartConstField_eventuallyEq

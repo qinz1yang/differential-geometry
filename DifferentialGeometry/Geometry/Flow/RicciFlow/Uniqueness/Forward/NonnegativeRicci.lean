@@ -139,8 +139,7 @@ private theorem connection_sq_bound (g h : SmoothRiemannianMetric I M) (x : M)
     have hpair (g₁ g₂ : SmoothRiemannianMetric I M) :
         CovariantDerivative.difference (metricCov g₁) (metricCov g₂) x u w =
           (metricCov g₁).toFun Y x w - (metricCov g₂).toFun Y x w := by
-      simpa only [RicciFlow.DeTurck.connectionDifference, metricCov,
-        LeviCivita_eq_leviCivitaConnection, hY] using
+      simpa only [RicciFlow.DeTurck.connectionDifference, metricCov, hY] using
         RicciFlow.DeTurck.connectionDifference_apply g₁ g₂ (Y.mdifferentiableAt (x := x)) w
     rw [hpair, hpair]; abel
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x

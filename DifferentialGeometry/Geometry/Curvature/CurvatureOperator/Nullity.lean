@@ -175,7 +175,7 @@ theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ v).mp hv a b c
   unfold tensor04StandardAt at h
   rw [DifferentialGeometry.RicciFlow.metricRm04At_inner] at h
-  simpa [metricCov, LeviCivita_eq_leviCivitaConnection] using h
+  simpa [metricCov] using h
 
 theorem ricciTensor_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
     (g : SmoothRiemannianMetric I M) (x : M)

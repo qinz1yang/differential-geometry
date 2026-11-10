@@ -59,7 +59,6 @@ theorem rellich_identity (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Rea
       rw [g.symm]
       change g.inner x ((leviCivitaConnection g) (fun y => gradFun g u y) x (U x)) (X x) =
         g.inner x ((leviCivitaConnection g) (fun y => gradFun g u y) x (X x)) (U x)
-      rw [← Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g]
       rw [← Geometry.Connection.hessFun_eq_cov_grad g u.contMDiff,
         ← Geometry.Connection.hessFun_eq_cov_grad g u.contMDiff]
       exact hessFun_symm_of_boundaryless g u.contMDiff x (U x) (X x)

@@ -27,10 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-local instance instLCContMDiffAux_cc14f8bd (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def homTensorRSDirCovDeriv (g : SmoothRiemannianMetric I M) (r a c : ℕ)
@@ -290,7 +286,7 @@ theorem tensorCovDerivAt_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r
     (leviCivitaConnection (I := I) g) Ψ (fun y : M => W.toSection y) (fun y : M => Vsec y)
     hΨ_diff hW_diff hV_diff
   rw [eq_sub_iff_add_eq] at hprod
-  simpa only [hVx, LeviCivita_eq_leviCivitaConnection] using hprod.symm
+  simpa only [hVx] using hprod.symm
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in

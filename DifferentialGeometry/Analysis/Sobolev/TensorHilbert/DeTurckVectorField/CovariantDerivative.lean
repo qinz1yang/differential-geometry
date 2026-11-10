@@ -255,8 +255,7 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
     Tensor0SSpace.toModel
         ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel 1 ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace 1 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)) V x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           (fun i => Fin.elim0 i)) =
@@ -272,12 +271,10 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
   classical
   have hpeel := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 V hV Y v (fun i => Fin.elim0 i)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel
   have hbase : Tensor0SSpace.toModel
       ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel 0 ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace 0 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀))
         (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
       (fun i => Fin.elim0 i) =
@@ -288,7 +285,6 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
               (fun i => Fin.elim0 i))) x v := by
     have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) x v
-    simp only [LeviCivita_eq_leviCivitaConnection] at hzero
     rw [hzero]
     have hfun : Tensor0SNabla.scalarFn I M
         (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) =
@@ -403,7 +399,6 @@ lemma deTurckVectorFieldCovariantDerivativeLoweredBase_unitModel_apply (g₀ g�
     funext k
     refine Fin.cases ?_ (fun j => j.elim0) k
     rw [hYx]; rfl]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [tensor0SCovariantDerivative01_consEval_leibnizDefect (I := I) (M := M) g₀
     (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)) hV Y w]
   have hscal : (fun b : M =>
@@ -418,7 +413,6 @@ lemma deTurckVectorFieldCovariantDerivativeLoweredBase_unitModel_apply (g₀ g�
   have hlei := leibniz_inner (I := I) (M := M) g₀
     (V := deTurckVectorFieldSection (I := I) (M := M) g₁ g_bg) (W := fun b => Y b)
     (wVF_contMDiff (I := I) (M := M) g₁ g_bg) Y.contMDiff (x := x) w
-  simp only [LeviCivita_eq_leviCivitaConnection] at hlei
   rw [hlei]
   rw [show Tensor0SSpace.toModel
       (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg) x)
@@ -501,7 +495,6 @@ private lemma wEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ g_bg : Smoot
     (σ := deTurckVectorFieldSection (I := I) (M := M) g₁ g_bg) (x := x) hW w
   have hEndo : deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w =
       (leviCivitaConnection (I := I) g₁).toFun (deTurckVectorFieldSection (I := I) (M := M) g₁ g_bg) x w := rfl
-  simp only [LeviCivita_eq_leviCivitaConnection] at hcd
   rw [hEndo, hcd]
   abel
 

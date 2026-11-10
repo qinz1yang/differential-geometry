@@ -2387,7 +2387,6 @@ theorem scalarHeatFlowTensor_laplacian_eq_time_deriv
         = (slice.laplacian).toFun x := by
           change laplacian (I := I) (leviCivitaConnection (I := I) g) g slice.toFun x =
             (slice.laplacian).toFun x
-          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
           rw [laplacian_levi_eq (I := I) g
             slice.smooth x]
           rw [← SmoothScalar.laplacian_toFun]
@@ -6354,7 +6353,6 @@ theorem scalarForcedFlow_laplacian_eq
         = (slice.laplacian).toFun x := by
           change laplacian (I := I) (leviCivitaConnection (I := I) g) g slice.toFun x =
             (slice.laplacian).toFun x
-          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
           rw [laplacian_levi_eq (I := I) g slice.smooth x]
           rw [← SmoothScalar.laplacian_toFun]
     _ = w.toFun x := congrFun (congrArg SmoothScalar.toFun hfun) x
@@ -7144,7 +7142,6 @@ private lemma scalarForcedFlow_laplacian_eq_on
         = (slice.laplacian).toFun x := by
           change laplacian (I := I) (leviCivitaConnection (I := I) g) g slice.toFun x =
             (slice.laplacian).toFun x
-          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
           rw [laplacian_levi_eq (I := I) g slice.smooth x]
           rw [← SmoothScalar.laplacian_toFun]
     _ = w.toFun x := congrFun (congrArg SmoothScalar.toFun hfun) x

@@ -43,7 +43,7 @@ theorem leviCivita_variation_pair_eq_neg_ricci_cov_deriv
   have hc := leviCivita_variation_koszul_of_metricFamilySmoothOn hS.smoothMetric
     (D.regular_isOpen.mem_nhds t.2) ((-2 : ℝ) • S.ricci t) hderiv x v w z
   rw [totalNabla0SFun_smul] at hc
-  simp only [Tensor0SSpace.smul_apply, smul_eq_mul, LeviCivita_eq_leviCivitaConnection] at hc
+  simp only [Tensor0SSpace.smul_apply, smul_eq_mul] at hc
   linarith
 
 theorem leviCivita_hasDerivAt_of_solution

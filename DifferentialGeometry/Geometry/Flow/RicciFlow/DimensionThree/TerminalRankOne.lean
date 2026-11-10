@@ -44,11 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem metricRm04At_eq_zero_of_riemannOp_zero
     (g : SmoothRiemannianMetric I M) (y : M)

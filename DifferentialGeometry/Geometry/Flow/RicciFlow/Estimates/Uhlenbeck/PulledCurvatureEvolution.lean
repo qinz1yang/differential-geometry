@@ -194,12 +194,6 @@ variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I]
 
-local instance instContMDiffCovariantDerivativeLeviCivitaConnection
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
-  rw [← LeviCivita_eq_leviCivitaConnection]
-  infer_instance
-
 private theorem rawBundleConnLap_pullback_riemann
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -255,7 +249,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
       ((leviCivitaConnection (S.family.metric t)).multilinear 4)
       (fun y => S.base.rm04 t y) x =
       roughLap0SField (S.family.metric t) (S.base.rm04 t) x := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       rawBundleConnLap_multilinear_eq_roughLap0SField (S.family.metric t)
         (S.base.rm04 t) x
   rw [hrough]
@@ -322,7 +316,7 @@ theorem riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
       ((leviCivitaConnection (S.family.metric t)).multilinear 4)
       (fun y => S.base.rm04 t y) x =
       roughLap0SField (S.family.metric t) (S.base.rm04 t) x := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       rawBundleConnLap_multilinear_eq_roughLap0SField (S.family.metric t)
         (S.base.rm04 t) x
   rw [hrough]

@@ -109,7 +109,6 @@ private theorem rmNormSq_le_of_riemannOp_norm_le
             (basis (slots 2))) := by
       have hriem := metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
         (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3))
-      simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
       rw [← hriem]
       change metricRm04At (I := I) g z (fun a => basis (slots a)) = _
       congr 1

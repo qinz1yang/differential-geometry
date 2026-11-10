@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Operator
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -273,7 +272,6 @@ lemma secondEnergyDensity_zero_div_two_eq_indexFormIntegrand_add
             (centralVelocity (I := I) f t))
           (centralVariationField (I := I) f t) :=
     g.symm (f 0 t) _ _
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hskew
   rw [hsymm] at hskew
   change
     g.inner (f 0 t)

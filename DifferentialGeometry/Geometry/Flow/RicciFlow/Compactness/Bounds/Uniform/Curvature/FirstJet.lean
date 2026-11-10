@@ -40,11 +40,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance leviCivitaConnection_isContMDiff_firstJet (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 private local instance : IsManifold I (1 + 1) M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : ((1 : WithTop ℕ∞) + 1) ≤ ∞)
@@ -285,7 +280,6 @@ private theorem curvConn_le_of
     intro x v w
     have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
     simpa [C₀, DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      LeviCivita_eq_leviCivitaConnection,
       mul_assoc, mul_left_comm, mul_comm] using h
   let F : ℝ := Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb)
   have hF0 : 0 ≤ F := by

@@ -24,16 +24,6 @@ import all Mathlib.Topology.Neighborhoods
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.ScalarLaplacianRicciTerms.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 set_option autoImplicit false
 
 noncomputable section
@@ -62,7 +52,6 @@ theorem laplacian_scalar_eq_chart_sum (g : SmoothRiemannianMetric I M) (x : M) :
             ∑ k : Fin (Module.finrank ℝ E), chartChristoffel g x i j k (extChartAt I x x) *
               partialDeriv k (scalarOnE (I := I) x (metricScalarAt g)) (extChartAt I x x)) := by
   have htrace := laplacian_eq_chart_hessian_trace g x (metricScalar_smooth g) (mem_chart_source H x)
-  simp only [LeviCivita_eq_leviCivitaConnection] at htrace
   rw [htrace]
   simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def, chartInvGramOnE_def]
   rw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
@@ -212,7 +201,6 @@ theorem laplacian_scalar_eq_of_local_isometry [BoundarylessManifold I M]
     exact hmetric y v w
   have hpull := laplacian_eq_of_partialDiffeomorph_inner g h Φ hx hinner
     ((metricScalar_smooth h).contMDiffAt.of_le (by decide))
-  simp only [LeviCivita_eq_leviCivitaConnection] at hpull
   rw [hpull, hEq hx]
 
 theorem normSq_ricci_eq_of_local_isometry (g : SmoothRiemannianMetric I M)

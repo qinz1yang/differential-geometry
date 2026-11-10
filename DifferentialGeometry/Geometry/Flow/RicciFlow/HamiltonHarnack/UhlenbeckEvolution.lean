@@ -24,15 +24,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff BigOperators
 
-local instance UhlenbeckEvolution.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -352,7 +343,6 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField
     (S.family.metric t) (hamiltonPField (S.family.metric t)) x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
   rw [hbase] at hlap
   rw [hlap]
   have hslotsFun :
@@ -415,7 +405,6 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField
     (S.family.metric clock.time)
     (hamiltonMOriginField clock.origin clock.time (S.family.metric clock.time)) x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
   rw [hbase] at hlap
   rw [hlap]
   have hslotsFun :

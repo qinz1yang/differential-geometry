@@ -45,7 +45,7 @@ private theorem metricRm04StdAt_eq_inner_riemannOp
       from rfl,
     riemannCurvature04At_apply_const]
   have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-    LeviCivita_isContMDiff g
+    leviCivitaConnection_isContMDiff g
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z =
@@ -113,7 +113,6 @@ theorem ricciTensor_pullbackCross
       basis' (idxEquiv i) = mfderiv I J (Φ : M → N) x (basis i) := by
     simpa using hbasis'_apply (idxEquiv i)
   rw [hbasis'_comp]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [(Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ).symm x
         (riemannOp
           (cov := leviCivitaConnection (I := I)

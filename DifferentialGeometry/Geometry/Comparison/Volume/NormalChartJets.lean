@@ -21,13 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space (TangentBundle I M)] [T2Space M]
 
-local instance normalChartJets_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
-
 omit [T2Space M] in
 private theorem normalGram_det_pos_zero (g : SmoothRiemannianMetric I M) (p : M) :
     0 < (normalGramMatrix g p 0).det :=
@@ -120,7 +113,7 @@ private theorem trace_inv_normalGram_mul_second_derivative
           g.inner p (chartModelBasis E j)
             (Curvature.riemannOp (Connection.leviCivitaConnection g) p
               (chartModelBasis E i) x x) := by
-        simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+        exact
           Curvature.riemannOp_diag_symm g p x (chartModelBasis E j) (chartModelBasis E i)
       _ = g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p
             (chartModelBasis E i) x x) (chartModelBasis E j) :=

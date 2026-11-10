@@ -24,11 +24,6 @@ variable {H : Type} [TopologicalSpace H]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-local instance leviCivitaConnection_isContMDiff_universalCoverTrichotomy (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b) (hreg : Ioo a b ⊆ D.regular)

@@ -188,7 +188,7 @@ theorem covDerivAlong_mfderiv_flow
           exact e.continuousLinearMapAt_symmL hy w)
       exact hcont.mdifferentiableAt (by simp)
     exact congrArg (fun q ↦ e.continuousLinearMapAt ℝ (γ t) q)
-      (LeviCivita_unique (I := I) g cov hT hMC
+      (leviCivitaConnection_unique (I := I) g cov hT hMC
         (σ := fun y : M ↦ e.symmL ℝ y w) hsec X)
   have hcomp : cov.derivAlongWithin γ Z Set.univ t =
       (leviCivitaConnection (I := I) g).derivAlongWithin γ Z Set.univ t := by
@@ -206,7 +206,7 @@ theorem covDerivAlong_mfderiv_flow
         (I := I) g X hcomplete x v t
   have huniq : (leviCivitaConnection (I := I) g) (fun y : M ↦ X y) (γ t) (Z t) =
       cov (fun y : M ↦ X y) (γ t) (Z t) :=
-    (LeviCivita_unique (I := I) g cov hT hMC
+    (leviCivitaConnection_unique (I := I) g cov hT hMC
       (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) (Z t)).symm
   calc
     cov.derivAlongWithin γ Z Set.univ t

@@ -70,8 +70,7 @@ private lemma metricDiffCovDeriv_symm_right
     metricDiffCovDeriv (I := I) g₁ g₀ X Y Z x =
       metricDiffCovDeriv (I := I) g₁ g₀ X Z Y x := by
   unfold metricDiffCovDeriv
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g₀,
-    metricCovDeriv_symm_right (I := I) g₁ (leviCivitaConnection (I := I) g₀) X Y Z x,
+  rw [metricCovDeriv_symm_right (I := I) g₁ (leviCivitaConnection (I := I) g₀) X Y Z x,
     metricCovDeriv_symm_right (I := I) g₀ (leviCivitaConnection (I := I) g₀) X Y Z x]
 
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in

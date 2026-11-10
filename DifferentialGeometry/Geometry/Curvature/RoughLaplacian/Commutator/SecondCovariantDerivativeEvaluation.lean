@@ -10,16 +10,6 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Co
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.SecondCovariantDerivativeEvaluation.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
@@ -100,8 +90,7 @@ private lemma curried_covGrad_apply_eq_tensorCovDerivAt_apply (r t : ℕ)
         (covGrad (I := I) (M := M) g r t W).toSection y) (w y)) from rfl]
   have h := tensor0SCurry_covGrad_apply (I := I) (M := M)
     g r t W y (w y) (tangentSpaceModelContinuousLinearEquiv (I := I) y v)
-  simpa only [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply,
-    LeviCivita_eq_leviCivitaConnection] using h
+  simpa only [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply] using h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma covApply_covDeriv_apply_eq_add (r t : ℕ) (W : SmoothCcTensor g r t)
@@ -147,7 +136,6 @@ private lemma covGrad_covDeriv_eval (r t : ℕ) (W : SmoothCcTensor g r t)
   have htail : Matrix.vecTail (Fin.cons (Y x) m) = m := Matrix.tail_cons (Y x) m
   rw [htail]
   rw [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
-  simp only [LeviCivita_eq_leviCivitaConnection]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem secondCovGrad_eval_eq_tensorSecondCovDeriv (r t : ℕ)
@@ -187,7 +175,6 @@ theorem secondCovGrad_eval_eq_tensorSecondCovDeriv (r t : ℕ)
     TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) r (t + 1)
       (leviCivitaConnection (I := I) g) GW.toSection w x (X x)
   rw [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [happly₁, Tensor0SSpace.eval_sub]
   have hP_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (t + 1) ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel (t + 1) ℝ E)

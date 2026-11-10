@@ -147,7 +147,7 @@ theorem chart_christoffel_expansion_of_nabla_on_vf
   have hLC_apply :
       (leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v =
         chartLeviCivita (I := I) g x (W : ∀ x : M, TangentSpace I x) x v :=
-    LeviCivita_chart_apply (I := I) g x hx_good hW_at v
+    leviCivitaConnection_chart_apply (I := I) g x hx_good hW_at v
   rw [hLC_apply]
   rw [chartLeviCivita_apply (I := I) g x (W : ∀ x : M, TangentSpace I x) hx_good v]
   rw [cartan_trivFromE_self_apply (I := I) x _]

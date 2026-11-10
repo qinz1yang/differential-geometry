@@ -146,7 +146,7 @@ private lemma secondCovDeriv_GlobalCorrection_pointwise
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
             ((toEuclidean (E := E)) ((extChartAt I α) b))) :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   (Classical.choose_spec
       (Classical.choose_spec
         (secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn

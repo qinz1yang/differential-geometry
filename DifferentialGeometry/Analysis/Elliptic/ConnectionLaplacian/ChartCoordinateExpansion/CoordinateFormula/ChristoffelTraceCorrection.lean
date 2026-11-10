@@ -271,7 +271,7 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
                 (fun z : M => T₀.toSection z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   classical
   let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b)
@@ -310,8 +310,7 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
         ∑ m : Fin (Module.finrank ℝ E), C k l m * U m := by
     intro k l
-    have hbasis := LeviCivita_chartBasisVec_alpha_basis_apply (I := I) (M := M) g α l k hb
-    simp only [LeviCivita_eq_leviCivitaConnection] at hbasis
+    have hbasis := leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) (M := M) g α l k hb
     rw [hbasis]
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl (fun m _ => ?_)

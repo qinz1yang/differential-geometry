@@ -904,7 +904,6 @@ theorem radialTransportSection_nabla_center_zero (g : SmoothRiemannianMetric I M
         (d • X) =
       d • (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) p X :=
     map_smul _ d X
-  simp only [LeviCivita_eq_leviCivitaConnection] at hzero
   rw [hlin] at hzero
   exact (smul_eq_zero.mp hzero).resolve_left (ne_of_gt hd_pos)
 
@@ -927,7 +926,6 @@ theorem radialTransportSection_nabla2_center_zero
         (fun y : M => (leviCivitaConnection (I := I) g).toFun (radialTransportSection (I := I) g p η₀) y
           (coordExtensionTangent (I := I) p w y)) p w :=
     map_smul _ c w
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmain
   rw [hlin] at hmain
   exact (smul_eq_zero.mp hmain).resolve_left (ne_of_gt hc_pos)
 

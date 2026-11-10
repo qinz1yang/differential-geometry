@@ -128,7 +128,7 @@ private theorem leviCivitaSection_contMDiff (g : SmoothRiemannianMetric I M)
     have h_le : ((∞ : WithTop ℕ∞) + 1) ≤ (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     exact (hσ.of_le h_le).contMDiffOn
   rw [← contMDiffOn_univ]
-  exact LeviCivita_section_contMDiffOn_univ (I := I) g hσ'
+  exact leviCivitaConnection_section_contMDiffOn_univ (I := I) g hσ'
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -285,8 +285,8 @@ def bilinEndoCovariantDerivative (g : SmoothRiemannianMetric I M) :
 instance bilinEndoCovariantDerivative_contMDiff (g : SmoothRiemannianMetric I M) :
     (bilinEndoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ := by
   let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
-      (LeviCivita_isContMDiff (I := I) g)
+    exact
+      (leviCivitaConnection_isContMDiff (I := I) g)
   exact HomConnection.homBundleCovariantDerivative_contMDiff I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)

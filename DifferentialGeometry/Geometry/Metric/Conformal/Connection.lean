@@ -47,7 +47,7 @@ private theorem metricCovDeriv_conformalMetric
   have hcoeff : ContMDiff I 𝓘(Real) ∞ (fun y : M => Real.exp (2 * u y)) :=
     Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul u.contMDiff)
   have hpair := contMDiff_g_inner_of_smooth_sections g Y Z
-  have hm := (LeviCivita_isMetricCompatible g).apply
+  have hm := (leviCivitaConnection_isMetricCompatible g).apply
     (x := x) Y.mdifferentiableAt Z.mdifferentiableAt (X x)
   unfold metricCovDeriv
   simp_rw [conformalMetric_inner]
@@ -56,7 +56,6 @@ private theorem metricCovDeriv_conformalMetric
   rw [mvfderiv_mul_at (X x) (hcoeff.mdifferentiableAt (by simp))
     (hpair.mdifferentiableAt (by simp))]
   change mvfderiv I (fun y => g.inner y (Y y) (Z y)) x (X x) = _ at hm
-  simp only [LeviCivita_eq_leviCivitaConnection] at hm
   rw [mfderiv_exp_two_mul_apply, hm]
   ring
 
@@ -83,7 +82,7 @@ theorem connectionDifference_conformalMetric
   rw [conformalMetric_inner] at hk
   nlinarith [hk]
 
-theorem LeviCivita_conformalMetric
+theorem leviCivitaConnection_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     {Y : (x : M) → TangentSpace I x} {x : M} (hY : MDiffAt (T% Y) x)
     (v : TangentSpace I x) :

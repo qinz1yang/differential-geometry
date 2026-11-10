@@ -26,13 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [ConnectedSpace M]
 
-local instance scalarRigidity_leviCivitaConnection_contMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := I) g)
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
@@ -112,8 +105,7 @@ theorem normalizedGradientRicciSoliton_scalar_eq_zero_everywhere_of_eq_zero
             (Real.exp t) (fun y => R.contMDiff.mdifferentiable (by simp) y)
             ((gradG (I := I) g R).mdifferentiable z)
         _ = Real.exp t * ΔG (I := I) g R z := by
-          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-            laplacian_levi_eq (I := I) g R.contMDiff z]
+          rw [laplacian_levi_eq (I := I) g R.contMDiff z]
           congr 1
     have hgrad : gradientFun (I := I) g (u t) z =
         Real.exp t • gradientFun (I := I) g R z := by
@@ -251,7 +243,6 @@ theorem normalizedGradientRicciSoliton_cov_gradFun_eq_half_smul_of_scalar_eq_zer
       ((leviCivitaConnection (I := I) g).toFun
         (fun z => gradFun (I := I) g f z) y v) w =
     g.inner y ((1 / 2 : Real) • v) w
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [← hessFun_eq_cov_grad (I := I) g f.contMDiff y v w]
   rw [normalizedGradientRicciSoliton_hessFun_eq_half_metric_of_scalar_eq_zero
     (I := I) h hx y v w]
@@ -266,7 +257,7 @@ theorem normalizedGradientRicciSoliton_riemannOp_gradFun_eq_zero_of_scalar_eq_ze
       (gradFun (I := I) g f y) = 0 := by
   exact riemannOp_apply_eq_zero_of_covApply_eq_smul
     (cov := leviCivitaConnection (I := I) g)
-    (LeviCivita_torsion_eq_zero (I := I) g)
+    (leviCivitaConnection_torsion_eq_zero (I := I) g)
     (gradientFun_smooth (I := I) g f.contMDiff)
     (c := 1 / 2)
     (fun z u =>

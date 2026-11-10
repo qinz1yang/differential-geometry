@@ -193,9 +193,8 @@ lemma chartCoord_leviCivita_chartBasis
         (fun y : M => TotalSpace.mk' E
           (E := fun z : M => TangentSpace I z) y (Z.toFun y)) b :=
     (Z.contMDiff b).mdifferentiableAt (by simp)
-  have hLC_chart := LeviCivita_chart_apply (I := I) g α hb hZ_mdiff
+  have hLC_chart := leviCivitaConnection_chart_apply (I := I) g α hb hZ_mdiff
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)
-  rw [LeviCivita_eq_leviCivitaConnection] at hLC_chart
   rw [hLC_chart]
   rw [chartLeviCivita_apply (I := I) g α Z.toFun hb
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]

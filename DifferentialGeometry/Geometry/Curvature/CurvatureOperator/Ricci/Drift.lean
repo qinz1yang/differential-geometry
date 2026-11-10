@@ -154,7 +154,7 @@ theorem ricDriftDiv [I.Boundaryless]
           inner02 (I := I) g x (metricRicciAt (I := I) (M := M) g x)
             (hessianSec (I := I) cov
               (metricCov_smooth (I := I) (M := M) g) f hf x) := by
-    simpa only [cov, LeviCivita_eq_leviCivitaConnection, metricCov, RG, G] using
+    simpa only [cov, metricCov, RG, G] using
       divergence_ricGradVec (I := I) g hf x
   have hdivaG :
       divergence (I := I) cov (fun y : M => a y • G y) x =

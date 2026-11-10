@@ -28,8 +28,7 @@ theorem tendsto_LeviCivita_apply_of_tendsto_chartChristoffel
       (𝓝 (chartChristoffel g₀ α i j k (extChartAt I α x))))
     (v : TangentSpace I x) :
     Tendsto (fun t => (leviCivitaConnection (g t)) X x v) l (𝓝 ((leviCivitaConnection g₀) X x v)) := by
-  simp_rw [← LeviCivita_eq_leviCivitaConnection,
-    LeviCivita_chart_apply _ α hx hX v, chartLeviCivita_apply _ α X hx v,
+  simp_rw [leviCivitaConnection_chart_apply _ α hx hX v, chartLeviCivita_apply _ α X hx v,
     christoffelCorrection_apply]
   apply ((trivFromE (I := I) α x).continuous.tendsto _).comp
   apply tendsto_const_nhds.add
@@ -41,7 +40,7 @@ theorem tendsto_LeviCivita_apply_of_tendsto_chartChristoffel
   intro k _
   exact (tendsto_const_nhds.mul (hΓ i j k)).smul tendsto_const_nhds
 
-theorem LeviCivita_eq_zero_of_tendsto_chartChristoffel
+theorem leviCivitaConnection_eq_zero_of_tendsto_chartChristoffel
     {ι : Type*} {l : Filter ι} [l.NeBot] (g : ι → SmoothRiemannianMetric I M)
     (g₀ : SmoothRiemannianMetric I M) (α : M) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)

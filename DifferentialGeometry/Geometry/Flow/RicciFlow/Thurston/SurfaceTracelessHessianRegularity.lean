@@ -75,7 +75,7 @@ theorem tracelessHess_frameComp_contMDiffOn
     laplacian_levi_eq (S.family.metric p.1) (f p.1).contMDiff p.2
   rw [show (fun q => coordinateFrameAt (I := I) x₀ (n q) p.2) =
       frameTuple (coordinateFrameAt (I := I) x₀) p.2 n from rfl, hM p.1 hp.1,
-    tracelessHessAt_frameTuple, Pi.mul_apply, LeviCivita_eq_leviCivitaConnection, hlap,
+    tracelessHessAt_frameTuple, Pi.mul_apply, hlap,
     metricFlatModelInChart_component_of_mem (S.family.metric p.1) x₀ hx]
 
 theorem tracelessHess_iterCov_components_contMDiffOn

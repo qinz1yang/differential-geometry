@@ -28,7 +28,6 @@ open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 
 noncomputable section
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -334,7 +333,7 @@ theorem riemannOp_lift_one
       x' XT YT ZT =
     (liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' YT ZT • XT -
       (liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' XT ZT • YT
-  simpa only [LeviCivita_eq_leviCivitaConnection, one_smul] using
+  simpa only [one_smul] using
     riemannOp_of_rm
       (I := I)
       (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
@@ -404,7 +403,6 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
               (I := I) (proj (X := M) x')).symm w')
             ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm u')) := by
-    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
           (I := I)
           (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
@@ -475,7 +473,6 @@ theorem ricciTensor_lifted_natural (g : SmoothRiemannianMetric I M)
           (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' :=
     riemannOp_lifted_natural (I := I) (M := M) g x'
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' h_lifted h_base
-  simp only [LeviCivita_eq_leviCivitaConnection]
   simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,

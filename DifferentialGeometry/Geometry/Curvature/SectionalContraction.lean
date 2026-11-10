@@ -9,16 +9,6 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.SectionalContraction.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry
@@ -82,7 +72,6 @@ theorem sectionalCurvature_eq_riemann [I.Boundaryless] [T2Space M]
       g.inner p v (riemannOp (leviCivitaConnection g) p v w w) /
         (g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2) := by
   have hriem := riemannOp_eq_chartRiemannCLM_apply (g := g) (x := p) (v := v) (w := w) (u := w)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hriem
   rw [sectionalCurvature_def, sectionalCurvatureNumerator_eq_inner_chartRiemann,
     sectionalCurvatureDenominator_def, hriem]
 

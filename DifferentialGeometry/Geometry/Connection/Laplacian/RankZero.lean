@@ -31,10 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance {g : SmoothRiemannianMetric I M} :
-    ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-
 omit [SigmaCompactSpace M] in
 theorem tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -142,10 +138,6 @@ private theorem cov0SAlong_apply
   rfl
 
 variable [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-
-local instance (priority := 1000) {g : SmoothRiemannianMetric I M} :
-    ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
 
 private noncomputable def orthoFrameBasis
     (g : SmoothRiemannianMetric I M) (x : M) :

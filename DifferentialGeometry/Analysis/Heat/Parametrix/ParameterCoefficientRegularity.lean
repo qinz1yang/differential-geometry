@@ -103,7 +103,6 @@ theorem exists_heatParametrixCoefficientInTrivialization_compact_bound
   intro k K hK hKV
   have hΔ := contMDiffOn_laplacian_leviCivita_prod_of_isOpen (IP := I)
     (f := B.heatParametrixCoefficientInTrivialization e k) g hV (ha k)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hΔ
   obtain ⟨C₀, hC₀⟩ := hK.exists_bound_of_continuousOn ((ha k).continuousOn.mono hKV)
   obtain ⟨C₁, hC₁⟩ := hK.exists_bound_of_continuousOn (hΔ.continuousOn.mono hKV)
   refine ⟨max 0 (max C₀ C₁), le_max_left _ _, ?_⟩

@@ -38,15 +38,6 @@ theorem exists_orthonormal_basis_pullback (N : TopologicalSpace.Opens ℂ)
   rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
   simp only [Equiv.apply_eq_iff_eq]
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_GaussStabilityInequality
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 theorem stability_inequality_gauss (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
     {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
@@ -118,7 +109,6 @@ theorem stability_inequality_gauss (hdim : Module.finrank ℝ E = 3)
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) - φ q ^ 2 * _
     rw [hv]
     have hc' := hc
-    simp only [LeviCivita_eq_leviCivitaConnection] at hc'
     rw [hc']
     ring
   change Integrable (fun q : N =>

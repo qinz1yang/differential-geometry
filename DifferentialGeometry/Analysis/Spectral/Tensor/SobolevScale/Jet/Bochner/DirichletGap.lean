@@ -90,10 +90,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_b268dd2b (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_eq_tsum_l2Coeff_cross
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (A B : SmoothCcTensor g₀ 0 s) :
@@ -484,7 +480,6 @@ private lemma riemannianFiberNormSq_covGrad_eq_sum_frame_local
               (smoothOrthoFrame (I := I) g₀ b i b))) := by
   classical
   rw [covGrad_toSection_apply (I := I) (M := M) g₀ 0 (s + 1) V b]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame_rs (I := I) (M := M) g₀ 0 (s + 1) b
     (tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g₀)
       (fun y : M => V.toSection y) b)
@@ -495,7 +490,6 @@ private lemma riemannianFiberNormSq_covGrad_eq_sum_frame_local
     (tangentSpaceModelContinuousLinearEquiv (I := I) b
       (smoothOrthoFrame (I := I) g₀ b i b)),
     ContinuousLinearEquiv.symm_apply_apply]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_covDivergence_le_local

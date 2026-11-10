@@ -320,7 +320,6 @@ private theorem koszul2
     mvfderiv_const_mul I (2 : ℝ) hQZdiff] at hmaster
   simp only [smul_apply, smul_eq_mul] at hmaster
   rw [hLeib] at hmaster
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmaster hkW hkX hkY hkZ
   simp only [nabla4_eq_mcd3, nabla3_eq_mcd2, nabla2_eq_mcd1] at hmaster hkW hkX hkY hkZ
   simp only [field2_eq_mcd2] at hmaster
   simp only [field1_eq_mcd1] at hmaster
@@ -939,7 +938,7 @@ private theorem covStep2_diffStep_branch1
         + covDerivConnectionDifference (I := I) g₂ g₁ (fun z => W z) (fun z => V z)
             (covApply (leviCivitaConnection (I := I) g₂) (fun z => U z) (fun z => Vslots a z)) x := by
     rw [hσa, secondCovDerivConnectionDifference_apply]
-    simp only [covApply, LeviCivita_eq_leviCivitaConnection]
+    simp only [covApply]
     abel
   have hoff : (∑ b ∈ Finset.univ.erase a, (S x) (Function.update
         (Function.update (fun c : Fin s => Vslots c x) a
@@ -1093,8 +1092,7 @@ private theorem covStep2_diffStep_branch2
             ((leviCivitaConnection (I := I) g₂ (fun y : M => Vslots a y) x) (U x)))
             (V x) := by
     rw [covDerivConnectionDifference_eq]
-    simp only [covDerivDiff, covApply, hAsecdef, ContMDiffSection.coeFn_mk,
-      LeviCivita_eq_leviCivitaConnection]
+    simp only [covDerivDiff, covApply, hAsecdef, ContMDiffSection.coeFn_mk]
     abel
   have hρ0 : (fun y : M => (ρ (0 : Fin (s + 1))) y) = (fun y : M => W y) := by
     funext y

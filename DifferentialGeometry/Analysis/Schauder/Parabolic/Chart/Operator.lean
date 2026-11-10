@@ -352,7 +352,6 @@ theorem parabolicVariableMatrixLap_add_driftTerm_eq_laplacian_in_euclideanChart
       ((isOpen_extChartAt_target (I := I) alpha).mem_nhds hp)
   have hlap := laplacian_eq_chart_hessian_trace (I := I) (g p.time) alpha hu
     (euclideanChartPoint_mem_source (I := I) alpha p hp)
-  rw [LeviCivita_eq_leviCivitaConnection] at hlap
   rw [parabolicVariableMatrixLap_euclideanChartRepresentation (I := I) g alpha u p hcoord,
     parabolicDriftTerm_euclideanChartRepresentation (I := I) g alpha u p, hlap]
   simp_rw [chartHessianTensor_def, chartIteratedPartialDeriv_def,

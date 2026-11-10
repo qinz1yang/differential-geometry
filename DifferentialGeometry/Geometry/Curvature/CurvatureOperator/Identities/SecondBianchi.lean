@@ -445,7 +445,7 @@ theorem second_bianchi_levi_civita_metric
       + nablaCurvSec (leviCivitaConnection (I := I) g) Y Z X W x
       + nablaCurvSec (leviCivitaConnection (I := I) g) Z X Y W x = 0 :=
   second_bianchi_levi_civita (leviCivitaConnection (I := I) g)
-    (LeviCivita_torsion_eq_zero (I := I) g) hX hY hZ hW
+    (leviCivitaConnection_torsion_eq_zero (I := I) g) hX hY hZ hW
 
 end LeviCivitaSecondBianchi
 

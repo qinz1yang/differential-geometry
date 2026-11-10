@@ -292,7 +292,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
           (smoothOrthoFrame (I := I) g₀ x i x)) v))
   rw [tensorCovDerivAt_def] at hcov
   rw [unitModel_eq_toModel_unitEval_gen]
-  simpa only [LeviCivita_eq_leviCivitaConnection, ContinuousLinearEquiv.symm_apply_apply,
+  simpa only [ContinuousLinearEquiv.symm_apply_apply,
     Matrix.vecTail, Fin.cons_comp_succ, Fin.cons_zero] using hcov.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in

@@ -47,11 +47,6 @@ variable {D : RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
-local instance leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
 
 noncomputable def lRegularizedJacobiPair
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
@@ -85,14 +80,12 @@ private theorem lRegularized_curv_pair
   let g := S.base.metric (T - s ^ 2)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (leviCivitaConnection (I := I) g) ∞ :=
-    (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-      leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+    leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
   symm
   change metricRm04 (I := I) (M := M) g x (vec4 Y A A W) = _
   rw [metricRm04_apply,
     metricRm04At_eq_riemannCurvature04At,
     CovariantDerivative.riemannCurvature04At_apply_const]
-  rw [LeviCivita_eq_leviCivitaConnection]
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp
     (cov := leviCivitaConnection (I := I) g) (hcov := hcov)]
 
@@ -242,11 +235,9 @@ private theorem lRegularized_du_deriv
     beta (fun _ : Fin 1 ↦ W) 0 hbeta (fun _ ↦ hW)
   have hcovNew : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) ∞ :=
-    (LeviCivita_eq_leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) ▸
-      leviCivita_contMDiffCovariantDerivativeLocally
+    leviCivita_contMDiffCovariantDerivativeLocally
         (I := I) (S.base.metric (T - s ^ 2))
   convert h using 1
-  rw [LeviCivita_eq_leviCivitaConnection]
   rw [← hessianSec_apply (cov :=
     leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) (hcov := hcovNew)]
   congr 1

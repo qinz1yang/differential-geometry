@@ -11,16 +11,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_ConformalOperatorIncrement
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -154,7 +144,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
     have hb := abs_laplacian_le_of_parallel_unit_gradient g h u hu x ε hε hsmall hunit hparallel
     rw [hd] at hb
     norm_num only [Nat.cast_ofNat] at hb
-    simpa only [LeviCivita_eq_leviCivitaConnection] using hb
+    exact hb
   have hX : |hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2| ≤
       96 * ε * ‖c‖ ^ 2 := by
     have hb := abs_add_le (hessFun h u x N N) (-(laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2))

@@ -119,8 +119,7 @@ private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
     (fun x v _ => (curvatureOperatorReactionEndomorphism3_isPositive
       (hpos b ⟨hab.le, le_rfl⟩ x).toLinearMap).inner_nonneg_left v)
     (fun x => by
-      simpa only [cov, map_zero, add_zero,
-        DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using hevo x)
+      simpa only [cov, map_zero, add_zero] using hevo x)
     (Module.finrank ℝ (A b x₀).ker) hker
   intro x
   have hnull : ∀ v, (A b x).toLinearMap v = 0 →

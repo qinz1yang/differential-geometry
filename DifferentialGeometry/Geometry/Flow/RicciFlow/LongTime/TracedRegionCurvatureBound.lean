@@ -32,8 +32,8 @@ theorem ricci_le_of_rm {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace
     (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2) (w : TangentSpace ThreeModel z) :
     ricciTensor g z w w ≤ 3 * K * g.inner z w w := by
   have hKr (a b c : TangentSpace ThreeModel z) :
-      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) z a b c)
-        (riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) z a b c)) ≤
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_isContMDiff g) z a b c)
+        (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_isContMDiff g) z a b c)) ≤
         K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) * Real.sqrt (g.inner z c c) := by
     apply (Real.sqrt_le_iff).mpr
     refine ⟨by positivity, ?_⟩

@@ -53,8 +53,7 @@ theorem laplacian_le_of_metric_le_of_hessian_le_of_connectionDifference_le
       laplacian (I := I) (leviCivitaConnection (I := I) g₁) g₁ rho x =
         ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
           hessFun (I := I) g₁ rho x (basis i) (basis i) := by
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g₁,
-      lap_eq_hess_on (I := I) g₁ hU hrho hx,
+    rw [lap_eq_hess_on (I := I) g₁ hU hrho hx,
       metricTracePair0SAt_eq_sum_basis (I := I) g₁ basis
         (identityInvMetric
           (Idx := Fin (Module.finrank Real (TangentSpace I x))))

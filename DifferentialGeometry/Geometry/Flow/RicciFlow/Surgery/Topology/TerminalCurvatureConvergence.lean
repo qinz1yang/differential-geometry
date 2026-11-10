@@ -58,8 +58,8 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
       (𝓝[<] s) (𝓝 (metricRm04StandardAt L.metric x v w u z)) := by
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := ThreeModel) (L.metric)) ∞ := by
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
-      (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := ThreeModel) (L.metric))
+    exact
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := ThreeModel) (L.metric))
   let A := Real.sqrt (L.metric.inner x z z) *
       Real.sqrt (L.metric.inner x (riemannOp (cov := leviCivitaConnection L.metric) x v w u)
         (riemannOp (cov := leviCivitaConnection L.metric) x v w u)) +
@@ -99,7 +99,6 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
   have hb := metricRm04_difference_le_of_metricDerivNorm_le L.metric
     ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x hδ.le
     (by linarith only [hδ6]) hn hjet v w u z
-  simp only [LeviCivita_eq_leviCivitaConnection] at hb
   rw [Real.dist_eq]
   exact hb.trans_lt hδA
 

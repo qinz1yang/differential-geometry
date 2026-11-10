@@ -32,7 +32,7 @@ theorem christoffelSymbolInFrame_chartBasisVecFiber
   have hx' := chartLeviCivitaGoodSet_mem_baseSet hx
   let hframe := chartBasisVecFiber_isLocalFrame (I := I) α
   unfold christoffelSymbolInFrame
-  rw [LeviCivita_chartBasisVec_alpha_basis_apply g α i j hx]
+  rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply g α i j hx]
   change hframe.coeff k x _ = _
   have hcoeff (r : Fin (Module.finrank ℝ E)) :
       hframe.coeff k x (chartBasisVecFiber (I := I) α r x) =

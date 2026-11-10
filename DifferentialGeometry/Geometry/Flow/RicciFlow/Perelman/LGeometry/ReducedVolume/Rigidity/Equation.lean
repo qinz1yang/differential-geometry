@@ -61,7 +61,6 @@ private theorem lExpTrace_eq_laplacian_of_rm
   have hl := laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g
     (hAc.congr_of_eventuallyEq heq) hAc heq
   have hlh := lap_eq_hess_on g hU hA hyU
-  simp only [LeviCivita_eq_leviCivitaConnection] at hlh
   rw [hlc, hlh] at hl
   rw [lExpTrace_eq_branch S hS T x Z tau hdom hnconj]
   exact congrArg (fun r => r + S.scalar (T - tau) y) hl.symm

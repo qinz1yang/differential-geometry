@@ -48,11 +48,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private local instance (priority := 2000) (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
-
 private local instance tensor0SModelNormedSpace_local {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
   Tensor0SBundle.tensor0SModelNormedSpace s
@@ -283,7 +278,6 @@ theorem riemannOp_tensor0SCov_coframeS_eq_slotDerivation
     (riemannSec (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g))
       (fun b => X b) (fun b => W b) A x) u = _
   have hEval := riemannSec_tensor0SCov_apply_eval (I := I) g t X W A hA_smooth x u
-  simp only [LeviCivita_eq_leviCivitaConnection] at hEval
   rw [hEval]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)

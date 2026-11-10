@@ -23,13 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-local instance basisIdentity_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -159,7 +152,7 @@ lemma leviCivita_finset_sum_apply
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
+lemma leviCivitaConnection_chartBasisVec_secondCovDeriv [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (a b i : Fin (Module.finrank ℝ E))
     {Xa Xb Xi : Π b : M, TangentSpace I b} {U : Set M}
@@ -207,7 +200,7 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
         Filter.univ_mem hXi_ev
     rw [hcov_congr]
     rw [hXb_eq y hy]
-    rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g x b i hy_good]
+    rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g x b i hy_good]
   have hΓc_diff : ∀ m : Fin (Module.finrank ℝ E), MDiffAt (Γc m) x := by
     intro m
     have hΓ_cda : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g x b i m) (extChartAt I x x) :=
@@ -296,7 +289,7 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
     intro m
     have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
       self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
-    rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g x a m hx_good]
+    rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g x a m hx_good]
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [chartBasisVecFiber_self (I := I) x l]
   rw [Finset.sum_congr rfl (fun m _ => by
@@ -452,9 +445,9 @@ lemma riemannOp_chartBasis_eq_chartRiemannCLM_basis [I.Boundaryless]
   rw [mlieBracket_chartBasisVec_ext_self_eq_zero (I := I) x j k hXj_sm hXk_sm
     hU_open hxU hXj_eqU hXk_eqU]
   rw [ContinuousLinearMap.map_zero, sub_zero]
-  rw [LeviCivita_chartBasisVec_secondCovDeriv (I := I) g x j k i
+  rw [leviCivitaConnection_chartBasisVec_secondCovDeriv (I := I) g x j k i
     hXk_sm hXi_sm hU_open hxU hU_good hXj_eqU hXk_eqU hXi_eqU]
-  rw [LeviCivita_chartBasisVec_secondCovDeriv (I := I) g x k j i
+  rw [leviCivitaConnection_chartBasisVec_secondCovDeriv (I := I) g x k j i
     hXj_sm hXi_sm hU_open hxU hU_good hXk_eqU hXj_eqU hXi_eqU]
   rw [hXj_x, hXk_x, hXi_x, chartRiemannCLM_basis_apply]
   have hcoeff : ∀ l : Fin (Module.finrank ℝ E),

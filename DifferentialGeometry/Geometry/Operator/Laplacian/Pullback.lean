@@ -37,8 +37,8 @@ private theorem inner_cov_gradient_pullbackCross
     hf.comp x (Φ.contMDiff.contMDiffAt.of_le (by decide))
   have hg1 := (gradientFun_contMDiffAt_one h hcomp).mdifferentiableAt (by norm_num)
   have hg2 := (gradientFun_contMDiffAt_one g hf).mdifferentiableAt (by norm_num)
-  have hc1 := (LeviCivita_isMetricCompatible h).apply hg1 X.mdifferentiableAt v
-  have hc2 := (LeviCivita_isMetricCompatible g).apply hg2 Y.mdifferentiableAt (mfderiv I J Φ x v)
+  have hc1 := (leviCivitaConnection_isMetricCompatible h).apply hg1 X.mdifferentiableAt v
+  have hc2 := (leviCivitaConnection_isMetricCompatible g).apply hg2 Y.mdifferentiableAt (mfderiv I J Φ x v)
   have heq : (fun y => h.inner y (gradientFun h (f ∘ Φ) y) (X y)) =ᶠ[𝓝 x]
       (fun y => mfderiv J 𝓘(ℝ, ℝ) f (Φ y) (Y (Φ y))) := by
     have hfe : ∀ᶠ y in 𝓝 (Φ x), MDifferentiableAt J 𝓘(ℝ, ℝ) f y := by
@@ -70,8 +70,6 @@ private theorem inner_cov_gradient_pullbackCross
     exact metricCov_pullbackCross g Φ X x v
   have hY : Y (Φ x) = mfderiv I J Φ x (X x) := pushFwdSectionCross_apply_at_image Φ X x
   rw [hY] at hc2
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) h] at hc1
-  rw [LeviCivita_eq_leviCivitaConnection (I := J) g] at hc2
   rw [hconn] at hc1
   exact add_right_cancel (hc1.symm.trans (hdv'.trans hc2))
 

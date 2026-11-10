@@ -206,7 +206,7 @@ theorem chartChristoffelContraction_eq (x : Hyperboloid E) (v w : E) :
       -(riemannianMetric.inner x (spaceVectorField v x) (spaceVectorField w x)) • x.space := by
   let _ : T2Space (Hyperboloid E) := (spaceHomeomorph (E := E)).isEmbedding.t2Space
   have hx := self_mem_chartLeviCivitaGoodSet (I := 𝓘(ℝ, E)) x
-  have hc := LeviCivita_chart_apply (I := 𝓘(ℝ, E)) riemannianMetric x hx
+  have hc := leviCivitaConnection_chart_apply (I := 𝓘(ℝ, E)) riemannianMetric x hx
     (mdifferentiableAt_spaceVectorField x w) (spaceVectorField v x)
   rw [chartLeviCivita_apply (I := 𝓘(ℝ, E)) riemannianMetric x
     (spaceVectorField w) hx (spaceVectorField v x),

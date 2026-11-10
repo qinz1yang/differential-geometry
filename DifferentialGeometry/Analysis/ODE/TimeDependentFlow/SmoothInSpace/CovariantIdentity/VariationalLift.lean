@@ -68,7 +68,7 @@ theorem chartLeviCivita_flat_add_christoffel
   have hchart :
       (leviCivitaConnection (I := I) g).toFun X x v =
         chartLeviCivita (I := I) g α X x v :=
-    LeviCivita_chart_apply (I := I) g α hx hX v
+    leviCivitaConnection_chart_apply (I := I) g α hx hX v
   rw [hchart]
   rw [chartLeviCivita_apply (I := I) g α X hx v]
 

@@ -347,7 +347,6 @@ theorem covDerivConnectionDifference_g1_le
   have hkos := DifferentialGeometry.Geometry.Connection.connectionDifference_koszul_deriv
     (I := I) g₁ g₂ Wsec Xsec Ysec Zsec x
   rw [hAbr, hXx, hYx, hZx] at hkos
-  simp only [LeviCivita_eq_leviCivitaConnection] at hkos
   rw [nabla3_eq_mcd2 (I := I) g₁ g₂ Wsec x ![w, u, B],
     nabla3_eq_mcd2 (I := I) g₁ g₂ Wsec x ![u, w, B],
     nabla3_eq_mcd2 (I := I) g₁ g₂ Wsec x ![B, w, u], hWx] at hkos

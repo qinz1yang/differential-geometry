@@ -507,7 +507,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
         lRegularizedIndex (S i) T (fun r => f i (0, r))
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0)
           (fun r => lVelocity (I := ThreeModel) (fun u => f i (u • basis k, r)) 0) (a i) (b i) := by
-    simpa only [hmetricT, LeviCivita_eq_leviCivitaConnection] using hlap
+    simpa only [hmetricT] using hlap
   exact hlapPhysical.trans henergy
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -137,7 +137,6 @@ theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
     B.inv_contMDiffOn.continuousOn.isOpen_inter_preimage B.hom.open_target hU
   have hΔ := (contMDiffOn_laplacian_leviCivita g hV
     (B.contMDiffOn_heatParametrixCoefficientInCoordinates hU hstar hsub k)).continuousOn
-  simp only [LeviCivita_eq_leviCivitaConnection] at hΔ
   have hQ : ContinuousOn Q U := by
     apply (((contDiffOn_density B).continuousOn.mono hsub).div_const _).sqrt.mul
     apply hΔ.comp (B.hom.contMDiffOn.continuousOn.mono hsub)
@@ -150,7 +149,6 @@ theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
     simpa only [zero_smul] using hstar.smul_mem hx (le_refl (0 : ℝ)) zero_le_one)
   have hI := hasDerivAt_radialIntegral_smul k hU hstar hQ hx
   have h0 := hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one B (hsub hx) hzero
-  simp only [LeviCivita_eq_leviCivitaConnection] at h0
   have hd := h0.mul hI
   have heq : (fun t : ℝ => heatParametrixCoefficientInCoordinates g B.hom B.inv J (k + 1)
       (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t)) =ᶠ[𝓝 1]

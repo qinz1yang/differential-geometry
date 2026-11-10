@@ -138,7 +138,7 @@ private lemma conjCovFun_torsion_free
   have hPushX := pushforward_mdiffAt (I := I) Φ hX
   have hPushY := pushforward_mdiffAt (I := I) Φ hY
   have htor_g : (leviCivitaConnection (I := I) g).torsion = 0 :=
-    LeviCivita_torsion_eq_zero (I := I) g
+    leviCivitaConnection_torsion_eq_zero (I := I) g
   have hTF_g := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection (I := I) g)).mp
     htor_g hPushX hPushY
   have hpfX : Diffeomorph.pushforward Φ X (Φ x) = mfderiv I I (⇑Φ) x (X x) :=
@@ -250,7 +250,7 @@ private lemma conjCovFun_metric_compatible
             (Diffeomorph.pushforward Φ Z b')) ∘ (⇑Φ) from hfun_eq]
   rw [h_chain]
   have hMC_g : IsMetricCompatible (leviCivitaConnection (I := I) g) g :=
-    LeviCivita_isMetricCompatible (I := I) g
+    leviCivitaConnection_isMetricCompatible (I := I) g
   have hMC_at := hMC_g.apply hPushY hPushZ (mfderiv I I (⇑Φ) x v)
   change (mfderiv I 𝓘(ℝ) (fun b' : M => g.inner b'
         (Diffeomorph.pushforward Φ Y b') (Diffeomorph.pushforward Φ Z b')) (Φ x))
@@ -320,19 +320,19 @@ private lemma conjCovFun_eq_LeviCivita_pullback
       cov₂ B y (A y) - cov₂ A y (B y) = VectorField.mlieBracket I A B y := by
     intro A B y hA hB _
     exact (CovariantDerivative.torsion_eq_zero_iff _).mp
-      (LeviCivita_torsion_eq_zero (I := I) (Diffeomorph.pullbackMetric g Φ)) hA hB
+      (leviCivitaConnection_torsion_eq_zero (I := I) (Diffeomorph.pullbackMetric g Φ)) hA hB
   have hMC₁ : IsMetricCompatibleOn cov₁ (Diffeomorph.pullbackMetric g Φ)
       (Set.univ : Set M) := by
     intro A B y hA hB _ v
     exact conjCovFun_metric_compatible (I := I) g Φ hA hB v
   have hMC₂ : IsMetricCompatibleOn cov₂ (Diffeomorph.pullbackMetric g Φ)
       (Set.univ : Set M) := by
-    exact (LeviCivita_isMetricCompatible (I := I) (Diffeomorph.pullbackMetric g Φ))
+    exact (leviCivitaConnection_isMetricCompatible (I := I) (Diffeomorph.pullbackMetric g Φ))
   exact koszul_local_uniqueness (s := Set.univ) hTF₁ hTF₂ hMC₁ hMC₂ hX hY (Set.mem_univ _)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_covariantDerivative_pullback_pointwise
+theorem leviCivitaConnection_covariantDerivative_pullback_pointwise
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M)
     {X : ∀ y : M, TangentSpace I y} {x : M} (v : TangentSpace I x)
     (hX : MDifferentiableAt I I.tangent

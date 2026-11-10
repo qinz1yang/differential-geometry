@@ -162,8 +162,7 @@ lemma dim1_ricciOrderZeroRiemannCoeff_eq_zero (h1 : Module.finrank ℝ E = 1)
         (g₁.inner x) (DifferentialGeometry.Geometry.Curvature.riemannOp
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₁)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₁) ▸
-            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₁)) x
+          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₁)) x
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g₁ x a x)
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g₁ x b x))
@@ -177,12 +176,10 @@ lemma dim1_ricciOrderZeroRiemannCoeff_eq_zero (h1 : Module.finrank ℝ E = 1)
                 (I := I) g₁ x b x)] = 0 := by
       intro a b
       let : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₁).ContMDiffCovariantDerivative ∞ := by
-        exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₁) ▸
-          (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₁)
+        exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₁)
       rw [riemannOp_eq_zero_of_finrank_le_one
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g₁) h1.le]
       rw [map_zero, zero_apply, zero_mul]
-    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
     rw [Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => hz a b))]
     rw [Finset.sum_const, Finset.sum_const]
     simp only [smul_zero, mul_zero]

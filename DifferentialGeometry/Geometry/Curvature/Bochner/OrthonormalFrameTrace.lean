@@ -30,11 +30,6 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 section OrthonormalFrameTrace
 
 variable (g : SmoothRiemannianMetric I M) (x : M)
@@ -648,7 +643,7 @@ theorem smoothOrthoFrame_cov_skew
   have hBj_at : MDiffAt (T% (smoothOrthoFrame (I := I) g x j)) x :=
     (hBj x).mdifferentiableAt (by simp)
   have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hBi_at hBj_at v
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hBi_at hBj_at v
   have h_zero : (mfderiv I 𝓘(ℝ) (fun b : M =>
         g.inner b (smoothOrthoFrame (I := I) g x i b)
           (smoothOrthoFrame (I := I) g x j b)) x) v = 0 := by

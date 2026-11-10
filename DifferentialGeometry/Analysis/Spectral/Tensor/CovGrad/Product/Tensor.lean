@@ -35,10 +35,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_351cfb64 (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -971,7 +967,6 @@ private lemma toModel_tensor0SCovariantDerivative_factorUnitEval_frame
     (I := I) (M := M) g x s
     (factorUnitEval (I := I) g W) X hx_good
     (factorUnitEval_tensorSectionMDiffAt (I := I) g W x) hX_at]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

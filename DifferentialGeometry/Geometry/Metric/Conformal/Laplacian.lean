@@ -35,7 +35,7 @@ theorem divergence_conformalMetric
       (g.inner x (X x)).toLinearMap.smulRight (gradientFun g u x) := by
     ext v
     change leviCivitaConnection (conformalMetric g u) X x v = _
-    rw [LeviCivita_conformalMetric g u hX]
+    rw [leviCivitaConnection_conformalMetric g u hX]
     simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smulRight_apply,
       LinearMap.smul_apply, LinearMap.id_apply, ContinuousLinearMap.coe_coe]
     rw [g.symm x v (X x)]

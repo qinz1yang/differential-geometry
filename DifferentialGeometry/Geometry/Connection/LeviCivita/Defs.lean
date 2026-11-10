@@ -100,105 +100,14 @@ lemma chartLeviCivita_chart_overlap
       hTFα hTFβ hMCα hMCβ hX hY hxs
   simpa [hXx] using hloc
 
-def leviCivitaStitched (g : SmoothRiemannianMetric I M) :
-    (Π x : M, TangentSpace I x) →
-      (Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  fun σ x => chartLeviCivita (I := I) g x σ x
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma leviCivitaStitched_eq_chart
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {Y : Π x : M, TangentSpace I x} {x : M}
-    (hxα : x ∈ chartLeviCivitaGoodSet (I := I) α)
-    (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
-    leviCivitaStitched (I := I) g Y x v =
-      chartLeviCivita (I := I) g α Y x v := by
-  unfold leviCivitaStitched
-  exact chartLeviCivita_chart_overlap (I := I) g x α
-    (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)) hxα hY v
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma leviCivitaStitched_add_on_goodSet
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {σ σ' : Π x : M, TangentSpace I x} {x : M}
-    (hσ : MDiffAt (T% σ) x) (hσ' : MDiffAt (T% σ') x)
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    leviCivitaStitched (I := I) g (σ + σ') x =
-      leviCivitaStitched (I := I) g σ x + leviCivitaStitched (I := I) g σ' x := by
-  classical
-  have hsum_at : MDiffAt (T% (σ + σ')) x :=
-    mdifferentiableAt_add_section hσ hσ'
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [leviCivitaStitched_eq_chart (I := I) g α hx hsum_at v]
-  rw [(chartLeviCivita_isCovariantDerivativeOn (I := I) g α).add hσ hσ' hx]
-  rw [add_apply,
-      ← leviCivitaStitched_eq_chart (I := I) g α hx hσ v,
-      ← leviCivitaStitched_eq_chart (I := I) g α hx hσ' v]
-  rfl
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma leviCivitaStitched_leibniz_on_goodSet
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {σ : Π x : M, TangentSpace I x} {f : M → ℝ} {x : M}
-    (hσ : MDiffAt (T% σ) x) (hf : MDiffAt f x)
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    leviCivitaStitched (I := I) g (f • σ) x =
-      f x • leviCivitaStitched (I := I) g σ x +
-        (mvfderiv (I := I) f x).smulRight (σ x) := by
-  classical
-  have hsmul_at : MDiffAt (T% (f • σ)) x :=
-    hf.smul_section hσ
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [leviCivitaStitched_eq_chart (I := I) g α hx hsmul_at v]
-  rw [(chartLeviCivita_isCovariantDerivativeOn (I := I) g α).leibniz hσ hf hx]
-  rw [add_apply, smul_apply,
-      ContinuousLinearMap.smulRight_apply,
-      ← leviCivitaStitched_eq_chart (I := I) g α hx hσ v]
-  simp [add_apply, smul_apply,
-        ContinuousLinearMap.smulRight_apply]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma leviCivitaStitched_isCovariantDerivativeOn
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    IsCovariantDerivativeOn (V := (TangentSpace I : M → Type _)) E
-      (leviCivitaStitched (I := I) g) (chartLeviCivitaGoodSet (I := I) α) where
-  add hσ hσ' hx := leviCivitaStitched_add_on_goodSet (I := I) g α hσ hσ' hx
-  leibniz hσ hf hx := leviCivitaStitched_leibniz_on_goodSet (I := I) g α hσ hf hx
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma leviCivitaStitched_isCovariantDerivativeOn_univ
-    (g : SmoothRiemannianMetric I M) :
-    IsCovariantDerivativeOn (V := (TangentSpace I : M → Type _)) E
-      (leviCivitaStitched (I := I) g) Set.univ := by
-  classical
-  rw [← iUnion_chartLeviCivitaGoodSet (I := I) (M := M)]
-  exact IsCovariantDerivativeOn.iUnion (s := fun α => chartLeviCivitaGoodSet (I := I) α)
-    (fun α => leviCivitaStitched_isCovariantDerivativeOn (I := I) g α)
-
-def LeviCivita (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative I E (TangentSpace I : M → Type _) :=
-  leviCivitaConnection (I := I) g
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem LeviCivita_eq_leviCivitaConnection (g : SmoothRiemannianMetric I M) :
-    LeviCivita (I := I) g = leviCivitaConnection (I := I) g := rfl
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_chart_apply (g : SmoothRiemannianMetric I M) (α : M)
+theorem leviCivitaConnection_chart_apply (g : SmoothRiemannianMetric I M) (α : M)
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     {σ : Π x : M, TangentSpace I x} (hσ : MDiffAt (T% σ) x)
     (v : TangentSpace I x) :
-    (LeviCivita (I := I) g).toFun σ x v = chartLeviCivita (I := I) g α σ x v := by
+    (leviCivitaConnection (I := I) g).toFun σ x v = chartLeviCivita (I := I) g α σ x v := by
   classical
   obtain ⟨X, hXx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x v
@@ -237,39 +146,25 @@ theorem LeviCivita_chart_apply (g : SmoothRiemannianMetric I M) (α : M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_torsion_eq_zero (g : SmoothRiemannianMetric I M) :
-    (LeviCivita (I := I) g).torsion = 0 := by
+theorem leviCivitaConnection_torsion_eq_zero (g : SmoothRiemannianMetric I M) :
+    (leviCivitaConnection (I := I) g).torsion = 0 := by
   classical
   rw [CovariantDerivative.torsion_eq_zero_iff]
   intro X Y x hX hY
   have hx : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
-  rw [LeviCivita_chart_apply (I := I) g x hx hY (X x),
-      LeviCivita_chart_apply (I := I) g x hx hX (Y x)]
+  rw [leviCivitaConnection_chart_apply (I := I) g x hx hY (X x),
+      leviCivitaConnection_chart_apply (I := I) g x hx hX (Y x)]
   exact chartLeviCivita_torsion_free_on (I := I) g x hX hY hx
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_isMetricCompatible (g : SmoothRiemannianMetric I M) :
-    IsMetricCompatible (LeviCivita (I := I) g) g := by
-  classical
-  change IsMetricCompatibleOn (LeviCivita (I := I) g).toFun g Set.univ
-  rw [show (Set.univ : Set M) = ⋃ α : M, chartLeviCivitaGoodSet (I := I) α from
-    (iUnion_chartLeviCivitaGoodSet (I := I) (M := M)).symm]
-  refine IsMetricCompatibleOn.iUnion (s := fun α => chartLeviCivitaGoodSet (I := I) α) ?_
-  intro α Y Z x hY hZ hxα v
-  rw [LeviCivita_chart_apply (I := I) g α hxα hY v,
-      LeviCivita_chart_apply (I := I) g α hxα hZ v]
-  exact chartLeviCivita_isMetricCompatibleOn (I := I) g α hY hZ hxα v
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-lemma LeviCivita_section_contMDiffOn_univ (g : SmoothRiemannianMetric I M)
+lemma leviCivitaConnection_section_contMDiffOn_univ (g : SmoothRiemannianMetric I M)
     {σ : Π x : M, TangentSpace I x}
     (hσ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% σ) Set.univ) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M =>
-        (⟨x, (LeviCivita (I := I) g).toFun σ x⟩ :
+        (⟨x, (leviCivitaConnection (I := I) g).toFun σ x⟩ :
           TotalSpace (E →L[ℝ] E) (fun x : M =>
             TangentSpace I x →L[ℝ] TangentSpace I x))) Set.univ := by
   classical
@@ -296,25 +191,25 @@ lemma LeviCivita_section_contMDiffOn_univ (g : SmoothRiemannianMetric I M)
       exact h1.of_le h_le
     exact h2.mdifferentiableAt (by simp)
   have hfib :
-      (LeviCivita (I := I) g).toFun σ y = chartLeviCivita (I := I) g x σ y := by
+      (leviCivitaConnection (I := I) g).toFun σ y = chartLeviCivita (I := I) g x σ y := by
     apply ContinuousLinearMap.ext
     intro v
-    exact LeviCivita_chart_apply (I := I) g x hy hσ_at v
+    exact leviCivitaConnection_chart_apply (I := I) g x hy hσ_at v
   simp [hfib]
 
-instance LeviCivita_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (LeviCivita (I := I) g) ∞ where
+instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ where
   contMDiff :=
-    { contMDiff := fun hσ => LeviCivita_section_contMDiffOn_univ (I := I) g hσ }
+    { contMDiff := fun hσ => leviCivitaConnection_section_contMDiffOn_univ (I := I) g hσ }
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_unique (g : SmoothRiemannianMetric I M)
+theorem leviCivitaConnection_unique (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (htor : cov.torsion = 0) (hmc : IsMetricCompatible cov g)
     {σ : Π x : M, TangentSpace I x} {x : M} (hσ : MDiffAt (T% σ) x)
     (v : TangentSpace I x) :
-    cov.toFun σ x v = (LeviCivita (I := I) g).toFun σ x v := by
+    cov.toFun σ x v = (leviCivitaConnection (I := I) g).toFun σ x v := by
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   have hcov : cov.IsLeviCivitaConnection :=
     ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible cov g).1 hmc, htor⟩

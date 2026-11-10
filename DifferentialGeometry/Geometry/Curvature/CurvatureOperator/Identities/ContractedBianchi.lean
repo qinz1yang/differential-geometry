@@ -318,7 +318,6 @@ theorem orthonormal_frame_correction_sum_eq_zero
     intro i j
     simp only [ha_def, hB_def, hu_def]
     have hframe := smoothOrthoFrame_cov_skew (I := I) g x i j (X x)
-    simp only [LeviCivita_eq_leviCivitaConnection] at hframe
     rw [hframe, g.symm x (smoothOrthoFrame (I := I) g x i x) _]
   have hriemann_smul : ∀ (c : ℝ) (j i : Fin (Module.finrank ℝ E)),
       g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (c • B j) (V x) (W x)) (B i) =
@@ -435,7 +434,7 @@ theorem nablaRicci_eq_frame_trace_nablaCurvSec
     rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
     refine Finset.sum_congr rfl ?_
     intro i _
-    have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
+    have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
       ((hSsm i x).mdifferentiableAt (by simp)) ((hBsm i x).mdifferentiableAt (by simp)) (X x)
     exact hmc
   have hdecomp : ∀ i, cov.toFun (S i) x (X x) =
@@ -551,7 +550,6 @@ theorem ricci_orthonormal_frame_correction_eq_zero
     intro i j
     simp only [ha_def, hB_def, hu_def]
     have hframe := smoothOrthoFrame_cov_skew (I := I) g x i j (X x)
-    simp only [LeviCivita_eq_leviCivitaConnection] at hframe
     rw [hframe, g.symm x (smoothOrthoFrame (I := I) g x i x) _]
   have hRsymm : ∀ i j, Rm j i = Rm i j := by
     intro i j
@@ -669,8 +667,7 @@ theorem nablaCurvSec_antisymm23
     nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x =
       - nablaCurvSec (leviCivitaConnection (I := I) g) X Z Y W x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
   classical
   set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [nablaCurvSec_def, nablaCurvSec_def]
@@ -753,9 +750,8 @@ theorem nablaCurvSec_metric_antisymm45
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov Y Z W b) (U b)) x) (X x) from rfl,
     show mvfderiv (I := I) (fun b => g.inner b (riemannSec cov Y Z U b) (W b)) x (X x) =
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov Y Z U b) (W b)) x) (X x) from rfl,
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRWat hUat (X x),
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRUat hWat (X x)] at hmf0
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmf0
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRWat hUat (X x),
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRUat hWat (X x)] at hmf0
   have hexpand : ∀ {T : Π b : M, TangentSpace I b}
       (hT : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% T)),
       cov.toFun (fun b => riemannSec cov Y Z T b) x (X x) =
@@ -878,9 +874,8 @@ theorem nablaCurvSec_inner_pair_symm
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov Y Z W b) (U b)) x) (X x) from rfl,
     show mvfderiv (I := I) (fun b => g.inner b (riemannSec cov W U Y b) (Z b)) x (X x) =
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov W U Y b) (Z b)) x) (X x) from rfl,
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRYZWat hUat (X x),
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRWUYat hZat (X x)] at hmf0
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmf0
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRYZWat hUat (X x),
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRWUYat hZat (X x)] at hmf0
   have hexpand : ∀ {A B C : Π b : M, TangentSpace I b}
       (_hA : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% A))
       (_hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B))

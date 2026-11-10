@@ -224,8 +224,7 @@ theorem scalar_laplacian_continuousOn_of_joint_metric :
   refine (hlocal.congr ?_).mono (fun q hq => ⟨hq.1.1,hq.2.2⟩)
   intro q hq
   simp only [Function.comp_apply]
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g q.1),
-    laplacian_eq_chart_hessian_trace (g q.1) α (metricScalar_smooth (g q.1))
+  rw [laplacian_eq_chart_hessian_trace (g q.1) α (metricScalar_smooth (g q.1))
     (chartLeviCivitaGoodSet_mem_chartAt_source hq.2)]
   simp only [chartHessianTensor_def,chartIteratedPartialDeriv_def,chartInvGramOnE_def]
   rw [(extChartAt I α).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source hq.2)]

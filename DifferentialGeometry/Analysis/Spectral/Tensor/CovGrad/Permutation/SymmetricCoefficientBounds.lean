@@ -78,12 +78,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_23792010
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 private lemma real_le_of_sq_le_mul {c A : ℝ} (hA : 0 ≤ A) (h : c ^ 2 ≤ A * A) :
     c ≤ A := by
   nlinarith [h, hA, sq_nonneg (c - A), sq_nonneg (c + A)]

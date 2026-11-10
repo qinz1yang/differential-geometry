@@ -112,7 +112,6 @@ theorem covDerivLift_unit (g : SmoothRiemannianMetric I M)
         (leviCivitaConnection (I := I) g) X T x := by
     have hunit := covDeriv_unit_eval_eq (I := I) (M := M) g s
       (ccLift0S (I := I) g T).toSection x (X x)
-    simp only [LeviCivita_eq_leviCivitaConnection] at hunit
     rw [hunit]
     rw [hsec]
     exact (nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g s X T x).symm

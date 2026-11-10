@@ -73,12 +73,6 @@ universe u
 
 local notation "Ec" => (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)
 
-local instance (P : TopologicalSpace.Opens CuspHalfSpace) [T2Space P]
-    [BoundarylessManifold halfCollarModel P]
-    (g : SmoothRiemannianMetric halfCollarModel P) :
-    (leviCivitaConnection g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 private theorem cuspCurv_finrank : (Module.finrank ℝ Ec : ℝ) = 3 := by
   simp [Module.finrank_prod]
 

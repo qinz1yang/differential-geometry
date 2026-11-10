@@ -33,10 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance MetricCompatibility.Commutation.SecondOrder.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -322,7 +318,6 @@ lemma covGrad_covDeriv_innerSlot_secondOrder_eq_abstract
         (fun z : M => S.toSection z) y) = (fun y : M => σ y) from
     funext (fun y => (hσapp y).symm)]
   rw [covDeriv_unit_eval_eq (I := I) (M := M) g s σ x (w x)]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [show (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from σ y)
         (unitZeroSec (I := I) (M := M) y)) =
       (fun y : M => nab.toFun (covApply nab B V) y (B y) - nab.toFun V y
@@ -375,7 +370,6 @@ lemma curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
     (Vfield := B) (Y := w) (x := y)
     ((contMDiff_curried_unitGradFieldCovariantTensor (I := I) (M := M) g s S y).mdifferentiableAt (by simp))
     ((hB y).mdifferentiableAt (by simp)) ((hw y).mdifferentiableAt (by simp))
-  simp only [LeviCivita_eq_leviCivitaConnection] at hcurl
   rw [hcurl]
   rw [curriedSection_unitGradFieldCovariantTensor_eq_covApply_abstract (I := I) (M := M) g s S w]
   rw [curriedSection_unitGradFieldCovariantTensor_apply (I := I) (M := M) g s S y

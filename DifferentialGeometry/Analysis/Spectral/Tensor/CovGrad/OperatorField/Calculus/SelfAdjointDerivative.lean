@@ -44,7 +44,7 @@ theorem endoCovariantDerivative_g0_self_adjoint
     apply (@_root_.CovariantDerivative.isMetricCompatible_iff
       E _ _ H _ I M _ _ E _ _ (TangentSpace I) _ tangentNorm _ _ (leviCivitaConnection g₀) _ _ _ _ _).mpr
     intro y X Y Z _ hY hZ
-    exact (LeviCivita_isMetricCompatible g₀).apply hY hZ (X y)
+    exact (leviCivitaConnection_isMetricCompatible g₀).apply hY hZ (X y)
   exact @HomConnectionGen.homBundleCovariantDerivativeGen_isSymmetric_of_eventually
     E _ _ _ H _ I M _ _ _ _ E _ _ _ (TangentSpace I) _ tangentNorm _ _ _ _ _
     (leviCivitaConnection g₀) hmetric Λ x (Filter.Eventually.of_forall hΛ) v a b

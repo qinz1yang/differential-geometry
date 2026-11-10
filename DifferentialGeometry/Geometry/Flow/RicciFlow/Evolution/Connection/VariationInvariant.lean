@@ -262,8 +262,7 @@ private theorem connectionDifference_metric_zero_self
   have h2 := congrArg
     (fun A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x =>
       A u w) h
-  simpa [LeviCivita_eq_leviCivitaConnection,
-    DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] using h2
+  simpa [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] using h2
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] in

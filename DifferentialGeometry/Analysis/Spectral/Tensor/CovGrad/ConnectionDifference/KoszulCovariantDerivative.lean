@@ -57,10 +57,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance instLCContMDiffAux_ad448c4a (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 def bilinEvalFn (V : Π b : M, Tensor0SSpace 2 I b)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
   fun b => Tensor0SSpace.eval (V b) (Fin.cons (Y b) ![Z b])
@@ -116,13 +112,11 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
     (I := I) (M := M) g₀ 1 V hV Y v ![Z x]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 0 W₁ hW₁_mdiff Z v (fun i => Fin.elim0 i)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel1 hpeel2
   have hbase : Tensor0SSpace.eval
       ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)).toFun
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x v)
       (fun i => Fin.elim0 i) =
       directionalDeriv (I := I) (bilinEvalFn (I := I) (M := M) V Y Z) x v := by
-    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x v]
     rw [show (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) =
@@ -281,7 +275,6 @@ theorem covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub
         (Y := fun b => Y b) (Z := fun b => Z b) Y.mdifferentiableAt Z.mdifferentiableAt,
       metricDiffCovDeriv_eq_metricCovDeriv (I := I) g₁' g₀
         (Y := fun b => Y b) (Z := fun b => Z b) Y.mdifferentiableAt Z.mdifferentiableAt]
-  simp only [LeviCivita_eq_leviCivitaConnection]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

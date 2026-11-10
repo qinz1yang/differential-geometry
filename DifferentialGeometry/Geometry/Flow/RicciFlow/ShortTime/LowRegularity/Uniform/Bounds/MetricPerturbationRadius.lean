@@ -35,12 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := I) g)
-
 structure MetricPerturbationRealizationParameters where
   threshold : ℝ
   radius : ℝ
@@ -162,7 +156,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.CheegerGromovCompactness
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 theorem exists_uniform_metricPerturbationRadius
     (hDim : Module.finrank ℝ E = 3)

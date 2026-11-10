@@ -157,11 +157,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle G W] [VectorBundle ℝ G W] [ContMDiffVectorBundle ∞ G W I]
   [IsContMDiffRiemannianBundle I ∞ G W]
 
-private local instance instContMDiffCovariantDerivativeLeviCivitaConnection
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] in
 private theorem pullback_leviCivita_contMDiff
     (g : SmoothRiemannianMetric I M)

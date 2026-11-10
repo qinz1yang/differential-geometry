@@ -238,10 +238,9 @@ theorem leviCivita_lift_tangent_section
   have hsLiftMD :=
     (liftTangentSection (I := I) (M := M) s).mdifferentiableAt (x := x)
   have hsMD := s.mdifferentiableAt (x := proj x)
-  have hLift := LeviCivita_chart_apply (I := I)
+  have hLift := leviCivitaConnection_chart_apply (I := I)
     (liftedMetric (I := I) g) x hgoodLift hsLiftMD v
-  have hBase := LeviCivita_chart_apply (I := I) g (proj x) hgoodBase hsMD vBase
-  rw [LeviCivita_eq_leviCivitaConnection] at hLift hBase
+  have hBase := leviCivitaConnection_chart_apply (I := I) g (proj x) hgoodBase hsMD vBase
   rw [hLift, hBase]
   rw [chartLeviCivita_apply (I := I) (liftedMetric (I := I) g) x
       (liftTangentSection (I := I) (M := M) s) hgoodLift v,

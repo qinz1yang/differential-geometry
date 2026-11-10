@@ -29,10 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 variable [CompleteSpace E]
 
-local instance instLCContMDiffAux_00f01b75 (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 def endoCovariantDerivative (g : SmoothRiemannianMetric I M) :
     CovariantDerivative I (E →L[ℝ] E)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
@@ -223,7 +219,6 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
       (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) := hslot x (w x)
   rw [← hw, ← hY,
     tensorCovDerivAt_def (I := I) (M := M) g (s + 1) (s + 1) SIΛ x v]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hHL_SI, map_sub, sub_apply]
   rw [show (⇑w : ∀ z : M, Tensor0SSpace (s + 1) I z) = (fun z : M => w z) from rfl]
   rw [eq_sub_of_add_eq hCL_U.symm]

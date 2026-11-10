@@ -13,16 +13,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_ChartGramRegularity
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Set Bundle Manifold
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -77,7 +67,7 @@ private theorem metricRm04_coord_eq
     fin_cases k <;> rfl
   rw [hvec, metricRm04At_eq_riemannCurvature04At,
     CovariantDerivative.riemannCurvature04At_apply_const,
-    connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := 𝓘(ℝ, E)) (cov := LeviCivita (I := 𝓘(ℝ, E)) g) (hcov := hcov),
+    connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := 𝓘(ℝ, E)) (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) (hcov := hcov),
     riemannOp_chartBasisVec_alpha_eq (I := 𝓘(ℝ, E)) g x₀ (idx 2) (idx 0) (idx 1) hx, map_sum]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [map_smul, smul_eq_mul, ← chartGramMatrix_apply]

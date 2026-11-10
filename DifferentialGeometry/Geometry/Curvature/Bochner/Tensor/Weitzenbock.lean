@@ -28,7 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

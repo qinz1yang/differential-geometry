@@ -116,8 +116,6 @@ private theorem leviCivita_difference_eq_sum
     rw [christoffelSymbolDifferenceInFrame_eq_sub _ _ _ _ i j k
       (chartBasisVec_alpha_mdifferentiableAt (I := I) x j
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x))),
-      ← LeviCivita_eq_leviCivitaConnection (I := I) g,
-      ← LeviCivita_eq_leviCivitaConnection (I := I) g₀,
       christoffelSymbolInFrame_chartBasisVecFiber g x
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)),
       christoffelSymbolInFrame_chartBasisVecFiber g₀ x

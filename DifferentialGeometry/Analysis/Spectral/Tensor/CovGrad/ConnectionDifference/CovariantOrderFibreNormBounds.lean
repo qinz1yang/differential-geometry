@@ -89,10 +89,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance instLCContMDiffAux_b8835ce3 (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
@@ -604,7 +600,6 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
     funext b
     rw [diffSec]
     rfl
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hdiffSec_x, ← hgradD_def]
   have hcovApplyZ : covApply (leviCivitaConnection (I := I) g₀) (fun b => X b) (fun b => Z b) x = gradZ := by
     rw [covApply_apply, hgradZ_def]
@@ -672,9 +667,7 @@ private theorem endoCov_sharpFlatRaiseField_apply
           (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) x v =
         (leviCivitaConnection (I := I) g₀).toFun
           (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) x v from rfl]
-    try simp only [LeviCivita_eq_leviCivitaConnection] at *
     rw [hopv, hB]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hsplit]
   have hΛx : (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ x) gradY =
       inverseMetricSharpFib (I := I) g₀ x (g0FlatCLM (I := I) g₁ x gradY) := by
@@ -712,7 +705,6 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
   rw [map_sub, sub_apply, hA, hBb]
   have hθmd : MDiffAtCotangent (I := I) θ x := mdiffAtCotangent_cotangentToCLM_g0FlatCLM (I := I) g₁ Y x
   have hsplit := cotangentCov_leviCivita_connectionDifference (I := I) g₀ g₁ hθmd v z
-  try simp only [LeviCivita_eq_leviCivitaConnection] at hsplit
   have hflatθ : θ = metricFlat (I := I) g₁ (fun b => Y b) := by
     funext b
     apply ContinuousLinearMap.ext
@@ -735,7 +727,6 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
     have hstep : ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) z =
         ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun θ x v) z
           + θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) := by linarith [hsplit]
-    try simp only [LeviCivita_eq_leviCivitaConnection] at *
     rw [hstep, hdual, hθval]
   rw [hcg0]
   have hconnY : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) v = gradY₁ - gradY₀ := by

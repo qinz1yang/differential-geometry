@@ -18,15 +18,6 @@ open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tens
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
-local instance UhlenbeckBlockEvolution.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
@@ -107,7 +98,6 @@ private theorem tensor0S_hasDerivAt_laplacian_of_pullback
     (φ t) hφ g (leviCivitaConnection g) k ((A t).contMDiff x |>.of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField g (A t) x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
   rw [hbase] at hlap
   have hlap' : rawBundleConnLap g
       ((CovariantDerivative.pullbackFiberwiseLinearEquiv

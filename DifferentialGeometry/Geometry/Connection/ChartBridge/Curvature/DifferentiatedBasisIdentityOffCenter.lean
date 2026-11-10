@@ -30,13 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance differentiatedBasisIdentityOffCenter_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def nablaChartRiemannCoeff (g : SmoothRiemannianMetric I M) (α : M)
@@ -259,7 +252,7 @@ private lemma nablaCurvSec_chartBasisVec_alpha_leadingTerm
           chartChristoffel (I := I) g α p m l (extChartAt I α x) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
     intro m
-    rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g α p m hx]
+    rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g α p m hx]
   rw [Finset.sum_congr rfl (fun m _ => by rw [hder m, hRc_x m, hinner m])]
   set e : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun l => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x with he_def
@@ -336,7 +329,7 @@ private lemma covApply_chartFrame_value
     cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hXq_diff hchart_q_diff
       Filter.univ_mem hXq_ev
   rw [hcov_congr, hXp_eq x hxU]
-  rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g α p q hx]
+  rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g α p q hx]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

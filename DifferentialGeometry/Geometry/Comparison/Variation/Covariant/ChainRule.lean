@@ -147,7 +147,7 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) =
       chartLeviCivita (I := I) g α X (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) := by
-    exact LeviCivita_chart_apply (I := I) g α hgood hX
+    exact leviCivitaConnection_chart_apply (I := I) g α hgood hX
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
   have hLC' : chartLeviCivita (I := I) g α X (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) =
@@ -265,8 +265,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
   have hXmd : MDiffAt (T% (fun y => X y)) α := hX
   rw [show (leviCivitaConnection (I := I) g) X (γ r₀) ((mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ))
         = (leviCivitaConnection (I := I) g).toFun X α v from rfl]
-  have hchart := LeviCivita_chart_apply (I := I) g α hgood hXmd v
-  rw [LeviCivita_eq_leviCivitaConnection] at hchart
+  have hchart := leviCivitaConnection_chart_apply (I := I) g α hgood hXmd v
   rw [hchart]
   rw [chartLeviCivita_apply (I := I) g α X hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]

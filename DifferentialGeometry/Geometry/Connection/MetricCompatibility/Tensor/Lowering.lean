@@ -29,11 +29,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-local instance MetricCompatibility.Tensor.Lowering.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)] [T2Space M]
   [BoundarylessManifold I M] in
@@ -561,7 +556,7 @@ lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
           simp only [NormedSpace.fromTangentSpace]
           rfl
         rw [hext]
-        exact (LeviCivita_isMetricCompatible (I := I) g).apply hY0_mdiff hYw_mdiff v
+        exact (leviCivitaConnection_isMetricCompatible (I := I) g).apply hY0_mdiff hYw_mdiff v
       have hconsw : Fin.cons (w 0) (Fin.tail w) = w := Fin.cons_self_tail w
       rw [show ((tensor0SCovariantDerivative I M (r + 1) (leviCivitaConnection (I := I) g)
             (metricFormFun (I := I) (M := M) g (r + 1) Y) x v)).toModel w =

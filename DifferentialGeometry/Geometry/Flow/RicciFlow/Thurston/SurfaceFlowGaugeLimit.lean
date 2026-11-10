@@ -1069,7 +1069,6 @@ theorem ΔG_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < 
   rw [← h1, ← h2, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
   have h3 := laplacian_pullbackCross (scaleMetric c hc g) ψ (f := ⇑u) (x := x)
     (u.contMDiff.contMDiffAt.of_le (by decide))
-  simp only [LeviCivita_eq_leviCivitaConnection] at h3
   change laplacian (leviCivitaConnection (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) ψ))
       (Diffeomorph.pullbackMetricCross (scaleMetric c hc g) ψ) (⇑u ∘ ⇑ψ) x = _
   rw [h3]

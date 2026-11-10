@@ -350,11 +350,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-local instance (priority := 2000) (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
-
 abbrev Slotwise.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
     (fun b => TotalSpace.mk' (Tensor0SModel s ℝ E)
@@ -373,8 +368,7 @@ def nablaTensor0SCurv
     (A : Π b : M, Tensor0SSpace s I b) (x : M) : Tensor0SSpace s I x :=
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ (@LeviCivita_isContMDiff E _ _ _ H _ I M _ _ _ (by assumption) (by assumption) g)
+      (leviCivitaConnection (I := I) g) ∞ :=(@leviCivitaConnection_isContMDiff E _ _ _ H _ I M _ _ _ (by assumption) (by assumption) g)
   nablaRiemannSec (leviCivitaConnection (I := I) g)
     (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
     (fun b => X b) (fun b => Y b) (fun b => Z b) A x
@@ -411,7 +405,7 @@ private lemma riemannSec_tensor0SCov_zero_raw_eq_zero
     riemannSec (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)) P Q A x = 0 := by
   have hz := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     (ContMDiffSection.mk P hP) (ContMDiffSection.mk Q hQ) A hA x
-  simpa only [LeviCivita_eq_leviCivitaConnection, ContMDiffSection.coeFn_mk] using hz
+  simpa only [ContMDiffSection.coeFn_mk] using hz
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -426,7 +420,7 @@ theorem nablaTensor0SCurv_zero_eq_zero
       (fun b => Y b) (fun b => Z b) A b) = (0 : Π b : M, Tensor0SSpace 0 I b) := by
     funext b
     have hz := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g Y Z A hA b
-    simpa only [LeviCivita_eq_leviCivitaConnection, Pi.zero_apply] using hz
+    simpa only [Pi.zero_apply] using hz
   rw [hzero_sec]
   have hlead : (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)).toFun
       (0 : Π b : M, Tensor0SSpace 0 I b) x (X x) = 0 := by
@@ -463,7 +457,6 @@ lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
   have hCovCurry := tensor0S_curry_tensor0SCov_succ_eq_tangentHomTensorCovariantDerivative
     (I := I) (M := M) g s
   have hCurvCurry := tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s
-  simp only [LeviCivita_eq_leviCivitaConnection] at hCovCurry hCurvCurry
   have hA1 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ((∞ : WithTop ℕ∞) + 1)
       (fun b => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
         (E := fun z : M => Tensor0SSpace (s + 1) I z) b (A b)) := by

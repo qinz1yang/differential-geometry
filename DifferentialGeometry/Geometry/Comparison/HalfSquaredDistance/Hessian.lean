@@ -119,7 +119,7 @@ theorem halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
   rw [hessFun_eq_cov_local (I := I) g hS hsmooth hq v w]
   have hcov' := hcov
   simp only [gradient_eq_gradFun] at hcov'
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g, hcov']
+  rw [hcov']
 
 end Comparison
 end Geometry

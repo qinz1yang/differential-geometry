@@ -26,12 +26,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-local instance (P : TopologicalSpace.Opens CuspHalfSpace) [T2Space P]
-    [BoundarylessManifold halfCollarModel P]
-    (g : SmoothRiemannianMetric halfCollarModel P) :
-    (leviCivitaConnection g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 private theorem exists_same_carrier_pullback_metric
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     (H : HyperbolicCusp)

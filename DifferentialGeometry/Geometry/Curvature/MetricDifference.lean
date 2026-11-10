@@ -112,15 +112,6 @@ private theorem metric_inner_difference_le
     Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     metricVectorNorm, mul_assoc] using ht
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_MetricDifference
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem riemannOp_difference_eq
     (g h : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
@@ -151,7 +142,7 @@ private theorem riemannOp_difference_eq
   have hg := riemannOp_apply_smooth (leviCivitaConnection (I := I) g) hV hW hU (x := x)
   have hh := riemannOp_apply_smooth (leviCivitaConnection (I := I) h) hV hW hU (x := x)
   have hd := riemannSec_difference (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) h)
-    hV hW hU (LeviCivita_torsion_eq_zero g) x
+    hV hW hU (leviCivitaConnection_torsion_eq_zero g) x
   simp only [smoothExtensionTangent_eq] at hg hh
   rw [← hg, ← hh] at hd
   have hc : riemannOp (cov := leviCivitaConnection (I := I) h) x v w u =
@@ -167,7 +158,7 @@ private theorem riemannOp_difference_eq
             (CovariantDerivative.difference (leviCivitaConnection (I := I) h)
               (leviCivitaConnection (I := I) g) x u v) w) := by
     simpa only [covDerivConnectionDifference, diffSec,
-      smoothExtensionTangent_eq, V, W, U, LeviCivita_eq_leviCivitaConnection] using hd
+      smoothExtensionTangent_eq, V, W, U] using hd
   rw [hc]
   dsimp only [V, W, U]
   abel

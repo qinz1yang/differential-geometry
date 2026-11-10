@@ -27,11 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
 
-local instance [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M) :
-    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative
-      ((⊤ : ℕ∞) : WithTop ℕ∞) :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 omit [SigmaCompactSpace M] in
 theorem ricci_nonneg_of_sec
     (g : SmoothRiemannianMetric I M) (x : M)

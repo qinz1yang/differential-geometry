@@ -59,7 +59,7 @@ private lemma chartE_section_repr_linExt_eventuallyEq_const_at
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_covApply_linExt_firstLayer_pointwise
+private lemma leviCivitaConnection_covApply_linExt_firstLayer_pointwise
     (g : SmoothRiemannianMetric I M) (x₀ : M) (w v : TangentSpace I x₀)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) x₀)
     (hb1 : (linExtBump (I := I) x₀ : M → ℝ) =ᶠ[𝓝 b] (fun _ => (1 : ℝ))) :
@@ -75,8 +75,7 @@ private lemma LeviCivita_covApply_linExt_firstLayer_pointwise
   have hconst := chartE_section_repr_linExt_eventuallyEq_const_at (I := I) x₀ w hb1 hbbase
   have hWat : MDiffAt (T% (linearExtensionTangent (I := I) x₀ w)) b :=
     (linearExtensionTangent_smooth (I := I) x₀ w).mdifferentiableAt (by norm_num)
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply (I := I) g x₀ hb hWat
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hb hWat
     (linearExtensionTangent (I := I) x₀ v b)]
   rw [chartLeviCivita_apply (I := I) g x₀ (linearExtensionTangent (I := I) x₀ w) hb
     (linearExtensionTangent (I := I) x₀ v b)]
@@ -159,7 +158,7 @@ private lemma chartE_section_repr_covApply_linExt_eventuallyEq
     filter_upwards [hW₀_open.mem_nhds hy_W₀] with c hc using hW₀_sub hc
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
-  rw [LeviCivita_covApply_linExt_firstLayer_pointwise (I := I) g x₀ w v hy_good hb1]
+  rw [leviCivitaConnection_covApply_linExt_firstLayer_pointwise (I := I) g x₀ w v hy_good hb1]
   rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase]
   rw [christoffelCorrection_apply (I := I) g x₀ b (tangentCoord (I := I) x₀ w)
     (linearExtensionTangent (I := I) x₀ v b)]
@@ -416,7 +415,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_isContMDiff (I := I) g
+    leviCivitaConnection_isContMDiff (I := I) g
   set B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
   set Γ := chartChristoffel (I := I) g x₀
   set c := extChartAt I x₀ x₀
@@ -443,8 +442,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   have hLv_x₀ : linearExtensionTangent (I := I) x₀ v x₀ = v :=
     linearExtensionTangent_eq (I := I) x₀ v
   rw [hLv_x₀]
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at v]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hx₀_good hS_at v]
   rw [chartLeviCivita_apply (I := I) g x₀ S hx₀_good v]
   rw [trivToE_self_apply (I := I) x₀ v]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ v]
@@ -648,8 +646,7 @@ theorem covApply_polyCoordExtensionTangent_basepoint_eq
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)
   have hMDiff : MDiffAt (T% (polyCoordExtensionTangent (I := I) x₀ P)) x₀ :=
     (polyCoordExtensionTangent_smooth (I := I) x₀ hP).mdifferentiableAt (by norm_num)
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply (I := I) g x₀ hself hMDiff u]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hself hMDiff u]
   rw [chartLeviCivita_apply (I := I) g x₀ (polyCoordExtensionTangent (I := I) x₀ P) hself u]
   have hfd :
       fderiv ℝ (chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P)
@@ -668,7 +665,7 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
+private lemma leviCivitaConnection_covApply_polyCoordExt_firstLayer_pointwise
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) x₀)
@@ -691,8 +688,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
   have hb_source : b ∈ φ.source := chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
   have hCat : MDiffAt (T% (polyCoordExtensionTangent (I := I) x₀ P)) b :=
     (polyCoordExtensionTangent_smooth (I := I) x₀ hP).mdifferentiableAt (by norm_num)
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply (I := I) g x₀ hb hCat (linearExtensionTangent (I := I) x₀ u b)]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hb hCat (linearExtensionTangent (I := I) x₀ u b)]
   rw [chartLeviCivita_apply (I := I) g x₀ (polyCoordExtensionTangent (I := I) x₀ P) hb
     (linearExtensionTangent (I := I) x₀ u b)]
   have hev :
@@ -803,7 +799,7 @@ private lemma chartE_section_repr_covApply_polyCoordExt_eventuallyEq
   have hφb : φ b = y := by rw [hb_def, φ.right_inv hy_target]
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
-  rw [LeviCivita_covApply_polyCoordExt_firstLayer_pointwise (I := I) g x₀ hP u hy_good hb1]
+  rw [leviCivitaConnection_covApply_polyCoordExt_firstLayer_pointwise (I := I) g x₀ hP u hy_good hb1]
   have hbbase : b ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hy_good
   rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase]
@@ -847,7 +843,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_isContMDiff (I := I) g
+    leviCivitaConnection_isContMDiff (I := I) g
   set φ := extChartAt I x₀ with hφ_def
   set c := extChartAt I x₀ x₀ with hc_def
   set S : Π b : M, TangentSpace I b :=
@@ -867,8 +863,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
   have hx₀source_ext : x₀ ∈ φ.source := by
     rw [hφ_def, extChartAt_source_eq_chartAt_source]; exact mem_chart_source H x₀
   have hev := chartE_section_repr_covApply_polyCoordExt_eventuallyEq (I := I) g x₀ hP u
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at u]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hx₀_good hS_at u]
   rw [chartLeviCivita_apply (I := I) g x₀ S hx₀_good u]
   rw [trivToE_self_apply (I := I) x₀ u]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ u]
@@ -1515,7 +1510,7 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_isContMDiff (I := I) g
+    leviCivitaConnection_isContMDiff (I := I) g
   obtain ⟨C, hC_sm, hC_x, hC_grad, hC_hess⟩ :=
     exists_linExtJetCancellingCorrection (I := I) g x₀ v
   refine ⟨fun b => linearExtensionTangent (I := I) x₀ v b + C b, ?_, ?_, ?_, ?_⟩
@@ -1586,7 +1581,7 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_isContMDiff (I := I) g
+    leviCivitaConnection_isContMDiff (I := I) g
   set Z : Π b : M, TangentSpace I b := linearExtensionTangent (I := I) x₀ (Y x₀) with hZ_def
   have hZ_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z) :=
     linearExtensionTangent_smooth (I := I) x₀ (Y x₀)
@@ -1622,7 +1617,7 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
           (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) x
           ((leviCivitaConnection (I := I) g).toFun W x)) := by
       rw [← contMDiffOn_univ]
-      refine LeviCivita_section_contMDiffOn_univ (I := I) g ?_
+      refine leviCivitaConnection_section_contMDiffOn_univ (I := I) g ?_
       rw [ENat.coe_top_add_one]
       exact hW.contMDiffOn
     set τ : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x⟯ :=

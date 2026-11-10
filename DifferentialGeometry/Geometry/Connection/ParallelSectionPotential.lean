@@ -132,7 +132,7 @@ theorem totalNabla0SFun_metricTensorField_eq_zero
   rw [← hvec, totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H) (I := I)
     (M := M) 2 (leviCivitaConnection (I := I) g) Ufield (metricTensorField (I := I) g) x ![v, w]]
   have hzero := nabla_metric_zero (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnection (I := I) g) g (LeviCivita_isMetricCompatible (I := I) g) Ufield x
+    (leviCivitaConnection (I := I) g) g (leviCivitaConnection_isMetricCompatible (I := I) g) Ufield x
   rw [hzero]
   simp
 
@@ -165,8 +165,7 @@ theorem exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
   change ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta y) (q 0) (q 1) -
       ((cotangentCov (leviCivitaConnection (I := I) g)).toFun theta y) (q 1) (q 0) +
       theta y ((((leviCivitaConnection (I := I) g).torsion y) (q 0)) (q 1)) = 0
-  have htor := LeviCivita_torsion_eq_zero (I := I) g
-  rw [LeviCivita_eq_leviCivitaConnection] at htor
+  have htor := leviCivitaConnection_torsion_eq_zero (I := I) g
   rw [htor]
   have h0 := hcov (q 0)
   have h1 := hcov (q 1)
@@ -194,6 +193,6 @@ theorem isClosed_parallelTwoTensor_dual_of_parallel_section
     exact cotangentCov_parallelTwoTensor_dual_eq_zero g hb
       (U := Set.univ) (fun y _ => hX y) htheta hform (Set.mem_univ x) u
   exact DifferentialForm.isClosed_of_cotangentCov_eq_zero_of_torsion_eq_zero
-    (leviCivitaConnection (I := I) g) theta hform hcov (LeviCivita_torsion_eq_zero (I := I) g)
+    (leviCivitaConnection (I := I) g) theta hform hcov (leviCivitaConnection_torsion_eq_zero (I := I) g)
 
 end DifferentialGeometry.Geometry.Connection

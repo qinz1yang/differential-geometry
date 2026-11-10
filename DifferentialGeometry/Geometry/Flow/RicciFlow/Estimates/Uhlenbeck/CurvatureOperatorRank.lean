@@ -31,12 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-local instance instContMDiffCovariantDerivativeLeviCivitaConnectionRank
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
-  rw [← LeviCivita_eq_leviCivitaConnection]
-  infer_instance
-
 private theorem curvature_pullback_hasDerivAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)

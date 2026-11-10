@@ -35,15 +35,6 @@ theorem inner_restrictOpen (g : SmoothRiemannianMetric I M) (U : TopologicalSpac
       (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
   rw [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciRestriction
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 theorem riemannOp_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (u v w : TangentSpace I x) :
@@ -111,15 +102,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [IsManifold I 1 M] [IsManifold I 2 M]
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciRestriction_2
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 omit [IsManifold I 2 M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -181,7 +163,6 @@ theorem ricciTensor_restrictOpen
     ricciTensor_eq_orthonormal_trace (I := I) (M := M) g (x : M)
       (mfderiv I I (Subtype.val : U → M) x v)
       (mfderiv I I (Subtype.val : U → M) x w) Bf hBf]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   have hstdU :
       metricRm04StandardAt (I := I) (M := U) (g.restrictOpen (I := I) U) x (BU i) v w (BU i) =

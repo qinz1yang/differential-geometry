@@ -28,7 +28,7 @@ private theorem abstractHessian_contMDiff_section
         x (abstractHessian g ρ x)) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection g) ∞ :=
     { contMDiff :=
-        { contMDiff := fun hσ => LeviCivita_section_contMDiffOn_univ g hσ } }
+        { contMDiff := fun hσ => leviCivitaConnection_section_contMDiffOn_univ g hσ } }
   apply contMDiff_continuousLinearMap_section_of_apply
     (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
     (φ := fun x => abstractHessian g ρ x)

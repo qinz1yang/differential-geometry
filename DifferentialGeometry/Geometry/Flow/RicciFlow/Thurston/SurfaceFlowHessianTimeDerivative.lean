@@ -113,7 +113,7 @@ theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
       hessianSec (leviCivitaConnection g) (hcov g) u hu x
         (vec2 v w) = hessFun g u x v w := fun g u hu =>
     hessianSec_metricCov_eq_hessFun g hu x v w
-  simp only [LeviCivita_eq_leviCivitaConnection, hconv] at h
+  simp only [hconv] at h
   rw [Tensor0SSpace.sub_apply, hconv] at h
   convert h using 1
   have hcomp := bilinearCovectorComp_apply (leviCivitaVariation S.family.metric t x)

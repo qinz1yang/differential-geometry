@@ -134,7 +134,7 @@ private theorem christoffelSymbolInFrame_eq_chartChristoffel [I.Boundaryless]
       _ = ∑ l : Fin (Module.finrank Real E),
             chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
               chartBasisVecFiber (I := I) alpha l x :=
-        LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g alpha i j hx
+        leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g alpha i j hx
       _ = ∑ l : Fin (Module.finrank Real E),
             chartChristoffel (I := I) g alpha i j l (extChartAt I alpha x) •
               frame l x := by

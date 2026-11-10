@@ -51,10 +51,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_b41b1b02 (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -112,7 +108,6 @@ private lemma covDeriv_one_eq_dualToCotangent_cotangentCov
           (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
             (fun y : M => w y) x v0) u from rfl]
   rw [← hYx]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hbridge, hpair]
   simp only [add_sub_cancel_right, ContinuousLinearMap.coe_coe]
 
@@ -129,9 +124,7 @@ private lemma covDeriv_sharp_field_eq (g₀ : SmoothRiemannianMetric I M)
       inverseMetricSharpFib (I := I) g₀ x
         (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => w y) x v0) := by
-  simp only [← LeviCivita_eq_leviCivitaConnection]
   rw [inverseMetricSharpField_covGrad_eq_zero (I := I) g₀ (fun y : M => w y) hsharp v0]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [covDeriv_one_eq_dualToCotangent_cotangentCov (I := I) (M := M) g₀ w x v0]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -194,7 +187,6 @@ theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetr
   have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) 1 (s + 1)
     (leviCivitaConnection (I := I) g₀) (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection w x
       v0
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hHL]
   have hfun : (fun y : M => (show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection y) (w y)) =
@@ -213,10 +205,8 @@ theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetr
               v0)) := by
     exact hraise_apply x _
   rw [hfun]
-  simp only [← LeviCivita_eq_leviCivitaConnection]
   rw [tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M) g₀ (s + 1)
     Wsec hWsec_at Ysharp v0]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hτD]
   rw [show (fun y : M => Ysharp y) =
       (fun y : M => inverseMetricSharpFib (I := I) g₀ y (w y)) from funext hYsharp_app]

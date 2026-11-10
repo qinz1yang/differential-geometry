@@ -464,7 +464,6 @@ theorem continuousOn_laplacian_of_joint_scalar [I.Boundaryless] [T2Space M]
     have htrace := laplacian_eq_chart_hessian_trace (I := I) (g q.1) α
       (slice_contMDiff (I := I) hρ hq.1)
       (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq.2)
-    simp only [LeviCivita_eq_leviCivitaConnection] at htrace
     rw [htrace]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def,
       chartInvGramOnE_def]

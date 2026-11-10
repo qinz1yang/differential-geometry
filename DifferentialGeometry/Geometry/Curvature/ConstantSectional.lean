@@ -12,17 +12,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_ConstantSectional
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
@@ -109,9 +98,9 @@ theorem riemannOp_eq_of_constant_sectional_numerator
       K • (g.inner x v w • u - g.inner x u w • v) := by
   apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro z
-  change g.inner x (riemannOp (LeviCivita (I := I) g) x u v w) z =
+  change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x u v w) z =
     g.inner x (K • (g.inner x v w • u - g.inner x u w • v)) z
-  rw [g.symm x (riemannOp (LeviCivita (I := I) g) x u v w) z,
+  rw [g.symm x (riemannOp (leviCivitaConnection (I := I) g) x u v w) z,
     ← metricRm04StandardAt_eq_inner_riemannOp,
     metricRm04StandardAt_eq_of_constant_sectional_numerator g x K hsec]
   simp only [map_smul, smul_apply, map_sub, sub_apply, smul_eq_mul]

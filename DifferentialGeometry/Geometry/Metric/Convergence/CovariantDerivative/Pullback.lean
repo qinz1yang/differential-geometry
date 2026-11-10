@@ -527,7 +527,6 @@ theorem ricciSection_eq_ricciTensor
   rw [DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection_apply]
   exact metricRicciAt_apply_eq_ricciTensor (I := I) g x v w
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [BoundarylessManifold I N] in
@@ -541,7 +540,7 @@ theorem metricRm04StandardAt_eq_inner_riemannOp
         = riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl,
     riemannCurvature04At_apply_const]
   have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-    LeviCivita_isContMDiff g
+    leviCivitaConnection_isContMDiff g
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z
@@ -570,7 +569,6 @@ theorem ricciTensor_pullback
       ricciTensor_eq_orthonormal_trace (I := I) g (Φ x)
         (mfderiv I I (Φ : M → N) x v) (mfderiv I I (Φ : M → N) x w)
         (fun i => mfderiv I I (Φ : M → N) x (B i)) hB']
-  simp only [LeviCivita_eq_leviCivitaConnection]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [(Diffeomorph.pullbackMetric (I := I) g Φ).symm x
         (riemannOp (cov := leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ))

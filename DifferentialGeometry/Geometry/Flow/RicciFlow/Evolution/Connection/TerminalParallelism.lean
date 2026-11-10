@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem LeviCivita_eq_zero_right_endpoint
+theorem leviCivitaConnection_eq_zero_right_endpoint
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B KShi : ℝ} (hab : a < b)
@@ -39,7 +39,7 @@ theorem LeviCivita_eq_zero_right_endpoint
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source, extChartAt_source]
     exact hchart hx
-  apply LeviCivita_eq_zero_of_tendsto_chartChristoffel
+  apply leviCivitaConnection_eq_zero_of_tendsto_chartChristoffel
     (fun t => S.family.metric t) (S.family.metric b) α hxgood hX _ hparallel v
   intro i j k
   exact (tendstoUniformlyOn_chartChristoffel_right_endpoint S hS R α hab hcarrier

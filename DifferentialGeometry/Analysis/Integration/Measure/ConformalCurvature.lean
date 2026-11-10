@@ -111,10 +111,10 @@ private theorem integral_scalarCurv_mul_divergence_conformalMetric
         mvfderiv I (u : M → Real) x (X x) at h
     have h1 : divergence (leviCivitaConnection (conformalMetric g u)) X.toFun x =
         divergenceG (conformalMetric g u) X x := by
-      simpa only [LeviCivita_eq_leviCivitaConnection] using
+      exact
         divergence_levi_eq (conformalMetric g u) X x
     have h2 : divergence (leviCivitaConnection g) X.toFun x = divergenceG g X x := by
-      simpa only [LeviCivita_eq_leviCivitaConnection] using divergence_levi_eq g X x
+      exact divergence_levi_eq g X x
     rw [h1, h2] at h
     have hd : d x = divergenceG g X x := rfl
     have ha : a x = mfderiv I 𝓘(ℝ, ℝ) (u : M → ℝ) x (X x) := rfl

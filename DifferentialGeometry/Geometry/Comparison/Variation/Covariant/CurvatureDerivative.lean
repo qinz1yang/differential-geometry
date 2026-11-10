@@ -28,7 +28,6 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]

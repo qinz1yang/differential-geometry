@@ -51,11 +51,11 @@ private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x n l := by
   classical
   have : CovariantDerivative.ContMDiffCovariantDerivative
-      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := LeviCivita_isContMDiff (I := I) g₂
+      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := leviCivitaConnection_isContMDiff (I := I) g₂
   have hlevi : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
-      (LeviCivita_isContMDiff (I := I) g₂)
+    exact
+      (leviCivitaConnection_isContMDiff (I := I) g₂)
   have hriem :
       riemannOp (cov := leviCivitaConnection (I := I) g₂) x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
@@ -64,7 +64,7 @@ private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
         ∑ l : Fin (Module.finrank ℝ E),
           chartRiemannTensor (I := I) g₂ α i j k l (extChartAt I α x) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       riemannOp_chartBasisVec_alpha_eq (I := I) g₂ α i j k hx
   rw [CovariantDerivative.riemannCurvature04At_apply_const,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g₂)

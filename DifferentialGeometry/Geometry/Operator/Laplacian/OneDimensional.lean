@@ -80,7 +80,7 @@ private theorem gradientFun_eq_smul_lineField
   rw [toR_mfderiv_real_apply, hv]
   field_simp [(ha t).ne']
 
-private theorem LeviCivita_lineField
+private theorem leviCivitaConnection_lineField
     (g : SmoothRiemannianMetric 𝓘(ℝ) ℝ) (a : ℝ → ℝ)
     (hg : ∀ t (v w : TangentSpace 𝓘(ℝ) t),
       g.inner t v w = a t * toR v * toR w)
@@ -88,14 +88,13 @@ private theorem LeviCivita_lineField
     (leviCivitaConnection g) lineField t v =
       ((2 * a t)⁻¹ * (d% a t) v) • lineField t := by
   have hq := lineField_inner_eq g a hg
-  have h := (LeviCivita_isMetricCompatible g).covariantDerivative_eq_smul_of_finrank_eq_one
+  have h := (leviCivitaConnection_isMetricCompatible g).covariantDerivative_eq_smul_of_finrank_eq_one
     (E := ℝ) (M := ℝ) (I := 𝓘(ℝ)) (Module.finrank_self ℝ)
     lineField.mdifferentiableAt (lineField_ne_zero t) v
   have hq' : (fun y => g.inner y (lineField y) (lineField y)) = a := lineField_inner_eq g a hg
   rw [hq'] at h
   have hqa : g.inner t (lineField t) (lineField t) = a t := congrFun hq' t
   rw [hqa] at h
-  rw [LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ)) g] at h
   rw [h]
   congr 1
   change toR (mfderiv 𝓘(ℝ) 𝓘(ℝ) a t v) / (2 * a t) =
@@ -114,7 +113,7 @@ private theorem divergence_smul_lineField
     apply ContinuousLinearMap.ext
     intro v
     rw [ContinuousLinearMap.smulRight_apply]
-    rw [LeviCivita_lineField g a hg ha t v]
+    rw [leviCivitaConnection_lineField g a hg ha t v]
     change ((2 * a t)⁻¹ * (d% a t) v) • lineField t =
       (((2 * a t)⁻¹ • (d% a t)) v) • lineField t
     rw [smul_apply, smul_eq_mul]

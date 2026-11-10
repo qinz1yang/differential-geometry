@@ -100,7 +100,7 @@ theorem leviCivita_lineUnitField (t : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) t) :
   let g := DifferentialGeometry.euclideanMetric (E := ℝ)
   have hY : MDiffAt (T% (lineUnitField : (t : ℝ) → TangentSpace 𝓘(ℝ, ℝ) t)) t :=
     lineUnitField.mdifferentiableAt
-  have hmetric := (LeviCivita_isMetricCompatible (I := 𝓘(ℝ, ℝ)) g).apply hY hY v
+  have hmetric := (leviCivitaConnection_isMetricCompatible (I := 𝓘(ℝ, ℝ)) g).apply hY hY v
   have hconst : (fun b : ℝ => g.inner b (lineUnitField b) (lineUnitField b)) =
       fun b => (1 : ℝ) := by
     funext b

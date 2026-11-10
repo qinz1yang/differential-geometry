@@ -50,7 +50,6 @@ theorem covariantDerivative_gradient_eq_zero_of_harmonic_of_isLocalMax
           (fun y => -normGradSqFun (I := I) g f y) x =
           -ΔG (I := I) g ⟨normGradSqFun (I := I) g f, hsmooth⟩ x := by
         have hlevi := laplacian_levi_eq (I := I) g hsmooth.neg x
-        rw [LeviCivita_eq_leviCivitaConnection] at hlevi
         rw [hlevi]
         exact Δ_g_neg (I := I) g hsmooth (x := x)
       linarith

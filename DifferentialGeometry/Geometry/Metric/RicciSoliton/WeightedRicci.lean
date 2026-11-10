@@ -88,7 +88,6 @@ theorem gradientRicciSoliton_nablaHess_eq_neg_nablaRic
         fun y : M => gradFun (I := I) g f y by
       funext y
       exact gradient_eq_gradFun (I := I) g f y]
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
     rw [← hessFun_eq_cov_local (I := I) g isOpen_univ
       f.contMDiff.contMDiffOn (mem_univ x)]
     simpa [add_comm] using h x (slots 0) (slots 1)
@@ -619,7 +618,6 @@ private theorem gradientRicciSoliton_cov_grad
     g.inner x ((σ / 2 : Real) • X - ricEndoRaisedFib (I := I) g x X) Y
   have hsol := h x X Y
   rw [hessFun_eq_cov_grad (I := I) g f.contMDiff x X Y] at hsol
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hsol
   rw [← inner_ricEndoRaisedFib (I := I) (M := M) g x X Y] at hsol
   rw [map_sub, map_smul]
   change g.inner x
@@ -1294,7 +1292,7 @@ theorem gradientRicciSoliton_weightedRoughLaplacian_ricci
         fin_cases a <;> rfl]
   rw [hbridge]
   rw [hsum]
-  simpa [LeviCivita_eq_leviCivitaConnection, metricRicciAt_apply_eq_ricciTensor] using hc
+  simpa [metricRicciAt_apply_eq_ricciTensor] using hc
 
 omit [SigmaCompactSpace M] in
 theorem gradientRicciSoliton_weightedLaplacian_ricci_norm_sq
@@ -1325,7 +1323,6 @@ theorem gradientRicciSoliton_weightedLaplacian_ricci_norm_sq
     (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   have hnorm := Operator.weightedLaplacian_normSq0S
     (I := I) (M := M) g f Ric x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hnorm
   have hric := gradientRicciSoliton_weightedRoughLaplacian_ricci
     (I := I) (M := M) h x
   change weightedLaplacian (I := I) g f

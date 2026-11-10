@@ -30,7 +30,6 @@ variable [T2Space M] [BoundarylessManifold I M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-attribute [local instance] leviCivitaConnection_isContMDiff
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem leibniz_inner
@@ -45,7 +44,7 @@ theorem leibniz_inner
   classical
   have hV_at : MDiffAt (T% V) x := (hV x).mdifferentiableAt (by simp)
   have hW_at : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
-  exact (LeviCivita_isMetricCompatible (I := I) g).apply hV_at hW_at X
+  exact (leviCivitaConnection_isMetricCompatible (I := I) g).apply hV_at hW_at X
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem leibniz_inner_globally (g : SmoothRiemannianMetric I M)
@@ -450,7 +449,7 @@ theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
   have hP_at : MDiffAt (T% P) x := (hP_smooth x).mdifferentiableAt (by simp)
   have hV_at : MDiffAt (T% V) x := (hV x).mdifferentiableAt (by simp)
   have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hP_at hV_at (Y x)
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hP_at hV_at (Y x)
   have h_mvfderiv_eq :
       mvfderiv (I := I) (fun b : M => g.inner b
         ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) x (Y x) =
@@ -861,10 +860,10 @@ private lemma heart_per_summand_swap [I.Boundaryless]
     covApply_mdifferentiableAt_local (cov := cov) hW_at
       (by simpa using hGf_smooth)
   have hmc_QW :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hQ_at hW_at (B x)
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hQ_at hW_at (B x)
   have hmc_PB :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hP_at hB_at (B x)
-  rw [LeviCivita_eq_leviCivitaConnection, ← hcov] at hmc_QW hmc_PB
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hP_at hB_at (B x)
+  rw [← hcov] at hmc_QW hmc_PB
   have hHess_section : (fun b : M => g.inner b (Q b) (W b)) =
       (fun b : M => g.inner b (P b) (B b)) := by
     have h := inner_cov_gradFun_symm_globally (I := I) g hf
@@ -953,7 +952,7 @@ private lemma heart_per_summand_riemann_form
   have hB_at : MDiffAt (T% B) x := (hB_smooth x).mdifferentiableAt (by simp)
   have hW_at : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
   have hriem :=
-    LeviCivita_riemannSec_torsionFree_form (I := I) g
+    leviCivitaConnection_riemannSec_torsionFree_form (I := I) g
       (X := B) (Y := W) (Z := Gf) (x := x) hB_at hW_at
   have hriem' :
       riemannSec cov B W Gf x =
@@ -1031,7 +1030,7 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
     covApply_mdifferentiableAt_local (cov := cov) hB_at
       (by simpa using hGf_smooth)
   have hmc_QB :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hQ_at hB_at (W x)
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hQ_at hB_at (W x)
   have h_QB_section : (fun b : M => g.inner b (Q b) (B b)) =
       (fun b : M => abstractHessian (I := I) g f b (B b) (B b)) := by
     funext b
@@ -1083,7 +1082,7 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
     rw [show v = Xv x from hXv_eq.symm]
     have hHess := inner_cov_gradFun_eq_abstractHessian (I := I) g hf
       (X := Xv) (Y := B) (x := x) hB_smooth
-    rw [LeviCivita_eq_leviCivitaConnection, ← hcov, ← hGf_def] at hHess
+    rw [← hcov, ← hGf_def] at hHess
     rw [hHess]
     exact (abstractHessian_symm (I := I) g (hf.contMDiffAt.of_le (by simp)) (Xv x) (B x))
   rw [h_Hess_BcovBW] at h_LCQW_B
@@ -1102,7 +1101,6 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
   have hW_eq : W x = w := smoothExtensionTangent_eq x w
   rw [show w = W x from hW_eq.symm]
   rw [connLaplacian_grad_inner (I := I) g x]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [show ∑ i : Fin (Module.finrank ℝ E),
         (g.inner x ((leviCivitaConnection (I := I) g).toFun
                     (covApply (leviCivitaConnection (I := I) g)

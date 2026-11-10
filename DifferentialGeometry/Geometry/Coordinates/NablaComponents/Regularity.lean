@@ -103,7 +103,7 @@ private lemma local_chr_eq_chart
       _ = ∑ l : Fin (Module.finrank Real E),
             chartChristoffel (I := I) g α i j l (extChartAt I α x) •
               chartBasisVecFiber (I := I) α l x :=
-        LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g α i j hx
+        leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g α i j hx
       _ = ∑ l : Fin (Module.finrank Real E),
             chartChristoffel (I := I) g α i j l (extChartAt I α x) •
               frame l x := by

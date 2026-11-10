@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -61,7 +60,6 @@ private theorem riemannOp_le_of_curvDerivNorm_zero
   have hbound := curv_apply_le (I := I) (M := M) g 0 x
     (vec4 (I := I) X Y Z R)
   rw [curvZero_apply] at hbound
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbound
   rw [abs_of_nonneg hRR] at hbound
   have hprod :
       (∏ a : Fin 4,

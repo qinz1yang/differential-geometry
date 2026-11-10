@@ -32,10 +32,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance (g : SmoothRiemannianMetric I M) :
-    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 open DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
@@ -146,7 +142,6 @@ theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
           change k.val + 1 = l.val + 1 at hval
           omega
   rw [ricciTensor_eq_orthonormal_trace (I := I) g x X X B hB_orth]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   have hsum_split :
       ∑ i : Fin (Module.finrank ℝ E),
           g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =
@@ -546,7 +541,7 @@ theorem sum_index_form_integrand_eval
         rw [smul_eq_mul]
       rw [hR2, h_gp]
       ring
-    simp only [indexFormIntegrand, LeviCivita_eq_leviCivitaConnection]
+    simp only [indexFormIntegrand]
     rw [h_ndV, h_V_val, h_inner_ND, h_inner_R]
   have h_sum_split :
       ∑ i : Fin (Module.finrank ℝ E - 1),

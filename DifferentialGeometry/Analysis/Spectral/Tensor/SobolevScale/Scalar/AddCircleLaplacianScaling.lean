@@ -77,8 +77,7 @@ private theorem laplacian_scaleMetric_flatMetric_eq_deriv
           (x : AddCircle (1 : ℝ)) :=
         laplacian_scaleMetric a ha (leviCivitaConnection flatMetric) flatMetric hgrad
     _ = a⁻¹ * deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
-        rw [← LeviCivita_eq_leviCivitaConnection flatMetric,
-          laplacian_flatMetric_coe (f := f)
+        rw [laplacian_flatMetric_coe (f := f)
           (hf.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) x]
 
 theorem rawTensorConnLapSmooth_scaleMetric_flatMetric

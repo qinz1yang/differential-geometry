@@ -239,8 +239,7 @@ theorem covApply_linearExtensionTangent_basepoint_eq
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hMDiff : MDiffAt (T% (linearExtensionTangent (I := I) x w)) x :=
     (linearExtensionTangent_smooth (I := I) x w).mdifferentiableAt (by norm_num)
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply (I := I) g x hself hMDiff v]
+  rw [leviCivitaConnection_chart_apply (I := I) g x hself hMDiff v]
   rw [chartLeviCivita_apply (I := I) g x (linearExtensionTangent (I := I) x w) hself v]
   rw [fderiv_chartE_section_repr_linearExtensionTangent_eq_zero (I := I) x w]
   have hreprx : chartESectionRepr (I := I) x (linearExtensionTangent (I := I) x w) x =

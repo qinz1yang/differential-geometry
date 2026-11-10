@@ -1022,7 +1022,6 @@ theorem branchHess_eq_covDeriv_endpoint
   refine hhess.trans ?_
   have hpair' := hpair
   simp only [gradient_eq_gradFun] at hpair'
-  rw [Connection.LeviCivita_eq_leviCivitaConnection]
   rw [hpair']
   have hroot_ne : Real.sqrt (g.inner p u u) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.2 hu_pos)

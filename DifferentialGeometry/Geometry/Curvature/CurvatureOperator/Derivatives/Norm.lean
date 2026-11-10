@@ -117,7 +117,7 @@ theorem curvZero_apply
       CovariantDerivative.ContMDiffCovariantDerivative
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g) ∞ :=
-    DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
       (I := I) (M := M) g
   rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
     (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)

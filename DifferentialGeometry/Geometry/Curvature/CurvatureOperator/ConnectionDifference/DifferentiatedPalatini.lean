@@ -155,7 +155,7 @@ private theorem palSec_eq_rhs
   funext p
   have htor :
       (leviCivitaConnection (I := I) gB).torsion = 0 :=
-    LeviCivita_torsion_eq_zero (I := I) gB
+    leviCivitaConnection_torsion_eq_zero (I := I) gB
   have hpal := riemannSec_difference
     (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
     hX hY hZ htor p
@@ -175,11 +175,9 @@ private theorem palQuad_smooth
     ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (palQuad (I := I) gB g₀ (fun p => X p) (fun p => Y p) (fun p => Z p))) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) gB) ∞ :=
-    LeviCivita_eq_leviCivitaConnection (I := I) gB ▸ LeviCivita_isContMDiff (I := I) gB
+      (leviCivitaConnection (I := I) gB) ∞ :=leviCivitaConnection_isContMDiff (I := I) gB
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g₀) ∞ :=
-    LeviCivita_eq_leviCivitaConnection (I := I) g₀ ▸ LeviCivita_isContMDiff (I := I) g₀
+      (leviCivitaConnection (I := I) g₀) ∞ :=leviCivitaConnection_isContMDiff (I := I) g₀
   have htop : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by
     rw [ENat.coe_top_add_one]
   have hinner : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)

@@ -56,7 +56,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 def LoweringIntertwinerRS (g : SmoothRiemannianMetric I M) (r s : ℕ) : Prop :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   ∀ (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) (v : TangentSpace I x),
     Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g r s S x v) =
@@ -82,7 +82,7 @@ def covDerivAlongVFrawRS
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Π y : M, TensorRSSpace r s I y :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   covApply (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g))
     (fun y : M => B y) (fun y : M => T y)
 
@@ -190,7 +190,6 @@ lemma covDerivAlongRS_covDerivAlongVFSectionRS_eq
         (fun b : M => B b) (fun b : M => T b)) y (B y) = _
   rw [show tensorCov (I := I) g r s =
       tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) from rfl]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   abel
 
 def dirichletFormRS
@@ -201,7 +200,7 @@ def dirichletFormRS
     (TensorRSSpace.toModel (v.toSection b))
   map_add' X Y := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
-        (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g r s T b (X + Y) =
         tensorCovDerivAt (I := I) (M := M) g r s T b X +
           tensorCovDerivAt (I := I) (M := M) g r s T b Y := by
@@ -212,7 +211,7 @@ def dirichletFormRS
     rw [hcov, TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   map_smul' c X := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
-        (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g r s T b (c • X) =
         c • tensorCovDerivAt (I := I) (M := M) g r s T b X := by
       change (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
@@ -814,7 +813,6 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
     by_cases hx : x ∈ tsupport (ρ : M → ℝ)
     · rw [tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad,
         covGrad_toSection_apply, covGrad_toSection_apply]
-      simp only [LeviCivita_eq_leviCivitaConnection]
       rw [hcov T Tc ((nhds_le_nhdsSet hx) hTeq),
         hcov v vc ((nhds_le_nhdsSet hx) hveq)]
     · simp [image_eq_zero_of_notMem_tsupport hx]
@@ -827,7 +825,6 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
     intro x
     rw [tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad,
       covGrad_toSection_apply, prependCovGradSlot_toSection_apply]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     by_cases hx : x ∈ tsupport (ρ : M → ℝ)
     · rw [hcov T Tc ((nhds_le_nhdsSet hx) hTeq)]
       have hv : ∀ᶠ y in 𝓝 x, vc y = v y := (nhds_le_nhdsSet hx) hveq
@@ -977,7 +974,6 @@ theorem integral_sq_weighted_rawTensorConnLap_le_of_hasCompactSupport
     by_cases hx : x ∈ tsupport (χ : M → ℝ)
     · rw [tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad,
         covGrad_toSection_apply]
-      simp only [LeviCivita_eq_leviCivitaConnection]
       rw [hcov hx]
     · simp [image_eq_zero_of_notMem_tsupport hx]
   have hcutoff (x : M) :

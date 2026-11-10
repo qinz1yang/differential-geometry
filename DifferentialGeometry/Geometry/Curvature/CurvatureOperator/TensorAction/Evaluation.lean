@@ -172,7 +172,6 @@ theorem riemannOp_tensorCovRS_apply_eval
     (X := fun b => X b) (Y := fun b => W b) (Z := fun b => Y b)
     (x := x) hX_smooth hW_smooth hB_smooth
   have hkey := riemannSec_tensorCov_apply_eval (I := I) (M := M) g r s X W τ Y x u
-  simp only [LeviCivita_eq_leviCivitaConnection] at hkey
   rw [← hop, hCov, hContra, hXx, hWx, hτx, hYx] at hkey
   exact hkey
 

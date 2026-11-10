@@ -14,17 +14,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_ConformalScalarPlane
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature
@@ -88,7 +77,7 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   have hF2 : ContDiffAt ℝ 2 F q := (hFC.contDiffAt (N.isOpen.mem_nhds q.2)).of_le
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
   have hlap : laplacian (leviCivitaConnection g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q := by
-    change laplacian (LeviCivita g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q
+    change laplacian (leviCivitaConnection g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q
     rw [laplacian_restrictOpen_of_contMDiffAt (euclideanMetric ℂ) N (f := F) (x := q)
       (contMDiffAt_iff_contDiffAt.mpr hF2)]
     exact laplacian_euclidean_complex hF2
@@ -106,7 +95,7 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     exact h
   have hlap' : laplacian (leviCivitaConnection g₀) g₀ (⇑u) q = Laplacian.laplacian F q := hlap
   rw [hmetric, Curvature.scalarCurv_conformalMetric_of_finrank_eq_two g₀ u hn q, hflat]
-  rw [show laplacian (LeviCivita g₀) g₀ (⇑u) q =
+  rw [show laplacian (leviCivitaConnection g₀) g₀ (⇑u) q =
     laplacian (leviCivitaConnection g₀) g₀ (⇑u) q from rfl]
   rw [hlap', hFlog]
   have huq : u q = (1 / 2) * Real.log (lam q) := rfl

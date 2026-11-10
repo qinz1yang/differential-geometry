@@ -47,7 +47,7 @@ private theorem contMDiffOn_connectionForm_leviCivita
     congr 1
     apply ContinuousLinearMap.ext
     intro X
-    exact LeviCivita_chart_apply g α hy
+    exact leviCivitaConnection_chart_apply g α hy
       (((hσ v y hy).contMDiffAt
         ((chartLeviCivitaGoodSet_isOpen (I := I) α).mem_nhds hy)).mdifferentiableAt
           (by simp)) X

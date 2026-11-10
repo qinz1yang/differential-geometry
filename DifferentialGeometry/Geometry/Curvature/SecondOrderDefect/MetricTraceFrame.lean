@@ -103,7 +103,7 @@ theorem tensorSecondCovDeriv_eq_firstSlotHessMap
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     tensorSecondCovDeriv (I := I) g r s X Y T x =
       firstSlotHessMap (I := I) g r s Y T x (X x) := by
-  rw [tensorSecondCovDeriv_def, firstSlotHessMap_apply, LeviCivita_eq_leviCivitaConnection]
+  rw [tensorSecondCovDeriv_def, firstSlotHessMap_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
 theorem metricTraceHessian_eq_gWeighted_firstSlot

@@ -86,10 +86,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffPathLinearization (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 section NormedLinearizedKoszulCovector
 
@@ -393,7 +389,6 @@ private lemma metricDiffCovDeriv_metricPerturbationPath_affine
     show (fun b : M => gT.inner b (Y b) (Z b)) = FT from hFT.symm,
     show (fun b : M => gT'.inner b (Y b) (Z b)) = FT' from hFT'.symm]
   rw [hmfapp]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hval ((leviCivitaConnection (I := I) gs0).toFun (fun b => Y b) x (X x)) (Z x),
     hval (Y x) ((leviCivitaConnection (I := I) gs0).toFun (fun b => Z b) x (X x))]
   ring
@@ -762,8 +757,7 @@ private lemma continuousAt_leviCivita_toFun_slice
           ((fderiv ℝ (fun y : E => F (s, y)) xhat) u₀
             + christoffelCorrection (I := I) g' x x (F (s, xhat)) e) := by
     filter_upwards [hSopen.mem_nhds hs₀S] with s hs
-    have hchart := LeviCivita_chart_apply (I := I) g' x hgood (hσMD hs) e
-    simp only [LeviCivita_eq_leviCivitaConnection] at hchart
+    have hchart := leviCivitaConnection_chart_apply (I := I) g' x hgood (hσMD hs) e
     rw [hchart]
     rw [chartLeviCivita_apply (I := I) g' x (fun b : M => Φ (b, s)) hgood e]
     have hfun_eq : (chartESectionRepr (I := I) x (fun b : M => Φ (b, s)) ∘
@@ -1160,7 +1154,6 @@ private lemma pathValue_sub_eq_mul_slopeCore
     exact congrArg (fun u : TangentSpace I x => (s - s₀) • u)
       (connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
         hs₀mem hsmem x (sharp Y Z x) e)
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hA, hB, hQ, hQ]
   rw [show ∀ (A B qa qb : TangentSpace I x),
       ((s - s₀) • A - (s - s₀) • B) + ((s - s₀) • ((s - s₀) • qa) - (s - s₀) • ((s - s₀) • qb))

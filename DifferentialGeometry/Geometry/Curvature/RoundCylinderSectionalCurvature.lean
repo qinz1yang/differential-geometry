@@ -11,16 +11,6 @@ public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoundCylinderSectionalCurvature.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff RealInnerProductSpace
@@ -47,7 +37,6 @@ theorem metricRm04StandardAt_prodEuclidean_axis
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (g.prod (euclideanMetric (E := ℝ)))) x u T T = 0 :=
     riemannOp_productReal_vertical_eq_zero g x u T 1
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hinner
   rw [hzero] at hinner
   simpa only [map_zero, add_zero] using hinner
 

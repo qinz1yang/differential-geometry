@@ -113,11 +113,9 @@ theorem intrJetResidual_two_zero_eq_six
   have hcurv : jacobianCurv (I := I) g f W 0 1 = 0 := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-      (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-        (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g)
     unfold jacobianCurv curvAlong
     simp only [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun]
-    rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g]
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)

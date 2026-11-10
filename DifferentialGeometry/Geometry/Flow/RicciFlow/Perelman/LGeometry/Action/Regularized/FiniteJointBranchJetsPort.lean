@@ -299,8 +299,7 @@ theorem finiteJointAction_endpoint_branch_jets
           (fun r => lVelocity (I := I) (fun u => f i (u • basis k, r)) 0) (a i) (b i) := by
     let frame : Module.Basis Idx ℝ (TangentSpace I q) := basis.map B.toLinearEquiv
     have hframe : ∀ i j, g.inner q (frame i) (frame j) = if i = j then 1 else 0 := hON
-    rw [← LeviCivita_eq_leviCivitaConnection,
-      laplacian_eq_sum_abstractHessian_of_contMDiffAt_two g hslice frame hframe]
+    rw [laplacian_eq_sum_abstractHessian_of_contMDiffAt_two g hslice frame hframe]
     change (∑ k : Idx, abstractHessian g (fun y => F (y, v)) q
       (show TangentSpace I q from B (basis k)) (show TangentSpace I q from B (basis k))) = _
     simp_rw [hhessian]

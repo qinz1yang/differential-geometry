@@ -253,7 +253,6 @@ theorem lRedLog_deriv_le
   have hbound := lExpLog_deriv_le S hS T x htau hZ P
     hΩ hΩsegment hW hP hDP hON hIint hRint
   rw [(lExpLog_hasDeriv S hS T x htau hZ).deriv] at hbound
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbound ⊢
   linarith
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

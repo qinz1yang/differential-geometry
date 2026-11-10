@@ -21,15 +21,6 @@ open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RiemannPerturbation
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 theorem riemann_difference_bound_of_small_metric_derivatives
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -118,7 +109,7 @@ theorem riemann_difference_bound_of_small_metric_derivatives
         (smoothExtensionTangent_contMDiff (I := I) x u)
         (smoothExtensionTangent_contMDiff (I := I) x v)
         (smoothExtensionTangent_contMDiff (I := I) x w)
-        (LeviCivita_torsion_eq_zero gRef)]
+        (leviCivitaConnection_torsion_eq_zero gRef)]
     dsimp only [diffSec, S]
     simp only [smoothExtensionTangent_eq]
     change _ = (covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S u) (S v) (S w) x -

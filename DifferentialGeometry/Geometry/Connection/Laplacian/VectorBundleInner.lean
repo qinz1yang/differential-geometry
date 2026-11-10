@@ -134,8 +134,8 @@ private theorem abstractHessian_eq_inner_cov_gradient
     exact I.isInteriorPoint_iff.mp hx
   have hmetric := chartLeviCivita_isMetricCompatibleOn
     (I := I) g x hgrad hWat hxgood v
-  rw [← LeviCivita_chart_apply (I := I) g x hxgood hgrad v,
-    ← LeviCivita_chart_apply (I := I) g x hxgood hWat v] at hmetric
+  rw [← leviCivitaConnection_chart_apply (I := I) g x hxgood hgrad v,
+    ← leviCivitaConnection_chart_apply (I := I) g x hxgood hWat v] at hmetric
   have hmetric' :
       mvfderiv (I := I)
           (fun y ↦ g.inner y (gradientFun (I := I) g f y) (W y)) x v =

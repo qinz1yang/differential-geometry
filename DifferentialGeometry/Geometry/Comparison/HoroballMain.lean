@@ -37,7 +37,6 @@ theorem horo_hadamard (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 <
     intro x v Y
     have hriem :=
       DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y
-    simp only [LeviCivita_eq_leviCivitaConnection (I := 𝓡 3) g] at hriem
     rw [hriem]
     simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
     have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v Y

@@ -15,17 +15,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_Supremum
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.L2
@@ -161,7 +150,7 @@ theorem riemannDiff_gJet_le
     rw [hR0, ← hXx, ← hYx, ← hZx,
       riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₂) hX_sm hY_sm hZ_sm]
   have htor : (leviCivitaConnection (I := I) g₂).torsion = 0 :=
-    LeviCivita_torsion_eq_zero (I := I) g₂
+    leviCivitaConnection_torsion_eq_zero (I := I) g₂
   have hdiff :=
     riemannSec_difference (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
       hX_sm hY_sm hZ_sm htor x

@@ -507,8 +507,7 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
           (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
             let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-              exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-                (LeviCivita_isContMDiff (I := I) g₀)
+              exact (leviCivitaConnection_isContMDiff (I := I) g₀)
             exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F q.1).toSection z)) ((extChartAt I α).symm q.2))
       (S ×ˢ (extChartAt I α).target) (t₀, extChartAt I α b) := by
@@ -605,8 +604,7 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     fun q => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
       (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
         B.toFun (fun z : M => (F q.1).toSection z)) (φ.symm q.2)
   have h_formula (t : ℝ) (y : E) (hy : y ∈ U) :
@@ -655,7 +653,7 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
             (φ.symm y)
             (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
               g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l)) := by
-      simpa only [LeviCivita_eq_leviCivitaConnection, covRep, d, hchartRep, hφ,
+      simpa only [covRep, d, hchartRep, hφ,
         DifferentialGeometry.Geometry.Connection.chartESectionRepr, Function.comp_def,
         Finset.univ_eq_empty, Finset.sum_empty, add_zero] using hform
     exact hform'.trans (congrArg (fun z : Tensor0SBundle.TensorRSModel 0 2 ℝ E => d - z) hsum_eq)
@@ -685,8 +683,7 @@ private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
           (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
             let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-              exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-                (LeviCivita_isContMDiff (I := I) g₀)
+              exact (leviCivitaConnection_isContMDiff (I := I) g₀)
             exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F p.2).toSection z)) p.1)
       ((chartAt H α).source ×ˢ S) := by
@@ -714,8 +711,7 @@ private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
           (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
             let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-              exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-                (LeviCivita_isContMDiff (I := I) g₀)
+              exact (leviCivitaConnection_isContMDiff (I := I) g₀)
             exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F q.1).toSection z)) (φ.symm q.2))
       (S ×ˢ φ.target) (p.2, φ p.1) := by
@@ -755,8 +751,7 @@ private theorem smoothCcCovApplySection_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
         (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           B.toFun (fun z : M => (F p.2).toSection z) p.1))
       ((Set.univ : Set M) ×ˢ S) := by
@@ -765,8 +760,7 @@ private theorem smoothCcCovApplySection_jointContMDiffOn
       (show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
           (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2
           (leviCivitaConnection (I := I) g₀)) = covRS
   refine contMDiffOn_of_locally_contMDiffOn ?_
@@ -947,8 +941,7 @@ private theorem covApplyFamily_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
         (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           B.toFun (fun z : M => Tfam p.2 z) p.1))
       ((Set.univ : Set M) ×ˢ S) := by
@@ -964,8 +957,7 @@ private def covApplySection
   toFun := fun y : M =>
     covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
       let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-        exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-          (LeviCivita_isContMDiff (I := I) g₀)
+        exact (leviCivitaConnection_isContMDiff (I := I) g₀)
       exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
       B.toFun (fun z : M => T.toSection z) y
   contMDiff_toFun :=
@@ -980,8 +972,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
     covApplySection (I := I) g₀ B T y =
       covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
         B.toFun (fun z : M => T.toSection z) y := rfl
 
@@ -995,8 +986,7 @@ private def christoffelSelfField
     have hBplus : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% B.toFun) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]; exact B.contMDiff
     let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-      exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-        (LeviCivita_isContMDiff (I := I) g₀)
+      exact (leviCivitaConnection_isContMDiff (I := I) g₀)
     have hOn := covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g₀) B.contMDiff hBplus
     intro b
     exact hOn.contMDiffAt (Filter.univ_mem)
@@ -1026,13 +1016,11 @@ private theorem traceTerm1_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
         (((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
           (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
             let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-              exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-                (LeviCivita_isContMDiff (I := I) g₀)
+              exact (leviCivitaConnection_isContMDiff (I := I) g₀)
             exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F p.2).toSection z)) p.1 (B.toFun p.1)))
       ((Set.univ : Set M) ×ˢ S) := by
@@ -1058,8 +1046,7 @@ private theorem traceTerm2_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
         (((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
           (fun z : M => (F p.2).toSection z) p.1
           ((leviCivitaConnection (I := I) g₀).toFun B.toFun p.1 (B.toFun p.1))))
@@ -1077,13 +1064,11 @@ private def iteratedCovApplySection
   toFun := fun y : M =>
     ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
       let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-        exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-          (LeviCivita_isContMDiff (I := I) g₀)
+        exact (leviCivitaConnection_isContMDiff (I := I) g₀)
       exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
       (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
         B.toFun (fun z : M => T.toSection z)) y (B.toFun y)
   contMDiff_toFun :=
@@ -1098,13 +1083,11 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
     iteratedCovApplySection (I := I) g₀ B T y =
       ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
         (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           B.toFun (fun z : M => T.toSection z)) y (B.toFun y) := rfl
 
@@ -1117,8 +1100,7 @@ private def covApplyChristoffelSection
   toFun := fun y : M =>
     ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
       let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-        exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-          (LeviCivita_isContMDiff (I := I) g₀)
+        exact (leviCivitaConnection_isContMDiff (I := I) g₀)
       exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
       (fun z : M => T.toSection z) y
       ((leviCivitaConnection (I := I) g₀).toFun B.toFun y (B.toFun y))
@@ -1134,8 +1116,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
     covApplyChristoffelSection (I := I) g₀ B T y =
       ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
         (fun z : M => T.toSection z) y
         ((leviCivitaConnection (I := I) g₀).toFun B.toFun y (B.toFun y)) := rfl
@@ -1211,21 +1192,18 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
   let f : Fin (Module.finrank ℝ E) → TensorRSSpace 0 2 I p.1 := fun i =>
     ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
       let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-        exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-          (LeviCivita_isContMDiff (I := I) g₀)
+        exact (leviCivitaConnection_isContMDiff (I := I) g₀)
       exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
         (covApply ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-              (LeviCivita_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
           exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           (chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i).toFun
           (fun y : M => (F p.2).toSection y)) p.1
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i).toFun p.1) -
       ((show CovariantDerivative I (Tensor0SBundle.TensorRSModel 0 2 ℝ E) (fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
-            (LeviCivita_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
         exact TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
         (fun y : M => (F p.2).toSection y) p.1
         ((leviCivitaConnection (I := I) g₀).toFun

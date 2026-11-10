@@ -664,8 +664,7 @@ theorem tensor02Cov_metric_zero
     funext b; rfl
   rw [hpair_eq] at hpair
   have hMC :=
-    (LeviCivita_isMetricCompatible (I := I) g) hY hZ (Set.mem_univ x) v
-  rw [LeviCivita_eq_leviCivitaConnection] at hMC
+    (leviCivitaConnection_isMetricCompatible (I := I) g) hY hZ (Set.mem_univ x) v
   have hext_eq : mvfderiv (I := I) (fun b => g.inner b (Y b) (Z b)) x v =
       (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (Y b) (Z b)) x) v := rfl
   rw [hext_eq] at hpair

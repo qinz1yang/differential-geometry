@@ -9494,7 +9494,6 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTra
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AddCircle
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul

@@ -71,7 +71,7 @@ private lemma leviCivita_chartFrame_hom_contMDiff
     rw [h_eq]
     exact hB.contMDiffOn
   have h_hom_on :=
-    LeviCivita_section_contMDiffOn_univ (I := I) g (σ := fun x : M =>
+    leviCivitaConnection_section_contMDiffOn_univ (I := I) g (σ := fun x : M =>
       (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun x) hB'
   exact contMDiffOn_univ.mp h_hom_on
 

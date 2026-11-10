@@ -279,7 +279,6 @@ end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Hyperboloid
 
-attribute [local instance] Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open Geometry.Riemannian (isMetricNorm_of_riemannianBundle)
 open Geometry.Riemannian.Exponential (expMap expDomain expDomain_eq_univ_of_completeSpace

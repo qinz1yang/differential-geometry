@@ -33,11 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
@@ -116,7 +111,6 @@ private lemma covDeriv01_eq
   rw [← cotCLM_apply]
   rw [← hYx]
   have hbridge' := hbridge
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hbridge'
   rw [hbridge', hpair]
   simp only [add_sub_cancel_right, ContinuousLinearMap.coe_coe]
 
@@ -219,7 +213,6 @@ private lemma sharp_covDeriv
   have hgrad := inverseMetricSharpField_covGrad_eq_zero (I := I) g
     (fun y : M => w y)
     (hsharp.contMDiffAt.mdifferentiableAt (by simp)) v
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hgrad
   rw [hgrad, covDeriv01_eq (I := I) g w x v]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in

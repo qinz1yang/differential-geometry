@@ -132,8 +132,7 @@ theorem gradient_sq_le_and_laplacian_le_of_metric_first_order
       laplacian (I := I) (leviCivitaConnection (I := I) gt) gt f x =
         ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
           hessFun (I := I) gt f x (basis i) (basis i) := by
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) gt,
-      DifferentialGeometry.Geometry.Connection.lap_eq_hess_on (I := I) gt hU hf hx,
+    rw [DifferentialGeometry.Geometry.Connection.lap_eq_hess_on (I := I) gt hU hf hx,
       DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I) gt
         basis
         (DifferentialGeometry.Tensor0SBundle.identityInvMetric

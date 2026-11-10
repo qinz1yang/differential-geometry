@@ -58,14 +58,13 @@ theorem connectionDifference_push
         (Φ x) :=
     hpushSmooth.mdifferentiableAt (by simp)
   have hnatG :=
-    LeviCivita_covariantDerivative_pullback_pointwise
+    leviCivitaConnection_covariantDerivative_pullback_pointwise
       (I := I) (Diffeomorph.pullbackMetric g Φ.symm) Φ v hσ
   have hcancel := pullbackMetric_pullbackMetric_symm (I := I) g Φ
   rw [hcancel] at hnatG
   have hnatH :=
-    LeviCivita_covariantDerivative_pullback_pointwise
+    leviCivitaConnection_covariantDerivative_pullback_pointwise
       (I := I) h Φ v hσ
-  simp only [LeviCivita_eq_leviCivitaConnection] at hnatG hnatH
   have htgt := connectionDifference_apply (I := I)
     (Diffeomorph.pullbackMetric g Φ.symm) h hpush
     (mfderiv I I (Φ : M → M) x v)

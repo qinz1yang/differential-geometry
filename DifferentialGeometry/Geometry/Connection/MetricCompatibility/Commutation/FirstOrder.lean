@@ -32,10 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance MetricCompatibility.Commutation.FirstOrder.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -136,7 +132,6 @@ lemma tensorSecondCovDeriv_unit_eval
           ((leviCivitaConnection (I := I) g).toFun B x (B x)) := by
   classical
   rw [tensorSecondCovDeriv_def]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [sub_apply]
   congr 1
   · set σ : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun y : M => TensorRSSpace 0 s I y)⟯ :=
@@ -208,7 +203,6 @@ lemma covGrad_covDeriv_leadingSlot_eq_abstractHess
     (unitGradFieldCovariantTensor (I := I) (M := M) g s S) (Vfield := Y) (Y := Z) (x := x)
     ((contMDiff_curried_unitGradFieldCovariantTensor (I := I) (M := M) g s S x).mdifferentiableAt (by simp))
     ((hY x).mdifferentiableAt (by simp)) ((hZ x).mdifferentiableAt (by simp))
-  simp only [LeviCivita_eq_leviCivitaConnection] at hcurl
   rw [hcurl]
   rw [curriedSection_unitGradFieldCovariantTensor_eq_covApply_abstract (I := I) (M := M) g s S Z]
   rw [curriedSection_unitGradFieldCovariantTensor_apply (I := I) (M := M) g s S x
@@ -250,23 +244,6 @@ lemma covGrad_covDeriv_inner_leadingSlot_eq_abstractIter
       (covApply (tensorCov (I := I) g 0 s) Y (fun z : M => S.toSection z)) from
       funext (fun y => hσapp y)]]
   rw [covDeriv_unit_eval_eq (I := I) (M := M) g s σ x w]
-  rw [show (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from σ y)
-        (unitZeroSec (I := I) (M := M) y)) =
-      covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)) Y
-        (unitEvalSection (I := I) (M := M) g s S) from by
-    funext y
-    rw [hσapp y, covApply_apply, covApply_apply]
-    rw [show (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-          (tensorCov (I := I) g 0 s) (fun z : M => S.toSection z) y (Y y))
-          (unitZeroSec (I := I) (M := M) y) =
-        ((tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g))
-          (fun z : M => S.toSection z) y (Y y))
-          (unitZeroSec (I := I) (M := M) y) from rfl]
-    have heval := covDeriv_unit_eval_eq (I := I) (M := M) g s S.toSection y (Y y)
-    simp only [LeviCivita_eq_leviCivitaConnection] at heval
-    rw [heval]
-    rfl]
-  simp only [LeviCivita_eq_leviCivitaConnection]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covGrad_covDeriv_leadingSlot_commutation
@@ -299,7 +276,7 @@ theorem covGrad_covDeriv_leadingSlot_commutation
   have hbr : (leviCivitaConnection (I := I) g).toFun Z x (Y x) -
       (leviCivitaConnection (I := I) g).toFun Y x (Z x) = VectorField.mlieBracket I Y Z x :=
     (CovariantDerivative.torsion_eq_zero_iff (cov := leviCivitaConnection (I := I) g)).mp
-      (LeviCivita_torsion_eq_zero (I := I) g)
+      (leviCivitaConnection_torsion_eq_zero (I := I) g)
       ((hY x).mdifferentiableAt (by simp)) ((hZ x).mdifferentiableAt (by simp))
   have hdir : (leviCivitaConnection (I := I) g).toFun Z x (Y x) =
       VectorField.mlieBracket I Y Z x + (leviCivitaConnection (I := I) g).toFun Y x (Z x) := by

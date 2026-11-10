@@ -428,7 +428,7 @@ theorem cotangentCov_metricDuality
     funext b; rfl
   rw [hpair_eq] at hpair
   have hMC :=
-    (LeviCivita_isMetricCompatible (I := I) g) hX hY (Set.mem_univ x) v
+    (leviCivitaConnection_isMetricCompatible (I := I) g) hX hY (Set.mem_univ x) v
   have heq := hpair.symm.trans hMC
   have h_flat_apply : (metricFlat g X) x ((leviCivitaConnection (I := I) g).toFun Y x v) =
       g.inner x (X x) ((leviCivitaConnection (I := I) g).toFun Y x v) := rfl

@@ -32,13 +32,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
-private instance leviCivitaConnection_contMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := I) g)
-
 omit [SigmaCompactSpace M] in
 private theorem gradientRicciSoliton_divergence
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
@@ -138,10 +131,8 @@ private theorem gradientRicciSoliton_divergence
     have hc2 := h x (B j x) (cov.toFun W x (B j x))
     rw [hessFun_eq_cov_local (I := I) g isOpen_univ f.contMDiff.contMDiffOn
       (mem_univ x)] at hc1
-    rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hc1
     rw [hessFun_eq_cov_local (I := I) g isOpen_univ f.contMDiff.contMDiffOn
       (mem_univ x)] at hc2
-    rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hc2
     rw [nablaRicci_def]
     change mvfderiv (I := I)
         (fun b => ricciTensor (I := I) g b (B j b) (W b)) x (B j x) -
@@ -477,7 +468,7 @@ private theorem gradientRicciSoliton_laplacian_scalar
   have hdiv := Curvature.divergence_ricGradVec (I := I) g f.contMDiff x
   have hbridge : divergence (I := I) (leviCivitaConnection (I := I) g) RG.toFun x =
       divergenceG (I := I) g RG x := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       (divergence_levi_eq (I := I) g RG x)
   rw [hfMap] at hdiv
   rw [grad_g_apply] at hdiv
@@ -532,7 +523,6 @@ theorem gradientRicciSoliton_weightedLaplacian_scalar
       (metricCov_smooth (I := I) (M := M) g) g hmc f f.contMDiff x]
     rw [show metricCov (I := I) (M := M) g = leviCivitaConnection (I := I) g by rfl]
     rw [hGradEq]
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
     rw [← hessFun_eq_cov_local (I := I) g isOpen_univ f.contMDiff.contMDiffOn
       (mem_univ x)]
     change hessFun (I := I) g f x (slots 0) (slots 1) =

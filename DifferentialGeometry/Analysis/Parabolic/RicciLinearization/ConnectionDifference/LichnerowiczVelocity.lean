@@ -85,10 +85,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 section NormedVelocitySecondCovGrad
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -428,7 +424,6 @@ lemma unitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
     (unitZeroSec (I := I) (M := M) x) v]
   congr 1
   rw [tensorCovDerivAt_def]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [ContinuousLinearEquiv.symm_apply_apply]
   rw [TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) 0 n
     (leviCivitaConnection (I := I) g) W.toSection (unitZeroSec (I := I) (M := M)) x (v 0)]
@@ -574,7 +569,6 @@ private theorem cotangentCov_linearizedKoszul_eval
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 0) Z Y x)
     (Set.mem_univ x)
   rw [ContinuousLinearMap.coe_coe] at h996
-  rw [LeviCivita_eq_leviCivitaConnection] at h996
   rw [hθ₀, hsc, smul_apply, smul_apply, smul_eq_mul]
   rw [h996]
   simp_rw [unitEvalSection_eval_eq_unitModelTangent]
@@ -907,7 +901,6 @@ private theorem covDerivLinearizedConn_inner_towers
   rw [hfield, hpar]
   rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_dualToCotangent,
     ContinuousLinearMap.coe_coe]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [cotangentCov_linearizedKoszul_eval (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs X Z Y x ζ]
   rw [show linearizedConnSharp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) x (Z x)

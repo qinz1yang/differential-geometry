@@ -148,10 +148,6 @@ theorem laplacian_normalJacobian_inv_sqrt_centre
   have hscalar := (Curvature.orthonormal_basis_bilin_trace g p
     (Curvature.ricciTensor g p) B hB).trans (Curvature.metric_scalar_at_eq_chart_ricci_sum g p).symm
   rw [← hLap,
-    show Operator.laplacian (leviCivitaConnection g) g F p =
-        Operator.ΔG g ⟨F, hF⟩ p from
-      (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-        Operator.laplacian_levi_eq g hF p,
     ← htrace]
   simp only [smul_apply, smul_eq_mul]
   rw [← Finset.mul_sum, hscalar]

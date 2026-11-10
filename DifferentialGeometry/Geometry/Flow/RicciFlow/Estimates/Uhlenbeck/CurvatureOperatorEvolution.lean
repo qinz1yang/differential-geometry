@@ -68,12 +68,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-local instance instContMDiffCovariantDerivativeLeviCivitaConnectionTwo
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
-  rw [← LeviCivita_eq_leviCivitaConnection]
-  infer_instance
-
 private theorem tensor_evolution_const_smul
     {W : Type*} [AddCommGroup W] [Module ℝ W] (a b : W) :
     (-2 : ℝ) • a + (4 : ℝ) • b = (-2 : ℝ) • (a - (2 : ℝ) • b) := by
@@ -210,12 +204,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
-
-local instance instContMDiffCovariantDerivativeLeviCivitaConnectionThree
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
-  rw [← LeviCivita_eq_leviCivitaConnection]
-  infer_instance
 
 theorem exists_uhlenbeck_isometry_with_traceNormalizedCurvatureEndomorphism_evolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

@@ -15,7 +15,6 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 

@@ -12,16 +12,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 set_option autoImplicit false
 noncomputable section
 
@@ -433,7 +423,7 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
   have hv : V p = v := Prod.ext rfl hX
   have hw : W p = w := Prod.ext rfl hY
   have hr := riemannSec_difference (leviCivitaConnection B) (leviCivitaConnection G)
-    V.contMDiff W.contMDiff W.contMDiff (LeviCivita_torsion_eq_zero B) p
+    V.contMDiff W.contMDiff W.contMDiff (leviCivitaConnection_torsion_eq_zero B) p
   have hcovVWW : covDerivDiff (leviCivitaConnection B) (leviCivitaConnection G) V W W p =
       (-Real.exp (-p.1) / 2 * v.1 * h.inner p.2 w.2 w.2, 0) := by
     have h := covDerivDiff_exponential G h hG v.1 w.1 w.1 X Y Y p
@@ -457,7 +447,6 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
   have hB : riemannOp (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) p v w w = (0, R) := by
     have hprod := riemannOp_productMetric (euclideanMetric (E := ℝ)) h p v w w
     rw [riemannOp_line_eq_zero] at hprod
-    simp only [LeviCivita_eq_leviCivitaConnection] at hprod
     exact hprod
   rw [hB] at hr
   have hr1 : ((riemannOp (leviCivitaConnection G) p) v w w).1 =
@@ -493,13 +482,11 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
     ring
   have hRS : h.inner p.2 v.2 (R + S) = h.inner p.2 v.2 R + h.inner p.2 v.2 S := hadd _ _ _
   rw [eq_inner_riem]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [show G.inner p v ((riemannOp (leviCivitaConnection G) p) v w w) =
       v.1 * ((riemannOp (leviCivitaConnection G) p) v w w).1 +
         Real.exp (-p.1) * h.inner p.2 v.2 ((riemannOp (leviCivitaConnection G) p) v w w).2
       from hG p v _, hr1, hr2]
   rw [eq_inner_riem]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   simp only [hG]
   rw [hRS, hS]
   simp only [hadd, hsm]

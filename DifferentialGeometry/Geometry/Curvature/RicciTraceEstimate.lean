@@ -12,15 +12,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curv
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciTraceEstimate
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 theorem abs_ricci_difference_le_of_riemann_difference
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

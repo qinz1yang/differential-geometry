@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingar
 
 set_option autoImplicit false
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 

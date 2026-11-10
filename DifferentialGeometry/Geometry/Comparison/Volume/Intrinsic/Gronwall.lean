@@ -196,7 +196,6 @@ theorem intrinsicJacobi_ode
               g.inner q Jt Jt := by ring
     rw [hD2]
     rw [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun]
-    rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g]
     change g.inner q (-Rv) (-Rv) ≤ _
     have hneg : g.inner q (-Rv) (-Rv) = g.inner q Rv Rv := by
       simp
@@ -206,7 +205,6 @@ theorem intrinsicJacobi_ode
           n * (A * Real.sqrt (g.inner q Jt Jt) *
             (Real.sqrt (g.inner q V V)) ^ 2) ^ 2 := by
         simpa only [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun,
-          DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection,
           A, q, V, Jt, Rv] using hOp
       _ ≤ n * (R * Real.sqrt (g.inner q Jt Jt) *
             g.inner p u u) ^ 2 := hscaled

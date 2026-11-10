@@ -20,16 +20,6 @@ open scoped Manifold Topology ContDiff BigOperators Matrix
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
@@ -304,8 +294,7 @@ lemma tensorSecondCovDeriv_covGrad_unit_eval_two
             (covApply (tensorCov (I := I) g 0 3) B
               (fun z : M => (covGrad (I := I) (M := M) g 0 2 T₀).toSection z) y)
               (unitZeroSec (I := I) (M := M) y)) x (B x) := by
-        simpa only [covApplyCovGradSection_apply, tensorCov,
-          LeviCivita_eq_leviCivitaConnection] using h1
+        simpa only [covApplyCovGradSection_apply, tensorCov] using h1
       _ = _ := by
         rw [covApply_unit_eval_eq_three (I := I) (M := M) g
           (covGrad (I := I) (M := M) g 0 2 T₀).toSection B]
@@ -512,8 +501,7 @@ lemma tensorSecondCovDeriv_covGrad_unit_eval
             (covApply (tensorCov (I := I) g 0 (s + 1)) B
               (fun z : M => (covGrad (I := I) (M := M) g 0 s S).toSection z) y)
               (unitZeroSec (I := I) (M := M) y)) x (B x) := by
-        simpa only [covApplyCovGradSectionCovariantTensor_apply, tensorCov,
-          LeviCivita_eq_leviCivitaConnection] using h1
+        simpa only [covApplyCovGradSectionCovariantTensor_apply, tensorCov] using h1
       _ = _ := by
         rw [covApply_unit_eval_eq (I := I) (M := M) g (s + 1)
           (covGrad (I := I) (M := M) g 0 s S).toSection B]
@@ -623,7 +611,7 @@ theorem tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
         congrArg₂ (fun a b : Tensor0SSpace s I x => a - b) hOuter
           (hcurried x ((leviCivitaConnection (I := I) g).toFun Y x (X x)))
       _ = _ := by
-        simpa only [sub_apply, LeviCivita_eq_leviCivitaConnection] using
+        simpa only [sub_apply] using
           (congrArg (fun T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x =>
             T (unitZeroSec (I := I) (M := M) x))
             (tensorSecondCovDeriv_def (I := I) g 0 s X Y

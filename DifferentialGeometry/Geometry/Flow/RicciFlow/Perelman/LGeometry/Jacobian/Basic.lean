@@ -619,7 +619,7 @@ theorem lExpTrace_hess
   obtain ⟨U, hUopen, hyU, hsmooth⟩ :=
     redLength_smooth S hS T x htau hZ
   have hlap := lap_eq_hess_on (I := I) g hUopen hsmooth hyU
-  exact htrace'.trans (by simpa only [g, y, LeviCivita_eq_leviCivitaConnection] using hlap.symm)
+  exact htrace'.trans (by simpa only [g, y] using hlap.symm)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -904,7 +904,7 @@ theorem lExpLog_deriv_le
             (2 * tau * Real.sqrt tau)) +
         S.scalar (T - tau) (lExp S T x Z tau) :=
       by
-        simpa only [add_comm, LeviCivita_eq_leviCivitaConnection] using
+        simpa only [add_comm] using
           add_le_add_right
             (redLength_lap_K S hS T x htau hZ P hΩ hΩsegment hW hP hDP
               hON hIint hRint)

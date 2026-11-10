@@ -15,17 +15,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_RicciRiemannNorm
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor0SBundle
@@ -68,7 +57,7 @@ theorem abs_ricciTensor_apply_le_finrank_mul_norm
           metricRm04At (I := I) (M := M) g x
             (vec4 (I := I) (b i) w w (b i)) := by
         rw [hrepr]
-        change g.inner x (riemannOp (LeviCivita (I := I) g) x (b i) w w) (b i) = _
+        change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (b i) w w) (b i) = _
         rw [g.symm, ← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_apply]
       rw [heval]
       have h := Tensor0SBundle.abs_apply_le_norm0S (I := I) g x 4

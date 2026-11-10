@@ -414,8 +414,7 @@ theorem hess_inv_coord
         (X.obj k).metric.inner y0
           ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
             (fun y => -Z y) y0 (dExp v)) (dExp w) := by
-              simpa only [B, Z, y0, pt,
-                LeviCivita_eq_leviCivitaConnection (I := I) (X.obj k).metric] using hhess
+              simpa only [B, Z, y0, pt] using hhess
       _ = (X.obj k).metric.inner y0
           (-(leviCivitaConnection (I := I) (X.obj k).metric).toFun
             Z y0 (dExp v)) (dExp w) := by rw [hneg]

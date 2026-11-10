@@ -39,13 +39,6 @@ section Radial
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-local instance radialGronwall_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] in
 omit [SigmaCompactSpace M] in
@@ -709,8 +702,7 @@ private theorem radialCurvTermFlat_apply_eq_metricRm04StandardAt
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-      (DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
+    (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
   have hflat :
       radialCurvTermFlat (I := I) g p x w t (fun _ : Fin 1 => W) =
         g.inner (radialCurve (I := I) g p x t)
@@ -733,7 +725,6 @@ private theorem radialCurvTermFlat_apply_eq_metricRm04StandardAt
     rw [DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt_apply,
       DifferentialGeometry.metricRm04At_eq_riemannCurvature04At,
       DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const,
-      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g,
       DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
         (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (hcov := hcov)]

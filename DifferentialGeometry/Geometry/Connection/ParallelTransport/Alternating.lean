@@ -23,10 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless]
 
-private local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 theorem parallelTransportSectionOnIcc_derivAlongWithin
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
@@ -35,8 +31,7 @@ theorem parallelTransportSectionOnIcc_derivAlongWithin
     (hJ : UniqueDiffWithinAt ℝ J t) :
     (leviCivitaConnection g).derivAlongWithin γ
       (parallelTransportSectionOnIcc g γ hγ hL v₀) J t = 0 := by
-  rw [← LeviCivita_eq_leviCivitaConnection,
-    derivAlongWithin_leviCivita_eq_covDerivAlong_of_mdifferentiableAt g γ _ hJ
+  rw [derivAlongWithin_leviCivita_eq_covDerivAlong_of_mdifferentiableAt g γ _ hJ
     (parallelTransportSectionOnIcc_mdifferentiableAt g γ hγ hL v₀ ht)
     BoundarylessManifold.isInteriorPoint]
   exact parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL v₀ ht

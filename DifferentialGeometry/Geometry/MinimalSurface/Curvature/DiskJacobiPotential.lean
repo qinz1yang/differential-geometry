@@ -12,7 +12,6 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 set_option autoImplicit false
 noncomputable section
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open Bundle Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -99,7 +98,6 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
     calc
       Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) := by
         have htrace := ricciTensor_eq_orthonormal_trace g (U z) ν ν F' hF'
-        simp only [LeviCivita_eq_leviCivitaConnection] at htrace
         exact htrace
       _ = ∑ i : Fin 3, B (R (F i) n n) (F i) :=
         Fintype.sum_equiv (finCongr hdim)
@@ -113,7 +111,6 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
     exact real_eq_zero_of_eq_neg_self _ h
   have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n := by
     have h := (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
-    simp only [LeviCivita_eq_leviCivitaConnection] at h
     exact h
   have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by
     rw [hRic, Fin.sum_univ_succ]

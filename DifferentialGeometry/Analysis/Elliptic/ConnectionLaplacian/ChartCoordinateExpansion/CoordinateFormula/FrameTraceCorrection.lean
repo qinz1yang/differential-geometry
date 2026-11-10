@@ -251,7 +251,7 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
                 (fun z : M => T₀.toSection z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   classical
   rw [lcFrameSelf_eq_lcFrameSelfCoord_sum (I := I) (M := M) g α i hb]
   set L : TensorRSSpace r s I b →L[ℝ] ℝ :=
@@ -303,7 +303,7 @@ lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclid
       covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx
         ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   classical
   set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def

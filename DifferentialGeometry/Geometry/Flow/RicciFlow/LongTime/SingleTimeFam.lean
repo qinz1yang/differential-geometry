@@ -81,7 +81,7 @@ theorem hLow1_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
   have hRm1 : Real.sqrt (normSq0S Hm.metric z 4 (metricRm04At Hm.metric z)) ≤ 1 :=
     Real.sqrt_le_one.mpr (by rw [hnorm]; norm_num)
   have hmodel : ∀ u v w : TangentSpace (𝓡 3) z,
-      let r := riemannOp (cov := leviCivitaConnection Hm.metric) (hcov := LeviCivita_isContMDiff Hm.metric) z u v w
+      let r := riemannOp (cov := leviCivitaConnection Hm.metric) (hcov := leviCivitaConnection_isContMDiff Hm.metric) z u v w
       Real.sqrt (Hm.metric.inner z r r) ≤
         1 * Real.sqrt (Hm.metric.inner z u u) * Real.sqrt (Hm.metric.inner z v v) *
           Real.sqrt (Hm.metric.inner z w w) := by

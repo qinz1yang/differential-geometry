@@ -43,7 +43,7 @@ namespace DifferentialGeometry.Analysis.HeatEquation
 open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection (leviCivitaConnection LeviCivita_eq_leviCivitaConnection)
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
 open DifferentialGeometry.Geometry.Curvature (laplacianAt RealTimeInterval stationaryMetricFamily)
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -122,8 +122,7 @@ theorem heatKernel_hasDerivAt (g : SmoothRiemannianMetric I M)
   have hfun : (fun z => heatKernel g t z y) = scalarHeatFlow g u₀ (t - t / 2) :=
     funext (heq t (half_lt_self ht))
   rw [hfun]
-  simpa only [mul_one, zero_mul, add_zero, laplacianAt, stationaryMetricFamily,
-    LeviCivita_eq_leviCivitaConnection] using hderiv.congr_of_eventuallyEq hEq
+  simpa only [mul_one, zero_mul, add_zero, laplacianAt, stationaryMetricFamily] using hderiv.congr_of_eventuallyEq hEq
 
 theorem heatKernel_isHeatOnStationary (g : SmoothRiemannianMetric I M)
     (D : RealTimeInterval) (hD : D.carrier ⊆ Ioi 0) (y : M) :
@@ -134,8 +133,7 @@ theorem heatKernel_isHeatOnStationary (g : SmoothRiemannianMetric I M)
     (prod_mono hD Subset.rfl)
   sliceSmooth t ht := heatKernel_left_contMDiff g (hD ht) y
   equation t ht x := by
-    simpa only [zero_mul, add_zero, laplacianAt, stationaryMetricFamily,
-      LeviCivita_eq_leviCivitaConnection] using
+    simpa only [zero_mul, add_zero, laplacianAt, stationaryMetricFamily] using
       heatKernel_hasDerivAt g (hD (D.regular_subset ht)) x y
 
 end DifferentialGeometry.Analysis.HeatEquation

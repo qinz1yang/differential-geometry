@@ -81,10 +81,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffChristoffel (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -395,7 +391,6 @@ private lemma correctionField_riemannBiContrFib_toModel_chartα
   change Tensor0SSpace.eval (riemannBiContrFib (I := I) g x D)
       (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)) = _
   rw [riemannBiContrFib, riemannBiContrFibFixedFrame_eval]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   refine congrArg (fun t => (2 : ℝ) * t) ?_
   let Dt : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ :=
     tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x D
@@ -465,7 +460,6 @@ private lemma correctionField_riemannChartLoweredScalar_metricPerturbationPath_j
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
     exact hx
   set gs := metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2 with hgs
-  simp only [← LeviCivita_eq_leviCivitaConnection]
   rw [riemannOp_chartBasisVec_alpha_eq (I := I) gs α k i j hxgood]
   rw [map_sum]
   rw [sum_apply]

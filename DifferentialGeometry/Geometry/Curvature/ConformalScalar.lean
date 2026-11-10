@@ -11,16 +11,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_ConformalScalar
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
@@ -49,7 +39,7 @@ theorem metricScalarAt_conformalMetric
     rfl
   rw [metricScalar_eq_scal (I := I) (M := M) (conformalMetricOfContDiff g F hF) x,
     metricScalar_eq_scal (I := I) (M := M) g x, hconf]
-  simpa [normGradSqFun_def, LeviCivita_eq_leviCivitaConnection] using
+  simpa [normGradSqFun_def] using
     scalarCurv_conformalMetric (I := I) (M := M) g ⟨F, hF⟩ x
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -62,8 +52,7 @@ theorem metricScalarAt_conformalMetric_three
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   rw [← laplacian_levi_eq g hF x]
   simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) - 1 = 2 from by norm_num,
-    show (3 : ℝ) - 2 = 1 from by norm_num, mul_one, show (2 : ℝ) * 2 = 4 from by norm_num,
-    LeviCivita_eq_leviCivitaConnection] using
+    show (3 : ℝ) - 2 = 1 from by norm_num, mul_one, show (2 : ℝ) * 2 = 4 from by norm_num] using
       metricScalarAt_conformalMetric g F hF x
 
 end DifferentialGeometry.Geometry.Curvature

@@ -528,8 +528,7 @@ private theorem calabi_core_of_tail
           (S.base.metric t) rho0 x ≤
         2 * n / r + n * q := by
     rw [hn]
-    simpa only [rho0,
-      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using hlap0
+    simpa only [rho0] using hlap0
   refine ⟨{
     rho0 := rho0
     support := vSupport

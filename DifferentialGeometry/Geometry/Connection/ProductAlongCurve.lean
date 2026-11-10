@@ -211,7 +211,6 @@ theorem covDerivAlong_prod [T2Space M] [T2Space N]
   have hsplit := derivAlongWithin_prod (s := Set.univ) g g' γ γ' Z Z'
     (hZ.mdifferentiableWithinAt (s := Set.univ))
     (hZ'.mdifferentiableWithinAt (s := Set.univ))
-  rw [LeviCivita_eq_leviCivitaConnection] at h₁ h₂ h₃
   rw [← h₃, hsplit, h₁, h₂]
 
 end DifferentialGeometry.Geometry.Connection

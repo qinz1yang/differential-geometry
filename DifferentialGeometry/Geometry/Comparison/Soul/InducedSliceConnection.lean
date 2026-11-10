@@ -637,12 +637,11 @@ theorem projectedSliceCovariantDerivative_eq_leviCivita [I.Boundaryless]
     (by
       intro A B q hA hB _
       exact (CovariantDerivative.torsion_eq_zero_iff _).mp
-        (LeviCivita_torsion_eq_zero (inducedSliceMetric g hS)) hA hB)
+        (leviCivitaConnection_torsion_eq_zero (inducedSliceMetric g hS)) hA hB)
     (projectedSliceCovariantDerivative_isMetricCompatibleOn g hS)
-    (LeviCivita_isMetricCompatible (inducedSliceMetric g hS))
+    (leviCivitaConnection_isMetricCompatible (inducedSliceMetric g hS))
     X.mdifferentiableAt hY (Set.mem_univ p)
-  simpa only [hXp, LeviCivita_eq_leviCivitaConnection
-    (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS)] using hloc
+  simpa only [hXp] using hloc
 
 theorem projectedSliceCovDerivAlong_eq_covDerivAlong [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (hS : IsEmbeddedSlice I d S) :

@@ -329,7 +329,7 @@ lemma tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m) b := by
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
   obtain ⟨Xfield, hXfield⟩ :=
     ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) b

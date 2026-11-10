@@ -69,14 +69,12 @@ private lemma slotFree_riem_eval
     (P y) (Q y) q]
   have hRiem := riemannSec_tensor0SCov_apply_eval (I := I) (M := M) g s P Q
     (fun z => B z) B.contMDiff y q
-  simp only [LeviCivita_eq_leviCivitaConnection] at hRiem
   rw [hRiem]
   apply congrArg Neg.neg
   refine Finset.sum_congr rfl (fun k _ => ?_)
   refine congrArg (fun z : TangentSpace I y =>
     Tensor0SSpace.eval (B y) (Function.update q k z)) ?_
   rw [baseSlotCurv]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [riemannSec_eq_riemannOp_smooth
     (cov := leviCivitaConnection (I := I) g) P.contMDiff Q.contMDiff
     (smoothExtensionTangent_contMDiff (I := I) y (q k))]
@@ -239,7 +237,6 @@ private theorem slotFree_cov_sec
     (I := I) (M := M) g (s + 1) V hV_at U (D x) (Fin.cons (W x) m)
   have hpeelW := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g s VU hVU_at W (D x) m
-  simp only [LeviCivita_eq_leviCivitaConnection] at hpeelU hpeelW
   rw [hHom, Tensor0SSpace.eval_sub]
   change
     Tensor0SSpace.eval

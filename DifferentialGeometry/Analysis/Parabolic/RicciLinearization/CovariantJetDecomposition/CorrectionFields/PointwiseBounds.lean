@@ -90,10 +90,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffPointwiseBounds (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 local instance PointwiseBounds.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ)
@@ -834,7 +830,6 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
   classical
   obtain ⟨Kbase, hKbase0, hKbase⟩ :=
     exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) g₀
-  simp only [LeviCivita_eq_leviCivitaConnection] at hKbase
   have h1mδ₀ : 0 < 1 - δ₀ := by linarith
   set Bt : ℝ := Real.sqrt Kbase * (1 / (1 - δ₀)) with hBt_def
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 4) * ((Module.finrank ℝ E : ℝ) * Bt) ^ 2,

@@ -9,16 +9,6 @@ public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTr
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -143,7 +133,7 @@ theorem connection_smoothOrthoFrame_inner_add_eq_zero
         (smoothOrthoFrame (I := I) g x j y)) x w = 0 := by
     rw [(frame_pairing_locally_const (I := I) g x i j).mfderiv_eq, mfderiv_const]
     rfl
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
+  have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
     (Y := fun y => smoothOrthoFrame (I := I) g x i y)
     (Z := fun y => smoothOrthoFrame (I := I) g x j y)
     (x := x) hEi hEj w

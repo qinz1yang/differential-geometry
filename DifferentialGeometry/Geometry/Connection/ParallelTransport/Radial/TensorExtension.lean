@@ -41,10 +41,6 @@ variable [NeZero (Module.finrank ℝ E)]
 variable [T2Space (TangentBundle I M)]
 variable [boundaryless : I.Boundaryless]
 
-local instance ParallelTransport.Radial.TensorExtension.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] in

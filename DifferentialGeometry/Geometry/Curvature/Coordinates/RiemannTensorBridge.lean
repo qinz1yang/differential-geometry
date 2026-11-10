@@ -10,17 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped _root_.Manifold ContDiff
 
-noncomputable local instance leviCivitaConnection_isContMDiff_alias015_RiemannTensorBridge
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 namespace DifferentialGeometry
 
 open Bundle Manifold Set
@@ -46,11 +35,11 @@ theorem metricRm04StandardAt_eq_chartRiemannCLM
     show metricRm04At (I := I) g x
         = riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl,
     riemannCurvature04At_apply_const]
-  have : ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ := LeviCivita_isContMDiff g
+  have : ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ := leviCivitaConnection_isContMDiff g
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z
-        = riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl,
+        = riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z from rfl,
     riemannOp_eq_chartRiemannCLM_apply]
 
 omit [InnerProductSpace ℝ E] in
@@ -63,7 +52,7 @@ theorem eq_inner_riem
       g.inner x W (riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z) := by
   rw [metricRm04StandardAt_eq_chartRiemannCLM]
   rw [show riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z =
-    riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
+    riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z from rfl]
   rw [riemannOp_eq_chartRiemannCLM_apply]
 
 end DifferentialGeometry

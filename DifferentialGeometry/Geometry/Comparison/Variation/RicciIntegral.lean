@@ -29,7 +29,6 @@ open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 
 universe u uE uH
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -686,7 +685,6 @@ theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
           change k.val + 1 = l.val + 1 at hval
           omega
   rw [ricciTensor_eq_orthonormal_trace (I := I) g x X X B hB_orth]
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   have hsum_split :
       ∑ i : Fin (Module.finrank Real E),
           g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =

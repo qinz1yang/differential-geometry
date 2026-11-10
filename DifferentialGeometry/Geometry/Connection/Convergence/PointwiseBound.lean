@@ -37,7 +37,7 @@ private theorem connectionDifference_inner_metricCovDeriv
     funext q
     fin_cases q <;> rfl
   have hk := connectionDifference_koszul_nabla h g X Y Z (x := x)
-  simp only [hvec, LeviCivita_eq_leviCivitaConnection] at hk
+  simp only [hvec] at hk
   have hD (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I))
       (a b : TangentSpace I x) :
       Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W

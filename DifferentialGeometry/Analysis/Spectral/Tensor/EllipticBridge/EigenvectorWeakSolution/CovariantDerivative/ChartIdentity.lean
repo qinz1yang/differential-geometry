@@ -22,10 +22,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_7c6b445b (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
@@ -70,7 +66,6 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
   rw [tensorChartComponentRaw_def]
   unfold tensorTrivProj
   rw [covGrad_toSection_apply (I := I) (M := M) g r s S b]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun z : M => S.toSection z) b) = Φ from rfl]
   rw [Bundle.Trivialization.continuousLinearMapAt_apply,
@@ -87,14 +82,6 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx 0)) =
       DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b := rfl
   rw [hsymmL]
-  rw [show Φ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b) =
-      tensorCovDerivAt (I := I) (M := M) g r s S b
-        (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b)) from by
-      rw [tensorCovDerivAt_def,
-        (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
-      try simp only [LeviCivita_eq_leviCivitaConnection] at *
-      rfl]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in

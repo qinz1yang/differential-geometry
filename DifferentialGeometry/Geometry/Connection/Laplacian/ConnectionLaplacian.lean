@@ -289,8 +289,7 @@ lemma mvfderiv_inner_self
   classical
   have hV_at : MDiffAt (T% V) x := (hV x).mdifferentiableAt (by simp)
   have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hV_at hV_at X
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hmc
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hV_at hV_at X
   have hext_eq : mvfderiv (I := I) (fun b => g.inner b (V b) (V b)) x X =
       (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (V b) (V b)) x) X := rfl
   rw [hext_eq, hmc]

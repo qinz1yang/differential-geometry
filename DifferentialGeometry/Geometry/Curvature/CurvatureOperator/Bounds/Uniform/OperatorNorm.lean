@@ -13,7 +13,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 

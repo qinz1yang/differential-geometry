@@ -59,7 +59,6 @@ theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_cu
           g.inner x X Y * g.inner x X Y) := by
     intro x X Y
     have hriem := eq_inner_riem (I := I) (M := M) g x X Y Y X
-    simp only [Connection.LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
     rw [hriem, hR x X Y Y]
     simp only [map_sub, map_smul]
     ring

@@ -13,16 +13,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_ConnectionDifference
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -214,7 +204,7 @@ theorem exists_rm04Section_connection_difference :
       connectionDifferenceQuadraticField G g x w - Tensor0SField.domDomCongr ∞ flipFirstTwoPerm (connectionDifferenceQuadraticField G g) x w
   rw [hF G g, hbase, hd₁, hd₂, hq₁, hq₂]
   have hr := riemannSec_difference (leviCivitaConnection G) (leviCivitaConnection g)
-    X.contMDiff Y.contMDiff Z.contMDiff (LeviCivita_torsion_eq_zero G) x
+    X.contMDiff Y.contMDiff Z.contMDiff (leviCivitaConnection_torsion_eq_zero G) x
   have ht := congrArg (fun v => G.inner x v (W x)) hr
   simp only [map_add, add_apply, map_sub, sub_apply] at ht
   change G.inner x (riemannSec (leviCivitaConnection g) X Y Z x) (W x) =

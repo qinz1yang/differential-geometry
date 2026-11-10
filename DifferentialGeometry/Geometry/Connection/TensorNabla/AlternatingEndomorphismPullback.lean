@@ -316,8 +316,7 @@ theorem map_rawBundleConnLap_hom_alternating_conjugate
   dsimp only
   apply ContinuousLinearMap.ext
   intro a
-  simp only [ContinuousLinearMap.comp_apply, rawBundleConnLap_def,
-    LeviCivita_eq_leviCivitaConnection, _root_.sum_apply, sub_apply, map_sum, map_sub]
+  simp only [ContinuousLinearMap.comp_apply, rawBundleConnLap_def, _root_.sum_apply, sub_apply, map_sum, map_sub]
   apply Finset.sum_congr rfl
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=

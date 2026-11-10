@@ -275,8 +275,7 @@ theorem cov_eq_fderiv_add
     ((leviCivitaConnection (I := 𝓘(Real, E)) g).toFun Vfield z
       ((tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(Real, E)) z).symm v)) = _
-  rw [← LeviCivita_eq_leviCivitaConnection (I := 𝓘(Real, E)) g,
-    LeviCivita_chart_apply (I := 𝓘(Real, E)) g z hzgood hV
+  rw [leviCivitaConnection_chart_apply (I := 𝓘(Real, E)) g z hzgood hV
     ((tangentSpaceModelContinuousLinearEquiv
       (I := 𝓘(Real, E)) z).symm v)]
   rw [chartLeviCivita_apply (I := 𝓘(Real, E)) g z Vfield hzgood

@@ -138,15 +138,6 @@ def ricciDrift (g : SmoothRiemannianMetric I M) (x : M) :
     (lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x))
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciAction
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 section Components
 
 variable [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
@@ -180,7 +171,6 @@ private theorem rm04_swap34 (g : SmoothRiemannianMetric I M) (x : M)
     g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B C) D =
       -g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B D) C
   have h := riemannOp_metric_skew (I := I) g x A B C D
-  simp only [LeviCivita_eq_leviCivitaConnection] at h
   calc
     g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B C) D =
         -g.inner x C (riemannOp (leviCivitaConnection (I := I) g) x A B D) := by
@@ -386,7 +376,7 @@ theorem ricciDrift_apply
     have hsymm :
         g.inner x (riemannOp (leviCivitaConnection g) x c d b) (ricciSharp g x a) =
           g.inner x (riemannOp (leviCivitaConnection g) x b (ricciSharp g x a) c) d := by
-      simpa only [LeviCivita_eq_leviCivitaConnection] using
+      exact
         riemannOp_inner_pair_symm (I := I) g x c d b (ricciSharp g x a)
     rw [hsymm, riemannOp_swap (leviCivitaConnection g) x b (ricciSharp g x a) c]
     simp
@@ -401,7 +391,6 @@ theorem ricciDrift_apply
       -g.inner x (riemannOp (leviCivitaConnection g) x a b (ricciSharp g x c)) d
     have hs := riemannOp_metric_skew (I := I) g x a b d (ricciSharp g x c)
     rw [g.symm x d] at hs
-    simp only [LeviCivita_eq_leviCivitaConnection] at hs
     linarith
   rw [h1, h2, h3]
   ring

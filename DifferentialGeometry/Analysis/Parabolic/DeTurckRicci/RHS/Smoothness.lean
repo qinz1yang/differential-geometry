@@ -66,7 +66,7 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
         b ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b)) Set.univ :=
-    LeviCivita_section_contMDiffOn_univ (I := I) g hW_smooth'
+    leviCivitaConnection_section_contMDiffOn_univ (I := I) g hW_smooth'
   have h_LCWS : ∀ k : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E

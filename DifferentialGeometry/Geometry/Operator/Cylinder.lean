@@ -86,7 +86,6 @@ theorem hessFun_comp_height_cylinderMetric [I.Boundaryless]
   have hhess := hessFun_eq_cov_grad (cylinderMetric g)
     (show ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ (fun y : M × ℝ => f y.2)
       from hf.contMDiff.comp contMDiff_snd) x v w
-  simp only [LeviCivita_eq_leviCivitaConnection] at hhess
   apply hhess.trans
   rw [cov_gradFun_comp_height g hf, map_smul, smul_apply, cylinderMetric_axis_inner]
   have hz : mvfderiv (I.prod 𝓘(ℝ)) Prod.snd x w = w.2 := by

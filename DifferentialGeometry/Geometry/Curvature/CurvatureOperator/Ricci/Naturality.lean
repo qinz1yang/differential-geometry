@@ -54,8 +54,8 @@ private lemma pushforward_covApply_eq
     Diffeomorph.pushforward_image (I := I) Φ Y y]
   have hZ_at : MDifferentiableAt I I.tangent (T% Z) y :=
     (hZ y).mdifferentiableAt (by simp)
-  simpa only [LeviCivita_eq_leviCivitaConnection, covApply] using
-    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ (Y y) hZ_at
+  simpa only [covApply] using
+    leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ (Y y) hZ_at
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -86,7 +86,7 @@ private lemma riemannSec_pullback_pointwise
   have hterm1 : mfderiv I I (⇑Φ) x (cov₁.toFun (covApply cov₁ Y Z) x (X x))
       = cov₂.toFun (Diffeomorph.pushforward Φ (covApply cov₁ Y Z)) (Φ x)
           (mfderiv I I (⇑Φ) x (X x)) :=
-    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ (X x)
+    leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ (X x)
       hcovYZ_at
   have hcovXZ_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply cov₁ X Z)) := by
     have hZ_le : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by simpa using hZ
@@ -97,13 +97,13 @@ private lemma riemannSec_pullback_pointwise
   have hterm2 : mfderiv I I (⇑Φ) x (cov₁.toFun (covApply cov₁ X Z) x (Y x))
       = cov₂.toFun (Diffeomorph.pushforward Φ (covApply cov₁ X Z)) (Φ x)
           (mfderiv I I (⇑Φ) x (Y x)) :=
-    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ (Y x)
+    leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ (Y x)
       hcovXZ_at
   have hZ_at : MDifferentiableAt I I.tangent (T% Z) x :=
     (hZ x).mdifferentiableAt (by simp)
   have hterm3 : mfderiv I I (⇑Φ) x (cov₁.toFun Z x (mlieBracket I X Y x))
       = cov₂.toFun Z' (Φ x) (mfderiv I I (⇑Φ) x (mlieBracket I X Y x)) := by
-    have h := LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ
+    have h := leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ
       (mlieBracket I X Y x) hZ_at
     exact h
   rw [hterm1, hterm2, hterm3]

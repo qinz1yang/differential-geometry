@@ -420,7 +420,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
               linear_combination hcutoff
       _ ≤ _ := add_le_add (add_le_add hfirst hsecond) le_rfl
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-    (leviCivitaConnection g) g (LeviCivita_isMetricCompatible g) hweightedMin
+    (leviCivitaConnection g) g (leviCivitaConnection_isMetricCompatible g) hweightedMin
     hweightedSpace.self_of_nhds hweightedSpace hweightedGrad
   exact ⟨hweightedContact, hweightedUpper, hweightedTimeUpper, hweightedMin,
     hvelocity, hweightedTime.differentiableAt, hnonneg, hheat⟩

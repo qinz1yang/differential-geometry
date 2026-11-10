@@ -17,16 +17,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.WarpedProduct.RealFiber.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 set_option autoImplicit false
 
 noncomputable section
@@ -319,7 +309,6 @@ theorem metricRm04StandardAt_warpedProduct_real_mixed [I.Boundaryless]
     X.contMDiff U.contMDiff U.contMDiff (x := (x, r))
   rw [riemannSec_warped_real_vertical] at hR
   rw [eq_inner_riem]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   have hX : X (x, r) = (u, 0) := Prod.ext hY rfl
   have hU : U (x, r) = (0, 1) := rfl
   rw [hX, hU, hY] at hR
@@ -327,7 +316,6 @@ theorem metricRm04StandardAt_warpedProduct_real_mixed [I.Boundaryless]
   simp only [map_smul, smul_eq_mul,
     mul_zero, add_zero]
   have hhess := hessFun_eq_cov_grad g hf x u u
-  simp only [LeviCivita_eq_leviCivitaConnection] at hhess
   rw [g.symm x u, ← hhess]
 
 end DifferentialGeometry.Geometry.Curvature

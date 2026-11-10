@@ -44,10 +44,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffBackgroundDifference (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 section NormedBackgroundDifferenceRemainderField
 
@@ -275,10 +271,8 @@ private lemma secondCovGrad_pair_antisym (g₀ : SmoothRiemannianMetric I M)
   rw [show ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
         Tensor0SBundle.Tensor0SSpace 2 I x from P.toSection x)
         (unitZeroSec (I := I) (M := M) x)) = AP x from rfl]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hop]
   have hsec := riemannSec_tensor0SCov_apply_eval (I := I) (M := M) g₀ 2 Xb Yb AP hAP_smooth x ![c, d]
-  simp only [LeviCivita_eq_leviCivitaConnection] at hsec
   rw [hsec]
   rw [Fin.sum_univ_two]
   rw [show (![c, d] : Fin 2 → TangentSpace I x) 0 = c from rfl,
@@ -344,7 +338,6 @@ private lemma backgroundRiemann_skew_pointwise (g₀ g₁ : SmoothRiemannianMetr
           + smoothCcTensorBilinForm (I := I) g₀ P x (riemannOp (leviCivitaConnection (I := I) g₀) x u p q)
             z) := by
   have hskew := riemannOp_metric_skew (I := I) g₀ x u p q z
-  simp only [LeviCivita_eq_leviCivitaConnection] at hskew
   have h1 := htie x (riemannOp (leviCivitaConnection (I := I) g₀) x u p q) z
   have h2 := htie x q (riemannOp (leviCivitaConnection (I := I) g₀) x u p z)
   rw [ccTensorBilinSymm_eq_of_symm (I := I) (M := M) g₀ P hPsymm] at h1 h2
@@ -502,7 +495,7 @@ private lemma ricciOrderZero_core_pointwise (g₀ g₁ : SmoothRiemannianMetric 
     exact h
   have hfold := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     (X := fun b : M => Xs b) (Y := fun b : M => As b) (Z := fun b : M => Bs b)
-    hX hA hB (LeviCivita_torsion_eq_zero (I := I) g₀) x
+    hX hA hB (leviCivitaConnection_torsion_eq_zero (I := I) g₀) x
   have hinner := congrArg (fun t : TangentSpace I x => g₁.inner x t z) hfold
   simp only [map_add, map_sub, add_apply, sub_apply]
     at hinner
@@ -1295,7 +1288,6 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [donorWeight_apply (I := I) (M := M) g₀ W x]
     exact mul_comm _ _
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hdonor1, hdonor0]
   have hker2 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel

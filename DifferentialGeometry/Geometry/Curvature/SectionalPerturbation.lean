@@ -14,16 +14,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.SectionalPerturbation.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
 
@@ -442,10 +432,9 @@ theorem metricRm04_lt_mul_gram_of_curvature_null_pair
     nlinarith [mul_nonneg (show 0 ≤ 1 / 2 - 2 * ε by linarith) hAB.le]
   have hzero : metricRm04StandardAt G x u v v u = 0 := by
     rw [metricRm04StandardAt_eq_inner_riemannOp]
-    simp only [LeviCivita_eq_leviCivitaConnection, hnull, map_zero]
+    simp only [hnull, map_zero]
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x
     (show ε ≤ 1 / 2 by linarith) hsmall u v v u
-  simp only [LeviCivita_eq_leviCivitaConnection] at herr
   rw [hzero, sub_zero, hnull, map_zero, Real.sqrt_zero, add_zero] at herr
   change |metricRm04StandardAt g x u v v u| ≤
     ε * (360 * Real.sqrt A * Real.sqrt B * Real.sqrt B) * Real.sqrt A at herr

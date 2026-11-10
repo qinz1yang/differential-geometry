@@ -39,7 +39,7 @@ theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
     (hu.contMDiffAt ((hJ.prod isOpen_univ).mem_nhds ⟨hs, mem_univ q⟩)).curry_right
   have hlap (s : ℝ) (hs : s ∈ J) (y : M) :
       laplacian (leviCivitaConnection (g s)) (g s) (u s) y = ΔG (g s) ⟨u s, hus s hs⟩ y := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       laplacian_levi_eq (g s) (hus s hs) y
   have hy₀ : extChartAt I α α ∈ interior (extChartAt I α).target := by
     rw [(isOpen_extChartAt_target (I := I) α).interior_eq]

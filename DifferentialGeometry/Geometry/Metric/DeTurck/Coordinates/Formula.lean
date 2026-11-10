@@ -85,7 +85,7 @@ lemma chartBasisVecFiber_mdifferentiableAt
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma LeviCivita_chartBasisVecFiber_eq
+lemma leviCivitaConnection_chartBasisVecFiber_eq
     (g : SmoothRiemannianMetric I M) (α : M)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (j : Fin (Module.finrank ℝ E)) (v : TangentSpace I b) :
@@ -129,8 +129,7 @@ lemma LeviCivita_chartBasisVecFiber_eq
                 chartParallelExtend (I := I) α b
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) b') b v from by
           rw [hcov_eq]]
-  rw [← LeviCivita_eq_leviCivitaConnection,
-    LeviCivita_chart_apply (I := I) g α hb hparallel_diff v]
+  rw [leviCivitaConnection_chart_apply (I := I) g α hb hparallel_diff v]
   have hcompute := chartLeviCivita_chartParallelExtend_symm (I := I) g α hb
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (fun _ : M => v)
   rw [hcompute]
@@ -170,9 +169,9 @@ lemma connectionDifference_chartBasis_pair_eq
       (chartLeviCivitaGoodSet_mem_baseSet (I := I) hx)
   rw [connectionDifference_apply (I := I) g g' hsection_diff
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)]
-  rw [LeviCivita_chartBasisVecFiber_eq (I := I) g α hx j
+  rw [leviCivitaConnection_chartBasisVecFiber_eq (I := I) g α hx j
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)]
-  rw [LeviCivita_chartBasisVecFiber_eq (I := I) g' α hx j
+  rw [leviCivitaConnection_chartBasisVecFiber_eq (I := I) g' α hx j
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in

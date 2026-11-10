@@ -374,7 +374,7 @@ theorem exists_smooth_physical_collar_cost_support
   have htraceOriginal : laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q =
       3 / (v - aCut) - v * Roriginal - Woriginal / (2 * (v - aCut) ^ 2) +
         gOriginal.inner q Vorig Vorig / (4 * v) := by
-    simpa only [hsCut, LeviCivita_eq_leviCivitaConnection] using htrace
+    simpa only [hsCut] using htrace
   have htraceApprox : laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
       3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
         gOriginal.inner q Vorig Vorig / (4 * v) + epsilon := by

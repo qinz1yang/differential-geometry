@@ -46,7 +46,6 @@ theorem lieDerivMetric_gradFun_eq_two_hessFun
       ((leviCivitaConnection (I := I) g) (fun y => gradFun (I := I) g f y) x v) w +
     g.inner x v
       ((leviCivitaConnection (I := I) g) (fun y => gradFun (I := I) g f y) x w) = _
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [← hessFun_eq_cov_grad (I := I) g f.contMDiff x v w, g.symm x v,
     ← hessFun_eq_cov_grad (I := I) g f.contMDiff x w v,
     hessFun_symm_of_boundaryless (I := I) g f.contMDiff x w v]

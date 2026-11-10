@@ -186,8 +186,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
             (Φ.contMDiff x).mdifferentiableAt (by simp))
           ((gradientFun_contMDiffAt (I := I) g (Φ.contMDiff x₀)).mdifferentiableAt
             (by simp))
-      rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-        laplacian_levi_eq (I := I) g Φ.contMDiff x₀] at hlap
+      rw [laplacian_levi_eq (I := I) g Φ.contMDiff x₀] at hlap
       exact hlap
     have hweightedΦnonneg : 0 ≤ weightedLaplacian (I := I) g f Φ x₀ := by
       rw [weightedLaplacian_apply, hgradΦ]

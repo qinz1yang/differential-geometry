@@ -95,11 +95,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instContMDiffCovariantDerivativeLeviCivitaConnection
-    (g : SmoothRiemannianMetric I M) :
-    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 section NormedL2Identity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -317,7 +312,6 @@ theorem endoCovariantDerivative_comp
     (endoCompField (I := I) (M := M) A B) Y x v
   have hAonBY := endoCovariantDerivative_apply (I := I) (M := M) g₀ A BY x v
   have hBonY := endoCovariantDerivative_apply (I := I) (M := M) g₀ B Y x v
-  simp only [LeviCivita_eq_leviCivitaConnection] at hABcomp hAonBY hBonY
   have hfun_eq : (fun y : M => (endoCompField (I := I) (M := M) A B y) (Y y)) =
       (fun y : M => (A y) ((B y) (Y y))) := by
     funext y
@@ -377,7 +371,7 @@ private theorem riemannianFiberNormSq_covGrad_endoSlotZeroCcTensor_le_of_unit_bo
         covGradBundleEquiv (I := I) (M := M) 2 2 x
           (tensorRSCovariantDerivative I M 2 2 (leviCivitaConnection (I := I) g₀)
             (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x) := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       covGrad_toSection_apply (I := I) (M := M) g₀ 2 2
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ) x
   rw [hcov]
@@ -390,7 +384,7 @@ private theorem riemannianFiberNormSq_covGrad_endoSlotZeroCcTensor_le_of_unit_bo
             (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x v =
           slotInsertEndoFib (I := I) (M := M) 2 0 x
             ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) := by
-      simpa only [LeviCivita_eq_leviCivitaConnection, tensorCovDerivAt_def,
+      simpa only [tensorCovDerivAt_def,
         ContinuousLinearEquiv.symm_apply_apply] using
         (tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 1 Λ x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x v))

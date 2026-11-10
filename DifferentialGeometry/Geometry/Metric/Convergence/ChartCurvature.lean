@@ -95,7 +95,6 @@ private theorem chartRm04_chartBasis_eq_sum (g : SmoothRiemannianMetric I M) (x�
   let := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   have hchart := riemannOp_chartBasisVec_alpha_eq (I := I) g x₀ (idx 2) (idx 0) (idx 1) hx
-  simp only [LeviCivita_eq_leviCivitaConnection] at hchart
   have hvec : (fun k : Fin 4 => chartBasisVecFiber (I := I) x₀ (idx k) x)
       = vec4 (chartBasisVecFiber (I := I) x₀ (idx 0) x)
           (chartBasisVecFiber (I := I) x₀ (idx 1) x)
@@ -105,7 +104,6 @@ private theorem chartRm04_chartBasis_eq_sum (g : SmoothRiemannianMetric I M) (x�
     fin_cases k <;> rfl
   rw [hvec, metricRm04At_eq_riemannCurvature04At,
     CovariantDerivative.riemannCurvature04At_apply_const,
-    LeviCivita_eq_leviCivitaConnection,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (cov := leviCivitaConnection (I := I) g) (hcov := hcov),
     hchart, map_sum]

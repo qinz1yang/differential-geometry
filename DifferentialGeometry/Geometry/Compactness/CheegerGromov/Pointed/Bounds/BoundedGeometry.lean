@@ -27,12 +27,6 @@ variable [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-local instance {N : Type u} [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ N] [T2Space N] [I.Boundaryless]
-    (g : SmoothRiemannianMetric I N) :
-    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 def HasCurvDerivBound
     (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (k : Nat)
     (C : Real) : Prop :=
@@ -143,7 +137,6 @@ theorem riemann_op_le
   have hbound := apply_le (I := I) P hP x
     (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z R)
   rw [curvZero_apply] at hbound
-  simp only [LeviCivita_eq_leviCivitaConnection] at hbound
   have hprod :
       (∏ a : Fin 4,
           Real.sqrt (P.metric.inner x

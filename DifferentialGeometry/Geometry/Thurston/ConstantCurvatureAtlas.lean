@@ -978,7 +978,6 @@ private theorem lineExp_mixed_curvature
     congr 1
     ring
   refine hm.trans ?_
-  simp only [LeviCivita_eq_leviCivitaConnection (I := 𝓡 1) lineMetric]
   rw [hp.trans hs]
   change -(Real.exp (-κ * p.1 0) * h.inner p.2 v w) *
     (z 0 * (κ ^ 2 * Real.exp (-κ * p.1 0) * u 0)) = _

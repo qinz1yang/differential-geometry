@@ -473,7 +473,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
       2 * ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndex S T beta (fun s ↦ c s • P i s)
           (fun s ↦ c s • P i s) a b := by
-      simpa only [beta, c, LeviCivita_eq_leviCivitaConnection] using hlap
+      simpa only [beta, c] using hlap
     _ = 2 * ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndex S T gamma (fun s ↦ c s • Pc i s)
           (fun s ↦ c s • Pc i s) a b := by rw [hsum]

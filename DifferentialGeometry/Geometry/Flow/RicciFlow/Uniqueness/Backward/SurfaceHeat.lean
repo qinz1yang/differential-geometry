@@ -79,7 +79,6 @@ theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
     have hD' : HasDerivAt dirichlet (-2 * (∫ x, (Z x)^2 ∂μ t) +
         2 * (∫ x, Z x * (W x * U x) ∂μ t)) t := by
       have hd := hDd t ht
-      simp only [LeviCivita_eq_leviCivitaConnection] at hd
       convert hd using 1
       dsimp only [Z,W,U,ContinuousMap.coe_mk]
       simp only [neg_sq,neg_mul,integral_neg]

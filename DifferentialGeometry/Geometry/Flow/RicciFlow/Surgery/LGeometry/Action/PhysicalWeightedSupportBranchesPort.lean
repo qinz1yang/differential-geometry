@@ -215,7 +215,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       filter_upwards [hmin, hZupper] with y hy hup
       exact hZcontact.trans_le (hy.trans hup)
     have hZlapNonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-      (leviCivitaConnection g) g (LeviCivita_isMetricCompatible g) hZmin
+      (leviCivitaConnection g) g (leviCivitaConnection_isMetricCompatible g) hZmin
       hZspace.self_of_nhds hZspace hZgrad
     have hsqrt : HasDerivAt (fun s : ℝ => Real.sqrt (T - s)) (-1 / (2 * v)) t0 := by
       have hs := (hasDerivAt_id t0).const_sub T
@@ -269,7 +269,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     rw [hcoefficient] at hdHeat
     have hdHeat' : -D0 / r ≤ deriv (fun s => dSup s q) t0 -
         laplacian (leviCivitaConnection g) g (dSup t0) q := by
-      simpa only [neg_div, LeviCivita_eq_leviCivitaConnection] using hdHeat
+      simpa only [neg_div] using hdHeat
     let W : (H.stage first).Carrier × ℝ → ℝ := fun z =>
       phi (dSup z.2 z.1 / r - A * (1 - 2 * tau z.2)) * Z z
     have huBeta : dSup t0 q / r - A * (1 - 2 * tau t0) < 1 / 10 := by

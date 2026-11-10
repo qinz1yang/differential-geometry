@@ -11,7 +11,6 @@ open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metri
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 
@@ -139,7 +138,7 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
   have hR0_sec : R0 = riemannSec (leviCivitaConnection (I := I) g₀) X Y Z x := by
     rw [hR0_def, ← hXx, ← hYx, ← hZx,
       riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀) hX_sm hY_sm hZ_sm]
-  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
+  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := leviCivitaConnection_torsion_eq_zero (I := I) g₀
   have hdiff := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     hX_sm hY_sm hZ_sm htor x
   set A1 : TangentSpace I x :=
@@ -216,7 +215,7 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
       RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ =
         CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
           (leviCivitaConnection (I := I) g₀) := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       (connectionDifference_eq_difference (I := I) g₀ g₁)
   have hS1_eq : S1 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u w := by
     rw [hS1_def]

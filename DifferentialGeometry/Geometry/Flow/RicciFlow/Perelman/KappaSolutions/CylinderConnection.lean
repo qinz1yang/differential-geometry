@@ -107,11 +107,11 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
     rw [shrinkingCylinder_chartChristoffel_eq s t hs ht x _ htarget i j k]
   calc
     _ = chartLeviCivita (scalarOneShrinkingCylinderMetric s hs) x sigma x v :=
-      LeviCivita_chart_apply (scalarOneShrinkingCylinderMetric s hs) x hx hsigma v
+      leviCivitaConnection_chart_apply (scalarOneShrinkingCylinderMetric s hs) x hx hsigma v
     _ = chartLeviCivita (scalarOneShrinkingCylinderMetric t ht) x sigma x v := by
       rw [chartLeviCivita_apply _ x sigma hx v, chartLeviCivita_apply _ x sigma hx v,
         hcorrection]
-    _ = _ := (LeviCivita_chart_apply (scalarOneShrinkingCylinderMetric t ht) x hx hsigma v).symm
+    _ = _ := (leviCivitaConnection_chart_apply (scalarOneShrinkingCylinderMetric t ht) x hx hsigma v).symm
 
 theorem shrinkingCylinder_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1) :

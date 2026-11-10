@@ -29,8 +29,7 @@ private theorem boundary_ambient_hessian_continuous
   let D := cotangentCov (leviCivitaConnection g)
   let hlev : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection g) ∞ :=
-    (LeviCivita_eq_leviCivitaConnection g) ▸
-      (LeviCivita_isContMDiff g)
+    (leviCivitaConnection_isContMDiff g)
   let dualSmooth : CovariantDerivative.ContMDiffCovariantDerivative D ∞ :=
     cotangentCov_isContMDiff (cov := leviCivitaConnection g) (hcov := hlev)
   have hdu := cotangentCov_mvfderiv_smooth (I := 𝓘(ℝ, E)) hu.contMDiff

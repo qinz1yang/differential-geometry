@@ -30,10 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private local instance : MeasurableSpace E := borel E
@@ -164,7 +160,6 @@ theorem tensor0SCovariantDerivative_eq_tensorRSCovariantDerivative
   classical
   have hunit := DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq
     (I := I) (M := M) g s (unitScalarRSLiftCₛ (I := I) (M := M) S) x v
-  simp only [LeviCivita_eq_leviCivitaConnection] at hunit
   rw [hunit]
   have hsec : (fun y : M =>
         (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from

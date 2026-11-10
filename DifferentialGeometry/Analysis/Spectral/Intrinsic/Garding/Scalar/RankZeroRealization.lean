@@ -147,7 +147,6 @@ theorem rawLap_cc_scalar
         (laplacian (I := I) (leviCivitaConnection (I := I) g) g f x)) = _
   have hlap := DifferentialGeometry.Geometry.Operator.laplacian_levi_eq
     (I := I) g hf x
-  rw [LeviCivita_eq_leviCivitaConnection] at hlap
   rw [ContinuousLinearEquiv.apply_symm_apply, hlap]
 
 omit [BoundarylessManifold I M] in

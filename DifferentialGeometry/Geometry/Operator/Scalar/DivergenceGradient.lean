@@ -41,10 +41,9 @@ private theorem mvfderiv_normGradSqFun_eq_two_hess
     rw [normGradSqFun_def]
   rw [← heq]
   have hcompat :=
-    (LeviCivita_isMetricCompatible (I := I) g).mvfderiv_inner
+    (leviCivitaConnection_isMetricCompatible (I := I) g).mvfderiv_inner
       (x := x) (v := v) (Y := fun y : M => gradFun (I := I) g f y)
       (Z := fun y : M => gradFun (I := I) g f y) hgrad_at hgrad_at
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hcompat
   rw [hcompat]
   rw [g.symm x (gradFun (I := I) g f x)
     ((leviCivitaConnection (I := I) g).toFun (fun y : M => gradFun (I := I) g f y) x v)]

@@ -23,16 +23,6 @@ open scoped Manifold Topology ContDiff BigOperators
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FixedFieldThirdOrder.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
@@ -315,7 +305,6 @@ private lemma covApply_covApplyCovGradCc_slot_read
       (covGrad (I := I) (M := M) g 0 s S) hVs hXs y]
     rw [tensor0SAsRS_sub (I := I) (M := M) s y]
     rw [tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s y]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     rw [show tensor0SToTensorRS (I := I) (M := M) y
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
@@ -395,7 +384,6 @@ private lemma covApplyCovGradCc_connection_slot_read
           (unitZeroSec (I := I) (M := M) x)))
         (covApply (leviCivitaConnection (I := I) g) V X x) := rfl
   rw [hq2pre, hM3c]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [show covApply (tensorCov (I := I) g 0 s) V
       (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
@@ -443,7 +431,7 @@ private lemma riemannOp_self_eq_connection_covApply
   have hbrx : VectorField.mlieBracket I V X x =
       covApply (leviCivitaConnection (I := I) g) V X x - covApply (leviCivitaConnection (I := I) g) X V x :=
     (covApply_sub_eq_mlieBracket (leviCivitaConnection (I := I) g)
-      (LeviCivita_torsion_eq_zero (I := I) g)
+      (leviCivitaConnection_torsion_eq_zero (I := I) g)
       ((hVs x).mdifferentiableAt (by simp)) ((hXs x).mdifferentiableAt (by simp))).symm
   rw [← riemannSec_eq_riemannOp_smooth (cov := leviCivitaConnection (I := I) g) hVs hXs hVs]
   rw [riemannSec_def, hbrx, map_sub]
@@ -589,7 +577,6 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
     ((leviCivitaConnection (I := I) g).toFun X x (covApply (leviCivitaConnection (I := I) g) V V x))
   rw [hD2split, rs_sub_apply', map_sub, sub_apply]
   rw [hM3a, hM3b]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hT1, hT3, hq2, hq4]
   rw [hL2a, hL2b, sub_apply, rs_sub_apply']
 
@@ -693,7 +680,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
   have hbrx : VectorField.mlieBracket I V X x =
       covApply (leviCivitaConnection (I := I) g) V X x - covApply (leviCivitaConnection (I := I) g) X V x :=
     (covApply_sub_eq_mlieBracket (leviCivitaConnection (I := I) g)
-      (LeviCivita_torsion_eq_zero (I := I) g)
+      (leviCivitaConnection_torsion_eq_zero (I := I) g)
       ((hVs x).mdifferentiableAt (by simp)) ((hXs x).mdifferentiableAt (by simp))).symm
   have hbrsec : covApply (tensorCov (I := I) g 0 s) (VectorField.mlieBracket I V X)
       (fun z : M => S.toSection z) =
@@ -706,7 +693,7 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
     have hbry : VectorField.mlieBracket I V X y =
         covApply (leviCivitaConnection (I := I) g) V X y - covApply (leviCivitaConnection (I := I) g) X V y :=
       (covApply_sub_eq_mlieBracket (leviCivitaConnection (I := I) g)
-        (LeviCivita_torsion_eq_zero (I := I) g)
+        (leviCivitaConnection_torsion_eq_zero (I := I) g)
         ((hVs y).mdifferentiableAt (by simp)) ((hXs y).mdifferentiableAt (by simp))).symm
     rw [covApply_apply, hbry, map_sub]
     rfl

@@ -20,16 +20,6 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
   DifferentialGeometry.Geometry.Curvature
 
-local instance conformalPlane_leviCivitaConnection_isContMDiff
-    (f : ℂ → ℝ) (hf : ContDiff ℝ ∞ f) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℂ))
-        (conformalEuclideanMetric f hf)) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ, ℂ))
-      (conformalEuclideanMetric f hf)) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := 𝓘(ℝ, ℂ))
-      (conformalEuclideanMetric f hf))
-
 private theorem correction_one_re (f : ℂ → ℝ) (z w : ℂ) :
     (conformalEuclideanCorrection f z 1 w).re =
       fderiv ℝ f z 1 * w.re + fderiv ℝ f z Complex.I * w.im := by
@@ -90,7 +80,7 @@ theorem riemann_conformalPlane_re {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z
       leviCivitaConnection (conformalEuclideanMetric f hf) Y q v =
         fderiv ℝ Y q v + conformalEuclideanCorrection f q v (Y q) := by
     intro Y q hY v
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
+    exact
       leviCivita_conformalEuclidean hf hY v
   have hCA : covApply C (fun _ => Complex.I) (fun _ => Complex.I) = A := by
     funext q

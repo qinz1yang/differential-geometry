@@ -186,15 +186,13 @@ private theorem hessFun_comp_of_contDiff
       ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm] using hchain
   change hessFun (I := I) g (phi ∘ f) x v w = _
   rw [hessFun_eq_cov_grad (I := I) g
-    (hphi.contMDiff.comp hf) x v w, hgradEq,
-    LeviCivita_eq_leviCivitaConnection (I := I) g]
+    (hphi.contMDiff.comp hf) x v w, hgradEq]
   rw [(leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.leibniz
     ((hgradf x).mdifferentiableAt (by simp))
     ((hcoeff x).mdifferentiableAt (by simp))]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     map_add, map_smul, smul_eq_mul]
-  rw [hessFun_eq_cov_grad (I := I) g hf x v w,
-    LeviCivita_eq_leviCivitaConnection (I := I) g, hcoeffDeriv,
+  rw [hessFun_eq_cov_grad (I := I) g hf x v w, hcoeffDeriv,
     inner_gradientFun]
   simp only [coeffFun, gradient_eq_gradFun]
 

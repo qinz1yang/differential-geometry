@@ -63,7 +63,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
@@ -633,7 +632,6 @@ lemma slot0_read_curv_eq_frameFree
           riemannSec (tensorCov (I := I) g 0 s) (B i) X
             (covApply (tensorCov (I := I) g 0 s) (B i) Sf) x := by
       have hdef := nablaTensorCurvSec_def (I := I) g (tensorCov (I := I) g 0 s) (B i) (B i) X Sf x
-      rw [LeviCivita_eq_leviCivitaConnection] at hdef
       have hC2_unfold : covApply (tensorCov (I := I) g 0 s) (B i)
           (fun y : M => riemannSec (tensorCov (I := I) g 0 s) (B i) X Sf y) x =
           (tensorCov (I := I) g 0 s).toFun
@@ -868,7 +866,7 @@ lemma nablaTensorCurvSec_tensorRSCov_unitEval
       funext b
       exact riemannSec_tensorRSCov_unitEval (I := I) (M := M) g s Y Z τ b
     rw [hsec_eq]
-    simp only [LeviCivita_eq_leviCivitaConnection, hA]
+    simp only [hA]
   · have h2 := riemannSec_tensorRSCov_unitEval (I := I) (M := M) g s covXY Z τ x
     have hCovXY_app : ∀ b, covXY b = covApply (leviCivitaConnection (I := I) g)
         (fun b' => X b') (fun b' => Y b') b := fun b => rfl
@@ -1507,7 +1505,6 @@ private theorem tensorCurv_le_of
     rw [← hTlift]
     rw [riemannianFiberNormSq_eq_embedRS_unitEval (I := I) (M := M) g x s]
     rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g s x v w T₀]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     rw [hslot]
   have hright :
       riemannianFiberNormSq (I := I) (M := M) g 0 s x T =

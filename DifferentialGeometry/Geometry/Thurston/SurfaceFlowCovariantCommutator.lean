@@ -26,10 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance leviCivitaConnection_isContMDiff_surfaceFlowCovariantCommutator (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [I.Boundaryless] [T2Space M] in
 theorem tensorField_apply_mdifferentiableAt {s : ℕ}
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
@@ -389,7 +385,6 @@ theorem curvatureAction0SAt_metricRm13_of_finrank_eq_two (hdim : Module.finrank 
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
   have hR := riemannOp_eq_scalar_div_two_of_finrank_eq_two g hdim
-  simp only [LeviCivita_eq_leviCivitaConnection] at hR
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (leviCivitaConnection g) ∞ := leviCivita_contMDiffCovariantDerivativeLocally g
   have hRm : metricRm13At g x =

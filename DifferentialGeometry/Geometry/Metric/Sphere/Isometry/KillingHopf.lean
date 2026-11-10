@@ -77,13 +77,6 @@ variable [RiemannianBundle (fun x : N => TangentSpace J x)]
   [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin n))
     (fun x : N => TangentSpace J x)]
 
-local instance killingHopf_leviCivitaConnection_contMDiff
-    (g : SmoothRiemannianMetric J N) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) ∞ := by
-  simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := J) g)
-
 omit [FiniteDimensional ℝ A] [NeZero n]
   [RiemannianBundle
     (fun x : sphere (0 : A) 1 => TangentSpace (𝓡 n) x)]

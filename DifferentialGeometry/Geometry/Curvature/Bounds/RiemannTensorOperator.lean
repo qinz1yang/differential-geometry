@@ -12,17 +12,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_RiemannTensorOperator
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry
@@ -57,7 +46,7 @@ theorem eq_inner [BoundarylessManifold I M]
     DifferentialGeometry.metricRm04At_eq_riemannCurvature04At,
     CovariantDerivative.riemannCurvature04At_apply_const,
     DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
-      (cov := LeviCivita (I := I) g) (hcov := hcov)]
+      (cov := leviCivitaConnection (I := I) g) (hcov := hcov)]
   rfl
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

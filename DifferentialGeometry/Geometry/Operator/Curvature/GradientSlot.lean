@@ -15,7 +15,6 @@ open DifferentialGeometry.Integral.Connection
 
 noncomputable section
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
@@ -242,7 +241,6 @@ theorem gradSlotCurv_spec
     rw [hm_def]
     funext i
     fin_cases i <;> rfl
-  simp only [LeviCivita_eq_leviCivitaConnection] at h5 h7 h9
   rw [h1, h2, h4, h5, h6, map_zero]
   change Tensor0SSpace.eval
       (riemannSec

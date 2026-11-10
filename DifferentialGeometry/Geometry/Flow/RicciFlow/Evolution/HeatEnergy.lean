@@ -192,7 +192,7 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
             (S.family.metric t) (u t) x =
           ΔG (I := I) (S.family.metric t) ⟨u t, hslice t ht⟩ x := by
         intro x
-        simpa only [LeviCivita_eq_leviCivitaConnection] using
+        exact
           laplacian_levi_eq (I := I) (S.family.metric t) (hslice t ht) x
       simp_rw [hlap]
       ring

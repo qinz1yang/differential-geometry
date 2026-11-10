@@ -78,8 +78,8 @@ theorem MetricComparisonOn.secLower_image
     simp only [mfderiv_subtype_val_apply]
     exact hsec y hy a b
   have hRmG : ∀ a b d : TangentSpace ThreeSpaceModel yU,
-      Real.sqrt (G.inner yU (riemannOp (cov := leviCivitaConnection G) (hcov := LeviCivita_isContMDiff G) yU a b d)
-        (riemannOp (cov := leviCivitaConnection G) (hcov := LeviCivita_isContMDiff G) yU a b d)) ≤ K * Real.sqrt (G.inner yU a a) *
+      Real.sqrt (G.inner yU (riemannOp (cov := leviCivitaConnection G) (hcov := leviCivitaConnection_isContMDiff G) yU a b d)
+        (riemannOp (cov := leviCivitaConnection G) (hcov := leviCivitaConnection_isContMDiff G) yU a b d)) ≤ K * Real.sqrt (G.inner yU a a) *
         Real.sqrt (G.inner yU b b) * Real.sqrt (G.inner yU d d) := by
     intro a b d
     have hn : normSq0S G yU 4 (metricRm04At G yU) ≤ K ^ 2 := by

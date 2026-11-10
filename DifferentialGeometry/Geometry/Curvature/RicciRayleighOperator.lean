@@ -121,15 +121,6 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_eq_two_mul_leastUpperRi
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt g x B hB,
     leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt]
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciRayleighOperator
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 open DifferentialGeometry.Geometry.Riemannian in
 theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) (v : TangentSpace (𝓡 3) x) :

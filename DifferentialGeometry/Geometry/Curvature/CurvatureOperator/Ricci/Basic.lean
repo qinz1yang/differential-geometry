@@ -319,8 +319,7 @@ private lemma covApply_smooth_section
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (leviCivitaConnection (I := I) g) Y Z)) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=
-    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
   have hZ_le : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by simpa using hZ
   intro x
   exact (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hY hZ_le).contMDiffAt
@@ -371,7 +370,7 @@ private lemma metric_compat_one
         g.inner x (Z x) (covApply (leviCivitaConnection (I := I) g) Y W x) := by
   classical
   have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hZ hW (Y x)
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hZ hW (Y x)
   have hext_eq : mvfderiv (I := I) (fun b => g.inner b (Z b) (W b)) x (Y x) =
       (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (Z b) (W b)) x) (Y x) := rfl
   rw [hext_eq, hmc]

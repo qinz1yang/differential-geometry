@@ -40,10 +40,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffKoszulResidual (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 def koszulCovGradRaw (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) :
     SmoothCcTensor g₀ 0 3 :=
@@ -128,7 +124,6 @@ private lemma unitModel_covGrad_eq_totalNabla
     DifferentialGeometry.Geometry.Connection.nabla0SFun_eq_tensor0SCovariantDerivative
       (I := I) (g := g) (s := 2) (X := X)
       (α := TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) (x := x)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hnabla
   rw [hnabla]
   have hunitOne : ∀ y : M,
       unitZeroSec (I := I) (M := M) y =

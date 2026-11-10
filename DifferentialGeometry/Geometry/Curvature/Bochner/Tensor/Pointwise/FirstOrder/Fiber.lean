@@ -36,7 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -517,7 +516,6 @@ lemma frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised
         - g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v ζ) (e i) := by
     intro i
     have hskew := riemannOp_metric_skew (I := I) g x (e i) v (e i) ζ
-    simp only [LeviCivita_eq_leviCivitaConnection] at hskew
     have hsymm : g.inner x (e i) (riemannOp (leviCivitaConnection (I := I) g) x (e i) v ζ) =
         g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v ζ) (e i) :=
       g.symm x _ _

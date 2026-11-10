@@ -50,10 +50,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_f3ee9cae (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 namespace CurvatureCoefficientDifferenceJetTower
 end CurvatureCoefficientDifferenceJetTower
 
@@ -330,7 +326,7 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
       g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) =
         cotangentToDual (I := I) (x := x) om ww :=
     (DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om ww).symm
-  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
+  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := leviCivitaConnection_torsion_eq_zero (I := I) g₀
   have hpal := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     (X := fun b => X0 b) (Y := fun b => X1 b) (Z := fun b => X2 b)
     X0.contMDiff X1.contMDiff X2.contMDiff htor x
@@ -2222,7 +2218,6 @@ theorem ricciOrderZeroRiemannMixedCoeff_self (g₀ : SmoothRiemannianMetric I M)
       riemannBiContrFib (I := I) g₀ x D from rfl]
   rw [riemannMixedBiContrFib, riemannBiContrFib, riemannMixedBiContrFibFixedFrame_toModel,
     riemannBiContrFibFixedFrame_toModel]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
 
 end RiemannMixedBiContr
 

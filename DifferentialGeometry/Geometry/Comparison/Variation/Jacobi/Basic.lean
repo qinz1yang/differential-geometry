@@ -23,7 +23,6 @@ namespace Variation
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -167,7 +166,6 @@ theorem wronskian_deriv_at
   have hK2 := jacobi_d2_eq (I := I) g γ K hK
   have hcurv := DifferentialGeometry.Geometry.Curvature.riemannOp_diag_symm
     (I := I) g (γ t) (curveVelocity (I := I) γ t) (J t) (K t)
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hcurv
   refine (hsub.congr_deriv ?_)
   rw [hJ2, hK2]
   simp only [map_neg, neg_apply]

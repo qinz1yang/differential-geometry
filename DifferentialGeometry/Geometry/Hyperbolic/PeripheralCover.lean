@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 
 set_option autoImplicit false
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle
@@ -31,7 +30,7 @@ theorem exists_isCoveringMap_finiteVolumeModel (H : FiniteVolumeHyperbolicModel.
     intro x v Y
     have hcurv : riemannOp (leviCivitaConnection (I := 𝓡 3) g) x v Y Y =
         (-(1 / 4 : ℝ)) • (g.inner x Y Y • v - g.inner x v Y • Y) := by
-      simpa only [LeviCivita_eq_leviCivitaConnection] using
+      exact
         DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y
     rw [hcurv]
     simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]

@@ -378,7 +378,6 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
       g X hcomplete r x v w
     apply h.congr_deriv
     rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     rw [hparallel, hparallel]
     simp
   have hzero : DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x 0 = x :=

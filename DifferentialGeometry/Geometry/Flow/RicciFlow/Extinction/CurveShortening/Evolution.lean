@@ -28,15 +28,6 @@ open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-local instance Evolution.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -760,7 +751,6 @@ theorem CurveMap.inner_riemannVector_eq_rm04
       DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (G.metric t) p := rfl
   rw [riemannVector_eq_riemannOp G t p A B Z, hrm,
     DifferentialGeometry.metricRm04At_eq_riemannCurvature04At]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const
       (I := I) (G.metric t) (leviCivitaConnection (G.metric t)) hcov A B Z W]
   rw [← DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp

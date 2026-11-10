@@ -931,8 +931,7 @@ theorem curvOpN_cov_restrict
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g
           (fun p : M => curvOpNField (I := I) g k Y p) (γ t)) v := by
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection,
-      DifferentialGeometry.Geometry.Curvature.metricCov] using
+    simpa only [DifferentialGeometry.Geometry.Curvature.metricCov] using
       covDerivAlong_restrict_eq_leviCivita (I := I) g γ
           (fun p : M => curvOpNField (I := I) g k Y p) t hγ
           (((curvOpNField (I := I) g k Y).contMDiff
@@ -942,8 +941,7 @@ theorem curvOpN_cov_restrict
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g (fun p : M => Y i p) (γ t)) v := by
     intro i
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection,
-      DifferentialGeometry.Geometry.Curvature.metricCov] using
+    simpa only [DifferentialGeometry.Geometry.Curvature.metricCov] using
       covDerivAlong_restrict_eq_leviCivita
           (I := I) g γ (fun p : M => Y i p) t hγ
           (((Y i).contMDiff (γ t)).mdifferentiableAt (by simp))
@@ -1950,7 +1948,7 @@ theorem curvAlong_eq_op0
       curvOpN (I := I) g 0 (gamma t)
         (DifferentialGeometry.Geometry.Curvature.vec3
           (I := I) (X t) (Y t) (Z t)) := by
-  simpa only [curvAlong, LeviCivita_eq_leviCivitaConnection] using
+  simpa only [curvAlong] using
     (curvOpN_zero (I := I) g (gamma t) (X t) (Y t) (Z t)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

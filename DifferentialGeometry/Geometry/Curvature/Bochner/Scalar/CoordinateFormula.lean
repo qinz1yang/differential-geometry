@@ -127,7 +127,7 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
         (fun b => gradFun (I := I) g f b) x =
       ∑ i : Fin (Module.finrank ℝ E),
         g.inner x (T (B i)) (T (B i)) := by
-    simp only [frobeniusSq_grad_vector_def, LeviCivita_eq_leviCivitaConnection,
+    simp only [frobeniusSq_grad_vector_def,
       hT_def, hB_def]
   rw [hStep1]
   rw [sum_g_inner_T_self_eq_invGram_sum (I := I) g x T B hB_orth]
@@ -142,7 +142,6 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
             (fun b => gradFun (I := I) g f b) x (b k)) (b n) := rfl
     rw [h1]
     have hHess := abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x (b k) (b n)
-    rw [LeviCivita_eq_leviCivitaConnection] at hHess
     rw [hHess]
     exact hM k n
   have h_g_TT : ∀ k l : Fin (Module.finrank ℝ E),

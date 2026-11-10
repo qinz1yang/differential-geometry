@@ -90,12 +90,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := I) g)
-
 section NormedVelocitySecondCovGrad
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -473,7 +467,6 @@ private lemma unitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
   congr 1
   rw [tensorCovDerivAt_def]
   rw [ContinuousLinearEquiv.symm_apply_apply]
-  simp only [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) 0 n
     (leviCivitaConnection (I := I) g) W.toSection (unitZeroSec (I := I) (M := M)) x (v 0)]
   rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)
@@ -619,8 +612,6 @@ private theorem cotangentCov_linearizedKoszul_eval
     (Set.mem_univ x)
   rw [ContinuousLinearMap.coe_coe] at h996
   rw [hθ₀, hsc, smul_apply, smul_apply, smul_eq_mul]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)] at h996
   rw [h996]
   simp_rw [unitEvalSection_eval_eq_unitTensorEval]
   simp_rw [iteratedCovGrad_smul_c, covGrad_smul, unitTensorEval_smul_gen]
@@ -1015,8 +1006,6 @@ private theorem covDerivLinearizedConn_inner_towers
   rw [hfield, hpar]
   rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_dualToCotangent,
     ContinuousLinearMap.coe_coe]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)]
   rw [cotangentCov_linearizedKoszul_eval (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs X Z Y x ζ]
   rw [show linearizedConnSharp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) x (Z x)

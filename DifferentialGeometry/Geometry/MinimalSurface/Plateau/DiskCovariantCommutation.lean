@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferent
 
 noncomputable section
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
 open scoped Topology ContDiff Bundle Manifold

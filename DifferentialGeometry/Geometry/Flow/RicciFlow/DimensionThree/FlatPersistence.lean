@@ -23,11 +23,6 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance leviCivitaConnection_isContMDiff_flatPersistence (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem mem_curvatureOperatorImageAnnihilatorAt_of_finrank_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)

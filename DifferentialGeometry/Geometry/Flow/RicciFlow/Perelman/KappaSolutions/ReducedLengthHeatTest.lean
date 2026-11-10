@@ -98,8 +98,7 @@ private theorem redLength_heat_lower_test_in_chart_of_regular_base
   have h := ancient_redLength_time_deriv_add_laplacian_lower_test_of_regular_base F hF hT htau p q
     (fun z => phi (z.1, extChartAt I a z.2)) (fderiv ℝ phi (tau, extChartAt I a q) (1, 0))
     hsM (by simpa only [Function.comp_def, id_eq] using ht) htest
-  rwa [← LeviCivita_eq_leviCivitaConnection,
-    laplacian_time_slice_comp_extChartAt (F.S.base.metric (T - tau)) a hq phi hphi] at h
+  rwa [laplacian_time_slice_comp_extChartAt (F.S.base.metric (T - tau)) a hq phi hphi] at h
 
 private def reducedLengthHeatOperatorInChart (a : F.M) (T : ℝ) (z : ℝ × E) (r : ℝ)
     (P : (ℝ × E) →L[ℝ] ℝ) (A : (ℝ × E) →L[ℝ] (ℝ × E) →L[ℝ] ℝ) : ℝ :=
@@ -287,7 +286,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test
   have hlap := laplacian_le_of_isLocalMin_sub (leviCivitaConnection (I := I) (F.S.base.metric (-tau)))
     (F.S.base.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspacepsi hspace hminEq'
   apply (add_le_add le_rfl hlap).trans
-  rw [hdt, ← LeviCivita_eq_leviCivitaConnection,
+  rw [hdt,
     laplacian_time_slice_comp_extChartAt (F.S.base.metric (-tau)) q hq psi hpsi]
   exact htest
 
@@ -391,7 +390,7 @@ theorem ancient_redLength_conjugate_heat_lower_test_in_chart
         (fun y => phi (tau, extChartAt I a y)) q +
       normGradSqFun (F.S.base.metric (-tau)) (fun y => phi (tau, extChartAt I a y)) q -
       F.S.scalar (-tau) q + (Module.finrank ℝ E : ℝ) / (2 * tau) at hh
-  rwa [hdt, ← LeviCivita_eq_leviCivitaConnection,
+  rwa [hdt,
     laplacian_time_slice_comp_extChartAt (F.S.base.metric (-tau)) a hq phi hphi,
     hgrad] at hh
 

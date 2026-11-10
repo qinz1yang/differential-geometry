@@ -119,8 +119,7 @@ theorem covAlong_sec
   rw [show (leviCivitaConnection (I := I) g) (fun x : M => Y x) (gamma t)
         ((mfderiv (modelWithCornersSelf ℝ ℝ) I gamma t : ℝ →L[ℝ] _) (1 : ℝ)) =
       (leviCivitaConnection (I := I) g).toFun (fun x : M => Y x) a v from rfl]
-  rw [← LeviCivita_eq_leviCivitaConnection,
-    LeviCivita_chart_apply (I := I) g a hgood hYmd v]
+  rw [leviCivitaConnection_chart_apply (I := I) g a hgood hYmd v]
   rw [chartLeviCivita_apply (I := I) g a (fun x : M => Y x) hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
   have hrep : chartRepAt (I := I) gamma (fun r => Y (gamma r)) t =

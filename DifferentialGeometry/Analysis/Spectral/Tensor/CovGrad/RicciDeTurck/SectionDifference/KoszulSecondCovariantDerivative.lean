@@ -78,10 +78,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_fc3b741b (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def covGradEval (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -289,7 +285,6 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
       (leviCivitaConnection (I := I) g₁).toFun (fun b => W b) x (X x) -
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (W x) (X x) := by
     have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun b => W b) (x := x) hW_at (X x)
-    try simp only [LeviCivita_eq_leviCivitaConnection] at h
     rw [h]; abel
   have hpar := inverseMetricSharpField_covGrad_eq_zero (I := I) g₁ K hWsharp_at (X x)
   have hW1 : (leviCivitaConnection (I := I) g₁).toFun (fun b => W b) x (X x) =
@@ -761,16 +756,13 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
     (I := I) (M := M) g₀ 1 W₂ hW₂_mdiff B v ![C x]
   have hpeel3 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 0 W₁ hW₁_mdiff C v (fun i => Fin.elim0 i)
-  try simp only [LeviCivita_eq_leviCivitaConnection] at hpeel1 hpeel2 hpeel3
   have hbase : Tensor0SSpace.eval
       ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)).toFun
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v)
       (fun i => Fin.elim0 i) =
       directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v := by
-    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v]
-    try simp only [LeviCivita_eq_leviCivitaConnection] at *
     have hscalar : Tensor0SNabla.scalarFn I M
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) =
         trilinearSectionEvalFn (I := I) (M := M) V A B C := by

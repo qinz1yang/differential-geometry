@@ -312,7 +312,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_riemannSec_torsionFree_form
+theorem leviCivitaConnection_riemannSec_torsionFree_form
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {X Y : Π b : M, TangentSpace I b} {Z : Π b : M, TangentSpace I b} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
@@ -324,7 +324,7 @@ theorem LeviCivita_riemannSec_torsionFree_form
             - (leviCivitaConnection (I := I) g).toFun Z x
               ((leviCivitaConnection (I := I) g).toFun X x (Y x))) :=
   riemannSec_torsionFree_form (cov := leviCivitaConnection (I := I) g)
-    (LeviCivita_torsion_eq_zero (I := I) g) hX hY
+    (leviCivitaConnection_torsion_eq_zero (I := I) g) hX hY
 
 end LeviCivitaTorsionFree
 
@@ -565,7 +565,7 @@ theorem riemannSec_first_bianchi_levi_civita
     infer_instance
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   set cov := leviCivitaConnection (I := I) g with hcov
-  have htor : cov.torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g
+  have htor : cov.torsion = 0 := leviCivitaConnection_torsion_eq_zero (I := I) g
   unfold riemannSec
   have hpairX :
       cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =

@@ -24,15 +24,6 @@ open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_Product
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 private def covariantField
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -391,7 +382,6 @@ theorem metricRm04At_productMetric_apply
     metricRm04StandardAt g x.1 (v 0).1 (v 1).1 (v 2).1 (v 3).1 +
       metricRm04StandardAt h x.2 (v 0).2 (v 1).2 (v 2).2 (v 3).2
   rw [eq_inner_riem, eq_inner_riem, eq_inner_riem]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [riemannOp_productMetric, SmoothRiemannianMetric.prod_inner]
 
 
@@ -712,7 +702,6 @@ theorem productReal_vertical_mem_curvatureOperatorImageAnnihilatorAt
   have hinner := DifferentialGeometry.eq_inner_riem
     (g.prod (euclideanMetric (E := ℝ))) x a b
       (show TangentSpace (I.prod 𝓘(ℝ, ℝ)) x from (0, r)) w
-  simp only [LeviCivita_eq_leviCivitaConnection] at hinner
   rw [riemannOp_productReal_vertical_eq_zero] at hinner
   simpa only [map_zero] using hinner
 

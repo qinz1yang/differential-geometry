@@ -347,13 +347,12 @@ theorem ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_o
     eq_span_singleton_of_mem_of_finrank_eq_one hfin (hs_mem y hy) hs_ne
   rw [hspan, Submodule.mem_span_singleton] at hcov_mem
   obtain ⟨c, hc⟩ := hcov_mem
-  have hmetric := (LeviCivita_isMetricCompatible (I := I) g).apply
+  have hmetric := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
     (s.contMDiff.mdifferentiableAt (by simp))
     (s.contMDiff.mdifferentiableAt (by simp)) v
   have hinner_local : (fun z => g.inner z (s z) (s z)) =ᶠ[𝓝 y] fun _ => (1 : ℝ) := by
     filter_upwards [hUopen.mem_nhds hy] with z hz
     exact hs_unit z hz
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmetric
   rw [hinner_local.mfderiv_eq, mfderiv_const] at hmetric
   rw [← hc] at hmetric
   have hc0 : c = 0 := by
@@ -467,7 +466,6 @@ theorem ContMDiffVectorSubbundle.isParallelSubmoduleFamily_of_rank_eq_one
           have hbridge := covDerivAlong_eq_leviCivita_of_eventuallyEq
             (I := I) g δ z ((hδ z).of_le (by norm_num))
             (s.contMDiff.mdifferentiableAt (by simp)) (hV := by rfl)
-          rw [LeviCivita_eq_leviCivitaConnection] at hbridge
           rw [hbridge, hs_par (δ z) (hseg z hz)
             (mfderiv 𝓘(ℝ, ℝ) I δ z (1 : ℝ))]
           simp

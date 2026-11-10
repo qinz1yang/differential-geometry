@@ -92,25 +92,25 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
         covB.toFun Rsec x (Ds x) +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Rsec x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp houter0.symm
-    simpa [covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
+    simpa [covB, cov₀, add_comm] using h
   have hX :
       covApply cov₀ (fun p => Ds p) (fun p => Xs p) x =
         covApply covB (fun p => Ds p) (fun p => Xs p) x +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Xs x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp hX0.symm
-    simpa [covApply, covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
+    simpa [covApply, covB, cov₀, add_comm] using h
   have hY :
       covApply cov₀ (fun p => Ds p) (fun p => Ys p) x =
         covApply covB (fun p => Ds p) (fun p => Ys p) x +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Ys x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp hY0.symm
-    simpa [covApply, covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
+    simpa [covApply, covB, cov₀, add_comm] using h
   have hZ :
       covApply cov₀ (fun p => Ds p) (fun p => Zs p) x =
         covApply covB (fun p => Ds p) (fun p => Zs p) x +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Zs x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp hZ0.symm
-    simpa [covApply, covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
+    simpa [covApply, covB, cov₀, add_comm] using h
   have houterRaw :
       (leviCivitaConnection (I := I) g₀).toFun
           (fun p : M =>

@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 set_option autoImplicit false
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 
@@ -68,11 +67,11 @@ theorem covDerivDiff_conformalMetric
       (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz Z.mdifferentiableAt ha,
       (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz Y.mdifferentiableAt hb,
       (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz G.mdifferentiableAt hc]
-  have hda := (LeviCivita_isMetricCompatible g).apply
+  have hda := (leviCivitaConnection_isMetricCompatible g).apply
     (x := x) G.mdifferentiableAt Y.mdifferentiableAt (X x)
-  have hdb := (LeviCivita_isMetricCompatible g).apply
+  have hdb := (leviCivitaConnection_isMetricCompatible g).apply
     (x := x) G.mdifferentiableAt Z.mdifferentiableAt (X x)
-  have hdc := (LeviCivita_isMetricCompatible g).apply
+  have hdc := (leviCivitaConnection_isMetricCompatible g).apply
     (x := x) Y.mdifferentiableAt Z.mdifferentiableAt (X x)
   change mvfderiv I a x (X x) = _ at hda
   change mvfderiv I b x (X x) = _ at hdb
@@ -83,7 +82,6 @@ theorem covDerivDiff_conformalMetric
     rw [show (fun y => -g.inner y (Y y) (Z y)) =
       -(fun y => g.inner y (Y y) (Z y)) from rfl, mvfderiv_neg, neg_apply]
     exact congrArg Neg.neg hdc
-  simp only [LeviCivita_eq_leviCivitaConnection] at hda hdb
   unfold covDerivDiff
   rw [hderiv]
   change _ - RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
@@ -128,9 +126,9 @@ private theorem inner_LeviCivita_gradientFun_symm
       g.inner x (leviCivitaConnection g (gradientFun g u) x (Y x)) (X x) := by
   let : CompleteSpace E := FiniteDimensional.complete Real E
   have hgrad := gradientFun_mdiffAt g u.contMDiff x
-  have hxy := (LeviCivita_isMetricCompatible g).apply
+  have hxy := (leviCivitaConnection_isMetricCompatible g).apply
     hgrad Y.mdifferentiableAt (X x)
-  have hyx := (LeviCivita_isMetricCompatible g).apply
+  have hyx := (leviCivitaConnection_isMetricCompatible g).apply
     hgrad X.mdifferentiableAt (Y x)
   change mvfderiv I (fun y => g.inner y (gradientFun g u y) (Y y)) x (X x) = _ at hxy
   change mvfderiv I (fun y => g.inner y (gradientFun g u y) (X y)) x (Y x) = _ at hyx
@@ -140,13 +138,12 @@ private theorem inner_LeviCivita_gradientFun_symm
     (u.contMDiff.contMDiffAt.of_le (show (2 : WithTop ℕ∞) ≤ ∞ by norm_cast))
     ((I.isInteriorPoint_iff (x := x)).mp BoundarylessManifold.isInteriorPoint)
   have ht := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
-    (LeviCivita_torsion_eq_zero g) (x := x) X.mdifferentiableAt Y.mdifferentiableAt
+    (leviCivitaConnection_torsion_eq_zero g) (x := x) X.mdifferentiableAt Y.mdifferentiableAt
   change leviCivitaConnection g Y x (X x) - leviCivitaConnection g X x (Y x) =
     VectorField.mlieBracket I X Y x at ht
   rw [← ht, map_sub] at hbr
   change mvfderiv I (fun y => mvfderiv I (u : M → Real) y (Y y)) x (X x) = _ at hxy
   change mvfderiv I (fun y => mvfderiv I (u : M → Real) y (X y)) x (Y x) = _ at hyx
-  simp only [LeviCivita_eq_leviCivitaConnection] at hxy hyx
   linarith
 
 theorem riemannOp_conformalMetric
@@ -172,7 +169,7 @@ theorem riemannOp_conformalMetric
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x z
   have h := riemannSec_difference (leviCivitaConnection g) (leviCivitaConnection (conformalMetric g u))
-    X.contMDiff Y.contMDiff Z.contMDiff (LeviCivita_torsion_eq_zero g) x
+    X.contMDiff Y.contMDiff Z.contMDiff (leviCivitaConnection_torsion_eq_zero g) x
   rw [covDerivDiff_conformalMetric, covDerivDiff_conformalMetric] at h
   change riemannSec (leviCivitaConnection (conformalMetric g u)) X Y Z x =
     riemannSec (leviCivitaConnection g) X Y Z x + _ +
@@ -216,7 +213,6 @@ theorem ricciTensor_conformalMetric
     simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
       LinearMap.smulRight_apply, LinearMap.comp_apply, LinearMap.id_apply, smul_eq_mul,
       ricciEndo_apply]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     dsimp [A, α, β, q]
     rw [g.symm x w (leviCivitaConnection g (gradientFun g u) x t), g.symm x w t,
       mul_comm (mvfderiv I (u : M → Real) x w) (mvfderiv I (u : M → Real) x t),

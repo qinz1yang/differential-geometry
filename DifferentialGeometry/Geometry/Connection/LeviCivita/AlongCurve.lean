@@ -52,8 +52,7 @@ theorem connectionForm_leviCivita_apply
       (extChartAt I α x) = 0 := by
     rw [hconst.fderiv_eq, fderiv_const_apply]
   rw [CovariantDerivative.connectionForm_apply _ _ he,
-    ← LeviCivita_eq_leviCivitaConnection (I := I) g,
-    LeviCivita_chart_apply g α hx hσ X, chartLeviCivita_apply g α σ hx X,
+    leviCivitaConnection_chart_apply g α hx hσ X, chartLeviCivita_apply g α σ hx X,
     hD, zero_apply, zero_add, hrepr x he]
   change e.continuousLinearMapAt ℝ x
     (e.symmL ℝ x (christoffelCorrection g α x v X)) = _

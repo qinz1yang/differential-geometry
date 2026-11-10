@@ -2271,7 +2271,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         have hlap : laplacian (leviCivitaConnection g) g (q r) z =
             LiYau.laplacianOfSmooth (I := I) g (hqslice r hrreg) z :=
           laplacian_levi_eq (I := I) g (hqslice r hrreg) z
-        rw [LeviCivita_eq_leviCivitaConnection, hlap]
+        rw [hlap]
         simpa only [n] using hevol r hrreg z)
       s hs y
     simpa only [n] using h

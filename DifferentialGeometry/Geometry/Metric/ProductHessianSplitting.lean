@@ -43,7 +43,7 @@ private theorem lineOne_parallel (s a : Real) :
     have hU' : CMDiff ∞ (T% U) := by
       simpa [U] using lineOne_contMDiff
     exact hU'.mdifferentiableAt (by simp)
-  have hmc := (Connection.LeviCivita_isMetricCompatible
+  have hmc := (Connection.leviCivitaConnection_isMetricCompatible
     (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real)))
     hU hU (Set.mem_univ s) a
   dsimp [U] at hmc ⊢
@@ -79,8 +79,6 @@ private theorem lineOne_parallel (s a : Real) :
     rw [Real.inner_apply]
     ring
   rw [hfun, mfderiv_const] at hmc
-  rw [Connection.LeviCivita_eq_leviCivitaConnection
-    (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real))] at hmc
   rw [hinnerLeft, hinnerRight] at hmc
   change (0 : Real) =
     tangentSpaceModelContinuousLinearEquiv

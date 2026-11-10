@@ -61,15 +61,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-local instance ProductGeometry.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -233,7 +224,6 @@ theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)
       (contMDiff_vectorSpace_iff_contDiff (𝕜 := ℝ)).mpr contDiff_const
     have hconn := DifferentialGeometry.Geometry.Connection.leviCivita_prod
       (I := I) (J := 𝓘(ℝ, ℝ)) g hline X Z Y W hX hZ hY hW p
-    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hconn
     have hv : (X p.1, Y p.2) = v := by
       have hX' : X p.1 = v.1 :=
         DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent_eq (I := I) p.1 v.1
@@ -614,7 +604,6 @@ private lemma scaleEuclidean_ricci_flat (lambda : ℝ) (hlambda : 0 < lambda) :
   rw [DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (g := scaleEuclidean lambda hlambda)
       y (w 0) (w 1),
     DifferentialGeometry.Geometry.Curvature.ricciTensor_apply_basisSum]
-  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   refine Finset.sum_eq_zero (fun i _ => ?_)
   rw [DifferentialGeometry.Geometry.Curvature.riemannOp_eq_zero_of_finrank_le_one
     (I := 𝓘(ℝ, ℝ)) (M := ℝ)

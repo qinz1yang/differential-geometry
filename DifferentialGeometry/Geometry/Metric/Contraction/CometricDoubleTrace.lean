@@ -34,13 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M]
   [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem leviCivitaConnection_contMDiffCovariantDerivative_local
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection g) ∞ :=
-  (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (LeviCivita_isContMDiff (I := I) g)
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative_local
 
 noncomputable def modelRankCast {m n : ℕ} (h : m = n) :
     Tensor0SBundle.Tensor0SModel m ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E :=
@@ -951,7 +945,6 @@ private theorem orthoFrame_skew_correction_cancel (g₀ : SmoothRiemannianMetric
       - g₀.inner x ((leviCivitaConnection (I := I) g₀).toFun (smoothOrthoFrame (I := I) g₀ x j) x v)
         (smoothOrthoFrame (I := I) g₀ x i x)
     have hskew := smoothOrthoFrame_cov_skew (I := I) g₀ x i j v
-    simp only [LeviCivita_eq_leviCivitaConnection] at hskew
     rw [hskew]
     rw [g₀.symm x (smoothOrthoFrame (I := I) g₀ x i x)
       ((leviCivitaConnection (I := I) g₀).toFun (smoothOrthoFrame (I := I) g₀ x j) x v)]

@@ -36,7 +36,7 @@ private theorem connection_difference_sub_reference
     have hh := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
       (I := I) g₁ g₂ hYdiff w
     simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      metricCov, LeviCivita_eq_leviCivitaConnection, hY] using hh
+      metricCov, hY] using hh
   rw [hpair, hpair, hpair]
   abel
 

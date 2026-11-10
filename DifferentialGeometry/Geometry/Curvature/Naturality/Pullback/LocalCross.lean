@@ -207,15 +207,6 @@ section Trace
 
 variable [I.Boundaryless] [J.Boundaryless]
 
-local instance instLC017_DifferentialGeometry_Geometry_Curvature_Naturality_Pullback_LocalCross
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff g
-
 private theorem metricRm04StandardAt_eq_inner_riemannOp_local
     (g : SmoothRiemannianMetric I M) (x : M)
     (X Y Z W : TangentSpace I x) :
@@ -229,7 +220,7 @@ private theorem metricRm04StandardAt_eq_inner_riemannOp_local
     riemannCurvature04At_apply_const]
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (metricCov (I := I) g) ∞ :=
-    LeviCivita_isContMDiff g
+    leviCivitaConnection_isContMDiff g
   rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (metricCov (I := I) g) (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z =
@@ -288,7 +279,6 @@ theorem ricciTensor_localPull
       basis' (idxEquiv i) = mfderiv I J Phi x (basis i) := by
     simpa using hbasis'_apply (idxEquiv i)
   rw [hbasis'_comp]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [(localPullMetric (I := I) (J := J) g Phi hPhi).symm x
         (riemannOp
           (cov := leviCivitaConnection (I := I)

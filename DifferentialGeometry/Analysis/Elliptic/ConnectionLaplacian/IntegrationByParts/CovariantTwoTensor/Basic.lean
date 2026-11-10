@@ -63,7 +63,7 @@ def dirichletForm
     (TensorRSSpace.toModel (v.toSection b))
   map_add' X Y := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
-        (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (X + Y) =
         tensorCovDerivAt (I := I) (M := M) g 0 2 T b X +
           tensorCovDerivAt (I := I) (M := M) g 0 2 T b Y := by
@@ -74,7 +74,7 @@ def dirichletForm
     rw [hcov, TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   map_smul' c X := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
-        (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (c • X) =
         c • tensorCovDerivAt (I := I) (M := M) g 0 2 T b X := by
       change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
@@ -211,7 +211,6 @@ lemma divergence_g_chartBasis_metricTrace_self
   rw [voss_weyl_divergence_formula (I := I) g b Z hb_source]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g b Z hb_good]
   have htrace := metricTrace_eq_coord_covariant_divergence (I := I) g b Z hb_good
-  simp only [LeviCivita_eq_leviCivitaConnection] at htrace
   rw [htrace]
   rw [Finset.sum_add_distrib]
   congr 1
@@ -389,7 +388,6 @@ private lemma divergence_dirichletVF_summand_eq
           ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
-    simp only [LeviCivita_eq_leviCivitaConnection] at hleib
     rw [hleib]; ring
   change g.inner b
       ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b

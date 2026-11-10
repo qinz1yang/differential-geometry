@@ -283,7 +283,6 @@ private theorem real_mixed (a : ℝ) (ha : 0 < a) (p : ℝ × DifferentialGeomet
     (doubleCuspWarp a) (doubleCuspWarp_smooth a).contMDiff (doubleCuspWarp_pos ha) p u z v w
   change metricRm04StandardAt (doubleCuspRealMetric a ha) p
     (u, 0) (0, v) (0, w) (z, 0) = _ at hh
-  simp only [LeviCivita_eq_leviCivitaConnection] at hh
   rw [hi] at hh
   rw [hh]
   ring

@@ -45,10 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffRicciContractionKernel (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_addsub4_le (g : SmoothRiemannianMetric I M)
@@ -123,8 +119,7 @@ private lemma palatiniBackgroundRTermWeight_toModel (g₀ : SmoothRiemannianMetr
             (smoothOrthoFrame (I := I) g₀ x e x) := by
   rw [backgroundRiemannCommWeightKernel_eq]
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply,
-    tangentSpaceModelContinuousLinearEquiv_symm_apply,
-    LeviCivita_eq_leviCivitaConnection] using
+    tangentSpaceModelContinuousLinearEquiv_symm_apply] using
     bgRTermWeight_toModel (I := I) (M := M) g₀ x D m
 
 set_option backward.isDefEq.respectTransparency false in
@@ -181,7 +176,7 @@ private lemma palatiniRicciContractionWeights_unitModel_eq_kernel (g₀ : Smooth
         smoothCcTensorBilinForm (I := I) g₀ S x q
           (riemannOp (leviCivitaConnection (I := I) g₀) x v0 p v1) := by
   rw [palatiniRicciContractionWeightA_eq, palatiniRicciContractionWeightB_eq]
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
+  exact
     DifferentialGeometry.Geometry.Operator.ricciContractionWeights_unitModel_eq_riemannKernel
       (I := I) (M := M) g₀ S x p q v0 v1
 
@@ -257,7 +252,6 @@ lemma palatiniRicciContraction_eq_decomposition (g₀ g₁ : SmoothRiemannianMet
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)
   have hkernel := ricciContractionKernelBilin_apply (I := I) g₀ S x
     (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) v0 v1
-  simp only [LeviCivita_eq_leviCivitaConnection] at hkernel
   with_unfolding_all
     change
       D.toModel

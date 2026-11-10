@@ -287,7 +287,6 @@ theorem metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
       rw [horth]
       simp only [Fin.cast_inj]
     rw [ricciTensor_eq_orthonormal_trace (I := I) g x v w B hB]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     have hsum :
         (∑ i : Fin (Module.finrank Real E),
           g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w) (B i)) =
@@ -443,7 +442,6 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
     rw [DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := I) g x
       (ob j) (ob j)]
     rw [ricciTensor_eq_orthonormal_trace (I := I) g x (ob j) (ob j) B hB]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     have hsum :
         (∑ i : Fin (Module.finrank Real E),
           g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) (ob j) (ob j)) (B i)) =
@@ -496,7 +494,6 @@ theorem riemannOp_eq_scalar_div_two_of_finrank_eq_two
   apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro u
   have hinner := DifferentialGeometry.eq_inner_riem g x v w z u
-  simp only [LeviCivita_eq_leviCivitaConnection] at hinner
   rw [g.symm x (riemannOp (leviCivitaConnection g) x v w z) u,
     ← hinner,
     metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two g hn]

@@ -51,10 +51,6 @@ private local instance LinearizedCoreIdentity.tensorRSNormedAddCommGroupOfRieman
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffLinearizedCore (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -307,7 +303,6 @@ private lemma lrUnitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ
   congr 1
   rw [tensorCovDerivAt_def (I := I) (M := M) g 0 n W x
     (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0))]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [ContinuousLinearEquiv.symm_apply_apply]
   rw [TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) 0 n
     (leviCivitaConnection (I := I) g) W.toSection (unitZeroSec (I := I) (M := M)) x (v 0)]
@@ -506,14 +501,12 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
         (leviCivitaConnection (I := I) g₀).toFun Ψ x v0
           + RicciFlow.DeTurck.connectionDifference (I := I) gs g₀ x (Ψ x) v0 := by
       have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) gs g₀ (σ := Ψ) hσΨ v0
-      simp only [LeviCivita_eq_leviCivitaConnection] at h
       rw [h]
       abel
     have hZ1hat : (leviCivitaConnection (I := I) gs).toFun Z1 x v0 =
         (leviCivitaConnection (I := I) g₀).toFun Z1 x v0
           + RicciFlow.DeTurck.connectionDifference (I := I) gs g₀ x (Z1 x) v0 := by
       have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) gs g₀ (σ := Z1) hσZ1 v0
-      simp only [LeviCivita_eq_leviCivitaConnection] at h
       rw [h]
       abel
     rw [hZ1x] at hZ1hat
@@ -1617,14 +1610,12 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
   rw [show ((show Tensor0SSpace 0 I x →L[ℝ]
         Tensor0SSpace 2 I x from T.toSection x)
         (unitZeroSec (I := I) (M := M) x)) = AP x from rfl]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [hop]
   change Tensor0SSpace.eval
       (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M 2
         (leviCivitaConnection (I := I) g₀)) (fun b' => Xb b') (fun b' => Yb b') AP x)
       ![c, d] = _
   have hsec := riemannSec_tensor0SCov_apply_eval (I := I) (M := M) g₀ 2 Xb Yb AP hAP_smooth x ![c, d]
-  simp only [LeviCivita_eq_leviCivitaConnection] at hsec
   rw [hsec]
   rw [Fin.sum_univ_two]
   rw [show (![c, d] : Fin 2 → TangentSpace I x) 0 = c from rfl,

@@ -124,7 +124,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
           hessFun (I := I) g branch y (P i b) (P i b) := by
     have h := DifferentialGeometry.Geometry.Operator.laplacian_eq_sum_hess_of_orthonormal
       (I := I) g hUopen hsmooth hyU basis hONbasis
-    simpa only [hbasis, LeviCivita_eq_leviCivitaConnection] using h
+    simpa only [hbasis] using h
   have hfield (i : Fin (Module.finrank Real E)) :
       hessFun (I := I) g branch y (P i b) (P i b) ≤
         2 * lRegularizedIndex S T beta (W i) (W i) a b := by

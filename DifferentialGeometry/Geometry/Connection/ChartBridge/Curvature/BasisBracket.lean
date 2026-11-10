@@ -96,13 +96,6 @@ theorem mlieBracket_chartBasisVec_self_eq_zero (x₀ : M)
 
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-local instance basisBracket_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
-
 variable [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)]
 
 
@@ -135,7 +128,7 @@ theorem exists_smooth_chartBasisExtension (x : M) :
 omit [InnerProductSpace ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_chartBasisVec_neighborhood_formula
+theorem leviCivitaConnection_chartBasisVec_neighborhood_formula
     (g : SmoothRiemannianMetric I M) (x : M)
     {X : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
     (hX : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (X i)))
@@ -197,7 +190,7 @@ private lemma chartE_section_repr_chartBasisVec_baseSet
 omit [InnerProductSpace ℝ E] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_covApply_firstLayer_pointwise
+private lemma leviCivitaConnection_covApply_firstLayer_pointwise
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (i k : Fin (Module.finrank ℝ E))
@@ -225,8 +218,7 @@ private lemma LeviCivita_covApply_firstLayer_pointwise
     change (TotalSpace.mk' E y (Xi y) : TangentBundle I M)
         = TotalSpace.mk' E y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i y)
     rw [hy]
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
-  rw [LeviCivita_chart_apply (I := I) g x hb hXi_at vk]
+  rw [leviCivitaConnection_chart_apply (I := I) g x hb hXi_at vk]
   rw [chartLeviCivita_apply (I := I) g x Xi hb vk]
   have hb_source_ext : b ∈ (extChartAt I x).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
@@ -355,7 +347,7 @@ private lemma chartE_section_repr_covApply_eventuallyEq
           (∑ m : Fin (Module.finrank ℝ E),
             chartChristoffel (I := I) g x k i m (extChartAt I x b) •
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) from
-      LeviCivita_covApply_firstLayer_pointwise (I := I) g x i k hy_good (hXp_nhds i) hvk]
+      leviCivitaConnection_covApply_firstLayer_pointwise (I := I) g x i k hy_good (hXp_nhds i) hvk]
   rw [(trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   rw [hb_def, (extChartAt I x).right_inv hy_target]
 
@@ -407,7 +399,7 @@ private lemma fderiv_christoffelSum_apply
 omit [InnerProductSpace ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_covApply_secondLayer
+private lemma leviCivitaConnection_covApply_secondLayer
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j k : Fin (Module.finrank ℝ E))
@@ -450,8 +442,7 @@ private lemma LeviCivita_covApply_secondLayer
       (fun m _ hm => by rw [Module.Basis.repr_self_apply, ite_eq_right hm, mul_zero])
       (fun hq => absurd (Finset.mem_univ q) hq)]
     rw [Module.Basis.repr_self_apply, ite_eq_left rfl, mul_one]
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
-  rw [LeviCivita_chart_apply (I := I) g x hx_good hS_at
+  rw [leviCivitaConnection_chart_apply (I := I) g x hx_good hS_at
     ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)]
   rw [chartLeviCivita_apply (I := I) g x S hx_good
     ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)]
@@ -574,8 +565,8 @@ theorem chartRiemannBasisIdentity_LeviCivita [I.Boundaryless]
         chartRiemannTensor (I := I) g x i j k l' (extChartAt I x x) •
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l' := by
     rw [hXx j, hXx k]
-    rw [LeviCivita_covApply_secondLayer (I := I) g x i j k hX hXnhds]
-    rw [LeviCivita_covApply_secondLayer (I := I) g x i k j hX hXnhds]
+    rw [leviCivitaConnection_covApply_secondLayer (I := I) g x i j k hX hXnhds]
+    rw [leviCivitaConnection_covApply_secondLayer (I := I) g x i k j hX hXnhds]
     refine Eq.trans (Finset.sum_sub_distrib (s := Finset.univ)
       (f := fun l' : Fin (Module.finrank ℝ E) =>
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g x k i l')
@@ -617,7 +608,7 @@ theorem chartRiemannBasisIdentity_LeviCivita [I.Boundaryless]
         rw [chartChristoffel_symm (I := I) g x j i m])]
     rw [Finset.sum_sub_distrib]
     ring
-  rw [LeviCivita_chartBasisVec_neighborhood_formula (I := I) g x hX hXnhds i j k]
+  rw [leviCivitaConnection_chartBasisVec_neighborhood_formula (I := I) g x hX hXnhds i j k]
   rw [hvec]
   exact coord_sum_smul_basis (b := DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x)
     (c := fun l' => chartRiemannTensor (I := I) g x i j k l' (extChartAt I x x)) l

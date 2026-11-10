@@ -19,13 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
 
-local instance radialGramJets_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g)
-
 theorem radialJacobi_inner_second_derivative
     (g : SmoothRiemannianMetric I M) (p : M) (x v w : E) :
     iteratedDeriv 2 (fun t => g.inner (radialCurve g p x t)
@@ -99,8 +92,7 @@ theorem radialJacobi_inner_fourth_derivative
     (radialCurve_zero g p x)
   refine hmetric.trans ?_
   have hsymm := by
-    simpa only [Curvature.riemannOp_apply_fun,
-      DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+    simpa only [Curvature.riemannOp_apply_fun] using
       Curvature.riemannOp_diag_symm g p x v w
   linear_combination 4 * hsymm
 

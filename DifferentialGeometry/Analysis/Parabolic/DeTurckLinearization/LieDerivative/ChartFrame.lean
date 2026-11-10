@@ -102,7 +102,7 @@ private lemma chart_christoffel_expansion_nabla_W_alpha_chartBasis
   have hLC_apply :
       (leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v =
         chartLeviCivita (I := I) g α (W : ∀ x : M, TangentSpace I x) x v :=
-    LeviCivita_chart_apply (I := I) g α hx hW_at v
+    leviCivitaConnection_chart_apply (I := I) g α hx hW_at v
   rw [hLC_apply]
   rw [chartLeviCivita_apply (I := I) g α (W : ∀ x : M, TangentSpace I x) hx v]
   rw [show trivToE (I := I) α x (trivFromE (I := I) α x
@@ -467,7 +467,6 @@ theorem chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
             chartGramOnE (I := I) g α i' j' (extChartAt I α x) :=
     g_inner_eq_chart_sum (I := I) g α hx_base hx_source vα
       ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x wα)
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   rw [hRHS1, hRHS2]
   have h_trivToE_vα : trivToE (I := I) α x vα = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
     rw [hvα_def]

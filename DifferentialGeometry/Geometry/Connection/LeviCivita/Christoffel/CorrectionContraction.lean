@@ -130,8 +130,7 @@ theorem const_cov_eq_contr
       ((tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(Real, E)) z).symm v)) = _
   rw [← hfield]
-  rw [← LeviCivita_eq_leviCivitaConnection (I := 𝓘(Real, E)) g,
-    LeviCivita_chart_apply (I := 𝓘(Real, E)) g a hzgood
+  rw [leviCivitaConnection_chart_apply (I := 𝓘(Real, E)) g a hzgood
     (mdifferentiableAt_tangentConstAt_self (I := 𝓘(Real, E)) z
       ((tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(Real, E)) z).symm w))

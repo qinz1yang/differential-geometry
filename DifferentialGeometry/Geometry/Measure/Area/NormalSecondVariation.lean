@@ -12,7 +12,6 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarizatio
 
 set_option autoImplicit false
 
-attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 
@@ -269,7 +268,6 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
         (centralVariationField (I := 𝓘(ℝ, E)) f) 0 =
         B (U z) (D v) (D v) - φ z ^ 2 * K v := by
       unfold indexFormIntegrand
-      simp only [LeviCivita_eq_leviCivitaConnection]
       rw [hD, hfieldzero, hvel, hbase, hXnormal]
       let n : E := ν z
       change B (U z) (D v) (D v) -

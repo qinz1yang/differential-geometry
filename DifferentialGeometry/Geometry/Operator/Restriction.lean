@@ -56,8 +56,8 @@ private theorem inner_cov_gradient_restrictOpen
     hf.comp x (contMDiff_subtype_val (I := I) (U := U)).contMDiffAt
   have hg1 := (gradientFun_contMDiffAt_one h hcomp).mdifferentiableAt (by decide)
   have hg2 := (gradientFun_contMDiffAt_one g hf).mdifferentiableAt (by decide)
-  have hc1 := (LeviCivita_isMetricCompatible h).apply hg1 Y.mdifferentiableAt v
-  have hc2 := (LeviCivita_isMetricCompatible g).apply hg2 X.mdifferentiableAt v
+  have hc1 := (leviCivitaConnection_isMetricCompatible h).apply hg1 Y.mdifferentiableAt v
+  have hc2 := (leviCivitaConnection_isMetricCompatible g).apply hg2 X.mdifferentiableAt v
   have heq : (fun y : U => h.inner y (gradientFun h (fun z : U => f (z : M)) y) (Y y)) =ᶠ[𝓝 x]
       (fun y : U => mfderiv I 𝓘(ℝ, ℝ) f (y : M) (X (y : M))) := by
     have hfe : ∀ᶠ y in 𝓝 (x : M), MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=

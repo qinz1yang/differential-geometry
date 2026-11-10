@@ -42,10 +42,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_0aa7281e (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def permuteTensor0S {s : ℕ} {x : M}
@@ -458,7 +454,6 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
     intro i
     have hXi_at := DifferentialGeometry.Geometry.Connection.chartBasisVec_alpha_mdifferentiableAt
         (I := I) x i hx_good
-    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [←
       DifferentialGeometry.Geometry.Connection.chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       (I := I) (M := M) g x s ŝ'
@@ -473,7 +468,6 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
       (I := I) (M := M) g x s ŝ
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i)
       hx_good hŝ hXi_at]
-    try simp only [LeviCivita_eq_leviCivitaConnection] at *
   conv_lhs => rw [DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_recompose
     (I := I) x hxE v, map_sum]
   conv_rhs => rw [DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_recompose

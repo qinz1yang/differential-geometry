@@ -103,8 +103,7 @@ theorem abstractHessian_eq_inner_cov_gradFun_extend [I.Boundaryless]
     rfl
   rw [hbridge]
   exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
-    (I := I) g (leviCivitaConnection (I := I) g) ((LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-      (LeviCivita_isMetricCompatible (I := I) g))
+    (I := I) g (leviCivitaConnection (I := I) g) ((leviCivitaConnection_isMetricCompatible (I := I) g))
     hf x v w).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -636,7 +635,7 @@ private lemma christoffelCorrection_self_basis_apply
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_chartBasisVec_self_basis_apply
+private lemma leviCivitaConnection_chartBasisVec_self_basis_apply
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -651,8 +650,7 @@ private lemma LeviCivita_chartBasisVec_self_basis_apply
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) x :=
     chartBasisVec_mdifferentiableAt_self (I := I) x j
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
-  rw [LeviCivita_chart_apply (I := I) g x hx_good hY_at
+  rw [leviCivitaConnection_chart_apply (I := I) g x hx_good hY_at
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
   rw [chartLeviCivita_apply (I := I) g x
         (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) hx_good
@@ -686,7 +684,7 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_self_basis
         chartChristoffel (I := I) g x i j k (extChartAt I x x) *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) x f) (extChartAt I x x) := by
   classical
-  rw [LeviCivita_chartBasisVec_self_basis_apply (I := I) g x i j]
+  rw [leviCivitaConnection_chartBasisVec_self_basis_apply (I := I) g x i j]
   have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
   have hxsrc_ext : x ∈ (extChartAt I x).source := by
     rw [extChartAt_source_eq_chartAt_source]; exact hxsrc
@@ -1263,7 +1261,7 @@ private lemma christoffelCorrection_alpha_basis_apply
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma LeviCivita_chartBasisVec_alpha_basis_apply [I.Boundaryless]
+lemma leviCivitaConnection_chartBasisVec_alpha_basis_apply [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
@@ -1276,8 +1274,7 @@ lemma LeviCivita_chartBasisVec_alpha_basis_apply [I.Boundaryless]
   classical
   have hY_at : MDiffAt (T% (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) x :=
     chartBasisVec_alpha_mdifferentiableAt (I := I) α j hx
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
-  rw [LeviCivita_chart_apply (I := I) g α hx hY_at
+  rw [leviCivitaConnection_chart_apply (I := I) g α hx hY_at
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
   rw [chartLeviCivita_apply (I := I) g α
         (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) hx
@@ -1311,7 +1308,7 @@ private lemma mvfderiv_LeviCivita_chartBasisVec_alpha_basis [I.Boundaryless]
         chartChristoffel (I := I) g α i j k (extChartAt I α x) *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
   classical
-  rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g α i j hx]
+  rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g α i j hx]
   have h_distribute :
       mvfderiv (I := I) f x
           (∑ k : Fin (Module.finrank ℝ E),

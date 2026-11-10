@@ -27,10 +27,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-local instance (g : SmoothRiemannianMetric I M) :
-    (leviCivitaConnection g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 theorem sectional_pinching_of_exact_cusp_model (G : SmoothRiemannianMetric I M) (x : M) {K : ℝ}
     (hK : K ≤ 10)
     (hmodel : ∀ u v w : TangentSpace I x,

@@ -42,7 +42,7 @@ theorem trivFromE_innerCLM_eq_leviCivita_at_orbit
     rw [chartLeviCivitaInnerCLM_apply (I := I) g α X α d]
   have hbundled :
       (leviCivitaConnection (I := I) g) X α d = chartLeviCivita (I := I) g α X α d :=
-    LeviCivita_chart_apply (I := I) g α hα hX d
+    leviCivitaConnection_chart_apply (I := I) g α hα hX d
   rw [hbundled, hchart]
 
 end InnerCLMBridge

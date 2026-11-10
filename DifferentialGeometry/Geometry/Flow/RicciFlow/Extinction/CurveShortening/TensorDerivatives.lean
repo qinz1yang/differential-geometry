@@ -30,7 +30,6 @@ theorem ds_tensor_eval (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
       ∑ i, A t (c.lift x t) (Function.update (fun j => V j x t) i (c.Ds g (V i) x t)) := by
   classical
   have hd := tensor_eval_deriv (g t) (A t) (fun y => c.lift y t) (fun i y => V i y t) x hγ hV
-  simp only [LeviCivita_eq_leviCivitaConnection] at hd
   change HasDerivAt (fun y => A t (c.lift y t) (fun i => V i y t))
     (totalNabla0SFun r (leviCivitaConnection (g t)) (A t) (c.lift x t)
       (Fin.cons (c.X x t) (fun i => V i x t)) +

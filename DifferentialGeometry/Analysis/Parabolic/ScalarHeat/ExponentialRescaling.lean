@@ -186,7 +186,6 @@ theorem exponential_time_rescale_supersolution
       ext y
       rfl
     have hlap := laplacian_levi_eq (I := I) g hu_t x
-    rw [LeviCivita_eq_leviCivitaConnection] at hlap
     rw [hlap, ← harg]
     exact hpde
   have hlocal :=
@@ -203,7 +202,7 @@ theorem exponential_time_rescale_supersolution
     ext y
     rfl
   rw [harg, ← laplacian_levi_eq (I := I) g hscaled_smooth x]
-  simpa only [exponentialTimeRescale, LeviCivita_eq_leviCivitaConnection] using hlocal
+  simpa only [exponentialTimeRescale] using hlocal
 
 end DifferentialGeometry.Analysis.Parabolic
 

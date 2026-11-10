@@ -34,10 +34,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_9c183b1d (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -118,7 +114,6 @@ theorem tensorCovDerivAt_scalarSmul
   rw [hcov_leibniz]
   rw [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
-  try simp only [LeviCivita_eq_leviCivitaConnection] at *
 
 noncomputable def tensorCovDerivCrossLeft
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

@@ -41,7 +41,6 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -145,7 +144,6 @@ theorem isJacobiAt_map_of_local_isometry
         (curveVelocity (fun s => f (γ s)) t) := by
     simpa only [hvel] using hcurv (V t) (curveVelocity γ t) (curveVelocity γ t)
   have hmain := congrArg (fun z : TangentSpace I (γ t) => mfderiv I J f (γ t) z) hJacP
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmain
   rw [map_add, hsecond', hcurvV, map_zero] at hmain
   exact hmain
 

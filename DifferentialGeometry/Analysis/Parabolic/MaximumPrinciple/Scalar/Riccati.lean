@@ -207,7 +207,7 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
     exact (mdifferentiableAt_neg_section hHgrad).congr_of_eventuallyEq htotal
   have hlapneg : 0 ≤ laplacian (leviCivitaConnection g) g (fun z : M => -H s z) y :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible (I := I)
-      (leviCivitaConnection g) g (LeviCivita_isMetricCompatible g) hmin hHnegmd
+      (leviCivitaConnection g) g (leviCivitaConnection_isMetricCompatible g) hmin hHnegmd
       hHnegnear hHneggrad
   have hnegfun : (fun z : M => -H s z) = (-1 : Real) • H s := by
     funext z

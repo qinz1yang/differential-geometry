@@ -136,8 +136,7 @@ private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
         tensorCovDerivAt (I := I) (M := M) g r q S x v) (W x) =
       (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel q ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace q I x) from by
         let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-            (LeviCivita_isContMDiff (I := I) g)
+          exact (leviCivitaConnection_isContMDiff (I := I) g)
         exact Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
           (fun y : M => (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace q I y from
             S.toSection y) (W y)) x v
@@ -145,8 +144,7 @@ private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
             S.toSection x)
           ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel r ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace r I x) from by
             let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-              exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-                (LeviCivita_isContMDiff (I := I) g)
+              exact (leviCivitaConnection_isContMDiff (I := I) g)
             exact Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
             W x v) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
@@ -155,8 +153,7 @@ private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
     ⟨W, hW⟩
   rw [tensorCovDerivAt_def (I := I) (M := M) g r q S x v]
   let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-    exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-      (LeviCivita_isContMDiff (I := I) g)
+    exact (leviCivitaConnection_isContMDiff (I := I) g)
   exact tensorRSCovariantDerivative_apply (I := I) (M := M) r q
     (leviCivitaConnection (I := I) g) S.toSection w x v
 
@@ -170,8 +167,7 @@ private theorem tensorCovDerivAt_section_apply_add
     (x : M) (v : E) :
     (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel q ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace q I x) from by
       let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-        exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-          (LeviCivita_isContMDiff (I := I) g)
+        exact (leviCivitaConnection_isContMDiff (I := I) g)
       exact Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
         (fun y : M => (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace q I y from
           S.toSection y) (W y)) x v =
@@ -181,8 +177,7 @@ private theorem tensorCovDerivAt_section_apply_add
             S.toSection x)
           ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel r ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace r I x) from by
             let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-              exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-                (LeviCivita_isContMDiff (I := I) g)
+              exact (leviCivitaConnection_isContMDiff (I := I) g)
             exact Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) W x v) := by
   have h := tensorCovDerivAt_apply_section (I := I) (M := M) g r q S W hW x v
   rw [eq_sub_iff_add_eq] at h
@@ -202,8 +197,7 @@ private theorem tensorCovDerivAt_curried_apply_section
           tensorCovDerivAt (I := I) (M := M) g r (q + 1) S x v) (W x))) (Y x) =
       (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel q ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace q I x) from by
         let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-          exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-            (LeviCivita_isContMDiff (I := I) g)
+          exact (leviCivitaConnection_isContMDiff (I := I) g)
         exact Tensor0SNabla.tensor0SCovariantDerivative I M q (leviCivitaConnection (I := I) g))
           (fun y : M => Tensor0SNabla.curriedSection I M
             (fun z : M => (show Tensor0SSpace r I z →L[ℝ] Tensor0SSpace (q + 1) I z from
@@ -217,8 +211,7 @@ private theorem tensorCovDerivAt_curried_apply_section
               S.toSection x)
               ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel r ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace r I x) from by
                 let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-                  exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-                    (LeviCivita_isContMDiff (I := I) g)
+                  exact (leviCivitaConnection_isContMDiff (I := I) g)
                 exact Tensor0SNabla.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) W x v))) (Y x) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) r
@@ -241,7 +234,6 @@ private theorem tensorCovDerivAt_curried_apply_section
   have hT := tensorCovDerivAt_apply_section (I := I) (M := M) g r
     (q + 1) S W hW x v
   rw [hT, map_sub, sub_apply]
-  simp only [LeviCivita_eq_leviCivitaConnection] at hCL
   rw [eq_sub_of_add_eq hCL.symm]
 
 private def bilinEndoAppliedSection
@@ -300,8 +292,7 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_curve
   set Lw : Tensor0SSpace (s + 1) I x :=
     (show CovariantDerivative I (Tensor0SBundle.Tensor0SModel (s + 1) ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace (s + 1) I x) from by
       let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
-        exact (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-          (LeviCivita_isContMDiff (I := I) g)
+        exact (leviCivitaConnection_isContMDiff (I := I) g)
       exact Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g)) W x v with hLw
   set NY : TangentSpace I x :=
     (leviCivitaConnection (I := I) g) (fun y => Y y) x v with hNY

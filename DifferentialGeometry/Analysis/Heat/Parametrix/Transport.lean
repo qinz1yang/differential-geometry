@@ -81,7 +81,6 @@ theorem hasDerivAt_heatParametrixCoefficient_zero_intrinsicGeodesic
     rw [expMapIntrinsic_def]
     exact hc
   have hd := hasDerivAt_normalJacobian_inv_sqrt_intrinsicGeodesic B hx hB
-  simp only [LeviCivita_eq_leviCivitaConnection] at hd
   simpa only [heatParametrixCoefficient_zero, hq] using hd
 
 theorem hasDerivAt_heatParametrixCoefficient_succ_intrinsicGeodesic
@@ -105,7 +104,6 @@ theorem hasDerivAt_heatParametrixCoefficient_succ_intrinsicGeodesic
   have hI := hasDerivAt_radialIntegral_smul k Metric.isOpen_ball hstar
     (continuousOn_heatParametrixCoefficient_source g p k) (by simpa using hx)
   have h0 := hasDerivAt_normalJacobian_inv_sqrt_radial_one B hx hB
-  simp only [LeviCivita_eq_leviCivitaConnection] at h0
   have hd := h0.mul hI
   have hechart := normalChartAt_intrinsicGeodesic_eventuallyEq g hEnorm p x
     (t := 1) (by simpa only [one_smul] using hx)

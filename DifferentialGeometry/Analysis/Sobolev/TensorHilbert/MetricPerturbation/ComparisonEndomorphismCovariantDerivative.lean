@@ -185,7 +185,6 @@ theorem endoCov_gInvDiffRaisedField_apply
       fun y : M => metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ y := rfl
   have hLeibniz := endoCovariantDerivative_apply (I := I) (M := M) g₀
     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) Y x v
-  simp only [LeviCivita_eq_leviCivitaConnection] at hLeibniz
   rw [hLeibniz]
   have hΛval : ∀ y : M, (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ y) (Y y) =
       (inverseMetricSharpFib (I := I) g₁ y) (β y) - Y y := by
@@ -216,7 +215,6 @@ theorem endoCov_gInvDiffRaisedField_apply
     simpa using hopv
   rw [hsplit]
   have hcross := covGrad_inverseMetricSharpFib_cross (I := I) g₀ g₁ β hβ hβcot v
-  simp only [LeviCivita_eq_leviCivitaConnection] at hcross
   rw [hcross]
   have hT1 : inverseMetricSharpFib (I := I) g₁ x
         (dualToCotangent (I := I)
@@ -224,7 +222,6 @@ theorem endoCov_gInvDiffRaisedField_apply
             (fun b : M => cotangentToCLM (I := I) (β b)) x v)) =
       inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x gradY) := by
     have hB := inverseMetricSharpField_covGrad_eq_zero (I := I) g₀ β hβ₀ v
-    simp only [LeviCivita_eq_leviCivitaConnection] at hB
     have hseceq : (fun b : M => (inverseMetricSharpFib (I := I) g₀ b) (β b)) =
         (fun y : M => Y y) := by
       funext y

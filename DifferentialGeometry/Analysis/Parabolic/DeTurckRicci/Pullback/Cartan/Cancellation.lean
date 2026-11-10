@@ -39,7 +39,6 @@ theorem neg_lieDerivMetric_eq_neg_killing_sum
       + (-g.inner y p ((leviCivitaConnection (I := I) g)
           (X : ∀ x : M, TangentSpace I x) y q)) := by
   rw [cartan_formula_for_lie_deriv_metric (I := I) g X y p q]
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in

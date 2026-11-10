@@ -374,8 +374,7 @@ private theorem lapDiff_sq_core
     have hh := delta_eq_lap (I := I) h hf x
     have hg := delta_eq_lap (I := I) g hf x
     rw [hh, hg]
-    simpa only [a, b, Hess, B, du, covH, covG, leviHessSec,
-      LeviCivita_eq_leviCivitaConnection, scalarLapTraceAt_eq_pair] using hlap0
+    simpa only [a, b, Hess, B, du, covH, covG, leviHessSec, scalarLapTraceAt_eq_pair] using hlap0
   rw [hlap]
   exact lapDiff_sq_core_scalar a b (Module.finrank Real E : Real) rho
     (Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2

@@ -53,11 +53,9 @@ theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
   have heq : ∀ r, laplacian (leviCivitaConnection (S.family.metric r)) (S.family.metric r)
       (fun y => u r y) x = ΔG (S.family.metric r) (u r) x := fun r =>
     laplacian_levi_eq (S.family.metric r) (u r).contMDiff x
-  simp only [LeviCivita_eq_leviCivitaConnection] at h
   simp only [heq] at h
   have hcontract := inner_metricRicci_hessianSec_of_finrank_eq_two hdim
     (S.family.metric t) (u t) x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hcontract
   rw [hcontract] at h
   refine h.congr_deriv ?_
   change _ - _ * (metricScalarAt (S.family.metric t) x / 2 * _) = _

@@ -198,7 +198,7 @@ theorem nablaRicChartComp
           chartChristoffel (I := I) g α (K 0) (K q.succ) m y₀ •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x
     exact
-      LeviCivita_chartBasisVec_alpha_basis_apply
+      leviCivitaConnection_chartBasisVec_alpha_basis_apply
         (I := I) g α (K 0) (K q.succ) hx
   have hterm : ∀ q : Fin 2,
       Ric x

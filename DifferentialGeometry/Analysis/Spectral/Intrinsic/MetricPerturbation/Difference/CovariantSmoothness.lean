@@ -102,8 +102,8 @@ theorem tensor02Cov_metric_contMDiff
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) x
         ((tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g) x)) := by
   let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
-      (LeviCivita_isContMDiff (I := I) g₀)
+    exact
+      (leviCivitaConnection_isContMDiff (I := I) g₀)
   have h_metric : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun (x : M) => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b
@@ -131,8 +131,8 @@ theorem tensor02CovIterate_metric_contMDiff
           (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] ℝ)))) x
         (tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g) x)) := by
   let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
-      (LeviCivita_isContMDiff (I := I) g₀)
+    exact
+      (leviCivitaConnection_isContMDiff (I := I) g₀)
   exact DifferentialGeometry.Geometry.Connection.tensor03Cov_contMDiff
     (leviCivitaConnection (I := I) g₀) (tensor02Cov_metric_contMDiff (I := I) g₀ g)
 

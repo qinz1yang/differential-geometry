@@ -45,7 +45,7 @@ theorem isMetricCompatible_pullback_leviCivita
       (TangentSpace I : M → Type _) _ targetNorm _ _ (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) _ _ _ _ := by
     apply (isMetricCompatible_iff _).mpr
     intro x X σ τ _ hσ hτ
-    exact (LeviCivita_isMetricCompatible g).apply hσ hτ (X x)
+    exact (leviCivitaConnection_isMetricCompatible g).apply hσ hτ (X x)
   exact hc.pullbackFiberwiseLinearEquiv (fun x => (ι x).toLinearEquiv) hι.clm_bundle_map hmetric
 
 section

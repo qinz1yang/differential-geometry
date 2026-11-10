@@ -853,8 +853,7 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
       laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g rho x) ≤ C - σ / 2 * r := by
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
-      hlap_eq, hinner_eq]
+    rw [hlap_eq, hinner_eq]
     rw [← sub_div]
     apply (div_le_iff₀ tail.terminalLength_pos).2
     calc
@@ -1015,8 +1014,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
         hgrad_phi, ?_, ?_⟩
       · rw [hgrad_norm]
         exact hcoef_bound
-      · rw [LeviCivita_eq_leviCivitaConnection (I := I) g,
-          hweighted_phi]
+      · rw [hweighted_phi]
         calc
           (2 * r / (1 + r ^ 2)) *
                 (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
@@ -1100,8 +1098,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
         hgrad_phi, ?_, ?_⟩
       · rw [hgrad_norm]
         exact hcoef_bound
-      · rw [LeviCivita_eq_leviCivitaConnection (I := I) g,
-          hweighted_phi]
+      · rw [hweighted_phi]
         calc
           (2 * r / (1 + r ^ 2)) *
                 (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
@@ -1455,7 +1452,6 @@ private theorem weighted_scalar_cutoff_estimate
           g.inner x (gradFun (I := I) g f x)
             (gradFun (I := I) g R x) = _ at hweighted_R
     rw [← hbridge] at hweighted_R
-    rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hweighted_R
     simpa only [R, Connection.gradient_eq_gradFun] using hweighted_R
   have hlap_product := laplacian_mul_at (I := I)
     (leviCivitaConnection (I := I) g) g hcutoff_eventually hR_eventually

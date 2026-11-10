@@ -315,8 +315,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
       (S.base.metric r) (S.base.metric 0) hfj (frame i x)
     have h2 := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply (I := I)
       (S.base.metric s) (S.base.metric 0) hfj (frame i x)
-    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      LeviCivita_eq_leviCivitaConnection] at h1 h2
+    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] at h1 h2
     simp only [hDiff, hbasval]
     rw [h1, h2]
     simp only [connectionDiffVectorInFrame, SolutionOn.family_connection]

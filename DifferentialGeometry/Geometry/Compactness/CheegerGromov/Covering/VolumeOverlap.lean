@@ -36,10 +36,6 @@ section Dim1
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
 
-local instance (g : SmoothRiemannianMetric I M) :
-    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
-  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
-
 omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)] in
@@ -75,7 +71,6 @@ theorem ricci_dim1_bddBelow (h1 : Module.finrank ℝ E = 1)
   rw [zero_mul]
   have hzero : ricciTensor (I := I) g x v v = 0 := by
     rw [ricciTensor_apply_basisSum]
-    simp only [LeviCivita_eq_leviCivitaConnection]
     refine Finset.sum_eq_zero ?_
     intro i _
     rw [riemannOp_dim1_zero h1 g x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis x) i) v v,

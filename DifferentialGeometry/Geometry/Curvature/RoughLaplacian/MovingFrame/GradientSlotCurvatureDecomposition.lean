@@ -13,16 +13,6 @@ import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.GradientSlotCurvatureDecomposition.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise
     tensorInnerPointwise_0s_eq_diag_sum_orthoFrame
@@ -64,7 +54,6 @@ theorem baseSlotCurv_eq_riemannOp
     baseSlotCurv (I := I) g X W x u =
       riemannOp (leviCivitaConnection (I := I) g) x (X x) (W x) u := by
   rw [baseSlotCurv]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [riemannSec_eq_riemannOp_smooth (cov := leviCivitaConnection (I := I) g) X.contMDiff W.contMDiff
     (smoothExtensionTangent_contMDiff (I := I) x u)]
   rw [smoothExtensionTangent_eq (I := I) x u]
@@ -146,7 +135,7 @@ theorem ricEndoRaisedFib_inner_eq_frame_trace
           (smoothOrthoFrame (I := I) g x i x) := by
   rw [inner_ricEndoRaisedFib (I := I) (M := M) g x v w]
   have htrace := smoothOrthoFrame_riemannOp_trace_eq_ricci (I := I) (M := M) g x v w
-  simpa only [LeviCivita_eq_leviCivitaConnection] using htrace.symm
+  exact htrace.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricTraceSection_apply_leadingSlot
@@ -365,7 +354,6 @@ theorem tensor0SCov_riemannSec_metric_skew_section
         baseSlotCurv_eq_riemannOp (I := I) g X W x (bse c),
         g.symm x (riemannOp (leviCivitaConnection (I := I) g) x (X x) (W x) (bse c)) (bse a)]
     have hsk := riemannOp_metric_skew (I := I) g x (X x) (W x) (bse a) (bse c)
-    simp only [LeviCivita_eq_leviCivitaConnection] at hsk
     linarith only [hsk]
   have hL := curv_inner_left_reduce (I := I) (M := M) g s X W T U hT x bse hbse_orth hbse_exp
   have hsymm := tensorInnerPointwise_0s_symm (I := I) (M := M) g x (s + 1)

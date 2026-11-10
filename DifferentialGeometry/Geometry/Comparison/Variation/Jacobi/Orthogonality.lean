@@ -15,7 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -60,7 +59,6 @@ theorem inner_curveVelocity_eq_add_mul_of_isJacobiAt
       (curveVelocity (I := I) γ r) (curveVelocity (I := I) γ r)
       (curveVelocity (I := I) γ r)
     rw [g.symm (γ r) (curveVelocity (I := I) γ r)] at h
-    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at h
     linarith
   have hfcont : ContinuousOn f s := by
     intro r hr

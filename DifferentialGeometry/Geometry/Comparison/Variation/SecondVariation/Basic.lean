@@ -26,7 +26,6 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
-attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -467,7 +466,6 @@ theorem second_variation_of_arcLength_eq_indexForm
             intro t
             have hsk := DifferentialGeometry.Geometry.Curvature.riemannOp_metric_skew
               (I := I) g (γ t) (V t) (γ' t) (V t) (γ' t)
-            simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hsk
             change g.inner (γ t) (Rsec t) (γ' t)
               = - g.inner (γ t) ((DifferentialGeometry.Geometry.Curvature.riemannOp
                   (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))

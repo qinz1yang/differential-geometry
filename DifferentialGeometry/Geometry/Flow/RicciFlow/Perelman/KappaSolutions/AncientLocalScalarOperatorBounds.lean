@@ -115,8 +115,7 @@ theorem solution_laplacian_continuousOn_carrier
   · intro z hz
     simp only [Function.comp_apply]
     change laplacian (leviCivitaConnection (I := I) (S.base.metric z.1)) (S.base.metric z.1) f z.2 = _
-    rw [← LeviCivita_eq_leviCivitaConnection,
-      laplacian_eq_chart_hessian_trace (I := I) (S.base.metric z.1) p hf
+    rw [laplacian_eq_chart_hessian_trace (I := I) (S.base.metric z.1) p hf
       (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hz.2)]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def, chartInvGramOnE_def]
     rw [(extChartAt I p).left_inv

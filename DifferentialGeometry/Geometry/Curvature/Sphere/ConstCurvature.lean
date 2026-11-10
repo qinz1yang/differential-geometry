@@ -12,16 +12,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 open Bundle Manifold
 open scoped ContDiff
 
-local instance DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature.leviCivitaConnection_isContMDiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -176,7 +166,7 @@ theorem round_riemann_one (x : sphere (0 : E) 1)
         (M := sphere (0 : E) 1) (roundMetric (E := E) (n := n)) x 1
           (fun A B => by
             simpa only [one_mul] using roundMetric_sec_value (E := E) (n := n) x A B)
-    simpa only [one_smul, LeviCivita_eq_leviCivitaConnection] using
+    simpa only [one_smul] using
       riemannOp_of_rm (I := 𝓡 n)
         (M := sphere (0 : E) 1) (roundMetric (E := E) (n := n)) x 1 hRm X Y Z
 
@@ -188,7 +178,7 @@ theorem roundMetric_ricciTensor
   have h := Curvature.ricci_of_op (I := 𝓡 n)
     (roundMetric (E := E) (n := n)) x 1
     (fun X Y Z => by
-      simpa only [one_smul, LeviCivita_eq_leviCivitaConnection] using round_riemann_one (E := E) (n := n) x X Y Z)
+      simpa only [one_smul] using round_riemann_one (E := E) (n := n) x X Y Z)
     v w
   simpa [finrank_euclideanSpace_fin] using h
 

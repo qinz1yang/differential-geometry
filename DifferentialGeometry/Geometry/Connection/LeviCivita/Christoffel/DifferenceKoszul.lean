@@ -32,8 +32,7 @@ theorem metricCovDeriv_self_eq_zero (g : SmoothRiemannianMetric I M)
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     metricCovDeriv (I := I) g (leviCivitaConnection (I := I) g) X Y Z x = 0 := by
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply hY hZ (X x)
-  simp only [LeviCivita_eq_leviCivitaConnection] at hmc
+  have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply hY hZ (X x)
   unfold metricCovDeriv
   rw [directionalDeriv_eq, hmc]
   ring
@@ -91,7 +90,7 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
       (leviCivitaConnection (I := I) g₀).toFun B y (A y) - (leviCivitaConnection (I := I) g₀).toFun A y (B y)
         = VectorField.mlieBracket I A B y := fun A B y hA hB =>
     (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection (I := I) g₀)).mp
-      (LeviCivita_torsion_eq_zero (I := I) g₀) hA hB
+      (leviCivitaConnection_torsion_eq_zero (I := I) g₀) hA hB
   have tf_XY := hTF hX hY
   have tf_XZ := hTF hX hZ
   have tf_YZ := hTF hY hZ

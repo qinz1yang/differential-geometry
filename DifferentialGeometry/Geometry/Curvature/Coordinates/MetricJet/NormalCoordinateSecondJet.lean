@@ -8,16 +8,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_NormalCoordinateSecondJet
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Set Function Filter Manifold
 open scoped Topology Manifold ContDiff BigOperators
 
@@ -175,7 +165,7 @@ private theorem second_jet_diag
             (b : E) (a : E) (a : E) : E) :=
     fun a b => congrArg (fun v => (v : E))
       (intrinsicLaunchJet_two_zero (I := I) g hEnorm p a b)
-  simpa only [tangentSpaceModelContinuousLinearEquiv_apply, LeviCivita_eq_leviCivitaConnection] using
+  simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
     (intrinsicMetricJet_two_zero_of_launch_jets (I := I) g hEnorm p
       (normalFrame (I := I) g p a) (normalFrame (I := I) g p c)
       (hone _ _) (htwo _ _))
@@ -223,7 +213,7 @@ private theorem second_jet_diag_last
         ((normalFrame (I := I) g p) y) =
       g.inner p ((normalFrame (I := I) g p) x) (riemannOp (leviCivitaConnection (I := I) g) p
         ((normalFrame (I := I) g p) y) ((normalFrame (I := I) g p) a) ((normalFrame (I := I) g p) a)) := by
-      simpa only [LeviCivita_eq_leviCivitaConnection] using
+      exact
         riemannOp_diag_symm (I := I) g p ((normalFrame (I := I) g p) a)
           ((normalFrame (I := I) g p) x) ((normalFrame (I := I) g p) y)
     rw [hsymm, g.symm]
@@ -322,11 +312,11 @@ theorem metricRm04StandardAt_normalFrame_add_eq_second_jet
   rw [iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp (I := I) g hEnorm p u v x y]
   rw [show riemannOp (leviCivitaConnection (I := I) g) p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p u) (normalFrame (I := I) g p v) =
-      riemannOp (LeviCivita (I := I) g) p
+      riemannOp (leviCivitaConnection (I := I) g) p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p u) (normalFrame (I := I) g p v) from rfl,
     show riemannOp (leviCivitaConnection (I := I) g) p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p v) (normalFrame (I := I) g p u) =
-      riemannOp (LeviCivita (I := I) g) p
+      riemannOp (leviCivitaConnection (I := I) g) p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p v) (normalFrame (I := I) g p u) from rfl]
   ring
 
@@ -508,18 +498,18 @@ private theorem metricRm04StandardAt_swap_last
     metricRm04StandardAt (I := I) g p X Y W Z =
       -metricRm04StandardAt (I := I) g p X Y Z W := by
   have hskew := riemannOp_metric_skew (I := I) g p X Y Z W
-  have hswap : g.inner p Z (riemannOp (LeviCivita (I := I) g) p X Y W) =
-      g.inner p (riemannOp (LeviCivita (I := I) g) p X Y W) Z := g.symm p Z _
-  have hsum : g.inner p (riemannOp (LeviCivita (I := I) g) p X Y Z) W +
-      g.inner p (riemannOp (LeviCivita (I := I) g) p X Y W) Z = 0 := by
+  have hswap : g.inner p Z (riemannOp (leviCivitaConnection (I := I) g) p X Y W) =
+      g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y W) Z := g.symm p Z _
+  have hsum : g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y Z) W +
+      g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y W) Z = 0 := by
     rw [← hswap]
     exact hskew
-  have hmain : g.inner p (riemannOp (LeviCivita (I := I) g) p X Y Z) W =
-      -g.inner p (riemannOp (LeviCivita (I := I) g) p X Y W) Z :=
+  have hmain : g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y Z) W =
+      -g.inner p (riemannOp (leviCivitaConnection (I := I) g) p X Y W) Z :=
     eq_neg_of_add_eq_zero_left hsum
   rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
     DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
-    hswap, g.symm p W (riemannOp (LeviCivita (I := I) g) p X Y Z)]
+    hswap, g.symm p W (riemannOp (leviCivitaConnection (I := I) g) p X Y Z)]
   linarith only [hmain]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
@@ -531,7 +521,7 @@ private theorem metricRm04StandardAt_swap_first
       -metricRm04StandardAt (I := I) g p X Y Z W := by
   rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
     DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
-  have h := riemannOp_swap (LeviCivita (I := I) g) p X Y Z
+  have h := riemannOp_swap (leviCivitaConnection (I := I) g) p X Y Z
   rw [h]
   simp only [map_neg, neg_neg]
 

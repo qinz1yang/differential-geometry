@@ -12,7 +12,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 
@@ -176,7 +175,6 @@ theorem exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
   have hbase : g₀.inner x R0 R0 ≤ Real.sqrt Kbase ^ 2 * p := by
     rw [Real.sq_sqrt hKbase_nn, hp_def]
     have h := hKbase x v w u
-    simp only [LeviCivita_eq_leviCivitaConnection] at h
     rw [← hR0] at h
     calc g₀.inner x R0 R0 ≤ Kbase * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := h
       _ = Kbase * (g₀.inner x v v * g₀.inner x w w * g₀.inner x u u) := by ring

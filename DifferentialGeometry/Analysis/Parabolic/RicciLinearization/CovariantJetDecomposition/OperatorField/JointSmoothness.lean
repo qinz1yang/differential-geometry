@@ -45,10 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance leviCivitaConnection_contMDiffJointSmoothness (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 
 private abbrev modelTangent (x : M) (v : E) : TangentSpace I x :=
   (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v
@@ -435,7 +431,6 @@ private lemma riemannBiContrFib_toModel_chartα
       g.inner x (Bf i) (Bf j) = if i = j then (1 : ℝ) else 0 := fun i j =>
     smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
   rw [riemannBiContrFib, riemannBiContrFibFixedFrame_toModel]
-  simp only [LeviCivita_eq_leviCivitaConnection]
   refine congrArg (fun t => (2 : ℝ) * t) ?_
   have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
       g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (modelTangent (I := I) x (v 0))
@@ -501,7 +496,6 @@ private lemma riemannChartLoweredScalar_metricPerturbationPath_jointContMDiffOn
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
     exact hx
   set gs := metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2 with hgs
-  simp only [← LeviCivita_eq_leviCivitaConnection]
   rw [riemannOp_chartBasisVec_alpha_eq (I := I) gs α k i j hxgood]
   rw [map_sum]
   rw [sum_apply]

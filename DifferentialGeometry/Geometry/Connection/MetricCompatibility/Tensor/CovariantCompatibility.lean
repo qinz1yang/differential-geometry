@@ -31,11 +31,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-local instance MetricCompatibility.Tensor.CovariantCompatibility.leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 lemma scalarFn_eq_toModel_elim0
@@ -785,7 +780,7 @@ private lemma smoothOrthoFrame_connection_skew
         (smoothOrthoFrame (I := I) g x b y)) x v = 0 := by
     rw [hconst.mfderiv_eq, mfderiv_const]
     rfl
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
+  have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
     (Y := fun y => smoothOrthoFrame (I := I) g x a y)
     (Z := fun y => smoothOrthoFrame (I := I) g x b y)
     (x := x) hEa hEb v

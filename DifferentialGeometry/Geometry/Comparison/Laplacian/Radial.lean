@@ -227,7 +227,7 @@ theorem branchLap_eq_mean
     ring
   have hlap :=
     lap_eq_hess_on (I := I) g hUopen hrU hqU'
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g, hlap]
+  rw [hlap]
   change metricTracePair0SAt (I := I) g Hess = _
   simpa only [G, A, hradial, mul_zero, zero_add, hmean] using hsplit
 

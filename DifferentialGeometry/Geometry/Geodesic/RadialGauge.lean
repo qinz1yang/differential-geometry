@@ -1005,8 +1005,7 @@ private lemma chartE_covDerivAt (g : SmoothRiemannianMetric I M) (p : M)
         chartChristoffelContraction (I := I) g p (trivToE (I := I) p y v)
           (chartESectionRepr (I := I) p σ y) (extChartAt I p y) := by
   classical
-  have h1 := (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-    (LeviCivita_chart_apply (I := I) g p hy hσ v)
+  have h1 := (leviCivitaConnection_chart_apply (I := I) g p hy hσ v)
   have h2 := chartLeviCivita_apply (I := I) g p σ hy v
   have hc := correction_eq_contr (I := I) g p y (chartESectionRepr (I := I) p σ y) v
   rw [h1, h2]

@@ -41,8 +41,8 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
     have h1 := Real.sq_sqrt h0
     nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y))]
   have hop : ∀ a b c : TangentSpace ThreeSpaceModel y,
-      Real.sqrt (g.inner y (riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) y a b c)
-          (riemannOp (cov := leviCivitaConnection g) (hcov := LeviCivita_isContMDiff g) y a b c)) ≤
+      Real.sqrt (g.inner y (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_isContMDiff g) y a b c)
+          (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_isContMDiff g) y a b c)) ≤
         K * Real.sqrt (g.inner y a a) * Real.sqrt (g.inner y b b) *
           Real.sqrt (g.inner y c c) := by
     intro a b c

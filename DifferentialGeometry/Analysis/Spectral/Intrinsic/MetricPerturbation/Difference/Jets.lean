@@ -134,8 +134,8 @@ theorem metricTensor02Cov_mdiffAtTensor03
         (E := fun (x : M) => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b
         (metricTensor02 (I := I) g b)) := g.contMDiff
   let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-    simpa only [LeviCivita_eq_leviCivitaConnection] using
-      (LeviCivita_isContMDiff (I := I) g₀)
+    exact
+      (leviCivitaConnection_isContMDiff (I := I) g₀)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
       (tensor02Cov (leviCivitaConnection (I := I) g₀)) ∞ :=
     tensor02Cov_isContMDiff (leviCivitaConnection (I := I) g₀)

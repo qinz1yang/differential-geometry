@@ -77,7 +77,7 @@ private theorem leviCivita_section_contMDiff (g : SmoothRiemannianMetric I M)
   have hσ' : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% σ) Set.univ := by
     have h_le : ((∞ : WithTop ℕ∞) + 1) ≤ ∞ := by rw [ENat.coe_top_add_one]
     exact (hσ.of_le h_le).contMDiffOn
-  have h := LeviCivita_section_contMDiffOn_univ (I := I) g hσ'
+  have h := leviCivitaConnection_section_contMDiffOn_univ (I := I) g hσ'
   rw [← contMDiffOn_univ]
   exact h
 

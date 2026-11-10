@@ -60,9 +60,9 @@ theorem lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
   have hY_mdiff : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (Y y) : TangentBundle I M)) x :=
     (hY_smooth x).mdifferentiableAt hinfty
-  rw [LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ v
+  rw [leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ v
       hY_mdiff,
-    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ w
+    leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ w
       hY_mdiff]
 
 end DifferentialGeometry.RicciFlow.Pullback

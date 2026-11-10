@@ -1229,7 +1229,6 @@ theorem normalizedGradientRicciSoliton_potential_le_finrank_div_two_of_isLocalMi
       laplacian_nonneg_at_spatial_min_of_metricCompatible
         (I := I) (leviCivitaConnection (I := I) g) g hmetric
           ho hf_mdiff hf_eventually hgrad
-    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g] at hlap'
     rw [laplacian_levi_eq (I := I) g f.contMDiff o] at hlap'
     exact hlap'
   have htrace := gradientRicciSoliton_trace (I := I) h.2.1 o

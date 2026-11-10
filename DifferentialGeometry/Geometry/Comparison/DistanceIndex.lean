@@ -563,7 +563,7 @@ theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     simpa only [Matrix.of_apply, Matrix.one_apply] using hFON i j
   have hlap := lap_eq_hess_on
     (I := I) g hUopen hrU hqU'
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g, hlap]
+  rw [hlap]
   dsimp only at hsplit
   rw [hradial, mul_zero, zero_add, hGram, inv_one, Matrix.one_mul] at hsplit
   simpa only [Matrix.trace, Matrix.diag, Matrix.of_apply, Hess, hessTensorAt_apply] using hsplit

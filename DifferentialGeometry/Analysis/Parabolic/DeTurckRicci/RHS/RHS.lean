@@ -40,10 +40,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance leviCivitaConnection_isContMDiff_deTurckRHS (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_tens (g₂ g₁ : SmoothRiemannianMetric I M) (x : M)
     (X Y Z X' Y' Z' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -277,8 +273,7 @@ theorem uniformCovDerivVF_of
     have h2 : (0 : ℝ) ≤ Λ ^ 4 := by positivity
     exact mul_nonneg h1 h2
   intro x v w
-  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g₀,
-    DifferentialGeometry.RicciFlow.DeTurck.deTurckVF_covDeriv_eq (I := I) g₀ gBase x v,
+  rw [DifferentialGeometry.RicciFlow.DeTurck.deTurckVF_covDeriv_eq (I := I) g₀ gBase x v,
     map_sum, sum_apply]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   have hterm : ∀ i ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
@@ -386,8 +381,7 @@ theorem uniformRHSBilin_of
   dsimp [rhsZeroC, Kr, Kl]
   rw [deTurckRicciRHS_apply (I := I) gBase g₀ x v w,
     DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric (I := I) g₀
-      (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase) x v w,
-    LeviCivita_eq_leviCivitaConnection]
+      (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase) x v w]
   have h1 := hKr x v w
   have h2 := hKl x v w
   have h3 : |g₀.inner x v ((leviCivitaConnection (I := I) g₀).toFun

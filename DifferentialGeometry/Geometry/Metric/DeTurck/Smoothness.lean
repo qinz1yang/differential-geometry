@@ -41,8 +41,8 @@ theorem connectionDifference_contMDiffOn_local (g g' : SmoothRiemannianMetric I 
     (E := E) (H := H) (I := I) (M := M) (F := E)
     (V := fun x : M => TangentSpace I x)
     (cov := leviCivitaConnection (I := I) g) (cov' := leviCivitaConnection (I := I) g')
-    (LeviCivita_isContMDiff (I := I) g)
-    (LeviCivita_isContMDiff (I := I) g') hU hσ hτ
+    (leviCivitaConnection_isContMDiff (I := I) g)
+    (leviCivitaConnection_isContMDiff (I := I) g') hU hσ hτ
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -195,8 +195,8 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
       (E := E) (H := H) (I := I) (M := M) (F := E)
       (V := fun x : M => TangentSpace I x)
       (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
-      (LeviCivita_isContMDiff (I := I) g1)
-      (LeviCivita_isContMDiff (I := I) g_bg) isOpen_univ h2.contMDiffOn h3.contMDiffOn
+      (leviCivitaConnection_isContMDiff (I := I) g1)
+      (leviCivitaConnection_isContMDiff (I := I) g_bg) isOpen_univ h2.contMDiffOn h3.contMDiffOn
   have hA : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
         ((leviCivitaConnection (I := I) g1)
@@ -206,14 +206,14 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
           ((leviCivitaConnection (I := I) g1)
             (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x)) := by
       rw [← contMDiffOn_univ]
-      exact (LeviCivita_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
+      exact (leviCivitaConnection_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
         isOpen_univ (by simpa using hD.contMDiffOn)
     exact ContMDiff.clm_bundle_apply (b := id) hcovD h1
   have hLV2 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
         ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x)) := by
     rw [← contMDiffOn_univ]
-    exact (LeviCivita_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
+    exact (leviCivitaConnection_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
       isOpen_univ (by simpa using h2.contMDiffOn)
   have hLV2V1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
@@ -228,13 +228,13 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
       (E := E) (H := H) (I := I) (M := M) (F := E)
       (V := fun x : M => TangentSpace I x)
       (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
-      (LeviCivita_isContMDiff (I := I) g1)
-      (LeviCivita_isContMDiff (I := I) g_bg) isOpen_univ (by simpa using hLV2V1.contMDiffOn) h3.contMDiffOn
+      (leviCivitaConnection_isContMDiff (I := I) g1)
+      (leviCivitaConnection_isContMDiff (I := I) g_bg) isOpen_univ (by simpa using hLV2V1.contMDiffOn) h3.contMDiffOn
   have hLV3 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
         ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x)) := by
     rw [← contMDiffOn_univ]
-    exact (LeviCivita_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
+    exact (leviCivitaConnection_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
       isOpen_univ (by simpa using h3.contMDiffOn)
   have hLV3V1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
@@ -249,8 +249,8 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
       (E := E) (H := H) (I := I) (M := M) (F := E)
       (V := fun x : M => TangentSpace I x)
       (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
-      (LeviCivita_isContMDiff (I := I) g1)
-      (LeviCivita_isContMDiff (I := I) g_bg) isOpen_univ h2.contMDiffOn (by simpa using hLV3V1.contMDiffOn)
+      (leviCivitaConnection_isContMDiff (I := I) g1)
+      (leviCivitaConnection_isContMDiff (I := I) g_bg) isOpen_univ h2.contMDiffOn (by simpa using hLV3V1.contMDiffOn)
   have hsum : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
         ((leviCivitaConnection (I := I) g1)

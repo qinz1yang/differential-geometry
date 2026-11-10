@@ -106,8 +106,7 @@ theorem divergence_parameterTangent
     apply LinearMap.ext
     intro v
     change (leviCivitaConnection g).toFun parameterTangent z v = _
-    rw [← LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ, ℝ)) g]
-    rw [LeviCivita_parameterTangent]
+    rw [leviCivitaConnection_parameterTangent]
     change (_ / (2 * q z)) • parameterTangent z =
       ((2 * q z)⁻¹ * _) • parameterTangent z
     rw [div_eq_mul_inv, mul_comm]

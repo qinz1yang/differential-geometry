@@ -57,7 +57,7 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
     hf.contMDiffAt.comp x (contMDiffAt_extChartAt' hx)
   have hgrad := (gradientFun_contMDiffAt_one g hfM).mdifferentiableAt (by norm_num)
   have hY := chartBasisVec_alpha_mdifferentiableAt (I := I) a j hxgood
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply hgrad hY
+  have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply hgrad hY
     (chartBasisVecFiber a i x)
   have heq : (fun y => g.inner y (gradientFun g (f ∘ extChartAt I a) y)
       (chartBasisVecFiber a j y)) =ᶠ[𝓝 x]
@@ -95,7 +95,7 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
       ((leviCivitaConnection (I := I) g) (fun y => chartBasisVecFiber a j y) x (chartBasisVecFiber a i x)) =
       ∑ k : Fin (Module.finrank ℝ E), chartChristoffel (I := I) g a i j k (extChartAt I a x) *
         fderiv ℝ f (extChartAt I a x) (chartModelBasis E k) := by
-    rw [inner_gradientFun, LeviCivita_chartBasisVec_alpha_basis_apply g a i j hxgood]
+    rw [inner_gradientFun, leviCivitaConnection_chartBasisVec_alpha_basis_apply g a i j hxgood]
     change (mfderiv I 𝓘(ℝ, ℝ) (f ∘ extChartAt I a) x : TangentSpace I x →L[ℝ] ℝ)
       (∑ k : Fin (Module.finrank ℝ E), chartChristoffel (I := I) g a i j k (extChartAt I a x) •
         chartBasisVecFiber a k x) = _
@@ -105,7 +105,6 @@ private theorem inner_cov_gradient_comp_extChartAt_basis
     rw [map_smul]
     rw [mfderiv_comp_extChartAt_basis a hx hxint (hf.differentiableAt (by norm_num)) k]
     rfl
-  rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hmc
   rw [hsecond, hconnection] at hmc
   exact (eq_sub_iff_add_eq).mpr hmc.symm
 

@@ -154,7 +154,6 @@ private theorem totalNabla_ricci_apply
   rw [nabla0S_two_apply (I := I) (leviCivitaConnection (I := I) g) X V W
     (metricRicci (I := I) (M := M) g) x]
   unfold nablaRicci
-  rw [LeviCivita_eq_leviCivitaConnection]
   have hfun :
       (fun p : M => metricRicci (I := I) (M := M) g p
         (vec2 (V p) (W p))) =

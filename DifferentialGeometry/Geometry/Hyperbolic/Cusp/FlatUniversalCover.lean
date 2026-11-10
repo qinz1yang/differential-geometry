@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicCusp
 
@@ -49,7 +48,7 @@ theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
   have hz := C.torus_metricRm04_eq_zero p X Y Z W
   rw [CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp] at hz
   have hz' : C.torusMetric.inner p W W = 0 := by
-    simpa only [W, LeviCivita_eq_leviCivitaConnection] using hz
+    simpa only [W] using hz
   by_contra hW
   exact (ne_of_gt (C.torusMetric.pos p W hW)) hz'
 

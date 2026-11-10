@@ -89,8 +89,7 @@ theorem curvTrace_eq_ricci
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
-      (LeviCivita_isContMDiff (I := I) g)
+    (leviCivitaConnection_isContMDiff (I := I) g)
   let φ : TangentSpace I (γ t) →ₗ[ℝ] ℝ := (g.inner (γ t) u).toLinearMap
   let W : Submodule ℝ (TangentSpace I (γ t)) := LinearMap.ker φ
   have hφu : 0 < φ u := hu
@@ -133,7 +132,7 @@ theorem curvTrace_eq_ricci
       _ = g.inner (γ t) z
           (riemannOp (leviCivitaConnection (I := I) g) (γ t) u u u) :=
         by
-          simpa only [riemannOp_apply_fun, LeviCivita_eq_leviCivitaConnection] using
+          simpa only [riemannOp_apply_fun] using
             riemannOp_diag_symm (I := I) g (γ t) u z u
       _ = 0 := by rw [hRuu, map_zero]
   let T : W →ₗ[ℝ] W :=
@@ -194,7 +193,6 @@ theorem curvTrace_eq_ricci
     ext i j
     simp only [curveCurvGram, G, curveGram, Matrix.of_apply, Matrix.mul_apply]
     simp only [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun]
-    rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g]
     rw [huvel, hTexp i, map_sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [VolumeComparison.bilin_smul_left]
@@ -269,7 +267,7 @@ theorem curvTrace_eq_ricci
           (riemannOp (leviCivitaConnection (I := I) g) (γ t) (e i) u u) (e i) := htraceE
     _ = ricciTensor (I := I) g (γ t) u u :=
       by
-        simpa only [riemannOp_apply_fun, LeviCivita_eq_leviCivitaConnection] using
+        simpa only [riemannOp_apply_fun] using
           BonnetMyers.ricci_eq_sum_perp
             (I := I) g (γ t) u hu e hON hEperp
 

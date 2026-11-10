@@ -470,7 +470,6 @@ theorem scalarLapDiff_eq
         (smoothOrthoFrame (I := I) h x i x)
         (smoothOrthoFrame (I := I) h x i x))]
     have hdiff := connectionDifference_eq_difference (I := I) q h
-    simp only [LeviCivita_eq_leviCivitaConnection] at hdiff
     rw [← hdiff]
     rw [bilinearCovectorComp_apply]
     rw [duSec_apply]
@@ -486,7 +485,6 @@ theorem scalarLapDiff_eq
     hcovh hcovq h q hmch hmcq f hf x
   have hlaph := laplacian_levi_eq (I := I) h hf x
   have hlapq := laplacian_levi_eq (I := I) q hf x
-  simp only [LeviCivita_eq_leviCivitaConnection] at hlaph hlapq
   rw [hlaph, hlapq] at hlap
   simpa only [Hs, Correction, f, hf] using hlap.symm
 

@@ -84,7 +84,7 @@ private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
       inferInstance inferInstance inferInstance inferInstance := by
     apply (_root_.CovariantDerivative.isMetricCompatible_iff _).mpr
     intro y X V W hX hVs hWs
-    exact (Connection.LeviCivita_isMetricCompatible g).apply hVs hWs (X y)
+    exact (Connection.leviCivitaConnection_isMetricCompatible g).apply hVs hWs (X y)
   have hVmd : MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
       (fun y => (⟨c y, V y⟩ : TangentBundle I M)) x :=
     hV.contMDiffAt.mdifferentiableAt (by simp)
@@ -96,7 +96,6 @@ private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
       (by simp)
   have h := hmetric.derivAlongWithin_inner (J := Set.univ)
     hVmd.mdifferentiableWithinAt hWmd.mdifferentiableWithinAt
-  simp only [← Connection.LeviCivita_eq_leviCivitaConnection] at h
   rw [derivWithin_univ,
     Connection.derivAlongWithin_leviCivita_eq_covDerivAlong g c V Filter.univ_mem hcMD
       BoundarylessManifold.isInteriorPoint,

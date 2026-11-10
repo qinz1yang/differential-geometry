@@ -192,15 +192,15 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
     exact hb.trans ((mul_le_mul_of_nonneg_left hs hD).trans (by nlinarith))
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓡 3) (G)) ∞ := by
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
-      (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := 𝓡 3) (G))
+    exact
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := 𝓡 3) (G))
   have hmodel (a b c : TangentSpace (𝓡 3) (f z)) :
       Real.sqrt (G.inner (f z) (riemannOp (leviCivitaConnection G) (f z) a b c)
         (riemannOp (leviCivitaConnection G) (f z) a b c)) ≤
       K * Real.sqrt (G.inner (f z) a a) * Real.sqrt (G.inner (f z) b b) *
         Real.sqrt (G.inner (f z) c c) := by
     have hriem := riemannOp_restrictOpen (S.val.metric t) U (f z) a b c
-    simp only [mfderiv_subtype_val_apply, LeviCivita_eq_leviCivitaConnection] at hriem
+    simp only [mfderiv_subtype_val_apply] at hriem
     change Real.sqrt ((S.val.metric t).inner (f₀ z) _ _) ≤ _
     rw [hriem]
     simp only [G, SmoothRiemannianMetric.restrictOpen_inner]

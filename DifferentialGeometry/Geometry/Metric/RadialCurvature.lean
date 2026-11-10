@@ -16,13 +16,6 @@ namespace DifferentialGeometry.Geometry.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private instance leviCivitaConnection_contMDiff
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := by
-  simpa only [LeviCivita_eq_leviCivitaConnection] using
-    (LeviCivita_isContMDiff (I := 𝓘(ℝ, E)) g)
-
 private def coeff (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y u v : E) : E :=
   tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y
     ((leviCivitaConnection (I := 𝓘(ℝ, E)) g
@@ -50,7 +43,7 @@ private theorem riemann_model
       fderiv ℝ (fun y => coeff g y u z) x v +
       coeff g x u (coeff g x v z) - coeff g x v (coeff g x u z) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := LeviCivita_isContMDiff g
+      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := leviCivitaConnection_isContMDiff g
   have hc (p q : E) := covApply_mdifferentiableAt
     (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) (x := x)
     (const_smooth p) (const_smooth q)

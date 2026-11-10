@@ -229,9 +229,9 @@ private theorem deriv_heatKernel_mul_forced
     exact hh
   have hlu : laplacianAt (stationaryMetricFamily g) s (u s) y = ΔG g ⟨_, hus⟩ y :=
     laplacianAt_eq_delta (stationaryMetricFamily g) s hus
-      (LeviCivita_eq_leviCivitaConnection g).symm y
+      rfl y
   exact hpoint.deriv.trans (by
-    rw [← LeviCivita_eq_leviCivitaConnection g, laplacian_levi_eq g hku, hlu]; ring)
+    rw [laplacian_levi_eq g hku, hlu]; ring)
 
 theorem hasDerivAt_integral_heatKernel_mul_forced
     (g : SmoothRiemannianMetric I M) {D : RealTimeInterval}

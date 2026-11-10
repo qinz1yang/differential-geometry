@@ -55,8 +55,7 @@ theorem laplacian_eq_sum_hessFun
     laplacian (leviCivitaConnection g) g F x = ∑ i, hessFun g F x (B i) (B i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal g B hB
-  rw [← LeviCivita_eq_leviCivitaConnection g,
-    lap_eq_hess_on g isOpen_univ hF.contMDiffOn (mem_univ x),
+  rw [lap_eq_hess_on g isOpen_univ hF.contMDiffOn (mem_univ x),
     metricTracePair0SAt_eq_sum_basis g B _ hinv (hessTensorAt g F x)]
   simp [identityInvMetric, diagonalInvMetric, hessTensorAt_apply]
 

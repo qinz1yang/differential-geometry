@@ -12,16 +12,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_Conformal
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
@@ -68,7 +58,7 @@ private theorem differential_field_derivative
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   rw [heq]
   change mfderiv I 𝓘(ℝ) (fun y => g.inner y (gradFun g F y) (Y y)) x u = _
-  rw [(LeviCivita_isMetricCompatible g).apply hG hY u,
+  rw [(leviCivitaConnection_isMetricCompatible g).apply hG hY u,
     ← hessFun_eq_cov_grad g hF x u (Y x)]
   congr 1
   exact gradFun_metricDual_mvfderiv g F x ((leviCivitaConnection g).toFun Y x u)
@@ -144,7 +134,7 @@ private theorem inner_cov_difference_field
   have hmetric : mvfderiv (I := I) mYZ x u =
       g.inner x ((leviCivitaConnection g).toFun Y x u) (Z x) +
         g.inner x (Y x) ((leviCivitaConnection g).toFun Z x u) :=
-    (LeviCivita_isMetricCompatible g).apply Y.mdifferentiableAt Z.mdifferentiableAt u
+    (leviCivitaConnection_isMetricCompatible g).apply Y.mdifferentiableAt Z.mdifferentiableAt u
   rw [hneg, hmetric]
   dsimp only [dY, dZ, mYZ, Pi.neg_apply]
   rw [differential_field_derivative g F hF Y x u,
@@ -213,8 +203,8 @@ theorem metricRm04StdAt_conformalMetric_plane
   rw [riemannOp_conformalMetric]
   rw [conformalMetric_inner]
   simp only [map_add, map_sub, map_smul, smul_eq_mul]
-  rw [g.symm x u ((LeviCivita g) (gradientFun g ⇑uu) x u),
-    g.symm x u ((LeviCivita g) (gradientFun g ⇑uu) x v)]
+  rw [g.symm x u ((leviCivitaConnection g) (gradientFun g ⇑uu) x u),
+    g.symm x u ((leviCivitaConnection g) (gradientFun g ⇑uu) x v)]
   have hgrad : gradientFun g ⇑uu = fun b => gradFun g F b := rfl
   rw [hgrad]
   rw [← hessFun_eq_cov_grad g hF x u v,

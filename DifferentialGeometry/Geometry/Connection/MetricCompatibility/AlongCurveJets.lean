@@ -142,7 +142,7 @@ private theorem eventually_deriv_inner
       inferInstance inferInstance inferInstance inferInstance := by
     apply (_root_.CovariantDerivative.isMetricCompatible_iff _).mpr
     intro x X V W hX hVs hWs
-    exact (Connection.LeviCivita_isMetricCompatible g).apply hVs hWs (X x)
+    exact (Connection.leviCivitaConnection_isMetricCompatible g).apply hVs hWs (X x)
   have hVnear := (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by simp)).mp hV
   have hWnear := (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by simp)).mp hW
   filter_upwards [hVnear, hWnear] with s hVs hWs

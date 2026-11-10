@@ -33,14 +33,6 @@ variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-local instance {N : Type u} [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric I N) :
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-      (I := I) g).ContMDiffCovariantDerivative ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection g ▸
-    DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff g
-
 local instance ljbFormNormedAdd :
     NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -175,7 +167,6 @@ theorem HasCurvDerivBound.riemann_op_le_local
     have hraw := HasCurvDerivBound.apply_le_local (I := I) P p hP x hx
       (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z y)
     rw [curvZero_apply] at hraw
-    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
       at hraw
     have hprod :
         (∏ a : Fin 4,
@@ -358,8 +349,7 @@ theorem HasCurvDerivBound.curvature_along_le_local
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
   intro γ X Y Z t ht
-  simpa only [Geometry.Riemannian.Variation.curvAlong,
-    DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+  simpa only [Geometry.Riemannian.Variation.curvAlong] using
     (HasCurvDerivBound.riemann_op_le_local (I := I) P p hP
       (γ t) ht (X t) (Y t) (Z t))
 

@@ -22,13 +22,6 @@ open DifferentialGeometry.Geometry.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-local instance diskGauss_leviCivitaConnection_isContMDiff
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) [T2Space M] :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ :=
-  (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := 𝓘(ℝ, E)) g) ▸
-    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := 𝓘(ℝ, E)) g)
-
 def diskMapNormalPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z v w : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   orthogonalPlaneNormal g (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
@@ -105,9 +98,9 @@ theorem DiskMapConformalAt.sectional_mul_coefficient [T2Space M]
           (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) (diskMapPartial U z 1) /
         diskMapConformalCoefficient g U z := by
   have hOp :
-      riemannOp (LeviCivita g) (U z) =
+      riemannOp (leviCivitaConnection g) (U z) =
         riemannOp (leviCivitaConnection g) (U z) :=
-    Curvature.riemannOp_congr (LeviCivita g) (leviCivitaConnection g)
+    Curvature.riemannOp_congr (leviCivitaConnection g) (leviCivitaConnection g)
       (fun σ y _ => rfl) (U z)
   have hsec :
       sectionalCurvature g (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I) =

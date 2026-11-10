@@ -122,8 +122,7 @@ private theorem covAlong_restrict_at
   rw [show (leviCivitaConnection (I := I) g) (fun x : M => Y x) (gamma t)
         ((mfderiv 𝓘(ℝ, ℝ) I gamma t : ℝ →L[ℝ] _) (1 : ℝ)) =
       (leviCivitaConnection (I := I) g).toFun (fun x : M => Y x) a v from rfl]
-  rw [← LeviCivita_eq_leviCivitaConnection,
-    LeviCivita_chart_apply (I := I) g a hgood hYmd v]
+  rw [leviCivitaConnection_chart_apply (I := I) g a hgood hYmd v]
   rw [chartLeviCivita_apply (I := I) g a (fun x : M => Y x) hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
   rw [chartRepAt_restrict_eq_comp (I := I) gamma (fun x : M => Y x) t]

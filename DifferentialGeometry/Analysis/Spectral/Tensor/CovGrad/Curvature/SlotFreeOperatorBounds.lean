@@ -33,10 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance instLCContMDiffAux_d0c16c9d (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
-  LeviCivita_isContMDiff (I := I) g
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma coframe_one_le
@@ -137,7 +133,7 @@ private lemma sfOne_cov_eval
       (Fin.cons u (Fin.cons w m)) =
     -Tensor0SSpace.eval A
       (Function.update m 0 (nablaRiemannOp (I := I) g x d u w (m 0)))
-  simpa only [Fin.sum_univ_one, LeviCivita_eq_leviCivitaConnection] using
+  simpa only [Fin.sum_univ_one] using
     slotFree_cov_eval (I := I) (M := M) g 1 x d A u w m
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in

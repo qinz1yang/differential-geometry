@@ -9,17 +9,6 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-local instance leviCivitaConnection_isContMDiff_alias015_CanonicalCurvaturePerturbation
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
-
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
@@ -117,7 +106,7 @@ theorem riemann_difference_bound
         (smoothExtensionTangent_contMDiff (I := I) x u)
         (smoothExtensionTangent_contMDiff (I := I) x v)
         (smoothExtensionTangent_contMDiff (I := I) x w)
-        (LeviCivita_torsion_eq_zero gRef)]
+        (leviCivitaConnection_torsion_eq_zero gRef)]
     dsimp only [diffSec, S]
     simp only [smoothExtensionTangent_eq]
     change _ = (covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S u) (S v) (S w) x -
