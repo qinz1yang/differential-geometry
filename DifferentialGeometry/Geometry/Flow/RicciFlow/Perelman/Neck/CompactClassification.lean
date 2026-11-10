@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialClosedNeckTube
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialClosedNeckTube
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 

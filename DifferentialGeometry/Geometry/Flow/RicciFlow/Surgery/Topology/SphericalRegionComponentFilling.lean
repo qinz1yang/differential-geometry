@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactComplementaryComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactComplementaryComponents
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

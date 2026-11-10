@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.QuarterBandPacking
 
 @[expose] public section
 

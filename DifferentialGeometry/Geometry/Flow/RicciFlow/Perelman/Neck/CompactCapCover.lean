@@ -2,10 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactCapGrowth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.QuarterBandPacking
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFrontierRecentering
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.StaticQuarterBand
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapGrowth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.QuarterBandPacking
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierRecentering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticQuarterBand
 
 @[expose] public section
 

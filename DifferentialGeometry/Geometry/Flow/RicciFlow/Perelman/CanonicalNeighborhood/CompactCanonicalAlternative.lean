@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactClassification
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
 
 @[expose] public section

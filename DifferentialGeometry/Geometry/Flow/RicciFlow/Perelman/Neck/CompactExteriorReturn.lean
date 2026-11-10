@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFreshBand
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFreshBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarComponent
 
 @[expose] public section

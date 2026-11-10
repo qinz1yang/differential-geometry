@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSegmentNecks
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.PointedRay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.PointedRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 
 @[expose] public section

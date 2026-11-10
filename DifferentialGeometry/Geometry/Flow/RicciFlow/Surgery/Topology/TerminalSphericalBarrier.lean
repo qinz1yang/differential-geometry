@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Normali
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalAlternatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapBarrier
 public import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialMinimizer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialMinimizer
 
 @[expose] public section
 

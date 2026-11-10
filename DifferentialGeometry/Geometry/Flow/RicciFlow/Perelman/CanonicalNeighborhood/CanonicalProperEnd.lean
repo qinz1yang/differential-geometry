@@ -2,8 +2,8 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapNeckCrossing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FrontierBandCapture
+public import DifferentialGeometry.Geometry.Neck.FrontierBandCapture
 
 @[expose] public section
 

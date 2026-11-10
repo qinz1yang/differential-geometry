@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.HeightBand
+public import DifferentialGeometry.Geometry.Metric.ChartDistance.HeightBand
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic

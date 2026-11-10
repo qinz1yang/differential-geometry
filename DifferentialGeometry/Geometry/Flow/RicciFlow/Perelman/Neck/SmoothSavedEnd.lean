@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCapEnd
 public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoreAtlas
 

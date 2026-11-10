@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBarrierCollar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialHalfCollarSeparation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialBarrierCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialHalfCollarSeparation
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
 
 @[expose] public section

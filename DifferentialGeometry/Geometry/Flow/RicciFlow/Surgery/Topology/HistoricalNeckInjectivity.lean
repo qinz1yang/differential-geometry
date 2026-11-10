@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.InjectivityRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.InjectivityRadius
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

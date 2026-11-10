@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.StaticSlabCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticSlabCapture
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.GraphBand
 

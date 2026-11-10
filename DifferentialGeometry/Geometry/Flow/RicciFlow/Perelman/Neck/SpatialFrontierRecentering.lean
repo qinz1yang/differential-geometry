@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierOrientation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

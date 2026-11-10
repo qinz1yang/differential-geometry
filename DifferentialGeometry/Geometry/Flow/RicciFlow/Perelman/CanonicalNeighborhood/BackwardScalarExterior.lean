@@ -3,9 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarSpatialNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.BallComplement
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SeparatingSphere
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialDiameter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallComplement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SeparatingSphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
 
 @[expose] public section
 

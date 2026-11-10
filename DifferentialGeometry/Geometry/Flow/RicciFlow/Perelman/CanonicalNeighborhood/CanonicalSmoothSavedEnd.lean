@@ -2,8 +2,8 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalProperEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SmoothSavedEnd
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SmoothSavedEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SmoothSavedEnd
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SmoothSavedEnd
 
 @[expose] public section
 

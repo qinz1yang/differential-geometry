@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.ProperSlabEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ProperSlabEnd
 public import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
 
 @[expose] public section

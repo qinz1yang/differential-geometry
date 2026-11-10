@@ -3,9 +3,9 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

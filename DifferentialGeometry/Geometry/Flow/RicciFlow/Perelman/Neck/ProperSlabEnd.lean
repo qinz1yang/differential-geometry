@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialScalarEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialScalarEscape
 public import DifferentialGeometry.Topology.Manifold.InfiniteSlabProduct
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
 

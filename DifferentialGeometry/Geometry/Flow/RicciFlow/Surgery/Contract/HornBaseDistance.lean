@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.ScalarDistanceBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.ScalarDistanceBarrier
 
 @[expose] public section
 

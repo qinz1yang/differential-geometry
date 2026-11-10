@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBandEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialBandEscape
 public import DifferentialGeometry.Topology.Compactness.SublevelEscape
 
 @[expose] public section

@@ -1,11 +1,11 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapFilling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCapFilling
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 public import DifferentialGeometry.Topology.Manifold.SphereFrontierRegion
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteFrontierEnd
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
 
 @[expose] public section
 

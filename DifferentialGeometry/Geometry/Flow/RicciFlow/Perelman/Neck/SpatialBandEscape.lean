@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialUnitBandReturn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialUnitBandReturn
 
 @[expose] public section
 

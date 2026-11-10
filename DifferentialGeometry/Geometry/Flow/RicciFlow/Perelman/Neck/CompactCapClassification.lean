@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoverClassification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactCapCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactClassification
 public import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialReturnAnnulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialReturnAnnulus
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 
 @[expose] public section

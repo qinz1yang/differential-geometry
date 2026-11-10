@@ -1,10 +1,10 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteDisjointBarriers
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteDisjointBarriers
 public import DifferentialGeometry.Topology.Connected.CompactComponentUnion
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.FiniteDisjointBarriers
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteDisjointBarriers
 
 @[expose] public section
 
