@@ -558,10 +558,8 @@ theorem gSeqJet_of_solution
     rw [contMDiffAt_iff] at hcoreVal ⊢
     obtain ⟨hcont, hdiff⟩ := hcoreVal
     refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr
-      (by simpa [Function.comp_def] using hcont), ?_⟩
-    convert hdiff using 2
-    funext z
-    rfl
+      (by simpa only [Function.comp_def] using hcont), ?_⟩
+    exact hdiff
   have hmap : ContMDiffAt (𝓘(Real, Real).prod 𝓘(Real, E))
       (𝓘(Real, Real).prod I) (∞ : WithTop ℕ∞)
       (fun p : Real × E => (p.1, core p.2)) q := by
@@ -2177,7 +2175,7 @@ theorem metricSmooth
         (fun p => p.2) continuous_const
         (v := fun i _ => vec2 v w i) (fun _ => continuous_const)
     refine hbase.congr (fun s _ => ?_)
-    simp [metricTensorField_apply, vec2]
+    exact (metricTensorField_apply (I := I) (co.gInf s) x (vec2 v w)).symm
   · intro Idx _ frame u hframe i j
     exact metricFrameComp_regularity (I := I) X.D co.gInf hgram frame hframe i j
 
@@ -2278,7 +2276,7 @@ theorem smoothMetric
         (fun p => p.2) continuous_const
         (v := fun i _ => vec2 X Y i) (fun _ => continuous_const)
     refine hbase.congr (fun s _ => ?_)
-    simp [metricTensorField_apply, vec2]
+    exact (metricTensorField_apply (I := I) (co.gInf s) x (vec2 X Y)).symm
   · intro Idx _ frame u hframe i j
     exact metricFrameComp_Ioo (I := I) co.gInf a b hgram frame hframe i j
 

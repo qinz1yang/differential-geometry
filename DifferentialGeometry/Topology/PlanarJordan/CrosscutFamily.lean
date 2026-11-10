@@ -66,7 +66,7 @@ private theorem exists_polygonal_crosscut_family {ι : Type*} (s : Finset ι)
   | _ s ih =>
     by_cases hs : s = ∅
     · subst s
-      exact ⟨Homeomorph.refl Plane, by simp, fun _ _ => rfl⟩
+      exact ⟨Homeomorph.refl Plane, fun i hi => (Finset.notMem_empty i hi).elim, fun _ _ => rfl⟩
     obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hs
     obtain ⟨e, hepoly, hefix, _⟩ := exists_homeomorph_polygonal_crosscut
       hD (hP a ha) (hp a ha) (hq a ha) (hPI a ha)

@@ -56,8 +56,10 @@ theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
       c '' Dj ⊆ frontier (c '' (section34VertexBallImage src f₁ w ∪
         section34VertexBallImage src f₁ v)) := by
   classical
-  obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
-  obtain ⟨hfcell, -, hfavoid, -, -, -, -, -, -, hext⟩ := id hinv
+  have hf₁ := hgraph.2.2.1
+  have hfcell := hinv.1
+  have hfavoid := hinv.2.2.1
+  have hext := hinv.2.2.2.2.2.2.2.2.2
   obtain ⟨w, e, B, B', Bb, Dj, Jd, hB, hBf, hBw, hBbe, hBsplit, hB', hB'e,
     hBB', hD, hDS, hJ, hclean⟩ := hop
   have hBb : Bb.Nonempty := by
@@ -72,8 +74,8 @@ theorem exists_section34BigonBall (hh : IsEmbedding (U.domRestrict h))
   have hxe : x ∈ section34SplitDiskImage src f₁ e :=
     (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset (hBbe hx)
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe hxw
-  obtain ⟨-, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
-    id hcut
+  have hbd := hcut.2.2.2.2.1
+  have hends := hcut.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨a, b, hab, heab, hEab⟩ := hends e
   have hpair : ∃ v : VertexIndex 𝒦 𝒦', w ≠ v ∧
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧

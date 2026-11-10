@@ -81,7 +81,7 @@ omit [SigmaCompactSpace M] in
     (G : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     G.ricci t x = G.ricciAt t x := by
-  simp [ricci, ricciAt]
+  exact metricRicci_apply (G.metric t) x
 
 end SolutionFamily
 

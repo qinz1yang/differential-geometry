@@ -34,16 +34,18 @@ theorem chartChristoffelContraction_contDiffOn
     ContDiffOn ℝ ∞
       (fun p => chartChristoffelContraction (g (t p)) α (v p) (w p) (x p)) s := by
   classical
+  have hvi (i : Fin (Module.finrank ℝ E)) :
+      ContDiffOn ℝ ∞ (fun p => chartCoord (E := E) i (v p)) s :=
+    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hv
+  have hwj (j : Fin (Module.finrank ℝ E)) :
+      ContDiffOn ℝ ∞ (fun p => chartCoord (E := E) j (w p)) s :=
+    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hw
   unfold chartChristoffelContraction
   refine ContDiffOn.sum fun k _ => ContDiffOn.smul ?_ contDiffOn_const
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
   have hΓ := (chartChristoffelOnE_contDiffOn hg Subset.rfl D.regular_isOpen.uniqueDiffOn α i j k).comp
     (ht.prodMk hx) (fun p hp => ⟨htD hp, hxα hp⟩)
-  have hvi : ContDiffOn ℝ ∞ (fun p => chartCoord (E := E) i (v p)) s :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hv
-  have hwj : ContDiffOn ℝ ∞ (fun p => chartCoord (E := E) j (w p)) s :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hw
-  exact (hΓ.mul hvi).mul hwj
+  exact (hΓ.mul (hvi i)).mul (hwj j)
 
 theorem chartChristoffelContraction_euclidean_contDiffOn
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E}

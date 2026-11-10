@@ -225,9 +225,9 @@ theorem exists_partialDiffeomorph_saddle_band_cutoff_profile_superlevel {s h t�
     have hc := hχ01 p.1
     have hp0 := mul_nonneg (sub_nonneg.mpr hc.2) hb0
     have hp1 : (1 - χ p.1) * β p.2 ≤ 1 :=
-      (mul_le_of_le_one_left hb0 (by linarith [hc.1])).trans hb1
+      (mul_le_of_le_one_left hb0 (sub_le_self _ hc.1)).trans hb1
     dsimp only [θ]
-    constructor <;> linarith
+    exact ⟨sub_nonneg.mpr hp1, sub_le_self _ hp0⟩
   have hθ0 (t u : ℝ) (ht : t ≤ t₀ / 4) (hu : |u| ≤ h / 4) : θ (t, u) = 0 := by
     have hβ : β u = 1 := β.one_of_mem_closedBall (by
       simpa only [mem_closedBall, Real.dist_eq, sub_zero] using hu)
@@ -264,37 +264,37 @@ theorem exists_partialDiffeomorph_saddle_band_cutoff_profile_superlevel {s h t�
     · exact Or.inl (hzeroθ t z.1 hcore.1 hcore.2)
     · have hzu : 1 - z.1 ^ 2 > 0 := by
         have hz1 : |z.1| < 1 := hz.trans_lt hh1
-        nlinarith [sq_abs z.1, (abs_lt.mp hz1).1, (abs_lt.mp hz1).2]
+        nlinarith only [(abs_lt.mp hz1).1, (abs_lt.mp hz1).2]
       have hregular : 0 < t + s * z.1 ^ 2 := by
         by_cases htime : t < t₀ / 4
         · have huz : h / 4 ≤ |z.1| := le_of_not_gt (fun hu => hcore ⟨htime, hu⟩)
-          have hsq : h ^ 2 / 16 ≤ z.1 ^ 2 := by nlinarith [sq_abs z.1, abs_nonneg z.1]
+          have hsq : h ^ 2 / 16 ≤ z.1 ^ 2 := by nlinarith only [huz, hh.le, sq_abs z.1, abs_nonneg z.1]
           have hmul := mul_le_mul_of_nonneg_left hsq hs.le
-          nlinarith
+          linarith only [ht, hδh, hmul]
         · have htime' : t₀ / 4 ≤ t := le_of_not_gt htime
           have hterm := mul_nonneg hs.le (sq_nonneg z.1)
-          linarith
+          linarith only [htime', ht₀, hterm]
       have hzv : z.2 ≠ 0 := by
         intro hv
         rw [hv] at hgraph
-        nlinarith
+        nlinarith only [hgraph, hregular]
       have hrad : 0 < 1 + 2 * (1 - z.1 ^ 2)⁻¹ * ψ (t, z.1) / z.2 ^ 2 := by
         by_cases htime : t ≤ t₀
         · have hψnonneg : 0 ≤ ψ (t, z.1) :=
             mul_nonneg (hθ01 (t, z.1)).1 (sub_nonneg.mpr htime)
           have hterm : 0 ≤ 2 * (1 - z.1 ^ 2)⁻¹ * ψ (t, z.1) / z.2 ^ 2 := by positivity
-          linarith
+          exact add_pos_of_pos_of_nonneg zero_lt_one hterm
         · have htime' : t₀ < t := lt_of_not_ge htime
           have hψeq : ψ (t, z.1) = t₀ - t := by
             change θ (t, z.1) * (t₀ - t) = _
-            rw [hθ1 t z.1 (Or.inl (by linarith)), one_mul]
+            rw [hθ1 t z.1 (Or.inl (by linarith only [htime', ht₀])), one_mul]
           have hid : (1 + 2 * (1 - z.1 ^ 2)⁻¹ * ψ (t, z.1) / z.2 ^ 2) *
               ((1 - z.1 ^ 2) * z.2 ^ 2) = (1 - z.1 ^ 2) * z.2 ^ 2 + 2 * ψ (t, z.1) := by
             field_simp
           have hprod : 0 < (1 + 2 * (1 - z.1 ^ 2)⁻¹ * ψ (t, z.1) / z.2 ^ 2) *
               ((1 - z.1 ^ 2) * z.2 ^ 2) := by
             rw [hid, hψeq]
-            nlinarith [mul_nonneg hs.le (sq_nonneg z.1)]
+            nlinarith only [hgraph, mul_nonneg hs.le (sq_nonneg z.1), ht₀]
           exact (mul_pos_iff_of_pos_right (mul_pos hzu (sq_pos_of_ne_zero hzv))).mp hprod
       exact Or.inr ⟨hzu.ne', hzv, hrad⟩
   let Ψ : (ℝ × ℝ) × ℝ → ℝ := fun p => p.1.1 * ψ (p.1.2, p.2)
@@ -318,7 +318,7 @@ theorem exists_partialDiffeomorph_saddle_band_cutoff_profile_superlevel {s h t�
       by_cases hr0 : r = 0
       · simp only [hr0, sub_zero, zero_mul, add_zero, zero_lt_one]
       · have hp := mul_pos (lt_of_le_of_ne hr.1 (Ne.symm hr0)) hreg.2.2
-        linarith [hr.2]
+        exact add_pos_of_nonneg_of_pos (sub_nonneg.mpr hr.2) hp
   have hVgraph : ∀ r ∈ Icc (0 : ℝ) 1, ∀ t ≥ -δ, ∀ z : ℝ × ℝ, |z.1| ≤ h →
       s + t ≤ (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 → ((r, t), z) ∈ V := by
     intro r hr t ht z hz hgraph
@@ -327,7 +327,8 @@ theorem exists_partialDiffeomorph_saddle_band_cutoff_profile_superlevel {s h t�
       have hoffψ : (t, z.1) ∉ tsupport ψ :=
         fun hp => hoff (tsupport_mul_subset_left hp)
       rw [notMem_tsupport_iff_eventuallyEq] at hoffψ ⊢
-      have hc : Continuous (fun p : (ℝ × ℝ) × ℝ => (p.1.2, p.2)) := by fun_prop
+      have hc : Continuous (fun p : (ℝ × ℝ) × ℝ => (p.1.2, p.2)) :=
+        continuous_fst.snd.prodMk continuous_snd
       have hev := hoffψ.comp_tendsto (hc.tendsto ((r, t), z.1))
       filter_upwards [hev] with p hp
       change ψ (p.1.2, p.2) = 0 at hp

@@ -73,19 +73,12 @@ theorem continuous_normSq0S_family
     exact ne_of_gt
       (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g q₀.1.1) q₀.2 hx₀)
   have hGinvc : ContinuousAt (fun q ↦ (Gm q)⁻¹) q₀ := by
-    have hdetc : ContinuousAt (fun q ↦ (Gm q).det) q₀ :=
-      (continuous_id.matrix_det).continuousAt.comp hGmc
-    have hadjc : ContinuousAt (fun q ↦ (Gm q).adjugate) q₀ :=
-      (continuous_id.matrix_adjugate).continuousAt.comp hGmc
-    have hcramer : ContinuousAt
-        (fun q ↦ ((Gm q).det)⁻¹ • (Gm q).adjugate) q₀ :=
-      (hdetc.inv₀ hdetne).smul hadjc
-    have heq : (fun q ↦ (Gm q)⁻¹) =
-        fun q ↦ ((Gm q).det)⁻¹ • (Gm q).adjugate := by
-      funext q
-      rw [Matrix.inv_def, Ring.inverse_eq_inv]
-    rw [heq]
-    exact hcramer
+    exact (continuousAt_matrix_inv (Gm q₀) (by
+      have heq : (Ring.inverse : ℝ → ℝ) = Inv.inv := by
+        funext a
+        exact Ring.inverse_eq_inv a
+      rw [heq]
+      exact continuousAt_inv₀ hdetne)).comp hGmc
   have hGinvEnt : ∀ i j : Fin (Module.finrank Real E),
       ContinuousAt (fun q ↦ (Gm q)⁻¹ i j) q₀ := fun i j ↦
     continuousAt_pi.1 (continuousAt_pi.1 hGinvc i) j
@@ -258,7 +251,8 @@ theorem tendsto_normSq0S_of_chart_components
     tendsto_finsetSum Finset.univ fun b (_ : b ∈ Finset.univ) =>
       ((tendsto_finsetProd Finset.univ fun j (_ : j ∈ Finset.univ) =>
         hInvEntry (a j) (b j)).mul (hA a)).mul (hA b)
-  simpa only [heq] using hsum
+  rw [heq g₀ A₀]
+  exact hsum.congr' (Filter.Eventually.of_forall fun t => (heq (g t) (A t)).symm)
 
 theorem tendsto_normSq0S_zero_of_chart_components
     {T : Type*} {l : Filter T} {s : ℕ}
