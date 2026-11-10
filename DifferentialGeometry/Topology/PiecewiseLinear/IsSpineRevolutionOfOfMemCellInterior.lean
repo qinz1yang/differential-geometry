@@ -133,9 +133,16 @@ private theorem rotationMap_injective {D : Set (EuclideanSpace ℝ (Fin 3))}
       _ = (q' : EuclideanSpace ℝ (Fin 3)) 0 ^ 2 := rotatePoint_sq q' c'
   have hq0pos : 0 < (q : EuclideanSpace ℝ (Fin 3)) 0 := (hhalf q q.property).2
   have hq'0pos : 0 < (q' : EuclideanSpace ℝ (Fin 3)) 0 := (hhalf q' q'.property).2
+  have hfac : ((q : EuclideanSpace ℝ (Fin 3)) 0 - (q' : EuclideanSpace ℝ (Fin 3)) 0) *
+      ((q : EuclideanSpace ℝ (Fin 3)) 0 + (q' : EuclideanSpace ℝ (Fin 3)) 0) = 0 := by
+    nlinarith only [hq0sq]
+  have hqsum : 0 < (q : EuclideanSpace ℝ (Fin 3)) 0 + (q' : EuclideanSpace ℝ (Fin 3)) 0 := by
+    linarith only [hq0pos, hq'0pos]
   have hqzero' : (q : EuclideanSpace ℝ (Fin 3)) 0 =
       (q' : EuclideanSpace ℝ (Fin 3)) 0 := by
-    nlinarith [hq0sq]
+    rcases mul_eq_zero.mp hfac with h | h
+    · linarith only [h]
+    · linarith only [h, hqsum]
   have hq : q = q' := by
     apply Subtype.ext
     apply PiLp.ext

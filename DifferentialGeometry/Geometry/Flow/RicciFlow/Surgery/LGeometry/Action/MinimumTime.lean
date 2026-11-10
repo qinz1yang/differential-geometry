@@ -821,10 +821,15 @@ private theorem linear_le_inverse_cubic_barrier {c B C v b : ℝ}
   have hpoly : 2 * c * b ^ 2 + (4 * B / 3) * b ^ 4 ≤ C := by
     have hh2 := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 2 * c)
     have hh4 := mul_le_mul_of_nonneg_left h4 (by positivity : 0 ≤ 4 * B / 3)
-    linarith
+    linarith only [hguard, hh2, hh4]
   apply (le_sub_iff_add_le).mpr
   apply (le_div_iff₀ (by positivity : 0 < 2 * b)).mpr
-  nlinarith
+  have hmain : (c * b + (2 * B / 3) * b ^ 3) * (2 * b) =
+      2 * c * b ^ 2 + (4 * B / 3) * b ^ 4 := by ring
+  calc
+    (c * b + (2 * B / 3) * b ^ 3) * (2 * b)
+        = 2 * c * b ^ 2 + (4 * B / 3) * b ^ 4 := hmain
+    _ ≤ C := hpoly
 
 variable (H : ObservedHistory.{u}) {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -943,8 +948,8 @@ theorem exists_regularizedCost_spatial_minimum_of_compact_history_action_subleve
     (fun t ht => hJ (hclock t ht)) x (by norm_num : (0 : ℝ) < 3)
   let b₀ := δ / 2
   have hb₀ : 0 < b₀ := half_pos hδ
-  have hb₀δ : b₀ ≤ δ := by dsimp only [b₀]; linarith
-  have hb₀v : b₀ < v := by dsimp only [b₀]; linarith
+  have hb₀δ : b₀ ≤ δ := by dsimp only [b₀]; linarith only [hδ]
+  have hb₀v : b₀ < v := by dsimp only [b₀]; linarith only [hδ, hδv]
   have hseed₀ := hseed b₀ ⟨hb₀, hb₀δ⟩
   obtain ⟨firstTime, hfirstTime, hlastTime, hfirstClock⟩ :=
     exists_initial_stages_of_backward_clock H first last hle hupper hlower
@@ -1152,7 +1157,7 @@ theorem regularizedSpatialCost_scaled_sub_sq_le_initial_of_liminf_slope_right_no
     simp only [← WithTop.coe_min, WithTop.untopD_coe]
     have hmul := mul_le_mul_of_nonneg_left (min_le_left m A) (by positivity : 0 ≤ 2 * a)
     change 2 * a * m - 6 * a ^ 2 < 0 at haneg
-    linarith
+    linarith only [hmul, haneg]
   have hcostA (v : ℝ) (hv : 0 < v) (hvb : v ≤ b) (hFv : F v < 0) :
       C v < (A : WithTop ℝ) := by
     by_contra hn
@@ -1160,7 +1165,12 @@ theorem regularizedSpatialCost_scaled_sub_sq_le_initial_of_liminf_slope_right_no
     dsimp only [F] at hFv
     rw [min_eq_right hge, WithTop.untopD_coe] at hFv
     have hAv : 3 * v ≤ A := (mul_le_mul_of_nonneg_left hvb (by norm_num : (0 : ℝ) ≤ 3)).trans hA
-    nlinarith
+    have hv2 : 0 ≤ 2 * v := by linarith only [hv]
+    have hA3 : 0 ≤ A - 3 * v := by linarith only [hAv]
+    have hnonneg : 0 ≤ 2 * v * (A - 3 * v) := mul_nonneg hv2 hA3
+    have hEq : 2 * v * A - 6 * v ^ 2 = 2 * v * (A - 3 * v) := by ring
+    rw [hEq] at hFv
+    exact (not_lt_of_ge hnonneg) hFv
   have hmon := DifferentialGeometry.le_initial_of_lowerSemicontinuousOn_of_liminf_slope_right_nonpos
     hFlsc hFneg hslope
   have hFa : F a = 2 * a * (H.regularizedSpatialCost t B p va).untopD 0 - 6 * a ^ 2 := by
