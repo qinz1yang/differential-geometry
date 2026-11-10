@@ -78,17 +78,11 @@ open Classical in
 theorem edgePath_injective {a b : K.vertices} (hab : (SimplicialComplex.edgeGraph K).Adj a b) :
     Function.Injective (edgePath hab) := by
   intro s t hst
-  have hval : (1 - (s : ℝ)) • (a : E) + (s : ℝ) • (b : E) =
-      (1 - (t : ℝ)) • (a : E) + (t : ℝ) • (b : E) := by
-    rw [← edgePath_apply hab s, ← edgePath_apply hab t, hst]
-  have hne : (b : E) - (a : E) ≠ 0 := by
-    intro h
-    exact hab.1 (Subtype.ext (sub_eq_zero.mp h).symm)
-  have hzero : ((s : ℝ) - (t : ℝ)) • ((b : E) - (a : E)) = 0 := by
-    linear_combination (norm := module) hval
-  rcases smul_eq_zero.mp hzero with h | h
-  · exact Subtype.ext (by linarith [sub_eq_zero.mp h])
-  · exact absurd h hne
+  apply Subtype.ext
+  apply AffineMap.lineMap_injective ℝ
+    (show (a : E) ≠ (b : E) from fun h => hab.1 (Subtype.ext h))
+  simpa only [AffineMap.lineMap_apply_module, edgePath_apply] using
+    congrArg (fun z : K.space => (z : E)) hst
 
 open Classical in
 noncomputable def arcPath : {u w : K.vertices} → (SimplicialComplex.edgeGraph K).Walk u w →

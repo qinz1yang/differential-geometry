@@ -85,12 +85,16 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
           ((∑ l ∈ Finset.range (j + 1), (cDS l) ^ 2) * (1 + R₀) ^ 2))) *
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 * q + 3 : ℕ) : ℝ) T₀‖ := by
   classical
-  set n : ℕ := Module.finrank ℝ E with hn_def
+  let n : ℕ := Module.finrank ℝ E
+  have hn_def : n = Module.finrank ℝ E := rfl
   have hn1 : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-  set w : ℕ := n / 2 + 2 with hw_def
-  set γ' : ℕ := j + 2 * q + 3 with hγ_def
-  set fT : ℕ → ℝ := fun k => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖
-    with hfT_def
+  let w : ℕ := n / 2 + 2
+  have hw_def : w = n / 2 + 2 := rfl
+  let γ' : ℕ := j + 2 * q + 3
+  have hγ_def : γ' = j + 2 * q + 3 := rfl
+  let fT : ℕ → ℝ := fun k => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖
+   
+  have hfT_def : fT = fun k => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ := rfl
   have hfT_nn : ∀ k, 0 ≤ fT k := fun k => norm_nonneg _
   have hfT_mono : ∀ {k k' : ℕ}, k ≤ k' → fT k ≤ fT k' := fun {k k'} h =>
     smoothCcToTensorHs_norm_mono_of_le (I := I) (M := M) g₀ T₀ h
@@ -101,22 +105,27 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
       smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2] at h1
     exact le_trans h1 hball
-  set SApred : ℕ → Prop := fun i => dc + i + w + 2 * q + 1 ≤ a + 2 with hSA_def
+  let SApred : ℕ → Prop := fun i => dc + i + w + 2 * q + 1 ≤ a + 2
+  have hSA_def : SApred = fun i => dc + i + w + 2 * q + 1 ≤ a + 2 := rfl
   have hSAdec : DecidablePred SApred := fun i => by
     rw [hSA_def]
     infer_instance
-  set c1 : ℝ := G * ∑ i ∈ (Finset.range (j + 1)).filter SApred,
-    (cCS i * (1 + R₀)) ^ 2 with hc1_def
+  let c1 : ℝ := G * ∑ i ∈ (Finset.range (j + 1)).filter SApred,
+    (cCS i * (1 + R₀)) ^ 2
+  have hc1_def : c1 = G * ∑ i ∈ (Finset.range (j + 1)).filter SApred,
+    (cCS i * (1 + R₀)) ^ 2 := rfl
   have hc1_nn : 0 ≤ c1 :=
     mul_nonneg hG (Finset.sum_nonneg (fun i _ => sq_nonneg _))
-  set c2 : ℕ → ℝ := fun i => G * (if SApred i then 0 else
-    ∑ l ∈ Finset.range (j + 1 - i), (cDS l * fT (l + dw)) ^ 2) with hc2_def
+  let c2 : ℕ → ℝ := fun i => G * (if SApred i then 0 else
+    ∑ l ∈ Finset.range (j + 1 - i), (cDS l * fT (l + dw)) ^ 2)
+  have hc2_def : c2 = fun i => G * (if SApred i then 0 else
+    ∑ l ∈ Finset.range (j + 1 - i), (cDS l * fT (l + dw)) ^ 2) := rfl
   have hc2_nn : ∀ i, 0 ≤ c2 i := by
     intro i
     rw [hc2_def]
     dsimp only
     split_ifs with h
-    · simp
+    · simp only [mul_zero, Std.le_refl]
     · exact mul_nonneg hG (Finset.sum_nonneg (fun l _ => sq_nonneg _))
   have hpt2 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 sz x (Z.toSection x) ≤
       (∑ l ∈ Finset.range (j + 1),
@@ -179,7 +188,7 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
       rw [Finset.sum_filter]
       refine Finset.sum_le_sum (fun i hi => ?_)
       split_ifs with h
-      · simp
+      · simp only [zero_mul, Std.le_refl]
       · have hDsum_le : ∑ l ∈ Finset.range (j + 1 - i),
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (sd l) x ((Df l).toSection x) ≤
             ∑ l ∈ Finset.range (j + 1 - i), (cDS l * fT (l + dw)) ^ 2 :=
@@ -2850,10 +2859,10 @@ theorem smoothCcToTensorHs_rawTensorConnLapSmooth_le
     · have hwpos : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
         le_of_lt (tensorSobolevWeight_pos (I := I) (M := M) i σ)
       have hbase : (lam i) ^ 2 ≤ (1 + lam i) ^ 2 := by
-        have := hlam_nn i; nlinarith
+        exact pow_le_pow_left₀ (hlam_nn i) (le_add_of_nonneg_left zero_le_one) 2
       have hc2 : 0 ≤ (c i) ^ 2 := sq_nonneg _
-      nlinarith [mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left hbase hwpos) hc2]
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hbase hwpos) hc2
   have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)‖ ^ 2 ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T‖ ^ 2 := by
@@ -2876,9 +2885,9 @@ theorem smoothCcToTensorHs_rawTensorConnLapSmooth_le
     have hwpos : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
       le_of_lt (tensorSobolevWeight_pos (I := I) (M := M) i σ)
     have hbase : (lam i) ^ 2 ≤ (1 + lam i) ^ 2 := by
-      have := hlam_nn i; nlinarith
+      exact pow_le_pow_left₀ (hlam_nn i) (le_add_of_nonneg_left zero_le_one) 2
     have hc2 : 0 ≤ (c i) ^ 2 := sq_nonneg _
-    nlinarith [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hbase hwpos) hc2]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hbase hwpos) hc2
   exact le_of_sq_le_sq hsq hnn
 
 theorem exists_smoothCcToTensorHs_deTurckPrincipalCometricTerm_opNorm_le
@@ -3289,32 +3298,43 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   obtain ⟨C2, hC2_nn, hC2⟩ :=
     exists_iteratedCovGrad_sum_le_smoothCcToTensorHs (I := I) (M := M) g₀ (a + 2)
-  set B : ℝ := C2 * R₀ with hB_def
+  let B : ℝ := C2 * R₀
+  have hB_def : B = C2 * R₀ := rfl
   have hB_nn : 0 ≤ B := mul_nonneg hC2_nn hR₀
   obtain ⟨Cemb, hCemb_nn, hCemb⟩ :=
     deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
       (I := I) (M := M) g₀ a ha_super
-  set Λ₀ : ℝ := Cemb * Real.sqrt ((a + 1 + 1 : ℕ) : ℝ) * B with hΛ₀_def
+  let Λ₀ : ℝ := Cemb * Real.sqrt ((a + 1 + 1 : ℕ) : ℝ) * B
+  have hΛ₀_def : Λ₀ = Cemb * Real.sqrt ((a + 1 + 1 : ℕ) : ℝ) * B := rfl
   have hΛ₀_nn : 0 ≤ Λ₀ := by rw [hΛ₀_def]; positivity
-  set L : ℝ := max (Λ₀ ^ 2) 1 with hL_def
+  let L : ℝ := max (Λ₀ ^ 2) 1
+  have hL_def : L = max (Λ₀ ^ 2) 1 := rfl
   have hL_one : (1 : ℝ) ≤ L := le_max_right _ _
   have hL_nn : (0 : ℝ) ≤ L := le_trans zero_le_one hL_one
-  set Cgn : ℕ → ℝ := fun k =>
+  let Cgn : ℕ → ℝ := fun k =>
     if h : 1 ≤ k then
       (Analysis.Sobolev.Tensor.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g₀ 0 2 k h).choose
-    else 0 with hCgn_def
-  set Cg1 : ℕ → ℝ := fun k => max (Cgn k) 1 with hCg1_def
+    else 0
+  have hCgn_def : Cgn = fun k =>
+    if h : 1 ≤ k then
+      (Analysis.Sobolev.Tensor.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+        (I := I) (M := M) g₀ 0 2 k h).choose
+    else 0 := rfl
+  let Cg1 : ℕ → ℝ := fun k => max (Cgn k) 1
+  have hCg1_def : Cg1 = fun k => max (Cgn k) 1 := rfl
   have hCg1_one : ∀ k, (1 : ℝ) ≤ Cg1 k := fun k => le_max_right _ _
   have hCgL_one : ∀ k, (1 : ℝ) ≤ Cg1 k * L :=
     fun k => le_trans (hCg1_one k) (le_mul_of_one_le_right
       (le_trans zero_le_one (hCg1_one k)) hL_one)
-  set Cbig : ℕ → ℝ := fun k => L ^ k * (Cg1 k * L) ^ k with hCbig_def
+  let Cbig : ℕ → ℝ := fun k => L ^ k * (Cg1 k * L) ^ k
+  have hCbig_def : Cbig = fun k => L ^ k * (Cg1 k * L) ^ k := rfl
   have hCbig_nn : ∀ k, 0 ≤ Cbig k := fun k =>
     mul_nonneg (pow_nonneg hL_nn k)
       (pow_nonneg (le_trans zero_le_one (hCgL_one k)) k)
-  set vol : ℝ := ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal
-    with hvol_def
+  let vol : ℝ := ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal
+   
+  have hvol_def : vol = ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal := rfl
   have hvol_nn : 0 ≤ vol := ENNReal.toReal_nonneg
   refine ⟨fun k => (∑ n' ∈ Finset.range (k + 1),
       ((Finset.Nat.antidiagonalTuple n' k).card : ℝ)) * Cbig k + vol, ?_, ?_⟩
@@ -3363,7 +3383,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
           (f := fun m => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
             ((iteratedCovGrad (I := I) g₀ 0 2 m T₀).toSection x))
           (fun m _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + m) x _) h0mem
-        simpa using hsl
+        simpa only [ge_iff_le, Nat.add_zero, iteratedCovGrad_zero] using hsl
       have hLam2 : Λ₀ ^ 2 = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * B ^ 2 := by
         rw [hΛ₀_def, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
       have hchain : ∑ m ∈ Finset.range 3, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
@@ -3466,7 +3486,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
           generalize e m = j
           intro hj
           subst hj
-          simpa [iteratedCovGrad_zero] using hsup x
+          simpa only [Nat.add_zero, iteratedCovGrad_zero] using hsup x
         have hHold := holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
           (I := I) (M := M) g₀ (Finset.univ : Finset (Fin n')) (fun _ => 0)
           (fun m => 2 + e m) (fun m => iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀) e i
@@ -4058,7 +4078,8 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
     ricciDeTurckPrincipalCoefficient_sub_jet_l2_sq_le (I := I) (M := M) g₀
   obtain ⟨C2, hC2_nn, hC2⟩ :=
     exists_iteratedCovGrad_sum_le_smoothCcToTensorHs (I := I) (M := M) g₀ (a + 2)
-  set B : ℝ := C2 * R₀ with hB_def
+  let B : ℝ := C2 * R₀
+  have hB_def : B = C2 * R₀ := rfl
   have hB_nn : 0 ≤ B := mul_nonneg hC2_nn hR₀
   obtain ⟨Klo, hKlo_nn, hKlo⟩ :=
     inverseMetricDifferenceSlotCoefficient_perOrder_l2_ballUniform (I := I) (M := M) g₀ a ha_super hB_nn
@@ -4067,16 +4088,21 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
     riemannianFiberNormSq_iteratedCovGrad_inverseMetricDifferenceSlotCoefficient_diagonalProductGrid_le (I := I) (M := M)
       g₀
       (by norm_num : (1 : ℝ) / 3 < 1)
-  set KdevF : ℕ → ℝ := fun i => (6 * Cth i + 12 * Cr i) * ∑ j ∈ Finset.range (i + 1),
-    (Klo j + Cg j * Kg j) with hKdevF_def
+  let KdevF : ℕ → ℝ := fun i => (6 * Cth i + 12 * Cr i) * ∑ j ∈ Finset.range (i + 1),
+    (Klo j + Cg j * Kg j)
+  have hKdevF_def : KdevF = fun i => (6 * Cth i + 12 * Cr i) * ∑ j ∈ Finset.range (i + 1),
+    (Klo j + Cg j * Kg j) := rfl
   have hKdevF_nn : ∀ i, 0 ≤ KdevF i := fun i =>
     mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hCth_nn i))
       (mul_nonneg (by norm_num) (hCr_nn i)))
       (Finset.sum_nonneg fun j _ =>
         add_nonneg (hKlo_nn j) (mul_nonneg (hCg_nn j) (hKg_nn j)))
-  set cB : ℕ → ℝ := fun i =>
+  let cB : ℕ → ℝ := fun i =>
     ‖iteratedCovGrad (I := I) g₀ 4 2 i
-      (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 with hcB_def
+      (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2
+  have hcB_def : cB = fun i =>
+    ‖iteratedCovGrad (I := I) g₀ 4 2 i
+      (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 := rfl
   have hcB_nn : ∀ i, 0 ≤ cB i := fun i => sq_nonneg _
   refine ⟨fun i => 4 * KdevF i + 6 * cB i,
     fun i => add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
@@ -4087,7 +4113,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R₀ := by
     rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
         from (zero_smul _ _).symm, smoothCcToTensorHs_smul, tensorHs_norm_smul]
-    simpa using hR₀
+    simpa only [abs_zero, smoothCcToTensorHs_zero, norm_zero, mul_zero] using hR₀
   let Ψ : SmoothCcTensor g₀ 4 2 :=
     deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
       hδ_lt (hδ_fibre T₀ hball) hδ_lt (hδ_fibre 0 hZn)
@@ -4112,7 +4138,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
     have hpos : (0 : ℝ) ≤ (4 * KdevF i + 6 * cB i) * (1 + S) :=
       mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
         (mul_nonneg (by norm_num) (hcB_nn i))) h1S_nn
-    simpa using hpos
+    simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, ge_iff_le] using hpos
   · have hδ0 : 0 ≤ δ :=
       delta_nonneg_of_ball_gFibreOpBound (I := I) (M := M) g₀ a hR₀ hδ_fibre
     have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
@@ -4148,9 +4174,12 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
         ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s - Φbg)‖ ^ 2 ≤
         KdevF i * (1 + S) := by
       intro s hs
-      set g₁ : SmoothRiemannianMetric I M :=
+      let g₁ : SmoothRiemannianMetric I M :=
         metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
-          (hδ_fibre T₀ hball) (hδ_fibre 0 hZn) s with hg₁_def
+          (hδ_fibre T₀ hball) (hδ_fibre 0 hZn) s
+      have hg₁_def : g₁ =
+        metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
+          (hδ_fibre T₀ hball) (hδ_fibre 0 hZn) s := rfl
       have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
         Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
       have htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -4162,7 +4191,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
         exact metricPerturbationPath_inner_of_mem (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
           (hδ_fibre T₀ hball) (hδ_fibre 0 hZn) hsmem y v w
       have hcp : convexPerturbation (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) s = s • T₀ := by
-        simp [convexPerturbation, smul_zero, zero_add]
+        simp only [convexPerturbation, smul_zero, zero_add]
       have hs0 : (0 : ℝ) ≤ s := hs.1
       have hs1 : s ≤ 1 := hs.2
       have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀

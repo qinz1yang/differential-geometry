@@ -326,8 +326,10 @@ theorem tendsto_ccTensorBilinSymm_spectralPartialSum
       Filter.atTop
       (𝓝 (ccTensorBilinSymm (I := I) g Trep x v w)) := by
   classical
-  set F : ℕ → SmoothCcTensor g 0 2 :=
-    fun n => spectralPartialSum (I := I) (M := M) g u n with hF_def
+  let F : ℕ → SmoothCcTensor g 0 2 :=
+    fun n => spectralPartialSum (I := I) (M := M) g u n
+  have hF_def : F =
+    fun n => spectralPartialSum (I := I) (M := M) g u n := rfl
   have hcauchy : ∀ k : ℕ, CauchySeq (fun n =>
       SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) (F n)) :=
     fun k => spectralPartialSum_toHs_cauchy (I := I) (M := M) g u hu (2 * k)
@@ -343,17 +345,20 @@ theorem tendsto_ccTensorBilinSymm_spectralPartialSum
       intro β hβ
       have hle := hcon β hβ
       have hnn := (chartAtlasPOU I M).nonneg β x
-      linarith
+      exact le_antisymm hle hnn
     rw [Finset.sum_congr rfl hzero, Finset.sum_const_zero] at hsum
     exact absurd hsum (by norm_num)
   obtain ⟨β, _hβmem, hβpos⟩ := hexists
-  set ρ : ℝ := ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x with hρ_def
+  let ρ : ℝ := ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x
+  have hρ_def : ρ = ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x := rfl
   have hx_source : x ∈ (chartAt H β).source := by
     have hsub := chartAtlasPOU_isSubordinate (I := I) (M := M) β
     apply hsub
     exact subset_tsupport _ (Function.mem_support.mpr (ne_of_gt hβpos))
-  set yx : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    toEuclidean (extChartAt I β x) with hyx_def
+  let yx : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+    toEuclidean (extChartAt I β x)
+  have hyx_def : yx =
+    toEuclidean (extChartAt I β x) := rfl
   have hyx_mem : yx ∈ chartTargetEuclid (I := I) (M := M) β :=
     toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) β hx_source
   have hround : (extChartAt I β).symm (toEuclidean.symm yx) = x := by
@@ -412,11 +417,16 @@ private theorem realizedChartGramIncrement_eigenSeries_eq
         = ∑' i, eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i q := by
   classical
   rintro q ⟨hqt, hqy⟩
-  set t : ℝ := q.1 with ht_def
-  set x : M := (extChartAt I α).symm q.2 with hx_def
-  set vv : TangentSpace I x := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i' x with hvv
-  set ww : TangentSpace I x := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j' x with hww
-  set u : TensorL2 0 2 g := SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t) with hu_def
+  let t : ℝ := q.1
+  have ht_def : t = q.1 := rfl
+  let x : M := (extChartAt I α).symm q.2
+  have hx_def : x = (extChartAt I α).symm q.2 := rfl
+  let vv : TangentSpace I x := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i' x
+  have hvv : vv = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i' x := rfl
+  let ww : TangentSpace I x := DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j' x
+  have hww : ww = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j' x := rfl
+  let u : TensorL2 0 2 g := SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t)
+  have hu_def : u = SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) (T_rep t) := rfl
   have hcoeff_t : ∀ i, tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i = φ i t :=
     fun i => hcoeff t hqt i
@@ -449,10 +459,12 @@ private theorem realizedChartGramIncrement_eigenSeries_eq
     have h := tendsto_ccTensorBilinSymm_spectralPartialSum
       (I := I) (M := M) g u hu (T_rep t) hTrep_u x vv ww
     refine h.congr (fun n => (hpartial n))
-  set Ω : Set E := interior (extChartAt I α).target with hΩ_def
+  let Ω : Set E := interior (extChartAt I α).target
+  have hΩ_def : Ω = interior (extChartAt I α).target := rfl
   have hΩ_open : IsOpen Ω := isOpen_interior
   obtain ⟨r, hr_pos, hball_sub⟩ := Metric.isOpen_iff.mp hΩ_open q.2 hqy
-  set Bc : Set E := Metric.closedBall q.2 (r / 2) with hBc_def
+  let Bc : Set E := Metric.closedBall q.2 (r / 2)
+  have hBc_def : Bc = Metric.closedBall q.2 (r / 2) := rfl
   have hBc_sub : Bc ⊆ Ω := by
     intro z hz
     rw [hBc_def, Metric.mem_closedBall] at hz
@@ -509,7 +521,8 @@ theorem realizedChartGramIncrement_euclidean_contDiffOn
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i' ((extChartAt I α).symm q.2))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j' ((extChartAt I α).symm q.2)))
       (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := by
-  set Ω : Set E := interior (extChartAt I α).target with hΩ_def
+  let Ω : Set E := interior (extChartAt I α).target
+  have hΩ_def : Ω = interior (extChartAt I α).target := rfl
   have hΩ_open : IsOpen Ω := isOpen_interior
   refine contDiffOn_of_locally_contDiffOn ?_
   rintro ⟨t₀, y₀⟩ hmem
@@ -517,8 +530,10 @@ theorem realizedChartGramIncrement_euclidean_contDiffOn
   obtain ⟨r, hr_pos, hball_sub⟩ := Metric.isOpen_iff.mp hΩ_open y₀ hy₀
   refine ⟨Set.univ ×ˢ Metric.ball y₀ (r / 2), isOpen_univ.prod Metric.isOpen_ball,
     ⟨Set.mem_univ t₀, Metric.mem_ball_self (by positivity)⟩, ?_⟩
-  set B : Set E := Metric.ball y₀ (r / 2) with hB_def
-  set Bc : Set E := Metric.closedBall y₀ (r / 2) with hBc_def
+  let B : Set E := Metric.ball y₀ (r / 2)
+  have hB_def : B = Metric.ball y₀ (r / 2) := rfl
+  let Bc : Set E := Metric.closedBall y₀ (r / 2)
+  have hBc_def : Bc = Metric.closedBall y₀ (r / 2) := rfl
   have hball_le : B ⊆ Bc := Metric.ball_subset_closedBall
   have hBc_sub : Bc ⊆ Ω := by
     intro x hx
@@ -543,8 +558,9 @@ theorem realizedChartGramIncrement_euclidean_contDiffOn
     eigenChartIncrementMode_iteratedFDerivWithin_summable_majorant
       (I := I) (M := M) (T := T) g hT φ hφ_smooth hmodemass α i' j' hBc_compact huniqBc hBc_sub
   classical
-  set v : ℕ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun k => Classical.choose (hmajorant k) with hv_def
+  let v : ℕ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    fun k => Classical.choose (hmajorant k)
+  have hv_def : v = (fun k => Classical.choose (hmajorant k)) := rfl
   have hv_spec : ∀ k, Summable (v k) ∧
       ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 2) (q : ℝ × E),
         q ∈ Set.Icc (0 : ℝ) T ×ˢ Bc →
@@ -755,14 +771,14 @@ theorem eigenRawIncrementMode_iteratedFDerivWithin_summable_majorant_ofOrder
   have hw : ∀ i, 1 ≤ w i := by
     intro i
     dsimp [w]
-    linarith [tensor_lambda_nonneg (I := I) (M := M) i]
+    exact le_add_of_nonneg_right (tensor_lambda_nonneg (I := I) (M := M) i)
   have hweyl : ∃ r : ℝ, 0 < r ∧ Summable (fun i => w i ^ (-r)) := by
     refine ⟨(weylSobolevExp (E := E) : ℝ) + 1, by positivity, ?_⟩
     have h := tensorEigen_summable_negpow (I := I) (M := M) g
       ((weylSobolevExp (E := E) : ℝ) + 1) (by
         have h0 : (0 : ℝ) ≤ (weylSobolevExp (E := E) : ℝ) := by positivity
         linarith)
-    simpa [w, tensorSobolevWeight] using h
+    simpa only [w, tensorSobolevWeight] using h
   have hmajor := exists_iteratedFDerivWithin_summable_majorant_of_weighted_deriv_bounds
     (w := w) hw hweyl φ
     (fun i => tensorChartComponentOnModel (I := I) (M := M) g
@@ -775,13 +791,13 @@ theorem eigenRawIncrementMode_iteratedFDerivWithin_summable_majorant_ofOrder
       have hjk : j ≤ kk := by exact_mod_cast hj
       obtain ⟨Cmaj, hsum, hbound⟩ := hmodemass j hjk sigma hsigma
       exact ⟨Cmaj, hsum, fun i t ht => by
-        simpa [w, tensorSobolevWeight] using hbound i t ht⟩)
+        simpa only [w, tensorSobolevWeight] using hbound i t ht⟩)
     (fun j hj => by
       obtain ⟨C, p, hC, hbound⟩ :=
         exists_rawCompOnE_eigen_jet_le_lambda_pow (I := I) (M := M) g α Jdx kk hB_compact hB
       refine ⟨C, p, hC, fun i y hy => ?_⟩
       have hjk : j ≤ kk := by exact_mod_cast hj
-      simpa [w] using hbound j hjk i y hy)
+      exact hbound j hjk i y hy)
   exact hmajor n (by exact_mod_cast hn)
 
 lemma exists_rawComponentRaw_eigen_pointwise_le_lambda_pow
@@ -924,14 +940,14 @@ theorem eigenTimeSpatialProductMode_iteratedFDerivWithin_summable_majorant_ofOrd
   have hw : ∀ i, 1 ≤ w i := by
     intro i
     dsimp [w]
-    linarith [tensor_lambda_nonneg (I := I) (M := M) i]
+    exact le_add_of_nonneg_right (tensor_lambda_nonneg (I := I) (M := M) i)
   have hweyl : ∃ r : ℝ, 0 < r ∧ Summable (fun i => w i ^ (-r)) := by
     refine ⟨(weylSobolevExp (E := E) : ℝ) + 1, by positivity, ?_⟩
     have h := tensorEigen_summable_negpow (I := I) (M := M) g
       ((weylSobolevExp (E := E) : ℝ) + 1) (by
         have h0 : (0 : ℝ) ≤ (weylSobolevExp (E := E) : ℝ) := by positivity
         linarith)
-    simpa [w, tensorSobolevWeight] using h
+    simpa only [w, tensorSobolevWeight] using h
   have hmajor := exists_iteratedFDerivWithin_summable_majorant_of_weighted_deriv_bounds
     (w := w) hw hweyl φ ψ hT hO_open hB_uniq hBO (kk : WithTop ℕ∞) (by simp)
     (fun i => by simpa using hφ_smooth i) hψ_smooth
@@ -939,11 +955,11 @@ theorem eigenTimeSpatialProductMode_iteratedFDerivWithin_summable_majorant_ofOrd
       have hjk : j ≤ kk := by exact_mod_cast hj
       obtain ⟨Cmaj, hsum, hbound⟩ := hmodemass j hjk sigma hsigma
       exact ⟨Cmaj, hsum, fun i t ht => by
-        simpa [w, tensorSobolevWeight] using hbound i t ht⟩)
+        simpa only [w, tensorSobolevWeight] using hbound i t ht⟩)
     (fun j hj => by
       have hjk : j ≤ kk := by exact_mod_cast hj
       refine ⟨Csp, pSp, hCsp_nn, fun i y hy => ?_⟩
-      simpa [w] using hCsp j hjk i y hy)
+      exact hCsp j hjk i y hy)
   exact hmajor n (by exact_mod_cast hn)
 
 omit [BoundarylessManifold I M] in

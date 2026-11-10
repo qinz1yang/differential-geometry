@@ -1154,14 +1154,12 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
     let Q1 := topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 1)
     let Q2 := topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 2)
     let Q3 := topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 3)
-    have hQ0 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 0) = Q0 := rfl
-    have hQ1 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 1) = Q1 := rfl
-    have hQ2 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 2) = Q2 := rfl
-    have hQ3 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 3) = Q3 := rfl
-    rw [riemannTopOrderPairingAdjoint, hQ0, hQ1, hQ2, hQ3]
-    exact quadratic_four_le (W := SmoothCcTensor g 0 4)
+    have harg : riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qq =
+        (1 / 2 : Real) • (Q0 + Q1 - Q2 - Q3) := rfl
+    exact (congrArg N harg).trans_le
+      (quadratic_four_le (W := SmoothCcTensor g 0 4)
       N hNadd hNsub hNsmul (B := B) Q0 Q1 Q2 Q3
-      (hpair (qq 0)) (hpair (qq 1)) (hpair (qq 2)) (hpair (qq 3))
+      (hpair (qq 0)) (hpair (qq 1)) (hpair (qq 2)) (hpair (qq 3)))
   let L : Fin 3 → SmoothCcTensor g 0 4 := fun i =>
     epsilon i • ((1 / 2 : Real) •
       (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (q i) +
@@ -1182,40 +1180,20 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
       (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qA
     let KB := riemannTopOrderPairingAdjoint (I := I) (M := M) g
       (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qB
-    have hKA : riemannTopOrderPairingAdjoint (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qA = KA := rfl
-    have hKB : riemannTopOrderPairingAdjoint (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qB = KB := rfl
     let L0 : SmoothCcTensor g 0 4 := L 0
     let L1 : SmoothCcTensor g 0 4 := L 1
     let L2 : SmoothCcTensor g 0 4 := L 2
-    have hL0 : epsilon 0 • ((1 / 2 : Real) •
-        (topOrderPairingAdjointCoefficient (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 0) +
-          topOrderPairingAdjointCoefficient (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
-              ((q 0).trans (Equiv.swap (0 : Fin 4) 1)))) = L0 := by
-      rfl
-    have hL1 : epsilon 1 • ((1 / 2 : Real) •
-        (topOrderPairingAdjointCoefficient (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 1) +
-          topOrderPairingAdjointCoefficient (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
-              ((q 1).trans (Equiv.swap (0 : Fin 4) 1)))) = L1 := by
-      rfl
-    have hL2 : epsilon 2 • ((1 / 2 : Real) •
-        (topOrderPairingAdjointCoefficient (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 2) +
-          topOrderPairingAdjointCoefficient (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
-              ((q 2).trans (Equiv.swap (0 : Fin 4) 1)))) = L2 := by
-      rfl
-    rw [ricciDeTurckTopOrderPairingAdjoint, riemannTopOrderPairingFamilyAdjoint,
-      deTurckLieTopOrderPairingAdjoint, Fin.sum_univ_three, hKA, hKB, hL0, hL1, hL2]
-    exact quadratic_assemble_le (W := SmoothCcTensor g 0 4)
+    have harg : ricciDeTurckTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
+        qA qB q epsilon s =
+        (2 : Real) • (s • ((1 / 2 : Real) • (KA + KB))) + s • (L0 + L1 + L2) := by
+      dsimp only [ricciDeTurckTopOrderPairingAdjoint,
+        riemannTopOrderPairingFamilyAdjoint, deTurckLieTopOrderPairingAdjoint]
+      rw [Fin.sum_univ_three]
+    exact (congrArg N harg).trans_le
+      (quadratic_assemble_le (W := SmoothCcTensor g 0 4)
       N hNadd hNsmul (B := B) hB0 (a := s) hs2
       (Q := KA) (R := KB) (L0 := L0) (L1 := L1) (L2 := L2)
-      (hkernel qA) (hkernel qB) (hL 0) (hL 1) (hL 2)
+      (hkernel qA) (hkernel qB) (hL 0) (hL 1) (hL 2))
   simpa only [N, B, C, T1, mul_assoc] using htop
 
 end Spectral

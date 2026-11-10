@@ -60,13 +60,13 @@ private theorem nabla0SFun_last_two_symm
   have hV1 : (fun a : Fin 2 => V1 a x) = vec2 (I := I) Y Z := by
     funext a
     fin_cases a
-    · simp [V1, hYs, vec2]
-    · simp [V1, hZs, vec2]
+    · simp only [Fin.isValue, Fin.zero_eta, reduceIte, hYs, vec2, V1]
+    · simp only [Fin.isValue, Fin.mk_one, one_ne_zero, reduceIte, hZs, vec2, V1]
   have hV2 : (fun a : Fin 2 => V2 a x) = vec2 (I := I) Z Y := by
     funext a
     fin_cases a
-    · simp [V2, hZs, vec2]
-    · simp [V2, hYs, vec2]
+    · simp only [Fin.isValue, Fin.zero_eta, reduceIte, hZs, vec2, V2]
+    · simp only [Fin.isValue, Fin.mk_one, one_ne_zero, reduceIte, hYs, vec2, V2]
   have h1 := nabla0SFun_eval_smooth_slots (I := I) cov Xs V1 T x
   have h2 := nabla0SFun_eval_smooth_slots (I := I) cov Xs V2 T x
   rw [hV1] at h1
@@ -91,10 +91,14 @@ private theorem nabla0SFun_last_two_symm
     funext p
     have h1p : (fun a : Fin 2 => V1 a p) = vec2 (I := I) (Ys p) (Zs p) := by
       funext a
-      fin_cases a <;> simp [V1, vec2]
+      fin_cases a
+      · simp only [Fin.isValue, Fin.zero_eta, reduceIte, vec2, V1]
+      · simp only [Fin.isValue, Fin.mk_one, one_ne_zero, reduceIte, vec2, V1]
     have h2p : (fun a : Fin 2 => V2 a p) = vec2 (I := I) (Zs p) (Ys p) := by
       funext a
-      fin_cases a <;> simp [V2, vec2]
+      fin_cases a
+      · simp only [Fin.isValue, Fin.zero_eta, reduceIte, vec2, V2]
+      · simp only [Fin.isValue, Fin.mk_one, one_ne_zero, reduceIte, vec2, V2]
     rw [h1p, h2p]
     exact hT p (Ys p) (Zs p)
   rw [hderiv]
@@ -178,7 +182,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
             (nablaAlpha x) (basis i)) := by
     have h0 := cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
       (I := I) cov g hmc alpha nablaAlpha hAlphaReal (X i) x
-      (Ysec.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+      (Ysec.contMDiff.contMDiffAt.mdifferentiableAt (by simp only [ne_eq, WithTop.coe_eq_zero, ENat.top_ne_zero, not_false_eq_true]))
     simpa only [Ysec, hX i] using h0
   have hcomp (i : Fin (Module.finrank Real (TangentSpace I x))) :
       g.inner x (cov Ysec.toFun x (basis i)) (basis i) =
@@ -208,7 +212,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
   have hrepr (i j : Fin (Module.finrank Real (TangentSpace I x))) :
       basis.repr (D (basis i)) j = g.inner x (D (basis i)) (basis j) := by
     rw [basis_repr_eq_sum_inv_inner (I := I) g x basis delta hinv]
-    simp [delta]
+    simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, reduceIte, delta]
   have hD (i : Fin (Module.finrank Real (TangentSpace I x))) :
       D (basis i) =
         ∑ j, g.inner x (D (basis i)) (basis j) • basis j := by
@@ -227,7 +231,8 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     rw [inner02_eq_coord_direct (I := I) g x basis delta hinv]
     simp only [Hess]
     simp_rw [hessSec_inner_cov (I := I) cov hcov g hmc f hf x]
-    simp [delta, D, G]
+    simp only [mul_ite, mul_one, mul_zero, ite_mul, one_mul, zero_mul, gradientFun_eq,
+      metricSharp_def, Finset.sum_ite_eq, Finset.mem_univ, reduceIte, delta, D, G]
   have hsum (i : Fin (Module.finrank Real (TangentSpace I x))) :
       T x (vec2 (I := I) (D (basis i)) (basis i)) =
         ∑ j, g.inner x (D (basis i)) (basis j) *
@@ -268,7 +273,8 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
       metricTraceFirstTwo0SAt (I := I) g (nablaT x) (fun _ : Fin 1 => G x) =
         ∑ i, nablaT x (vec3 (I := I) (basis i) (basis i) (G x)) := by
     rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis delta hinv]
-    simp [metricTrace0S2InBasis, delta, metricTraceInput_one_eq_vec3]
+    simp only [metricTrace0S2InBasis, Nat.reduceAdd, metricTraceInput_one_eq_vec3,
+      ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, reduceIte, delta]
   change divergence (I := I) cov Ysec.toFun x =
       metricTraceFirstTwo0SAt (I := I) g (nablaT x) (fun _ : Fin 1 => G x) +
         inner02 (I := I) g x (T x) Hess

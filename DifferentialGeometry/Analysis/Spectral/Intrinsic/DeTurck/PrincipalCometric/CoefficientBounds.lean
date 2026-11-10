@@ -90,7 +90,7 @@ private theorem exists_secondOrderJetProductGrid_integral_bound
     simpa [Lam, N, mul_pow] using hpt T x
   have hLam_le : Lam ≤ Cpt := by
     dsimp [Lam]
-    nlinarith [mul_nonneg hCpt hN]
+    exact mul_le_of_le_one_right hCpt hN1
   have hmax_le : max Lam (max Cgn 1) ≤ B := by
     dsimp [B]
     exact max_le_max hLam_le (le_refl _)
@@ -250,7 +250,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
   let δ : ℝ := Cop * N
   have hN : 0 ≤ N := norm_nonneg _
-  have hNρ : N ≤ ρ := by simpa [N] using hT
+  have hNρ : N ≤ ρ := hT
   have hN1 : N ≤ 1 := hNρ.trans (by dsimp [ρ]; exact min_le_left _ _)
   have hδ : 0 ≤ δ := by dsimp [δ]; positivity
   have hδfour : δ ≤ 1 / 4 := by
@@ -260,11 +260,11 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       _ ≤ Cop * (4 * Cop)⁻¹ := by
         exact mul_le_mul_of_nonneg_left (by dsimp [ρ]; exact min_le_right _ _) (le_of_lt hCop)
       _ = 1 / 4 := by field_simp [ne_of_gt hCop]
-  have hδhalf : δ < 1 / 2 := by linarith
-  have hδone : δ < 1 := by linarith
+  have hδhalf : δ < 1 / 2 := by linarith only [hδfour]
+  have hδone : δ < 1 := by linarith only [hδfour]
   have hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ := by
-    simpa [δ, N] using hop T
+    exact hop T
   have hratio : δ / (1 - δ) ≤ 2 * δ := by
     apply (div_le_iff₀ (by linarith : 0 < 1 - δ)).2
     nlinarith only [mul_nonneg hδ (show 0 ≤ 1 - 2 * δ by linarith)]
@@ -292,7 +292,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     calc
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x)
-          ≤ (n * (δ / (1 - δ))) ^ 2 := by rw [hcoeff]; simpa [n] using hb
+          ≤ (n * (δ / (1 - δ))) ^ 2 := by rw [hcoeff]; simpa only [n] using hb
       _ ≤ (2 * n * Cop * N) ^ 2 :=
         pow_le_pow_left₀ (mul_nonneg hn hratio_nn) hmul 2
       _ = Kpt * N ^ 2 := by dsimp [Kpt]; ring
@@ -388,9 +388,9 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     let f : ℕ → ℝ := fun j => ‖iteratedCovGrad (I := I) g₀ 2 2 j
       (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2
     change (∑ j ∈ Finset.range 3, f j) ≤ (K₀ + K₁ + K₂) * N ^ 2
-    have hf₀ : f 0 ≤ K₀ * N ^ 2 := by simpa [f] using hinv₀
-    have hf₁ : f 1 ≤ K₁ * N ^ 2 := by simpa [f] using hinv₁
-    have hf₂ : f 2 ≤ K₂ * N ^ 2 := by simpa [f] using hinv₂
+    have hf₀ : f 0 ≤ K₀ * N ^ 2 := hinv₀
+    have hf₁ : f 1 ≤ K₁ * N ^ 2 := hinv₁
+    have hf₂ : f 2 ≤ K₂ * N ^ 2 := hinv₂
     calc
       ∑ j ∈ Finset.range 3, f j = f 0 + f 1 + f 2 := by
         norm_num [Finset.sum_range_succ]
@@ -405,16 +405,16 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
     refine (hinv₀_pt x).trans ?_
     rw [mul_pow, Real.sq_sqrt hK]
     dsimp [K]
-    nlinarith only [mul_nonneg hKpt (sq_nonneg N),
-      mul_nonneg hK₀ (sq_nonneg N), mul_nonneg hK₁ (sq_nonneg N),
-      mul_nonneg hK₂ (sq_nonneg N)]
-  refine ⟨by simpa [N] using hpt_final, ?_⟩
+    exact mul_le_mul_of_nonneg_right
+      (((le_add_of_nonneg_right hK₀).trans (le_add_of_nonneg_right hK₁)).trans
+        (le_add_of_nonneg_right hK₂)) (sq_nonneg N)
+  refine ⟨by simpa only [N] using hpt_final, ?_⟩
   refine hsum.trans ?_
   rw [mul_pow, Real.sq_sqrt hK]
   dsimp [K]
-  nlinarith only [mul_nonneg hKpt (sq_nonneg N),
-    mul_nonneg hK₀ (sq_nonneg N), mul_nonneg hK₁ (sq_nonneg N),
-    mul_nonneg hK₂ (sq_nonneg N)]
+  exact mul_le_mul_of_nonneg_right
+    (add_le_add (add_le_add (le_add_of_nonneg_left hKpt) (le_refl K₁)) (le_refl K₂))
+    (sq_nonneg N)
 
 theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -501,12 +501,12 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
   refine ⟨fun x => (hcoeff_pt x).trans ?_, hcoeff_sum.trans ?_⟩
   · rw [htarget]
     dsimp [K, S]
-    nlinarith [mul_nonneg (hCpt 0) (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N)),
+    nlinarith only [mul_nonneg (hCpt 0) (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N)),
       mul_nonneg hCl2sum
         (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N))]
   · rw [htarget]
     dsimp [K, S]
-    nlinarith [mul_nonneg (hCpt 0) (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N)),
+    nlinarith only [mul_nonneg (hCpt 0) (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N)),
       mul_nonneg hCl2sum
         (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N))]
 

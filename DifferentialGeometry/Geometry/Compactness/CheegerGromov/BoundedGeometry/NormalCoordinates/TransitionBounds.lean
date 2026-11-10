@@ -993,7 +993,10 @@ private theorem raisedOp_deriv_summand_le
     by
       have hG : 0 ≤ gramInvBound (E0 := E0) :=
         gramInvBound_nonneg (E0 := E0)
-      positivity
+      exact mul_nonneg
+        (mul_nonneg (Nat.cast_nonneg _)
+          (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hG _)))
+        (pow_nonneg hD_nonneg _)
   exact mul_le_mul
     (mul_le_mul_of_nonneg_left hinv_i (Nat.cast_nonneg _)) hKbound
     (norm_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hinv_rhs_nn)
@@ -1058,7 +1061,6 @@ private theorem raisedOp_deriv_le
     ‖iteratedFDeriv Real m
         (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖ ≤
       raisedBudget (E0 := E0) D m := by
-  unfold raisedBudget
   have hm_top : (m : WithTop ℕ∞) ≤ ((m + 1 : Nat) : WithTop ℕ∞) := by
     exact_mod_cast Nat.le_succ m
   have hBm : ContDiffAt Real (m : WithTop ℕ∞) B x := hB.of_le hm_top
@@ -1072,18 +1074,15 @@ private theorem raisedOp_deriv_le
     gramInverse_contDiffAt_of_lower B x m hBm hlower
   have hD_nonneg : 0 ≤ D :=
     nonneg_of_first_iteratedFDeriv_bound B x m D hD
-  change ‖iteratedFDeriv Real m
-      (fun y => postBilinCLM (Ring.inverse (gramCLM (B y)))
-        (koszulRieszOpCLM (fderiv Real B y))) x‖ ≤ _
-  refine (norm_bilinAt_le (postBilinCLM (E0 := E0))
+  have hsum := Finset.sum_le_sum (s := Finset.range (m + 1))
+    (fun i hi_mem => raisedOp_deriv_summand_le B x m i D hBm hfB hlower hD hD_nonneg
+      (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)))
+  have hbound := (norm_bilinAt_le (postBilinCLM (E0 := E0))
     (fun y => Ring.inverse (gramCLM (B y)))
     (fun y => koszulRieszOpCLM (fderiv Real B y))
-    x m hinv hK).trans ?_
-  refine mul_le_mul_of_nonneg_left ?_
-    (norm_nonneg (postBilinCLM (E0 := E0)))
-  refine Finset.sum_le_sum fun i hi_mem => ?_
-  have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
-  exact raisedOp_deriv_summand_le B x m i D hBm hfB hlower hD hD_nonneg him
+    x m hinv hK).trans
+      (mul_le_mul_of_nonneg_left hsum (norm_nonneg (postBilinCLM (E0 := E0))))
+  simpa only [raisedBudget, raisedKoszulOp, postBilin] using hbound
 
 private theorem raisedOp_contDiffAt
     [CompleteSpace E0]
@@ -1170,20 +1169,23 @@ private theorem isom_rec_le
                 ‖iteratedFDeriv Real j KC x‖ *
                 ‖iteratedFDeriv Real (i - j) A x‖) *
             ‖iteratedFDeriv Real (m - i) A x‖ := by
+  let pop := postBilinCLM (E0 := E0)
+  let lop := preLeftCLM (E0 := E0)
+  let rop := preRightCLM (E0 := E0)
   have hpost : ContDiffAt Real (m : WithTop ℕ∞)
       (fun y => postBilin (A y) (KB y)) x := by
     simpa only [postBilin] using
-      (postBilinCLM (E0 := E0)).isBoundedBilinearMap.contDiff.comp₂_contDiffAt hA hKB
+      pop.isBoundedBilinearMap.contDiff.comp₂_contDiffAt hA hKB
   have hleft : ContDiffAt Real (m : WithTop ℕ∞)
       (fun y => preLeftCLM (KC y) (A y)) x :=
-    (preLeftCLM (E0 := E0)).isBoundedBilinearMap.contDiff.comp₂_contDiffAt hKC hA
+    lop.isBoundedBilinearMap.contDiff.comp₂_contDiffAt hKC hA
   have hpre : ContDiffAt Real (m : WithTop ℕ∞)
       (fun y => preBilin (KC y) (A y)) x := by
     simpa only [preBilin] using
-      (preRightCLM (E0 := E0)).isBoundedBilinearMap.contDiff.comp₂_contDiffAt hleft hA
-  have hpost_bound := norm_bilinAt_le (postBilinCLM (E0 := E0))
+      rop.isBoundedBilinearMap.contDiff.comp₂_contDiffAt hleft hA
+  have hpost_bound := norm_bilinAt_le pop
     A KB x m hA hKB
-  have hpre_base := norm_bilinAt_le (preRightCLM (E0 := E0))
+  have hpre_base := norm_bilinAt_le rop
     (fun y => preLeftCLM (KC y) (A y)) A x m hleft hA
   have hpre_bound :
       ‖iteratedFDeriv Real m (fun y => preBilin (KC y) (A y)) x‖ ≤
@@ -1196,14 +1198,15 @@ private theorem isom_rec_le
             ‖iteratedFDeriv Real (m - i) A x‖ := by
     refine hpre_base.trans ?_
     refine mul_le_mul_of_nonneg_left ?_
-      (norm_nonneg (preRightCLM (E0 := E0)))
+      (norm_nonneg rop)
     refine Finset.sum_le_sum fun i hi_mem => ?_
     have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
     have hi_top : (i : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-      exact_mod_cast him
-    have hleft_i := norm_bilinAt_le (preLeftCLM (E0 := E0))
+      exact WithTop.coe_le_coe.mpr (WithTop.coe_le_coe.mpr him)
+    have hleft_i := norm_bilinAt_le lop
       KC A x i (hKC.of_le hi_top) (hA.of_le hi_top)
-    gcongr
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hleft_i (Nat.cast_nonneg _)) (norm_nonneg _)
   rw [(Filter.EventuallyEq.iteratedFDeriv Real heq m).self_of_nhds]
   change ‖iteratedFDeriv Real m
     ((fun y => postBilin (A y) (KB y)) -
@@ -1895,7 +1898,7 @@ theorem isom_bounds_on
       Finset.sum_nonneg fun i _ => add_nonneg (hCB i) (hCC i)
     have hDone : 1 ≤ D := by
       dsimp only [D]
-      linarith
+      exact le_add_of_nonneg_right hsum
     have hCB_D : ∀ i, i ≤ Nat.succ r → CB i ≤ D := by
       intro i hi
       have himem : i ∈ Finset.range (Nat.succ r + 1) :=
@@ -1905,7 +1908,8 @@ theorem isom_bounds_on
         Finset.single_le_sum
           (fun j _ => add_nonneg (hCB j) (hCC j)) himem
       dsimp only [D]
-      linarith [hCC i]
+      exact (le_add_of_nonneg_right (hCC i)).trans
+        (hterm.trans (le_add_of_nonneg_left zero_le_one))
     have hCC_D : ∀ i, i ≤ Nat.succ r → CC i ≤ D := by
       intro i hi
       have himem : i ∈ Finset.range (Nat.succ r + 1) :=
@@ -1915,7 +1919,8 @@ theorem isom_bounds_on
         Finset.single_le_sum
           (fun j _ => add_nonneg (hCB j) (hCC j)) himem
       dsimp only [D]
-      linarith [hCB i]
+      exact (le_add_of_nonneg_left (hCB i)).trans
+        (hterm.trans (le_add_of_nonneg_left zero_le_one))
     refine ⟨isomBudget (E0 := E0) D (Nat.succ r), ?_⟩
     intro k x hx
     have hxU : x ∈ U := hKU hx

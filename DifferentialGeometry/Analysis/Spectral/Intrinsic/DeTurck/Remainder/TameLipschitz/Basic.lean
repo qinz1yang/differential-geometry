@@ -1393,7 +1393,9 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
     refine max_le ?_ hδ₁_nn
     rw [abs_of_nonneg h1ms, abs_of_nonneg hs0]
     have h2 : δ ≤ δ₁ := le_trans hδ_le (le_max_left _ _)
-    nlinarith [h2]
+    calc
+      (1 - s) * δ + s * δ = δ := by ring
+      _ ≤ δ₁ := h2
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ Pc y v w := by
     intro y v w
@@ -1421,7 +1423,9 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
     intro j
     rw [hPcT j, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     have hX := sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖
-    nlinarith [mul_nonneg (mul_nonneg h1ms (show (0 : ℝ) ≤ 1 + s by linarith)) hX]
+    have hs2 : s ^ 2 ≤ 1 := by
+      simpa only [one_pow] using pow_le_pow_left₀ hs0 hs1 2
+    exact mul_le_of_le_one_left hX hs2
   set WinT : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 with hWinT_def
   have hWinT_nn : (0 : ℝ) ≤ WinT := by
@@ -1714,7 +1718,7 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
       have h1 := hKda_nn i
       have h2 := hKdf_nn i
       have h3 := hKrs_nn i
-      linarith, ?_⟩
+      linarith only [h1, h2, h3], ?_⟩
   intro T hTsymm δ hδ_le hδ hδZ hball
   obtain ⟨C0da, C2da, hj0da, hj2da, hidda, hsupda, hcapda, henv0da, henv2da⟩ :=
     hDA T hTsymm hδ_le hδ hδZ hball
@@ -1757,19 +1761,19 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
       ((C0da s).toSection x)
       ((deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
         - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀).toSection x)
-    linarith [h1, h2, h3, h12]
+    linarith only [h1, h2, h3, h12]
   · intro s hs x
     refine le_trans (hcapda s hs x) ?_
     have hfC := de_turck_term_fibre_const_nonneg (Module.finrank ℝ E)
     have hδ_half : δ ≤ 1 / 2 := hδ_le.trans hδ₀_half
-    have h1mδ_pos : (0 : ℝ) < 1 - δ := by linarith
+    have h1mδ_pos : (0 : ℝ) < 1 - δ := by linarith only [hδ_half]
     refine pow_le_pow_left₀ (le_max_right _ _) ?_ 2
     refine max_le ?_ (le_max_right _ _)
     rcases le_or_gt δ 0 with hδ0 | hδ0
     · refine le_trans ?_ (le_max_right _ _)
       have hq : δ / (1 - δ) ^ 2 ≤ 0 :=
         div_nonpos_of_nonpos_of_nonneg hδ0 (sq_nonneg _)
-      nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hfC)
+      nlinarith only [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hfC)
         (neg_nonneg.mpr hq)]
     · refine le_trans ?_ (le_max_left _ _)
       rw [show (3 : ℝ) * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ) ^ 2)
@@ -1782,8 +1786,8 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
       have hP : (0 : ℝ) ≤ deTurckTermFibreConst (Module.finrank ℝ E) * δ * (1 - δ) :=
         mul_nonneg (mul_nonneg hfC hδ0.le) h1mδ_pos.le
       have hQ : (0 : ℝ) ≤ deTurckTermFibreConst (Module.finrank ℝ E) * δ * (1 - δ)
-          * (1 / 2 - δ) := mul_nonneg hP (by linarith)
-      nlinarith [hP, hQ]
+          * (1 / 2 - δ) := mul_nonneg hP (by linarith only [hδ_half])
+      nlinarith only [hP, hQ]
   · intro i s hs
     have ha := henv0da i s hs
     have hb := henvdf i s hs
@@ -1829,9 +1833,9 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
         (iteratedCovGrad (I := I) g₀ 2 2 i
           (deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g_bg
             - deTurckLieEndoTermField (I := I) (M := M) g₀ (fam s) g₀))
-      linarith [t1, t2]
+      linarith only [t1, t2]
     refine le_trans (pow_le_pow_left₀ (norm_nonneg _) htri 2) ?_
-    nlinarith [ha, hb, hc, mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
+    nlinarith only [ha, hb, hc, mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
       mul_nonneg (hKrs_nn i) hW,
       sq_nonneg (‖iteratedCovGrad (I := I) g₀ 2 2 i (C0da s)‖
         - ‖iteratedCovGrad (I := I) g₀ 2 2 i
@@ -1859,7 +1863,7 @@ theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
     refine le_trans (henv2da i s hs) ?_
     try dsimp only
-    nlinarith [mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
+    nlinarith only [mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
       mul_nonneg (hKrs_nn i) hW]
 
 private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_data
@@ -1930,7 +1934,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     fun i => by
       have h1 := hKra_nn i
       have h2 := hKlc_nn i
-      linarith, ?_⟩
+      linarith only [h1, h2], ?_⟩
   intro T hTsymm δ hδ_le hδ hδZ hTjets
   obtain ⟨C0ra, C2ra, hjC0ra, hjC2ra, hidRA, hsupC0ra, hsupRm, hsupC2ra, henvC0ra, henvC2ra⟩ :=
     hRA T hTsymm hδ_le hδ hδZ hTjets
@@ -1983,13 +1987,13 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     have h2 := hsupC0lc s hs x
     have h3 := sq_nonneg Λra
     rw [Real.sq_sqrt hsum_nn]
-    linarith
+    linarith only [hadd, h1, h2, h3]
   · intro s hs x
     have h := hsupRm s hs x
     have h2 := sq_nonneg Λra
     have h3 := sq_nonneg Λlc
     rw [Real.sq_sqrt hsum_nn]
-    linarith
+    linarith only [h, h2, h3]
   · intro s hs x
     try dsimp only
     have hadd := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
@@ -1998,28 +2002,28 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     rcases le_or_gt 0 (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) with hu | hu
     · have e8 : max (8 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 =
           8 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) :=
-        max_eq_left (by nlinarith)
+        max_eq_left (by nlinarith only [hu])
       have e10 : max (10 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 =
           10 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) :=
-        max_eq_left (by nlinarith)
+        max_eq_left (by nlinarith only [hu])
       have e19 : max (19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 =
           19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) :=
-        max_eq_left (by nlinarith)
+        max_eq_left (by nlinarith only [hu])
       rw [e19]
       rw [e8] at h8
       rw [e10] at h10
-      nlinarith [hadd, h8, h10, hu,
+      nlinarith only [hadd, h8, h10, hu,
         sq_nonneg (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)))]
     · have e8 : max (8 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 = 0 :=
-        max_eq_right (by nlinarith)
+        max_eq_right (by nlinarith only [hu])
       have e10 : max (10 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 = 0 :=
-        max_eq_right (by nlinarith)
+        max_eq_right (by nlinarith only [hu])
       have e19 : max (19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 = 0 :=
-        max_eq_right (by nlinarith)
+        max_eq_right (by nlinarith only [hu])
       rw [e19]
       rw [e8] at h8
       rw [e10] at h10
-      nlinarith [hadd, h8, h10]
+      nlinarith only [hadd, h8, h10]
   · intro i s hs
     try dsimp only
     have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 2 2 i (C0ra s) (C0lc s)
@@ -2032,7 +2036,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
         2 * (Klc i * (1 + ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) := by ring
     rw [hexp]
-    linarith
+    linarith only [hadd, h1, h2]
   · intro i s hs
     try dsimp only
     have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 4 2 i (C2ra s) (C2lc s)
@@ -2265,13 +2269,19 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
   have hSopen : IsOpen (metricPerturbationPathDomain (δ := δ) (δ' := δ)) := metricPerturbationPathDomain_isOpen
   obtain ⟨C0f, C2f, hjC0, hjC2, hjCombo, hids, hsupC0, hsupRm, hsupC2, henvC0, henvC2⟩ :=
     hchild T₀ hsymm hδ_le hδT hδZ hTball
-  set Ψ₀ : ℝ → SmoothCcTensor g₀ 2 2 := fun s =>
+  let Ψ₀ : ℝ → SmoothCcTensor g₀ 2 2 := fun s =>
     (-2 : ℝ) • linearizedRicciOrderZeroField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s
       + (deTurckLieCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s) g_bg
         + lieCorrectionZeroField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s) g_bg)
-    with hΨ₀def
+   
+  have hΨ₀def : Ψ₀ = fun s =>
+    (-2 : ℝ) • linearizedRicciOrderZeroField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s
+      + (deTurckLieCoeffField (I := I) (M := M) g₀
+          (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s) g_bg
+        + lieCorrectionZeroField (I := I) (M := M) g₀
+          (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s) g_bg) := rfl
   have hj0 : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 Ψ₀ (δ := δ) (δ' := δ) := by
     rw [hΨ₀def]
     exact deTurckPhiZero_jointSmooth (I := I) (M := M) g₀ g_bg T₀
@@ -2281,7 +2291,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       (metricPerturbationPathDomain (δ := δ) (δ' := δ)) := fun x =>
     jointContMDiff_toModel_continuous_slice (I := I) g₀ 2 2 Ψ₀
       (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hj0 x
-  set Φ₀ : ℝ → SmoothCcTensor g₀ 2 2 := fun s =>
+  let Φ₀ : ℝ → SmoothCcTensor g₀ 2 2 := fun s =>
     (-2 : ℝ) • (linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
           hδT hδZ s
         + (3 / 2 : ℝ) •
@@ -2291,7 +2301,18 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
         - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
             (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s))
-      + C0f s with hΦ₀def
+      + C0f s
+  have hΦ₀def : Φ₀ = fun s =>
+    (-2 : ℝ) • (linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
+          hδT hδZ s
+        + (3 / 2 : ℝ) •
+          DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
+            (I := I) (M := M) g₀
+            (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s)
+        - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
+            (I := I) (M := M) g₀
+            (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s))
+      + C0f s := rfl
   have hjΦ₀ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 Φ₀
       (δ := δ) (δ' := δ) := by
     rw [hΦ₀def]
