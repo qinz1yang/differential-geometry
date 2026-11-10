@@ -119,7 +119,7 @@ theorem exists_boundaryCollar_and_zeroModelRankTwoLocalChartFamily_withHeightAli
                   Real.sqrt ((g n).inner ((P.cusp.collar i).toFun p) u u)) ∧
             ∀ (R : ℝ), 0 < R → ∀ u w : TangentSpace (W n).model ((P.cusp.collar i).toFun p),
               R⁻¹ * |(CovariantDerivative.trivial (W n).model (W n).Carrier ℝ).hessian
-                  (LeviCivita (g n)) (P.height i) ((P.cusp.collar i).toFun p) u w| ≤
+                  (leviCivitaConnection (g n)) (P.height i) ((P.cusp.collar i).toFun p) u w| ≤
                 2 * R * (R⁻¹ * Real.sqrt ((g n).inner ((P.cusp.collar i).toFun p) u u)) *
                   (R⁻¹ * Real.sqrt ((g n).inner ((P.cusp.collar i).toFun p) w w))) ∧
           (∀ H : ℝ, 0 < H →

@@ -451,22 +451,22 @@ private theorem local_chr_eq_chart_for_nabla2Ricci [I.Boundaryless]
       exact local_frame_eq_chart_for_nabla2Ricci (I := I) alpha hy j
     have hcov_congr :
         (metricCov (I := I) g).toFun (frame j) x =
-          (LeviCivita (I := I) g).toFun
+          (leviCivitaConnection (I := I) g).toFun
             (fun y : M => chartBasisVecFiber (I := I) alpha j y) x := by
       change
-        (LeviCivita (I := I) g).toFun (frame j) x =
-          (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun (frame j) x =
+          (leviCivitaConnection (I := I) g).toFun
             (fun y : M => chartBasisVecFiber (I := I) alpha j y) x
       exact
-        (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+        (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
           hframe_diff hchart_diff univ_mem hev
     calc
       (metricCov (I := I) g) (frame j) x (frame i x) =
-          (LeviCivita (I := I) g).toFun
+          (leviCivitaConnection (I := I) g).toFun
             (fun y : M => chartBasisVecFiber (I := I) alpha j y) x
             (frame i x) :=
         congrArg (fun L => L (frame i x)) hcov_congr
-      _ = (LeviCivita (I := I) g).toFun
+      _ = (leviCivitaConnection (I := I) g).toFun
             (fun y : M => chartBasisVecFiber (I := I) alpha j y) x
             (chartBasisVecFiber (I := I) alpha i x) := by
         have hi : frame i x = chartBasisVecFiber (I := I) alpha i x := by

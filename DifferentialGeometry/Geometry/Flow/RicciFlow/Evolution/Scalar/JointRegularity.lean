@@ -401,7 +401,8 @@ theorem scalarHess_cont [I.Boundaryless]
   rw [show gradientFun (I := I) (S.base.metric q.1.1) (S.scalar q.1.1) =
       gradFun (I := I) (S.base.metric q.1.1) (S.scalar q.1.1) from rfl]
   rw [show S.base.connection q.1.1 =
-      LeviCivita (I := I) (S.base.metric q.1.1) from rfl]
+      leviCivitaConnection (I := I) (S.base.metric q.1.1) from rfl,
+    ← LeviCivita_eq_leviCivitaConnection (I := I) (S.base.metric q.1.1)]
   rw [abstractHessian_eq_inner_cov_gradFun_extend (I := I)
     (S.base.metric q.1.1) (scalarSmoothOfSolution (I := I) S q.1.1)]
   rw [chartAlphaMatrixIdentity_holds (I := I) (S.base.metric q.1.1)

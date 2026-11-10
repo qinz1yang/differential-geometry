@@ -2485,7 +2485,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     (hbarEq : hbar x = h x)
     (hbarUpper : ∀ᶠ y in nhds x, h y ≤ hbar y)
     (hbarLap : laplacian (I := I)
-      (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) hbar x ≤
+      (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) hbar x ≤
         Ch * h x)
     (hnonnegative : ∀ y z,
       0 ≤ hamiltonPerturbedHarnackQuadraticValue
@@ -2519,7 +2519,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       MDiffAt (T% fun y : M ↦
         gradientFun (I := I) (S.base.metric t) (f t) y) x ∧
       0 < timeDeriv - laplacian (I := I)
-        (LeviCivita (I := I) (S.base.metric t))
+        (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) (f t) x := by
   classical
   let _ := ‹SigmaCompactSpace M›
@@ -2695,16 +2695,16 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       simpa only [f, timeDeriv] using hexact.1
     exact htimeAt.hasDerivWithinAt
   have hlapEq : laplacian (I := I)
-      (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) htilde x =
-        laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
+      (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) htilde x =
+        laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) hbar x :=
     laplacian_congr_of_eventuallyEq (I := I)
-      (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t)
+      (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t)
       htildeSmooth.contMDiffAt
       ((hbarSmooth x hxU).contMDiffAt (hU.mem_nhds hxU)) htildeEq
   let phi0 : Real := a t * htilde x
   let Lphi0 : Real := barrierA * a t * htilde x - a t *
-    laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
+    laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
       (S.base.metric t) htilde x
   let psi0 : Real := psi t
   have hphi0 : 0 ≤ phi0 := by
@@ -2724,7 +2724,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       hamiltonBarrierPhi, hamiltonBarrierPsi] using hraw
   have hLphi : reactionC * phi0 < Lphi0 := by
     have hlap : laplacian (I := I)
-        (LeviCivita (I := I) (S.base.metric t))
+        (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) htilde x ≤ Ch * htilde x := by
       rw [hlapEq, htildeEqX, hbarEq]
       exact hbarLap
@@ -2793,7 +2793,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       hphi0 hpsi0 hpsi0one hQnonnegative z.1 z.2 hQzero hz
       hWcoefficient (sub_pos.mpr hpsiDeriv)
   have hstrict : 0 < timeDeriv - laplacian (I := I)
-      (LeviCivita (I := I) (S.base.metric t))
+      (leviCivitaConnection (I := I) (S.base.metric t))
         (S.base.metric t) (f t) x := by
     have hevolution := hexact.2
     have hWcomp (i : Fin (Module.finrank Real E)) :
@@ -2803,7 +2803,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       fin_cases j
       rfl
     have hevolution' : timeDeriv - laplacian (I := I)
-        (LeviCivita (I := I) (S.base.metric t))
+        (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) (f t) x =
         hamiltonBlockJ
             (fun i j k l ↦ S.base.rm04 t x
@@ -2837,8 +2837,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
                 (fun p ↦ z.2 ![basis p]) e i j) ^ 2) := by
       simpa only [f, timeDeriv, clock, phi0, Lphi0, psi0,
         W₀, tensor0SOneFormToStrongDual_apply, hWcomp, hamiltonBarrierPhi,
-        hamiltonBarrierPsi, laplacianAt, flowG, SolutionFamily.connection,
-        LeviCivita] using hevolution
+        hamiltonBarrierPsi, laplacianAt, flowG, SolutionFamily.connection] using hevolution
     rw [hevolution']
     exact hRhs
   have hvalue : f t x = hamiltonPerturbedHarnackQuadraticValue
@@ -4057,9 +4056,9 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
           phi psi hphiContinuous hpsiContinuous gRef K
   have hmetricCompatible : ∀ t,
       IsMetricCompatible (I := I)
-        (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t) := by
+        (leviCivitaConnection (I := I) (S.base.metric t)) (S.base.metric t) := by
     intro t
-    simpa only [LeviCivita] using
+    exact
       (leviCivitaConnection_isMetricCompatible
         (I := I) (S.base.metric t))
   have hstrictSupport : ∀ t, t ∈ Set.Ioc (origin + eta) stop →
@@ -4087,7 +4086,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
           MDiffAt (T% fun y : M =>
             gradientFun (I := I) (S.base.metric t) (f t) y) x ∧
           0 < timeDeriv - laplacian (I := I)
-            (LeviCivita (I := I) (S.base.metric t))
+            (leviCivitaConnection (I := I) (S.base.metric t))
               (S.base.metric t) (f t) x := by
     intro t ht hnonnegative x z hnull
     have htorigin : origin < t :=
@@ -4113,7 +4112,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
   have hpositive :=
     DifferentialGeometry.Analysis.Parabolic.strict_rank_one_support_of_compact_representatives
       (I := I)
-      (fun t => LeviCivita (I := I) (S.base.metric t))
+      (fun t => leviCivitaConnection (I := I) (S.base.metric t))
       (fun t => S.base.metric t)
       (fun t x z => hamiltonPerturbedHarnackQuadraticValue
         (E := E) (I := I) (M := M) S origin phi psi t x z)

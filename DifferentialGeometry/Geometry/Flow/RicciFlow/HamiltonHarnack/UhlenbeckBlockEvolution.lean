@@ -18,6 +18,15 @@ open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tens
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
+local instance UhlenbeckBlockEvolution.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
@@ -86,7 +95,7 @@ private theorem tensor0S_hasDerivAt_laplacian_of_pullback
       (fun s => tensor0SPullbackCLE k (φ s x).toLinearEquiv (A s x) v)
       (rawBundleConnLap g
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear k)
+          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear k)
         (fun y => tensor0SPullbackCLE k (φ t y).toLinearEquiv (A t y)) x v +
         tensor0SPullbackCLE k (φ t x).toLinearEquiv (B x) v) t) :
     ∀ v, HasDerivAt (fun s => A s x v)
@@ -95,13 +104,14 @@ private theorem tensor0S_hasDerivAt_laplacian_of_pullback
     (fun s => A s x) (roughLap0SField g (A t) x + B x) L (fun s => φ s x) hode
   intro v
   have hlap := rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    (φ t) hφ g (LeviCivita g) k ((A t).contMDiff x |>.of_le
+    (φ t) hφ g (leviCivitaConnection g) k ((A t).contMDiff x |>.of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField g (A t) x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
   rw [hbase] at hlap
   have hlap' : rawBundleConnLap g
       ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear k)
+        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear k)
       (fun y => tensor0SPullbackCLE k (φ t y).toLinearEquiv (A t y)) x =
       tensor0SPullbackCLE k (φ t x).toLinearEquiv (roughLap0SField g (A t) x) := hlap
   have h := hA v
@@ -128,12 +138,12 @@ private theorem hamilton_test_jets_of_pullback
       ((ricciEndAt g Ric).toContinuousLinearMap (φ t x v)) t)
     (hDW : ∀ X Y,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear 1
+        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear 1
         (fun y => tensor0SPullbackCLE 1 (φ t y).toLinearEquiv (W t y))
         x (φ t x X) (fun _ => Y) = 0)
     (hDU : ∀ X Y Z,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear 2
+        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear 2
         (fun y => tensor0SPullbackCLE 2 (φ t y).toLinearEquiv (U t y))
         x (φ t x X) (vec2 Y Z) =
       (1 / 2 : ℝ) *
@@ -150,17 +160,17 @@ private theorem hamilton_test_jets_of_pullback
       (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
       (rawBundleConnLap g
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear 2)
+          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear 2)
         (fun y => tensor0SPullbackCLE 2 (φ t y).toLinearEquiv (U t y)) x v) t)
     (hWt : ∀ v, HasDerivAt
       (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
       (rawBundleConnLap g
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear 1)
+          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ t y).toLinearEquiv (W t y)) x v +
       (1 / τ : ℝ) * tensor0SPullbackCLE 1 (φ t x).toLinearEquiv (W t x) v) t) :
-    totalNabla0SFun 1 (LeviCivita g) (W t) x = 0 ∧
-    (∀ X Y Z, totalNabla0SFun 2 (LeviCivita g) (U t) x ![X, Y, Z] =
+    totalNabla0SFun 1 (leviCivitaConnection g) (W t) x = 0 ∧
+    (∀ X Y Z, totalNabla0SFun 2 (leviCivitaConnection g) (U t) x ![X, Y, Z] =
       (1 / 2 : ℝ) * (Ric ![X, Y] * W t x (fun _ => Z) - Ric ![X, Z] * W t x (fun _ => Y)) +
       (1 / (4 * τ) : ℝ) * (g.inner x X Y * W t x (fun _ => Z) -
         g.inner x X Z * W t x (fun _ => Y))) ∧
@@ -231,12 +241,12 @@ private theorem hamilton_harnack_block_evolution_of_pulled_test_jets
       ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
     (hDW : ∀ X Y,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
         x (φ clock.time x X) (fun _ => Y) = 0)
     (hDU : ∀ X Y Z,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
         x (φ clock.time x X) (vec2 Y Z) =
       (1 / 2 : ℝ) *
@@ -253,13 +263,13 @@ private theorem hamilton_harnack_block_evolution_of_pulled_test_jets
       (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2)
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
     (hWt : ∀ v, HasDerivAt
       (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
       (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time) :
     let q := fun r y =>
@@ -352,12 +362,12 @@ theorem hamilton_harnack_block_evolution_pullback
       ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
     (hDW : ∀ X Y,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
         x (φ clock.time x X) (fun _ => Y) = 0)
     (hDU : ∀ X Y Z,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
         x (φ clock.time x X) (vec2 Y Z) =
       (1 / 2 : ℝ) *
@@ -374,13 +384,13 @@ theorem hamilton_harnack_block_evolution_pullback
       (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2)
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
     (hWt : ∀ v, HasDerivAt
       (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
       (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time) :
     let q := fun r y =>
@@ -510,7 +520,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_evolution [I.Boundaryless]
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
           let g := S.family.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
           let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
           let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
@@ -687,7 +697,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
           let g := S.family.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
           let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
           let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
@@ -826,12 +836,12 @@ private theorem hamilton_perturbed_harnack_block_evolution_within_of_pulled_test
       ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
     (hDW : ∀ X Y,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
         x (φ clock.time x X) (fun _ => Y) = 0)
     (hDU : ∀ X Y Z,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
         x (φ clock.time x X) (vec2 Y Z) =
       (1 / 2 : ℝ) *
@@ -848,13 +858,13 @@ private theorem hamilton_perturbed_harnack_block_evolution_within_of_pulled_test
       (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2)
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
     (hWt : ∀ v, HasDerivAt
       (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
       (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time)
     (phi : Real → M → Real) (psi : Real → Real) (phi' psi' : Real)
@@ -952,12 +962,12 @@ theorem hamilton_perturbed_harnack_block_evolution_within_pullback
       ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
     (hDW : ∀ X Y,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
         x (φ clock.time x X) (fun _ => Y) = 0)
     (hDU : ∀ X Y Z,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
         x (φ clock.time x X) (vec2 Y Z) =
       (1 / 2 : ℝ) *
@@ -974,13 +984,13 @@ theorem hamilton_perturbed_harnack_block_evolution_within_pullback
       (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2)
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
     (hWt : ∀ v, HasDerivAt
       (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
       (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time)
     (phi : Real → M → Real) (psi : Real → Real) (phi' psi' : Real)
@@ -1139,12 +1149,12 @@ theorem exists_hamilton_perturbed_harnack_block_evolution_lower_bound_within_pul
       ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
     (_ : ∀ X Y,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
         x (φ clock.time x X) (fun _ => Y) = 0)
     (_ : ∀ X Y Z,
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
         x (φ clock.time x X) (vec2 Y Z) =
       (1 / 2 : ℝ) *
@@ -1161,13 +1171,13 @@ theorem exists_hamilton_perturbed_harnack_block_evolution_lower_bound_within_pul
       (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 2)
         (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
     (_ : ∀ v, HasDerivAt
       (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
       (rawBundleConnLap (S.family.metric clock.time)
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
+          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection (S.family.metric clock.time))).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
       (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time)
     (phi : Real → M → Real) (psi : Real → Real) (phi' psi' : Real)
@@ -1296,7 +1306,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_evolution_lower_
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
           let g := S.family.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
           let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
           let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
@@ -1505,7 +1515,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
           let g := S.family.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
           let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
           let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)

@@ -22,6 +22,15 @@ open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
+local instance Connection.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
@@ -342,8 +351,8 @@ private theorem hasDerivWithinAt_spatialConnection {D : RealTimeInterval} {a b :
         t p V A) (Icc a b) t := by
   let S : SolutionOn (I := I) (M := M) D := ⟨B.family⟩
   let delta : ℝ → TangentSpace I p := fun r =>
-    CovariantDerivative.difference (LeviCivita (S.base.metric r))
-      (LeviCivita (S.base.metric 0)) p V A
+    CovariantDerivative.difference (leviCivitaConnection (S.base.metric r))
+      (leviCivitaConnection (S.base.metric 0)) p V A
   let Z := connectionVariationSpeed S t p V A
   have hvec : HasDerivWithinAt delta Z (Icc a b) t :=
     hasDerivWithinAt_of_metric_pairings (S.base.metric 0) p delta Z
@@ -356,7 +365,8 @@ private theorem hasDerivWithinAt_spatialConnection {D : RealTimeInterval} {a b :
       (S.base.metric r) (S.base.metric 0)
       (mdifferentiableAt_tangentConstAt_self (I := I) p V) A
     simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      tangentConstAt_self, delta, fixed, S, SolutionFamily.connection, LeviCivita] using h
+      tangentConstAt_self, delta, fixed, S, SolutionFamily.connection,
+      LeviCivita_eq_leviCivitaConnection] using h
   have hsum := hvec.add_const fixed
   have hf : (fun r => delta r + fixed) =
       (fun r => B.family.connection r (tangentConstAt (I := I) p V) p A) := by
@@ -1193,9 +1203,10 @@ private theorem trivToE_connection_apply_chart
       exact hconst y hy
     rw [Filter.EventuallyEq.fderiv_eq hev, fderiv_const]
     simp
-  have hconn : B.family.connection r = LeviCivita (I := I) (B.family.metric r) :=
-    (LeviCivita_eq_leviCivitaConnection (I := I) (B.family.metric r)).symm
-  rw [hconn, LeviCivita_chart_apply (I := I) (B.family.metric r) β hgood hmd A,
+  have hconn : B.family.connection r = leviCivitaConnection (I := I) (B.family.metric r) :=
+    rfl
+  rw [hconn, ← LeviCivita_eq_leviCivitaConnection (I := I) (B.family.metric r),
+    LeviCivita_chart_apply (I := I) (B.family.metric r) β hgood hmd A,
     chartLeviCivita_apply (I := I) (B.family.metric r) β σ hgood A,
     (trivializationAt E (TangentSpace (I)) (β)).continuousLinearMapAt_symmL (R := ℝ) hbase]
   rw [hfderiv, zero_add, hrep,
@@ -1408,7 +1419,7 @@ theorem Dt_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
     (hγc : ContinuousWithinAt (fun r => c.lift x r) J t)
     (hxs : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t) :
     c.Dt g J V x t =
-      (LeviCivita (g t)).derivAlongWithin (fun r => c.lift x r) (fun r => V x r) J t := by
+      (leviCivitaConnection (g t)).derivAlongWithin (fun r => c.lift x r) (fun r => V x r) J t := by
   classical
   set γ : ℝ → M := fun r => c.lift x r with hγdef
   set e := trivializationAt E (TangentSpace I) (γ t) with he
@@ -1427,7 +1438,8 @@ theorem Dt_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
       = chartRepAt (I := I) γ (V x) t := rfl
   rw [Dt_eq_symmL_chart (c := c) (g := g) (J := J) (V := V) (x := x) (t := t)]
   simp only [CovariantDerivative.derivAlongWithin]
-  rw [hZ, connectionForm_leviCivita_apply (g t) (γ t) hgood
+  rw [hZ, ← LeviCivita_eq_leviCivitaConnection (I := I) (g t),
+    connectionForm_leviCivita_apply (g t) (γ t) hgood
     (mfderivWithin 𝓘(ℝ, ℝ) I γ J t ((NormedSpace.fromTangentSpace t).symm 1))
     (e.continuousLinearMapAt ℝ (γ t) (V x t)), hvel]
   rfl
@@ -1437,14 +1449,15 @@ theorem Dx_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
     (V : c.Field (I := I)) (x t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u => c.lift u t) x) :
     c.Dx g V x t =
-      (LeviCivita (g t)).derivAlongWithin (fun u => c.lift u t) (fun u => V u t) univ x := by
+      (leviCivitaConnection (g t)).derivAlongWithin (fun u => c.lift u t) (fun u => V u t) univ x := by
   classical
   change covDerivAlong (I := I) (g t) (fun u => c.lift u t) (fun u => V u t) x = _
   rw [covDerivAlong_def]
   simp only [CovariantDerivative.derivAlongWithin, chartCovDerivAlong_def, derivWithin_univ,
     mfderivWithin_univ]
   congr 1
-  rw [connectionForm_leviCivita_apply (g t) (c.lift x t)
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g t),
+    connectionForm_leviCivita_apply (g t) (c.lift x t)
       (self_mem_chartLeviCivitaGoodSet (I := I) (c.lift x t))
       (mfderiv 𝓘(ℝ, ℝ) I (fun u => c.lift u t) x ((NormedSpace.fromTangentSpace x).symm 1))
       ((trivializationAt E (TangentSpace I) (c.lift x t)).continuousLinearMapAt ℝ
@@ -1490,11 +1503,12 @@ theorem trivToE_Dx_eq_chart
     rw [fderiv_apply_one_eq_deriv] at h2
     exact h2
   rw [Dx_eq_derivAlongWithin (I := I) (M := M) g c V u s hγ]
-  rw [CovariantDerivative.derivAlongWithin_coord (I := I) (cov := LeviCivita (g s))
+  rw [CovariantDerivative.derivAlongWithin_coord (I := I) (cov := leviCivitaConnection (g s))
     (e := trivializationAt E (TangentSpace I) β) (γ := fun y : ℝ => c.lift y s)
     (Z := fun y : ℝ => V y s) (J := univ) (t := u) hbase hVtot]
   simp only [derivWithin_univ, mfderivWithin_univ]
-  rw [connectionForm_leviCivita_apply (I := I) (M := M) (g s) β hgood, hvel]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g s),
+    connectionForm_leviCivita_apply (I := I) (M := M) (g s) β hgood, hvel]
   rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
@@ -1522,10 +1536,11 @@ theorem trivToE_Dt_eq_chart
     (I := I) (γ := fun y => c.lift u y) (J := J) (t₀ := s) (α := β)
     hγ hγ.continuousWithinAt hum hsrc
   rw [Dt_eq_derivAlongWithin g c J V u s hγ hγ.continuousWithinAt hum]
-  rw [CovariantDerivative.derivAlongWithin_coord (I := I) (cov := LeviCivita (g s))
+  rw [CovariantDerivative.derivAlongWithin_coord (I := I) (cov := leviCivitaConnection (g s))
     (e := trivializationAt E (TangentSpace I) β) (γ := fun y => c.lift u y)
     (Z := fun y => V u y) (J := J) (t := s) hbase hVtot]
-  rw [connectionForm_leviCivita_apply (g s) β hgood]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g s),
+    connectionForm_leviCivita_apply (g s) β hgood]
   change _ + chartChristoffelContraction (g s) β
     (trivToE (I := I) β (c.lift u s) (mfderivWithin 𝓘(ℝ, ℝ) I (c.lift u) J s 1)) _ _ = _
   change trivToE (I := I) β (c.lift u s) (mfderivWithin 𝓘(ℝ, ℝ) I (c.lift u) J s 1) =
@@ -1982,21 +1997,22 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
             ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) β).symm (deriv Sc x))
             ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) β).symm (Yc x))) := by
     have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (LeviCivita (I := I) (B.family.metric t)) ∞ :=
-      leviCivita_contMDiffCovariantDerivativeLocally (I := I) (B.family.metric t)
+        (leviCivitaConnection (I := I) (B.family.metric t)) ∞ :=
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (B.family.metric t)
     have hvec : riemannVector B.family t β (c.velocity J x t) (c.X x t) (V x t)
-        = riemannOp (LeviCivita (I := I) (B.family.metric t)) β
+        = riemannOp (leviCivitaConnection (I := I) (B.family.metric t)) β
             (c.velocity J x t) (c.X x t) (V x t) := by
       change connectionRiemannCurvatureField (B.family.connection t)
         (tangentConstAt (I := I) β (c.velocity J x t))
         (tangentConstAt (I := I) β (c.X x t))
         (tangentConstAt (I := I) β (V x t)) β = _
       exact connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := I)
-        (cov := LeviCivita (I := I) (B.family.metric t)) hcov β (c.velocity J x t) (c.X x t) (V x t)
+        (cov := leviCivitaConnection (I := I) (B.family.metric t)) hcov β (c.velocity J x t) (c.X x t) (V x t)
     have hbasis := DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
       (I := I) (B.family.metric t) β
     have hclm := DifferentialGeometry.Geometry.Connection.riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
       (I := I) (B.family.metric t) β hbasis
+    simp only [LeviCivita_eq_leviCivitaConnection] at hclm
     have hvelT : c.velocity J x t = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) β).symm (Uc x) := by
       apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) β).injective
       rw [ContinuousLinearEquiv.apply_symm_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply, ← trivToE_basepoint (I := I) β]

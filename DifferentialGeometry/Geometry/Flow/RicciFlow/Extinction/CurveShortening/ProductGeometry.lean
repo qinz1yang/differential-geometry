@@ -61,6 +61,15 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
+local instance ProductGeometry.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -144,7 +153,7 @@ private theorem scaleEuclideanLine_bilinear_coercive (c : ℝ) (hc : 0 < c) :
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem leviCivita_apply_const_scaleEuclidean (c : ℝ) (hc : 0 < c) (a : ℝ) :
     ∀ y u : ℝ,
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := 𝓘(ℝ, ℝ))
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ))
         (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
           (DifferentialGeometry.euclideanMetric (E := ℝ)))).toFun
         (fun _ : ℝ => a) y u = 0 := by
@@ -178,7 +187,6 @@ theorem leviCivita_apply_const_scaleEuclidean (c : ℝ) (hc : 0 < c) (a : ℝ) :
     rw [h0, ← map_zero (B y)]
     exact IsCoercive.sharp_apply hco 0
   rw [hzero] at hkey
-  rw [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   exact (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) y).injective
     (by rw [map_zero]; exact hkey)
 
@@ -225,6 +233,7 @@ theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)
       (contMDiff_vectorSpace_iff_contDiff (𝕜 := ℝ)).mpr contDiff_const
     have hconn := DifferentialGeometry.Geometry.Connection.leviCivita_prod
       (I := I) (J := 𝓘(ℝ, ℝ)) g hline X Z Y W hX hZ hY hW p
+    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hconn
     have hv : (X p.1, Y p.2) = v := by
       have hX' : X p.1 = v.1 :=
         DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent_eq (I := I) p.1 v.1
@@ -232,16 +241,16 @@ theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)
         DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent_eq (I := 𝓘(ℝ, ℝ)) p.2 v.2
       rw [hX', hY']
       exact Prod.eta v
-    have hzero : (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I)
+    have hzero : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
         g).toFun Z p.1 (X p.1) = 0 := by
-      change ((DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g).toFun
+      change ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g).toFun
         (0 : (q : M) → TangentSpace I q) p.1) (X p.1) = 0
       rw [CovariantDerivative.zero]
       rfl
-    have hflat : (DifferentialGeometry.Geometry.Connection.LeviCivita (I := 𝓘(ℝ, ℝ))
+    have hflat : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ))
         hline).toFun W p.2 (Y p.2) = 0 :=
       leviCivita_apply_const_scaleEuclidean (lambda ^ 2) (pow_pos hlambda 2) (lambda⁻¹) p.2 (Y p.2)
-    have hkey : (DifferentialGeometry.Geometry.Connection.LeviCivita
+    have hkey : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (I := I.prod 𝓘(ℝ, ℝ)) (g.prod hline)).toFun
         (fun q : M × ℝ => (Z q.1, W q.2)) p (X p.1, Y p.2) = 0 := by
       rw [hconn, hzero, hflat]
@@ -605,10 +614,11 @@ private lemma scaleEuclidean_ricci_flat (lambda : ℝ) (hlambda : 0 < lambda) :
   rw [DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (g := scaleEuclidean lambda hlambda)
       y (w 0) (w 1),
     DifferentialGeometry.Geometry.Curvature.ricciTensor_apply_basisSum]
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   refine Finset.sum_eq_zero (fun i _ => ?_)
   rw [DifferentialGeometry.Geometry.Curvature.riemannOp_eq_zero_of_finrank_le_one
     (I := 𝓘(ℝ, ℝ)) (M := ℝ)
-    (cov := DifferentialGeometry.Geometry.Connection.LeviCivita (I := 𝓘(ℝ, ℝ))
+    (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ))
       (scaleEuclidean lambda hlambda))
     (by simp) y _ _ _]
   simp

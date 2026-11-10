@@ -28,6 +28,15 @@ open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
+local instance Evolution.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -437,15 +446,15 @@ omit [SigmaCompactSpace M] in
 theorem riemannVector_eq_riemannOp (G : SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) (A V W : TangentSpace I p) :
     riemannVector G t p A V W =
-      riemannOp (LeviCivita (G.metric t)) p A V W := by
+      riemannOp (leviCivitaConnection (G.metric t)) p A V W := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (G.metric t)) ∞ :=
-    leviCivita_contMDiffCovariantDerivativeLocally (I := I) (G.metric t)
+      (leviCivitaConnection (G.metric t)) ∞ :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (G.metric t)
   change connectionRiemannCurvatureField (G.connection t)
       (tangentConstAt (I := I) p A) (tangentConstAt (I := I) p V)
       (tangentConstAt (I := I) p W) p = _
   exact connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := I)
-    (cov := LeviCivita (G.metric t)) hcov p A V W
+    (cov := leviCivitaConnection (G.metric t)) hcov p A V W
 
 omit [SigmaCompactSpace M] in
 theorem riemann_pair_eq_rm04 (G : SolutionFamily (I := I) (M := M))
@@ -745,16 +754,17 @@ theorem CurveMap.inner_riemannVector_eq_rm04
     (G.metric t).inner p (riemannVector G t p A B Z) W =
       G.rm04At t p (vec4 A B Z W) := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (G.metric t)) ∞ :=
-    leviCivita_contMDiffCovariantDerivativeLocally (I := I) (G.metric t)
+      (leviCivitaConnection (G.metric t)) ∞ :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (G.metric t)
   have hrm : G.rm04At t p =
       DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (G.metric t) p := rfl
   rw [riemannVector_eq_riemannOp G t p A B Z, hrm,
-    DifferentialGeometry.metricRm04At_eq_riemannCurvature04At,
-    DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const
-      (I := I) (G.metric t) (LeviCivita (G.metric t)) hcov A B Z W]
+    DifferentialGeometry.metricRm04At_eq_riemannCurvature04At]
+  simp only [LeviCivita_eq_leviCivitaConnection]
+  rw [DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const
+      (I := I) (G.metric t) (leviCivitaConnection (G.metric t)) hcov A B Z W]
   rw [← DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
-    (I := I) (cov := LeviCivita (G.metric t)) hcov p A B Z]
+    (I := I) (cov := leviCivitaConnection (G.metric t)) hcov p A B Z]
   exact (G.metric t).symm p _ W
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in

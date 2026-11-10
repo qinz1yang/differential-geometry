@@ -23,6 +23,15 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators _root_.Topology
 
+local instance UhlenbeckTestJets.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -68,20 +77,21 @@ private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
     HasDerivWithinAt (fun s => tensor0SPullbackCLE k (φ s x).toLinearEquiv (A s x) v)
       (rawBundleConnLap g
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear k)
+          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear k)
         (fun y => tensor0SPullbackCLE k (φ t y).toLinearEquiv (A t y)) x v +
         tensor0SPullbackCLE k (φ t x).toLinearEquiv (B x) v) J t := by
   have hd := tensor0S_pullback_hasDerivWithinAt_of_endomorphism
     (fun s => A s x) (roughLap0SField g (A t) x + B x) L hA
     (fun s => (φ s x).toContinuousLinearMap) hode v
   have hlap := rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    (φ t) hφ g (LeviCivita g) k ((A t).contMDiff x |>.of_le
+    (φ t) hφ g (leviCivitaConnection g) k ((A t).contMDiff x |>.of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField g (A t) x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
   rw [hbase] at hlap
   have hlap' : rawBundleConnLap g
       ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear k)
+        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear k)
       (fun y => tensor0SPullbackCLE k (φ t y).toLinearEquiv (A t y)) x =
       tensor0SPullbackCLE k (φ t x).toLinearEquiv (roughLap0SField g (A t) x) := hlap
   rw [hlap']
@@ -117,7 +127,7 @@ theorem hamilton_test_jet_realization_pullback
       U clock.time x = U₀.toTensor0S ∧
       (∀ X, W clock.time x (fun _ => X) = W₀ X) ∧
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)
       let fixedU := fun r y => tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)
       let fixedW := fun r y => tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)
       (∀ X Y, cov.multilinear 1 (fixedW clock.time) x (φ clock.time x X) (fun _ => Y) = 0) ∧
@@ -133,7 +143,7 @@ theorem hamilton_test_jet_realization_pullback
         (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
           (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) := by
   obtain ⟨Ualt, U, W, hUalt, hUjoint, hWjoint, hU, hW, hDW, hDU, hUt, hWt⟩ :=
-    hamilton_test_jet_realization (LeviCivita g) (metricCov_smooth g) g
+    hamilton_test_jet_realization (leviCivitaConnection g) (metricCov_smooth g) g
       (leviCivitaConnection_isMetricCompatible g) x clock Ric U₀ W₀
   have hUvalue : U clock.time x = U₀.toTensor0S := by
     rw [← hUalt, hU]
@@ -224,7 +234,7 @@ theorem exists_hamilton_test_jets_in_fixed_bundle
         (fun y => (⟨y, (φ clock.time y).toContinuousLinearMap⟩ :
           TotalSpace (E →L[ℝ] E) (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)
       let fixedU := fun r y => tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)
       let fixedW := fun r y => tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)
       let fixedRic := tensor0SPullbackCLE 2 (φ clock.time x).toLinearEquiv Ric
@@ -332,7 +342,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
           let g := S.family.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
           let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
           let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)

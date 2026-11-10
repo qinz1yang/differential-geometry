@@ -43,17 +43,16 @@ theorem metricCovDeriv_succ_apply [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     metricCovDeriv (I := I) g h (j + 1) x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (LeviCivita (I := I) h) (metricCovDeriv (I := I) g h j) x := by
+        (leviCivitaConnection (I := I) h) (metricCovDeriv (I := I) g h j) x := by
   have : metricCovDeriv (I := I) g h (j + 1) x =
       metricCovDerivStep (I := I) h j (metricCovDeriv (I := I) g h j) x := rfl
   rw [this, metricCovDerivStep_apply]
-  rfl
 
 theorem nablaRicField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (p : ℕ) (x : M) :
     nablaRicField g h (p + 1) x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (p + 2)
-        (LeviCivita (I := I) h) (nablaRicField g h p) x := by
+        (leviCivitaConnection (I := I) h) (nablaRicField g h p) x := by
   unfold nablaRicField
   rw [Tensor0SField.domDomCongr_apply, totalNabla0SFun_domDomCongr]
   have h1 : ricCovTower (I := I) g h (p + 1) x =
@@ -65,7 +64,7 @@ theorem defectJetField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
     defectJetField g h (j + 1) r x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (LeviCivita (I := I) h) (defectJetField g h j r) x := by
+        (leviCivitaConnection (I := I) h) (defectJetField g h j r) x := by
   have e1 : defectJetField g h (j + 1) r x =
       metricCovDeriv (I := I) g h (j + 1) x + (2 * r) • nablaRicField g h (j + 1) x := rfl
   rw [e1, metricCovDeriv_succ_apply, nablaRicField_succ_apply]
@@ -77,7 +76,7 @@ theorem defectJet_succ_eq_totalNabla [IsManifold I 1 M] [IsManifold I 2 M]
     (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
     defectJet S h (j + 1) r x =
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (LeviCivita (I := I) h) (defectJetField (S.base.metric r) h j r) x := by
+        (leviCivitaConnection (I := I) h) (defectJetField (S.base.metric r) h j r) x := by
   rw [defectJet_eq_field, defectJetField_succ_apply]
 
 end DifferentialGeometry.RicciFlow.LongTime

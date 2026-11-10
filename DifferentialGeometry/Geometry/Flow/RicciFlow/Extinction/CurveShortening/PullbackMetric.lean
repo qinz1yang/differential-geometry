@@ -100,14 +100,15 @@ namespace SmoothImmersion
 theorem laplacian_pullbackMetric (c₀ : SmoothImmersion (I := I) (M := M))
     (g : SmoothRiemannianMetric I M) {f : AddCircle (1 : ℝ) → ℝ} {x : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 f (x : AddCircle (1 : ℝ))) (t : ℝ) :
-    laplacian (LeviCivita (c₀.pullbackMetric g)) (c₀.pullbackMetric g) f
+    laplacian (leviCivitaConnection (c₀.pullbackMetric g)) (c₀.pullbackMetric g) f
       (x : AddCircle (1 : ℝ)) =
       (CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) x t ^ 2)⁻¹ *
           deriv (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)))) x -
         deriv (fun y : ℝ => CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) y t ^ 2) x /
           (2 * (CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) x t ^ 2) ^ 2) *
             deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ))) x := by
-  rw [AddCircle.laplacian_coe (c₀.pullbackMetric g) hf]
+  rw [← LeviCivita_eq_leviCivitaConnection (c₀.pullbackMetric g),
+    AddCircle.laplacian_coe (c₀.pullbackMetric g) hf]
   simp_rw [c₀.pullbackMetric_inner_parameterTangent_eq_speed_sq g _ t]
 
 theorem laplacianPrincipalCoefficient_pullbackMetric

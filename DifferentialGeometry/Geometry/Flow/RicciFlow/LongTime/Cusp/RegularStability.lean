@@ -24,6 +24,15 @@ private local instance : BorelSpace D := ⟨rfl⟩
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
+local instance RegularStability.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
@@ -53,7 +62,7 @@ theorem PrescribedCuspMeridianTop.exists_regular_stability_inequality
           let J : D → ℝ := fun p =>
             let II := secondFundamentalFormAmbientAt gN G (fun r : D => Q r) p
             gN.inner p (gradFun gN φ p) (gradFun gN φ p) -
-              φ p ^ 2 * ((∑ i : Fin 2, G.inner (Q p) ((riemannOp (LeviCivita G) (Q p)) (ν p)
+              φ p ^ 2 * ((∑ i : Fin 2, G.inner (Q p) ((riemannOp (leviCivitaConnection G) (Q p)) (ν p)
                   (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q p (b p i)) (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q p (b p i)))
                   (ν p)) +
                 ∑ i : Fin 2, ∑ j : Fin 2, G.inner (Q p) (II (b p i) (b p j)) (II (b p i) (b p j)))

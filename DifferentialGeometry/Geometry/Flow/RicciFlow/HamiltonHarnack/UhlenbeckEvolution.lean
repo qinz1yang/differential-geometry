@@ -24,6 +24,15 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
 open scoped _root_.Manifold ContDiff BigOperators
 
+local instance UhlenbeckEvolution.leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -317,7 +326,7 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
         (CovariantDerivative.multilinear
           (CovariantDerivative.pullbackFiberwiseLinearEquiv
             (fun y => (ι t y).toLinearEquiv) hι.clm_bundle_map
-            (LeviCivita (S.family.metric t))) 3)
+            (leviCivitaConnection (S.family.metric t))) 3)
         (fun y => (hamiltonPField (S.family.metric t) y).compContinuousLinearMap
           (fun _ => (ι t y).toContinuousLinearMap)) x (![basis a, basis b, basis c]) +
         hamiltonPEvolutionReactionComponent
@@ -337,11 +346,14 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
     funext q
     fin_cases q <;> rfl
   have hlap := rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    (ι t) hι (S.family.metric t) (LeviCivita (S.family.metric t)) 3
+    (ι t) hι (S.family.metric t) (leviCivitaConnection (S.family.metric t)) 3
     (T := fun y => hamiltonPField (S.family.metric t) y) (x := x)
     (((hamiltonPField (S.family.metric t)).contMDiff x).of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
-  rw [rawBundleConnLap_multilinear_eq_roughLap0SField] at hlap
+  have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField
+    (S.family.metric t) (hamiltonPField (S.family.metric t)) x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
+  rw [hbase] at hlap
   rw [hlap]
   have hslotsFun :
       (fun s => hamiltonPAt (S.base.metric s) x
@@ -372,7 +384,7 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_
         (CovariantDerivative.multilinear
           (CovariantDerivative.pullbackFiberwiseLinearEquiv
             (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map
-            (LeviCivita (S.family.metric clock.time))) 2)
+            (leviCivitaConnection (S.family.metric clock.time))) 2)
         (fun y => (hamiltonMOriginField clock.origin clock.time (S.family.metric clock.time) y).compContinuousLinearMap (fun _ => (ι clock.time y).toContinuousLinearMap)) x
           (![basis a, basis b]) +
         hamiltonMEvolutionReactionComponent clock
@@ -395,12 +407,16 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_
     funext q
     fin_cases q <;> rfl
   have hlap := rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    (ι clock.time) hι (S.family.metric clock.time) (LeviCivita (S.family.metric clock.time)) 2
+    (ι clock.time) hι (S.family.metric clock.time) (leviCivitaConnection (S.family.metric clock.time)) 2
     (T := fun y => hamiltonMOriginField clock.origin clock.time (S.family.metric clock.time) y)
     (x := x)
     (((hamiltonMOriginField clock.origin clock.time (S.family.metric clock.time)).contMDiff x).of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
-  rw [rawBundleConnLap_multilinear_eq_roughLap0SField] at hlap
+  have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField
+    (S.family.metric clock.time)
+    (hamiltonMOriginField clock.origin clock.time (S.family.metric clock.time)) x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hbase
+  rw [hbase] at hlap
   rw [hlap]
   have hslotsFun :
       (fun s => hamiltonMOriginField clock.origin s (S.base.metric s) x
