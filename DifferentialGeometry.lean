@@ -4959,7 +4959,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorFiel
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SelfAdjointDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.OrderZero
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.AffinePointwiseNormIntegral
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
@@ -9608,6 +9607,7 @@ public import DifferentialGeometry.Geometry.Connection.NormalSection
 public import DifferentialGeometry.Geometry.Connection.OpenTarget
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+public import DifferentialGeometry.Geometry.Connection.OperatorField.OrderZero
 public import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.Hom

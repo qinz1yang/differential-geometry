@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.TensorField.RankZero
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.ContinuousLinearMap
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 
@@ -31,7 +30,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -93,7 +91,6 @@ end Connection
 end Integral
 end DifferentialGeometry
 
-
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
@@ -125,7 +122,6 @@ private lemma tensorAtSection_toSection
   Classical.choose_spec (ContMDiffSection.exists_eq_at (I := I) (M := M)
     (n := (⊤ : ℕ∞)) (F := TensorRSModel 0 r ℝ E)
     (V := fun y : M => TensorRSSpace 0 r I y) x v)
-
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
