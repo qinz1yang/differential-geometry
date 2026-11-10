@@ -176,8 +176,10 @@ theorem base_subset_zeroSet_last (O : CloudManifold (gafStageDim 2) Kj (Ξ 2) (c
     (Φ.stageCloud 2) (Φ.stageCloudEnlarged 2) (D.stageRadius 2 (Sg 2)) (D.stagePlane 2))
     (h : C.slot 2 = .active O) :
     Bs.base 2 ⊆ cloudZeroSet (Ξ 2) (D.stageRadius 2 (Sg 2)) (D.stagePlane 2) O.hI := by
-  rw [Bs.base_two_eq_nativeBase]
-  exact Bs.split.native_scope 2 O h
+  calc
+    Bs.base 2 = Bs.nativeBase 2 := Bs.base_two_eq_nativeBase
+    _ ⊆ cloudZeroSet (Ξ 2) (D.stageRadius 2 (Sg 2)) (D.stagePlane 2) O.hI :=
+      Bs.split.native_scope 2 O h
 
 theorem later_injOn (st : Fin 3) : InjOn (Bs.later st) (Bs.nativeBase st) := by
   intro x hx y hy hxy
@@ -229,8 +231,13 @@ theorem base_subset_zeroSet_of_later_id (hid : ∀ st, Bs.later st = id) (st : F
       (Φ.stageCloud st) (Φ.stageCloudEnlarged st) (D.stageRadius st (Sg st)) (D.stagePlane st))
     (h : C.slot st = .active O) :
     Bs.base st ⊆ cloudZeroSet (Ξ st) (D.stageRadius st (Sg st)) (D.stagePlane st) O.hI := by
-  rw [Bs.split.base_eq, show Bs.split.later st = id from hid st, image_id]
-  exact Bs.split.native_scope st O h
+  calc
+    Bs.base st = Bs.split.later st '' Bs.split.nativeBase st := Bs.split.base_eq st
+    _ = id '' Bs.split.nativeBase st :=
+      congrArg (fun f => f '' Bs.split.nativeBase st) (hid st)
+    _ = Bs.split.nativeBase st := image_id _
+    _ ⊆ cloudZeroSet (Ξ st) (D.stageRadius st (Sg st)) (D.stagePlane st) O.hI :=
+      Bs.split.native_scope st O h
 
 end Bases
 

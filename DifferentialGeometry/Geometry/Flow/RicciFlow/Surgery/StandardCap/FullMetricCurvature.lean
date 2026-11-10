@@ -153,12 +153,12 @@ theorem finiteFullPreparedMetric_old_curvature [CompactSpace M] :
     dsimp only [inc]
     rw [mfderiv_opens_incl]
     rfl
-  have hl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ inc := by
-    apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
-      (contMDiff_inclusion (n := ∞) (show CurvGOld ≤ CurvGRet from inf_le_left)) _ rfl
-    intro q
-    rw [hd q]
-    exact fun _ _ he => he
+  have hl :=
+    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv inc
+      (contMDiff_inclusion (n := ∞) (show CurvGOld ≤ CurvGRet from inf_le_left))
+      (fun q => by
+        rw [hd q]
+        exact fun _ _ he => he) rfl
   have hm : ∀ (q : CurvGOld) (v z : TangentSpace (𝓡 3) q),
       old.inner q v z = gRet.inner (inc q) (mfderiv (𝓡 3) (𝓡 3) inc q v) (mfderiv (𝓡 3) (𝓡 3) inc q z) := by
     intro q v z
