@@ -232,7 +232,7 @@ private theorem flow_chartBasis_section_contMDiffWithinAt_of_jointSmooth
     (v := fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.2)
     (m₀ := (t₀, b₀)) (s := S) (n := (m : ℕ))
     ?_ hv hb₂
-  · convert hkey using 2
+  · exact hkey
   · have hrw : (fun q : ℝ × M =>
           ContinuousLinearMap.inCoordinates E (TangentSpace I (M := M)) E (TangentSpace I (M := M))
           ((fun q : ℝ × M => q.2) (t₀, b₀)) ((fun q : ℝ × M => q.2) q)

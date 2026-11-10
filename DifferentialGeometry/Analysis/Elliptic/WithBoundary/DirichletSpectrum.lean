@@ -132,7 +132,7 @@ private lemma mul_norm_sq_eq_h1Norm_resolventDirichlet_sq
   rw [show H1ComplDirichletToLp g (resolventDirichlet g u) =
       resolventDirichletL2 g u from (resolventDirichletL2_apply g u).symm,
     hRu, real_inner_smul_left, real_inner_self_eq_norm_sq] at h_h1
-  linarith
+  exact h_h1.symm
 
 theorem resolvent_eigenvalue_nonneg
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
@@ -170,19 +170,16 @@ theorem resolvent_eigenvalue_le_one
     h_norm_smul ▸ h_norm_bound
   have h_sq_bound :
       (|μ| * ‖u‖) ^ 2 ≤ ‖resolventDirichlet g u‖ ^ 2 := by
-    have h_lhs_nonneg : 0 ≤ |μ| * ‖u‖ := by positivity
-    nlinarith [h_abs_le_norm, h_lhs_nonneg]
+    exact pow_le_pow_left₀ (mul_nonneg (abs_nonneg _) (norm_nonneg _)) h_abs_le_norm 2
   have h_chain : (|μ| * ‖u‖) ^ 2 ≤ μ * ‖u‖ ^ 2 := h_var ▸ h_sq_bound
   have h_expand : (|μ| * ‖u‖) ^ 2 = μ ^ 2 * ‖u‖ ^ 2 := by
     rw [mul_pow, sq_abs]
   have h_chain' : μ ^ 2 * ‖u‖ ^ 2 ≤ μ * ‖u‖ ^ 2 := h_expand ▸ h_chain
   have hu_pos : 0 < ‖u‖ ^ 2 := by
-    have : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
-    positivity
+    exact sq_pos_of_pos (norm_pos_iff.mpr hu_ne)
   have hμ_sq_le : μ ^ 2 ≤ μ := by
-    nlinarith [h_chain']
-  have hμ_nonneg : 0 ≤ μ := resolvent_eigenvalue_nonneg g hu hu_ne
-  nlinarith
+    exact (mul_le_mul_iff_of_pos_right hu_pos).mp h_chain'
+  nlinarith only [hμ_sq_le]
 
 theorem resolvent_eigenvalue_mem_unit_interval
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
@@ -263,18 +260,18 @@ private lemma resolventDirichletL2_image_separated_of_distinct_eigenvalues
       hv_norm k, hv_norm l, one_pow, mul_one, mul_one, Real.norm_eq_abs,
       Real.norm_eq_abs, sq_abs, sq_abs, real_inner_smul_left,
       real_inner_smul_right, hortho, mul_zero, mul_zero]
-    ring
+    simp only [mul_zero, sub_zero]
   have h_norm_sq_lb : 2 * ε ^ 2 ≤ ‖f k • v k - f l • v l‖ ^ 2 := by
     rw [h_norm_sq]
     have hk : ε ^ 2 ≤ f k ^ 2 := by
       have h_abs_sq : ε ^ 2 ≤ |f k| ^ 2 := by
-        nlinarith [hf_size k, sq_nonneg (|f k| - ε)]
+        exact pow_le_pow_left₀ hε.le (hf_size k) 2
       rwa [sq_abs] at h_abs_sq
     have hl : ε ^ 2 ≤ f l ^ 2 := by
       have h_abs_sq : ε ^ 2 ≤ |f l| ^ 2 := by
-        nlinarith [hf_size l, sq_nonneg (|f l| - ε)]
+        exact pow_le_pow_left₀ hε.le (hf_size l) 2
       rwa [sq_abs] at h_abs_sq
-    linarith
+    simpa only [two_mul] using add_le_add hk hl
   have h_target :
       Real.sqrt (2 * ε ^ 2) ≤ ‖f k • v k - f l • v l‖ := by
     rw [show ‖f k • v k - f l • v l‖ =
@@ -336,7 +333,7 @@ theorem resolvent_eigenvalues_finite_above
     exact lt_irrefl _ h_lt
   have h_sep_specific := h_sep (ψ (N + 1)) (ψ N) h_ne
   rw [dist_eq_norm] at h_dist
-  linarith
+  exact (not_lt_of_ge h_sep_specific) h_dist
 
 end Dirichlet
 end WithBoundary

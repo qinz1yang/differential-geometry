@@ -112,8 +112,8 @@ theorem exists_isPLCellOn_section34GraphResidualTriangle_boundary
     rw [hRspace, hNlocal, hSspace]
     congr 1
     ext x
-    simp only [mem_sdiff, mem_inter_iff]
-    tauto
+    exact ⟨fun hx => ⟨hx.1, fun hxN => hx.2 ⟨hxN, hx.1⟩⟩,
+      fun hx => ⟨hx.1, fun hxN => hx.2 hxN.1⟩⟩
   have hRS : R.space ⊆ S.space := by
     rw [hRspace]
     exact closure_minimal sdiff_subset (isPolyhedron_space S).isClosed
@@ -150,7 +150,7 @@ theorem isPLCellOn_section34GraphResidualTriangle_proper_faces
     have hws := (section34GraphVertexCell_inter_simplexBody_nonempty_iff hsub hmap w s.2.1).mp
       ⟨x, hxw, section34GraphResidualCell_subset_simplexBody s.2.1 hxR⟩
     let a : ArcIndex 𝒦 𝒦' := ⟨(s, w), hws⟩
-    exact mem_iUnion₂.mpr ⟨.faceArc a, ⟨inter_subset_right, by simp⟩, hxw, hxR⟩
+    exact mem_iUnion₂.mpr ⟨.faceArc a, ⟨inter_subset_right, by intro h; cases h⟩, hxw, hxR⟩
   · refine iUnion₂_subset fun l hl => ?_
     have hsubR : section34GraphCutFamily 𝒦 𝒦' l ⊆ section34GraphResidualCell 𝒦 𝒦' s.1 := hl.1
     have hne : l ≠ .faceDisk s := hl.2

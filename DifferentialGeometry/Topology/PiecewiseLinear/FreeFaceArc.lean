@@ -265,7 +265,7 @@ theorem exists_compact_connected_to_freeFace (ht : IsTube K N C D Dbd h N')
   · rw [disjoint_left]
     rintro _ ⟨z, ⟨a, b, ha, hb, hab, rfl⟩, rfl⟩ hzD
     rcases ha.eq_or_lt with ha0 | ha0
-    · have hb1 : b = 1 := by linarith
+    · have hb1 : b = 1 := by simpa only [← ha0, zero_add] using hab
       rw [← ha0, hb1, zero_smul, zero_add, one_smul, hgs] at hzD
       exact hpD hzD
     · have hzopen : a • q + b • s ∈ openSimplex (stdVertices 2) := by
@@ -273,7 +273,7 @@ theorem exists_compact_connected_to_freeFace (ht : IsTube K N C D Dbd h N')
         · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
           have h1 := mul_pos ha0 (hqpos i)
           have h2 := mul_nonneg hb (hs.1 i)
-          linarith
+          exact add_pos_of_pos_of_nonneg h1 h2
         · exact (hseg ⟨a, b, ha, hb, hab, rfl⟩).2
       have hzint : g (a • q + b • s) ∈ interior (h '' C v) := by
         rw [← hgint]

@@ -18,14 +18,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem val_sub_natCast_of_le {m j k : ℕ} (hjk : j ≤ k) (hk : k ≤ m) (a : Fin (m + 1)) :
     ((a + (k : Fin (m + 1))) - (a + (j : Fin (m + 1)))).val = k - j := by
   rw [add_sub_add_left_eq_sub, Fin.val_sub, Fin.val_natCast, Fin.val_natCast,
-    Nat.mod_eq_of_lt (by omega : j < m + 1), Nat.mod_eq_of_lt (by omega : k < m + 1),
+    Nat.mod_eq_of_lt (Nat.lt_succ_of_le (hjk.trans hk)),
+    Nat.mod_eq_of_lt (Nat.lt_succ_of_le hk),
     show m + 1 - j + k = k - j + (m + 1) by omega, Nat.add_mod_right]
-  exact Nat.mod_eq_of_lt (by omega)
+  exact Nat.mod_eq_of_lt ((Nat.sub_le k j).trans_lt (Nat.lt_succ_of_le hk))
 
 theorem val_sub_natCast_of_lt {m j k : ℕ} (hjk : j < k) (hk : k ≤ m) (a : Fin (m + 1)) :
     ((a + (j : Fin (m + 1))) - (a + (k : Fin (m + 1)))).val = m + 1 - (k - j) := by
   rw [← neg_sub, Fin.val_neg', val_sub_natCast_of_le hjk.le hk]
-  exact Nat.mod_eq_of_lt (by omega)
+  exact Nat.mod_eq_of_lt (Nat.sub_lt (Nat.zero_lt_succ m) (Nat.sub_pos_of_lt hjk))
 
 theorem exists_faceChain_of_isCombinatorialManifold_one (L : Geometry.SimplicialComplex ℝ E)
     [Finite L.faces] (hL : IsCombinatorialManifold 1 L) (hconn : IsConnected L.space)

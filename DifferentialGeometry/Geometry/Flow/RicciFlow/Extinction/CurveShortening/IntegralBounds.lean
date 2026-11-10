@@ -272,14 +272,15 @@ private theorem speed_le_exp_mul (B : RicciBackground (I := I) (M := M) D a b)
         rw [← CurveMap.curvature_sq c B.family.metric x τ]
         exact sq_nonneg _
       simp only [CurveMap.q]
-      linarith
+      linarith only [h, h2']
     have hfac : (-(c.q B.family x τ) * c.speed B.family.metric x τ) *
           Real.exp (-B.B₀ * (τ - r)) +
         c.speed B.family.metric x τ * (Real.exp (-B.B₀ * (τ - r)) * (-B.B₀))
         = -(Real.exp (-B.B₀ * (τ - r)) *
             (c.speed B.family.metric x τ * (c.q B.family x τ + B.B₀))) := by ring
     rw [hfac]
-    nlinarith [hexp, mul_nonneg hvnn (by linarith : (0:ℝ) ≤ c.q B.family x τ + B.B₀)]
+    exact neg_nonpos.mpr (mul_nonneg hexp.le
+      (mul_nonneg hvnn (by linarith only [hq])))
   have hdiff : DifferentiableOn ℝ
       (fun σ => c.speed B.family.metric x σ * Real.exp (-B.B₀ * (σ - r)))
       (interior (Icc r t)) := by
@@ -406,12 +407,7 @@ private theorem energy_integral_le (B : RicciBackground (I := I) (M := M) D a b)
         ⟨hr.1.trans hv.1.le, hv.2.le.trans ht.2⟩]
       have hI := ricciTangent_integral_ge B hwindow c hc v
         (hsub ⟨hv.1.le, hv.2.le⟩)
-      have hEnn : 0 ≤ c.energy B.family.metric v := by
-        rw [CurveMap.energy, CurveMap.integral]
-        exact intervalIntegral.integral_nonneg (by norm_num : (0 : ℝ) ≤ 1)
-          (fun x _ => mul_nonneg (c.normSq_nonneg B.family.metric
-            (c.curvatureVector B.family.metric) x v) (c.speed_nonneg B.family.metric x v))
-      linarith)
+      linarith only [hI])
   have hmain' : c.length B.family.metric t - c.length B.family.metric r ≤
       -(∫ v in r..t, c.energy B.family.metric v) +
         B.B₀ * ∫ v in r..t, c.length B.family.metric v := by
@@ -431,7 +427,7 @@ private theorem energy_integral_le (B : RicciBackground (I := I) (M := M) D a b)
     rw [← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_mono_on (μ := volume) hrt ?_ ?_
       (fun v hv => (length_le_exp_mul B hsu hwindow c hc r v hr (hsub hv)
-        (by linarith [hv.1] : r ≤ v)).trans_eq (mul_comm _ _))
+        hv.1).trans_eq (mul_comm _ _))
     · exact hLcont.intervalIntegrable_of_Icc hrt
     · exact (continuousOn_const.mul
         ((Real.continuous_exp.comp (continuous_const.mul
@@ -445,7 +441,7 @@ private theorem energy_integral_le (B : RicciBackground (I := I) (M := M) D a b)
       have h := hmain'
       rw [hb, zero_mul, add_zero] at h
       exact h
-    linarith [hmain'', hLt_nn]
+    linarith only [hmain'', hLt_nn]
   · have hexp := integral_exp_mul_sub B.B₀ hb r t
     have hstep : B.B₀ * (c.length B.family.metric r *
         ∫ v in r..t, Real.exp (B.B₀ * (v - r))) =
@@ -458,7 +454,7 @@ private theorem energy_integral_le (B : RicciBackground (I := I) (M := M) D a b)
       mul_le_mul_of_nonneg_left hLbound B.B₀_nonneg
     have hgoal : (∫ v in r..t, c.energy B.family.metric v) ≤
         c.length B.family.metric r * Real.exp (B.B₀ * (t - r)) := by
-      linarith [hmain', hmul, hstep, hlen_nn, hLt_nn]
+      linarith only [hmain', hmul, hstep, hlen_nn, hLt_nn]
     rwa [mul_comm] at hgoal
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -802,7 +798,7 @@ theorem weighted_regularized_total_curvature_le_of_cutoff_bound
       hφc hφtc hφt).differentiableWithinAt
   have hC : 0 ≤ B.C := by
     dsimp only [RicciBackground.C]
-    linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
+    linarith only [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hCB : 0 ≤ B.C + B.B₀ := add_nonneg hC B.B₀_nonneg
   have hboundRaw : ∀ τ ∈ Ioo s t,
       derivWithin E (Icc s u) τ ≤ (F τ + (B.C + B.B₀)) * W τ + B.C * V τ := by
@@ -920,7 +916,9 @@ theorem weighted_total_curvature_le_of_cutoff_bound
   have hεsmall : ε * W ≤ η := by
     have heq : ε * (|W| + 1) = η := div_mul_cancel₀ η (ne_of_gt hden)
     have hW : W ≤ |W| := le_abs_self W
-    nlinarith [mul_le_mul_of_nonneg_left hW hε.le]
+    calc ε * W ≤ ε * |W| := mul_le_mul_of_nonneg_left hW hε.le
+      _ ≤ ε * (|W| + 1) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) hε.le
+      _ = η := heq
   have hsub : Icc s t ⊆ Icc s u := Icc_subset_Icc le_rfl ht.2
   have hcmp (τ : ℝ) (hτ : τ ∈ Icc s t) (ψ : ℝ → ℝ)
       (hψ : ContinuousOn ψ (Icc p q)) (hψrange : ∀ x ∈ Icc p q, ψ x ∈ Icc 0 1) :
@@ -1290,7 +1288,7 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
   have hsub : Icc r t ⊆ Icc s u := Icc_subset_Icc hr.1 ht.2
   have hKnn : 0 ≤ B.C + B.B₀ := by
     rw [RicciBackground.C]
-    linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
+    linarith only [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hLr_nn : 0 ≤ c.length B.family.metric r := length_nonneg B c r
   have hLcont : ContinuousOn (c.length B.family.metric) (Icc r t) :=
     ((contDiffOn_length B hsu hwindow c hc).continuousOn).mono hsub
@@ -1302,18 +1300,14 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
     rw [hS₀]
     exact intervalIntegral.integral_nonneg hrt (fun v _ => length_nonneg B c v)
   have hden : 0 < 1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀) := by
-    nlinarith [hLr_nn, hSnn, mul_nonneg hKnn hSnn]
+    exact add_pos_of_pos_of_nonneg zero_lt_one (add_nonneg hLr_nn (mul_nonneg hKnn hSnn))
   set ε : ℝ := δ / (1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀)) with hεdef
   have hεpos : 0 < ε := div_pos hδ hden
   have hεsmall : ε * (c.length B.family.metric r + (B.C + B.B₀) * S₀) ≤ δ := by
-    have h2 : ε * (1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀)) ≤ δ := by
-      have hX : ε * (1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀)) =
-          δ * (1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀)) /
-            (1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀)) := by
-        rw [hεdef]
-        ring
-      rw [hX, div_le_iff₀ hden]
-    nlinarith [h2, hεpos.le, mul_nonneg hKnn hSnn, hLr_nn]
+    calc ε * (c.length B.family.metric r + (B.C + B.B₀) * S₀) ≤
+        ε * (1 + (c.length B.family.metric r + (B.C + B.B₀) * S₀)) :=
+          mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hεpos.le
+      _ = δ := div_mul_cancel₀ δ (ne_of_gt hden)
   have hstar := regularizedTotalCurvature_sub_le_integral B hsu hwindow c hc ε hεpos
     r t hr ht hrt
   have hcmp_t := (totalCurvature_le_regularized B hsu hwindow c hc ε hεpos t ht).1
@@ -1342,8 +1336,7 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
     refine intervalIntegral.integral_mono_on (μ := volume) hrt hInt1 ?_ (fun v hv => ?_)
     · exact (hInt2.add hInt3)
     · have h1 := (totalCurvature_le_regularized B hsu hwindow c hc ε hεpos v (hsub hv)).2
-      have hLnn := length_nonneg B c v
-      nlinarith [h1, hKnn, hLnn]
+      nlinarith only [mul_le_mul_of_nonneg_left h1 hKnn]
   have hsplit3 : (∫ v in r..t, ((B.C + B.B₀) * c.totalCurvature B.family.metric v +
         B.C * c.length B.family.metric v) + (B.C + B.B₀) * ε * c.length B.family.metric v) =
       (∫ v in r..t, ((B.C + B.B₀) * c.totalCurvature B.family.metric v +
@@ -1360,7 +1353,7 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
       ring
     rw [hfun3]
     rw [intervalIntegral.integral_const_mul]
-  linarith [hstar, hcmp_t, hcmp_r, hint_mono, hsplit3.le, hεsmall]
+  linarith only [hstar, hcmp_t, hcmp_r, hint_mono, hsplit3.le, hεsmall]
 
 private theorem exp_neg_mul_regularizedTotalCurvature_add_length_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1477,18 +1470,18 @@ private theorem exp_neg_mul_regularizedTotalCurvature_add_length_le
           (c.regularizedCurvature B.family.metric ε) τ) (Icc s u) v -
         (B.C + B.B₀) * c.integral B.family.metric
           (c.regularizedCurvature B.family.metric ε) v ≤ B.C * c.length B.family.metric v := by
-      linarith [hdΘ]
+      linarith only [hdΘ]
     have h2 : derivWithin (c.length B.family.metric) (Icc s u) v -
         (B.C + B.B₀) * c.length B.family.metric v ≤
         -(B.C) * c.length B.family.metric v := by
-      linarith [hdL]
+      linarith only [hdL]
     have h3 : (derivWithin (fun τ => c.integral B.family.metric
           (c.regularizedCurvature B.family.metric ε) τ) (Icc s u) v -
         (B.C + B.B₀) * c.integral B.family.metric
           (c.regularizedCurvature B.family.metric ε) v) +
         (derivWithin (c.length B.family.metric) (Icc s u) v -
           (B.C + B.B₀) * c.length B.family.metric v) ≤ 0 := by
-      linarith [h1, h2]
+      linarith only [h1, h2]
     exact mul_nonpos_of_nonneg_of_nonpos hexp_pos.le h3
   have hanti := antitoneOn_of_deriv_nonpos (convex_Icc r t) hcont hdiff hderiv
   exact hanti (left_mem_Icc.mpr hrt) (right_mem_Icc.mpr hrt) hrt
@@ -1504,17 +1497,14 @@ private theorem totalCurvature_add_length_le_exp (B : RicciBackground (I := I) (
   have hLr_nn : 0 ≤ c.length B.family.metric r := length_nonneg B c r
   refine le_of_forall_pos_le_add fun δ hδ => ?_
   have hden : 0 < 1 + Real.exp ((B.C + B.B₀) * (t - r)) * c.length B.family.metric r := by
-    have := Real.exp_pos ((B.C + B.B₀) * (t - r))
-    nlinarith [hLr_nn]
+    exact add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (Real.exp_nonneg _) hLr_nn)
   set ε : ℝ := δ / (1 + Real.exp ((B.C + B.B₀) * (t - r)) * c.length B.family.metric r) with hεdef
   have hεpos : 0 < ε := div_pos hδ hden
   have hsmall : ε * Real.exp ((B.C + B.B₀) * (t - r)) * c.length B.family.metric r ≤ δ := by
-    have hexpnn : 0 ≤ Real.exp ((B.C + B.B₀) * (t - r)) * c.length B.family.metric r :=
-      mul_nonneg (Real.exp_nonneg _) hLr_nn
     have h2 : ε * (Real.exp ((B.C + B.B₀) * (t - r)) * c.length B.family.metric r) ≤ δ := by
       rw [hεdef]
       rw [div_mul_eq_mul_div, div_le_iff₀ hden]
-      nlinarith [hδ.le, hexpnn]
+      nlinarith only [hδ.le]
     simpa only [mul_assoc] using h2
   have hV := exp_neg_mul_regularizedTotalCurvature_add_length_le B hsu hwindow c hc ε hεpos
     r t hr ht hrt
@@ -1555,13 +1545,13 @@ private theorem totalCurvature_add_length_le_exp (B : RicciBackground (I := I) (
   have h2 := (totalCurvature_le_regularized B hsu hwindow c hc ε hεpos t ht).1
   have h3 := (totalCurvature_le_regularized B hsu hwindow c hc ε hεpos r hr).2
   have h4 : Real.exp ((B.C + B.B₀) * (t - r)) * (ε * c.length B.family.metric r) ≤ δ := by
-    nlinarith [hsmall]
+    simpa only [mul_assoc, mul_left_comm] using hsmall
   have hstep : Real.exp ((B.C + B.B₀) * (t - r)) *
       (c.totalCurvature B.family.metric r + ε * c.length B.family.metric r +
         c.length B.family.metric r) ≤
       Real.exp ((B.C + B.B₀) * (t - r)) *
         (c.totalCurvature B.family.metric r + c.length B.family.metric r) + δ := by
-    nlinarith [h4]
+    nlinarith only [h4]
   have h5 : Real.exp ((B.C + B.B₀) * (t - r)) *
       (c.integral B.family.metric (c.regularizedCurvature B.family.metric ε) r +
         c.length B.family.metric r) ≤
@@ -1569,8 +1559,8 @@ private theorem totalCurvature_add_length_le_exp (B : RicciBackground (I := I) (
         (c.totalCurvature B.family.metric r + ε * c.length B.family.metric r +
           c.length B.family.metric r) := by
     refine mul_le_mul_of_nonneg_left ?_ hexpK.le
-    linarith [h3]
-  linarith [h1, h2, h5, hstep]
+    linarith only [h3]
+  linarith only [h1, h2, h5, hstep]
 
 theorem rfs_csf_integral_bounds (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
@@ -1839,13 +1829,15 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
       ⟨Int.fract_nonneg x, (Int.fract_lt_one x).le⟩
     have hmain : Real.exp (-A * (t - s)) * (f.lift x t - y t) ≤ 0 := by
       rw [hx]
-      have hpos1 : 0 < 1 + (t - s) := by linarith [ht.1]
+      have hpos1 : 0 < 1 + (t - s) := by linarith only [ht.1]
       refine le_of_forall_pos_le_add fun ε hε => ?_
       have hη : 0 < ε / (1 + (t - s)) := div_pos hε hpos1
       have h1 := hkey (ε / (1 + (t - s))) hη (Int.fract x) hxI t ht
       have h2 : ε / (1 + (t - s)) * (1 + (t - s)) = ε := by field_simp
-      linarith
-    nlinarith [hmain, Real.exp_pos (-A * (t - s))]
+      simpa only [h2, zero_add] using h1
+    have hmul : Real.exp (-A * (t - s)) * (f.lift x t - y t) ≤
+        Real.exp (-A * (t - s)) * 0 := by simpa only [mul_zero] using hmain
+    exact sub_nonpos.mp (le_of_mul_le_mul_left hmul (Real.exp_pos _))
   intro η hη x₁ hx₁ t₁ ht₁
   by_contra hcon
   rw [not_le] at hcon
@@ -1880,19 +1872,19 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
     have hle : W x₁ t₁ ≤ W p₀.1 p₀.2 := hp₀max' (x₁, t₁) ⟨hx₁, ht₁⟩
     have h1 : 0 < W x₁ t₁ := by
       simp only [hW]
-      linarith
+      exact sub_pos.mpr hcon
     exact lt_of_lt_of_le h1 hle
   have hWs : W p₀.1 s < 0 := by
     have h1 : W p₀.1 s = (f.lift p₀.1 s - y s) - η := by
       simp only [hW, sub_self, mul_zero, Real.exp_zero, one_mul, add_zero, mul_one]
     rw [h1]
-    linarith [hinit p₀.1, hη]
+    linarith only [hinit p₀.1, hη]
   have ht₀pos : s < p₀.2 := by
     rcases lt_or_eq_of_le ht₀.1 with h | h
     · exact h
     · exfalso
       rw [← h] at hMpos
-      linarith
+      exact (not_lt_of_ge hMpos.le) hWs
   have huniq : UniqueDiffWithinAt ℝ (Icc s u) p₀.2 := (uniqueDiffOn_Icc hsu) p₀.2 ht₀
   have hfdiff : HasDerivWithinAt (fun t => f.lift p₀.1 t)
       (derivWithin (f.lift p₀.1) (Icc s u) p₀.2) (Icc s u) p₀.2 := by
@@ -1941,7 +1933,7 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
     have hlt : t < p₀.2 := htlt
     have hle : W p₀.1 t ≤ W p₀.1 p₀.2 := hmaxT htJ
     rw [slope_def_field]
-    exact div_nonneg_iff.mpr (Or.inr ⟨by linarith, by linarith⟩)
+    exact div_nonneg_of_nonpos (sub_nonpos.mpr hle) (sub_nonpos.mpr hlt.le)
   have hlocalW : ∀ᶠ x in 𝓝 p₀.1, W x p₀.2 ≤ W p₀.1 p₀.2 := by
     rw [Metric.eventually_nhds_iff]
     refine ⟨1 / 2, by norm_num, fun y hy => ?_⟩
@@ -1955,12 +1947,12 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
         exact hy01 ⟨h, not_lt.mp h1⟩
       rcases lt_or_ge y 0 with hlt | hge
       · have hy1 : y + 1 ∈ Icc 0 1 :=
-          ⟨by linarith [hy.1, hx₀.1], by linarith [hlt]⟩
+          ⟨by linarith only [hy.1, hx₀.1], by linarith only [hlt]⟩
         rw [← hWper y p₀.2]
         exact hp₀max' (y + 1, p₀.2) ⟨hy1, ht₀⟩
       · have hgt : 1 < y := hy01' hge
         have hy1 : y - 1 ∈ Icc 0 1 :=
-          ⟨by linarith [hgt], by linarith [hy.2, hx₀.2]⟩
+          ⟨by linarith only [hgt], by linarith only [hy.2, hx₀.2]⟩
         have hshift : y - 1 + 1 = y := by ring
         rw [← hshift, hWper (y - 1) p₀.2]
         exact hp₀max' (y - 1, p₀.2) ⟨hy1, ht₀⟩
@@ -1970,9 +1962,9 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
     simp only [hW] at hz
     have hexp : 0 < Real.exp (-A * (p₀.2 - s)) := Real.exp_pos _
     have h2 : Real.exp (-A * (p₀.2 - s)) * (f.lift z p₀.2 - y p₀.2) ≤
-        Real.exp (-A * (p₀.2 - s)) * (f.lift p₀.1 p₀.2 - y p₀.2) := by linarith
+        Real.exp (-A * (p₀.2 - s)) * (f.lift p₀.1 p₀.2 - y p₀.2) := by linarith only [hz]
     have h3 := le_of_mul_le_mul_left h2 hexp
-    linarith
+    linarith only [h3]
   have hslice2 : ContDiffAt ℝ 2 (fun x => f.lift x p₀.2) p₀.1 := by
     have hjoint : ContDiffWithinAt ℝ ∞ (fun p : ℝ × ℝ => f.lift p.1 p.2)
         (univ ×ˢ Icc s u) (p₀.1, p₀.2) := hf (p₀.1, p₀.2) ⟨trivial, ht₀⟩
@@ -2012,7 +2004,8 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
         -A * (f.lift p₀.1 p₀.2 - y p₀.2) +
           (c.ds g (c.ds g f.lift) p₀.1 p₀.2 +
             d.lift p₀.1 p₀.2 * c.ds g f.lift p₀.1 p₀.2 +
-            A * f.lift p₀.1 p₀.2 + F p₀.2 - (A * y p₀.2 + F p₀.2)) := by linarith
+            A * f.lift p₀.1 p₀.2 + F p₀.2 - (A * y p₀.2 + F p₀.2)) :=
+      by linarith only [hpde']
     have hB : -A * (f.lift p₀.1 p₀.2 - y p₀.2) +
           (c.ds g (c.ds g f.lift) p₀.1 p₀.2 +
             d.lift p₀.1 p₀.2 * c.ds g f.lift p₀.1 p₀.2 +
@@ -2024,8 +2017,8 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
       rw [hds0, mul_zero, add_zero]
       exact mul_nonpos_of_nonneg_of_nonpos hexp.le hdsds
     have hD := mul_le_mul_of_nonneg_left (hA.trans_eq hB) hexp.le
-    linarith
-  linarith [hnonneg, hbound]
+    linarith only [hD, hC, hη]
+  exact (not_lt_of_ge hnonneg) hbound
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem ds_neg (g : ℝ → SmoothRiemannianMetric I M)

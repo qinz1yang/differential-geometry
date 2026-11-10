@@ -125,7 +125,7 @@ theorem square_fixes_rays (hp : IsCoveringMap p) (hcard : ∀ θ, (p ⁻¹' {θ}
     eq_of_mem_of_ne_of_encard_eq_two (hcard _) (hzero k) (hzero i) (hzero j) h1 h2
   have hside : T.side k = T.side i := (hij.2.trans hjk.2).symm
   have hlabel : ((T.lift k 0, T.side k) : X × Prop) = (T.lift i 0, T.side i) := by
-    rw [hki, hside]
+    exact Prod.ext hki hside
   have hkeq : k = i := T.label_injective hlabel
   calc u (u (r i)) = u (r j) := by rw [hj]
     _ = r k := hk.symm
@@ -183,7 +183,7 @@ theorem isSheetExchange (hp : IsCoveringMap p) (hcard : ∀ θ, (p ⁻¹' {θ}).
     have hs0 := (T.seam 0 k (heq.trans hk)).2
     have hs2 := (T.seam 2 k hk).2
     have hlabel : ((T.lift 0 0, T.side 0) : X × Prop) = (T.lift 2 0, T.side 2) := by
-      rw [h02, hs0, hs2]
+      exact Prod.ext h02 (hs0.trans hs2.symm)
     exact absurd (T.label_injective hlabel) (by decide)
   · rw [← hr 1, ← hr 3]
     intro heq
@@ -191,7 +191,7 @@ theorem isSheetExchange (hp : IsCoveringMap p) (hcard : ∀ θ, (p ⁻¹' {θ}).
     have hs1 := (T.seam 1 k (heq.trans hk)).2
     have hs3 := (T.seam 3 k hk).2
     have hlabel : ((T.lift 1 0, T.side 1) : X × Prop) = (T.lift 3 0, T.side 3) := by
-      rw [h13, hs1, hs3]
+      exact Prod.ext h13 (hs1.trans hs3.symm)
     exact absurd (T.label_injective hlabel) (by decide)
 
 end SourceRayTransport
