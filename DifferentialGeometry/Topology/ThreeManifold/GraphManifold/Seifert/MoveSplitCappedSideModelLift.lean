@@ -45,9 +45,6 @@ def polarPD : PartialDiffeomorph 𝓘(ℝ, ℂ) (𝓘(ℝ, ℝ).prod (𝓡 1)) �
       contMDiff_circle_coe.comp contMDiff_snd
     exact (contMDiff_fst.smul h2).contMDiffOn
 
-theorem contMDiff_real_comp' {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f :=
-  hf.contMDiff
-
 def circleShear (k e : ℤ) (he : e = 1 ∨ e = -1) :
     ((Circle × ℝ) × Circle) ≃ₘ⟮((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1),
       ((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)⟯ ((Circle × ℝ) × Circle) where
@@ -105,7 +102,7 @@ def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
   contMDiff_toFun := by
     refine ((contMDiff_snd.comp contMDiff_fst).prodMk
       ((AnnulusStraightening.contMDiff_zpow_sign he).comp contMDiff_snd)).prodMk ?_
-    exact (contMDiff_real_comp' ((contDiff_const.mul contDiff_id).sub contDiff_const |>.div_const
+    exact (ContDiff.contMDiff ((contDiff_const.mul contDiff_id).sub contDiff_const |>.div_const
       3)).comp (contMDiff_fst.comp contMDiff_fst)
   contMDiff_invFun := by
     refine ContMDiff.prodMk (ContMDiff.prodMk ?_ (contMDiff_fst.comp contMDiff_fst))
