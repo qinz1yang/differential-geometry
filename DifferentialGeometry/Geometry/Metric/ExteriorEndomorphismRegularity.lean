@@ -57,23 +57,15 @@ theorem contMDiff_endomorphismTensor_hom (k : ℕ) :
   let := fiberBundle F V k
   let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := contMDiffVectorBundle (IB := I) (n := ∞) F V k
-  have hpointwise
-      (R : Cₛ^∞⟮I; (⋀[ℝ]^k F) →L[ℝ] ⋀[ℝ]^k F,
-        fun x => (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x)⟯) :
-      ContMDiff I
-        (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + k) => F) ℝ)) ∞
-        (fun x => TotalSpace.mk'
-          (ContinuousMultilinearMap ℝ (fun _ : Fin (k + k) => F) ℝ)
-          (E := Bundle.continuousMultilinearMap ℝ (k + k) F V) x
-          (exteriorPower.endomorphismTensor k (R x))) :=
-    contMDiff_endomorphismTensor (IB := I) (n := ∞) F V k R R.contMDiff
-  exact DifferentialGeometry.Geometry.Connection.Realization.contMDiff_clm_section_of_pointwise
+  refine DifferentialGeometry.Geometry.Connection.Realization.contMDiff_clm_section_of_pointwise
     (I := I) (M := M)
     (F₁ := (⋀[ℝ]^k F) →L[ℝ] ⋀[ℝ]^k F)
     (V₁ := fun x => (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x))
     (F₂ := ContinuousMultilinearMap ℝ (fun _ : Fin (k + k) => F) ℝ)
     (V₂ := Bundle.continuousMultilinearMap ℝ (k + k) F V)
-    (fun x => endomorphismTensorHom F V k x) hpointwise
+    (fun x => endomorphismTensorHom F V k x) ?_
+  intro R
+  exact contMDiff_endomorphismTensor (IB := I) (n := ∞) F V k R R.contMDiff
 
 theorem contMDiff_of_endomorphismTensor (k : ℕ) (n : ℕ∞ω) (hn : n ≤ ∞) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x

@@ -293,7 +293,7 @@ theorem sobolev_forcing_successor_tendsto_timeShift.{u_1} : sobolevForcingSucces
     apply PiLp.ext
     intro i
     apply tensorHsInclusion_injective
-      (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
+      (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
     exact congrArg (fun z => z i) hp
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
@@ -438,15 +438,15 @@ theorem exists_sobolev_successor_coefficients_continuousOn_timeShift.{u_1} : sob
     hCh₁ hCl₁ hPDE₂ hforce₂ hWU hWW₃
   let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
   let L := circleHsPiInclusion g (Fin n)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
       ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
   let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
+    (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
   let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
       ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
   let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
+    (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
   let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
       ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
@@ -487,13 +487,13 @@ theorem exists_sobolev_successor_coefficients_continuousOn_timeShift.{u_1} : sob
     intro i
     exact congrArg (fun z => z i) ht
   let Aphys := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
       (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
   have hE₁A (v : TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) : E₁ (Aphys v) = A v := by
     have h := tensorHsCongrL_incl (g := g) (r := 0) (s := 0)
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
       (rfl : ((k + 3 : ℕ) : ℝ) = ((k + 3 : ℕ) : ℝ))
-      (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+      (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
         (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
       (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
         ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
@@ -625,15 +625,15 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
     hCh₁ hCl₁ hPDE₂ hforce₂ hWU hWW₃
   let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
   let L := circleHsPiInclusion g (Fin n)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by push_cast; linarith only [Nat.cast_nonneg (α := ℝ) k] :
       ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
   let K := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
+    (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
   let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
       ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
   let P := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
+    (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
   let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by exact_mod_cast (show 1 ≤ k + 3 by omega) :
       ((1 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
@@ -666,12 +666,12 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
       2 (timeMeasure T) (Fn x) = force x := hforceFamily x x
   have hWn (x : X) : ∀ t ∈ Icc 0 T,
       scalarSobolevPiInclusion (ι := Fin n) g
-      (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2) (Wn x t) = W x t :=
+      (by push_cast; linarith only : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2) (Wn x t) = W x t :=
     hprojectFamily x x
   have hWnCont (x : X) : ContinuousOn (Wn x) (Icc 0 T) := hwFamily x x
   have hWnPin (x : X) : Wn x =ᵐ[timeMeasure T] fun t =>
       scalarSobolevPiInclusion (ι := Fin n) g
-      (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
+      (by push_cast; linarith only : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
         (maximalRegularityDuhamelVectorField hT 0 (Fn x) t) := by
     filter_upwards [hpinFamily x x] with t ht
     rw [hvFamily x x] at ht
@@ -690,7 +690,7 @@ theorem exists_sobolev_forcing_successor_continuousOn_timeShift.{u_1} : sobolevF
     hcoeff (hbaseH) hgood haPhysical hWUi hPDE haTop hCh hCl
     (fun _ => by norm_num) (fun _ => by norm_num) hFn hWn
   let E := circleHsPiInclusion g (Fin n)
-    (by push_cast; linarith : ((k + 1 + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
+    (by push_cast; linarith only : ((k + 1 + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
   let Wnext := fun x t => E (Wn x t)
   refine ⟨Fn, Wnext, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x

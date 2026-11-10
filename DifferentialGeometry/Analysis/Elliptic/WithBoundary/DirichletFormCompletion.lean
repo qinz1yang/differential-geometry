@@ -256,16 +256,9 @@ theorem dirichletMassCompl_self_apply
     dsimp only [mass]
     rw [H1ComplDirichletToLp_smoothToH1ComplDirichlet,
       H1ComplDirichletToLp_smoothToH1ComplDirichlet,
-      dirichletMassCompl_apply_smooth, MeasureTheory.L2.inner_def]
-    unfold dirichletMass
-    apply integral_congr_ae
-    filter_upwards [MemLp.coeFn_toLp u₀.memLp_two,
-      MemLp.coeFn_toLp v₀.memLp_two] with x hu hv
-    rw [smoothToLpDirichlet,
-      DifferentialGeometry.Analysis.Laplacian.WithBoundary.smoothToLpInterior_apply q u₀,
-      DifferentialGeometry.Analysis.Laplacian.WithBoundary.smoothToLpInterior_apply q v₀,
-      hu, hv]
-    simp only [RCLike.inner_apply, conj_trivial, mul_comm]
+      dirichletMassCompl_apply_smooth,
+      ← dirichletMassLp_apply_smooth q Cv hCvtop hvol,
+      dirichletMassLp_self_apply]
   have hall : (fun u => mass u v) =
       fun u => inner ℝ (H1ComplDirichletToLp q u)
         (H1ComplDirichletToLp q v) := by
@@ -505,8 +498,10 @@ theorem dirichletWeakFormCompl_self_zero_apply
         smoothToH1ComplDirichlet q v₀⟫_ℝ = interiorSmoothScalarH1Inner u₀ v₀ :=
       inner_smoothToH1ComplInterior_smoothToH1ComplInterior u₀ v₀
     rw [hi]
-    simp [dirichletWeakForm, dirichletDrift, dirichletMass, dirichletEnergy,
-      interiorSmoothScalarH1Inner]
+    simp only [dirichletWeakForm, dirichletEnergy, Geometry.Operator.gradFun_def, dirichletDrift,
+      ContMDiffSection.coe_zero, Pi.zero_apply, map_zero, zero_apply, zero_mul, integral_zero,
+      add_zero, dirichletMass, sub_zero, interiorSmoothScalarH1Inner,
+      Geometry.Operator.WithBoundary.grad_g_with_boundary_section_apply, sub_add_cancel_left]
   have hall : (fun u => F u v) = fun u =>
       ⟪H1ComplDirichletToLp q u, H1ComplDirichletToLp q v⟫_ℝ - ⟪u, v⟫_ℝ := by
     apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)

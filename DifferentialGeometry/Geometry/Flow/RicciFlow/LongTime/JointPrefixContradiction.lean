@@ -580,47 +580,9 @@ theorem false_of_jointPrefix_no :
   refine Exists.elim hpack6 (fun recordsK hpack7 => ?_)
   refine Exists.elim hpack7 (fun a₀ hpack8 => ?_)
   obtain ⟨recordsF⟩ := hpack8.1
-  have hpart1 := hpack8.2
-  have hphi := hpart1.1
-  have hpart2 := hpart1.2
-  have hHI := hpart2.1
-  have hpart3 := hpart2.2
-  have hcanK := hpart3.1
-  have hpart4 := hpart3.2
-  have hδF := hpart4.1
-  have hpart5 := hpart4.2
-  have hacc := hpart5.1
-  have hpart6 := hpart5.2
-  have hrad := hpart6.1
-  have hpart7 := hpart6.2
-  have hord := hpart7.1
-  have hpart8 := hpart7.2
-  have hscaleK := hpart8.1
-  have hpart9 := hpart8.2
-  have hbirthA := hpart9.1
-  have hpart10 := hpart9.2
-  have hpinchK0 := hpart10.1
-  have hpart11 := hpart10.2
-  have hpinchF := hpart11.1
-  have hpart12 := hpart11.2
-  have hslabK := hpart12.1
-  have hpart13 := hpart12.2
-  have hderF := hpart13.1
-  have hpart14 := hpart13.2
-  have hT₀a := hpart14.1
-  have hpart15 := hpart14.2
-  have hnotK := hpart15.1
-  have hpart16 := hpart15.2
-  obtain ⟨κd, hκd, hvolK⟩ := hpart16.1
-  have hpart17 := hpart16.2
-  obtain ⟨aP, haP, hpinL⟩ := hpart17.1
-  have hpart18 := hpart17.2
-  have hdistQ := hpart18.1
-  have hpart19 := hpart18.2
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hpart19.1
-  have hpart20 := hpart19.2
-  have hclosG := hpart20.1
-  have hclosGF := hpart20.2
+  obtain ⟨hphi, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK,
+    hderF, hT₀a, hnotK, ⟨κd, hκd, hvolK⟩, ⟨aP, haP, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩,
+    hclosG, hclosGF⟩ := hpack8.2
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, (n : ℝ) + 1 < R n := hlt
@@ -1209,47 +1171,9 @@ theorem false_of_jointPrefixV_finalRerun8_no
   refine Exists.elim hpack6 (fun recordsK hpack7 => ?_)
   refine Exists.elim hpack7 (fun a₀ hpack8 => ?_)
   obtain ⟨recordsF⟩ := hpack8.1
-  have hpart1 := hpack8.2
-  have hphi := hpart1.1
-  have hpart2 := hpart1.2
-  have hHI := hpart2.1
-  have hpart3 := hpart2.2
-  have hcanK := hpart3.1
-  have hpart4 := hpart3.2
-  have hδF := hpart4.1
-  have hpart5 := hpart4.2
-  have hacc := hpart5.1
-  have hpart6 := hpart5.2
-  have hrad := hpart6.1
-  have hpart7 := hpart6.2
-  have hord := hpart7.1
-  have hpart8 := hpart7.2
-  have hscaleK := hpart8.1
-  have hpart9 := hpart8.2
-  have hbirthA := hpart9.1
-  have hpart10 := hpart9.2
-  have hpinchK0 := hpart10.1
-  have hpart11 := hpart10.2
-  have hpinchF := hpart11.1
-  have hpart12 := hpart11.2
-  have hslabK := hpart12.1
-  have hpart13 := hpart12.2
-  have hderF := hpart13.1
-  have hpart14 := hpart13.2
-  have hT₀a := hpart14.1
-  have hpart15 := hpart14.2
-  have hnotK := hpart15.1
-  have hpart16 := hpart15.2
-  obtain ⟨κd, hκd, hvolK⟩ := hpart16.1
-  have hpart17 := hpart16.2
-  obtain ⟨aP, haP, hpinL⟩ := hpart17.1
-  have hpart18 := hpart17.2
-  have hdistQ := hpart18.1
-  have hpart19 := hpart18.2
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hpart19.1
-  have hpart20 := hpart19.2
-  have hclosG := hpart20.1
-  have hclosGF := hpart20.2
+  obtain ⟨hphi, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK,
+    hderF, hT₀a, hnotK, ⟨κd, hκd, hvolK⟩, ⟨aP, haP, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩,
+    hclosG, hclosGF⟩ := hpack8.2
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, (n : ℝ) + 1 < R n := hlt
