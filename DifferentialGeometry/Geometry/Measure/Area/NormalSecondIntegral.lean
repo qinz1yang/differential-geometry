@@ -14,6 +14,9 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 @[expose] public section
 
 set_option autoImplicit false
+
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
@@ -127,7 +130,7 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
   intro gD μ hmean φ hφ hφc X hX hXc hvelocity b hb J L
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x =>
-    (LeviCivita g).toFun X x (X x)
+    (leviCivitaConnection g).toFun X x (X x)
   let T : D → ℝ := fun q => ∑ i : Fin 2,
     g.inner (U q)
       (sourceSectionCovariantDerivative g U (fun p => A (U p)) q (b q i))
@@ -146,7 +149,7 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     let P : Fin 2 → EuclideanSpace ℝ (Fin 3) := fun i =>
       mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U q (b q i)
     let C : ℝ := ∑ i : Fin 2, B
-      ((riemannOp (LeviCivita g) (U q)) (ν q) (P i) (P i)) (ν q)
+      ((riemannOp (leviCivitaConnection g) (U q)) (ν q) (P i) (P i)) (ν q)
     let S : ℝ := ∑ i : Fin 2, ∑ j : Fin 2,
       B (II (b q i) (b q j)) (II (b q i) (b q j))
     have hnormalMean : (∑ i : Fin 2, B (ν q) (II (b q i) (b q i))) = 0 := by
@@ -190,7 +193,7 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     intro q hq hφq
     have hXq : X (U q) = 0 := by rw [hXsource q, hφq, zero_smul]
     apply hq
-    change (LeviCivita g).toFun X (U q) (X (U q)) = 0
+    change (leviCivitaConnection g).toFun X (U q) (X (U q)) = 0
     rw [hXq, map_zero]
   have hacc := integral_tangential_trace_eq_zero_of_zero_mean_curvature
     (E := EuclideanSpace ℝ (Fin 3)) D g U hUD hiD hmean A

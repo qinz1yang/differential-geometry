@@ -22,6 +22,8 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicCusp
 
 theorem torus_metricRm04_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
@@ -42,13 +44,14 @@ theorem torus_metricRm04_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
 
 theorem torus_riemannOp_eq_zero (C : HyperbolicCusp) (p : Topology.Torus)
     (X Y Z : TangentSpace torusModel p) :
-    riemannOp (LeviCivita C.torusMetric) p X Y Z = 0 := by
-  let W := riemannOp (LeviCivita C.torusMetric) p X Y Z
+    riemannOp (leviCivitaConnection C.torusMetric) p X Y Z = 0 := by
+  let W := riemannOp (leviCivitaConnection C.torusMetric) p X Y Z
   have hz := C.torus_metricRm04_eq_zero p X Y Z W
   rw [CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp] at hz
-  change C.torusMetric.inner p W W = 0 at hz
+  have hz' : C.torusMetric.inner p W W = 0 := by
+    simpa only [W, LeviCivita_eq_leviCivitaConnection] using hz
   by_contra hW
-  exact (ne_of_gt (C.torusMetric.pos p W hW)) hz
+  exact (ne_of_gt (C.torusMetric.pos p W hW)) hz'
 
 theorem torus_hasEuclideanUniversalCover (C : HyperbolicCusp) :
     Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover C.torusMetric := by

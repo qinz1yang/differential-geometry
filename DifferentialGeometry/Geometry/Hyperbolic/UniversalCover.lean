@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open scoped Manifold ContDiff Bundle
@@ -33,7 +35,7 @@ theorem normalized_lifted_riemannOp [Inhabited M] [LocallyPathConnectedSpace M]
         κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
     (x : UniversalCover M) (X Y Z : TangentSpace I x) :
     let ĝ := UniversalCover.liftedMetric (I := I) (scaleMetric (-κ) (neg_pos.mpr hκ) g)
-    Curvature.riemannOp (Connection.LeviCivita ĝ) x X Y Z =
+    Curvature.riemannOp (Connection.leviCivitaConnection ĝ) x X Y Z =
       (-1 : ℝ) • (ĝ.inner x Y Z • X - ĝ.inner x X Z • Y) := by
   let ĝ := UniversalCover.liftedMetric (I := I) (scaleMetric (-κ) (neg_pos.mpr hκ) g)
   apply Curvature.riemannOp_of_rm ĝ x (-1)

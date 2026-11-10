@@ -999,13 +999,14 @@ private lemma chartE_covDerivAt (g : SmoothRiemannianMetric I M) (p : M)
     {σ : Π x : M, TangentSpace I x} {y : M}
     (hy : y ∈ chartLeviCivitaGoodSet (I := I) p)
     (hσ : MDiffAt (T% σ) y) (v : TangentSpace I y) :
-    trivToE (I := I) p y ((LeviCivita (I := I) g).toFun σ y v) =
+    trivToE (I := I) p y ((leviCivitaConnection (I := I) g).toFun σ y v) =
       fderiv ℝ (chartESectionRepr (I := I) p σ ∘ (extChartAt I p).symm)
           (extChartAt I p y) (trivToE (I := I) p y v) +
         chartChristoffelContraction (I := I) g p (trivToE (I := I) p y v)
           (chartESectionRepr (I := I) p σ y) (extChartAt I p y) := by
   classical
-  have h1 := LeviCivita_chart_apply (I := I) g p hy hσ v
+  have h1 := (LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (LeviCivita_chart_apply (I := I) g p hy hσ v)
   have h2 := chartLeviCivita_apply (I := I) g p σ hy v
   have hc := correction_eq_contr (I := I) g p y (chartESectionRepr (I := I) p σ y) v
   rw [h1, h2]
@@ -1023,7 +1024,7 @@ theorem covDeriv_center_eq_zero_of_chartODE
         (deriv (chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • X))) t)
         (chartESectionRepr (I := I) p σ (expMap (I := I) g p (t • X)))
         (chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • X)) t)) t) :
-    (LeviCivita (I := I) g).toFun σ p X = 0 := by
+    (leviCivitaConnection (I := I) g).toFun σ p X = 0 := by
   classical
   set x : ℝ → E := fun t => chartCurve (I := I) p
     (fun s : ℝ => expMap (I := I) g p (s • X)) t with hx
@@ -1105,10 +1106,10 @@ theorem covDeriv_center_eq_zero_of_chartODE
     hchain.unique hODE0
   have hchart := chartE_covDerivAt (I := I) g p (σ := σ)
     (self_mem_chartLeviCivitaGoodSet (I := I) p) hσ X
-  have hzero : trivToE (I := I) p p ((LeviCivita (I := I) g).toFun σ p X) = 0 := by
+  have hzero : trivToE (I := I) p p ((leviCivitaConnection (I := I) g).toFun σ p X) = 0 := by
     rw [hchart, trivToE_self_eq, heq]
     abel
-  rw [← (trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hbase ((LeviCivita (I := I) g).toFun σ p X),
+  rw [← (trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hbase ((leviCivitaConnection (I := I) g).toFun σ p X),
     hzero, map_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] in
@@ -1144,8 +1145,8 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
           (deriv (chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • Y))) t)
           (chartESectionRepr (I := I) p σ (expMap (I := I) g p (t • Y)))
           (chartCurve (I := I) p (fun s : ℝ => expMap (I := I) g p (s • Y)) t)) t) :
-    (LeviCivita (I := I) g).toFun
-      (fun y : M => (LeviCivita (I := I) g).toFun σ y
+    (leviCivitaConnection (I := I) g).toFun
+      (fun y : M => (leviCivitaConnection (I := I) g).toFun σ y
         (coordExtensionTangent (I := I) p w y)) p X = 0 := by
   classical
   have hfirstAll : ∀ v : E,
@@ -1163,18 +1164,18 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
         (trivFromE (I := I) p p v)
     have hzero := covDeriv_center_eq_zero_of_chartODE (I := I) g p σ hd_norm hσmd
       (hODE (d • trivFromE (I := I) p p v) hd_norm)
-    have hlin : (LeviCivita (I := I) g).toFun σ p (d • trivFromE (I := I) p p v) =
-        d • (LeviCivita (I := I) g).toFun σ p (trivFromE (I := I) p p v) :=
+    have hlin : (leviCivitaConnection (I := I) g).toFun σ p (d • trivFromE (I := I) p p v) =
+        d • (leviCivitaConnection (I := I) g).toFun σ p (trivFromE (I := I) p p v) :=
       map_smul _ d _
     rw [hlin] at hzero
-    have hzero' : (LeviCivita (I := I) g).toFun σ p (trivFromE (I := I) p p v) = 0 :=
+    have hzero' : (leviCivitaConnection (I := I) g).toFun σ p (trivFromE (I := I) p p v) = 0 :=
       (smul_eq_zero.mp hzero).resolve_left (ne_of_gt hd_pos)
     have hchart := chartE_covDerivAt (I := I) g p (σ := σ)
       (self_mem_chartLeviCivitaGoodSet (I := I) p) hσmd (trivFromE (I := I) p p v)
     rw [hzero', map_zero, (trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hbase v] at hchart
     exact hchart.symm
   set W' : Π y : M, TangentSpace I y := fun y =>
-    (LeviCivita (I := I) g).toFun σ y (coordExtensionTangent (I := I) p w y) with hW'
+    (leviCivitaConnection (I := I) g).toFun σ y (coordExtensionTangent (I := I) p w y) with hW'
   set v₀ : E := tangentCoord (I := I) p w with hv₀
   set γ : ℝ → M := fun s => expMap (I := I) g p (s • X) with hγ
   set f : E → E := chartESectionRepr (I := I) p σ ∘ (extChartAt I p).symm with hf
@@ -1239,7 +1240,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
           (by exact WithTop.coe_le_coe.2 (le_top : (1 : ℕ∞) ≤ (⊤ : ℕ∞)))
       exact hbase.mono (fun y hy => hy.2)
     have hW'V : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (1 : WithTop ℕ∞) (T% W') V := by
-      simpa [W', hW', LeviCivita] using (hcovσ.clm_bundle_apply hDaV)
+      simpa [W', hW', leviCivitaConnection] using (hcovσ.clm_bundle_apply hDaV)
     have hW'at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (1 : WithTop ℕ∞) (T% W') p := by
       exact (hW'V p hpV).contMDiffAt (hV_open.mem_nhds hpV)
     exact hW'at.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
@@ -1354,15 +1355,15 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
   have hbridge := covDerivAlong_eq_leviCivita_of_eventuallyEq (I := I) g γ 0
     (hγ2.of_le (by norm_num)) (by simpa [hγ0] using hmdW') (hV := by rfl)
   have hb : covDerivAlong (I := I) g γ (fun s => W' (γ s)) 0 =
-      (LeviCivita (I := I) g).toFun W' p (c • w) := by
+      (leviCivitaConnection (I := I) g).toFun W' p (c • w) := by
     rw [hbridge]
     rw [hγ0]
     have hvel : mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) = c • w := by
       rw [hγvelocity, hXw]
-    change (LeviCivita (I := I) g).toFun W' p (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) =
-      (LeviCivita (I := I) g).toFun W' p (c • w)
+    change (leviCivitaConnection (I := I) g).toFun W' p (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) =
+      (leviCivitaConnection (I := I) g).toFun W' p (c • w)
     rw [hvel]
-  have hmain : (LeviCivita (I := I) g).toFun W' p (c • w) = 0 := by
+  have hmain : (leviCivitaConnection (I := I) g).toFun W' p (c • w) = 0 := by
     rw [← hb]
     exact hpar
   simpa [hW', hXw, coordExtensionTangent_self] using hmain

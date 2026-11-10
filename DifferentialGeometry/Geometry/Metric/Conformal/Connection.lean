@@ -41,7 +41,7 @@ private theorem mfderiv_exp_two_mul_apply
 private theorem metricCovDeriv_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    metricCovDeriv (conformalMetric g u) (LeviCivita g) X Y Z x =
+    metricCovDeriv (conformalMetric g u) (leviCivitaConnection g) X Y Z x =
       2 * Real.exp (2 * u x) * mvfderiv I (u : M → Real) x (X x) *
         g.inner x (Y x) (Z x) := by
   have hcoeff : ContMDiff I 𝓘(Real) ∞ (fun y : M => Real.exp (2 * u y)) :=
@@ -56,6 +56,7 @@ private theorem metricCovDeriv_conformalMetric
   rw [mvfderiv_mul_at (X x) (hcoeff.mdifferentiableAt (by simp))
     (hpair.mdifferentiableAt (by simp))]
   change mvfderiv I (fun y => g.inner y (Y y) (Z y)) x (X x) = _ at hm
+  simp only [LeviCivita_eq_leviCivitaConnection] at hm
   rw [mfderiv_exp_two_mul_apply, hm]
   ring
 
@@ -75,6 +76,7 @@ theorem connectionDifference_conformalMetric
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x z
   have hk := connectionDifference_koszul (conformalMetric g u) g
     (x := x) X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
+  simp only [LeviCivita_eq_leviCivitaConnection] at hk
   rw [metricCovDeriv_conformalMetric, metricCovDeriv_conformalMetric,
     metricCovDeriv_conformalMetric, hX, hY, hZ] at hk
   simp only [conformalMetric_inner, map_sub, map_add, map_smul, sub_apply,
@@ -86,13 +88,14 @@ theorem LeviCivita_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     {Y : (x : M) → TangentSpace I x} {x : M} (hY : MDiffAt (T% Y) x)
     (v : TangentSpace I x) :
-    LeviCivita (conformalMetric g u) Y x v = LeviCivita g Y x v +
+    leviCivitaConnection (conformalMetric g u) Y x v = leviCivitaConnection g Y x v +
       mvfderiv I (u : M → Real) x v • Y x + mvfderiv I (u : M → Real) x (Y x) • v -
         g.inner x v (Y x) • gradientFun g u x := by
   have h := connectionDifference_conformalMetric g u x v (Y x)
   rw [RicciFlow.DeTurck.connectionDifference_apply _ _ hY] at h
+  simp only [LeviCivita_eq_leviCivitaConnection] at h
   calc
-    _ = LeviCivita g Y x v +
+    _ = leviCivitaConnection g Y x v +
         (mvfderiv I (u : M → Real) x v • Y x +
           mvfderiv I (u : M → Real) x (Y x) • v -
           g.inner x v (Y x) • gradientFun g u x) := by

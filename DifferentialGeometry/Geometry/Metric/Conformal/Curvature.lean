@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 set_option autoImplicit false
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -28,10 +30,10 @@ variable [T2Space M] [BoundarylessManifold I M]
 theorem covDerivDiff_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    covDerivDiff (LeviCivita g) (LeviCivita (conformalMetric g u)) X Y Z x =
-      g.inner x (LeviCivita g (gradientFun g u) x (X x)) (Y x) • Z x +
-      g.inner x (LeviCivita g (gradientFun g u) x (X x)) (Z x) • Y x -
-      g.inner x (Y x) (Z x) • LeviCivita g (gradientFun g u) x (X x) := by
+    covDerivDiff (leviCivitaConnection g) (leviCivitaConnection (conformalMetric g u)) X Y Z x =
+      g.inner x (leviCivitaConnection g (gradientFun g u) x (X x)) (Y x) • Z x +
+      g.inner x (leviCivitaConnection g (gradientFun g u) x (X x)) (Z x) • Y x -
+      g.inner x (Y x) (Z x) • leviCivitaConnection g (gradientFun g u) x (X x) := by
   let G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨gradientFun g u, gradientFun_smooth g u.contMDiff⟩
   let a : M → Real := fun y => g.inner y (G y) (Y y)
@@ -43,7 +45,7 @@ theorem covDerivDiff_conformalMetric
     (contMDiff_g_inner_of_smooth_sections g G Z).mdifferentiableAt (by simp)
   have hc : MDiffAt c x :=
     (contMDiff_g_inner_of_smooth_sections g Y Z).neg.mdifferentiableAt (by simp)
-  have hdiff : diffSec (LeviCivita g) (LeviCivita (conformalMetric g u)) Y Z =
+  have hdiff : diffSec (leviCivitaConnection g) (leviCivitaConnection (conformalMetric g u)) Y Z =
       a • (Z : (y : M) → TangentSpace I y) +
       b • (Y : (y : M) → TangentSpace I y) + c • G := by
     funext y
@@ -53,19 +55,19 @@ theorem covDerivDiff_conformalMetric
       g.inner y (gradientFun g u y) (Z y) • Y y +
       (-g.inner y (Y y) (Z y)) • gradientFun g u y
     rw [inner_gradientFun, inner_gradientFun, neg_smul, sub_eq_add_neg]
-  have hderiv : LeviCivita g
-      (diffSec (LeviCivita g) (LeviCivita (conformalMetric g u)) Y Z) x =
-      a x • LeviCivita g Z x + (mvfderiv I a x).smulRight (Z x) +
-      (b x • LeviCivita g Y x + (mvfderiv I b x).smulRight (Y x)) +
-      (c x • LeviCivita g G x + (mvfderiv I c x).smulRight (G x)) := by
-    rw [hdiff, (LeviCivita g).isCovariantDerivativeOnUniv.add
+  have hderiv : leviCivitaConnection g
+      (diffSec (leviCivitaConnection g) (leviCivitaConnection (conformalMetric g u)) Y Z) x =
+      a x • leviCivitaConnection g Z x + (mvfderiv I a x).smulRight (Z x) +
+      (b x • leviCivitaConnection g Y x + (mvfderiv I b x).smulRight (Y x)) +
+      (c x • leviCivitaConnection g G x + (mvfderiv I c x).smulRight (G x)) := by
+    rw [hdiff, (leviCivitaConnection g).isCovariantDerivativeOnUniv.add
       (mdifferentiableAt_add_section (ha.smul_section Z.mdifferentiableAt)
         (hb.smul_section Y.mdifferentiableAt)) (hc.smul_section G.mdifferentiableAt),
-      (LeviCivita g).isCovariantDerivativeOnUniv.add
+      (leviCivitaConnection g).isCovariantDerivativeOnUniv.add
         (ha.smul_section Z.mdifferentiableAt) (hb.smul_section Y.mdifferentiableAt),
-      (LeviCivita g).isCovariantDerivativeOnUniv.leibniz Z.mdifferentiableAt ha,
-      (LeviCivita g).isCovariantDerivativeOnUniv.leibniz Y.mdifferentiableAt hb,
-      (LeviCivita g).isCovariantDerivativeOnUniv.leibniz G.mdifferentiableAt hc]
+      (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz Z.mdifferentiableAt ha,
+      (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz Y.mdifferentiableAt hb,
+      (leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz G.mdifferentiableAt hc]
   have hda := (LeviCivita_isMetricCompatible g).apply
     (x := x) G.mdifferentiableAt Y.mdifferentiableAt (X x)
   have hdb := (LeviCivita_isMetricCompatible g).apply
@@ -75,18 +77,19 @@ theorem covDerivDiff_conformalMetric
   change mvfderiv I a x (X x) = _ at hda
   change mvfderiv I b x (X x) = _ at hdb
   have hdc' : mvfderiv I c x (X x) =
-      -(g.inner x (LeviCivita g Y x (X x)) (Z x) +
-        g.inner x (Y x) (LeviCivita g Z x (X x))) := by
+      -(g.inner x (leviCivitaConnection g Y x (X x)) (Z x) +
+        g.inner x (Y x) (leviCivitaConnection g Z x (X x))) := by
     change mvfderiv I (fun y => -g.inner y (Y y) (Z y)) x (X x) = _
     rw [show (fun y => -g.inner y (Y y) (Z y)) =
       -(fun y => g.inner y (Y y) (Z y)) from rfl, mvfderiv_neg, neg_apply]
     exact congrArg Neg.neg hdc
+  simp only [LeviCivita_eq_leviCivitaConnection] at hda hdb
   unfold covDerivDiff
   rw [hderiv]
   change _ - RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
-      (Z x) (covApply (LeviCivita g) X Y x) -
+      (Z x) (covApply (leviCivitaConnection g) X Y x) -
       RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
-      (covApply (LeviCivita g) X Z x) (Y x) = _
+      (covApply (leviCivitaConnection g) X Z x) (Y x) = _
   rw [connectionDifference_conformalMetric, connectionDifference_conformalMetric]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply]
   rw [hda, hdb, hdc']
@@ -121,8 +124,8 @@ private theorem connectionDifference_quadratic_conformalMetric
 private theorem inner_LeviCivita_gradientFun_symm
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    g.inner x (LeviCivita g (gradientFun g u) x (X x)) (Y x) =
-      g.inner x (LeviCivita g (gradientFun g u) x (Y x)) (X x) := by
+    g.inner x (leviCivitaConnection g (gradientFun g u) x (X x)) (Y x) =
+      g.inner x (leviCivitaConnection g (gradientFun g u) x (Y x)) (X x) := by
   let : CompleteSpace E := FiniteDimensional.complete Real E
   have hgrad := gradientFun_mdiffAt g u.contMDiff x
   have hxy := (LeviCivita_isMetricCompatible g).apply
@@ -136,24 +139,25 @@ private theorem inner_LeviCivita_gradientFun_symm
     X.mdifferentiableAt Y.mdifferentiableAt
     (u.contMDiff.contMDiffAt.of_le (show (2 : WithTop ℕ∞) ≤ ∞ by norm_cast))
     ((I.isInteriorPoint_iff (x := x)).mp BoundarylessManifold.isInteriorPoint)
-  have ht := (CovariantDerivative.torsion_eq_zero_iff (LeviCivita g)).mp
+  have ht := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
     (LeviCivita_torsion_eq_zero g) (x := x) X.mdifferentiableAt Y.mdifferentiableAt
-  change LeviCivita g Y x (X x) - LeviCivita g X x (Y x) =
+  change leviCivitaConnection g Y x (X x) - leviCivitaConnection g X x (Y x) =
     VectorField.mlieBracket I X Y x at ht
   rw [← ht, map_sub] at hbr
   change mvfderiv I (fun y => mvfderiv I (u : M → Real) y (Y y)) x (X x) = _ at hxy
   change mvfderiv I (fun y => mvfderiv I (u : M → Real) y (X y)) x (Y x) = _ at hyx
+  simp only [LeviCivita_eq_leviCivitaConnection] at hxy hyx
   linarith
 
 theorem riemannOp_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (x : M) (v w z : TangentSpace I x) :
-    riemannOp (LeviCivita (conformalMetric g u)) x v w z =
-      riemannOp (LeviCivita g) x v w z +
-      g.inner x (LeviCivita g (gradientFun g u) x v) z • w -
-      g.inner x (LeviCivita g (gradientFun g u) x w) z • v -
-      g.inner x w z • LeviCivita g (gradientFun g u) x v +
-      g.inner x v z • LeviCivita g (gradientFun g u) x w +
+    riemannOp (leviCivitaConnection (conformalMetric g u)) x v w z =
+      riemannOp (leviCivitaConnection g) x v w z +
+      g.inner x (leviCivitaConnection g (gradientFun g u) x v) z • w -
+      g.inner x (leviCivitaConnection g (gradientFun g u) x w) z • v -
+      g.inner x w z • leviCivitaConnection g (gradientFun g u) x v +
+      g.inner x v z • leviCivitaConnection g (gradientFun g u) x w +
       (mvfderiv I (u : M → Real) x w * mvfderiv I (u : M → Real) x z -
         normGradSqFun g u x * g.inner x w z) • v -
       (mvfderiv I (u : M → Real) x v * mvfderiv I (u : M → Real) x z -
@@ -167,19 +171,19 @@ theorem riemannOp_conformalMetric
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x w
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (n := (⊤ : ℕ∞)) (F := E) (V := TangentSpace I) x z
-  have h := riemannSec_difference (LeviCivita g) (LeviCivita (conformalMetric g u))
+  have h := riemannSec_difference (leviCivitaConnection g) (leviCivitaConnection (conformalMetric g u))
     X.contMDiff Y.contMDiff Z.contMDiff (LeviCivita_torsion_eq_zero g) x
   rw [covDerivDiff_conformalMetric, covDerivDiff_conformalMetric] at h
-  change riemannSec (LeviCivita (conformalMetric g u)) X Y Z x =
-    riemannSec (LeviCivita g) X Y Z x + _ +
+  change riemannSec (leviCivitaConnection (conformalMetric g u)) X Y Z x =
+    riemannSec (leviCivitaConnection g) X Y Z x + _ +
       (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
         (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x (Z x) (Y x)) (X x) -
       RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x
         (RicciFlow.DeTurck.connectionDifference (conformalMetric g u) g x (Z x) (X x)) (Y x)) at h
   rw [connectionDifference_quadratic_conformalMetric] at h
-  rw [← riemannOp_apply_smooth (cov := LeviCivita (conformalMetric g u))
+  rw [← riemannOp_apply_smooth (cov := leviCivitaConnection (conformalMetric g u))
     X.contMDiff Y.contMDiff Z.contMDiff,
-    ← riemannOp_apply_smooth (cov := LeviCivita g) X.contMDiff Y.contMDiff Z.contMDiff,
+    ← riemannOp_apply_smooth (cov := leviCivitaConnection g) X.contMDiff Y.contMDiff Z.contMDiff,
     hX, hY, hZ] at h
   have hsymm := inner_LeviCivita_gradientFun_symm g u X Y x
   rw [hX, hY] at hsymm
@@ -191,12 +195,12 @@ theorem ricciTensor_conformalMetric
     (x : M) (v w : TangentSpace I x) :
     ricciTensor (conformalMetric g u) x v w = ricciTensor g x v w -
       ((Module.finrank Real E : Real) - 2) *
-        g.inner x (LeviCivita g (gradientFun g u) x v) w -
-      laplacian (LeviCivita g) g u x * g.inner x v w +
+        g.inner x (leviCivitaConnection g (gradientFun g u) x v) w -
+      laplacian (leviCivitaConnection g) g u x * g.inner x v w +
       ((Module.finrank Real E : Real) - 2) *
         (mvfderiv I (u : M → Real) x v * mvfderiv I (u : M → Real) x w -
           normGradSqFun g u x * g.inner x v w) := by
-  let A := (LeviCivita g (gradientFun g u) x).toLinearMap
+  let A := (leviCivitaConnection g (gradientFun g u) x).toLinearMap
   let α := (mvfderiv I (u : M → Real) x).toLinearMap
   let β := (g.inner x w).toLinearMap
   let q := normGradSqFun g u x
@@ -207,26 +211,27 @@ theorem ricciTensor_conformalMetric
       (α w • α - q • β).smulRight v +
       (g.inner x v w • α - α v • β).smulRight (gradientFun g u x) := by
     ext t
-    change riemannOp (LeviCivita (conformalMetric g u)) x t v w = _
+    change riemannOp (leviCivitaConnection (conformalMetric g u)) x t v w = _
     rw [riemannOp_conformalMetric]
     simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
       LinearMap.smulRight_apply, LinearMap.comp_apply, LinearMap.id_apply, smul_eq_mul,
       ricciEndo_apply]
+    simp only [LeviCivita_eq_leviCivitaConnection]
     dsimp [A, α, β, q]
-    rw [g.symm x w (LeviCivita g (gradientFun g u) x t), g.symm x w t,
+    rw [g.symm x w (leviCivitaConnection g (gradientFun g u) x t), g.symm x w t,
       mul_comm (mvfderiv I (u : M → Real) x w) (mvfderiv I (u : M → Real) x t),
       mul_comm (g.inner x v w) (mvfderiv I (u : M → Real) x t)]
   rw [ricciTensor_apply, hendo]
   simp only [map_add, map_sub, map_smul, LinearMap.trace_smulRight,
     LinearMap.trace_id, smul_eq_mul]
   dsimp [A, α, β, q, LinearMap.comp_apply]
-  rw [g.symm x w (LeviCivita g (gradientFun g u) x v),
+  rw [g.symm x w (leviCivitaConnection g (gradientFun g u) x v),
     g.symm x w v, g.symm x w (gradientFun g u x), inner_gradientFun]
   rw [show mvfderiv I (u : M → Real) x (gradientFun g u x) = normGradSqFun g u x from
     (inner_gradientFun g u x (gradientFun g u x)).symm]
   change _ = LinearMap.trace Real (TangentSpace I x) (ricciEndo g x v w) -
     _ * _ - LinearMap.trace Real (TangentSpace I x)
-      (LeviCivita g (gradientFun g u) x).toLinearMap * _ + _
+      (leviCivitaConnection g (gradientFun g u) x).toLinearMap * _ + _
   rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl]
   dsimp [normGradSqFun, gradientFun]
   ring
@@ -235,7 +240,7 @@ theorem scalarCurv_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) (x : M) :
     scalarCurv (conformalMetric g u) x = Real.exp (-(2 * u x)) *
       (scalarCurv g x - 2 * ((Module.finrank Real E : Real) - 1) *
-        laplacian (LeviCivita g) g u x -
+        laplacian (leviCivitaConnection g) g u x -
       ((Module.finrank Real E : Real) - 1) * ((Module.finrank Real E : Real) - 2) *
         normGradSqFun g u x) := by
   classical
@@ -244,7 +249,7 @@ theorem scalarCurv_conformalMetric
     let : Subsingleton (TangentSpace I x) := Module.finrank_zero_iff.1 htang
     let : IsEmpty (Fin (Module.finrank Real E)) := by rw [hn]; infer_instance
     have hgrad : gradFun g u x = 0 := Subsingleton.elim _ _
-    have hcov : (LeviCivita g (gradientFun g u) x).toLinearMap = 0 := Subsingleton.elim _ _
+    have hcov : (leviCivitaConnection g (gradientFun g u) x).toLinearMap = 0 := Subsingleton.elim _ _
     simp only [scalarCurv, Finset.univ_eq_empty, Finset.sum_empty, laplacian,
       divergence, hcov, map_zero, normGradSqFun, hgrad,
       sub_zero, mul_zero]
@@ -280,14 +285,14 @@ theorem scalarCurv_conformalMetric
   rw [← Finset.mul_sum]
   congr 1
   have htrace := trace_eq_ortho_sum g x
-    (LeviCivita g (gradientFun g u) x).toLinearMap B hB
+    (leviCivitaConnection g (gradientFun g u) x).toLinearMap B hB
   have hq := g_inner_eq_orthonormal_parseval_sum g x
     (gradientFun g u x) (gradientFun g u x) B hB
   simp_rw [inner_gradientFun, g.symm x (B _) (gradientFun g u x), inner_gradientFun] at hq
   rw [show mvfderiv I (u : M → Real) x (gradientFun g u x) = normGradSqFun g u x from
     (inner_gradientFun g u x (gradientFun g u x)).symm] at hq
-  change laplacian (LeviCivita g) g u x =
-    ∑ i, g.inner x (LeviCivita g (gradientFun g u) x (B i)) (B i) at htrace
+  change laplacian (leviCivitaConnection g) g u x =
+    ∑ i, g.inner x (leviCivitaConnection g (gradientFun g u) x (B i)) (B i) at htrace
   rw [scalarCurv_eq_orthonormal_trace g x B hB]
   simp_rw [ricciTensor_conformalMetric, hB]
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
@@ -299,7 +304,7 @@ theorem scalarCurv_conformalMetric_of_finrank_eq_two
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (hn : Module.finrank Real E = 2) (x : M) :
     scalarCurv (conformalMetric g u) x = Real.exp (-(2 * u x)) *
-      (scalarCurv g x - 2 * laplacian (LeviCivita g) g u x) := by
+      (scalarCurv g x - 2 * laplacian (leviCivitaConnection g) g u x) := by
   rw [scalarCurv_conformalMetric, hn]
   norm_num
 

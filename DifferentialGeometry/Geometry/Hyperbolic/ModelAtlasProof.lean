@@ -55,6 +55,8 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 set_option autoImplicit false
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open scoped Manifold ContDiff
@@ -74,7 +76,7 @@ private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
     (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,
       LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g q v w = κ)
     {q : M} (hq : q ∈ W) (X Y Z : TangentSpace I q) :
-    Curvature.riemannOp (Connection.LeviCivita g') q X Y Z =
+    Curvature.riemannOp (Connection.leviCivitaConnection g') q X Y Z =
       κ • (g'.inner q Y Z • X - g'.inner q X Z • Y) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
@@ -130,7 +132,7 @@ private theorem model_chart_of_complete_curvature_neg_one_on
     (g : SmoothRiemannianMetric I₃ M) (hg : RiemannianMetricComplete g)
     {W : Set M} (hW : IsOpen W) (p : M) (hp : p ∈ W)
     (hR : ∀ q ∈ W, ∀ X Y Z : TangentSpace I₃ q,
-      Curvature.riemannOp (Connection.LeviCivita g) q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g) q X Y Z =
         (-1 : ℝ) • (g.inner q Y Z • X - g.inner q X Z • Y)) :
     ∃ Φ : PartialDiffeomorph I₃ I₃ (Hyperboloid E₃) M ∞,
       p ∈ Φ.target ∧ (∀ y ∈ Φ.source, Φ y ∈ W) ∧
@@ -163,7 +165,7 @@ private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
   obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
     exists_riemannianMetricComplete_eqOn_of_isCompact g (isCompact_singleton (x := p))
   have hR (q : M) (hq : q ∈ W) (X Y Z : TangentSpace I₃ q) :
-      Curvature.riemannOp (Connection.LeviCivita g') q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g') q X Y Z =
         (-1 : ℝ) • (g'.inner q Y Z • X - g'.inner q X Z • Y) :=
     riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq g g' hW heq (-1)
       (fun z _ => hsec z) hq X Y Z

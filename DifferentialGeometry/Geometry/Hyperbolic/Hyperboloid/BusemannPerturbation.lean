@@ -60,7 +60,7 @@ private theorem connectionDifference_norm_le_of_metricCkENormOn
     (hsmall : CheegerGromovCompactness.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
     {x : M} (hx : x ∈ K) (v : TangentSpace I x) :
     let A := CovariantDerivative.difference
-      (Geometry.Connection.LeviCivita h) (Geometry.Connection.LeviCivita g) x v v
+      (Geometry.Connection.leviCivitaConnection h) (Geometry.Connection.leviCivitaConnection g) x v v
     Real.sqrt (g.inner x A A) ≤ (5 / 243 : ℝ) * g.inner x v v := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hlow (z : TangentSpace I x) : (9 / 10 : ℝ) * g.inner x z z ≤ h.inner x z z :=
@@ -139,7 +139,7 @@ private theorem hessFun_two_mul_log_time_sub_inner_bounds
   let g := (scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U
   let ρ := fun y : U => 2 * Real.log (y.val.time - inner ℝ (ξ : E) y.val.space)
   let A := CovariantDerivative.difference
-    (Geometry.Connection.LeviCivita h) (Geometry.Connection.LeviCivita g) x v v
+    (Geometry.Connection.leviCivitaConnection h) (Geometry.Connection.leviCivitaConnection g) x v v
   have hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ :=
     (contMDiff_const.mul (contMDiff_log_time_sub_inner ξ)).comp contMDiff_subtype_val
   have hbounds := quadratic_bounds_of_metricCkENormOn g h hsmall hx v

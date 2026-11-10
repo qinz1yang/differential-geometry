@@ -41,6 +41,8 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -105,8 +107,8 @@ theorem isJacobiAt_map_of_local_isometry
         (fun s => mfderiv I J f (γ s) (V s)) r)
       (EventuallyEq.refl _ _) hnat)
   have hcurv : ∀ u v w : TangentSpace I (γ t),
-      mfderiv I J f (γ t) (riemannOp (LeviCivita gP) (γ t) u v w) =
-        riemannOp (LeviCivita gN) (f (γ t))
+      mfderiv I J f (γ t) (riemannOp (leviCivitaConnection gP) (γ t) u v w) =
+        riemannOp (leviCivitaConnection gN) (f (γ t))
           (mfderiv I J f (γ t) u) (mfderiv I J f (γ t) v) (mfderiv I J f (γ t) w) := by
     intro u v w
     let : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -135,14 +137,15 @@ theorem isJacobiAt_map_of_local_isometry
     exact (mfderiv_comp_apply t ((hf (γ t)).mdifferentiableAt (by simp))
       (hγt.mdifferentiableAt (by simp)) (1 : ℝ)).symm
   have hcurvV : mfderiv I J f (γ t)
-      (riemannOp (LeviCivita gP) (γ t) (V t)
+      (riemannOp (leviCivitaConnection gP) (γ t) (V t)
         (curveVelocity γ t) (curveVelocity γ t)) =
-      riemannOp (LeviCivita gN) (f (γ t))
+      riemannOp (leviCivitaConnection gN) (f (γ t))
         (mfderiv I J f (γ t) (V t))
         (curveVelocity (fun s => f (γ s)) t)
         (curveVelocity (fun s => f (γ s)) t) := by
     simpa only [hvel] using hcurv (V t) (curveVelocity γ t) (curveVelocity γ t)
   have hmain := congrArg (fun z : TangentSpace I (γ t) => mfderiv I J f (γ t) z) hJacP
+  simp only [LeviCivita_eq_leviCivitaConnection] at hmain
   rw [map_add, hsecond', hcurvV, map_zero] at hmain
   exact hmain
 

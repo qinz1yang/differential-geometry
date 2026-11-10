@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 @[expose] public section
 
 set_option autoImplicit false
+
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle
 open scoped Manifold ContDiff
@@ -24,9 +27,13 @@ theorem exists_isCoveringMap_finiteVolumeModel (H : FiniteVolumeHyperbolicModel.
   let g := H.metric
   have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature g (-(1 / 4 : ℝ)) := H.curvature
   have hR : ∀ (x : H.Carrier) (v Y : TangentSpace (𝓡 3) x),
-      g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0 := by
+      g.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g) x v Y Y) v ≤ 0 := by
     intro x v Y
-    rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
+    have hcurv : riemannOp (leviCivitaConnection (I := 𝓡 3) g) x v Y Y =
+        (-(1 / 4 : ℝ)) • (g.inner x Y Y • v - g.inner x v Y • Y) := by
+      simpa only [LeviCivita_eq_leviCivitaConnection] using
+        DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y
+    rw [hcurv]
     simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
     have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v Y
     rw [g.symm x Y v]

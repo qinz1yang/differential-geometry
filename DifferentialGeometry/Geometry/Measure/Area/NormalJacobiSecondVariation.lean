@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingar
 @[expose] public section
 
 set_option autoImplicit false
+
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle Filter Manifold Set DifferentialGeometry
@@ -80,7 +83,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
           mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U z (b i)
         let II := secondFundamentalFormAmbientAt gD g (fun q : D => U q) z
         let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x =>
-          (LeviCivita g).toFun X x (X x)
+          (leviCivitaConnection g).toFun X x (X x)
         let DA : Fin 2 → TangentSpace (𝓡 3) (U z) := fun i =>
           sourceSectionCovariantDerivative g U (fun q => A (U q)) z (b i)
         HasDerivAt (deriv (fun t => riemannianAreaDensity g (Φ t ∘ U) z))
@@ -88,7 +91,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
             (gD.inner z (gradFun gD φ z) (gradFun gD φ z) -
               φ z ^ 2 *
                 ((∑ i : Fin 2, g.inner (U z)
-                    ((riemannOp (LeviCivita g) (U z)) (ν z) (P i) (P i)) (ν z)) +
+                    ((riemannOp (leviCivitaConnection g) (U z)) (ν z) (P i) (P i)) (ν z)) +
                   ∑ i : Fin 2, ∑ j : Fin 2,
                     g.inner (U z) (II (b i) (b j)) (II (b i) (b j))) +
               φ z ^ 2 * (∑ i : Fin 2, g.inner (U z) (ν z) (II (b i) (b i))) ^ 2 +
@@ -146,11 +149,11 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
   let T : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 3) := mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U z
   let DX : Fin 2 → EuclideanSpace ℝ (Fin 3) := fun i =>
     sourceSectionCovariantDerivative g U (fun q => X (U q)) z (b i)
-  let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x => (LeviCivita g).toFun X x (X x)
+  let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x => (leviCivitaConnection g).toFun X x (X x)
   let DA : Fin 2 → EuclideanSpace ℝ (Fin 3) := fun i =>
     sourceSectionCovariantDerivative g U (fun q => A (U q)) z (b i)
   let C : ℝ := ∑ i : Fin 2, B
-    ((riemannOp (LeviCivita g) (U z)) (ν z) (T (b i)) (T (b i))) (ν z)
+    ((riemannOp (leviCivitaConnection g) (U z)) (ν z) (T (b i)) (T (b i))) (ν z)
   have henergy : (∑ i : Fin 2, B (DX i) (DX i)) =
       gD.inner z (gradFun gD φ z) (gradFun gD φ z) +
         φ z ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2, B (Q (b i) (b j)) (Q (b i) (b j)) :=

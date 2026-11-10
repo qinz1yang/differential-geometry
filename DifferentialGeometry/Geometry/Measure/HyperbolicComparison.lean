@@ -16,6 +16,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [SimplyConnectedSpace M]
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
@@ -26,7 +28,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem riemannianVolumeMeasure_ball_hyperbolicComparison
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (p : M)
     (hR : ∀ (q : M) (X Y Z : TangentSpace I q),
-      Curvature.riemannOp (Connection.LeviCivita g) q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g) q X Y Z =
         (-1 : ℝ) • (g.inner q Y Z • X - g.inner q X Z • Y)) :
     letI : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M

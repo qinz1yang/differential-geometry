@@ -279,6 +279,8 @@ end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Hyperboloid
 
+attribute [local instance] Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Geometry.Riemannian (isMetricNorm_of_riemannianBundle)
 open Geometry.Riemannian.Exponential (expMap expDomain expDomain_eq_univ_of_completeSpace
   expMap_eq_expMapIntrinsic contMDiffAt_expMap injective_mfderiv_expMap_of_curvature_upper_bound)
@@ -290,12 +292,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem inner_riemannOp_self_nonpos (x : Hyperboloid E)
     (v w : TangentSpace 𝓘(ℝ, E) x) :
     riemannianMetric.inner x
-      (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita riemannianMetric) x v w w) v ≤ 0 := by
+      (Geometry.Curvature.riemannOp (Geometry.Connection.leviCivitaConnection riemannianMetric) x v w w) v ≤ 0 := by
   have hden := Geometry.Riemannian.sectionalCurvatureDenominator_nonneg riemannianMetric x v w
   rw [Geometry.Riemannian.sectionalCurvatureDenominator_def] at hden
   calc
     riemannianMetric.inner x
-        (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita riemannianMetric) x v w w) v =
+        (Geometry.Curvature.riemannOp (Geometry.Connection.leviCivitaConnection riemannianMetric) x v w w) v =
         Geometry.Curvature.metricRm04StandardAt riemannianMetric x v w w v := by
       rw [Geometry.Curvature.eq_inner]
       exact riemannianMetric.symm x _ _

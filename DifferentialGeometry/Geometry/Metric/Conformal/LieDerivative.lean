@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry
 
 open Bundle
-open Connection (LeviCivita)
+open Connection (leviCivitaConnection)
 open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
 open scoped Manifold ContDiff
 
@@ -32,16 +32,17 @@ private theorem lieDerivMetric_apply_sections
         g.inner x (Y x) (VectorField.mlieBracket I X Z x) := by
   have hm := (Connection.LeviCivita_isMetricCompatible g).apply
     (x := x) Y.mdifferentiableAt Z.mdifferentiableAt (X x)
-  have hY := (CovariantDerivative.torsion_eq_zero_iff (LeviCivita g)).mp
+  have hY := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
     (Connection.LeviCivita_torsion_eq_zero g)
     (x := x) X.mdifferentiableAt Y.mdifferentiableAt
-  have hZ := (CovariantDerivative.torsion_eq_zero_iff (LeviCivita g)).mp
+  have hZ := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
     (Connection.LeviCivita_torsion_eq_zero g)
     (x := x) X.mdifferentiableAt Z.mdifferentiableAt
   rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
   change tangentSectionAction X (fun y => g.inner y (Y y) (Z y)) x = _ at hm
+  simp only [Connection.LeviCivita_eq_leviCivitaConnection] at hm
   rw [hm, ← hY, ← hZ]
-  simp only [map_sub, sub_apply]
+  simp only [map_sub, sub_apply, Connection.LeviCivita_eq_leviCivitaConnection]
   ring
 
 omit [FiniteDimensional Real E] [T2Space M] [BoundarylessManifold I M] in

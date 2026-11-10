@@ -10,6 +10,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 set_option autoImplicit false
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open scoped Manifold ContDiff Bundle Topology
@@ -52,7 +54,7 @@ theorem exists_local_isometry_to_hyperboloid_of_curvature_neg_one
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     {W : Set M} (hW : IsOpen W) (p : M) (hp : p ∈ W)
     (hR : ∀ q ∈ W, ∀ X Y Z : TangentSpace I q,
-      Curvature.riemannOp (Connection.LeviCivita g) q X Y Z =
+      Curvature.riemannOp (Connection.leviCivitaConnection g) q X Y Z =
         (-1 : ℝ) • (g.inner q Y Z • X - g.inner q X Z • Y)) :
     ∃ Φ : PartialDiffeomorph I₃ I (Hyperboloid E₃) M ∞,
       p ∈ Φ.target ∧ (∀ y ∈ Φ.source, Φ y ∈ W) ∧

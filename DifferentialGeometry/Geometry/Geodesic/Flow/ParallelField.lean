@@ -32,7 +32,7 @@ theorem IsGeodesic.isMIntegralCurve_of_parallel
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hgamma : IsGeodesic g γ) (hcont : Continuous γ)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (hX : ∀ y : M, (LeviCivita g).toFun (fun z : M => X z) y = 0)
+    (hX : ∀ y : M, (leviCivitaConnection g).toFun (fun z : M => X z) y = 0)
     {t₀ : ℝ} (hinit : mfderiv 𝓘(ℝ, ℝ) I γ t₀ (1 : ℝ) = X (γ t₀)) :
     IsMIntegralCurve γ (fun y : M => X y) := by
   classical
@@ -69,7 +69,7 @@ theorem IsGeodesic.isMIntegralCurve_of_parallel
   have hVpar (t : ℝ) : covDerivAlong (I := I) g γ V t = 0 := by
     rw [covAlong_sec (I := I) g γ X t
       (hγ_smooth.mdifferentiableAt (by simp))]
-    change (LeviCivita (I := I) g).toFun (fun y : M ↦ X y) (γ t) _ = 0
+    change (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y) (γ t) _ = 0
     rw [hX (γ t)]
     rfl
   have hWpar (t : ℝ) : covDerivAlong (I := I) g γ W t = 0 := by

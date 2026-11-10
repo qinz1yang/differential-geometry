@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 @[expose] public section
 
 set_option autoImplicit false
+
 noncomputable section
 
 namespace DifferentialGeometry.Geometry
@@ -23,21 +24,29 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
+private theorem leviCivitaConnection_contMDiffCovariantDerivative_local
+    [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (Connection.leviCivitaConnection g) ∞ :=
+  (Connection.LeviCivita_eq_leviCivitaConnection (I := I) g) ▸
+    (Connection.LeviCivita_isContMDiff (I := I) g)
+
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative_local
+
 section Hessian
 variable [BoundarylessManifold I M]
 
 private theorem hessian_derivative_skew_of_covariantDerivative_eq_zero
     (g : SmoothRiemannianMetric I M)
     (X V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
-    (hV : LeviCivita g V x = 0) (hW : LeviCivita g W x = 0)
-    (hZ : LeviCivita g Z x = 0) :
-    LeviCivita g (fun y => (LeviCivita g).hessian (LeviCivita g) X y (W y) (Z y))
+    (hV : leviCivitaConnection g V x = 0) (hW : leviCivitaConnection g W x = 0)
+    (hZ : leviCivitaConnection g Z x = 0) :
+    leviCivitaConnection g (fun y => (leviCivitaConnection g).hessian (leviCivitaConnection g) X y (W y) (Z y))
         x (V x) -
-      LeviCivita g (fun y => (LeviCivita g).hessian (LeviCivita g) X y (V y) (Z y))
+      leviCivitaConnection g (fun y => (leviCivitaConnection g).hessian (leviCivitaConnection g) X y (V y) (Z y))
         x (W x) =
-      riemannOp (LeviCivita g) x (V x) (W x) (LeviCivita g X x (Z x)) -
-        LeviCivita g X x (riemannOp (LeviCivita g) x (V x) (W x) (Z x)) := by
-  let cov := LeviCivita g
+      riemannOp (leviCivitaConnection g) x (V x) (W x) (leviCivitaConnection g X x (Z x)) -
+        leviCivitaConnection g X x (riemannOp (leviCivitaConnection g) x (V x) (W x) (Z x)) := by
+  let cov := leviCivitaConnection g
   let D := HomConnectionGen.homBundleCovariantDerivativeGen
     I M E (TangentSpace I) E (TangentSpace I) cov cov
   have hcov : ContMDiffCovariantDerivative cov ∞ := inferInstance
@@ -86,25 +95,25 @@ private theorem hessian_derivative_skew_of_covariantDerivative_eq_zero
 private theorem hessian_skew
     (g : SmoothRiemannianMetric I M)
     (X V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    (LeviCivita g).hessian (LeviCivita g) X x (V x) (W x) -
-      (LeviCivita g).hessian (LeviCivita g) X x (W x) (V x) =
-      riemannOp (LeviCivita g) x (V x) (W x) (X x) := by
+    (leviCivitaConnection g).hessian (leviCivitaConnection g) X x (V x) (W x) -
+      (leviCivitaConnection g).hessian (leviCivitaConnection g) X x (W x) (V x) =
+      riemannOp (leviCivitaConnection g) x (V x) (W x) (X x) := by
   have hX2 : ContMDiffAt I (I.prod 𝓘(Real, E)) 2 (T% (X : (x : M) → TangentSpace I x)) x :=
     X.contMDiff.contMDiffAt.of_le (by norm_cast)
-  rw [(LeviCivita g).hessian_apply_of_contMDiffAt inferInstance (LeviCivita g)
+  rw [(leviCivitaConnection g).hessian_apply_of_contMDiffAt inferInstance (leviCivitaConnection g)
     hX2 W.mdifferentiableAt,
-    (LeviCivita g).hessian_apply_of_contMDiffAt inferInstance (LeviCivita g)
+    (leviCivitaConnection g).hessian_apply_of_contMDiffAt inferInstance (leviCivitaConnection g)
     hX2 V.mdifferentiableAt,
-    riemannOp_apply_smooth (cov := LeviCivita g) V.contMDiff W.contMDiff X.contMDiff,
+    riemannOp_apply_smooth (cov := leviCivitaConnection g) V.contMDiff W.contMDiff X.contMDiff,
     riemannSec_def]
-  have ht := (CovariantDerivative.torsion_eq_zero_iff (LeviCivita g)).mp
+  have ht := (CovariantDerivative.torsion_eq_zero_iff (leviCivitaConnection g)).mp
     (LeviCivita_torsion_eq_zero g) (x := x) V.mdifferentiableAt W.mdifferentiableAt
-  change LeviCivita g W x (V x) - LeviCivita g V x (W x) =
+  change leviCivitaConnection g W x (V x) - leviCivitaConnection g V x (W x) =
     VectorField.mlieBracket I V W x at ht
   rw [← ht, map_sub]
   change (_ - _) - (_ - _) =
-    LeviCivita g (fun y => LeviCivita g X y (W y)) x (V x) -
-      LeviCivita g (fun y => LeviCivita g X y (V y)) x (W x) - (_ - _)
+    leviCivitaConnection g (fun y => leviCivitaConnection g X y (W y)) x (V x) -
+      leviCivitaConnection g (fun y => leviCivitaConnection g X y (V y)) x (W x) - (_ - _)
   abel
 
 private theorem hessian_conformal_pair_algebra
@@ -119,18 +128,18 @@ private theorem hessian_conformal_pair
     (X V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (φ : C^∞⟮I, M; Real⟯)
     (hX : ∀ (y : M) (v w : TangentSpace I y),
-      g.inner y (LeviCivita g X y v) w + g.inner y v (LeviCivita g X y w) =
+      g.inner y (leviCivitaConnection g X y v) w + g.inner y v (leviCivitaConnection g X y w) =
         φ y * g.inner y v w) (x : M) :
-    g.inner x ((LeviCivita g).hessian (LeviCivita g) X x (V x) (W x)) (Z x) +
-      g.inner x (W x) ((LeviCivita g).hessian (LeviCivita g) X x (V x) (Z x)) =
+    g.inner x ((leviCivitaConnection g).hessian (leviCivitaConnection g) X x (V x) (W x)) (Z x) +
+      g.inner x (W x) ((leviCivitaConnection g).hessian (leviCivitaConnection g) X x (V x) (Z x)) =
       mvfderiv I (φ : M → Real) x (V x) * g.inner x (W x) (Z x) := by
   let AW : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨covApply (LeviCivita g) W X,
-      contMDiffOn_univ.mp (covApply_contMDiffOn (cov := LeviCivita g)
+    ⟨covApply (leviCivitaConnection g) W X,
+      contMDiffOn_univ.mp (covApply_contMDiffOn (cov := leviCivitaConnection g)
         W.contMDiff (by simpa using X.contMDiff))⟩
   let AZ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨covApply (LeviCivita g) Z X,
-      contMDiffOn_univ.mp (covApply_contMDiffOn (cov := LeviCivita g)
+    ⟨covApply (leviCivitaConnection g) Z X,
+      contMDiffOn_univ.mp (covApply_contMDiffOn (cov := leviCivitaConnection g)
         Z.contMDiff (by simpa using X.contMDiff))⟩
   have hpair : (fun y => g.inner y (AW y) (Z y) + g.inner y (W y) (AZ y)) =
       fun y => φ y * g.inner y (W y) (Z y) := funext fun y => hX y (W y) (Z y)
@@ -153,19 +162,19 @@ private theorem hessian_conformal_pair
   rw [h₁, h₂, h₃] at hd
   have hX2 : ContMDiffAt I (I.prod 𝓘(Real, E)) 2 (T% (X : (x : M) → TangentSpace I x)) x :=
     X.contMDiff.contMDiffAt.of_le (by norm_cast)
-  rw [(LeviCivita g).hessian_apply_of_contMDiffAt inferInstance (LeviCivita g)
+  rw [(leviCivitaConnection g).hessian_apply_of_contMDiffAt inferInstance (leviCivitaConnection g)
     hX2 W.mdifferentiableAt,
-    (LeviCivita g).hessian_apply_of_contMDiffAt inferInstance (LeviCivita g)
+    (leviCivitaConnection g).hessian_apply_of_contMDiffAt inferInstance (leviCivitaConnection g)
     hX2 Z.mdifferentiableAt]
   simp only [map_sub, sub_apply]
-  have ha := hX x (LeviCivita g W x (V x)) (Z x)
-  have hb := hX x (W x) (LeviCivita g Z x (V x))
-  change _ + g.inner x (LeviCivita g W x (V x)) (LeviCivita g X x (Z x)) = _ at ha
-  change g.inner x (LeviCivita g X x (W x)) (LeviCivita g Z x (V x)) + _ = _ at hb
-  change g.inner x (LeviCivita g (fun y => LeviCivita g X y (W y)) x (V x)) (Z x) +
-    g.inner x (LeviCivita g X x (W x)) (LeviCivita g Z x (V x)) +
-    (g.inner x (LeviCivita g W x (V x)) (LeviCivita g X x (Z x)) +
-    g.inner x (W x) (LeviCivita g (fun y => LeviCivita g X y (Z y)) x (V x))) = _ at hd
+  have ha := hX x (leviCivitaConnection g W x (V x)) (Z x)
+  have hb := hX x (W x) (leviCivitaConnection g Z x (V x))
+  change _ + g.inner x (leviCivitaConnection g W x (V x)) (leviCivitaConnection g X x (Z x)) = _ at ha
+  change g.inner x (leviCivitaConnection g X x (W x)) (leviCivitaConnection g Z x (V x)) + _ = _ at hb
+  change g.inner x (leviCivitaConnection g (fun y => leviCivitaConnection g X y (W y)) x (V x)) (Z x) +
+    g.inner x (leviCivitaConnection g X x (W x)) (leviCivitaConnection g Z x (V x)) +
+    (g.inner x (leviCivitaConnection g W x (V x)) (leviCivitaConnection g X x (Z x)) +
+    g.inner x (W x) (leviCivitaConnection g (fun y => leviCivitaConnection g X y (Z y)) x (V x))) = _ at hd
   rw [mul_add] at hd
   exact hessian_conformal_pair_algebra hd ha hb
 
@@ -183,12 +192,12 @@ private theorem hessian_conformal_inner
     (X V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (φ κ : C^∞⟮I, M; Real⟯)
     (hX : ∀ (y : M) (v w : TangentSpace I y),
-      g.inner y (LeviCivita g X y v) w + g.inner y v (LeviCivita g X y w) =
+      g.inner y (leviCivitaConnection g X y v) w + g.inner y v (leviCivitaConnection g X y w) =
         φ y * g.inner y v w)
     (hR : ∀ (y : M) (v w z : TangentSpace I y),
-      riemannOp (LeviCivita g) y v w z =
+      riemannOp (leviCivitaConnection g) y v w z =
         κ y • (g.inner y w z • v - g.inner y v z • w)) (x : M) :
-    g.inner x ((LeviCivita g).hessian (LeviCivita g) X x (V x) (W x)) (Z x) =
+    g.inner x ((leviCivitaConnection g).hessian (leviCivitaConnection g) X x (V x) (W x)) (Z x) =
       κ x * (g.inner x (X x) (W x) * g.inner x (V x) (Z x) -
         g.inner x (V x) (W x) * g.inner x (X x) (Z x)) +
       (mvfderiv I (φ : M → Real) x (V x) * g.inner x (W x) (Z x) +
@@ -254,45 +263,46 @@ private theorem derivative_expression
 private theorem normal_inner_derivative
     (g : SmoothRiemannianMetric I M)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (x : M) (v : TangentSpace I x) (hZ : LeviCivita g Z x = 0) :
+    (x : M) (v : TangentSpace I x) (hZ : leviCivitaConnection g Z x = 0) :
     mvfderiv I (fun y => g.inner y (Y y) (Z y)) x v =
-      g.inner x (LeviCivita g Y x v) (Z x) := by
+      g.inner x (leviCivitaConnection g Y x v) (Z x) := by
   have h := (LeviCivita_isMetricCompatible g).apply
     (x := x) Y.mdifferentiableAt Z.mdifferentiableAt v
   change mvfderiv I (fun y => g.inner y (Y y) (Z y)) x v = _ at h
-  simpa only [hZ, zero_apply, map_zero, add_zero] using h
+  simpa only [hZ, zero_apply, map_zero, add_zero, Connection.LeviCivita_eq_leviCivitaConnection] using h
 
 omit [T2Space M] [BoundarylessManifold I M] in
 private theorem normal_mvfderiv_derivative
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; Real⟯)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (x : M) (v : TangentSpace I x) (hZ : LeviCivita g Z x = 0) :
+    (x : M) (v : TangentSpace I x) (hZ : leviCivitaConnection g Z x = 0) :
     mvfderiv I (fun y => mvfderiv I (φ : M → Real) y (Z y)) x v =
       abstractHessian g φ x v (Z x) := by
-  have h := cotangentCov_dualPairing (LeviCivita g)
+  have h := cotangentCov_dualPairing (leviCivitaConnection g)
     ((cotangentCov_mvfderiv_smooth φ.contMDiff).mdifferentiableAt (by simp))
     Z.mdifferentiableAt v
-  simpa only [hZ, zero_apply, map_zero, add_zero, abstractHessian] using h
+  simpa only [hZ, zero_apply, map_zero, add_zero, abstractHessian,
+    Connection.LeviCivita_eq_leviCivitaConnection] using h
 
 private theorem hessian_conformal_derivative_inner
     (g : SmoothRiemannianMetric I M)
     (X U V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (φ κ : C^∞⟮I, M; Real⟯)
     (hX : ∀ (y : M) (v w : TangentSpace I y),
-      g.inner y (LeviCivita g X y v) w + g.inner y v (LeviCivita g X y w) =
+      g.inner y (leviCivitaConnection g X y v) w + g.inner y v (leviCivitaConnection g X y w) =
         φ y * g.inner y v w)
     (hR : ∀ (y : M) (v w z : TangentSpace I y),
-      riemannOp (LeviCivita g) y v w z =
+      riemannOp (leviCivitaConnection g) y v w z =
         κ y • (g.inner y w z • v - g.inner y v z • w)) (x : M)
-    (hV : LeviCivita g V x = 0) (hW : LeviCivita g W x = 0)
-    (hZ : LeviCivita g Z x = 0) :
-    g.inner x (LeviCivita g
-      (fun y => (LeviCivita g).hessian (LeviCivita g) X y (V y) (W y)) x (U x)) (Z x) =
+    (hV : leviCivitaConnection g V x = 0) (hW : leviCivitaConnection g W x = 0)
+    (hZ : leviCivitaConnection g Z x = 0) :
+    g.inner x (leviCivitaConnection g
+      (fun y => (leviCivitaConnection g).hessian (leviCivitaConnection g) X y (V y) (W y)) x (U x)) (Z x) =
       mvfderiv I (κ : M → Real) x (U x) *
         (g.inner x (X x) (W x) * g.inner x (V x) (Z x) -
           g.inner x (V x) (W x) * g.inner x (X x) (Z x)) +
-      κ x * (g.inner x (LeviCivita g X x (U x)) (W x) * g.inner x (V x) (Z x) -
-        g.inner x (V x) (W x) * g.inner x (LeviCivita g X x (U x)) (Z x)) +
+      κ x * (g.inner x (leviCivitaConnection g X x (U x)) (W x) * g.inner x (V x) (Z x) -
+        g.inner x (V x) (W x) * g.inner x (leviCivitaConnection g X x (U x)) (Z x)) +
       (abstractHessian g φ x (U x) (V x) * g.inner x (W x) (Z x) +
         abstractHessian g φ x (U x) (W x) * g.inner x (V x) (Z x) -
         abstractHessian g φ x (U x) (Z x) * g.inner x (V x) (W x)) / 2 := by
@@ -300,17 +310,17 @@ private theorem hessian_conformal_derivative_inner
     ⟨fun y => g.inner y (Y y) (Z y), contMDiff_g_inner_of_smooth_sections g Y Z⟩
   let df (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : C^∞⟮I, M; Real⟯ :=
     ⟨fun y => mvfderiv I (φ : M → Real) y (Y y), mvfderiv_apply_contMDiff I φ φ.contMDiff Y⟩
-  have hcov : CovariantDerivative.ContMDiffCovariantDerivative (LeviCivita g) ∞ := inferInstance
+  have hcov : CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection g) ∞ := inferInstance
   have hA := contMDiffOn_univ.mp
     (hcov.contMDiff.contMDiff (by simpa using X.contMDiff.contMDiffOn))
   have hHom : CovariantDerivative.ContMDiffCovariantDerivative
       (HomConnectionGen.homBundleCovariantDerivativeGen
-        I M E (TangentSpace I) E (TangentSpace I) (LeviCivita g) (LeviCivita g)) ∞ :=
+        I M E (TangentSpace I) E (TangentSpace I) (leviCivitaConnection g) (leviCivitaConnection g)) ∞ :=
     inferInstance
   have hH := contMDiffOn_univ.mp
     (hHom.contMDiff.contMDiff (by simpa using hA.contMDiffOn))
   let HVW : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨fun y => (LeviCivita g).hessian (LeviCivita g) X y (V y) (W y),
+    ⟨fun y => (leviCivitaConnection g).hessian (leviCivitaConnection g) X y (V y) (W y),
       (hH.clm_bundle_apply V.contMDiff).clm_bundle_apply W.contMDiff⟩
   calc
     _ = mvfderiv I (fun y => g.inner y (HVW y) (Z y)) x (U x) :=
@@ -395,15 +405,15 @@ private theorem conformal_factor_curvature_identity
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (φ κ : C^∞⟮I, M; Real⟯)
     (hX : ∀ (y : M) (v w : TangentSpace I y),
-      g.inner y (LeviCivita g X y v) w + g.inner y v (LeviCivita g X y w) =
+      g.inner y (leviCivitaConnection g X y v) w + g.inner y v (leviCivitaConnection g X y w) =
         φ y * g.inner y v w)
     (hR : ∀ (y : M) (v w z : TangentSpace I y),
-      riemannOp (LeviCivita g) y v w z =
+      riemannOp (leviCivitaConnection g) y v w z =
         κ y • (g.inner y w z • v - g.inner y v z • w)) (x : M) :
     ΔG g φ x + 2 * κ x * φ x + 2 * mvfderiv I (κ : M → Real) x (X x) = 0 := by
   obtain ⟨B, hB⟩ := exists_orthonormal_pair_of_finrank_eq_two g hn x
-  obtain ⟨V, hVx, hV⟩ := exists_section_with_value_and_covariantDerivative_zero (LeviCivita g) x (B 0)
-  obtain ⟨W, hWx, hW⟩ := exists_section_with_value_and_covariantDerivative_zero (LeviCivita g) x (B 1)
+  obtain ⟨V, hVx, hV⟩ := exists_section_with_value_and_covariantDerivative_zero (leviCivitaConnection g) x (B 0)
+  obtain ⟨W, hWx, hW⟩ := exists_section_with_value_and_covariantDerivative_zero (leviCivitaConnection g) x (B 1)
   have h00 : g.inner x (V x) (V x) = 1 := by rw [hVx]; simpa using hB 0 0
   have h11 : g.inner x (W x) (W x) = 1 := by rw [hWx]; simpa using hB 1 1
   have h01 : g.inner x (V x) (W x) = 0 := by rw [hVx, hWx]; simpa using hB 0 1
@@ -422,7 +432,7 @@ private theorem conformal_factor_curvature_identity
   rw [← hVx, ← hWx] at htr
   have hderiv := mvfderiv_eq_orthonormal_pair_of_finrank_eq_two g hn (κ : M → Real) x B hB (X x)
   rw [← hVx, ← hWx] at hderiv
-  rw [g.symm x (V x) (LeviCivita g X x (V x))] at hcomm
+  rw [g.symm x (V x) (leviCivitaConnection g X x (V x))] at hcomm
   exact conformal_factor_curvature_algebra hcomm hA0 htr hderiv
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -443,7 +453,7 @@ theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergenc
   let κ : C^∞⟮I, M; Real⟯ :=
     ⟨fun y => scalarCurv g y / 2, (scalarCurv_contMDiff g).div_const 2⟩
   have hφ : ∀ (y : M) (v w : TangentSpace I y),
-      g.inner y (LeviCivita g X y v) w + g.inner y v (LeviCivita g X y w) =
+      g.inner y (leviCivitaConnection g X y v) w + g.inner y v (leviCivitaConnection g X y w) =
         φ y * g.inner y v w := by
     intro y v w
     have h := (isConformalVectorField_iff_covariantDerivative_eq_divergence g X).mp hX y v w
@@ -453,7 +463,11 @@ theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergenc
   have h := conformal_factor_curvature_identity g hn X φ κ hφ
     (fun y v w z => by
       let _ : NeZero (Module.finrank Real E) := ⟨by omega⟩
-      rw [riemannOp_eq_scalar_div_two_of_finrank_eq_two g hn, metricScalar_eq_scal g y]
+      have hcurv : riemannOp (Connection.leviCivitaConnection g) y v w z =
+          (metricScalarAt g y / 2) • (g.inner y w z • v - g.inner y v z • w) := by
+        simpa only [Connection.LeviCivita_eq_leviCivitaConnection] using
+          riemannOp_eq_scalar_div_two_of_finrank_eq_two g hn y v w z
+      rw [hcurv, metricScalar_eq_scal g y]
       rfl) x
   have hd : mvfderiv I (κ : M → Real) x (X x) =
       mvfderiv I (scalarCurv g) x (X x) / 2 := by

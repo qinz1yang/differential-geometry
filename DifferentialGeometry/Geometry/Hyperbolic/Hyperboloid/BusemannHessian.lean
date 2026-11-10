@@ -142,7 +142,7 @@ private theorem mvfderiv_mul_log_time_sub_inner
 variable [FiniteDimensional ℝ E]
 
 private theorem cov_spaceVectorField_eq (x : Hyperboloid E) (v w : E) :
-    (Geometry.Connection.LeviCivita riemannianMetric).toFun (spaceVectorField w) x
+    (Geometry.Connection.leviCivitaConnection riemannianMetric).toFun (spaceVectorField w) x
       (spaceVectorField v x) =
         spaceVectorField (-(riemannianMetric.inner x (spaceVectorField v x)
           (spaceVectorField w x)) • x.space) x := by
@@ -171,7 +171,7 @@ private theorem hessFun_log_nullHeight_spaceVectorField
   have hθ := (Geometry.Connection.cotangentCov_mvfderiv_smooth hf x).mdifferentiableAt
     (by simp)
   have hp := Geometry.Connection.cotangentCov_dualPairing
-    (Geometry.Connection.LeviCivita riemannianMetric) hθ
+    (Geometry.Connection.leviCivitaConnection riemannianMetric) hθ
     (mdifferentiableAt_spaceVectorField x w) (spaceVectorField v x)
   have he : (fun y : Hyperboloid E =>
       mvfderiv 𝓘(ℝ, E) (fun z => Real.log (nullHeight (ξ : E) z)) y (spaceVectorField w y)) =

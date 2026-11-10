@@ -11,6 +11,9 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarizatio
 @[expose] public section
 
 set_option autoImplicit false
+
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle Filter Manifold Set DifferentialGeometry
@@ -81,7 +84,7 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     let DX : Fin 2 → TangentSpace 𝓘(ℝ, E) (U z) := fun i =>
       sourceSectionCovariantDerivative g U (fun q => X (U q)) z (b i)
     let A : ∀ x : M, TangentSpace 𝓘(ℝ, E) x := fun x =>
-      (LeviCivita g).toFun X x (X x)
+      (leviCivitaConnection g).toFun X x (X x)
     let DA : Fin 2 → TangentSpace 𝓘(ℝ, E) (U z) := fun i =>
       sourceSectionCovariantDerivative g U (fun q => A (U q)) z (b i)
     let h : Fin 2 → Fin 2 → ℝ := fun i j => g.inner (U z) (ν z)
@@ -90,7 +93,7 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
       (riemannianAreaDensity g U z *
         ((∑ i : Fin 2, (g.inner (U z) (DX i) (DX i) + g.inner (U z) (DA i) (P i))) -
           φ z ^ 2 * (∑ i : Fin 2,
-            g.inner (U z) ((riemannOp (LeviCivita g) (U z)) (ν z) (P i) (P i)) (ν z)) -
+            g.inner (U z) ((riemannOp (leviCivitaConnection g) (U z)) (ν z) (P i) (P i)) (ν z)) -
           φ z ^ 2 * ((h 0 0 - h 1 1) ^ 2 + 4 * (h 0 1) ^ 2))) 0 := by
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let F : ℝ × ℂ → M := fun p => Φ p.1 (U p.2)
@@ -228,9 +231,9 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
   let T : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
   let D : ℂ → E := fun v => sourceSectionCovariantDerivative g U (fun q => X (U q)) z v
   let A : ∀ x : M, TangentSpace 𝓘(ℝ, E) x := fun x =>
-    (LeviCivita g).toFun X x (X x)
+    (leviCivitaConnection g).toFun X x (X x)
   let DA : ℂ → E := fun v => sourceSectionCovariantDerivative g U (fun q => A (U q)) z v
-  let R : M → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (LeviCivita g) x
+  let R : M → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (leviCivitaConnection g) x
   let K : ℂ → ℝ := fun v => B (U z) (R (U z) (ν z) (T v) (T v)) (ν z)
   let e : ℂ → ℝ := fun v =>
     B (U z) (D v) (D v) - φ z ^ 2 * K v + B (U z) (DA v) (T v)
@@ -265,15 +268,8 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
         (centralVariationField (I := 𝓘(ℝ, E)) f)
         (centralVariationField (I := 𝓘(ℝ, E)) f) 0 =
         B (U z) (D v) (D v) - φ z ^ 2 * K v := by
-      change B (f 0 0)
-          (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
-            (centralVariationField (I := 𝓘(ℝ, E)) f) 0)
-          (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
-            (centralVariationField (I := 𝓘(ℝ, E)) f) 0) -
-        B (f 0 0) (R (f 0 0) (centralVariationField (I := 𝓘(ℝ, E)) f 0)
-          (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ))
-          (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ)))
-          (centralVariationField (I := 𝓘(ℝ, E)) f 0) = _
+      unfold indexFormIntegrand
+      simp only [LeviCivita_eq_leviCivitaConnection]
       rw [hD, hfieldzero, hvel, hbase, hXnormal]
       let n : E := ν z
       change B (U z) (D v) (D v) -
