@@ -84,20 +84,7 @@ theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M
             (iteratedCovGrad g r c k (homTensorRSFieldApply (I := I) (M := M) g r m c Q W)) from
               rfl,
         hD W, covGrad_finset_sum]
-      rw [show (∑ i ∈ Finset.range (k + 1), covGrad (I := I) (M := M) g r (c + k)
-            (homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + k) (D i)
-              (iteratedCovGrad g r m i W))) =
-          ∑ i ∈ Finset.range (k + 1),
-            (homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
-                (homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
-                (iteratedCovGrad g r m i W) +
-              homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-                (slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
-                (iteratedCovGrad g r m (i + 1) W)) from
-        Finset.sum_congr rfl (fun i _ => by
-          rw [covGrad_homTensorRSFieldApply_eq (I := I) (M := M) g r (m + i) (c + k) (D i)
-            (iteratedCovGrad g r m i W)]
-          rfl)]
+      simp only [covGrad_homTensorRSFieldApply_eq]
       rw [Finset.sum_add_distrib]
       apply SmoothCcTensor.ext
       apply ContMDiffSection.ext
@@ -135,14 +122,6 @@ theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M
           cases j with
           | zero => rfl
           | succ i =>
-              change (if i + 1 < k + 1 then a (i + 1) else 0) + b i =
-                (homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-                  ((if i + 1 < k + 1 then
-                      homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k)
-                        (D (i + 1))
-                    else 0) +
-                    slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
-                  (iteratedCovGrad g r m (i + 1) W)).toSection x
               rw [homTensorRSFieldApply_add_left]
               by_cases h : i + 1 < k + 1
               · (simp only [ite_eq_left h]; rfl)
