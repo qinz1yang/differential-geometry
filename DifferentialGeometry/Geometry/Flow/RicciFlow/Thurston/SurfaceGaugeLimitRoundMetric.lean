@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowGaugeLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowGaugeLimit
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

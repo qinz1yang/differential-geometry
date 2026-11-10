@@ -1,5 +1,4 @@
 module
-
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
 public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
@@ -3409,6 +3408,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Ho
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.IntervalReaction
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Localized
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.MetricFamily
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.MetricFamilyTimeShift
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Riccati
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.ScalarLinearReactionBound
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
@@ -17025,6 +17025,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.VolumeCollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.NonnegativeClassificationProof
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceBallVolumeLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowAreaBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedDiameterAndScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
@@ -18509,8 +18511,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Whol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricModel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowCovariantTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowGaugeLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowHessianTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowScalarCurvatureRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGaugeLimitRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGradientFlowGauge
@@ -20201,6 +20206,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Comparison
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.Family.CurveDistance
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Metric.Family.DerivativeBounds
@@ -21921,21 +21927,16 @@ public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
 public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
 public import DifferentialGeometry.Geometry.Thurston.SurfaceEntropyBallBound
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowAreaBound
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowBarrierDerivative
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantTimeDerivative
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowEstimates
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionRestart
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtinctionTime
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowGaugeLimit
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantCalculus
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity

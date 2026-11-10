@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantTimeDerivative
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowCovariantTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowHessianTimeDerivative
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowHessianTimeDerivative
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
 import all Mathlib.Algebra.Group.Basic

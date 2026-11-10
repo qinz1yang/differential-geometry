@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankFrontier
 public import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
 
 @[expose] public section

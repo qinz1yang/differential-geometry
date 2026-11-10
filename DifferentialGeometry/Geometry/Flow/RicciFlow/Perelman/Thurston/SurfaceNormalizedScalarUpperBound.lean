@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowAreaBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowAreaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceBallVolumeLowerBound
 
 @[expose] public section
