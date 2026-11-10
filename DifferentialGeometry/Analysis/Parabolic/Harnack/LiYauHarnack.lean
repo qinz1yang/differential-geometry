@@ -171,7 +171,7 @@ private theorem laplacianAt_time_contDiffAt_on
     (g : SmoothRiemannianMetric I M)
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
-    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = LeviCivita (G.metric t))
+    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2)
       (D.regular ×ˢ univ))
@@ -216,7 +216,7 @@ private theorem laplacianAt_time_contDiffAt_on
             ((extChartAt I α) x)) /
           chartDensityOnE (I := I) g α ((extChartAt I α) x) := by
     filter_upwards [IsOpen.mem_nhds D.regular_isOpen ht₀] with t ht
-    have hconn : G.connection t = LeviCivita (G.metric t) := hGconn t (D.regular_subset ht)
+    have hconn : G.connection t = leviCivitaConnection (G.metric t) := hGconn t (D.regular_subset ht)
     have hlap : laplacianAt (I := I) G t (u t) x =
         ΔG (I := I) g ⟨u t, hslice t (D.regular_subset ht)⟩ x := by
       rw [laplacianAt_eq_delta (I := I) G t (hslice t (D.regular_subset ht)) hconn x]

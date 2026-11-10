@@ -99,7 +99,7 @@ theorem heatSolution_log_evolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_log (I := I)
-    (LeviCivita (I := I) g) g
+    (leviCivitaConnection (I := I) g) g
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t (D.regular_subset ht) y) hgrad
   have hlap :
@@ -2181,7 +2181,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     (D : RealTimeInterval)
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
-    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = LeviCivita (G.metric t))
+    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
     (hu : IsHeatOn D G u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2217,7 +2217,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     have heq := hu.equation τ hτ x
     have hbridge : laplacianAt (I := I) G τ (u τ) x =
         LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x := by
-      have hconn : G.connection τ = LeviCivita (G.metric τ) :=
+      have hconn : G.connection τ = leviCivitaConnection (G.metric τ) :=
         hGconn τ (D.regular_subset hτ)
       rw [laplacianAt_eq_delta (I := I) G τ (hu.sliceSmooth τ (D.regular_subset hτ)) hconn x]
       rw [hGmetric τ (D.regular_subset hτ)]
@@ -2268,10 +2268,10 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
       (by
         intro r hr z
         have hrreg : r ∈ D.regular := hslabRegular hr
-        have hlap : laplacian (LeviCivita g) g (q r) z =
+        have hlap : laplacian (leviCivitaConnection g) g (q r) z =
             LiYau.laplacianOfSmooth (I := I) g (hqslice r hrreg) z :=
           laplacian_levi_eq (I := I) g (hqslice r hrreg) z
-        rw [hlap]
+        rw [LeviCivita_eq_leviCivitaConnection, hlap]
         simpa only [n] using hevol r hrreg z)
       s hs y
     simpa only [n] using h
@@ -2345,7 +2345,7 @@ theorem liYau_estimate_of_nonnegative_ricci
     intro τ
     dsimp [G]
     rfl
-  have hGconn : ∀ τ : ℝ, G.connection τ = LeviCivita (G.metric τ) := by
+  have hGconn : ∀ τ : ℝ, G.connection τ = leviCivitaConnection (G.metric τ) := by
     intro τ
     dsimp [G]
     rfl
@@ -2387,7 +2387,7 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_fam
     (D : RealTimeInterval)
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
-    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = LeviCivita (G.metric t))
+    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
     (hu : IsHeatOn D G u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞

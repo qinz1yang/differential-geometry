@@ -384,10 +384,10 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
   let q : ℝ → M → ℝ := fun τ y => liYauQuantity g f τ y
   let Gfam : MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ =>
         leviCivitaConnection_isMetricCompatible (I := I) g }
-  have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
+  have hconn : Gfam.connection s = leviCivitaConnection (Gfam.metric s) := by
     simp [Gfam]
   have hq_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (q s) := by
     exact hqslice s hs
@@ -795,7 +795,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
   let G : ℝ → ℝ → M → ℝ := fun eps s y => s * F s y - Real.exp (2 * K * s) * (n / 2) - eps * s
   let Gfam : MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ =>
         leviCivitaConnection_isMetricCompatible (I := I) g }
   have hFTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
@@ -910,7 +910,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     let c2 : ℝ := -(2 * K)
     have hFle : deriv (fun τ' : ℝ => F τ' x₀) s - laplacianAt (I := I) Gfam s (F s) x₀ ≤
         -(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 := by
-      have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := rfl
+      have hconn : Gfam.connection s = leviCivitaConnection (Gfam.metric s) := rfl
       have hlapF_slice : laplacianAt (I := I) Gfam s (F s) x₀ =
           HamiltonDifferentialHarnack.laplacianOfSmooth (I := I) g (hF_s_cd) x₀ := by
         rw [laplacianAt_eq_delta (I := I) Gfam s hF_s_cd hconn]
@@ -978,7 +978,7 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound_on
     intro t
     dsimp [G]
     rfl
-  have hGconn : ∀ t : ℝ, G.connection t = LeviCivita (G.metric t) := by
+  have hGconn : ∀ t : ℝ, G.connection t = leviCivitaConnection (G.metric t) := by
     intro t
     dsimp [G]
     rfl
@@ -1219,7 +1219,7 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound
     intro τ hτ
     dsimp [Gfam]
     rfl
-  have hGconn : ∀ τ : ℝ, τ ∈ D.carrier → Gfam.connection τ = LeviCivita (Gfam.metric τ) := by
+  have hGconn : ∀ τ : ℝ, τ ∈ D.carrier → Gfam.connection τ = leviCivitaConnection (Gfam.metric τ) := by
     intro τ hτ
     dsimp [Gfam]
     rfl

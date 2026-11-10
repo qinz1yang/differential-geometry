@@ -141,9 +141,9 @@ theorem evolvingLocalizedDirichletEnergy_continuousOn
       (evolvingLocalizedDirichletEnergy (I := I) (M := M) g cutoff u) K := by
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
-      connection := fun s => LeviCivita (I := I) (g s)
+      connection := fun s => leviCivitaConnection (I := I) (g s)
       metricCompatible := fun s => by
-        simpa [LeviCivita] using
+        exact
           (leviCivitaConnection_isMetricCompatible (I := I) (g s)) }
   have hgrad : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
@@ -179,9 +179,9 @@ theorem evolvingCutoffGradientError_continuousOn
       (evolvingCutoffGradientError (I := I) (M := M) g cutoff u) K := by
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
-      connection := fun s => LeviCivita (I := I) (g s)
+      connection := fun s => leviCivitaConnection (I := I) (g s)
       metricCompatible := fun s => by
-        simpa [LeviCivita] using
+        exact
           (leviCivitaConnection_isMetricCompatible (I := I) (g s)) }
   have hcutoff_joint : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
