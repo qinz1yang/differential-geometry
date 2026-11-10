@@ -6190,7 +6190,6 @@ public import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
 public import DifferentialGeometry.Geometry.Collapse.CircleStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
-public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseGraphOrGeometric
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterConstruction
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterExamples
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
@@ -6214,7 +6213,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
 public import DifferentialGeometry.Geometry.Collapse.ClosedStages
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
-public import DifferentialGeometry.Geometry.Collapse.ClosedStaticThresholdsOfRows
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.CompactBounds
@@ -12593,6 +12591,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSlimBundleRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSubmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseFromResidualExits
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseGraphOrGeometric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityEdgeApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
@@ -12608,6 +12607,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromFaceDescentAndJunctionRims
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromJunctionRimExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsNumericBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedStaticThresholdsOfRows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedThresholdRowsScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.DoubleCuspBoundaryCollapseSequence
@@ -13110,14 +13110,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecayingAccu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledPrecision
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepBodyDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepCutoffNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepJoin
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepNeckAppend
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepNeckUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTranslate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransportHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetsAllOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetsLandau
@@ -14227,6 +14221,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesFromWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedClosedBirthClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapClosedBirth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapClosedSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
@@ -14416,7 +14413,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationSequence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetWindow
@@ -14739,7 +14735,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUnifor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowBirth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeepBackwardNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowFarRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSplice
@@ -17603,13 +17598,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationDerivativeBoundsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NoncollapsedGeometricObservationPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClassProvider
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClosedBirthClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationEstimates
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedBirth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedTwoOverlapExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
@@ -17978,6 +17970,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cuto
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalResetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepCutoffNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepNeckAppend
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepNeckUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransportHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
@@ -18286,6 +18284,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Rece
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentPreparedCapProductExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Recenter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecordHypFar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularizedCostTailReplacement
@@ -18376,6 +18375,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Stro
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNecksOfCutoffClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongWindowDeep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegionNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryContinuationTower

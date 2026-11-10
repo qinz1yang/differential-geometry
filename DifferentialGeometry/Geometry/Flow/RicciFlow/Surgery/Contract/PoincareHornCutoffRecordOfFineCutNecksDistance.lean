@@ -1,7 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepCutoffNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepCutoffNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongWindowDeep
 
 @[expose] public section
 

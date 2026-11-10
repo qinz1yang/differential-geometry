@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ClosedStaticThresholdsOfRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedStaticThresholdsOfRows
 
 @[expose] public section
 

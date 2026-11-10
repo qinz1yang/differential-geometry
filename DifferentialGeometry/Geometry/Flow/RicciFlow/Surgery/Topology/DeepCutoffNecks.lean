@@ -1,9 +1,9 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepNeckUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepRecord
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepNeckUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
