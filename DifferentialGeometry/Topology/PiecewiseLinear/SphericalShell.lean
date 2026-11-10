@@ -266,8 +266,8 @@ theorem exists_isSphericalShell_separating_frontiers
   obtain ⟨q, hq⟩ := hB
   obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp (isOpen_interior.mem_nhds hq)
   let a := δ / 2
-  have ha : 0 < a := by dsimp [a]; positivity
-  have haδ : a < δ := by dsimp [a]; linarith
+  have ha : 0 < a := half_pos hδ
+  have haδ : a < δ := half_lt_self hδ
   have hsmall : Metric.closedBall q a ⊆ interior B :=
     (Metric.closedBall_subset_ball haδ).trans hδsub
   obtain ⟨b, hab, hlarge⟩ := hN.isBounded.subset_ball_lt a q

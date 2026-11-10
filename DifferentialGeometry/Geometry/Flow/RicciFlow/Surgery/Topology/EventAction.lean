@@ -60,7 +60,7 @@ theorem eventRegularizedC1ActionValues_bddBelow_of_scalar_lower
     have hsq := mul_le_mul_of_nonneg_left hs2 (by positivity : 0 ≤ 2 * B)
     have hkin := metric_inner_self_nonneg (G.flow.base.metric (T - r ^ 2)) (α r) (lVelocity α r)
     dsimp only [C, lRegularizedLagrangian]
-    nlinarith
+    linarith only [hsc, hsq, hkin]
   have hlowMinus (β : ℝ → P.Carrier) (hint : IntervalIntegrable (lRegularizedLagrangian E.incoming.flow T β) volume d v) :
       C * (v - d) ≤ lRegularizedAction E.incoming.flow T β d v := by
     have hh := intervalIntegral.integral_mono_on_of_le_Ioo hdv (intervalIntegrable_const (c := C)) hint (fun r hr => ?_)
@@ -70,12 +70,12 @@ theorem eventRegularizedC1ActionValues_bddBelow_of_scalar_lower
     have hsq := mul_le_mul_of_nonneg_left hs2 (by positivity : 0 ≤ 2 * B)
     have hkin := metric_inner_self_nonneg (E.incoming.flow.base.metric (T - r ^ 2)) (β r) (lVelocity β r)
     dsimp only [C, lRegularizedLagrangian]
-    nlinarith
+    linarith only [hsc, hsq, hkin]
   refine ⟨C * v, ?_⟩
   rintro r ⟨_, _, _, _, _, α, β, _, _, hα, hβ, _, _, _, rfl⟩
   have hαbound := hlowPlus α hα
   have hβbound := hlowMinus β hβ
-  nlinarith
+  linarith only [hαbound, hβbound]
 
 theorem eventRegularizedC1Cost_eq_of_minimum
     (T d v A : ℝ) (p : Q.Carrier) (q : P.Carrier)
@@ -530,7 +530,7 @@ theorem event_competitor_action_ge_of_leaves_closed_sets
     have hratio : μ * r ^ 2 / (2 * v) ≤ μ * r ^ 2 / (2 * d) :=
       div_le_div_of_nonneg_left (mul_nonneg hμ (sq_nonneg r)) (by positivity) (by linarith)
     simp only [sub_zero] at hgap
-    nlinarith
+    linarith only [hratio, hgap, hrest]
   · have hgap := lRegularizedAction_ge_of_enters_closed_set E.incoming.flow T β hd.le le_rfl
       hμ hB hr gMinus hKMinus hβ hend hmetricMinus hscalarMinus hβLag hfrontMinus h
     have hrest := lRegularizedAction_ge_of_scalar_lower_on_interior G.flow T α le_rfl
@@ -538,7 +538,7 @@ theorem event_competitor_action_ge_of_leaves_closed_sets
     have hratio : μ * r ^ 2 / (2 * v) ≤ μ * r ^ 2 / (2 * (v - d)) :=
       div_le_div_of_nonneg_left (mul_nonneg hμ (sq_nonneg r)) (by positivity) (by linarith)
     simp only [sub_zero] at hrest
-    nlinarith
+    linarith only [hratio, hgap, hrest]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
