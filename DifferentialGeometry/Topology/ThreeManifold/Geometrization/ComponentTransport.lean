@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Orienta
 public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.DisjointUnion
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+public import DifferentialGeometry.Topology.Manifold.DisjointUnionComponent
 
 @[expose] public section
 
