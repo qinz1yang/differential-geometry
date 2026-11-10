@@ -23,7 +23,7 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+local instance leviCivitaConnection_isContMDiff_flatPersistence (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
   DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g

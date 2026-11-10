@@ -90,7 +90,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [ConnectedSpace M]
 
-local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+local instance leviCivitaConnection_isContMDiff_gaussianRigidity (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
   LeviCivita_isContMDiff (I := I) g
 

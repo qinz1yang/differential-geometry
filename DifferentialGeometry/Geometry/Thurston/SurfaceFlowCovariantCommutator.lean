@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+local instance leviCivitaConnection_isContMDiff_surfaceFlowCovariantCommutator (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
   LeviCivita_isContMDiff (I := I) g
 

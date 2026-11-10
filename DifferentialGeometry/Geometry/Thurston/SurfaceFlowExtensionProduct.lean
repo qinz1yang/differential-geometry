@@ -26,7 +26,7 @@ namespace DifferentialGeometry.Geometry
 local notation "S1" => AddCircle (1 : ℝ)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance leviCivitaConnection_isContMDiff {N : Type*} [TopologicalSpace N]
+local instance leviCivitaConnection_isContMDiff_surfaceFlowExtensionProduct {N : Type*} [TopologicalSpace N]
     [ChartedSpace ℝ N] [IsManifold 𝓘(ℝ, ℝ) ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) N) :
     CovariantDerivative.ContMDiffCovariantDerivative

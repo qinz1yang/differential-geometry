@@ -28,7 +28,7 @@ variable
     [T2Space M] [BoundarylessManifold I M]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+local instance leviCivitaConnection_isContMDiff_localCongruence (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
   LeviCivita_isContMDiff (I := I) g
 
