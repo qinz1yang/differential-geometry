@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UniformRegularMinimizerBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformRegularMinimizerBall
 
 @[expose] public section
 
