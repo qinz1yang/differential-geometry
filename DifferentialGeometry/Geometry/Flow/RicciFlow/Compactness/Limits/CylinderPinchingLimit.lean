@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometry.Compactness.CheegerGromov.Limit.Metric.CurvatureBound
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CurvatureBound
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.OpenExhaustion

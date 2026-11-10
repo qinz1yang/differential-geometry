@@ -4,7 +4,7 @@ public import Mathlib.Data.Nat.Nth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
+public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.QuarterBandPacking
 
 @[expose] public section

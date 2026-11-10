@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.AncientSplitting
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.PositiveRicciCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Cover
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalCover
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

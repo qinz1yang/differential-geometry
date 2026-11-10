@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialMinimizer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

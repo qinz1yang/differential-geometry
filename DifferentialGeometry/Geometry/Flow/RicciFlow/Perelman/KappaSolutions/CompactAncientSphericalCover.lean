@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.PositiveRicciCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Cover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientPositive
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

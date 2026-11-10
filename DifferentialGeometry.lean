@@ -3014,6 +3014,7 @@ public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorConjugate
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorLocalized
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
+public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank.ClosedInterval
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureReactionConjugate
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.ChartFrame
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.RemainderOrderSplit
@@ -7903,6 +7904,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimitsGeneric
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Completeness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Convergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CurvatureBound
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CurveDistance
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
@@ -8026,7 +8028,9 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponentVolume
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallChart
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallContainment
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BasepointDistance
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Compact
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
@@ -12259,7 +12263,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurst
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalProductQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.ZeroCutHyperbolic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometry.Compactness.CheegerGromov.Limit.Metric.CurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
@@ -15155,7 +15158,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessCeilingComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessFootprint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.CurvatureOperatorRank.ClosedInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AffineEndRayCompactBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AmbientCollarShortening
@@ -15771,18 +15773,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.Subsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Limits.LocalConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Curvature.Surface.PositiveCurvatureSphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.AncientCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Blowup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Compactness.SmoothFlowLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Cover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Distance.TerminalScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Cutoff.FlowBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Derivatives.Local
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallContainment
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.NeckProductFactor
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.AncientCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.PositiveRicciCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolution.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
@@ -16728,6 +16727,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.InjectivityRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.LineNeckSimplyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckProductFactor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.PointedRay
@@ -17019,7 +17019,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.HarmonicGradient
@@ -21509,6 +21508,7 @@ public import DifferentialGeometry.Geometry.Neck.SeparatingChainGraphs
 public import DifferentialGeometry.Geometry.Neck.SignedCollarGraph
 public import DifferentialGeometry.Geometry.Neck.SingleChartRegularData
 public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Neck.SpatialChart
 public import DifferentialGeometry.Geometry.Neck.SpatialCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCommonCenterGraph
