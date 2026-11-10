@@ -38,6 +38,10 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [T2Space (TangentBundle I M)] in
 theorem eventually_intrinsicGeodesic_mem_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -212,7 +216,7 @@ theorem hasDerivAt_inner_gradFun
   have hinner := metric_compat_hasDerivAt_inner (I := I) (n := ∞) (by simp) g γ
     (fun s => gradFun (I := I) g F (γ s)) V t hγ hGdiff hV
   have hGcov : covDerivAlong (I := I) g γ (fun s => gradFun (I := I) g F (γ s)) t =
-      (LeviCivita (I := I) g) (fun x => gradFun (I := I) g F x) (γ t)
+      (leviCivitaConnection (I := I) g) (fun x => gradFun (I := I) g F x) (γ t)
         (curveVelocity (I := I) γ t) :=
     covDerivAlong_restrict_eq_leviCivita (I := I) g γ
       (fun x => gradFun (I := I) g F x) t hγ
@@ -526,10 +530,10 @@ private theorem exists_local_sliceTangent_iff
   have hνsm : ∀ i : Fin m, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (ν i)) := fun i =>
     gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)
   set S : Fin m → Fin m → ∀ z : M, TangentSpace I z := fun i j =>
-    covApply (LeviCivita (I := I) g) (ν j) (ν i) with hSdef
+    covApply (leviCivitaConnection (I := I) g) (ν j) (ν i) with hSdef
   have hSsm : ∀ i j : Fin m, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (S i j)) := by
     intro i j
-    refine contMDiffOn_univ.mp (covApply_contMDiffOn (cov := LeviCivita (I := I) g)
+    refine contMDiffOn_univ.mp (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g)
       (hνsm j) ?_)
     rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]
     exact hνsm i

@@ -121,7 +121,7 @@ theorem hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_veloci
   have hG2w := DifferentialGeometry.RicciFlow.flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
   have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
       = -g.inner ((Φ_fam t : M → M) x)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+          ((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
             ((Φ_fam t : M → M) x)
             (mfderiv I I (Φ_fam t : M → M) x v))
           (mfderiv I I (Φ_fam t : M → M) x w) := by
@@ -130,17 +130,18 @@ theorem hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_veloci
   have hBval : g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
       = -g.inner ((Φ_fam t : M → M) x)
           (mfderiv I I (Φ_fam t : M → M) x v)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+          ((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
             ((Φ_fam t : M → M) x)
             (mfderiv I I (Φ_fam t : M → M) x w)) := by
-    rw [hW, hG2w, map_neg]
+    rw [hW, hG2w, map_neg, LeviCivita_eq_leviCivitaConnection]
   have hsumval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
         + g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
       = -lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w) := by
     rw [hAval, hBval,
-      DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+      DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric,
+      LeviCivita_eq_leviCivitaConnection]
     ring
   have hmc' : HasDerivAt (fun s : ℝ => g.inner (γ s) (V s) (W s))
       (-lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)

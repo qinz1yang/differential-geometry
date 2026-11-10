@@ -82,7 +82,7 @@ noncomputable def firstSlotHessMap
     (Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     TangentSpace I x →L[ℝ] TensorRSSpace r s I x :=
   (tensorCov (I := I) g r s).toFun (covApply (tensorCov (I := I) g r s) Y T) x -
-    (tensorCov (I := I) g r s).toFun T x ∘L (LeviCivita (I := I) g).toFun Y x
+    (tensorCov (I := I) g r s).toFun T x ∘L (leviCivitaConnection (I := I) g).toFun Y x
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -92,7 +92,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     (v : TangentSpace I x) :
     firstSlotHessMap (I := I) g r s Y T x v =
       (tensorCov (I := I) g r s).toFun (covApply (tensorCov (I := I) g r s) Y T) x v -
-        (tensorCov (I := I) g r s).toFun T x ((LeviCivita (I := I) g).toFun Y x v) := by
+        (tensorCov (I := I) g r s).toFun T x ((leviCivitaConnection (I := I) g).toFun Y x v) := by
   rw [firstSlotHessMap]
   simp [sub_apply, ContinuousLinearMap.comp_apply]
 
@@ -103,7 +103,7 @@ theorem tensorSecondCovDeriv_eq_firstSlotHessMap
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     tensorSecondCovDeriv (I := I) g r s X Y T x =
       firstSlotHessMap (I := I) g r s Y T x (X x) := by
-  rw [tensorSecondCovDeriv_def, firstSlotHessMap_apply]
+  rw [tensorSecondCovDeriv_def, firstSlotHessMap_apply, LeviCivita_eq_leviCivitaConnection]
 
 omit [CompactSpace M] [I.Boundaryless] in
 theorem metricTraceHessian_eq_gWeighted_firstSlot

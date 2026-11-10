@@ -40,6 +40,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_tens (g₂ g₁ : SmoothRiemannianMetric I M) (x : M)
     (X Y Z X' Y' Z' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -249,7 +253,7 @@ theorem uniformCovDerivVF_of
     (hjet1 : MetricCovDerivOrderBoundOn Set.univ 1 g₀ gBase Λ)
     (hjet2 : MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ) :
     ∀ (x : M) (v w : TangentSpace I x),
-      |g₀.inner x ((LeviCivita (I := I) g₀).toFun
+      |g₀.inner x ((leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase :
             Π b : M, TangentSpace I b) b) x v) w| ≤
         vfZeroC (E := E) Λ * Real.sqrt (g₀.inner x v v) *
@@ -273,7 +277,8 @@ theorem uniformCovDerivVF_of
     have h2 : (0 : ℝ) ≤ Λ ^ 4 := by positivity
     exact mul_nonneg h1 h2
   intro x v w
-  rw [DifferentialGeometry.RicciFlow.DeTurck.deTurckVF_covDeriv_eq (I := I) g₀ gBase x v,
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g₀,
+    DifferentialGeometry.RicciFlow.DeTurck.deTurckVF_covDeriv_eq (I := I) g₀ gBase x v,
     map_sum, sum_apply]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   have hterm : ∀ i ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
@@ -341,7 +346,7 @@ theorem uniformCovDerivVF
     (hjet2 : MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (x : M) (v w : TangentSpace I x),
-        |g₀.inner x ((LeviCivita (I := I) g₀).toFun
+        |g₀.inner x ((leviCivitaConnection (I := I) g₀).toFun
             (fun b : M => (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase :
               Π b : M, TangentSpace I b) b) x v) w| ≤
           K * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
@@ -358,8 +363,8 @@ theorem uniformRHSBilin_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -381,10 +386,11 @@ theorem uniformRHSBilin_of
   dsimp [rhsZeroC, Kr, Kl]
   rw [deTurckRicciRHS_apply (I := I) gBase g₀ x v w,
     DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric (I := I) g₀
-      (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase) x v w]
+      (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase) x v w,
+    LeviCivita_eq_leviCivitaConnection]
   have h1 := hKr x v w
   have h2 := hKl x v w
-  have h3 : |g₀.inner x v ((LeviCivita (I := I) g₀).toFun
+  have h3 : |g₀.inner x v ((leviCivitaConnection (I := I) g₀).toFun
         (fun b : M => (DifferentialGeometry.RicciFlow.DeTurck.deTurckVF (I := I) g₀ gBase :
           Π b : M, TangentSpace I b) b) x w)| ≤
       Kl * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
@@ -456,8 +462,8 @@ theorem uniformRHSFib_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
@@ -533,8 +539,8 @@ theorem uniformKsupZero_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb : ℝ} (hΛ : 1 ≤ Λ)
     (hKb0 : 0 ≤ Kb)
     (hKb : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (cov := LeviCivita (I := I) gBase) x v w u)
-          (riemannOp (cov := LeviCivita (I := I) gBase) x v w u) ≤
+      gBase.inner x (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u)
+          (riemannOp (cov := leviCivitaConnection (I := I) gBase) x v w u) ≤
         Kb * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧

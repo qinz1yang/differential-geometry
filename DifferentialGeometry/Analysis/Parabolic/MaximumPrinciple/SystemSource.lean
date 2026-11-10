@@ -90,9 +90,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
     let D := (RealTimeInterval.closedOpen 0 T hT).timeShift a
     let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
       { metric := fun q => g (q + a)
-        connection := fun q => LeviCivita (g (q + a))
+        connection := fun q => leviCivitaConnection (g (q + a))
         metricCompatible := fun q => by
-          rw [LeviCivita_eq_leviCivitaConnection]
           exact leviCivitaConnection_isMetricCompatible (g (q + a)) }
     have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
         (fun p : ℝ × M => (p.1 + a, p.2)) :=
@@ -381,9 +380,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
   have hmid : T / 2 ∈ Ioo 0 T := ⟨half_pos hT, half_lt_self hT⟩
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
-      connection := fun q => LeviCivita (g q)
+      connection := fun q => leviCivitaConnection (g q)
       metricCompatible := fun q => by
-        rw [LeviCivita_eq_leviCivitaConnection]
         exact leviCivitaConnection_isMetricCompatible (g q) }
   let A' : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun z : M ↦ V z →L[ℝ] V z)⟯ :=
     fun q => if q ∈ Icc 0 T then A q else 0
