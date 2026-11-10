@@ -22,11 +22,20 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
   [BoundarylessManifold I M] [BoundarylessManifold J N]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciPullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem riemannOp_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (u v w : TangentSpace I x) :
-    mfderiv I J Φ x (riemannOp (LeviCivita (Diffeomorph.pullbackMetricCross g Φ)) x u v w) =
-      riemannOp (LeviCivita g) (Φ x) (mfderiv I J Φ x u) (mfderiv I J Φ x v)
+    mfderiv I J Φ x (riemannOp (leviCivitaConnection (Diffeomorph.pullbackMetricCross g Φ)) x u v w) =
+      riemannOp (leviCivitaConnection g) (Φ x) (mfderiv I J Φ x u) (mfderiv I J Φ x v)
         (mfderiv I J Φ x w) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
@@ -59,7 +68,7 @@ theorem ricciTensor_pullbackMetricCross
     apply LinearMap.ext
     intro z
     apply e.injective
-    change e (riemannOp (LeviCivita (Diffeomorph.pullbackMetricCross g Φ)) x z v w) =
+    change e (riemannOp (leviCivitaConnection (Diffeomorph.pullbackMetricCross g Φ)) x z v w) =
       e (e.symm (A (e z)))
     rw [e.apply_symm_apply, he, he]
     exact riemannOp_pullbackMetricCross g Φ x z v w

@@ -184,6 +184,15 @@ theorem metricRm_of_sec
   dsimp [B, negRmForm, S, metricModel] at h
   linarith
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Metric_Sectional
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 omit [IsManifold I 2 M]
   [IsManifold I 3 M]
   [SigmaCompactSpace M] in
@@ -195,15 +204,17 @@ theorem riemannOp_of_rm
         c * (g.inner x Y Z * g.inner x X W -
           g.inner x X Z * g.inner x Y W)) :
     ∀ X Y Z : TangentSpace I x,
-      riemannOp (LeviCivita (I := I) g) x X Y Z =
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z =
         c • (g.inner x Y Z • X - g.inner x X Z • Y) := by
   intro X Y Z
   apply tangentFlatLinear_injective (I := I) g x
   ext W
   rw [tangentFlatLinear_apply, tangentFlatLinear_apply,
-    g.symm x (riemannOp (LeviCivita (I := I) g) x X Y Z) W,
-    riemannOp_eq_chartRiemannCLM_apply,
-    ← metricRm04StandardAt_eq_chartRiemannCLM, hRm]
+    g.symm x (riemannOp (leviCivitaConnection (I := I) g) x X Y Z) W]
+  have hchart : riemannOp (leviCivitaConnection (I := I) g) x X Y Z =
+      chartRiemannCLM (I := I) g x X Y Z :=
+    riemannOp_eq_chartRiemannCLM_apply (I := I) g x X Y Z
+  rw [hchart, ← metricRm04StandardAt_eq_chartRiemannCLM, hRm]
   simp only [map_smul, map_sub, smul_apply,
     sub_apply, smul_eq_mul]
 

@@ -29,6 +29,15 @@ variable [NeZero (Module.finrank ℝ E)]
 variable [T2Space (TangentBundle I M)]
 variable [I.Boundaryless]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RadialExtension
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 omit [IsManifold I 3 M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem exists_radialExtension_algebraicCurvatureTensor
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -36,7 +45,7 @@ theorem exists_radialExtension_algebraicCurvatureTensor
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) p) :
     ∃ (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4)
-      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) T),
+      (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) T),
       T p = (A : Tensor04At (I := I) (M := M) p) ∧
       d.nablaA p = 0 ∧
       metricTraceFirstTwo0STensor (I := I) g (d.nabla2A p) = 0 ∧
@@ -54,11 +63,11 @@ theorem exists_radialExtension_algebraicCurvatureTensor
     radialTransportTensorExtension (I := I) g p basis
       (A : Tensor04At (I := I) (M := M) p) W
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) g) (∞ : WithTop ℕ∞) := by
-    simpa [LeviCivita, metricCov] using metricCov_smooth (I := I) (M := M) g
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (LeviCivita (I := I) g) T :=
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g) (∞ : WithTop ℕ∞) := by
+    simpa [metricCov] using metricCov_smooth (I := I) (M := M) g
+  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g) T :=
     CanonicalSpatialDerivs0S.ofSmoothConnection (I := I) (M := M)
-      (LeviCivita (I := I) g) hcov T
+      (leviCivitaConnection (I := I) g) hcov T
   have hinv : MetricInverseInBasis (I := I) g p basis
       (identityInvMetric (Idx := Fin 3)) := by
     intro i j

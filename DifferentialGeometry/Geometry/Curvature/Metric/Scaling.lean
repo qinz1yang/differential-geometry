@@ -16,6 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
@@ -133,6 +134,15 @@ namespace DifferentialGeometry.Geometry.Curvature
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Metric_Scaling
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -161,10 +171,10 @@ variable [T2Space M] [BoundarylessManifold I M]
 
 theorem riemannOp_scaleMetric
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    riemannOp (LeviCivita (I := I) (scaleMetric c hc g)) x =
-      riemannOp (LeviCivita (I := I) g) x := by
+    riemannOp (leviCivitaConnection (I := I) (scaleMetric c hc g)) x =
+      riemannOp (leviCivitaConnection (I := I) g) x := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have he : LeviCivita (I := I) (scaleMetric c hc g) = LeviCivita (I := I) g :=
+  have he : leviCivitaConnection (I := I) (scaleMetric c hc g) = leviCivitaConnection (I := I) g :=
     lcConn_scaleMetric c hc g
   simp only [he]
 
@@ -174,7 +184,7 @@ theorem ricciTensor_scaleMetric
     ricciTensor (I := I) (scaleMetric (I := I) c hc g) x v w =
       ricciTensor (I := I) g x v w := by
   let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  simp [ricciTensor_apply, ricciEndo, LeviCivita, lcConn_scaleMetric]
+  simp [ricciTensor_apply, ricciEndo, LeviCivita_eq_leviCivitaConnection, lcConn_scaleMetric]
 
 omit [BoundarylessManifold I M] in
 theorem metricRm04At_scaleMetric_inv_sqrt_smul

@@ -30,15 +30,25 @@ section Restriction
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
+omit [InnerProductSpace ℝ E] in
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_PointedSectionalCurvature
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemannOp_restrictOpen_eq
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (v w u : TangentSpace I x) :
-    riemannOp (cov := LeviCivita (I := I) (g.restrictOpen (I := I) U)) x v w u =
-      riemannOp (cov := LeviCivita (I := I) g) (x : M) v w u := by
+    riemannOp (cov := leviCivitaConnection (I := I) (g.restrictOpen (I := I) U)) x v w u =
+      riemannOp (cov := leviCivitaConnection (I := I) g) (x : M) v w u := by
   let A : TangentSpace I (x : M) :=
-    riemannOp (cov := LeviCivita (I := I) (g.restrictOpen (I := I) U)) x v w u
-  let B := riemannOp (cov := LeviCivita (I := I) g) (x : M) v w u
+    riemannOp (cov := leviCivitaConnection (I := I) (g.restrictOpen (I := I) U)) x v w u
+  let B := riemannOp (cov := leviCivitaConnection (I := I) g) (x : M) v w u
   have hp (z : TangentSpace I (x : M)) : g.inner (x : M) z A = g.inner (x : M) z B := by
     calc
       _ = metricRm04StandardAt (I := I) (g.restrictOpen (I := I) U) x v w u z :=
@@ -59,6 +69,16 @@ private theorem riemannOp_restrictOpen_eq
   exact (ne_of_gt hpos) hz
 
 end Restriction
+
+omit [InnerProductSpace ℝ E] in
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_PointedSectionalCurvature_2
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
@@ -130,7 +150,7 @@ theorem pointedRm04_tendsto_of_canonical_metric_convergence
   apply Metric.tendsto_atTop.mpr
   intro epsilon hepsilon
   let n : ℝ := Module.finrank ℝ E
-  let R := riemannOp (cov := LeviCivita (I := I) L.metric) x v w u
+  let R := riemannOp (cov := leviCivitaConnection (I := I) L.metric) x v w u
   let A : ℝ := Real.sqrt (L.metric.inner x z z) * Real.sqrt (L.metric.inner x R R) +
     864 * Real.sqrt (L.metric.inner x v v) * Real.sqrt (L.metric.inner x w w) *
       Real.sqrt (L.metric.inner x u u) * Real.sqrt (L.metric.inner x z z)
@@ -183,7 +203,7 @@ theorem pointedRm04_tendsto_of_canonical_metric_convergence
       metric_source_target_diffeomorph_mfderiv, metric_source_target_diffeomorph_mfderiv,
       metric_source_target_diffeomorph_mfderiv] at ht
     exact ht
-  have hR : riemannOp (cov := LeviCivita (I := I) gU) xu v w u = R :=
+  have hR : riemannOp (cov := leviCivitaConnection (I := I) gU) xu v w u = R :=
     riemannOp_restrictOpen_eq L.metric (metricSourceOpenSubset Φ k) xu v w u
   rw [hpull, hlim] at hb
   simp only [hR] at hb

@@ -83,6 +83,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_PositiveStability
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 private theorem lowered_curvature_error
     (g G : SmoothRiemannianMetric I M) (x : M) (ε C : ℝ)
     (hε : ε ≤ 1 / 2) (hC : 0 ≤ C)
@@ -90,7 +99,7 @@ private theorem lowered_curvature_error
     (u v : TangentSpace I x)
     (hu : Real.sqrt (G.inner x u u) ≤ C)
     (hv : Real.sqrt (G.inner x v v) ≤ C)
-    (hR : let R := riemannOp (LeviCivita G) x u v v;
+    (hR : let R := riemannOp (leviCivitaConnection G) x u v v;
       Real.sqrt (G.inner x R R) ≤ C) :
     |metricRm04StandardAt g x u v v u - metricRm04StandardAt G x u v v u| ≤
       ε * (360 * C ^ 4 + C ^ 2) := by
@@ -116,9 +125,19 @@ private local instance : NormedAddCommGroup (E →L[ℝ] ℝ) := ContinuousLinea
 private local instance : NormedSpace ℝ (E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
 private local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
 private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+omit [InnerProductSpace ℝ E] in
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_PositiveStability_2
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 set_option backward.isDefEq.respectTransparency false in
 private theorem continuous_riemannOp_model (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
-    Continuous (fun x : E => (show E →L[ℝ] E →L[ℝ] E →L[ℝ] E from by exact riemannOp (LeviCivita g) x)) := by
+    Continuous (fun x : E => (show E →L[ℝ] E →L[ℝ] E →L[ℝ] E from by exact riemannOp (leviCivitaConnection g) x)) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   apply continuous_iff_continuousAt.mpr
   intro x
@@ -143,7 +162,7 @@ private theorem exists_compact_frame_bounds
       ‖u‖ = 1 → ‖v‖ = 1 → ⟪u, v⟫_ℝ = 0 →
       a ≤ metricRm04StandardAt G x u v v u ∧
       Real.sqrt (G.inner x u u) ≤ C ∧ Real.sqrt (G.inner x v v) ≤ C ∧
-      (let R := riemannOp (LeviCivita G) x u v v; Real.sqrt (G.inner x R R) ≤ C) := by
+      (let R := riemannOp (leviCivitaConnection G) x u v v; Real.sqrt (G.inner x R R) ≤ C) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let S : Set (E × E) := {p | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ⟪p.1, p.2⟫_ℝ = 0}
   have hS : IsCompact S := by
@@ -157,7 +176,7 @@ private theorem exists_compact_frame_bounds
   let T : Set (E × (E × E)) := K ×ˢ S
   have hT : IsCompact T := hK.prod hS
   let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => G.inner x
-  let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (I := 𝓘(ℝ, E)) (LeviCivita G) x
+  let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (I := 𝓘(ℝ, E)) (leviCivitaConnection G) x
   have hB : Continuous B := (DifferentialGeometry.Geometry.Riemannian.contDiff_metric_inner G).continuous
   have hR : Continuous R := continuous_riemannOp_model G
   let f (p : E × (E × E)) := B p.1 p.2.1 (R p.1 p.2.1 p.2.2 p.2.2)
@@ -194,8 +213,11 @@ private theorem exists_compact_frame_bounds
     have hs := hpos x hx u v (ne_of_gt hgram)
     rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hs
     have hnum := (div_pos_iff.mp hs).resolve_right (fun h => (not_lt_of_ge hgram.le) h.2)
-    change 0 < G.inner x u (riemannOp (LeviCivita G) x u v v)
-    rw [← metricRm04StandardAt_eq_inner_riemannOp]
+    change 0 < G.inner x u (riemannOp (leviCivitaConnection G) x u v v)
+    have hstd : metricRm04StandardAt (I := 𝓘(ℝ, E)) G x u v v u =
+        G.inner x u (riemannOp (leviCivitaConnection G) x u v v) :=
+      metricRm04StandardAt_eq_inner_riemannOp (I := 𝓘(ℝ, E)) G x u v v u
+    rw [← hstd]
     exact hnum.1
   by_cases hne : T.Nonempty
   · obtain ⟨p, hp, hpmin⟩ := hT.exists_isMinOn hne hf.continuousOn
@@ -253,10 +275,10 @@ theorem exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn
   have hunit : ∀ u v : E, ‖u‖ = 1 → ‖v‖ = 1 → ⟪u, v⟫_ℝ = 0 → 0 < A u v v u := by
     intro U V hU hV hUV
     obtain ⟨hm, hU', hV', hR⟩ := hbounds (x : E) hx U V hU hV hUV
-    have hReq : riemannOp (LeviCivita (G.restrictOpen O)) x U V V =
-        riemannOp (LeviCivita G) (x : E) U V V := by
+    have hReq : riemannOp (leviCivitaConnection (G.restrictOpen O)) x U V V =
+        riemannOp (leviCivitaConnection G) (x : E) U V V := by
       simpa only [mfderiv_subtype_val_apply] using riemannOp_restrictOpen G O x U V V
-    have hR' : let R := riemannOp (LeviCivita (G.restrictOpen O)) x U V V;
+    have hR' : let R := riemannOp (leviCivitaConnection (G.restrictOpen O)) x U V V;
         Real.sqrt ((G.restrictOpen O).inner x R R) ≤ C := by
       dsimp only
       rw [hReq, SmoothRiemannianMetric.restrictOpen_inner]

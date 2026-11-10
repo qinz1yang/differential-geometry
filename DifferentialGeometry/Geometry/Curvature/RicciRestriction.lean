@@ -35,11 +35,20 @@ theorem inner_restrictOpen (g : SmoothRiemannianMetric I M) (U : TopologicalSpac
       (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
   rw [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciRestriction
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem riemannOp_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (u v w : TangentSpace I x) :
-    mfderiv I I (Subtype.val : U → M) x (riemannOp (LeviCivita (g.restrictOpen U)) x u v w) =
-      riemannOp (LeviCivita g) (x : M) (mfderiv I I (Subtype.val : U → M) x u)
+    mfderiv I I (Subtype.val : U → M) x (riemannOp (leviCivitaConnection (g.restrictOpen U)) x u v w) =
+      riemannOp (leviCivitaConnection g) (x : M) (mfderiv I I (Subtype.val : U → M) x u)
         (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   apply tangentFlatLinear_injective (I := I) g (x : M)
@@ -64,7 +73,7 @@ theorem ricciTensor_restrictOpen
     apply LinearMap.ext
     intro z
     apply e.injective
-    change e (riemannOp (LeviCivita (g.restrictOpen U)) x z v w) = e (e.symm (A (e z)))
+    change e (riemannOp (leviCivitaConnection (g.restrictOpen U)) x z v w) = e (e.symm (A (e z)))
     rw [e.apply_symm_apply]
     change inclusionTangentEquiv U x _ = A (inclusionTangentEquiv U x z)
     rw [he, he]
@@ -101,6 +110,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [IsManifold I 1 M] [IsManifold I 2 M]
+
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciRestriction_2
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
 
 omit [IsManifold I 2 M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -163,18 +181,33 @@ theorem ricciTensor_restrictOpen
     ricciTensor_eq_orthonormal_trace (I := I) (M := M) g (x : M)
       (mfderiv I I (Subtype.val : U → M) x v)
       (mfderiv I I (Subtype.val : U → M) x w) Bf hBf]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   refine Finset.sum_congr rfl (fun i _ => ?_)
+  have hstdU :
+      metricRm04StandardAt (I := I) (M := U) (g.restrictOpen (I := I) U) x (BU i) v w (BU i) =
+        (g.restrictOpen (I := I) U).inner x (BU i)
+          (riemannOp (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U)) x (BU i) v w) :=
+    metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := U) (g.restrictOpen (I := I) U)
+      x (BU i) v w (BU i)
+  have hstdM :
+      metricRm04StandardAt (I := I) (M := M) g (x : M) (Bf i)
+          (mfderiv I I (Subtype.val : U → M) x v)
+          (mfderiv I I (Subtype.val : U → M) x w) (Bf i) =
+        g.inner (x : M) (Bf i)
+          (riemannOp (leviCivitaConnection (I := I) g) (x : M) (Bf i)
+            (mfderiv I I (Subtype.val : U → M) x v)
+            (mfderiv I I (Subtype.val : U → M) x w)) :=
+    metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := M) g (x : M) (Bf i)
+      (mfderiv I I (Subtype.val : U → M) x v)
+      (mfderiv I I (Subtype.val : U → M) x w) (Bf i)
   rw [(g.restrictOpen (I := I) U).symm x
-        (riemannOp (LeviCivita (I := I) (g.restrictOpen (I := I) U)) x (BU i) v w) (BU i),
-    ← metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := U) (g.restrictOpen (I := I) U)
-        x (BU i) v w (BU i),
+        (riemannOp (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U)) x (BU i) v w) (BU i),
+    ← hstdU,
     metricRm04StandardAt_restrictOpen (I := I) g U x (BU i) v w (BU i),
     hBU_apply,
-    metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := M) g (x : M)
-      (Bf i) (mfderiv I I (Subtype.val : U → M) x v)
-      (mfderiv I I (Subtype.val : U → M) x w) (Bf i),
+    hstdM,
     g.symm (x : M) (Bf i)
-      (riemannOp (LeviCivita (I := I) g) (x : M) (Bf i)
+      (riemannOp (leviCivitaConnection (I := I) g) (x : M) (Bf i)
         (mfderiv I I (Subtype.val : U → M) x v)
         (mfderiv I I (Subtype.val : U → M) x w))]
 

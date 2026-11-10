@@ -135,6 +135,15 @@ theorem metricRm04StdAt_localPullMetric
 
 variable [BoundarylessManifold I M] [BoundarylessManifold J N]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_LocalPullbackRicci
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem ricciTensor_localPullMetric
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f)
@@ -146,8 +155,8 @@ theorem ricciTensor_localPullMetric
   let gP := localPullMetric (I := I) (J := J) g f hf
   let e := hf.mfderivToContinuousLinearEquiv (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
   have hcurv (u v' w' : TangentSpace I x) :
-      mfderiv I J f x (riemannOp (LeviCivita gP) x u v' w') =
-        riemannOp (LeviCivita g) (f x)
+      mfderiv I J f x (riemannOp (leviCivitaConnection gP) x u v' w') =
+        riemannOp (leviCivitaConnection g) (f x)
           (mfderiv I J f x u) (mfderiv I J f x v') (mfderiv I J f x w') := by
     apply tangentFlatLinear_injective (I := J) g (f x)
     ext z
@@ -164,7 +173,7 @@ theorem ricciTensor_localPullMetric
     apply LinearMap.ext
     intro z
     apply e.injective
-    change e (riemannOp (LeviCivita gP) x z v w) = e (e.symm (A (e z)))
+    change e (riemannOp (leviCivitaConnection gP) x z v w) = e (e.symm (A (e z)))
     rw [e.apply_symm_apply]
     exact hcurv z v w
   change ricciTensor gP x v w = ricciTensor g (f x) (e v) (e w)

@@ -24,6 +24,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_FiniteJetTransfer
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem abs_metricRm04_sub_le_of_chart_jet_replacement (G : SmoothRiemannianMetric I M)
     (U : Opens M) [T2Space U] [BoundarylessManifold I U] (g' : SmoothRiemannianMetric I U)
     (T : (x : M) → Tensor0SSpace 2 I x) (x : U) {ε K : ℝ} (hε : ε ≤ 1 / 2)
@@ -55,7 +64,7 @@ theorem abs_metricRm04_sub_le_of_chart_jet_replacement (G : SmoothRiemannianMetr
           (finiteMetricDifference g' (G.restrictOpen U))) (Set.range I))
         (Set.range I) (extChartAt I x x))
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita (G.restrictOpen U)) x u v w
+      let r := riemannOp (leviCivitaConnection (G.restrictOpen U)) x u v w
       Real.sqrt ((G.restrictOpen U).inner x r r) ≤
         K * Real.sqrt ((G.restrictOpen U).inner x u u) *
           Real.sqrt ((G.restrictOpen U).inner x v v) *
@@ -86,8 +95,8 @@ theorem abs_metricRm04_sub_le_of_chart_jet_replacement (G : SmoothRiemannianMetr
           Real.sqrt ((G.restrictOpen U).inner x w w) *
           Real.sqrt ((G.restrictOpen U).inner x w w) +
         Real.sqrt ((G.restrictOpen U).inner x
-          (riemannOp (LeviCivita (G.restrictOpen U)) x v w w)
-          (riemannOp (LeviCivita (G.restrictOpen U)) x v w w))) *
+          (riemannOp (leviCivitaConnection (G.restrictOpen U)) x v w w)
+          (riemannOp (leviCivitaConnection (G.restrictOpen U)) x v w w))) *
         Real.sqrt ((G.restrictOpen U).inner x v v)
       ≤ ε * (360 * Real.sqrt ((G.restrictOpen U).inner x v v) *
           Real.sqrt ((G.restrictOpen U).inner x w w) *

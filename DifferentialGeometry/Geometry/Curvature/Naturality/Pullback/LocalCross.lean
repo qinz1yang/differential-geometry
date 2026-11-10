@@ -207,11 +207,20 @@ section Trace
 
 variable [I.Boundaryless] [J.Boundaryless]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Naturality_Pullback_LocalCross
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 private theorem metricRm04StandardAt_eq_inner_riemannOp_local
     (g : SmoothRiemannianMetric I M) (x : M)
     (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) g x X Y Z W =
-      g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
+      g.inner x W (riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z) := by
   let _ : CompleteSpace E := FiniteDimensional.complete Real E
   rw [metricRm04StandardAt_apply,
     show metricRm04At (I := I) g x =
@@ -224,7 +233,7 @@ private theorem metricRm04StandardAt_eq_inner_riemannOp_local
   rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (metricCov (I := I) g) (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z =
-        riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
+        riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z from rfl]
 
 theorem ricciTensor_localPull
     (g : SmoothRiemannianMetric J N) (Phi : M → N)
@@ -279,9 +288,10 @@ theorem ricciTensor_localPull
       basis' (idxEquiv i) = mfderiv I J Phi x (basis i) := by
     simpa using hbasis'_apply (idxEquiv i)
   rw [hbasis'_comp]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [(localPullMetric (I := I) (J := J) g Phi hPhi).symm x
         (riemannOp
-          (cov := LeviCivita (I := I)
+          (cov := leviCivitaConnection (I := I)
             (localPullMetric (I := I) (J := J) g Phi hPhi))
           x (basis i) v w) (basis i),
       ← metricRm04StandardAt_eq_inner_riemannOp_local
@@ -294,7 +304,7 @@ theorem ricciTensor_localPull
         (mfderiv I J Phi x v) (mfderiv I J Phi x w)
         (mfderiv I J Phi x (basis i)),
       g.symm (Phi x) (mfderiv I J Phi x (basis i))
-        (riemannOp (cov := LeviCivita (I := J) g) (Phi x)
+        (riemannOp (cov := leviCivitaConnection (I := J) g) (Phi x)
           (mfderiv I J Phi x (basis i))
           (mfderiv I J Phi x v) (mfderiv I J Phi x w))]
 

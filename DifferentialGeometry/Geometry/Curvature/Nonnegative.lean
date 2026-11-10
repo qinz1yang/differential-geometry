@@ -47,13 +47,22 @@ theorem hasNonnegativeSectionalCurvature_iff
     exact (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
       (I := I) (M := M) g x).mpr (h x)
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Nonnegative
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 omit [SigmaCompactSpace M] in
 theorem riemann_contraction_nonneg
     {g : SmoothRiemannianMetric I M}
     (hsec : hasNonnegativeSectionalCurvature (I := I) g)
     (x : M) (W T : TangentSpace I x) :
     0 ≤ g.inner x W
-      (riemannOp (cov := LeviCivita (I := I) g) x W T T) := by
+      (riemannOp (cov := leviCivitaConnection (I := I) g) x W T T) := by
   have hRm : 0 ≤ metricRm04StandardAt (I := I) (M := M) g x W T T W :=
     (hasNonnegativeSectionalCurvature_iff (I := I) g).mp hsec x W T
   rwa [eq_inner_riem (I := I) (M := M) g x W T T W] at hRm

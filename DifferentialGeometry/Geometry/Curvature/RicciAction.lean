@@ -138,6 +138,15 @@ def ricciDrift (g : SmoothRiemannianMetric I M) (x : M) :
     (lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x))
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciAction
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 section Components
 
 variable [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
@@ -160,6 +169,7 @@ private theorem rm04_swap12 (g : SmoothRiemannianMetric I M) (x : M)
     riemannOp_swap (metricCov (I := I) g) x A B C]
   simp
 
+
 omit [SigmaCompactSpace M] [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] in
 private theorem rm04_swap34 (g : SmoothRiemannianMetric I M) (x : M)
     (A B C D : TangentSpace I x) :
@@ -167,14 +177,15 @@ private theorem rm04_swap34 (g : SmoothRiemannianMetric I M) (x : M)
       -metricRm04At (I := I) g x (vec4 (I := I) A B D C) := by
   rw [metricRm04At_inner, metricRm04At_inner]
   change
-    g.inner x (riemannOp (LeviCivita (I := I) g) x A B C) D =
-      -g.inner x (riemannOp (LeviCivita (I := I) g) x A B D) C
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B C) D =
+      -g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B D) C
   have h := riemannOp_metric_skew (I := I) g x A B C D
+  simp only [LeviCivita_eq_leviCivitaConnection] at h
   calc
-    g.inner x (riemannOp (LeviCivita (I := I) g) x A B C) D =
-        -g.inner x C (riemannOp (LeviCivita (I := I) g) x A B D) := by
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B C) D =
+        -g.inner x C (riemannOp (leviCivitaConnection (I := I) g) x A B D) := by
       linarith
-    _ = -g.inner x (riemannOp (LeviCivita (I := I) g) x A B D) C := by
+    _ = -g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B D) C := by
       rw [g.symm x C]
 
 omit [SigmaCompactSpace M] [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -339,6 +350,7 @@ theorem ricciDrift_comp
 
 end Components
 
+
 omit [SigmaCompactSpace M] in
 theorem ricciDrift_apply
     (g : SmoothRiemannianMetric I M) (x : M) (a b c d : TangentSpace I x) :
@@ -369,11 +381,14 @@ theorem ricciDrift_apply
   have h1 : metricRm04At g x (vec4 c d b (ricciSharp g x a)) =
       -metricRm04At g x (vec4 (ricciSharp g x a) b c d) := by
     rw [metricRm04At_inner, metricRm04At_inner]
-    change g.inner x (riemannOp (LeviCivita g) x c d b) (ricciSharp g x a) =
-      -g.inner x (riemannOp (LeviCivita g) x (ricciSharp g x a) b c) d
-    rw [
-      riemannOp_inner_pair_symm (I := I) g x c d b (ricciSharp g x a),
-      riemannOp_swap (LeviCivita g) x b (ricciSharp g x a) c]
+    change g.inner x (riemannOp (leviCivitaConnection g) x c d b) (ricciSharp g x a) =
+      -g.inner x (riemannOp (leviCivitaConnection g) x (ricciSharp g x a) b c) d
+    have hsymm :
+        g.inner x (riemannOp (leviCivitaConnection g) x c d b) (ricciSharp g x a) =
+          g.inner x (riemannOp (leviCivitaConnection g) x b (ricciSharp g x a) c) d := by
+      simpa only [LeviCivita_eq_leviCivitaConnection] using
+        riemannOp_inner_pair_symm (I := I) g x c d b (ricciSharp g x a)
+    rw [hsymm, riemannOp_swap (leviCivitaConnection g) x b (ricciSharp g x a) c]
     simp
   have h2 : metricRm04At g x (vec4 c d a (ricciSharp g x b)) =
       metricRm04At g x (vec4 a (ricciSharp g x b) c d) := by
@@ -382,10 +397,11 @@ theorem ricciDrift_apply
   have h3 : metricRm04At g x (vec4 a b d (ricciSharp g x c)) =
       -metricRm04At g x (vec4 a b (ricciSharp g x c) d) := by
     rw [metricRm04At_inner, metricRm04At_inner]
-    change g.inner x (riemannOp (LeviCivita g) x a b d) (ricciSharp g x c) =
-      -g.inner x (riemannOp (LeviCivita g) x a b (ricciSharp g x c)) d
+    change g.inner x (riemannOp (leviCivitaConnection g) x a b d) (ricciSharp g x c) =
+      -g.inner x (riemannOp (leviCivitaConnection g) x a b (ricciSharp g x c)) d
     have hs := riemannOp_metric_skew (I := I) g x a b d (ricciSharp g x c)
     rw [g.symm x d] at hs
+    simp only [LeviCivita_eq_leviCivitaConnection] at hs
     linarith
   rw [h1, h2, h3]
   ring

@@ -26,6 +26,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Metric_MetricRicciDifference
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 private theorem ricci_difference_le_two_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (heq : MetricUniformEquivalentOn (I := I) {x} g h 2)
@@ -63,8 +72,8 @@ private theorem ricci_difference_le_two_jets
       ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i)) (b i)
     rw [hbi, Real.sqrt_one, mul_one] at hc
     change |g.inner x
-      (riemannOp (cov := LeviCivita (I := I) h) x (b i) v v -
-        riemannOp (cov := LeviCivita (I := I) g) x (b i) v v) (b i)| ≤ _ at hc
+      (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -
+        riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i)| ≤ _ at hc
     apply hc.trans
     calc
       _ ≤ (48 * delta + 384 * delta ^ 2) * Real.sqrt (g.inner x v v) *

@@ -102,13 +102,22 @@ theorem tangent_pair_linearIndependent_of_orthonormal (g : SmoothRiemannianMetri
     · exact hw
   exact ho.linearIndependent
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_PositiveSectional
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 omit [SigmaCompactSpace M] in
 theorem riemann_contraction_pos_of_orthonormal
     (g : SmoothRiemannianMetric I M)
     (hsec : hasPositiveSectionalCurvature (I := I) g)
     (x : M) (v w : TangentSpace I x) (hv : g.inner x v v = 1)
     (hw : g.inner x w w = 1) (hvw : g.inner x v w = 0) :
-    0 < g.inner x (riemannOp (LeviCivita (I := I) g) x v w w) v := by
+    0 < g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w w) v := by
   have hpos := hsec x v w (tangent_pair_linearIndependent_of_orthonormal g x v w hv hw hvw)
   rw [eq_inner_riem, g.symm] at hpos
   exact hpos

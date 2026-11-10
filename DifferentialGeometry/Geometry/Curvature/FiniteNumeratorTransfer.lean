@@ -19,6 +19,16 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_FiniteNumeratorTransfer
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
+
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -78,7 +88,7 @@ theorem abs_numerator_sub_le_of_smooth_metric
     (hsmall : ∀ k : ℕ, k ≤ 2 → tensor0SFiberNorm G x (2 + k)
       (iteratedMetricCovariantDerivative G 2 (finiteMetricDifference g G) k x) ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -96,8 +106,8 @@ theorem abs_numerator_sub_le_of_smooth_metric
   calc
     ε * (360 * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) *
         Real.sqrt (G.inner x w w) +
-        Real.sqrt (G.inner x (riemannOp (LeviCivita G) x v w w)
-          (riemannOp (LeviCivita G) x v w w))) * Real.sqrt (G.inner x v v)
+        Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x v w w)
+          (riemannOp (leviCivitaConnection G) x v w w))) * Real.sqrt (G.inner x v v)
       ≤ ε * (360 * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) *
         Real.sqrt (G.inner x w w) +
         K * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) *

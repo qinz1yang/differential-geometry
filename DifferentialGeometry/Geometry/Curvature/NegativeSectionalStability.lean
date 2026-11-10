@@ -24,14 +24,23 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_NegativeSectionalStability
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem metricRm04_lt_neg_mul_gram_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {eps c a K : ℝ}
     (heps : eps ≤ 1 / 2) (ha : 0 ≤ a)
     (hsmall : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j g G G x ≤ eps)
     (u v : TangentSpace I x) (hu : G.inner x u u = 1) (hv : G.inner x v v = 1)
     (hcurv : metricRm04StandardAt G x u v v u ≤ -c)
-    (hmodel : Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v v)
-      (riemannOp (LeviCivita G) x u v v)) ≤ K)
+    (hmodel : Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v v)
+      (riemannOp (leviCivitaConnection G) x u v v)) ≤ K)
     (hbudget : eps * (360 + K) + a * (1 + eps) ^ 2 < c) :
     metricRm04StandardAt g x u v v u <
       -a * (g.inner x u u * g.inner x v v - g.inner x u v ^ 2) := by
@@ -63,8 +72,8 @@ theorem not_sectionalBoundedBelowAt_of_small_metric_derivatives
     (hsmall : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j g G G x ≤ eps)
     (u v : TangentSpace I x) (hu : G.inner x u u = 1) (hv : G.inner x v v = 1)
     (hcurv : metricRm04StandardAt G x u v v u ≤ -c)
-    (hmodel : Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v v)
-      (riemannOp (LeviCivita G) x u v v)) ≤ K)
+    (hmodel : Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v v)
+      (riemannOp (leviCivitaConnection G) x u v v)) ≤ K)
     (hbudget : eps * (360 + K) + a * (1 + eps) ^ 2 < c) :
     ¬ SectionalBoundedBelowAt g x (-a) := by
   intro hsec
@@ -77,8 +86,8 @@ theorem not_sectionalBoundedBelowAt_neg_one_eighth_of_small_metric_derivatives
     (hsmall : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j g G G x ≤ eps)
     (u v : TangentSpace I x) (hu : G.inner x u u = 1) (hv : G.inner x v v = 1)
     (hcurv : metricRm04StandardAt G x u v v u ≤ -(1 / 4 : ℝ))
-    (hmodel : Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v v)
-      (riemannOp (LeviCivita G) x u v v)) ≤ 2) :
+    (hmodel : Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v v)
+      (riemannOp (leviCivitaConnection G) x u v v)) ≤ 2) :
     ¬ SectionalBoundedBelowAt g x (-(1 / 8 : ℝ)) := by
   apply not_sectionalBoundedBelowAt_of_small_metric_derivatives g G x
     (by linarith : eps ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 8)

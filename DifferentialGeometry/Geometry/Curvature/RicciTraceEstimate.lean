@@ -12,6 +12,15 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curv
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciTraceEstimate
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 theorem abs_ricci_difference_le_of_riemann_difference
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -19,7 +28,7 @@ theorem abs_ricci_difference_le_of_riemann_difference
     [BoundarylessManifold I M]
     (g h gRef : SmoothRiemannianMetric I M) (x : M) (C : ℝ)
     (hR : ∀ u v w : TangentSpace I x,
-      let d := riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita h) x u v w
+      let d := riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection h) x u v w
       Real.sqrt (gRef.inner x d d) ≤
         C * Real.sqrt (gRef.inner x u u) * Real.sqrt (gRef.inner x v v) *
           Real.sqrt (gRef.inner x w w)) (v w : TangentSpace I x) :
@@ -67,7 +76,7 @@ theorem abs_ricci_difference_le_of_riemann_difference
       Real.sqrt_pos.mpr (gRef.pos x v hv)
     have hwpos : 0 < Real.sqrt (gRef.inner x w w) :=
       Real.sqrt_pos.mpr (gRef.pos x w hw)
-    let d := riemannOp (LeviCivita g) x v v w - riemannOp (LeviCivita h) x v v w
+    let d := riemannOp (leviCivitaConnection g) x v v w - riemannOp (leviCivitaConnection h) x v v w
     have hnn : 0 ≤ Real.sqrt (gRef.inner x d d) := Real.sqrt_nonneg _
     have hbd : Real.sqrt (gRef.inner x d d) ≤
         C * Real.sqrt (gRef.inner x v v) * Real.sqrt (gRef.inner x v v) *
@@ -88,10 +97,10 @@ theorem abs_ricci_difference_le_of_riemann_difference
     calc
       ‖Ac u‖ = Real.sqrt (gRef.inner x (Ac u) (Ac u)) := hnorm _
       _ = Real.sqrt (gRef.inner x
-          (riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita h) x u v w)
-          (riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita h) x u v w)) := by
-        rw [show Ac u = riemannOp (LeviCivita g) x u v w -
-          riemannOp (LeviCivita h) x u v w from rfl]
+          (riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection h) x u v w)
+          (riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection h) x u v w)) := by
+        rw [show Ac u = riemannOp (leviCivitaConnection g) x u v w -
+          riemannOp (leviCivitaConnection h) x u v w from rfl]
       _ ≤ C * Real.sqrt (gRef.inner x u u) * Real.sqrt (gRef.inner x v v) *
             Real.sqrt (gRef.inner x w w) := by
         simpa only using hR u v w

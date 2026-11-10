@@ -24,6 +24,15 @@ open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Product
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 private def covariantField
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -32,9 +41,9 @@ private def covariantField
     (g : SmoothRiemannianMetric I M)
     (X Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
     ContMDiffSection I E ∞ (TangentSpace I : M → Type _) where
-  toFun := covApply (LeviCivita g) X Y
+  toFun := covApply (leviCivitaConnection g) X Y
   contMDiff_toFun := contMDiffOn_univ.mp (covApply_contMDiffOn
-    (cov := LeviCivita g) X.contMDiff (by simpa using Y.contMDiff))
+    (cov := leviCivitaConnection g) X.contMDiff (by simpa using Y.contMDiff))
 
 variable {E H M F K N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -72,12 +81,12 @@ private theorem riemannSec_product
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
     (X' Y' Z' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) (x : M × N) :
-    riemannSec (LeviCivita (g.prod h)) (productVectorField X X')
+    riemannSec (leviCivitaConnection (g.prod h)) (productVectorField X X')
       (productVectorField Y Y') (productVectorField Z Z') x =
-        (riemannSec (LeviCivita g) X Y Z x.1, riemannSec (LeviCivita h) X' Y' Z' x.2) := by
+        (riemannSec (leviCivitaConnection g) X Y Z x.1, riemannSec (leviCivitaConnection h) X' Y' Z' x.2) := by
   have hc (A B : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
       (A' B' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) :
-      covApply (LeviCivita (g.prod h)) (productVectorField A A')
+      covApply (leviCivitaConnection (g.prod h)) (productVectorField A A')
           (productVectorField B B') =
         (productVectorField (covariantField g A B) (covariantField h A' B') :
           ∀ y, TangentSpace (I.prod J) y) := by
@@ -103,9 +112,9 @@ private theorem riemannSec_product
 theorem riemannOp_productMetric
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x : M × N) (v w z : TangentSpace (I.prod J) x) :
-    riemannOp (LeviCivita (g.prod h)) x v w z =
-      (riemannOp (LeviCivita g) x.1 v.1 w.1 z.1,
-        riemannOp (LeviCivita h) x.2 v.2 w.2 z.2) := by
+    riemannOp (leviCivitaConnection (g.prod h)) x v w z =
+      (riemannOp (leviCivitaConnection g) x.1 v.1 w.1 z.1,
+        riemannOp (leviCivitaConnection h) x.2 v.2 w.2 z.2) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -123,13 +132,13 @@ theorem riemannOp_productMetric
   have hv : productVectorField X X' x = v := Prod.ext hX hX'
   have hw : productVectorField Y Y' x = w := Prod.ext hY hY'
   have hz : productVectorField Z Z' x = z := Prod.ext hZ hZ'
-  have hp := riemannOp_apply_smooth (LeviCivita (g.prod h))
+  have hp := riemannOp_apply_smooth (leviCivitaConnection (g.prod h))
     (x := x) (productVectorField X X').contMDiff
     (productVectorField Y Y').contMDiff (productVectorField Z Z').contMDiff
   rw [hv, hw, hz, riemannSec_product] at hp
-  have hg := riemannOp_apply_smooth (LeviCivita g) (x := x.1)
+  have hg := riemannOp_apply_smooth (leviCivitaConnection g) (x := x.1)
     X.contMDiff Y.contMDiff Z.contMDiff
-  have hh := riemannOp_apply_smooth (LeviCivita h) (x := x.2)
+  have hh := riemannOp_apply_smooth (leviCivitaConnection h) (x := x.2)
     X'.contMDiff Y'.contMDiff Z'.contMDiff
   rw [hX, hY, hZ] at hg
   rw [hX', hY', hZ'] at hh
@@ -381,8 +390,9 @@ theorem metricRm04At_productMetric_apply
   change metricRm04StandardAt (g.prod h) x (v 0) (v 1) (v 2) (v 3) =
     metricRm04StandardAt g x.1 (v 0).1 (v 1).1 (v 2).1 (v 3).1 +
       metricRm04StandardAt h x.2 (v 0).2 (v 1).2 (v 2).2 (v 3).2
-  rw [eq_inner_riem, eq_inner_riem, eq_inner_riem,
-    riemannOp_productMetric, SmoothRiemannianMetric.prod_inner]
+  rw [eq_inner_riem, eq_inner_riem, eq_inner_riem]
+  simp only [LeviCivita_eq_leviCivitaConnection]
+  rw [riemannOp_productMetric, SmoothRiemannianMetric.prod_inner]
 
 
 theorem curvCovDeriv_prod_apply
@@ -678,13 +688,13 @@ theorem normSq0S_metricRm04At_productReal
 theorem riemannOp_productReal_vertical_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M × ℝ)
     (u v : TangentSpace (I.prod 𝓘(ℝ, ℝ)) x) (r : ℝ) :
-    riemannOp (LeviCivita (g.prod (euclideanMetric (E := ℝ)))) x u v (0, r) = 0 := by
+    riemannOp (leviCivitaConnection (g.prod (euclideanMetric (E := ℝ)))) x u v (0, r) = 0 := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hprod := riemannOp_productMetric g (euclideanMetric (E := ℝ)) x u v
     (show TangentSpace (I.prod 𝓘(ℝ, ℝ)) x from (0, r))
   apply hprod.trans
   apply Prod.ext
-  · exact (riemannOp (LeviCivita g) x.1 u.1 v.1).map_zero
+  · exact (riemannOp (leviCivitaConnection g) x.1 u.1 v.1).map_zero
   · exact riemannOp_eq_zero_of_finrank_le_one _
       (by simp : Module.finrank ℝ ℝ ≤ 1) _ _ _ _
 
@@ -702,6 +712,7 @@ theorem productReal_vertical_mem_curvatureOperatorImageAnnihilatorAt
   have hinner := DifferentialGeometry.eq_inner_riem
     (g.prod (euclideanMetric (E := ℝ))) x a b
       (show TangentSpace (I.prod 𝓘(ℝ, ℝ)) x from (0, r)) w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hinner
   rw [riemannOp_productReal_vertical_eq_zero] at hinner
   simpa only [map_zero] using hinner
 

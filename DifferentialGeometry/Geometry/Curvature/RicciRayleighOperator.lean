@@ -121,6 +121,15 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_eq_two_mul_leastUpperRi
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt g x B hB,
     leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RicciRayleighOperator
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 open DifferentialGeometry.Geometry.Riemannian in
 theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleighOperator.E3) (x : RicciRayleighOperator.E3) (v : TangentSpace (𝓡 3) x) :
@@ -154,12 +163,13 @@ theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
   have htrace : ricciTensor g x v v =
       ∑ i : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
-        g.inner x (riemannOp (LeviCivita g) x (B i) v v) (B i) :=
+        g.inner x (riemannOp (leviCivitaConnection g) x (B i) v v) (B i) :=
     ricciTensor_eq_orthonormal_trace g x v v B hB
   have hcurv (i : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x))) :
       metricRm04StandardAt g x (B i) v v (B i) =
-        g.inner x (riemannOp (LeviCivita g) x (B i) v v) (B i) := by
+        g.inner x (riemannOp (leviCivitaConnection g) x (B i) v v) (B i) := by
     rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp, g.symm]
+    rfl
   rw [Finset.sum_congr rfl (fun i _ => hcurv i), ← htrace] at hsum
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := finrank_euclideanSpace_fin
   rw [hdim] at hsum

@@ -25,12 +25,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M]
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_Metric_ConstantRicci
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem ricci_of_op
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
     (hOp : ∀ X Y Z : TangentSpace I x,
-      riemannOp (LeviCivita (I := I) g) x X Y Z =
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z =
         c • (g.inner x Y Z • X - g.inner x X Z • Y))
     (v w : TangentSpace I x) :
     ricciTensor (I := I) g x v w =
@@ -50,7 +59,7 @@ theorem ricci_of_op
     g_inner_eq_orthonormal_parseval_sum (I := I) g x v w B hB
   have hterm (i : Fin (Module.finrank ℝ E)) :
       g.inner x
-          (riemannOp (LeviCivita (I := I) g) x (B i) v w)
+          (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w)
           (B i) =
         c * g.inner x v w -
           c * (g.inner x v (B i) * g.inner x (B i) w) := by
@@ -59,6 +68,7 @@ theorem ricci_of_op
       sub_apply, smul_eq_mul, hB i i, ite_eq_left]
     rw [g.symm x (B i) w]
     ring
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [Finset.sum_congr rfl (fun i _ => hterm i), Finset.sum_sub_distrib]
   have hconst :
       (∑ _i : Fin (Module.finrank ℝ E), c * g.inner x v w) =

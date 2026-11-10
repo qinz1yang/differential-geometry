@@ -73,6 +73,15 @@ private theorem continuousBilinear_pullback_toLinearMap_smul
   rw [f.map_smul, B.map_smul]
   rfl
 
+local instance instLC017_DifferentialGeometry_Geometry_Curvature_RestrictedRoundCylinderSectional
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff g
+
 private theorem metricRm04_horizontal_pos_of_small_metric_derivatives
     {V H M : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [TopologicalSpace H] {I : ModelWithCorners ℝ V H}
@@ -81,10 +90,13 @@ private theorem metricRm04_horizontal_pos_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (x : M) {ε : ℝ} (hε : ε < 1 / 1000)
     (hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m g G G x ≤ ε)
     (u v : TangentSpace I x) (hu : G.inner x u u = 2) (hv : G.inner x v v = 2)
-    (hr : riemannOp (LeviCivita G) x u v v = u) :
+    (hr : riemannOp (leviCivitaConnection G) x u v v = u) :
     0 < metricRm04StandardAt g x u v v u := by
   have hRm : metricRm04StandardAt G x u v v u = 2 := by
-    rw [metricRm04StandardAt_eq_inner_riemannOp, hr]
+    have hstd : metricRm04StandardAt G x u v v u =
+        G.inner x u (riemannOp (leviCivitaConnection G) x u v v) :=
+      metricRm04StandardAt_eq_inner_riemannOp G x u v v u
+    rw [hstd, hr]
     exact hu
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x
     (show ε ≤ 1 / 2 by linarith) hsmall u v v u
@@ -108,7 +120,7 @@ private theorem riemannOp_roundCylinder_horizontal
     (u v : TangentSpace (𝓡 n) x.1)
     (hv : (roundMetric (E := E) (n := n)).inner x.1 v v = 1)
     (huv : (roundMetric (E := E) (n := n)).inner x.1 u v = 0) :
-    riemannOp (LeviCivita (roundCylinderMetric (E := E) (n := n))) x
+    riemannOp (leviCivitaConnection (roundCylinderMetric (E := E) (n := n))) x
       (u, 0) (v, 0) (v, 0) = (u, 0) := by
   change EuclideanSpace ℝ (Fin n) at u v
   unfold roundCylinderMetric cylinderMetric
@@ -147,7 +159,7 @@ theorem metricRm04_restricted_roundCylinder_horizontal_pos_of_small_metric_deriv
     change 2 * (roundMetric (E := E) (n := n)).inner x.val.1 v v + 0 * 0 = 2
     rw [hv]
     norm_num
-  have hr : riemannOp (LeviCivita G) x (u, 0) (v, 0) (v, 0) = (u, 0) := by
+  have hr : riemannOp (leviCivitaConnection G) x (u, 0) (v, 0) (v, 0) = (u, 0) := by
     have hh := riemannOp_restrictOpen (roundCylinderMetric (E := E) (n := n)) U x
       (u, 0) (v, 0) (v, 0)
     rw [mfderiv_subtype_val] at hh
@@ -160,7 +172,7 @@ private theorem riemannOp_scaled_roundCylinder_horizontal_orthogonal
     (u v : TangentSpace (𝓡 n) x.1)
     (huv : (roundMetric (E := E) (n := n)).inner x.1 u v = 0) :
     let G := cylinderMetric (scaleMetric a ha (roundMetric (E := E) (n := n)))
-    riemannOp (LeviCivita G) x (u, 0) (v, 0) (v, 0) =
+    riemannOp (leviCivitaConnection G) x (u, 0) (v, 0) (v, 0) =
       (a⁻¹ * G.inner x (v, 0) (v, 0)) • (u, 0) := by
   let _ : FiniteDimensional ℝ E := FiniteDimensional.of_fact_finrank_eq_succ n
   change EuclideanSpace ℝ (Fin n) at u v
@@ -190,7 +202,7 @@ private theorem riemannOp_restricted_scaled_roundCylinder_horizontal_orthogonal
     (u v : TangentSpace (𝓡 n) x.val.1)
     (huv : (roundMetric (E := E) (n := n)).inner x.val.1 u v = 0) :
     let G := (cylinderMetric (scaleMetric a ha (roundMetric (E := E) (n := n)))).restrictOpen U
-    riemannOp (LeviCivita G) x (u, 0) (v, 0) (v, 0) =
+    riemannOp (leviCivitaConnection G) x (u, 0) (v, 0) (v, 0) =
       (a⁻¹ * G.inner x (v, 0) (v, 0)) • (u, 0) := by
   let _ : FiniteDimensional ℝ E := FiniteDimensional.of_fact_finrank_eq_succ n
   have hrestrict := riemannOp_restrictOpen
