@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicciReaction
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefinite

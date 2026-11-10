@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciUpperReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicciReaction
 
 @[expose] public section
 

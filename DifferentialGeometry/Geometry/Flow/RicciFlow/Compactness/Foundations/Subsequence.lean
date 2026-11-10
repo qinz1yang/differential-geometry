@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Topology.Exhaustion.Constant
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+public import DifferentialGeometry.Geometry.Curvature.CompactPositive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 @[expose] public section
 
