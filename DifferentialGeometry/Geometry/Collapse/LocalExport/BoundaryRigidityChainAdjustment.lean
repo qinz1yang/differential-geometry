@@ -505,7 +505,7 @@ theorem kernel
       |(augmentedBoundaryCoord i z).2 - (S.boundaryCollar.toBoundaryCollar.block i p).2| <
           20 * c 2 * rd := by
   obtain ⟨hc0, hc01, hc12⟩ := C.c_pos_mono
-  have hc2 : 0 < c 2 := by linarith only [hc0, hc01, hc12]
+  have hc2 : 0 < c 2 := (hc0.trans_le hc01).trans_le hc12
   have hsteps := fun i p => C.chain_error_and_isolation hcore hrd hprem hΛ hΔ hΛΔ i p
   have hblock : ∀ (i : Fin S.boundaryCollar.cusp.count) (p : W.Carrier),
       S.boundaryCollar.toBoundaryCollar.block i p =
@@ -573,12 +573,12 @@ theorem kernel
       L (a • S.boundaryOriginalMap p + bb • C.E p) - L (S.boundaryOriginalMap p) =
         bb * (L (C.E p) - L (S.boundaryOriginalMap p)) := by
     intro L
-    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, show a = 1 - bb by linarith]
+    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, show a = 1 - bb by linarith only [hab]]
     ring
   have hU := key (chainBoundaryUContinuousLinearMap i)
   have hV := key (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
     (Sum.inr i))
-  have hb1 : bb ≤ 1 := by linarith
+  have hb1 : bb ≤ 1 := by linarith only [ha, hab]
   refine ⟨?_, ?_⟩
   · change |chainBoundaryUContinuousLinearMap i (a • S.boundaryOriginalMap p + bb • C.E p) -
       chainBoundaryUContinuousLinearMap i (S.boundaryOriginalMap p)| < 20 * c 2 * rd

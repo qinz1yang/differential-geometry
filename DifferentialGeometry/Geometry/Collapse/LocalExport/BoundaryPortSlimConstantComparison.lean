@@ -195,11 +195,12 @@ theorem slim_coord_mvfderiv_lower_bound
         intrinsicGeodesic gR hnR x (R • w₀) (dist x y) = y) :
     1 - (σs + β 1) ≤ ρ j * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hj).coord x w₀ := by
   have hrj := hρ j
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
-  have hT := slim_chart_coordinate_comparison_of_scaled L hj hxL hyL (by nlinarith) w₀ hw₀ hgy
+  have hDpos : 0 < dist x y := lt_of_lt_of_le
+    (mul_pos (by linarith only [hΔ, hb1]) hrj) hD1
+  have hT := slim_chart_coordinate_comparison_of_scaled L hj hxL hyL (by nlinarith only [hD1, hΔ, hb1, hrj]) w₀ hw₀ hgy
   have hq : 1 / (10 * (10 ^ 6 * Δ) + 3 * β 1) ≤ ρ j / dist x y := by
     rw [div_le_div_iff₀ (by positivity) hDpos]
-    linarith
+    linarith only [hD2]
   exact long_test_scalar (by nlinarith) hbpos.le hb1 hq
     (by linarith [(abs_lt.mp hlift).1]) hT
 
@@ -243,51 +244,51 @@ theorem circleCoord_mvfderiv_lower_bound_of_slim_alignment
   obtain ⟨hs1, hs2⟩ := hs
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
-  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
+  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
   have hzi : dist z i < 410 * ρ i := by
     have := dist_triangle z x i
     rw [dist_comm z x] at this
-    linarith
-  have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
-  have hT := circle_test_at_scale P hi hxi2 hzi2 (by linarith) w₀ hw₀ hgz
+    linarith only [this, hxz, hxi]
+  have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith only [hzi, hri]
+  have hT := circle_test_at_scale P hi hxi2 hzi2 (by linarith only [hxz, hri]) w₀ hw₀ hgz
   rw [hxz] at hT
   have hq4 : ρ i / (400 * ρ i) = 1 / 400 := by field_simp
   rw [hq4] at hT
-  have hyjb : (ρ j)⁻¹ * dist y j < (β 1)⁻¹ := by linarith
+  have hyjb : (ρ j)⁻¹ * dist y j < (β 1)⁻¹ := by linarith only [hyj, hbinv, hΔ, hb1]
   have hzjb : (ρ j)⁻¹ * dist z j < (β 1)⁻¹ := by
     have h1 := dist_triangle z x j
     rw [dist_comm z x] at h1
-    have h2 : dist z j < ρ j * (500 + 91 / 100 * (10 ^ 6 * Δ)) := by nlinarith
+    have h2 : dist z j < ρ j * (500 + 91 / 100 * (10 ^ 6 * Δ)) := by nlinarith only [h1, hxz, hxjd, hrj2, hri, hrj]
     have := (inv_mul_lt_iff₀ hrj).mpr h2
-    linarith
+    linarith only [this, hbinv, hΔ]
   have hco := abs_slimRawCoord_sub_le P hj hyjb hzjb
   rw [dist_comm y z, hzy] at hco
   have h4 : (ρ j)⁻¹ * (400 * ρ i) = 400 * (ρ i / ρ j) := by field_simp
   have hdd : (ρ j)⁻¹ * (dist x y - 400 * ρ i) ≤
       10 * (10 ^ 6 * Δ) + 3 * β 1 - 400 * (ρ i / ρ j) := by
     rw [mul_sub, h4]
-    linarith [(abs_le.mp hdxy).2]
+    linarith only [(abs_le.mp hdxy).2]
   have hgz' : 400 * (ρ i / ρ j) - 6 * β 1 ≤
       slimRawCoord P j z - slimRawCoord P j x := by
-    linarith [(abs_lt.mp hlift).1, (abs_le.mp hco).2]
+    linarith only [(abs_lt.mp hlift).1, (abs_le.mp hco).2, hdd]
   have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
   have h5 : (ρ j / ρ i) * (400 * (ρ i / ρ j)) = 400 := by field_simp
   have hgain : 400 - 6 * (ρ j / ρ i) * β 1 ≤ (ρ j / ρ i) *
       (slimRawCoord P j z - slimRawCoord P j x) := by
     have := mul_le_mul_of_nonneg_left hgz' hs0
     rw [mul_sub, h5] at this
-    linarith
-  have hR := rank_one_reference_side A hA (hTR z (by linarith)) (hTR x (by linarith)) hgain hT
+    linarith only [this]
+  have hR := rank_one_reference_side A hA (hTR z (by linarith only [hzi, hri])) (hTR x (by linarith only [hxi, hri])) hgain hT
   have hsb : 6 * (ρ j / ρ i) * β 1 ≤ 400 * β 1 := by
     have : ρ j / ρ i ≤ 101 / 100 := hs2.le
-    nlinarith
+    nlinarith only [this, hb0]
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
   have h6 : 1 - β 1 - E₀ ≤ (400 - 6 * (ρ j / ρ i) * β 1 - 2 * E₀) / 400 := by
     rw [le_div_iff₀ (by norm_num)]
-    linarith
-  linarith
+    linarith only [hsb, hE0]
+  linarith only [hR, h6]
 
 theorem exists_unit_vector_slim_and_circle_lower_bound
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -530,10 +531,8 @@ theorem slim_chart_value_comparison
   have h3 : ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ <
       γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i
-        x)
-    nlinarith [norm_nonneg (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord
-        P' i x)]
+    exact (A.le_opNorm _).trans
+      ((mul_le_mul_of_nonneg_right hAn (norm_nonneg _)).trans_eq (one_mul _))
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * vs := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le

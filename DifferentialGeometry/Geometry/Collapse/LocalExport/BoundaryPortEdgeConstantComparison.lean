@@ -377,40 +377,40 @@ theorem edge_reference_saturation
   obtain ⟨hs1, hs2⟩ := hs
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
-  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
+  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
   have hzi : dist z i < 410 * ρ i := by
     have := dist_triangle z x i
     rw [dist_comm z x] at this
-    linarith
-  have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
-  have hT := circle_test_at_scale P hi hxi2 hzi2 (by linarith) w₀ hw₀ hgz
+    linarith only [this, hxz, hxi]
+  have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith only [hzi, hri]
+  have hT := circle_test_at_scale P hi hxi2 hzi2 (by linarith only [hxz, hri]) w₀ hw₀ hgz
   rw [hxz] at hT
   have hq4 : ρ i / (400 * ρ i) = 1 / 400 := by field_simp
   rw [hq4] at hT
-  have hyjb : (ρ j)⁻¹ * dist y j < b⁻¹ := by linarith
+  have hyjb : (ρ j)⁻¹ * dist y j < b⁻¹ := by linarith only [hyj, hbinv, hΔ, hb1]
   have hzjb : (ρ j)⁻¹ * dist z j < b⁻¹ := by
     have h1 := dist_triangle z x j
     rw [dist_comm z x] at h1
     have h2 : dist z j < ρ j * (500 + 14 * Δ) := by nlinarith only [h1, hxz, hxjd, hrj2, hri, hrj]
     have := (inv_mul_lt_iff₀ hrj).mpr h2
-    linarith
+    linarith only [this, hbinv, hΔ]
   have hco := edge_raw_distortion_le P hj hyjb hzjb
   rw [dist_comm y z, hzy] at hco
   have h4 : (ρ j)⁻¹ * (400 * ρ i) = 400 * (ρ i / ρ j) := by field_simp
   have hdd : (ρ j)⁻¹ * (dist x y - 400 * ρ i) ≤ 200 * Δ + 3 * b - 400 * (ρ i / ρ j) := by
     rw [mul_sub, h4]
-    linarith [(abs_le.mp hdxy).2]
+    linarith only [(abs_le.mp hdxy).2]
   have hgz' : 400 * (ρ i / ρ j) - 6 * b ≤
       edgeRawCoord P j z - edgeRawCoord P j x := by
-    linarith [(abs_lt.mp hlift).1, (abs_le.mp hco).2]
+    linarith only [(abs_lt.mp hlift).1, (abs_le.mp hco).2, hdd]
   have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
   have h5 : (ρ j / ρ i) * (400 * (ρ i / ρ j)) = 400 := by field_simp
   have hgain : 400 - 6 * (ρ j / ρ i) * b ≤ (ρ j / ρ i) *
       (edgeRawCoord P j z - edgeRawCoord P j x) := by
     have := mul_le_mul_of_nonneg_left hgz' hs0
     rw [mul_sub, h5] at this
-    linarith
-  have hR := rank_one_reference_side A hA (hTR z (by linarith)) (hTR x (by linarith)) hgain hT
+    linarith only [this]
+  have hR := rank_one_reference_side A hA (hTR z (by linarith only [hzi, hri])) (hTR x (by linarith only [hxi, hri])) hgain hT
   have hsb : 6 * (ρ j / ρ i) * b ≤ 400 * b := by
     have : ρ j / ρ i ≤ 101 / 100 := hs2.le
     nlinarith only [this, hb0]
@@ -419,8 +419,8 @@ theorem edge_reference_saturation
     exact (norm_nonneg _).trans this.le
   have h6 : 1 - b - E₀ ≤ (400 - 6 * (ρ j / ρ i) * b - 2 * E₀) / 400 := by
     rw [le_div_iff₀ (by norm_num)]
-    linarith
-  linarith
+    linarith only [hsb, hE0]
+  linarith only [hR, h6]
 
 theorem edgeRaw_component_saturation
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -649,9 +649,8 @@ theorem edgeRaw_value_comparison
   rw [hdec]
   have h3 : ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (circleCoord P i hi x - circleRawCoord P i x)
-    nlinarith only [this, hAn,
-      norm_nonneg (circleCoord P i hi x - circleRawCoord P i x)]
+    exact (A.le_opNorm _).trans
+      ((mul_le_mul_of_nonneg_right hAn (norm_nonneg _)).trans_eq (one_mul _))
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * (μ * Δ) := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le

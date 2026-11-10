@@ -322,7 +322,8 @@ theorem mem_blockBox_add_of_norm_sub_le {w w' : ℝ × ℝ × ℝ} {ρ t d : ℝ
   have e2 := abs_sub_abs_le_abs_sub w'.2.1 w.2.1
   rw [abs_sub_comm] at e1 e2
   obtain ⟨e3, e4⟩ := abs_le.mp d3
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  exact ⟨by linarith only [h1, d1, e1], by linarith only [h2, d2, e2],
+    by linarith only [h3, e4], by linarith only [h4, e3]⟩
 
 theorem blockBox_mono {ρ ρ' t t' : ℝ} (hρ : ρ ≤ ρ') (ht : t' ≤ t) :
     blockBox ρ t ⊆ blockBox ρ' t' := by
@@ -336,19 +337,19 @@ theorem perturbed_margin_le {La Lb η cA cB μ₀ μA μB : ℝ} (hLa : 0 ≤ La
     (La + 2 * cA * μA) * (Lb + 2 * cB * μB) ≤ 1 - η / 2 := by
   have hμ₀0 : 0 ≤ μ₀ := hμA0.trans hμA
   have e1 : La + 2 * cA * μA ≤ La + 2 * cA * μ₀ := by
-    have := mul_le_mul_of_nonneg_left hμA (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcA)
-    linarith
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hμA
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcA))
   have e2 : Lb + 2 * cB * μB ≤ Lb + 2 * cB * μ₀ := by
-    have := mul_le_mul_of_nonneg_left hμB (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcB)
-    linarith
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hμB
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcB))
   have hprod : (La + 2 * cA * μA) * (Lb + 2 * cB * μB) ≤
       (La + 2 * cA * μ₀) * (Lb + 2 * cB * μ₀) :=
     mul_le_mul e1 e2 (add_nonneg hLb (mul_nonneg (mul_nonneg (by norm_num) hcB) hμB0))
       (add_nonneg hLa (mul_nonneg (mul_nonneg (by norm_num) hcA) hμ₀0))
   have hsq : 4 * cA * cB * μ₀ ^ 2 ≤ 2 * cA * cB * μ₀ := by
     have h1 : 0 ≤ cA * cB * μ₀ := mul_nonneg (mul_nonneg hcA hcB) hμ₀0
-    nlinarith
-  nlinarith [hprod, hsq, hμ₀2, hmar, hμ₀0]
+    linarith only [mul_le_mul_of_nonneg_left hμ₀1 h1]
+  linarith only [hprod, hsq, hμ₀2, hmar, hμ₀0]
 
 theorem IsStableCrossingBlock.exists_pos_squares_subset_sheetProj
     {f : EuclideanSpace ℝ (Fin 2) → M} {S SA SB : Set (EuclideanSpace ℝ (Fin 2))}

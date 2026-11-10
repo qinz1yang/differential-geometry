@@ -187,7 +187,7 @@ theorem pre_band_r
       r := lt_of_le_of_lt hd2 hyx
   have hvpos : 0 < (S.boundaryCollar.toBoundaryCollar.block i (R.planes.pre ⟨y, hy⟩).val).2 := by
     have := (abs_lt.mp hv).1
-    linarith
+    linarith only [this, hr]
   have hband : (R.planes.pre ⟨y, hy⟩).val ∈ S.boundaryCollar.toBoundaryCollar.collarBand i := by
     by_contra hnot
     have h0 := S.boundaryCollar.toBoundaryCollar.block_eq_zero_of_notMem_collarBand i hnot
@@ -196,18 +196,18 @@ theorem pre_band_r
   have hblk := S.boundaryCollar.toBoundaryCollar.block_eq_of_mem_collarBand i hband
   rw [hblk, boundaryBlock_fst] at hu
   rw [hblk, boundaryBlock_snd] at hv hvpos
-  have hη0 : 0 ≤ S.boundaryCollar.height i p := by linarith [hp.2.1]
-  have hr1 : r < 1 := by linarith
+  have hη0 : 0 ≤ S.boundaryCollar.height i p := by linarith only [hp.2.1]
+  have hr1 : r < 1 := by linarith only [hr]
   have hdivr := marker_division hu hv hη0 hp.2.2 hr1
   have hq : S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val *
       boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) /
       boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) =
       S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val := mul_div_cancel_right₀ _ hvpos.ne'
   rw [hq] at hdivr
-  have hshift := height_shift_lt (r := r) (by linarith)
+  have hshift := height_shift_lt (r := r) (by linarith only [hr])
   have hηq := height_band hp.2.1 hp.2.2 (hdivr.trans hshift)
   have hχ : boundaryProfile (S.boundaryCollar.height i (R.planes.pre ⟨y, hy⟩).val) = 1 :=
-    boundaryProfile_eq_one ⟨by linarith [hηq.1], by linarith [hηq.2]⟩
+    boundaryProfile_eq_one ⟨by linarith only [hηq.1], by linarith only [hηq.2]⟩
   exact ⟨hband, hηq.1, hηq.2, hχ⟩
 
 theorem plane_le_ker_marker_of_listed_slot
@@ -376,8 +376,8 @@ theorem radius_window (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg
   have hLs : 88 * Ξs⁻¹ * sg ≤ 1 / 5 := by
     have h1 : Ξs⁻¹ * sg ≤ 1 / 10000 := by
       rw [inv_mul_le_iff₀ hΞ]
-      linarith
-    nlinarith
+      linarith only [hsgΞ]
+    linarith only [h1]
   exact hR.radius_mcb (R.planes.rsel x₀) hsel (88 * Ξs⁻¹) hL hLs x
     (Set.image_mono hR.cloud_subset hx) y (Set.image_mono hR.cloud_subset hy) hd
 
