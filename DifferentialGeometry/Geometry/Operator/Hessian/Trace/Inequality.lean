@@ -267,7 +267,7 @@ theorem laplacian_sq_le_dim_mul_hessianFrobeniusSq_of_boundaryless
   have htr : ΔG (I := I) g ⟨f, hf⟩ x =
       ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
         hessFun (I := I) g f x (basis i) (basis i) := by
-    have hlap : laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    have hlap : laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
         metricTracePair0SAt (I := I) g (hessTensorAt (I := I) g f x) :=
       lap_eq_hess_on (I := I) g isOpen_univ hf.contMDiffOn (Set.mem_univ x)
     have htrace : metricTracePair0SAt (I := I) g (hessTensorAt (I := I) g f x) =

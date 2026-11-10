@@ -10,6 +10,8 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 set_option autoImplicit false
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology
@@ -64,7 +66,7 @@ theorem IsMorreyDisk.stability_inequality_regular [T3Space M] (hdim : Module.fin
     let J : N → ℝ := fun q =>
       let II := secondFundamentalFormAmbientAt gN g (fun p : N => U p) q
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) -
-        φ q ^ 2 * ((∑ i : Fin 2, g.inner (U q) ((riemannOp (LeviCivita g) (U q)) (ν q)
+        φ q ^ 2 * ((∑ i : Fin 2, g.inner (U q) ((riemannOp (leviCivitaConnection g) (U q)) (ν q)
             (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q (b q i)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q (b q i)))
             (ν q)) +
           ∑ i : Fin 2, ∑ j : Fin 2, g.inner (U q) (II (b q i) (b q j)) (II (b q i) (b q j)))

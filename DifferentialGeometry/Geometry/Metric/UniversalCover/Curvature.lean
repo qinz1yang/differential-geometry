@@ -28,6 +28,8 @@ open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
@@ -304,7 +306,7 @@ theorem riemannOp_lift_one
     ∀ (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
         (X Y Z : E),
       riemannOp
-          (LeviCivita (I := I)
+          (leviCivitaConnection (I := I)
             (liftedMetric (I := I) (scaleMetric (I := I) c hc g)))
           x' X Y Z =
         (liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' Y Z • X -
@@ -327,12 +329,12 @@ theorem riemannOp_lift_one
   let YT : TangentSpace I x' := Y
   let ZT : TangentSpace I x' := Z
   change riemannOp
-      (LeviCivita (I := I)
+      (leviCivitaConnection (I := I)
         (liftedMetric (I := I) (scaleMetric (I := I) c hc g)))
       x' XT YT ZT =
     (liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' YT ZT • XT -
       (liftedMetric (I := I) (scaleMetric (I := I) c hc g)).inner x' XT ZT • YT
-  simpa only [one_smul] using
+  simpa only [LeviCivita_eq_leviCivitaConnection, one_smul] using
     riemannOp_of_rm
       (I := I)
       (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
@@ -349,8 +351,8 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
         (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
         (liftedMetric (I := I) g) x')
     (h_base : chartRiemannBasisIdentity (I := I) (M := M) g (proj (X := M) x')) :
-    riemannOp (LeviCivita (I := I) (liftedMetric (I := I) g)) x' v' w' u' =
-      riemannOp (LeviCivita (I := I) g) (proj x') v' w' u' := by
+    riemannOp (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x' v' w' u' =
+      riemannOp (leviCivitaConnection (I := I) g) (proj x') v' w' u' := by
   classical
   have hRModel :
       DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x'
@@ -386,7 +388,7 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
       (mem_chart_source H x') i j k l]
   have hModel :
       DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x'
-        (riemannOp (LeviCivita (I := I) (liftedMetric (I := I) g)) x'
+        (riemannOp (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x'
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
             (I := I) x').symm v')
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
@@ -395,13 +397,14 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
             (I := I) x').symm u')) =
         DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')
-          (riemannOp (LeviCivita (I := I) g) (proj (X := M) x')
+          (riemannOp (leviCivitaConnection (I := I) g) (proj (X := M) x')
             ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm v')
             ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm w')
             ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
               (I := I) (proj (X := M) x')).symm u')) := by
+    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
           (I := I)
           (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
@@ -410,14 +413,14 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
           (I := I) (M := M) g (proj (X := M) x') h_base]
     exact hRModel
   have hR :
-      riemannOp (LeviCivita (I := I) (liftedMetric (I := I) g)) x'
+      riemannOp (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x'
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
             (I := I) x').symm v')
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
             (I := I) x').symm w')
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
             (I := I) x').symm u') =
-        riemannOp (LeviCivita (I := I) g) (proj (X := M) x')
+        riemannOp (leviCivitaConnection (I := I) g) (proj (X := M) x')
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
             (I := I) (proj (X := M) x')).symm v')
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
@@ -430,7 +433,7 @@ theorem riemannOp_lifted_natural (g : SmoothRiemannianMetric I M)
     simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_apply]
     let R : TangentSpace I x' :=
-      riemannOp (LeviCivita (I := I) g) (proj (X := M) x')
+      riemannOp (leviCivitaConnection (I := I) g) (proj (X := M) x')
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
           (I := I) (proj (X := M) x')).symm v')
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv
@@ -466,12 +469,13 @@ theorem ricciTensor_lifted_natural (g : SmoothRiemannianMetric I M)
   refine Finset.sum_congr rfl ?_
   intro i _
   have hRiem :
-      riemannOp (cov := LeviCivita (I := I) (liftedMetric (I := I) g)) x'
+      riemannOp (cov := leviCivitaConnection (I := I) (liftedMetric (I := I) g)) x'
           (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' =
-        riemannOp (cov := LeviCivita (I := I) g) (proj (X := M) x')
+        riemannOp (cov := leviCivitaConnection (I := I) g) (proj (X := M) x')
           (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' :=
     riemannOp_lifted_natural (I := I) (M := M) g x'
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) v' w' h_lifted h_base
+  simp only [LeviCivita_eq_leviCivitaConnection]
   simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,

@@ -14,6 +14,8 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.Connection
 
 noncomputable section
+
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
@@ -62,7 +64,7 @@ theorem gradSlotCurv_eval
         (Fin.cons u (Fin.cons w m)) =
       - ∑ k : Fin 2, Tensor0SSpace.toModel A
           (Function.update m k
-            (riemannOp (LeviCivita (I := I) g₀) x u w (m k))) := by
+            (riemannOp (leviCivitaConnection (I := I) g₀) x u w (m k))) := by
   rw [gradSlotCurv_apply]
   exact slotFreeCurvOpFib_apply_eval (I := I) (M := M) g₀ 2 x A u w m
 
@@ -102,13 +104,13 @@ theorem gradSlot_cov_eval
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
         TensorRSNabla.tensorRSCovariantDerivative I M 2 4
-          (LeviCivita (I := I) g₀)
+          (leviCivitaConnection (I := I) g₀)
           (slotFreeOpCc (I := I) (M := M) g₀ 2).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) = _
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
         TensorRSNabla.tensorRSCovariantDerivative I M 2 4
-          (LeviCivita (I := I) g₀)
+          (leviCivitaConnection (I := I) g₀)
           (slotFreeOpCc (I := I) (M := M) g₀ 2).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) =
     - ∑ k : Fin 2, Tensor0SSpace.eval A
@@ -215,7 +217,7 @@ theorem gradSlotCurv_spec
   have h5 := riemannSec_tensorCov_apply_eval (I := I) (M := M) g₀ 0 2 Xs Ys
     S.toSection (unitZeroSec (I := I) (M := M)) x m
   have h6 : riemannSec
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀))
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀))
       (fun b => Xs b) (fun b => Ys b) (fun b => unitZeroSec (I := I) (M := M) b) x = 0 :=
     riemannSec_tensor0SCov_zero_eq_zero (I := I) g₀ Xs Ys
       (fun b => unitZeroSec (I := I) (M := M) b)
@@ -225,12 +227,12 @@ theorem gradSlotCurv_spec
       (unitZeroSec (I := I) (M := M) b))
     (contMDiff_unitEvalSection (I := I) (M := M) g₀ 2 S) x m
   have h8 : ∀ u : TangentSpace I x, baseSlotCurv (I := I) g₀ Xs Ys x u =
-      riemannOp (LeviCivita (I := I) g₀) x (v 0) (v 1) u := by
+      riemannOp (leviCivitaConnection (I := I) g₀) x (v 0) (v 1) u := by
     intro u
     rw [show baseSlotCurv (I := I) g₀ Xs Ys x u =
-        riemannSec (LeviCivita (I := I) g₀) (fun b => Xs b) (fun b => Ys b)
+        riemannSec (leviCivitaConnection (I := I) g₀) (fun b => Xs b) (fun b => Ys b)
           (fun b => smoothExtensionTangent (I := I) x u b) x from rfl]
-    rw [riemannSec_eq_riemannOp_smooth (cov := LeviCivita (I := I) g₀)
+    rw [riemannSec_eq_riemannOp_smooth (cov := leviCivitaConnection (I := I) g₀)
       Xs.contMDiff Ys.contMDiff (smoothExtensionTangent_contMDiff (I := I) x u)]
     rw [smoothExtensionTangent_eq (I := I) x u, hXx, hYx]
   have h9 := slotFreeCurvOpFib_apply_eval (I := I) (M := M) g₀ 2 x
@@ -240,10 +242,11 @@ theorem gradSlotCurv_spec
     rw [hm_def]
     funext i
     fin_cases i <;> rfl
+  simp only [LeviCivita_eq_leviCivitaConnection] at h5 h7 h9
   rw [h1, h2, h4, h5, h6, map_zero]
   change Tensor0SSpace.eval
       (riemannSec
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀))
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀))
         (fun b => Xs b) (fun b => Ys b)
         (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
           S.toSection b) (unitZeroSec (I := I) (M := M) b)) x) m -

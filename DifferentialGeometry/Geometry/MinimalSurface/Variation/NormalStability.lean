@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDe
 set_option autoImplicit false
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Topology
@@ -107,7 +109,7 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_of_contMDiff
       (riemannianAreaDensity g U z *
         ((∑ i : Fin 2, g.inner (U z) (DX i) (DX i)) -
           φ z ^ 2 * (∑ i : Fin 2, g.inner (U z)
-            ((riemannOp (LeviCivita g) (U z)) (ν z) (P i) (P i)) (ν z)) -
+            ((riemannOp (leviCivitaConnection g) (U z)) (ν z) (P i) (P i)) (ν z)) -
           φ z ^ 2 * ((h 0 0 - h 1 1) ^ 2 + 4 * (h 0 1) ^ 2))) 0 := by
     classical
     intro gN P DX h
@@ -249,7 +251,7 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_of_contMDiff
       rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h'
     let T : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
     let D : ℂ → E := fun v => sourceSectionCovariantDerivative g U Wsec z v
-    let R : M → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (LeviCivita g) x
+    let R : M → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (leviCivitaConnection g) x
     let B : M → E →L[ℝ] E →L[ℝ] ℝ := fun x => g.inner x
     let K : ℂ → ℝ := fun v => B (U z) (R (U z) (ν z) (T v) (T v)) (ν z)
     let e : ℂ → ℝ := fun v => B (U z) (D v) (D v) - φ z ^ 2 * K v
@@ -465,7 +467,7 @@ theorem deriv_deriv_areaDensity_eq_jacobi (hdim : Module.finrank ℝ E = 3)
       riemannianAreaDensity g U z *
         (gN.inner z (gradFun gN φ z) (gradFun gN φ z) -
           φ z ^ 2 *
-            ((∑ i : Fin 2, g.inner (U z) ((riemannOp (LeviCivita g) (U z)) (ν z)
+            ((∑ i : Fin 2, g.inner (U z) ((riemannOp (leviCivitaConnection g) (U z)) (ν z)
                 (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i)))
                 (ν z)) +
               ∑ i : Fin 2, ∑ j : Fin 2,
@@ -544,14 +546,14 @@ theorem deriv_deriv_areaDensity_eq_jacobi (hdim : Module.finrank ℝ E = 3)
   change riemannianAreaDensity g U z *
       ((∑ i : Fin 2, B (sourceSectionCovariantDerivative g U Wsec z (b i))
           (sourceSectionCovariantDerivative g U Wsec z (b i))) -
-        φ z ^ 2 * (∑ i : Fin 2, B ((riemannOp (LeviCivita g) (U z)) (ν z)
+        φ z ^ 2 * (∑ i : Fin 2, B ((riemannOp (leviCivitaConnection g) (U z)) (ν z)
           (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i))) (ν z)) -
         φ z ^ 2 * ((ℓ (Q (b 0) (b 0)) - ℓ (Q (b 1) (b 1))) ^ 2 +
           4 * (ℓ (Q (b 0) (b 1))) ^ 2)) = _
   rw [henergy, hshape, hnormalMean]
   change _ = riemannianAreaDensity g U z *
     (gN.inner z (gradFun gN φ z) (gradFun gN φ z) -
-      φ z ^ 2 * ((∑ i : Fin 2, B ((riemannOp (LeviCivita g) (U z)) (ν z)
+      φ z ^ 2 * ((∑ i : Fin 2, B ((riemannOp (leviCivitaConnection g) (U z)) (ν z)
           (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i))) (ν z)) +
         ∑ i : Fin 2, ∑ j : Fin 2, B (Q (b i) (b j)) (Q (b i) (b j))))
   ring

@@ -47,12 +47,12 @@ theorem contMDiffOn_inner_gradient_prod_of_isOpen
   have hhn : ∀ᶠ q in 𝓝 z.2, MDifferentiableAt I 𝓘(ℝ, ℝ) (h z.1) q := by
     filter_upwards [hQ.mem_nhds hz] with q hq
     exact (hhs.contMDiffAt (hQ.mem_nhds hq)).mdifferentiableAt (by simp)
-  have hmul := laplacian_mul_at (Connection.LeviCivita g) g hfn hhn
+  have hmul := laplacian_mul_at (Connection.leviCivitaConnection g) g hfn hhn
     ((gradientFun_contMDiffAt g (hfs.contMDiffAt (hQ.mem_nhds hz))).mdifferentiableAt (by simp))
     ((gradientFun_contMDiffAt g (hhs.contMDiffAt (hQ.mem_nhds hz))).mdifferentiableAt (by simp))
-  change _ = (laplacian (Connection.LeviCivita g) g (fun q => f z.1 q * h z.1 q) z.2 -
-    f z.1 z.2 * laplacian (Connection.LeviCivita g) g (h z.1) z.2 -
-    h z.1 z.2 * laplacian (Connection.LeviCivita g) g (f z.1) z.2) / 2
+  change _ = (laplacian (Connection.leviCivitaConnection g) g (fun q => f z.1 q * h z.1 q) z.2 -
+    f z.1 z.2 * laplacian (Connection.leviCivitaConnection g) g (h z.1) z.2 -
+    h z.1 z.2 * laplacian (Connection.leviCivitaConnection g) g (f z.1) z.2) / 2
   rw [hmul]
   ring
 

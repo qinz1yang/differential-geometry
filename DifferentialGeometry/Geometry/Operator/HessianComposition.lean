@@ -47,17 +47,20 @@ theorem hessFun_comp (g : SmoothRiemannianMetric I M)
   have hcoeff : MDifferentiableAt I 𝓘(ℝ) (fun y => deriv f (u y)) x :=
     (hd.contMDiff.comp hu).mdifferentiable (by simp) x
   have hc := congrArg (fun L => L v)
-    ((LeviCivita g).isCovariantDerivativeOnUniv.leibniz hgu hcoeff)
-  change (LeviCivita g).toFun
+    ((leviCivitaConnection g).isCovariantDerivativeOnUniv.leibniz hgu hcoeff)
+  change (leviCivitaConnection g).toFun
     ((fun y : M => deriv f (u y)) • (fun y : M => gradFun g u y)) x v = _ at hc
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply] at hc
-  change _ = deriv f (u x) • (LeviCivita g).toFun (fun y : M => gradFun g u y) x v +
+  change _ = deriv f (u x) • (leviCivitaConnection g).toFun (fun y : M => gradFun g u y) x v +
     mvfderiv I (fun y => deriv f (u y)) x v • gradFun g u x at hc
   rw [mvfderiv_comp_eq_deriv_mul x ((hd.differentiable (by simp)) (u x))
     (hu.mdifferentiable (by simp) x)] at hc
-  rw [hessFun_eq_cov_grad g hcomp, hgrad, hc]
+  have hcompCov := hessFun_eq_cov_grad g hcomp x v w
+  have huCov := hessFun_eq_cov_grad g hu x v w
+  rw [LeviCivita_eq_leviCivitaConnection] at hcompCov huCov
+  rw [hcompCov, hgrad, hc]
   simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul]
-  rw [← hessFun_eq_cov_grad g hu x v w, inner_gradFun]
+  rw [← huCov, inner_gradFun]
   change deriv f (u x) * hessFun g u x v w +
     deriv (deriv f) (u x) * mvfderiv I u x v * mvfderiv I u x w = _
   ring

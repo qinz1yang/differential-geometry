@@ -55,9 +55,9 @@ theorem hessianSec_leviCivita_hasDerivAt
     (ht : ∀ y, HasDerivAt (fun r => f r y) (ft y) t)
     (x : M) (slots : Fin 2 → TangentSpace I x) :
     HasDerivAt
-      (fun r => hessianSec (I := I) (LeviCivita (g r))
+      (fun r => hessianSec (I := I) (leviCivitaConnection (g r))
         (leviCivita_contMDiffCovariantDerivativeLocally (g r)) (f r) (hfs r) x slots)
-      ((hessianSec (I := I) (LeviCivita (g t))
+      ((hessianSec (I := I) (leviCivitaConnection (g t))
           (leviCivita_contMDiffCovariantDerivativeLocally (g t)) ft hft x -
         bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
           (duSec (I := I) (f t) (hfs t) x)) slots) t := by

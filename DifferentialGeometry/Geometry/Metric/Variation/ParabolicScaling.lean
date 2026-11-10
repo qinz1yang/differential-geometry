@@ -30,7 +30,7 @@ theorem ricciSharp_scaleMetric (Q : ℝ) (hQ : 0 < Q)
     rw [ricciTensor_apply, ricciTensor_apply]
     congr 1
     ext z
-    simp only [ricciEndo_apply, LeviCivita, lcConn_scaleMetric]
+    simp only [ricciEndo_apply, LeviCivita_eq_leviCivitaConnection, lcConn_scaleMetric]
   ext v
   change ricciSharpVec (scaleMetric Q hQ g) x v = Q⁻¹ • ricciSharp g x v
   symm

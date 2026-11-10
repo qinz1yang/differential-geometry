@@ -24,12 +24,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem covariantDerivative_eq_zero_of_frobeniusSq_eq_zero
     (g : SmoothRiemannianMetric I M) (V : ∀ x : M, TangentSpace I x) (x : M)
     (hzero : frobeniusSqGradVector g V x = 0) :
-    (LeviCivita g).toFun V x = 0 := by
+    (leviCivitaConnection g).toFun V x = 0 := by
   have hne : (Module.finrank ℝ E : ℕ) ≠ 0 := NeZero.ne _
   classical
   let e : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun i ↦ smoothOrthoFrame g x i x
-  let L : TangentSpace I x →L[ℝ] TangentSpace I x := (LeviCivita g).toFun V x
+  let L : TangentSpace I x →L[ℝ] TangentSpace I x := (leviCivitaConnection g).toFun V x
   let B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
     smoothOrthoFrameBasis g x
   have hB (i : Fin (Module.finrank ℝ E)) : B i = e i :=
@@ -58,12 +58,12 @@ variable [I.Boundaryless] [T2Space M]
 theorem covariantDerivative_gradient_eq_zero_of_harmonic_constant_norm
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (hharmonic : ∀ x : M, laplacian (LeviCivita g) g f x = 0)
+    (hharmonic : ∀ x : M, laplacian (leviCivitaConnection g) g f x = 0)
     (c : ℝ)
     (hnorm : ∀ x : M, g.inner x (gradientFun g f x) (gradientFun g f x) = c)
     (hRic : ∀ x : M, ∀ v : TangentSpace I x, 0 ≤ ricciTensor g x v v)
     (x : M) :
-    (LeviCivita g).toFun (fun y ↦ gradientFun g f y) x = 0 := by
+    (leviCivitaConnection g).toFun (fun y ↦ gradientFun g f y) x = 0 := by
   have hne : (Module.finrank ℝ E : ℕ) ≠ 0 := NeZero.ne _
   have hmax : IsLocalMax (normGradSqFun g f) x := by
     apply Filter.Eventually.of_forall

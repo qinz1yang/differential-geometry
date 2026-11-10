@@ -439,7 +439,7 @@ theorem continuousOn_laplacian_of_joint_scalar [I.Boundaryless] [T2Space M]
     (hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M => ρ p.1 p.2) (D.regular ×ˢ (Set.univ : Set M))) :
     ContinuousOn
-      (fun p : ℝ × M => laplacian (I := I) (LeviCivita (I := I) (g p.1))
+      (fun p : ℝ × M => laplacian (I := I) (leviCivitaConnection (I := I) (g p.1))
         (g p.1) (ρ p.1) p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
   classical
@@ -461,9 +461,11 @@ theorem continuousOn_laplacian_of_joint_scalar [I.Boundaryless] [T2Space M]
   refine (hlocal.congr ?_).mono ?_
   · intro q hq
     simp only [Function.comp_apply]
-    rw [laplacian_eq_chart_hessian_trace (I := I) (g q.1) α
+    have htrace := laplacian_eq_chart_hessian_trace (I := I) (g q.1) α
       (slice_contMDiff (I := I) hρ hq.1)
-      (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq.2)]
+      (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq.2)
+    simp only [LeviCivita_eq_leviCivitaConnection] at htrace
+    rw [htrace]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def,
       chartInvGramOnE_def]
     rw [(extChartAt I α).left_inv

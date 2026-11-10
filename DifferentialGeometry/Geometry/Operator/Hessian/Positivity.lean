@@ -26,7 +26,7 @@ private theorem abstractHessian_contMDiff_section
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
         x (abstractHessian g ρ x)) := by
-  let : CovariantDerivative.ContMDiffCovariantDerivative (LeviCivita g) ∞ :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection g) ∞ :=
     { contMDiff :=
         { contMDiff := fun hσ => LeviCivita_section_contMDiffOn_univ g hσ } }
   apply contMDiff_continuousLinearMap_section_of_apply
@@ -38,7 +38,7 @@ private theorem abstractHessian_contMDiff_section
   intro Z
   have hscalar : ContMDiff I 𝓘(ℝ) ∞
       (fun x : M => abstractHessian g ρ x (Y x) (Z x)) :=
-    cotangentCov_double_apply_smooth (LeviCivita g)
+    cotangentCov_double_apply_smooth (leviCivitaConnection g)
       (cotangentCov_mvfderiv_smooth hρ) Y Z
   intro x
   rw [contMDiffAt_section]

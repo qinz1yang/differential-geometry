@@ -36,11 +36,8 @@ theorem hessFun_apply_self_nonneg_at_spatial_min
     0 <= hessFun (I := I) g f x v v := by
   rw [Connection.hessFun_eq_cov_grad (I := I) g hf x v v]
   exact cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
-    (I := I) (Connection.LeviCivita (I := I) g) g
-      (by
-        simpa [Connection.LeviCivita] using
-          (Connection.leviCivitaConnection_isMetricCompatible
-            (I := I) g))
+    (I := I) (Connection.leviCivitaConnection (I := I) g) g
+      (Connection.leviCivitaConnection_isMetricCompatible (I := I) g)
       hmin BoundarylessManifold.isInteriorPoint
       (hf.mdifferentiable (by simp) x)
       (Filter.Eventually.of_forall fun y => hf.mdifferentiable (by simp) y)
@@ -118,7 +115,7 @@ theorem IsLocalMax.abstractHessian_nonpos
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x)
     (hx : I.IsInteriorPoint x) (hmax : IsLocalMax f x) (v : TangentSpace I x) :
     abstractHessian g f x v v ≤ 0 := by
-  have h := hmax.hessian_trivial_nonpos (LeviCivita g) hf hx v
+  have h := hmax.hessian_trivial_nonpos (leviCivitaConnection g) hf hx v
   rwa [CovariantDerivative.hessian_trivial_eq_cotangentCov _ hf] at h
 
 theorem IsLocalMax.rawBundleConnLap_trivial_nonpos
@@ -138,6 +135,6 @@ theorem IsLocalMax.rawBundleConnLap_trivial_nonpos
     (CovariantDerivative.trivial I M ℝ) inferInstance hσ
     (fun i => smoothOrthoFrame g x i x) (smoothOrthoFrame_orthonormal_at_center g x)]
   exact Finset.sum_nonpos fun i _ =>
-    hmax.hessian_trivial_nonpos (LeviCivita g) hf hx (smoothOrthoFrame g x i x)
+    hmax.hessian_trivial_nonpos (leviCivitaConnection g) hf hx (smoothOrthoFrame g x i x)
 
 end

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
@@ -8,6 +9,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferent
 @[expose] public section
 
 noncomputable section
+
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
 open scoped Topology ContDiff Bundle Manifold
@@ -69,7 +72,7 @@ theorem diskMapCovariantThirdPartial_commute [T2Space M]
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     {z : ℂ} (hz : z ∈ s) (v w x : ℂ) :
     diskMapCovariantThirdPartial g U z v w x - diskMapCovariantThirdPartial g U z w v x =
-      riemannOp (LeviCivita g) (U z)
+      riemannOp (leviCivitaConnection g) (U z)
         (diskMapPartial U z v) (diskMapPartial U z w) (diskMapPartial U z x) := by
   let plane : ℝ × ℝ → ℂ := fun q => (z + q.1 • v) + q.2 • w
   have hV := diskPartial_plane_smooth hs hU hz v w x
@@ -105,7 +108,7 @@ theorem diskMapCovariantThirdPartial_commute [T2Space M]
   rw [hright] at hc
   have hd := ((hU z hz).contMDiffAt (hs.mem_nhds hz)).mdifferentiableAt (by simp)
   refine hc.trans ?_
-  let R : M → E → E → E → E := fun p A B C => riemannOp (LeviCivita g) p A B C
+  let R : M → E → E → E → E := fun p A B C => riemannOp (leviCivitaConnection g) p A B C
   change R (U (z + (0 : ℝ) • v + (0 : ℝ) • w)) _ _ _ = R (U z) _ _ _
   congr 1
   · simp

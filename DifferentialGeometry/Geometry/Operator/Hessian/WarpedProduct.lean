@@ -88,7 +88,7 @@ theorem inner_covariantDerivative_axis
       G.inner p v w = v.2 * w.2 + Real.exp (-p.2) * h.inner p.1 v.1 w.1)
     (p : M × ℝ)
     (v w : TangentSpace (I.prod 𝓘(ℝ)) p) :
-    G.inner p ((LeviCivita G) cylinderAxis p v) w =
+    G.inner p ((leviCivitaConnection G) cylinderAxis p v) w =
       -(Real.exp (-p.2) / 2) * h.inner p.1 v.1 w.1 := by
   have hgen := DifferentialGeometry.Geometry.Metric.WarpedProduct.inner_covariantDerivative_axis
     h G (fun t : ℝ => Real.exp (-t / 2)) contDiff_exp_neg_half

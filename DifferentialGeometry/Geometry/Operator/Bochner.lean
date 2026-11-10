@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDer
 
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Set Function Bundle Manifold DifferentialGeometry Filter
 open scoped Topology ContDiff Bundle Manifold
 
@@ -122,7 +124,7 @@ theorem diskMapCovariantThirdPartial_eq_neg_riemann_of_harmonic [T2Space M]
     {z : ℂ} (hz : z ∈ s) :
     diskMapCovariantThirdPartial g U z 1 1 1 +
       diskMapCovariantThirdPartial g U z Complex.I Complex.I 1 =
-      -riemannOp (LeviCivita g) (U z) (diskMapPartial U z 1)
+      -riemannOp (leviCivitaConnection g) (U z) (diskMapPartial U z 1)
         (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) := by
   have hc := diskMapCovariantThirdPartial_commute g hs hU hz 1 Complex.I Complex.I
   rw [diskMapCovariantThirdPartial_symm_right g hs hU hz Complex.I 1 Complex.I] at hc
@@ -155,7 +157,7 @@ theorem laplacian_conformalCoefficient_of_harmonic [T2Space M]
       2 * (g.inner (U z) (diskMapCovariantPartial g U z 1 1) (diskMapCovariantPartial g U z 1 1) +
         g.inner (U z) (diskMapCovariantPartial g U z Complex.I 1)
           (diskMapCovariantPartial g U z Complex.I 1) -
-        g.inner (U z) (riemannOp (LeviCivita g) (U z) (diskMapPartial U z 1)
+        g.inner (U z) (riemannOp (leviCivitaConnection g) (U z) (diskMapPartial U z 1)
           (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) (diskMapPartial U z 1)) := by
   rw [DifferentialGeometry.Analysis.laplacian_complex_eq_fderiv,
     diskMapConformalCoefficient_second_fderiv g hs hU hz,

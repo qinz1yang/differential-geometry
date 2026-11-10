@@ -102,9 +102,9 @@ private theorem projection_covariant_pairing
     (hpair : ∀ (q : N) (v : ℂ), gN.inner q (Z q) v =
       g.inner (f q) (Y (f q)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q v))
     (q : N) (v : ℂ) :
-    gN.inner q ((LeviCivita gN).toFun Z q v) v =
+    gN.inner q ((leviCivitaConnection gN).toFun Z q v) v =
       g.inner (f q)
-        ((LeviCivita g).toFun Y (f q) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q v))
+        ((leviCivitaConnection g).toFun Y (f q) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q v))
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q v) +
       g.inner (f q) (Y (f q)) (secondFundamentalFormAmbientAt gN g f q v v) := by
   obtain ⟨γ, hγ, _, hvelocity⟩ := exists_contMDiff_curve_with_velocity_range_subset
@@ -162,11 +162,11 @@ private theorem projection_covariant_pairing
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f (γ 0) (covariantAcceleration gN γ 0) at hII
   have hcurved :
       gN.inner (γ 0)
-          ((LeviCivita gN).toFun Z (γ 0)
+          ((leviCivitaConnection gN).toFun Z (γ 0)
             (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ 0 (1 : ℝ)))
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ 0 (1 : ℝ)) =
         g.inner (f (γ 0))
-          ((LeviCivita g).toFun Y (f (γ 0))
+          ((leviCivitaConnection g).toFun Y (f (γ 0))
             (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f (γ 0)
               (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ 0 (1 : ℝ))))
           (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f (γ 0)
@@ -178,12 +178,12 @@ private theorem projection_covariant_pairing
     rw [hII, map_sub]
     have hsource := hpair (γ 0) (covariantAcceleration gN γ 0)
     change gN.inner (γ 0)
-        ((LeviCivita gN).toFun Z (γ 0)
+        ((leviCivitaConnection gN).toFun Z (γ 0)
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ 0 (1 : ℝ)))
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ 0 (1 : ℝ)) +
       gN.inner (γ 0) (Z (γ 0)) (covariantAcceleration gN γ 0) =
       g.inner (f (γ 0))
-        ((LeviCivita g).toFun Y (f (γ 0))
+        ((leviCivitaConnection g).toFun Y (f (γ 0))
           (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f (γ 0)
             (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) γ 0 (1 : ℝ))))
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f (γ 0)
@@ -202,7 +202,7 @@ private theorem sourceDerivative_restrict_ambient_field
       (fun x => (⟨x, Y x⟩ : TangentBundle 𝓘(ℝ, E) M)))
     (z v : ℂ) (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U z) :
     sourceSectionCovariantDerivative g U (fun p => Y (U p)) z v =
-      (LeviCivita g).toFun Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
+      (leviCivitaConnection g).toFun Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
   exact DifferentialGeometry.Geometry.sourceSectionCovariantDerivative_ambient g
     (hU.of_le (by simp)) Y hY v
 
@@ -212,7 +212,7 @@ private theorem divergence_eq_orthonormal_trace
     (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q))
     (hb : ∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) :
     divergenceG gN Z q =
-      ∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) := by
+      ∑ i : Fin 2, gN.inner q ((leviCivitaConnection gN).toFun Z.toFun q (b i)) (b i) := by
   have hinv : MetricInverseInBasis gN q b
       (fun i j => if i = j then (1 : ℝ) else 0) := by
     intro i j
@@ -230,21 +230,21 @@ private theorem divergence_eq_orthonormal_trace
       · intro h
         exact (h (Finset.mem_univ j)).elim
   have htrace : divergenceG gN Z q =
-      ∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) := by
+      ∑ i : Fin 2, gN.inner q ((leviCivitaConnection gN).toFun Z.toFun q (b i)) (b i) := by
     rw [divergence_g_eq_leviCivita_divergence_of_isInteriorPoint gN Z
       (BoundarylessManifold.isInteriorPoint : q ∈ (𝓘(ℝ, ℂ)).interior N),
-      ← LeviCivita_eq_leviCivitaConnection, divergence_eq]
+      divergence_eq]
     have ht := linearMap_trace_eq_sum_inv_inner_apply gN q b
       (fun i j => if i = j then (1 : ℝ) else 0) hinv
-      ((LeviCivita gN).toFun Z.toFun q).toLinearMap
+      ((leviCivitaConnection gN).toFun Z.toFun q).toLinearMap
     refine ht.trans ?_
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_eq_single i]
     · simpa only [ite_true, one_mul] using
         (show gN.inner q
-            (((LeviCivita gN).toFun Z.toFun q).toLinearMap (b i)) (b i) =
-          gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) from rfl)
+            (((leviCivitaConnection gN).toFun Z.toFun q).toLinearMap (b i)) (b i) =
+          gN.inner q ((leviCivitaConnection gN).toFun Z.toFun q (b i)) (b i) from rfl)
     · intro j _ hji
       simp only [ite_eq_right (Ne.symm hji), zero_mul]
     · intro h
@@ -313,7 +313,7 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
         mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
       DifferentialGeometry.mfderiv_restrict_open U N q
     have hpoint (v : TangentSpace 𝓘(ℝ, ℂ) q) :
-        gN.inner q ((LeviCivita gN).toFun Z.toFun q v) v =
+        gN.inner q ((leviCivitaConnection gN).toFun Z.toFun q v) v =
           g.inner (U q) (sourceSectionCovariantDerivative g U (fun p => Y (U p)) q v)
             (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q v) +
           g.inner (U q) (Y (U q)) (secondFundamentalFormAmbientAt gN g f q v v) := by
@@ -322,11 +322,11 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
       let df : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q
       let dU : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (q : ℂ)
       let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U q)
-      let L : E →L[ℝ] E := (LeviCivita g).toFun Y (U q)
+      let L : E →L[ℝ] E := (leviCivitaConnection g).toFun Y (U q)
       let a : E := sourceSectionCovariantDerivative g U (fun p => Y (U p)) q v
       let remainder : ℝ :=
         g.inner (U q) (Y (U q)) (secondFundamentalFormAmbientAt gN g f q v v)
-      have hpModel : gN.inner q ((LeviCivita gN).toFun Z.toFun q v) v =
+      have hpModel : gN.inner q ((leviCivitaConnection gN).toFun Z.toFun q v) v =
           B (L (df (v : ℂ))) (df (v : ℂ)) + remainder := hp
       have hdfModel : df = dU := hdf
       have hpairModel : B (L (df (v : ℂ))) (df (v : ℂ)) + remainder =
@@ -340,7 +340,7 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
         congrArg (fun w : E => B w (dU (v : ℂ)) + remainder) hder.symm
       exact hpModel.trans (hpairModel.trans hambient)
     calc
-      (∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b q i)) (b q i)) =
+      (∑ i : Fin 2, gN.inner q ((leviCivitaConnection gN).toFun Z.toFun q (b q i)) (b q i)) =
           ∑ i : Fin 2,
             (g.inner (U q)
                 (sourceSectionCovariantDerivative g U (fun p => Y (U p)) q (b q i))

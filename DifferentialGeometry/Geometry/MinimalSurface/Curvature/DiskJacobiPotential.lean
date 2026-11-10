@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 set_option autoImplicit false
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Bundle Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold _root_.Topology BigOperators
@@ -48,7 +50,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i)
     let II := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
     ((∑ i : Fin 2, g.inner (U z)
-        ((riemannOp (LeviCivita g) (U z)) ν (P i) (P i)) ν) +
+        ((riemannOp (leviCivitaConnection g) (U z)) ν (P i) (P i)) ν) +
       ∑ i : Fin 2, ∑ j : Fin 2,
         g.inner (U z) (II (b i) (b j)) (II (b i) (b j))) =
       (metricScalarAt g (U z) +
@@ -65,7 +67,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
   let Q : ℂ →L[ℝ] ℂ →L[ℝ] E :=
     secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
   let S : ℝ := ∑ i : Fin 2, ∑ j : Fin 2, B (Q (b i) (b j)) (Q (b i) (b j))
-  let R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := riemannOp (LeviCivita g) (U z)
+  let R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := riemannOp (leviCivitaConnection g) (U z)
   let Ric : E →L[ℝ] E →L[ℝ] ℝ := ricciTensor g (U z)
   have hbN : ∀ i j, gN.inner z (b i) (b j) = if i = j then 1 else 0 := hb
   have hP (i j : Fin 2) : B (P i) (P j) = if i = j then 1 else 0 := hb i j
@@ -95,20 +97,24 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
     simp only [Fin.cast_inj]
   have hRic : Ric n n = ∑ i : Fin 3, B (R (F i) n n) (F i) := by
     calc
-      Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) :=
-        ricciTensor_eq_orthonormal_trace g (U z) ν ν F' hF'
+      Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) := by
+        have htrace := ricciTensor_eq_orthonormal_trace g (U z) ν ν F' hF'
+        simp only [LeviCivita_eq_leviCivitaConnection] at htrace
+        exact htrace
       _ = ∑ i : Fin 3, B (R (F i) n n) (F i) :=
         Fintype.sum_equiv (finCongr hdim)
           (fun i => B (R (F' i) n n) (F' i))
           (fun i => B (R (F i) n n) (F i)) (fun _ => rfl)
   have hzero : B (R n n n) n = 0 := by
-    have hs := riemannOp_swap (LeviCivita g) (U z) ν ν ν
+    have hs := riemannOp_swap (leviCivitaConnection g) (U z) ν ν ν
     have h := congrArg (fun v : E => B v n) hs
     change B (R n n n) n = B (-(R n n n)) n at h
     simp only [map_neg, _root_.neg_apply] at h
     exact real_eq_zero_of_eq_neg_self _ h
-  have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
-    (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
+  have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n := by
+    have h := (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
+    simp only [LeviCivita_eq_leviCivitaConnection] at h
+    exact h
   have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by
     rw [hRic, Fin.sum_univ_succ]
     change B (R n n n) n + (∑ i : Fin 2, B (R (P i) n n) (P i)) = _

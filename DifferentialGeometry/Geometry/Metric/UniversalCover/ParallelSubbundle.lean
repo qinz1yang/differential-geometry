@@ -224,13 +224,13 @@ theorem leviCivita_lift_tangent_section
     (s : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : UniversalCover M) (v : TangentSpace I x) :
-    (LeviCivita (I := I) (liftedMetric (I := I) g))
+    (leviCivitaConnection (I := I) (liftedMetric (I := I) g))
         (liftTangentSection (I := I) (M := M) s) x v =
-      (LeviCivita (I := I) g) s (proj x) v := by
+      (leviCivitaConnection (I := I) g) s (proj x) v := by
   let vBase : TangentSpace I (proj x) := v
-  change (LeviCivita (I := I) (liftedMetric (I := I) g))
+  change (leviCivitaConnection (I := I) (liftedMetric (I := I) g))
       (liftTangentSection (I := I) (M := M) s) x v =
-    (LeviCivita (I := I) g) s (proj x) vBase
+    (leviCivitaConnection (I := I) g) s (proj x) vBase
   have hgoodLift : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) x
   have hgoodBase : proj x ∈ chartLeviCivitaGoodSet (I := I) (proj x) :=
@@ -238,8 +238,11 @@ theorem leviCivita_lift_tangent_section
   have hsLiftMD :=
     (liftTangentSection (I := I) (M := M) s).mdifferentiableAt (x := x)
   have hsMD := s.mdifferentiableAt (x := proj x)
-  rw [LeviCivita_chart_apply (I := I) (liftedMetric (I := I) g) x hgoodLift hsLiftMD v,
-    LeviCivita_chart_apply (I := I) g (proj x) hgoodBase hsMD vBase]
+  have hLift := LeviCivita_chart_apply (I := I)
+    (liftedMetric (I := I) g) x hgoodLift hsLiftMD v
+  have hBase := LeviCivita_chart_apply (I := I) g (proj x) hgoodBase hsMD vBase
+  rw [LeviCivita_eq_leviCivitaConnection] at hLift hBase
+  rw [hLift, hBase]
   rw [chartLeviCivita_apply (I := I) (liftedMetric (I := I) g) x
       (liftTangentSection (I := I) (M := M) s) hgoodLift v,
     chartLeviCivita_apply (I := I) g (proj x) s hgoodBase vBase]
@@ -316,7 +319,7 @@ private theorem exists_local_parallel_unit_section_liftTangentSubbundle
       (∀ y ∈ U,
         (liftedMetric (I := I) g).inner y (s y) (s y) = 1) ∧
       (∀ y ∈ U, ∀ v : TangentSpace I y,
-        (LeviCivita (I := I) (liftedMetric (I := I) g)) s y v = 0) := by
+        (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) s y v = 0) := by
   obtain ⟨U, s, hU, hx, hs_mem, hs_unit, hs_parallel⟩ :=
     DifferentialGeometry.Geometry.Connection.ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one
       g S hSrank hS (proj x)
@@ -340,7 +343,7 @@ private theorem liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
     (hSrank : S.rank = 1)
     (hS : DifferentialGeometry.Geometry.Connection.IsParallelSubmoduleFamily g S.fiber) :
     DifferentialGeometry.Geometry.Connection.IsCovariantlyInvariantSubmoduleFamily
-      (LeviCivita (I := I) (liftedMetric (I := I) g))
+      (leviCivitaConnection (I := I) (liftedMetric (I := I) g))
       (liftTangentSubbundle (I := I) (M := M) S).fiber := by
   intro sigma U hU hsigma x hx v
   let S' := liftTangentSubbundle (I := I) (M := M) S
@@ -381,10 +384,10 @@ private theorem liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
     rw [hfa]
     exact ha.symm
   have hcov :=
-    (LeviCivita (I := I) g').isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    (leviCivitaConnection (I := I) g').isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       sigma.mdifferentiableAt hfe (Filter.univ_mem : Set.univ ∈ 𝓝 x) heq
   have hleibniz :=
-    (LeviCivita (I := I) g').isCovariantDerivativeOnUniv.leibniz
+    (leviCivitaConnection (I := I) g').isCovariantDerivativeOnUniv.leibniz
       (e.contMDiff.mdifferentiableAt (by simp))
       (hf.mdifferentiableAt (by simp))
   have hcovv := congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v)
@@ -402,11 +405,11 @@ private theorem liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
   have hspan : S'.fiber x = ℝ ∙ e x :=
     eq_span_singleton_of_mem_of_finrank_eq_one
       hfin (he_mem x hxW) he_ne
-  have he_parallel' : (LeviCivita (I := I) g') e x v = 0 :=
+  have he_parallel' : (leviCivitaConnection (I := I) g') e x v = 0 :=
     he_parallel x hxW v
-  change (LeviCivita (I := I) g') sigma x v ∈ S'.fiber x
+  change (leviCivitaConnection (I := I) g') sigma x v ∈ S'.fiber x
   rw [hcovv]
-  change (LeviCivita (I := I) g') (f • fun z => e z) x v ∈ S'.fiber x
+  change (leviCivitaConnection (I := I) g') (f • fun z => e z) x v ∈ S'.fiber x
   rw [hleibnizv]
   simp only [add_apply, smul_apply,
     he_parallel', smul_zero, zero_add]

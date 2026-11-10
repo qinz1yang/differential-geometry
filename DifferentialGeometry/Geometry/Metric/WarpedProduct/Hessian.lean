@@ -227,7 +227,7 @@ theorem inner_covariantDerivative_axis (φ : ℝ → ℝ) (hφ : ContDiff ℝ �
       G.inner p v w = v.2 * w.2 + φ p.2 ^ 2 * h.inner p.1 v.1 w.1)
     (p : M × ℝ)
     (v w : TangentSpace (I.prod 𝓘(ℝ)) p) :
-    G.inner p ((LeviCivita G) cylinderAxis p v) w =
+    G.inner p ((leviCivitaConnection G) cylinderAxis p v) w =
       φ p.2 * deriv φ p.2 * h.inner p.1 v.1 w.1 := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -242,7 +242,7 @@ theorem inner_covariantDerivative_axis (φ : ℝ → ℝ) (hφ : ContDiff ℝ �
     (productField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) 1).mdifferentiableAt
     (productField Z w.2).mdifferentiableAt
   rw [hv, hw, koszul_axis h G φ hφ hmetric, hX, hZ] at hk
-  change G.inner p ((LeviCivita G) cylinderAxis p v) w = _ at hk
+  change G.inner p ((leviCivitaConnection G) cylinderAxis p v) w = _ at hk
   exact hk.trans (by ring)
 
 variable [I.Boundaryless]

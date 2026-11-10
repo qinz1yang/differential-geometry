@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -51,7 +53,7 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hg : DifferentialGeometry.RiemannianMetricComplete (I := I) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0) :
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     HasEuclideanUniversalCover (I := I) (M := M) g := by
   let : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -89,7 +91,7 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
     intro x v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gtilde x v
   have hRtilde : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) gtilde) x X Y Z = 0 := by
+      riemannOp (leviCivitaConnection (I := I) gtilde) x X Y Z = 0 := by
     intro x X Y Z
     rw [riemannOp_lifted_natural (I := I) (M := M) g x X Y Z
       (chartRiemannBasisIdentity_LeviCivita (I := I) gtilde x)

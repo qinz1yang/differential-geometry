@@ -12,6 +12,8 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 set_option autoImplicit false
 noncomputable section
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold _root_.Topology
 
@@ -282,7 +284,7 @@ theorem IsMorreyDisk.stability_inequality_regular_nu_free
           let J : N → ℝ := fun q =>
             let II := secondFundamentalFormAmbientAt gN g (fun p : N => U p) q
             gN.inner q (gradFun gN φ q) (gradFun gN φ q) -
-              φ q ^ 2 * ((∑ i : Fin 2, g.inner (U q) ((riemannOp (LeviCivita g) (U q)) (ν q)
+              φ q ^ 2 * ((∑ i : Fin 2, g.inner (U q) ((riemannOp (leviCivitaConnection g) (U q)) (ν q)
                   (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q (b q i)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q (b q i)))
                   (ν q)) +
                 ∑ i : Fin 2, ∑ j : Fin 2,

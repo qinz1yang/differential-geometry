@@ -63,8 +63,7 @@ theorem hessFun_congr_of_leviCivita_eq
       (I := I) g x hxmem i j k,
       DifferentialGeometry.Tensor.Coordinates.chartChristoffel_eq_sum_coordinateFrame
       (I := I) h x hxmem i j k]
-    rw [show DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g =
-        DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) h from hc]
+    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection, hc]
   simp only [chartHessianTensor_def]
   rw [Finset.sum_congr rfl (fun k _ => by rw [hΓ k])]
 
