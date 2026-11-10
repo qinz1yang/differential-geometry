@@ -23,9 +23,10 @@ theorem scalarOneShrinkingCylinderMetric_pullback_lineTranslation
       (cylinderLineTranslation c) = scalarOneShrinkingCylinderMetric t ht := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
-  erw [Diffeomorph.pullbackMetricCross_inner, mfderiv_cylinderLineTranslation,
-    mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply,
-    scalarOneShrinkingCylinderMetric_inner, scalarOneShrinkingCylinderMetric_inner]
+  erw [Diffeomorph.pullbackMetricCross_inner]
+  simp only [cylinderLineTranslation_apply]
+  erw [mfderiv_cylinderLineTranslation, mfderiv_cylinderLineTranslation]
+  erw [scalarOneShrinkingCylinderMetric_inner, scalarOneShrinkingCylinderMetric_inner]
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
