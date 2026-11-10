@@ -66,7 +66,7 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι₀ y).toLinearEquiv)
       (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (LeviCivita (S.family.metric b))
+      (leviCivitaConnection (S.family.metric b))
     let T := fun x => (S.base.rm04 b x).compContinuousLinearMap
       (fun _ => (ι₀ x).toContinuousLinearMap)
     let R := fun x => exteriorPower.traceNormalizedCurvatureEndomorphism (T x)
@@ -84,7 +84,7 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
   let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι₀ y).toLinearEquiv)
     (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric b))
+    (leviCivitaConnection (S.family.metric b))
   obtain ⟨ι, hinit, A, hA, hpos, hsmooth, hmetric, hevo⟩ :=
     exists_nonnegative_curvatureOperator_sections_terminal_evolution
       (F := F) (V := V) S hS hab hslab hreg hdim hcone ι₀ hι₀ h₀

@@ -27,6 +27,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
+local instance instContMDiffCovariantDerivativeLeviCivitaConnectionSectionEvolution
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
+  rw [← LeviCivita_eq_leviCivitaConnection]
+  infer_instance
+
 theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -52,7 +58,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
         exact hT.compContinuousLinearMap (ι s y).toContinuousLinearMap)
     let hι₁ := hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
+      (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric t))
     ContMDiffCovariantDerivative (cov.exteriorPower 2) ∞ ∧
       (cov.exteriorPower 2).IsMetricCompatible ∧
       ∀ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
@@ -72,7 +78,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
   let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric t))
+    (leviCivitaConnection (S.family.metric t))
   let hcovsmooth : ContMDiffCovariantDerivative cov ∞ := by
     let _ := FiniteDimensional.complete ℝ F
     have hiinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
@@ -81,7 +87,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
         hιt.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
     exact CovariantDerivative.ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι t y).toLinearEquiv) hιt.clm_bundle_map hiinv.clm_bundle_map
-      (LeviCivita (S.family.metric t))
+      (leviCivitaConnection (S.family.metric t))
   have hcovmetric : cov.IsMetricCompatible :=
     CovariantDerivative.isMetricCompatible_pullback_leviCivita
       (S.family.metric t) (ι t) (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) hmetric
@@ -156,7 +162,7 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInter
   let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric t))
+    (leviCivitaConnection (S.family.metric t))
   have hp := traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
     (F := F) (V := V) S hS ι hJD ht hιt (hmetric t ht) hdim
     (fun x v => hder x v t ht)

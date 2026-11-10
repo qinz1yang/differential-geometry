@@ -131,7 +131,7 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
       (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
       (-2 * ∫ x, ut x * laplacian (I := I)
-          (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
+          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
   have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_integral_normGradSqFun_of_ricciFlow
     S hS ht hu hut htime
@@ -184,10 +184,17 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) :=
       integral_const_mul _ _
     _ = -2 * ∫ x, ut x * laplacian (I := I)
-          (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
+          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
       rw [hgreen]
-      simp_rw [laplacian_levi_eq (S.family.metric t) (hslice t ht)]
+      have hlap : ∀ x : M,
+          laplacian (I := I) (leviCivitaConnection (I := I) (S.family.metric t))
+            (S.family.metric t) (u t) x =
+          ΔG (I := I) (S.family.metric t) ⟨u t, hslice t ht⟩ x := by
+        intro x
+        simpa only [LeviCivita_eq_leviCivitaConnection] using
+          laplacian_levi_eq (I := I) (S.family.metric t) (hslice t ht) x
+      simp_rw [hlap]
       ring
 
 end DifferentialGeometry.RicciFlow
@@ -227,13 +234,13 @@ theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
       (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
       (-2 * (∫ x, (laplacian (I := I)
-          (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t) x) ^ 2
+          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x) ^ 2
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) -
         2 * ∫ x, V t x * u t x * laplacian (I := I)
-          (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
+          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
   let L : M → ℝ := laplacian (I := I)
-    (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t)
+    (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t)
   let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)
   have husmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) :=
     hu.sliceSmooth t (D.regular_subset ht)

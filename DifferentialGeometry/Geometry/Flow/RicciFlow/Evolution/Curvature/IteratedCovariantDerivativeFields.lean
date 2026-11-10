@@ -302,8 +302,8 @@ theorem nablaKRm04Field_eq_of_metric_eq
       rw [hmetric]
   | succ k ih =>
       have hconn : S₁.family.connection t₁ = S₂.family.connection t₂ := by
-        change Geometry.Connection.LeviCivita (S₁.base.metric t₁) =
-          Geometry.Connection.LeviCivita (S₂.base.metric t₂)
+        change Geometry.Connection.leviCivitaConnection (S₁.base.metric t₁) =
+          Geometry.Connection.leviCivitaConnection (S₂.base.metric t₂)
         rw [hmetric]
       rw [nablaKRm04Field_succ, nablaKRm04Field_succ]
       simp only [hconn, ih]

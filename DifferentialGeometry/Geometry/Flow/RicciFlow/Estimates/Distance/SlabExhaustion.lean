@@ -99,7 +99,7 @@ private theorem support_bounds_of_metric_first_order
       hessFun (I := I) g0 f x v v ≤ C0 * g0.inner x v v) :
     Real.sqrt (gt.inner x (gradientFun (I := I) gt f x)
         (gradientFun (I := I) gt f x)) ≤ Real.sqrt (Lambda * C0) ∧
-      laplacian (I := I) (LeviCivita (I := I) gt) gt f x ≤
+      laplacian (I := I) (leviCivitaConnection (I := I) gt) gt f x ≤
         (Module.finrank Real E : Real) *
           (C0 * Lambda + Real.sqrt C0 *
             ((3 / 2 : Real) * Lambda ^ 3 * C1 * Lambda)) := by
@@ -134,7 +134,7 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
           Real.sqrt ((S.base.metric t).inner x
               (gradientFun (I := I) (S.base.metric t) hbar x)
               (gradientFun (I := I) (S.base.metric t) hbar x)) ≤ Ch * h x ∧
-          laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
+          laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
               (S.base.metric t) hbar x ≤ Ch * h x := by
   classical
   cases isEmpty_or_nonempty M with

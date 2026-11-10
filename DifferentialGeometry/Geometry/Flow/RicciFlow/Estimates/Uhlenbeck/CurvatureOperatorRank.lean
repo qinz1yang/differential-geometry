@@ -31,6 +31,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
+local instance instContMDiffCovariantDerivativeLeviCivitaConnectionRank
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
+  rw [← LeviCivita_eq_leviCivitaConnection]
+  infer_instance
+
 private theorem curvature_pullback_hasDerivAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -49,7 +55,7 @@ private theorem curvature_pullback_hasDerivAt
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun x => (ι t x).toLinearEquiv)
       (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (LeviCivita (S.family.metric t))
+      (leviCivitaConnection (S.family.metric t))
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
       (CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S s y (ι s y))
@@ -89,14 +95,14 @@ private theorem curvature_pullback_connection_smooth
     CovariantDerivative.ContMDiffCovariantDerivative
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
         (fun x => (ι x).toLinearEquiv)
-        (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map (LeviCivita g)) ∞ := by
+        (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map (leviCivitaConnection g)) ∞ := by
   let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
   have hiinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x => TotalSpace.mk' (E →L[ℝ] F) x (ι x).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using
       hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
   exact CovariantDerivative.ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun x => (ι x).toLinearEquiv) hι.clm_bundle_map hiinv.clm_bundle_map (LeviCivita g)
+    (fun x => (ι x).toLinearEquiv) hι.clm_bundle_map hiinv.clm_bundle_map (leviCivitaConnection g)
 
 private def smoothSectionExtension
     {J : Set ℝ}
@@ -310,7 +316,7 @@ private theorem exists_curvature_pullback_evolution
         cov t = (CovariantDerivative.pullbackFiberwiseLinearEquiv
           (fun x => (ι t x).toLinearEquiv)
           (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-          (LeviCivita (S.family.metric t))).exteriorPower 2) ∧
+          (leviCivitaConnection (S.family.metric t))).exteriorPower 2) ∧
       ContMDiffOnSpacetimeEndomorphism (I := I) (F := ⋀[ℝ]^2 F)
         (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
         (fun t x => A t x) (Set.Ioo 0 T ×ˢ (Set.univ : Set M)) ∧
@@ -352,7 +358,7 @@ private theorem exists_curvature_pullback_evolution
   let uCov (t : ℝ) (ht : t ∈ J) := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun x => (ι t x).toLinearEquiv)
     ((hιslice t ht).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric t))
+    (leviCivitaConnection (S.family.metric t))
   have hCovSmooth (t : ℝ) (ht : t ∈ J) :
       CovariantDerivative.ContMDiffCovariantDerivative (uCov t ht) ∞ :=
     curvature_pullback_connection_smooth (S.family.metric t) (ι t) (hιslice t ht)
@@ -435,9 +441,9 @@ private theorem curvature_pullback_rank_spreading
       _ = 3 := hdim
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    ⟨S.family.metric, fun t => LeviCivita (S.family.metric t),
+    ⟨S.family.metric, fun t => leviCivitaConnection (S.family.metric t),
       fun t => leviCivitaConnection_isMetricCompatible (S.family.metric t)⟩
-  have hconn : ∀ t ∈ Set.Icc 0 T, G.connection t = LeviCivita (G.metric t) := by
+  have hconn : ∀ t ∈ Set.Icc 0 T, G.connection t = leviCivitaConnection (G.metric t) := by
     intro t _
     rfl
   have hzero : ContinuousOn (fun p : ℝ × M =>
@@ -512,7 +518,7 @@ private theorem curvature_pullback_rank_and_kernel
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
           (fun x => (ι t x).toLinearEquiv)
           (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-          (LeviCivita (S.family.metric t))).exteriorPower 2) (fun x => (R t x).ker)) := by
+          (leviCivitaConnection (S.family.metric t))).exteriorPower 2) (fun x => (R t x).ker)) := by
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -531,9 +537,9 @@ private theorem curvature_pullback_rank_and_kernel
       _ = 3 := hdim
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hE]; decide⟩
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    ⟨S.family.metric, fun t => LeviCivita (S.family.metric t),
+    ⟨S.family.metric, fun t => leviCivitaConnection (S.family.metric t),
       fun t => leviCivitaConnection_isMetricCompatible (S.family.metric t)⟩
-  have hconn : ∀ t ∈ Set.Icc 0 T, G.connection t = LeviCivita (G.metric t) := by
+  have hconn : ∀ t ∈ Set.Icc 0 T, G.connection t = leviCivitaConnection (G.metric t) := by
     intro t _
     rfl
   have hzero : ContinuousOn (fun p : ℝ × M =>
@@ -660,7 +666,7 @@ theorem exists_uhlenbeck_isometry_with_curvatureOperator_rank_and_kernel
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
           (fun x => (ι t x).toLinearEquiv)
           (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-          (LeviCivita (S.family.metric t))).exteriorPower 2) (fun x => (R t x).ker))) := by
+          (leviCivitaConnection (S.family.metric t))).exteriorPower 2) (fun x => (R t x).ker))) := by
   obtain ⟨a, b, hTJ, hJD⟩ := exists_Ioo_superset_Icc_of_isOpen
     D.regular_isOpen hT.le hreg
   obtain ⟨ι, hinit, hsmooth, hinverse, hode, hmetric⟩ :=

@@ -33,8 +33,8 @@ theorem LeviCivita_eq_zero_right_endpoint
     {x : M} (hx : x ∈ K) (hxU : extChartAt I α x ∈ U)
     {X : ∀ y : M, TangentSpace I y} (hX : MDiffAt (T% X) x)
     (hparallel : ∀ᶠ t in 𝓝[Ioo a b] b,
-      ∀ v : TangentSpace I x, (LeviCivita (S.family.metric t)) X x v = 0)
-    (v : TangentSpace I x) : (LeviCivita (S.family.metric b)) X x v = 0 := by
+      ∀ v : TangentSpace I x, (leviCivitaConnection (S.family.metric t)) X x v = 0)
+    (v : TangentSpace I x) : (leviCivitaConnection (S.family.metric b)) X x v = 0 := by
   let : NeBot (𝓝[Ioo a b] b) := right_nhdsWithin_Ioo_neBot hab
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source, extChartAt_source]

@@ -244,8 +244,8 @@ def ConnectionDifferenceTimeDerivativeOn
     HasDerivWithinAt
       (fun r : Real => (S.base.metric 0).inner x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric r))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.base.metric r))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
       ((S.base.metric 0).inner x (Z s x u w) v) (Set.Icc (0 : Real) T) s
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
@@ -254,15 +254,16 @@ private theorem connectionDifference_metric_zero_self
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (x : M) (u w : TangentSpace I x) :
     CovariantDerivative.difference
-        (LeviCivita (I := I) (S.base.metric 0))
-        (LeviCivita (I := I) (S.base.metric 0)) x u w = 0 := by
+        (leviCivitaConnection (I := I) (S.base.metric 0))
+        (leviCivitaConnection (I := I) (S.base.metric 0)) x u w = 0 := by
   have h := congrFun
     (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
       (I := I) (S.base.metric 0)) x
   have h2 := congrArg
     (fun A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x =>
       A u w) h
-  simpa [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] using h2
+  simpa [LeviCivita_eq_leviCivitaConnection,
+    DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] using h2
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] in
@@ -290,15 +291,15 @@ theorem connectionDifferenceTimeIntegralOn_of_hasDerivWithinAt
       HasDerivWithinAt
         (fun r : Real => (S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric r))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.base.metric r))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
         ((S.base.metric 0).inner x (Z s x u w) v) (Set.Icc (0 : Real) T) s :=
     fun s hs => hderiv s hs x u w v
   have hcontF : ContinuousOn
       (fun r : Real => (S.base.metric 0).inner x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric r))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.base.metric r))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
       (Set.Icc (0 : Real) t) := by
     intro s hs
     exact ((hpair s (hsub hs)).continuousWithinAt).mono hsub
@@ -306,8 +307,8 @@ theorem connectionDifferenceTimeIntegralOn_of_hasDerivWithinAt
       HasDerivWithinAt
         (fun r : Real => (S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric r))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.base.metric r))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
         ((S.base.metric 0).inner x (Z s x u w) v) (Set.Ioi s) s := by
     intro s hs
     have hsT : s < T := lt_of_lt_of_le hs.2 htT

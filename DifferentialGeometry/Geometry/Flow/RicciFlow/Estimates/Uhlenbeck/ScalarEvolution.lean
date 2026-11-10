@@ -77,7 +77,7 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
       (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
     HasDerivWithinAt (fun s => metricScalarAt (S.family.metric s) x)
-      (laplacian (LeviCivita (S.family.metric t)) (S.family.metric t)
+      (laplacian (leviCivitaConnection (S.family.metric t)) (S.family.metric t)
         (metricScalarAt (S.family.metric t)) x +
         2 * Tensor0SBundle.normSq0S (S.family.metric t) x 2 (metricRicciAt (S.family.metric t) x)) J t := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
@@ -117,7 +117,7 @@ where
       letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
       let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
+        (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric t))
       let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
         ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
         (by

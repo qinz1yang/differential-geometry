@@ -227,8 +227,8 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     HasDerivWithinAt
       (fun r : Real => (S.base.metric 0).inner x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric r))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.base.metric r))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
       ((S.base.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
       K s := by
   classical
@@ -301,8 +301,8 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     rfl
   set Diff : Real →
       (TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x) :=
-    fun r => CovariantDerivative.difference (LeviCivita (I := I) (S.base.metric r))
-      (LeviCivita (I := I) (S.base.metric 0)) x with hDiff
+    fun r => CovariantDerivative.difference (leviCivitaConnection (I := I) (S.base.metric r))
+      (leviCivitaConnection (I := I) (S.base.metric 0)) x with hDiff
   set V : Real → TangentSpace I x := fun r => Diff r u w - Diff s u w with hV
   have hV0 : V s = 0 := by simp [hV]
   have hbridge : ∀ (r : Real) (i j : Fin (Module.finrank Real E)),
@@ -315,7 +315,8 @@ theorem hasDerivWithinAt_connectionDifference_pairing
       (S.base.metric r) (S.base.metric 0) hfj (frame i x)
     have h2 := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply (I := I)
       (S.base.metric s) (S.base.metric 0) hfj (frame i x)
-    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] at h1 h2
+    simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+      LeviCivita_eq_leviCivitaConnection] at h1 h2
     simp only [hDiff, hbasval]
     rw [h1, h2]
     simp only [connectionDiffVectorInFrame, SolutionOn.family_connection]
@@ -507,8 +508,8 @@ theorem hasDerivWithinAt_connectionDifference_pairing_of_mem_Ioc
     HasDerivWithinAt
       (fun r : Real => (S.base.metric 0).inner x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric r))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.base.metric r))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
       ((S.base.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
       (Set.Icc (0 : Real) T) s :=
   hasDerivWithinAt_connectionDifference_pairing (I := I) S hS hcarrier
@@ -563,8 +564,8 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
       ContinuousWithinAt
         (fun r : ℝ => (S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric r))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.base.metric r))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
         (Set.Icc (0 : ℝ) T) 0)
     (hintegrable : ∀ (x : M) (u w v : TangentSpace I x),
       IntervalIntegrable
@@ -585,8 +586,8 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
   have hcont : ContinuousOn
       (fun r : ℝ => (S.base.metric 0).inner x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric r))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.base.metric r))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
       (Set.Icc (0 : ℝ) t) := by
     intro s hs
     rcases hs.1.eq_or_lt with hzero | hpos
@@ -597,8 +598,8 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
       HasDerivWithinAt
         (fun r : ℝ => (S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric r))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.base.metric r))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
         ((S.base.metric 0).inner x
           (connectionVariationSpeed (I := I) S s x u w) v)
         (Set.Ioi s) s := by
@@ -606,8 +607,8 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
     exact ((hderiv s ⟨hs.1, hs.2.le.trans ht.2⟩).hasDerivAt
       (Icc_mem_nhds hs.1 (hs.2.trans_le ht.2))).hasDerivWithinAt
   have hzero : CovariantDerivative.difference
-      (LeviCivita (I := I) (S.base.metric 0))
-      (LeviCivita (I := I) (S.base.metric 0)) x u w = 0 := by
+      (leviCivitaConnection (I := I) (S.base.metric 0))
+      (leviCivitaConnection (I := I) (S.base.metric 0)) x u w = 0 := by
     have h := congrFun
       (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
         (I := I) (S.base.metric 0)) x

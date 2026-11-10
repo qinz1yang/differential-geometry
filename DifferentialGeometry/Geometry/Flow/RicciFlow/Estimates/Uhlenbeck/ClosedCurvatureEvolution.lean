@@ -118,7 +118,7 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution_on_closed_interval
   let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric t))
+    (leviCivitaConnection (S.family.metric t))
   have hp := traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
     (F := F) (V := V) S hS ι hopen ht hιt (hmetric t htclosed) hdim
     (fun x v => (hder x v t htclosed).mono Set.Ioo_subset_Icc_self)

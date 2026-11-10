@@ -64,8 +64,8 @@ def ConnectionDifferenceTimeIntegralOn
         MeasureTheory.volume 0 t ∧
       (S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric t))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v =
+            (leviCivitaConnection (I := I) (S.base.metric t))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v =
         ∫ s in (0 : Real)..t, (S.base.metric 0).inner x (Z s x u w) v
 
 def NablaRicciNormBoundOn
@@ -190,8 +190,8 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
   have key : ∀ v : TangentSpace I x,
       |(S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric t))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v| ≤
+            (leviCivitaConnection (I := I) (S.base.metric t))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v| ≤
         Cc * nablaRmTimeIntegral (I := I) S t x *
           Real.sqrt ((S.base.metric 0).inner x u u) *
           Real.sqrt ((S.base.metric 0).inner x w w) *

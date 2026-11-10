@@ -194,6 +194,12 @@ variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I]
 
+local instance instContMDiffCovariantDerivativeLeviCivitaConnection
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
+  rw [← LeviCivita_eq_leviCivitaConnection]
+  infer_instance
+
 private theorem rawBundleConnLap_pullback_riemann
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -203,15 +209,15 @@ private theorem rawBundleConnLap_pullback_riemann
     rawBundleConnLap (S.family.metric t)
       (CovariantDerivative.multilinear
         (CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (LeviCivita (S.family.metric t))) 4)
+          (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection (S.family.metric t))) 4)
       (fun y => (S.base.rm04 t y).compContinuousLinearMap
         (fun _ => (ι y).toContinuousLinearMap)) x =
       (rawBundleConnLap (S.family.metric t)
-        (CovariantDerivative.multilinear (LeviCivita (S.family.metric t)) 4)
+        (CovariantDerivative.multilinear (leviCivitaConnection (S.family.metric t)) 4)
         (fun y => S.base.rm04 t y) x).compContinuousLinearMap
           (fun _ => (ι x).toContinuousLinearMap) := by
   apply rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    ι hι (S.family.metric t) (LeviCivita (S.family.metric t)) 4
+    ι hι (S.family.metric t) (leviCivitaConnection (S.family.metric t)) 4
   exact ((S.base.rm04 t).contMDiff x).of_le
     (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)
 
@@ -235,7 +241,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
         (CovariantDerivative.multilinear
           (CovariantDerivative.pullbackFiberwiseLinearEquiv
             (fun y => (ι t y).toLinearEquiv) hι.clm_bundle_map
-            (LeviCivita (S.family.metric t))) 4)
+            (leviCivitaConnection (S.family.metric t))) 4)
         (fun y => (S.base.rm04 t y).compContinuousLinearMap
           (fun _ => (ι t y).toContinuousLinearMap)) x -
         (2 : ℝ) • (curvatureQuadraticCombination (S.family.metric t)
@@ -244,8 +250,15 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_evolution
   have hd := riemann_pullback_tensor_hasDerivWithinAt_of_evolution S t x
     (fun s => ι s x) hRm hode
   apply hd.congr_deriv
-  rw [rawBundleConnLap_pullback_riemann S t (ι t) hι x,
-    rawBundleConnLap_multilinear_eq_roughLap0SField]
+  rw [rawBundleConnLap_pullback_riemann S t (ι t) hι x]
+  have hrough : rawBundleConnLap (S.family.metric t)
+      ((leviCivitaConnection (S.family.metric t)).multilinear 4)
+      (fun y => S.base.rm04 t y) x =
+      roughLap0SField (S.family.metric t) (S.base.rm04 t) x := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      rawBundleConnLap_multilinear_eq_roughLap0SField (S.family.metric t)
+        (S.base.rm04 t) x
+  rw [hrough]
   rfl
 
 theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_ricci_ode
@@ -263,7 +276,7 @@ theorem riemann_pullback_tensor_hasDerivWithinAt_laplacian_of_ricci_ode
         (CovariantDerivative.multilinear
           (CovariantDerivative.pullbackFiberwiseLinearEquiv
             (fun y => (ι t y).toLinearEquiv) hι.clm_bundle_map
-            (LeviCivita (S.family.metric t))) 4)
+            (leviCivitaConnection (S.family.metric t))) 4)
         (fun y => (S.base.rm04 t y).compContinuousLinearMap
           (fun _ => (ι t y).toContinuousLinearMap)) x -
         (2 : ℝ) • (curvatureQuadraticCombination (S.family.metric t)
@@ -294,7 +307,7 @@ theorem riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
           (CovariantDerivative.multilinear
             (CovariantDerivative.pullbackFiberwiseLinearEquiv
               (fun y => (ι t y).toLinearEquiv) hι.clm_bundle_map
-              (LeviCivita (S.family.metric t))) 4)
+              (leviCivitaConnection (S.family.metric t))) 4)
           (fun y => (S.base.rm04 t y).compContinuousLinearMap
             (fun _ => (ι t y).toContinuousLinearMap)) x) (fun q => b (m q)) +
         2 * ((-bComp hInv R (m 0) (m 1) (m 2) (m 3)) -
@@ -304,8 +317,15 @@ theorem riemann_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
   have hd := riemann_pullback_components_hasDerivWithinAt_of_ricci_ode S hS t x
     (fun s => ι s x) hode h hmetric b hInv hinv m
   apply hd.congr_deriv
-  rw [rawBundleConnLap_pullback_riemann S t (ι t) hι x,
-    rawBundleConnLap_multilinear_eq_roughLap0SField]
+  rw [rawBundleConnLap_pullback_riemann S t (ι t) hι x]
+  have hrough : rawBundleConnLap (S.family.metric t)
+      ((leviCivitaConnection (S.family.metric t)).multilinear 4)
+      (fun y => S.base.rm04 t y) x =
+      roughLap0SField (S.family.metric t) (S.base.rm04 t) x := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      rawBundleConnLap_multilinear_eq_roughLap0SField (S.family.metric t)
+        (S.base.rm04 t) x
+  rw [hrough]
   rfl
 
 theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
@@ -342,7 +362,7 @@ theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
               (CovariantDerivative.multilinear
                 (CovariantDerivative.pullbackFiberwiseLinearEquiv
                   (fun y => (ι t y).toLinearEquiv) hιt.clm_bundle_map
-                  (LeviCivita (S.family.metric t))) 4)
+                  (leviCivitaConnection (S.family.metric t))) 4)
               (fun y => (S.base.rm04 t y).compContinuousLinearMap
                 (fun _ => (ι t y).toContinuousLinearMap)) x -
               (2 : ℝ) • (curvatureQuadraticCombination (S.family.metric t)
@@ -363,7 +383,7 @@ theorem exists_uhlenbeck_isometry_with_pulled_curvature_evolution
                     (CovariantDerivative.multilinear
                       (CovariantDerivative.pullbackFiberwiseLinearEquiv
                         (fun y => (ι t y).toLinearEquiv) hιt.clm_bundle_map
-                        (LeviCivita (S.family.metric t))) 4)
+                        (leviCivitaConnection (S.family.metric t))) 4)
                     (fun y => (S.base.rm04 t y).compContinuousLinearMap
                       (fun _ => (ι t y).toContinuousLinearMap)) x) (fun q => b (m q)) +
                   2 * ((-bComp hInv R (m 0) (m 1) (m 2) (m 3)) -

@@ -371,8 +371,8 @@ theorem continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvat
     (x : M) (u w v : TangentSpace I x) :
     ContinuousWithinAt
       (fun r => (S.base.metric a).inner x (CovariantDerivative.difference
-        (LeviCivita (I := I) (S.base.metric r))
-        (LeviCivita (I := I) (S.base.metric a)) x u w) v) (Icc a b) a := by
+        (leviCivitaConnection (I := I) (S.base.metric r))
+        (leviCivitaConnection (I := I) (S.base.metric a)) x u w) v) (Icc a b) a := by
   have hconn : ∀ i j k : Fin (Module.finrank ℝ E),
       Tendsto (fun t => chartChristoffel (I := I) (S.base.metric t) x i j k
         (extChartAt I x x)) (𝓝[Ioo a b] a)
@@ -388,13 +388,13 @@ theorem continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvat
       Tensor0SSpace.eval A (vec3 (I := I) w u v)) hz
   rw [connectionDifferenceLowAt_apply] at hz'
   have hzero : (S.base.metric a).inner x (CovariantDerivative.difference
-      (LeviCivita (I := I) (S.base.metric a))
-      (LeviCivita (I := I) (S.base.metric a)) x u w) v = 0 := by
-    simpa [vec3, Tensor0SSpace.eval, metricCov, LeviCivita] using hz'
+      (leviCivitaConnection (I := I) (S.base.metric a))
+      (leviCivitaConnection (I := I) (S.base.metric a)) x u w) v = 0 := by
+    simpa [vec3, Tensor0SSpace.eval, metricCov, leviCivitaConnection] using hz'
   have hi : ContinuousWithinAt
       (fun r => (S.base.metric a).inner x (CovariantDerivative.difference
-        (LeviCivita (I := I) (S.base.metric r))
-        (LeviCivita (I := I) (S.base.metric a)) x u w) v) (Ioi a) a :=
+        (leviCivitaConnection (I := I) (S.base.metric r))
+        (leviCivitaConnection (I := I) (S.base.metric a)) x u w) v) (Ioi a) a :=
     (continuousWithinAt_Ioo_iff_Ioi hab).mp (by
       change Tendsto _ _ _
       dsimp only

@@ -47,6 +47,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
+local instance instContMDiffCovariantDerivativeLeviCivitaConnectionTerminalSections
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ := by
+  rw [← LeviCivita_eq_leviCivitaConnection]
+  infer_instance
+
 theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
@@ -67,7 +73,7 @@ theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι₀ y).toLinearEquiv)
       (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (LeviCivita (S.family.metric b))
+      (leviCivitaConnection (S.family.metric b))
     ∃ ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x,
       (∀ x, ι b x = ι₀ x) ∧
       let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
@@ -120,7 +126,7 @@ theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
   let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => ((ι b) y).toLinearEquiv)
     (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric b))
+    (leviCivitaConnection (S.family.metric b))
   let hcovsmooth : ContMDiffCovariantDerivative cov ∞ := by
     let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
     have hiinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
@@ -129,7 +135,7 @@ theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
         hι₀.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
     exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => ((ι b) y).toLinearEquiv) hι₀.clm_bundle_map hiinv.clm_bundle_map
-      (LeviCivita (S.family.metric b))
+      (leviCivitaConnection (S.family.metric b))
   have hcovmetric : cov.IsMetricCompatible :=
     CovariantDerivative.isMetricCompatible_pullback_leviCivita
       (S.family.metric b) (ι b) (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) h₀

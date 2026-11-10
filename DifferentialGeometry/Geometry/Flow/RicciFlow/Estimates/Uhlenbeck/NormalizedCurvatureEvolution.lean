@@ -50,7 +50,7 @@ theorem riemann_pullback_trace_normalized_components_hasDerivWithinAt_of_ricci_o
           (CovariantDerivative.multilinear
             (CovariantDerivative.pullbackFiberwiseLinearEquiv
               (fun y => (ι t y).toLinearEquiv) hι.clm_bundle_map
-              (LeviCivita (S.family.metric t))) 4)
+              (leviCivitaConnection (S.family.metric t))) 4)
           (fun y => (S.base.rm04 t y).compContinuousLinearMap
             (fun _ => (ι t y).toContinuousLinearMap)) x) (fun q => b (m q)) +
         curvatureOperatorReaction3 A i j) J t := by

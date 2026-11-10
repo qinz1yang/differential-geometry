@@ -179,11 +179,11 @@ private theorem exists_uhlenbeck_isometries_gauge
           (hκslice : ContMDiff I (I.prod 𝓘(ℝ, G →L[ℝ] E)) ∞
             (fun x => TotalSpace.mk' (G →L[ℝ] E) x (κ t x).toContinuousLinearMap)),
           pullbackFiberwiseLinearEquiv (fun x => (κ t x).toLinearEquiv)
-            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t)) =
+            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t)) =
           pullbackFiberwiseLinearEquiv (fun x => (U x).toLinearEquiv)
             (hUsmooth.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map
             (pullbackFiberwiseLinearEquiv (fun x => (ι t x).toLinearEquiv)
-              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t))) ∧
+              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t))) ∧
         ∃ (hUmetric' : ∀ x v w, h'.inner x (U x v) (U x w) = k'.inner x v w),
           fixedMetricCurvatureOperatorGauge (F := F) (G := G) (g t) h' k' (ι t) (κ t) U hUmetric'  := by
   let U := fun x => (κ₀ x).trans (ι₀ x).symm
@@ -299,11 +299,11 @@ theorem exists_uhlenbeck_isometries_gauge_covariance
           (hκslice : ContMDiff I (I.prod 𝓘(ℝ, G →L[ℝ] E)) ∞
             (fun x => TotalSpace.mk' (G →L[ℝ] E) x (κ t x).toContinuousLinearMap)),
           pullbackFiberwiseLinearEquiv (fun x => (κ t x).toLinearEquiv)
-            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t)) =
+            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t)) =
           pullbackFiberwiseLinearEquiv (fun x => (U x).toLinearEquiv)
             (hUsmooth.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map
             (pullbackFiberwiseLinearEquiv (fun x => (ι t x).toLinearEquiv)
-              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t))) ∧
+              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t))) ∧
         ∃ (hUmetric' : ∀ x v w, h'.inner x (U x v) (U x w) = k'.inner x v w),
           (let φ := h'.toRiemannianMetric.toLinearIsometryEquiv k'.toRiemannianMetric id U hUmetric';
             letI : RiemannianBundle V := ⟨h'.toRiemannianMetric⟩;

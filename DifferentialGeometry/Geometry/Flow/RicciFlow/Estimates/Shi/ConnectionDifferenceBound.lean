@@ -47,8 +47,8 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
       ContinuousWithinAt
         (fun r : ℝ => (S.base.metric 0).inner x
           (CovariantDerivative.difference
-            (LeviCivita (I := I) (S.base.metric r))
-            (LeviCivita (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.base.metric r))
+            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
         (Icc (0 : ℝ) T) 0 :=
     continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvature
       S hS hT hcarrier hregular hcomplete hK hcurvNorm
@@ -145,9 +145,9 @@ theorem InitialConnectionDifferenceBound.timeShift
     ∀ t ∈ Ioc a b, ∀ x ∈ B, ∀ u w : TangentSpace I x,
       Real.sqrt ((S.base.metric a).inner x
         (CovariantDerivative.difference
-          (LeviCivita (S.base.metric t)) (LeviCivita (S.base.metric a)) x u w)
+          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)
         (CovariantDerivative.difference
-          (LeviCivita (S.base.metric t)) (LeviCivita (S.base.metric a)) x u w)) ≤
+          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)) ≤
         C * Theta (t - a) x *
           Real.sqrt ((S.base.metric a).inner x u u) *
           Real.sqrt ((S.base.metric a).inner x w w) := by
@@ -188,9 +188,9 @@ theorem exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc a b, ∀ x : M, ∀ u w : TangentSpace I x,
       Real.sqrt ((S.base.metric a).inner x
         (CovariantDerivative.difference
-          (LeviCivita (S.base.metric t)) (LeviCivita (S.base.metric a)) x u w)
+          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)
         (CovariantDerivative.difference
-          (LeviCivita (S.base.metric t)) (LeviCivita (S.base.metric a)) x u w)) ≤
+          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)) ≤
         C * Real.sqrt (t - a) *
           Real.sqrt ((S.base.metric a).inner x u u) *
           Real.sqrt ((S.base.metric a).inner x w w) := by

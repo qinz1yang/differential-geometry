@@ -37,11 +37,11 @@ def InitialConnectionDifferenceBound
   ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x ∈ B, ∀ u w : TangentSpace I x,
     Real.sqrt ((S.base.metric 0).inner x
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric t))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w)
+          (leviCivitaConnection (I := I) (S.base.metric t))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w)
         (CovariantDerivative.difference
-          (LeviCivita (I := I) (S.base.metric t))
-          (LeviCivita (I := I) (S.base.metric 0)) x u w)) ≤
+          (leviCivitaConnection (I := I) (S.base.metric t))
+          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w)) ≤
       Cconn * Theta t x *
         Real.sqrt ((S.base.metric 0).inner x u u) *
         Real.sqrt ((S.base.metric 0).inner x w w)
@@ -163,7 +163,7 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution
     (by positivity) hCd hcomp hgradle hhess' hconn
   have hlapeq :
       laplacianAt (I := I) (flowG (I := I) S) t rho x =
-        laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
+        laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
           (S.base.metric t) rho x := rfl
   rw [hlapeq]
   refine hcore.trans (le_of_eq ?_)

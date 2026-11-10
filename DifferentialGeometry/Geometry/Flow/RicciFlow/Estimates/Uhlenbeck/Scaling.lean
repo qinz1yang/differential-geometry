@@ -223,7 +223,7 @@ private def metricLap (g : SmoothRiemannianMetric I M)
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι y).toContinuousLinearMap))
     (hmetric : ∀ y v w, g.inner y (ι y v) (ι y w) = ⟪v, w⟫) (x : M) :
     (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber x :=
-  let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+  let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
   let hD := isMetricCompatible_pullback_leviCivita g ι hι hmetric
   rawBundleConnLap
     (F := Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
@@ -352,9 +352,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
           ext v
           exact hscale s y v)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι (parabolicTime τ c s) y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita (g (parabolicTime τ c s)))
+      hι₁.clm_bundle_map (leviCivitaConnection (g (parabolicTime τ c s)))
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ s y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc (g (parabolicTime τ c s))))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc (g (parabolicTime τ c s))))
     let hD := isMetricCompatible_pullback_leviCivita (g (parabolicTime τ c s)) (ι (parabolicTime τ c s)) hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc (g (parabolicTime τ c s))) (κ s) hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])

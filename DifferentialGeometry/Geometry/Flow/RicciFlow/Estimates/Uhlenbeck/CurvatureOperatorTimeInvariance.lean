@@ -84,7 +84,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_con
     CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι r y).toLinearEquiv)
       ((hslice r hr).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (LeviCivita (S.family.metric r))
+      (leviCivitaConnection (S.family.metric r))
   have hp (r : ℝ) (hr : r ∈ Ioo a b) :=
     traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
       (F := F) S hS ι hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)

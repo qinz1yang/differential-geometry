@@ -61,7 +61,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_covariantly_invaria
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι t y).toLinearEquiv)
       (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (LeviCivita (S.family.metric t))
+      (leviCivitaConnection (S.family.metric t))
     let R := fun r y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
       ((mem_algebraicCurvatureTensorSubmodule.mp
@@ -92,7 +92,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_covariantly_invaria
     CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι r y).toLinearEquiv)
     ((hslice r hr).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric r))
+    (leviCivitaConnection (S.family.metric r))
   have hp (r : ℝ) (hr : r ∈ Ioo a b) :=
     traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
       (F := F) S hS ι hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)

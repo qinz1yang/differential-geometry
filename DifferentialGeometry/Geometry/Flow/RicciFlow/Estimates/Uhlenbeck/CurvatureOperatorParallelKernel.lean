@@ -63,7 +63,7 @@ private theorem pullback_curvature_section_evolution_at
         exact hT.compContinuousLinearMap (ι s y).toContinuousLinearMap)
     let hι₁ := hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
+      (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric t))
     ContMDiffCovariantDerivative (cov.exteriorPower 2) ∞ ∧
       (cov.exteriorPower 2).IsMetricCompatible ∧
       ∀ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
@@ -114,7 +114,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι b y).toLinearEquiv)
       (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (LeviCivita (S.family.metric b))
+      (leviCivitaConnection (S.family.metric b))
     let R := fun r y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
       ((mem_algebraicCurvatureTensorSubmodule.mp
@@ -145,7 +145,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
   let pull (r : ℝ) (hr : r ∈ J) := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι r y).toLinearEquiv)
     ((hslice r hr).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric r))
+    (leviCivitaConnection (S.family.metric r))
   have hp (r : ℝ) (hr : r ∈ J) :=
     pullback_curvature_section_evolution_at
       (F := F) S hS ι hJ hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)
@@ -243,7 +243,7 @@ theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
         (fun y => (ι b y).toLinearEquiv)
         (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-        (LeviCivita (S.family.metric b))
+        (leviCivitaConnection (S.family.metric b))
       let R := fun r y => exteriorPower.traceNormalizedCurvatureEndomorphism
         ((S.base.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
         ((mem_algebraicCurvatureTensorSubmodule.mp

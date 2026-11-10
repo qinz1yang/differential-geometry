@@ -81,7 +81,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
   let pull (t : ℝ) (ht : t ∈ Ioo 0 T) := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     ((hslice t ht).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric t))
+    (leviCivitaConnection (S.family.metric t))
   have hp (t : ℝ) (ht : t ∈ Ioo 0 T) :=
     traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
       (F := F) S hS ι hregular ht (hslice t ht) (hmetric t (hsub ht)) hdim

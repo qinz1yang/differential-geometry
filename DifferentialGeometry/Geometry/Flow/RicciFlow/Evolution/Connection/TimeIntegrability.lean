@@ -41,7 +41,7 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
     (S.base.metric 0).inner x (connectionVariationSpeed S s x u w) v
   let F : ℝ → ℝ := fun s => (S.base.metric 0).inner x
     (CovariantDerivative.difference
-      (LeviCivita (S.base.metric s)) (LeviCivita (S.base.metric 0)) x u w) v
+      (leviCivitaConnection (S.base.metric s)) (leviCivitaConnection (S.base.metric 0)) x u w) v
   have heq : deriv F =ᵐ[volume.restrict (uIoc 0 T)] f := by
     rw [uIoc_of_le hT]
     refine ae_restrict_of_ae_eq_of_ae_restrict Ioo_ae_eq_Ioc ?_

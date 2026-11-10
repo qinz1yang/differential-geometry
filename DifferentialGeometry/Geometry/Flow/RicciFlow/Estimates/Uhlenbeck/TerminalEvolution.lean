@@ -66,7 +66,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_terminal_
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι b y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric b))
+      (fun y => (ι b y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric b))
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
       ((mem_algebraicCurvatureTensorSubmodule.mp
@@ -100,7 +100,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_terminal_o
     letI := P.fiberBundle
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι b y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric b))
+      (fun y => (ι b y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric b))
     let hc := CovariantDerivative.isMetricCompatible_pullback_leviCivita
       (S.family.metric b) (ι b) hι₁ hmetric
     let T := fun s y => (S.base.rm04 s y).compContinuousLinearMap

@@ -63,21 +63,21 @@ theorem christoffelSymbolInFrame_hasDerivAt_of_solution
     HasDerivAt
       (fun s => christoffelSymbolInFrame (S.family.connection s) frame hframe x i a p)
       (- ∑ l, basisInvMetric (I := I) (S.family.metric t) x (basisOf x) p l *
-        (totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x
+        (totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
             (Fin.cons (basisOf x i) (vec2 (basisOf x a) (basisOf x l))) +
-          totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x
+          totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
             (Fin.cons (basisOf x a) (vec2 (basisOf x i) (basisOf x l))) -
-          totalNabla0SFun 2 (LeviCivita (S.family.metric t)) (S.ricci t) x
+          totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
             (Fin.cons (basisOf x l) (vec2 (basisOf x i) (basisOf x a))))) (t : ℝ) := by
   have hfun : (fun s : ℝ =>
       christoffelSymbolInFrame (S.family.connection s) frame hframe x i a p) =
       fun s : ℝ => (basisOf x).repr
-        ((LeviCivita (S.family.metric s)) (frame a) x (basisOf x i)) p := by
+        ((leviCivitaConnection (S.family.metric s)) (frame a) x (basisOf x i)) p := by
     funext s
     rw [christoffelSymbolInFrame_eval]
     have h2 : ((S.family.connection s (frame a) x) (frame i x))
-        = ((LeviCivita (S.family.metric s)) (frame a) x) (basisOf x i) := by
-      rw [show S.family.connection s = LeviCivita (S.family.metric s) from rfl]
+        = ((leviCivitaConnection (S.family.metric s)) (frame a) x) (basisOf x i) := by
+      rw [show S.family.connection s = leviCivitaConnection (S.family.metric s) from rfl]
       rw [hbasis.self_of_nhds i]
     rw [h2]
     exact christoffel_coeff_eq_basis_repr hframe basisOf hbasis hx _ p
