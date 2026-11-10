@@ -26,6 +26,12 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
+local instance (P : TopologicalSpace.Opens CuspHalfSpace) [T2Space P]
+    [BoundarylessManifold halfCollarModel P]
+    (g : SmoothRiemannianMetric halfCollarModel P) :
+    (leviCivitaConnection g).ContMDiffCovariantDerivative ∞ :=
+  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
+
 private theorem exists_same_carrier_pullback_metric
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     (H : HyperbolicCusp)
@@ -106,8 +112,8 @@ private theorem cusp_metricRm04_lt_neg_one_eighth_of_small_errors
     refine (hreference u v).le.trans ?_
     rw [hunitU, hunitV, horth]
     norm_num
-  have hmodel : Real.sqrt (G.inner pP (riemannOp (LeviCivita G) pP u v v)
-      (riemannOp (LeviCivita G) pP u v v)) ≤ 2 := by
+  have hmodel : Real.sqrt (G.inner pP (riemannOp (leviCivitaConnection G) pP u v v)
+      (riemannOp (leviCivitaConnection G) pP u v v)) ≤ 2 := by
     refine (sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
       G pP (-(1 / 4 : ℝ)) hreference u v hunitU hunitV horth).trans_le ?_
     norm_num

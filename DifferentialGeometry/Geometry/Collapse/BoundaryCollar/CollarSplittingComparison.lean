@@ -370,7 +370,7 @@ theorem CuspEmbedding.chord_estimate_of_hessian_bound (e : CuspEmbedding W g K �
     (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model (e.toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
             (e.toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w))
     {γ r a : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) (hr : 0 < r) (hrγ : r ≤ γ ^ 3 / 2000)

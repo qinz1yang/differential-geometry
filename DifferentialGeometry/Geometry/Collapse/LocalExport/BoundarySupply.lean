@@ -109,7 +109,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
             Real.sqrt (g.inner ((boundaryCollar.cusp.collar i).toFun p) u u)) ∧
       ∀ (R : ℝ), 0 < R → ∀ u w : TangentSpace W.model ((boundaryCollar.cusp.collar i).toFun p),
         R⁻¹ * |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian
-            (LeviCivita g) (boundaryCollar.height i) ((boundaryCollar.cusp.collar i).toFun p) u w| ≤
+            (leviCivitaConnection g) (boundaryCollar.height i) ((boundaryCollar.cusp.collar i).toFun p) u w| ≤
           2 * R * (R⁻¹ * Real.sqrt (g.inner ((boundaryCollar.cusp.collar i).toFun p) u u)) *
             (R⁻¹ * Real.sqrt (g.inner ((boundaryCollar.cusp.collar i).toFun p) w w))) ∧
     (∀ H : ℝ, 0 < H →

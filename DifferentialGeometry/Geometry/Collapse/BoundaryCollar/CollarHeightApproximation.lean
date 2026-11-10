@@ -59,7 +59,7 @@ theorem CuspEmbedding.exists_smooth_height_C2 (e : CuspEmbedding W g K δ X) (hK
               (show ℝ from v.2 0)| ≤
             ε * Real.sqrt (e.cusp.metric.inner p v v)) ∧
         ∀ v w : TangentSpace halfCollarModel p,
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
               (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
               (mfderiv halfCollarModel W.model e.toFun p v)
               (mfderiv halfCollarModel W.model e.toFun p w)| ≤

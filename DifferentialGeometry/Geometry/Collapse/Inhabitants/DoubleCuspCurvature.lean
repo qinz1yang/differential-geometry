@@ -275,7 +275,7 @@ private theorem real_mixed (a : ℝ) (ha : 0 < a) (p : ℝ × DifferentialGeomet
       -(doubleCuspWarp a p.1 * deriv (deriv (doubleCuspWarp a)) p.1) * u * z *
         standardCuspTorusMetric.inner p.2 v w := by
   let g := DifferentialGeometry.euclideanMetric (E := ℝ)
-  have hi : g.inner p.1 z ((LeviCivita g) (gradFun g (doubleCuspWarp a)) p.1 u) =
+  have hi : g.inner p.1 z ((leviCivitaConnection g) (gradFun g (doubleCuspWarp a)) p.1 u) =
       deriv (deriv (doubleCuspWarp a)) p.1 * u * z := by
     erw [g.symm, ← hessFun_eq_cov_grad g (doubleCuspWarp_smooth a).contMDiff]
     exact real_hessian (doubleCuspWarp a) (doubleCuspWarp_smooth a) p.1 u z
@@ -283,6 +283,7 @@ private theorem real_mixed (a : ℝ) (ha : 0 < a) (p : ℝ × DifferentialGeomet
     (doubleCuspWarp a) (doubleCuspWarp_smooth a).contMDiff (doubleCuspWarp_pos ha) p u z v w
   change metricRm04StandardAt (doubleCuspRealMetric a ha) p
     (u, 0) (0, v) (0, w) (z, 0) = _ at hh
+  simp only [LeviCivita_eq_leviCivitaConnection] at hh
   rw [hi] at hh
   rw [hh]
   ring

@@ -27,6 +27,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
 
+local instance [NeZero (Module.finrank ℝ E)] (g : SmoothRiemannianMetric I M) :
+    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative
+      ((⊤ : ℕ∞) : WithTop ℕ∞) :=
+  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
+
 omit [SigmaCompactSpace M] in
 theorem ricci_nonneg_of_sec
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -50,10 +55,10 @@ theorem ricci_nonneg_of_sec
   calc
     0 ≤ metricRm04StandardAt (I := I) (M := M) g x (e i) v v (e i) := hcurv
     _ = g.inner x (e i)
-        (riemannOp (LeviCivita (I := I) g) x (e i) v v) :=
+        (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) :=
       eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
     _ = g.inner x
-        (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) :=
+        (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) (e i) :=
       g.symm x (e i) _
 
 omit [SigmaCompactSpace M] in
@@ -70,7 +75,7 @@ theorem ricci_pos_of_sec
   obtain ⟨e, hON, hperp⟩ := exists_perp_pos (I := I) g x v hvpos
   calc
     0 < ∑ i : Fin (Module.finrank ℝ E - 1),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) := by
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) (e i) := by
       refine Finset.sum_pos (fun i _ ↦ ?_) ⟨⟨0, hd⟩, Finset.mem_univ _⟩
       have hei : e i ≠ 0 := by
         intro hei
@@ -80,10 +85,10 @@ theorem ricci_pos_of_sec
         0 < metricRm04StandardAt (I := I) (M := M) g x (e i) v v (e i) :=
           hsec (e i) v hei hv (hperp i)
         _ = g.inner x (e i)
-            (riemannOp (LeviCivita (I := I) g) x (e i) v v) :=
+            (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) :=
           eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
         _ = g.inner x
-            (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) :=
+            (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) (e i) :=
           g.symm x (e i) _
     _ = ricciTensor (I := I) g x v v :=
       ricci_eq_sum_perp (I := I) g x v hvpos e hON hperp

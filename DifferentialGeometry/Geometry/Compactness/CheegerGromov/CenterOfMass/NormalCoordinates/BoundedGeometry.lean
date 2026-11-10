@@ -388,7 +388,7 @@ theorem hess_half
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y v w =
       (X.obj k).metric.inner y
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun z =>
             -(show TangentSpace I z from (B.inv (z, pt)).snd))
           y v) w := by
@@ -780,12 +780,12 @@ theorem hess_coord
     ((B.inv_vector_contMDiffOn_at_fixed_target hdom).contMDiffAt
       (hSopen.mem_nhds hyS)).mdifferentiableAt (by simp)
   have hneg :
-      (LeviCivita (I := I) (X.obj k).metric).toFun
+      (leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun y => -Z y) y0 (dHom v) =
-        -(LeviCivita (I := I) (X.obj k).metric).toFun
+        -(leviCivitaConnection (I := I) (X.obj k).metric).toFun
           Z y0 (dHom v) := by
     have hsmul :=
-      (LeviCivita (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.smul_const
+      (leviCivitaConnection (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.smul_const
         (-1 : Real) hZat
     have happ := congrArg (fun A => A (dHom v)) hsmul
     have hfun : (fun y => -Z y) = -Z := by
@@ -798,25 +798,25 @@ theorem hess_coord
     (by simpa only [y0, pt] using hpairs)
   have hcov := d.inv_cov k hcomplete hconn x hq he hf hw v hzInner
   have hcov' :
-      (LeviCivita (I := I) (X.obj k).metric).toFun Z y0 (dHom v) =
+      (leviCivitaConnection (I := I) (X.obj k).metric).toFun Z y0 (dHom v) =
         dHom (((DifferentialGeometry.Geometry.Curvature.metricCov
           (I := 𝓘(Real, E)) (M := E)
           (c.totalMetric (X.obj k).metric)).toFun
           (fun u : E => (e.symm (u, xi)).2) z) v) := by
-    simpa only [c, B, Z, y0, pt, dHom, LeviCivita,
+    simpa only [c, B, Z, y0, pt, dHom,
       DifferentialGeometry.Geometry.Curvature.metricCov] using hcov.symm
   calc
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y0 (dHom v) (dHom w) =
       (X.obj k).metric.inner y0
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun y => -Z y) y0 (dHom v)) (dHom w) := by
             simpa only [B, Z, y0, pt] using hhess
     _ = (X.obj k).metric.inner y0
-        (-(LeviCivita (I := I) (X.obj k).metric).toFun
+        (-(leviCivitaConnection (I := I) (X.obj k).metric).toFun
           Z y0 (dHom v)) (dHom w) := by rw [hneg]
     _ = -((X.obj k).metric.inner y0
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           Z y0 (dHom v)) (dHom w)) := by
             rw [ContinuousLinearMap.map_neg, neg_apply]
     _ = -((X.obj k).metric.inner y0

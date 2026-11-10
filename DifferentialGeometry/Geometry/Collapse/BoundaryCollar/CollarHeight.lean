@@ -58,7 +58,7 @@ theorem cusp_abs_exp_torus_inner_le (H : HyperbolicCusp) (p : CuspHalfSpace)
 theorem CuspEmbedding.abs_hessian_height_le (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (a b : TangentSpace halfCollarModel p) :
-    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
         (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
         (mfderiv halfCollarModel W.model e.toFun p a)
         (mfderiv halfCollarModel W.model e.toFun p b)| ≤
@@ -66,7 +66,7 @@ theorem CuspEmbedding.abs_hessian_height_le (e : CuspEmbedding W g K δ X) (hK :
         Real.sqrt (e.cusp.metric.inner p b b) := by
   have hZ := e.abs_hessian_height_add_le hK hδ0 hδ hp a b
   have hm := cusp_abs_exp_torus_inner_le e.cusp p a b
-  set h := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+  set h := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
     (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
     (mfderiv halfCollarModel W.model e.toFun p a)
     (mfderiv halfCollarModel W.model e.toFun p b) with hh
@@ -92,7 +92,7 @@ theorem CuspEmbedding.exists_smooth_height_and_sublevel_diffeomorph_with_c2_boun
           |mvfderiv W.model (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0)
               (e.toFun p) u| ≤ ε * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u)) ∧
         (∀ u w : TangentSpace W.model (e.toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
               (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u w| ≤
             ε * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) *
               Real.sqrt (g.inner (e.toFun p) w w)) ∧
@@ -102,7 +102,7 @@ theorem CuspEmbedding.exists_smooth_height_and_sublevel_diffeomorph_with_c2_boun
         (∃ u : TangentSpace W.model (e.toFun p), 0 < mvfderiv W.model η (e.toFun p) u ∧
           199 / 200 * Real.sqrt (g.inner (e.toFun p) u u) ≤ mvfderiv W.model η (e.toFun p) u) ∧
         (∀ u w : TangentSpace W.model (e.toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
               (e.toFun p) u w| ≤
             3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w)) ∧
         99 / 100 < (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p
@@ -143,7 +143,7 @@ theorem NearlyCuspidalBoundary.exists_collar_height_with_c2_bounds (B : NearlyCu
           |mvfderiv W.model η ((B.collar i).toFun p) u| ≤
             (1 + 1 / 200) * Real.sqrt (g.inner ((B.collar i).toFun p) u u)) ∧
         ∀ u w : TangentSpace W.model ((B.collar i).toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
               ((B.collar i).toFun p) u w| ≤
             3 / 2 * Real.sqrt (g.inner ((B.collar i).toFun p) u u) *
               Real.sqrt (g.inner ((B.collar i).toFun p) w w) := by

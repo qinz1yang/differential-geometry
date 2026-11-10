@@ -315,7 +315,7 @@ private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
       (fun y => (⟨y, P y⟩ : TotalSpace (EuclideanSpace ℝ (Fin 3)) (TangentSpace W.model))) p)
     (v : TangentSpace W.model p) (hPv : P p = v) :
     mvfderiv W.model (fun y => mvfderiv W.model f y (P y)) p v -
-      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f p v v =
+      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f p v v =
       mvfderiv W.model f p (leviCivitaConnection g P p v) := by
   have hσ : ContMDiffAt W.model (W.model.prod 𝓘(ℝ, ℝ)) 2 (fun y =>
       (⟨y, f y⟩ : TotalSpace ℝ (Bundle.Trivial W.Carrier ℝ))) p :=
@@ -324,11 +324,10 @@ private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
       (CovariantDerivative.trivial W.model W.Carrier ℝ) ∞ :=
     inferInstance
   have hD := (hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)
-  have h := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian_apply (LeviCivita g) hD hP v
+  have h := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian_apply (leviCivitaConnection g) hD hP v
   simp only [CovariantDerivative.trivial_apply] at h
   rw [hPv] at h
   rw [h, sub_sub_cancel]
-  rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -421,7 +420,7 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmb
       |mvfderiv W.model f (e.toFun (t, halfSpaceOneLift s)) u| ≤
         L * Real.sqrt (g.inner (e.toFun (t, halfSpaceOneLift s)) u u)) :
     |iteratedDeriv 2 (fun σ => f (e.toFun (t, halfSpaceOneLift σ))) s -
-        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f
+        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f
           (e.toFun (t, halfSpaceOneLift s))
           (mfderiv halfCollarModel W.model e.toFun (t, halfSpaceOneLift s) cuspUnitVertical)
           (mfderiv halfCollarModel W.model e.toFun (t, halfSpaceOneLift s) cuspUnitVertical)| ≤

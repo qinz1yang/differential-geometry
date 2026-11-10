@@ -31,7 +31,7 @@ theorem CuspEmbedding.band_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 �
             (show ℝ from v.2 0)| ≤
           ε * Real.sqrt (e.cusp.metric.inner p v v)) ∧
       ∀ v w : TangentSpace halfCollarModel p,
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
             (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
             (mfderiv halfCollarModel W.model e.toFun p v)
             (mfderiv halfCollarModel W.model e.toFun p w)| ≤
@@ -42,7 +42,7 @@ theorem CuspEmbedding.band_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 �
           |mvfderiv W.model (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0)
               (e.toFun p) u| ≤ ε * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u)) ∧
         (∀ u w : TangentSpace W.model (e.toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
               (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u w| ≤
             ε * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) *
               Real.sqrt (g.inner (e.toFun p) w w)) ∧
@@ -52,7 +52,7 @@ theorem CuspEmbedding.band_of_contract (e : CuspEmbedding W g K δ X) (hK : 1 �
         (∃ u : TangentSpace W.model (e.toFun p), 0 < mvfderiv W.model η (e.toFun p) u ∧
           199 / 200 * Real.sqrt (g.inner (e.toFun p) u u) ≤ mvfderiv W.model η (e.toFun p) u) ∧
         (∀ u w : TangentSpace W.model (e.toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
               (e.toFun p) u w| ≤
             3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w)) ∧
         99 / 100 < (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p
@@ -77,7 +77,7 @@ theorem CuspEmbedding.of_contract [ConnectedSpace W.Carrier] (e : CuspEmbedding 
             (show ℝ from v.2 0)| ≤
           ε * Real.sqrt (e.cusp.metric.inner p v v)) ∧
       ∀ v w : TangentSpace halfCollarModel p,
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
             (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
             (mfderiv halfCollarModel W.model e.toFun p v)
             (mfderiv halfCollarModel W.model e.toFun p w)| ≤

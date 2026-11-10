@@ -27,10 +27,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
+local instance (g : SmoothRiemannianMetric I M) :
+    (leviCivitaConnection g).ContMDiffCovariantDerivative ∞ :=
+  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
+
 theorem sectional_pinching_of_exact_cusp_model (G : SmoothRiemannianMetric I M) (x : M) {K : ℝ}
     (hK : K ≤ 10)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -48,7 +52,7 @@ theorem curvatureRadius_lt_three_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (p : M) {ε K : ℝ} (hε : ε ≤ 1 / 4000) (hK : K ≤ 10)
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G p ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I p,
-      let r := riemannOp (LeviCivita G) p u v w
+      let r := riemannOp (leviCivitaConnection G) p u v w
       Real.sqrt (G.inner p r r) ≤
         K * Real.sqrt (G.inner p u u) * Real.sqrt (G.inner p v v) *
           Real.sqrt (G.inner p w w))
@@ -65,7 +69,7 @@ theorem one_le_curvatureRadius_of_small_metric_derivatives
     (g G : SmoothRiemannianMetric I M) (p : M) {ε K : ℝ} (hε : ε ≤ 1 / 4000) (hK : K ≤ 10)
     (hsmall : ∀ q ∈ riemannianBallOf g p 1, ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G q ≤ ε)
     (hmodel : ∀ q ∈ riemannianBallOf g p 1, ∀ u v w : TangentSpace I q,
-      let r := riemannOp (LeviCivita G) q u v w
+      let r := riemannOp (leviCivitaConnection G) q u v w
       Real.sqrt (G.inner q r r) ≤
         K * Real.sqrt (G.inner q u u) * Real.sqrt (G.inner q v v) *
           Real.sqrt (G.inner q w w))

@@ -161,7 +161,7 @@ structure BoundaryCollar (W : CompactCarrier.{u})
           (show ℝ from v.2 0)| ≤
         ε * Real.sqrt ((cusp.collar i).cusp.metric.inner p v v)) ∧
     ∀ v w : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => height i y - (invFunOn (cusp.collar i).toFun cuspDomain y).2.val 0)
           ((cusp.collar i).toFun p)
           (mfderiv halfCollarModel W.model (cusp.collar i).toFun p v)

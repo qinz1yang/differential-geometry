@@ -27,7 +27,7 @@ theorem second_fundamental_form {W : CompactCarrier.{u}}
       g.inner y v v / 4 *
           |mvfderiv W.model (fun y => (Function.invFunOn (B.collar i).toFun cuspDomain y).2.val 0)
             y u| ≤
-        -((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        -((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => (Function.invFunOn (B.collar i).toFun cuspDomain y).2.val 0) y v v) *
           Real.sqrt (g.inner y u u) :=
   (B.collar i).inner_div_four_mul_abs_le_neg_hessian_height hK hδ0 hδ
@@ -40,7 +40,7 @@ theorem row :
         g.inner y v v / 4 *
             |mvfderiv W.model (fun y => (Function.invFunOn (B.collar i).toFun cuspDomain y).2.val 0)
               y u| ≤
-          -((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          -((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
             (fun y => (Function.invFunOn (B.collar i).toFun cuspDomain y).2.val 0) y v v) *
             Real.sqrt (g.inner y u u)) ∧
       (∀ (i : Fin B.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 →

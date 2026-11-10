@@ -26,7 +26,7 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_comp_geodesic_le (e : CuspEmbedding 
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 γ t) (hgeo : HasGeodesicEquationAt g γ t)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0) (hpt : e.toFun p = γ t)
     (hH : ∀ u w : TangentSpace W.model (e.toFun p),
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
           (e.toFun p) u w| ≤
         3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w))
     (hspeed : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) W.model γ t ((NormedSpace.fromTangentSpace t).symm 1))
@@ -43,7 +43,7 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_comp_geodesic_le (e : CuspEmbedding 
   rw [← hval]
   set v := mfderiv 𝓘(ℝ, ℝ) W.model γ t ((NormedSpace.fromTangentSpace t).symm 1) with hv
   have hhess : abstractHessian g η (γ t) v v =
-      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η (γ t) v v := by
+      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η (γ t) v v := by
     rw [CovariantDerivative.hessian_trivial_eq_cotangentCov _ hη2]
     rfl
   rw [hhess]

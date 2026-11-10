@@ -53,7 +53,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
             (1 + 1 / 200) * Real.sqrt (g.inner (e.toFun p) u u)) ∧
       (∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
         ∀ u w : TangentSpace W.model (e.toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
               (e.toFun p) u w| ≤
             3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w)) ∧
       (∀ x ∈ X, G x = a) ∧

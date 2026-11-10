@@ -39,7 +39,7 @@ theorem NearlyCuspidalBoundary.vertical_antitone (B : NearlyCuspidalBoundary W g
           (1 + 1 / 200) * Real.sqrt (g.inner ((B.collar j).toFun p) u u))
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model ((B.collar j).toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
             ((B.collar j).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar j).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))
@@ -91,7 +91,7 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
           (1 + 1 / 200) * Real.sqrt (g.inner ((B.collar j).toFun p) u u))
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model ((B.collar j).toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
             ((B.collar j).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar j).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))
@@ -247,7 +247,7 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
           (1 + 1 / 200) * Real.sqrt (g.inner ((B.collar j).toFun p) u u))
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model ((B.collar j).toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
             ((B.collar j).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar j).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))
@@ -342,7 +342,7 @@ theorem NearlyCuspidalBoundary.overlap_cover [ConnectedSpace W.Carrier]
           (1 + 1 / 200) * Real.sqrt (g.inner ((B.collar i).toFun p) u u))
     (hHηi : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model ((B.collar i).toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) ηi
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) ηi
             ((B.collar i).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar i).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar i).toFun p) w w))
@@ -357,7 +357,7 @@ theorem NearlyCuspidalBoundary.overlap_cover [ConnectedSpace W.Carrier]
           (1 + 1 / 200) * Real.sqrt (g.inner ((B.collar j).toFun p) u u))
     (hHηj : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model ((B.collar j).toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) ηj
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) ηj
             ((B.collar j).toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner ((B.collar j).toFun p) u u) *
             Real.sqrt (g.inner ((B.collar j).toFun p) w w))

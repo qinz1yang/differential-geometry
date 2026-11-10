@@ -248,7 +248,7 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
       |mvfderiv W.model (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
           X'| ≤ ε' * Real.sqrt (g.inner (e.toFun p) X' X'))
     (h2 : ∀ X' Y' : TangentSpace W.model (e.toFun p),
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) X' Y'| ≤
         ε' * Real.sqrt (g.inner (e.toFun p) X' X') * Real.sqrt (g.inner (e.toFun p) Y' Y')) :
     |η (e.toFun p) - p.2.val 0| < ε' * (1 + |δ|) ∧
@@ -257,7 +257,7 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
             (show ℝ from v.2 0)| ≤
           ε' * (1 + |δ|) * Real.sqrt (e.cusp.metric.inner p v v)) ∧
       ∀ v w : TangentSpace halfCollarModel p,
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
             (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
             (mfderiv halfCollarModel W.model e.toFun p v)
             (mfderiv halfCollarModel W.model e.toFun p w)| ≤
@@ -337,7 +337,7 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
       T hT (C := 1) (c := ε') (n := fun u => Real.sqrt (g.inner (e.toFun p) u u))
       (m := fun u => Real.sqrt (g.inner (e.toFun p) u u)) hC
       (fun _ => Real.sqrt_nonneg _) hε'.le
-      ((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      ((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
         (fun y => η y - ζ y) (e.toFun p)) h2
       (mfderiv halfCollarModel W.model e.toFun p v)
       (mfderiv halfCollarModel W.model e.toFun p w)
@@ -378,7 +378,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
           |mvfderiv W.model (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0)
               (e.toFun p) X'| ≤ ε' * Real.sqrt (g.inner (e.toFun p) X' X')) ∧
         ∀ X' Y' : TangentSpace W.model (e.toFun p),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
               (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) X' Y'| ≤
             ε' * Real.sqrt (g.inner (e.toFun p) X' X') *
               Real.sqrt (g.inner (e.toFun p) Y' Y') := by
@@ -516,7 +516,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
         |mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) X| ≤
           ε' * Real.sqrt (g.inner (e.toFun p) X X)) ∧
       ∀ X Y : TangentSpace W.model (e.toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
             (fun y => η y - ζ y) (e.toFun p) X Y| ≤
           ε' * Real.sqrt (g.inner (e.toFun p) X X) * Real.sqrt (g.inner (e.toFun p) Y Y) :=
     fun p h1 h2 => hηB _ ⟨p, ⟨h1, h2⟩, rfl⟩
@@ -596,7 +596,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
               (show ℝ from v.2 0)| ≤
             ε * Real.sqrt (e.cusp.metric.inner p v v)) ∧
         ∀ v w : TangentSpace halfCollarModel p,
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
               (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
               (mfderiv halfCollarModel W.model e.toFun p v)
               (mfderiv halfCollarModel W.model e.toFun p w)| ≤
@@ -799,7 +799,7 @@ theorem CuspEmbedding.exists_innerCollar_diffeomorph_torus_Icc (e : CuspEmbeddin
               (show ℝ from v.2 0)| ≤
             ε * Real.sqrt (e.cusp.metric.inner p v v)) ∧
         ∀ v w : TangentSpace halfCollarModel p,
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
               (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
               (mfderiv halfCollarModel W.model e.toFun p v)
               (mfderiv halfCollarModel W.model e.toFun p w)| ≤

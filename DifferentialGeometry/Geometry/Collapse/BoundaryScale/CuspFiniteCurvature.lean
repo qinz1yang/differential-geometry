@@ -73,6 +73,12 @@ universe u
 
 local notation "Ec" => (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)
 
+local instance (P : TopologicalSpace.Opens CuspHalfSpace) [T2Space P]
+    [BoundarylessManifold halfCollarModel P]
+    (g : SmoothRiemannianMetric halfCollarModel P) :
+    (leviCivitaConnection g).ContMDiffCovariantDerivative ∞ :=
+  LeviCivita_eq_leviCivitaConnection g ▸ LeviCivita_isContMDiff g
+
 private theorem cuspCurv_finrank : (Module.finrank ℝ Ec : ℝ) = 3 := by
   simp [Module.finrank_prod]
 
@@ -85,7 +91,7 @@ private theorem cuspCurv_point_congr {W : CompactCarrier.{u}}
 
 private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) [T2Space P]
     [BoundarylessManifold halfCollarModel P] (x : P) (u v w : TangentSpace halfCollarModel x) :
-    let r := riemannOp (LeviCivita (Hc.metric.restrictOpen P)) x u v w
+    let r := riemannOp (leviCivitaConnection (Hc.metric.restrictOpen P)) x u v w
     Real.sqrt ((Hc.metric.restrictOpen P).inner x r r) ≤
       (81 / 2 : ℝ) * Real.sqrt ((Hc.metric.restrictOpen P).inner x u u) *
         Real.sqrt ((Hc.metric.restrictOpen P).inner x v v) *

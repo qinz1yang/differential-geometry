@@ -725,7 +725,7 @@ theorem hess_half_ctrl
     hessFun (I := I) Y.metric
         (CenterOfMass.halfSqDist pt) y v w =
       Y.metric.inner y
-        ((LeviCivita (I := I) Y.metric).toFun
+        ((leviCivitaConnection (I := I) Y.metric).toFun
           (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd))
           y v) w := by
   let : TopologicalSpace Y.M := Y.topology
@@ -1487,7 +1487,7 @@ theorem hess_half_inv
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y v w =
       (X.obj k).metric.inner y
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd))
           y v) w := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology

@@ -29,7 +29,7 @@ theorem CuspEmbedding.abs_deriv_sub_chord_le (e : CuspEmbedding W g K δ X)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η)
     (hH : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       ∀ u w : TangentSpace W.model (e.toFun p),
-        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η
+        |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η
             (e.toFun p) u w| ≤
           3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w))
     {R a : ℝ} (hR : 0 < R) (c : ℝ → W.Carrier) (x₀ ℓ : ℝ) (hℓ : 0 < ℓ)
@@ -102,7 +102,7 @@ theorem cusp_norm_hessian (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K)
       |mvfderiv W.model (P.height i) ((P.cusp.collar i).toFun p) u| ≤
         (1 + 2 * (ε + w₀)) * Real.sqrt (g.inner ((P.cusp.collar i).toFun p) u u)) ∧
     ∀ (R : ℝ), 0 < R → ∀ u w : TangentSpace W.model ((P.cusp.collar i).toFun p),
-      R⁻¹ * |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      R⁻¹ * |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (P.height i) ((P.cusp.collar i).toFun p) u w| ≤
         2 * R * (R⁻¹ * Real.sqrt (g.inner ((P.cusp.collar i).toFun p) u u)) *
           (R⁻¹ * Real.sqrt (g.inner ((P.cusp.collar i).toFun p) w w)) := by

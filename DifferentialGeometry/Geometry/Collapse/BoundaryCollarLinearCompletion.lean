@@ -74,7 +74,7 @@ def BoundaryCollarLinearCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Ca
             Real.sqrt (g.inner ((P.cusp.collar i).toFun p) u u)) ∧
       ∀ (R : ℝ), 0 < R → ∀ u w : TangentSpace W.model ((P.cusp.collar i).toFun p),
         R⁻¹ * |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian
-            (LeviCivita g) (P.height i) ((P.cusp.collar i).toFun p) u w| ≤
+            (leviCivitaConnection g) (P.height i) ((P.cusp.collar i).toFun p) u w| ≤
           2 * R * (R⁻¹ * Real.sqrt (g.inner ((P.cusp.collar i).toFun p) u u)) *
             (R⁻¹ * Real.sqrt (g.inner ((P.cusp.collar i).toFun p) w w))) ∧
     (∀ H : ℝ, 0 < H →

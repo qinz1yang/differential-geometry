@@ -63,12 +63,12 @@ theorem CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le (e : CuspEmbedding W g K 
     (hδ : δ < 1) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (f : W.Carrier → ℝ) {c : ℝ}
     (hc : 0 ≤ c)
     (hf : ∀ v w : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f (e.toFun p)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f (e.toFun p)
           (mfderiv halfCollarModel W.model e.toFun p v)
           (mfderiv halfCollarModel W.model e.toFun p w)| ≤
         c * Real.sqrt (e.cusp.metric.inner p v v) * Real.sqrt (e.cusp.metric.inner p w w))
     (u w : TangentSpace W.model (e.toFun p)) :
-    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f (e.toFun p)
+    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f (e.toFun p)
         u w| ≤
       c * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) *
         Real.sqrt (g.inner (e.toFun p) w w) := by
@@ -84,7 +84,7 @@ theorem CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le (e : CuspEmbedding W g K 
       (n := fun v => Real.sqrt (e.cusp.metric.inner p v v))
       (m := fun u => Real.sqrt (g.inner (e.toFun p) u u)) hC
       (fun _ => Real.sqrt_nonneg _) hc
-      ((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f
+      ((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f
         (e.toFun p)) hf u w
   have hs : Real.sqrt (1 - δ) * Real.sqrt (1 - δ) = 1 - δ :=
     Real.mul_self_sqrt (by linarith)
@@ -125,7 +125,7 @@ theorem CuspEmbedding.sub_height_derivative_bounds_of_contract (e : CuspEmbeddin
       |(show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p v) -
           (show ℝ from v.2 0)| ≤ ε * Real.sqrt (e.cusp.metric.inner p v v))
     (hC2 : ∀ v w : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
           (mfderiv halfCollarModel W.model e.toFun p v)
           (mfderiv halfCollarModel W.model e.toFun p w)| ≤
@@ -134,7 +134,7 @@ theorem CuspEmbedding.sub_height_derivative_bounds_of_contract (e : CuspEmbeddin
       |mvfderiv W.model (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u| ≤
         ε * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u)) ∧
     ∀ u w : TangentSpace W.model (e.toFun p),
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u w| ≤
         ε * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) *
           Real.sqrt (g.inner (e.toFun p) w w) := by
@@ -277,19 +277,19 @@ theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt {f : W.Carrier → ℝ} {x : W.
 theorem hessian_add_apply_of_contMDiffAt {f₁ f₂ : W.Carrier → ℝ} {x : W.Carrier}
     (h₁ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₁ x) (h₂ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₂ x)
     (u w : TangentSpace W.model x) :
-    (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+    (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
         (fun y => f₁ y + f₂ y) x u w =
-      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f₁ x u w +
-        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f₂ x u w :=
+      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f₁ x u w +
+        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f₂ x u w :=
   DifferentialGeometry.Geometry.Connection.hessian_add_apply_of_contMDiffAt g h₁ h₂ u w
 
 theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0) (u w : TangentSpace W.model (e.toFun p)) :
-    (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η (e.toFun p) u w =
-      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+    (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η (e.toFun p) u w =
+      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u w +
-        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u w := by
   have hζ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 (fun y => (invFunOn e.toFun cuspDomain y).2.val 0)
       (e.toFun p) :=
@@ -306,19 +306,19 @@ theorem CuspEmbedding.abs_hessian_smooth_height_le_of_contract (e : CuspEmbeddin
     (hδ : δ < 1) {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε c : ℝ}
     (hε : 0 ≤ ε) (hc : 0 ≤ c) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0)
     (hC2 : ∀ v w : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
           (mfderiv halfCollarModel W.model e.toFun p v)
           (mfderiv halfCollarModel W.model e.toFun p w)| ≤
         ε * Real.sqrt (e.cusp.metric.inner p v v) * Real.sqrt (e.cusp.metric.inner p w w))
     (hζ : ∀ a b : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
           (mfderiv halfCollarModel W.model e.toFun p a)
           (mfderiv halfCollarModel W.model e.toFun p b)| ≤
         c * Real.sqrt (e.cusp.metric.inner p a a) * Real.sqrt (e.cusp.metric.inner p b b))
     (u w : TangentSpace W.model (e.toFun p)) :
-    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η (e.toFun p) u w| ≤
+    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η (e.toFun p) u w| ≤
       (ε + c) * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) *
         Real.sqrt (g.inner (e.toFun p) w w) := by
   refine e.abs_hessian_le_of_abs_mfderiv_le hδ hp η (add_nonneg hε hc) (fun v v' => ?_) u w
@@ -334,19 +334,19 @@ theorem CuspEmbedding.abs_hessian_smooth_height_le_three_halves_of_contract (e :
     (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 1000) (hc0 : 0 ≤ c) (hc : c ≤ 1) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0)
     (hC2 : ∀ v w : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
           (mfderiv halfCollarModel W.model e.toFun p v)
           (mfderiv halfCollarModel W.model e.toFun p w)| ≤
         ε * Real.sqrt (e.cusp.metric.inner p v v) * Real.sqrt (e.cusp.metric.inner p w w))
     (hζ : ∀ a b : TangentSpace halfCollarModel p,
-      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+      |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
           (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p)
           (mfderiv halfCollarModel W.model e.toFun p a)
           (mfderiv halfCollarModel W.model e.toFun p b)| ≤
         c * Real.sqrt (e.cusp.metric.inner p a a) * Real.sqrt (e.cusp.metric.inner p b b))
     (u w : TangentSpace W.model (e.toFun p)) :
-    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η (e.toFun p) u w| ≤
+    |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) η (e.toFun p) u w| ≤
       3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w) := by
   refine (e.abs_hessian_smooth_height_le_of_contract hK (by linarith only [hδ]) hη hε0 hc0 hp hz hC2 hζ u w).trans ?_
   have hu := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
