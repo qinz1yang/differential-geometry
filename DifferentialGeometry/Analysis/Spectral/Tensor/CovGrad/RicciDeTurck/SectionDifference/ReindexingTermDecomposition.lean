@@ -81,6 +81,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_eb2e043f (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [BoundarylessManifold I M] in
@@ -380,8 +384,8 @@ theorem cotangentCov_leviCivita_diff_eq_connectionDifference
     {θ : Π b : M, TangentSpace I b →L[ℝ] ℝ} {x : M}
     (hθ : MDiffAtCotangent (I := I) θ x)
     (v w : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
-        ((cotangentCov (LeviCivita (I := I) g₁')).toFun θ x v) w =
+    ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun θ x v) w -
+        ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun θ x v) w =
       -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x w v) := by
   have h1 := cotangentCov_leviCivita_diff (I := I) (M := M) g₀ g₁ hθ v w
   have h1' := cotangentCov_leviCivita_diff (I := I) (M := M) g₀ g₁' hθ v w
@@ -409,31 +413,31 @@ theorem oTerm_split (g₀ g₁ g₁' : SmoothRiemannianMetric I M)
     (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (dir : TangentSpace I x) :
     inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
-            ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+            ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
               (fun b : M => cotangentToCLM (I := I)
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir))
         - inverseMetricSharpFib (I := I) g₁' x
             (dualToCotangent (I := I)
-              ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+              ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                 (fun b : M => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir)) =
       (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+              ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                 (fun b : M => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir))
           - inverseMetricSharpFib (I := I) g₁' x
               (dualToCotangent (I := I)
-                ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b : M => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir)))
         + inverseMetricSharpFib (I := I) g₁' x
             (dualToCotangent (I := I)
-                ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b : M => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir)
               - dualToCotangent (I := I)
-                  ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+                  ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                     (fun b : M => cotangentToCLM (I := I)
                       (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir)) := by
   rw [map_sub]
@@ -445,11 +449,11 @@ omit [SigmaCompactSpace M] in
 theorem oTerm_leg_eq_connectionDifference (g₀ g₁ g₁' : SmoothRiemannianMetric I M)
     (Z Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (dir : TangentSpace I x) :
     dualToCotangent (I := I)
-          ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+          ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
             (fun b : M => cotangentToCLM (I := I)
               (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir)
         - dualToCotangent (I := I)
-            ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+            ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
               (fun b : M => cotangentToCLM (I := I)
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x dir) =
       dualToCotangent (I := I)
@@ -491,7 +495,7 @@ theorem combinedLowerTerm_extension_free
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
               (inverseMetricSharpFib (I := I) g₁ x
                   (dualToCotangent (I := I)
-                    ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                    ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                       (fun b : M => cotangentToCLM (I := I)
                         (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                           (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -501,7 +505,7 @@ theorem combinedLowerTerm_extension_free
                         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)))
                 - inverseMetricSharpFib (I := I) g₁' x
                     (dualToCotangent (I := I)
-                      ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+                      ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                         (fun b : M => cotangentToCLM (I := I)
                           (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                             (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -513,7 +517,7 @@ theorem combinedLowerTerm_extension_free
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
               (inverseMetricSharpFib (I := I) g₁ x
                   (dualToCotangent (I := I)
-                    ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                    ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                       (fun b : M => cotangentToCLM (I := I)
                         (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                           (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -522,7 +526,7 @@ theorem combinedLowerTerm_extension_free
                             smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) b)) x (v 0)))
                 - inverseMetricSharpFib (I := I) g₁' x
                     (dualToCotangent (I := I)
-                      ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+                      ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                         (fun b : M => cotangentToCLM (I := I)
                           (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                             (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -550,21 +554,21 @@ theorem combinedLowerTerm_extension_free
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                   - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                       - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           (smoothExtensionTangent (I := I) x (v 1) x)
-                          ((LeviCivita (I := I) g₀).toFun
+                          ((leviCivitaConnection (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                               (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)))
                   - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                         (smoothExtensionTangent (I := I) x (v 0) x)
                       - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                          ((LeviCivita (I := I) g₀).toFun
+                          ((leviCivitaConnection (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                               (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                           (smoothExtensionTangent (I := I) x (v 0) x))) i)
@@ -589,21 +593,21 @@ theorem combinedLowerTerm_extension_free
                             (smoothExtensionTangent (I := I) x (v 0) x))
                   - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x))
                       - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                           (smoothExtensionTangent (I := I) x (v 1) x)
-                          ((LeviCivita (I := I) g₀).toFun
+                          ((leviCivitaConnection (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                               (smoothExtensionTangent (I := I) x (v 0) x)))
                   - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x))
                         (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
                       - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                          ((LeviCivita (I := I) g₀).toFun
+                          ((leviCivitaConnection (I := I) g₀).toFun
                             (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                               (smoothExtensionTangent (I := I) x (v 0) x))
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))) i)
@@ -611,24 +615,24 @@ theorem combinedLowerTerm_extension_free
         ((∑ i : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
                 - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (v 0) x)) i)
           - (∑ i : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
                 - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (v 0) x)) i))
@@ -676,12 +680,12 @@ theorem combinedLowerTerm_extension_free
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x (v 1)) x)
             + (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
                 - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (v 0) x))) i)
@@ -696,12 +700,12 @@ theorem combinedLowerTerm_extension_free
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x (v 1)) x)
             + (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (v 0))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
                 - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁')
                     (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x (v 1)) x)
                   (smoothExtensionTangent (I := I) x (v 0) x))) i) := by
@@ -711,6 +715,7 @@ theorem combinedLowerTerm_extension_free
         (ricciTensor (I := I) g₁ x (v 0) (v 1) - ricciTensor (I := I) g₀ x (v 0) (v 1))
           - (ricciTensor (I := I) g₁' x (v 0) (v 1) - ricciTensor (I := I) g₀ x (v 0) (v 1)) from by
       ring]
+    try simp only [LeviCivita_eq_leviCivitaConnection] at h₁ h₁' ⊢
     rw [h₁, h₁']
   have hgradX : ∀ i : Fin (Module.finrank ℝ E),
       covDerivConnectionDifference (I := I) g₀ g₁ (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
@@ -740,7 +745,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
                 (dualToCotangent (I := I)
-                  ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                  ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                     (fun b : M => cotangentToCLM (I := I)
                       (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                         (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -750,7 +755,7 @@ theorem combinedLowerTerm_extension_free
                       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)))
               - inverseMetricSharpFib (I := I) g₁' x
                   (dualToCotangent (I := I)
-                    ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+                    ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                       (fun b : M => cotangentToCLM (I := I)
                         (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                           (⟨smoothExtensionTangent (I := I) x (v 0),
@@ -762,7 +767,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
                 (dualToCotangent (I := I)
-                  ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                  ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                     (fun b : M => cotangentToCLM (I := I)
                       (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                         (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -771,7 +776,7 @@ theorem combinedLowerTerm_extension_free
                           smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩) b)) x (v 0)))
               - inverseMetricSharpFib (I := I) g₁' x
                   (dualToCotangent (I := I)
-                    ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+                    ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                       (fun b : M => cotangentToCLM (I := I)
                         (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                           (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -799,21 +804,21 @@ theorem combinedLowerTerm_extension_free
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                 - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       (smoothExtensionTangent (I := I) x (v 1) x)
-                      ((LeviCivita (I := I) g₀).toFun
+                      ((leviCivitaConnection (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                     - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 0) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)))
                 - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                      ((LeviCivita (I := I) g₀).toFun
+                      ((leviCivitaConnection (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                           (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                       (smoothExtensionTangent (I := I) x (v 0) x)
                     - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
                         (smoothExtensionTangent (I := I) x (v 0) x))) i)
@@ -837,21 +842,21 @@ theorem combinedLowerTerm_extension_free
                           (smoothExtensionTangent (I := I) x (v 0) x))
                 - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
                       (smoothExtensionTangent (I := I) x (v 1) x)
-                      ((LeviCivita (I := I) g₀).toFun
+                      ((leviCivitaConnection (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                           (smoothExtensionTangent (I := I) x (v 0) x))
                     - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
                         (smoothExtensionTangent (I := I) x (v 1) x)
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x)))
                 - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                      ((LeviCivita (I := I) g₀).toFun
+                      ((leviCivitaConnection (I := I) g₀).toFun
                         (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                           (smoothExtensionTangent (I := I) x (v 0) x))
                       (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
                     - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                        ((LeviCivita (I := I) g₀).toFun
+                        ((leviCivitaConnection (I := I) g₀).toFun
                           (fun b => smoothExtensionTangent (I := I) x (v 1) b) x
                             (smoothExtensionTangent (I := I) x (v 0) x))
                         (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))) i)
@@ -859,24 +864,24 @@ theorem combinedLowerTerm_extension_free
       ((∑ i : Fin (Module.finrank ℝ E),
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                   (smoothExtensionTangent (I := I) x (v 0))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
               - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (v 0) x)) i)
         - (∑ i : Fin (Module.finrank ℝ E),
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
+                (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁')
                   (smoothExtensionTangent (I := I) x (v 0))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
               - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁')
+                (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁')
                   (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                   (smoothExtensionTangent (I := I) x (v 1)) x)
                 (smoothExtensionTangent (I := I) x (v 0) x)) i))
@@ -885,7 +890,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Zv Yw b)) x
                       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
@@ -894,7 +899,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Zv Yw b)) x
                       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
@@ -903,7 +908,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                       (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -915,7 +920,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                       (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -972,7 +977,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Zv Yw b)) x
                       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
@@ -981,7 +986,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Zv Yw b)) x
                       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
@@ -990,7 +995,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                       (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -1002,7 +1007,7 @@ theorem combinedLowerTerm_extension_free
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
             (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁'
                       (⟨smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),

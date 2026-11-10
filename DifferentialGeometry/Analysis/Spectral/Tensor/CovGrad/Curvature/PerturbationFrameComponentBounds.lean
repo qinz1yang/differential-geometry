@@ -37,6 +37,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_716b6673 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 local instance PerturbationFrameComponentBounds.tensorRSRiemannianNormedAddCommGroup_local
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
@@ -167,7 +171,7 @@ private lemma riemannBiContr_fiberComponent_expand
         (Module.finrank ℝ E) e K J =
       2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         g₁.inner x
-            (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
+            (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
               (smoothOrthoFrame (I := I) g₁ x a x)
               (smoothOrthoFrame (I := I) g₁ x b x))
             (e (J 1)) *
@@ -303,13 +307,13 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
   have htterm : ∀ (J : Fin 2 → Fin (Module.finrank ℝ E))
       (a b : Fin (Module.finrank ℝ E)),
       |g₁.inner x
-          (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
+          (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
             (frame a)
             (frame b))
           (e (J 1))|
         ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ := by
     intro J a b
-    set R := riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
+    set R := riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
       (frame a) (frame b) with hR
     have hCS := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₁ x R (e (J 1))
     have hg0RR : g₀.inner x R R ≤ C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹ := by
@@ -418,7 +422,7 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     rw [abs_mul, show |(2 : ℝ)| = 2 from by norm_num]
     have hsum_abs : |∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           g₁.inner x
-              (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
+              (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
                 (frame a)
                 (frame b))
               (e (J 1)) *

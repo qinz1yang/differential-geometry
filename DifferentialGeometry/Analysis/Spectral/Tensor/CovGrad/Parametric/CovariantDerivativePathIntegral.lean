@@ -32,6 +32,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_3ac5184b (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 local instance CovariantDerivativePathIntegral.tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
@@ -624,13 +628,13 @@ private theorem covApply_chartE_pathIntegral_comm
       ((Set.univ : Set M) ×ˢ S))
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun
           (fun z : M =>
             (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)) x =
       ∫ t in (0 : ℝ)..1,
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z)) x := by
   classical
   let W : SmoothCcTensor g₀ r s :=
@@ -652,7 +656,7 @@ private theorem covApply_chartE_pathIntegral_comm
         (fun z : M => T.toSection z) B.toFun x l)
   let F : SmoothCcTensor g₀ r s → TensorRSModel r s ℝ E := fun T =>
     DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
         B.toFun (fun z : M => T.toSection z)) x
   have hx_source : x ∈ (chartAt H x).source := mem_chart_source H x
   have hx_ext_source : x ∈ (extChartAt I x).source := by
@@ -723,7 +727,7 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
   have hjapply := covApply_section_jointContMDiffOn (I := I) g₀ r s Φ S B hjoint
   have hfibre_model : ContinuousOn (fun t : ℝ =>
       TensorRSSpace.toModel
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (Φ t).toSection z) x)) (Set.uIcc (0:ℝ) 1) := by
     have hmap : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ (fun t : ℝ => (x, t)) :=
       (contMDiff_const).prodMk contMDiff_id
@@ -732,18 +736,18 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
     have hsliceTot : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun t : ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z) x)) (Set.uIcc (0:ℝ) 1) :=
       hjapply.comp hmap.contMDiffOn hmaps
     have hchart : ContinuousOn (fun t : ℝ =>
         (trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) x).continuousLinearMapAt ℝ x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z) x)) (Set.uIcc (0:ℝ) 1) := by
       have hcoord : ContinuousOn (fun t : ℝ =>
           (e (TotalSpace.mk' (TensorRSModel r s ℝ E)
             (E := fun z : M => TensorRSSpace r s I z) x
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
               B.toFun (fun z : M => (Φ t).toSection z) x))).2) (Set.uIcc (0:ℝ) 1) :=
         continuous_snd.comp_continuousOn (e.continuousOn_toFun.comp hsliceTot.continuousOn
           (fun t _ => e.mem_source.mpr hxbase))
@@ -756,11 +760,11 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
     refine ContinuousOn.congr (K'.continuous.comp_continuousOn hchart) ?_
     intro t _
     change TensorRSSpace.toModel
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z) x) =
         K' ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) x).continuousLinearMapAt ℝ x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z) x))
     rw [hK', ContinuousLinearMap.comp_apply,
       Bundle.Trivialization.symmL_continuousLinearMapAt e hxbase]
@@ -770,10 +774,10 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
       (e.symmL ℝ x) with hK
   have hKbridge : ∀ (Y : SmoothCcTensor g₀ r s),
       TensorRSSpace.toModel
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => Y.toSection z) x) =
       K (DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => Y.toSection z)) x) := by
     intro Y
     rw [hK, ContinuousLinearMap.comp_apply,
@@ -783,12 +787,12 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
   have hII_chartΦ : IntervalIntegrable
       (fun t : ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r
         s x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (Φ t).toSection z)) x) volume 0 1 := by
     have hcont : ContinuousOn
         (fun t : ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I)
           r s x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z)) x) (Set.uIcc (0:ℝ) 1) := by
       set Lc : TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E :=
         ((trivializationAt (TensorRSModel r s ℝ E)
@@ -799,10 +803,10 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
       refine ContinuousOn.congr (Lc.continuous.comp_continuousOn hfibre_model) ?_
       intro t _
       change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z)) x =
           Lc (TensorRSSpace.toModel
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
                 B.toFun (fun z : M => (Φ t).toSection z) x))
       rw [DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply, hLc,
         ContinuousLinearMap.comp_apply]
@@ -810,7 +814,7 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
     exact hcont.intervalIntegrable
   have hgoalL : TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g₀ r s W x v) =
       K (DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => W.toSection z)) x) := by
     rw [← hKbridge W]
     change TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g₀ r s W x v) =
@@ -819,7 +823,7 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
   have hgoalΦ : ∀ t : ℝ,
       TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g₀ r s (Φ t) x v) =
       K (DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z)) x) := by
     intro t
     rw [← hKbridge (Φ t)]
@@ -858,18 +862,18 @@ private theorem covGradParametric_tcd_toModel_continuousOn
   have hsliceTot : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun t : ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (Φ t).toSection z) x)) (Set.uIcc (0:ℝ) 1) :=
     hjapply.comp hmap.contMDiffOn hmaps
   have hchart : ContinuousOn (fun t : ℝ =>
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) x).continuousLinearMapAt ℝ x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (Φ t).toSection z) x)) (Set.uIcc (0:ℝ) 1) := by
     have hcoord : ContinuousOn (fun t : ℝ =>
         (e (TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) x
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z) x))).2) (Set.uIcc (0:ℝ) 1) :=
       continuous_snd.comp_continuousOn (e.continuousOn_toFun.comp hsliceTot.continuousOn
         (fun t _ => e.mem_source.mpr hxbase))
@@ -884,7 +888,7 @@ private theorem covGradParametric_tcd_toModel_continuousOn
   change TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g₀ r s (Φ t) x v) =
       K' ((trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) x).continuousLinearMapAt ℝ x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (Φ t).toSection z) x))
   rw [hK', ContinuousLinearMap.comp_apply,
     Bundle.Trivialization.symmL_continuousLinearMapAt e hxbase, ← hBx]

@@ -85,6 +85,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_e7d09242 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 namespace CurvatureCoefficientDifferenceJetTower
 end CurvatureCoefficientDifferenceJetTower
 
@@ -96,7 +100,7 @@ def riemannLoweredCovec (gm gc : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 4 I x :=
   (show ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ from
     { toFun := fun m =>
-        gm.inner x (riemannOp (LeviCivita (I := I) gc) x (m 0) (m 2) (m 3)) (m 1)
+        gm.inner x (riemannOp (leviCivitaConnection (I := I) gc) x (m 0) (m 2) (m 3)) (m 1)
       map_update_add' := by
         have h01 : (0 : Fin 4) ≠ 1 := by decide
         have h02 : (0 : Fin 4) ≠ 2 := by decide
@@ -135,8 +139,8 @@ def riemannLoweredCovec (gm gc : SmoothRiemannianMetric I M) (x : M) :
             not_false_eq_true, map_smul, smul_apply]
       cont := by
         have hR : Continuous (fun m : Fin 4 → TangentSpace I x =>
-            riemannOp (LeviCivita (I := I) gc) x (m 0) (m 2) (m 3)) :=
-          (((riemannOp (LeviCivita (I := I) gc) x).continuous.comp
+            riemannOp (leviCivitaConnection (I := I) gc) x (m 0) (m 2) (m 3)) :=
+          (((riemannOp (leviCivitaConnection (I := I) gc) x).continuous.comp
             (continuous_apply 0)).clm_apply (continuous_apply 2)).clm_apply (continuous_apply 3)
         exact ((gm.inner x).continuous.comp hR).clm_apply (continuous_apply 1) }
     : Tensor0SSpace 4 I x)
@@ -145,7 +149,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCom
 @[simp] lemma riemannLoweredCovec_apply (gm gc : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 4 → TangentSpace I x) :
     riemannLoweredCovec (I := I) gm gc x m =
-      gm.inner x (riemannOp (LeviCivita (I := I) gc) x (m 0) (m 2) (m 3)) (m 1) := rfl
+      gm.inner x (riemannOp (leviCivitaConnection (I := I) gc) x (m 0) (m 2) (m 3)) (m 1) := rfl
 
 namespace CurvatureCoefficientDifferenceJetTower
 
@@ -158,26 +162,26 @@ lemma riemannLoweredScalar_global (gm gc : SmoothRiemannianMetric I M)
     (hq : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% q)) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => gm.inner x
-        (riemannOp (LeviCivita (I := I) gc) x (Y x) (p x) (q x)) (W x)) := by
+        (riemannOp (leviCivitaConnection (I := I) gc) x (Y x) (p x) (q x)) (W x)) := by
   classical
   have hRsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (LeviCivita (I := I) gc) Y p q b)) :=
-    riemannSec_contMDiff (cov := LeviCivita (I := I) gc) hY hp hq
+      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) gc) Y p q b)) :=
+    riemannSec_contMDiff (cov := leviCivitaConnection (I := I) gc) hY hp hq
   have hcongr : (fun x : M => gm.inner x
-        (riemannOp (LeviCivita (I := I) gc) x (Y x) (p x) (q x)) (W x)) =
-      (fun x : M => gm.inner x (riemannSec (LeviCivita (I := I) gc) Y p q x) (W x)) := by
+        (riemannOp (leviCivitaConnection (I := I) gc) x (Y x) (p x) (q x)) (W x)) =
+      (fun x : M => gm.inner x (riemannSec (leviCivitaConnection (I := I) gc) Y p q x) (W x)) := by
     funext x
-    rw [riemannOp_apply_smooth (cov := LeviCivita (I := I) gc) hY hp hq]
+    rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) gc) hY hp hq]
   rw [hcongr]
   exact contMDiff_g_inner_of_smooth_sections (I := I) gm
-    ⟨fun b => riemannSec (LeviCivita (I := I) gc) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
+    ⟨fun b => riemannSec (leviCivitaConnection (I := I) gc) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma riemannLoweredScalar_contMDiffAt (gm gc : SmoothRiemannianMetric I M)
     (V0 V1 V2 V3 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x₀ : M) :
     ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
-        gm.inner x (riemannOp (LeviCivita (I := I) gc) x (V0 x) (V2 x) (V3 x)) (V1 x)) x₀ := by
+        gm.inner x (riemannOp (leviCivitaConnection (I := I) gc) x (V0 x) (V2 x) (V3 x)) (V1 x)) x₀ := by
   have hglob := riemannLoweredScalar_global (I := I) (M := M) gm gc
     (Y := fun b => V0 b) (W := fun b => V1 b) (p := fun b => V2 b) (q := fun b => V3 b)
     V0.contMDiff V1.contMDiff V2.contMDiff V3.contMDiff
@@ -205,7 +209,7 @@ theorem riemannLoweredCovec_section_contMDiff (gm gc : SmoothRiemannianMetric I 
   obtain ⟨Y, hY⟩ := hframe.exists_contMDiffSection_eqOn_nhd e₁.open_baseSet he₁
   have hscalar : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M => gm.inner x
-        (riemannOp (LeviCivita (I := I) gc) x (Y (σ 0) x) (Y (σ 2) x) (Y (σ 3) x))
+        (riemannOp (leviCivitaConnection (I := I) gc) x (Y (σ 0) x) (Y (σ 2) x) (Y (σ 3) x))
         (Y (σ 1) x)) x₀ :=
     riemannLoweredScalar_contMDiffAt (I := I) gm gc (Y (σ 0)) (Y (σ 1)) (Y (σ 2)) (Y (σ 3)) x₀
   refine hscalar.congr_of_eventuallyEq ?_
@@ -216,7 +220,7 @@ theorem riemannLoweredCovec_section_contMDiff (gm gc : SmoothRiemannianMetric I 
     intro k
     rw [hYx (σ k), Trivialization.localFrame_apply_of_mem_baseSet (hx := hx₁)]
     exact e₁.symmL_apply hx₁ (b (σ k))
-  change gm.inner x (riemannOp (LeviCivita (I := I) gc) x
+  change gm.inner x (riemannOp (leviCivitaConnection (I := I) gc) x
       (e₁.symmL ℝ x (b (σ 0))) (e₁.symmL ℝ x (b (σ 2))) (e₁.symmL ℝ x (b (σ 3))))
       (e₁.symmL ℝ x (b (σ 1))) = _
   rw [hframeEq 0, hframeEq 1, hframeEq 2, hframeEq 3]
@@ -253,7 +257,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma riemannLoweredCc_unitModel_apply (g₀ gm gc : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4 (riemannLoweredCc (I := I) (M := M) g₀ gm gc) x m =
-      gm.inner x (riemannOp (LeviCivita (I := I) gc) x
+      gm.inner x (riemannOp (leviCivitaConnection (I := I) gc) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3)))
@@ -271,12 +275,12 @@ lemma riemannLoweredBackgroundDifference_unitModel_apply
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4
         (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) x m =
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+      g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) -
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
+      g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3)))

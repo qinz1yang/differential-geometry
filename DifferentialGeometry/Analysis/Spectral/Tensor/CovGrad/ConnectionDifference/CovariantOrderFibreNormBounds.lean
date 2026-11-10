@@ -89,6 +89,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+local instance instLCContMDiffAux_b8835ce3 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
@@ -547,20 +551,20 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
   rw [hΛapp] at hLeib
   rw [sharpFlatRaiseEndoField_apply, hDsecx] at hLeib
   rw [covDerivRaisedKoszulVec]
-  have hgrad_eq : (LeviCivita (I := I) g₀).toFun
+  have hgrad_eq : (leviCivitaConnection (I := I) g₀).toFun
         (fun b => raisedKoszulVec (I := I) g₀ g₁ b (Y b) (Z b)) x (X x) =
       ((endoCovariantDerivative (I := I) (M := M) g₀)
           (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) x (X x))
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x))
       + sharpFlatRaiseEndo (I := I) g₀ g₁ x
-          ((LeviCivita (I := I) g₀).toFun (fun b => Dsec b) x (X x)) := by
+          ((leviCivitaConnection (I := I) g₀).toFun (fun b => Dsec b) x (X x)) := by
     have h : ((endoCovariantDerivative (I := I) (M := M) g₀)
           (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) x (X x))
           (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) =
-        (LeviCivita (I := I) g₀).toFun
+        (leviCivitaConnection (I := I) g₀).toFun
             (fun b => raisedKoszulVec (I := I) g₀ g₁ b (Y b) (Z b)) x (X x) -
           sharpFlatRaiseEndo (I := I) g₀ g₁ x
-            ((LeviCivita (I := I) g₀).toFun (fun b => Dsec b) x (X x)) := hLeib
+            ((leviCivitaConnection (I := I) g₀).toFun (fun b => Dsec b) x (X x)) := hLeib
     rw [h]; abel
   rw [hgrad_eq]
   set ET : TangentSpace I x :=
@@ -568,11 +572,11 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
         (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) x (X x))
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) with hET_def
   set gradY : TangentSpace I x :=
-    (LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x) with hgradY_def
+    (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x) with hgradY_def
   set gradZ : TangentSpace I x :=
-    (LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x) with hgradZ_def
+    (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x) with hgradZ_def
   set gradD : TangentSpace I x :=
-    (LeviCivita (I := I) g₀).toFun (fun b => Dsec b) x (X x) with hgradD_def
+    (leviCivitaConnection (I := I) g₀).toFun (fun b => Dsec b) x (X x) with hgradD_def
   have hrkY : raisedKoszulVec (I := I) g₀ g₁ x gradY (Z x) =
       sharpFlatRaiseEndo (I := I) g₀ g₁ x
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x gradY (Z x)) := by
@@ -595,20 +599,21 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
   rw [hcollapse]
   congr 1
   rw [covDerivConnectionDifference, covDerivDiff]
-  have hdiffSec_x : diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+  have hdiffSec_x : diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
         (fun b => Z b) (fun b => Y b) = fun b => Dsec b := by
     funext b
     rw [diffSec]
     rfl
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hdiffSec_x, ← hgradD_def]
-  have hcovApplyZ : covApply (LeviCivita (I := I) g₀) (fun b => X b) (fun b => Z b) x = gradZ := by
+  have hcovApplyZ : covApply (leviCivitaConnection (I := I) g₀) (fun b => X b) (fun b => Z b) x = gradZ := by
     rw [covApply_apply, hgradZ_def]
-  have hcovApplyY : covApply (LeviCivita (I := I) g₀) (fun b => X b) (fun b => Y b) x = gradY := by
+  have hcovApplyY : covApply (leviCivitaConnection (I := I) g₀) (fun b => X b) (fun b => Y b) x = gradY := by
     rw [covApply_apply, hgradY_def]
   rw [hcovApplyZ, hcovApplyY]
-  rw [show CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
+  rw [show CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
         (Y x) gradZ = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) gradZ from rfl]
-  rw [show CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
+  rw [show CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
         gradY (Z x) = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x gradY (Z x) from rfl]
   abel_nf
 
@@ -621,13 +626,13 @@ private theorem endoCov_sharpFlatRaiseField_apply
         (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) x v) (Y x) =
       inverseMetricSharpFib (I := I) g₀ x
           (dualToCotangent (I := I)
-            ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+            ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
               (fun b : M => cotangentToCLM (I := I) (g0FlatCLM (I := I) g₁ b (Y b))) x v))
         - inverseMetricSharpFib (I := I) g₀ x
-            (g0FlatCLM (I := I) g₁ x ((LeviCivita (I := I) g₀).toFun (fun y : M => Y y) x v)) := by
+            (g0FlatCLM (I := I) g₁ x ((leviCivitaConnection (I := I) g₀).toFun (fun y : M => Y y) x v)) := by
   classical
   set β : Π b : M, Tensor0SSpace 1 I b := fun b : M => g0FlatCLM (I := I) g₁ b (Y b) with hβdef
-  set gradY : TangentSpace I x := (LeviCivita (I := I) g₀).toFun (fun y : M => Y y) x v with hgradY
+  set gradY : TangentSpace I x := (leviCivitaConnection (I := I) g₀).toFun (fun y : M => Y y) x v with hgradY
   have hΛval : ∀ y : M, (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y) =
       (inverseMetricSharpFib (I := I) g₀ y) (β y) := by
     intro y
@@ -647,33 +652,35 @@ private theorem endoCov_sharpFlatRaiseField_apply
   have hLeibniz := endoCovariantDerivative_apply (I := I) (M := M) g₀
     (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁) Y x v
   rw [hLeibniz]
-  have hsplit : (LeviCivita (I := I) g₀)
+  have hsplit : (leviCivitaConnection (I := I) g₀)
         (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) x v =
       inverseMetricSharpFib (I := I) g₀ x
         (dualToCotangent (I := I)
-          ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+          ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
             (fun b : M => cotangentToCLM (I := I) (β b)) x v)) := by
     have hfun : (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) =
         (fun b : M => (inverseMetricSharpFib (I := I) g₀ b) (β b)) := by
       funext y; rw [hΛval y]
     have hB := inverseMetricSharpField_covGrad_eq_zero (I := I) g₀ β hβ₀ v
-    have hop : (LeviCivita (I := I) g₀).toFun
+    have hop : (leviCivitaConnection (I := I) g₀).toFun
           (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) x =
-        (LeviCivita (I := I) g₀).toFun
+        (leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => (inverseMetricSharpFib (I := I) g₀ b) (β b)) x := by
       rw [hfun]
     have hopv := congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v) hop
-    rw [show (LeviCivita (I := I) g₀)
+    rw [show (leviCivitaConnection (I := I) g₀)
           (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) x v =
-        (LeviCivita (I := I) g₀).toFun
+        (leviCivitaConnection (I := I) g₀).toFun
           (fun y : M => (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ y) (Y y)) x v from rfl]
+    try simp only [LeviCivita_eq_leviCivitaConnection] at *
     rw [hopv, hB]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hsplit]
   have hΛx : (sharpFlatRaiseEndoField (I := I) (M := M) g₀ g₁ x) gradY =
       inverseMetricSharpFib (I := I) g₀ x (g0FlatCLM (I := I) g₁ x gradY) := by
     rw [sharpFlatRaiseEndoField_apply]
     exact sharpFlatRaiseEndo_apply (I := I) g₀ g₁ x gradY
-  rw [show (LeviCivita (I := I) g₀) (fun y => Y y) x v = gradY from rfl, hΛx]
+  rw [show (leviCivitaConnection (I := I) g₀) (fun y => Y y) x v = gradY from rfl, hΛx]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -689,11 +696,11 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
   rw [endoCov_sharpFlatRaiseField_apply (I := I) (M := M) g₀ g₁ Y x v]
   set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ :=
     fun b : M => cotangentToCLM (I := I) (g0FlatCLM (I := I) g₁ b (Y b)) with hθdef
-  set gradY₀ : TangentSpace I x := (LeviCivita (I := I) g₀).toFun (fun y : M => Y y) x v with hgY0
+  set gradY₀ : TangentSpace I x := (leviCivitaConnection (I := I) g₀).toFun (fun y : M => Y y) x v with hgY0
   have hA : g₀.inner x
       (inverseMetricSharpFib (I := I) g₀ x
-        (dualToCotangent (I := I) ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v))) z =
-      ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) z := by
+        (dualToCotangent (I := I) ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v))) z =
+      ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) z := by
     rw [inverseMetricSharpFib_inner (I := I) g₀ x _ z, cotangentToDualLinear_apply,
       cotangentToDual_dualToCotangent]
     rfl
@@ -705,6 +712,7 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
   rw [map_sub, sub_apply, hA, hBb]
   have hθmd : MDiffAtCotangent (I := I) θ x := mdiffAtCotangent_cotangentToCLM_g0FlatCLM (I := I) g₁ Y x
   have hsplit := cotangentCov_leviCivita_connectionDifference (I := I) g₀ g₁ hθmd v z
+  try simp only [LeviCivita_eq_leviCivitaConnection] at hsplit
   have hflatθ : θ = metricFlat (I := I) g₁ (fun b => Y b) := by
     funext b
     apply ContinuousLinearMap.ext
@@ -715,18 +723,19 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
   have hdual := cotangentCov_metricDuality (I := I) g₁
     (X := fun b => Y b) (Y.contMDiff.mdifferentiableAt (by norm_num)) v z
   rw [← hflatθ] at hdual
-  set gradY₁ : TangentSpace I x := (LeviCivita (I := I) g₁).toFun (fun b => Y b) x v with hgY1
+  set gradY₁ : TangentSpace I x := (leviCivitaConnection (I := I) g₁).toFun (fun b => Y b) x v with hgY1
   have hθval : θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) =
       g₁.inner x (Y x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) := by
     rw [hθdef]
     change cotangentToDual (I := I) (g0FlatCLM (I := I) g₁ x (Y x))
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) = _
     rw [cotangentToDual_g0FlatCLM (I := I) g₁ x (Y x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v)]
-  have hcg0 : ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) z =
+  have hcg0 : ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) z =
       g₁.inner x gradY₁ z + g₁.inner x (Y x) (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) := by
-    have hstep : ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) z =
-        ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) z
+    have hstep : ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) z =
+        ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun θ x v) z
           + θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x z v) := by linarith [hsplit]
+    try simp only [LeviCivita_eq_leviCivitaConnection] at *
     rw [hstep, hdual, hθval]
   rw [hcg0]
   have hconnY : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) v = gradY₁ - gradY₀ := by

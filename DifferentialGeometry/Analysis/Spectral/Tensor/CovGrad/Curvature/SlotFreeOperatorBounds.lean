@@ -33,6 +33,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_d0c16c9d (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompactSpace M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma coframe_one_le
@@ -77,7 +81,7 @@ private lemma sfOne_eval
         (Fin.cons u (Fin.cons w m)) =
       -Tensor0SSpace.toModel A
         (Function.update m 0
-          (riemannOp (LeviCivita (I := I) g) x u w (m 0))) := by
+          (riemannOp (leviCivitaConnection (I := I) g) x u w (m 0))) := by
   rw [slotFreeOpCc_apply]
   change Tensor0SSpace.toModel
       (curvatureOperatorOnTensorFib (I := I) (M := M) g 1 x A)
@@ -122,18 +126,18 @@ private lemma sfOne_cov_eval
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         TensorRSNabla.tensorRSCovariantDerivative I M 1 3
-          (LeviCivita (I := I) g)
+          (leviCivitaConnection (I := I) g)
           (slotFreeOpCc (I := I) (M := M) g 1).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) = _
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         TensorRSNabla.tensorRSCovariantDerivative I M 1 3
-          (LeviCivita (I := I) g)
+          (leviCivitaConnection (I := I) g)
           (slotFreeOpCc (I := I) (M := M) g 1).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) =
     -Tensor0SSpace.eval A
       (Function.update m 0 (nablaRiemannOp (I := I) g x d u w (m 0)))
-  simpa only [Fin.sum_univ_one] using
+  simpa only [Fin.sum_univ_one, LeviCivita_eq_leviCivitaConnection] using
     slotFree_cov_eval (I := I) (M := M) g 1 x d A u w m
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -145,8 +149,8 @@ private lemma sfOne_comp0_le
     (K : Fin 1 → Fin n) (J : Fin 3 → Fin n)
     {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-          (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     |fiberNormSqComponent (I := I) (M := M) g x 1 3
         (show TensorRSSpace 1 3 I x from
@@ -185,9 +189,9 @@ private lemma sfOne_comp0_le
   rw [hunit 0, hunit 1, hm, mul_one, mul_one, mul_one] at hb
   calc
     Real.sqrt (g.inner x
-        (riemannOp (LeviCivita (I := I) g) x
+        (riemannOp (leviCivitaConnection (I := I) g) x
           (e (J 0)) (e (J 1)) (m 0))
-        (riemannOp (LeviCivita (I := I) g) x
+        (riemannOp (leviCivitaConnection (I := I) g) x
           (e (J 0)) (e (J 1)) (m 0))) ≤
         Real.sqrt (C ^ 2) := Real.sqrt_le_sqrt hb
     _ = C := Real.sqrt_sq hC
@@ -255,8 +259,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem sfOne_riemannianFiberNormSq_zero
     (g : SmoothRiemannianMetric I M) {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (x : M) (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-          (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 1 3 x

@@ -38,6 +38,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_ceda359a (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -945,7 +949,7 @@ private lemma leviCivita_toFun_chartBasis_eval_of_localComponents
       σ b = ∑ p : Fin (Module.finrank ℝ E),
         c p (extChartAt I x b) • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p b)
     (i : Fin (Module.finrank ℝ E)) :
-    (LeviCivita (I := I) g₁).toFun σ x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+    (leviCivitaConnection (I := I) g₁).toFun σ x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
       ∑ p : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (c p) (extChartAt I x x) +
           ∑ m : Fin (Module.finrank ℝ E),
@@ -1045,6 +1049,7 @@ private lemma leviCivita_toFun_chartBasis_eval_of_localComponents
         zero_mul, zero_smul]
     · intro h
       exact absurd (Finset.mem_univ i) h
+  simp only [← LeviCivita_eq_leviCivitaConnection]
   rw [LeviCivita_chart_apply (I := I) g₁ x hx_good hσ (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
     chartLeviCivita_apply (I := I) g₁ x σ hx_good (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
     trivToE_self_apply (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i),
@@ -1052,6 +1057,7 @@ private lemma leviCivita_toFun_chartBasis_eval_of_localComponents
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, ContinuousLinearEquiv.apply_symm_apply,
     hfder,
     ← Finset.sum_add_distrib, map_sum]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [chartBasisVecFiber_self (I := I) x p, map_add, ContinuousLinearMap.map_smul,
     ContinuousLinearMap.map_smul, trivFromE_self_apply (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p),
@@ -1195,7 +1201,7 @@ theorem deTurckLieCovariantDerivativeA_chartBasis_eq (g₁ g_bg : SmoothRiemanni
       (fun b => basisField j b)
       (fun b => basisField k b) hYm hZm
     exact h1.symm.trans (by simpa only [basisField, chartBasisVecFiber_self] using h2)
-  have hterm1 : (LeviCivita (I := I) g₁).toFun
+  have hterm1 : (leviCivitaConnection (I := I) g₁).toFun
       (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b
         (basisField j b) (basisField k b)) x
       (basisAt i) =
@@ -1214,13 +1220,14 @@ theorem deTurckLieCovariantDerivativeA_chartBasis_eq (g₁ g_bg : SmoothRiemanni
       (fun p => (hΓ g₁ k j p).fun_sub (hΓ g_bg k j p))
       (fun b hb => RicciFlow.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g_bg x hb j k)
       i
-  have hLC : ∀ a : Fin (Module.finrank ℝ E), (LeviCivita (I := I) g₁).toFun
+  have hLC : ∀ a : Fin (Module.finrank ℝ E), (leviCivitaConnection (I := I) g₁).toFun
       (fun b => basisField a b) x
         (basisAt i) =
       ∑ m : Fin (Module.finrank ℝ E),
         Γ i a m •
           basisField m x := by
     intro a
+    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [RicciFlow.DeTurck.LeviCivita_chartBasisVecFiber_eq (I := I) g₁ x hx_good a
       (basisAt i)]
     rw [christoffelCorrection_chartModelBasis_pair_self (I := I) g₁ x i a, map_sum]
@@ -1229,8 +1236,9 @@ theorem deTurckLieCovariantDerivativeA_chartBasis_eq (g₁ g_bg : SmoothRiemanni
     rw [chartBasisVecFiber_self (I := I) x m, ContinuousLinearMap.map_smul,
       trivFromE_self_apply (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m),
       DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
+    try simp only [LeviCivita_eq_leviCivitaConnection] at *
   have hterm2 : A
-      ((LeviCivita (I := I) g₁).toFun
+      ((leviCivitaConnection (I := I) g₁).toFun
         (fun b => basisField j b) x
           (basisAt i))
       (basisField k x) =
@@ -1254,7 +1262,7 @@ theorem deTurckLieCovariantDerivativeA_chartBasis_eq (g₁ g_bg : SmoothRiemanni
         (I := I) g₁ g_bg x hx_good m k)
   have hterm3 : A
       (basisField j x)
-      ((LeviCivita (I := I) g₁).toFun
+      ((leviCivitaConnection (I := I) g₁).toFun
         (fun b => basisField k b) x
           (basisAt i)) =
       ∑ p : Fin (Module.finrank ℝ E),
@@ -1279,17 +1287,17 @@ theorem deTurckLieCovariantDerivativeA_chartBasis_eq (g₁ g_bg : SmoothRiemanni
   have hXeq : smoothExtensionTangent (I := I) x
       (basisAt i) x = basisAt i :=
     smoothExtensionTangent_eq (I := I) x (basisAt i)
-  change (LeviCivita (I := I) g₁).toFun
+  change (leviCivitaConnection (I := I) g₁).toFun
       (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b
         (basisField j b) (basisField k b)) x
       (smoothExtensionTangent (I := I) x (basisAt i) x)
     - A
-        ((LeviCivita (I := I) g₁).toFun
+        ((leviCivitaConnection (I := I) g₁).toFun
           (fun b => basisField j b) x
           (smoothExtensionTangent (I := I) x (basisAt i) x))
         (basisField k x)
     - A (basisField j x)
-        ((LeviCivita (I := I) g₁).toFun
+        ((leviCivitaConnection (I := I) g₁).toFun
           (fun b => basisField k b) x
           (smoothExtensionTangent (I := I) x (basisAt i) x)) = _
   rw [hXeq]

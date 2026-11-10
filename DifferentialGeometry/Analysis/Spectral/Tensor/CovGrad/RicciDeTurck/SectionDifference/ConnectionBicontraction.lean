@@ -66,6 +66,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_92a1f29e (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -90,13 +94,13 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 theorem block3LegSummand_telescope (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (x : M)
     (Xv0 Xv1 Xei : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) Xv0 Xv1 x) (Xei x)
+          (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) Xv0 Xv1 x) (Xei x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) Xei Xv1 x) (Xv0 x))
+          (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) Xei Xv1 x) (Xv0 x))
       - (RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-          (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁') Xv0 Xv1 x) (Xei x)
+          (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁') Xv0 Xv1 x) (Xei x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-          (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁') Xei Xv1 x) (Xv0 x)) =
+          (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁') Xei Xv1 x) (Xv0 x)) =
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x (Xv1 x) (Xv0 x)) (Xei x)
           + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₁' x

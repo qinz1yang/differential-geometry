@@ -69,6 +69,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_8aae119d (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -281,14 +285,14 @@ def alignedPrincipalEndo (g₀ g₁ : SmoothRiemannianMetric I M)
   toFun := fun v => tangentSpaceModelContinuousLinearEquiv (I := I) x
     (inverseMetricSharpFib (I := I) g₁ x
       (dualToCotangent (I := I)
-        (((cotangentCov (LeviCivita (I := I) g₀)).toFun
+        (((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
           (fun b => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) :
           TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x))))
   map_add' := fun v v' => by
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
-    let A := (cotangentCov (LeviCivita (I := I) g₀)).toFun
+    let A := (cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
       (fun b => cotangentToCLM (I := I)
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
     change e (inverseMetricSharpFib (I := I) g₁ x
@@ -313,7 +317,7 @@ def alignedPrincipalEndo (g₀ g₁ : SmoothRiemannianMetric I M)
     rw [dualToCotangent_add, map_add, map_add]
   map_smul' := fun c v => by
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
-    let A := (cotangentCov (LeviCivita (I := I) g₀)).toFun
+    let A := (cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
       (fun b => cotangentToCLM (I := I)
         (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
     change e (inverseMetricSharpFib (I := I) g₁ x
@@ -336,7 +340,7 @@ private def g1PrincipalVec (g₀ g₁ : SmoothRiemannianMetric I M)
     TangentSpace I x :=
   inverseMetricSharpFib (I := I) g₁ x
     (dualToCotangent (I := I)
-      (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+      (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
         (fun b => cotangentToCLM (I := I)
           (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x v :
         TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x)))
@@ -371,7 +375,7 @@ omit [T2Space M] [SigmaCompactSpace M] in
       tangentSpaceModelContinuousLinearEquiv (I := I) x
         (inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
-            (((cotangentCov (LeviCivita (I := I) g₀)).toFun
+            (((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
               (fun b => cotangentToCLM (I := I)
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x v :
               TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x)))) := by
@@ -386,7 +390,7 @@ private lemma g1Principal_splitC
     g1PrincipalVec (I := I) (M := M) g₀ g₁ Z Y x v =
       inverseMetricSharpFib (I := I) g₁ x
         (dualToCotangent (I := I)
-          (((cotangentCov (LeviCivita (I := I) g₀)).toFun
+          (((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
             (fun b => cotangentToCLM (I := I)
               (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x v :
             TangentSpace I x →L[ℝ] ℝ) : Module.Dual ℝ (TangentSpace I x)))
@@ -449,22 +453,22 @@ private lemma alignedPrincipalEndoC_inner_secondKoszul
         + (1 / 2 : ℝ) *
           (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x
-              ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x v, Y x, ζ]
+              ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v, Y x, ζ]
             + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x
-                ![Z x, (LeviCivita (I := I) g₀).toFun (fun b => Y b) x v, ζ]
+                ![Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v, ζ]
             + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x
-                ![(LeviCivita (I := I) g₀).toFun (fun b => Y b) x v, Z x, ζ]
+                ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v, Z x, ζ]
             + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x
-                ![Y x, (LeviCivita (I := I) g₀).toFun (fun b => Z b) x v, ζ]
+                ![Y x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v, ζ]
             - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x
-                ![ζ, (LeviCivita (I := I) g₀).toFun (fun b => Z b) x v, Y x]
+                ![ζ, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v, Y x]
             - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x
-                ![ζ, Z x, (LeviCivita (I := I) g₀).toFun (fun b => Y b) x v]) := by
+                ![ζ, Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v]) := by
   classical
   let Xf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x v, smoothExtensionTangent_contMDiff (I := I) x v⟩
@@ -486,7 +490,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
     ∑ k : Fin (Module.finrank ℝ E),
       (PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
           (covGrad (I := I) (M := M) g₀ 0 2 S) x
-          ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x
+          ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                 (cometricLmodel (I := I) g₁ x
                 (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -494,7 +498,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
             (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
         + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
             (covGrad (I := I) (M := M) g₀ 0 2 S) x
-            ![Z x, (LeviCivita (I := I) g₀).toFun (fun b => Y b) x
+            ![Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -502,7 +506,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
               (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
         + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
             (covGrad (I := I) (M := M) g₀ 0 2 S) x
-            ![(LeviCivita (I := I) g₀).toFun (fun b => Y b) x
+            ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -510,7 +514,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
               (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)]
         + PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
             (covGrad (I := I) (M := M) g₀ 0 2 S) x
-            ![Y x, (LeviCivita (I := I) g₀).toFun (fun b => Z b) x
+            ![Y x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -519,7 +523,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
         - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
             (covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![(tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k),
-              (LeviCivita (I := I) g₀).toFun (fun b => Z b) x
+              (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -527,7 +531,7 @@ def secondKoszulFrameRemainder (g₀ g₁ : SmoothRiemannianMetric I M)
         - PrincipalEndomorphismTrace.unitModelTangent (I := I) (M := M) g₀ 3
             (covGrad (I := I) (M := M) g₀ 0 2 S) x
             ![(tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k), Z x,
-              (LeviCivita (I := I) g₀).toFun (fun b => Y b) x
+              (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
                   (cometricLmodel (I := I) g₁ x
                   (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -594,7 +598,7 @@ theorem palatini_tracedPrincipal_eq_combinedTrace
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+              (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                 (fun b => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
                     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -612,7 +616,7 @@ theorem palatini_tracedPrincipal_eq_combinedTrace
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+              (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                 (fun b => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x
                     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -1236,31 +1240,31 @@ theorem alignedPrincipalEndo_sub_metricPerturbation_inner (g₀ g₁ : SmoothRie
       (1 / 2 : ℝ) *
         (Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
             (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-            ![(LeviCivita (I := I) g₀).toFun
+            ![(leviCivitaConnection (I := I) g₀).toFun
                 (fun b => (⟨smoothExtensionTangent (I := I) x e,
                   smoothExtensionTangent_contMDiff (I := I) x e⟩ :
                     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x (V x), W x, ζ]
           + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![e, (LeviCivita (I := I) g₀).toFun (fun b => W b) x (V x), ζ]
+              ![e, (leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (V x), ζ]
           + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![(LeviCivita (I := I) g₀).toFun (fun b => W b) x (V x), e, ζ]
+              ![(leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (V x), e, ζ]
           + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![W x, (LeviCivita (I := I) g₀).toFun
+              ![W x, (leviCivitaConnection (I := I) g₀).toFun
                 (fun b => (⟨smoothExtensionTangent (I := I) x e,
                   smoothExtensionTangent_contMDiff (I := I) x e⟩ :
                     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x (V x), ζ]
           - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![ζ, (LeviCivita (I := I) g₀).toFun
+              ![ζ, (leviCivitaConnection (I := I) g₀).toFun
                 (fun b => (⟨smoothExtensionTangent (I := I) x e,
                   smoothExtensionTangent_contMDiff (I := I) x e⟩ :
                     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) x (V x), W x]
           - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![ζ, e, (LeviCivita (I := I) g₀).toFun (fun b => W b) x (V x)]) := by
+              ![ζ, e, (leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (V x)]) := by
   classical
   set ei : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x e, smoothExtensionTangent_contMDiff (I := I) x e⟩ with hei
@@ -1302,7 +1306,7 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+              (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                 (fun b => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                     (⟨smoothExtensionTangent (I := I) x
@@ -1327,7 +1331,7 @@ theorem palatini_tracedPrincipal_Zslot_eq_combinedTrace
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
           (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              (((cotangentCov (LeviCivita (I := I) g₁)).toFun
+              (((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                 (fun b => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁
                     (⟨smoothExtensionTangent (I := I) x

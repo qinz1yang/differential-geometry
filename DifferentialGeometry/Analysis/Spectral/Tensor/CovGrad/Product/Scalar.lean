@@ -34,6 +34,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_9c183b1d (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -102,18 +106,19 @@ theorem tensorCovDerivAt_scalarSmul
     (w.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt (x := x)
   have hcov_leibniz :=
     (tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).isCovariantDerivativeOn.leibniz
+        (leviCivitaConnection (I := I) g)).isCovariantDerivativeOn.leibniz
       (σ := fun y : M => w.toSection y)
       (g := fun y : M => (ζ : M → ℝ) y)
       (hσ := hw_mdiff)
       (hg := hζ_mdiff)
       (hx := (by trivial : x ∈ (Set.univ : Set M)))
-  change (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+  change (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
       ((fun y : M => (ζ : M → ℝ) y) • fun y : M => w.toSection y) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) = _
   rw [hcov_leibniz]
   rw [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
 
 noncomputable def tensorCovDerivCrossLeft
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

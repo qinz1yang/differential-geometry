@@ -33,6 +33,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_d0a6983f (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompactSpace M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma coframe_update_le
@@ -100,8 +104,8 @@ private lemma gradSlot_comp0_le
     (K : Fin 2 → Fin n) (J : Fin 4 → Fin n)
     {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-          (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     |fiberNormSqComponent (I := I) (M := M) g x 2 4
         (show TensorRSSpace 2 4 I x from
@@ -134,7 +138,7 @@ private lemma gradSlot_comp0_le
   calc
     ∑ k : Fin 2, |Tensor0SSpace.toModel A
         (Function.update m k
-          (riemannOp (LeviCivita (I := I) g) x (e (J 0)) (e (J 1)) (m k)))| ≤
+          (riemannOp (leviCivitaConnection (I := I) g) x (e (J 0)) (e (J 1)) (m k)))| ≤
         ∑ _k : Fin 2, C := by
       refine Finset.sum_le_sum (fun k _ ↦ ?_)
       apply coframe_update_le (I := I) (M := M) g x e horth K
@@ -150,9 +154,9 @@ private lemma gradSlot_comp0_le
         rw [hunit 0, hunit 1, hm, mul_one, mul_one, mul_one] at hb
         calc
           Real.sqrt (g.inner x
-              (riemannOp (LeviCivita (I := I) g) x
+              (riemannOp (leviCivitaConnection (I := I) g) x
                 (e (J 0)) (e (J 1)) (m k))
-              (riemannOp (LeviCivita (I := I) g) x
+              (riemannOp (leviCivitaConnection (I := I) g) x
                 (e (J 0)) (e (J 1)) (m k))) ≤
               Real.sqrt (C ^ 2) := Real.sqrt_le_sqrt hb
           _ = C := Real.sqrt_sq hC
@@ -235,8 +239,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem gradSlot_riemannianFiberNormSq_zero
     (g : SmoothRiemannianMetric I M) {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (x : M) (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-          (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 2 4 x

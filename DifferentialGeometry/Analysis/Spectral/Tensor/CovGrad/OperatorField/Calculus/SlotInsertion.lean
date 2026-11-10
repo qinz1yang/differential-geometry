@@ -29,18 +29,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 variable [CompleteSpace E]
 
+local instance instLCContMDiffAux_00f01b75 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 def endoCovariantDerivative (g : SmoothRiemannianMetric I M) :
     CovariantDerivative I (E →L[ℝ] E)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
   HomConnection.homBundleCovariantDerivative I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
-    (LeviCivita (I := I) g) (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
 
 instance endoCovariantDerivative_contMDiff (g : SmoothRiemannianMetric I M) :
     (endoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ :=
   HomConnection.homBundleCovariantDerivative_contMDiff I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
-    (LeviCivita (I := I) g) (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -49,11 +53,11 @@ theorem endoCovariantDerivative_apply (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (Y : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) (v : TangentSpace I x) :
     ((endoCovariantDerivative (I := I) (M := M) g) Λ x v) (Y x) =
-      (LeviCivita (I := I) g) (fun y => (Λ y) (Y y)) x v -
-        (Λ x) ((LeviCivita (I := I) g) (fun y => Y y) x v) :=
+      (leviCivitaConnection (I := I) g) (fun y => (Λ y) (Y y)) x v -
+        (Λ x) ((leviCivitaConnection (I := I) g) (fun y => Y y) x v) :=
   HomConnection.homBundleCovariantDerivative_apply I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
-    (LeviCivita (I := I) g) (LeviCivita (I := I) g) Λ Y x v
+    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g) Λ Y x v
 
 def endoSlotZeroCcTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -195,7 +199,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
       y) (w y))
     (x := x) hU_at Y ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
   have hHL_SI := tensorRSCovariantDerivative_apply (I := I) (M := M) (s + 1) (s + 1)
-    (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g)
     SIΛ.toSection w x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
   have hEndo := endoCovariantDerivative_apply (I := I) (M := M) g Λ Y x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
@@ -219,6 +223,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
       (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) := hslot x (w x)
   rw [← hw, ← hY,
     tensorCovDerivAt_def (I := I) (M := M) g (s + 1) (s + 1) SIΛ x v]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [hHL_SI, map_sub, sub_apply]
   rw [show (⇑w : ∀ z : M, Tensor0SSpace (s + 1) I z) = (fun z : M => w z) from rfl]
   rw [eq_sub_of_add_eq hCL_U.symm]

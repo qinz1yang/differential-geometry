@@ -29,6 +29,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_e255cd3b (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -69,7 +73,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         ( TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g) (fun b' => S.toSection b') b (X.toFun b)
+            (leviCivitaConnection (I := I) g) (fun b' => S.toSection b') b (X.toFun b)
           - (∑ k : Fin r,
               chartTensorRSInputSlotCorrection (I := I) r s g α
                 (fun b' => S.toSection b') X.toFun b k)
@@ -83,7 +87,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
       chartTensorRSCovariantDerivative (I := I) r s g α
           (fun b' => S.toSection b') X.toFun b =
         TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g) (fun b' => S.toSection b') b (X.toFun b) :=
+          (leviCivitaConnection (I := I) g) (fun b' => S.toSection b') b (X.toFun b) :=
     chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
       (I := I) (M := M) g r s α S.toSection X hb
   rw [hcov_eq]

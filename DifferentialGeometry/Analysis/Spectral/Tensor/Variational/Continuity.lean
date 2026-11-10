@@ -46,6 +46,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_f48ecf80 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -67,7 +71,7 @@ lemma tensorCovDeriv_chartBasis_contMDiffOn
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   classical
-  set covLC := tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  set covLC := tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
   have hcovLC_inst : CovariantDerivative.ContMDiffCovariantDerivative covLC ∞ :=
     inferInstance
   have hop : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞

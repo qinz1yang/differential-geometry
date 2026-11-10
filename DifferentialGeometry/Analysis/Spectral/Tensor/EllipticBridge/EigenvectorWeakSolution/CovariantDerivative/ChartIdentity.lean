@@ -22,6 +22,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_7c6b445b (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
@@ -61,12 +65,13 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
   let topologyRS1 := tensorRSBundleTopology (I := I) (M := M) r (s + 1)
   let fiberRS1 := tensorRSBundleFiber (I := I) (M := M) r (s + 1)
   set Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
-    tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+    tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
       (fun z : M => S.toSection z) b with hΦ_def
   rw [tensorChartComponentRaw_def]
   unfold tensorTrivProj
   rw [covGrad_toSection_apply (I := I) (M := M) g r s S b]
-  rw [show (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
+  rw [show (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
         (fun z : M => S.toSection z) b) = Φ from rfl]
   rw [Bundle.Trivialization.continuousLinearMapAt_apply,
     (trivializationAt (TensorRSModel r (s + 1) ℝ E)
@@ -87,7 +92,9 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx 0) b)) from by
       rw [tensorCovDerivAt_def,
-        (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]]
+        (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
+      try simp only [LeviCivita_eq_leviCivitaConnection] at *
+      rfl]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in

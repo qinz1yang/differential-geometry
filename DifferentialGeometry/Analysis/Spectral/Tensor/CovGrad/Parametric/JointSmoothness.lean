@@ -34,6 +34,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_28f89823 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 local instance JointSmoothness.tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
@@ -60,7 +64,7 @@ private theorem covApply_chartRepr_euclid_jointContDiffWithinAt
     ContDiffWithinAt ℝ ∞
       (fun q : ℝ × E =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (F q.1).toSection z)) ((extChartAt I α).symm q.2))
       (S ×ˢ (extChartAt I α).target) (t₀, extChartAt I α b) := by
   classical
@@ -257,7 +261,7 @@ private theorem covApply_chartRepr_euclid_jointContDiffWithinAt
     have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
       g₀ r s α (F t) B hy_target hy_good
     change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (F t).toSection z)) (φ.symm y) = _
     rw [hchartRep]
     simp only [Function.comp_apply] at hform
@@ -266,7 +270,7 @@ private theorem covApply_chartRepr_euclid_jointContDiffWithinAt
     have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
       g₀ r s α (F t₀) B hyb_target (by rw [hgood_inv]; exact hb_good)
     change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (F t₀).toSection z)) (φ.symm (φ b)) = _
     rw [hchartRep]
     simp only [Function.comp_apply] at hform
@@ -288,7 +292,7 @@ private theorem covApply_chartRepr_manifold_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (F p.2).toSection z)) p.1)
       ((chartAt H α).source ×ˢ S) := by
   classical
@@ -313,7 +317,7 @@ private theorem covApply_chartRepr_manifold_jointContMDiffOn
   have hEuM : ContMDiffWithinAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun q : ℝ × E =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (F q.1).toSection z)) (φ.symm q.2))
       (S ×ˢ φ.target) (p.2, φ p.1) := by
     rw [contMDiffWithinAt_iff_contDiffWithinAt]
@@ -351,7 +355,7 @@ theorem covApply_section_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) p.1
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
           B.toFun (fun z : M => (F p.2).toSection z) p.1))
       ((Set.univ : Set M) ×ˢ S) := by
   classical
@@ -370,7 +374,7 @@ theorem covApply_section_jointContMDiffOn
   have hCR : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
             B.toFun (fun z : M => (F p.2).toSection z)) p.1)
       ((chartAt H α).source ×ˢ S) :=
     covApply_chartRepr_manifold_jointContMDiffOn (I := I) g₀ r s F S α B hF
@@ -388,7 +392,7 @@ theorem covApply_section_jointContMDiffOn
           TangentBundle.trivializationAt_baseSet (I := I) α]
         rw [hα]; exact hx₀source
   have hsource : (⟨p₀.1,
-      covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+      covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
         B.toFun (fun z : M => (F p₀.2).toSection z) p₀.1⟩ :
       TotalSpace (TensorRSModel r s ℝ E)
         (fun z : M => TensorRSSpace r s I z)) ∈
@@ -401,7 +405,7 @@ theorem covApply_section_jointContMDiffOn
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α)
           ⟨p.1,
-            covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+            covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
               B.toFun (fun z : M => (F p.2).toSection z) p.1⟩).2)
       ((chartAt H α).source ×ˢ S) p₀ := by
     refine (hCR p₀ ⟨hx₀source, hs₀'⟩).congr_of_eventuallyEq ?_ ?_
@@ -427,7 +431,7 @@ theorem covApply_section_jointContMDiffOn
   refine ((Bundle.Trivialization.contMDiffWithinAt_iff
     (IM := I.prod 𝓘(ℝ, ℝ)) (n := ∞)
     (f := fun p : M × ℝ => (⟨p.1,
-      covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+      covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g₀))
         B.toFun (fun z : M => (F p.2).toSection z) p.1⟩ :
       TotalSpace (TensorRSModel r s ℝ E)
         (fun z : M => TensorRSSpace r s I z)))
@@ -452,7 +456,7 @@ theorem covGrad_step_jointContMDiffOn
       ((Set.univ : Set M) ×ˢ S) := by
   classical
   set φfield : ∀ p : M × ℝ, TangentSpace I p.1 →L[ℝ] TensorRSSpace r sIdx I p.1 :=
-    fun p => tensorRSCovariantDerivative I M r sIdx (LeviCivita (I := I) g₀)
+    fun p => tensorRSCovariantDerivative I M r sIdx (leviCivitaConnection (I := I) g₀)
       (fun y : M => (Ψ p.2).toSection y) p.1 with hφfield
   have hCLM : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r sIdx ℝ E)) ∞
@@ -476,6 +480,8 @@ theorem covGrad_step_jointContMDiffOn
   rw [Function.comp_apply,
     covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r sIdx x (φfield (x, t))]
   rw [covGrad_toSection_apply]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
+  rfl
 
 end TensorSpectral
 end Parabolic

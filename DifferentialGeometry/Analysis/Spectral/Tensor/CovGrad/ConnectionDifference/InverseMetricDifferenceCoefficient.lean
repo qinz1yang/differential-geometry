@@ -62,6 +62,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 variable [CompleteSpace E]
 
+local instance instLCContMDiffAux_db0831ff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem inverseMetricDifferenceCoefficientFamily_iteratedCovGrad_singleSum_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (x₀ : M) (W : SmoothCcTensor g₀ 0 2) (a : ℕ) :
@@ -84,7 +88,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (covGrad (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x =
       covGradBundleEquiv (I := I) (M := M) 2 2 x
-        (tensorRSCovariantDerivative I M 2 2 (LeviCivita (I := I) g₀)
+        (tensorRSCovariantDerivative I M 2 2 (leviCivitaConnection (I := I) g₀)
           (fun y : M => (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection y) x) :=
   covGrad_toSection_apply (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) x
 
@@ -98,12 +102,12 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_leibniz
         tensorCovDerivAt (I := I) (M := M) g₀ 2 2
           (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) (w x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)
+      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)
         (fun y => metricComparisonDifferenceSlotEndo (I := I) g₀ g₁ y (w y)) x v -
       metricComparisonDifferenceSlotEndo (I := I) g₀ g₁ x
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀) w x v) := by
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀) w x v) := by
   rw [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
-  exact tensorRSCovariantDerivative_apply I M 2 2 (LeviCivita (I := I) g₀)
+  exact tensorRSCovariantDerivative_apply I M 2 2 (leviCivitaConnection (I := I) g₀)
     (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection w x v
 
 omit [CompleteSpace E] in
@@ -117,16 +121,16 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_leibniz_value
           tensorCovDerivAt (I := I) (M := M) g₀ 2 2
             (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) x
               (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) D =
-        Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)
+        Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)
           (fun y => metricComparisonDifferenceSlotEndo (I := I) g₀ g₁ y (w y)) x v -
         metricComparisonDifferenceSlotEndo (I := I) g₀ g₁ x
-          (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀) w x v) := by
+          (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀) w x v) := by
   obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := Tensor0SModel 2 ℝ E) (V := fun y : M => Tensor0SSpace 2 I y)
     (n := (⊤ : ℕ∞)) x D
   refine ⟨w, hw, ?_⟩
   rw [← hw, tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
-  exact tensorRSCovariantDerivative_apply I M 2 2 (LeviCivita (I := I) g₀)
+  exact tensorRSCovariantDerivative_apply I M 2 2 (leviCivitaConnection (I := I) g₀)
     (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection w x v
 
 end InnerProductSpaceModel

@@ -42,6 +42,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_0aa7281e (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def permuteTensor0S {s : ℕ} {x : M}
@@ -112,7 +116,7 @@ private lemma covDerivUnitModel_eq_tensor0SCovariantDerivative
     covDerivUnitModel (I := I) (M := M) g s W x v =
       Tensor0SSpace.toModel
         (Tensor0SNabla.tensor0SCovariantDerivative I M s
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (unitEvalSection (I := I) (M := M) g s W) x v) := by
   rw [covDerivUnitModel, tensorCovDerivAt_def,
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
@@ -434,10 +438,10 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
     (hrel : ∀ y : M, ŝ' y = permuteTensor0S (I := I) (M := M) σ (ŝ y)) :
     (show Tensor0SSpace (s + 1) I x from
         Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) ŝ' x v) =
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ' x v) =
       permuteTensor0S (I := I) (M := M) σ
         (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) ŝ x v) := by
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ x v) := by
   classical
   have hx_good : x ∈ DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet (I := I) x :=
     DifferentialGeometry.Geometry.Connection.self_mem_chartLeviCivitaGoodSet x
@@ -445,15 +449,16 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
     DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_mem_baseSet hx_good
   have hframe : ∀ i : Fin (Module.finrank ℝ E),
       (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) ŝ' x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ' x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) =
         permuteTensor0S (I := I) (M := M) σ
           ((Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) ŝ x)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ x)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)) := by
     intro i
     have hXi_at := DifferentialGeometry.Geometry.Connection.chartBasisVec_alpha_mdifferentiableAt
         (I := I) x i hx_good
+    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [←
       DifferentialGeometry.Geometry.Connection.chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       (I := I) (M := M) g x s ŝ'
@@ -468,6 +473,7 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
       (I := I) (M := M) g x s ŝ
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i)
       hx_good hŝ hXi_at]
+    try simp only [LeviCivita_eq_leviCivitaConnection] at *
   conv_lhs => rw [DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_recompose
     (I := I) x hxE v, map_sum]
   conv_rhs => rw [DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_recompose
@@ -477,7 +483,7 @@ lemma tensor0SCovariantDerivative_succ_domDomCongr
     (fun i => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x v)) i)
     (fun i => (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) ŝ x)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ŝ x)
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x))]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hframe i]
@@ -523,12 +529,12 @@ theorem tensorCovDerivAt_unit_toModel_domDomCongr_of_section
     exact congrArg _ (Subsingleton.elim _ _)
   · change (show Tensor0SSpace (s + 1) I x from
         Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (unitEvalSection (I := I) (M := M) g (s + 1) S') x v) =
       ContinuousMultilinearMap.domDomCongr σ
         (show Tensor0SSpace (s + 1) I x from
           Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (unitEvalSection (I := I) (M := M) g (s + 1) S) x v)
     exact tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) s g σ
       (unitEvalSection (I := I) (M := M) g (s + 1) S)
@@ -662,15 +668,15 @@ theorem tensorCovDerivAt_rs_toModel_domDomCongr
     fun y => hrelFiber y (w y)
   have htarget :
       Tensor0SNabla.tensor0SCovariantDerivative I M s
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) u' x v =
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) u' x v =
         permuteTensor0S (I := I) (M := M) σ
           (Tensor0SNabla.tensor0SCovariantDerivative I M s
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) u x v) := by
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) u x v) := by
     rcases s with _ | s'
     · have hsec : u' = u := funext fun y =>
         (hurel y).trans (permuteTensor0S_zero σ (u y))
       exact (congrArg (fun U => Tensor0SNabla.tensor0SCovariantDerivative I M 0
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) U x v) hsec).trans
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) U x v) hsec).trans
         (permuteTensor0S_zero σ _).symm
     · exact tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) s' g σ
         u u' x v hu_at hu'_at hurel
@@ -680,11 +686,11 @@ theorem tensorCovDerivAt_rs_toModel_domDomCongr
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v)]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
   have hHL' := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
-    (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) Φ'.toSection w x v
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Φ'.toSection w x v
   have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
-    (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) Φ.toSection w x v
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Φ.toSection w x v
   have hsource := hrelFiber x (Tensor0SNabla.tensor0SCovariantDerivative I M r
-    (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) w x v)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) w x v)
   have hdiff := hHL'.trans
     ((congrArg₂ (fun a b : Tensor0SSpace s I x => a - b) htarget hsource).trans
       ((permuteTensor0S_sub σ _ _).symm.trans

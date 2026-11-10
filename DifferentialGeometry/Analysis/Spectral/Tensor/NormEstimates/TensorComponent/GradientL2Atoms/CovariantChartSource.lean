@@ -33,6 +33,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_4f8d4ffc (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 local instance CovariantChartSource.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
@@ -108,12 +112,12 @@ lemma chartTensorRSCovariantDerivative_eq_tensorCovDerivAt_at
   change chartTensorRSCovariantDerivative (I := I) r s g α
       (fun b' => S.toSection b') Y.toFun b =
     TensorRSNabla.tensorRSCovariantDerivative I M r s
-      (LeviCivita (I := I) g) (fun b' => S.toSection b') b (X b)
+      (leviCivitaConnection (I := I) g) (fun b' => S.toSection b') b (X b)
   have hagree' :
       chartTensorRSCovariantDerivative (I := I) r s g α
           (fun b' => S.toSection b') Y.toFun b =
         TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g) (fun b' => S.toSection b') b (Y.toFun b) :=
+          (leviCivitaConnection (I := I) g) (fun b' => S.toSection b') b (Y.toFun b) :=
     hagree
   rw [hagree']
   have hYb' : Y.toFun b = X b := hYb

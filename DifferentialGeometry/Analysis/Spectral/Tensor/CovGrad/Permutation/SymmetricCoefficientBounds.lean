@@ -78,6 +78,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_23792010
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 private lemma real_le_of_sq_le_mul {c A : ℝ} (hA : 0 ≤ A) (h : c ^ 2 ≤ A * A) :
     c ≤ A := by
   nlinarith [h, hA, sq_nonneg (c - A), sq_nonneg (c + A)]
@@ -200,10 +206,10 @@ lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric 
     have hŵx : ŵ x = Tensor0SSpace.ofModel
         (ContinuousMultilinearMap.domDomCongr σ' (Tensor0SSpace.toModel (w x))) := hŵ_apply x
     have hL1 := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (r' + 1) s
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection w x v0
     have hL2 := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (r' + 1) s
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       R.toSection ŵ x v0
     have hF : (fun y : M =>
           (show Tensor0SSpace (r' + 1) I y →L[ℝ] Tensor0SSpace s I y from
@@ -214,11 +220,11 @@ lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric 
       funext y
       rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply, hŵ_apply]
     have hcomm : Tensor0SNabla.tensor0SCovariantDerivative I M (r' + 1)
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (fun y => ŵ y) x v0 =
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (fun y => ŵ y) x v0 =
         Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ'
           (Tensor0SSpace.toModel
             (Tensor0SNabla.tensor0SCovariantDerivative I M (r' + 1)
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (fun y => w y) x v0))) := by
       have hrel : ∀ y : M, (fun z => ŵ z) y =
           ContinuousMultilinearMap.domDomCongr σ'
@@ -236,16 +242,16 @@ lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric 
         hrel
       exact hd.trans (ofModel_domDomCongr_toModel_eq (I := I) σ'
         (Tensor0SNabla.tensor0SCovariantDerivative I M (r' + 1)
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (fun y => w y) x v0)).symm
     rw [← hw, ← hŵx]
     change (show Tensor0SSpace (r' + 1) I x →L[ℝ] Tensor0SSpace s I x from
           TensorRSNabla.tensorRSCovariantDerivative I M (r' + 1) s
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (reindexCoefficientInputSlots (I := I) (M := M) g (r' + 1) s R σ').toSection x v0) (w x) =
         (show Tensor0SSpace (r' + 1) I x →L[ℝ] Tensor0SSpace s I x from
           TensorRSNabla.tensorRSCovariantDerivative I M (r' + 1) s
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             R.toSection x v0) (ŵ x)
     rw [hL1, hL2, hF]
     congr 1

@@ -40,13 +40,13 @@ theorem endoCovariantDerivative_g0_self_adjoint
   let _ : IsContMDiffRiemannianBundle I 1 E (TangentSpace I : M → Type _) :=
     ⟨g₀.inner, g₀.contMDiff.of_le (by simp), fun _ _ _ => rfl⟩
   have hmetric : @_root_.CovariantDerivative.IsMetricCompatible
-      E _ _ H _ I M _ _ E _ _ (TangentSpace I) _ tangentNorm _ _ (LeviCivita g₀) _ _ _ _ := by
+      E _ _ H _ I M _ _ E _ _ (TangentSpace I) _ tangentNorm _ _ (leviCivitaConnection g₀) _ _ _ _ := by
     apply (@_root_.CovariantDerivative.isMetricCompatible_iff
-      E _ _ H _ I M _ _ E _ _ (TangentSpace I) _ tangentNorm _ _ (LeviCivita g₀) _ _ _ _ _).mpr
+      E _ _ H _ I M _ _ E _ _ (TangentSpace I) _ tangentNorm _ _ (leviCivitaConnection g₀) _ _ _ _ _).mpr
     intro y X Y Z _ hY hZ
     exact (LeviCivita_isMetricCompatible g₀).apply hY hZ (X y)
   exact @HomConnectionGen.homBundleCovariantDerivativeGen_isSymmetric_of_eventually
     E _ _ _ H _ I M _ _ _ _ E _ _ _ (TangentSpace I) _ tangentNorm _ _ _ _ _
-    (LeviCivita g₀) hmetric Λ x (Filter.Eventually.of_forall hΛ) v a b
+    (leviCivitaConnection g₀) hmetric Λ x (Filter.Eventually.of_forall hΛ) v a b
 
 end DifferentialGeometry.Geometry.Connection

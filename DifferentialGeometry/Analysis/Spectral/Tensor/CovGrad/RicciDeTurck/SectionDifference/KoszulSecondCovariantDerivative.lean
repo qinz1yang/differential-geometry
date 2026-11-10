@@ -78,6 +78,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_fc3b741b (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def covGradEval (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -176,8 +180,8 @@ theorem cotangentCov_leviCivita_diff
     {θ : Π b : M, TangentSpace I b →L[ℝ] ℝ} {x : M}
     (hθ : MDiffAtCotangent (I := I) θ x)
     (v w : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g₁)).toFun θ x v) w -
-        ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x v) w =
+    ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun θ x v) w -
+        ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x v) w =
       -θ x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x w v) := by
   have _ : T2Space M := inferInstance
   exact cotangentCov_leviCivita_connectionDifference (I := I) (M := M) g₀ g₁ hθ v w
@@ -226,10 +230,10 @@ omit [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_principal_align
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (w : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+    ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
         (fun b : M => cotangentToCLM (I := I)
           (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)) w =
-      ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+      ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
           (fun b : M => cotangentToCLM (I := I)
             (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)) w
         - cotangentToCLM (I := I)
@@ -248,16 +252,16 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
     covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x =
       inverseMetricSharpFib (I := I) g₁ x
           (dualToCotangent (I := I)
-            ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+            ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
               (fun b : M => cotangentToCLM (I := I)
                 (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)))
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (inverseMetricSharpFib (I := I) g₁ x
               (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)) (X x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
-            ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
+            ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x))
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := by
+            ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := by
   classical
   set K : Π b : M, Tensor0SSpace 1 I b :=
     fun b => koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b with hKdef
@@ -281,16 +285,17 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
         (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (W b)) := by
       funext b; rw [congrFun hWeq b]
     rw [hfun]; exact hW_at
-  have hswap : (LeviCivita (I := I) g₀).toFun (fun b => W b) x (X x) =
-      (LeviCivita (I := I) g₁).toFun (fun b => W b) x (X x) -
+  have hswap : (leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (X x) =
+      (leviCivitaConnection (I := I) g₁).toFun (fun b => W b) x (X x) -
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (W x) (X x) := by
     have h := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun b => W b) (x := x) hW_at (X x)
+    try simp only [LeviCivita_eq_leviCivitaConnection] at h
     rw [h]; abel
   have hpar := inverseMetricSharpField_covGrad_eq_zero (I := I) g₁ K hWsharp_at (X x)
-  have hW1 : (LeviCivita (I := I) g₁).toFun (fun b => W b) x (X x) =
+  have hW1 : (leviCivitaConnection (I := I) g₁).toFun (fun b => W b) x (X x) =
       inverseMetricSharpFib (I := I) g₁ x
         (dualToCotangent (I := I)
-          ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+          ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
             (fun b : M => cotangentToCLM (I := I) (K b)) x (X x))) := by
     rw [show (fun b => W b) =
         (fun b : M => inverseMetricSharpFib (I := I) g₁ b (K b)) from hWeq.symm]
@@ -300,11 +305,11 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
     rw [hWdef]; exact this.symm
   have hexpand : covDerivConnectionDifference (I := I) g₀ g₁
         (fun b => X b) (fun b => Z b) (fun b => Y b) x =
-      (LeviCivita (I := I) g₀).toFun (fun b => W b) x (X x)
+      (leviCivitaConnection (I := I) g₀).toFun (fun b => W b) x (X x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
-            ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
+            ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x))
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := rfl
+            ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := rfl
   rw [hexpand, hswap, hW1, hWx]
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -317,22 +322,22 @@ theorem covDerivConnectionDifference_diff_eq_graded
         - covDerivConnectionDifference (I := I) g₀ g₁' (fun b => X b) (fun b => Z b) (fun b => Y b) x =
       (inverseMetricSharpFib (I := I) g₁ x
             (dualToCotangent (I := I)
-              ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+              ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                 (fun b : M => cotangentToCLM (I := I)
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)))
           - inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b : M => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x (X x))))
         + (inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I)
-                ((cotangentCov (LeviCivita (I := I) g₁)).toFun
+                ((cotangentCov (leviCivitaConnection (I := I) g₁)).toFun
                   (fun b : M => cotangentToCLM (I := I)
                     (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x (X x)))
             - inverseMetricSharpFib (I := I) g₁' x
                 (dualToCotangent (I := I)
-                  ((cotangentCov (LeviCivita (I := I) g₁')).toFun
+                  ((cotangentCov (leviCivitaConnection (I := I) g₁')).toFun
                     (fun b : M => cotangentToCLM (I := I)
                       (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y b)) x (X x))))
         - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -342,13 +347,13 @@ theorem covDerivConnectionDifference_diff_eq_graded
                 (inverseMetricSharpFib (I := I) g₁' x
                   (koszulCovGradCovec (I := I) (M := M) g₀ g₁' Z Y x)) (X x))
         - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x)
-              ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
+              ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x))
             - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x (Y x)
-                ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
+                ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)))
         - (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
+              ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
             - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x
-                ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)) := by
+                ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)) := by
   rw [covDerivConnectionDifference_eq_invGramSharp_graded (I := I) (M := M) g₀ g₁ X Y Z x,
       covDerivConnectionDifference_eq_invGramSharp_graded (I := I) (M := M) g₀ g₁' X Y Z x]
   abel
@@ -731,16 +736,16 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
     (hV : TensorSectionMDiffAt (I := I) 3 V x)
     (A B C : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
     Tensor0SSpace.eval
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g₀)).toFun V x v)
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀)).toFun V x v)
         (Fin.cons (A x) (Fin.cons (B x) ![C x])) =
       directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v
         - Tensor0SSpace.eval (V x)
-            (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => A b) x v) (Fin.cons (B x) ![C x]))
+            (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x v) (Fin.cons (B x) ![C x]))
         - Tensor0SSpace.eval (V x)
-            (Fin.cons (A x) (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v) ![C x]))
+            (Fin.cons (A x) (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v) ![C x]))
         - Tensor0SSpace.eval (V x)
             (Fin.cons (A x) (Fin.cons (B x)
-              ![(LeviCivita (I := I) g₀).toFun (fun b => C b) x v])) := by
+              ![(leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v])) := by
   classical
   set W₂ : Π b : M, Tensor0SSpace 2 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (A b) with hW₂
@@ -756,31 +761,34 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
     (I := I) (M := M) g₀ 1 W₂ hW₂_mdiff B v ![C x]
   have hpeel3 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 0 W₁ hW₁_mdiff C v (fun i => Fin.elim0 i)
+  try simp only [LeviCivita_eq_leviCivitaConnection] at hpeel1 hpeel2 hpeel3
   have hbase : Tensor0SSpace.eval
-      ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)).toFun
+      ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)).toFun
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v)
       (fun i => Fin.elim0 i) =
       directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v := by
+    simp only [← LeviCivita_eq_leviCivitaConnection]
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v]
+    try simp only [LeviCivita_eq_leviCivitaConnection] at *
     have hscalar : Tensor0SNabla.scalarFn I M
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) =
         trilinearSectionEvalFn (I := I) (M := M) V A B C := by
       exact trilinearScalarFn_eq_evalFn (I := I) (M := M) V A B C
     rw [hscalar]
   have hcorrC : Tensor0SSpace.eval (W₁ x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i)) =
+        (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i)) =
       Tensor0SSpace.eval (V x)
-        (Fin.cons (A x) (Fin.cons (B x) ![(LeviCivita (I := I) g₀).toFun (fun b => C b) x v])) := by
+        (Fin.cons (A x) (Fin.cons (B x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v])) := by
     rw [hW₁, curriedSectionEval_eq_consEval, hW₂, curriedSectionEval_eq_consEval]
     apply congrArg
     funext k
     fin_cases k <;> rfl
   have hcorrB : Tensor0SSpace.eval (W₂ x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v)
+        (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v)
           (Fin.cons (C x) (fun i => Fin.elim0 i))) =
       Tensor0SSpace.eval (V x)
-        (Fin.cons (A x) (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v) ![C x])) := by
+        (Fin.cons (A x) (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v) ![C x])) := by
     rw [hW₂, curriedSectionEval_eq_consEval]
     apply congrArg
     funext k
@@ -795,7 +803,7 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
   have hfin1 : ∀ (u : TangentSpace I x), (![u] : Fin 1 → TangentSpace I x) =
       Fin.cons u (fun i => Fin.elim0 i) := by
     intro u; funext k; refine Fin.cases rfl (fun j => j.elim0) k
-  rw [hfin1 ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v),
+  rw [hfin1 ((leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v),
       hfin1 (C x)]
   ring
 
@@ -824,7 +832,7 @@ private lemma covGrad2UnitV_nabla3_eq_iteratedCovGrad
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (v : TangentSpace I x) (m : Fin 3 → TangentSpace I x) :
     Tensor0SSpace.eval
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g₀)).toFun
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀)).toFun
           (covGradUnitEvalSection (I := I) (M := M) g₀ S) x v) m =
       Tensor0SSpace.eval
         (unitEvalSection (I := I) (M := M) g₀ 4
@@ -859,15 +867,15 @@ private lemma covGradEval_directionalDeriv
         + Tensor0SSpace.eval
             (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-            ![(LeviCivita (I := I) g₀).toFun (fun b => A b) x v, B x, C x]
+            ![(leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x v, B x, C x]
         + Tensor0SSpace.eval
             (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-            ![A x, (LeviCivita (I := I) g₀).toFun (fun b => B b) x v, C x]
+            ![A x, (leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v, C x]
         + Tensor0SSpace.eval
             (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-            ![A x, B x, (LeviCivita (I := I) g₀).toFun (fun b => C b) x v] := by
+            ![A x, B x, (leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v] := by
   classical
   have hpeel := tensor0SCovariantDerivative03_consEval_leibnizDefect (I := I) (M := M) g₀
     (covGradUnitEvalSection (I := I) (M := M) g₀ S) (covGrad2UnitV_mdiff (I := I) (M := M) g₀ S x) A
@@ -878,15 +886,15 @@ private lemma covGradEval_directionalDeriv
   rw [show directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M)
         (covGradUnitEvalSection (I := I) (M := M) g₀ S) A B C) x v =
       Tensor0SSpace.eval
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (LeviCivita (I := I) g₀)).toFun
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀)).toFun
           (covGradUnitEvalSection (I := I) (M := M) g₀ S) x v)
         (Fin.cons (A x) (Fin.cons (B x) ![C x]))
         + Tensor0SSpace.eval (covGradUnitEvalSection (I := I) (M := M) g₀ S x)
-            (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => A b) x v) (Fin.cons (B x) ![C x]))
+            (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x v) (Fin.cons (B x) ![C x]))
         + Tensor0SSpace.eval (covGradUnitEvalSection (I := I) (M := M) g₀ S x)
-            (Fin.cons (A x) (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v) ![C x]))
+            (Fin.cons (A x) (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v) ![C x]))
         + Tensor0SSpace.eval (covGradUnitEvalSection (I := I) (M := M) g₀ S x)
-            (Fin.cons (A x) (Fin.cons (B x) ![(LeviCivita (I := I) g₀).toFun (fun b => C b) x v]))
+            (Fin.cons (A x) (Fin.cons (B x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v]))
       from by rw [hpeel]; ring]
   rw [hprin]
   rfl
@@ -944,7 +952,7 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (ζ : TangentSpace I x) :
     cotangentToDual (I := I)
         (dualToCotangent (I := I)
-          ((cotangentCov (LeviCivita (I := I) g₀)).toFun
+          ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun
             (fun b => cotangentToCLM (I := I)
               (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x))) ζ =
       (1 / 2 : ℝ) *
@@ -960,22 +968,22 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
         + (1 / 2 : ℝ) *
           (Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
               (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x), Y x, ζ]
+              ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x), Y x, ζ]
             + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-                ![Z x, (LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x), ζ]
+                ![Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x), ζ]
             + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-                ![(LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x), Z x, ζ]
+                ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x), Z x, ζ]
             + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-                ![Y x, (LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x), ζ]
+                ![Y x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x), ζ]
             - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-                ![ζ, (LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x), Y x]
+                ![ζ, (leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x), Y x]
             - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-                ![ζ, Z x, (LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)]) := by
+                ![ζ, Z x, (leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)]) := by
   classical
   let θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := fun b =>
     cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)
@@ -984,9 +992,9 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
   let T₄ : Tensor0SSpace 4 I x :=
     unitEvalSection (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
   let DX := fun A : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ =>
-    (LeviCivita (I := I) g₀).toFun (fun b => A b) x (X x)
+    (leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x (X x)
   rw [cotangentToDual_apply, dualToCotangent_apply, ContinuousLinearMap.coe_coe]
-  change ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x (X x)) ζ =
+  change ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x (X x)) ζ =
     (1 / 2 : ℝ) *
       (Tensor0SSpace.eval T₄ ![X x, Z x, Y x, ζ]
         + Tensor0SSpace.eval T₄ ![X x, Y x, Z x, ζ]
@@ -1002,11 +1010,11 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
   let ζf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x ζ, smoothExtensionTangent_contMDiff (I := I) x ζ⟩
   have hζfx : ζf x = ζ := smoothExtensionTangent_eq (I := I) x ζ
-  have hcov : ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x (X x)) ζ =
-      cotangentScalar ((LeviCivita (I := I) g₀).toFun) θ x (fun b => X b)
+  have hcov : ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x (X x)) ζ =
+      cotangentScalar ((leviCivitaConnection (I := I) g₀).toFun) θ x (fun b => X b)
         (fun b => ζf b) := by
     rw [cotangentCov_toFun, cotangentCovFun_apply, ← hζfx]
-    exact cotangentCovAt_apply_of_diff (LeviCivita (I := I) g₀) hθ
+    exact cotangentCovAt_apply_of_diff (leviCivitaConnection (I := I) g₀) hθ
       X.mdifferentiableAt ζf.mdifferentiableAt
   have hpairfun : (fun b : M => θ b (ζf b)) =
       (fun b : M => (1 / 2 : ℝ) *

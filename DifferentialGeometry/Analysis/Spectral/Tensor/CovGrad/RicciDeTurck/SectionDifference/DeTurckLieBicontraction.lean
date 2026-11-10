@@ -71,20 +71,24 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_105f730d (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def deTurckConnectionDifferenceCovDeriv (g₁ g_bg : SmoothRiemannianMetric I M)
     (X Y Z : Π b : M, TangentSpace I b) (x : M) : TangentSpace I x :=
-  (LeviCivita (I := I) g₁).toFun
+  (leviCivitaConnection (I := I) g₁).toFun
       (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (Y b) (Z b)) x (X x)
     - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
-        ((LeviCivita (I := I) g₁).toFun (fun b => Y b) x (X x)) (Z x)
+        ((leviCivitaConnection (I := I) g₁).toFun (fun b => Y b) x (X x)) (Z x)
     - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (Y x)
-        ((LeviCivita (I := I) g₁).toFun (fun b => Z b) x (X x))
+        ((leviCivitaConnection (I := I) g₁).toFun (fun b => Z b) x (X x))
 
 noncomputable def deTurckVFCovDeriv (g₁ g_bg : SmoothRiemannianMetric I M)
     (X : Π b : M, TangentSpace I b) (x : M) : TangentSpace I x :=
-  (LeviCivita (I := I) g₁).toFun
+  (leviCivitaConnection (I := I) g₁).toFun
     (fun b : M => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) b) x (X x)
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -154,7 +158,7 @@ theorem deTurckLieCovariantDerivativeA_tensorialAt_Y (g₁ g_bg : SmoothRiemanni
         deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg X Y Z x) x where
   smul {f Y} hf hY := by
     classical
-    set cov := LeviCivita (I := I) g₁ with hcov_def
+    set cov := leviCivitaConnection (I := I) g₁ with hcov_def
     have hcovOn := cov.isCovariantDerivativeOnUniv
     set G : Π b : M, TangentSpace I b :=
       fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (Y b) (Z b) with hG_def
@@ -183,7 +187,7 @@ theorem deTurckLieCovariantDerivativeA_tensorialAt_Y (g₁ g_bg : SmoothRiemanni
     abel
   add {Y Y'} hY hY' := by
     classical
-    set cov := LeviCivita (I := I) g₁ with hcov_def
+    set cov := leviCivitaConnection (I := I) g₁ with hcov_def
     have hcovOn := cov.isCovariantDerivativeOnUniv
     have hGY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun b => TotalSpace.mk' E (E := TangentSpace I) b
@@ -228,7 +232,7 @@ theorem deTurckLieCovariantDerivativeA_tensorialAt_Z (g₁ g_bg : SmoothRiemanni
         deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg X Y Z x) x where
   smul {f Z} hf hZ := by
     classical
-    set cov := LeviCivita (I := I) g₁ with hcov_def
+    set cov := leviCivitaConnection (I := I) g₁ with hcov_def
     have hcovOn := cov.isCovariantDerivativeOnUniv
     set G : Π b : M, TangentSpace I b :=
       fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (Y b) (Z b) with hG_def
@@ -257,7 +261,7 @@ theorem deTurckLieCovariantDerivativeA_tensorialAt_Z (g₁ g_bg : SmoothRiemanni
     abel
   add {Z Z'} hZ hZ' := by
     classical
-    set cov := LeviCivita (I := I) g₁ with hcov_def
+    set cov := leviCivitaConnection (I := I) g₁ with hcov_def
     have hcovOn := cov.isCovariantDerivativeOnUniv
     have hGZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun b => TotalSpace.mk' E (E := TangentSpace I) b
@@ -545,22 +549,22 @@ theorem deTurckLieCovariantDerivativeA_section_contMDiff (g₁ g_bg : SmoothRiem
       (T% (fun y => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg y (p y) (q y))) :=
     RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g_bg hp hq
   have hterm1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => covApply (LeviCivita (I := I) g₁) V0
+      (T% (fun b => covApply (leviCivitaConnection (I := I) g₁) V0
         (fun y => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg y (p y) (q y)) b)) :=
-    covApply_contMDiff (cov := LeviCivita (I := I) g₁) (X := V0) hV0 hcd_pq
+    covApply_contMDiff (cov := leviCivitaConnection (I := I) g₁) (X := V0) hV0 hcd_pq
   have hcovV0p : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => covApply (LeviCivita (I := I) g₁) V0 p b)) :=
-    covApply_contMDiff (cov := LeviCivita (I := I) g₁) (X := V0) hV0 hp
+      (T% (fun b => covApply (leviCivitaConnection (I := I) g₁) V0 p b)) :=
+    covApply_contMDiff (cov := leviCivitaConnection (I := I) g₁) (X := V0) hV0 hp
   have hcovV0q : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => covApply (LeviCivita (I := I) g₁) V0 q b)) :=
-    covApply_contMDiff (cov := LeviCivita (I := I) g₁) (X := V0) hV0 hq
+      (T% (fun b => covApply (leviCivitaConnection (I := I) g₁) V0 q b)) :=
+    covApply_contMDiff (cov := leviCivitaConnection (I := I) g₁) (X := V0) hV0 hq
   have hterm2 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b
-        (covApply (LeviCivita (I := I) g₁) V0 p b) (q b))) :=
+        (covApply (leviCivitaConnection (I := I) g₁) V0 p b) (q b))) :=
     RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g_bg hcovV0p hq
   have hterm3 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (p b)
-        (covApply (LeviCivita (I := I) g₁) V0 q b))) :=
+        (covApply (leviCivitaConnection (I := I) g₁) V0 q b))) :=
     RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g_bg hp hcovV0q
   refine ((hterm1.sub_section hterm2).sub_section hterm3).congr (fun b => ?_)
   rfl
@@ -891,7 +895,7 @@ theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff (g₁ g_bg 
 
 def deTurckVectorFieldCovariantDerivativeEndomorphism (g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
-  (LeviCivita (I := I) g₁).toFun
+  (leviCivitaConnection (I := I) g₁).toFun
     (fun b : M => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π b : M, TangentSpace I b) b) x
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -920,7 +924,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff (
       (T% (fun b : M => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg
         : Π b : M, TangentSpace I b) b)) :=
     (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg).contMDiff
-  have hcov := covApply_contMDiff (cov := LeviCivita (I := I) g₁)
+  have hcov := covApply_contMDiff (cov := leviCivitaConnection (I := I) g₁)
     (X := fun b => Y b)
     (T := fun b : M => (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg
       : Π b : M, TangentSpace I b) b)

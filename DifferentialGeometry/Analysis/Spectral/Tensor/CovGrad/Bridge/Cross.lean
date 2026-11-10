@@ -38,6 +38,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_339cd2d2 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -101,23 +105,23 @@ private lemma prependGradCLM_eq_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M) :
     prependGradCLM (I := I) (M := M) g r s ζ S x =
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
           (fun y : M => (scalarSmul (I := I) (M := M) g r s ζ S).toSection y) x -
         (ζ : M → ℝ) x •
-          tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+          tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
             (fun y : M => S.toSection y) x := by
   apply ContinuousLinearMap.ext
   intro v
   rw [sub_apply, smul_apply,
     prependGradCLM_apply]
   have hweighted :
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
           (fun y : M => (scalarSmul (I := I) (M := M) g r s ζ S).toSection y) x v =
         tensorCovDerivAt (I := I) (M := M) g r s
           (scalarSmul (I := I) (M := M) g r s ζ S) x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := rfl
   have hplain :
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
           (fun y : M => S.toSection y) x v =
         tensorCovDerivAt (I := I) (M := M) g r s S x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := rfl
@@ -145,6 +149,7 @@ theorem prependCovGradSlot_toSection_apply
           (covGrad (I := I) (M := M) g r s S)).toSection x from rfl]
   rw [covGrad_toSection_apply, scalarSmul_toSection_apply, covGrad_toSection_apply]
   rw [← map_smul (covGradBundleEquiv (I := I) (M := M) r s x), ← map_sub]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
   rw [← prependGradCLM_eq_sub (I := I) (M := M) g r s ζ S x]
   rw [prependGradCLM]
 

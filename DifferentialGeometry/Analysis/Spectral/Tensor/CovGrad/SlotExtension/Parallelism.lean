@@ -26,6 +26,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_0816bd72 (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem tensorCovDerivAt_slotExtend_eq (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -42,15 +46,15 @@ theorem tensorCovDerivAt_slotExtend_eq (g₀ : SmoothRiemannianMetric I M) (r s 
     (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g₀ r s Φ)]
   rw [Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def (I := I) (M := M) g₀ r s Φ]
   change DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative I M (r + 1) (s + 1)
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₀)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₀)
       (fun y => DifferentialGeometry.Geometry.Connection.tensorRSSlotExtend r s y (Φ.toSection y))
       x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) =
     DifferentialGeometry.Geometry.Connection.tensorRSSlotExtend r s x
       (DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₀)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₀)
         (fun y => Φ.toSection y) x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v))
   exact DifferentialGeometry.Geometry.Connection.covariantDerivative_slotExtend
-    (I := I) (M := M) (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₀)
+    (I := I) (M := M) (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₀)
     r s (fun y => Φ.toSection y) (x := x)
     (v := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
     ((Φ.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt)

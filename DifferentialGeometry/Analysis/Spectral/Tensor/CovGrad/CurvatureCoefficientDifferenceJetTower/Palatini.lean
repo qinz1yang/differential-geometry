@@ -50,6 +50,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instLCContMDiffAux_f3ee9cae (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 namespace CurvatureCoefficientDifferenceJetTower
 end CurvatureCoefficientDifferenceJetTower
 
@@ -192,12 +196,12 @@ private lemma palatini_raisedLowered_toModel
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
             (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁))).toSection x) om) v =
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+      g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))
         (inverseMetricSharpFib (I := I) g₀ x om) -
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
+      g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))
@@ -326,19 +330,19 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
       g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) =
         cotangentToDual (I := I) (x := x) om ww :=
     (DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om ww).symm
-  have htor : (LeviCivita (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
-  have hpal := riemannSec_difference (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
+  have hpal := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     (X := fun b => X0 b) (Y := fun b => X1 b) (Z := fun b => X2 b)
     X0.contMDiff X1.contMDiff X2.contMDiff htor x
-  have hop1 : riemannOp (LeviCivita (I := I) g₁) x (vt 0) (vt 1) (vt 2) =
-      riemannSec (LeviCivita (I := I) g₁) (fun b => X0 b) (fun b => X1 b) (fun b => X2 b) x := by
+  have hop1 : riemannOp (leviCivitaConnection (I := I) g₁) x (vt 0) (vt 1) (vt 2) =
+      riemannSec (leviCivitaConnection (I := I) g₁) (fun b => X0 b) (fun b => X1 b) (fun b => X2 b) x := by
     rw [← hX0x, ← hX1x, ← hX2x]
-    exact riemannOp_apply_smooth (cov := LeviCivita (I := I) g₁)
+    exact riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁)
       X0.contMDiff X1.contMDiff X2.contMDiff
-  have hop0 : riemannOp (LeviCivita (I := I) g₀) x (vt 0) (vt 1) (vt 2) =
-      riemannSec (LeviCivita (I := I) g₀) (fun b => X0 b) (fun b => X1 b) (fun b => X2 b) x := by
+  have hop0 : riemannOp (leviCivitaConnection (I := I) g₀) x (vt 0) (vt 1) (vt 2) =
+      riemannSec (leviCivitaConnection (I := I) g₀) (fun b => X0 b) (fun b => X1 b) (fun b => X2 b) x := by
     rw [← hX0x, ← hX1x, ← hX2x]
-    exact riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀)
+    exact riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀)
       X0.contMDiff X1.contMDiff X2.contMDiff
   have hLHS := palatini_raisedLowered_toModel (I := I) (M := M) g₀ g₁ x om v
   rw [hLHS]
@@ -370,21 +374,21 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
   simp only [hpair]
   have hc1 : covDerivConnectionDifference (I := I) g₀ g₁
       (fun b => X0 b) (fun b => X1 b) (fun b => X2 b) x =
-      covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+      covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
         (fun b => X0 b) (fun b => X1 b) (fun b => X2 b) x := rfl
   have hc2 : covDerivConnectionDifference (I := I) g₀ g₁
       (fun b => X1 b) (fun b => X0 b) (fun b => X2 b) x =
-      covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+      covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
         (fun b => X1 b) (fun b => X0 b) (fun b => X2 b) x := rfl
   have hq1 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X2 x) (X1 x)) (X0 x) =
-      CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
-        (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+      CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
+        (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
           (fun b => X1 b) (fun b => X2 b) x) ((fun b => X0 b) x) := rfl
   have hq2 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (X2 x) (X0 x)) (X1 x) =
-      CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
-        (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+      CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
+        (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
           (fun b => X0 b) (fun b => X2 b) x) ((fun b => X1 b) x) := rfl
   rw [← hc1, ← hc2, ← hq1, ← hq2]
   ring
@@ -662,7 +666,7 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
       (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁ -
         riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁) x m =
       ccTensorBilinSymm (I := I) g₀ T x
-        (riemannOp (LeviCivita (I := I) g₁) x (mt 0) (mt 2) (mt 3)) (mt 1) := by
+        (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3)) (mt 1) := by
     have hsub : unitModel (I := I) (M := M) g₀ 4
         (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁ -
           riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁) x m =
@@ -681,7 +685,7 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
     rw [hsub]
     rw [riemannLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₁ g₁ x m]
     rw [riemannLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₀ g₁ x m]
-    rw [htie x (riemannOp (LeviCivita (I := I) g₁) x (mt 0) (mt 2) (mt 3)) (mt 1)]
+    rw [htie x (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3)) (mt 1)]
     ring
   rw [hLHS]
   rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
@@ -782,12 +786,12 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
       (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
     m 2, m 3] : Fin 4 → E) 3 = m 3 from rfl]
   simp only [tangentLinearMapToModel_apply, ContinuousLinearEquiv.symm_apply_apply]
-  rw [g₀.symm x (riemannOp (LeviCivita (I := I) g₁) x (mt 0) (mt 2) (mt 3))
+  rw [g₀.symm x (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3))
     (perturbationSharpEndoFib (I := I) (M := M) g₀ T x (mt 1))]
   rw [inner_perturbationSharpEndoFib (I := I) (M := M) g₀ T x (mt 1)
-    (riemannOp (LeviCivita (I := I) g₁) x (mt 0) (mt 2) (mt 3))]
+    (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3))]
   rw [ccTensorBilinSymm_symm (I := I) g₀ T x (mt 1)
-    (riemannOp (LeviCivita (I := I) g₁) x (mt 0) (mt 2) (mt 3))]
+    (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3))]
 
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -1263,10 +1267,10 @@ theorem slotInsert_ricMixedSharp_sub_ricEndoRaised_eq_raise_doubleTrace
               (smoothOrthoFrame (I := I) g₀ x i x))
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₀ x i x)) mm)) =
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
             (smoothOrthoFrame (I := I) g₀ x i x) (mmt 0) (mmt 1))
             (smoothOrthoFrame (I := I) g₀ x i x) -
-          g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
+          g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀) x
               (smoothOrthoFrame (I := I) g₀ x i x) (mmt 0) (mmt 1))
               (smoothOrthoFrame (I := I) g₀ x i x) := by
       intro i
@@ -1286,7 +1290,7 @@ theorem slotInsert_ricMixedSharp_sub_ricEndoRaised_eq_raise_doubleTrace
       simp [mmt]
     rw [Finset.sum_congr rfl (fun i _ => hker i), Finset.sum_sub_distrib]
     have htr1 : (∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
             (smoothOrthoFrame (I := I) g₀ x i x) (mmt 0) (mmt 1))
             (smoothOrthoFrame (I := I) g₀ x i x)) =
         ricciTensor (I := I) g₁ x (mmt 0) (mmt 1) := by
@@ -1295,7 +1299,7 @@ theorem slotInsert_ricMixedSharp_sub_ricEndoRaised_eq_raise_doubleTrace
           (ricciEndo (I := I) g₁ x (mmt 0) (mmt 1))]
       rfl
     have htr0 : (∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
+        g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀) x
             (smoothOrthoFrame (I := I) g₀ x i x) (mmt 0) (mmt 1))
             (smoothOrthoFrame (I := I) g₀ x i x)) =
         ricciTensor (I := I) g₀ x (mmt 0) (mmt 1) := by
@@ -1841,12 +1845,12 @@ def riemannMixedKernelBilin (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
-    { toFun := fun v0 => (g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x v0 p q))
+    { toFun := fun v0 => (g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x v0 p q))
       map_add' := fun v0 v0' => by
-        rw [(riemannOp (LeviCivita (I := I) g₁) x).map_add v0 v0',
+        rw [(riemannOp (leviCivitaConnection (I := I) g₁) x).map_add v0 v0',
           add_apply, add_apply, map_add]
       map_smul' := fun c v0 => by
-        rw [(riemannOp (LeviCivita (I := I) g₁) x).map_smul c v0,
+        rw [(riemannOp (leviCivitaConnection (I := I) g₁) x).map_smul c v0,
           smul_apply, smul_apply, map_smul,
           RingHom.id_apply] }
 
@@ -1854,7 +1858,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCom
 @[simp] theorem riemannMixedKernelBilin_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (p q v0 v1 : TangentSpace I x) :
     riemannMixedKernelBilin (I := I) g₀ g₁ x p q v0 v1 =
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x v0 p q) v1 := by
+      g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x v0 p q) v1 := by
   rw [riemannMixedKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
 
@@ -1884,7 +1888,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCom
       (Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x p,
           tangentSpaceModelContinuousLinearEquiv (I := I) x q]) *
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)) p q)
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) := by
   rw [riemannMixedSummandFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
@@ -1904,7 +1908,7 @@ theorem riemannMixedBiContrFibFixedFrame_toModel (g₀ g₁ : SmoothRiemannianMe
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
     Tensor0SSpace.toModel (riemannMixedBiContrFibFixedFrame (I := I) g₀ g₁ B x D) v =
       2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
           (B a x) (B b x))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) *
@@ -1933,19 +1937,19 @@ theorem mixedKernelScalar_global (g₀ g₁ : SmoothRiemannianMetric I M)
     (hq : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% q)) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₀.inner x
-        (riemannOp (LeviCivita (I := I) g₁) x (Y x) (p x) (q x)) (W x)) := by
+        (riemannOp (leviCivitaConnection (I := I) g₁) x (Y x) (p x) (q x)) (W x)) := by
   classical
   have hRsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (LeviCivita (I := I) g₁) Y p q b)) :=
-    riemannSec_contMDiff (cov := LeviCivita (I := I) g₁) hY hp hq
+      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g₁) Y p q b)) :=
+    riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g₁) hY hp hq
   have hcongr : (fun x : M => g₀.inner x
-        (riemannOp (LeviCivita (I := I) g₁) x (Y x) (p x) (q x)) (W x)) =
-      (fun x : M => g₀.inner x (riemannSec (LeviCivita (I := I) g₁) Y p q x) (W x)) := by
+        (riemannOp (leviCivitaConnection (I := I) g₁) x (Y x) (p x) (q x)) (W x)) =
+      (fun x : M => g₀.inner x (riemannSec (leviCivitaConnection (I := I) g₁) Y p q x) (W x)) := by
     funext x
-    rw [riemannOp_apply_smooth (cov := LeviCivita (I := I) g₁) hY hp hq]
+    rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁) hY hp hq]
   rw [hcongr]
   exact contMDiff_g_inner_of_smooth_sections (I := I) g₀
-    ⟨fun b => riemannSec (LeviCivita (I := I) g₁) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
+    ⟨fun b => riemannSec (leviCivitaConnection (I := I) g₁) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -2089,21 +2093,21 @@ def frameRiemannMixedKernel (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
     { toFun := fun p => (g₀.inner x).flip v1 |>.comp
-        ((riemannOp (LeviCivita (I := I) g₁) x v0 p))
+        ((riemannOp (leviCivitaConnection (I := I) g₁) x v0 p))
       map_add' := fun p p' => by
         ext q
         simp only [ContinuousLinearMap.comp_apply, add_apply,
-          (riemannOp (LeviCivita (I := I) g₁) x v0).map_add p p', map_add]
+          (riemannOp (leviCivitaConnection (I := I) g₁) x v0).map_add p p', map_add]
       map_smul' := fun c p => by
         ext q
         simp only [ContinuousLinearMap.comp_apply, smul_apply,
-          RingHom.id_apply, (riemannOp (LeviCivita (I := I) g₁) x v0).map_smul c p, map_smul] }
+          RingHom.id_apply, (riemannOp (leviCivitaConnection (I := I) g₁) x v0).map_smul c p, map_smul] }
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem frameRiemannMixedKernel_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 v1 p q : TangentSpace I x) :
     frameRiemannMixedKernel (I := I) g₀ g₁ x v0 v1 p q =
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x v0 p q) v1 := by
+      g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x v0 p q) v1 := by
   rw [frameRiemannMixedKernel, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
 
@@ -2135,7 +2139,7 @@ theorem riemannMixedBiContrFib_eq_fixedFrame_on_neighborhood (g₀ g₁ : Smooth
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 y D)
   have hrewrite : ∀ (Bf : Fin (Module.finrank ℝ E) → TangentSpace I y),
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        g₀.inner y (riemannOp (LeviCivita (I := I) g₁) y (vt 0) (Bf a) (Bf b)) (vt 1) *
+        g₀.inner y (riemannOp (leviCivitaConnection (I := I) g₁) y (vt 0) (Bf a) (Bf b)) (vt 1) *
           Tensor0SSpace.toModel D
             ![tangentSpaceModelContinuousLinearEquiv (I := I) y (Bf a),
               tangentSpaceModelContinuousLinearEquiv (I := I) y (Bf b)] =
@@ -2218,6 +2222,7 @@ theorem ricciOrderZeroRiemannMixedCoeff_self (g₀ : SmoothRiemannianMetric I M)
       riemannBiContrFib (I := I) g₀ x D from rfl]
   rw [riemannMixedBiContrFib, riemannBiContrFib, riemannMixedBiContrFibFixedFrame_toModel,
     riemannBiContrFibFixedFrame_toModel]
+  try simp only [LeviCivita_eq_leviCivitaConnection] at *
 
 end RiemannMixedBiContr
 
