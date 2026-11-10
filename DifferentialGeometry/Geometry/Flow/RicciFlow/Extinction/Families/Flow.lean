@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAnnulus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedGlobalFlow
-public import DifferentialGeometry.Geometry.Metric.Product.ProjectionLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionLength
 
 @[expose] public section
 

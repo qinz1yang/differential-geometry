@@ -3418,6 +3418,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Te
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TravelingBallComparison
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank.Interior
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Certification
@@ -9053,6 +9054,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jets
 public import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
 public import DifferentialGeometry.Geometry.Comparison.Variation.LocalFirstVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
+public import DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
 public import DifferentialGeometry.Geometry.Comparison.Variation.MinimumSecondVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
@@ -10082,6 +10084,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLow
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNullity
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciReaction
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RiemannInsertion
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
@@ -11267,7 +11270,6 @@ public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplicatio
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentEdge
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampAngle
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.CurveSobolevRepresentation
-public import DifferentialGeometry.Geometry.Flow.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.Leibniz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
@@ -12017,6 +12019,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedFamilies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PullbackMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientEquationDescent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientProductRicciBackground
@@ -15157,7 +15160,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessCeili
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.CurvatureOperatorRank.ClosedInterval
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Parabolic.MaximumPrinciple.SystemRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AffineEndRayCompactBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AmbientCollarShortening
@@ -20485,7 +20487,6 @@ public import DifferentialGeometry.Geometry.Metric.Product.DiameterConnector
 public import DifferentialGeometry.Geometry.Metric.Product.Isometry
 public import DifferentialGeometry.Geometry.Metric.Product.ProductBall
 public import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
-public import DifferentialGeometry.Geometry.Metric.Product.ProjectionLength
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinder
@@ -20519,6 +20520,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 public import DifferentialGeometry.Geometry.Metric.Pullback.ConvexBounds
 public import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossDifferential
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
@@ -20528,6 +20530,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.ChainRule
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficientConvergence
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
@@ -28977,6 +28980,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDiscon
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassLocalClassTransport
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealization
