@@ -62,28 +62,28 @@ private theorem heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_e
       change (Real.sqrt (J (ψ q)))⁻¹ = (Real.sqrt (J (Ψ q)))⁻¹
       rw [hq]
     | succ j ih =>
-      have hΔ : laplacian (LeviCivita g) g (a j) =ᶠ[𝓝 p]
-          laplacian (LeviCivita g) g (b j) := by
+      have hΔ : laplacian (leviCivitaConnection g) g (a j) =ᶠ[𝓝 p]
+          laplacian (leviCivitaConnection g) g (b j) := by
         filter_upwards [ih.eventuallyEq_nhds, (hraw j).eventuallyEq_nhds,
           hV.mem_nhds hpV] with q hq hr hqV
         have hs := ((contMDiffOn_heatParametrixCoefficient g p j q hqV).contMDiffAt
           (hV.mem_nhds hqV)).congr_of_eventuallyEq hr
-        exact laplacian_congr_of_eventuallyEq (LeviCivita g) g
+        exact laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g
           (hs.congr_of_eventuallyEq hq) hs hq
       have hin : (fun v : E => Real.sqrt (J v) *
-          laplacian (LeviCivita g) g (a j) (Φ v)) =ᶠ[𝓝 (0 : E)]
+          laplacian (leviCivitaConnection g) g (a j) (Φ v)) =ᶠ[𝓝 (0 : E)]
           fun v : E => Real.sqrt (J v) *
-            laplacian (LeviCivita g) g (b j) (Φ v) := by
+            laplacian (leviCivitaConnection g) g (b j) (Φ v) := by
         filter_upwards [hΔ.comp_tendsto hforw] with v hv
         exact congrArg (fun z => Real.sqrt (J v) * z) hv
       have hrad := (radialIntegral_eventuallyEq j hin).comp_tendsto hψzero
       filter_upwards [hψ, hrad] with q hq hr
       change (Real.sqrt (J (ψ q)))⁻¹ *
           radialIntegral j (fun v => Real.sqrt (J v) *
-            laplacian (LeviCivita g) g (a j) (Φ v)) (ψ q) =
+            laplacian (leviCivitaConnection g) g (a j) (Φ v)) (ψ q) =
         (Real.sqrt (J (Ψ q)))⁻¹ *
           radialIntegral j (fun v => Real.sqrt (J v) *
-            laplacian (LeviCivita g) g (b j) (Φ v)) (Ψ q)
+            laplacian (leviCivitaConnection g) g (b j) (Φ v)) (Ψ q)
       simp only [Function.comp_apply] at hr hq
       rw [hr, hq]
   exact hab k
@@ -178,8 +178,8 @@ theorem laplacian_heatParametrixCoefficientInTrivialization_eventuallyEq
     (e : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)))
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
     (h0 : (0 : E) ∈ (B.fixed p).hom.source) (k : ℕ) :
-    laplacian (LeviCivita g) g (B.heatParametrixCoefficientInTrivialization e k p) =ᶠ[𝓝 p]
-      laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) := by
+    laplacian (leviCivitaConnection g) g (B.heatParametrixCoefficientInTrivialization e k p) =ᶠ[𝓝 p]
+      laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) := by
   let V : Set M := (normalChartAt g p).source ∩
     (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
   have hV : IsOpen V :=
@@ -193,7 +193,7 @@ theorem laplacian_heatParametrixCoefficientInTrivialization_eventuallyEq
   have h := B.heatParametrixCoefficientInTrivialization_eventuallyEq e hp h0 k
   filter_upwards [h.eventuallyEq_nhds, hV.mem_nhds hpV] with q hq hqV
   have hs := (contMDiffOn_heatParametrixCoefficient g p k q hqV).contMDiffAt (hV.mem_nhds hqV)
-  exact laplacian_congr_of_eventuallyEq (LeviCivita g) g (hs.congr_of_eventuallyEq hq) hs hq
+  exact laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g (hs.congr_of_eventuallyEq hq) hs hq
 
 theorem heatParametrixCoefficientInTrivialization_succ_centre
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
@@ -202,7 +202,7 @@ theorem heatParametrixCoefficientInTrivialization_succ_centre
     [MemTrivializationAtlas e] (hp : p ∈ e.baseSet)
     (h0 : (0 : E) ∈ (B.fixed p).hom.source) (k : ℕ) :
     B.heatParametrixCoefficientInTrivialization e (k + 1) p p =
-      laplacian (LeviCivita g) g (B.heatParametrixCoefficientInTrivialization e k p) p /
+      laplacian (leviCivitaConnection g) g (B.heatParametrixCoefficientInTrivialization e k p) p /
         (k + 1 : ℝ) := by
   rw [(B.heatParametrixCoefficientInTrivialization_eventuallyEq e hp h0 (k + 1)).eq_of_nhds,
     (B.laplacian_heatParametrixCoefficientInTrivialization_eventuallyEq e hp h0 k).eq_of_nhds]
@@ -347,7 +347,7 @@ theorem exists_contMDiffOn_laplacian_heatParametrixCoefficientInCoordinates_fixe
     (B : DiagonalInverseBranch g hEnorm c) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ k : ℕ, ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
-        (fun z : M × M => laplacian (LeviCivita g) g
+        (fun z : M × M => laplacian (leviCivitaConnection g) g
           (heatParametrixCoefficientInCoordinates g (B.fixed z.1).hom (B.fixed z.1).inv
             (fun v => paramDensity g (B.fixed z.1).hom v /
               paramDensity g (B.fixed z.1).hom 0) k) z.2) V := by

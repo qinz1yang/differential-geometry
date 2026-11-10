@@ -66,7 +66,7 @@ theorem rawVariationalIdentity_iff_hasDerivAt_chartCloseDop
     (hcontAt : ContinuousAt (fun s : ℝ => (Φ_fam s : M → M) x) t) :
     RawVariationalIdentity (I := I) g X Φ_fam t x v
       ↔ HasDerivAt (fun s : ℝ => flowOrbitChartTrivDerivOp (I := I) Φ_fam (Φ_fam t x) x s v)
-          (-(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+          (-(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
             (mfderiv I I (Φ_fam t : M → M) x v)) t := by
   unfold RawVariationalIdentity
   exact (Filter.EventuallyEq.hasDerivAt_iff

@@ -39,7 +39,7 @@ theorem heatParametrixCoefficient_succ
     heatParametrixCoefficient g p (k + 1) q =
       (Real.sqrt (normalJacobian g p (normalChartAt g p q)))⁻¹ *
         radialIntegral k (fun v : E => Real.sqrt (normalJacobian g p v) *
-          laplacian (LeviCivita g) g (heatParametrixCoefficient g p k)
+          laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k)
             (expMap g p ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm v)))
           (normalChartAt g p q) := rfl
 
@@ -50,7 +50,7 @@ theorem heatParametrixCoefficient_zero_centre
 theorem heatParametrixCoefficient_succ_centre
     (g : SmoothRiemannianMetric I M) (p : M) (k : ℕ) :
     heatParametrixCoefficient g p (k + 1) p =
-      laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) p / (k + 1 : ℝ) := by
+      laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) p / (k + 1 : ℝ) := by
   rw [heatParametrixCoefficient_succ, normalChartAt_centre, normalJacobian_inv_sqrt_zero,
     one_mul, radialIntegral_zero, normalJacobian_zero, Real.sqrt_one, one_mul, map_zero, expMap_zero]
   simp only [smul_eq_mul, Nat.cast_add, Nat.cast_one, div_eq_mul_inv, mul_comm]

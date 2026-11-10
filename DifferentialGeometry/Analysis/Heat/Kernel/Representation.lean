@@ -175,7 +175,7 @@ private theorem hasDerivAt_integral_jointSmoothOn
 private theorem heatKernel_hasDerivAt_right (g : SmoothRiemannianMetric I M)
     {t : ℝ} (ht : 0 < t) (x y : M) :
     HasDerivAt (fun s => heatKernel g s x y)
-      (laplacian (LeviCivita g) g (fun z => heatKernel g t x z) y) t := by
+      (laplacian (leviCivitaConnection g) g (fun z => heatKernel g t x z) y) t := by
   simpa only [heatKernel_symm g _ x] using heatKernel_hasDerivAt g ht y x
 
 private theorem contMDiffOn_heatKernel_mul_forced
@@ -223,14 +223,15 @@ private theorem deriv_heatKernel_mul_forced
     ((hasDerivAt_id s).const_sub t)
   have hh := hk.mul (hu.equation s hs y)
   have hpoint : HasDerivAt (fun r => heatKernel g (t - r) x y * u r y)
-      (laplacian (LeviCivita g) g (fun z => heatKernel g (t - s) x z) y * -1 * u s y +
+      (laplacian (leviCivitaConnection g) g (fun z => heatKernel g (t - s) x z) y * -1 * u s y +
         heatKernel g (t - s) x y *
           (laplacianAt (stationaryMetricFamily g) s (u s) y + f s y)) s := by
     exact hh
   have hlu : laplacianAt (stationaryMetricFamily g) s (u s) y = ΔG g ⟨_, hus⟩ y :=
     laplacianAt_eq_delta (stationaryMetricFamily g) s hus
       (LeviCivita_eq_leviCivitaConnection g).symm y
-  exact hpoint.deriv.trans (by rw [laplacian_levi_eq g hku, hlu]; ring)
+  exact hpoint.deriv.trans (by
+    rw [← LeviCivita_eq_leviCivitaConnection g, laplacian_levi_eq g hku, hlu]; ring)
 
 theorem hasDerivAt_integral_heatKernel_mul_forced
     (g : SmoothRiemannianMetric I M) {D : RealTimeInterval}

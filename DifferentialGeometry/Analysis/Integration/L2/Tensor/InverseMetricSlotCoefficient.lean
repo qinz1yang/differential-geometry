@@ -95,6 +95,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+local instance instContMDiffCovariantDerivativeLeviCivitaConnection
+    (g : SmoothRiemannianMetric I M) :
+    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 section NormedL2Identity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -312,25 +317,26 @@ theorem endoCovariantDerivative_comp
     (endoCompField (I := I) (M := M) A B) Y x v
   have hAonBY := endoCovariantDerivative_apply (I := I) (M := M) g₀ A BY x v
   have hBonY := endoCovariantDerivative_apply (I := I) (M := M) g₀ B Y x v
+  simp only [LeviCivita_eq_leviCivitaConnection] at hABcomp hAonBY hBonY
   have hfun_eq : (fun y : M => (endoCompField (I := I) (M := M) A B y) (Y y)) =
       (fun y : M => (A y) ((B y) (Y y))) := by
     funext y
     rw [endoCompField_apply, ContinuousLinearMap.comp_apply]
   have hcompval : ((endoCovariantDerivative (I := I) (M := M) g₀)
         (endoCompField (I := I) (M := M) A B) x v) (Y x) =
-      (LeviCivita (I := I) g₀) (fun y : M => (A y) ((B y) (Y y))) x v -
-        (endoCompField (I := I) (M := M) A B x) ((LeviCivita (I := I) g₀) (fun y => Y y) x v) := by
+      (leviCivitaConnection (I := I) g₀) (fun y : M => (A y) ((B y) (Y y))) x v -
+        (endoCompField (I := I) (M := M) A B x) ((leviCivitaConnection (I := I) g₀) (fun y => Y y) x v) := by
     rw [hABcomp, hfun_eq]
-  have hgradY : (LeviCivita (I := I) g₀) (fun y => Y y) x v =
-      (LeviCivita (I := I) g₀).toFun (fun y : M => Y y) x v := rfl
-  have hBackgroundrad : (LeviCivita (I := I) g₀) (fun y : M => (B y) (Y y)) x v =
+  have hgradY : (leviCivitaConnection (I := I) g₀) (fun y => Y y) x v =
+      (leviCivitaConnection (I := I) g₀).toFun (fun y : M => Y y) x v := rfl
+  have hBackgroundrad : (leviCivitaConnection (I := I) g₀) (fun y : M => (B y) (Y y)) x v =
       ((endoCovariantDerivative (I := I) (M := M) g₀) B x v) (Y x) +
-        (B x) ((LeviCivita (I := I) g₀) (fun y => Y y) x v) := by
+        (B x) ((leviCivitaConnection (I := I) g₀) (fun y => Y y) x v) := by
     rw [eq_sub_iff_add_eq] at hBonY
     rw [← hBonY]
   have hAonBY' : ((endoCovariantDerivative (I := I) (M := M) g₀) A x v) ((B x) (Y x)) =
-      (LeviCivita (I := I) g₀) (fun y : M => (A y) ((B y) (Y y))) x v -
-        (A x) ((LeviCivita (I := I) g₀) (fun y : M => (B y) (Y y)) x v) := hAonBY
+      (leviCivitaConnection (I := I) g₀) (fun y : M => (A y) ((B y) (Y y))) x v -
+        (A x) ((leviCivitaConnection (I := I) g₀) (fun y : M => (B y) (Y y)) x v) := hAonBY
   rw [← hYx]
   rw [hcompval]
   rw [add_apply, ContinuousLinearMap.comp_apply,
@@ -365,18 +371,27 @@ private theorem riemannianFiberNormSq_covGrad_endoSlotZeroCcTensor_le_of_unit_bo
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ 3 * B := by
   classical
-  rw [covGrad_toSection_apply (I := I) (M := M) g₀ 2 2
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ) x]
+  have hcov :
+      (covGrad (I := I) (M := M) g₀ 2 2
+        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ)).toSection x =
+        covGradBundleEquiv (I := I) (M := M) 2 2 x
+          (tensorRSCovariantDerivative I M 2 2 (leviCivitaConnection (I := I) g₀)
+            (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x) := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      covGrad_toSection_apply (I := I) (M := M) g₀ 2 2
+        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ) x
+  rw [hcov]
   refine le_trans
     (Analysis.Sobolev.Tensor.riemannianFiberNormSq_covGradBundleEquiv_le_card_mul_rs
       (I := I) (M := M) g₀ 2 2 x _ ((Module.finrank ℝ E : ℝ) ^ 2 * B) ?_) ?_
   · intro v hv
     have hΦ :
-        tensorRSCovariantDerivative I M 2 2 (LeviCivita (I := I) g₀)
+        tensorRSCovariantDerivative I M 2 2 (leviCivitaConnection (I := I) g₀)
             (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x v =
           slotInsertEndoFib (I := I) (M := M) 2 0 x
             ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) := by
-      simpa only [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply] using
+      simpa only [LeviCivita_eq_leviCivitaConnection, tensorCovDerivAt_def,
+        ContinuousLinearEquiv.symm_apply_apply] using
         (tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 1 Λ x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x v))
     rw [hΦ]

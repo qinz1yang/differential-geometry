@@ -78,7 +78,7 @@ theorem exists_contMDiffOn_laplacian_heatParametrixCoefficientInTrivialization_p
     (hc : c ∈ e.baseSet) :
     ∃ V : Set (M × M), IsOpen V ∧ (c, c) ∈ V ∧ V ⊆ B.dom ∧
       ∀ k : ℕ, ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
-        (fun z : M × M => laplacian (LeviCivita g) g
+        (fun z : M × M => laplacian (leviCivitaConnection g) g
           (B.heatParametrixCoefficientInTrivialization e k z.1) z.2) V := by
   obtain ⟨V, hV, hcV, hVB, ha⟩ :=
     B.exists_contMDiffOn_heatParametrixCoefficientInTrivialization_prod e hc
@@ -95,7 +95,7 @@ theorem exists_heatParametrixCoefficientInTrivialization_compact_bound
       ∀ k : ℕ, ∀ K : Set (M × M), IsCompact K → K ⊆ V →
         ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ K,
           |B.heatParametrixCoefficientInTrivialization e k z.1 z.2| ≤ C ∧
-          |laplacian (LeviCivita g) g
+          |laplacian (leviCivitaConnection g) g
             (B.heatParametrixCoefficientInTrivialization e k z.1) z.2| ≤ C := by
   obtain ⟨V, hV, hcV, hVB, ha⟩ :=
     B.exists_contMDiffOn_heatParametrixCoefficientInTrivialization_prod e hc
@@ -103,6 +103,7 @@ theorem exists_heatParametrixCoefficientInTrivialization_compact_bound
   intro k K hK hKV
   have hΔ := contMDiffOn_laplacian_leviCivita_prod_of_isOpen (IP := I)
     (f := B.heatParametrixCoefficientInTrivialization e k) g hV (ha k)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hΔ
   obtain ⟨C₀, hC₀⟩ := hK.exists_bound_of_continuousOn ((ha k).continuousOn.mono hKV)
   obtain ⟨C₁, hC₁⟩ := hK.exists_bound_of_continuousOn (hΔ.continuousOn.mono hKV)
   refine ⟨max 0 (max C₀ C₁), le_max_left _ _, ?_⟩
@@ -111,7 +112,7 @@ theorem exists_heatParametrixCoefficientInTrivialization_compact_bound
   · exact (show |B.heatParametrixCoefficientInTrivialization e k z.1 z.2| ≤ C₀ by
       simpa only [Real.norm_eq_abs] using hC₀ z hz).trans
         ((le_max_left C₀ C₁).trans (le_max_right 0 (max C₀ C₁)))
-  · exact (show |laplacian (LeviCivita g) g
+  · exact (show |laplacian (leviCivitaConnection g) g
         (B.heatParametrixCoefficientInTrivialization e k z.1) z.2| ≤ C₁ by
       simpa only [Real.norm_eq_abs] using hC₁ z hz).trans
         ((le_max_right C₀ C₁).trans (le_max_right 0 (max C₀ C₁)))

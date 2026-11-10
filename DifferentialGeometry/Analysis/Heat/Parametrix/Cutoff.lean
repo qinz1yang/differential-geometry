@@ -155,16 +155,16 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 private theorem laplacian_mul_of_contMDiffAt
     {g : SmoothRiemannianMetric I M} {χ v : M → ℝ} {q : M}
     (hχ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ χ q) (hv : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ v q) :
-    laplacian (LeviCivita g) g (fun y => χ y * v y) q =
-      χ q * laplacian (LeviCivita g) g v q +
-        v q * laplacian (LeviCivita g) g χ q +
+    laplacian (leviCivitaConnection g) g (fun y => χ y * v y) q =
+      χ q * laplacian (leviCivitaConnection g) g v q +
+        v q * laplacian (leviCivitaConnection g) g χ q +
           2 * g.inner q (gradientFun g χ q) (gradientFun g v q) := by
   have hn {f : M → ℝ} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f q) :
       ∀ᶠ y in nhds q, MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
     ((contMDiffAt_iff_contMDiffAt_nhds (by norm_num)).mp
       (hf.of_le (show (2 : WithTop ℕ∞) ≤ ∞ from ENat.LEInfty.out))).mono
       fun y hy => hy.mdifferentiableAt (by simp)
-  exact laplacian_mul_at (LeviCivita g) g (hn hχ) (hn hv)
+  exact laplacian_mul_at (leviCivitaConnection g) g (hn hχ) (hn hv)
     ((gradientFun_contMDiffAt g hχ).mdifferentiableAt (by simp))
     ((gradientFun_contMDiffAt g hv).mdifferentiableAt (by simp))
 
@@ -175,10 +175,10 @@ theorem cutoffHeatParametrix_residual_on_domain
     {q : M} (hq : q ∈ (B.dom ∩ ((normalChartAt g p).source ∩
         (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)))) :
     deriv (fun s => cutoffHeatParametrix g B χ N s q) t -
-        laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) q =
+        laplacian (leviCivitaConnection g) g (cutoffHeatParametrix g B χ N t) q =
       χ q * (deriv (fun s => heatParametrix g B N s q) t -
-        laplacian (LeviCivita g) g (heatParametrix g B N t) q) -
-        heatParametrix g B N t q * laplacian (LeviCivita g) g χ q -
+        laplacian (leviCivitaConnection g) g (heatParametrix g B N t) q) -
+        heatParametrix g B N t q * laplacian (leviCivitaConnection g) g χ q -
         2 * g.inner q (gradientFun g χ q) (gradientFun g (heatParametrix g B N t) q) := by
   have hv := (contMDiffOn_heatParametrix B N t q hq).contMDiffAt
     ((isOpen_heatParametrixLocalDomain B).mem_nhds hq)
@@ -186,7 +186,7 @@ theorem cutoffHeatParametrix_residual_on_domain
   have h0 := (hasDerivAt_heatParametrix B N q ht).deriv
   have hl := laplacian_mul_of_contMDiffAt (g := g) hχ.contMDiffAt hv
   change deriv (fun s => χ q * heatParametrix g B N s q) t -
-    laplacian (LeviCivita g) g (fun y => χ y * heatParametrix g B N t y) q = _
+    laplacian (leviCivitaConnection g) g (fun y => χ y * heatParametrix g B N t y) q = _
   rw [hd, hl, h0]
   ring
 
@@ -198,11 +198,11 @@ theorem cutoffHeatParametrix_residual_at_exp
     {t : ℝ} (ht : 0 < t) :
     let q := expMapIntrinsic g hEnorm p (show TangentSpace I p from x)
     deriv (fun s => cutoffHeatParametrix g B χ N s q) t -
-        laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) q =
+        laplacian (leviCivitaConnection g) g (cutoffHeatParametrix g B χ N t) q =
       -χ q * (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B q / (2 * t)) * t ^ N *
-        laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) q -
-        heatParametrix g B N t q * laplacian (LeviCivita g) g χ q -
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p N) q -
+        heatParametrix g B N t q * laplacian (leviCivitaConnection g) g χ q -
         2 * g.inner q (gradientFun g χ q) (gradientFun g (heatParametrix g B N t) q) := by
   let q := expMapIntrinsic g hEnorm p (show TangentSpace I p from x)
   have hqB : q ∈ B.dom := by
@@ -275,14 +275,14 @@ theorem cutoffHeatParametrix_residual_eq_zero_of_notMem_tsupport
         (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)))) (N : ℕ) (t : ℝ)
     {q : M} (hq : q ∉ tsupport χ) :
     deriv (fun s => cutoffHeatParametrix g B χ N s q) t -
-      laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) q = 0 := by
+      laplacian (leviCivitaConnection g) g (cutoffHeatParametrix g B χ N t) q = 0 := by
   have he : χ =ᶠ[nhds q] 0 := notMem_tsupport_iff_eventuallyEq.mp hq
   have hz : χ q = 0 := he.eq_of_nhds
   have hf : cutoffHeatParametrix g B χ N t =ᶠ[nhds q] (fun _ => 0) := by
     filter_upwards [he] with y hy
     change χ y * heatParametrix g B N t y = 0
     rw [show χ y = 0 from hy, zero_mul]
-  have hl := laplacian_congr_of_eventuallyEq (LeviCivita g) g
+  have hl := laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g
     (contMDiff_cutoffHeatParametrix B hχ hs N t).contMDiffAt contMDiffAt_const hf
   have htime : (fun s => cutoffHeatParametrix g B χ N s q) = (fun _ => 0) := by
     funext s
@@ -300,19 +300,19 @@ theorem cutoffHeatParametrix_residual
     (hsmall : ∀ q ∈ tsupport χ, ‖B.inv q‖ < expMapC2Radius g p)
     (N : ℕ) {t : ℝ} (ht : 0 < t) (q : M) :
     deriv (fun s => cutoffHeatParametrix g B χ N s q) t -
-        laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) q =
+        laplacian (leviCivitaConnection g) g (cutoffHeatParametrix g B χ N t) q =
       -χ q * (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B q / (2 * t)) * t ^ N *
-        laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) q -
-        heatParametrix g B N t q * laplacian (LeviCivita g) g χ q -
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p N) q -
+        heatParametrix g B N t q * laplacian (leviCivitaConnection g) g χ q -
         2 * g.inner q (gradientFun g χ q) (gradientFun g (heatParametrix g B N t) q) := by
   let residualAt (z : M) : Prop :=
     deriv (fun s => cutoffHeatParametrix g B χ N s z) t -
-        laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) z =
+        laplacian (leviCivitaConnection g) g (cutoffHeatParametrix g B χ N t) z =
       -χ z * (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B z / (2 * t)) * t ^ N *
-        laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) z -
-        heatParametrix g B N t z * laplacian (LeviCivita g) g χ z -
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p N) z -
+        heatParametrix g B N t z * laplacian (leviCivitaConnection g) g χ z -
         2 * g.inner z (gradientFun g χ z) (gradientFun g (heatParametrix g B N t) z)
   change residualAt q
   by_cases hq : q ∈ tsupport χ
@@ -328,10 +328,10 @@ theorem cutoffHeatParametrix_residual
       apply gradientFun_eq_zero_of_mfderiv_eq_zero
       exact he.mfderiv_eq.trans
         (mfderiv_const (I := I) (I' := 𝓘(ℝ, ℝ)) (x := q) (c := (0 : ℝ)))
-    have hlzero : laplacian (LeviCivita g) g χ q = 0 :=
-      (laplacian_congr_of_eventuallyEq (LeviCivita g) g hχ.contMDiffAt
+    have hlzero : laplacian (leviCivitaConnection g) g χ q = 0 :=
+      (laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g hχ.contMDiffAt
         (show ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (0 : ℝ)) q from
-          contMDiffAt_const) he).trans (laplacian_const (LeviCivita g) g 0 q)
+          contMDiffAt_const) he).trans (laplacian_const (leviCivitaConnection g) g 0 q)
     have hi : g.inner q (gradientFun g χ q)
         (gradientFun g (heatParametrix g B N t) q) = 0 := by
       rw [hgrad]
@@ -346,8 +346,8 @@ def cutoffHeatParametrixResidual (g : SmoothRiemannianMetric I M)
     (χ : M → ℝ) (N : ℕ) (t : ℝ) (q : M) : ℝ :=
   -χ q * (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
     Real.exp (-branchEnergy g B q / (2 * t)) * t ^ N *
-    laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) q -
-    heatParametrix g B N t q * laplacian (LeviCivita g) g χ q -
+    laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p N) q -
+    heatParametrix g B N t q * laplacian (leviCivitaConnection g) g χ q -
     2 * g.inner q (gradientFun g χ q) (gradientFun g (heatParametrix g B N t) q)
 
 theorem cutoffHeatParametrix_isHeatForcedOnStationary
@@ -374,7 +374,7 @@ theorem cutoffHeatParametrix_isHeatForcedOnStationary
     apply hder.congr_deriv
     have hres := cutoffHeatParametrix_residual B hχ hs hsmall N htpos q
     change deriv (fun s => cutoffHeatParametrix g B χ N s q) t =
-      laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) q +
+      laplacian (leviCivitaConnection g) g (cutoffHeatParametrix g B χ N t) q +
         cutoffHeatParametrixResidual g B χ N t q
     dsimp only [cutoffHeatParametrixResidual]
     exact sub_eq_iff_eq_add'.mp hres

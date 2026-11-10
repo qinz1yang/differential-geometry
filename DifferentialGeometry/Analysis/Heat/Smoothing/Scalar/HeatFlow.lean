@@ -2363,7 +2363,7 @@ theorem scalarHeatFlowTensor_laplacian_eq_time_deriv
     (htail : EigenvalueTailSummable g 0 0)
     {a b : ℝ} (hab : a < b) (ha : 0 < a)
     {t : ℝ} (ht : t ∈ Set.Icc a b) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun x => scalarHeatFlowTensor g u₀ t x) x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun x => scalarHeatFlowTensor g u₀ t x) x =
       scalarSpecSum (I := I) (M := M) g
         (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
           scalarHeatCoeff (I := I) (M := M) g u₀ i s) t x := by
@@ -2383,10 +2383,11 @@ theorem scalarHeatFlowTensor_laplacian_eq_time_deriv
   have hx : (slice.laplacian).toFun x = dslice.toFun x :=
     congrFun (congrArg SmoothScalar.toFun hle) x
   calc
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun x => scalarHeatFlowTensor g u₀ t x) x
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun x => scalarHeatFlowTensor g u₀ t x) x
         = (slice.laplacian).toFun x := by
-          change laplacian (I := I) (LeviCivita (I := I) g) g slice.toFun x =
+          change laplacian (I := I) (leviCivitaConnection (I := I) g) g slice.toFun x =
             (slice.laplacian).toFun x
+          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
           rw [laplacian_levi_eq (I := I) g
             slice.smooth x]
           rw [← SmoothScalar.laplacian_toFun]
@@ -2421,13 +2422,12 @@ theorem scalarHeatFlowTensor_isHeatOnStationary
       scalarSpecSum (I := I) (M := M) g
           (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
             scalarHeatCoeff (I := I) (M := M) g u₀ i s) t x
-          = laplacian (I := I) (LeviCivita (I := I) g) g
+          = laplacian (I := I) (leviCivitaConnection (I := I) g) g
               (fun x => scalarHeatFlowTensor g u₀ t x) x := hlap.symm
       _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarHeatFlowTensor g u₀ t) x +
             0 * scalarHeatFlowTensor g u₀ t x := by
             unfold laplacianAt stationaryMetricFamily
             simp [zero_mul, add_zero]
-            rfl
 
 theorem scalarHeatFlow_isHeatOnStationary
     (g : SmoothRiemannianMetric I M)
@@ -2716,7 +2716,7 @@ theorem scalarHeatFlowTensor_isHeatOnStationary_smoothInitial
           (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
             scalarHeatCoeff (I := I) (M := M) g
               (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i s) t x
-          = laplacian (I := I) (LeviCivita (I := I) g) g
+          = laplacian (I := I) (leviCivitaConnection (I := I) g) g
               (fun x => scalarHeatFlowTensor g
                 (SmoothCcTensor.toL2 (scalarCcLift g u₀)) t x) x := hlap.symm
       _ = laplacianAt (I := I) (stationaryMetricFamily g) t
@@ -2724,7 +2724,6 @@ theorem scalarHeatFlowTensor_isHeatOnStationary_smoothInitial
             0 * scalarHeatFlowTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) t x := by
             unfold laplacianAt stationaryMetricFamily
             simp [zero_mul, add_zero]
-            rfl
 
 theorem scalarHeatFlowTensorSmoothInitialSlice_toL2_eq_heatSemigroup
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
@@ -2857,7 +2856,7 @@ theorem scalarHeatFlowTensor_smoothInitial_nonneg
       have hlap : laplacianAt (I := I) (stationaryMetricFamily g) t
           (fun _ : M => (0 : ℝ)) x = 0 := by
         unfold laplacianAt stationaryMetricFamily
-        exact laplacian_const (I := I) (LeviCivita (I := I) g) g (0 : ℝ) x
+        exact laplacian_const (I := I) (leviCivitaConnection (I := I) g) g (0 : ℝ) x
       rw [hlap]
       simp
   exact DifferentialGeometry.Analysis.Parabolic.heat_comparison
@@ -6314,7 +6313,7 @@ theorem scalarForcedFlow_laplacian_eq
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
     {t : ℝ} (ht : t ∈ Set.Icc ε T) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun x => scalarForcedFlow g u₀ f t x) x =
       scalarSpecSum (I := I) (M := M) g
         (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
@@ -6350,11 +6349,12 @@ theorem scalarForcedFlow_laplacian_eq
       smoothToLp (I := I) (M := M) g w := h1.unique h2'
   have hfun : slice.laplacian = w := smoothToLp_injective (I := I) (M := M) g hL
   calc
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun x => scalarForcedFlow g u₀ f t x) x
         = (slice.laplacian).toFun x := by
-          change laplacian (I := I) (LeviCivita (I := I) g) g slice.toFun x =
+          change laplacian (I := I) (leviCivitaConnection (I := I) g) g slice.toFun x =
             (slice.laplacian).toFun x
+          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
           rw [laplacian_levi_eq (I := I) g slice.smooth x]
           rw [← SmoothScalar.laplacian_toFun]
     _ = w.toFun x := congrFun (congrArg SmoothScalar.toFun hfun) x
@@ -7103,7 +7103,7 @@ private lemma scalarForcedFlow_laplacian_eq_on
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
     {t : ℝ} (ht : t ∈ Set.Icc ε T) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun x => scalarForcedFlow g u₀ f t x) x =
       scalarSpecSum (I := I) (M := M) g
         (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
@@ -7139,11 +7139,12 @@ private lemma scalarForcedFlow_laplacian_eq_on
       smoothToLp (I := I) (M := M) g w := h1.unique h2'
   have hfun : slice.laplacian = w := smoothToLp_injective (I := I) (M := M) g hL
   calc
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun x => scalarForcedFlow g u₀ f t x) x
         = (slice.laplacian).toFun x := by
-          change laplacian (I := I) (LeviCivita (I := I) g) g slice.toFun x =
+          change laplacian (I := I) (leviCivitaConnection (I := I) g) g slice.toFun x =
             (slice.laplacian).toFun x
+          rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
           rw [laplacian_levi_eq (I := I) g slice.smooth x]
           rw [← SmoothScalar.laplacian_toFun]
     _ = w.toFun x := congrFun (congrArg SmoothScalar.toFun hfun) x
@@ -7446,7 +7447,7 @@ private theorem scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
             have hflow : scalarForcingFlow g f t x = (F t).toFun x :=
               scalarForcedFlow_forcing_sum_eq_on (I := I) (M := M) g hU F hfF hε hεT hIcc hcf hspace htIcc x
             simpa [scalarForcingFlow] using hflow
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) g) g
               (fun x => scalarForcedFlow g u₀ f t x) x + (F t).toFun x := by
             rw [scalarForcedFlow_laplacian_eq_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv htIcc x]
       _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarForcedFlow g u₀ f t) x +
@@ -7679,7 +7680,7 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
             have hflow : scalarForcingFlow g f t x = (F t).toFun x :=
               scalarForcedFlow_forcing_sum_eq (I := I) (M := M) g hf F hfF hε hεT hspace htIcc x
             simpa [scalarForcingFlow] using hflow
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) g) g
               (fun x => scalarForcedFlow g u₀ f t x) x + (F t).toFun x := by
             rw [scalarForcedFlow_laplacian_eq (I := I) (M := M) g u₀ hf hε hεT hderiv htIcc x]
       _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarForcedFlow g u₀ f t) x +
@@ -8001,7 +8002,7 @@ theorem scalarHeatFlowTensor_smoothInitial_strict_pos
       have hlap : laplacianAt (I := I) (stationaryMetricFamily g) t
           (fun _ : M => c₀) x = 0 := by
         unfold laplacianAt stationaryMetricFamily
-        exact laplacian_const (I := I) (LeviCivita (I := I) g) g c₀ x
+        exact laplacian_const (I := I) (leviCivitaConnection (I := I) g) g c₀ x
       rw [hlap]
       simp
   have hcomp := DifferentialGeometry.Analysis.Parabolic.heat_comparison
@@ -8036,7 +8037,7 @@ theorem scalarHeatFlowTensor_smoothInitial_strict_pos_of_nonzero
     dsimp [D]
     exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hconn : ∀ s ∈ Set.Icc 0 t,
-      (stationaryMetricFamily g).connection s = LeviCivita (I := I)
+      (stationaryMetricFamily g).connection s = leviCivitaConnection (I := I)
         ((stationaryMetricFamily g).metric s) := by
     intro s hs
     rfl

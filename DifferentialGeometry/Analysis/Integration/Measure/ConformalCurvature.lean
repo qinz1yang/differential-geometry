@@ -106,11 +106,20 @@ private theorem integral_scalarCurv_mul_divergence_conformalMetric
   have hL : Continuous L := (Δ_g_contMDiff g u).continuous
   have hdiv (x : M) : divergenceG (conformalMetric g u) X x = d x + 2 * a x := by
     have h := divergence_conformalMetric g u (X := (X : (y : M) → TangentSpace I y)) (x := x) X.mdifferentiableAt
-    change divergence (LeviCivita (conformalMetric g u)) X.toFun x =
-      divergence (LeviCivita g) X.toFun x + (Module.finrank Real E : Real) *
+    change divergence (leviCivitaConnection (conformalMetric g u)) X.toFun x =
+      divergence (leviCivitaConnection g) X.toFun x + (Module.finrank Real E : Real) *
         mvfderiv I (u : M → Real) x (X x) at h
-    rw [divergence_levi_eq (conformalMetric g u) X x, divergence_levi_eq g X x, hn] at h
-    norm_num only [Nat.cast_ofNat] at h
+    have h1 : divergence (leviCivitaConnection (conformalMetric g u)) X.toFun x =
+        divergenceG (conformalMetric g u) X x := by
+      simpa only [LeviCivita_eq_leviCivitaConnection] using
+        divergence_levi_eq (conformalMetric g u) X x
+    have h2 : divergence (leviCivitaConnection g) X.toFun x = divergenceG g X x := by
+      simpa only [LeviCivita_eq_leviCivitaConnection] using divergence_levi_eq g X x
+    rw [h1, h2] at h
+    have hd : d x = divergenceG g X x := rfl
+    have ha : a x = mfderiv I 𝓘(ℝ, ℝ) (u : M → ℝ) x (X x) := rfl
+    rw [hd, ha]
+    norm_num only [hn, Nat.cast_ofNat] at h
     exact h
   have hRu (x : M) : scalarCurv (conformalMetric g u) x * Real.exp (2 * u x) = R x - 2 * L x := by
     rw [scalarCurv_conformalMetric_of_finrank_eq_two g u hn, laplacian_levi_eq g u.contMDiff x]

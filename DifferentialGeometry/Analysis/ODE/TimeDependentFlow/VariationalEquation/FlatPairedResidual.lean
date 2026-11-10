@@ -38,7 +38,7 @@ theorem leviCivita_basepoint_eq_rawFderiv_add_corrections
     (hRdiff : DifferentiableAt ℝ (chartRawRepr (I := I) α X) (extChartAt I α α))
     (hCdiff : DifferentiableAt ℝ
       (fun z => chartMovingTriv (I := I) α z) (extChartAt I α α)) :
-    (LeviCivita (I := I) g) X α w
+    (leviCivitaConnection (I := I) g) X α w
       = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) α).symm
           (fderiv ℝ (chartRawRepr (I := I) α X) (extChartAt I α α)
               (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) α w)
@@ -49,7 +49,7 @@ theorem leviCivita_basepoint_eq_rawFderiv_add_corrections
   classical
   have hbridge :
       trivFromE (I := I) α α (chartLeviCivitaInnerCLM (I := I) g α X α w)
-        = (LeviCivita (I := I) g) X α w :=
+        = (leviCivitaConnection (I := I) g) X α w :=
     trivFromE_innerCLM_eq_leviCivita_at_orbit (I := I) g X α w hα hX
   rw [trivFromE_self_apply] at hbridge
   rw [← hbridge]
@@ -97,7 +97,7 @@ theorem variational_flow_flat_paired_residual_hasDerivAt
                 (X : ∀ y : M, TangentSpace I y)
                 (mfderiv I I (Φ_fam t : M → M) x w)))
     (hbridge_v :
-      (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
+      (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v)
         = (fderiv ℝ (chartRawRepr (I := I) (Φ_fam t x)
                 (X : ∀ y : M, TangentSpace I y))
@@ -111,7 +111,7 @@ theorem variational_flow_flat_paired_residual_hasDerivAt
                 (X : ∀ y : M, TangentSpace I y) (Φ_fam t x))
               (mfderiv I I (Φ_fam t : M → M) x v))
     (hbridge_w :
-      (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
+      (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x w)
         = (fderiv ℝ (chartRawRepr (I := I) (Φ_fam t x)
                 (X : ∀ y : M, TangentSpace I y))
@@ -140,9 +140,9 @@ theorem variational_flow_flat_paired_residual_hasDerivAt
   set Wflat : TangentSpace I α := T'w dΦw + P'w w with hWflat
   set Xα : E := chartESectionRepr (I := I) α (X : ∀ y : M, TangentSpace I y) α with hXα
   set nablaV : TangentSpace I α :=
-    (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦv with hnablaV
+    (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦv with hnablaV
   set nablaW : TangentSpace I α :=
-    (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦw with hnablaW
+    (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦw with hnablaW
   set Cv : TangentSpace I α := christoffelCorrection (I := I) g α α Xα dΦv with hCv
   set Cw : TangentSpace I α := christoffelCorrection (I := I) g α α Xα dΦw with hCw
   set Fv : TangentSpace I α :=

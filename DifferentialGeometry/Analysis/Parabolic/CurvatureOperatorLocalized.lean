@@ -71,7 +71,7 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (hx : I.IsInteriorPoint x)
     (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : Module.finrank ℝ (V x) = 3)
     (hPDE : letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
       HasDerivWithinAt (fun s => A s x)
@@ -134,7 +134,7 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (v : Cₛ^∞⟮I; F, V⟯) (x : M)
     (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : Module.finrank ℝ (V x) = 3)
     (hPDE : letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
       HasDerivWithinAt (fun s => A s x)
@@ -204,7 +204,7 @@ theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
     {t : ℝ} (ht : 0 < t)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : Module.finrank ℝ (V x) = 3)
     (hPDE : letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
       HasDerivWithinAt (fun s => A s x)

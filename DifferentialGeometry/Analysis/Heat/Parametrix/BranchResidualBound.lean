@@ -69,11 +69,11 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
     (hsource : ∀ p ∈ P, ∀ q ∈ tsupport χ, ∃ S : Set E, IsOpen S ∧ StarConvex ℝ 0 S ∧
       S ⊆ (B.fixed p).hom.source ∧ q ∈ (B.fixed p).dom ∩ (B.fixed p).inv ⁻¹' S)
     (hχ : ∀ q ∈ tsupport χ, |χ q| ≤ A)
-    (hlχ : ∀ q ∈ tsupport χ, |laplacian (LeviCivita g) g χ q| ≤ A)
+    (hlχ : ∀ q ∈ tsupport χ, |laplacian (leviCivitaConnection g) g χ q| ≤ A)
     (hcoeff : ∀ k ∈ Finset.range (N + 1), ∀ p ∈ P, ∀ q ∈ tsupport χ,
       |heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
         (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k q| ≤ A ∧
-      |laplacian (LeviCivita g) g
+      |laplacian (leviCivitaConnection g) g
         (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q| ≤ A ∧
       |g.inner q (gradientFun g χ q)
@@ -81,7 +81,7 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q)| ≤ A ∧
       |g.inner q (gradientFun g χ q) (gradientFun g (branchEnergy g (B.fixed p)) q)| ≤ A)
     {b : ℝ} (hb : 0 < b) (hgap : ∀ p ∈ P, ∀ q ∈ K, b ≤ branchEnergy g (B.fixed p) q)
-    (hvanish : ∀ q ∉ K, laplacian (LeviCivita g) g χ q = 0 ∧ gradientFun g χ q = 0) :
+    (hvanish : ∀ q ∉ K, laplacian (leviCivitaConnection g) g χ q = 0 ∧ gradientFun g χ q = 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p ∈ P, ∀ t ∈ Ioc 0 T, ∀ q : M,
       |(B.fixed p).cutoffHeatParametrixResidual χ N t q| ≤
         C * t ^ ((N : ℝ) - (Module.finrank ℝ E : ℝ) / 2) := by
@@ -116,16 +116,16 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
       by_cases hv : (tangentSpaceModelContinuousLinearEquiv (I := I) p).symm ((B.fixed p).inv q) = 0
       · simp only [hv, map_zero]; exact le_rfl
       · exact (g.pos p _ hv).le
-    have hmain : |χ q * G * t ^ N * laplacian (LeviCivita g) g (a N) q| ≤ Cmain * t ^ r := by
+    have hmain : |χ q * G * t ^ N * laplacian (leviCivitaConnection g) g (a N) q| ≤ Cmain * t ^ r := by
       simp only [abs_mul, abs_of_nonneg hG, abs_pow, abs_of_pos ht.1]
       calc
-        _ = |χ q| * (G * t ^ N) * |laplacian (LeviCivita g) g (a N) q| := by ring
+        _ = |χ q| * (G * t ^ N) * |laplacian (leviCivitaConnection g) g (a N) q| := by ring
         _ ≤ A * ((4 * Real.pi) ^ (-d / 2) * t ^ r) * A := by
           apply mul_le_mul _ hbound.2.1 (abs_nonneg _) (by positivity)
           exact mul_le_mul (hχ q hq) (gaussian_power_le (d := d) he ht.1 N)
             (mul_nonneg hG (pow_nonneg ht.1.le N)) hA
         _ = Cmain * t ^ r := by dsimp only [Cmain]; ring
-    have hcommbound : |(B.fixed p).heatParametrix N t q * laplacian (LeviCivita g) g χ q +
+    have hcommbound : |(B.fixed p).heatParametrix N t q * laplacian (leviCivitaConnection g) g χ q +
         2 * g.inner q (gradientFun g χ q) (gradientFun g ((B.fixed p).heatParametrix N t) q)| ≤
         Ccomm * t ^ r := by
       by_cases hqK : q ∈ K
@@ -141,24 +141,24 @@ private theorem exists_cutoffHeatParametrixResidual_le_rpow_of_bounds
           (∑ k ∈ Finset.range (N + 1), t ^ k *
             g.inner q (gradientFun g χ q) (gradientFun g (a k) q))
           (g.inner q (gradientFun g χ q) (gradientFun g (branchEnergy g (B.fixed p)) q))
-          (laplacian (LeviCivita g) g χ q) (hgap p hp q hqK) ha hg
+          (laplacian (leviCivitaConnection g) g χ q) (hgap p hp q hqK) ha hg
           (hbound.2.2.2.trans hAA') ((hlχ q hq).trans hAA')
       · obtain ⟨hl, hg⟩ := hvanish q hqK
         simpa only [hl, hg, map_zero, zero_apply, mul_zero, add_zero, abs_zero] using
           mul_nonneg hCcomm htr
     have heq : (B.fixed p).cutoffHeatParametrixResidual χ N t q =
-        -(χ q * G * t ^ N * laplacian (LeviCivita g) g (a N) q) -
-        ((B.fixed p).heatParametrix N t q * laplacian (LeviCivita g) g χ q +
+        -(χ q * G * t ^ N * laplacian (leviCivitaConnection g) g (a N) q) -
+        ((B.fixed p).heatParametrix N t q * laplacian (leviCivitaConnection g) g χ q +
           2 * g.inner q (gradientFun g χ q) (gradientFun g ((B.fixed p).heatParametrix N t) q)) := by
       dsimp only [ExponentialInverseBranch.cutoffHeatParametrixResidual, G, d, a]
       ring
     rw [heq]
     calc
-      _ ≤ |χ q * G * t ^ N * laplacian (LeviCivita g) g (a N) q| +
-          |(B.fixed p).heatParametrix N t q * laplacian (LeviCivita g) g χ q +
+      _ ≤ |χ q * G * t ^ N * laplacian (leviCivitaConnection g) g (a N) q| +
+          |(B.fixed p).heatParametrix N t q * laplacian (leviCivitaConnection g) g χ q +
             2 * g.inner q (gradientFun g χ q) (gradientFun g ((B.fixed p).heatParametrix N t) q)| := by
         simpa only [abs_neg] using abs_sub
-          (-(χ q * G * t ^ N * laplacian (LeviCivita g) g (a N) q)) _
+          (-(χ q * G * t ^ N * laplacian (leviCivitaConnection g) g (a N) q)) _
       _ ≤ Cmain * t ^ r + Ccomm * t ^ r := add_le_add hmain hcommbound
       _ = _ := by ring
   · rw [(B.fixed p).cutoffHeatParametrixResidual_eq_zero_of_notMem_tsupport hq N t, abs_zero]
@@ -175,13 +175,13 @@ theorem exists_cutoffHeatParametrix_residual_le_rpow
           S ⊆ (B.fixed p).hom.source ∧ q ∈ (B.fixed p).dom ∩ (B.fixed p).inv ⁻¹' S) ∧
         ∃ C : ℝ, 0 ≤ C ∧ ∀ p ∈ closure U, ∀ t ∈ Ioc 0 T, ∀ q : M,
           |deriv (fun s => (B.fixed p).cutoffHeatParametrix χ N s q) t -
-            laplacian (LeviCivita g) g ((B.fixed p).cutoffHeatParametrix χ N t) q| ≤
+            laplacian (leviCivitaConnection g) g ((B.fixed p).cutoffHeatParametrix χ N t) q| ≤
               C * t ^ ((N : ℝ) - (Module.finrank ℝ E : ℝ) / 2) := by
   obtain ⟨V, hV, hcV, _, hb⟩ := B.exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
   obtain ⟨W, hW, hcW, _, hs⟩ := B.exists_starConvex_fixed_source_domain
   obtain ⟨U, hU, hcU, hUc, hzero, χ, hχ, hcχ, hχone, hsupport, hχrange,
       b, hbpos, K, _, _, hgap, hvanish⟩ :=
-    B.exists_cutoff_uniform_energy_gap (LeviCivita g) (hV.inter hW) ⟨hcV, hcW⟩
+    B.exists_cutoff_uniform_energy_gap (leviCivitaConnection g) (hV.inter hW) ⟨hcV, hcW⟩
   have hsource : ∀ p ∈ closure U, ∀ q ∈ tsupport χ, ∃ S : Set E, IsOpen S ∧ StarConvex ℝ 0 S ∧
       S ⊆ (B.fixed p).hom.source ∧ q ∈ (B.fixed p).dom ∩ (B.fixed p).inv ⁻¹' S := by
     intro p hp q hq
@@ -192,6 +192,7 @@ theorem exists_cutoffHeatParametrix_residual_le_rpow
   choose C hC hbound using hbounds
   obtain ⟨D, hD⟩ := hcχ.exists_bound_of_continuousOn
     (contMDiff_laplacian_leviCivita g hχ).continuous.continuousOn
+  simp only [LeviCivita_eq_leviCivitaConnection] at hD
   let A := max 1 (max D (∑ k ∈ Finset.range (N + 1), C k))
   have hA : 0 ≤ A := zero_le_one.trans (le_max_left _ _)
   have hCA (k : ℕ) (hk : k ∈ Finset.range (N + 1)) : C k ≤ A :=
@@ -202,15 +203,15 @@ theorem exists_cutoffHeatParametrix_residual_le_rpow
     have hq := hχrange (mem_range_self q)
     have hqabs : |χ q| ≤ 1 := by simpa only [abs_of_nonneg hq.1] using hq.2
     exact hqabs.trans (le_max_left _ _)
-  have hlχA : ∀ q ∈ tsupport χ, |laplacian (LeviCivita g) g χ q| ≤ A := by
+  have hlχA : ∀ q ∈ tsupport χ, |laplacian (leviCivitaConnection g) g χ q| ≤ A := by
     intro q hq
-    exact (show |laplacian (LeviCivita g) g χ q| ≤ D from
+    exact (show |laplacian (leviCivitaConnection g) g χ q| ≤ D from
       (by simpa only [Real.norm_eq_abs] using hD q hq)).trans
         ((le_max_left D _).trans (le_max_right 1 _))
   have hcoeff : ∀ k ∈ Finset.range (N + 1), ∀ p ∈ closure U, ∀ q ∈ tsupport χ,
       |heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
         (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k q| ≤ A ∧
-      |laplacian (LeviCivita g) g
+      |laplacian (leviCivitaConnection g) g
         (heatParametrixCoefficientInCoordinates g (B.fixed p).hom (B.fixed p).inv
           (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k) q| ≤ A ∧
       |g.inner q (gradientFun g χ q)
@@ -238,7 +239,7 @@ theorem exists_cutoffHeatParametrix_residual_le_mul_of_finrank_eq_two
           S ⊆ (B.fixed p).hom.source ∧ q ∈ (B.fixed p).dom ∩ (B.fixed p).inv ⁻¹' S) ∧
         ∃ C : ℝ, 0 ≤ C ∧ ∀ p ∈ closure U, ∀ t ∈ Ioc 0 T, ∀ q : M,
           |deriv (fun s => (B.fixed p).cutoffHeatParametrix χ 2 s q) t -
-            laplacian (LeviCivita g) g ((B.fixed p).cutoffHeatParametrix χ 2 t) q| ≤
+            laplacian (leviCivitaConnection g) g ((B.fixed p).cutoffHeatParametrix χ 2 t) q| ≤
               C * t := by
   have h := B.exists_cutoffHeatParametrix_residual_le_rpow 2 T
   simpa only [hn, Nat.cast_ofNat, show (2 : ℝ) - 2 / 2 = 1 by norm_num, Real.rpow_one] using h

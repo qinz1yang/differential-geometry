@@ -100,15 +100,15 @@ theorem laplacian_heatParametrix
     (hqB : q ∈ B.dom)
     (hqC : q ∈ (normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :
-    laplacian (LeviCivita g) g (heatParametrix g B N t) q =
+    laplacian (leviCivitaConnection g) g (heatParametrix g B N t) q =
       (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B q / (2 * t)) *
         ∑ k ∈ Finset.range (N + 1), t ^ k *
-          (laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) q -
+          (laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) q -
             g.inner q (gradientFun g (branchEnergy g B) q)
               (gradientFun g (heatParametrixCoefficient g p k) q) / t +
             (branchEnergy g B q / (2 * t ^ 2) -
-              laplacian (LeviCivita g) g (branchEnergy g B) q / (2 * t)) *
+              laplacian (leviCivitaConnection g) g (branchEnergy g B) q / (2 * t)) *
               heatParametrixCoefficient g p k q) := by
   let c : ℝ := (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2)
   let b : ℝ := -(2 * t)⁻¹
@@ -148,7 +148,7 @@ theorem laplacian_heatParametrix
     intro k _
     rw [show -(2 * t)⁻¹ * branchEnergy g B y = -branchEnergy g B y / (2 * t) by ring]
     ring
-  rw [heq, laplacian_finset_sum_at (LeviCivita g) g _
+  rw [heq, laplacian_finset_sum_at (leviCivitaConnection g) g _
     (fun k _ => hne (hF k)) (fun k _ => hmd (hF k)), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
@@ -164,27 +164,27 @@ theorem laplacian_heatParametrix
   have hinner_right (v w : TangentSpace I q) :
       J v (b • w) = b * J v w := by
     exact (J v).map_smul b w
-  have hbeΔ := laplacian_smul_at (LeviCivita g) g b (hne he) (hmd he)
-  change laplacian (LeviCivita g) g (fun y => b * e y) q =
-    b * laplacian (LeviCivita g) g e q at hbeΔ
+  have hbeΔ := laplacian_smul_at (leviCivitaConnection g) g b (hne he) (hmd he)
+  change laplacian (leviCivitaConnection g) g (fun y => b * e y) q =
+    b * laplacian (leviCivitaConnection g) g e q at hbeΔ
   have hbeGrad := gradientFun_const_smul g b (he.mdifferentiableAt (by norm_num))
   change gradientFun g (fun y => b * e y) q = b • gradientFun g e q at hbeGrad
-  have houter := laplacian_smul_at (LeviCivita g) g (c * t ^ k)
+  have houter := laplacian_smul_at (leviCivitaConnection g) g (c * t ^ k)
     (hne (hexp.mul (ha k))) (hmd (hexp.mul (ha k)))
-  change laplacian (LeviCivita g) g
+  change laplacian (leviCivitaConnection g) g
       ((c * t ^ k) • (fun y => Real.exp (b * e y) * a k y)) q =
-    (c * t ^ k) * laplacian (LeviCivita g) g
+    (c * t ^ k) * laplacian (leviCivitaConnection g) g
       (fun y => Real.exp (b * e y) * a k y) q at houter
-  rw [hkF, houter, laplacian_exp_mul (LeviCivita g) g hbe (ha k)]
+  rw [hkF, houter, laplacian_exp_mul (leviCivitaConnection g) g hbe (ha k)]
   rw [hbeΔ, hbeGrad]
   rw [hinner_left, hinner_right, hinner_left]
   rw [show J (gradientFun g e q) (gradientFun g e q) = 2 * e q from branchEnergy_eikonal B hqB]
   have hex : b * e q = -branchEnergy g B q / (2 * t) := by dsimp [b, e]; ring
   rw [hex]
   have hscalar := laplacian_heatParametrix_scalar t
-    (laplacian (LeviCivita g) g (a k) q)
+    (laplacian (leviCivitaConnection g) g (a k) q)
     (J (gradientFun g e q) (gradientFun g (a k) q))
-    (e q) (laplacian (LeviCivita g) g e q) (a k q) ht.ne'
+    (e q) (laplacian (leviCivitaConnection g) g e q) (a k q) ht.ne'
   refine (congrArg (fun z : ℝ => (c * t ^ k) *
     (Real.exp (-branchEnergy g B q / (2 * t)) * z)) hscalar).trans ?_
   dsimp only [c, e, a, J]
@@ -198,13 +198,13 @@ theorem heatParametrix_residual
     {t : ℝ} (ht : 0 < t) :
     let q := expMapIntrinsic g hEnorm p (show TangentSpace I p from x)
     deriv (fun s => heatParametrix g B N s q) t -
-        laplacian (LeviCivita g) g (heatParametrix g B N t) q =
+        laplacian (leviCivitaConnection g) g (heatParametrix g B N t) q =
       -(4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B q / (2 * t)) * t ^ N *
-        laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) q := by
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p N) q := by
   let q := expMapIntrinsic g hEnorm p (show TangentSpace I p from x)
   change deriv (fun s => heatParametrix g B N s q) t -
-    laplacian (LeviCivita g) g (heatParametrix g B N t) q = _
+    laplacian (leviCivitaConnection g) g (heatParametrix g B N t) q = _
   have ht0 : t ≠ 0 := ht.ne'
   have hqB : q ∈ B.dom := by
     rw [show q = B.hom x from B.hom_eq hB]
@@ -226,12 +226,12 @@ theorem heatParametrix_residual
     ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   let C : ℕ → ℝ := fun k => heatParametrixCoefficient g p k q
-  let L : ℕ → ℝ := fun k => laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) q
+  let L : ℕ → ℝ := fun k => laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) q
   let R : ℕ → ℝ := fun k => g.inner q (gradientFun g (branchEnergy g B) q)
     (gradientFun g (heatParametrixCoefficient g p k) q)
   let e := branchEnergy g B q
   let d : ℝ := Module.finrank ℝ E
-  let le := laplacian (LeviCivita g) g (branchEnergy g B) q
+  let le := laplacian (leviCivitaConnection g) g (branchEnergy g B) q
   have htransport (k : ℕ) : R k + ((k : ℝ) + (le - d) / 2) * C k =
       match k with | 0 => 0 | j + 1 => L j := by
     have hk : MDifferentiableAt I 𝓘(ℝ, ℝ) (heatParametrixCoefficient g p k) q :=

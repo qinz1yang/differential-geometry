@@ -26,7 +26,7 @@ def heatParametrixCoefficientInCoordinates (g : SmoothRiemannianMetric I M)
   | 0, q => (Real.sqrt (J (Ψ q)))⁻¹
   | k + 1, q => (Real.sqrt (J (Ψ q)))⁻¹ *
       radialIntegral k (fun v : E => Real.sqrt (J v) *
-        laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) (Ψ q)
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) (Ψ q)
 
 theorem heatParametrixCoefficientInCoordinates_comp_linearEquiv
     (g : SmoothRiemannianMetric I M) (Φ : E → M) (Ψ : M → E) (J : E → ℝ)
@@ -44,7 +44,7 @@ theorem heatParametrixCoefficientInCoordinates_comp_linearEquiv
         LinearEquiv.apply_symm_apply]
       congr 1
       exact (radialIntegral_comp_linear k (fun v => Real.sqrt (J v) *
-        laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v))
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v))
         L.toLinearMap (L.symm (Ψ q))).trans (congrArg _ (L.apply_symm_apply (Ψ q)))
 
 variable [I.Boundaryless] [T2Space M]
@@ -65,7 +65,7 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates
   | succ k ih =>
     have hΔ := contMDiffOn_laplacian_leviCivita g hV ih
     have hin : ContDiffOn ℝ ∞ (fun v => Real.sqrt (J v) *
-        laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) U :=
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) U :=
       hsqrt.mul (contMDiffOn_iff_contDiffOn.mp (hΔ.comp hΦ hΦV))
     have hrad := contDiffOn_radialIntegral (⊤ : ℕ∞) k hU hstar hin
     exact hinv.mul (hrad.contMDiffOn.comp hΨ hΨU)
@@ -90,14 +90,14 @@ theorem heatParametrixCoefficientInCoordinates_congrOn
     rw [hJeq (hΨU hq), hΨeq hq]
   | succ k ih =>
     have hΔ : EqOn
-        (laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ₁ Ψ₁ J₁ k))
-        (laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ₂ Ψ₂ J₂ k)) V := by
+        (laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ₁ Ψ₁ J₁ k))
+        (laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ₂ Ψ₂ J₂ k)) V := by
       intro q hq
       have heq : heatParametrixCoefficientInCoordinates g Φ₁ Ψ₁ J₁ k =ᶠ[nhds q]
           heatParametrixCoefficientInCoordinates g Φ₂ Ψ₂ J₂ k :=
         Filter.eventuallyEq_of_mem (hV.mem_nhds hq) ih
       have h₁ := (hs k q hq).contMDiffAt (hV.mem_nhds hq)
-      exact laplacian_congr_of_eventuallyEq (LeviCivita g) g h₁
+      exact laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g h₁
         (h₁.congr_of_eventuallyEq heq.symm) heq
     intro q hq
     simp only [heatParametrixCoefficientInCoordinates]
@@ -194,13 +194,13 @@ private theorem contMDiffOn_coefficient_succ_engine
     (hΨU : MapsTo (fun z : P × M => (z.1, Ψ z.1 z.2)) D (S ×ˢ U))
     (k : ℕ)
     (hDelta : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.LeviCivita g) g
+      (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.leviCivitaConnection g) g
         (heatParametrixCoefficientInCoordinates g (Φ z.1) (Ψ z.1) (J z.1) k) z.2) D) :
     ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
       (fun z : P × M => heatParametrixCoefficientInCoordinates g
         (Φ z.1) (Ψ z.1) (J z.1) (k + 1) z.2) D :=
   contMDiffOn_weighted_radial_integral_comp
-    (F := fun p q => Geometry.Operator.laplacian (Geometry.Connection.LeviCivita g) g
+    (F := fun p q => Geometry.Operator.laplacian (Geometry.Connection.leviCivitaConnection g) g
       (heatParametrixCoefficientInCoordinates g (Φ p) (Ψ p) (J p) k) q)
     hS hU hstar hΦ hΨ hJ hJpos hΦD hΨU k hDelta
 
@@ -231,7 +231,7 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates_prod
     let a : P → M → ℝ := fun p => heatParametrixCoefficientInCoordinates g (Φ p) (Ψ p) (J p) k
     have ha : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry a) D := ih
     have hDelta : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
-        (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.LeviCivita g) g
+        (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.leviCivitaConnection g) g
           (a z.1) z.2) D :=
       Geometry.Operator.contMDiffOn_laplacian_leviCivita_prod_of_isOpen
         (IP := IP) (I := I) (f := a) g hD ha

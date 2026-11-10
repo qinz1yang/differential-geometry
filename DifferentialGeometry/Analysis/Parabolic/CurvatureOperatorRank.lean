@@ -233,7 +233,7 @@ theorem curvatureOperator_finrank_range_le_at_later_time
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
@@ -294,7 +294,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
@@ -346,7 +346,7 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
@@ -429,7 +429,7 @@ theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
@@ -473,7 +473,7 @@ theorem curvatureOperator_kernel_parallel_at_positive_time
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
@@ -520,7 +520,7 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
@@ -588,7 +588,7 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)

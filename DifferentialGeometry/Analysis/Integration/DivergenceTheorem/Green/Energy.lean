@@ -32,7 +32,7 @@ theorem integral_normGradSqFun_eq_integral_neg_laplacian_mul
     (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (hsupport : HasCompactSupport u) :
     (∫ x, normGradSqFun (I := I) g u x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ∫ x, (-laplacian (I := I) (LeviCivita (I := I) g) g u x) * u x
+      ∫ x, (-laplacian (I := I) (leviCivitaConnection (I := I) g) g u x) * u x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
     (I := I) g hu hu hsupport
@@ -43,7 +43,7 @@ theorem integral_normGradSqFun_eq_integral_neg_laplacian_mul
   calc
     _ = -∫ x, u x * ΔG (I := I) g ⟨u, hu⟩ x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hgreen
-    _ = -∫ x, u x * laplacian (I := I) (LeviCivita (I := I) g) g u x
+    _ = -∫ x, u x * laplacian (I := I) (leviCivitaConnection (I := I) g) g u x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
       congr 1
       apply integral_congr_ae

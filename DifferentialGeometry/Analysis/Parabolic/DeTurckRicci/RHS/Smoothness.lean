@@ -65,18 +65,18 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
   have h_LCWop : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-        b ((LeviCivita (I := I) g).toFun (fun b : M => W b) b)) Set.univ :=
+        b ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b)) Set.univ :=
     LeviCivita_section_contMDiffOn_univ (I := I) g hW_smooth'
   have h_LCWS : ∀ k : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E
           (E := fun x : M => TangentSpace I x) b
-          ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S k b))) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S k b))) := by
     intro k b
     have hop_at : ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
         (fun b : M => TotalSpace.mk' (E →L[ℝ] E)
           (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-          b ((LeviCivita (I := I) g).toFun (fun b : M => W b) b)) b :=
+          b ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b)) b :=
       h_LCWop.contMDiffAt (Filter.univ_mem)
     have hSk_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E b ((S k) b : TangentSpace I b)) b := hSk_smooth k b
@@ -84,7 +84,7 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x)
       (b := fun b : M => b)
-      (ϕ := fun b => (LeviCivita (I := I) g).toFun (fun b : M => W b) b)
+      (ϕ := fun b => (leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b)
       (v := fun b => S k b)
       hop_at hSk_at
   have h_inner :
@@ -110,23 +110,23 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
     exact cotangentCov_pairing_contMDiff hgX hY
   have h_summand1 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => g.inner b
-        ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)) :=
+        ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)) :=
     h_inner (h_LCWS i) (hSk_smooth j)
   have h_summand2 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => g.inner b (S i b)
-        ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S j b))) :=
+        ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S j b))) :=
     h_inner (hSk_smooth i) (h_LCWS j)
   have h_sum_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M =>
-        g.inner b ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)
+        g.inner b ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)
         + g.inner b (S i b)
-            ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S j b))) :=
+            ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S j b))) :=
     h_summand1.add h_summand2
   have h_cartan_pair : ∀ b : M,
       lieDerivMetric (I := I) g W b (S i b) (S j b) =
-        g.inner b ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)
+        g.inner b ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)
         + g.inner b (S i b)
-            ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S j b)) := by
+            ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S j b)) := by
     intro b
     exact DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric
       (I := I) g W b (S i b) (S j b)
@@ -134,9 +134,9 @@ theorem lieDerivMetric_chart_basis_contMDiffOn
       (fun b : M => lieDerivMetric (I := I) g W b (S i b) (S j b)) := by
     have h_congr : (fun b : M => lieDerivMetric (I := I) g W b (S i b) (S j b)) =
         (fun b : M =>
-          g.inner b ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)
+          g.inner b ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S i b)) (S j b)
           + g.inner b (S i b)
-              ((LeviCivita (I := I) g).toFun (fun b : M => W b) b (S j b))) :=
+              ((leviCivitaConnection (I := I) g).toFun (fun b : M => W b) b (S j b))) :=
       funext h_cartan_pair
     rw [h_congr]; exact h_sum_smooth
   have h_pair_S_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞

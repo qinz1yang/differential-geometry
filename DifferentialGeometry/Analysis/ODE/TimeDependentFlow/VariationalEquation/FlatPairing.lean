@@ -29,7 +29,7 @@ def negCovariantSlotValue
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (x : M) (v : TangentSpace I x) : E :=
-  -(LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
+  -(leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
     (mfderiv I I (Φ_fam t : M → M) x v)
 
 def metricTransportResidual
@@ -89,9 +89,9 @@ theorem variational_flow_flat_pairing_hasDerivAt
   set Wflat : TangentSpace I α := T'w dΦw + P'w w with hWflat
   set Xα : E := chartESectionRepr (I := I) α (X : ∀ y : M, TangentSpace I y) α with hXα
   set nablaV : TangentSpace I α :=
-    (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦv with hnablaV
+    (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦv with hnablaV
   set nablaW : TangentSpace I α :=
-    (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦw with hnablaW
+    (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) α dΦw with hnablaW
   set Cv : TangentSpace I α := christoffelCorrection (I := I) g α α Xα dΦv with hCv
   set Cw : TangentSpace I α := christoffelCorrection (I := I) g α α Xα dΦw with hCw
   have hcorr_v' : Vflat = -nablaV + Cv := by

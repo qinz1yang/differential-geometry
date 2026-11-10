@@ -84,17 +84,17 @@ theorem heatParametrixCoefficientInCoordinates_eventuallyEq
   induction k with
   | zero => exact hw
   | succ k ih =>
-    have hΔ : laplacian (LeviCivita g) g
+    have hΔ : laplacian (leviCivitaConnection g) g
         (heatParametrixCoefficientInCoordinates g B.hom B.inv J k) =ᶠ[𝓝 p]
-        laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) := by
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) := by
       filter_upwards [ih.eventuallyEq_nhds, hV.mem_nhds hpV] with q hq hqV
       have hold := (contMDiffOn_heatParametrixCoefficient g p k q hqV).contMDiffAt
         (hV.mem_nhds hqV)
-      exact laplacian_congr_of_eventuallyEq (LeviCivita g) g
+      exact laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g
         (hold.congr_of_eventuallyEq hq) hold hq
-    have hi : (fun v => Real.sqrt (J v) * laplacian (LeviCivita g) g
+    have hi : (fun v => Real.sqrt (J v) * laplacian (leviCivitaConnection g) g
         (heatParametrixCoefficientInCoordinates g B.hom B.inv J k) (B.hom v)) =ᶠ[𝓝 (0 : E)]
-        fun v => Real.sqrt (normalJacobian g p v) * laplacian (LeviCivita g) g
+        fun v => Real.sqrt (normalJacobian g p v) * laplacian (leviCivitaConnection g) g
           (heatParametrixCoefficient g p k)
           (expMap g p ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm v)) := by
       filter_upwards [hJ, hΔ.comp_tendsto hforw, hexp] with v hj hd he

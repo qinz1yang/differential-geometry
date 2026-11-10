@@ -59,13 +59,17 @@ theorem chartLeviCivita_flat_add_christoffel
     (X : Π x : M, TangentSpace I x) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (hX : MDiffAt (T% X) x) (v : TangentSpace I x) :
-    (LeviCivita (I := I) g).toFun X x v
+    (leviCivitaConnection (I := I) g).toFun X x v
       = trivFromE (I := I) α x
           (fderiv ℝ (chartESectionRepr (I := I) α X ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v)
             + christoffelCorrection (I := I) g α x
                 (chartESectionRepr (I := I) α X x) v) := by
-  rw [LeviCivita_chart_apply (I := I) g α hx hX v]
+  have hchart :
+      (leviCivitaConnection (I := I) g).toFun X x v =
+        chartLeviCivita (I := I) g α X x v :=
+    LeviCivita_chart_apply (I := I) g α hx hX v
+  rw [hchart]
   rw [chartLeviCivita_apply (I := I) g α X hx v]
 
 omit [BoundarylessManifold I M] in
@@ -79,7 +83,7 @@ theorem chartLeviCivita_flat_eq_sub_christoffel
     trivFromE (I := I) α x
         (fderiv ℝ (chartESectionRepr (I := I) α X ∘ (extChartAt I α).symm)
           (extChartAt I α x) (trivToE (I := I) α x v))
-      = (LeviCivita (I := I) g).toFun X x v
+      = (leviCivitaConnection (I := I) g).toFun X x v
           - trivFromE (I := I) α x
               (christoffelCorrection (I := I) g α x
                 (chartESectionRepr (I := I) α X x) v) := by

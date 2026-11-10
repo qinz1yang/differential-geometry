@@ -79,7 +79,7 @@ theorem weak_maximum_principle_of_closed
   classical
   let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g
+      connection := fun _ => DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
       metricCompatible := fun _ =>
         DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
           (I := I) g }

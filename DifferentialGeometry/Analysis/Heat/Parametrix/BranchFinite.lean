@@ -44,8 +44,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem laplacian_const_mul_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {q : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f q) (c : ℝ) :
-    laplacian (LeviCivita g) g (fun y => c * f y) q = c * laplacian (LeviCivita g) g f q := by
-  exact laplacian_smul_at (LeviCivita g) g c
+    laplacian (leviCivitaConnection g) g (fun y => c * f y) q = c * laplacian (leviCivitaConnection g) g f q := by
+  exact laplacian_smul_at (leviCivitaConnection g) g c
     (((contMDiffAt_iff_contMDiffAt_nhds (by norm_num)).mp hf).mono
       fun y hy => hy.mdifferentiableAt (by norm_num))
     ((gradientFun_contMDiffAt_one g hf).mdifferentiableAt one_ne_zero)
@@ -122,12 +122,12 @@ private theorem laplacian_gaussian_mul
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {q : M} (hq : q ∈ B.dom)
     {f : M → ℝ} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f q) (c : ℝ) {t : ℝ} (ht : t ≠ 0) :
-    laplacian (LeviCivita g) g (fun y => c * (Real.exp (-branchEnergy g B y / (2 * t)) * f y)) q =
+    laplacian (leviCivitaConnection g) g (fun y => c * (Real.exp (-branchEnergy g B y / (2 * t)) * f y)) q =
       c * Real.exp (-branchEnergy g B q / (2 * t)) *
-        (laplacian (LeviCivita g) g f q -
+        (laplacian (leviCivitaConnection g) g f q -
           g.inner q (gradientFun g (branchEnergy g B) q) (gradientFun g f q) / t +
           (branchEnergy g B q / (2 * t ^ 2) -
-            laplacian (LeviCivita g) g (branchEnergy g B) q / (2 * t)) * f q) := by
+            laplacian (leviCivitaConnection g) g (branchEnergy g B) q / (2 * t)) * f q) := by
   let b : ℝ := -(2 * t)⁻¹
   have he : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (branchEnergy g B) q :=
     ((contMDiffOn_branchEnergy B q hq).contMDiffAt
@@ -142,7 +142,7 @@ private theorem laplacian_gaussian_mul
       (fun y => Real.exp (b * branchEnergy g B y) * f y) q :=
     (Real.contDiff_exp.contMDiff.contMDiffAt.comp q hb).mul hf
   rw [laplacian_const_mul_of_contMDiffAt g hprod c,
-    laplacian_exp_mul (LeviCivita g) g hb hf,
+    laplacian_exp_mul (leviCivitaConnection g) g hb hf,
     laplacian_const_mul_of_contMDiffAt g he b]
   have hg : gradientFun g (fun y => b * branchEnergy g B y) q =
       b • gradientFun g (branchEnergy g B) q :=
@@ -168,10 +168,10 @@ theorem heatParametrix_residual
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hsub : U ⊆ B.hom.source)
     (N : ℕ) {q : M} (hq : q ∈ B.dom ∩ B.inv ⁻¹' U) {t : ℝ} (ht : 0 < t) :
     deriv (fun s => B.heatParametrix N s q) t -
-        laplacian (LeviCivita g) g (B.heatParametrix N t) q =
+        laplacian (leviCivitaConnection g) g (B.heatParametrix N t) q =
       -(4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
         Real.exp (-branchEnergy g B q / (2 * t)) * t ^ N *
-        laplacian (LeviCivita g) g
+        laplacian (leviCivitaConnection g) g
           (heatParametrixCoefficientInCoordinates g B.hom B.inv
             (fun v => paramDensity g B.hom v / paramDensity g B.hom 0) N) q := by
   let a := heatParametrixCoefficientInCoordinates g B.hom B.inv
@@ -179,7 +179,7 @@ theorem heatParametrix_residual
   let e := branchEnergy g B
   let d : ℝ := Module.finrank ℝ E
   let c : ℝ := (4 * Real.pi * t) ^ (-d / 2)
-  let L : ℕ → ℝ := fun k => laplacian (LeviCivita g) g (a k) q
+  let L : ℕ → ℝ := fun k => laplacian (leviCivitaConnection g) g (a k) q
   let R : ℕ → ℝ := fun k => g.inner q (gradientFun g e q) (gradientFun g (a k) q)
   let F : ℕ → ℝ → M → ℝ := fun k s y =>
     (4 * Real.pi * s) ^ (-d / 2) * Real.exp (-e y / (2 * s)) * s ^ k * a k y
@@ -198,9 +198,9 @@ theorem heatParametrix_residual
       (c * Real.exp (-e q / (2 * t)) *
         ((e q / (2 * t ^ 2) - d / (2 * t)) * t ^ k + (k : ℝ) * t ^ (k - 1)) * a k q) t :=
     hasDerivAt_gaussian_power d (e q) (a k q) k ht
-  have hL (k : ℕ) : laplacian (LeviCivita g) g (F k t) q =
+  have hL (k : ℕ) : laplacian (leviCivitaConnection g) g (F k t) q =
       c * Real.exp (-e q / (2 * t)) * t ^ k *
-        (L k - R k / t + (e q / (2 * t ^ 2) - laplacian (LeviCivita g) g e q / (2 * t)) * a k q) := by
+        (L k - R k / t + (e q / (2 * t ^ 2) - laplacian (leviCivitaConnection g) g e q / (2 * t)) * a k q) := by
     have hfun : F k t = fun y => (c * t ^ k) * (Real.exp (-e y / (2 * t)) * a k y) := by
       funext y
       dsimp only [F, c]
@@ -209,7 +209,7 @@ theorem heatParametrix_residual
     dsimp only [L, R, e]
     ac_rfl
   have htransport (k : ℕ) : R k + ((k : ℝ) +
-      (laplacian (LeviCivita g) g e q - d) / 2) * a k q =
+      (laplacian (leviCivitaConnection g) g e q - d) / 2) * a k q =
       match k with | 0 => 0 | j + 1 => L j := by
     have hqexp : expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q) = q :=
       B.right_inv hq.1
@@ -226,7 +226,7 @@ theorem heatParametrix_residual
     rw [g.symm q (gradientFun g (a k) q) (gradientFun g e q)] at h
     exact h
   let P : ℕ → ℝ := fun k => match k with | 0 => 0 | j + 1 => t ^ j * L j
-  have hterm (k : ℕ) : deriv (fun s => F k s q) t - laplacian (LeviCivita g) g (F k t) q =
+  have hterm (k : ℕ) : deriv (fun s => F k s q) t - laplacian (leviCivitaConnection g) g (F k t) q =
       c * Real.exp (-e q / (2 * t)) * (P k - P (k + 1)) := by
     rw [(hD k).deriv, hL k]
     have hstep : t ^ k / t * (match k with | 0 => 0 | j + 1 => L j) = P k := by
@@ -240,7 +240,7 @@ theorem heatParametrix_residual
         simp only [Nat.add_sub_cancel, pow_succ, mul_div_assoc, div_self ht.ne', mul_one]
     rw [hp]
     rw [heatParametrix_residual_scalar c (Real.exp (-e q / (2 * t))) (e q) d
-      (laplacian (LeviCivita g) g e q) (a k q) (L k) (R k) (k : ℝ) (t ^ k) t,
+      (laplacian (leviCivitaConnection g) g e q) (a k q) (L k) (R k) (k : ℝ) (t ^ k) t,
       htransport k, hstep]
   have hsum (s : ℝ) : B.heatParametrix N s = fun y => ∑ k ∈ Finset.range (N + 1), F k s y := by
     funext y
@@ -260,7 +260,7 @@ theorem heatParametrix_residual
       simp only [Finset.sum_apply]
     rw [hfun] at hd
     exact hd
-  rw [htime, hderiv, hsum t, laplacian_finset_sum_at (LeviCivita g) g _
+  rw [htime, hderiv, hsum t, laplacian_finset_sum_at (leviCivitaConnection g) g _
     (fun k _ => ((contMDiffAt_iff_contMDiffAt_nhds (by norm_num)).mp (hF k)).mono
       fun y hy => hy.mdifferentiableAt (by norm_num))
     (fun k _ => (gradientFun_contMDiffAt_one g (hF k)).mdifferentiableAt one_ne_zero),

@@ -41,7 +41,7 @@ theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
           |heatParametrixCoefficientInCoordinates g (B.fixed z.1).hom (B.fixed z.1).inv
             (fun v => paramDensity g (B.fixed z.1).hom v /
               paramDensity g (B.fixed z.1).hom 0) k z.2| ≤ C ∧
-          |laplacian (LeviCivita g) g
+          |laplacian (leviCivitaConnection g) g
             (heatParametrixCoefficientInCoordinates g (B.fixed z.1).hom (B.fixed z.1).inv
               (fun v => paramDensity g (B.fixed z.1).hom v /
                 paramDensity g (B.fixed z.1).hom 0) k) z.2| ≤ C ∧
@@ -59,7 +59,7 @@ theorem exists_heatParametrixCoefficientInCoordinates_fixed_compact_bound
   let a : M → M → ℝ := fun p q => heatParametrixCoefficientInCoordinates g
     (B.fixed p).hom (B.fixed p).inv
     (fun v => paramDensity g (B.fixed p).hom v / paramDensity g (B.fixed p).hom 0) k q
-  let l : M × M → ℝ := fun z => laplacian (LeviCivita g) g (a z.1) z.2
+  let l : M × M → ℝ := fun z => laplacian (leviCivitaConnection g) g (a z.1) z.2
   let b : M × M → ℝ := fun z =>
     g.inner z.2 (gradientFun g χ z.2) (gradientFun g (a z.1) z.2)
   let d : M × M → ℝ := fun z =>

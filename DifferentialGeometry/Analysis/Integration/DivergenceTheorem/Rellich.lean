@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Integral.DivergenceTheorem
 
 open Bundle MeasureTheory
 open Geometry.Operator
-open Geometry.Connection (LeviCivita)
+open Geometry.Connection (leviCivitaConnection)
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff
 
@@ -32,33 +32,34 @@ theorem rellich_identity (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Rea
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     2 * (∫ x, ΔG g u x * tangentSectionAction X u x ∂riemannianVolumeMeasure (I := I) (M := M) g) =
       (∫ x, normGradSqFun g u x * divergenceG g X x ∂riemannianVolumeMeasure (I := I) (M := M) g) -
-        2 * (∫ x, g.inner x ((LeviCivita g) X x (gradG g u x)) (gradG g u x)
+        2 * (∫ x, g.inner x ((leviCivitaConnection g) X x (gradG g u x)) (gradG g u x)
           ∂riemannianVolumeMeasure (I := I) (M := M) g) := by
   let U := gradG g u
   let α := tangentSectionAction X u
   let S := normGradSqFun g u
-  let A := fun x => g.inner x ((LeviCivita g) X x (U x)) (U x)
+  let A := fun x => g.inner x ((leviCivitaConnection g) X x (U x)) (U x)
   have hα : ContMDiff I 𝓘(Real, Real) ∞ α := tangentSectionAction_contMDiff X u.contMDiff
   have hS : ContMDiff I 𝓘(Real, Real) ∞ S := normGradSqFun_contMDiff g u.contMDiff
   have hpoint (x : M) :
       2 * tangentSectionAction U α x = 2 * A x + tangentSectionAction X S x := by
-    have hmc : Geometry.Connection.IsMetricCompatible (LeviCivita g) g :=
+    have hmc : Geometry.Connection.IsMetricCompatible (leviCivitaConnection g) g :=
       Geometry.Connection.leviCivitaConnection_isMetricCompatible g
     have h₁ := hmc.apply (x := x) X.mdifferentiableAt U.mdifferentiableAt (U x)
     have h₂ := hmc.apply (x := x) U.mdifferentiableAt U.mdifferentiableAt (X x)
     have heq : α = fun y => g.inner y (X y) (U y) :=
       funext fun y => tangentSectionAction_eq_inner_grad_g g u X y
     change tangentSectionAction U (fun y => g.inner y (X y) (U y)) x =
-      A x + g.inner x (X x) ((LeviCivita g) U x (U x)) at h₁
+      A x + g.inner x (X x) ((leviCivitaConnection g) U x (U x)) at h₁
     rw [← heq] at h₁
     change tangentSectionAction X S x =
-      g.inner x ((LeviCivita g) U x (X x)) (U x) +
-        g.inner x (U x) ((LeviCivita g) U x (X x)) at h₂
-    have hh : g.inner x (X x) ((LeviCivita g) U x (U x)) =
-        g.inner x ((LeviCivita g) U x (X x)) (U x) := by
+      g.inner x ((leviCivitaConnection g) U x (X x)) (U x) +
+        g.inner x (U x) ((leviCivitaConnection g) U x (X x)) at h₂
+    have hh : g.inner x (X x) ((leviCivitaConnection g) U x (U x)) =
+        g.inner x ((leviCivitaConnection g) U x (X x)) (U x) := by
       rw [g.symm]
-      change g.inner x ((LeviCivita g) (fun y => gradFun g u y) x (U x)) (X x) =
-        g.inner x ((LeviCivita g) (fun y => gradFun g u y) x (X x)) (U x)
+      change g.inner x ((leviCivitaConnection g) (fun y => gradFun g u y) x (U x)) (X x) =
+        g.inner x ((leviCivitaConnection g) (fun y => gradFun g u y) x (X x)) (U x)
+      rw [← Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g]
       rw [← Geometry.Connection.hessFun_eq_cov_grad g u.contMDiff,
         ← Geometry.Connection.hessFun_eq_cov_grad g u.contMDiff]
       exact hessFun_symm_of_boundaryless g u.contMDiff x (U x) (X x)
@@ -106,7 +107,7 @@ theorem rellich_identity_of_conformal (g : SmoothRiemannianMetric I M)
         ∫ x, normGradSqFun g u x * divergenceG g X x
           ∂riemannianVolumeMeasure (I := I) (M := M) g := by
   have hpoint (x : M) :
-      g.inner x ((LeviCivita g) X x (gradG g u x)) (gradG g u x) =
+      g.inner x ((leviCivitaConnection g) X x (gradG g u x)) (gradG g u x) =
         (1 / Module.finrank Real E) * (normGradSqFun g u x * divergenceG g X x) := by
     have h := (Geometry.isConformalVectorField_iff_covariantDerivative_eq_divergence g X).mp
       hX x (gradG g u x) (gradG g u x)

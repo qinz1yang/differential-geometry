@@ -48,9 +48,9 @@ private theorem hom_exterior_pulled_leviCivita_initial_map_eq_zero
       (fun x => TotalSpace.mk' (G →L[ℝ] F) x (U x).toContinuousLinearMap))
     (heq : ∀ x, κ x = (U x).trans (ι x)) (k : ℕ) :
     let d := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv) hκ.clm_bundle_map
-      (LeviCivita g)
+      (leviCivitaConnection g)
     let c := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map
-      (LeviCivita g)
+      (leviCivitaConnection g)
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI : ∀ y, FiniteDimensional ℝ (W y) := fun y => VectorBundle.finiteDimensional ℝ G W y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
@@ -64,9 +64,9 @@ private theorem hom_exterior_pulled_leviCivita_initial_map_eq_zero
     homBundleCovariantDerivativeGen I M _ _ _ _ (d.exteriorPower k) (c.exteriorPower k)
       (fun y => exteriorPower.mapContinuousLinearMap k (U y).toContinuousLinearMap) = 0 := by
   let d := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv) hκ.clm_bundle_map
-    (LeviCivita g)
+    (leviCivitaConnection g)
   let c := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map
-    (LeviCivita g)
+    (leviCivitaConnection g)
   have hconn := pullback_leviCivita_conjugate g ι κ U hι hκ hU heq
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ : ∀ y, FiniteDimensional ℝ (W y) := fun y => VectorBundle.finiteDimensional ℝ G W y
@@ -157,6 +157,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle G W] [VectorBundle ℝ G W] [ContMDiffVectorBundle ∞ G W I]
   [IsContMDiffRiemannianBundle I ∞ G W]
 
+private local instance instContMDiffCovariantDerivativeLeviCivitaConnection
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
+    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] in
 private theorem pullback_leviCivita_contMDiff
     (g : SmoothRiemannianMetric I M)
@@ -164,14 +169,14 @@ private theorem pullback_leviCivita_contMDiff
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι x).toContinuousLinearMap)) :
     ContMDiffCovariantDerivative (pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita g)) ∞ := by
+      (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection g)) ∞ := by
   let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι y).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using
       hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
   exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (LeviCivita g)
+    (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (leviCivitaConnection g)
 
 private def metricCurvatureHeat
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -183,7 +188,7 @@ private def metricCurvatureHeat
     (x : M) : Prop :=
   let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
   let c := pullbackFiberwiseLinearEquiv (fun y => (ι t y).toLinearEquiv)
-    hι₁.clm_bundle_map (LeviCivita (g t))
+    hι₁.clm_bundle_map (leviCivitaConnection (g t))
   let hc := isMetricCompatible_pullback_leviCivita (g t) (ι t) hι₁ hιmetric
   letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
@@ -229,9 +234,9 @@ private theorem metric_curvature_heat_gauge_iff
   let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
   let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
   let c := pullbackFiberwiseLinearEquiv (fun y => (ι t y).toLinearEquiv)
-    hι₁.clm_bundle_map (LeviCivita (g t))
+    hι₁.clm_bundle_map (leviCivitaConnection (g t))
   let d := pullbackFiberwiseLinearEquiv (fun y => (κ t y).toLinearEquiv)
-    hκ₁.clm_bundle_map (LeviCivita (g t))
+    hκ₁.clm_bundle_map (leviCivitaConnection (g t))
   let hc := isMetricCompatible_pullback_leviCivita (g t) (ι t) hι₁ hιmetric
   let hd := isMetricCompatible_pullback_leviCivita (g t) (κ t) hκ₁ hκmetric
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
@@ -300,9 +305,9 @@ theorem hasDerivWithinAt_curvatureOperator_pullback_conjugate_iff
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
     let c := pullbackFiberwiseLinearEquiv (fun x => (ι t x).toLinearEquiv)
-      (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t))
+      (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t))
     let d := pullbackFiberwiseLinearEquiv (fun x => (κ t x).toLinearEquiv)
-      (hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t))
+      (hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t))
     let hc := isMetricCompatible_pullback_leviCivita (g t) (ι t)
       (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)) hιmetric
     let hd := isMetricCompatible_pullback_leviCivita (g t) (κ t)

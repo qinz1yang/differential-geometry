@@ -34,14 +34,14 @@ theorem trivFromE_innerCLM_eq_leviCivita_at_orbit
     (hα : α ∈ chartLeviCivitaGoodSet (I := I) α)
     (hX : MDiffAt (T% X) α) :
     trivFromE (I := I) α α (chartLeviCivitaInnerCLM (I := I) g α X α d)
-      = (LeviCivita (I := I) g) X α d := by
+      = (leviCivitaConnection (I := I) g) X α d := by
   have hchart :
       chartLeviCivita (I := I) g α X α d
         = trivFromE (I := I) α α (chartLeviCivitaInnerCLM (I := I) g α X α d) := by
     rw [chartLeviCivita_apply (I := I) g α X hα d]
     rw [chartLeviCivitaInnerCLM_apply (I := I) g α X α d]
   have hbundled :
-      (LeviCivita (I := I) g) X α d = chartLeviCivita (I := I) g α X α d :=
+      (leviCivitaConnection (I := I) g) X α d = chartLeviCivita (I := I) g α X α d :=
     LeviCivita_chart_apply (I := I) g α hα hX d
   rw [hbundled, hchart]
 
@@ -68,7 +68,7 @@ theorem rawVariationalIdentity_of_chartFlow_value
     (hagree : (fun s : ℝ => (mfderiv I I (Φ_fam s : M → M) x v : E))
       =ᶠ[𝓝 t] (fun s : ℝ => Q (Dchart s d)))
     (hQval : Q (Dchart' d)
-      = -(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      = -(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v)) :
     RawVariationalIdentity (I := I) g X Φ_fam t x v := by
   have h1 :=
@@ -93,7 +93,7 @@ theorem rawVariationalIdentity_of_chartFlow
         (chartLeviCivitaInnerCLM (I := I) g (Φ_fam t x)
           (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v))
-      = (LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      = (leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v))
     (hQinner : Q (Dchart' d)
       = -trivFromE (I := I) (Φ_fam t x) (Φ_fam t x)
@@ -102,7 +102,7 @@ theorem rawVariationalIdentity_of_chartFlow
             (mfderiv I I (Φ_fam t : M → M) x v))) :
     RawVariationalIdentity (I := I) g X Φ_fam t x v := by
   have hQval : Q (Dchart' d)
-      = -(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      = -(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v) := by
     rw [hQinner, hLC]
   exact rawVariationalIdentity_of_chartFlow_value (I := I) g X Φ_fam t x v Q d

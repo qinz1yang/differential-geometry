@@ -35,7 +35,7 @@ theorem leviCivita_orbit_value_eq
         (chartLeviCivitaInnerCLM (I := I) g (Φ_fam t x)
           (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v))
-      = (LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      = (leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v) := by
   have hα : (Φ_fam t x) ∈ chartLeviCivitaGoodSet (I := I) (Φ_fam t x) :=
     self_mem_chartLeviCivitaGoodSet (I := I) (Φ_fam t x)
@@ -59,7 +59,7 @@ theorem negCovariant_value_of_innerCLM_value
             (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
             (mfderiv I I (Φ_fam t : M → M) x v))) :
     val
-      = -(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      = -(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
           (mfderiv I I (Φ_fam t : M → M) x v) := by
   rw [hQinner, leviCivita_orbit_value_eq (I := I) g X Φ_fam t x v]
 

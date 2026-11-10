@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem continuousOn_heatParametrixCoefficient_source
     (g : SmoothRiemannianMetric I M) (p : M) (k : ℕ) :
     ContinuousOn (fun v : E => Real.sqrt (normalJacobian g p v) *
-      laplacian (LeviCivita g) g (heatParametrixCoefficient g p k)
+      laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k)
         (expMap g p ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm v)))
       (Metric.ball (0 : E) (expMapC2Radius g p)) := by
   let U := Metric.ball (0 : E) (expMapC2Radius g p)
@@ -70,7 +70,7 @@ theorem hasDerivAt_heatParametrixCoefficient_zero_intrinsicGeodesic
     (hx : ‖x‖ < expMapC2Radius g p) (hB : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => heatParametrixCoefficient g p 0
         (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
-      ((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
+      ((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         heatParametrixCoefficient g p 0
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) 1 := by
@@ -81,6 +81,7 @@ theorem hasDerivAt_heatParametrixCoefficient_zero_intrinsicGeodesic
     rw [expMapIntrinsic_def]
     exact hc
   have hd := hasDerivAt_normalJacobian_inv_sqrt_intrinsicGeodesic B hx hB
+  simp only [LeviCivita_eq_leviCivitaConnection] at hd
   simpa only [heatParametrixCoefficient_zero, hq] using hd
 
 theorem hasDerivAt_heatParametrixCoefficient_succ_intrinsicGeodesic
@@ -89,14 +90,14 @@ theorem hasDerivAt_heatParametrixCoefficient_succ_intrinsicGeodesic
     (hx : ‖x‖ < expMapC2Radius g p) (hB : x ∈ B.hom.source) :
     HasDerivAt (fun t : ℝ => heatParametrixCoefficient g p (k + 1)
         (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t))
-      (((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
+      (((Module.finrank ℝ E - laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 - (k + 1 : ℝ)) *
         heatParametrixCoefficient g p (k + 1)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) +
-        laplacian (LeviCivita g) g (heatParametrixCoefficient g p k)
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) 1 := by
   let Q := fun v : E => Real.sqrt (normalJacobian g p v) *
-    laplacian (LeviCivita g) g (heatParametrixCoefficient g p k)
+    laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k)
       (expMap g p ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm v))
   have hstar : StarConvex ℝ (0 : E) (Metric.ball 0 (expMapC2Radius g p)) :=
     (convex_ball (0 : E) (expMapC2Radius g p)).starConvex
@@ -104,6 +105,7 @@ theorem hasDerivAt_heatParametrixCoefficient_succ_intrinsicGeodesic
   have hI := hasDerivAt_radialIntegral_smul k Metric.isOpen_ball hstar
     (continuousOn_heatParametrixCoefficient_source g p k) (by simpa using hx)
   have h0 := hasDerivAt_normalJacobian_inv_sqrt_radial_one B hx hB
+  simp only [LeviCivita_eq_leviCivitaConnection] at h0
   have hd := h0.mul hI
   have hechart := normalChartAt_intrinsicGeodesic_eventuallyEq g hEnorm p x
     (t := 1) (by simpa only [one_smul] using hx)
@@ -135,14 +137,14 @@ theorem heatParametrixCoefficient_transport
     (hx : ‖x‖ < expMapC2Radius g p) (hB : x ∈ B.hom.source) :
     deriv (fun t : ℝ => heatParametrixCoefficient g p k
         (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x) t)) 1 +
-      ((k : ℝ) + (laplacian (LeviCivita g) g (branchEnergy g B)
+      ((k : ℝ) + (laplacian (leviCivitaConnection g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) / 2) *
         heatParametrixCoefficient g p k
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) =
       match k with
       | 0 => 0
-      | j + 1 => laplacian (LeviCivita g) g (heatParametrixCoefficient g p j)
+      | j + 1 => laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p j)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) := by
   cases k with
   | zero =>

@@ -106,7 +106,7 @@ def RawVariationalIdentity
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
     (t : ℝ) (x : M) (v : TangentSpace I x) : Prop :=
   HasDerivAt (fun s : ℝ => (mfderiv I I (Φ_fam s : M → M) x v : E))
-    (-(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+    (-(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)) t
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -128,18 +128,18 @@ theorem hasDerivAt_metric_inner_of_rawVariationalIdentity
   set y := Φ_fam t x with hy
   set dΦv : E := mfderiv I I (Φ_fam t : M → M) x v with hdΦv
   set dΦw : E := mfderiv I I (Φ_fam t : M → M) x w with hdΦw
-  set Vraw : E := -(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) y dΦv with hVraw
-  set Wraw : E := -(LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) y dΦw with hWraw
+  set Vraw : E := -(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) y dΦv with hVraw
+  set Wraw : E := -(leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) y dΦw with hWraw
   have h_A := variational_flow_inner_slot1_derivative (I := I) g Φ_fam t x v w Vraw hv_raw
   have h_B := variational_flow_inner_slot2_derivative (I := I) g Φ_fam t x v w Wraw hw_raw
   have h_total := variational_flow_inner_total_derivative (I := I) g Φ_fam t x v w
     Vraw Wraw hv_raw hw_raw
   have h_A_value : g.inner y Vraw dΦw
-      = -g.inner y ((LeviCivita (I := I) g)
+      = -g.inner y ((leviCivitaConnection (I := I) g)
           (X : ∀ x : M, TangentSpace I x) y dΦv) dΦw := by
     rw [hVraw, map_neg, neg_apply]
   have h_B_value : g.inner y dΦv Wraw
-      = -g.inner y dΦv ((LeviCivita (I := I) g)
+      = -g.inner y dΦv ((leviCivitaConnection (I := I) g)
           (X : ∀ x : M, TangentSpace I x) y dΦw) := by
     rw [hWraw, map_neg]
   exact hasDerivAt_pushforward_pairing_eq_neg_lieDerivMetric (I := I) g X Φ_fam t x v w

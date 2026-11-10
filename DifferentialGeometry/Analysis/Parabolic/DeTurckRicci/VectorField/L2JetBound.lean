@@ -37,6 +37,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+private local instance instContMDiffCovariantDerivativeLeviCivitaConnection
+    (g : SmoothRiemannianMetric I M) :
+    (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 private def tangentModel {n : ℕ} (x : M) (v : Fin n → TangentSpace I x) : Fin n → E :=
   fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)
 
@@ -272,7 +277,7 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
     (hV : TensorSectionMDiffAt (I := I) 1 V x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
     Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀) V x v)
+        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀) V x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           (fun i => Fin.elim0 i)) =
       directionalDeriv (I := I)
@@ -282,13 +287,14 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
                 (fun i => Fin.elim0 i))) x v
         - Tensor0SSpace.toModel (V x)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v))
+                ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v))
               (fun i => Fin.elim0 i)) := by
   classical
   have hpeel := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 0 V hV Y v (fun i => Fin.elim0 i)
+  simp only [LeviCivita_eq_leviCivitaConnection] at hpeel
   have hbase : Tensor0SSpace.toModel
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)
+      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
         (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
       (fun i => Fin.elim0 i) =
       directionalDeriv (I := I)
@@ -296,8 +302,10 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
           Tensor0SSpace.toModel (V b)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
               (fun i => Fin.elim0 i))) x v := by
-    rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
-      (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) x v]
+    have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
+      (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) x v
+    simp only [LeviCivita_eq_leviCivitaConnection] at hzero
+    rw [hzero]
     have hfun : Tensor0SNabla.scalarFn I M
         (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) =
         (fun b : M =>
@@ -365,7 +373,7 @@ private lemma wAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I
     unitModel (I := I) (M := M) g₀ 2 (deTurckVectorFieldCovariantDerivativeEndomorphismBilinCovGradTerm (I := I) (M := M) g₀ g₁ g_bg)
       x (tangentModel x ![u, w]) =
       g₀.inner x
-        ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) u := by
+        ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) u := by
   classical
   obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x u
@@ -408,8 +416,10 @@ private lemma wAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I
     funext k
     refine Fin.cases ?_ (fun j => j.elim0) k
     rw [hYx]; rfl]
-  rw [tensor0SCovariantDerivative01_consEval_leibnizDefect (I := I) (M := M) g₀
-    (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)) hV Y w]
+  have hdefect := tensor0SCovariantDerivative01_consEval_leibnizDefect (I := I) (M := M) g₀
+    (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)) hV Y w
+  simp only [← LeviCivita_eq_leviCivitaConnection] at hdefect
+  rw [hdefect]
   have hscal : (fun b : M =>
       Tensor0SSpace.toModel
         (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg) b)
@@ -423,13 +433,14 @@ private lemma wAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I
     (V := deTurckVFRaw (I := I) (M := M) g₁ g_bg) (W := fun b => Y b)
     (wVF_contMDiff (I := I) (M := M) g₁ g_bg) Y.contMDiff (x := x) w
   rw [hlei]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g₀]
   rw [show Tensor0SSpace.toModel
       (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg) x)
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x w))
+          ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x w))
         (fun i => Fin.elim0 i)) =
       g₀.inner x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x)
-        ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x w) from
+        ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x w) from
     unitEvalSection_wOmega_toModel (I := I) (M := M) g₀ g₁ g_bg x _]
   rw [hYx]
   ring
@@ -509,7 +520,7 @@ omit [SigmaCompactSpace M] in
 private lemma wEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (w : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w =
-      (LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w +
+      (leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w +
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) w := by
   have hW : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
@@ -517,8 +528,9 @@ private lemma wEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ g_bg : Smoot
     ((wVF_contMDiff (I := I) (M := M) g₁ g_bg) x).mdifferentiableAt (by simp)
   have hcd := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀
     (σ := deTurckVFRaw (I := I) (M := M) g₁ g_bg) (x := x) hW w
+  simp only [LeviCivita_eq_leviCivitaConnection] at hcd
   have hEndo : deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w =
-      (LeviCivita (I := I) g₁).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w := rfl
+      (leviCivitaConnection (I := I) g₁).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w := rfl
   rw [hEndo, hcd]
   abel
 
@@ -594,21 +606,21 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise
     deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x
       (inverseMetricSharpFib (I := I) g₀ x om) w]
   rw [show cotangentToDual (I := I) om
-        ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w +
+        ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w +
           RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) w) =
       cotangentToDual (I := I) om
-          ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) +
+          ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) +
         cotangentToDual (I := I) om
           (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) w)
             from by
     rw [← cotangentToDualLinear_apply, map_add]]
   rw [show cotangentToDual (I := I) om
-        ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) =
+        ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) =
       g₀.inner x (inverseMetricSharpFib (I := I) g₀ x om)
-        ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) from by
+        ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w) from by
     rw [← cotangentToDualLinear_apply]
     exact (inverseMetricSharpFib_inner (I := I) g₀ x om
-      ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w)).symm]
+      ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w)).symm]
   rw [show cotangentToDual (I := I) om
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) w) =
       g₀.inner x (inverseMetricSharpFib (I := I) g₀ x om)
@@ -617,7 +629,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise
     exact (inverseMetricSharpFib_inner (I := I) g₀ x om
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) w)).symm]
   rw [g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om)
-    ((LeviCivita (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w),
+    ((leviCivitaConnection (I := I) g₀).toFun (deTurckVFRaw (I := I) (M := M) g₁ g_bg) x w),
     g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om)
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (deTurckVFRaw (I := I) (M := M) g₁ g_bg x) w)]
 

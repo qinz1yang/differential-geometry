@@ -34,11 +34,12 @@ theorem neg_lieDerivMetric_eq_neg_killing_sum
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (y : M) (p q : TangentSpace I y) :
     -lieDerivMetric (I := I) g X y p q =
-      (-g.inner y ((LeviCivita (I := I) g)
+      (-g.inner y ((leviCivitaConnection (I := I) g)
           (X : ∀ x : M, TangentSpace I x) y p) q)
-      + (-g.inner y p ((LeviCivita (I := I) g)
+      + (-g.inner y p ((leviCivitaConnection (I := I) g)
           (X : ∀ x : M, TangentSpace I x) y q)) := by
   rw [cartan_formula_for_lie_deriv_metric (I := I) g X y p q]
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -48,9 +49,9 @@ theorem lie_deriv_metric_neg_eq_pushforward_variation_sum
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (y : M) (p q : TangentSpace I y)
     (A' B' : ℝ)
-    (h_A_value : A' = -g.inner y ((LeviCivita (I := I) g)
+    (h_A_value : A' = -g.inner y ((leviCivitaConnection (I := I) g)
         (X : ∀ x : M, TangentSpace I x) y p) q)
-    (h_B_value : B' = -g.inner y p ((LeviCivita (I := I) g)
+    (h_B_value : B' = -g.inner y p ((leviCivitaConnection (I := I) g)
         (X : ∀ x : M, TangentSpace I x) y q)) :
     A' + B' = -lieDerivMetric (I := I) g X y p q := by
   rw [h_A_value, h_B_value]
@@ -74,9 +75,9 @@ theorem cartan_cancellation_value_identity
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (y : M) (p q : TangentSpace I y)
     (A' B' Lpush : ℝ)
-    (h_A_value : A' = -g.inner y ((LeviCivita (I := I) g)
+    (h_A_value : A' = -g.inner y ((leviCivitaConnection (I := I) g)
         (X : ∀ x : M, TangentSpace I x) y p) q)
-    (h_B_value : B' = -g.inner y p ((LeviCivita (I := I) g)
+    (h_B_value : B' = -g.inner y p ((leviCivitaConnection (I := I) g)
         (X : ∀ x : M, TangentSpace I x) y q))
     (h_sum : Lpush = A' + B') :
     Lpush = -lieDerivMetric (I := I) g X y p q :=
@@ -104,12 +105,12 @@ theorem hasDerivAt_pushforward_pairing_eq_neg_lieDerivMetric
         (mfderiv I I (Φ_fam s : M → M) x w))
       B' t)
     (h_A_value : A' = -g.inner (Φ_fam t x)
-      ((LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      ((leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x v))
       (mfderiv I I (Φ_fam t : M → M) x w))
     (h_B_value : B' = -g.inner (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)
-      ((LeviCivita (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
+      ((leviCivitaConnection (I := I) g) (X : ∀ x : M, TangentSpace I x) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x w)))
     (h_total : HasDerivAt
       (fun s : ℝ => g.inner (Φ_fam t x)
@@ -145,14 +146,14 @@ theorem deTurck_pullback_cartan_cancellation
     (v w : TangentSpace I x)
     (A' B' Lpush : ℝ)
     (h_A_value : A' = -(g_DT t).inner (Φ_fam t x)
-      ((LeviCivita (I := I) (g_DT t))
+      ((leviCivitaConnection (I := I) (g_DT t))
         (deTurckVF (I := I) (g_DT t) g_bg :
             ∀ x : M, TangentSpace I x) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x v))
       (mfderiv I I (Φ_fam t : M → M) x w))
     (h_B_value : B' = -(g_DT t).inner (Φ_fam t x)
       (mfderiv I I (Φ_fam t : M → M) x v)
-      ((LeviCivita (I := I) (g_DT t))
+      ((leviCivitaConnection (I := I) (g_DT t))
         (deTurckVF (I := I) (g_DT t) g_bg :
             ∀ x : M, TangentSpace I x) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x w)))

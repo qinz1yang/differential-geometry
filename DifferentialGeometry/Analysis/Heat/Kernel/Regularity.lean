@@ -43,7 +43,7 @@ namespace DifferentialGeometry.Analysis.HeatEquation
 open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection (LeviCivita LeviCivita_eq_leviCivitaConnection)
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection LeviCivita_eq_leviCivitaConnection)
 open DifferentialGeometry.Geometry.Curvature (laplacianAt RealTimeInterval stationaryMetricFamily)
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -105,7 +105,7 @@ theorem heatKernel_right_contMDiff (g : SmoothRiemannianMetric I M)
 theorem heatKernel_hasDerivAt (g : SmoothRiemannianMetric I M)
     {t : Real} (ht : 0 < t) (x y : M) :
     HasDerivAt (fun s => heatKernel g s x y)
-      (laplacian (LeviCivita g) g (fun z => heatKernel g t z y) x) t := by
+      (laplacian (leviCivitaConnection g) g (fun z => heatKernel g t z y) x) t := by
   obtain ⟨u₀, heq⟩ := exists_heatKernel_eq_scalarHeatFlow g (half_pos ht) y
   have hab : t / 4 < t + 1 := by linarith
   have hu := scalarHeatFlow_isHeatOnStationary g u₀ hab (by linarith : 0 < t / 4)

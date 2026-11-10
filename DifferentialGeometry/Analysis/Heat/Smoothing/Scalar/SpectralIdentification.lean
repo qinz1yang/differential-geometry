@@ -234,7 +234,7 @@ omit [SigmaCompactSpace M] [CompactSpace M] in
 private lemma rawLapSection_eq_toRS0 (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) :
     rawTensorConnLap g 0 0 (fun y : M => S.toSection y) x =
-      ((Tensor0SNabla.tensor0Iso I M x).symm (laplacian (LeviCivita g) g
+      ((Tensor0SNabla.tensor0Iso I M x).symm (laplacian (leviCivitaConnection g) g
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)).toTensorRSSpace := by
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) :=
     TensorRSField.scalar0_smooth (n := (∞ : WithTop ℕ∞)) S.toSection
@@ -246,7 +246,7 @@ private lemma rawLapSection_eq_toRS0 (g : SmoothRiemannianMetric I M)
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
 private lemma laplacian_scalar0_smooth (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (laplacian (I := I) (LeviCivita (I := I) g) g
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (laplacian (I := I) (leviCivitaConnection (I := I) g) g
       (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection)) := by
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) :=
     TensorRSField.scalar0_smooth (n := (∞ : WithTop ℕ∞)) S.toSection
@@ -271,16 +271,16 @@ theorem scalar0_rawLap_eq_scalarLap
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0) (x : M) :
     TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
         (rawTensorConnLapSmooth g 0 0 S).toSection x =
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) x := by
   change Tensor0SField.toScalarField ∞ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞))
         (rawTensorConnLapSmooth g 0 0 S).toSection) x =
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
       (Tensor0SField.toScalarField ∞ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection)) x
   have hpt : (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞))
         (rawTensorConnLapSmooth g 0 0 S).toSection) x =
       Tensor0SField.fromScalarField ∞
-        (laplacian (I := I) (LeviCivita (I := I) g) g
+        (laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection))
         (laplacian_scalar0_smooth (I := I) (M := M) g S) x := by
     rw [TensorRSField.rs0_apply]
@@ -299,13 +299,13 @@ theorem scalar0_rawLap_eq_scalarLap
     apply (Tensor0SNabla.tensor0Iso I M x).injective
     rw [ContinuousLinearEquiv.apply_symm_apply]
     exact tensor0Iso_fromScalarField
-      (laplacian (I := I) (LeviCivita (I := I) g) g
+      (laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection))
       (laplacian_scalar0_smooth (I := I) (M := M) g S) x
   rw [show Tensor0SField.toScalarField ∞ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞))
         (rawTensorConnLapSmooth g 0 0 S).toSection) x =
       Tensor0SField.toScalarField ∞ (Tensor0SField.fromScalarField ∞
-        (laplacian (I := I) (LeviCivita (I := I) g) g
+        (laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection))
         (laplacian_scalar0_smooth (I := I) (M := M) g S)) x by
     unfold Tensor0SField.toScalarField
@@ -315,7 +315,7 @@ theorem scalar0_rawLap_eq_scalarLap
 
 theorem scalarEigen00_laplacian_eq
     (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
           (eigenvectorSmooth g 0 0 i).toSection) x =
       - TensorEigenIdx.lambda (I := I) (M := M) i *

@@ -151,7 +151,7 @@ theorem leviCivita_flowerScalepoint_eq_chartFderiv_add_corrections
     (hCdiff : DifferentiableAt ℝ
       (fun z => chartMovingTriv (I := I) (Φ_fam t x) z)
       (extChartAt I (Φ_fam t x) (Φ_fam t x))) :
-    (LeviCivita (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
+    (leviCivitaConnection (I := I) g) (X : ∀ y : M, TangentSpace I y) (Φ_fam t x)
         (mfderiv I I (Φ_fam t : M → M) x u)
       = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (Φ_fam t x)).symm
           ((fderiv ℝ (chartRawRepr (I := I) (Φ_fam t x)
