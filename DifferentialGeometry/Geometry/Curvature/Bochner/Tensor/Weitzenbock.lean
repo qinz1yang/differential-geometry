@@ -28,6 +28,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -40,7 +42,7 @@ theorem riemannSec_tensorCov_baseSlot_eval
         (E := fun z : M => Tensor0SSpace s I z) b (A b)))
     (x : M) (u : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
-        (riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (fun b => X b) (fun b => W b) A x) u =
       - ∑ k : Fin s,
           Tensor0SSpace.eval (A x)
@@ -52,7 +54,7 @@ omit [SigmaCompactSpace M] in
 theorem smoothOrthoFrame_riemannOp_trace_eq_ricci
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
           (smoothOrthoFrame (I := I) g x i x) v w)
           (smoothOrthoFrame (I := I) g x i x) =
       ricciTensor (I := I) g x v w :=

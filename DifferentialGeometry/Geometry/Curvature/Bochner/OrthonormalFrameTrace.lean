@@ -30,6 +30,11 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 section OrthonormalFrameTrace
 
 variable (g : SmoothRiemannianMetric I M) (x : M)
@@ -544,12 +549,12 @@ variable (g : SmoothRiemannianMetric I M) (x : M)
 private def riemannCurvatureEndo
     (v w : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x where
-  toFun Z := riemannOp (LeviCivita (I := I) g) x Z v w
+  toFun Z := riemannOp (leviCivitaConnection (I := I) g) x Z v w
   map_add' Z Z' := by
-    have h := (riemannOp (LeviCivita (I := I) g) x).map_add Z Z'
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x).map_add Z Z'
     simp
   map_smul' c Z := by
-    have h := (riemannOp (LeviCivita (I := I) g) x).map_smul c Z
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x).map_smul c Z
     simp
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -557,7 +562,7 @@ omit [SigmaCompactSpace M] in
 @[simp] private lemma riemannCurvatureEndo_apply
     (v w Z : TangentSpace I x) :
     riemannCurvatureEndo (I := I) g x v w Z =
-      riemannOp (LeviCivita (I := I) g) x Z v w := rfl
+      riemannOp (leviCivitaConnection (I := I) g) x Z v w := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -568,7 +573,7 @@ theorem ricciTensor_eq_orthonormal_trace
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     ricciTensor (I := I) g x v w =
       ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) v w) (B i) := by
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w) (B i) := by
   classical
   have hRic : ricciTensor (I := I) g x v w =
       LinearMap.trace ℝ (TangentSpace I x)
@@ -588,7 +593,7 @@ theorem heart_curvature_orthonormal_sum_eq_ricci
     {f : M → ℝ} (x : M)
     (w : TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
         (smoothOrthoFrame (I := I) g x i x) w (gradFun (I := I) g f x))
         (smoothOrthoFrame (I := I) g x i x) =
       ricciTensor (I := I) g x (gradFun (I := I) g f x) w := by
@@ -609,11 +614,11 @@ omit [SigmaCompactSpace M] in
 theorem smoothOrthoFrame_cov_skew
     (i j : Fin (Module.finrank ℝ E))
     (v : TangentSpace I x) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
         (smoothOrthoFrame (I := I) g x i) x v)
         (smoothOrthoFrame (I := I) g x j x) =
       - g.inner x (smoothOrthoFrame (I := I) g x i x)
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (smoothOrthoFrame (I := I) g x j) x v) := by
   classical
   have hBi := DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i

@@ -646,7 +646,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem tensor02Cov_metric_zero
     (g : SmoothRiemannianMetric I M) (x : M) (v y z : TangentSpace I x) :
-    ((tensor02Cov (LeviCivita (I := I) g)).toFun (metricTensor02 (I := I) g) x v) y z = 0 := by
+    ((tensor02Cov (leviCivitaConnection (I := I) g)).toFun (metricTensor02 (I := I) g) x v) y z = 0 := by
   classical
   set Y : Π x : M, TangentSpace I x := FiberBundle.extend E y
   set Z : Π x : M, TangentSpace I x := FiberBundle.extend E z
@@ -658,20 +658,21 @@ theorem tensor02Cov_metric_zero
   have hT : MDiffAtTensor02 (metricTensor02 (I := I) g) x :=
     metricTensor02_mdiff (I := I) g x
   have hpair :=
-    tensor02Cov_pairing (LeviCivita (I := I) g) hT hY hZ v
+    tensor02Cov_pairing (leviCivitaConnection (I := I) g) hT hY hZ v
   have hpair_eq : (fun b : M => (metricTensor02 (I := I) g) b (Y b) (Z b)) =
       (fun b : M => g.inner b (Y b) (Z b)) := by
     funext b; rfl
   rw [hpair_eq] at hpair
   have hMC :=
     (LeviCivita_isMetricCompatible (I := I) g) hY hZ (Set.mem_univ x) v
+  rw [LeviCivita_eq_leviCivitaConnection] at hMC
   have hext_eq : mvfderiv (I := I) (fun b => g.inner b (Y b) (Z b)) x v =
       (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (Y b) (Z b)) x) v := rfl
   rw [hext_eq] at hpair
-  have h_match_one : (metricTensor02 (I := I) g) x ((LeviCivita (I := I) g).toFun Y x v) (Z x) =
-      g.inner x ((LeviCivita (I := I) g).toFun Y x v) (Z x) := rfl
-  have h_match_two : (metricTensor02 (I := I) g) x (Y x) ((LeviCivita (I := I) g).toFun Z x v) =
-      g.inner x (Y x) ((LeviCivita (I := I) g).toFun Z x v) := rfl
+  have h_match_one : (metricTensor02 (I := I) g) x ((leviCivitaConnection (I := I) g).toFun Y x v) (Z x) =
+      g.inner x ((leviCivitaConnection (I := I) g).toFun Y x v) (Z x) := rfl
+  have h_match_two : (metricTensor02 (I := I) g) x (Y x) ((leviCivitaConnection (I := I) g).toFun Z x v) =
+      g.inner x (Y x) ((leviCivitaConnection (I := I) g).toFun Z x v) := rfl
   rw [h_match_one, h_match_two] at hpair
   have heq := hpair.symm.trans hMC
   linear_combination heq
@@ -679,14 +680,14 @@ theorem tensor02Cov_metric_zero
 def abstractHessian
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
     Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  fun x => (cotangentCov (LeviCivita (I := I) g)).toFun (mvfderiv (I := I) f) x
+  fun x => (cotangentCov (leviCivitaConnection (I := I) g)).toFun (mvfderiv (I := I) f) x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
 @[simp] lemma abstractHessian_apply
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) (v w : TangentSpace I x) :
     abstractHessian (I := I) g f x v w =
-      ((cotangentCov (LeviCivita (I := I) g)).toFun
+      ((cotangentCov (leviCivitaConnection (I := I) g)).toFun
         (mvfderiv (I := I) f) x v) w := rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -873,11 +874,11 @@ theorem abstractHessian_symm
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (v w : TangentSpace I x) :
     abstractHessian (I := I) g f x v w = abstractHessian (I := I) g f x w v := by
-  have htf : IsTorsionFree (I := I) (LeviCivita (I := I) g) :=
+  have htf : IsTorsionFree (I := I) (leviCivitaConnection (I := I) g) :=
     leviCivitaConnection_isTorsionFree (I := I) g
   have hx_int : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
     (I.isInteriorPoint_iff (x := x)).mp BoundarylessManifold.isInteriorPoint
-  have h := hessian_symm_of_torsionFree_at (I := I) (LeviCivita (I := I) g) htf hf hx_int v w
+  have h := hessian_symm_of_torsionFree_at (I := I) (leviCivitaConnection (I := I) g) htf hf hx_int v w
   simpa [abstractHessian] using h
 
 end Connection

@@ -837,7 +837,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
           laplacian (I := I) (metricCov (I := I) (M := M) g) g f x := by
         simpa only [Hess, scalarLapTraceAt_eq_pair] using htrace.symm
       _ = ΔG (I := I) g ⟨_, hf⟩ x := by
-        simpa only [metricCov, LeviCivita] using
+        simpa only [metricCov, LeviCivita_eq_leviCivitaConnection] using
           (laplacian_levi_eq (I := I) g hf x)
       _ = L x := rfl
   have hRtrace (x : M) :

@@ -26,6 +26,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem covGrad_toSection_apply_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -35,7 +40,7 @@ theorem covGrad_toSection_apply_congr_of_eventuallyEq
       (covGrad (I := I) (M := M) g r s W₂).toSection x := by
   rw [covGrad_toSection_apply, covGrad_toSection_apply]
   refine congrArg (covGradBundleEquiv (I := I) (M := M) r s x) ?_
-  exact (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  exact (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (σ := fun y : M => W₁.toSection y) (σ' := fun y : M => W₂.toSection y) (x := x)
     (W₁.toSection.contMDiff.mdifferentiableAt (by simp))
     (W₂.toSection.contMDiff.mdifferentiableAt (by simp)) Filter.univ_mem

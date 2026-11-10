@@ -26,6 +26,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [I.Boundaryless] in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem riemannSec_tensorCov_apply_eval
@@ -39,16 +44,16 @@ theorem riemannSec_tensorCov_apply_eval
             riemannSec (tensorCov (I := I) g r s)
               (fun b => X b) (fun b => W b) (fun b => τ b) x) (Y x)) u =
       Tensor0SSpace.toModel
-          (riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+          (riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             (fun b => X b) (fun b => W b)
             (fun b => (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from τ b) (Y b)) x) u -
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from τ x)
-            (riemannSec (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g))
+            (riemannSec (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
               (fun b => X b) (fun b => W b) (fun b => Y b) x)) u := by
-  simpa [tensorCov] using
+  simpa [tensorCov, LeviCivita_eq_leviCivitaConnection] using
     riemannSec_tensorRSCov_apply_eval_of_connection (I := I) (M := M)
-      (cov := LeviCivita (I := I) g) r s X W τ Y x u
+      (cov := leviCivitaConnection (I := I) g) r s X W τ Y x u
 
 end Connection
 end Geometry

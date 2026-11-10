@@ -30,6 +30,8 @@ variable [T2Space M] [BoundarylessManifold I M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
+attribute [local instance] leviCivitaConnection_isContMDiff
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem leibniz_inner
     (g : SmoothRiemannianMetric I M)
@@ -38,8 +40,8 @@ theorem leibniz_inner
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     {x : M} (X : TangentSpace I x) :
     (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (V b) (W b)) x) X =
-      g.inner x ((LeviCivita (I := I) g).toFun V x X) (W x) +
-        g.inner x (V x) ((LeviCivita (I := I) g).toFun W x X) := by
+      g.inner x ((leviCivitaConnection (I := I) g).toFun V x X) (W x) +
+        g.inner x (V x) ((leviCivitaConnection (I := I) g).toFun W x X) := by
   classical
   have hV_at : MDiffAt (T% V) x := (hV x).mdifferentiableAt (by simp)
   have hW_at : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
@@ -54,8 +56,8 @@ theorem leibniz_inner_globally (g : SmoothRiemannianMetric I M)
     (fun b : M => (mfderiv I 𝓘(ℝ) (fun b' : M => g.inner b' (V b') (W b')) b)
         (X b)) =
       (fun b : M =>
-        g.inner b ((LeviCivita (I := I) g).toFun V b (X b)) (W b) +
-          g.inner b (V b) ((LeviCivita (I := I) g).toFun W b (X b))) := by
+        g.inner b ((leviCivitaConnection (I := I) g).toFun V b (X b)) (W b) +
+          g.inner b (V b) ((leviCivitaConnection (I := I) g).toFun W b (X b))) := by
   funext b
   exact leibniz_inner (I := I) g hV hW (X b)
 
@@ -352,13 +354,13 @@ theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
     (x : M) :
     abstractHessian (I := I) g
         (fun b : M => g.inner b (V b) (V b)) x (Y x) (Y x) =
-      2 * (g.inner x ((LeviCivita (I := I) g).toFun
-              (covApply (LeviCivita (I := I) g) Y V) x (Y x)) (V x) -
-            g.inner x ((LeviCivita (I := I) g).toFun V x
-              ((LeviCivita (I := I) g).toFun Y x (Y x))) (V x)) +
+      2 * (g.inner x ((leviCivitaConnection (I := I) g).toFun
+              (covApply (leviCivitaConnection (I := I) g) Y V) x (Y x)) (V x) -
+            g.inner x ((leviCivitaConnection (I := I) g).toFun V x
+              ((leviCivitaConnection (I := I) g).toFun Y x (Y x))) (V x)) +
         2 * g.inner x
-          ((LeviCivita (I := I) g).toFun V x (Y x))
-          ((LeviCivita (I := I) g).toFun V x (Y x)) := by
+          ((leviCivitaConnection (I := I) g).toFun V x (Y x))
+          ((leviCivitaConnection (I := I) g).toFun V x (Y x)) := by
   classical
   set f' : M → ℝ := fun b => g.inner b (V b) (V b) with hf'_def
   set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := mvfderiv (I := I) f' with hθ_def
@@ -366,43 +368,43 @@ theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
     have hθ_smooth := cotangentCov_mvfderiv_smooth (I := I) hgVV
     exact (hθ_smooth x).mdifferentiableAt (by simp)
   have hY_at : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)
-  have hdual := cotangentCov_dualPairing (LeviCivita (I := I) g) hθ_at hY_at (Y x)
+  have hdual := cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hθ_at hY_at (Y x)
   have habsH : abstractHessian (I := I) g f' x (Y x) (Y x) =
-      ((cotangentCov (LeviCivita (I := I) g)).toFun θ x (Y x)) (Y x) := rfl
+      ((cotangentCov (leviCivitaConnection (I := I) g)).toFun θ x (Y x)) (Y x) := rfl
   rw [habsH]
   have h_isolate :
-      ((cotangentCov (LeviCivita (I := I) g)).toFun θ x (Y x)) (Y x) =
+      ((cotangentCov (leviCivitaConnection (I := I) g)).toFun θ x (Y x)) (Y x) =
         mvfderiv (I := I) (fun b : M => θ b (Y b)) x (Y x) -
-          θ x ((LeviCivita (I := I) g).toFun Y x (Y x)) := by
+          θ x ((leviCivitaConnection (I := I) g).toFun Y x (Y x)) := by
     linarith [hdual]
   rw [h_isolate]
   have hθY_eq : ∀ b : M, θ b (Y b) =
-      2 * g.inner b ((LeviCivita (I := I) g).toFun V b (Y b)) (V b) := by
+      2 * g.inner b ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b) := by
     intro b
     exact mvfderiv_inner_self (I := I) g hV b (Y b)
   have h_func_eq : (fun b : M => θ b (Y b)) =
       (fun b : M => 2 * g.inner b
-        ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) := by
+        ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) := by
     funext b
     exact hθY_eq b
   rw [h_func_eq]
   have h_2_factor :
       mvfderiv (I := I)
         (fun b : M => 2 * g.inner b
-          ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) x (Y x) =
+          ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) x (Y x) =
       2 * mvfderiv (I := I)
         (fun b : M => g.inner b
-          ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) x (Y x) := by
+          ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) x (Y x) := by
     have hP_smooth0 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (T% (covApply (LeviCivita (I := I) g) Y V)) :=
+        (T% (covApply (leviCivitaConnection (I := I) g) Y V)) :=
       contMDiffOn_univ.mp
-        (covApply_contMDiffOn (cov := LeviCivita (I := I) g) hY hV)
+        (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hY hV)
     have h_inner_at : MDiffAt
         (fun b : M => g.inner b
-          ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) x := by
+          ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) x := by
       have hsmooth :
           ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun b : M => g.inner b (covApply (LeviCivita (I := I) g) Y V b) (V b)) := by
+            (fun b : M => g.inner b (covApply (leviCivitaConnection (I := I) g) Y V b) (V b)) := by
         have hg : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
             (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
               (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -411,7 +413,7 @@ theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
         have happ :
             ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
               (fun m : M => (⟨m,
-                  g.inner m (covApply (LeviCivita (I := I) g) Y V m) (V m)⟩ :
+                  g.inner m (covApply (leviCivitaConnection (I := I) g) Y V m) (V m)⟩ :
                     TotalSpace ℝ (Bundle.Trivial M ℝ))) :=
           ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
             (b := id) hg hP_smooth0 hV
@@ -420,55 +422,55 @@ theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
         rw [Bundle.contMDiffAt_totalSpace] at hpm
         exact hpm.2
       have hsmooth_eq : (fun b : M => g.inner b
-            ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) =
-          (fun b : M => g.inner b (covApply (LeviCivita (I := I) g) Y V b) (V b)) := rfl
+            ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) =
+          (fun b : M => g.inner b (covApply (leviCivitaConnection (I := I) g) Y V b) (V b)) := rfl
       rw [hsmooth_eq]
       exact (hsmooth x).mdifferentiableAt (by simp)
     have h_mul : (fun b : M => 2 * g.inner b
-          ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) =
+          ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) =
         ((2 : ℝ) • fun b : M => g.inner b
-          ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) := by
+          ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) := by
       funext b
       change (2 : ℝ) * _ = (2 : ℝ) • _
       rw [smul_eq_mul]
     rw [h_mul]
     change (mfderiv I 𝓘(ℝ, ℝ) ((2 : ℝ) • fun b : M => g.inner b
-        ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) x) (Y x) = _
+        ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) x) (Y x) = _
     rw [const_smul_mfderiv h_inner_at (2 : ℝ)]
     simp [smul_eq_mul]
     rfl
   rw [h_2_factor]
   set P : Π b : M, TangentSpace I b :=
-    fun b : M => (LeviCivita (I := I) g).toFun V b (Y b) with hP_def
-  have hP_eq_covApply : P = covApply (LeviCivita (I := I) g) Y V := rfl
+    fun b : M => (leviCivitaConnection (I := I) g).toFun V b (Y b) with hP_def
+  have hP_eq_covApply : P = covApply (leviCivitaConnection (I := I) g) Y V := rfl
   have hP_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% P) := by
     rw [hP_eq_covApply]
     exact contMDiffOn_univ.mp
-      (covApply_contMDiffOn (cov := LeviCivita (I := I) g) hY hV)
+      (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hY hV)
   have hP_at : MDiffAt (T% P) x := (hP_smooth x).mdifferentiableAt (by simp)
   have hV_at : MDiffAt (T% V) x := (hV x).mdifferentiableAt (by simp)
   have hmc :=
     (LeviCivita_isMetricCompatible (I := I) g).apply hP_at hV_at (Y x)
   have h_mvfderiv_eq :
       mvfderiv (I := I) (fun b : M => g.inner b
-        ((LeviCivita (I := I) g).toFun V b (Y b)) (V b)) x (Y x) =
-      g.inner x ((LeviCivita (I := I) g).toFun P x (Y x)) (V x) +
-        g.inner x (P x) ((LeviCivita (I := I) g).toFun V x (Y x)) := hmc
-  have hPx : P x = (LeviCivita (I := I) g).toFun V x (Y x) := rfl
+        ((leviCivitaConnection (I := I) g).toFun V b (Y b)) (V b)) x (Y x) =
+      g.inner x ((leviCivitaConnection (I := I) g).toFun P x (Y x)) (V x) +
+        g.inner x (P x) ((leviCivitaConnection (I := I) g).toFun V x (Y x)) := hmc
+  have hPx : P x = (leviCivitaConnection (I := I) g).toFun V x (Y x) := rfl
   rw [hPx] at h_mvfderiv_eq
   rw [h_mvfderiv_eq]
-  have hLCP : (LeviCivita (I := I) g).toFun P x (Y x) =
-      (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y V) x (Y x) :=
+  have hLCP : (leviCivitaConnection (I := I) g).toFun P x (Y x) =
+      (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y V) x (Y x) :=
     by rw [hP_eq_covApply]
   rw [hLCP]
-  have hθ_x_LC : θ x ((LeviCivita (I := I) g).toFun Y x (Y x)) =
-      2 * g.inner x ((LeviCivita (I := I) g).toFun V x
-        ((LeviCivita (I := I) g).toFun Y x (Y x))) (V x) := by
-    change mvfderiv (I := I) f' x ((LeviCivita (I := I) g).toFun Y x (Y x)) =
-      2 * g.inner x ((LeviCivita (I := I) g).toFun V x
-        ((LeviCivita (I := I) g).toFun Y x (Y x))) (V x)
+  have hθ_x_LC : θ x ((leviCivitaConnection (I := I) g).toFun Y x (Y x)) =
+      2 * g.inner x ((leviCivitaConnection (I := I) g).toFun V x
+        ((leviCivitaConnection (I := I) g).toFun Y x (Y x))) (V x) := by
+    change mvfderiv (I := I) f' x ((leviCivitaConnection (I := I) g).toFun Y x (Y x)) =
+      2 * g.inner x ((leviCivitaConnection (I := I) g).toFun V x
+        ((leviCivitaConnection (I := I) g).toFun Y x (Y x))) (V x)
     exact mvfderiv_inner_self (I := I) g hV x
-      ((LeviCivita (I := I) g).toFun Y x (Y x))
+      ((leviCivitaConnection (I := I) g).toFun Y x (Y x))
   rw [hθ_x_LC]
   ring
 
@@ -498,18 +500,18 @@ theorem leibnizTraceIdentity_holds [I.Boundaryless]
           (smoothOrthoFrame (I := I) g x i x)
           (smoothOrthoFrame (I := I) g x i x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (2 * (g.inner x ((LeviCivita (I := I) g).toFun
-                (covApply (LeviCivita (I := I) g)
+        (2 * (g.inner x ((leviCivitaConnection (I := I) g).toFun
+                (covApply (leviCivitaConnection (I := I) g)
                   (smoothOrthoFrame (I := I) g x i) V) x
                   (smoothOrthoFrame (I := I) g x i x)) (V x) -
-              g.inner x ((LeviCivita (I := I) g).toFun V x
-                ((LeviCivita (I := I) g).toFun
+              g.inner x ((leviCivitaConnection (I := I) g).toFun V x
+                ((leviCivitaConnection (I := I) g).toFun
                   (smoothOrthoFrame (I := I) g x i) x
                   (smoothOrthoFrame (I := I) g x i x))) (V x)) +
           2 * g.inner x
-            ((LeviCivita (I := I) g).toFun V x
+            ((leviCivitaConnection (I := I) g).toFun V x
               (smoothOrthoFrame (I := I) g x i x))
-            ((LeviCivita (I := I) g).toFun V x
+            ((leviCivitaConnection (I := I) g).toFun V x
               (smoothOrthoFrame (I := I) g x i x))) from by
     refine Finset.sum_congr rfl (fun i _ => ?_)
     exact abstractHessian_innerSelf_apply (I := I) g hV_smooth
@@ -518,30 +520,30 @@ theorem leibnizTraceIdentity_holds [I.Boundaryless]
   rw [← Finset.mul_sum, ← Finset.mul_sum]
   have h_frob : ∑ i : Fin (Module.finrank ℝ E),
         g.inner x
-            ((LeviCivita (I := I) g).toFun V x
+            ((leviCivitaConnection (I := I) g).toFun V x
               (smoothOrthoFrame (I := I) g x i x))
-            ((LeviCivita (I := I) g).toFun V x
+            ((leviCivitaConnection (I := I) g).toFun V x
               (smoothOrthoFrame (I := I) g x i x)) =
       frobeniusSqGradVector (I := I) g V x := rfl
   rw [h_frob]
   have h_LCV : ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x ((LeviCivita (I := I) g).toFun
-              (covApply (LeviCivita (I := I) g)
+        (g.inner x ((leviCivitaConnection (I := I) g).toFun
+              (covApply (leviCivitaConnection (I := I) g)
                 (smoothOrthoFrame (I := I) g x i) V) x
                 (smoothOrthoFrame (I := I) g x i x)) (V x) -
-            g.inner x ((LeviCivita (I := I) g).toFun V x
-              ((LeviCivita (I := I) g).toFun
+            g.inner x ((leviCivitaConnection (I := I) g).toFun V x
+              ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x
                 (smoothOrthoFrame (I := I) g x i x))) (V x)) =
       g.inner x (connLaplacianVector (I := I) g V x) (V x) := by
     rw [show g.inner x (connLaplacianVector (I := I) g V x) (V x) =
       g.inner x (∑ i : Fin (Module.finrank ℝ E),
-        ((LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g)
+        ((leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g)
               (smoothOrthoFrame (I := I) g x i) V) x
               (smoothOrthoFrame (I := I) g x i x) -
-          (LeviCivita (I := I) g).toFun V x
-            ((LeviCivita (I := I) g).toFun
+          (leviCivitaConnection (I := I) g).toFun V x
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x
               (smoothOrthoFrame (I := I) g x i x)))) (V x) from rfl]
     rw [map_sum]
@@ -615,14 +617,14 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     ∑ i : Fin (Module.finrank ℝ E),
       abstractHessian (I := I) g f x
         (smoothOrthoFrame (I := I) g x i x)
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x v) = 0 := by
   classical
   have hRiesz : ∀ i : Fin (Module.finrank ℝ E),
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
         (smoothOrthoFrame (I := I) g x i) x v =
       ∑ j : Fin (Module.finrank ℝ E),
-        g.inner x ((LeviCivita (I := I) g).toFun
+        g.inner x ((leviCivitaConnection (I := I) g).toFun
             (smoothOrthoFrame (I := I) g x i) x v)
           (smoothOrthoFrame (I := I) g x j x) •
           (smoothOrthoFrame (I := I) g x j x) := by
@@ -630,12 +632,12 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     apply (vector_eq_iff_inner_eq (I := I) g x _ _).mpr
     intro w
     rw [show g.inner x (∑ j : Fin (Module.finrank ℝ E),
-            g.inner x ((LeviCivita (I := I) g).toFun
+            g.inner x ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x v)
               (smoothOrthoFrame (I := I) g x j x) •
               (smoothOrthoFrame (I := I) g x j x)) w =
           ∑ j : Fin (Module.finrank ℝ E),
-            g.inner x ((LeviCivita (I := I) g).toFun
+            g.inner x ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x v)
               (smoothOrthoFrame (I := I) g x j x) *
               g.inner x (smoothOrthoFrame (I := I) g x j x) w from by
@@ -643,28 +645,28 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
       refine Finset.sum_congr rfl ?_
       intro j _
       rw [show ((g.inner x)
-                (g.inner x ((LeviCivita (I := I) g).toFun
+                (g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (smoothOrthoFrame (I := I) g x i) x v)
                   (smoothOrthoFrame (I := I) g x j x) •
                   smoothOrthoFrame (I := I) g x j x)) w =
-            g.inner x ((LeviCivita (I := I) g).toFun
+            g.inner x ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x v)
               (smoothOrthoFrame (I := I) g x j x) •
               ((g.inner x) (smoothOrthoFrame (I := I) g x j x)) w from by
         rw [ContinuousLinearMap.map_smul]; rfl]
       rw [smul_eq_mul]]
     exact g_inner_eq_orthonormal_parseval_sum (I := I) g x
-      ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v) w
+      ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v) w
       (fun j => smoothOrthoFrame (I := I) g x j x)
       (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j)
   have h_expand : (∑ i : Fin (Module.finrank ℝ E),
         abstractHessian (I := I) g f x
           (smoothOrthoFrame (I := I) g x i x)
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (smoothOrthoFrame (I := I) g x i) x v)) =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x v)
             (smoothOrthoFrame (I := I) g x j x) *
             abstractHessian (I := I) g f x
@@ -677,11 +679,11 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     refine Finset.sum_congr rfl ?_
     intro j _
     rw [show ((abstractHessian (I := I) g f x (smoothOrthoFrame (I := I) g x i x))
-              (g.inner x ((LeviCivita (I := I) g).toFun
+              (g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (smoothOrthoFrame (I := I) g x i) x v)
                 (smoothOrthoFrame (I := I) g x j x) •
                 smoothOrthoFrame (I := I) g x j x)) =
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x v)
             (smoothOrthoFrame (I := I) g x j x) •
             (abstractHessian (I := I) g f x
@@ -693,16 +695,16 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     rw [smul_eq_mul]
   rw [h_expand]
   have h_skew_pair : ∀ i j : Fin (Module.finrank ℝ E),
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x j) x v)
         (smoothOrthoFrame (I := I) g x i x) =
-      - g.inner x ((LeviCivita (I := I) g).toFun
+      - g.inner x ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x v)
         (smoothOrthoFrame (I := I) g x j x) := by
     intro i j
     rw [smoothOrthoFrame_cov_skew (I := I) g x j i v]
     rw [g.symm x (smoothOrthoFrame (I := I) g x j x)
-      ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)]
+      ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)]
   have h_hf_2 : ContMDiffAt I 𝓘(ℝ, ℝ) (2 : ℕ∞) f x := hf.contMDiffAt.of_le (by simp)
   have h_hess_symm : ∀ a b : TangentSpace I x,
       abstractHessian (I := I) g f x a b =
@@ -710,7 +712,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     abstractHessian_symm (I := I) g h_hf_2 a b
   set S : ℝ := ∑ i : Fin (Module.finrank ℝ E),
       ∑ j : Fin (Module.finrank ℝ E),
-        g.inner x ((LeviCivita (I := I) g).toFun
+        g.inner x ((leviCivitaConnection (I := I) g).toFun
             (smoothOrthoFrame (I := I) g x i) x v)
           (smoothOrthoFrame (I := I) g x j x) *
           abstractHessian (I := I) g f x
@@ -720,7 +722,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
   have h_step1 : S =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x j) x v)
             (smoothOrthoFrame (I := I) g x i x) *
             abstractHessian (I := I) g f x
@@ -729,7 +731,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     rw [hS_def, Finset.sum_comm]
   have h_step2 : (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x j) x v)
             (smoothOrthoFrame (I := I) g x i x) *
             abstractHessian (I := I) g f x
@@ -737,7 +739,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
               (smoothOrthoFrame (I := I) g x i x)) =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (- g.inner x ((LeviCivita (I := I) g).toFun
+          (- g.inner x ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x v)
             (smoothOrthoFrame (I := I) g x j x)) *
             abstractHessian (I := I) g f x
@@ -752,7 +754,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
       (smoothOrthoFrame (I := I) g x i x)]
   have h_step3 : (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
-          (- g.inner x ((LeviCivita (I := I) g).toFun
+          (- g.inner x ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x v)
             (smoothOrthoFrame (I := I) g x j x)) *
             abstractHessian (I := I) g f x
@@ -761,7 +763,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
     rw [hS_def]
     rw [show (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            (- g.inner x ((LeviCivita (I := I) g).toFun
+            (- g.inner x ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x v)
               (smoothOrthoFrame (I := I) g x j x)) *
               abstractHessian (I := I) g f x
@@ -769,7 +771,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_cov_eq_zero
                 (smoothOrthoFrame (I := I) g x j x)) =
         ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            -(g.inner x ((LeviCivita (I := I) g).toFun
+            -(g.inner x ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x v)
               (smoothOrthoFrame (I := I) g x j x) *
               abstractHessian (I := I) g f x
@@ -819,28 +821,28 @@ private lemma heart_per_summand_swap [I.Boundaryless]
     (W : Π b : M, TangentSpace I b)
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (i : Fin (Module.finrank ℝ E)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g)
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g)
           (smoothOrthoFrame (I := I) g x i)
           (fun b => gradFun (I := I) g f b)) x
           (smoothOrthoFrame (I := I) g x i x)) (W x) -
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x))) (W x) =
-      g.inner x ((LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) W
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) W
           (fun b => gradFun (I := I) g f b)) x
           (smoothOrthoFrame (I := I) g x i x))
         (smoothOrthoFrame (I := I) g x i x) -
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x
-        ((LeviCivita (I := I) g).toFun W x
+        ((leviCivitaConnection (I := I) g).toFun W x
           (smoothOrthoFrame (I := I) g x i x)))
         (smoothOrthoFrame (I := I) g x i x) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   set B : Π b : M, TangentSpace I b := smoothOrthoFrame (I := I) g x i with hB_def
   set Gf : Π b : M, TangentSpace I b := fun b => gradFun (I := I) g f b with hGf_def
   set Q : Π b : M, TangentSpace I b := covApply cov B Gf with hQ_def
@@ -862,6 +864,7 @@ private lemma heart_per_summand_swap [I.Boundaryless]
     (LeviCivita_isMetricCompatible (I := I) g).apply hQ_at hW_at (B x)
   have hmc_PB :=
     (LeviCivita_isMetricCompatible (I := I) g).apply hP_at hB_at (B x)
+  rw [LeviCivita_eq_leviCivitaConnection, ← hcov] at hmc_QW hmc_PB
   have hHess_section : (fun b : M => g.inner b (Q b) (W b)) =
       (fun b : M => g.inner b (P b) (B b)) := by
     have h := inner_cov_gradFun_symm_globally (I := I) g hf
@@ -917,32 +920,32 @@ private lemma heart_per_summand_riemann_form
     (W : Π b : M, TangentSpace I b)
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (i : Fin (Module.finrank ℝ E)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) W
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) W
           (fun b => gradFun (I := I) g f b)) x
           (smoothOrthoFrame (I := I) g x i x))
         (smoothOrthoFrame (I := I) g x i x) -
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x
-        ((LeviCivita (I := I) g).toFun W x
+        ((leviCivitaConnection (I := I) g).toFun W x
           (smoothOrthoFrame (I := I) g x i x)))
         (smoothOrthoFrame (I := I) g x i x) =
-      g.inner x (riemannSec (LeviCivita (I := I) g)
+      g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                   (smoothOrthoFrame (I := I) g x i) W
                   (fun b => gradFun (I := I) g f b) x)
         (smoothOrthoFrame (I := I) g x i x) +
-      g.inner x ((LeviCivita (I := I) g).toFun
-                  (covApply (LeviCivita (I := I) g)
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
+                  (covApply (leviCivitaConnection (I := I) g)
                     (smoothOrthoFrame (I := I) g x i)
                     (fun b => gradFun (I := I) g f b)) x (W x))
         (smoothOrthoFrame (I := I) g x i x) -
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x
-                  ((LeviCivita (I := I) g).toFun
+                  ((leviCivitaConnection (I := I) g).toFun
                     (smoothOrthoFrame (I := I) g x i) x (W x)))
         (smoothOrthoFrame (I := I) g x i x) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   set B : Π b : M, TangentSpace I b := smoothOrthoFrame (I := I) g x i with hB_def
   set Gf : Π b : M, TangentSpace I b := fun b => gradFun (I := I) g f b with hGf_def
   have hB_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B) :=
@@ -958,11 +961,11 @@ private lemma heart_per_summand_riemann_form
           cov.toFun (covApply cov B Gf) x (W x) -
           (cov.toFun Gf x (cov.toFun W x (B x)) -
             cov.toFun Gf x (cov.toFun B x (W x))) := by
-    change riemannSec (LeviCivita (I := I) g) B W Gf x =
-      (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) W Gf) x (B x) -
-        (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) B Gf) x (W x) -
-        ((LeviCivita (I := I) g).toFun Gf x ((LeviCivita (I := I) g).toFun W x (B x)) -
-          (LeviCivita (I := I) g).toFun Gf x ((LeviCivita (I := I) g).toFun B x (W x)))
+    change riemannSec (leviCivitaConnection (I := I) g) B W Gf x =
+      (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) W Gf) x (B x) -
+        (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) B Gf) x (W x) -
+        ((leviCivitaConnection (I := I) g).toFun Gf x ((leviCivitaConnection (I := I) g).toFun W x (B x)) -
+          (leviCivitaConnection (I := I) g).toFun Gf x ((leviCivitaConnection (I := I) g).toFun B x (W x)))
     exact hriem
   have hP_split :
       cov.toFun (covApply cov W Gf) x (B x) =
@@ -990,17 +993,17 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
     (W : Π b : M, TangentSpace I b)
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (i : Fin (Module.finrank ℝ E)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g)
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g)
           (smoothOrthoFrame (I := I) g x i)
           (fun b => gradFun (I := I) g f b)) x
           (smoothOrthoFrame (I := I) g x i x)) (W x) -
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (smoothOrthoFrame (I := I) g x i) x
           (smoothOrthoFrame (I := I) g x i x))) (W x) =
-      g.inner x (riemannSec (LeviCivita (I := I) g)
+      g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                   (smoothOrthoFrame (I := I) g x i) W
                   (fun b => gradFun (I := I) g f b) x)
         (smoothOrthoFrame (I := I) g x i x) +
@@ -1010,10 +1013,10 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
                     (smoothOrthoFrame (I := I) g x i b)) x (W x) -
       2 * abstractHessian (I := I) g f x
             (smoothOrthoFrame (I := I) g x i x)
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x (W x)) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   set B : Π b : M, TangentSpace I b := smoothOrthoFrame (I := I) g x i with hB_def
   set Gf : Π b : M, TangentSpace I b := fun b => gradFun (I := I) g f b with hGf_def
   set Q : Π b : M, TangentSpace I b := covApply cov B Gf with hQ_def
@@ -1078,8 +1081,10 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
       smoothExtensionTangent_contMDiff x v
     have hXv_eq : Xv x = v := smoothExtensionTangent_eq x v
     rw [show v = Xv x from hXv_eq.symm]
-    rw [inner_cov_gradFun_eq_abstractHessian (I := I) g hf
-        (X := Xv) (Y := B) (x := x) hB_smooth]
+    have hHess := inner_cov_gradFun_eq_abstractHessian (I := I) g hf
+      (X := Xv) (Y := B) (x := x) hB_smooth
+    rw [LeviCivita_eq_leviCivitaConnection, ← hcov, ← hGf_def] at hHess
+    rw [hHess]
     exact (abstractHessian_symm (I := I) g (hf.contMDiffAt.of_le (by simp)) (Xv x) (B x))
   rw [h_Hess_BcovBW] at h_LCQW_B
   rw [h_swap, h_riem, h_LCQW_B, h_Hess_BcovBW]
@@ -1097,19 +1102,20 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
   have hW_eq : W x = w := smoothExtensionTangent_eq x w
   rw [show w = W x from hW_eq.symm]
   rw [connLaplacian_grad_inner (I := I) g x]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [show ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x ((LeviCivita (I := I) g).toFun
-                    (covApply (LeviCivita (I := I) g)
+        (g.inner x ((leviCivitaConnection (I := I) g).toFun
+                    (covApply (leviCivitaConnection (I := I) g)
                       (smoothOrthoFrame (I := I) g x i)
                       (fun b => gradFun (I := I) g f b)) x
                       (smoothOrthoFrame (I := I) g x i x)) (W x) -
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
                       (fun b => gradFun (I := I) g f b) x
-                      ((LeviCivita (I := I) g).toFun
+                      ((leviCivitaConnection (I := I) g).toFun
                         (smoothOrthoFrame (I := I) g x i) x
                         (smoothOrthoFrame (I := I) g x i x))) (W x)) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x (riemannSec (LeviCivita (I := I) g)
+        (g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                   (smoothOrthoFrame (I := I) g x i) W
                   (fun b => gradFun (I := I) g f b) x)
         (smoothOrthoFrame (I := I) g x i x) +
@@ -1119,13 +1125,13 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
                     (smoothOrthoFrame (I := I) g x i b)) x (W x) -
       2 * abstractHessian (I := I) g f x
             (smoothOrthoFrame (I := I) g x i x)
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x (W x))) from by
     refine Finset.sum_congr rfl ?_
     intro i _
     exact heart_per_summand_assembled (I := I) g hf x W hW_smooth i]
   rw [show ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x (riemannSec (LeviCivita (I := I) g)
+        (g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                   (smoothOrthoFrame (I := I) g x i) W
                   (fun b => gradFun (I := I) g f b) x)
         (smoothOrthoFrame (I := I) g x i x) +
@@ -1135,10 +1141,10 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
                     (smoothOrthoFrame (I := I) g x i b)) x (W x) -
       2 * abstractHessian (I := I) g f x
             (smoothOrthoFrame (I := I) g x i x)
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x (W x))) =
       (∑ i : Fin (Module.finrank ℝ E),
-          g.inner x (riemannSec (LeviCivita (I := I) g)
+          g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                     (smoothOrthoFrame (I := I) g x i) W
                     (fun b => gradFun (I := I) g f b) x)
           (smoothOrthoFrame (I := I) g x i x)) +
@@ -1150,11 +1156,11 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
       2 * ∑ i : Fin (Module.finrank ℝ E),
             abstractHessian (I := I) g f x
               (smoothOrthoFrame (I := I) g x i x)
-              ((LeviCivita (I := I) g).toFun
+              ((leviCivitaConnection (I := I) g).toFun
                 (smoothOrthoFrame (I := I) g x i) x (W x)) from by
     rw [Finset.mul_sum]
     rw [show (∑ i : Fin (Module.finrank ℝ E),
-          (g.inner x (riemannSec (LeviCivita (I := I) g)
+          (g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                     (smoothOrthoFrame (I := I) g x i) W
                     (fun b => gradFun (I := I) g f b) x)
             (smoothOrthoFrame (I := I) g x i x) +
@@ -1164,10 +1170,10 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
                         (smoothOrthoFrame (I := I) g x i b)) x (W x) -
             2 * abstractHessian (I := I) g f x
                   (smoothOrthoFrame (I := I) g x i x)
-                  ((LeviCivita (I := I) g).toFun
+                  ((leviCivitaConnection (I := I) g).toFun
                     (smoothOrthoFrame (I := I) g x i) x (W x)))) =
         ∑ i : Fin (Module.finrank ℝ E),
-          ((g.inner x (riemannSec (LeviCivita (I := I) g)
+          ((g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                     (smoothOrthoFrame (I := I) g x i) W
                     (fun b => gradFun (I := I) g f b) x)
             (smoothOrthoFrame (I := I) g x i x) +
@@ -1177,7 +1183,7 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
                         (smoothOrthoFrame (I := I) g x i b)) x (W x)) -
             2 * abstractHessian (I := I) g f x
                   (smoothOrthoFrame (I := I) g x i x)
-                  ((LeviCivita (I := I) g).toFun
+                  ((leviCivitaConnection (I := I) g).toFun
                     (smoothOrthoFrame (I := I) g x i) x (W x))) from by
       refine Finset.sum_congr rfl ?_
       intro i _
@@ -1186,23 +1192,23 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
     rw [Finset.sum_add_distrib]]
   have h_curv_sum_eq :
       (∑ i : Fin (Module.finrank ℝ E),
-          g.inner x (riemannSec (LeviCivita (I := I) g)
+          g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                     (smoothOrthoFrame (I := I) g x i) W
                     (fun b => gradFun (I := I) g f b) x)
           (smoothOrthoFrame (I := I) g x i x)) =
       ricciTensor (I := I) g x (gradFun (I := I) g f x) w := by
     have h_per_summand : ∀ i : Fin (Module.finrank ℝ E),
-        g.inner x (riemannSec (LeviCivita (I := I) g)
+        g.inner x (riemannSec (leviCivitaConnection (I := I) g)
                     (smoothOrthoFrame (I := I) g x i) W
                     (fun b => gradFun (I := I) g f b) x)
           (smoothOrthoFrame (I := I) g x i x) =
-        g.inner x (riemannOp (LeviCivita (I := I) g) x
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
             (smoothOrthoFrame (I := I) g x i x) w
             (gradFun (I := I) g f x))
           (smoothOrthoFrame (I := I) g x i x) := by
       intro i
       have h_riemOp :=
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g)
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g)
           (X := smoothOrthoFrame (I := I) g x i) (Y := W)
           (Z := fun b => gradFun (I := I) g f b) (x := x)
           (smoothOrthoFrame_smooth (I := I) g x i) hW_smooth
@@ -1242,7 +1248,7 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
             abstractHessian (I := I) g f b
               (smoothOrthoFrame (I := I) g x i b)
               (smoothOrthoFrame (I := I) g x i b)) =
-          (fun b : M => g.inner b (covApply (LeviCivita (I := I) g)
+          (fun b : M => g.inner b (covApply (leviCivitaConnection (I := I) g)
             (smoothOrthoFrame (I := I) g x i)
             (fun b' => gradFun (I := I) g f b') b)
           (smoothOrthoFrame (I := I) g x i b)) := by
@@ -1253,11 +1259,11 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
           (hB_smooth i)).symm
       rw [h_convergence]
       have hQ_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-          (T% (covApply (LeviCivita (I := I) g)
+          (T% (covApply (leviCivitaConnection (I := I) g)
             (smoothOrthoFrame (I := I) g x i)
             (fun b' => gradFun (I := I) g f b'))) x :=
         covApply_mdifferentiableAt_local
-          (cov := LeviCivita (I := I) g)
+          (cov := leviCivitaConnection (I := I) g)
           ((hB_smooth i x).mdifferentiableAt (by simp))
           (by simpa using hGf_smooth)
       have hg_contMDiff : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -1274,7 +1280,7 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
         ((hB_smooth i) x).mdifferentiableAt (by simp)
       have happ : MDifferentiableAt I (I.prod 𝓘(ℝ, ℝ))
           (fun m : M => (⟨m,
-              g.inner m (covApply (LeviCivita (I := I) g)
+              g.inner m (covApply (leviCivitaConnection (I := I) g)
                 (smoothOrthoFrame (I := I) g x i)
                 (fun b' => gradFun (I := I) g f b') m)
                 (smoothOrthoFrame (I := I) g x i m)⟩ :
@@ -1387,7 +1393,7 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
   rw [show (∑ i : Fin (Module.finrank ℝ E),
           abstractHessian (I := I) g f x
             (smoothOrthoFrame (I := I) g x i x)
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g x i) x (W x))) = 0 from by
     rw [hW_eq]
     exact sum_abstractHessian_smoothOrthoFrame_cov_eq_zero (I := I) g hf x w]

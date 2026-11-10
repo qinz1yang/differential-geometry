@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem covariantDerivative_gradient_eq_zero_of_harmonic_of_isLocalMax
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (hharm : ∀ x : M, laplacian (I := I) (LeviCivita g) g f x = 0)
+    (hharm : ∀ x : M, laplacian (I := I) (leviCivitaConnection g) g f x = 0)
     (hRic : ∀ x : M, ∀ v : TangentSpace I x, 0 ≤ ricciTensor g x v v)
     {x : M} (hmax : IsLocalMax (normGradSqFun (I := I) g f) x) :
-    (LeviCivita g).toFun (fun y => gradientFun (I := I) g f y) x = 0 := by
+    (leviCivitaConnection g).toFun (fun y => gradientFun (I := I) g f y) x = 0 := by
   by_cases hd : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hd
     ext v
@@ -38,18 +38,20 @@ theorem covariantDerivative_gradient_eq_zero_of_harmonic_of_isLocalMax
         normGradSqFun_contMDiff (I := I) g hf⟩ x ≤ 0 := by
       have hsmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (normGradSqFun (I := I) g f) :=
         normGradSqFun_contMDiff (I := I) g hf
-      have hmc : IsMetricCompatible (I := I) (LeviCivita g) g := by
-        simpa only [LeviCivita] using leviCivitaConnection_isMetricCompatible (I := I) g
+      have hmc : IsMetricCompatible (I := I) (leviCivitaConnection g) g := by
+        exact leviCivitaConnection_isMetricCompatible (I := I) g
       have hmin : IsLocalMin (fun y : M => -normGradSqFun (I := I) g f y) x := hmax.neg
       have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-        (I := I) (LeviCivita g) g hmc hmin
+        (I := I) (leviCivitaConnection g) g hmc hmin
         (hsmooth.neg.mdifferentiableAt (by simp))
         (Filter.Eventually.of_forall (fun y => (hsmooth.neg.mdifferentiableAt (by simp))))
         ((gradientFun_contMDiffAt (I := I) g hsmooth.neg.contMDiffAt).mdifferentiableAt (by simp))
-      have hneg : laplacian (I := I) (LeviCivita g) g
+      have hneg : laplacian (I := I) (leviCivitaConnection g) g
           (fun y => -normGradSqFun (I := I) g f y) x =
           -ΔG (I := I) g ⟨normGradSqFun (I := I) g f, hsmooth⟩ x := by
-        rw [laplacian_levi_eq (I := I) g hsmooth.neg x]
+        have hlevi := laplacian_levi_eq (I := I) g hsmooth.neg x
+        rw [LeviCivita_eq_leviCivitaConnection] at hlevi
+        rw [hlevi]
         exact Δ_g_neg (I := I) g hsmooth (x := x)
       linarith
     have hlap : 0 ≤ g.inner x (gradFun (I := I) g f x)

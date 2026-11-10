@@ -414,15 +414,15 @@ theorem cotangentCov_metricDuality
     (g : SmoothRiemannianMetric I M)
     {X : Π x : M, TangentSpace I x} {x : M} (hX : MDiffAt (T% X) x)
     (v y : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g)).toFun (metricFlat g X) x v) y =
-      g.inner x ((LeviCivita (I := I) g).toFun X x v) y := by
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun (metricFlat g X) x v) y =
+      g.inner x ((leviCivitaConnection (I := I) g).toFun X x v) y := by
   classical
   set Y : Π x : M, TangentSpace I x := FiberBundle.extend E y
   have hY : MDiffAt (T% Y) x := mdifferentiableAt_extend ..
   have hYx : Y x = y := by simp [Y]
   have hflat : MDiffAtCotangent (metricFlat g X) x := metricFlat_mdiff g hX
   have hpair :=
-    cotangentCov_dualPairing (LeviCivita (I := I) g) hflat hY v
+    cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hflat hY v
   have hpair_eq : (fun b : M => (metricFlat g X) b (Y b)) =
       (fun b : M => g.inner b (X b) (Y b)) := by
     funext b; rfl
@@ -430,8 +430,8 @@ theorem cotangentCov_metricDuality
   have hMC :=
     (LeviCivita_isMetricCompatible (I := I) g) hX hY (Set.mem_univ x) v
   have heq := hpair.symm.trans hMC
-  have h_flat_apply : (metricFlat g X) x ((LeviCivita (I := I) g).toFun Y x v) =
-      g.inner x (X x) ((LeviCivita (I := I) g).toFun Y x v) := rfl
+  have h_flat_apply : (metricFlat g X) x ((leviCivitaConnection (I := I) g).toFun Y x v) =
+      g.inner x (X x) ((leviCivitaConnection (I := I) g).toFun Y x v) := rfl
   rw [h_flat_apply] at heq
   rw [hYx] at heq
   exact add_right_cancel heq

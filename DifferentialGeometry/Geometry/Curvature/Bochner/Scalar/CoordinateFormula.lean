@@ -116,7 +116,7 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
   set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
   set T : TangentSpace I x →L[ℝ] TangentSpace I x :=
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
       (fun b => gradFun (I := I) g f b) x with hT_def
   set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun i => smoothOrthoFrame (I := I) g x i x with hB_def
@@ -127,7 +127,8 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
         (fun b => gradFun (I := I) g f b) x =
       ∑ i : Fin (Module.finrank ℝ E),
         g.inner x (T (B i)) (T (B i)) := by
-    rw [frobeniusSq_grad_vector_def]
+    simp only [frobeniusSq_grad_vector_def, LeviCivita_eq_leviCivitaConnection,
+      hT_def, hB_def]
   rw [hStep1]
   rw [sum_g_inner_T_self_eq_invGram_sum (I := I) g x T B hB_orth]
   have hM : chartHessianMatrixIdentity (I := I) g f x :=
@@ -137,10 +138,12 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
         chartHessianTensor (I := I) g x f k n x := by
     intro k n
     have h1 : g.inner x (T (b k)) (b n) =
-        g.inner x ((LeviCivita (I := I) g).toFun
+        g.inner x ((leviCivitaConnection (I := I) g).toFun
             (fun b => gradFun (I := I) g f b) x (b k)) (b n) := rfl
     rw [h1]
-    rw [abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x (b k) (b n)]
+    have hHess := abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x (b k) (b n)
+    rw [LeviCivita_eq_leviCivitaConnection] at hHess
+    rw [hHess]
     exact hM k n
   have h_g_TT : ∀ k l : Fin (Module.finrank ℝ E),
       g.inner x (T (b k)) (T (b l)) =

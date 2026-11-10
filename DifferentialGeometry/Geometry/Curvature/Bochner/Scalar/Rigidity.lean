@@ -23,7 +23,7 @@ theorem covariantDerivative_gradFun_eq_zero_of_laplacian_normGradSqFun_nonpos
     (hnorm : ΔG g ⟨normGradSqFun g f, normGradSqFun_contMDiff g hf⟩ x ≤ 0)
     (hRic : 0 ≤ ricciTensor g x (gradFun g f x) (gradFun g f x))
     (hlap : 0 ≤ g.inner x (gradFun g f x) (gradFun g (ΔG g ⟨f, hf⟩) x)) :
-    (LeviCivita g).toFun (fun y => gradFun g f y) x = 0 := by
+    (leviCivitaConnection g).toFun (fun y => gradFun g f y) x = 0 := by
   by_cases hd : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hd
     ext v
@@ -40,7 +40,7 @@ theorem covariantDerivative_gradFun_eq_zero_of_harmonic_of_locally_constant_norm
     (hnorm : normGradSqFun g f =ᶠ[𝓝 x] fun _ => c)
     (hlap : ΔG g ⟨f, hf⟩ =ᶠ[𝓝 x] fun _ => 0)
     (hRic : 0 ≤ ricciTensor g x (gradFun g f x) (gradFun g f x)) :
-    (LeviCivita g).toFun (fun y => gradFun g f y) x = 0 := by
+    (leviCivitaConnection g).toFun (fun y => gradFun g f y) x = 0 := by
   apply covariantDerivative_gradFun_eq_zero_of_laplacian_normGradSqFun_nonpos g hf x
   · have heq := Δ_g_congr_of_eventuallyEq g (normGradSqFun_contMDiff g hf)
       contMDiff_const hnorm

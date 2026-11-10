@@ -36,6 +36,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
+attribute [local instance] DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
 private lemma tensor0SAsRS_add_local {t : ℕ} (x : M) (C D : Tensor0SSpace t I x) :
@@ -197,13 +199,13 @@ noncomputable def curvatureGradContractionDirection
     ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
         (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
       tensorSlotZeroEvalFib (I := I) (M := M) x s
-        (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx)
+        (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx)
   map_add' w w' := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [map_add (riemannOp (tensorCov (I := I) g 0 s) x (B i x)) w w',
       add_apply, smul_add]
-    rw [map_add (riemannOp (LeviCivita (I := I) g) x (B i x)) w w',
+    rw [map_add (riemannOp (leviCivitaConnection (I := I) g) x (B i x)) w w',
       add_apply, slot0SliceFib_dir_add (I := I) (M := M) x s]
     abel
   map_smul' c w := by
@@ -211,7 +213,7 @@ noncomputable def curvatureGradContractionDirection
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [map_smul (riemannOp (tensorCov (I := I) g 0 s) x (B i x)) c w,
       smul_apply, smul_comm (2 : ℝ) c]
-    rw [map_smul (riemannOp (LeviCivita (I := I) g) x (B i x)) c w,
+    rw [map_smul (riemannOp (leviCivitaConnection (I := I) g) x (B i x)) c w,
       smul_apply, slot0SliceFib_dir_smul (I := I) (M := M) x s]
     rw [smul_sub]
 
@@ -225,7 +227,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
         ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
           tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx) := rfl
+            (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx) := rfl
 
 noncomputable def curvatureGradContractionDirCLM
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -246,7 +248,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
         ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
           tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx) := by
+            (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx) := by
   rw [curvatureGradContractionDirCLM, LinearMap.coe_toContinuousLinearMap']
   rfl
 
@@ -266,7 +268,7 @@ lemma gradTermDirCLM_value_add
   rw [map_add (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x)) W₁ W₂,
     map_add (riemannOp (tensorCov (I := I) g 0 s) x (B i x) w), smul_add,
     map_add (tensorSlotZeroEvalFib (I := I) (M := M) x s
-      (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x))) W₁ W₂]
+      (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x))) W₁ W₂]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -283,7 +285,7 @@ lemma gradTermDirCLM_value_smul
   rw [map_smul (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x)) c W,
     map_smul (riemannOp (tensorCov (I := I) g 0 s) x (B i x) w),
     map_smul (tensorSlotZeroEvalFib (I := I) (M := M) x s
-      (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x))) c W]
+      (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x))) c W]
   rw [smul_sub, smul_comm (2 : ℝ) c]
 
 noncomputable def curvatureGradContractionFib
@@ -338,7 +340,7 @@ lemma gradTermFib_covGrad_slice_eq
               (fun y : M => S.toSection y)) x -
         ∑ i : Fin (Module.finrank ℝ E),
           (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
-            (riemannOp (LeviCivita (I := I) g) x (smoothOrthoFrame (I := I) g x i x)
+            (riemannOp (leviCivitaConnection (I := I) g) x (smoothOrthoFrame (I := I) g x i x)
               (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x i x)) := by
   classical
   set B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b :=
@@ -361,7 +363,7 @@ lemma gradTermFib_covGrad_slice_eq
     rfl
   · refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [hWx, slot0SliceFib_covGrad_eq (I := I) (M := M) g s S x
-      (riemannOp (LeviCivita (I := I) g) x (B i x) (B a x) (B i x))]
+      (riemannOp (leviCivitaConnection (I := I) g) x (B i x) (B a x) (B i x))]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
@@ -424,7 +426,7 @@ lemma gradTermDirCLM_homSection_contMDiff
           ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) (Z x)
               (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) (Y x)) -
             tensorSlotZeroEvalFib (I := I) (M := M) x s
-              (riemannOp (LeviCivita (I := I) g) x (B i x) (Z x) (B i x)) (Y x)))) := by
+              (riemannOp (leviCivitaConnection (I := I) g) x (B i x) (Z x) (B i x)) (Y x)))) := by
     funext x
     rw [gradTermDirCLM_apply]
   rw [hval]
@@ -457,16 +459,16 @@ lemma gradTermDirCLM_homSection_contMDiff
       (fun x : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
         (E := fun z : M => TensorRSSpace 0 s I z) x
         (tensorSlotZeroEvalFib (I := I) (M := M) x s
-          (riemannOp (LeviCivita (I := I) g) x (B i x) (Z x) (B i x)) (Y x))) := by
+          (riemannOp (leviCivitaConnection (I := I) g) x (B i x) (Z x) (B i x)) (Y x))) := by
     have hdir : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (T% (fun x : M => riemannOp (LeviCivita (I := I) g) x (B i x) (Z x) (B i x))) := by
+        (T% (fun x : M => riemannOp (leviCivitaConnection (I := I) g) x (B i x) (Z x) (B i x))) := by
       have hsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-          (T% (fun y : M => riemannSec (LeviCivita (I := I) g) (B i) Z (B i) y)) :=
-        riemannSec_contMDiff (cov := LeviCivita (I := I) g) (hB i) Z.contMDiff (hB i)
+          (T% (fun y : M => riemannSec (leviCivitaConnection (I := I) g) (B i) Z (B i) y)) :=
+        riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g) (hB i) Z.contMDiff (hB i)
       refine hsec.congr ?_
       intro x
       exact congrArg (TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x)
-        (riemannOp_apply_smooth (cov := LeviCivita (I := I) g) (hB i) Z.contMDiff (hB i))
+        (riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) (hB i) Z.contMDiff (hB i))
     exact slot0SliceFib_section_contMDiff (I := I) (M := M) s hY hdir
   exact hRarm.sub_section hC5arm
 
@@ -504,19 +506,20 @@ lemma frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised
     (horth : ∀ i j : Fin (Module.finrank ℝ E),
       g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
     (v : TangentSpace I x) :
-    ∑ i : Fin (Module.finrank ℝ E), riemannOp (LeviCivita (I := I) g) x (e i) v (e i) =
+    ∑ i : Fin (Module.finrank ℝ E), riemannOp (leviCivitaConnection (I := I) g) x (e i) v (e i) =
       - ricEndoRaisedFib (I := I) g x v := by
   classical
   apply SmoothRiemannianMetric.eq_of_inner_eq (I := I) g
   intro ζ
   rw [map_sum, sum_apply, map_neg]
   have hflip : ∀ i : Fin (Module.finrank ℝ E),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v (e i)) ζ =
-        - g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v ζ) (e i) := by
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v (e i)) ζ =
+        - g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v ζ) (e i) := by
     intro i
     have hskew := riemannOp_metric_skew (I := I) g x (e i) v (e i) ζ
-    have hsymm : g.inner x (e i) (riemannOp (LeviCivita (I := I) g) x (e i) v ζ) =
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v ζ) (e i) :=
+    simp only [LeviCivita_eq_leviCivitaConnection] at hskew
+    have hsymm : g.inner x (e i) (riemannOp (leviCivitaConnection (I := I) g) x (e i) v ζ) =
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v ζ) (e i) :=
       g.symm x _ _
     rw [hsymm] at hskew
     linarith [hskew]
@@ -606,25 +609,25 @@ private lemma gradTermDirCLM_summand_toModel
           (2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
               (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
             tensorSlotZeroEvalFib (I := I) (M := M) x s
-              (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx)
+              (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx)
           (unitZeroSec (I := I) (M := M) x)) m =
       (2 : ℝ) * curvatureGradContractionBilin (I := I) (M := M) g s x w Wx m (B i x) (B i x) -
         Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
             tensorSlotZeroEvalFib (I := I) (M := M) x s
-              (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx)
+              (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx)
             (unitZeroSec (I := I) (M := M) x)) m := by
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         (2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx) -
           tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx) =
+            (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx) =
       (2 : ℝ) • (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           riemannOp (tensorCov (I := I) g 0 s) x (B i x) w
             (tensorSlotZeroEvalFib (I := I) (M := M) x s (B i x) Wx)) -
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x)) Wx) from rfl]
+            (riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x)) Wx) from rfl]
   rw [sub_apply, smul_apply,
     Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_smul, sub_apply, smul_apply]
   rw [rTermBilin_apply (I := I) (M := M) g s x w Wx m (B i x) (B i x)]
@@ -751,8 +754,8 @@ lemma gradTermDirCLM_frame_independent
       map_smul' := fun c v => slot0SliceFib_dir_smul (I := I) (M := M) x s c v Wx }
   exact htraceSlice
     (curvatureGradContractionBilin (I := I) (M := M) g s x w Wx m) sliceLM
-    (fun i => riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x))
-    (fun i => riemannOp (LeviCivita (I := I) g) x (C i x) w (C i x))
+    (fun i => riemannOp (leviCivitaConnection (I := I) g) x (B i x) w (B i x))
+    (fun i => riemannOp (leviCivitaConnection (I := I) g) x (C i x) w (C i x))
     ((frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised (I := I) (M := M) g x
       (fun i => B i x) hBorth w).trans
       (frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised (I := I) (M := M) g x

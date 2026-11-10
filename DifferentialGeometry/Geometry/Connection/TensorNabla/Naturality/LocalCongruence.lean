@@ -27,6 +27,11 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [BoundarylessManifold I M]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+local instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_isContMDiff (I := I) g
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorRSCovariantDerivative_congr_of_eventuallyEq
@@ -40,11 +45,11 @@ theorem tensorRSCovariantDerivative_congr_of_eventuallyEq
             (fun y : M =>
               TotalSpace.mk' (TensorRSModel r s ℝ E) y (σ' y)) x) :
     (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun σ x =
+        (leviCivitaConnection (I := I) g)).toFun σ x =
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun σ' x := by
+        (leviCivitaConnection (I := I) g)).toFun σ' x := by
   set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
+    (leviCivitaConnection (I := I) g) with hcov_def
   exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (σ := σ) (σ' := σ') (x := x)
     hσ hσ' Filter.univ_mem hagree

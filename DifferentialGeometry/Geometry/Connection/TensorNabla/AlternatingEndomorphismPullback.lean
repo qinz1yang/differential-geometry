@@ -316,13 +316,13 @@ theorem map_rawBundleConnLap_hom_alternating_conjugate
   dsimp only
   apply ContinuousLinearMap.ext
   intro a
-  simp only [ContinuousLinearMap.comp_apply, rawBundleConnLap_def, _root_.sum_apply,
-    sub_apply, map_sum, map_sub]
+  simp only [ContinuousLinearMap.comp_apply, rawBundleConnLap_def,
+    LeviCivita_eq_leviCivitaConnection, _root_.sum_apply, sub_apply, map_sum, map_sub]
   apply Finset.sum_congr rfl
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt ((Nat.zero_le i.val).trans_lt i.isLt)⟩
-  have h := map_secondCovDeriv_hom_alternating_conjugate φ hφ cov (LeviCivita g) k A
+  have h := map_secondCovDeriv_hom_alternating_conjugate φ hφ cov (leviCivitaConnection g) k A
     ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩ x
     (smoothOrthoFrame g x i x)
   simpa only [ContMDiffSection.coeFn_mk, ContinuousLinearMap.comp_apply, sub_apply, map_sub] using

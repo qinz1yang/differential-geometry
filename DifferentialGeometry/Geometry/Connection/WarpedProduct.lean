@@ -90,11 +90,11 @@ theorem leviCivita_warpedProduct_productVectorField
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (V : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
     (p : M × N) (v : TangentSpace (I.prod J) p) :
-    (LeviCivita (g.warpedProduct h f hf hpos)) (productVectorField Y V) p v =
-      ((LeviCivita g) Y p.1 v.1 -
+    (leviCivitaConnection (g.warpedProduct h f hf hpos)) (productVectorField Y V) p v =
+      ((leviCivitaConnection g) Y p.1 v.1 -
           (f p.1 * h.inner p.2 v.2 (V p.2)) • gradFun g f p.1,
         @HAdd.hAdd F F F _
-          (@HAdd.hAdd F F F _ ((LeviCivita h) V p.2 v.2)
+          (@HAdd.hAdd F F F _ ((leviCivitaConnection h) V p.2 v.2)
             ((mvfderiv I f p.1 v.1 / f p.1) • V p.2))
           ((mvfderiv I f p.1 (Y p.1) / f p.1) • v.2)) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -118,7 +118,7 @@ theorem leviCivita_warpedProduct_productVectorField
     (productVectorField Y V).mdifferentiableAt
     (productVectorField Z W).mdifferentiableAt
   rw [hv, hw] at hk
-  change G.inner p ((LeviCivita G) (productVectorField Y V) p v) w = _ at hk
+  change G.inner p ((leviCivitaConnection G) (productVectorField Y V) p v) w = _ at hk
   rw [hk]
   change (1 / 2 : ℝ) * koszulScalar (g.warpedProduct h f hf hpos) _ _ _ p = _
   rw [koszulScalar_warpedProduct]
@@ -128,8 +128,8 @@ theorem leviCivita_warpedProduct_productVectorField
     U.mdifferentiableAt V.mdifferentiableAt W.mdifferentiableAt
   rw [hX, hZ] at hb
   rw [hU, hW] at ht
-  change g.inner p.1 ((LeviCivita g) Y p.1 v.1) w.1 = _ at hb
-  change h.inner p.2 ((LeviCivita h) V p.2 v.2) w.2 = _ at ht
+  change g.inner p.1 ((leviCivitaConnection g) Y p.1 v.1) w.1 = _ at hb
+  change h.inner p.2 ((leviCivitaConnection h) V p.2 v.2) w.2 = _ at ht
   erw [hX, hZ, hU, hW, show G = g.warpedProduct h f hf hpos from rfl,
     SmoothRiemannianMetric.warpedProduct_inner]
   have hgExpand (a b z : TangentSpace I p.1) (c : ℝ) :
@@ -148,13 +148,13 @@ theorem leviCivita_warpedProduct_horizontal_vertical (g : SmoothRiemannianMetric
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (V : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
     (p : M × N) (v : TangentSpace I p.1) :
-    (LeviCivita (g.warpedProduct h f hf hpos)) (productVectorField 0 V) p (v, 0) =
+    (leviCivitaConnection (g.warpedProduct h f hf hpos)) (productVectorField 0 V) p (v, 0) =
       (0, (mvfderiv I f p.1 v / f p.1) • V p.2) := by
   erw [leviCivita_warpedProduct_productVectorField]
   have hm : h.inner p.2 (0 : TangentSpace J p.2) (V p.2) = 0 := by
     rw [map_zero]
     rfl
-  erw [hm, map_zero ((LeviCivita h) V p.2)]
+  erw [hm, map_zero ((leviCivitaConnection h) V p.2)]
   simp only [ContMDiffSection.coe_zero, CovariantDerivative.zero, Pi.zero_apply, zero_apply,
     mul_zero, gradFun_def, zero_smul, sub_self, map_zero, zero_div, smul_zero, add_zero]
   erw [zero_add]
@@ -164,12 +164,12 @@ theorem leviCivita_warpedProduct_vertical_vertical (g : SmoothRiemannianMetric I
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (V : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯)
     (p : M × N) (v : TangentSpace J p.2) :
-    (LeviCivita (g.warpedProduct h f hf hpos)) (productVectorField 0 V) p (0, v) =
+    (leviCivitaConnection (g.warpedProduct h f hf hpos)) (productVectorField 0 V) p (0, v) =
       (-(f p.1 * h.inner p.2 v (V p.2)) • gradFun g f p.1,
-        (LeviCivita h) V p.2 v) := by
+        (leviCivitaConnection h) V p.2 v) := by
   erw [leviCivita_warpedProduct_productVectorField]
   have hd : mvfderiv I f p.1 (0 : TangentSpace I p.1) = 0 := map_zero _
-  have hz : (LeviCivita g) (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+  have hz : (leviCivitaConnection g) (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
       p.1 (0 : TangentSpace I p.1) = 0 := map_zero _
   erw [hd, hz]
   simp only [gradFun_def, zero_sub, zero_div, zero_smul, neg_smul]
