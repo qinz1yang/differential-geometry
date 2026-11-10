@@ -265,7 +265,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       have h2 := fderiv_comp w hFcd hPcd
       rw [h1.fderiv_eq, fderiv_fun_const, Pi.zero_apply] at h2
       have h3 := DFunLike.congr_fun h2 u'
-      simpa using h3.symm
+      exact h3.symm
     · have h1 : (D.leftCoord q hq ε ∘ (extChartAt I x).symm) ∘ (fun u => extChartAt I x
           (D.flow (f q - ε - c) ((D.chart q hq).χ ((D.chart q hq).sphereParam ε u)))) =ᶠ[𝓝 w]
           fun _ => 0 := by
@@ -275,7 +275,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       have h2 := fderiv_comp w hLcd hPcd
       rw [h1.fderiv_eq, fderiv_fun_const, Pi.zero_apply] at h2
       have h3 := DFunLike.congr_fun h2 u'
-      simpa using h3.symm
+      exact h3.symm
     · have h1 : (D.rightCoord p hp ε ∘ (extChartAt I x).symm) ∘ (fun u => extChartAt I x
           (D.flow (f q - ε - c) ((D.chart q hq).χ ((D.chart q hq).sphereParam ε u)))) =ᶠ[𝓝 w]
           fun u => negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.landing p hq ε c ε u)) := by
@@ -504,7 +504,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
     simp only [h1, h2, ↓reduceDIte] at e1
     have h3 : coordN y (n - 1) = 0 := by unfold coordN; simp
     rw [h3] at e1
-    linarith
+    linarith only [e1]
   have hcoordR : ∀ y ∈ U1, ∀ i : Fin (D.chart p hp).k,
       D.rightCoord p hp ε (φ y) i = coordN y i := by
     intro y hy i
