@@ -29,6 +29,9 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 set_option autoImplicit false
 
@@ -165,14 +168,14 @@ private lemma curvatureInsertion_trace_value
                 (slotFreeOpCc (I := I) (M := M) g 1)))).toSection x) D) v =
       -Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (riemannOp (LeviCivita (I := I) g) x
+            (riemannOp (leviCivitaConnection (I := I) g) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))),
           v 1] := by
   classical
   let Rv : TangentSpace I x :=
-    riemannOp (LeviCivita (I := I) g) x
+    riemannOp (leviCivitaConnection (I := I) g) x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
@@ -312,7 +315,7 @@ theorem curvatureInsertion_toModel
           (curvatureInsertion (I := I) (M := M) g).toSection x) D) v =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (riemannOp (LeviCivita (I := I) g) x
+            (riemannOp (leviCivitaConnection (I := I) g) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))),

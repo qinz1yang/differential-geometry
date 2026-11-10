@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Ten
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 
@@ -103,11 +106,11 @@ theorem riemannOp_tensorCovRS_apply_eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
             riemannOp (tensorCov (I := I) g r s) x v w T) Y₀) u =
       Tensor0SSpace.toModel
-          (riemannOp (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) x v w
+          (riemannOp (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)) x v w
             ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T) Y₀)) u -
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T)
-            (riemannOp (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)) x v w Y₀))
+            (riemannOp (tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g)) x v w Y₀))
               u := by
   classical
   have : IsManifold I 1 M := inferInstance
@@ -160,15 +163,16 @@ theorem riemannOp_tensorCovRS_apply_eval
     (X := fun b => X b) (Y := fun b => W b) (Z := fun b => τ b) (x := x)
     hX_smooth hW_smooth hA_smooth
   have hCov := riemannSec_eq_riemannOp_smooth
-    (cov := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+    (cov := tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
     (X := fun b => X b) (Y := fun b => W b)
     (Z := fun b => (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from τ b) (Y b))
     (x := x) hX_smooth hW_smooth hpaired_smooth
   have hContra := riemannSec_eq_riemannOp_smooth
-    (cov := tensor0SCovariantDerivative I M r (LeviCivita (I := I) g))
+    (cov := tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g))
     (X := fun b => X b) (Y := fun b => W b) (Z := fun b => Y b)
     (x := x) hX_smooth hW_smooth hB_smooth
   have hkey := riemannSec_tensorCov_apply_eval (I := I) (M := M) g r s X W τ Y x u
+  simp only [LeviCivita_eq_leviCivitaConnection] at hkey
   rw [← hop, hCov, hContra, hXx, hWx, hτx, hYx] at hkey
   exact hkey
 

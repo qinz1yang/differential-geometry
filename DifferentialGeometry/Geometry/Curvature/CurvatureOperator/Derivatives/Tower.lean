@@ -9,6 +9,9 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 
 noncomputable section
@@ -928,7 +931,7 @@ theorem curvOpN_cov_restrict
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g
           (fun p : M => curvOpNField (I := I) g k Y p) (γ t)) v := by
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita,
+    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection,
       DifferentialGeometry.Geometry.Curvature.metricCov] using
       covDerivAlong_restrict_eq_leviCivita (I := I) g γ
           (fun p : M => curvOpNField (I := I) g k Y p) t hγ
@@ -939,7 +942,7 @@ theorem curvOpN_cov_restrict
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g (fun p : M => Y i p) (γ t)) v := by
     intro i
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita,
+    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection,
       DifferentialGeometry.Geometry.Curvature.metricCov] using
       covDerivAlong_restrict_eq_leviCivita
           (I := I) g γ (fun p : M => Y i p) t hγ
@@ -1878,7 +1881,7 @@ theorem curvOpN_zero
     curvOpN (I := I) g 0 x
         (DifferentialGeometry.Geometry.Curvature.vec3 (I := I) X Y Z) =
       DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         x X Y Z := by
   apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
   intro W
@@ -1896,12 +1899,12 @@ theorem curvOpN_zero
       rw [curvOpN_inner, snoc_vec3]
     _ = g.inner x W
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             x X Y Z) :=
       curvZero_apply (I := I) g x X Y Z W
     _ = g.inner x
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             x X Y Z) W :=
       (g.symm x _ _).symm
 
@@ -1947,7 +1950,7 @@ theorem curvAlong_eq_op0
       curvOpN (I := I) g 0 (gamma t)
         (DifferentialGeometry.Geometry.Curvature.vec3
           (I := I) (X t) (Y t) (Z t)) := by
-  simpa only [curvAlong] using
+  simpa only [curvAlong, LeviCivita_eq_leviCivitaConnection] using
     (curvOpN_zero (I := I) g (gamma t) (X t) (Y t) (Z t)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

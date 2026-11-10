@@ -7,6 +7,9 @@ public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -117,10 +120,10 @@ private lemma nablaBaseSlotCurv_chartBasisVec_alpha_value
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x)]
   rw [nablaBaseSlotCurv_eq_nablaCurvSec]
   have hacted :
-      nablaCurvSec (LeviCivita (I := I) g) (fun b => Pp b) (fun b => Pq b) (fun b => Pr b)
+      nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => Pp b) (fun b => Pq b) (fun b => Pr b)
           (fun b => smoothExtensionTangent (I := I) x
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x) b) x =
-        nablaCurvSec (LeviCivita (I := I) g) (fun b => Pp b) (fun b => Pq b) (fun b => Pr b)
+        nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => Pp b) (fun b => Pq b) (fun b => Pr b)
           (fun b => Xs b) x := by
     set Es : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
       ContMDiffSection.mk (smoothExtensionTangent (I := I) x

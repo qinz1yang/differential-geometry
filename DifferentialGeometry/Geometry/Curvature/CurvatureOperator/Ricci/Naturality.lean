@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Ba
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -38,29 +41,21 @@ private lemma pushforward_covApply_eq
     (_hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
     Diffeomorph.pushforward Φ
-        (covApply (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z)
-      = covApply (LeviCivita (I := I) g) (Diffeomorph.pushforward Φ Y)
+        (covApply (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z)
+      = covApply (leviCivitaConnection (I := I) g) (Diffeomorph.pushforward Φ Y)
           (Diffeomorph.pushforward Φ Z) := by
   funext b
-  let y := Φ.symm b
-  have hb : Φ y = b := Φ.apply_symm_apply b
-  have hLHS_eval : Diffeomorph.pushforward Φ
-        (covApply (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z) b
-      = mfderiv I I (⇑Φ) y
-          ((LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)).toFun Z y (Y y)) :=
-    pushforward_eval (I := I) Φ _ b
-  have hRHS_pf_Y : Diffeomorph.pushforward Φ Y b = mfderiv I I (⇑Φ) y (Y y) :=
-    pushforward_eval (I := I) Φ Y b
+  obtain ⟨y, rfl⟩ := Φ.surjective b
   change Diffeomorph.pushforward Φ
-        (covApply (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z) b
-    = (LeviCivita (I := I) g).toFun (Diffeomorph.pushforward Φ Z) b
-        (Diffeomorph.pushforward Φ Y b)
-  rw [hLHS_eval, hRHS_pf_Y]
+      (covApply (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z) (Φ y) =
+    (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ y)
+      (Diffeomorph.pushforward Φ Y (Φ y))
+  rw [Diffeomorph.pushforward_image (I := I) Φ _ y,
+    Diffeomorph.pushforward_image (I := I) Φ Y y]
   have hZ_at : MDifferentiableAt I I.tangent (T% Z) y :=
     (hZ y).mdifferentiableAt (by simp)
-  have hchain := LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ
-    (Y y) hZ_at
-  rw [hchain, hb]
+  simpa only [LeviCivita_eq_leviCivitaConnection, covApply] using
+    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ (Y y) hZ_at
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -71,12 +66,12 @@ private lemma riemannSec_pullback_pointwise
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
     mfderiv I I (⇑Φ) x
-        (riemannSec (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) X Y Z x)
-      = riemannSec (LeviCivita (I := I) g)
+        (riemannSec (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) X Y Z x)
+      = riemannSec (leviCivitaConnection (I := I) g)
           (Diffeomorph.pushforward Φ X) (Diffeomorph.pushforward Φ Y)
             (Diffeomorph.pushforward Φ Z) (Φ x) := by
-  set cov₁ := LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ) with hcov₁_def
-  set cov₂ := LeviCivita (I := I) g with hcov₂_def
+  set cov₁ := leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ) with hcov₁_def
+  set cov₂ := leviCivitaConnection (I := I) g with hcov₂_def
   set X' := Diffeomorph.pushforward Φ X with hX'_def
   set Y' := Diffeomorph.pushforward Φ Y with hY'_def
   set Z' := Diffeomorph.pushforward Φ Z with hZ'_def
@@ -141,8 +136,8 @@ private lemma riemannOp_pullback_pointwise
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M)
     (x : M) (v w u : TangentSpace I x) :
     mfderiv I I (⇑Φ) x
-        (riemannOp (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) x u v w)
-      = riemannOp (LeviCivita (I := I) g) (Φ x)
+        (riemannOp (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) x u v w)
+      = riemannOp (leviCivitaConnection (I := I) g) (Φ x)
           (mfderiv I I (⇑Φ) x u)
           (mfderiv I I (⇑Φ) x v)
           (mfderiv I I (⇑Φ) x w) := by
@@ -157,7 +152,7 @@ private lemma riemannOp_pullback_pointwise
   have hV_eq : V x = v := smoothExtensionTangent_eq x v
   have hW_eq : W x = w := smoothExtensionTangent_eq x w
   rw [show u = U x from hU_eq.symm, show v = V x from hV_eq.symm, show w = W x from hW_eq.symm]
-  rw [riemannOp_apply_smooth (cov := LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ))
+  rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ))
         hU hV hW]
   rw [riemannSec_pullback_pointwise (I := I) g Φ hU hV hW]
   have hPushU : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (Diffeomorph.pushforward Φ U)) :=
@@ -166,7 +161,7 @@ private lemma riemannOp_pullback_pointwise
     Diffeomorph.pushforward_contMDiff (I := I) Φ hV
   have hPushW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (Diffeomorph.pushforward Φ W)) :=
     Diffeomorph.pushforward_contMDiff (I := I) Φ hW
-  rw [← riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hPushU hPushV hPushW]
+  rw [← riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hPushU hPushV hPushW]
   rw [Diffeomorph.pushforward_image (I := I) Φ U x,
       Diffeomorph.pushforward_image (I := I) Φ V x,
       Diffeomorph.pushforward_image (I := I) Φ W x]
@@ -183,9 +178,9 @@ private lemma ricciEndo_conjugation
               (mfderiv I I (⇑Φ) x).toLinearMap)) := by
   apply LinearMap.ext
   intro Z
-  change riemannOp (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) x Z v w
+  change riemannOp (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) x Z v w
     = mfderiv I I (⇑Φ.symm) (Φ x)
-        (riemannOp (LeviCivita (I := I) g) (Φ x)
+        (riemannOp (leviCivitaConnection (I := I) g) (Φ x)
           (mfderiv I I (⇑Φ) x Z)
           (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w))
   rw [← riemannOp_pullback_pointwise (I := I) g Φ x v w Z]

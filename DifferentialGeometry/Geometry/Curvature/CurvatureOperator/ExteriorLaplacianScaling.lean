@@ -9,6 +9,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Exterior
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle CovariantDerivative
@@ -71,9 +74,9 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita g)
+      hι₁.clm_bundle_map (leviCivitaConnection g)
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc g))
     let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
@@ -91,10 +94,10 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
       (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y) : C σ y = D σ y := by
     apply ContinuousLinearMap.ext
     intro X
-    change pullbackFiberwiseLinearEquiv _ _ (LeviCivita (scaleMetric c hc g)) σ y X = _
-    rw [show LeviCivita (scaleMetric c hc g) = LeviCivita g from lcConn_scaleMetric c hc g]
+    change pullbackFiberwiseLinearEquiv _ _ (leviCivitaConnection (scaleMetric c hc g)) σ y X = _
+    rw [show leviCivitaConnection (scaleMetric c hc g) = leviCivitaConnection g from lcConn_scaleMetric c hc g]
     exact pullbackFiberwiseLinearEquiv_apply_eq_of_const_smul _ hι₁.clm_bundle_map
-      (LeviCivita g) ((Real.sqrt c)⁻¹) _ hκ₁.clm_bundle_map hscale hσ X
+      (leviCivitaConnection g) ((Real.sqrt c)⁻¹) _ hκ₁.clm_bundle_map hscale hσ X
   have hEC (σ : ∀ y, ⋀[ℝ]^2 (V y)) (y : M)
       (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^2 F))
         (fun z => (⟨z, σ z⟩ : TotalSpace (⋀[ℝ]^2 F) (fun w => ⋀[ℝ]^2 (V w)))) y) :
@@ -109,7 +112,7 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
       hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
   let : ContMDiffCovariantDerivative D ∞ :=
     ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv _ hι.clm_bundle_map
-      hιinv.clm_bundle_map (LeviCivita g)
+      hιinv.clm_bundle_map (leviCivitaConnection g)
   exact rawBundleConnLap_selfAdjoint_scaleMetric_const_smul c hc g
     (D.exteriorPower 2) (C.exteriorPower 2) (hD.exteriorPower 2) (hC.exteriorPower 2)
     (exteriorPower_contMDiff D 2) hEC c⁻¹ A x
@@ -126,9 +129,9 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita g)
+      hι₁.clm_bundle_map (leviCivitaConnection g)
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc g))
     let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
@@ -205,9 +208,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
           ext v
           exact hscale y v)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita g)
+      hι₁.clm_bundle_map (leviCivitaConnection g)
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc g))
     let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])

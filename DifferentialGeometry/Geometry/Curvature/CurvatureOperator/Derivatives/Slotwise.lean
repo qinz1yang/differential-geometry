@@ -6,6 +6,9 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -347,6 +350,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+local instance (priority := 2000) (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+
 abbrev Slotwise.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
     (fun b => TotalSpace.mk' (Tensor0SModel s ℝ E)
@@ -356,16 +364,21 @@ def nablaBaseSlotCurv
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
     TangentSpace I x :=
-  nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+  nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
     (fun b => smoothExtensionTangent (I := I) x u b) x
 
 def nablaTensor0SCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (A : Π b : M, Tensor0SSpace s I b) (x : M) : Tensor0SSpace s I x :=
-  nablaRiemannSec (LeviCivita (I := I) g)
-    (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ (@LeviCivita_isContMDiff E _ _ _ H _ I M _ _ _ (by assumption) (by assumption) g)
+  nablaRiemannSec (leviCivitaConnection (I := I) g)
+    (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
     (fun b => X b) (fun b => Y b) (fun b => Z b) A x
+
 
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -374,16 +387,16 @@ lemma nablaTensor0SCurv_def
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (A : Π b : M, Tensor0SSpace s I b) (x : M) :
     nablaTensor0SCurv (I := I) g s X Y Z A x =
-      (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-          (fun b => riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+      (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)).toFun
+          (fun b => riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             (fun b => Y b) (fun b => Z b) A b) x (X x)
-        - riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-            (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b)) (fun b => Z b) A x
-        - riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-            (fun b => Y b) (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Z b)) A x
-        - riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        - riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+            (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b)) (fun b => Z b) A x
+        - riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+            (fun b => Y b) (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Z b)) A x
+        - riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
             (fun b => Y b) (fun b => Z b)
-            (covApply (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+            (covApply (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
               (fun b => X b) A) x :=
   rfl
 
@@ -395,10 +408,10 @@ private lemma riemannSec_tensor0SCov_zero_raw_eq_zero
     (hP : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% P))
     (hQ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Q))
     (A : Π b : M, Tensor0SSpace 0 I b) (hA : Slotwise.TensorSmooth (I := I) 0 A) (x : M) :
-    riemannSec (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)) P Q A x = 0 := by
+    riemannSec (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)) P Q A x = 0 := by
   have hz := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
     (ContMDiffSection.mk P hP) (ContMDiffSection.mk Q hQ) A hA x
-  simpa using hz
+  simpa only [LeviCivita_eq_leviCivitaConnection, ContMDiffSection.coeFn_mk] using hz
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -409,28 +422,29 @@ theorem nablaTensor0SCurv_zero_eq_zero
     nablaTensor0SCurv (I := I) g 0 X Y Z A x = 0 := by
   classical
   rw [nablaTensor0SCurv_def]
-  have hzero_sec : (fun b => riemannSec (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+  have hzero_sec : (fun b => riemannSec (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
       (fun b => Y b) (fun b => Z b) A b) = (0 : Π b : M, Tensor0SSpace 0 I b) := by
     funext b
-    exact riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g Y Z A hA b
+    have hz := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g Y Z A hA b
+    simpa only [LeviCivita_eq_leviCivitaConnection, Pi.zero_apply] using hz
   rw [hzero_sec]
-  have hlead : (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)).toFun
+  have hlead : (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)).toFun
       (0 : Π b : M, Tensor0SSpace 0 I b) x (X x) = 0 := by
-    rw [(tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)).isCovariantDerivativeOnUniv.zero
+    rw [(tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)).isCovariantDerivativeOnUniv.zero
       (Set.mem_univ x)]
     simp
   rw [hlead]
-  have hXY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (LeviCivita (I := I) g)
+  have hXY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (leviCivitaConnection (I := I) g)
       (fun b => X b) (fun b => Y b))) :=
-    covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Y.contMDiff
-  have hXZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (LeviCivita (I := I) g)
+    covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Y.contMDiff
+  have hXZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (leviCivitaConnection (I := I) g)
       (fun b => X b) (fun b => Z b))) :=
-    covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Z.contMDiff
+    covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Z.contMDiff
   rw [riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g hXY Z.contMDiff A hA x,
     riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g Y.contMDiff hXZ A hA x]
   have hcXA : Slotwise.TensorSmooth (I := I) 0 (covApply
-      (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)) (fun b => X b) A) :=
-    covApply_contMDiff (cov := tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+      (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)) (fun b => X b) A) :=
+    covApply_contMDiff (cov := tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
       X.contMDiff hA
   rw [riemannSec_tensor0SCov_zero_raw_eq_zero (I := I) (M := M) g Y.contMDiff Z.contMDiff _ hcXA x]
   abel
@@ -443,9 +457,13 @@ lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
     (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : Slotwise.TensorSmooth (I := I) (s + 1) A) (x : M) :
     tensor0SCurry (I := I) (M := M) s x
         (nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) =
-      nablaRiemannSec (LeviCivita (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
+      nablaRiemannSec (leviCivitaConnection (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
         (fun b => X b) (fun b => Y b) (fun b => Z b) (curriedSection I M A) x := by
   classical
+  have hCovCurry := tensor0S_curry_tensor0SCov_succ_eq_tangentHomTensorCovariantDerivative
+    (I := I) (M := M) g s
+  have hCurvCurry := tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s
+  simp only [LeviCivita_eq_leviCivitaConnection] at hCovCurry hCurvCurry
   have hA1 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ((∞ : WithTop ℕ∞) + 1)
       (fun b => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
         (E := fun z : M => Tensor0SSpace (s + 1) I z) b (A b)) := by
@@ -455,80 +473,80 @@ lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
   have hRYZ_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ∞
       (fun b => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
         (E := fun z : M => Tensor0SSpace (s + 1) I z) b
-          (riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+          (riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (fun b => Y b) (fun b => Z b) A b)) :=
-    riemannSec_contMDiff (cov := tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+    riemannSec_contMDiff (cov := tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
       Y.contMDiff Z.contMDiff hA
   have hRYZ_at : TensorSectionMDiffAt (I := I) (s + 1)
-      (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+      (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => Y b) (fun b => Z b) A b) x :=
     (hRYZ_smooth x).mdifferentiableAt (by simp)
   have hcovApply_at : ∀ (P : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
       TensorSectionMDiffAt (I := I) (s + 1)
-        (covApply (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+        (covApply (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
           (fun b => P b) A) x := by
     intro P
     have hsm := covApply_contMDiffOn (cov := tensor0SCovariantDerivative I M (s + 1)
-      (LeviCivita (I := I) g)) P.contMDiff hA1
+      (leviCivitaConnection (I := I) g)) P.contMDiff hA1
     exact (hsm.contMDiffAt (Filter.univ_mem)).mdifferentiableAt (by simp)
   have hcurry_covApply : ∀ (P : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
       curriedSection I M
-          (covApply (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+          (covApply (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (fun b => P b) A) =
         covApply (tangentHomTensorCovariantDerivative (I := I) (M := M) g s) (fun b => P b) (curriedSection I M A) := by
     intro P
     funext b
     rw [curriedSection_apply, covApply_apply, covApply_apply,
-      tensor0S_curry_tensor0SCov_succ_eq_tangentHomTensorCovariantDerivative (I := I) (M := M) g s A (hAatAll b) (P b)]
+      hCovCurry A (hAatAll b) (P b)]
   have hcurry_RYZ :
       curriedSection I M
-          (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+          (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
             (fun b => Y b) (fun b => Z b) A b) =
         (fun b => riemannSec (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
           (fun b => Y b) (fun b => Z b) (curriedSection I M A) b) := by
     funext b
     rw [curriedSection_apply,
-      tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s Y Z A hA b]
+      hCurvCurry Y Z A hA b]
   rw [nablaTensor0SCurv_def, nablaRiemannSec_def]
   rw [map_sub, map_sub, map_sub]
-  rw [tensor0S_curry_tensor0SCov_succ_eq_tangentHomTensorCovariantDerivative (I := I) (M := M) g s
-      (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+  rw [hCovCurry
+      (fun b => riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => Y b) (fun b => Z b) A b) hRYZ_at (X x), hcurry_RYZ]
-  rw [show riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
-        (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b)) (fun b => Z b) A x =
-      riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+  rw [show riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
+        (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b)) (fun b => Z b) A x =
+      riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => (ContMDiffSection.mk
-          (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b))
-          (covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Y.contMDiff) : Π b : M,
+          (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b))
+          (covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Y.contMDiff) : Π b : M,
             TangentSpace I b) b)
         (fun b => Z b) A x from rfl,
-    tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s
-      (ContMDiffSection.mk (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b))
-        (covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Y.contMDiff)) Z A hA x]
-  rw [show riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
-        (fun b => Y b) (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Z b)) A x =
-      riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+    hCurvCurry
+      (ContMDiffSection.mk (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b))
+        (covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Y.contMDiff)) Z A hA x]
+  rw [show riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
+        (fun b => Y b) (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Z b)) A x =
+      riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => Y b)
         (fun b => (ContMDiffSection.mk
-          (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Z b))
-          (covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Z.contMDiff) : Π b : M,
+          (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Z b))
+          (covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Z.contMDiff) : Π b : M,
             TangentSpace I b) b)
         A x from rfl,
-    tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s Y
-      (ContMDiffSection.mk (covApply (LeviCivita (I := I) g) (fun b => X b) (fun b => Z b))
-        (covApply_contMDiff (cov := LeviCivita (I := I) g) X.contMDiff Z.contMDiff)) A hA x]
-  rw [show riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+    hCurvCurry Y
+      (ContMDiffSection.mk (covApply (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Z b))
+        (covApply_contMDiff (cov := leviCivitaConnection (I := I) g) X.contMDiff Z.contMDiff)) A hA x]
+  rw [show riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => Y b) (fun b => Z b)
-        (covApply (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+        (covApply (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
           (fun b => X b) A) x =
-      riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+      riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => Y b) (fun b => Z b)
-        (covApply (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+        (covApply (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
           (fun b => X b) A) x from rfl]
-  rw [tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s Y Z
-      (covApply (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+  rw [hCurvCurry Y Z
+      (covApply (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         (fun b => X b) A)
-      (covApply_contMDiff (cov := tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+      (covApply_contMDiff (cov := tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
         X.contMDiff hA) x,
     hcurry_covApply X]
   rfl
@@ -560,26 +578,26 @@ theorem nablaTensor0SCurv_succ_consEval
   rw [← TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := nablaTensor0SCurv (I := I) g (s + 1) X Y Z A x) (v0 := u₀) (vs := u')]
   rw [tensor0S_curry_nablaTensor0SCurv_succ_eq (I := I) g s X Y Z A hA x]
-  rw [show nablaRiemannSec (LeviCivita (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
+  rw [show nablaRiemannSec (leviCivitaConnection (I := I) g) (tangentHomTensorCovariantDerivative (I := I) (M := M) g s)
         (fun b => X b) (fun b => Y b) (fun b => Z b) (curriedSection I M A) x =
-      nablaRiemannSec (LeviCivita (I := I) g)
+      nablaRiemannSec (leviCivitaConnection (I := I) g)
           (HomConnection.homBundleCovariantDerivative I M E
             (TangentSpace I : M → Type _) (Tensor0SModel s ℝ E)
             (fun x : M => Tensor0SSpace s I x)
-            (LeviCivita (I := I) g)
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)))
+            (leviCivitaConnection (I := I) g)
+            (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)))
           (fun b => X b) (fun b => Y b) (fun b => Z b) (fun b => Acurry b) x from rfl]
   conv_lhs => rw [show (u₀ : TangentSpace I x) = (Y₀ : Π b : M, TangentSpace I b) x from hY₀x.symm]
   rw [nablaRiemannSec_homBundle_apply_eq (I := I) (M := M)
     (E_U := E) (U := (TangentSpace I : M → Type _)) (F := Tensor0SModel s ℝ E)
     (V := (fun x : M => Tensor0SSpace s I x))
-    (cov_U := LeviCivita (I := I) g)
-    (cov_V := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-    (covT := LeviCivita (I := I) g) X Y Z Acurry Y₀ x]
+    (cov_U := leviCivitaConnection (I := I) g)
+    (cov_V := tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
+    (covT := leviCivitaConnection (I := I) g) X Y Z Acurry Y₀ x]
   rw [Tensor0SSpace.eval_sub]
   rw [show (Acurry : Π b : M, TangentSpace I b →L[ℝ] Tensor0SSpace s I b) x =
       curriedSection I M A x from rfl, curriedSection_apply,
-    show (nablaRiemannSec (LeviCivita (I := I) g) (LeviCivita (I := I) g)
+    show (nablaRiemannSec (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
         (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => (Y₀ : Π b : M, TangentSpace I b) b) x) =
       nablaBaseSlotCurv (I := I) g X Y Z x u₀ from rfl,
@@ -666,7 +684,7 @@ lemma nablaBaseSlotCurv_eq_nablaCurvSec
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
     nablaBaseSlotCurv (I := I) g X Y Z x u =
-      nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+      nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => smoothExtensionTangent (I := I) x u b) x := rfl
 
 omit [CompleteSpace E] [I.Boundaryless] in
@@ -730,7 +748,7 @@ theorem nablaTensorCurv_frame_trace_eq_nablaRicci
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V)) (w : TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (nablaCurvSec (LeviCivita (I := I) g) X
+        g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X
           (smoothOrthoFrame (I := I) g x i) V
           (fun b => smoothExtensionTangent (I := I) x w b) x)
           (smoothOrthoFrame (I := I) g x i x) =
@@ -770,11 +788,11 @@ theorem nablaCurvSec_diag_frame_trace_eq_nablaRicci_sub
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (hU : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% U)) :
     ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (nablaCurvSec (LeviCivita (I := I) g)
+        g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g)
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) Y W x) (U x) =
       nablaRicci (I := I) g U Y W x - nablaRicci (I := I) g W U Y x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   set B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b :=
     fun i => smoothOrthoFrame (I := I) g x i with hB_def
   have hBsm : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)) :=

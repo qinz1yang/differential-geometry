@@ -9,6 +9,9 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSp
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open DifferentialGeometry.Geometry.Connection
@@ -33,7 +36,7 @@ private theorem riemannOp_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
       ⟨metricRm04 (I := I) g x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ = 0) :
     ∀ X Y Z : TangentSpace I x,
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0 := by
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0 := by
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x
     (by
       exact (show Module.finrank Real (TangentSpace I x) =
@@ -67,9 +70,12 @@ private theorem riemannOp_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
   have hRmzero : metricRm04 (I := I) g x = 0 :=
     congrArg Subtype.val hAzero
   intro X Y Z
-  let R := riemannOp (LeviCivita (I := I) g) x X Y Z
+  let R := riemannOp (leviCivitaConnection (I := I) g) x X Y Z
   have hinner : g.inner x R R = 0 := by
-    rw [← DifferentialGeometry.eq_inner_riem (I := I) g x X Y Z R]
+    have hformula := DifferentialGeometry.eq_inner_riem (I := I) g x X Y Z R
+    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
+      at hformula
+    rw [← hformula]
     have happly := congrArg
       (fun A : Tensor04At (I := I) (M := M) x => A (vec4 X Y Z R)) hRmzero
     simpa using happly

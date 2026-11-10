@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 set_option autoImplicit false
@@ -45,7 +48,7 @@ private theorem nablaRiemannOp_eq_curvCov
     (g : SmoothRiemannianMetric I M) (x : M)
     (D X Y Z : TangentSpace I x) :
     nablaRiemannOp (I := I) g x D X Y Z =
-      curvCovDerivOpAt (I := I) (LeviCivita (I := I) g)
+      curvCovDerivOpAt (I := I) (leviCivitaConnection (I := I) g)
         (tangentExt (I := I) x D)
         (tangentExt (I := I) x X)
         (tangentExt (I := I) x Y)
@@ -284,7 +287,6 @@ theorem nablaRm04_apply
   have hWs : Ws x = W := smoothExtensionTangent_eq (I := I) x W
   rw [hDs, hXs, hYs, hZs, hWs] at h
   rw [nablaRiemannOp_eq_curvCov (I := I)]
-  rw [LeviCivita_eq_leviCivitaConnection]
   exact h
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in

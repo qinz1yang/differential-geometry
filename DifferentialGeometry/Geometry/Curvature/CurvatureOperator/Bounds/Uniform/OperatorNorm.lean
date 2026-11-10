@@ -13,6 +13,8 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle Manifold Set Filter
@@ -108,7 +110,7 @@ private lemma riemannOp_LeviCivita_chartAlpha_frame_expand
     (hx_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (hx_good : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (v w u : TangentSpace I x) :
-    riemannOp (cov := LeviCivita (I := I) g) x v w u =
+    riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
       ∑ l : Fin (Module.finrank ℝ E),
         (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
@@ -140,21 +142,21 @@ private lemma riemannOp_LeviCivita_chartAlpha_frame_expand
     rw [← h]; refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [hc_def, heα_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx_base i]
   have hbasis : ∀ i j k : Fin (Module.finrank ℝ E),
-      riemannOp (cov := LeviCivita (I := I) g) x (eα j) (eα k) (eα i) =
+      riemannOp (cov := leviCivitaConnection (I := I) g) x (eα j) (eα k) (eα i) =
         ∑ l : Fin (Module.finrank ℝ E),
           chartRiemannTensor (I := I) g α i j k l (extChartAt I α x) • eα l := by
     intro i j k
     have hgood : x ∈ chartLeviCivitaGoodSet (I := I) α := hx_good
     exact riemannOp_chartBasisVec_alpha_eq (I := I) g α i j k hgood
-  have htri : riemannOp (cov := LeviCivita (I := I) g) x v w u =
+  have htri : riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
       ∑ i, ∑ k, ∑ j, (c i * (b k * a j)) •
-        riemannOp (cov := LeviCivita (I := I) g) x (eα j) (eα k) (eα i) := by
+        riemannOp (cov := leviCivitaConnection (I := I) g) x (eα j) (eα k) (eα i) := by
     conv_lhs => rw [hv, hw, hu]
     simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
       smul_apply, Finset.smul_sum, smul_smul]
   rw [htri]
   have hexpand : (∑ i, ∑ k, ∑ j, (c i * (b k * a j)) •
-        riemannOp (cov := LeviCivita (I := I) g) x (eα j) (eα k) (eα i)) =
+        riemannOp (cov := leviCivitaConnection (I := I) g) x (eα j) (eα k) (eα i)) =
       ∑ i, ∑ k, ∑ j, ∑ l,
         (c i * a j * b k *
           chartRiemannTensor (I := I) g α i j k l (extChartAt I α x)) • eα l := by
@@ -215,8 +217,8 @@ private lemma riemannOp_normSq_le_chartConstants
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * ξ i * ξ j)
     (v w u : TangentSpace I x) :
-    g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g) x v w u) ≤
+    g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u) ≤
       CG * CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 4 * cg⁻¹ ^ 3 *
         g.inner x v v * g.inner x w w * g.inner x u u := by
   classical
@@ -227,11 +229,11 @@ private lemma riemannOp_normSq_le_chartConstants
   set R : Fin n → Fin n → Fin n → Fin n → ℝ :=
     fun i j k l => chartRiemannTensor (I := I) g α i j k l (extChartAt I α x) with hR_def
   set coeff : Fin n → ℝ := fun l => ∑ i, ∑ j, ∑ k, c i * a j * b k * R i j k l with hcoeff_def
-  have hRvwu : riemannOp (cov := LeviCivita (I := I) g) x v w u =
+  have hRvwu : riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
       ∑ l, coeff l • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
     rw [riemannOp_LeviCivita_chartAlpha_frame_expand (I := I) g α hx_base hx_good v w u]
-  have hgnorm_eq : g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g) x v w u) =
+  have hgnorm_eq : g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u) =
       ∑ l, ∑ l', DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x l l' * coeff l * coeff l' := by
     rw [hRvwu]
     have hdot := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x coeff
@@ -241,8 +243,8 @@ private lemma riemannOp_normSq_le_chartConstants
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l' _ => ?_)
     ring
-  have hgnorm_le_CGcoeff : g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g) x v w u) ≤
+  have hgnorm_le_CGcoeff : g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u) ≤
       CG * ∑ l, coeff l ^ 2 := by
     rw [hgnorm_eq]; exact hCGbound coeff
   set Sa : ℝ := ∑ j, |a j| with hSa_def
@@ -386,8 +388,8 @@ private lemma riemannOp_normSq_le_chartConstants
         ≤ (cg⁻¹ * g.inner x u u) * (cg⁻¹ * g.inner x v v) * (cg⁻¹ * g.inner x w w) := by
           gcongr
       _ = cg⁻¹ ^ 3 * (g.inner x u u * g.inner x v v * g.inner x w w) := by ring
-  calc g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g) x v w u)
+  calc g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
       ≤ CG * ∑ l, coeff l ^ 2 := hgnorm_le_CGcoeff
     _ ≤ CG * (CR ^ 2 * (n : ℝ) ^ 4 *
           ((∑ i, c i ^ 2) * (∑ j, a j ^ 2) * (∑ k, b k ^ 2))) :=
@@ -404,8 +406,8 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ Kbase : ℝ, 0 ≤ Kbase ∧
       ∀ (x : M) (v w u : TangentSpace I x),
-        g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
-            (riemannOp (cov := LeviCivita (I := I) g) x v w u) ≤
+        g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
+            (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u) ≤
           Kbase * g.inner x v v * g.inner x w w * g.inner x u u := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
@@ -481,8 +483,8 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
   have hgvv_nonneg : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
   have hgww_nonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) g x w
   have hguu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
-  calc g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
-        (riemannOp (cov := LeviCivita (I := I) g) x v w u)
+  calc g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w u)
       ≤ Kα α * g.inner x v v * g.inner x w w * g.inner x u u := by
         rw [hKα_def]; exact hpt
     _ ≤ (∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β) *

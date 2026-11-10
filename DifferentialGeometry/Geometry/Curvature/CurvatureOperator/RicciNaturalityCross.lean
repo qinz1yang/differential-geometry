@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +37,7 @@ private theorem metricRm04StdAt_eq_inner_riemannOp
     (g : SmoothRiemannianMetric I M) (x : M)
     (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) g x X Y Z W =
-      g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
+      g.inner x W (riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z) := by
   let _ : CompleteSpace E := FiniteDimensional.complete Real E
   rw [metricRm04StandardAt_apply,
     show metricRm04At (I := I) g x =
@@ -46,7 +49,7 @@ private theorem metricRm04StdAt_eq_inner_riemannOp
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z =
-        riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
+        riemannOp (cov := leviCivitaConnection (I := I) g) x X Y Z from rfl]
 
 theorem ricciTensor_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
@@ -110,9 +113,10 @@ theorem ricciTensor_pullbackCross
       basis' (idxEquiv i) = mfderiv I J (Φ : M → N) x (basis i) := by
     simpa using hbasis'_apply (idxEquiv i)
   rw [hbasis'_comp]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   rw [(Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ).symm x
         (riemannOp
-          (cov := LeviCivita (I := I)
+          (cov := leviCivitaConnection (I := I)
             (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ))
           x (basis i) v w) (basis i),
       ← metricRm04StdAt_eq_inner_riemannOp
@@ -128,7 +132,7 @@ theorem ricciTensor_pullbackCross
         (mfderiv I J (Φ : M → N) x (basis i)),
       g.symm (Φ x)
         (mfderiv I J (Φ : M → N) x (basis i))
-        (riemannOp (cov := LeviCivita (I := J) g) (Φ x)
+        (riemannOp (cov := leviCivitaConnection (I := J) g) (Φ x)
           (mfderiv I J (Φ : M → N) x (basis i))
           (mfderiv I J (Φ : M → N) x v)
           (mfderiv I J (Φ : M → N) x w))]

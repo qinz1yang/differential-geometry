@@ -10,8 +10,12 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Topology.FiberBundle.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -312,14 +316,14 @@ theorem LeviCivita_riemannSec_torsionFree_form
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {X Y : Π b : M, TangentSpace I b} {Z : Π b : M, TangentSpace I b} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
-    riemannSec (LeviCivita (I := I) g) X Y Z x =
-      (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y Z) x (X x)
-        - (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) X Z) x (Y x)
-        - ((LeviCivita (I := I) g).toFun Z x
-              ((LeviCivita (I := I) g).toFun Y x (X x))
-            - (LeviCivita (I := I) g).toFun Z x
-              ((LeviCivita (I := I) g).toFun X x (Y x))) :=
-  riemannSec_torsionFree_form (cov := LeviCivita (I := I) g)
+    riemannSec (leviCivitaConnection (I := I) g) X Y Z x =
+      (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y Z) x (X x)
+        - (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) X Z) x (Y x)
+        - ((leviCivitaConnection (I := I) g).toFun Z x
+              ((leviCivitaConnection (I := I) g).toFun Y x (X x))
+            - (leviCivitaConnection (I := I) g).toFun Z x
+              ((leviCivitaConnection (I := I) g).toFun X x (Y x))) :=
+  riemannSec_torsionFree_form (cov := leviCivitaConnection (I := I) g)
     (LeviCivita_torsion_eq_zero (I := I) g) hX hY
 
 end LeviCivitaTorsionFree
@@ -540,27 +544,27 @@ theorem riemannSec_first_bianchi_levi_civita
     (hXnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% X) b)
     (hYnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Y) b)
     (hZnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Z) b)
-    (hcXY : MDiffAt (T% (covApply (LeviCivita (I := I) g) X Y)) x)
-    (hcYX : MDiffAt (T% (covApply (LeviCivita (I := I) g) Y X)) x)
-    (hcXZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) X Z)) x)
-    (hcZX : MDiffAt (T% (covApply (LeviCivita (I := I) g) Z X)) x)
-    (hcYZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) Y Z)) x)
-    (hcZY : MDiffAt (T% (covApply (LeviCivita (I := I) g) Z Y)) x)
+    (hcXY : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) X Y)) x)
+    (hcYX : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Y X)) x)
+    (hcXZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) X Z)) x)
+    (hcZX : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Z X)) x)
+    (hcYZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Y Z)) x)
+    (hcZY : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Z Y)) x)
     (hbrXY : MDiffAt (T% (VectorField.mlieBracket I X Y)) x)
     (hbrYZ : MDiffAt (T% (VectorField.mlieBracket I Y Z)) x)
     (hbrZX : MDiffAt (T% (VectorField.mlieBracket I Z X)) x)
     (hX2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% X) x)
     (hY2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Y) x)
     (hZ2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Z) x) :
-    riemannSec (LeviCivita (I := I) g) X Y Z x +
-      riemannSec (LeviCivita (I := I) g) Y Z X x +
-      riemannSec (LeviCivita (I := I) g) Z X Y x = 0 := by
+    riemannSec (leviCivitaConnection (I := I) g) X Y Z x +
+      riemannSec (leviCivitaConnection (I := I) g) Y Z X x +
+      riemannSec (leviCivitaConnection (I := I) g) Z X Y x = 0 := by
   classical
   have : IsManifold I (minSmoothness ℝ 3) M := by
     rw [minSmoothness_of_isRCLikeNormedField]
     infer_instance
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have htor : cov.torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g
   unfold riemannSec
   have hpairX :

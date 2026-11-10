@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Operator.Divergence.SharpGradient
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
@@ -139,8 +142,8 @@ theorem ricDriftDiv [I.Boundaryless]
   have hbridge :
       divergence (I := I) cov (fun y : M => ricDriftVec (I := I) g hf y) x =
         divergenceG (I := I) g (ricDriftVec (I := I) g hf) x := by
-    rw [show cov = LeviCivita (I := I) g by rfl]
-    change divergence (I := I) (LeviCivita (I := I) g)
+    rw [show cov = leviCivitaConnection (I := I) g by rfl]
+    change divergence (I := I) (leviCivitaConnection (I := I) g)
       (ricDriftVec (I := I) g hf).toFun x = _
     exact divergence_levi_eq (I := I) g (ricDriftVec (I := I) g hf) x
   have hdivRG :
@@ -151,7 +154,7 @@ theorem ricDriftDiv [I.Boundaryless]
           inner02 (I := I) g x (metricRicciAt (I := I) (M := M) g x)
             (hessianSec (I := I) cov
               (metricCov_smooth (I := I) (M := M) g) f hf x) := by
-    simpa only [cov, LeviCivita, metricCov, RG, G] using
+    simpa only [cov, LeviCivita_eq_leviCivitaConnection, metricCov, RG, G] using
       divergence_ricGradVec (I := I) g hf x
   have hdivaG :
       divergence (I := I) cov (fun y : M => a y • G y) x =
@@ -162,7 +165,7 @@ theorem ricDriftDiv [I.Boundaryless]
       (G.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
   have hLap :
       divergence (I := I) cov (fun y : M => G y) x = ΔG (I := I) g ⟨_, hf⟩ x := by
-    rw [show cov = LeviCivita (I := I) g by rfl]
+    rw [show cov = leviCivitaConnection (I := I) g by rfl]
     rw [show (fun y : M => G y) = gradientFun (I := I) g f by
       funext y
       exact (gradient_eq_gradFun (I := I) g f y).symm]

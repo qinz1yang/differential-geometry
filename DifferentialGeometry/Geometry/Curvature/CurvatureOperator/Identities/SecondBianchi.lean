@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -438,10 +441,10 @@ theorem second_bianchi_levi_civita_metric
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) :
-    nablaCurvSec (LeviCivita (I := I) g) X Y Z W x
-      + nablaCurvSec (LeviCivita (I := I) g) Y Z X W x
-      + nablaCurvSec (LeviCivita (I := I) g) Z X Y W x = 0 :=
-  second_bianchi_levi_civita (LeviCivita (I := I) g)
+    nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x
+      + nablaCurvSec (leviCivitaConnection (I := I) g) Y Z X W x
+      + nablaCurvSec (leviCivitaConnection (I := I) g) Z X Y W x = 0 :=
+  second_bianchi_levi_civita (leviCivitaConnection (I := I) g)
     (LeviCivita_torsion_eq_zero (I := I) g) hX hY hZ hW
 
 end LeviCivitaSecondBianchi

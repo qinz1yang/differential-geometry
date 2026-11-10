@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Connection.Hessian.Metric
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -292,7 +295,7 @@ theorem ricciTensor_gradFun_eq_frame_sum_riemannSec [I.Boundaryless]
     ricciTensor (I := I) g x (gradFun (I := I) g f x) (w x) =
       ∑ i : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          (riemannSec (LeviCivita (I := I) g) (B i) w
+          (riemannSec (leviCivitaConnection (I := I) g) (B i) w
             (fun y => gradFun (I := I) g f y) x) i := by
   classical
   have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -419,20 +422,20 @@ theorem inner_cov_gradFun_eq_abstractHessian [I.Boundaryless]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {X Y : Π b : M, TangentSpace I b} {x : M}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
       abstractHessian (I := I) g f x (X x) (Y x) := by
   have : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) := hY
   have hbridge :
       abstractHessian (I := I) g f x =
         (CovariantDerivative.trivial I M ℝ).hessian
-          (LeviCivita (I := I) g) f x := by
+          (leviCivitaConnection (I := I) g) f x := by
     rw [CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
-      (LeviCivita (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
+      (leviCivitaConnection (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
     rfl
   rw [hbridge]
   exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
-    (I := I) g (LeviCivita (I := I) g) (LeviCivita_isMetricCompatible (I := I) g)
+    (I := I) g (leviCivitaConnection (I := I) g) (LeviCivita_isMetricCompatible (I := I) g)
     hf x (X x) (Y x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -443,9 +446,9 @@ theorem inner_cov_gradFun_symm [I.Boundaryless]
     {X Y : Π b : M, TangentSpace I b} {x : M}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (Y x)) (X x) := by
   classical
   rw [inner_cov_gradFun_eq_abstractHessian (I := I) g hf hY,
@@ -463,9 +466,9 @@ theorem inner_cov_gradFun_symm_globally [I.Boundaryless]
     {X Y : Π b : M, TangentSpace I b}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    (fun b : M => g.inner b ((LeviCivita (I := I) g).toFun
+    (fun b : M => g.inner b ((leviCivitaConnection (I := I) g).toFun
                   (fun b' => gradFun (I := I) g f b') b (X b)) (Y b)) =
-      (fun b : M => g.inner b ((LeviCivita (I := I) g).toFun
+      (fun b : M => g.inner b ((leviCivitaConnection (I := I) g).toFun
                   (fun b' => gradFun (I := I) g f b') b (Y b)) (X b)) := by
   funext b
   exact inner_cov_gradFun_symm (I := I) g hf hX hY
@@ -478,10 +481,10 @@ theorem inner_riemannSec_gradFun_skew_symm [I.Boundaryless]
     {B w : Π b : M, TangentSpace I b} {x : M}
     (hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B))
     (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% w)) :
-    g.inner x (riemannSec (LeviCivita (I := I) g) B w
+    g.inner x (riemannSec (leviCivitaConnection (I := I) g) B w
                 (fun b => gradFun (I := I) g f b) x) (B x) =
       - g.inner x (gradFun (I := I) g f x)
-          (riemannSec (LeviCivita (I := I) g) B w B x) := by
+          (riemannSec (leviCivitaConnection (I := I) g) B w B x) := by
   have h := riemannSec_metric_skew (I := I) g (X := B) (Y := w)
     (Z := fun b => gradFun (I := I) g f b) (W := B) (x := x) hB hw
     (gradFun_contMDiff_total (I := I) g hf) hB
@@ -507,24 +510,24 @@ lemma localConnLap_vector_grad_inner_eq_hessian_diff
     {w : Π b : M, TangentSpace I b}
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M) :
-    g.inner x (localConnLapVector (LeviCivita (I := I) g) B
+    g.inner x (localConnLapVector (leviCivitaConnection (I := I) g) B
                   (fun b => gradFun (I := I) g f b) x) (w x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x ((LeviCivita (I := I) g).toFun
-                    (covApply (LeviCivita (I := I) g) (B i)
+        (g.inner x ((leviCivitaConnection (I := I) g).toFun
+                    (covApply (leviCivitaConnection (I := I) g) (B i)
                       (fun b => gradFun (I := I) g f b)) x (B i x)) (w x) -
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
                       (fun b => gradFun (I := I) g f b) x
-                      ((LeviCivita (I := I) g).toFun (B i) x (B i x))) (w x)) := by
+                      ((leviCivitaConnection (I := I) g).toFun (B i) x (B i x))) (w x)) := by
   classical
   unfold localConnLapVector
   set u : Fin (Module.finrank ℝ E) → TangentSpace I x := fun i =>
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (B i)
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (B i)
           (fun b => gradFun (I := I) g f b)) x (B i x) -
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x
-        ((LeviCivita (I := I) g).toFun (B i) x (B i x)) with hu_def
+        ((leviCivitaConnection (I := I) g).toFun (B i) x (B i x)) with hu_def
   have h1 : g.inner x (∑ i : Fin (Module.finrank ℝ E), u i) =
       ∑ i : Fin (Module.finrank ℝ E), g.inner x (u i) := map_sum _ _ _
   have h2 : ∀ S : Finset (Fin (Module.finrank ℝ E)),
@@ -549,11 +552,11 @@ theorem localConnLap_vector_eq_bochnerFormula_of_inner_form [I.Boundaryless]
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M)
     (hInner : ∀ w : TangentSpace I x,
-      g.inner x (localConnLapVector (LeviCivita (I := I) g) B
+      g.inner x (localConnLapVector (leviCivitaConnection (I := I) g) B
                   (fun b => gradFun (I := I) g f b) x) w =
         g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) w +
           g.inner x (ricciSharp (I := I) g x (gradFun (I := I) g f x)) w) :
-    localConnLapVector (LeviCivita (I := I) g) B
+    localConnLapVector (leviCivitaConnection (I := I) g) B
         (fun b => gradFun (I := I) g f b) x =
       gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x +
         ricciSharp (I := I) g x (gradFun (I := I) g f x) := by

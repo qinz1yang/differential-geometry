@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -27,6 +30,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+local instance (priority := 2000) (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaTensorCurvSec_tensor0SCov_eq_nablaTensor0SCurv
@@ -34,7 +42,7 @@ theorem nablaTensorCurvSec_tensor0SCov_eq_nablaTensor0SCurv
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (A : Π b : M, Tensor0SSpace s I b) (x : M) :
     nablaTensorCurvSec (I := I) g
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (fun b => X b) (fun b => Y b) (fun b => Z b) A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x :=
   rfl
@@ -46,7 +54,7 @@ theorem nablaTensorCurvSec_diag_frameSum_eq_nablaTensor0SCurv_diag_frameSum
     (A : Π b : M, Tensor0SSpace s I b) (x : M) :
     ∑ i : Fin (Module.finrank ℝ E),
         nablaTensorCurvSec (I := I) g
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+          (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
           (fun b => Z b) A x =
       ∑ i : Fin (Module.finrank ℝ E),

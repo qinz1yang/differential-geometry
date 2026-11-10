@@ -7,6 +7,9 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 
 noncomputable section
@@ -284,14 +287,15 @@ theorem metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
       rw [horth]
       simp only [Fin.cast_inj]
     rw [ricciTensor_eq_orthonormal_trace (I := I) g x v w B hB]
+    simp only [LeviCivita_eq_leviCivitaConnection]
     have hsum :
         (∑ i : Fin (Module.finrank Real E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) v w) (B i)) =
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w) (B i)) =
         ∑ i : Fin 2,
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (basis i) v w) (basis i) := by
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (basis i) v w) (basis i) := by
       exact Fintype.sum_equiv (finCongr hdim)
-        (fun i => g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) v w) (B i))
-        (fun i => g.inner x (riemannOp (LeviCivita (I := I) g) x (basis i) v w) (basis i))
+        (fun i => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w) (B i))
+        (fun i => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (basis i) v w) (basis i))
         (fun _ => rfl)
     rw [hsum, Fin.sum_univ_two]
     congr 1
@@ -439,23 +443,24 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
     rw [DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := I) g x
       (ob j) (ob j)]
     rw [ricciTensor_eq_orthonormal_trace (I := I) g x (ob j) (ob j) B hB]
+    simp only [LeviCivita_eq_leviCivitaConnection]
     have hsum :
         (∑ i : Fin (Module.finrank Real E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) (ob j) (ob j)) (B i)) =
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) (ob j) (ob j)) (B i)) =
         ∑ i : Fin 2,
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (basis i) (ob j) (ob j))
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (basis i) (ob j) (ob j))
             (basis i) := by
       exact Fintype.sum_equiv (finCongr hdim)
-        (fun i => g.inner x (riemannOp (LeviCivita (I := I) g) x (B i)
+        (fun i => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i)
           (ob j) (ob j)) (B i))
-        (fun i => g.inner x (riemannOp (LeviCivita (I := I) g) x (basis i)
+        (fun i => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (basis i)
           (ob j) (ob j)) (basis i))
         (fun _ => rfl)
     rw [hsum]
     apply Finset.sum_congr rfl
     intro i _
     rw [hobi i, hobi j]
-    change g.inner x (riemannOp (LeviCivita (I := I) g) x (basis i) (basis j)
+    change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (basis i) (basis j)
       (basis j)) (basis i) =
       metricRm04StandardAt (I := I) (M := M) g x (basis i) (basis j) (basis j) (basis i)
     rw [g.symm]
@@ -486,12 +491,14 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
 theorem riemannOp_eq_scalar_div_two_of_finrank_eq_two
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
     (x : M) (v w z : TangentSpace I x) :
-    riemannOp (LeviCivita g) x v w z =
+    riemannOp (leviCivitaConnection g) x v w z =
       (metricScalarAt g x / 2) • (g.inner x w z • v - g.inner x v z • w) := by
   apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro u
-  rw [g.symm x (riemannOp (LeviCivita g) x v w z) u,
-    ← DifferentialGeometry.eq_inner_riem g x v w z u,
+  have hinner := DifferentialGeometry.eq_inner_riem g x v w z u
+  simp only [LeviCivita_eq_leviCivitaConnection] at hinner
+  rw [g.symm x (riemannOp (leviCivitaConnection g) x v w z) u,
+    ← hinner,
     metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two g hn]
   simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
   ring

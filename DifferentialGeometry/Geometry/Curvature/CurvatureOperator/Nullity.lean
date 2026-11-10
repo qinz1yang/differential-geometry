@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 
 noncomputable section
@@ -163,7 +166,7 @@ theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
       ⟨metricRm04At (I := I) g x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩)
     (a b : TangentSpace I x) :
-    riemannOp (LeviCivita (I := I) g) x a b v = 0 := by
+    riemannOp (leviCivitaConnection (I := I) g) x a b v = 0 := by
   apply tangentFlatLinear_injective (I := I) g x
   ext c
   rw [tangentFlatLinear_apply, tangentFlatLinear_apply]
@@ -172,7 +175,7 @@ theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ v).mp hv a b c
   unfold tensor04StandardAt at h
   rw [DifferentialGeometry.RicciFlow.metricRm04At_inner] at h
-  simpa [metricCov, LeviCivita] using h
+  simpa [metricCov, LeviCivita_eq_leviCivitaConnection] using h
 
 theorem ricciTensor_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -207,7 +210,7 @@ theorem riemannOp_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
       ⟨metricRm04At g x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) = 0) :
     ∀ x (u v w : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x u v w = 0 := by
+      riemannOp (leviCivitaConnection (I := I) g) x u v w = 0 := by
   intro x u v w
   let _ : FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
@@ -225,7 +228,7 @@ theorem riemannOp_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
 theorem curvatureOperatorImageAt_finrank_eq_zero_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hzero : ∀ x (u v w : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x u v w = 0) :
+      riemannOp (leviCivitaConnection (I := I) g) x u v w = 0) :
     ∀ x, Module.finrank ℝ (curvatureOperatorImageAt g x
       ⟨metricRm04At g x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) = 0 := by
@@ -236,7 +239,7 @@ theorem curvatureOperatorImageAt_finrank_eq_zero_of_riemannOp_eq_zero
     intro a b w
     unfold tensor04StandardAt
     rw [DifferentialGeometry.RicciFlow.metricRm04At_inner]
-    change g.inner x (riemannOp (LeviCivita g) x a b v) w = 0
+    change g.inner x (riemannOp (leviCivitaConnection g) x a b v) w = 0
     rw [hzero x a b v]
     simp
   have hrange : curvatureOperatorImageAt g x

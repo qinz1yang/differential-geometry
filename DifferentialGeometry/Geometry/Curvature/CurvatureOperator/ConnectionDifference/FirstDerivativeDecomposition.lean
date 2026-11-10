@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 noncomputable section
 
@@ -44,22 +47,22 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
       nablaRiemannOp (I := I) gBase x (D x) (X x) (Y x) (Z x) +
         covDerivPalatini (I := I) gBase g₀ D X Y Z x +
         (DeTurck.connectionDifference (I := I) g₀ gBase x
-            (riemannOp (cov := LeviCivita (I := I) g₀) x (X x) (Y x) (Z x)) (D x) -
-          riemannOp (cov := LeviCivita (I := I) g₀) x
+            (riemannOp (cov := leviCivitaConnection (I := I) g₀) x (X x) (Y x) (Z x)) (D x) -
+          riemannOp (cov := leviCivitaConnection (I := I) g₀) x
             (DeTurck.connectionDifference (I := I) g₀ gBase x (X x) (D x)) (Y x) (Z x) -
-          riemannOp (cov := LeviCivita (I := I) g₀) x (X x)
+          riemannOp (cov := leviCivitaConnection (I := I) g₀) x (X x)
             (DeTurck.connectionDifference (I := I) g₀ gBase x (Y x) (D x)) (Z x) -
-          riemannOp (cov := LeviCivita (I := I) g₀) x (X x) (Y x)
+          riemannOp (cov := leviCivitaConnection (I := I) g₀) x (X x) (Y x)
             (DeTurck.connectionDifference (I := I) g₀ gBase x (Z x) (D x))) := by
   classical
   let Ds := D
   let Xs := X
   let Ys := Y
   let Zs := Z
-  let covB := LeviCivita (I := I) gBase
-  let cov₀ := LeviCivita (I := I) g₀
+  let covB := leviCivitaConnection (I := I) gBase
+  let cov₀ := leviCivitaConnection (I := I) g₀
   let A := DeTurck.connectionDifference (I := I) g₀ gBase x
-  let R := riemannOp (cov := LeviCivita (I := I) g₀) x
+  let R := riemannOp (cov := leviCivitaConnection (I := I) g₀) x
   let C : TangentSpace I x :=
     A (R (X x) (Y x) (Z x)) (D x) - R (A (X x) (D x)) (Y x) (Z x) -
       R (X x) (A (Y x) (D x)) (Z x) - R (X x) (Y x) (A (Z x) (D x))
@@ -69,7 +72,6 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
   have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (I := I) (E := E) (M := M) cov₀ (∞ : WithTop ℕ∞) := by
     dsimp only [cov₀]
-    rw [LeviCivita_eq_leviCivitaConnection]
     exact leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g₀
   have hR : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞) (T% Rsec) :=
@@ -90,38 +92,38 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
         covB.toFun Rsec x (Ds x) +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Rsec x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp houter0.symm
-    simpa [covB, cov₀, add_comm] using h
+    simpa [covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
   have hX :
       covApply cov₀ (fun p => Ds p) (fun p => Xs p) x =
         covApply covB (fun p => Ds p) (fun p => Xs p) x +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Xs x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp hX0.symm
-    simpa [covApply, covB, cov₀, add_comm] using h
+    simpa [covApply, covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
   have hY :
       covApply cov₀ (fun p => Ds p) (fun p => Ys p) x =
         covApply covB (fun p => Ds p) (fun p => Ys p) x +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Ys x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp hY0.symm
-    simpa [covApply, covB, cov₀, add_comm] using h
+    simpa [covApply, covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
   have hZ :
       covApply cov₀ (fun p => Ds p) (fun p => Zs p) x =
         covApply covB (fun p => Ds p) (fun p => Zs p) x +
           DeTurck.connectionDifference (I := I) g₀ gBase x (Zs x) (Ds x) := by
     have h := (sub_eq_iff_eq_add).mp hZ0.symm
-    simpa [covApply, covB, cov₀, add_comm] using h
+    simpa [covApply, covB, cov₀, add_comm, LeviCivita_eq_leviCivitaConnection] using h
   have houterRaw :
-      (LeviCivita (I := I) g₀).toFun
+      (leviCivitaConnection (I := I) g₀).toFun
           (fun p : M =>
-            connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+            connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
               (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) p)
           x (Ds x) =
-        (LeviCivita (I := I) gBase).toFun
+        (leviCivitaConnection (I := I) gBase).toFun
             (fun p : M =>
-              connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+              connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
                 (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) p)
             x (Ds x) +
           DeTurck.connectionDifference (I := I) g₀ gBase x
-            (connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+            (connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
               (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) x)
             (Ds x) := by
     simpa [covB, cov₀, Rsec] using houter
@@ -219,14 +221,12 @@ theorem nablaRiemannOp_eq_base_add_palatini_add_connectionDifference
       curvCovDerivOpAt (I := I) covB Ds Xs Ys Zs x =
         nablaRiemannOp (I := I) gBase x (Ds x) (Xs x) (Ys x) (Zs x) := by
     dsimp only [covB]
-    rw [LeviCivita_eq_leviCivitaConnection]
     exact hB.symm
   simpa [Ds, Xs, Ys, Zs, covB, cov₀, C, A, R] using
     calc
       nablaRiemannOp (I := I) g₀ x (Ds x) (Xs x) (Ys x) (Zs x) =
           curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x := by
             dsimp only [cov₀]
-            rw [LeviCivita_eq_leviCivitaConnection]
             exact h₀
       _ = (curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x -
             mixedCurvDeriv (I := I) gBase g₀ Ds Xs Ys Zs x) +

@@ -9,6 +9,9 @@ public import DifferentialGeometry.Analysis.Multilinear.SlotDerivation
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.TensorMetric
   (coframeS
     coframeS_apply
@@ -44,6 +47,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private local instance (priority := 2000) (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ :=
+  LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
 
 private local instance tensor0SModelNormedSpace_local {s : ℕ} :
     NormedSpace ℝ (Tensor0SModel s ℝ E) :=
@@ -83,9 +91,9 @@ private lemma tensorRSCov_toFun_unitEval (g : SmoothRiemannianMetric I M) (t : �
       (fun y : M => TotalSpace.mk' (TensorRSModel 0 t ℝ E)
         (E := fun z : M => TensorRSSpace 0 t I z) y (τ y)) x) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-        tensorRSCovariantDerivative I M 0 t (LeviCivita (I := I) g) τ x v)
+        tensorRSCovariantDerivative I M 0 t (leviCivitaConnection (I := I) g) τ x v)
         (unitZeroSec (I := I) (M := M) x) =
-      tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)
+      tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)
         (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace t I y from τ y)
           (unitZeroSec (I := I) (M := M) y)) x v := by
   have hunit : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
@@ -97,14 +105,14 @@ private lemma tensorRSCov_toFun_unitEval (g : SmoothRiemannianMetric I M) (t : �
         ((smoothExtensionTangent (I := I) x v) y)) x :=
     ((smoothExtensionTangent_contMDiff (I := I) x v) x).mdifferentiableAt (by simp)
   have hkey := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M) 0 t
-    (LeviCivita (I := I) g) τ (fun y => unitZeroSec (I := I) (M := M) y)
+    (leviCivitaConnection (I := I) g) τ (fun y => unitZeroSec (I := I) (M := M) y)
     (smoothExtensionTangent (I := I) x v) hτ hunit hV
   rw [smoothExtensionTangent_eq (I := I) x v] at hkey
   rw [hkey]
-  rw [show tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
+  rw [show tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)
         (fun y => unitZeroSec (I := I) (M := M) y) x v = 0 from
     tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
+      (leviCivitaConnection (I := I) g) x v]
   rw [map_zero, sub_zero]
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -122,7 +130,7 @@ private lemma riemannSec_tensorRSCov_unitEval (g : SmoothRiemannianMetric I M) (
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
         riemannSec (tensorCov (I := I) g 0 t) X W τ x)
         (unitZeroSec (I := I) (M := M) x) =
-      riemannSec (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) X W
+      riemannSec (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) X W
         (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace t I y from τ y)
           (unitZeroSec (I := I) (M := M) y)) x := by
   classical
@@ -131,7 +139,7 @@ private lemma riemannSec_tensorRSCov_unitEval (g : SmoothRiemannianMetric I M) (
   let _ : FiberBundle (TensorRSModel 0 t ℝ E) (fun y : M => TensorRSSpace 0 t I y) :=
     tensorRSBundleFiber 0 t
   set cov := tensorCov (I := I) g 0 t with hcov_def
-  set covS := tensor0SCovariantDerivative I M t (LeviCivita (I := I) g) with hcovS_def
+  set covS := tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g) with hcovS_def
   set A : Π y : M, Tensor0SSpace t I y :=
     fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace t I y from τ y)
       (unitZeroSec (I := I) (M := M) y) with hA_def
@@ -191,7 +199,7 @@ theorem riemannOp_tensorCov_unitScalarRSLift_unitEval
         riemannOp (tensorCov (I := I) g 0 t) x v w
           (unitScalarRSLift (I := I) (M := M) x T₀))
         (unitZeroSec (I := I) (M := M) x) =
-      riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w T₀ := by
+      riemannOp (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) x v w T₀ := by
   classical
   let _ : TopologicalSpace (TotalSpace (Tensor0SModel t ℝ E)
       (fun y : M => Tensor0SSpace t I y)) := tensor0SBundleTopology t
@@ -232,7 +240,7 @@ theorem riemannOp_tensorCov_unitScalarRSLift_unitEval
     rw [hSig_def]
     exact unitScalarRSLiftSection_apply_unit (I := I) (M := M) A y
   rw [hSig_unit]
-  rw [← riemannOp_apply_smooth (cov := tensor0SCovariantDerivative I M t (LeviCivita (I := I) g))
+  rw [← riemannOp_apply_smooth (cov := tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g))
     hX_smooth hW_smooth hA_smooth]
   rw [hXx, hWx, hAx]
 
@@ -241,10 +249,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannOp_tensor0SCov_coframeS_eq_slotDerivation
     (g : SmoothRiemannianMetric I M) (t : ℕ) (x : M) (v w : TangentSpace I x)
     {n : ℕ} (e : Fin n → TangentSpace I x) (J : Fin t → Fin n) :
-    riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
+    riemannOp (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) x v w
         (coframeS (I := I) (M := M) g x t e J) =
       ContinuousMultilinearMap.slotDerivation
-        (riemannOp (cov := LeviCivita (I := I) g) x v w)
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w)
         ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) t x)
           (coframeS (I := I) (M := M) g x t e J)) := by
   classical
@@ -261,36 +269,38 @@ theorem riemannOp_tensor0SCov_coframeS_eq_slotDerivation
   have hWx : (W : Π b : M, TangentSpace I b) x = w := smoothExtensionTangent_eq (I := I) x w
   obtain ⟨A, hAx, hA_smooth⟩ :=
     exists_smooth_tensor0S_section_eq (I := I) (M := M) t x (coframeS (I := I) (M := M) g x t e J)
-  have hop : riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
+  have hop : riemannOp (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) x v w
         (coframeS (I := I) (M := M) g x t e J) =
-      riemannSec (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g))
+      riemannSec (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g))
         (fun b => X b) (fun b => W b) A x := by
     rw [← hXx, ← hWx, ← hAx]
     exact riemannOp_apply_smooth
-      (cov := tensor0SCovariantDerivative I M t (LeviCivita (I := I) g))
+      (cov := tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g))
       (smoothExtensionTangent_contMDiff (I := I) x v)
       (smoothExtensionTangent_contMDiff (I := I) x w) hA_smooth
   rw [hop]
   change Tensor0SSpace.eval
-    (riemannSec (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g))
+    (riemannSec (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g))
       (fun b => X b) (fun b => W b) A x) u = _
-  rw [riemannSec_tensor0SCov_apply_eval (I := I) g t X W A hA_smooth x u]
+  have hEval := riemannSec_tensor0SCov_apply_eval (I := I) g t X W A hA_smooth x u
+  simp only [LeviCivita_eq_leviCivitaConnection] at hEval
+  rw [hEval]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  have hbase : riemannSec (LeviCivita (I := I) g) (fun b => X b) (fun b => W b)
+  have hbase : riemannSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => W b)
         (fun b => smoothExtensionTangent (I := I) x (u k) b) x =
-      riemannOp (cov := LeviCivita (I := I) g) x v w (u k) := by
-    rw [riemannSec_eq_riemannOp_smooth (cov := LeviCivita (I := I) g)
+      riemannOp (cov := leviCivitaConnection (I := I) g) x v w (u k) := by
+    rw [riemannSec_eq_riemannOp_smooth (cov := leviCivitaConnection (I := I) g)
       (X := fun b => X b) (Y := fun b => W b)
       (Z := fun b => smoothExtensionTangent (I := I) x (u k) b)
       (X.contMDiff) (W.contMDiff)
       (smoothExtensionTangent_contMDiff (I := I) x (u k))]
     rw [hXx, hWx, smoothExtensionTangent_eq (I := I) x (u k)]
   change Tensor0SSpace.toModel (A x)
-      (Function.update u k (riemannSec (LeviCivita (I := I) g) (fun b => X b) (fun b => W b)
+      (Function.update u k (riemannSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => W b)
         (fun b => smoothExtensionTangent (I := I) x (u k) b) x)) =
     Tensor0SSpace.eval (coframeS (I := I) (M := M) g x t e J)
-      (Function.update u k (riemannOp (cov := LeviCivita (I := I) g) x v w (u k)))
+      (Function.update u k (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (u k)))
   rw [hAx]
   rw [hbase]
   rfl
@@ -302,15 +312,15 @@ theorem riemannOp_tensor0SCov_coframeS_apply_eval
     {n : ℕ} (e : Fin n → TangentSpace I x) (J : Fin t → Fin n)
     (u : Fin t → TangentSpace I x) :
     Tensor0SSpace.eval
-        (riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
+        (riemannOp (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) x v w
           (coframeS (I := I) (M := M) g x t e J)) u =
       - ∑ k : Fin t,
           ∏ s : Fin t, g.inner x (e (J s))
             (Function.update u k
-              (riemannOp (cov := LeviCivita (I := I) g) x v w (u k)) s) := by
+              (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (u k)) s) := by
   rw [riemannOp_tensor0SCov_coframeS_eq_slotDerivation]
   change (ContinuousMultilinearMap.slotDerivation
-      (riemannOp (cov := LeviCivita (I := I) g) x v w)
+      (riemannOp (cov := leviCivitaConnection (I := I) g) x v w)
       ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) t x)
         (coframeS (I := I) (M := M) g x t e J))) u = _
   rw [ContinuousMultilinearMap.slotDerivation_apply]
@@ -324,14 +334,14 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
     (m : Fin t → TangentSpace I x)
     (Kbase : ℝ) (hKbase : 0 ≤ Kbase)
     (hKb : ∀ (a b c : TangentSpace I x),
-      g.inner x (riemannOp (cov := LeviCivita (I := I) g) x a b c)
-          (riemannOp (cov := LeviCivita (I := I) g) x a b c) ≤
+      g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) x a b c) ≤
         Kbase * g.inner x a a * g.inner x b b * g.inner x c c)
     (hvv : g.inner x v v ≤ 1) (hww : g.inner x w w ≤ 1)
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
     (hm : ∀ s : Fin t, g.inner x (m s) (m s) ≤ 1) :
     |Tensor0SSpace.eval
-        (riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
+        (riemannOp (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) x v w
           (coframeS (I := I) (M := M) g x t e J)) m| ≤
       (t : ℝ) * Real.sqrt Kbase := by
   classical
@@ -356,11 +366,11 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
     have h1 : ‖m s‖ ^ 2 ≤ 1 := by rw [hnorm_sq (m s)]; exact hm s
     nlinarith [norm_nonneg (m s), h1]
   have hcurv_norm : ∀ s : Fin t,
-      ‖riemannOp (cov := LeviCivita (I := I) g) x v w (m s)‖ ≤ Real.sqrt Kbase := by
+      ‖riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m s)‖ ≤ Real.sqrt Kbase := by
     intro s
     have hg := hKb v w (m s)
     rw [← hnorm_sq] at hg
-    have hbound : ‖riemannOp (cov := LeviCivita (I := I) g) x v w (m s)‖ ^ 2 ≤ Kbase := by
+    have hbound : ‖riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m s)‖ ^ 2 ≤ Kbase := by
       refine le_trans hg ?_
       have hvv' : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
       have hww' : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) g x w
@@ -377,22 +387,22 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
             · exact hmm'
             · exact mul_nonneg (mul_nonneg hKbase zero_le_one) zero_le_one
         _ = Kbase := by ring
-    calc ‖riemannOp (cov := LeviCivita (I := I) g) x v w (m s)‖
-        = Real.sqrt (‖riemannOp (cov := LeviCivita (I := I) g) x v w (m s)‖ ^ 2) := by
+    calc ‖riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m s)‖
+        = Real.sqrt (‖riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m s)‖ ^ 2) := by
           rw [Real.sqrt_sq (norm_nonneg _)]
       _ ≤ Real.sqrt Kbase := Real.sqrt_le_sqrt hbound
   have hsummand : ∀ k : Fin t,
       |∏ s : Fin t, g.inner x (e (J s))
         (Function.update m k
-          (riemannOp (cov := LeviCivita (I := I) g) x v w (m k)) s)| ≤
+          (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k)) s)| ≤
         Real.sqrt Kbase := by
     intro k
     rw [Finset.abs_prod]
     have hsplit : ∏ s : Fin t, |g.inner x (e (J s))
           (Function.update m k
-            (riemannOp (cov := LeviCivita (I := I) g) x v w (m k)) s)| =
+            (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k)) s)| =
         |g.inner x (e (J k))
-            (riemannOp (cov := LeviCivita (I := I) g) x v w (m k))| *
+            (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k))| *
           ∏ s ∈ Finset.univ.erase k, |g.inner x (e (J s)) (m s)| := by
       rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ k)]
       rw [Function.update_self]
@@ -402,10 +412,10 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
       rw [Function.update_of_ne (Finset.ne_of_mem_erase hs)]
     rw [hsplit]
     have hk_le : |g.inner x (e (J k))
-        (riemannOp (cov := LeviCivita (I := I) g) x v w (m k))| ≤ Real.sqrt Kbase := by
-      rw [← hinner_eq (e (J k)) (riemannOp (cov := LeviCivita (I := I) g) x v w (m k))]
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k))| ≤ Real.sqrt Kbase := by
+      rw [← hinner_eq (e (J k)) (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k))]
       refine le_trans (abs_real_inner_le_norm (e (J k)) _) ?_
-      calc ‖e (J k)‖ * ‖riemannOp (cov := LeviCivita (I := I) g) x v w (m k)‖
+      calc ‖e (J k)‖ * ‖riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k)‖
           ≤ 1 * Real.sqrt Kbase :=
             mul_le_mul (he_unit (J k)) (hcurv_norm k) (norm_nonneg _) zero_le_one
         _ = Real.sqrt Kbase := one_mul _
@@ -416,7 +426,7 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
       calc ‖e (J s)‖ * ‖m s‖ ≤ 1 * 1 :=
             mul_le_mul (he_unit (J s)) (hm_unit s) (norm_nonneg _) zero_le_one
         _ = 1 := one_mul 1
-    calc |g.inner x (e (J k)) (riemannOp (cov := LeviCivita (I := I) g) x v w (m k))| *
+    calc |g.inner x (e (J k)) (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k))| *
           ∏ s ∈ Finset.univ.erase k, |g.inner x (e (J s)) (m s)|
         ≤ Real.sqrt Kbase * 1 :=
           mul_le_mul hk_le hrest_le (Finset.prod_nonneg (fun s _ => abs_nonneg _))
@@ -427,7 +437,7 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   calc ∑ k : Fin t, |∏ s : Fin t, g.inner x (e (J s))
         (Function.update m k
-          (riemannOp (cov := LeviCivita (I := I) g) x v w (m k)) s)|
+          (riemannOp (cov := leviCivitaConnection (I := I) g) x v w (m k)) s)|
       ≤ ∑ _k : Fin t, Real.sqrt Kbase := Finset.sum_le_sum (fun k _ => hsummand k)
     _ = (t : ℝ) * Real.sqrt Kbase := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -482,8 +492,8 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
     {n : ℕ} (e : Fin n → TangentSpace I x) (i j : Fin n) (J : Fin t → Fin n)
     (Kbase : ℝ) (hKbase : 0 ≤ Kbase)
     (hKb : ∀ (a b c : TangentSpace I x),
-      g.inner x (riemannOp (cov := LeviCivita (I := I) g) x a b c)
-          (riemannOp (cov := LeviCivita (I := I) g) x a b c) ≤
+      g.inner x (riemannOp (cov := leviCivitaConnection (I := I) g) x a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) x a b c) ≤
         Kbase * g.inner x a a * g.inner x b b * g.inner x c c)
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
     riemannianFiberNormSq (I := I) (M := M) g 0 t x
@@ -543,7 +553,7 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
   have hcomp_eval : ∀ Jp : Fin t → Fin nb,
       fiberNormSqComponent (I := I) (M := M) g x 0 t V nb eb K₀ Jp =
         Tensor0SSpace.eval
-          (riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x (e i) (e j)
+          (riemannOp (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g)) x (e i) (e j)
             (coframeS (I := I) (M := M) g x t e J)) (fun s => eb (Jp s)) := by
     intro Jp
     rw [hcomponent_unit V nb eb K₀ Jp, hV_def, hdual]

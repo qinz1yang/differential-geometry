@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLin
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -38,7 +41,7 @@ theorem exists_common_global_parallel_unit_section_of_curvatureOperatorImageAnni
       (∀ a y, s y ∈ curvatureOperatorImageAnnihilatorAt (g a) y
         ⟨metricRm04At (g a) y, metricRm04At_mem_algebraicCurvatureTensorSubmodule (g a) y⟩) ∧
       (∀ a y, (g a).inner y (s y) (s y) = 1) ∧
-      (∀ a y, ∀ v : TangentSpace I y, (LeviCivita (g a)) s y v = 0) ∧
+      (∀ a y, ∀ v : TangentSpace I y, (leviCivitaConnection (g a)) s y v = 0) ∧
       ∀ a y, ∀ v : TangentSpace I y,
         (g a).inner y (s y) v = (g a₀).inner y (s y) v := by
   have hex a := exists_smooth_parallel_curvatureOperatorImageLine hdim (g a) (metricRm04 (g a))

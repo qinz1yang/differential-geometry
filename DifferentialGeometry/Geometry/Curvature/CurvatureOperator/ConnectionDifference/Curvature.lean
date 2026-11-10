@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Ba
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -306,13 +309,13 @@ theorem ricciTensor_sub_eq_basisSum (g₀ g₁ : SmoothRiemannianMetric I M) (x 
     ricciTensor (I := I) g₁ x v w - ricciTensor (I := I) g₀ x v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (riemannSec (LeviCivita (I := I) g₁)
+            (riemannSec (leviCivitaConnection (I := I) g₁)
                 (smoothExtensionTangent (I := I) x
                   (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x v)
                 (smoothExtensionTangent (I := I) x w) x) i
           - (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (riemannSec (LeviCivita (I := I) g₀)
+            (riemannSec (leviCivitaConnection (I := I) g₀)
                 (smoothExtensionTangent (I := I) x
                   (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x v)
@@ -333,16 +336,16 @@ theorem ricciTensor_sub_eq_basisSum (g₀ g₁ : SmoothRiemannianMetric I M) (x 
   set B := smoothExtensionTangent (I := I) x (b i) with hB
   have hB_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B) := smoothExtensionTangent_contMDiff x (b i)
   have hBx : B x = b i := smoothExtensionTangent_eq x (b i)
-  have h1 : riemannOp (LeviCivita (I := I) g₁) x (b i) v w =
-      riemannSec (LeviCivita (I := I) g₁) B V W x := by
+  have h1 : riemannOp (leviCivitaConnection (I := I) g₁) x (b i) v w =
+      riemannSec (leviCivitaConnection (I := I) g₁) B V W x := by
     rw [show (b i : TangentSpace I x) = B x from hBx.symm, show v = V x from hVx.symm,
         show w = W x from hWx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g₁) hB_sm hV_sm hW_sm]
-  have h0 : riemannOp (LeviCivita (I := I) g₀) x (b i) v w =
-      riemannSec (LeviCivita (I := I) g₀) B V W x := by
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁) hB_sm hV_sm hW_sm]
+  have h0 : riemannOp (leviCivitaConnection (I := I) g₀) x (b i) v w =
+      riemannSec (leviCivitaConnection (I := I) g₀) B V W x := by
     rw [show (b i : TangentSpace I x) = B x from hBx.symm, show v = V x from hVx.symm,
         show w = W x from hWx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀) hB_sm hV_sm hW_sm]
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀) hB_sm hV_sm hW_sm]
   rw [h1, h0]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -352,25 +355,25 @@ theorem ricciTensor_sub_eq_basisSum_difference (g₀ g₁ : SmoothRiemannianMetr
     ricciTensor (I := I) g₁ x v w - ricciTensor (I := I) g₀ x v w =
       ∑ i : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          ((covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+          ((covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                 (smoothExtensionTangent (I := I) x
                   (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x v)
                 (smoothExtensionTangent (I := I) x w) x
-              - covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+              - covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                 (smoothExtensionTangent (I := I) x v)
                 (smoothExtensionTangent (I := I) x
                   (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                 (smoothExtensionTangent (I := I) x w) x)
-            + (CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+            + (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x v)
                     (smoothExtensionTangent (I := I) x w) x)
                   (smoothExtensionTangent (I := I) x
                     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-                - CovariantDerivative.difference (LeviCivita (I := I) g₁)
-                    (LeviCivita (I := I) g₀) x
-                  (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+                - CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+                    (leviCivitaConnection (I := I) g₀) x
+                  (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
                     (smoothExtensionTangent (I := I) x
                       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
                     (smoothExtensionTangent (I := I) x w) x)
@@ -387,34 +390,34 @@ theorem ricciTensor_sub_eq_basisSum_difference (g₀ g₁ : SmoothRiemannianMetr
     smoothExtensionTangent_contMDiff x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
   have hV_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V) := smoothExtensionTangent_contMDiff x v
   have hW_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) := smoothExtensionTangent_contMDiff x w
-  have htor : (LeviCivita (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
-  have hdiff := riemannSec_difference (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
+  have hdiff := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     hB_sm hV_sm hW_sm htor x
   have hdiff_sub :
-      riemannSec (LeviCivita (I := I) g₁) B V W x
-        - riemannSec (LeviCivita (I := I) g₀) B V W x =
-      (covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) B V W x
-          - covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) V B W x)
-        + (CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
-              (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) V W x) (B x)
-            - CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
-              (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) B W x) (V x)) := by
+      riemannSec (leviCivitaConnection (I := I) g₁) B V W x
+        - riemannSec (leviCivitaConnection (I := I) g₀) B V W x =
+      (covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) B V W x
+          - covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) V B W x)
+        + (CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
+              (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) V W x) (B x)
+            - CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
+              (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) B W x) (V x)) := by
     rw [hdiff]; abel
   have hreprsub :
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          (riemannSec (LeviCivita (I := I) g₁) B V W x) i
+          (riemannSec (leviCivitaConnection (I := I) g₁) B V W x) i
         - (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          (riemannSec (LeviCivita (I := I) g₀) B V W x) i =
+          (riemannSec (leviCivitaConnection (I := I) g₀) B V W x) i =
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-        (riemannSec (LeviCivita (I := I) g₁) B V W x
-          - riemannSec (LeviCivita (I := I) g₀) B V W x) i := by
+        (riemannSec (leviCivitaConnection (I := I) g₁) B V W x
+          - riemannSec (leviCivitaConnection (I := I) g₀) B V W x) i := by
     have hms : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-        (riemannSec (LeviCivita (I := I) g₁) B V W x
-          - riemannSec (LeviCivita (I := I) g₀) B V W x) =
+        (riemannSec (leviCivitaConnection (I := I) g₁) B V W x
+          - riemannSec (leviCivitaConnection (I := I) g₀) B V W x) =
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (riemannSec (LeviCivita (I := I) g₁) B V W x)
+            (riemannSec (leviCivitaConnection (I := I) g₁) B V W x)
           - (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-            (riemannSec (LeviCivita (I := I) g₀) B V W x) :=
+            (riemannSec (leviCivitaConnection (I := I) g₀) B V W x) :=
       map_sub (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr _ _
     rw [hms, Finsupp.sub_apply]
   rw [hreprsub, hdiff_sub]

@@ -23,6 +23,9 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 open Bundle
 open scoped Manifold ContDiff RealInnerProductSpace
@@ -54,7 +57,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita g)
+      (fun y => (ι y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection g)
     let T := fun y => (metricRm04At g y).compContinuousLinearMap
       (fun _ => (ι y).toContinuousLinearMap)
     let hT := fun y => (mem_algebraicCurvatureTensorSubmodule.mp
@@ -63,7 +66,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
     let R := fun y => exteriorPower.traceNormalizedCurvatureEndomorphism (T y) (hT y)
     LinearMap.trace ℝ (⋀[ℝ]^2 (V x))
       (rawBundleEndomorphismConnLap g (cov.exteriorPower 2) R x).toLinearMap =
-      laplacian (LeviCivita g) g (metricScalarAt g) x := by
+      laplacian (leviCivitaConnection g) g (metricScalarAt g) x := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -83,7 +86,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
       (ContinuousLinearMap.inverse_equiv (ι y)).symm
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov ∞ :=
     CovariantDerivative.ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (LeviCivita g)
+      (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (leviCivitaConnection g)
   have hc : cov.IsMetricCompatible :=
     CovariantDerivative.isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
   exact
@@ -91,7 +94,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
       (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y)) g
       (cov.exteriorPower 2) (hc.exteriorPower 2) (cov.exteriorPower_contMDiff 2) R
       hRsmooth x).trans
-      (congrArg (fun f => laplacian (LeviCivita g) g f x) (by
+      (congrArg (fun f => laplacian (leviCivitaConnection g) g f x) (by
         funext y
         exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback g
           (RiemannianMetric.ofInnerProductSpace V) ι hmetric y

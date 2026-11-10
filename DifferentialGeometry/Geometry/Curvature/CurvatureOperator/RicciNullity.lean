@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Tensor0SBundle
@@ -70,7 +73,7 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux
     rw [ricciTensor_apply, LinearMap.trace_eq_sum_inner _ ob]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [MetricFiberData.toCore_inner D]
-    change g.inner x (ob i) (riemannOp (LeviCivita g) x (ob i) v v) = _
+    change g.inner x (ob i) (riemannOp (leviCivitaConnection g) x (ob i) v v) = _
     rw [g.symm]
     exact (DifferentialGeometry.RicciFlow.metricRm04At_inner g x (ob i) v v (ob i)).symm
   have hsec (i) : 0 ≤ R (ob i) v v (ob i) := by

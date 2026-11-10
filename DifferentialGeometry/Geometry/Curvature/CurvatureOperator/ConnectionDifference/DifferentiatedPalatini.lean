@@ -7,6 +7,9 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 
 noncomputable section
@@ -42,27 +45,27 @@ local instance instContMDiffVectorBundleDifferentiatedPalatini :
 
 noncomputable def secondCovDerivConnectionDifference (gB g₀ : SmoothRiemannianMetric I M)
     (D X Y Z : Π b : M, TangentSpace I b) (x : M) : TangentSpace I x :=
-  covApply (LeviCivita (I := I) gB) D
+  covApply (leviCivitaConnection (I := I) gB) D
       (fun p => covDerivConnectionDifference (I := I) gB g₀ X Y Z p) x -
     covDerivConnectionDifference (I := I) gB g₀
-      (covApply (LeviCivita (I := I) gB) D X) Y Z x -
+      (covApply (leviCivitaConnection (I := I) gB) D X) Y Z x -
     covDerivConnectionDifference (I := I) gB g₀ X
-      (covApply (LeviCivita (I := I) gB) D Y) Z x -
+      (covApply (leviCivitaConnection (I := I) gB) D Y) Z x -
     covDerivConnectionDifference (I := I) gB g₀ X Y
-      (covApply (LeviCivita (I := I) gB) D Z) x
+      (covApply (leviCivitaConnection (I := I) gB) D Z) x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem secondCovDerivConnectionDifference_apply (gB g₀ : SmoothRiemannianMetric I M)
     (D X Y Z : Π b : M, TangentSpace I b) (x : M) :
     secondCovDerivConnectionDifference (I := I) gB g₀ D X Y Z x =
-      covApply (LeviCivita (I := I) gB) D
+      covApply (leviCivitaConnection (I := I) gB) D
           (fun p => covDerivConnectionDifference (I := I) gB g₀ X Y Z p) x -
         covDerivConnectionDifference (I := I) gB g₀
-          (covApply (LeviCivita (I := I) gB) D X) Y Z x -
+          (covApply (leviCivitaConnection (I := I) gB) D X) Y Z x -
         covDerivConnectionDifference (I := I) gB g₀ X
-          (covApply (LeviCivita (I := I) gB) D Y) Z x -
+          (covApply (leviCivitaConnection (I := I) gB) D Y) Z x -
         covDerivConnectionDifference (I := I) gB g₀ X Y
-          (covApply (LeviCivita (I := I) gB) D Z) x :=
+          (covApply (leviCivitaConnection (I := I) gB) D Z) x :=
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -74,10 +77,10 @@ theorem covDerivConnectionDifference_contMDiff
       (T% (fun p => covDerivConnectionDifference (I := I) g₂ g₁
         (fun b => W b) (fun b => X b) (fun b => Y b) p)) := by
   have : CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (I := I) g₂) (∞ : WithTop ℕ∞) :=
+      (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have : CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (I := I) g₁) (∞ : WithTop ℕ∞) :=
+      (leviCivitaConnection (I := I) g₁) (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   have hcast : ∀ (S : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)),
       ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% (fun b => S b)) := by
@@ -85,39 +88,39 @@ theorem covDerivConnectionDifference_contMDiff
     rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by rw [ENat.coe_top_add_one]]
     exact S.contMDiff
   have hDXY : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+      (T% (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
         (fun b => X b) (fun b => Y b))) :=
-    diffSec_contMDiff (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁) X.contMDiff (hcast Y)
+    diffSec_contMDiff (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁) X.contMDiff (hcast Y)
   have hDXYc : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
-      (T% (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+      (T% (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
         (fun b => X b) (fun b => Y b))) := by
     rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by rw [ENat.coe_top_add_one]]
     exact hDXY
   have hA : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (covApply (LeviCivita (I := I) g₂) (fun b => W b)
-        (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
+      (T% (covApply (leviCivitaConnection (I := I) g₂) (fun b => W b)
+        (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
           (fun b => X b) (fun b => Y b)))) Set.univ :=
-    covApply_contMDiffOn (cov := LeviCivita (I := I) g₂) W.contMDiff hDXYc
+    covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g₂) W.contMDiff hDXYc
   have hWX : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (covApply (LeviCivita (I := I) g₂) (fun b => W b) (fun b => X b))) :=
+      (T% (covApply (leviCivitaConnection (I := I) g₂) (fun b => W b) (fun b => X b))) :=
     contMDiffOn_univ.mp
-      (covApply_contMDiffOn (cov := LeviCivita (I := I) g₂) W.contMDiff (hcast X))
+      (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g₂) W.contMDiff (hcast X))
   have hWY : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (covApply (LeviCivita (I := I) g₂) (fun b => W b) (fun b => Y b))) :=
+      (T% (covApply (leviCivitaConnection (I := I) g₂) (fun b => W b) (fun b => Y b))) :=
     contMDiffOn_univ.mp
-      (covApply_contMDiffOn (cov := LeviCivita (I := I) g₂) W.contMDiff (hcast Y))
+      (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g₂) W.contMDiff (hcast Y))
   have hWYc : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
-      (T% (covApply (LeviCivita (I := I) g₂) (fun b => W b) (fun b => Y b))) := by
+      (T% (covApply (leviCivitaConnection (I := I) g₂) (fun b => W b) (fun b => Y b))) := by
     rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by rw [ENat.coe_top_add_one]]
     exact hWY
   have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
-        (covApply (LeviCivita (I := I) g₂) (fun b => W b) (fun b => X b)) (fun b => Y b))) :=
-    diffSec_contMDiff (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁) hWX (hcast Y)
+      (T% (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
+        (covApply (leviCivitaConnection (I := I) g₂) (fun b => W b) (fun b => X b)) (fun b => Y b))) :=
+    diffSec_contMDiff (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁) hWX (hcast Y)
   have hC : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁)
-        (fun b => X b) (covApply (LeviCivita (I := I) g₂) (fun b => W b) (fun b => Y b)))) :=
-    diffSec_contMDiff (LeviCivita (I := I) g₂) (LeviCivita (I := I) g₁) X.contMDiff hWYc
+      (T% (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
+        (fun b => X b) (covApply (leviCivitaConnection (I := I) g₂) (fun b => W b) (fun b => Y b)))) :=
+    diffSec_contMDiff (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁) X.contMDiff hWYc
   rw [← contMDiffOn_univ]
   refine ((hA.sub_section hB.contMDiffOn).sub_section hC.contMDiffOn).congr (fun p _hp => ?_)
   rfl
@@ -125,13 +128,13 @@ theorem covDerivConnectionDifference_contMDiff
 noncomputable def palatiniDiffSec (gB g₀ : SmoothRiemannianMetric I M)
     (X Y Z : Π b : M, TangentSpace I b) : Π b : M, TangentSpace I b :=
   fun p =>
-    connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀) X Y Z p -
-      connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gB) X Y Z p
+    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀) X Y Z p -
+      connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gB) X Y Z p
 
 private noncomputable def palQuad (gB g₀ : SmoothRiemannianMetric I M)
     (X Y Z : Π b : M, TangentSpace I b) : Π b : M, TangentSpace I b :=
-  diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀) X
-    (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀) Y Z)
+  diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀) X
+    (diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀) Y Z)
 
 private noncomputable def palRhs (gB g₀ : SmoothRiemannianMetric I M)
     (X Y Z : Π b : M, TangentSpace I b) : Π b : M, TangentSpace I b :=
@@ -151,14 +154,14 @@ private theorem palSec_eq_rhs
       palRhs (I := I) gB g₀ X Y Z := by
   funext p
   have htor :
-      (LeviCivita (I := I) gB).torsion = 0 :=
+      (leviCivitaConnection (I := I) gB).torsion = 0 :=
     LeviCivita_torsion_eq_zero (I := I) gB
   have hpal := riemannSec_difference
-    (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+    (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
     hX hY hZ htor p
   change
-    riemannSec (LeviCivita (I := I) g₀) X Y Z p -
-        riemannSec (LeviCivita (I := I) gB) X Y Z p =
+    riemannSec (leviCivitaConnection (I := I) g₀) X Y Z p -
+        riemannSec (leviCivitaConnection (I := I) gB) X Y Z p =
       _
   rw [hpal]
   simp only [palRhs, palQuad, covDerivConnectionDifference_eq]
@@ -171,10 +174,16 @@ private theorem palQuad_smooth
       (TangentSpace I : M → Type _)) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (palQuad (I := I) gB g₀ (fun p => X p) (fun p => Y p) (fun p => Z p))) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) gB) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) gB ▸ LeviCivita_isContMDiff (I := I) gB
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g₀) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g₀ ▸ LeviCivita_isContMDiff (I := I) g₀
   have htop : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by
     rw [ENat.coe_top_add_one]
   have hinner : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-      (T% (diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+      (T% (diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
         (fun p => Y p) (fun p => Z p))) := by
     apply diffSec_contMDiff
     · exact Y.contMDiff
@@ -239,29 +248,29 @@ private theorem cov_palQuad
     (gB g₀ : SmoothRiemannianMetric I M)
     (D X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (x : M) :
-    (LeviCivita (I := I) gB).toFun
+    (leviCivitaConnection (I := I) gB).toFun
           (palQuad (I := I) gB g₀ (fun p => X p) (fun p => Y p) (fun p => Z p))
           x (D x) -
         palQuad (I := I) gB g₀
-          (fun p => ((LeviCivita (I := I) gB) (fun q => X q) p) (D p))
+          (fun p => ((leviCivitaConnection (I := I) gB) (fun q => X q) p) (D p))
           (fun p => Y p) (fun p => Z p) x -
       palQuad (I := I) gB g₀ (fun p => X p)
-          (fun p => ((LeviCivita (I := I) gB) (fun q => Y q) p) (D p))
+          (fun p => ((leviCivitaConnection (I := I) gB) (fun q => Y q) p) (D p))
           (fun p => Z p) x -
       palQuad (I := I) gB g₀ (fun p => X p) (fun p => Y p)
-          (fun p => ((LeviCivita (I := I) gB) (fun q => Z q) p) (D p)) x =
+          (fun p => ((leviCivitaConnection (I := I) gB) (fun q => Z q) p) (D p)) x =
       covDerivConnectionDifference (I := I) gB g₀ D X
-          (fun p => diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+          (fun p => diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
             (fun q => Y q) (fun q => Z q) p) x +
-        diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+        diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
           (fun p => X p)
           (fun p => covDerivConnectionDifference (I := I) gB g₀ D Y Z p) x := by
   have hYZ :
-      diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+      diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
           (fun p => Y p) (fun p => Z p) =
         (fun p =>
           CovariantDerivative.difference
-            (LeviCivita (I := I) g₀) (LeviCivita (I := I) gB) p (Z p) (Y p)) :=
+            (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) gB) p (Z p) (Y p)) :=
     rfl
   unfold palQuad covDerivConnectionDifference covDerivDiff covApply
   rw [diffSec_sub (I := I), diffSec_sub (I := I)]
@@ -272,36 +281,36 @@ private theorem cov_palQuad
 noncomputable def covDerivPalatini (gB g₀ : SmoothRiemannianMetric I M)
     (D X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (x : M) : TangentSpace I x :=
-  (LeviCivita (I := I) gB).toFun
+  (leviCivitaConnection (I := I) gB).toFun
       (palatiniDiffSec (I := I) gB g₀
         (fun p => X p) (fun p => Y p) (fun p => Z p)) x (D x) -
     palatiniDiffSec (I := I) gB g₀
-      (fun p => ((LeviCivita (I := I) gB) (fun q => X q) p) (D p))
+      (fun p => ((leviCivitaConnection (I := I) gB) (fun q => X q) p) (D p))
       (fun p => Y p) (fun p => Z p) x -
     palatiniDiffSec (I := I) gB g₀ (fun p => X p)
-      (fun p => ((LeviCivita (I := I) gB) (fun q => Y q) p) (D p))
+      (fun p => ((leviCivitaConnection (I := I) gB) (fun q => Y q) p) (D p))
       (fun p => Z p) x -
     palatiniDiffSec (I := I) gB g₀ (fun p => X p) (fun p => Y p)
-      (fun p => ((LeviCivita (I := I) gB) (fun q => Z q) p) (D p)) x
+      (fun p => ((leviCivitaConnection (I := I) gB) (fun q => Z q) p) (D p)) x
 
 noncomputable def mixedCurvDeriv (gD gR : SmoothRiemannianMetric I M)
     (D X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (x : M) : TangentSpace I x :=
-  (LeviCivita (I := I) gD).toFun
+  (leviCivitaConnection (I := I) gD).toFun
       (fun p : M =>
-        connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gR)
+        connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gR)
           (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p)
       x (D x) -
-    connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gR)
-      (fun p : M => ((LeviCivita (I := I) gD) (fun q => X q) p) (D p))
+    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gR)
+      (fun p : M => ((leviCivitaConnection (I := I) gD) (fun q => X q) p) (D p))
       (fun p : M => Y p) (fun p : M => Z p) x -
-    connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gR)
+    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gR)
       (fun p : M => X p)
-      (fun p : M => ((LeviCivita (I := I) gD) (fun q => Y q) p) (D p))
+      (fun p : M => ((leviCivitaConnection (I := I) gD) (fun q => Y q) p) (D p))
       (fun p : M => Z p) x -
-    connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gR)
+    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gR)
       (fun p : M => X p) (fun p : M => Y p)
-      (fun p : M => ((LeviCivita (I := I) gD) (fun q => Z q) p) (D p)) x
+      (fun p : M => ((leviCivitaConnection (I := I) gD) (fun q => Z q) p) (D p)) x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem mixed_sub_eq_pal
@@ -309,39 +318,39 @@ theorem mixed_sub_eq_pal
     (D X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) (x : M) :
     mixedCurvDeriv (I := I) gB g₀ D X Y Z x -
-        curvCovDerivOpAt (I := I) (LeviCivita (I := I) gB) D X Y Z x =
+        curvCovDerivOpAt (I := I) (leviCivitaConnection (I := I) gB) D X Y Z x =
       covDerivPalatini (I := I) gB g₀ D X Y Z x := by
   have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) gB)
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) gB)
       (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) gB
   have hcov₁ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (LeviCivita (I := I) g₀)
+      (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) g₀)
       (∞ : WithTop ℕ∞) :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g₀
   have hR₁ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (fun p : M =>
-        connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+        connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
           (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p)) :=
     fun y => CovariantDerivative.curvField_contMDiffAt
-      (I := I) (LeviCivita (I := I) g₀) hcov₁ X Y Z y
+      (I := I) (leviCivitaConnection (I := I) g₀) hcov₁ X Y Z y
   have hR₀ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (fun p : M =>
-        connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gB)
+        connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gB)
           (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p)) :=
     fun y => CovariantDerivative.curvField_contMDiffAt
-      (I := I) (LeviCivita (I := I) gB) hcov₀ X Y Z y
+      (I := I) (leviCivitaConnection (I := I) gB) hcov₀ X Y Z y
   unfold mixedCurvDeriv curvCovDerivOpAt covDerivPalatini
   rw [show palatiniDiffSec (I := I) gB g₀
         (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) =
       (fun p : M =>
-        connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
+        connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g₀)
             (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p -
-          connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) gB)
+          connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) gB)
             (fun q : M => X q) (fun q : M => Y q) (fun q : M => Z q) p) from rfl,
-    cov_sub_apply (I := I) (LeviCivita (I := I) gB) hR₁ hR₀ (D x)]
+    cov_sub_apply (I := I) (leviCivitaConnection (I := I) gB) hR₁ hR₀ (D x)]
   simp only [palatiniDiffSec]
   abel
 
@@ -354,36 +363,36 @@ theorem covDerivPal_eq
       secondCovDerivConnectionDifference (I := I) gB g₀ D X Y Z x -
           secondCovDerivConnectionDifference (I := I) gB g₀ D Y X Z x +
         (covDerivConnectionDifference (I := I) gB g₀ D X
-            (fun p => diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+            (fun p => diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
               (fun q => Y q) (fun q => Z q) p) x +
-          diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+          diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
             (fun p => X p)
             (fun p => covDerivConnectionDifference (I := I) gB g₀ D Y Z p) x) -
         (covDerivConnectionDifference (I := I) gB g₀ D Y
-            (fun p => diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+            (fun p => diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
               (fun q => X q) (fun q => Z q) p) x +
-          diffSec (LeviCivita (I := I) gB) (LeviCivita (I := I) g₀)
+          diffSec (leviCivitaConnection (I := I) gB) (leviCivitaConnection (I := I) g₀)
             (fun p => Y p)
             (fun p => covDerivConnectionDifference (I := I) gB g₀ D X Z p) x) := by
   have htop : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by
     rw [ENat.coe_top_add_one]
   have hDX : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (fun p : M =>
-        ((LeviCivita (I := I) gB) (fun q : M => X q) p) (D p))) := by
+        ((leviCivitaConnection (I := I) gB) (fun q : M => X q) p) (D p))) := by
     rw [← contMDiffOn_univ]
     apply covApply_contMDiffOn
     · exact D.contMDiff
     · simpa [htop] using X.contMDiff
   have hDY : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (fun p : M =>
-        ((LeviCivita (I := I) gB) (fun q : M => Y q) p) (D p))) := by
+        ((leviCivitaConnection (I := I) gB) (fun q : M => Y q) p) (D p))) := by
     rw [← contMDiffOn_univ]
     apply covApply_contMDiffOn
     · exact D.contMDiff
     · simpa [htop] using Y.contMDiff
   have hDZ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (fun p : M =>
-        ((LeviCivita (I := I) gB) (fun q : M => Z q) p) (D p))) := by
+        ((leviCivitaConnection (I := I) gB) (fun q : M => Z q) p) (D p))) := by
     rw [← contMDiffOn_univ]
     apply covApply_contMDiffOn
     · exact D.contMDiff
@@ -412,10 +421,10 @@ theorem covDerivPal_eq
   unfold covDerivPalatini
   rw [hpal, hpalXx, hpalYx, hpalZx]
   unfold palRhs
-  rw [cov_add_apply (I := I) (LeviCivita (I := I) gB)
+  rw [cov_add_apply (I := I) (leviCivitaConnection (I := I) gB)
     hCsub hQsub (D x)]
-  rw [cov_sub_apply (I := I) (LeviCivita (I := I) gB) hCXY hCYX (D x)]
-  rw [cov_sub_apply (I := I) (LeviCivita (I := I) gB) hQXY hQYX (D x)]
+  rw [cov_sub_apply (I := I) (leviCivitaConnection (I := I) gB) hCXY hCYX (D x)]
+  rw [cov_sub_apply (I := I) (leviCivitaConnection (I := I) gB) hQXY hQYX (D x)]
   rw [secondCovDerivConnectionDifference_apply (I := I) gB g₀ D X Y Z x,
     secondCovDerivConnectionDifference_apply (I := I) gB g₀ D Y X Z x]
   rw [← cov_palQuad (I := I) gB g₀ D X Y Z x,

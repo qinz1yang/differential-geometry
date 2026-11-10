@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorB
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 set_option autoImplicit false
 
 noncomputable section
@@ -61,8 +64,9 @@ theorem metricRm04At_eq_zero_of_finrank_le_one
     fin_cases i <;> rfl
   rw [hv]
   change metricRm04StandardAt (I := I) g x (v 0) (v 1) (v 2) (v 3) = 0
-  rw [DifferentialGeometry.eq_inner_riem,
-    riemannOp_eq_zero_of_finrank_le_one (LeviCivita g) hE, map_zero]
+  rw [DifferentialGeometry.eq_inner_riem]
+  simp only [LeviCivita_eq_leviCivitaConnection]
+  rw [riemannOp_eq_zero_of_finrank_le_one (leviCivitaConnection g) hE, map_zero]
 
 theorem metricScalarAt_eq_zero_of_finrank_le_one
     (g : SmoothRiemannianMetric I M) (hE : Module.finrank Real E ≤ 1) (x : M) :

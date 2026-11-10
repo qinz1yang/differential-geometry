@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Connecti
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -31,22 +34,22 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 def ricciDiffBasisSummand (g₀ gₖ : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) (i : Fin (Module.finrank ℝ E)) : TangentSpace I x :=
-  (covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) gₖ)
+  (covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) gₖ)
         (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i))
         (smoothExtensionTangent (I := I) x v)
         (smoothExtensionTangent (I := I) x w) x
-      - covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) gₖ)
+      - covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) gₖ)
         (smoothExtensionTangent (I := I) x v)
         (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i))
         (smoothExtensionTangent (I := I) x w) x)
-    + (CovariantDerivative.difference (LeviCivita (I := I) gₖ) (LeviCivita (I := I) g₀) x
-          (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) gₖ)
+    + (CovariantDerivative.difference (leviCivitaConnection (I := I) gₖ) (leviCivitaConnection (I := I) g₀) x
+          (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) gₖ)
             (smoothExtensionTangent (I := I) x v)
             (smoothExtensionTangent (I := I) x w) x)
           (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i) x)
-        - CovariantDerivative.difference (LeviCivita (I := I) gₖ)
-            (LeviCivita (I := I) g₀) x
-          (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) gₖ)
+        - CovariantDerivative.difference (leviCivitaConnection (I := I) gₖ)
+            (leviCivitaConnection (I := I) g₀) x
+          (diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) gₖ)
             (smoothExtensionTangent (I := I) x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i))
             (smoothExtensionTangent (I := I) x w) x)
           (smoothExtensionTangent (I := I) x v x))

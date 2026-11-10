@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Connection
@@ -96,7 +99,7 @@ theorem curvZero_apply
         (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W) =
       g.inner x W
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           x X Y Z) := by
   rw [show curvCovDeriv (I := I) (M := M) g 0 =
       DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M) g from rfl]

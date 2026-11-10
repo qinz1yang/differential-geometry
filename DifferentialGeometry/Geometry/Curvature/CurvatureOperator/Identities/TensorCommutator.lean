@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLapla
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -72,7 +75,10 @@ variable [T2Space M] [BoundarylessManifold I M]
 omit [T2Space M] [BoundarylessManifold I M] in
 noncomputable abbrev tensorCov (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     CovariantDerivative I (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+  TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -84,8 +90,11 @@ theorem tensorRicciCommutator
       (tensorCov (I := I) g r s).toFun
         (covApply (tensorCov (I := I) g r s) X T) x (Y x) -
       (tensorCov (I := I) g r s).toFun T x (VectorField.mlieBracket I X Y x) =
-      riemannSec (tensorCov (I := I) g r s) X Y T x :=
-  (riemannSec_def (tensorCov (I := I) g r s) X Y T x).symm
+      riemannSec (tensorCov (I := I) g r s) X Y T x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+  exact (riemannSec_def (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X Y T x).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricci_identity_tensor_commutator_eq_riemannOp
@@ -111,23 +120,29 @@ theorem tensorRicciCommutator_swap
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     riemannSec (tensorCov (I := I) g r s) X Y T x =
-      - riemannSec (tensorCov (I := I) g r s) Y X T x :=
-  riemannSec_swap (tensorCov (I := I) g r s) X Y T x
+      - riemannSec (tensorCov (I := I) g r s) Y X T x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+  exact riemannSec_swap (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X Y T x
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorRicciCommutator_self
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
-    riemannSec (tensorCov (I := I) g r s) X X T x = 0 :=
-  riemannSec_self_eq_zero (tensorCov (I := I) g r s) X T x
+    riemannSec (tensorCov (I := I) g r s) X X T x = 0 := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+  exact riemannSec_self_eq_zero (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X T x
 
 noncomputable def tensorSecondCovDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     TensorRSSpace r s I x :=
   (tensorCov (I := I) g r s).toFun (covApply (tensorCov (I := I) g r s) Y T) x (X x) -
-    (tensorCov (I := I) g r s).toFun T x ((LeviCivita (I := I) g).toFun Y x (X x))
+    (tensorCov (I := I) g r s).toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -136,7 +151,15 @@ lemma tensorSecondCovDeriv_def
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
     tensorSecondCovDeriv (I := I) g r s X Y T x =
       (tensorCov (I := I) g r s).toFun (covApply (tensorCov (I := I) g r s) Y T) x (X x) -
-        (tensorCov (I := I) g r s).toFun T x ((LeviCivita (I := I) g).toFun Y x (X x)) := rfl
+        (tensorCov (I := I) g r s).toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    LeviCivita_eq_leviCivitaConnection (I := I) g ▸ LeviCivita_isContMDiff (I := I) g
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+    (leviCivitaConnection (I := I) g)
+  change cov.toFun (covApply cov Y T) x (X x) -
+    cov.toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) = _
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorSecondCovDeriv_antisymm_eq_riemannSec
@@ -148,23 +171,23 @@ theorem tensorSecondCovDeriv_antisymm_eq_riemannSec
       riemannSec (tensorCov (I := I) g r s) X Y T x := by
   classical
   set cov := tensorCov (I := I) g r s with hcov_def
-  have hbr : (LeviCivita (I := I) g).toFun Y x (X x) -
-      (LeviCivita (I := I) g).toFun X x (Y x) = VectorField.mlieBracket I X Y x :=
-    (CovariantDerivative.torsion_eq_zero_iff (cov := LeviCivita (I := I) g)).mp
+  have hbr : (leviCivitaConnection (I := I) g).toFun Y x (X x) -
+      (leviCivitaConnection (I := I) g).toFun X x (Y x) = VectorField.mlieBracket I X Y x :=
+    (CovariantDerivative.torsion_eq_zero_iff (cov := leviCivitaConnection (I := I) g)).mp
       (LeviCivita_torsion_eq_zero (I := I) g) hX hY
   rw [tensorSecondCovDeriv_def, tensorSecondCovDeriv_def, riemannSec_def]
-  have hsub : (cov.toFun T x ((LeviCivita (I := I) g).toFun Y x (X x)) -
-        cov.toFun T x ((LeviCivita (I := I) g).toFun X x (Y x))) =
+  have hsub : (cov.toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) -
+        cov.toFun T x ((leviCivitaConnection (I := I) g).toFun X x (Y x))) =
       cov.toFun T x (VectorField.mlieBracket I X Y x) := by
     rw [← map_sub (cov.toFun T x), hbr]
   rw [show
       (cov.toFun (covApply cov Y T) x (X x) -
-          cov.toFun T x ((LeviCivita (I := I) g).toFun Y x (X x))) -
+          cov.toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x))) -
         (cov.toFun (covApply cov X T) x (Y x) -
-          cov.toFun T x ((LeviCivita (I := I) g).toFun X x (Y x))) =
+          cov.toFun T x ((leviCivitaConnection (I := I) g).toFun X x (Y x))) =
       (cov.toFun (covApply cov Y T) x (X x) - cov.toFun (covApply cov X T) x (Y x)) -
-        (cov.toFun T x ((LeviCivita (I := I) g).toFun Y x (X x)) -
-          cov.toFun T x ((LeviCivita (I := I) g).toFun X x (Y x))) from by abel]
+        (cov.toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) -
+          cov.toFun T x ((leviCivitaConnection (I := I) g).toFun X x (Y x))) from by abel]
   rw [hsub]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -195,6 +218,7 @@ theorem rawTensorConnLap_eq_frame_trace_secondCovDeriv
   rw [rawTensorConnLap_def]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [tensorSecondCovDeriv_def]
+  simp only [tensorCov, LeviCivita_eq_leviCivitaConnection]
 
 end TensorBundle
 

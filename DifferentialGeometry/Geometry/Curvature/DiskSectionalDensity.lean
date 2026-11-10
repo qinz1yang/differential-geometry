@@ -6,6 +6,9 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -36,7 +39,7 @@ private theorem contDiffOn_curvaturePairing_of_sections
     (hW : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z => TotalSpace.mk' E (U z) (W z)) s) :
     ContDiffOn ℝ ∞ (fun z => g.inner (U z) (V z)
-      (riemannOp (LeviCivita g) (U z) (V z) (W z) (W z))) s := by
+      (riemannOp (leviCivitaConnection g) (U z) (V z) (W z) (W z))) s := by
   set_option backward.isDefEq.respectTransparency true in
     let : NormedAddCommGroup (E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
     let : NormedSpace ℝ (E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
@@ -49,7 +52,7 @@ private theorem contDiffOn_curvaturePairing_of_sections
     have hVI := hW z hz
     have hR : ContMDiffWithinAt 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
         (fun q => TotalSpace.mk' E (U q)
-          (riemannOp (LeviCivita g) (U q) (V q)
+          (riemannOp (leviCivitaConnection g) (U q) (V q)
             (W q) (W q))) s z := by
       refine ContMDiffWithinAt.clm_bundle_apply₂
         (F₁ := E) (F₂ := E) (F₃ := E) ?_ hVI hVI
@@ -58,7 +61,7 @@ private theorem contDiffOn_curvaturePairing_of_sections
     have hscalar : ContMDiffWithinAt 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) ∞
         (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
           (g.inner (U q) (V q)
-            (riemannOp (LeviCivita g) (U q) (V q)
+            (riemannOp (leviCivitaConnection g) (U q) (V q)
               (W q) (W q)))) s z := by
       refine ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) ?_ hVone hR
       exact g.contMDiff.contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
@@ -71,7 +74,7 @@ theorem contDiffOn_diskMapCurvatureNumerator
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :
     ContDiffOn ℝ ∞ (fun z => g.inner (U z) (diskMapPartial U z 1)
-      (riemannOp (LeviCivita g) (U z) (diskMapPartial U z 1)
+      (riemannOp (leviCivitaConnection g) (U z) (diskMapPartial U z 1)
         (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I))) s := by
   have hV (v : ℂ) : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z => TotalSpace.mk' E (U z) (diskMapPartial (E := E) U z v)) s :=
@@ -85,7 +88,7 @@ theorem DiskMapConformalAt.sectionalDensity_eq_riemann_div
     (hc : DiskMapConformalAt g U z) :
     diskMapSectionalDensity g U z =
       g.inner (U z) (diskMapPartial U z 1)
-        (riemannOp (LeviCivita g) (U z) (diskMapPartial U z 1)
+        (riemannOp (leviCivitaConnection g) (U z) (diskMapPartial U z 1)
           (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) /
         diskMapConformalCoefficient g U z := by
   have h := hc.sectional_mul_coefficient
