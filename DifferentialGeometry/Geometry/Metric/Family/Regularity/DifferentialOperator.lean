@@ -185,7 +185,7 @@ theorem leviCivitaLaplacian_continuousOn [I.Boundaryless] [T2Space M]
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ) :
     ContinuousOn
       (fun p : Real × M =>
-        laplacian (I := I) (LeviCivita (I := I) (g_fam p.1))
+        laplacian (I := I) (leviCivitaConnection (I := I) (g_fam p.1))
           (g_fam p.1) ρ p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   classical
@@ -209,7 +209,8 @@ theorem leviCivitaLaplacian_continuousOn [I.Boundaryless] [T2Space M]
   refine (hlocal.congr ?_).mono ?_
   · intro q hq
     simp only [Function.comp_apply]
-    rw [laplacian_eq_chart_hessian_trace (I := I) (g_fam q.1) α hρ
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g_fam q.1),
+      laplacian_eq_chart_hessian_trace (I := I) (g_fam q.1) α hρ
       (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq.2)]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def,
       chartInvGramOnE_def]
@@ -270,7 +271,7 @@ theorem laplacianAt_continuousOn [I.Boundaryless] [T2Space M]
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn Real J)
     (hconn : ∀ t ∈ J,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ) :
     ContinuousOn (fun p : Real × M => laplacianAt (I := I) G p.1 ρ p.2)
       (J ×ˢ (Set.univ : Set M)) := by
@@ -279,7 +280,7 @@ theorem laplacianAt_continuousOn [I.Boundaryless] [T2Space M]
   refine hlevi.congr ?_
   intro p hp
   change laplacianAt (I := I) G p.1 ρ p.2 =
-    laplacian (I := I) (LeviCivita (I := I) (G.metric p.1))
+    laplacian (I := I) (leviCivitaConnection (I := I) (G.metric p.1))
       (G.metric p.1) ρ p.2
   rw [laplacianAt_eq, hconn p.1 hp.1]
 
@@ -290,7 +291,7 @@ theorem heatOperatorWithDrift_continuousOn [I.Boundaryless] [T2Space M]
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn Real J)
     (hconn : ∀ t ∈ J,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : Real → (x : M) → TangentSpace I x)
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
     (hdrift : ContinuousOn (fun p : Real × M =>

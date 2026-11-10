@@ -49,9 +49,9 @@ noncomputable def ricciAnisotropy
 noncomputable def ricciGradientCouplingAt
     (g : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) 3 x :=
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
@@ -66,9 +66,9 @@ noncomputable def ricciGradientCouplingAt
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
     (g : SmoothRiemannianMetric I M) (x : M) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
+      simpa [cov, leviCivitaConnection] using
         (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
@@ -84,9 +84,9 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
         (Tensor0SSpace.product
           (differential1FormFun (I := I) R x) (Ric x)) =
       g.inner x (gradFun (I := I) g S x) (gradFun (I := I) g R x) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
@@ -114,7 +114,7 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
     rw [cotangentSharp_differential1FormFun_eq_gradientFun,
       Connection.gradient_eq_gradFun]
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hRic : TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
     totalNabla0S_realizes (I := I) 2 cov Ric _
@@ -152,9 +152,9 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
       2 * R x ^ (-4 : Real) *
           normSq0S (I := I) g x 3 (ricciGradientCouplingAt (I := I) g x) +
         4 * R x ^ (-3 : Real) * ricciReactionDefectAt (I := I) g x := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov, leviCivitaConnection] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g

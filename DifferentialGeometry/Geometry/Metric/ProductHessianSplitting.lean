@@ -36,7 +36,7 @@ private theorem lineOne_contMDiff :
   contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const
 
 private theorem lineOne_parallel (s a : Real) :
-    (Connection.LeviCivita (I := modelWithCornersSelf Real Real)
+    (Connection.leviCivitaConnection (I := modelWithCornersSelf Real Real)
       (euclideanMetric (E := Real))).toFun lineOne s a = 0 := by
   let U : (q : Real) → TangentSpace (modelWithCornersSelf Real Real) q := lineOne
   have hU : MDiffAt (T% U) s := by
@@ -48,7 +48,7 @@ private theorem lineOne_parallel (s a : Real) :
     hU hU (Set.mem_univ s) a
   dsimp [U] at hmc ⊢
   let c : TangentSpace (modelWithCornersSelf Real Real) s :=
-    (Connection.LeviCivita (I := modelWithCornersSelf Real Real)
+    (Connection.leviCivitaConnection (I := modelWithCornersSelf Real Real)
       (euclideanMetric (E := Real))).toFun lineOne s a
   have hfun : (fun b : Real =>
       (euclideanMetric (E := Real)).inner b (lineOne b) (lineOne b)) =
@@ -78,7 +78,10 @@ private theorem lineOne_parallel (s a : Real) :
         (I := modelWithCornersSelf Real Real) s c
     rw [Real.inner_apply]
     ring
-  rw [hfun, mfderiv_const, hinnerLeft, hinnerRight] at hmc
+  rw [hfun, mfderiv_const] at hmc
+  rw [Connection.LeviCivita_eq_leviCivitaConnection
+    (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real))] at hmc
+  rw [hinnerLeft, hinnerRight] at hmc
   change (0 : Real) =
     tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real Real) s c +
@@ -125,7 +128,7 @@ private theorem verticalUnit_parallel
     (g : SmoothRiemannianMetric I M)
     (x : M × Real)
     (v : TangentSpace (I.prod (modelWithCornersSelf Real Real)) x) :
-    (Connection.LeviCivita (I := I.prod (modelWithCornersSelf Real Real))
+    (Connection.leviCivitaConnection (I := I.prod (modelWithCornersSelf Real Real))
       (g.prod (euclideanMetric (E := Real)))).toFun
         (verticalUnit (I := I) (M := M)) x v = 0 := by
   let Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
@@ -142,7 +145,7 @@ private theorem verticalUnit_parallel
   have hW : (Connection.leviCivitaConnection
       (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real))).toFun
         (⇑W) x.2 v.2 = 0 := by
-    change (Connection.LeviCivita (I := modelWithCornersSelf Real Real)
+    change (Connection.leviCivitaConnection (I := modelWithCornersSelf Real Real)
       (euclideanMetric (E := Real))).toFun lineOne x.2 v.2 = 0
     exact lineOne_parallel x.2 v.2
   have h := Connection.leviCivita_productVectorField_apply
@@ -243,9 +246,9 @@ private theorem verticalDerivative_mvfderiv
   have hY : MDiffAt (T% Y) p :=
     verticalUnit_contMDiff (I := I) (M := M) |>.contMDiffAt.mdifferentiableAt (by simp)
   have hpair := cotangentCov_dualPairing
-    (Connection.LeviCivita (I := K) metric) htheta hY v
+    (Connection.leviCivitaConnection (I := K) metric) htheta hY v
   have hparallel :
-      (Connection.LeviCivita (I := K) metric).toFun Y p v = 0 := by
+      (Connection.leviCivitaConnection (I := K) metric).toFun Y p v = 0 := by
     exact verticalUnit_parallel (I := I) g p v
   rw [hparallel, map_zero, add_zero] at hpair
   have hpairing :

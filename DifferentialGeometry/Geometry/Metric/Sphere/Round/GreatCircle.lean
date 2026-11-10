@@ -389,7 +389,8 @@ theorem greatCircle_geodesic
       exact velocity_eq_rot (n := n) p v hv hpv r
     rw [hvelocity]
     rw [hchain]
-    simpa [LeviCivita, DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
+    simpa [LeviCivita_eq_leviCivitaConnection, leviCivitaConnection,
+      DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
   exact
     (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ t hγ).mp halong

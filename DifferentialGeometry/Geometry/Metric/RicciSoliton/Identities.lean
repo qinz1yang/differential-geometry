@@ -32,6 +32,13 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
+private instance leviCivitaConnection_contMDiff
+    (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := by
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    (LeviCivita_isContMDiff (I := I) g)
+
 omit [SigmaCompactSpace M] in
 private theorem gradientRicciSoliton_divergence
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
@@ -46,7 +53,7 @@ private theorem gradientRicciSoliton_divergence
         (connLaplacianVector (I := I) g
           (fun b => gradFun (I := I) g f b) x) (W x) = 0 := by
   classical
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let Gf : ∀ b : M, TangentSpace I b := fun b => gradFun (I := I) g f b
   let B : Fin (Module.finrank Real E) → ∀ b : M, TangentSpace I b :=
     fun j => smoothOrthoFrame (I := I) g x j
@@ -98,9 +105,9 @@ private theorem gradientRicciSoliton_divergence
       (hQ x).mdifferentiableAt (by simp)
     have hWat : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
     have hBat : MDiffAt (T% (B j)) x := ((hB j) x).mdifferentiableAt (by simp)
-    have hdHess := (LeviCivita_isMetricCompatible (I := I) g).apply
+    have hdHess := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
       hQat hWat (B j x)
-    have hdMetric := (LeviCivita_isMetricCompatible (I := I) g).apply
+    have hdMetric := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
       hBat hWat (B j x)
     have hdRhs :
         mvfderiv (I := I) (fun b => (σ / 2) * g.inner b (B j b) (W b)) x (B j x) =
@@ -131,8 +138,10 @@ private theorem gradientRicciSoliton_divergence
     have hc2 := h x (B j x) (cov.toFun W x (B j x))
     rw [hessFun_eq_cov_local (I := I) g isOpen_univ f.contMDiff.contMDiffOn
       (mem_univ x)] at hc1
+    rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hc1
     rw [hessFun_eq_cov_local (I := I) g isOpen_univ f.contMDiff.contMDiffOn
       (mem_univ x)] at hc2
+    rw [LeviCivita_eq_leviCivitaConnection (I := I) g] at hc2
     rw [nablaRicci_def]
     change mvfderiv (I := I)
         (fun b => ricciTensor (I := I) g b (B j b) (W b)) x (B j x) -
@@ -466,10 +475,13 @@ private theorem gradientRicciSoliton_laplacian_scalar
     change divergenceG (I := I) g (gradG (I := I) g R) x = _
     rw [hgrad, divergence_g_add]
   have hdiv := Curvature.divergence_ricGradVec (I := I) g f.contMDiff x
-  have hbridge := divergence_levi_eq (I := I) g RG x
+  have hbridge : divergence (I := I) (leviCivitaConnection (I := I) g) RG.toFun x =
+      divergenceG (I := I) g RG x := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (divergence_levi_eq (I := I) g RG x)
   rw [hfMap] at hdiv
   rw [grad_g_apply] at hdiv
-  change divergence (I := I) (LeviCivita (I := I) g) RG.toFun x = _ at hdiv
+  change divergence (I := I) (leviCivitaConnection (I := I) g) RG.toFun x = _ at hdiv
   rw [hbridge] at hdiv
   change ΔG (I := I) g R x = _
   rw [hlap, hdiv]
@@ -518,8 +530,9 @@ theorem gradientRicciSoliton_weightedLaplacian_scalar
           (vec2 (I := I) (slots 0) (slots 1)) = _
     rw [hessSec_inner_cov (I := I) (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g) g hmc f f.contMDiff x]
-    rw [show metricCov (I := I) (M := M) g = LeviCivita (I := I) g by rfl]
+    rw [show metricCov (I := I) (M := M) g = leviCivitaConnection (I := I) g by rfl]
     rw [hGradEq]
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
     rw [← hessFun_eq_cov_local (I := I) g isOpen_univ f.contMDiff.contMDiffOn
       (mem_univ x)]
     change hessFun (I := I) g f x (slots 0) (slots 1) =

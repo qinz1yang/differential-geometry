@@ -274,7 +274,7 @@ theorem roundSphereShrinkerPotential_hessian
       (M := Metric.sphere (0 : A) 1) ((n : Real) / 2) (x := y)
   rw [hderiv]
   let cov := Connection.cotangentCov
-    (Connection.LeviCivita (I := 𝓡 n)
+    (Connection.leviCivitaConnection (I := 𝓡 n)
       (roundSphereShrinkerMetric (A := A) hn))
   change ((cov.toFun
     (fun y : Metric.sphere (0 : A) 1 =>

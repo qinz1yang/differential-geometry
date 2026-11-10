@@ -476,7 +476,7 @@ theorem leviCivitaLaplacian_continuousOn_of_contMDiffOn [I.Boundaryless] [T2Spac
     {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ) :
     ContinuousOn
       (fun p : Real × M =>
-        laplacian (I := I) (LeviCivita (I := I) (g p.1))
+        laplacian (I := I) (leviCivitaConnection (I := I) (g p.1))
           (g p.1) ρ p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   classical
@@ -500,7 +500,8 @@ theorem leviCivitaLaplacian_continuousOn_of_contMDiffOn [I.Boundaryless] [T2Spac
   refine (hlocal.congr ?_).mono ?_
   · intro q hq
     simp only [Function.comp_apply]
-    rw [laplacian_eq_chart_hessian_trace (I := I) (g q.1) α hρ
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g q.1),
+      laplacian_eq_chart_hessian_trace (I := I) (g q.1) α hρ
       (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq.2)]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def,
       chartInvGramOnE_def]
@@ -520,7 +521,7 @@ theorem heatOperatorWithDrift_continuousOn_of_contMDiffOn
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (J ×ˢ (Set.univ : Set M)))
     (hJ : UniqueDiffOn ℝ J)
-    (hconn : ∀ t ∈ J, G.connection t = LeviCivita (I := I) (G.metric t))
+    (hconn : ∀ t ∈ J, G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (X : ℝ → (x : M) → TangentSpace I x)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))

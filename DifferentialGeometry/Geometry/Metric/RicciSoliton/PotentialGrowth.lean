@@ -1221,14 +1221,15 @@ theorem normalizedGradientRicciSoliton_potential_le_finrank_div_two_of_isLocalMi
     (gradientFun_contMDiffAt (I := I) g (f.contMDiff o)).mdifferentiableAt
       (by simp)
   have hmetric : IsMetricCompatible (I := I)
-      (LeviCivita (I := I) g) g := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) g) g := by
+    simpa [leviCivitaConnection] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap : 0 ≤ ΔG (I := I) g f o := by
-    have hlap' : 0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g f o :=
+    have hlap' : 0 ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g f o :=
       laplacian_nonneg_at_spatial_min_of_metricCompatible
-        (I := I) (LeviCivita (I := I) g) g hmetric
+        (I := I) (leviCivitaConnection (I := I) g) g hmetric
           ho hf_mdiff hf_eventually hgrad
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g] at hlap'
     rw [laplacian_levi_eq (I := I) g f.contMDiff o] at hlap'
     exact hlap'
   have htrace := gradientRicciSoliton_trace (I := I) h.2.1 o

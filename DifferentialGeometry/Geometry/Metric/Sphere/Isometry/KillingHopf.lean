@@ -77,6 +77,13 @@ variable [RiemannianBundle (fun x : N => TangentSpace J x)]
   [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin n))
     (fun x : N => TangentSpace J x)]
 
+local instance killingHopf_leviCivitaConnection_contMDiff
+    (g : SmoothRiemannianMetric J N) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) ∞ := by
+  simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := J) g)
+
 omit [FiniteDimensional ℝ A] [NeZero n]
   [RiemannianBundle
     (fun x : sphere (0 : A) 1 => TangentSpace (𝓡 n) x)]
@@ -140,7 +147,7 @@ theorem punctCartan_match
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
     (p q : sphere (0 : A) 1) (hpq : p ≠ q) (hqneg : q ≠ -p)
@@ -313,7 +320,7 @@ theorem sphere_diffeo_one
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
     (p q : sphere (0 : A) 1) (hpq : p ≠ q) (hqneg : q ≠ -p)

@@ -48,7 +48,7 @@ theorem pullbackMetric_curveAtDiffeomorph_eq_of_parallel
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M,
       γ 0 = x ∧ IsMIntegralCurve γ (fun y : M ↦ X y))
     (hpar : ∀ x : M,
-      (LeviCivita (I := I) g).toFun (fun y : M ↦ X y) x = 0)
+      (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y) x = 0)
     (t : ℝ) :
     Diffeomorph.pullbackMetric g
         (curveAtDiffeomorph (I := I) (fun y : M ↦ X y) X.contMDiff hcomplete t) = g := by
@@ -118,7 +118,7 @@ theorem inner_mfderiv_curveAt_eq_of_parallel
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M,
       γ 0 = x ∧ IsMIntegralCurve γ (fun y : M ↦ X y))
     (hpar : ∀ x : M,
-      (LeviCivita (I := I) g).toFun (fun y : M ↦ X y) x = 0)
+      (leviCivitaConnection (I := I) g).toFun (fun y : M ↦ X y) x = 0)
     (x : M) (v w : TangentSpace I x) (t : ℝ) :
     g.inner (curveAt (fun y : M ↦ X y) hcomplete x t)
         (mfderiv I I

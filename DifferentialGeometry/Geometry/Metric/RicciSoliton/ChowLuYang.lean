@@ -175,18 +175,19 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
         ((Φ.contMDiff x₀).mdifferentiableAt (by simp))
     have hlapΦ : 0 ≤ ΔG (I := I) g Φ x₀ := by
       have hmetric : IsMetricCompatible (I := I)
-          (LeviCivita (I := I) g) g := by
-        simpa only [LeviCivita] using
+          (leviCivitaConnection (I := I) g) g := by
+        simpa only [leviCivitaConnection] using
           (leviCivitaConnection_isMetricCompatible (I := I) g)
-      have hlap : 0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g Φ x₀ :=
+      have hlap : 0 ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g Φ x₀ :=
         Operator.laplacian_nonneg_at_spatial_min_of_metricCompatible
-          (I := I) (LeviCivita (I := I) g) g hmetric hx₀local
+          (I := I) (leviCivitaConnection (I := I) g) g hmetric hx₀local
           ((Φ.contMDiff x₀).mdifferentiableAt (by simp))
           (Filter.Eventually.of_forall fun x =>
             (Φ.contMDiff x).mdifferentiableAt (by simp))
           ((gradientFun_contMDiffAt (I := I) g (Φ.contMDiff x₀)).mdifferentiableAt
             (by simp))
-      rw [laplacian_levi_eq (I := I) g Φ.contMDiff x₀] at hlap
+      rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+        laplacian_levi_eq (I := I) g Φ.contMDiff x₀] at hlap
       exact hlap
     have hweightedΦnonneg : 0 ≤ weightedLaplacian (I := I) g f Φ x₀ := by
       rw [weightedLaplacian_apply, hgradΦ]

@@ -44,25 +44,28 @@ theorem lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
     ⟨Diffeomorph.pushforward Φ Y, hPush_smooth⟩ (Φ x)
     (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w)]
   change (Diffeomorph.pullbackMetric g Φ).inner x
-        ((LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x v) w
+        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x v) w
       + (Diffeomorph.pullbackMetric g Φ).inner x v
-        ((LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x w)
-    = g.inner (Φ x) ((LeviCivita (I := I) g)
+        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x w)
+    = g.inner (Φ x) ((leviCivitaConnection (I := I) g)
         (Diffeomorph.pushforward Φ Y) (Φ x) (mfderiv I I (⇑Φ) x v))
         (mfderiv I I (⇑Φ) x w)
-      + g.inner (Φ x) (mfderiv I I (⇑Φ) x v) ((LeviCivita (I := I) g)
+      + g.inner (Φ x) (mfderiv I I (⇑Φ) x v) ((leviCivitaConnection (I := I) g)
         (Diffeomorph.pushforward Φ Y) (Φ x) (mfderiv I I (⇑Φ) x w))
   rw [Diffeomorph.pullbackMetric_inner (I := I) g Φ x
-        ((LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x v) w,
+        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x v) w,
       Diffeomorph.pullbackMetric_inner (I := I) g Φ x v
-        ((LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x w)]
+        ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y x w)]
   have hinfty : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   have hY_mdiff : MDifferentiableAt I I.tangent
       (fun y : M => (TotalSpace.mk' E y (Y y) : TangentBundle I M)) x :=
     (hY_smooth x).mdifferentiableAt hinfty
-  rw [LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ v
-    hY_mdiff,
-      LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ w
-        hY_mdiff]
+  rw [← LeviCivita_eq_leviCivitaConnection
+      (I := I) (Diffeomorph.pullbackMetric g Φ),
+    ← LeviCivita_eq_leviCivitaConnection (I := I) g,
+    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ v
+      hY_mdiff,
+    LeviCivita_covariantDerivative_pullback_pointwise (I := I) g Φ w
+      hY_mdiff]
 
 end DifferentialGeometry.RicciFlow.Pullback

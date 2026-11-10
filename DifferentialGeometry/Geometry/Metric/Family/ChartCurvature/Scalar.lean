@@ -203,7 +203,7 @@ theorem scalar_gradient_norm_sq_continuousOn_of_joint_metric :
 
 theorem scalar_laplacian_continuousOn_of_joint_metric :
     ContinuousOn (fun p : ℝ × M =>
-      laplacian (LeviCivita (g p.1)) (g p.1) (metricScalarAt (g p.1)) p.2)
+      laplacian (leviCivitaConnection (g p.1)) (g p.1) (metricScalarAt (g p.1)) p.2)
       (J ×ˢ univ) := by
   classical
   refine continuousOn_of_locally_continuousOn ?_
@@ -224,7 +224,8 @@ theorem scalar_laplacian_continuousOn_of_joint_metric :
   refine (hlocal.congr ?_).mono (fun q hq => ⟨hq.1.1,hq.2.2⟩)
   intro q hq
   simp only [Function.comp_apply]
-  rw [laplacian_eq_chart_hessian_trace (g q.1) α (metricScalar_smooth (g q.1))
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) (g q.1),
+    laplacian_eq_chart_hessian_trace (g q.1) α (metricScalar_smooth (g q.1))
     (chartLeviCivitaGoodSet_mem_chartAt_source hq.2)]
   simp only [chartHessianTensor_def,chartIteratedPartialDeriv_def,chartInvGramOnE_def]
   rw [(extChartAt I α).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source hq.2)]

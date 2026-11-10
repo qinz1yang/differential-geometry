@@ -52,6 +52,20 @@ private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
   classical
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := LeviCivita_isContMDiff (I := I) g₂
+  have hlevi : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (LeviCivita_isContMDiff (I := I) g₂)
+  have hriem :
+      riemannOp (cov := leviCivitaConnection (I := I) g₂) x
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
+        ∑ l : Fin (Module.finrank ℝ E),
+          chartRiemannTensor (I := I) g₂ α i j k l (extChartAt I α x) •
+            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      riemannOp_chartBasisVec_alpha_eq (I := I) g₂ α i j k hx
   rw [CovariantDerivative.riemannCurvature04At_apply_const,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g₂)
       (metricCov_smooth (I := I) g₂) x _ _ _,
@@ -59,11 +73,11 @@ private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        = riemannOp (cov := LeviCivita (I := I) g₂) x
+        = riemannOp (cov := leviCivitaConnection (I := I) g₂) x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) from rfl,
-    riemannOp_chartBasisVec_alpha_eq (I := I) g₂ α i j k hx, inner_sum_right]
+    hriem, inner_sum_right]
   exact Finset.sum_congr rfl fun l _ => by
     rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
 

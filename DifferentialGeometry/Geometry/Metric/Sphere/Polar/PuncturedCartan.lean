@@ -52,6 +52,13 @@ variable [RiemannianBundle (fun x : N => TangentSpace J x)]
   [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin n))
     (fun x : N => TangentSpace J x)]
 
+local instance puncturedCartan_leviCivitaConnection_contMDiff
+    (g : SmoothRiemannianMetric J N) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) ∞ := by
+  simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] using
+    (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := J) g)
+
 def punctCartan
     (g : SmoothRiemannianMetric J N)
     (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
@@ -207,7 +214,7 @@ theorem punctCartan_sq
         (roundMetric (E := A) (n := n)).inner p a b)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
     {x : sphere (0 : A) 1} (hx : x ≠ -p)
@@ -360,7 +367,7 @@ theorem punctCartan_inner
         (roundMetric (E := A) (n := n)).inner p a b)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
     {x : sphere (0 : A) 1} (hx : x ≠ -p)
@@ -390,7 +397,7 @@ theorem punctCartan_local
         (roundMetric (E := A) (n := n)).inner p a b)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y) :
     IsLocalDiffeomorphOn (𝓡 n) J ∞

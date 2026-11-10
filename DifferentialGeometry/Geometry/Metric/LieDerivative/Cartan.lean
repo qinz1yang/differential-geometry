@@ -128,7 +128,7 @@ theorem chart_christoffel_expansion_of_nabla_on_vf
     (x : M) (v : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v)) i =
+        ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v)) i =
       (∑ j : Fin (Module.finrank ℝ E),
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) j *
             DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartCoeffOnE (I := I) x W i)
@@ -145,7 +145,7 @@ theorem chart_christoffel_expansion_of_nabla_on_vf
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   have hW_at : MDiffAt (T% fun y => W y) x := W.mdifferentiableAt
   have hLC_apply :
-      (LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v =
+      (leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v =
         chartLeviCivita (I := I) g x (W : ∀ x : M, TangentSpace I x) x v :=
     LeviCivita_chart_apply (I := I) g x hx_good hW_at v
   rw [hLC_apply]
@@ -466,9 +466,9 @@ theorem cartan_formula_for_lie_deriv_metric
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (x : M) (v w : TangentSpace I x) :
     lieDerivMetric (I := I) g W x v w =
-      g.inner x ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v) w
+      g.inner x ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v) w
       + g.inner x v
-          ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w) := by
+          ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w) := by
   classical
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
@@ -682,27 +682,27 @@ theorem cartan_formula_for_lie_deriv_metric
               refine Finset.sum_congr rfl (fun l _ => by ring)]]
       ring]
   have hRHS1 :
-      g.inner x ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v) w =
+      g.inner x ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v) w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
               (trivToE (I := I) x x
-                ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v))) i *
+                ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v))) i *
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) x x w)) j *
             chartGramOnE (I := I) g x i j (extChartAt I x x) :=
     g_inner_eq_chart_sum (I := I) g x (x := x) hx_base hx_source
-      ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v) w
+      ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v) w
   have hRHS2 :
-      g.inner x v ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w) =
+      g.inner x v ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w) =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) x x v)) i *
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
               (trivToE (I := I) x x
-                ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w))) j *
+                ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w))) j *
             chartGramOnE (I := I) g x i j (extChartAt I x x) :=
     g_inner_eq_chart_sum (I := I) g x (x := x) hx_base hx_source v
-      ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)
+      ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)
   rw [hRHS1, hRHS2]
   have htrivId : ∀ u : TangentSpace I x, trivToE (I := I) x x u = u :=
     fun u => trivToE_self_apply (I := I) x u
@@ -717,12 +717,12 @@ theorem cartan_formula_for_lie_deriv_metric
       ∑ j : Fin (Module.finrank ℝ E),
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
             (trivToE (I := I) x x
-              ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v))) i *
+              ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v))) i *
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) x x w)) j *
           chartGramOnE (I := I) g x i j (extChartAt I x x)) =
     (∑ i, ∑ j,
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v)) i *
+        ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v)) i *
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j *
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j)
     from Finset.sum_congr rfl (fun i _ =>
@@ -734,12 +734,12 @@ theorem cartan_formula_for_lie_deriv_metric
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) x x v)) i *
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
             (trivToE (I := I) x x
-              ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w))) j *
+              ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w))) j *
           chartGramOnE (I := I) g x i j (extChartAt I x x)) =
     (∑ i, ∑ j,
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i *
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)) j *
+        ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)) j *
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j)
     from Finset.sum_congr rfl (fun i _ =>
       Finset.sum_congr rfl (fun j _ => by
@@ -747,7 +747,7 @@ theorem cartan_formula_for_lie_deriv_metric
   rw [show
     (∑ i, ∑ j,
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v)) i *
+        ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x v)) i *
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j *
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j) =
     (∑ i, ∑ j,
@@ -769,7 +769,7 @@ theorem cartan_formula_for_lie_deriv_metric
     (∑ i, ∑ j,
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i *
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)) j *
+        ((leviCivitaConnection (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)) j *
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j) =
     (∑ i, ∑ j,
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i *

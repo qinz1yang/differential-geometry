@@ -16,6 +16,13 @@ namespace DifferentialGeometry.Geometry.Riemannian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
+private instance leviCivitaConnection_contMDiff
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := by
+  simpa only [LeviCivita_eq_leviCivitaConnection] using
+    (LeviCivita_isContMDiff (I := 𝓘(ℝ, E)) g)
+
 private def coeff (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y u v : E) : E :=
   tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y
     ((leviCivitaConnection (I := 𝓘(ℝ, E)) g
@@ -36,27 +43,27 @@ private theorem riemann_model
     (hBdiff : DifferentiableAt ℝ B x) (hco : IsCoercive (B x))
     (u v z : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField u x) (constantModelVectorField v x)
         (constantModelVectorField z x)) =
       fderiv ℝ (fun y => coeff g y v z) x u -
       fderiv ℝ (fun y => coeff g y u z) x v +
       coeff g x u (coeff g x v z) - coeff g x v (coeff g x u z) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (I := 𝓘(ℝ, E)) g) ∞ := LeviCivita_isContMDiff g
+      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := LeviCivita_isContMDiff g
   have hc (p q : E) := covApply_mdifferentiableAt
-    (cov := LeviCivita (I := 𝓘(ℝ, E)) g) (x := x)
+    (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) (x := x)
     (const_smooth p) (const_smooth q)
   have hconv (p q : E) :
       (fun y : E => (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y).symm
         (coeff g y p q)) =
-      covApply (LeviCivita (I := 𝓘(ℝ, E)) g)
+      covApply (leviCivitaConnection (I := 𝓘(ℝ, E)) g)
         (constantModelVectorField p) (constantModelVectorField q) := by
     funext y
     simp only [coeff, ContinuousLinearEquiv.symm_apply_apply]
     rfl
   have hcov (p q s : E) := cov_eq_fderiv_add g B hB hBdiff hco
-    (fun y => coeff g y p q) (by simpa only [coeff, ContinuousLinearEquiv.symm_apply_apply, covApply, LeviCivita, constantModelVectorField] using hc p q) s
+    (fun y => coeff g y p q) (by simpa only [coeff, ContinuousLinearEquiv.symm_apply_apply, covApply, leviCivitaConnection, constantModelVectorField] using hc p q) s
   rw [riemannOp_apply_smooth _ (const_smooth u) (const_smooth v) (const_smooth z)]
   rw [riemannSec_def]
   have hbr : VectorField.mlieBracket 𝓘(ℝ, E)
@@ -181,7 +188,7 @@ theorem metricRm04StdAt_radialBilinearField_radial
   rw [eq_inner_riem]
   change tangentBilinearFormToModel x (g.inner x) x
     ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField x x) (constantModelVectorField v x)
         (constantModelVectorField v x))) = _
   rw [hg.eq_of_nhds, riemann_model g _ hg hdiff (radial_coercive hx hane)]
@@ -222,7 +229,7 @@ theorem metricRm04StdAt_radialBilinearField_tangential
   rw [eq_inner_riem]
   change tangentBilinearFormToModel x (g.inner x) v
     ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField v x) (constantModelVectorField w x)
         (constantModelVectorField w x))) = _
   rw [hg.eq_of_nhds, riemann_model g _ hg hdiff (radial_coercive hx hane)]
@@ -280,7 +287,7 @@ theorem metricRm04StdAt_radialBilinearField
   rw [eq_inner_riem]
   change tangentBilinearFormToModel x (g.inner x) z
     ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField u x) (constantModelVectorField v x)
         (constantModelVectorField w x))) = _
   rw [hg.eq_of_nhds, riemann_model g _ hg hdiff (radial_coercive hx hane)]
