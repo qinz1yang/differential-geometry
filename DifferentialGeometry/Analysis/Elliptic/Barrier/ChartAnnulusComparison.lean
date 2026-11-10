@@ -201,7 +201,7 @@ theorem exists_subharmonic_chart_annulus
       dist z (extChartAt I a a) < b.rIn) :
     let K := (extChartAt I a).symm '' (Euclidean.closedBall z R \ Euclidean.ball z r)
     IsCompact K ∧ ∃ ψ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ ∧
-      ∀ x ∈ K, 0 < laplacian (LeviCivita g) g ψ x ∧
+      ∀ x ∈ K, 0 < laplacian (leviCivitaConnection g) g ψ x ∧
         0 ≤ ψ x ∧ ψ x < 1 ∧
         (Euclidean.dist (extChartAt I a x) z < R → 0 < ψ x) ∧
         (Euclidean.dist (extChartAt I a x) z = R → ψ x = 0) := by
@@ -238,7 +238,7 @@ theorem exists_subharmonic_chart_annulus
   have hvalue : ψ x = Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) :=
     congrArg (fun s : ℝ => Real.exp (-α * s) - Real.exp (-α * R ^ 2)) hf_value
   refine ⟨?_, ?_⟩
-  · have hsub := laplacian_sub_const (LeviCivita g) g
+  · have hsub := laplacian_sub_const (leviCivitaConnection g) g
       (Real.exp (-α * R ^ 2)) (hExp.mdifferentiable (by simp)) x
     exact hsub.symm ▸ hαpos x hx
   · exact hvalue.symm ▸ chart_annulus_exp_bounds α d R hα hdpos hdR
@@ -279,7 +279,7 @@ theorem positive_on_chart_annulus_of_laplacian_upper_supports
         ∃ U : Set M, ∃ φ : M → ℝ,
           IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
             φ x = u x ∧ (∀ y ∈ U, u y ≤ φ y) ∧
-              laplacian (LeviCivita g) g φ x ≤ ε) →
+              laplacian (leviCivitaConnection g) g φ x ≤ ε) →
       ∀ x ∈ K, Euclidean.dist (extChartAt I a x) z < R → 0 < u x := by
   let K := (extChartAt I a).symm '' (Euclidean.closedBall z R \ Euclidean.ball z r)
   dsimp only
@@ -304,10 +304,10 @@ theorem positive_on_chart_annulus_of_laplacian_upper_supports
       rw [hp.2.2.2.2 houter, mul_zero]
       exact hnonneg x hx.1
   have hscaledLap : ∀ x ∈ interior K,
-      0 < laplacian (LeviCivita g) g (fun y => η * ψ y) x := by
+      0 < laplacian (leviCivitaConnection g) g (fun y => η * ψ y) x := by
     intro x hx
-    change 0 < laplacian (LeviCivita g) g (η • ψ) x
-    rw [laplacian_const_smul (LeviCivita g) g η
+    change 0 < laplacian (leviCivitaConnection g) g (η • ψ) x
+    rw [laplacian_const_smul (leviCivitaConnection g) g η
       (hψ.mdifferentiable (by simp)) (gradientFun_mdiffAt g hψ x)]
     exact mul_pos hη (hψdata x (interior_subset hx)).1
   have hcomparison := le_on_compact_of_laplacian_upper_supports g K hK u (fun x => η * ψ x)

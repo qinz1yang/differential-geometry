@@ -36,9 +36,9 @@ theorem physical_clock_heat_operator
         (2 * v) • V ∧
       HasDerivAt (fun s => 2 * Real.sqrt (T - s) * F (x, Real.sqrt (T - s)))
         (-L / v - dF) t0 ∧
-      laplacian (LeviCivita g) g
+      laplacian (leviCivitaConnection g) g
           (fun y => 2 * Real.sqrt (T - t0) * F (y, v)) x =
-        2 * v * laplacian (LeviCivita g) g (fun y => F (y, v)) x := by
+        2 * v * laplacian (leviCivitaConnection g) g (fun y => F (y, v)) x := by
   have hsqrt0 : Real.sqrt (T - t0) = v := by
     rw [show T - t0 = v ^ 2 by linarith, Real.sqrt_sq hv.le]
   have hsliceAt : ∀ y : M, (y, v) ∈ U →
@@ -65,11 +65,11 @@ theorem physical_clock_heat_operator
         (2 * v) • V := by
     rw [hscaled, gradientFun_const_smul g (2 * v) hmd.self_of_nhds, hgrad]
   have hlap :
-      laplacian (LeviCivita g) g
+      laplacian (leviCivitaConnection g) g
           (fun y => 2 * Real.sqrt (T - t0) * F (y, v)) x =
-        2 * v * laplacian (LeviCivita g) g (fun y => F (y, v)) x := by
+        2 * v * laplacian (leviCivitaConnection g) g (fun y => F (y, v)) x := by
     rw [hscaled]
-    exact laplacian_smul_at (LeviCivita g) g (2 * v) hmd hgradMD
+    exact laplacian_smul_at (leviCivitaConnection g) g (2 * v) hmd hgradMD
   have hsqrtderiv : HasDerivAt (fun s : ℝ => Real.sqrt (T - s))
       (-1 / (2 * v)) t0 := by
     have hs : HasDerivAt (fun s : ℝ => T - s) (-1) t0 :=

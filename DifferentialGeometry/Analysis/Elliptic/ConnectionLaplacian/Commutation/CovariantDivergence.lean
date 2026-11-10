@@ -41,6 +41,9 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right)
 
@@ -276,7 +279,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
   rw [contractCovariant_toModel_apply (I := I) (M := M) s x
     (smoothOrthoFrame (I := I) g₀ x i x)
     ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-        (LeviCivita (I := I) g₀)).toFun (fun z : M => V.toSection z) x
+        (leviCivitaConnection (I := I) g₀)).toFun (fun z : M => V.toSection z) x
       (smoothOrthoFrame (I := I) g₀ x i x))
     (unitZeroSec (I := I) (M := M) x) v]
   have hcov := covGrad_toSection_apply_eval (I := I) (M := M) g₀ 0 (s + 1) V x
@@ -289,8 +292,8 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
           (smoothOrthoFrame (I := I) g₀ x i x)) v))
   rw [tensorCovDerivAt_def] at hcov
   rw [unitModel_eq_toModel_unitEval_gen]
-  simpa only [ContinuousLinearEquiv.symm_apply_apply, Matrix.vecTail,
-    Fin.cons_comp_succ, Fin.cons_zero] using hcov.symm
+  simpa only [LeviCivita_eq_leviCivitaConnection, ContinuousLinearEquiv.symm_apply_apply,
+    Matrix.vecTail, Fin.cons_comp_succ, Fin.cons_zero] using hcov.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)

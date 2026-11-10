@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.FrameTraceCorrection
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.LeibnizRemainder
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness.ChartFrameCoordMatrixPullback
@@ -8,6 +9,9 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovD
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -115,9 +119,9 @@ private lemma secondCovDeriv_GlobalCorrection_pointwise
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
           ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+              (leviCivitaConnection (I := I) g)).toFun
             (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
+              (leviCivitaConnection (I := I) g))
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
       euclidPartial (E := E) l
@@ -141,6 +145,8 @@ private lemma secondCovDeriv_GlobalCorrection_pointwise
           chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
             ((toEuclidean (E := E)) ((extChartAt I α) b))) :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   (Classical.choose_spec
       (Classical.choose_spec
         (secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn

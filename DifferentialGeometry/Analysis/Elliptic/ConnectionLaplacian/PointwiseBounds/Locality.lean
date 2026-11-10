@@ -1,8 +1,12 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -48,7 +52,7 @@ theorem rawTensorConnLap_eq_zero_of_eventually_zero_contMDiff
       (F := TensorRSModel r s ℝ E)
       (V := fun w : M => TensorRSSpace r s I w)
       (cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g))
+        (leviCivitaConnection (I := I) g))
       (smoothOrthoFrame_smooth (I := I) g b i) hT_smooth
 
 omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] in

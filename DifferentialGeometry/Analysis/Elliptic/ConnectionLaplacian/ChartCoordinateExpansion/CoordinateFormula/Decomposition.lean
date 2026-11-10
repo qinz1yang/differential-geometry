@@ -2,7 +2,12 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.WeightedSecondCovariantDerivative
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -40,6 +45,8 @@ noncomputable def chartInvGramPrincipalSum
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (b : M) : ℝ :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   ∑ k : Fin (Module.finrank ℝ E),
     ∑ l : Fin (Module.finrank ℝ E),
       chartInvGramMatrix (I := I) g α b k l *
@@ -47,9 +54,9 @@ noncomputable def chartInvGramPrincipalSum
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
+                (leviCivitaConnection (I := I) g)).toFun
               (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g))
+                (leviCivitaConnection (I := I) g))
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
                 (fun z : M => T₀.toSection z)) b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))
@@ -60,6 +67,8 @@ noncomputable def chartFrameCoordMatrixWeightedDoubleSum
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (b : M) : ℝ :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ l : Fin (Module.finrank ℝ E),
       chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b *
@@ -67,9 +76,9 @@ noncomputable def chartFrameCoordMatrixWeightedDoubleSum
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
+                (leviCivitaConnection (I := I) g)).toFun
               (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g))
+                (leviCivitaConnection (I := I) g))
                 (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
                 (fun z : M => T₀.toSection z)) b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))
@@ -89,14 +98,16 @@ noncomputable def chartFrameTraceΓCorrection
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (b : M) : ℝ :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   ∑ i : Fin (Module.finrank ℝ E),
     tensorChartComponentProjection (E := E) r s Idx Jdx
       ((trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)).toFun
+            (leviCivitaConnection (I := I) g)).toFun
           (fun z : M => T₀.toSection z) b
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))))
 

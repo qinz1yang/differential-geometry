@@ -27,7 +27,7 @@ theorem exists_compact_neighborhood_strict_subharmonic
     (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ K : Set M, IsCompact K ∧ x ∈ interior K ∧
       ∃ q : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ q ∧
-        ∀ y ∈ K, 0 < laplacian (LeviCivita g) g q y := by
+        ∀ y ∈ K, 0 < laplacian (leviCivitaConnection g) g q y := by
   let b : SmoothBumpFunction I x := Classical.choice inferInstance
   let a : E := extChartAt I x x
   let A : ℝ := ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖

@@ -19,6 +19,18 @@ namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
 
+local instance secondCovDerivChartProj_leviCivitaConnectionSmooth
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
+    [T2Space N] [BoundarylessManifold J N]
+    (g : SmoothRiemannianMetric J N) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := J) g ▸
+    DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := J) g
+
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -173,12 +185,12 @@ private lemma chartPushedRaw_S_k_packed_eqOn
               (packageAsCcG (I := I) (M := M) g r s S_k_ext) α Idx Jdx))
           (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx) V) ∧
       ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g))
+          (leviCivitaConnection (I := I) g))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b₀ =
         (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
         (fun y : M =>
           (packageAsCcG (I := I) (M := M) g r s S_k_ext).toSection y) b₀) := by
   classical
@@ -268,7 +280,7 @@ private lemma chartPushedRaw_S_k_packed_eqOn
         (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
         covApply
           (TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g))
+            (leviCivitaConnection (I := I) g))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection b := hU_eq b hb_U
     change (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
       chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
@@ -276,18 +288,19 @@ private lemma chartPushedRaw_S_k_packed_eqOn
     rw [hStep_BTCi, covApply_apply]
     have hCovDerivAt :
         (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun T₀.toSection b
+          (leviCivitaConnection (I := I) g)).toFun T₀.toSection b
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
         tensorCovDerivAt (I := I) (M := M) g r s T₀ b
           (tangentSpaceModelContinuousLinearEquiv (I := I) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
       rw [tensorCovDerivAt_def]
       simp only [ContinuousLinearEquiv.symm_apply_apply]
+      rfl
     rw [hCovDerivAt]
     exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       (I := I) (M := M) g r s T₀ α k (b := b) hb_good
   · set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-      (LeviCivita (I := I) g) with hcov_def
+      (leviCivitaConnection (I := I) g) with hcov_def
     set σ : Π y : M, TensorRSSpace r s I y :=
       covApply cov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection with hσ_def
     set σ' : Π y : M, TensorRSSpace r s I y :=
@@ -347,21 +360,21 @@ private lemma LHS_eq_covDerivComponentEuclid_S_k_packed
     {b : M} (hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (hcov_agree :
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
+        (leviCivitaConnection (I := I) g)).toFun
       (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g))
+        (leviCivitaConnection (I := I) g))
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b =
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
+        (leviCivitaConnection (I := I) g)).toFun
       (fun y : M =>
         (packageAsCcG (I := I) (M := M) g r s S_k_ext).toSection y) b) :
     tensorChartComponentProjection (E := E) r s Idx Jdx
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
           ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+              (leviCivitaConnection (I := I) g)).toFun
             (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
+              (leviCivitaConnection (I := I) g))
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
       covDerivComponentEuclid (I := I) (M := M) g r s α
@@ -381,20 +394,20 @@ private lemma LHS_eq_covDerivComponentEuclid_S_k_packed
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb_good
   have hcov_local_at_v :
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g))
+          (leviCivitaConnection (I := I) g))
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) =
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => S_k_packed.toSection y) b
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) := by
     rw [hcov_agree]
   rw [hcov_local_at_v]
   have hcov_tensor :
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => S_k_packed.toSection y) b
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) =
       tensorCovDerivAt (I := I) (M := M) g r s S_k_packed b
@@ -402,6 +415,7 @@ private lemma LHS_eq_covDerivComponentEuclid_S_k_packed
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) := by
     rw [tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
+    rfl
   rw [hcov_tensor]
   have hcov_chart :
       tensorCovDerivAt (I := I) (M := M) g r s S_k_packed b
@@ -446,9 +460,9 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
             ((trivializationAt (TensorRSModel r s ℝ E)
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
               ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
+                  (leviCivitaConnection (I := I) g)).toFun
                 (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g))
+                  (leviCivitaConnection (I := I) g))
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
           euclidPartial (E := E) l

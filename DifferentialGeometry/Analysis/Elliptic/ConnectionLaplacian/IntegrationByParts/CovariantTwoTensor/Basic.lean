@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
@@ -10,6 +11,9 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothn
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.TensorMetric (modelInnerAt modelInnerAt_apply tensorInnerPointwise
   tensorInnerPointwise_add_left tensorInnerPointwise_smul_left)
@@ -58,18 +62,22 @@ def dirichletForm
     (TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g 0 2 T b X))
     (TensorRSSpace.toModel (v.toSection b))
   map_add' X Y := by
+    let : CovariantDerivative.ContMDiffCovariantDerivative
+        (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (X + Y) =
         tensorCovDerivAt (I := I) (M := M) g 0 2 T b X +
           tensorCovDerivAt (I := I) (M := M) g 0 2 T b Y := by
-      change (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T.toSection y) b (X + Y) = _
       rw [ContinuousLinearMap.map_add]
       rfl
     rw [hcov, TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   map_smul' c X := by
+    let : CovariantDerivative.ContMDiffCovariantDerivative
+        (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (c • X) =
         c • tensorCovDerivAt (I := I) (M := M) g 0 2 T b X := by
-      change (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T.toSection y) b (c • X) = _
       rw [ContinuousLinearMap.map_smul]
       rfl
@@ -192,7 +200,7 @@ lemma divergence_g_chartBasis_metricTrace_self
       ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g b b m n *
           g.inner b
-            ((LeviCivita (I := I) g).toFun Z.toFun b
+            ((leviCivitaConnection (I := I) g).toFun Z.toFun b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b m b))
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b n b) := by
   classical
@@ -202,7 +210,9 @@ lemma divergence_g_chartBasis_metricTrace_self
     exact mem_extChartAt_source (I := I) b
   rw [voss_weyl_divergence_formula (I := I) g b Z hb_source]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g b Z hb_good]
-  rw [metricTrace_eq_coord_covariant_divergence (I := I) g b Z hb_good]
+  have htrace := metricTrace_eq_coord_covariant_divergence (I := I) g b Z hb_good
+  simp only [LeviCivita_eq_leviCivitaConnection] at htrace
+  rw [htrace]
   rw [Finset.sum_add_distrib]
   congr 1
   rw [show (∑ i : Fin (Module.finrank ℝ E),
@@ -230,12 +240,12 @@ lemma divergence_g_eq_smoothOrthoFrame_trace
     divergenceG (I := I) g Z b =
       ∑ i : Fin (Module.finrank ℝ E),
         g.inner b
-          ((LeviCivita (I := I) g).toFun Z.toFun b
+          ((leviCivitaConnection (I := I) g).toFun Z.toFun b
             (smoothOrthoFrame (I := I) g b i b))
           (smoothOrthoFrame (I := I) g b i b) := by
   classical
   set L : TangentSpace I b →L[ℝ] TangentSpace I b :=
-    (LeviCivita (I := I) g).toFun Z.toFun b with hL_def
+    (leviCivitaConnection (I := I) g).toFun Z.toFun b with hL_def
   set Hb : TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ :=
     (g.inner b).comp L with hHb_def
   have hHb_apply : ∀ u w : TangentSpace I b, Hb u w = g.inner b (L u) w := by
@@ -318,7 +328,7 @@ private lemma divergence_dirichletVF_summand_eq
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M)
     (i : Fin (Module.finrank ℝ E)) :
     g.inner b
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (dirichletVFSection (I := I) (M := M) g T v).toFun b
           (smoothOrthoFrame (I := I) g b i b))
         (smoothOrthoFrame (I := I) g b i b) =
@@ -361,38 +371,39 @@ private lemma divergence_dirichletVF_summand_eq
     simpa only [hZ_def] using
       tangentSectionAction_inner_dirichletVF (I := I) (M := M) g T v B b
   have haccel : g.inner b (Z b)
-        ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
           ((B : ∀ y, TangentSpace I y) b)) =
       tensorInnerPointwise (I := I) (M := M) g 0 2 b
         (TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-            ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+            ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
               ((B : ∀ y, TangentSpace I y) b))))
         (TensorRSSpace.toModel (v.toSection b)) := by
     rw [hZ_def, dirichletVFSection_apply, inner_dirichletVF, dirichletForm_apply]
   have hsummand : g.inner b
-        ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
           ((B : ∀ y, TangentSpace I y) b))
         ((B : ∀ y, TangentSpace I y) b) =
       tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
         - g.inner b (Z b)
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
+    simp only [LeviCivita_eq_leviCivitaConnection] at hleib
     rw [hleib]; ring
   change g.inner b
-      ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+      ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
       ((B : ∀ y, TangentSpace I y) b) = _
   rw [hsummand, hprod, haccel]
   rw [covDerivAlong_covDerivAlongVFSection_eq (I := I) (M := M) g T.toSection B b,
     TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   have haccel_eq :
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T.toSection y) b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b (B b)) =
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b (B b)) =
         tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := rfl
   rw [haccel_eq]
   rw [show covDerivAlongVFSection (I := I) (M := M) g T.toSection B b =

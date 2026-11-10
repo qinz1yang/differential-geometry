@@ -104,13 +104,13 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     change tensorBilinearEval (I := I) (M := M) (B x) w v = 0
     exact psd_null_right (I := I) (M := M) (B x) (hBsym x)
       (hBpsd x) hBnull w
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
+    simpa [cov] using
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
+    simpa [cov] using
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   obtain ⟨V, hV, hcovV⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x v
@@ -156,7 +156,7 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     simpa using CovariantDerivative.smoothSections_cov_contMDiffAt_one
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) cov
       (by
-        simpa [cov, LeviCivita] using
+        simpa [cov] using
           (leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
             (I := I) (M := M) g)) Y V x
   have hslots : ∀ U W : TangentSpace I x,

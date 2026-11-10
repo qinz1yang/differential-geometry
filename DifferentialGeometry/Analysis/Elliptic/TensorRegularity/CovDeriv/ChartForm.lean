@@ -328,6 +328,8 @@ lemma tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       chartTensorRSCovariantDerivative (I := I) r s g α S.toSection
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m) b := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   obtain ⟨Xfield, hXfield⟩ :=
     ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) b
@@ -342,11 +344,12 @@ lemma tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
           (tangentSpaceModelContinuousLinearEquiv (I := I) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
       = TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g) (fun y : M => S.toSection y) b
+          (leviCivitaConnection (I := I) g) (fun y : M => S.toSection y) b
           (Xfield.toFun b) := by
         rw [tensorCovDerivAt_def,
           (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply,
           hXfield']
+        rfl
     _ = chartTensorRSCovariantDerivative (I := I) r s g α
           (fun y : M => S.toSection y) Xfield.toFun b := hagree.symm
     _ = chartTensorRSCovariantDerivative (I := I) r s g α

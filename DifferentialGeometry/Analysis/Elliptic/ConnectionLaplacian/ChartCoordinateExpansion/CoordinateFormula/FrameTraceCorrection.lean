@@ -1,10 +1,14 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.Decomposition
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness.LeviCivitaChartFrameSelfChartCoordPullback
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -62,7 +66,7 @@ private noncomputable def leviCivitaFrameSelfCoord
   exact
     if h : b ∈ (trivializationAt E (TangentSpace I) α).baseSet then
       (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α h).repr
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)) m
     else 0
@@ -75,7 +79,7 @@ private lemma lcFrameSelfCoord_of_mem
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b =
       (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb).repr
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)) m := by
   classical
@@ -91,7 +95,7 @@ private lemma lcFrameSelfCoord_eq_clmAt_proj
     leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b =
       chartModelBasisProjE (E := E) m
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))) := by
   classical
@@ -104,7 +108,7 @@ private lemma lcFrameSelfCoord_eq_clmAt_proj
   have h := Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ)
     (e := trivializationAt E (TangentSpace I) α) (b := b) hb
   exact congrArg (fun (f : TangentSpace I b → E) => f
-    ((LeviCivita (I := I) g).toFun
+    ((leviCivitaConnection (I := I) g).toFun
       (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
       ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))) h
 
@@ -114,7 +118,7 @@ private lemma lcFrameSelf_eq_lcFrameSelfCoord_sum
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) =
       ∑ m : Fin (Module.finrank ℝ E),
@@ -124,7 +128,7 @@ private lemma lcFrameSelf_eq_lcFrameSelfCoord_sum
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
   have hsum := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb_base).sum_repr
-      ((LeviCivita (I := I) g).toFun
+      ((leviCivitaConnection (I := I) g).toFun
         (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
   rw [← hsum]
@@ -141,7 +145,7 @@ private noncomputable def lcFrameSelfCoordPullback
     chartModelBasisProjE (E := E) m
       ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
@@ -232,9 +236,9 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
           ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+              (leviCivitaConnection (I := I) g)).toFun
             (fun z : M => T₀.toSection z) b
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)))) =
       ∑ m : Fin (Module.finrank ℝ E),
@@ -243,9 +247,11 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
             ((trivializationAt (TensorRSModel r s ℝ E)
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
               ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
+                  (leviCivitaConnection (I := I) g)).toFun
                 (fun z : M => T₀.toSection z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   classical
   rw [lcFrameSelf_eq_lcFrameSelfCoord_sum (I := I) (M := M) g α i hb]
   set L : TensorRSSpace r s I b →L[ℝ] ℝ :=
@@ -255,7 +261,7 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
     with hL_def
   set Lcov : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
     (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
+        (leviCivitaConnection (I := I) g)).toFun
       (fun z : M => T₀.toSection z) b
     with hLcov_def
   have hApply :
@@ -287,7 +293,7 @@ lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclid
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
           ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+              (leviCivitaConnection (I := I) g)).toFun
             (fun z : M => T₀.toSection z) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) =
       euclidPartial (E := E) m
@@ -296,6 +302,8 @@ lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclid
         ((toEuclidean (E := E)) ((extChartAt I α) b)) +
       covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx
         ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   classical
   set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
@@ -320,7 +328,7 @@ lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclid
       (I := I) (M := M) g r s T₀ α m hb
   have hLHS_eq :
       (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+          (leviCivitaConnection (I := I) g)).toFun
         (fun z : M => T₀.toSection z) b
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
       chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection

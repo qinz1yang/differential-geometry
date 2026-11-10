@@ -1,9 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.FrameTraceCorrection
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -53,9 +57,9 @@ theorem rawConnLap_chartα_minus_invGramPrincipalSum_eq_christoffelTrace
                 ((trivializationAt (TensorRSModel r s ℝ E)
                     (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
                   ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                      (LeviCivita (I := I) g)).toFun
+                      (leviCivitaConnection (I := I) g)).toFun
                     (fun z : M => T₀.toSection z) b
-                    ((LeviCivita (I := I) g).toFun
+                    ((leviCivitaConnection (I := I) g).toFun
                       (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
                       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) := by
   classical
@@ -124,24 +128,25 @@ theorem rawConnLap_chartα_minus_invGramPrincipalSum_eq_christoffelTrace
             ((trivializationAt (TensorRSModel r s ℝ E)
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
               ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
+                  (leviCivitaConnection (I := I) g)).toFun
                 (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
+                  (leviCivitaConnection (I := I) g)) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
                   (fun z : M => T₀.toSection z)) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) -
         tensorChartComponentProjection (E := E) r s Idx Jdx
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
+                (leviCivitaConnection (I := I) g)).toFun
               (fun z : M => T₀.toSection z) b
-              ((LeviCivita (I := I) g).toFun
+              ((leviCivitaConnection (I := I) g).toFun
                 (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) := by
     intro k l
     rw [hΨ_def, tensorHessianBilinAt_apply (I := I) g r s
       (fun z : M => T₀.toSection z) hT_total (hChartBasis_mdiff k) (hChartBasis_mdiff l)]
     rw [hproj_apply, ContinuousLinearMap.map_sub, ContinuousLinearMap.map_sub]
+    rfl
   set A : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun k l =>
       chartInvGramMatrix (I := I) g α b k l *
@@ -149,9 +154,9 @@ theorem rawConnLap_chartα_minus_invGramPrincipalSum_eq_christoffelTrace
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
+                (leviCivitaConnection (I := I) g)).toFun
               (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
+                (leviCivitaConnection (I := I) g)) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
                 (fun z : M => T₀.toSection z)) b
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))
     with hA_def
@@ -162,9 +167,9 @@ theorem rawConnLap_chartα_minus_invGramPrincipalSum_eq_christoffelTrace
           ((trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
+                (leviCivitaConnection (I := I) g)).toFun
               (fun z : M => T₀.toSection z) b
-              ((LeviCivita (I := I) g).toFun
+              ((leviCivitaConnection (I := I) g).toFun
                 (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))))
     with hC_def
@@ -250,9 +255,9 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
               ((trivializationAt (TensorRSModel r s ℝ E)
                   (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
                 ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                    (LeviCivita (I := I) g)).toFun
+                    (leviCivitaConnection (I := I) g)).toFun
                   (fun z : M => T₀.toSection z) b
-                  ((LeviCivita (I := I) g).toFun
+                  ((leviCivitaConnection (I := I) g).toFun
                     (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
                     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))))) =
       ∑ m : Fin (Module.finrank ℝ E),
@@ -262,9 +267,11 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
             ((trivializationAt (TensorRSModel r s ℝ E)
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
               ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
+                  (leviCivitaConnection (I := I) g)).toFun
                 (fun z : M => T₀.toSection z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   classical
   let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b)
@@ -280,7 +287,7 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
           (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b)
   let Lcov : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
     (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
+        (leviCivitaConnection (I := I) g)).toFun
       (fun z : M => T₀.toSection z) b
   let G : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun k l => chartInvGramMatrix (I := I) g α b k l
@@ -298,18 +305,20 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
     intro k l
     rw [chartInvGramEuclid_def, chartInvGramOnE_def, hsymm_te, hleft_inv]
   have hSummand : ∀ k l : Fin (Module.finrank ℝ E),
-      L (Lcov ((LeviCivita (I := I) g).toFun
+      L (Lcov ((leviCivitaConnection (I := I) g).toFun
             (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
         ∑ m : Fin (Module.finrank ℝ E), C k l m * U m := by
     intro k l
-    rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) (M := M) g α l k hb]
+    have hbasis := LeviCivita_chartBasisVec_alpha_basis_apply (I := I) (M := M) g α l k hb
+    simp only [LeviCivita_eq_leviCivitaConnection] at hbasis
+    rw [hbasis]
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl (fun m _ => ?_)
     rw [Lcov.map_smul, L.map_smul, smul_eq_mul]
   have hExpand :
       (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        G k l * L (Lcov ((LeviCivita (I := I) g).toFun
+        G k l * L (Lcov ((leviCivitaConnection (I := I) g).toFun
           (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
@@ -488,9 +497,9 @@ theorem christoffelTrace_correction_eq_T₀_linear
                     ((trivializationAt (TensorRSModel r s ℝ E)
                         (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
                       ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                          (LeviCivita (I := I) g)).toFun
+                          (leviCivitaConnection (I := I) g)).toFun
                         (fun z : M => T₀.toSection z) b
-                        ((LeviCivita (I := I) g).toFun
+                        ((leviCivitaConnection (I := I) g).toFun
                           (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
                           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))))) =
             (∑ I' : Fin r → Fin (Module.finrank ℝ E),
@@ -545,7 +554,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b
           ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+              (leviCivitaConnection (I := I) g)).toFun
             (fun z : M => T₀.toSection z) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)))
     let q : Fin (Module.finrank ℝ E) → ℝ :=

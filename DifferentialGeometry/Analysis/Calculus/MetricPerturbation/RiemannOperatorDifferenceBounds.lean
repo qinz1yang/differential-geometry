@@ -11,6 +11,8 @@ open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metri
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
@@ -105,10 +107,10 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
             ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           ∀ v w u : TangentSpace I x,
             g₀.inner x
-                (riemannOp (cov := LeviCivita (I := I) g₁) x v w u -
-                  riemannOp (cov := LeviCivita (I := I) g₀) x v w u)
-                (riemannOp (cov := LeviCivita (I := I) g₁) x v w u -
-                  riemannOp (cov := LeviCivita (I := I) g₀) x v w u) ≤
+                (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
+                  riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u)
+                (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u -
+                  riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u) ≤
               C ^ 2 * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
   classical
   set m : ℝ := max δ₀ 0 with hm_def
@@ -129,35 +131,35 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
   have hXx : X x = v := smoothExtensionTangent_eq x v
   have hYx : Y x = w := smoothExtensionTangent_eq x w
   have hZx : Z x = u := smoothExtensionTangent_eq x u
-  set R1 : TangentSpace I x := riemannOp (cov := LeviCivita (I := I) g₁) x v w u with hR1_def
-  set R0 : TangentSpace I x := riemannOp (cov := LeviCivita (I := I) g₀) x v w u with hR0_def
-  have hR1_sec : R1 = riemannSec (LeviCivita (I := I) g₁) X Y Z x := by
+  set R1 : TangentSpace I x := riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u with hR1_def
+  set R0 : TangentSpace I x := riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u with hR0_def
+  have hR1_sec : R1 = riemannSec (leviCivitaConnection (I := I) g₁) X Y Z x := by
     rw [hR1_def, ← hXx, ← hYx, ← hZx,
-      riemannOp_apply_smooth (cov := LeviCivita (I := I) g₁) hX_sm hY_sm hZ_sm]
-  have hR0_sec : R0 = riemannSec (LeviCivita (I := I) g₀) X Y Z x := by
+      riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁) hX_sm hY_sm hZ_sm]
+  have hR0_sec : R0 = riemannSec (leviCivitaConnection (I := I) g₀) X Y Z x := by
     rw [hR0_def, ← hXx, ← hYx, ← hZx,
-      riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀) hX_sm hY_sm hZ_sm]
-  have htor : (LeviCivita (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
-  have hdiff := riemannSec_difference (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
+      riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₀) hX_sm hY_sm hZ_sm]
+  have htor : (leviCivitaConnection (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
+  have hdiff := riemannSec_difference (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁)
     hX_sm hY_sm hZ_sm htor x
   set A1 : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₀ g₁ X Y Z x with hA1_def
   set A2 : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₀ g₁ Y X Z x with hA2_def
   set S1 : TangentSpace I x :=
-    diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) Y Z x with hS1_def
+    diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) Y Z x with hS1_def
   set S2 : TangentSpace I x :=
-    diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) X Z x with hS2_def
+    diffSec (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) X Z x with hS2_def
   set Q1 : TangentSpace I x :=
-    CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x S1 (X x)
+    CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x S1 (X x)
     with hQ1_def
   set Q2 : TangentSpace I x :=
-    CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x S2 (Y x)
+    CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x S2 (Y x)
     with hQ2_def
   have hRsub : R1 - R0 = (A1 - A2) + (Q1 - Q2) := by
     rw [hR1_sec, hR0_sec, hdiff]
-    rw [show covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) X Y Z x = A1 from rfl,
-      show covDerivDiff (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁) Y X Z x = A2 from rfl]
+    rw [show covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) X Y Z x = A1 from rfl,
+      show covDerivDiff (leviCivitaConnection (I := I) g₀) (leviCivitaConnection (I := I) g₁) Y X Z x = A2 from rfl]
     abel
   let instTens3 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
@@ -210,20 +212,26 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     exact hCA g₁ P hδ_le hδ htie x henv v w u
   have hA2_bd : Real.sqrt (g₀.inner x A2 A2) ≤ CA * Sw * Sv * Su := by
     exact hCA g₁ P hδ_le hδ htie x henv w v u
+  have hconnectionDifference :
+      RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ =
+        CovariantDerivative.difference (leviCivitaConnection (I := I) g₁)
+          (leviCivitaConnection (I := I) g₀) := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (connectionDifference_eq_difference (I := I) g₀ g₁)
   have hS1_eq : S1 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u w := by
     rw [hS1_def]
-    change CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
+    change CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
         (Z x) (Y x) = _
-    rw [hZx, hYx, ← connectionDifference_eq_difference (I := I) g₀ g₁]
+    rw [hZx, hYx, ← hconnectionDifference]
   have hS2_eq : S2 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x u v := by
     rw [hS2_def]
-    change CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
+    change CovariantDerivative.difference (leviCivitaConnection (I := I) g₁) (leviCivitaConnection (I := I) g₀) x
         (Z x) (X x) = _
-    rw [hZx, hXx, ← connectionDifference_eq_difference (I := I) g₀ g₁]
+    rw [hZx, hXx, ← hconnectionDifference]
   have hQ1_eq : Q1 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x S1 v := by
-    rw [hQ1_def, ← connectionDifference_eq_difference (I := I) g₀ g₁, hXx]
+    rw [hQ1_def, ← hconnectionDifference, hXx]
   have hQ2_eq : Q2 = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w := by
-    rw [hQ2_def, ← connectionDifference_eq_difference (I := I) g₀ g₁, hYx]
+    rw [hQ2_def, ← hconnectionDifference, hYx]
   have hQ1_bd : Real.sqrt (g₀.inner x Q1 Q1) ≤ (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by
     rw [hQ1_eq]
     have hS1_bd : Real.sqrt (g₀.inner x S1 S1) ≤ C0 * Np * Su * Sw := by

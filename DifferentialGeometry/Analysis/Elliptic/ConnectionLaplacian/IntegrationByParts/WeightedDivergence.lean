@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreemen
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_eq_inner0S tensorInnerPointwise_smul_left tensorInnerPointwise_symm)
 
@@ -35,16 +38,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private theorem covariant_derivative_lift_unit (g : SmoothRiemannianMetric I M)
     {s : ℕ} (T : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)
     (x : M) (v : TangentSpace I x) (slots : Fin s → TangentSpace I x) :
-    (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
+    (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)
       (fun y => unitScalarRSLiftCₛ (I := I) T y) x v)
       (unitZeroSec (I := I) x) slots =
         metricNabla0S (I := I) g T x (Fin.cons v slots) := by
-  rw [← tensor0SCovariantDerivative_eq_tensorRSCovariantDerivative (I := I) g s T x v]
+  have hlift := tensor0SCovariantDerivative_eq_tensorRSCovariantDerivative (I := I) g s T x v
+  simp only [LeviCivita_eq_leviCivitaConnection] at hlift
+  rw [← hlift]
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x v
   subst hX
-  rw [← nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g s X T x]
-  exact (totalNabla0SFun_apply_section (I := I) s (LeviCivita (I := I) g)
+  have hnabla := nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g s X T x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hnabla
+  rw [← hnabla]
+  exact (totalNabla0SFun_apply_section (I := I) s (leviCivitaConnection (I := I) g)
     X T x slots).symm
 
 private theorem covariant_derivative_unit_of_eventuallyEq
@@ -53,12 +60,14 @@ private theorem covariant_derivative_unit_of_eventuallyEq
     (Tc : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, fun y : M => TensorRSSpace 0 s I y⟯)
     {x : M} (h : ∀ᶠ y in 𝓝 x, Tc y = unitScalarRSLiftCₛ (I := I) T y)
     (v : TangentSpace I x) (slots : Fin s → TangentSpace I x) :
-    (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) Tc x v)
+    (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g) Tc x v)
       (unitZeroSec (I := I) x) slots =
         metricNabla0S (I := I) g T x (Fin.cons v slots) := by
-  rw [tensorRSCovariantDerivative_congr_of_eventuallyEq (I := I) g 0 s h
+  have hcov := tensorRSCovariantDerivative_congr_of_eventuallyEq (I := I) g 0 s h
     (Tc.contMDiff.mdifferentiableAt (by simp))
-    ((unitScalarRSLiftCₛ (I := I) T).contMDiff.mdifferentiableAt (by simp))]
+    ((unitScalarRSLiftCₛ (I := I) T).contMDiff.mdifferentiableAt (by simp))
+  simp only [LeviCivita_eq_leviCivitaConnection] at hcov
+  rw [hcov]
   exact covariant_derivative_lift_unit g T x v slots
 
 variable [I.Boundaryless]
@@ -75,12 +84,12 @@ private theorem covGrad_unit_of_eventuallyEq
   rw [covGrad_toSection_apply]
   change Tensor0SSpace.eval
     ((covGradBundleEquiv (I := I) 0 s x
-      (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) Tc.toSection x))
+      (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g) Tc.toSection x))
       (unitZeroSec (I := I) x)) slots = _
   rw [covGradBundleEquiv_apply_eval]
   have hv := covariant_derivative_unit_of_eventuallyEq g T Tc.toSection h
     (slots 0) (Matrix.vecTail slots)
-  change (((tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
+  change (((tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)
     Tc.toSection x) (slots 0)) (unitZeroSec (I := I) x)) (Matrix.vecTail slots) = _
   rw [hv]
   congr 1

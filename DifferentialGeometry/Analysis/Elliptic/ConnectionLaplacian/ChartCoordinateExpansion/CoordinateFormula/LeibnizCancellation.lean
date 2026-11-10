@@ -1,9 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.Decomposition
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.CovariantDerivative
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -98,12 +102,12 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
                     (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
                   ℝ b
                   (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                    (LeviCivita (I := I) g))
+                    (leviCivitaConnection (I := I) g))
                     (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
                     (fun z : M => T₀.toSection z) b)) := by
   classical
   let cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g)
+    (leviCivitaConnection (I := I) g)
   let triv := trivializationAt (TensorRSModel r s ℝ E)
     (fun y : M => TensorRSSpace r s I y) α
   let proj : TensorRSSpace r s I b →L[ℝ] ℝ :=

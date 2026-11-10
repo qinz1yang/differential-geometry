@@ -1,9 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Basic
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Pointwise
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices lowerAllUpperIndices_apply)
 open DifferentialGeometry.Analysis.Elliptic
@@ -92,7 +96,7 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_covariantTensor
     Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g 0 s S x v) =
       lowerAllUpperIndices (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel
-          (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) S x v)) :=
+          (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g) S x v)) :=
   loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs (I := I) (M := M) g 0 s S x v
 
 omit [CompactSpace M] [I.Boundaryless] in

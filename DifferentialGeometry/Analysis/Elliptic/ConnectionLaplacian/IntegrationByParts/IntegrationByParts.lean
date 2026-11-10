@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreemen
 
 @[expose] public section
 
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 set_option autoImplicit false
@@ -86,7 +89,7 @@ theorem covDerivLift_unit (g : SmoothRiemannianMetric I M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (v : TangentSpace I x) (slots : Fin s → TangentSpace I x) :
     (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-        TensorRSNabla.tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
+        TensorRSNabla.tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)
           (fun y : M => (ccLift0S (I := I) g T).toSection y) x v)
         (unitZeroSec (I := I) (M := M) x) slots =
       metricNabla0S (I := I) g T x (Fin.cons v slots) := by
@@ -102,21 +105,23 @@ theorem covDerivLift_unit (g : SmoothRiemannianMetric I M)
     exact ccLift0S_unit (I := I) g T y
   have key :
       (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
-        TensorRSNabla.tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
+        TensorRSNabla.tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)
           (fun y : M => (ccLift0S (I := I) g T).toSection y) x (X x))
         (unitZeroSec (I := I) (M := M) x) =
       nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
-        (LeviCivita (I := I) g) X T x := by
-    rw [covDeriv_unit_eval_eq (I := I) (M := M) g s
-      (ccLift0S (I := I) g T).toSection x (X x)]
+        (leviCivitaConnection (I := I) g) X T x := by
+    have hunit := covDeriv_unit_eval_eq (I := I) (M := M) g s
+      (ccLift0S (I := I) g T).toSection x (X x)
+    simp only [LeviCivita_eq_leviCivitaConnection] at hunit
+    rw [hunit]
     rw [hsec]
     exact (nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g s X T x).symm
   have hslot :
       nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
-          (LeviCivita (I := I) g) X T x slots =
+          (leviCivitaConnection (I := I) g) X T x slots =
         metricNabla0S (I := I) g T x (Fin.cons (X x) slots) :=
     (totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
-      (LeviCivita (I := I) g) X T x slots).symm
+      (leviCivitaConnection (I := I) g) X T x slots).symm
   exact (congrArg (fun A : Tensor0SSpace s I x => A slots) key).trans hslot
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
@@ -238,12 +243,12 @@ theorem covDivLift_unit (g : SmoothRiemannianMetric I M)
     have hcontract :
         (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from
           contractCovariant 0 s x (smoothOrthoFrame (I := I) g x i x)
-            (TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)
+            (TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g)
               (fun z : M => (ccLift0S (I := I) g V).toSection z) x
               (smoothOrthoFrame (I := I) g x i x)))
           (unitZeroSec (I := I) (M := M) x) slots =
         (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace (s + 1) I x from
-          TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)
+          TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g)
             (fun z : M => (ccLift0S (I := I) g V).toSection z) x
             (smoothOrthoFrame (I := I) g x i x))
           (unitZeroSec (I := I) (M := M) x)

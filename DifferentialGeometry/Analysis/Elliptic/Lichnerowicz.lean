@@ -333,7 +333,7 @@ private theorem laplacian_sq_le_dim_mul_chartHessFrobeniusSq_pointwise
     exact abstractHessianLin_apply (I := I) g f x (B i) (B i)
   rw [hLHS_eq] at hCS
   set T : TangentSpace I x →L[ℝ] TangentSpace I x :=
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
       (fun b : M => gradFun (I := I) g f b) x with hT_def
   have h_AH_eq_inner : ∀ v w : TangentSpace I x,
       abstractHessianLin (I := I) g f x v w =
@@ -342,6 +342,7 @@ private theorem laplacian_sq_le_dim_mul_chartHessFrobeniusSq_pointwise
     rw [abstractHessianLin_apply (I := I) g f x v w]
     rw [hT_def]
     rw [(abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x v w).symm]
+    rfl
   have hB_li : LinearIndependent ℝ B := by
     rw [linearIndependent_iff']
     intro s c hsum k hk_mem

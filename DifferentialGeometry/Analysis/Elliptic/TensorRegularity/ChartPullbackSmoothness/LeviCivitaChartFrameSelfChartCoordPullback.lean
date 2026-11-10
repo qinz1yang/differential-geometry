@@ -55,7 +55,7 @@ private lemma leviCivita_chartFrame_hom_contMDiff
     (i : Fin (Module.finrank ℝ E)) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M =>
-        (⟨x, (LeviCivita (I := I) g).toFun
+        (⟨x, (leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun x⟩ :
           TotalSpace (E →L[ℝ] E) (fun x : M =>
             TangentSpace I x →L[ℝ] TangentSpace I x))) := by
@@ -81,7 +81,7 @@ private lemma leviCivita_chartFrame_self_section_contMDiff
     (i : Fin (Module.finrank ℝ E)) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
-        (⟨x, (LeviCivita (I := I) g).toFun
+        (⟨x, (leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun x
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun x)⟩ :
           TotalSpace E (TangentSpace I : M → Type _))) := by
@@ -98,7 +98,7 @@ private lemma leviCivita_chartFrame_self_trivialized_contMDiffOn
     (i : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ, E) ∞
       (fun b : M => (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -109,47 +109,47 @@ private lemma leviCivita_chartFrame_self_trivialized_contMDiffOn
       ContMDiffOn I 𝓘(ℝ, E) ∞
         (fun b : M =>
           ((trivializationAt E (TangentSpace I) α)
-            ⟨b, (LeviCivita (I := I) g).toFun
+            ⟨b, (leviCivitaConnection (I := I) g).toFun
               (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)⟩).2)
         (trivializationAt E (TangentSpace I) α).baseSet := by
     have hiff := (trivializationAt E (TangentSpace I) α).contMDiffOn_section_baseSet_iff
       (IB := I) (n := ∞)
-      (s := fun b : M => (LeviCivita (I := I) g).toFun
+      (s := fun b : M => (leviCivitaConnection (I := I) g).toFun
         (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
     exact hiff.mp h_section.contMDiffOn
   have h_eq_baseSet :
       Set.EqOn (fun b : M =>
           ((trivializationAt E (TangentSpace I) α)
-            ⟨b, (LeviCivita (I := I) g).toFun
+            ⟨b, (leviCivitaConnection (I := I) g).toFun
               (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)⟩).2)
         (fun b : M => (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)))
         (trivializationAt E (TangentSpace I) α).baseSet := by
     intro b hb
     change ((trivializationAt E (TangentSpace I) α)
-        ⟨b, (LeviCivita (I := I) g).toFun
+        ⟨b, (leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)⟩).2 =
       (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
     have h₁ : ((trivializationAt E (TangentSpace I) α)
-        ⟨b, (LeviCivita (I := I) g).toFun
+        ⟨b, (leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)⟩).2 =
         ((trivializationAt E (TangentSpace I) α).continuousLinearEquivAt ℝ b hb)
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)) := by
       have hp := Trivialization.apply_eq_prod_continuousLinearEquivAt
         (R := ℝ) (e := trivializationAt E (TangentSpace I) α) (b := b) hb
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
       have hsnd := congrArg Prod.snd hp
@@ -159,7 +159,7 @@ private lemma leviCivita_chartFrame_self_trivialized_contMDiffOn
     have hclm := Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ)
       (e := trivializationAt E (TangentSpace I) α) (b := b) hb
     exact congrArg (fun (f : TangentSpace I b → E) => f
-      ((LeviCivita (I := I) g).toFun
+      ((leviCivitaConnection (I := I) g).toFun
         (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))) hclm
   refine h_triv.congr ?_
@@ -173,7 +173,7 @@ private lemma leviCivita_chartFrame_self_coordProj_contMDiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => chartModelBasisProj (E := E) m
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -194,7 +194,7 @@ theorem leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
         chartModelBasisProj (E := E) m
           ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
@@ -228,7 +228,7 @@ theorem leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
           chartModelBasisProj (E := E) m
             ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-              ((LeviCivita (I := I) g).toFun
+              ((leviCivitaConnection (I := I) g).toFun
                 (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
                 ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun

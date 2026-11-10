@@ -1,11 +1,15 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.LoweredCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices)
 open DifferentialGeometry.Analysis.Elliptic
@@ -48,7 +52,9 @@ def covDerivAlongVFraw
     (T : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Π y : M, TensorRSSpace 0 2 I y :=
-  covApply (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g))
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+  covApply (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g))
     (fun y : M => B y) (fun y : M => T y)
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -59,7 +65,7 @@ omit [SigmaCompactSpace M] in
     (T : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (y : M) :
     covDerivAlongVFraw (I := I) (M := M) g T B y =
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => T y) y (B y) := rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -74,7 +80,7 @@ lemma covDerivAlongVFraw_contMDiff
         (E := fun z : M => TensorRSSpace 0 2 I z) y
         (covDerivAlongVFraw (I := I) (M := M) g T B y)) := by
   classical
-  set cov := tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) with hcov_def
+  set cov := tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g) with hcov_def
   have hT : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E))
       ((∞ : WithTop ℕ∞) + 1)
       (fun y : M => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
@@ -108,7 +114,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
     (T : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (y : M) :
     covDerivAlongVFSection (I := I) (M := M) g T B y =
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => T y) y (B y) := rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -147,15 +153,16 @@ lemma covDerivAlong_covDerivAlongVFSection_eq
         (covDerivAlongVFSection (I := I) (M := M) g T B) B y =
       tensorSecondCovDeriv (I := I) g 0 2
           (fun b : M => B b) (fun b : M => B b) (fun b : M => T b) y +
-        (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+        (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun b : M => T b) y
-          ((LeviCivita (I := I) g).toFun (fun b : M => B b) y (B y)) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun b : M => B b) y (B y)) := by
   rw [tensorSecondCovDeriv_def]
-  change (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
-      (covApply (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g))
+  change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
+      (covApply (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g))
         (fun b : M => B b) (fun b : M => T b)) y (B y) = _
   rw [show tensorCov (I := I) g 0 2 =
-      tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) from rfl]
+      tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g) from rfl]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   abel
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -171,9 +178,9 @@ lemma toModel_loweredCovDerivAlongVF_covDerivAlongVFSection_eq
         (TensorRSSpace.toModel
           (tensorSecondCovDeriv (I := I) g 0 2
             (fun b : M => B b) (fun b : M => B b) (fun b : M => T b) x +
-          (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+          (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
             (fun b : M => T b) x
-            ((LeviCivita (I := I) g).toFun (fun b : M => B b) x (B x)))) := by
+            ((leviCivitaConnection (I := I) g).toFun (fun b : M => B b) x (B x)))) := by
   rw [loweredCovDerivAlongVF_apply]
   rw [loweredCovDerivAt_eq_lower_tensorCovDerivAt (I := I) (M := M) g
     (covDerivAlongVFSection (I := I) (M := M) g T B) x (B x)]
@@ -212,15 +219,15 @@ lemma covDerivAlong_secondOrder_eq_fixedFrame_summand
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
     covDerivAlongVFSection (I := I) (M := M) g
         (covDerivAlongVFSection (I := I) (M := M) g T B) B b -
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => T y) b
-        (covApply (LeviCivita (I := I) g) (fun y : M => B y) (fun y : M => B y) b) =
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
-          (covApply (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g))
+        (covApply (leviCivitaConnection (I := I) g) (fun y : M => B y) (fun y : M => B y) b) =
+      (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
+          (covApply (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g))
             (fun y : M => B y) (fun y : M => T y)) b (B b) -
-        (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+        (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T y) b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b (B b)) := rfl
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b (B b)) := rfl
 
 end Elliptic
 end Analysis

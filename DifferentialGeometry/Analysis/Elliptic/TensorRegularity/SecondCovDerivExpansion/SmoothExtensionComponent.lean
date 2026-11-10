@@ -1,9 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
 public import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -172,20 +176,21 @@ theorem exists_chartPushed_tensorComponent_eqOn_covDerivComponentEuclid
   have hStep_BTCi : (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
       covApply
         (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g))
+          (leviCivitaConnection (I := I) g))
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection b := hU_eq b hb_U
   have hSk_unfold :
       S_k_ext.toFun b = (S_k_ext : Π b' : M, TensorRSSpace r s I b') b := rfl
   rw [hSk_unfold, hStep_BTCi]
   rw [covApply_apply]
   have hCovDerivAt : (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun T₀.toSection b
+        (leviCivitaConnection (I := I) g)).toFun T₀.toSection b
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
       tensorCovDerivAt (I := I) (M := M) g r s T₀ b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
     rw [tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
+    rfl
   rw [hCovDerivAt]
   exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
     (I := I) (M := M) g r s T₀ α k (b := b) hb_good

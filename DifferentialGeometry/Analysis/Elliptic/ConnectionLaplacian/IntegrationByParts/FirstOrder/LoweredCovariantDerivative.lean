@@ -25,6 +25,18 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor0SNabla
 
+local instance loweredCovDerivAlongVFraw_leviCivitaConnectionSmooth
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
+    [T2Space N] [BoundarylessManifold J N]
+    (g : SmoothRiemannianMetric J N) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := J) g ▸
+    DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := J) g
+
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
@@ -53,7 +65,7 @@ lemma loweredCovDerivAlongVFraw_eq_covApply
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     loweredCovDerivAlongVFraw (I := I) (M := M) g r s S X =
-      covApply (tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g))
+      covApply (tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g))
         (fun y : M => X y)
         (liftedTensorSection (I := I) (M := M) g r s S) := by
   funext y
@@ -71,7 +83,7 @@ lemma loweredCovDerivAlongVFraw_contMDiff
         (E := fun z : M => Tensor0SSpace (r + s) I z) y
         (loweredCovDerivAlongVFraw (I := I) (M := M) g r s S X y)) := by
   classical
-  set cov := tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+  set cov := tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
     with hcov_def
   have hLift : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (r + s) ℝ E))
       ((∞ : WithTop ℕ∞) + 1)
@@ -105,7 +117,7 @@ lemma loweredCovDerivAlongVFraw_eq_zero_off_tsupport
     (hy : y ∉ tsupport (fun b : M => TensorRSSpace.toModel (S b))) :
     loweredCovDerivAlongVFraw (I := I) (M := M) g r s S X y = 0 := by
   classical
-  set cov := tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+  set cov := tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
     with hcov_def
   have hS_eq : (fun b : M => TensorRSSpace.toModel (S b)) =ᶠ[𝓝 y] 0 :=
     notMem_tsupport_iff_eventuallyEq.mp hy

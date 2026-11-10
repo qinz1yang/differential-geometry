@@ -19,6 +19,18 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
+local instance chartPulledCovApply_leviCivitaConnectionSmooth
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
+    [T2Space N] [BoundarylessManifold J N]
+    (g : SmoothRiemannianMetric J N) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := J) g ▸
+    DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := J) g
+
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
@@ -39,7 +51,7 @@ theorem chart_pulled_covApply_explicit_formula_target_smoothCc
     (hy_good : (extChartAt I α).symm y ∈ chartLeviCivitaGoodSet (I := I) α) :
     (tensorRSChartESectionRepr (I := I) r s α
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)) B.toFun
+          (leviCivitaConnection (I := I) g)) B.toFun
           (fun b : M => T.toSection b)) ∘
           (extChartAt I α).symm) y =
       fderiv ℝ

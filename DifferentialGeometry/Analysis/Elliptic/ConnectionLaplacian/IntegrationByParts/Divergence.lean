@@ -1,10 +1,14 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
 public import DifferentialGeometry.Geometry.Operator.TensorSlotCurryLeibniz
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise fiberNormSqComponent
   tensor00Scalar tensor00Scalar_apply tensor0SAsRS_apply tensor0SToTensorRS tensorInnerPointwise
@@ -169,6 +173,8 @@ lemma contract_covariant_add_left (s : ℕ) (x : M) (v w : TangentSpace I x)
 noncomputable def covDivergenceBilinear
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (y : M) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace 0 s I y :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   TensorialAt.mkHom₂
     (I := I) (F := E) (F' := E)
     (V := (TangentSpace I : M → Type _))
@@ -177,7 +183,7 @@ noncomputable def covDivergenceBilinear
     (Φ := fun (X Y : Π b : M, TangentSpace I b) =>
       contractCovariant 0 s y (Y y)
         ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-            (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)))
+            (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)))
     y
     (fun Y _hY => by
       refine ⟨?_, ?_⟩
@@ -185,22 +191,22 @@ noncomputable def covDivergenceBilinear
         have hsmul : (f • X : Π b : M, TangentSpace I b) y = f y • X y := rfl
         change contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y ((f • X) y)) =
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y ((f • X) y)) =
           f y • contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
         rw [hsmul, ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul]
       · intro X X' _hX _hX'
         have hadd : (X + X' : Π b : M, TangentSpace I b) y = X y + X' y := rfl
         change contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y ((X + X') y)) =
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y ((X + X') y)) =
           contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
           contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X' y))
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X' y))
         rw [hadd, ContinuousLinearMap.map_add, ContinuousLinearMap.map_add])
     (fun X _hX => by
       refine ⟨?_, ?_⟩
@@ -208,23 +214,23 @@ noncomputable def covDivergenceBilinear
         have hsmul : (f • Y : Π b : M, TangentSpace I b) y = f y • Y y := rfl
         change contractCovariant 0 s y ((f • Y) y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
           f y • contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
         rw [hsmul]
         exact contract_covariant_smul_left s y (f y) (Y y) _
       · intro Y Y' _hY _hY'
         have hadd : (Y + Y' : Π b : M, TangentSpace I b) y = Y y + Y' y := rfl
         change contractCovariant 0 s y ((Y + Y') y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
           contractCovariant 0 s y (Y y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
           contractCovariant 0 s y (Y' y)
             ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
         rw [hadd]
         exact contract_covariant_add_left s y (Y y) (Y' y) _)
 
@@ -240,7 +246,7 @@ theorem codiffPsi_apply
     covDivergenceBilinear (I := I) (M := M) g s V y (X y) (Y y) =
       contractCovariant 0 s y (Y y)
         ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-            (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) := by
+            (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) := by
   classical
   unfold covDivergenceBilinear
   exact TensorialAt.mkHom₂_apply _ _ hX hY
@@ -402,7 +408,7 @@ lemma covDivergenceRaw_eq_zero_off_tsupport
   rw [covDivergenceRaw]
   refine Finset.sum_eq_zero (fun i _ => ?_)
   have hzero : (TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-      (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) b
+      (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) b
         (smoothOrthoFrame (I := I) g b i b) = 0 := by
     have := tensorCovDerivAt_eq_zero_off_tsupport (I := I) (M := M) g 0 (s + 1) V hb
       (smoothOrthoFrame (I := I) g b i b)
@@ -812,12 +818,12 @@ private lemma contract_covariant_leibniz
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, X b⟩ : TotalSpace E (TangentSpace I))))
     (x : M) :
-    (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)).toFun
+    (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => contractCovariant 0 s y (X y) (V.toSection y)) x (W x) =
       contractCovariant 0 s x (X x)
-          ((tensorRSCovariantDerivative I M 0 (s+1) (LeviCivita (I := I) g)).toFun
+          ((tensorRSCovariantDerivative I M 0 (s+1) (leviCivitaConnection (I := I) g)).toFun
             (fun y : M => V.toSection y) x (W x))
-        + contractCovariant 0 s x ((LeviCivita (I := I) g).toFun X x (W x)) (V.toSection x) := by
+        + contractCovariant 0 s x ((leviCivitaConnection (I := I) g).toFun X x (W x)) (V.toSection x) := by
   classical
   have hsec : (fun y : M => contractCovariant 0 s y (X y) (V.toSection y)) =
       (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
@@ -828,12 +834,12 @@ private lemma contract_covariant_leibniz
     exact contract_eq_tensor0SAsRS_curry (I := I) (M := M) s y (X y) (V.toSection y)
   rw [hsec]
   rw [contract_eq_tensor0SAsRS_curry (I := I) (M := M) s x (X x)
-    ((tensorRSCovariantDerivative I M 0 (s+1) (LeviCivita (I := I) g)).toFun
+    ((tensorRSCovariantDerivative I M 0 (s+1) (leviCivitaConnection (I := I) g)).toFun
       (fun y : M => V.toSection y) x (W x))]
   rw [contract_eq_tensor0SAsRS_curry (I := I) (M := M) s x
-    ((LeviCivita (I := I) g).toFun X x (W x)) (V.toSection x)]
+    ((leviCivitaConnection (I := I) g).toFun X x (W x)) (V.toSection x)]
   rw [rs_zero_recover (I := I) (M := M) s x
-    ((tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)).toFun
+    ((tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)).toFun
       (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s+1) I y from V.toSection y)
@@ -953,7 +959,7 @@ private lemma divergence_oneSidedVF_summand_eq
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
     (i : Fin (Module.finrank ℝ E)) :
     g.inner b
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (oneSidedDirichletVFSection (I := I) (M := M) g s T V).toFun b
           (smoothOrthoFrame (I := I) g b i b))
         (smoothOrthoFrame (I := I) g b i b) =
@@ -969,7 +975,7 @@ private lemma divergence_oneSidedVF_summand_eq
           (TensorRSSpace.toModel (T.toSection b))
           (TensorRSSpace.toModel
             (contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
-              ((tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)).toFun
+              ((tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g)).toFun
                 (fun y : M => V.toSection y) b
                 (smoothOrthoFrame (I := I) g b i b)))) := by
   classical
@@ -1011,13 +1017,13 @@ private lemma divergence_oneSidedVF_summand_eq
       rw [toModel_liftedTensorSection_covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s hint
         C B b]
   have haccel : g.inner b (Z b)
-        ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
           ((B : ∀ y, TangentSpace I y) b)) =
       tensorInnerPointwise (I := I) (M := M) g 0 s b
         (TensorRSSpace.toModel (T.toSection b))
         (TensorRSSpace.toModel
           (contractCovariant 0 s b
-            ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+            ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
               ((B : ∀ y, TangentSpace I y) b)) (V.toSection b))) := by
     dsimp only [Z]
     rw [oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
@@ -1026,18 +1032,18 @@ private lemma divergence_oneSidedVF_summand_eq
     (W := fun y : M => B y) (X := fun y : M => B y) B.contMDiff B.contMDiff b
   change covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b = _ at hCleib
   have hsummand : g.inner b
-        ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
           ((B : ∀ y, TangentSpace I y) b))
         ((B : ∀ y, TangentSpace I y) b) =
       tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
         - g.inner b (Z b)
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
     rw [hleib]
     exact (add_sub_cancel_right _ _).symm
   change g.inner b
-      ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+      ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
       ((B : ∀ y, TangentSpace I y) b) = _
   rw [hsummand, hprod, haccel]
@@ -1188,7 +1194,7 @@ theorem divergence_oneSidedVF_eq
     have hcodiff : covDivergenceBilinear (I := I) (M := M) g s V b
           (smoothOrthoFrame (I := I) g b i b) (smoothOrthoFrame (I := I) g b i b) =
         contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
-          ((tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)).toFun
+          ((tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g)).toFun
             (fun y : M => V.toSection y) b (smoothOrthoFrame (I := I) g b i b)) := by
       have hSmooth_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
           (fun z : M => TotalSpace.mk' E (E := fun w : M => TangentSpace I w) z

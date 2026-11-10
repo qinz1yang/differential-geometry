@@ -177,7 +177,7 @@ private theorem no_zero_in_closure_positive_of_upper_supports
       ∃ U : Set M, ∃ φ : M → ℝ,
         IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
           φ x = u x ∧ (∀ y ∈ U, u y ≤ φ y) ∧
-            laplacian (LeviCivita g) g φ x ≤ ε)
+            laplacian (leviCivitaConnection g) g φ x ≤ ε)
     (q : M) (hq : q ∈ closure {x : M | 0 < u x}) (huq : u q = 0) : False := by
   let b : SmoothBumpFunction I q := Classical.choice inferInstance
   obtain ⟨z, r, R, η, hr, hfit, hη, hqK, hqR, hinner⟩ :=
@@ -196,7 +196,7 @@ theorem eq_zero_of_laplacian_upper_supports [PreconnectedSpace M]
       ∃ U : Set M, ∃ φ : M → ℝ,
         IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
           φ x = u x ∧ (∀ y ∈ U, u y ≤ φ y) ∧
-            laplacian (LeviCivita g) g φ x ≤ ε)
+            laplacian (leviCivitaConnection g) g φ x ≤ ε)
     (x₀ : M) (hzero : u x₀ = 0) : ∀ x, u x = 0 := by
   have hopen : IsOpen {x : M | 0 < u x} := isOpen_lt continuous_const hu
   have hclosed : IsClosed {x : M | 0 < u x} := by
@@ -220,7 +220,7 @@ theorem eq_zero_of_laplacian_upper_supports [PreconnectedSpace M]
 theorem eq_zero_of_nonneg_laplacian_nonpos [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (u : M → ℝ)
     (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (hnonneg : ∀ x, 0 ≤ u x)
-    (hlap : ∀ x, laplacian (LeviCivita g) g u x ≤ 0)
+    (hlap : ∀ x, laplacian (leviCivitaConnection g) g u x ≤ 0)
     (x₀ : M) (hzero : u x₀ = 0) : ∀ x, u x = 0 := by
   apply eq_zero_of_laplacian_upper_supports g u hu.continuous hnonneg ?_ x₀ hzero
   intro x ε hε

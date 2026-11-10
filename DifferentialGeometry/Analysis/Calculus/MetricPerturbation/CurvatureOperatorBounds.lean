@@ -12,6 +12,8 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
+attribute [local instance] leviCivitaConnection_contMDiffCovariantDerivative
+
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
@@ -152,8 +154,8 @@ theorem exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
               Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
             ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           ∀ v w u : TangentSpace I x,
-            g₀.inner x (riemannOp (cov := LeviCivita (I := I) g₁) x v w u)
-                (riemannOp (cov := LeviCivita (I := I) g₁) x v w u) ≤
+            g₀.inner x (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u)
+                (riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u) ≤
               C ^ 2 * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
   classical
   obtain ⟨Kbase, hKbase_nn, hKbase⟩ :=
@@ -163,8 +165,8 @@ theorem exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
       (I := I) (M := M) g₀ hδ₀ B hB
   refine ⟨Real.sqrt Kbase + CD, add_nonneg (Real.sqrt_nonneg _) hCD_nn, ?_⟩
   intro g₁ P δ hδ_le hδ htie x henv v w u
-  set R0 : TangentSpace I x := riemannOp (cov := LeviCivita (I := I) g₀) x v w u with hR0
-  set R1 : TangentSpace I x := riemannOp (cov := LeviCivita (I := I) g₁) x v w u with hR1
+  set R0 : TangentSpace I x := riemannOp (cov := leviCivitaConnection (I := I) g₀) x v w u with hR0
+  set R1 : TangentSpace I x := riemannOp (cov := leviCivitaConnection (I := I) g₁) x v w u with hR1
   set p : ℝ := g₀.inner x v v * g₀.inner x w w * g₀.inner x u u with hp_def
   have hp_nn : 0 ≤ p := by
     rw [hp_def]
@@ -174,6 +176,7 @@ theorem exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
   have hbase : g₀.inner x R0 R0 ≤ Real.sqrt Kbase ^ 2 * p := by
     rw [Real.sq_sqrt hKbase_nn, hp_def]
     have h := hKbase x v w u
+    simp only [LeviCivita_eq_leviCivitaConnection] at h
     rw [← hR0] at h
     calc g₀.inner x R0 R0 ≤ Kbase * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := h
       _ = Kbase * (g₀.inner x v v * g₀.inner x w w * g₀.inner x u u) := by ring
@@ -321,11 +324,11 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
   set Kc : ℝ := C1 * Real.sqrt ((1 + m) * (1 - m)⁻¹) with hKc
   have hKc_nn : 0 ≤ Kc := mul_nonneg hC1_nn (Real.sqrt_nonneg _)
   have hterm : ∀ i : Fin (Module.finrank ℝ E),
-      |g₁.inner x (riemannOp (cov := LeviCivita (I := I) g₁) x (Bf i) v Λ) (Bf i)| ≤
+      |g₁.inner x (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (Bf i) v Λ) (Bf i)| ≤
         Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ) := by
     intro i
     set R : TangentSpace I x :=
-      riemannOp (cov := LeviCivita (I := I) g₁) x (Bf i) v Λ with hR
+      riemannOp (cov := leviCivitaConnection (I := I) g₁) x (Bf i) v Λ with hR
     have hCS := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₁ x R (Bf i)
     have hBii : g₁.inner x (Bf i) (Bf i) = 1 := by rw [hBorth i i]; simp
     rw [hBii, Real.sqrt_one, mul_one] at hCS
@@ -360,7 +363,7 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
     exact le_trans hCS hsqrtRR
   have htrace : g₁.inner x Λ Λ =
       ∑ i : Fin (Module.finrank ℝ E),
-        g₁.inner x (riemannOp (cov := LeviCivita (I := I) g₁) x (Bf i) v Λ) (Bf i) := by
+        g₁.inner x (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (Bf i) v Λ) (Bf i) := by
     have hric := inner_ricEndoRaisedFib (I := I) g₁ x v Λ
     rw [hΛ] at hric ⊢
     rw [hric]
@@ -369,7 +372,7 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
       N * (Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ)) := by
     rw [htrace]
     calc ∑ i : Fin (Module.finrank ℝ E),
-          g₁.inner x (riemannOp (cov := LeviCivita (I := I) g₁) x (Bf i) v Λ) (Bf i)
+          g₁.inner x (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (Bf i) v Λ) (Bf i)
         ≤ ∑ i : Fin (Module.finrank ℝ E),
             Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ) := by
           refine Finset.sum_le_sum (fun i _ => ?_)
