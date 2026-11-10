@@ -93,7 +93,7 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
   let γ' : ℕ := j + 2 * q + 3
   have hγ_def : γ' = j + 2 * q + 3 := rfl
   let fT : ℕ → ℝ := fun k => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖
-   
+
   have hfT_def : fT = fun k => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ := rfl
   have hfT_nn : ∀ k, 0 ≤ fT k := fun k => norm_nonneg _
   have hfT_mono : ∀ {k k' : ℕ}, k ≤ k' → fT k ≤ fT k' := fun {k k'} h =>
@@ -3333,7 +3333,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
     mul_nonneg (pow_nonneg hL_nn k)
       (pow_nonneg (le_trans zero_le_one (hCgL_one k)) k)
   let vol : ℝ := ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal
-   
+
   have hvol_def : vol = ((riemannianVolumeMeasure (I := I) (M := M) g₀) Set.univ).toReal := rfl
   have hvol_nn : 0 ≤ vol := ENNReal.toReal_nonneg
   refine ⟨fun k => (∑ n' ∈ Finset.range (k + 1),
