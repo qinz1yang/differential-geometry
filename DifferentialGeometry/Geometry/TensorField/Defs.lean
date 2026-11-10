@@ -696,11 +696,6 @@ theorem toModel_injective {s : ℕ} {x : M} :
     Function.Injective (fun T : Tensor0SSpace s I x => toModel T) :=
   (tensor0SSpaceContinuousLinearEquiv s x).injective
 
-omit [FiniteDimensional 𝕜 E] in
-theorem toModel_bijective {s : ℕ} {x : M} :
-    Function.Bijective (fun T : Tensor0SSpace s I x => toModel T) :=
-  (tensor0SSpaceContinuousLinearEquiv s x).bijective
-
 end Tensor0SSpace
 
 def tensorRSSpaceContinuousLinearEquiv (r s : ℕ) (x : M) :
