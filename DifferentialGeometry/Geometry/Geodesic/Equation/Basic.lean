@@ -698,12 +698,6 @@ lemma geodesicVectorFieldChartFiber_contMDiffOn
       (geodesicChartDomain (I := I) α) := hΓ.neg
   exact hfst.prodMk_space hsnd
 
-instance trivializationAt_tangent_tangent_isAtlas (α : M) :
-    MemTrivializationAtlas
-      (trivializationAt (E × E) (TangentSpace I.tangent)
-        (⟨α, (0 : E)⟩ : TangentBundle I M)) :=
-  ⟨FiberBundle.trivialization_mem_atlas (E × E) (TangentSpace I.tangent) _⟩
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma trivializationAt_apply_geodesicVectorFieldChart
     (g : SmoothRiemannianMetric I M) (α : M)
