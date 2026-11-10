@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 public import DifferentialGeometry.Geometry.Metric.DeTurck.CovariantDerivative
 
 @[expose] public section

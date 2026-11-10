@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.LoweringJetTower
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 public import DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
 
 @[expose] public section

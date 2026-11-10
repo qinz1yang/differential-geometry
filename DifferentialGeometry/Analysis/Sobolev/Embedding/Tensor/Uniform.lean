@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Recast
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JetComparison
 
 @[expose] public section
 
@@ -251,6 +253,106 @@ theorem fibreMorrey_uniform_base
           ‖iteratedCovGrad (I := I) g₀ 0 s j T‖ ^ 2 :=
   fibreMorrey_uniform (I := I) gBase g₀ hΛ hequiv s
     (fibreNormSq_le_baseMorreyConst (I := I) gBase 0 s) hjet T x
+
+open DifferentialGeometry.CheegerGromovCompactness
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+def kjetOneC (n : ℕ) (Λ Λ' : ℝ) (s : ℕ) : ℝ :=
+  Real.sqrt (2 * Real.sqrt (Λ ^ n)) * jetOnePt n Λ Λ' s
+
+lemma kjetOneC_nonneg {Λ Λ' : ℝ} (hΛ' : 0 ≤ Λ') (n s : ℕ) :
+    0 ≤ kjetOneC n Λ Λ' s :=
+  mul_nonneg (Real.sqrt_nonneg _) (jetOnePt_nonneg hΛ' n s)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem jetCross_l2_one
+    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' : ℝ}
+    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
+    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
+    (hΛ' : 0 ≤ Λ')
+    (s : ℕ) (T : SmoothCcTensor g₀ 0 s) {j : ℕ} (hj : j ≤ 1) :
+    ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ≤
+      kjetOneC (Module.finrank ℝ E) Λ Λ' s *
+        ∑ k ∈ Finset.range 2, ‖iteratedCovGrad (I := I) g₀ 0 s k T‖ := by
+  have hP : 0 ≤ jetOnePt (Module.finrank ℝ E) Λ Λ' s :=
+    jetOnePt_nonneg hΛ' _ s
+  have h := DifferentialGeometry.metric_iteratedCovGrad_norm_le_sum
+    (I := I) (M := M) (g := gBase) (g₀ := g₀) hEq hP 2 1 0 s
+    (fun T {j} hj x =>
+      sqrtRiemannianFiberNormSq_one_le (I := I) gBase g₀ hEq hjet s T hj x)
+  simpa [kjetOneC, metricJetComparisonConstant] using h T hj
+
+def kjetConst (n : ℕ) (Λ Λ' Λ'' : ℝ) (s : ℕ) : ℝ :=
+  Real.sqrt (3 * Real.sqrt (Λ ^ n)) * jetTowerPt n Λ Λ' Λ'' s
+
+lemma kjetConst_nonneg {Λ Λ' Λ'' : ℝ} (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
+    (n s : ℕ) : 0 ≤ kjetConst n Λ Λ' Λ'' s :=
+  mul_nonneg (Real.sqrt_nonneg _) (jetTowerPt_nonneg hΛ hΛ' hΛ'' n s)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem jetCross_l2
+    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' Λ'' : ℝ}
+    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
+    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
+    (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
+    (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
+    (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
+    (s : ℕ) (T : SmoothCcTensor g₀ 0 s) {j : ℕ} (hj : j ≤ 2) :
+    ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ≤
+      kjetConst (Module.finrank ℝ E) Λ Λ' Λ'' s *
+        ∑ k ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g₀ 0 s k T‖ := by
+  have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hEq.1
+  have hP : 0 ≤ jetTowerPt (Module.finrank ℝ E) Λ Λ' Λ'' s :=
+    jetTowerPt_nonneg hΛ0 hΛ' hΛ'' _ s
+  have h := DifferentialGeometry.metric_iteratedCovGrad_norm_le_sum
+    (I := I) (M := M) (g := gBase) (g₀ := g₀) hEq hP 3 2 0 s
+    (fun T {j} hj x =>
+      sqrtRiemannianFiberNormSq_cross_le (I := I) gBase g₀ hEq hjet hJet1 hJet2 s T hj x)
+  simpa [kjetConst, metricJetComparisonConstant] using h T hj
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem kjet_of_class
+    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' Λ'' : ℝ}
+    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
+    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
+    (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
+    (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
+    (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
+    (hdim : Module.finrank ℝ E / 2 + 2 = 3)
+    (s : ℕ) (S : SmoothCcTensor g₀ 0 s)
+    (j : ℕ) (hj : j ∈ Finset.range (Module.finrank ℝ E / 2 + 2)) :
+    ‖iteratedCovGrad (I := I) gBase 0 s j (S.recast (g' := gBase))‖ ≤
+      kjetConst (Module.finrank ℝ E) Λ Λ' Λ'' s *
+        ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g₀ 0 s i S‖ := by
+  rw [hdim] at hj ⊢
+  have hj2 : j ≤ 2 := by
+    have := Finset.mem_range.mp hj
+    omega
+  exact jetCross_l2 (I := I) gBase g₀ hEq hjet hJet1 hJet2 hΛ' hΛ'' s S hj2
+
+theorem fibreMorrey_uniform_class
+    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' Λ'' : ℝ}
+    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
+    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
+    (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
+    (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
+    (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
+    (hdim : Module.finrank ℝ E / 2 + 2 = 3)
+    (s : ℕ) (T : SmoothCcTensor g₀ 0 s) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 0 s x (T.toSection x) ≤
+      morreyUniformConst Λ (baseMorreyConst (I := I) (M := M) gBase 0 s)
+          (kjetConst (Module.finrank ℝ E) Λ Λ' Λ'' s) (Module.finrank ℝ E) s ^ 2 *
+        ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g₀ 0 s j T‖ ^ 2 :=
+  fibreMorrey_uniform_base (I := I) gBase g₀ hEq.1
+    (fun y v => hEq.2 y (Set.mem_univ y) v) s
+    (fun S j hj =>
+      kjet_of_class (I := I) gBase g₀ hEq hjet hJet1 hJet2 hΛ' hΛ'' hdim s S j hj) T x
 
 end DifferentialGeometry.RicciFlow
 

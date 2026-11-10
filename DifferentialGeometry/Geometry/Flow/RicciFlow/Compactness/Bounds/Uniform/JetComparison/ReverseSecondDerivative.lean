@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -39,11 +41,6 @@ open scoped Manifold Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

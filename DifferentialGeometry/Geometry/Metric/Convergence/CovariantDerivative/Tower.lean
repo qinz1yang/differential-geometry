@@ -1,9 +1,12 @@
 module
 
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JetComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
-public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantSumCross
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Recast
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Iterated
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -75,16 +78,12 @@ namespace DifferentialGeometry
 namespace RicciFlow
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -586,255 +585,7 @@ theorem sqrtRiemannianFiberNormSq_cross_le
               Real.sqrt (normSq0S (I := I) g₀ x (s + k)
                 (iterCov (I := I) g₀ s (ccUnitField (I := I) g₀ s T) k x)) := by ring
 
-def kjetOneC (n : ℕ) (Λ Λ' : ℝ) (s : ℕ) : ℝ :=
-  Real.sqrt (2 * Real.sqrt (Λ ^ n)) * jetOnePt n Λ Λ' s
-
-lemma kjetOneC_nonneg {Λ Λ' : ℝ} (hΛ' : 0 ≤ Λ') (n s : ℕ) :
-    0 ≤ kjetOneC n Λ Λ' s :=
-  mul_nonneg (Real.sqrt_nonneg _) (jetOnePt_nonneg hΛ' n s)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem jetCross_l2_one
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
-    (hΛ' : 0 ≤ Λ')
-    (s : ℕ) (T : SmoothCcTensor g₀ 0 s) {j : ℕ} (hj : j ≤ 1) :
-    ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ≤
-      kjetOneC (Module.finrank ℝ E) Λ Λ' s *
-        ∑ k ∈ Finset.range 2, ‖iteratedCovGrad (I := I) g₀ 0 s k T‖ := by
-  have hP : 0 ≤ jetOnePt (Module.finrank ℝ E) Λ Λ' s :=
-    jetOnePt_nonneg hΛ' _ s
-  have h := DifferentialGeometry.metric_iteratedCovGrad_norm_le_sum
-    (I := I) (M := M) (g := gBase) (g₀ := g₀) hEq hP 2 1 0 s
-    (fun T {j} hj x =>
-      sqrtRiemannianFiberNormSq_one_le (I := I) gBase g₀ hEq hjet s T hj x)
-  simpa [kjetOneC, metricJetComparisonConstant] using h T hj
-
-def kjetConst (n : ℕ) (Λ Λ' Λ'' : ℝ) (s : ℕ) : ℝ :=
-  Real.sqrt (3 * Real.sqrt (Λ ^ n)) * jetTowerPt n Λ Λ' Λ'' s
-
-lemma kjetConst_nonneg {Λ Λ' Λ'' : ℝ} (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
-    (n s : ℕ) : 0 ≤ kjetConst n Λ Λ' Λ'' s :=
-  mul_nonneg (Real.sqrt_nonneg _) (jetTowerPt_nonneg hΛ hΛ' hΛ'' n s)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem jetCross_l2
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' Λ'' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
-    (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
-    (s : ℕ) (T : SmoothCcTensor g₀ 0 s) {j : ℕ} (hj : j ≤ 2) :
-    ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ≤
-      kjetConst (Module.finrank ℝ E) Λ Λ' Λ'' s *
-        ∑ k ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g₀ 0 s k T‖ := by
-  have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hEq.1
-  have hP : 0 ≤ jetTowerPt (Module.finrank ℝ E) Λ Λ' Λ'' s :=
-    jetTowerPt_nonneg hΛ0 hΛ' hΛ'' _ s
-  have h := DifferentialGeometry.metric_iteratedCovGrad_norm_le_sum
-    (I := I) (M := M) (g := gBase) (g₀ := g₀) hEq hP 3 2 0 s
-    (fun T {j} hj x =>
-      sqrtRiemannianFiberNormSq_cross_le (I := I) gBase g₀ hEq hjet hJet1 hJet2 s T hj x)
-  simpa [kjetConst, metricJetComparisonConstant] using h T hj
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem kjet_of_class
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' Λ'' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
-    (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
-    (hdim : Module.finrank ℝ E / 2 + 2 = 3)
-    (s : ℕ) (S : SmoothCcTensor g₀ 0 s)
-    (j : ℕ) (hj : j ∈ Finset.range (Module.finrank ℝ E / 2 + 2)) :
-    ‖iteratedCovGrad (I := I) gBase 0 s j (S.recast (g' := gBase))‖ ≤
-      kjetConst (Module.finrank ℝ E) Λ Λ' Λ'' s *
-        ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 s i S‖ := by
-  rw [hdim] at hj ⊢
-  have hj2 : j ≤ 2 := by
-    have := Finset.mem_range.mp hj
-    omega
-  exact jetCross_l2 (I := I) gBase g₀ hEq hjet hJet1 hJet2 hΛ' hΛ'' s S hj2
-
-theorem fibreMorrey_uniform_class
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' Λ'' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
-    (hjet : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ')
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 gBase g₀ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 gBase g₀ Λ'')
-    (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
-    (hdim : Module.finrank ℝ E / 2 + 2 = 3)
-    (s : ℕ) (T : SmoothCcTensor g₀ 0 s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 s x (T.toSection x) ≤
-      morreyUniformConst Λ (baseMorreyConst (I := I) (M := M) gBase 0 s)
-          (kjetConst (Module.finrank ℝ E) Λ Λ' Λ'' s) (Module.finrank ℝ E) s ^ 2 *
-        ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 s j T‖ ^ 2 :=
-  fibreMorrey_uniform_base (I := I) gBase g₀ hEq.1
-    (fun y v => hEq.2 y (Set.mem_univ y) v) s
-    (fun S j hj =>
-      kjet_of_class (I := I) gBase g₀ hEq hjet hJet1 hJet2 hΛ' hΛ'' hdim s S j hj) T x
-
 end RicciFlow
-
-namespace CheegerGromovCompactness
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
-variable {H : Type*} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-variable [IsManifold I 1 M] [IsManifold I 2 M]
-variable [VectorBundle Real E (TangentSpace I : M → Type _)]
-variable [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
-
-omit [Module.Finite ℝ E] in
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem cov_order_stage_bound
-    [Module.Finite ℝ E]
-    {K U : Set M} {gRef : SmoothRiemannianMetric I M}
-    (hKc : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
-    (N : Nat) (hN : 1 ≤ N)
-    (Bmax : Real) (hBmax1 : 1 ≤ Bmax)
-    (Cg : Nat → Real)
-    (KShi : Real) (hKShi0 : 0 ≤ KShi)
-    (initialC : Real) (hinitC0 : 0 ≤ initialC)
-    (timeRadius : Real) :
-    ∃ Cw : Real,
-      ∀ {β ψ t0 : Real}
-        {gSeq : Nat → Real → SmoothRiemannianMetric I M}
-        (B : Real → Real)
-        (_hequiv : MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
-        (_hBmax : ∀ t ∈ Set.Icc β ψ, B t ≤ Bmax)
-        (_hBprev : ∀ r : Nat, 1 ≤ r → r < N →
-          MetricCovDerivOrderBoundOnWindow (I := I) U β ψ gSeq gRef r (Cg r))
-        (_hShi : MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
-        (_ht0 : t0 ∈ Set.Icc β ψ)
-        (_hevComp : ∀ i : Nat, ∀ x ∈ K, ∀ s ∈ Set.Icc β ψ,
-          ∀ v : Fin (N + 2) → TangentSpace I x,
-            HasDerivAt
-              (fun r : Real => metricCovDeriv (I := I) (gSeq i r) gRef N x v)
-              (((-2 : Real) • nablaRicReal (I := I) gSeq gRef N i s x) v) s)
-        (_hinit : ∀ i : Nat, ∀ x : M, x ∈ K →
-          metricCovDerivNorm (I := I) N (gSeq i t0) gRef x ≤ initialC)
-        (_htime : ∀ t : Real, t ∈ Set.Icc β ψ → |t - t0| ≤ timeRadius),
-        MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef N Cw := by
-  obtain ⟨Cpp, Cppp, hCpp, hCppp, hfield⟩ :=
-    ric_bound_const (I := I) hKc hU hKU N hN Bmax hBmax1 Cg KShi hKShi0
-  refine ⟨metricCovOrderEvolutionConstant Cpp Cppp timeRadius initialC, ?_⟩
-  intro β ψ t0 gSeq B hequiv hBmax hBprev hShi ht0 hevComp hinit htime
-  exact metricCovOrderWindow_of_evolution (I := I)
-    { t0_mem := ht0
-      nablaRic := nablaRicReal (I := I) gSeq gRef N
-      normsq_evolution := normsq_evolution_of_comp (I := I) hevComp
-      Cpp := Cpp
-      Cppp := Cppp
-      Cpp_nonneg := hCpp
-      Cppp_nonneg := hCppp
-      ric_bound := hfield B hequiv hBmax hBprev hShi
-      initialC := initialC
-      initialC_nonneg := hinitC0
-      initial_bound := hinit
-      timeRadius := timeRadius
-      time_abs_le := htime }
-
-omit [Module.Finite ℝ E] in
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem cov_order_tower_bound
-    [Module.Finite ℝ E]
-    {K U : Set M} {gRef : SmoothRiemannianMetric I M}
-    (hKc : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
-    (N : Nat)
-    (Bmax : Real) (hBmax1 : 1 ≤ Bmax)
-    (KShi : Real) (hKShi0 : 0 ≤ KShi)
-    (initialC : Nat → Real) (hinitC0 : ∀ r : Nat, 0 ≤ initialC r)
-    (timeRadius : Real) :
-    ∀ r : Nat, 1 ≤ r → r ≤ N →
-      ∃ Cw : Real,
-        ∀ {β ψ t0 : Real}
-          {gSeq : Nat → Real → SmoothRiemannianMetric I M}
-          (B : Real → Real)
-          (_hequiv : MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
-          (_hBmax : ∀ t ∈ Set.Icc β ψ, B t ≤ Bmax)
-          (_hShi : MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
-          (_ht0 : t0 ∈ Set.Icc β ψ)
-          (_hev : ∀ q : Nat, 1 ≤ q → q ≤ N →
-            ∀ i : Nat, ∀ x ∈ U, ∀ s ∈ Set.Icc β ψ,
-              ∀ v : Fin (q + 2) → TangentSpace I x,
-                HasDerivAt
-                  (fun r' : Real => metricCovDeriv (I := I) (gSeq i r') gRef q x v)
-                  (((-2 : Real) • nablaRicReal (I := I) gSeq gRef q i s x) v) s)
-          (_hinit : ∀ q : Nat, 1 ≤ q → q ≤ N →
-            ∀ i : Nat, ∀ x ∈ U,
-              metricCovDerivNorm (I := I) q (gSeq i t0) gRef x ≤ initialC q)
-          (_htime : ∀ t : Real, t ∈ Set.Icc β ψ → |t - t0| ≤ timeRadius),
-          MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef r Cw := by
-  have : LocallyCompactSpace H := I.locallyCompactSpace
-  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
-  let Stable := fun (K' : Set M) (r : Nat) (Cw : Real) =>
-    ∀ {β ψ t0 : Real}
-      {gSeq : Nat → Real → SmoothRiemannianMetric I M}
-      (B : Real → Real)
-      (_hequiv : MetricUniformEquivalentOnWindow (I := I) U β ψ gRef gSeq B)
-      (_hBmax : ∀ t ∈ Set.Icc β ψ, B t ≤ Bmax)
-      (_hShi : MovingShiBoundOn (I := I) U β ψ gSeq N KShi)
-      (_ht0 : t0 ∈ Set.Icc β ψ)
-      (_hev : ∀ q : Nat, 1 ≤ q → q ≤ N →
-        ∀ i : Nat, ∀ x ∈ U, ∀ s ∈ Set.Icc β ψ,
-          ∀ v : Fin (q + 2) → TangentSpace I x,
-            HasDerivAt
-              (fun r' : Real => metricCovDeriv (I := I) (gSeq i r') gRef q x v)
-              (((-2 : Real) • nablaRicReal (I := I) gSeq gRef q i s x) v) s)
-      (_hinit : ∀ q : Nat, 1 ≤ q → q ≤ N →
-        ∀ i : Nat, ∀ x ∈ U,
-          metricCovDerivNorm (I := I) q (gSeq i t0) gRef x ≤ initialC q)
-      (_htime : ∀ t : Real, t ∈ Set.Icc β ψ → |t - t0| ≤ timeRadius),
-      MetricCovDerivOrderBoundOnWindow (I := I) K' β ψ gSeq gRef r Cw
-  have hmain : ∀ r : Nat, 1 ≤ r → r ≤ N →
-      ∀ K' : Set M, IsCompact K' →
-        ∀ U' : Set M, IsOpen U' → K' ⊆ U' → U' ⊆ U →
-          ∃ Cw : Real, Stable K' r Cw := by
-    intro r
-    induction r using Nat.strong_induction_on with
-    | _ r ihr =>
-      intro h1 hrN K' hK'c U' hU' hK'U' hU'U
-      obtain ⟨L, hLc, hKL, hLU⟩ := exists_compact_between hK'c hU' hK'U'
-      have hLsubU : (interior L : Set M) ⊆ U := fun x hx =>
-        hU'U (hLU (interior_subset hx))
-      have hex : ∀ q : Nat, ∃ Cq : Real, 1 ≤ q → q < r → Stable L q Cq := by
-        intro q
-        by_cases hq : 1 ≤ q ∧ q < r
-        · obtain ⟨Cq, hCq⟩ := ihr q hq.2 hq.1 (le_trans (le_of_lt hq.2) hrN)
-            L hLc U' hU' hLU hU'U
-          exact ⟨Cq, fun _ _ => hCq⟩
-        · exact ⟨0, fun ha hb => absurd ⟨ha, hb⟩ hq⟩
-      choose Cg hCg using hex
-      obtain ⟨Cw, hCw⟩ := cov_order_stage_bound (I := I) hK'c isOpen_interior hKL
-        r h1 Bmax hBmax1 Cg KShi hKShi0 (initialC r) (hinitC0 r) timeRadius
-      refine ⟨Cw, ?_⟩
-      dsimp only [Stable]
-      intro β ψ t0 gSeq B hequiv hBmax hShi ht0 hev hinit htime
-      exact hCw B
-        (metricUniformEquivalentOnWindow_mono (I := I) hLsubU hequiv)
-        hBmax
-        (fun q hq1 hqr => metricCovOrderWindow_mono (I := I) interior_subset
-          (hCg q hq1 hqr B hequiv hBmax hShi ht0 hev hinit htime))
-        (fun s hs i t ht x hx => hShi s (le_trans hs hrN) i t ht x (hLsubU hx))
-        ht0
-        (fun i x hx s hs v => hev r h1 hrN i x (hU'U (hK'U' hx)) s hs v)
-        (fun i x hx => hinit r h1 hrN i x (hU'U (hK'U' hx)))
-        htime
-  intro r h1 hrN
-  simpa only [Stable] using hmain r h1 hrN K hKc U hU hKU (subset_refl U)
-
-end CheegerGromovCompactness
 end DifferentialGeometry
 
 end
