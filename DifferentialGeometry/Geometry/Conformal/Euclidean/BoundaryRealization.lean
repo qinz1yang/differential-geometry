@@ -117,39 +117,40 @@ theorem norm_sq_eq_normSq (u : EuclideanModelSpace m) : ‖u‖^2 = normSq (eucE
   rw [eucEquiv_apply_coord, Real.norm_eq_abs, sq_abs]
 
 theorem eucEquiv_inversion (x₀ : EuclideanModelSpace m) (z : Fin m → ℝ) :
-    eucEquiv (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm z))
+    eucEquiv (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm z))
       = inversionAbout (eucEquiv x₀) z := by
   have hw : eucEquiv (eucEquiv.symm z) = z := eucEquiv.apply_symm_apply z
   have hnorm : ‖eucEquiv.symm z - x₀‖^2 = normSq (z - eucEquiv x₀) := by
     rw [norm_sq_eq_normSq, map_sub, hw]
-  unfold DifferentialGeometry.LiouvilleMobius.inversion inversionAbout
-  rw [map_add, map_smul, map_sub, hw, hnorm, add_comm]
+  unfold EuclideanGeometry.inversion inversionAbout
+  simp only [dist_eq_norm, vsub_eq_sub, vadd_eq_add, one_div, inv_pow]
+  rw [map_add, map_smul, map_sub, hw, hnorm]
 
 theorem eucEquiv_symm_inversionAbout (x₀ : EuclideanModelSpace m) (z : Fin m → ℝ) :
     eucEquiv.symm (inversionAbout (eucEquiv x₀) z)
-      = DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm z) := by
+      = EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm z) := by
   have h := eucEquiv_inversion x₀ z
   rw [← h, eucEquiv.symm_apply_apply]
 
 theorem realizedByPo_conformal_inversion {L : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m}
     (hL : IsConformalMap L) (t x₀ : EuclideanModelSpace m) (z : Fin m → ℝ) (hz : z ≠ eucEquiv x₀) :
     ∃ g : PO (m+1) 1, (poBoundaryMulAction (Nat.le_add_left 1 m)).smul g (horo z)
-      = horo (eucEquiv (L (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm z)) + t)) := by
+      = horo (eucEquiv (L (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm z)) + t)) := by
   obtain ⟨c, hc0, li, hLeq⟩ := hL
   have hA : (conformalMatrix li)ᵀ * (conformalMatrix li) = 1 := conformalMatrix_orthogonal li
   have hpt : ∀ zz : Fin m → ℝ,
-      eucEquiv (L (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm zz)) + t)
+      eucEquiv (L (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm zz)) + t)
         = c • (conformalMatrix li *ᵥ inversionAbout (eucEquiv x₀) zz) + eucEquiv t := by
     intro zz
-    have hLz : L (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm zz))
-        = c • li (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm zz)) := by
+    have hLz : L (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm zz))
+        = c • li (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm zz)) := by
       rw [hLeq]
       change c • li.toContinuousLinearMap _ = c • li _
       rw [li.coe_toContinuousLinearMap]
     rw [hLz, map_add, map_smul]
-    have hinv : eucEquiv (li (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm zz)))
+    have hinv : eucEquiv (li (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm zz)))
         = conformalMatrix li *ᵥ inversionAbout (eucEquiv x₀) zz := by
-      have h1 : eucEquiv (li (DifferentialGeometry.LiouvilleMobius.inversion x₀ (eucEquiv.symm zz)))
+      have h1 : eucEquiv (li (EuclideanGeometry.inversion x₀ 1 (eucEquiv.symm zz)))
           = transLinear li (inversionAbout (eucEquiv x₀) zz) := by
         rw [transLinear_apply, eucEquiv_symm_inversionAbout]
       rw [h1, transLinear_eq_mulVec]
@@ -247,36 +248,28 @@ theorem isSimilarity_global_of_contDiff_conformal {F : EuclideanModelSpace m →
       calc 2 * (M + 1) = (2 * (M + 1)) * s * s⁻¹ := by field_simp
         _ ≤ |c| * s⁻¹ :=
             mul_le_mul_of_nonneg_right hcs' (by positivity)
-    have he_ne : e ≠ 0 := by
-      intro h0; rw [h0, norm_zero] at he; norm_num at he
     set z : EuclideanModelSpace m := x₀ + s • e with hz_def
     have hz_sub : z - x₀ = s • e := by rw [hz_def, add_sub_cancel_left]
-    have hz_ne : z ≠ x₀ := by
-      intro hzz
-      have h1 : s • e = 0 := by
-        have h2 := congrArg (· - x₀) hzz
-        rw [hz_def, add_sub_cancel_left, sub_self] at h2
-        exact h2
-      exact smul_ne_zero (ne_of_gt hs_pos) he_ne h1
     have hnorm_z : ‖z - x₀‖ = s := by
       rw [hz_sub, norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_pos hs_pos]
     have hdist : dist z x₀ = s := by rw [dist_eq_norm, hnorm_z]
-    have hzF : F z = L (LiouvilleMobius.inversion x₀ z) + t := hFx z (Set.mem_univ z)
-    have hnorm_inv : ‖LiouvilleMobius.inversion x₀ z - x₀‖ = s⁻¹ := by
-      rw [LiouvilleMobius.norm_inversion_sub_center hz_ne, hnorm_z]
+    have hzF : F z = L (EuclideanGeometry.inversion x₀ 1 z) + t := hFx z (Set.mem_univ z)
+    have hnorm_inv : ‖EuclideanGeometry.inversion x₀ 1 z - x₀‖ = s⁻¹ := by
+      simpa only [dist_eq_norm, one_pow, one_div, hnorm_z] using
+        EuclideanGeometry.dist_inversion_center x₀ z 1
     have hnorm_Fz : |c| * s⁻¹ - |c| * ‖x₀‖ - ‖t‖ ≤ ‖F z‖ := by
       rw [hzF]
-      have h1 : ‖L (LiouvilleMobius.inversion x₀ z)‖ - ‖t‖
-          ≤ ‖L (LiouvilleMobius.inversion x₀ z) + t‖ := by
-        have h := norm_sub_le (L (LiouvilleMobius.inversion x₀ z) + t) t
+      have h1 : ‖L (EuclideanGeometry.inversion x₀ 1 z)‖ - ‖t‖
+          ≤ ‖L (EuclideanGeometry.inversion x₀ 1 z) + t‖ := by
+        have h := norm_sub_le (L (EuclideanGeometry.inversion x₀ 1 z) + t) t
         rw [add_sub_cancel_right] at h
         linarith
-      have h2 : ‖LiouvilleMobius.inversion x₀ z‖ ≥ s⁻¹ - ‖x₀‖ := by
-        have h := norm_sub_le (LiouvilleMobius.inversion x₀ z) x₀
+      have h2 : ‖EuclideanGeometry.inversion x₀ 1 z‖ ≥ s⁻¹ - ‖x₀‖ := by
+        have h := norm_sub_le (EuclideanGeometry.inversion x₀ 1 z) x₀
         rw [hnorm_inv] at h
         linarith
       rw [hnormL] at h1
-      have h3 : |c| * (s⁻¹ - ‖x₀‖) ≤ |c| * ‖LiouvilleMobius.inversion x₀ z‖ :=
+      have h3 : |c| * (s⁻¹ - ‖x₀‖) ≤ |c| * ‖EuclideanGeometry.inversion x₀ 1 z‖ :=
         mul_le_mul_of_nonneg_left h2 (le_of_lt hcabs)
       linarith
     have hball_z : ‖F z‖ ≤ ‖F x₀‖ + 1 := hball (by rw [hdist]; exact hs_lt_ε)
