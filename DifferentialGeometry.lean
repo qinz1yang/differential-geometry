@@ -7915,6 +7915,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Orie
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureSmoothCarrier
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalChartTransitionLimits
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.BufferedChartCover
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
@@ -10179,6 +10180,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurva
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarNonnegativeOfRicciNonnegative
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalOperator
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
@@ -11455,6 +11457,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Ti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CovariantContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CovariantEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CurvatureJetPolynomialContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.LocalBoundsLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.TimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTensorNorm
@@ -21446,6 +21449,7 @@ public import DifferentialGeometry.Geometry.Neck.FiniteAlignment
 public import DifferentialGeometry.Geometry.Neck.FiniteEnd
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.FiniteSelection
+public import DifferentialGeometry.Geometry.Neck.GeneralMetricComparison
 public import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
 public import DifferentialGeometry.Geometry.Neck.GraphControlledRegion
@@ -21458,6 +21462,7 @@ public import DifferentialGeometry.Geometry.Neck.LeastRicciField
 public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
 public import DifferentialGeometry.Geometry.Neck.LocalMetricComparison
 public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
+public import DifferentialGeometry.Geometry.Neck.MetricComparisonSingleton
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Neck.Naturality
 public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
@@ -21519,6 +21524,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCommonCenterGraph
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.SpatialExtension
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+public import DifferentialGeometry.Geometry.Neck.SpatialImageRadius
 public import DifferentialGeometry.Geometry.Neck.SpatialIsometry
 public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
@@ -21555,6 +21561,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Geometry.Neck.SpatialOscillation
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 public import DifferentialGeometry.Geometry.Neck.SpatialReflection
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 public import DifferentialGeometry.Geometry.Neck.SpatialSectionCurvature
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
@@ -22801,6 +22808,7 @@ public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrismTransp
 public import DifferentialGeometry.Topology.Engulfing.Stretch
 public import DifferentialGeometry.Topology.Equicontinuity
 public import DifferentialGeometry.Topology.Exhaustion
+public import DifferentialGeometry.Topology.Exhaustion.Constant
 public import DifferentialGeometry.Topology.Exhaustion.HomeomorphLimit
 public import DifferentialGeometry.Topology.Fiber.Preimage
 public import DifferentialGeometry.Topology.FiberBundle.Associated.Equivariant

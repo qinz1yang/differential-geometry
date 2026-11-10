@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.LocalBoundsLipschitz
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCovariantBounds
@@ -61,78 +62,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
-
-omit [SigmaCompactSpace M] in
-theorem metric_time_lipschitz_of_local_bounds
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    {a b : ℝ} (hreg : Set.Ico a b ⊆ D.regular)
-    {U K : Set M} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (gRef : SmoothRiemannianMetric I M) {B : ℝ} (hB : 1 ≤ B)
-    (heq : ∀ t ∈ Set.Ico a b,
-      MetricUniformEquivalentOn (I := I) U gRef (S.base.metric t) B)
-    (N : ℕ) (C : ℕ → ℝ)
-    (hC : ∀ q ≤ N, ∀ t ∈ Set.Ico a b, ∀ x ∈ U,
-      metricCovDerivNorm (I := I) q (S.base.metric t) gRef x ≤ C q)
-    {KShi : ℝ} (hKShi : 0 ≤ KShi)
-    (hShi : ∀ ψ ∈ Set.Ico a b,
-      MovingShiBoundOn (I := I) U a ψ (fun _ t => S.base.metric t) N KShi) :
-    ∀ q ≤ N, ∃ L : ℝ, 0 ≤ L ∧ ∀ s ∈ Set.Ico a b, ∀ t ∈ Set.Ico a b,
-      ∀ x ∈ K, metricDerivNorm (I := I) q (S.base.metric s) (S.base.metric t) gRef x
-        ≤ L * |s - t| := by
-  let gSeq : ℕ → ℝ → SmoothRiemannianMetric I M := fun _ t => S.base.metric t
-  intro q hq
-  have hev (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) :
-      ∀ x : M, ∀ r ∈ Set.Icc a ψ, ∀ v : Fin (q + 2) → TangentSpace I x,
-        HasDerivAt (fun t => metricCovDeriv (I := I) (S.base.metric t) gRef q x v)
-          (((-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q 0 r x) v) r := by
-    exact (hevComp_of_solutions (I := I) (β := a) (ψ := ψ) (N := q)
-      (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl)
-      (fun _ t ht => hreg ⟨ht.1, ht.2.trans_lt hψ.2⟩)
-      (fun _ p hp V x₀ => solutionTowerSwap_regularity (I := I) gRef S hS q
-        (fun {_t} ht => D.regular_isOpen.mem_nhds ht) p hp V x₀)) 0
-  have hric : ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Set.Ico a b, ∀ x ∈ K,
-      Real.sqrt (normSq0S (I := I) gRef x (q + 2)
-        ((-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q 0 t x)) ≤ L := by
-    by_cases hzero : q = 0
-    · subst q
-      refine ⟨2 * (Real.sqrt (B ^ 2) * KShi), by positivity, ?_⟩
-      intro t ht x hx
-      have hsym := metricUniformEquivalentOn_symm (I := I) (heq t ht)
-      have hcomp := sqrt_normSq0S_le_of_metric_equiv (I := I)
-        (g := S.base.metric t) (h := gRef) x 2 hB
-        (fun v => hsym.2 x (hKU hx) v)
-        (ricCovTower (I := I) (S.base.metric t) gRef 0 x)
-      have hmove := hShi t ht 0 (Nat.zero_le N) 0 t ⟨ht.1, le_rfl⟩ x (hKU hx)
-      rw [sqrt_normSq0S_smul, nablaRicReal_normSq]
-      norm_num only [abs_neg, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
-      exact mul_le_mul_of_nonneg_left
-        (hcomp.trans (mul_le_mul_of_nonneg_left hmove (Real.sqrt_nonneg _))) (by norm_num)
-    · obtain ⟨A, B₀, hA, hB₀, hbound⟩ := ric_bound_const (I := I)
-        hK hU hKU q (by omega) B hB C KShi hKShi
-      refine ⟨2 * (A * max (C q) 0 + B₀), by positivity, ?_⟩
-      intro t ht x hx
-      have hb := hbound (β := a) (ψ := t) (gSeq := gSeq) (fun _ => B)
-        (fun _ r hr => heq r ⟨hr.1, hr.2.trans_lt ht.2⟩)
-        (fun _ _ => le_rfl)
-        (fun r _ hr _ s hs y hy => hC r (by omega) s
-          ⟨hs.1, hs.2.trans_lt ht.2⟩ y hy)
-        (fun r hr => hShi t ht r (hr.trans hq)) 0 t ⟨ht.1, le_rfl⟩ x hx
-      rw [sqrt_normSq0S_smul]
-      norm_num only [abs_neg, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
-      exact mul_le_mul_of_nonneg_left
-        (hb.trans (add_le_add (mul_le_mul_of_nonneg_left
-          ((hC q hq t ht x (hKU hx)).trans (le_max_left _ _)) hA) le_rfl)) (by norm_num)
-  obtain ⟨L, hL, hric⟩ := hric
-  refine ⟨L, hL, ?_⟩
-  intro s hs t ht x hx
-  let ψ := max s t
-  have hψ : ψ ∈ Set.Ico a b :=
-    ⟨hs.1.trans (le_max_left _ _), max_lt hs.2 ht.2⟩
-  exact timeLipschitz_of_hasDerivAt (I := I) gRef q (fun r => S.base.metric r)
-    (fun r y => (-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q 0 r y) K a ψ L
-    (fun y _ r hr => hev ψ hψ y r hr)
-    (fun y hy r hr => hric r ⟨hr.1, hr.2.trans_lt hψ.2⟩ y hy)
-    s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x hx
 
 theorem exists_local_metric_time_lipschitz_before_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]

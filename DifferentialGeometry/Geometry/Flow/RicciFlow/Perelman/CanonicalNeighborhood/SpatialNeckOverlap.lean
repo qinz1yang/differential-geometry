@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 

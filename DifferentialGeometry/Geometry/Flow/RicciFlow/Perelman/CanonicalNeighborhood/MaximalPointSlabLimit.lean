@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureBlowupFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientCanonicalNeighborhood
+public import DifferentialGeometry.Topology.Exhaustion.Constant
 
 @[expose] public section
 
@@ -54,12 +55,6 @@ theorem eventually_subset_source_of_metricSourceConvergesOn
     ∀ᶠ k : ℕ in Filter.atTop, K ⊆ F.source k := by
   obtain ⟨k0, hk0⟩ := h 1 zero_lt_one
   exact Filter.eventually_atTop.2 ⟨k0, fun k hk => (hk0 k hk).1⟩
-
-theorem ExhaustsByOpen.univ (M : Type u) [TopologicalSpace M] :
-    ExhaustsByOpen (fun _ : ℕ => (Set.univ : Set M)) where
-  isOpen := fun _ => isOpen_univ
-  mono_step := fun _ => Set.subset_univ _
-  subset := fun _K _ => ⟨0, fun _ _ => Set.subset_univ _⟩
 
 end DifferentialGeometry.CheegerGromovCompactness
 

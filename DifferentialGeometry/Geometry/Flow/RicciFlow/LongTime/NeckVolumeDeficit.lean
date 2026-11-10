@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
-public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 public import DifferentialGeometry.Geometry.Neck.BallVolume
+public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 @[expose] public section
 
