@@ -60,7 +60,7 @@ private theorem laplacian_germ (g : SmoothRiemannianMetric I M)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) (hF : ContMDiff I 𝓘(ℝ, ℝ) ∞ F)
     {x : M} (hx : x ∈ U) (h : F =ᶠ[𝓝 x] f) :
     ΔG (I := I) g ⟨F, hF⟩ =ᶠ[𝓝 x]
-      laplacian (I := I) (LeviCivita (I := I) g) g f := by
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g f := by
   filter_upwards [hU.mem_nhds hx, h.eventuallyEq_nhds] with y hy heq
   rw [← laplacian_levi_eq (I := I) g hF]
   exact laplacian_congr_of_eventuallyEq (I := I) _ g hF.contMDiffAt
@@ -71,7 +71,7 @@ private theorem laplacian_smooth_at_on (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) {x : M} (hx : x ∈ U) :
     ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-      (laplacian (I := I) (LeviCivita (I := I) g) g f) x := by
+      (laplacian (I := I) (leviCivitaConnection (I := I) g) g f) x := by
   obtain ⟨F, hF, hFf⟩ := DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
   exact (Δ_g_contMDiff (I := I) g ⟨F, hF⟩).contMDiffAt.congr_of_eventuallyEq
     (laplacian_germ g hU hf hF hx hFf).symm
@@ -102,7 +102,7 @@ theorem bochner_eikonal_on (g : SmoothRiemannianMetric I M)
     chartHessFrobeniusSq (I := I) g f x +
       ricciTensor (I := I) g x (gradientFun (I := I) g f x) (gradientFun (I := I) g f x) +
       g.inner x (gradientFun (I := I) g f x)
-        (gradientFun (I := I) g (laplacian (I := I) (LeviCivita (I := I) g) g f) x) = 0 := by
+        (gradientFun (I := I) g (laplacian (I := I) (leviCivitaConnection (I := I) g) g f) x) = 0 := by
   obtain ⟨F, hF, hFf⟩ := DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
   have hnorm : normGradSqFun (I := I) g F =ᶠ[𝓝 x] fun _ : M => (1 : ℝ) := by
     filter_upwards [hU.mem_nhds hx, hFf.eventuallyEq_nhds] with y hy heq
@@ -141,13 +141,13 @@ theorem hasDerivAt_lineDistanceSupport_laplacian
     (s R : ℝ) (hR : s < R) :
     let eta := intrinsicGeodesic (I := I) g hEnorm p u
     HasDerivAt
-      (fun t => laplacian (I := I) (LeviCivita (I := I) g) g (lineDistanceSupport eta R) (eta t))
+      (fun t => laplacian (I := I) (leviCivitaConnection (I := I) g) g (lineDistanceSupport eta R) (eta t))
       (-chartHessFrobeniusSq (I := I) g (lineDistanceSupport eta R) (eta s) -
         ricciTensor (I := I) g (eta s) (curveVelocity (I := I) eta s)
           (curveVelocity (I := I) eta s)) s := by
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
   let f := lineDistanceSupport eta R
-  let m := laplacian (I := I) (LeviCivita (I := I) g) g f
+  let m := laplacian (I := I) (leviCivitaConnection (I := I) g) g f
   obtain ⟨U, hU, hx, hf, hunit⟩ := exists_open_lineDistanceSupport_eikonal (I := I)
     g hEnorm p u hu hiso s R hR
   have hm : MDifferentiableAt I 𝓘(ℝ, ℝ) m (eta s) :=
@@ -209,10 +209,10 @@ theorem integral_lineDistanceSupport_hessianNorm_le
     (a b R : ℝ) (hab : a ≤ b) (hbR : b < R) :
     let eta := intrinsicGeodesic (I := I) g hEnorm p u
     (∫ s in a..b, chartHessFrobeniusSq (I := I) g (lineDistanceSupport eta R) (eta s)) ≤
-      laplacian (I := I) (LeviCivita (I := I) g) g (lineDistanceSupport eta R) (eta a) -
-      laplacian (I := I) (LeviCivita (I := I) g) g (lineDistanceSupport eta R) (eta b) := by
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (lineDistanceSupport eta R) (eta a) -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (lineDistanceSupport eta R) (eta b) := by
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
-  let m := fun s => laplacian (I := I) (LeviCivita (I := I) g) g
+  let m := fun s => laplacian (I := I) (leviCivitaConnection (I := I) g) g
     (lineDistanceSupport eta R) (eta s)
   let N := fun s => chartHessFrobeniusSq (I := I) g (lineDistanceSupport eta R) (eta s)
   let Q := fun s => ricciTensor (I := I) g (eta s) (curveVelocity (I := I) eta s)

@@ -621,7 +621,7 @@ theorem projectedSliceCovariantDerivative_eq_leviCivita [I.Boundaryless]
         (fun q => (⟨q, Y q⟩ : TangentBundle 𝓘(ℝ, Fin d → ℝ) S)) p →
       ∀ v : TangentSpace 𝓘(ℝ, Fin d → ℝ) p,
         projectedSliceCovariantDerivative g hS Y p v =
-          (LeviCivita (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS)).toFun Y p v := by
+          (leviCivitaConnection (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS)).toFun Y p v := by
   let _ := embeddedSliceChartedSpace hS
   let _ := embeddedSlice_isManifold hS
   dsimp only
@@ -641,7 +641,8 @@ theorem projectedSliceCovariantDerivative_eq_leviCivita [I.Boundaryless]
     (projectedSliceCovariantDerivative_isMetricCompatibleOn g hS)
     (LeviCivita_isMetricCompatible (inducedSliceMetric g hS))
     X.mdifferentiableAt hY (Set.mem_univ p)
-  simpa only [hXp] using hloc
+  simpa only [hXp, LeviCivita_eq_leviCivitaConnection
+    (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS)] using hloc
 
 theorem projectedSliceCovDerivAlong_eq_covDerivAlong [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (hS : IsEmbeddedSlice I d S) :

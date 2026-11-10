@@ -66,7 +66,7 @@ theorem halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
     (∀ q ∈ S, gradientFun (I := I) g (CenterOfMass.halfSqDist pt) q = -V q) ∧
     (∀ q ∈ S, ∀ v w : TangentSpace I q,
       hessFun (I := I) g (CenterOfMass.halfSqDist pt) q v w =
-        g.inner q ((LeviCivita (I := I) g).toFun (fun z => -V z) q v) w) := by
+        g.inner q ((leviCivitaConnection (I := I) g).toFun (fun z => -V z) q v) w) := by
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   have hinner : ContMDiffOn I 𝓘(ℝ) ∞
       (fun z : M => g.inner z (V z) (V z)) S := by
@@ -111,15 +111,15 @@ theorem halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
     rw [hz]
   have hgrad_at := hneg_at.congr_of_eventuallyEq hgrad_total
   have hcov :
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
           (fun z => gradientFun (I := I) g (CenterOfMass.halfSqDist pt) z) q =
-        (LeviCivita (I := I) g).toFun (fun z => -V z) q :=
-    (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+        (leviCivitaConnection (I := I) g).toFun (fun z => -V z) q :=
+    (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hgrad_at hneg_at Filter.univ_mem hgrad_eventually
   rw [hessFun_eq_cov_local (I := I) g hS hsmooth hq v w]
   have hcov' := hcov
   simp only [gradient_eq_gradFun] at hcov'
-  rw [hcov']
+  rw [LeviCivita_eq_leviCivitaConnection (I := I) g, hcov']
 
 end Comparison
 end Geometry

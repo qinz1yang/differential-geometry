@@ -383,11 +383,11 @@ theorem hess_inv_coord
     ((B.inv_vector_contMDiffOn_at_fixed_target hdom).contMDiffAt (hSopen.mem_nhds hyS)).mdifferentiableAt
       (by simp)
   have hneg :
-      (LeviCivita (I := I) (X.obj k).metric).toFun
+      (leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun y => -Z y) y0 (dExp v) =
-        -(LeviCivita (I := I) (X.obj k).metric).toFun Z y0 (dExp v) := by
+        -(leviCivitaConnection (I := I) (X.obj k).metric).toFun Z y0 (dExp v) := by
     have hsmul :=
-      (LeviCivita (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.smul_const
+      (leviCivitaConnection (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.smul_const
         (-1 : Real) hZat
     have happ := congrArg (fun A => A (dExp v)) hsmul
     have hZneg : (-1 : Real) • Z = fun y => -Z y := by
@@ -400,7 +400,7 @@ theorem hess_inv_coord
   have hcov := inv_cov_coord (I := I) (X.obj k) hcomplete hconn x
     hq he hf hw hzQ v
   have hcov' :
-      (LeviCivita (I := I) (X.obj k).metric).toFun Z y0 (dExp v) =
+      (leviCivitaConnection (I := I) (X.obj k).metric).toFun Z y0 (dExp v) =
         dExp K := by
     with_unfolding_all
       exact hcov.symm
@@ -412,14 +412,15 @@ theorem hess_inv_coord
       hessFun (I := I) (X.obj k).metric
           (CenterOfMass.halfSqDist pt) y0 (dExp v) (dExp w) =
         (X.obj k).metric.inner y0
-          ((LeviCivita (I := I) (X.obj k).metric).toFun
+          ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
             (fun y => -Z y) y0 (dExp v)) (dExp w) := by
-              simpa only [B, Z, y0, pt] using hhess
+              simpa only [B, Z, y0, pt,
+                LeviCivita_eq_leviCivitaConnection (I := I) (X.obj k).metric] using hhess
       _ = (X.obj k).metric.inner y0
-          (-(LeviCivita (I := I) (X.obj k).metric).toFun
+          (-(leviCivitaConnection (I := I) (X.obj k).metric).toFun
             Z y0 (dExp v)) (dExp w) := by rw [hneg]
       _ = -((X.obj k).metric.inner y0
-          ((LeviCivita (I := I) (X.obj k).metric).toFun
+          ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
             Z y0 (dExp v)) (dExp w)) := by
               rw [ContinuousLinearMap.map_neg, neg_apply]
       _ = -((X.obj k).metric.inner y0 (dExp K) (dExp w)) := by

@@ -93,7 +93,7 @@ theorem exists_calabi_boundary_perturbation_of_chart
     ∃ K : Set M, IsCompact K ∧ p ∈ interior K ∧
       ∃ h : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ h ∧ h p = 0 ∧
         (∀ x ∈ K \ interior K, f x = f p → h x < 0) ∧
-        ∀ x ∈ K, 0 < laplacian (I := I) (LeviCivita (I := I) g) g h x := by
+        ∀ x ∈ K, 0 < laplacian (I := I) (leviCivitaConnection (I := I) g) g h x := by
   let K : Set M := Φ.symm '' Metric.closedBall (0 : F) r
   let B : Set M := Φ.symm '' Metric.ball (0 : F) r
   have hK : IsCompact K := (isCompact_closedBall (0 : F) r).image_of_continuousOn

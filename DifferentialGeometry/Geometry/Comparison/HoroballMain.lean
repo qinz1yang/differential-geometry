@@ -3,7 +3,12 @@ module
 public import DifferentialGeometry.Geometry.Comparison.HoroballHadamard
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -28,9 +33,12 @@ theorem horo_hadamard (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 <
   let g := Hm.metric
   have hsec : DifferentialGeometry.Geometry.HasConstantSectionalCurvature g (-(1 / 4 : ℝ)) := Hm.curvature
   have hR : ∀ (x : Hm.Carrier) (v Y : TangentSpace (𝓡 3) x),
-      g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0 := by
+      g.inner x (riemannOp (leviCivitaConnection (I := 𝓡 3) g) x v Y Y) v ≤ 0 := by
     intro x v Y
-    rw [DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
+    have hriem :=
+      DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y
+    simp only [LeviCivita_eq_leviCivitaConnection (I := 𝓡 3) g] at hriem
+    rw [hriem]
     simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
     have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v Y
     rw [g.symm x Y v]

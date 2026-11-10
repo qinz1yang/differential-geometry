@@ -550,7 +550,7 @@ theorem calabi_support_of_tail_of_frame
     g.inner x
         (gradientFun (I := I) g rho x)
         (gradientFun (I := I) g rho x) = 1 ∧
-    laplacian (I := I) (LeviCivita (I := I) g) g rho x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
       Geometry.Riemannian.Variation.curveMean (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
           (fun i => intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (w i)) 1 /
@@ -719,11 +719,11 @@ theorem calabi_support_of_tail_of_frame
             (branchRadius (I := I) g tail.branch) y) x :=
     gradientFun_mdiffOn (I := I) g hUopen hbrU hxU
   have hlap_rho :
-      laplacian (I := I) (LeviCivita (I := I) g) g rho x =
-        laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (branchRadius (I := I) g tail.branch) x := by
     exact laplacian_add_const
-      (I := I) (LeviCivita (I := I) g) g tail.initialLength hbr_ev hbr_grad
+      (I := I) (leviCivitaConnection (I := I) g) g tail.initialLength hbr_ev hbr_grad
   have hlap_br :=
     branchLap_eq_mean
       (I := I) g hEnorm tail.branch tail.endpointVector w
@@ -850,7 +850,7 @@ theorem calabi_support_of_tail
     g.inner x
         (gradientFun (I := I) g rho x)
         (gradientFun (I := I) g rho x) = 1 ∧
-    laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
       2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
         ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   classical
@@ -873,7 +873,7 @@ theorem calabi_support_of_tail
   dsimp only at hmean
   rw [tail.endpointVector_norm] at hmean
   have hlap_bound :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x ≤
         ((Module.finrank Real E - 1 : Nat) : Real) / tail.terminalLength +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
@@ -930,7 +930,7 @@ theorem exists_calabiData_lt
       g.inner x
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) = 1 ∧
-      laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   classical
@@ -981,7 +981,7 @@ theorem exists_calabiData
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) = 1 ∧
       laplacian (I := I)
-          (LeviCivita (I := I) g) g rho x ≤
+          (leviCivitaConnection (I := I) g) g rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   classical
@@ -1043,7 +1043,7 @@ theorem exists_calabiData_of_complete_metric
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) = 1 ∧
       laplacian (I := I)
-          (LeviCivita (I := I) g) g rho x ≤
+          (leviCivitaConnection (I := I) g) g rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   let _ : IsManifold I 1 M :=
@@ -1089,7 +1089,7 @@ theorem calabiDist_support
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) ≤ 1 ∧
       laplacian (I := I)
-          (LeviCivita (I := I) g) g rho x ≤
+          (leviCivitaConnection (I := I) g) g rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   dsimp only
@@ -1133,7 +1133,7 @@ theorem calabiDist_support_of_complete_metric
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) ≤ 1 ∧
       laplacian (I := I)
-          (LeviCivita (I := I) g) g rho x ≤
+          (leviCivitaConnection (I := I) g) g rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   let _ : IsManifold I 1 M :=

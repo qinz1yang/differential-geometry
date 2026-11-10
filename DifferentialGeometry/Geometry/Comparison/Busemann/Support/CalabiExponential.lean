@@ -28,10 +28,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem laplacian_exp_mul_sub_one
     (g : SmoothRiemannianMetric I M) {ρ : M → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ) (a : ℝ) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y => Real.exp (a * ρ y) - 1) x =
       a * Real.exp (a * ρ x) *
-        (laplacian (I := I) (LeviCivita (I := I) g) g ρ x +
+        (laplacian (I := I) (leviCivitaConnection (I := I) g) g ρ x +
           a * g.inner x (gradientFun (I := I) g ρ x) (gradientFun (I := I) g ρ x)) := by
   let φ : ℝ → ℝ := fun t => Real.exp (a * t) - 1
   have hd (t : ℝ) : HasDerivAt φ (Real.exp (a * t) * a) t := by
@@ -40,11 +40,11 @@ theorem laplacian_exp_mul_sub_one
   have hsecond : HasDerivAt (deriv φ) (Real.exp (a * ρ x) * a * a) (ρ x) := by
     rw [hprime]
     simpa only [mul_one] using! (((hasDerivAt_id (ρ x)).const_mul a).exp.mul_const a)
-  have h := laplacian_comp (I := I) (LeviCivita (I := I) g) g
+  have h := laplacian_comp (I := I) (leviCivitaConnection (I := I) g) g
     (fun t => (hd t).differentiableAt) hsecond.differentiableAt
     (fun y => hρ.contMDiffAt.mdifferentiableAt (by simp))
     (gradientFun_mdiffAt (I := I) g hρ x)
-  change laplacian (I := I) (LeviCivita (I := I) g) g
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g
     (fun y => Real.exp (a * ρ y) - 1) x = _ at h
   rw [hsecond.deriv, hprime] at h
   rw [h]
@@ -56,7 +56,7 @@ theorem exists_positive_laplacian_exponential [I.Boundaryless] [T2Space M]
     (hgrad : ∀ x ∈ K, gradientFun (I := I) g ρ x ≠ 0) :
     ∃ a : ℝ, 0 < a ∧
       ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => Real.exp (a * ρ y) - 1) ∧
-      ∀ x ∈ K, 0 < laplacian (I := I) (LeviCivita (I := I) g) g
+      ∀ x ∈ K, 0 < laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y => Real.exp (a * ρ y) - 1) x := by
   have hsmooth (a : ℝ) :
       ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => Real.exp (a * ρ y) - 1) :=
@@ -69,8 +69,8 @@ theorem exists_positive_laplacian_exponential [I.Boundaryless] [T2Space M]
     have hGcont : Continuous G := TangentBundle.continuous_g_inner_of_smooth_sections g Z Z
     obtain ⟨z, hz, hzmin⟩ := hK.exists_isMinOn hne hGcont.continuousOn
     have hm : 0 < G z := g.pos z _ (hgrad z hz)
-    have hLap : Continuous (laplacian (I := I) (LeviCivita (I := I) g) g ρ) := by
-      have heq : laplacian (I := I) (LeviCivita (I := I) g) g ρ =
+    have hLap : Continuous (laplacian (I := I) (leviCivitaConnection (I := I) g) g ρ) := by
+      have heq : laplacian (I := I) (leviCivitaConnection (I := I) g) g ρ =
           ΔG (I := I) g ⟨ρ, hρ⟩ :=
         funext fun x => laplacian_levi_eq (I := I) g hρ x
       rw [heq]
@@ -83,9 +83,9 @@ theorem exists_positive_laplacian_exponential [I.Boundaryless] [T2Space M]
     refine ⟨a, ha, hsmooth a, fun x hx => ?_⟩
     rw [laplacian_exp_mul_sub_one (I := I) g hρ a x]
     have hGx : G z ≤ G x := hzmin hx
-    have hAx : A ≤ laplacian (I := I) (LeviCivita (I := I) g) g ρ x :=
+    have hAx : A ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g ρ x :=
       hA (mem_image_of_mem _ hx)
-    have hsum : 0 < laplacian (I := I) (LeviCivita (I := I) g) g ρ x + a * G x := by
+    have hsum : 0 < laplacian (I := I) (leviCivitaConnection (I := I) g) g ρ x + a * G x := by
       have hmul := mul_le_mul_of_nonneg_left hGx ha.le
       linarith [le_max_left (-A) 0]
     exact mul_pos (mul_pos ha (Real.exp_pos _)) hsum

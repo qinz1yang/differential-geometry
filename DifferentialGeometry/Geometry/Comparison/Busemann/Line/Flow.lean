@@ -64,7 +64,7 @@ theorem exists_isMIntegralCurve_gradFun_busemann
   let X : ContMDiffSection I E ((⊤ : ℕ∞) : WithTop ℕ∞)
       (TangentSpace I : M → Type _) := smoothGradient (I := I) g hb
   have hX : ∀ y : M,
-      (LeviCivita (I := I) g).toFun (fun z : M ↦ X z) y = 0 := by
+      (leviCivitaConnection (I := I) g).toFun (fun z : M ↦ X z) y = 0 := by
     intro y
     simpa only [X, smoothGradient, ContMDiffSection.coeFn_mk, b] using
       hγ.covariantDerivative_gradFun_busemann_eq_zero (I := I) hEnorm hd hRic y
@@ -191,7 +191,7 @@ theorem inner_mfderiv_busemannFlow
     simpa only [X, smoothGradient, ContMDiffSection.coeFn_mk, b] using
       exists_isMIntegralCurve_gradFun_busemann (I := I) g hEnorm hγ hd hRic
   have hpar : ∀ y : M,
-      (LeviCivita (I := I) g).toFun (fun z : M ↦ X z) y = 0 := by
+      (leviCivitaConnection (I := I) g).toFun (fun z : M ↦ X z) y = 0 := by
     intro y
     simpa only [X, smoothGradient, ContMDiffSection.coeFn_mk, b] using
       hγ.covariantDerivative_gradFun_busemann_eq_zero (I := I) hEnorm hd hRic y

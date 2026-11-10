@@ -5,7 +5,12 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperat
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 
@@ -80,8 +85,8 @@ private theorem rmNormSq_le_of_riemannOp_norm_le
     (g : SmoothRiemannianMetric I M) (z : M)
     {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ a b c : TangentSpace I z,
-      Real.sqrt (g.inner z (riemannOp (cov := LeviCivita (I := I) g) z a b c)
-          (riemannOp (cov := LeviCivita (I := I) g) z a b c)) ≤
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) z a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) z a b c)) ≤
         C * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
           Real.sqrt (g.inner z c c)) :
     normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤
@@ -100,10 +105,12 @@ private theorem rmNormSq_le_of_riemannOp_norm_le
       simp
     have heq : component0S (I := I) basis (metricRm04At (I := I) g z) slots =
         g.inner z (basis (slots 3))
-          (riemannOp (cov := LeviCivita (I := I) g) z (basis (slots 0)) (basis (slots 1))
+          (riemannOp (cov := leviCivitaConnection (I := I) g) z (basis (slots 0)) (basis (slots 1))
             (basis (slots 2))) := by
-      rw [← metricRm04StandardAt_eq_inner_riemannOp (I := I) g z (basis (slots 0)) (basis (slots 1))
-        (basis (slots 2)) (basis (slots 3))]
+      have hriem := metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
+        (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3))
+      simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
+      rw [← hriem]
       change metricRm04At (I := I) g z (fun a => basis (slots a)) = _
       congr 1
       funext a
@@ -143,9 +150,9 @@ private theorem pullback_riemannOp_norm_le
         (metricRm04At (I := I) (h.restrictOpen (I := I) U) y) ≤ K ^ 2)
     (v w u : TangentSpace I y) :
     Real.sqrt ((PartialDiffeomorph.pullbackMetricOn F U hU g).inner y
-        (riemannOp (cov := LeviCivita (I := I)
+        (riemannOp (cov := leviCivitaConnection (I := I)
           (PartialDiffeomorph.pullbackMetricOn F U hU g)) y v w u)
-        (riemannOp (cov := LeviCivita (I := I)
+        (riemannOp (cov := leviCivitaConnection (I := I)
           (PartialDiffeomorph.pullbackMetricOn F U hU g)) y v w u)) ≤
       Λ ^ 2 * (DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' + Real.sqrt (K ^ 2)) *
         Real.sqrt ((PartialDiffeomorph.pullbackMetricOn F U hU g).inner y v v) *
@@ -174,8 +181,8 @@ private theorem pullback_riemannOp_norm_le
       exact hmul
     calc Real.sqrt (hM.inner y t t) ≤ Real.sqrt (Λ * pb.inner y t t) := Real.sqrt_le_sqrt hup
       _ = Real.sqrt Λ * Real.sqrt (pb.inner y t t) := Real.sqrt_mul hL0 _
-  set R := riemannOp (cov := LeviCivita (I := I) pb) y v w u with hRdef
-  set Rh := riemannOp (cov := LeviCivita (I := I) hM) y v w u with hRhdef
+  set R := riemannOp (cov := leviCivitaConnection (I := I) pb) y v w u with hRdef
+  set Rh := riemannOp (cov := leviCivitaConnection (I := I) hM) y v w u with hRhdef
   have htri : Real.sqrt (hM.inner y R R) ≤
       Real.sqrt (hM.inner y (R - Rh) (R - Rh)) + Real.sqrt (hM.inner y Rh Rh) := by
     have hs := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le (I := I) hM y (R - Rh) Rh

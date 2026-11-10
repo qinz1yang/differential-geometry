@@ -115,13 +115,19 @@ theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
   have hcurv (t) (ht : t ∈ Icc (0 : Real) L) :
       0 ≤ inner Real (perpCurvOp (I := I) g γ e t (z t)) (z t) := by
     rw [perpCurv_inner (I := I) g γ e (z t) (z t) t]
+    have : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+      rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
+      infer_instance
     change 0 ≤ g.inner (γ t)
-      ((riemannOp (LeviCivita (I := I) g) (γ t))
+      ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
         (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
       (perpFrameLift (I := I) e z t)
-    rw [g.symm, ← eq_inner_riem (I := I) g (γ t)
+    rw [g.symm]
+    have hriem := eq_inner_riem (I := I) g (γ t)
       (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)]
+      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)
+    simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
+    rw [← hriem]
     exact hsec t ht _
   have hint : IntervalIntegrable (DifferentialGeometry.Analysis.ODE.indexIntegrand
       (perpCurvOp (I := I) g γ e) z dz z dz) MeasureTheory.volume 0 L :=

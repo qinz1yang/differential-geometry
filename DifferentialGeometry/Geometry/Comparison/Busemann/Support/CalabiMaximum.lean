@@ -94,7 +94,7 @@ theorem eq_of_smooth_lower_support_at_global_max
     (hsupport : ∀ x : M, ∀ ε : ℝ, 0 < ε → ∃ φ : M → ℝ,
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ φ x ∧ φ x = f x ∧
         (∀ᶠ y in 𝓝 x, φ y ≤ f y) ∧
-        -ε < laplacian (I := I) (LeviCivita (I := I) g) g φ x)
+        -ε < laplacian (I := I) (leviCivitaConnection (I := I) g) g φ x)
     (p : M) (hmax : ∀ x : M, f x ≤ f p) : ∀ x : M, f x = f p := by
   let A : Set M := {x | f x = f p}
   have hclosed : IsClosed A := isClosed_eq hf continuous_const

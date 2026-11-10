@@ -103,7 +103,7 @@ theorem opposite_busemann_sum_eq_zero
   have hsupport (y : M) (ε : ℝ) (hε : 0 < ε) : ∃ φ : M → ℝ,
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ φ y ∧ φ y = w y ∧
         (∀ᶠ z in 𝓝 y, φ z ≤ w z) ∧
-        -ε < laplacian (I := I) (LeviCivita (I := I) g) g φ y := by
+        -ε < laplacian (I := I) (leviCivitaConnection (I := I) g) g φ y := by
     have he : 0 < ε / 2 := div_pos hε (by norm_num)
     obtain ⟨φp, Up, hUp, hyp, hφp, hbp, hcp, hlp⟩ :=
       exists_busemann_support_laplacian_gt (I := I) g hEnorm hRic cp hp y (ε / 2) he

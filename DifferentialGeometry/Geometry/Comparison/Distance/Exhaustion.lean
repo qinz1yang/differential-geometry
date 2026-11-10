@@ -186,13 +186,15 @@ private theorem hessFun_comp_of_contDiff
       ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm] using hchain
   change hessFun (I := I) g (phi ∘ f) x v w = _
   rw [hessFun_eq_cov_grad (I := I) g
-    (hphi.contMDiff.comp hf) x v w, hgradEq]
-  rw [(LeviCivita (I := I) g).isCovariantDerivativeOnUniv.leibniz
+    (hphi.contMDiff.comp hf) x v w, hgradEq,
+    LeviCivita_eq_leviCivitaConnection (I := I) g]
+  rw [(leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.leibniz
     ((hgradf x).mdifferentiableAt (by simp))
     ((hcoeff x).mdifferentiableAt (by simp))]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     map_add, map_smul, smul_eq_mul]
-  rw [hessFun_eq_cov_grad (I := I) g hf x v w, hcoeffDeriv,
+  rw [hessFun_eq_cov_grad (I := I) g hf x v w,
+    LeviCivita_eq_leviCivitaConnection (I := I) g, hcoeffDeriv,
     inner_gradientFun]
   simp only [coeffFun, gradient_eq_gradFun]
 
@@ -348,7 +350,7 @@ theorem exists_proper_distance_exhaustion
         g.inner x
             (gradientFun (I := I) g hbar x)
             (gradientFun (I := I) g hbar x) ≤ C ∧
-        laplacian (I := I) (LeviCivita (I := I) g) g hbar x ≤ C := by
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g hbar x ≤ C := by
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
@@ -471,15 +473,15 @@ theorem exists_proper_distance_exhaustion
           simpa [abs_of_nonneg (le_trans (by norm_num) hD)] using habs
         exact hsq.trans (le_trans (le_max_left _ _) (le_max_right _ _))
       have hlapEq := laplacian_comp_of_eventually_mdiff
-        (I := I) (LeviCivita (I := I) g) g hprofileDiff
+        (I := I) (leviCivitaConnection (I := I) g) g hprofileDiff
           (hprofileDerivDiff (rho x)) hrhoDiff hrhoGrad
       have hlapBound :
-          laplacian (I := I) (LeviCivita (I := I) g) g hbar x ≤ C := by
+          laplacian (I := I) (leviCivitaConnection (I := I) g) g hbar x ≤ C := by
         have hcompGrad := grad_comp_mdiffAt (I := I) g hprofileDiff
           (hprofileDerivDiff (rho x)) hrhoDiff hrhoGrad
         have haddLap :
-            laplacian (I := I) (LeviCivita (I := I) g) g hbar x =
-              laplacian (I := I) (LeviCivita (I := I) g) g
+            laplacian (I := I) (leviCivitaConnection (I := I) g) g hbar x =
+              laplacian (I := I) (leviCivitaConnection (I := I) g) g
                 (fun y ↦ distanceExhaustionProfile (rho y)) x := by
           apply laplacian_add_const (I := I)
           · exact Filter.Eventually.mono hrhoDiff fun y hy ↦
@@ -508,20 +510,20 @@ theorem exists_proper_distance_exhaustion
               deriv (deriv distanceExhaustionProfile) (rho x) ≤ D :=
             (le_abs_self _).trans (hDsecond (rho x))
           have hrhoLap' :
-              laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+              laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
                 2 * n + n * q := by
             have hfrac : 2 * n / dist O x ≤ 2 * n := by
               rw [div_le_iff₀ hrpos]
               nlinarith
             have hdistEq : (riemannianEDist I O x).toReal = dist O x :=
               hrhoValue.symm.trans hrhoValue'
-            change laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+            change laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
               2 * n / (riemannianEDist I O x).toReal + n * q at hrhoLap
             rw [hdistEq] at hrhoLap
             exact hrhoLap.trans (add_le_add hfrac le_rfl)
           have htarget :
               deriv distanceExhaustionProfile (rho x) *
-                    laplacian (I := I) (LeviCivita (I := I) g) g rho x +
+                    laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x +
                   deriv (deriv distanceExhaustionProfile) (rho x) ≤
                 D * (2 * n + n * q) + D := by
             have hbase : 0 ≤ 2 * n + n * q := by positivity
@@ -792,7 +794,7 @@ theorem exists_constant_proper_exhaustion_with_gradient_laplacian_bound
           Real.sqrt ((G t).inner x
             (gradientFun (I := I) (G t) hbar x)
             (gradientFun (I := I) (G t) hbar x)) ≤ 1 * h x ∧
-          laplacian (I := I) (LeviCivita (I := I) (G t)) (G t) hbar x ≤ 1 * h x := by
+          laplacian (I := I) (leviCivitaConnection (I := I) (G t)) (G t) hbar x ≤ 1 * h x := by
   refine ⟨fun _ => 1, rfl, continuous_const, isProperMap_const 1,
     fun _ => le_rfl, ?_⟩
   intro t x

@@ -46,8 +46,8 @@ theorem exists_busemann_unit_upper_supports_on_cylinder
           phiPlus x = bplus x ∧ phiMinus x = bminus x ∧
           (∀ y ∈ U, bplus y ≤ phiPlus y) ∧
           (∀ y ∈ U, bminus y ≤ phiMinus y) ∧
-          laplacian (LeviCivita g) g phiPlus x ≤ epsilon ∧
-          laplacian (LeviCivita g) g phiMinus x ≤ epsilon ∧
+          laplacian (leviCivitaConnection g) g phiPlus x ≤ epsilon ∧
+          laplacian (leviCivitaConnection g) g phiMinus x ≤ epsilon ∧
           g.inner x (gradientFun g phiPlus x) (gradientFun g phiPlus x) = 1 ∧
           g.inner x (gradientFun g phiMinus x) (gradientFun g phiMinus x) = 1 := by
   have hsphereConnected : IsConnected (Metric.sphere (0 : E3) 1) := by

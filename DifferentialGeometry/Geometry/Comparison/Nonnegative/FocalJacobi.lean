@@ -4,7 +4,12 @@ public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalRiccati
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 
@@ -126,7 +131,7 @@ theorem two_inner_le_of_pos (g : SmoothRiemannianMetric I M) (x : M)
 
 def jacobiCurvOp (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t : ℝ)
     (v : TangentSpace I (γ t)) : TangentSpace I (γ t) :=
-  riemannOp (LeviCivita (I := I) g) (γ t) v
+  riemannOp (leviCivitaConnection (I := I) g) (γ t) v
     (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -134,7 +139,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem jacobiCurvOp_apply (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t : ℝ)
     (v : TangentSpace I (γ t)) :
     jacobiCurvOp (I := I) g γ t v =
-      riemannOp (LeviCivita (I := I) g) (γ t) v
+      riemannOp (leviCivitaConnection (I := I) g) (γ t) v
         (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -150,7 +155,7 @@ theorem jacobiCurvOp_add (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t : 
     jacobiCurvOp (I := I) g γ t (v + w) =
       jacobiCurvOp (I := I) g γ t v + jacobiCurvOp (I := I) g γ t w := by
   simp only [jacobiCurvOp_apply]
-  rw [ContinuousLinearMap.map_add (riemannOp (LeviCivita (I := I) g) (γ t)) v w]
+  rw [ContinuousLinearMap.map_add (riemannOp (leviCivitaConnection (I := I) g) (γ t)) v w]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -158,7 +163,7 @@ theorem jacobiCurvOp_smul (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t :
     (c : ℝ) (v : TangentSpace I (γ t)) :
     jacobiCurvOp (I := I) g γ t (c • v) = c • jacobiCurvOp (I := I) g γ t v := by
   simp only [jacobiCurvOp_apply]
-  rw [ContinuousLinearMap.map_smul (riemannOp (LeviCivita (I := I) g) (γ t)) c v]
+  rw [ContinuousLinearMap.map_smul (riemannOp (leviCivitaConnection (I := I) g) (γ t)) c v]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -243,7 +248,7 @@ theorem contMDiff_jacobiCurvOp_section (g : SmoothRiemannianMetric I M)
       (E₂ := fun x : M =>
         TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
       (b := γ)
-      (ϕ := fun t => riemannOp (LeviCivita (I := I) g) (γ t))
+      (ϕ := fun t => riemannOp (leviCivitaConnection (I := I) g) (γ t))
       (v := fun t => X t) hR0 hX
   have hR2 :=
     ContMDiff.clm_bundle_apply
@@ -251,7 +256,7 @@ theorem contMDiff_jacobiCurvOp_section (g : SmoothRiemannianMetric I M)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
       (b := γ)
-      (ϕ := fun t => (riemannOp (LeviCivita (I := I) g) (γ t)) (X t))
+      (ϕ := fun t => (riemannOp (leviCivitaConnection (I := I) g) (γ t)) (X t))
       (v := fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
       hR1 hvel
   have hR3 :=
@@ -260,7 +265,7 @@ theorem contMDiff_jacobiCurvOp_section (g : SmoothRiemannianMetric I M)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x)
       (b := γ)
-      (ϕ := fun t => (riemannOp (LeviCivita (I := I) g) (γ t)) (X t)
+      (ϕ := fun t => (riemannOp (leviCivitaConnection (I := I) g) (γ t)) (X t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
       (v := fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
       hR2 hvel

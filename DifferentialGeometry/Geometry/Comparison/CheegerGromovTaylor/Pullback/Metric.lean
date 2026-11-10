@@ -4,7 +4,12 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.Pullback
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 
@@ -230,7 +235,7 @@ theorem intrinsicPull_quad_le
       (I := 𝓘(Real, E)) z).symm V
     gPull.inner z
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita (I := 𝓘(Real, E)) gPull)
+          (Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E)) gPull)
           z Jz Vz Vz)
         Jz ≤
       K * gPull.inner z Jz Jz * gPull.inner z Vz Vz := by

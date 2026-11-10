@@ -4,7 +4,12 @@ public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +38,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ (x : M) (v Y : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v Y Y) v ≤ 0)
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v Y Y) v ≤ 0)
     {a : ℝ} (ha : 0 < a) {c : ℝ → M}
     (hgeo : Geodesic.IsGeodesicOn (I := I) g c (Ioo (-a) a))
     (hcont : ContinuousOn c (Icc (-a) a))

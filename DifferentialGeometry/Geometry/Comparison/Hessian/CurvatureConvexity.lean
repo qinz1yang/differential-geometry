@@ -4,7 +4,12 @@ public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.MetricExtension
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 noncomputable section
 
@@ -76,7 +81,7 @@ theorem hess_half_norm_sq_pos_of_curvature_le
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     {z : E} (hz : ‖z‖ < B) (hsmall : K * ‖z‖ ^ 2 < (Real.pi / 2) ^ 2)
     (v : E) (hv : v ≠ 0) :
@@ -163,7 +168,7 @@ theorem strictConvexOn_half_norm_sq_of_curvature_le
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     {γ : ℝ → E} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ) {D : Set ℝ}
     (hgeo : IsGeodesicOn gExt γ (interior D)) (hD : Convex ℝ D)

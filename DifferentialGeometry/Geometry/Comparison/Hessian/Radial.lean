@@ -398,16 +398,21 @@ private theorem intrinsicJacobi_endpoint_deriv_le
   have hcurv_nonneg (t : Real) (ht : t ∈ Set.Icc (0 : Real) L) :
       0 ≤ inner Real (R t (z t)) (z t) := by
     rw [perpCurv_inner (I := I) g γ e (z t) (z t) t]
+    have : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+      rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
+      infer_instance
     change 0 ≤ g.inner (γ t)
-      ((riemannOp (LeviCivita (I := I) g) (γ t))
+      ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
         (perpFrameLift (I := I) e z t)
         (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t))
       (perpFrameLift (I := I) e z t)
     rw [g.symm (γ t)]
-    rw [← eq_inner_riem (I := I) g (γ t)
+    have hriem := eq_inner_riem (I := I) g (γ t)
       (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)]
+      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)
+    simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
+    rw [← hriem]
     exact hsec t ht (perpFrameLift (I := I) e z t)
   have hindex_z :
       DifferentialGeometry.Analysis.ODE.indexForm R 0 L z dz z dz ≤

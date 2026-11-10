@@ -161,7 +161,7 @@ theorem lineDistanceSupport_laplacian_ge
     (s R : ℝ) (hsR : s < R) :
     let eta := intrinsicGeodesic (I := I) g hEnorm p u;
     -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) / (R - s)) ≤
-      laplacian (I := I) (LeviCivita (I := I) g) g (lineDistanceSupport eta R) (eta s) := by
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (lineDistanceSupport eta R) (eta s) := by
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
   have hv : g.inner (eta s) (curveVelocity (I := I) eta s)
       (curveVelocity (I := I) eta s) = 1 :=
@@ -187,7 +187,7 @@ theorem reverse_lineDistanceSupport_laplacian_ge
     (s S : ℝ) (hsS : -s < S) :
     let eta := intrinsicGeodesic (I := I) g hEnorm p u;
     -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) / (S + s)) ≤
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (lineDistanceSupport (fun t => eta (-t)) S) (eta s) := by
   have hnegUnit : g.inner p (-u) (-u) = 1 := by
     simpa only [map_neg, neg_apply, neg_neg] using hu

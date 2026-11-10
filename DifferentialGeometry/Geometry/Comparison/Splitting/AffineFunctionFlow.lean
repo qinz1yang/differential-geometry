@@ -40,11 +40,12 @@ theorem cov_gradient_eq_zero_of_hessian_eq_zero
     (g : SmoothRiemannianMetric I M) {b : M → ℝ}
     (hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b) (hH : ∀ p, hessFun (I := I) g b p = 0)
     (p : M) (v : TangentSpace I p) :
-    (LeviCivita (I := I) g) (fun x => gradientFun (I := I) g b x) p v = 0 := by
-  let w := (LeviCivita (I := I) g) (fun x => gradientFun (I := I) g b x) p v
+    (leviCivitaConnection (I := I) g) (fun x => gradientFun (I := I) g b x) p v = 0 := by
+  let w := (leviCivitaConnection (I := I) g) (fun x => gradientFun (I := I) g b x) p v
   have hzero : g.inner p w w = 0 := by
-    change g.inner p ((LeviCivita (I := I) g) (fun x => gradFun (I := I) g b x) p v) w = 0
-    rw [← hessFun_eq_cov_grad (I := I) g hb p v w, hH p]
+    change g.inner p ((leviCivitaConnection (I := I) g) (fun x => gradFun (I := I) g b x) p v) w = 0
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g,
+      ← hessFun_eq_cov_grad (I := I) g hb p v w, hH p]
     rfl
   by_contra hw
   exact (ne_of_gt (g.pos p w hw)) hzero

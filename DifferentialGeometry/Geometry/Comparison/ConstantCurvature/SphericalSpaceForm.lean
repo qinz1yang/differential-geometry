@@ -4,7 +4,12 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,7 +48,7 @@ theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_cu
     (hEnorm : Riemannian.IsMetricNorm (I := I) (M := M) g)
     (c : ℝ) (hc : 0 < c)
     (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
-      riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x X Y Z =
+      riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) x X Y Z =
         c • (g.inner x Y Z • X - g.inner x X Z • Y)) :
     ∃ data : RoundSphereQuotient.{0, u}
         (EuclideanSpace ℝ (Fin (n + 1))) n,
@@ -53,7 +58,9 @@ theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_cu
         c * (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y) := by
     intro x X Y
-    rw [eq_inner_riem (I := I) (M := M) g x X Y Y X, hR x X Y Y]
+    have hriem := eq_inner_riem (I := I) (M := M) g x X Y Y X
+    simp only [Connection.LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
+    rw [hriem, hR x X Y Y]
     simp only [map_sub, map_smul]
     ring
   have hdim2 : 2 ≤ Module.finrank ℝ E := by

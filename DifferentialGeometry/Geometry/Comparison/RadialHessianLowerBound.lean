@@ -296,9 +296,12 @@ theorem ricci_lower_of_sectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E
   have hvpos : 0 < g.inner x v v := g.pos x v hv
   obtain ⟨e, hON, hperp⟩ := exists_perp_pos (I := I) g x v hvpos
   rw [← BonnetMyers.ricci_eq_sum_perp (I := I) g x v hvpos e hON hperp]
+  have : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+    rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
+    infer_instance
   have hterm : ∀ i : Fin (Module.finrank Real E - 1),
       K * g.inner x v v ≤
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) := by
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) (e i) := by
     intro i
     have hei : g.inner x (e i) (e i) = 1 := by simpa using hON i i
     have hperpi : g.inner x (e i) v = 0 := hperp i
@@ -308,9 +311,9 @@ theorem ricci_lower_of_sectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E
         rw [hei, hperpi]
         ring
       _ ≤ metricRm04StandardAt (I := I) (M := M) g x (e i) v v (e i) := hsec (e i) v
-      _ = g.inner x (e i) (riemannOp (LeviCivita (I := I) g) x (e i) v v) :=
+      _ = g.inner x (e i) (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) :=
         eq_inner_riem (I := I) (M := M) g x (e i) v v (e i)
-      _ = g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) v v) (e i) :=
+      _ = g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) v v) (e i) :=
         g.symm x (e i) _
   have hsum :
       ((Module.finrank Real E - 1 : Nat) : Real) * K * g.inner x v v =
@@ -590,23 +593,28 @@ private theorem intrinsicJacobi_endpoint_deriv_le_of_sectional_lower_bound
         (perpFrameLift (I := I) e (fun _ => c) t) = inner Real c c :=
       perpLift_inner (I := I) g e c c t (fun i j => hFON t ht i j)
     rw [perpCurv_inner (I := I) g γ e c c t, ← hZ]
+    have : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+      rw [← LeviCivita_eq_leviCivitaConnection (I := I) g]
+      infer_instance
     change K * g.inner (γ t) (perpFrameLift (I := I) e (fun _ => c) t)
         (perpFrameLift (I := I) e (fun _ => c) t) ≤
       g.inner (γ t)
-        ((riemannOp (LeviCivita (I := I) g) (γ t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
           (perpFrameLift (I := I) e (fun _ => c) t)
           (curveVelocity (I := I) γ t)
           (curveVelocity (I := I) γ t))
         (perpFrameLift (I := I) e (fun _ => c) t)
     rw [g.symm (γ t)
-      ((riemannOp (LeviCivita (I := I) g) (γ t))
+      ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
         (perpFrameLift (I := I) e (fun _ => c) t)
         (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t))
       (perpFrameLift (I := I) e (fun _ => c) t)]
-    rw [← eq_inner_riem (I := I) g (γ t)
+    have hriem := eq_inner_riem (I := I) g (γ t)
       (perpFrameLift (I := I) e (fun _ => c) t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e (fun _ => c) t)]
+      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e (fun _ => c) t)
+    simp only [LeviCivita_eq_leviCivitaConnection (I := I) g] at hriem
+    rw [← hriem]
     exact hsec t ht (perpFrameLift (I := I) e (fun _ => c) t)
   have hcoeff_le :
       inner Real (v L) (y L) ≤ modelRadialLogDeriv K L * inner Real c c := by

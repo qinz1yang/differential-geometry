@@ -27,7 +27,7 @@ theorem hasDerivAt_eval_parallel {s : ℕ} (g : SmoothRiemannianMetric I M)
     (hV : ∀ a, DifferentiableAt ℝ (chartRepAt (I := I) γ (V a) t) t)
     (hpar : ∀ a, covDerivAlong (I := I) g γ (V a) t = 0) :
     HasDerivAt (fun r => A (γ r) (fun a => V a r))
-      (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (LeviCivita (I := I) g) A
+      (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (leviCivitaConnection (I := I) g) A
         (γ t) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ)) (fun a => V a t))) t := by
   have h := tensor_eval_deriv (I := I) g A γ V t hγ hV
   have hz : ∀ a : Fin s, A (γ t) (Function.update (fun b => V b t) a
@@ -43,7 +43,7 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
     (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
     (hB : ∀ x, B x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-      (LeviCivita (I := I) g) A x)
+      (leviCivitaConnection (I := I) g) A x)
     (γ : ℝ → M) {ℓ α β : ℝ} (hℓ : 0 < ℓ)
     (hγ : ∀ t ∈ Icc 0 ℓ, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t)
     (hgeo : ∀ t ∈ Icc 0 ℓ, HasGeodesicEquationAt (I := I) g γ t)
@@ -52,9 +52,9 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
     (hpar : ∀ a, ∀ t ∈ Icc 0 ℓ, covDerivAlong (I := I) g γ (V a) t = 0)
     (h0 : ∀ t ∈ Icc 0 ℓ, |A (γ t) (fun a => V a t)| ≤ α)
     (h2 : ∀ t ∈ Icc 0 ℓ, |totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1)
-      (LeviCivita (I := I) g) B (γ t) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ))
+      (leviCivitaConnection (I := I) g) B (γ t) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ))
         (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ)) (fun a => V a t)))| ≤ β) :
-    |totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (LeviCivita (I := I) g) A
+    |totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (leviCivitaConnection (I := I) g) A
         (γ 0) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ 0) (1 : ℝ)) (fun a => V a 0))| ≤
       4 * (√(α * β) + α / ℓ) := by
   classical
@@ -80,20 +80,20 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
     funext a
     refine Fin.cases ?_ (fun b => ?_) a <;> simp [X]
   have hfeq : (fun r => totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-      (LeviCivita (I := I) g) A (γ r) (Fin.cons (W r) (fun a => V a r))) =
+      (leviCivitaConnection (I := I) g) A (γ r) (Fin.cons (W r) (fun a => V a r))) =
       fun r => B (γ r) (fun a => X a r) := by
     funext r
     rw [hXt r, hB]
   have hf : ∀ t ∈ Icc (0 : ℝ) ℓ, HasDerivWithinAt (fun r => A (γ r) (fun a => V a r))
-      (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (LeviCivita (I := I) g) A
+      (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (leviCivitaConnection (I := I) g) A
         (γ t) (Fin.cons (W t) (fun a => V a t))) (Icc 0 ℓ) t := fun t ht =>
     (hasDerivAt_eval_parallel g A γ t (hmd t ht) V (fun a => hV a t ht)
       (fun a => hpar a t ht)).hasDerivWithinAt
   have hf' : ∀ t ∈ Icc (0 : ℝ) ℓ, HasDerivWithinAt
       (fun r => totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-        (LeviCivita (I := I) g) A (γ r) (Fin.cons (W r) (fun a => V a r)))
+        (leviCivitaConnection (I := I) g) A (γ r) (Fin.cons (W r) (fun a => V a r)))
       (totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1)
-        (LeviCivita (I := I) g) B (γ t) (Fin.cons (W t) (Fin.cons (W t) (fun a => V a t))))
+        (leviCivitaConnection (I := I) g) B (γ t) (Fin.cons (W t) (Fin.cons (W t) (fun a => V a t))))
       (Icc 0 ℓ) t := by
     intro t ht
     rw [hfeq]

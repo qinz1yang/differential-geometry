@@ -7,7 +7,12 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoot
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 
@@ -299,7 +304,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
   have hnonnegative := hsec.toNonnegative (I := I)
   have hcurvNonneg : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (V.variation 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (V.variation 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (V.variation 0 t))
           (V.parallelField t)
           (mfderiv 𝓘(ℝ, ℝ) I
             (fun u : ℝ ↦ V.variation 0 u) t (1 : ℝ))
@@ -308,7 +313,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
         (V.parallelField t) := by
     intro t _ht
     have hnonneg : 0 ≤ g.inner (V.variation 0 t) (V.parallelField t : E)
-        ((riemannOp (LeviCivita (I := I) g) (V.variation 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (V.variation 0 t))
           (V.parallelField t : E)
           (mfderiv 𝓘(ℝ, ℝ) I
             (fun u : ℝ ↦ V.variation 0 u) t (1 : ℝ) : E)
@@ -318,7 +323,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
     exact hnonneg.trans_eq (g.symm (V.variation 0 t) _ _)
   have hcurvLower : ∀ t ∈ Set.Icc (L - 1) L,
       kappa ≤ g.inner (V.variation 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (V.variation 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (V.variation 0 t))
           (V.parallelField t)
           (mfderiv 𝓘(ℝ, ℝ) I
             (fun u : ℝ ↦ V.variation 0 u) t (1 : ℝ))

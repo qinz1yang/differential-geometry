@@ -47,18 +47,17 @@ theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
     (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
     (hcontact : f x = h x) (hupper : ∀ᶠ y in 𝓝 x, f y ≤ h y) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x ≤
-      laplacian (I := I) (LeviCivita (I := I) g) g h x := by
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x ≤
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g h x := by
   have hmin : IsLocalMin (fun y => h y - f y) x := by
     filter_upwards [hupper] with y hy
     change h x - f x ≤ h y - f y
     rw [hcontact, sub_self]
     exact sub_nonneg.mpr hy
-  have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) g) g := by
-    simpa only [LeviCivita] using
-      leviCivitaConnection_isMetricCompatible (I := I) g
+  have hmc : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) g) g := by
+    exact leviCivitaConnection_isMetricCompatible (I := I) g
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-    (I := I) (LeviCivita (I := I) g) g hmc hmin
+    (I := I) (leviCivitaConnection (I := I) g) g hmc hmin
     ((hh.sub hf).mdifferentiableAt (by simp))
     (eventually_mdifferentiable_of_smooth (hh.sub hf))
     ((gradientFun_contMDiffAt (I := I) g (hh.sub hf)).mdifferentiableAt (by simp))
@@ -88,7 +87,7 @@ private theorem calabi_tail_laplacian_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ y : M, ∀ w : TangentSpace I y, 0 ≤ ricciTensor (I := I) g y w w)
     {p x : M} {r : ℝ} (tail : CalabiTail (I := I) g hEnorm p x r) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y => tail.initialLength + branchRadius (I := I) g tail.branch y) x ≤
       ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / tail.terminalLength := by
   have hu : 0 < g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
@@ -121,7 +120,7 @@ theorem laplacian_dist_le_of_ricci_nonneg
     (hRic : ∀ y : M, ∀ w : TangentSpace I y, 0 ≤ ricciTensor (I := I) g y w w)
     {p x : M} (hpx : p ≠ x)
     (hd : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => dist p y) x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun y => dist p y) x ≤
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => dist p y) x ≤
       ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / dist p x := by
   have hr : 0 < dist p x := dist_pos.mpr hpx
   have hfin : riemannianEDist I p x ≠ ⊤ := by
@@ -130,7 +129,7 @@ theorem laplacian_dist_le_of_ricci_nonneg
   obtain ⟨v, hexp, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p x hfin
   rw [riemannian_toReal_eq_dist (I := I)] at hlen
   have hbound (s : ℝ) (hs : 0 < s) (hs_half : s ≤ 1 / 2) :
-      laplacian (I := I) (LeviCivita (I := I) g) g (fun y => dist p y) x ≤
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => dist p y) x ≤
         ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / ((1 - s) * dist p x) := by
     obtain ⟨tail, _, hell⟩ := exists_calabiTail_fraction (I := I) g hEnorm v hexp hlen
       hr (riemannian_toReal_eq_dist (I := I) p x).symm s hs hs_half
@@ -176,7 +175,7 @@ theorem intrinsic_ray_support_laplacian_ge
     (hiso : Isometry (fun t : ℝ≥0 => intrinsicGeodesic (I := I) g hEnorm p u t))
     (a s : ℝ) (hs : 0 < s) :
     -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) / s) ≤
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y => a + s - dist y (intrinsicGeodesic (I := I) g hEnorm p u s)) p := by
   have hdist : dist p (intrinsicGeodesic (I := I) g hEnorm p u s) = s := by
     have h := hiso.dist_eq 0 ⟨s, hs.le⟩
@@ -205,7 +204,7 @@ theorem exists_busemann_support_laplacian_gt
     ∃ φ : M → ℝ, ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
       (∀ x, φ x ≤ busemann c x) ∧ φ p = busemann c p ∧
-      -ε < laplacian (I := I) (LeviCivita (I := I) g) g φ p := by
+      -ε < laplacian (I := I) (leviCivitaConnection (I := I) g) g φ p := by
   obtain ⟨u, hu, hiso, _, hsupport⟩ :=
     exists_smooth_intrinsic_coray_support (I := I) g hEnorm c hc p
   let d : ℝ := ((Module.finrank ℝ E - 1 : ℕ) : ℝ)

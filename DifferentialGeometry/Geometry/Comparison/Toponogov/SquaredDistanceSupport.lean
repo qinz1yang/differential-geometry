@@ -15,7 +15,12 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
 public import DifferentialGeometry.Geometry.Curvature.Nonnegative
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 
@@ -225,7 +230,7 @@ theorem exists_squaredDistanceLowerSupport_of_positive
   have hsecond : L * deriv (deriv E) 0 ≤ 2 := by
     have hbound := RadialEndpointVariation.secondVariation_half_energy_le_inv (I := I) D hL (by
       intro t _
-      let R := (Curvature.riemannOp (Connection.LeviCivita (I := I) g) (D.variation 0 t))
+      let R := (Curvature.riemannOp (Connection.leviCivitaConnection (I := I) g) (D.variation 0 t))
         (D.parallelField t)
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => D.variation 0 u) t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => D.variation 0 u) t (1 : ℝ))

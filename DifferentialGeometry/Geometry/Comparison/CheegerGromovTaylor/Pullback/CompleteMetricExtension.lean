@@ -9,7 +9,12 @@ public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
 @[expose] public section
+
+attribute [local instance]
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
 
 set_option autoImplicit false
 
@@ -1806,7 +1811,7 @@ theorem intrinsicExtMetric_riemannOp_inner_le
     let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
     gExt.inner z
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita (I := 𝓘(Real, E)) gExt)
+          (Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E)) gExt)
           z J V V)
         J ≤
       K * gExt.inner z J J * gExt.inner z V V := by
@@ -1844,16 +1849,16 @@ theorem intrinsicExtMetric_riemannOp_inner_le
       simpa only [tangentSpaceModelContinuousLinearEquiv_symm_apply] using hrest
     exact hrest'.symm.trans hcurv'
   have hquad : gPull.inner zU
-      (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita gPull) zU J V V) J ≤
+      (Geometry.Curvature.riemannOp (Geometry.Connection.leviCivitaConnection gPull) zU J V V) J ≤
       K * gPull.inner zU J J * gPull.inner zU V V := by
     simpa only [tangentSpaceModelContinuousLinearEquiv_symm_apply] using!
       intrinsicPull_quad_le g hEnorm p hloc zU hRm J V
   have hinner : gExt.inner z
       (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita gExt) z J V V) J =
+        (Geometry.Connection.leviCivitaConnection gExt) z J V V) J =
       gPull.inner zU
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita gPull) zU J V V) J := by
+          (Geometry.Connection.leviCivitaConnection gPull) zU J V V) J := by
     exact (gExt.symm z _ _).trans
       ((Geometry.Curvature.eq_inner gExt z J V J).symm.trans
         (hcurvEq.trans ((Geometry.Curvature.eq_inner gPull zU J V J).trans
@@ -1961,7 +1966,7 @@ theorem intrinsicExt_not_conj_of_shortLaunch
   have hcurv : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ W : TangentSpace 𝓘(ℝ, E) (γ t),
       gExt.inner (γ t)
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita (I := 𝓘(ℝ, E)) gExt) (γ t) W
+          (Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, E)) gExt) (γ t) W
           (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)
           (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)) W ≤
         (K * L ^ 2) * gExt.inner (γ t) W W := by
@@ -2150,7 +2155,7 @@ theorem intrinsicExt_pair_pos
       ∀ t ∈ Set.Icc (0 : Real) 1,
         gExt.inner (γ t)
             (Geometry.Curvature.riemannOp
-              (Geometry.Connection.LeviCivita
+              (Geometry.Connection.leviCivitaConnection
                 (I := 𝓘(Real, E)) gExt)
               (γ t) (J t)
               (Variation.curveVelocity (I := 𝓘(Real, E)) γ t)

@@ -538,7 +538,7 @@ theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
       (F i) (F j) = if i = j then 1 else 0)
     (hFperp : ∀ i, g.inner (intrinsicGeodesic (I := I) g hEnorm p u 1)
       (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm p u) 1) (F i) = 0) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (branchRadius (I := I) g B)
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p u 1) =
       ∑ i, hessFun (I := I) g (branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p u 1) (F i) (F i) := by
@@ -563,7 +563,7 @@ theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     simpa only [Matrix.of_apply, Matrix.one_apply] using hFON i j
   have hlap := lap_eq_hess_on
     (I := I) g hUopen hrU hqU'
-  rw [hlap]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g, hlap]
   dsimp only at hsplit
   rw [hradial, mul_zero, zero_add, hGram, inv_one, Matrix.one_mul] at hsplit
   simpa only [Matrix.trace, Matrix.diag, Matrix.of_apply, Hess, hessTensorAt_apply] using hsplit
@@ -605,7 +605,7 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     (φ : Real → Real) (hφ : ContDiff Real ∞ φ)
     (hφ0 : φ 0 = 0) (hφL : φ L = 1) :
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (branchRadius (I := I) g B) (γ L) ≤
       ∫ t in (0 : Real)..L,
         ((Module.finrank Real E - 1 : Real) * deriv φ t ^ 2 -
@@ -644,7 +644,7 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     positivity
   have htrace := branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (I := I) g hEnorm p (L • u) B hsrc huL F' hFON' hFperp'
-  change laplacian (I := I) (LeviCivita (I := I) g) g (branchRadius (I := I) g B) (γL 1) =
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g (branchRadius (I := I) g B) (γL 1) =
     ∑ i, hessFun (I := I) g (branchRadius (I := I) g B) (γL 1) (F' i) (F' i) at htrace
   dsimp only [F'] at htrace
   rw [hq] at htrace
@@ -673,7 +673,7 @@ theorem branchLap_le_ricci_integral_of_minimizing
     (φ : Real → Real) (hφ : ContDiff Real ∞ φ)
     (hφ0 : φ 0 = 0) (hφL : φ L = 1) :
     let γ := intrinsicGeodesic (I := I) g hEnorm p u
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (branchRadius (I := I) g B) (γ L) ≤
       ∫ t in (0 : Real)..L,
         ((Module.finrank Real E - 1 : Real) * deriv φ t ^ 2 -

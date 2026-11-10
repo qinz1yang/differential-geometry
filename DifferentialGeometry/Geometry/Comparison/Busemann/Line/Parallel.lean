@@ -34,7 +34,7 @@ theorem IsMinimizingLine.covariantDerivative_gradFun_busemann_eq_zero
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (x : M) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
       (fun y : M ↦ gradFun (I := I) g (busemann (I := I) γ) y) x = 0 := by
   have hb := hγ.busemann_contMDiff (I := I) hEnorm hd hRic
   apply covariantDerivative_gradFun_eq_zero_of_harmonic_of_locally_constant_norm g hb x

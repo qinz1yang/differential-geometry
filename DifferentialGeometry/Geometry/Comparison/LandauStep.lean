@@ -53,9 +53,9 @@ theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRi
     (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 1))
     (C : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s + 2))
     (hB : ∀ x, B x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-      (LeviCivita (I := I) g) A x)
+      (leviCivitaConnection (I := I) g) A x)
     (hC : ∀ x, C x = totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1)
-      (LeviCivita (I := I) g) B x)
+      (leviCivitaConnection (I := I) g) B x)
     (K K' : Set M) {ℓ α β : ℝ} (hℓ : 0 < ℓ)
     (hgeo : ∀ x ∈ K, ∀ e : Fin (Module.finrank ℝ E) → TangentSpace I x,
       (∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) →
@@ -89,7 +89,7 @@ theorem norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le {s : ℕ} (g : SmoothRi
       have hW : ∀ t ∈ Icc 0 ℓ, (mfderiv 𝓘(ℝ, ℝ) I γ t) (1 : ℝ) = P a t := fun t ht =>
         (hPd t ht).2.2.2.2.2.2
       have hcomp : component0S (I := I) b (B (γ 0)) slots =
-          totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (LeviCivita (I := I) g) A
+          totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (leviCivitaConnection (I := I) g) A
             (γ 0) (Fin.cons ((mfderiv 𝓘(ℝ, ℝ) I γ 0) (1 : ℝ)) (fun k => V k 0)) := by
         rw [← hB]
         unfold component0S

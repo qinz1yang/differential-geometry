@@ -151,7 +151,7 @@ theorem branchLap_eq_mean
       intrinsicGeodesic (I := I) g hEnorm p u
     let V := fun i =>
       intrinsicJacobi (I := I) g hEnorm p u (v i)
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (branchRadius (I := I) g B) (γ 1)
       =
         curveMean (I := I) g γ V 1 /
@@ -227,7 +227,7 @@ theorem branchLap_eq_mean
     ring
   have hlap :=
     lap_eq_hess_on (I := I) g hUopen hrU hqU'
-  rw [hlap]
+  rw [← LeviCivita_eq_leviCivitaConnection (I := I) g, hlap]
   change metricTracePair0SAt (I := I) g Hess = _
   simpa only [G, A, hradial, mul_zero, zero_add, hmean] using hsplit
 
@@ -335,7 +335,7 @@ theorem radialLap_eq_mean
     let γ := radialCurve (I := I) g p x
     let V := fun i =>
       radialJacobiField (I := I) g p x (v i)
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (branchRadius (I := I) g B) (γ t)
       =
         curveMean (I := I) g γ V t /
@@ -482,7 +482,7 @@ theorem radialLap_eq_mean
       metric_smul_right (I := I) g p t x (v i),
       hperp i, mul_zero, mul_zero]
   have hbranch :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (branchRadius (I := I) g B) (γT 1)
         =
           curveMean (I := I) g γT VT 1 /
@@ -513,7 +513,7 @@ theorem radialLap_eq_mean
     rw [hinnerT, Real.sqrt_mul (sq_nonneg t),
       Real.sqrt_sq_eq_abs, abs_of_pos ht]
   change
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (branchRadius (I := I) g B) (γR t) =
       curveMean (I := I) g γR VR t /
         Real.sqrt (g.inner p x x)

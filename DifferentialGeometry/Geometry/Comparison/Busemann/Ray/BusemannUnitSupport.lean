@@ -36,7 +36,7 @@ private theorem smooth_calabi_unit_upper_support_of_complete_metric
       IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ rho U ∧
       rho x = (riemannianEDistOf g O x).toReal ∧
       (∀ᶠ y in 𝓝 x, (riemannianEDistOf g O y).toReal ≤ rho y) ∧
-      laplacian (LeviCivita g) g rho x ≤
+      laplacian (leviCivitaConnection g) g rho x ≤
         2 * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / (riemannianEDistOf g O x).toReal ∧
       g.inner x (gradientFun g rho x) (gradientFun g rho x) = 1 := by
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -89,7 +89,7 @@ theorem busemannFunction_exists_smooth_unit_upper_support
     ∃ (phi : M → ℝ) (U : Set M),
       IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ phi U ∧ phi x = b x ∧
       (∀ y ∈ U, b y ≤ phi y) ∧
-      laplacian (LeviCivita g) g phi x ≤ epsilon ∧
+      laplacian (leviCivitaConnection g) g phi x ≤ epsilon ∧
       g.inner x (gradientFun g phi x) (gradientFun g phi x) = 1 := by
   let b : M → ℝ := fun y ↦ ⨅ t : ℝ, (riemannianEDistOf g y (gamma t)).toReal - t
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -176,8 +176,8 @@ theorem busemannFunction_exists_smooth_unit_upper_support
   · intro y hy
     exact hVsub hy.2
   · have hgrad := gradientFun_mdiffOn g hUopen hrho hxU
-    change laplacian (LeviCivita g) g (fun y ↦ (b x - R) + rho y) x ≤ epsilon
-    rw [laplacian_add_const (LeviCivita g) g (b x - R) hdiff hgrad]
+    change laplacian (leviCivitaConnection g) g (fun y ↦ (b x - R) + rho y) x ≤ epsilon
+    rw [laplacian_add_const (leviCivitaConnection g) g (b x - R) hdiff hgrad]
     exact hlap.trans herror
   · rw [hphiGrad]
     exact hunit

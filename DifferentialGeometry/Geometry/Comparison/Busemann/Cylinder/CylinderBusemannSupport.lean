@@ -50,7 +50,7 @@ theorem exists_opposite_busemann_sum_upper_supports_on_cylinder
         ∃ (U : Set CylinderBusemannSupport.Cyl3) (phi : CylinderBusemannSupport.Cyl3 → ℝ),
           IsOpen U ∧ x ∈ U ∧ ContMDiffOn CylinderBusemannSupport.ICyl3 𝓘(ℝ, ℝ) ∞ phi U ∧
           phi x = u x ∧ (∀ y ∈ U, u y ≤ phi y) ∧
-          laplacian (LeviCivita g) g phi x ≤ epsilon := by
+          laplacian (leviCivitaConnection g) g phi x ≤ epsilon := by
   have hsphereConnected : IsConnected
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
     apply isConnected_sphere _ _ (by norm_num)
@@ -110,7 +110,7 @@ theorem exists_opposite_busemann_sum_upper_supports_on_cylinder
       have hgp := gradientFun_mdiffOn g hU hpU hxU
       have hgm := gradientFun_mdiffOn g hU hmU hxU
       rw [DifferentialGeometry.Geometry.Operator.laplacian_add_of_local_regularity
-        (LeviCivita g) g phip phim x hdp hdm hgp hgm]
+        (leviCivitaConnection g) g phip phim x hdp hdm hgp hgm]
       linarith only [hlapp, hlapm]
 
 end DifferentialGeometry.Geometry.Metric

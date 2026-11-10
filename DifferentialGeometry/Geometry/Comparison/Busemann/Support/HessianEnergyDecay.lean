@@ -39,7 +39,7 @@ theorem lineDistanceSupport_laplacian_nonpos
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1)
     (hiso : Isometry (intrinsicGeodesic (I := I) g hEnorm p u)) (s R : ℝ) (hsR : s < R) :
     let eta := intrinsicGeodesic (I := I) g hEnorm p u
-    laplacian (I := I) (LeviCivita (I := I) g) g (lineDistanceSupport eta R) (eta s) ≤ 0 := by
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (lineDistanceSupport eta R) (eta s) ≤ 0 := by
   classical
   let eta := intrinsicGeodesic (I := I) g hEnorm p u
   obtain ⟨L, _, hL, _, htrace⟩ :=
@@ -64,7 +64,7 @@ theorem tendsto_lineDistanceSupport_laplacian_zero
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1)
     (hiso : Isometry (intrinsicGeodesic (I := I) g hEnorm p u)) (s : ℝ) :
     let eta := intrinsicGeodesic (I := I) g hEnorm p u
-    Tendsto (fun R => laplacian (I := I) (LeviCivita (I := I) g) g
+    Tendsto (fun R => laplacian (I := I) (leviCivitaConnection (I := I) g) g
       (lineDistanceSupport eta R) (eta s)) atTop (𝓝 0) := by
   have hden : Tendsto (fun R : ℝ => R - s) atTop atTop := by
     refine tendsto_atTop.mpr fun b => ?_
