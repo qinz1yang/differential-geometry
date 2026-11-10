@@ -18,6 +18,8 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -38,7 +40,7 @@ theorem secondVariation_curveEnergy_geodesicEndpoints
     h0, h1, map_zero, zero_apply, add_zero, sub_zero] using h
 
 def centralCurvatureDensity (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (t : ℝ) : ℝ :=
-  g.inner (f 0 t) (riemannOp (LeviCivita (I := I) g) (f 0 t)
+  g.inner (f 0 t) (riemannOp (leviCivitaConnection (I := I) g) (f 0 t)
     (centralVariationField (I := I) f t) (centralVelocity (I := I) f t)
     (centralVelocity (I := I) f t)) (centralVariationField (I := I) f t)
 

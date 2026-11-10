@@ -26,6 +26,8 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -33,6 +35,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 private lemma real_inner_mul (a b : ℝ) : inner ℝ a b = b * a := by
@@ -133,7 +136,7 @@ def perpCurvOp (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (fun i j =>
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
@@ -149,7 +152,7 @@ theorem perpCurvOp_apply
     perpCurvOp (I := I) g γ F t y i =
       ∑ j, g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
@@ -217,7 +220,7 @@ theorem perpCurv_smooth
       TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t) →L[ℝ]
       TangentSpace I (γ t) := fun t =>
     DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
   have hR0 : ContMDiff 𝓘(ℝ, ℝ)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) ∞
       (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
@@ -411,7 +414,7 @@ theorem perpCurv_coeff
     (i : ι) :
     g.inner (γ t) (F i t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (Y t) (curveVelocity (I := I) γ t)
           (curveVelocity (I := I) γ t)) =
@@ -434,7 +437,7 @@ theorem perpCurv_coeff
   have hcurv := congrArg
     (fun Z : TangentSpace I (γ t) =>
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (γ t))
         Z (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
     hYexp
@@ -448,7 +451,7 @@ theorem perpCurv_coeff
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [g.symm (γ t) (F i t)
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (γ t))
       (F j t) (curveVelocity (I := I) γ t)
       (curveVelocity (I := I) γ t))]
@@ -628,7 +631,7 @@ theorem perpCurv_inner
     inner ℝ (perpCurvOp (I := I) g γ F t y) z =
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (∑ j, y j • F j t)
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
@@ -654,13 +657,15 @@ theorem perpCurv_symm
     inner ℝ (perpCurvOp (I := I) g γ F t y) z =
       inner ℝ y (perpCurvOp (I := I) g γ F t z) := by
   rw [perpCurv_inner (I := I) g γ F y z t]
-  rw [DifferentialGeometry.Geometry.Curvature.riemannOp_diag_symm
+  have hsymm := DifferentialGeometry.Geometry.Curvature.riemannOp_diag_symm
     (I := I) g (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
-    (∑ j, y j • F j t) (∑ i, z i • F i t)]
+    (∑ j, y j • F j t) (∑ i, z i • F i t)
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hsymm
+  rw [hsymm]
   rw [g.symm (γ t)
     (∑ j, y j • F j t)
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (γ t))
       (∑ i, z i • F i t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
@@ -685,8 +690,8 @@ theorem perpLift_integrand
         (fun s => perpFrameLift (I := I) F z s) t =
       DifferentialGeometry.Analysis.ODE.indexIntegrand
         (perpCurvOp (I := I) g γ F) y (deriv y) z (deriv z) t := by
-  simp only [indexFormIntegrand,
-    DifferentialGeometry.Analysis.ODE.indexIntegrand]
+  delta indexFormIntegrand
+  simp only [DifferentialGeometry.Analysis.ODE.indexIntegrand]
   rw [perpLift_covDeriv (I := I) g γ F y t hy hFdiff hpar,
     perpLift_covDeriv (I := I) g γ F z t hz hFdiff hpar]
   simp only [perpFrameLift]

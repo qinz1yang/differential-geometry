@@ -21,6 +21,8 @@ namespace Variation
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H]
@@ -177,7 +179,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (D.variation 0 t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := I) g) (D.variation 0 t))
           (D.parallelField t)
           (mfderiv 𝓘(ℝ, ℝ) I

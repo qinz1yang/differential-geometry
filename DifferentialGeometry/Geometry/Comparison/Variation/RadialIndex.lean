@@ -20,6 +20,8 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -40,7 +42,7 @@ lemma indexFormIntegrand_radial_parallel_eq
         (fun u : ℝ => (u / L) • V u) t =
       (1 / L) ^ 2 - (t / L) ^ 2 *
         g.inner (γ t)
-          ((riemannOp (LeviCivita (I := I) g) (γ t))
+          ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
             (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
             (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
           (V t) := by
@@ -67,7 +69,7 @@ lemma indexFormIntegrand_eq_of_radial_data
     indexFormIntegrand (I := I) g γ W W t =
       (1 / L) ^ 2 - (t / L) ^ 2 *
         g.inner (γ t)
-          ((riemannOp (LeviCivita (I := I) g) (γ t))
+          ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
             (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
             (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
           (V t) := by
@@ -90,7 +92,7 @@ theorem indexForm_radial_parallel_le_inv
       g.inner (γ t) (V t) (V t) = 1)
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (γ t)
-        ((riemannOp (LeviCivita (I := I) g) (γ t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
           (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
         (V t))
@@ -115,7 +117,7 @@ theorem indexForm_radial_parallel_le_inv
         (hVdiff t ht) (hVparallel t ht) (hVunit t ht)]
       have hnonneg : 0 ≤ (t / L) ^ 2 *
           g.inner (γ t)
-            ((riemannOp (LeviCivita (I := I) g) (γ t))
+            ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
               (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
             (V t) := mul_nonneg (sq_nonneg _) (hcurv t ht)
@@ -137,7 +139,7 @@ theorem indexForm_le_inv_of_radial_data
       g.inner (γ t) (V t) (V t) = 1)
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (γ t)
-        ((riemannOp (LeviCivita (I := I) g) (γ t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
           (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
         (V t))
@@ -156,7 +158,7 @@ theorem indexForm_le_inv_of_radial_data
         (hW t ht) (hWcov t ht) (hVunit t ht)]
       have hnonneg : 0 ≤ (t / L) ^ 2 *
           g.inner (γ t)
-            ((riemannOp (LeviCivita (I := I) g) (γ t))
+            ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
               (V t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
             (V t) := mul_nonneg (sq_nonneg _) (hcurv t ht)
@@ -182,7 +184,7 @@ theorem centralVariation_indexForm_le_inv_of_radial_parallel
       g.inner (f 0 t) (V t) (V t) = 1)
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (f 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (V t)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
@@ -220,7 +222,7 @@ theorem centralVariation_indexForm_le_inv_of_radial_data
       g.inner (f 0 t) (V t) (V t) = 1)
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (f 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (V t)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
@@ -263,7 +265,7 @@ theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_parallel
       g.inner (f 0 t) (V t) (V t) = 1)
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (f 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (V t)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))
@@ -300,7 +302,7 @@ theorem secondVariation_half_curveEnergy_deriv_le_inv_of_radial_data
       g.inner (f 0 t) (V t) (V t) = 1)
     (hcurv : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (f 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (V t)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)))

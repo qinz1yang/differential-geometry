@@ -26,6 +26,8 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -75,7 +77,7 @@ def indexFormIntegrand
   let gammaPrime : TangentSpace I (γ t) := mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)
   let riem : TangentSpace I (γ t) :=
     (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := I) g) (γ t))
       (V t) gammaPrime gammaPrime
   g.inner (γ t) nablaV nablaW - g.inner (γ t) riem (W t)
@@ -131,7 +133,7 @@ theorem riemannOp_along_curve_continuousOn
       (fun t : ℝ => (TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (v t) (w t) (z t)) : TangentBundle I M)) s :=
   ((((DifferentialGeometry.Geometry.Curvature.riemannOp_section_continuous
     (I := I) g).comp_continuousOn hγ).clm_bundle_apply hv).clm_bundle_apply
@@ -402,7 +404,7 @@ theorem second_variation_of_arcLength_eq_indexForm
             covDerivAlong (I := I) g γ Asec t with hBsecdef
           set Rsec : ∀ t : ℝ, TangentSpace I (γ t) := fun t : ℝ =>
             (DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
               (V t) (γ' t) (V t) with hRsecdef
           have hcurv : ∀ t : ℝ, W2 t = Bsec t + Rsec t := by
             intro t
@@ -449,7 +451,7 @@ theorem second_variation_of_arcLength_eq_indexForm
               rw [show (fun w : ℝ => f 0 w) = γ from hfγ]; rfl
             have hfoot : f 0 t = γ t := hfc t
             have hR : (DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (f 0 t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (f 0 t))
                   (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ))
                   (mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ))
                   (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ)) = Rsec t := by
@@ -460,21 +462,22 @@ theorem second_variation_of_arcLength_eq_indexForm
             rw [← hcomm]; abel
           have hskew : ∀ t : ℝ, g.inner (γ t) (Rsec t) (γ' t)
               = - g.inner (γ t) ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                   (V t) (γ' t) (γ' t)) (V t) := by
             intro t
             have hsk := DifferentialGeometry.Geometry.Curvature.riemannOp_metric_skew
               (I := I) g (γ t) (V t) (γ' t) (V t) (γ' t)
+            simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hsk
             change g.inner (γ t) (Rsec t) (γ' t)
               = - g.inner (γ t) ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                   (V t) (γ' t) (γ' t)) (V t)
             rw [hRsecdef]
             have hsymm : g.inner (γ t) (V t) ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                   (V t) (γ' t) (γ' t))
                 = g.inner (γ t) ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                   (V t) (γ' t) (γ' t)) (V t) := g.symm (γ t) _ _
             rw [hsymm] at hsk
             linarith only [hsk]
@@ -521,7 +524,7 @@ theorem second_variation_of_arcLength_eq_indexForm
                 = g.inner (γ t) (covDerivAlong (I := I) g γ V t) (covDerivAlong (I := I) g γ V t)
                   - g.inner (γ t)
                     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                       (V t) (γ' t) (γ' t)) (V t) := rfl
             rw [hIFI, hWexp, hskew t]
             rw [hVsecfun, sub_eq_add_neg]
@@ -566,14 +569,14 @@ theorem second_variation_of_arcLength_eq_indexForm
               (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
                 (γ t)
                 ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                   (V t) (γ' t) (γ' t)) : TangentBundle I M)) (Set.Icc 0 L) :=
             riemannOp_along_curve_continuousOn (I := I) g
               hγ_C1On.continuousOn hV_total hγ'_total hγ'_total
           have hRcurv_cont : ContinuousOn
               (fun t : ℝ => g.inner (γ t)
                 ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                   (V t) (γ' t) (γ' t)) (V t)) (Set.Icc 0 L) :=
             continuousOn_g_inner_along_curve (I := I) (M := M) g hRsec_total hV_total
           have hindexFormIntegrand_continuousOn :
@@ -583,7 +586,7 @@ theorem second_variation_of_arcLength_eq_indexForm
                     (covDerivAlong (I := I) g γ V t)
                   - g.inner (γ t)
                     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+                      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
                       (V t) (γ' t) (γ' t)) (V t)) := rfl
             rw [heq]
             refine ContinuousOn.sub ?_ hRcurv_cont
@@ -737,7 +740,7 @@ theorem indexFormIntegrand_intervalIntegrable
         (E := (TangentSpace I : M → Type _))
         (γ t)
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
           ((e i).toFun t)
           (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ))
           (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ)))))
@@ -747,7 +750,7 @@ theorem indexFormIntegrand_intervalIntegrable
   have hB : ContinuousOn
       (fun t : ℝ => g.inner (γ t)
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
           ((e i).toFun t)
           (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ))
           (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ)))
@@ -759,7 +762,7 @@ theorem indexFormIntegrand_intervalIntegrable
         (deriv c t * deriv c t) * g.inner (γ t) ((e i).toFun t) ((e i).toFun t)
         - (c t * c t) * g.inner (γ t)
             (DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
               ((e i).toFun t)
               (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ))
               (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ)))
@@ -781,7 +784,7 @@ theorem indexFormIntegrand_intervalIntegrable
   change (deriv c t * deriv c t) * g.inner (γ t) ((e i).toFun t) ((e i).toFun t)
       - (c t * c t) * g.inner (γ t)
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
             ((e i).toFun t)
             (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ))
             (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) L) t (1 : ℝ)))
@@ -809,24 +812,24 @@ theorem indexFormIntegrand_intervalIntegrable
     exact key ((e i).toFun t) (deriv c t)
   have hfac2 : g.inner (γ t)
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
         (c t • (e i).toFun t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
       (c t • (e i).toFun t)
       = (c t * c t) * g.inner (γ t)
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
             ((e i).toFun t)
             (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
           ((e i).toFun t) := by
     have key : ∀ (x w : TangentSpace I (γ t)) (a : ℝ),
         g.inner (γ t)
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
             (a • x) w w) (a • x)
           = (a * a) * g.inner (γ t)
               (DifferentialGeometry.Geometry.Curvature.riemannOp
-                (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
                 x w w) x := by
       intro x w a
       simp only [map_smul, smul_apply, smul_eq_mul]

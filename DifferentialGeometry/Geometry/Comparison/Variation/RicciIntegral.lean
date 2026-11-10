@@ -29,6 +29,8 @@ open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 
 universe u uE uH
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -88,7 +90,7 @@ private theorem weight_integrable
   have hRiem : ContinuousOn
       (fun t : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (gamma t)
-          (riemannOp (LeviCivita (I := I) g) (gamma t) ((e i).toFun t)
+          (riemannOp (leviCivitaConnection (I := I) g) (gamma t) ((e i).toFun t)
             (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1)
             (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1))))
       (Icc 0 L) :=
@@ -96,7 +98,7 @@ private theorem weight_integrable
       heTotal hVel hVel
   have hB : ContinuousOn
       (fun t : Real ↦ g.inner (gamma t)
-        (riemannOp (LeviCivita (I := I) g) (gamma t) ((e i).toFun t)
+        (riemannOp (leviCivitaConnection (I := I) g) (gamma t) ((e i).toFun t)
           (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1)
           (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1))
         ((e i).toFun t)) (Icc 0 L) :=
@@ -106,7 +108,7 @@ private theorem weight_integrable
         (deriv c t * deriv c t) *
             g.inner (gamma t) ((e i).toFun t) ((e i).toFun t) -
           (c t * c t) * g.inner (gamma t)
-            (riemannOp (LeviCivita (I := I) g) (gamma t) ((e i).toFun t)
+            (riemannOp (leviCivitaConnection (I := I) g) (gamma t) ((e i).toFun t)
               (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1)
               (mfderivWithin 𝓘(Real, Real) I gamma (Icc (0 : Real) L) t 1))
             ((e i).toFun t)) volume 0 L := by
@@ -132,7 +134,7 @@ private theorem weight_integrable
   simp only [SectionAlongCurve.smulFun_toFun]
   rw [hnabla]
   let B : E →L[Real] E →L[Real] Real := g.inner (gamma t)
-  let R : E →L[Real] E →L[Real] E →L[Real] E := riemannOp (LeviCivita (I := I) g) (gamma t)
+  let R : E →L[Real] E →L[Real] E →L[Real] E := riemannOp (leviCivitaConnection (I := I) g) (gamma t)
   let w : E := (e i).toFun t
   let v : E := mfderiv 𝓘(Real, Real) I gamma t 1
   change (deriv c t * deriv c t) * B w w - (c t * c t) * B (R w v v) w =
@@ -194,7 +196,7 @@ private theorem sum_index_weight
           (SectionAlongCurve.smulFun c (e i)).toFun t =
         deriv c t ^ 2 - c t ^ 2 *
           g.inner (gamma t)
-            (riemannOp (LeviCivita (I := I) g) (gamma t)
+            (riemannOp (leviCivitaConnection (I := I) g) (gamma t)
               ((e i).toFun t) (uPrime t) (uPrime t)) ((e i).toFun t) := by
     unfold indexFormIntegrand
     simp only [SectionAlongCurve.smulFun_toFun]
@@ -203,7 +205,7 @@ private theorem sum_index_weight
     rw [hnabla i]
     rw [hvel]
     let B : E →L[Real] E →L[Real] Real := g.inner (gamma t)
-    let R : E →L[Real] E →L[Real] E →L[Real] E := riemannOp (LeviCivita (I := I) g) (gamma t)
+    let R : E →L[Real] E →L[Real] E →L[Real] E := riemannOp (leviCivitaConnection (I := I) g) (gamma t)
     let w : E := (e i).toFun t
     let v : E := uPrime t
     change B (deriv c t • w) (deriv c t • w) - B (R (c t • w) v v) (c t • w) =
@@ -216,7 +218,7 @@ private theorem sum_index_weight
   have htrace :
       (∑ i : Fin (Module.finrank Real E - 1),
         g.inner (gamma t)
-          (riemannOp (LeviCivita (I := I) g) (gamma t)
+          (riemannOp (leviCivitaConnection (I := I) g) (gamma t)
             ((e i).toFun t) (uPrime t) (uPrime t)) ((e i).toFun t)) =
         ricciTensor (I := I) g (gamma t) (uPrime t) (uPrime t) :=
     ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
@@ -587,7 +589,7 @@ theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0)
     (hPerp : ∀ i, g.inner x (e i) X = 0) :
     (∑ i : Fin (Module.finrank Real E - 1),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) X X) (e i)) =
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) X X) (e i)) =
       ricciTensor (I := I) g x X X := by
   classical
   have hn_pos : 0 < Module.finrank Real E := Nat.pos_of_ne_zero (NeZero.ne _)
@@ -684,20 +686,21 @@ theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
           change k.val + 1 = l.val + 1 at hval
           omega
   rw [ricciTensor_eq_orthonormal_trace (I := I) g x X X B hB_orth]
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   have hsum_split :
       ∑ i : Fin (Module.finrank Real E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) X X) (B i) =
-        g.inner x (riemannOp (LeviCivita (I := I) g) x X X X) X +
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x X X X) X +
           ∑ i : Fin (Module.finrank Real E - 1),
-            g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) X X) (e i) := by
+            g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) X X) (e i) := by
     have heq_sum :
         ∑ i : Fin (Module.finrank Real E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) X X) (B i) =
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =
         ∑ j : Fin (Module.finrank Real E - 1 + 1),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B (finCongr hn_eq j)) X X)
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B (finCongr hn_eq j)) X X)
             (B (finCongr hn_eq j)) :=
       (Equiv.sum_comp (finCongr hn_eq)
-        (fun i => g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) X X) (B i))).symm
+        (fun i => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i))).symm
     rw [heq_sum]
     rw [Fin.sum_univ_succ]
     have h0 : (finCongr hn_eq (0 : Fin (Module.finrank Real E - 1 + 1)) :
@@ -706,7 +709,7 @@ theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
       rfl
     rw [h0, hB_zero]
     refine congrArg (fun s : Real =>
-        g.inner x (riemannOp (LeviCivita (I := I) g) x X X X) X + s)
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x X X X) X + s)
       (Finset.sum_congr rfl ?_)
     intro i _
     have heq : finCongr hn_eq i.succ = sigma i := by
@@ -714,13 +717,13 @@ theorem ricci_eq_sum_sectional_curvature_of_orthonormal_perp_frame
       rfl
     rw [heq, hB_succ]
   rw [hsum_split]
-  have hR_self : riemannOp (LeviCivita (I := I) g) x X X X = 0 := by
-    have h := riemannOp_swap (LeviCivita (I := I) g) x X X X
-    have hsum : riemannOp (LeviCivita (I := I) g) x X X X +
-        riemannOp (LeviCivita (I := I) g) x X X X = 0 := by
+  have hR_self : riemannOp (leviCivitaConnection (I := I) g) x X X X = 0 := by
+    have h := riemannOp_swap (leviCivitaConnection (I := I) g) x X X X
+    have hsum : riemannOp (leviCivitaConnection (I := I) g) x X X X +
+        riemannOp (leviCivitaConnection (I := I) g) x X X X = 0 := by
       rw [eq_neg_iff_add_eq_zero] at h
       exact h
-    have h_two : (2 : Real) • riemannOp (LeviCivita (I := I) g) x X X X = 0 := by
+    have h_two : (2 : Real) • riemannOp (leviCivitaConnection (I := I) g) x X X X = 0 := by
       rw [two_smul]
       exact hsum
     rcases smul_eq_zero.mp h_two with h2_zero | hv_zero
@@ -762,7 +765,7 @@ theorem sum_indexIntegrand_eq_weighted_ricci
           (w • EuclideanSpace.single i (1 : Real)))
         (w • EuclideanSpace.single i (1 : Real)) =
       w ^ 2 * g.inner (gamma t)
-        ((riemannOp (LeviCivita (I := I) g) (gamma t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (gamma t))
           (F i t)
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))

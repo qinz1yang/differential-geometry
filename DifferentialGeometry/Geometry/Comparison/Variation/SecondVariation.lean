@@ -22,6 +22,8 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Operator
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -169,7 +171,7 @@ lemma secondVariationVelocity_eq
     secondVariationVelocity (I := I) g f t =
       covDerivAlong (I := I) g (fun u : ℝ => f 0 u)
           (fun u : ℝ => centralVariationAcceleration (I := I) g f u) t
-        + (riemannOp (LeviCivita (I := I) g) (f 0 t))
+        + (riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (centralVariationField (I := I) f t)
           (centralVelocity (I := I) f t)
           (centralVariationField (I := I) f t) := by
@@ -184,7 +186,7 @@ lemma secondVariationVelocity_eq
   set B : ∀ u : ℝ, TangentSpace I (f 0 u) := fun u : ℝ =>
     covDerivAlong (I := I) g (fun v : ℝ => f 0 v) A u with hB
   set R : TangentSpace I (f 0 t) :=
-    (riemannOp (LeviCivita (I := I) g) (f 0 t))
+    (riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
       (centralVariationField (I := I) f t)
       (centralVelocity (I := I) f t)
       (centralVariationField (I := I) f t) with hR
@@ -224,7 +226,7 @@ lemma secondVariationVelocity_eq
           (fun s : ℝ => velS s v) 0) t = B t := by
     rw [hB, hA]
   have hcurvature :
-      (riemannOp (LeviCivita (I := I) g) (f 0 t))
+      (riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ)) = R := by
@@ -260,17 +262,18 @@ lemma secondEnergyDensity_zero_div_two_eq_indexFormIntegrand_add
     (centralVelocity (I := I) f t)
   have hsymm :
       g.inner (f 0 t) (centralVariationField (I := I) f t)
-          ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+          ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
             (centralVariationField (I := I) f t)
             (centralVelocity (I := I) f t)
             (centralVelocity (I := I) f t)) =
         g.inner (f 0 t)
-          ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+          ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
             (centralVariationField (I := I) f t)
             (centralVelocity (I := I) f t)
             (centralVelocity (I := I) f t))
           (centralVariationField (I := I) f t) :=
     g.symm (f 0 t) _ _
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hskew
   rw [hsymm] at hskew
   change
     g.inner (f 0 t)
@@ -278,7 +281,7 @@ lemma secondEnergyDensity_zero_div_two_eq_indexFormIntegrand_add
           (fun u : ℝ => centralVariationAcceleration (I := I) g f u) t)
         (centralVelocity (I := I) f t)
       + g.inner (f 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (centralVariationField (I := I) f t)
           (centralVelocity (I := I) f t)
           (centralVariationField (I := I) f t))
@@ -294,7 +297,7 @@ lemma secondEnergyDensity_zero_div_two_eq_indexFormIntegrand_add
         (covDerivAlong (I := I) g (fun u : ℝ => f 0 u)
           (fun u : ℝ => centralVariationField (I := I) f u) t)
       - g.inner (f 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (f 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (f 0 t))
           (centralVariationField (I := I) f t)
           (centralVelocity (I := I) f t)
           (centralVelocity (I := I) f t))
@@ -416,14 +419,14 @@ lemma centralVariation_indexFormIntegrand_continuousOn
   have hRTotal : ContinuousOn
       (fun t : ℝ => (TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) (γ t)
-        ((riemannOp (LeviCivita (I := I) g) (γ t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
           (V t) (T t) (T t)) : TangentBundle I M))
       (Set.Icc 0 L) :=
     riemannOp_along_curve_continuousOn (I := I) g
       hγC1On.continuousOn hVTotal hTTotal hTTotal
   have hCurvature : ContinuousOn
       (fun t : ℝ => g.inner (γ t)
-        ((riemannOp (LeviCivita (I := I) g) (γ t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
           (V t) (T t) (T t)) (V t)) (Set.Icc 0 L) :=
     continuousOn_g_inner_along_curve (I := I) (M := M) g hRTotal hVTotal
   change ContinuousOn
@@ -431,7 +434,7 @@ lemma centralVariation_indexFormIntegrand_continuousOn
         (covDerivAlong (I := I) g γ V t)
         (covDerivAlong (I := I) g γ V t)
       - g.inner (γ t)
-        ((riemannOp (LeviCivita (I := I) g) (γ t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (γ t))
           (V t) (T t) (T t)) (V t)) (Set.Icc 0 L)
   exact hnablaVSq.sub hCurvature
 

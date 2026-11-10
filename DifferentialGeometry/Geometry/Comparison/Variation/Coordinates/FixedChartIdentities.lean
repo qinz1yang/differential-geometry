@@ -23,6 +23,15 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
+local instance leviCivitaConnection_isContMDiff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] (g : SmoothRiemannianMetric I M) :
+    CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
+  DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -1145,7 +1154,7 @@ theorem chartCovDerivAlong_commutator_eq_riemannOp_on_variation
           (fun u : ℝ => Y u v) s) t
     = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f s t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
             (I := I) g) (f s t))
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f s t)).symm
             (fderiv ℝ (fun u : ℝ => extChartAt I (f s t) (f u t)) s (1 : ℝ)))
@@ -1159,6 +1168,7 @@ theorem chartCovDerivAlong_commutator_eq_riemannOp_on_variation
       (I := I) g (f s t)
       (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
         (I := I) g (f s t))]
+  simp only [LeviCivita_eq_leviCivitaConnection]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem mixed_partialFderivWithin_comm (Φ : ℝ × ℝ → E) (x t : ℝ) {J : Set ℝ}

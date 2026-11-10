@@ -21,6 +21,8 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -37,7 +39,7 @@ private theorem sum_sectional_curvature_eq_ricciTensor
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0)
     (hPerp : ∀ i, g.inner x (e i) X = 0) :
     (∑ i : Fin (Module.finrank ℝ E - 1),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) X X) (e i))
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) X X) (e i))
       = ricciTensor (I := I) g x X X := by
   classical
   have hn_pos : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
@@ -132,20 +134,21 @@ private theorem sum_sectional_curvature_eq_ricciTensor
           change k.val + 1 = l.val + 1 at hval
           omega
   rw [ricciTensor_eq_orthonormal_trace (I := I) g x X X B hB_orth]
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection]
   have hsum_split :
       ∑ i : Fin (Module.finrank ℝ E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) X X) (B i) =
-        g.inner x (riemannOp (LeviCivita (I := I) g) x X X X) X +
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x X X X) X +
           ∑ i : Fin (Module.finrank ℝ E - 1),
-            g.inner x (riemannOp (LeviCivita (I := I) g) x (e i) X X) (e i) := by
+            g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (e i) X X) (e i) := by
     have heq_sum :
         ∑ i : Fin (Module.finrank ℝ E),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) X X) (B i) =
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i) =
         ∑ j : Fin (Module.finrank ℝ E - 1 + 1),
-          g.inner x (riemannOp (LeviCivita (I := I) g) x (B (finCongr hn_eq j)) X X)
+          g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B (finCongr hn_eq j)) X X)
             (B (finCongr hn_eq j)) :=
       (Equiv.sum_comp (finCongr hn_eq)
-        (fun i => g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) X X) (B i))).symm
+        (fun i => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) X X) (B i))).symm
     rw [heq_sum]
     rw [Fin.sum_univ_succ]
     have h0 : (finCongr hn_eq (0 : Fin (Module.finrank ℝ E - 1 + 1)) :
@@ -154,7 +157,7 @@ private theorem sum_sectional_curvature_eq_ricciTensor
       rfl
     rw [h0, hB_zero]
     refine congrArg (fun s : ℝ =>
-        g.inner x (riemannOp (LeviCivita (I := I) g) x X X X) X + s)
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x X X X) X + s)
       (Finset.sum_congr rfl ?_)
     intro i _
     have heq : finCongr hn_eq i.succ = σ i := by
@@ -162,13 +165,13 @@ private theorem sum_sectional_curvature_eq_ricciTensor
       rfl
     rw [heq, hB_succ]
   rw [hsum_split]
-  have hR_self : riemannOp (LeviCivita (I := I) g) x X X X = 0 := by
-    have h := riemannOp_swap (LeviCivita (I := I) g) x X X X
-    have hsum : riemannOp (LeviCivita (I := I) g) x X X X +
-        riemannOp (LeviCivita (I := I) g) x X X X = 0 := by
+  have hR_self : riemannOp (leviCivitaConnection (I := I) g) x X X X = 0 := by
+    have h := riemannOp_swap (leviCivitaConnection (I := I) g) x X X X
+    have hsum : riemannOp (leviCivitaConnection (I := I) g) x X X X +
+        riemannOp (leviCivitaConnection (I := I) g) x X X X = 0 := by
       rw [eq_neg_iff_add_eq_zero] at h
       exact h
-    have h_two : (2 : ℝ) • riemannOp (LeviCivita (I := I) g) x X X X = 0 := by
+    have h_two : (2 : ℝ) • riemannOp (leviCivitaConnection (I := I) g) x X X X = 0 := by
       rw [two_smul]
       exact hsum
     rcases smul_eq_zero.mp h_two with h2_zero | hv_zero
@@ -220,7 +223,7 @@ private theorem sum_index_form_integrand_weighted
         = (deriv w t) ^ 2
           - w t ^ 2 *
               g.inner (γ t)
-                (riemannOp (LeviCivita (I := I) g) (γ t)
+                (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                   ((e i).toFun t) (uPrime t) (uPrime t))
                 ((e i).toFun t) := by
     intro i
@@ -260,46 +263,46 @@ private theorem sum_index_form_integrand_weighted
       rw [hON_ii]
       ring
     have h_riem_pullout :
-        riemannOp (LeviCivita (I := I) g) (γ t)
+        riemannOp (leviCivitaConnection (I := I) g) (γ t)
             (w t • (e i).toFun t)
             (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
             (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
           = w t •
-            riemannOp (LeviCivita (I := I) g) (γ t)
+            riemannOp (leviCivitaConnection (I := I) g) (γ t)
               ((e i).toFun t)
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)) := by
       have hsmul :
-          riemannOp (LeviCivita (I := I) g) (γ t)
+          riemannOp (leviCivitaConnection (I := I) g) (γ t)
               (w t • (e i).toFun t)
             = w t •
-              riemannOp (LeviCivita (I := I) g) (γ t) ((e i).toFun t) := by
-        exact (riemannOp (LeviCivita (I := I) g) (γ t)).map_smul (w t)
+              riemannOp (leviCivitaConnection (I := I) g) (γ t) ((e i).toFun t) := by
+        exact (riemannOp (leviCivitaConnection (I := I) g) (γ t)).map_smul (w t)
           ((e i).toFun t)
       rw [hsmul]
       simp [smul_apply]
     have h_gp : mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ) = uPrime t := huPrimeEq t ht
     have h_inner_R :
         g.inner (γ t)
-            (riemannOp (LeviCivita (I := I) g) (γ t)
+            (riemannOp (leviCivitaConnection (I := I) g) (γ t)
               (w t • (e i).toFun t)
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
             (w t • (e i).toFun t)
           = w t ^ 2 *
               g.inner (γ t)
-                (riemannOp (LeviCivita (I := I) g) (γ t)
+                (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                   ((e i).toFun t) (uPrime t) (uPrime t))
                 ((e i).toFun t) := by
       rw [h_riem_pullout]
       have hL1 :
           g.inner (γ t)
-              (w t • riemannOp (LeviCivita (I := I) g) (γ t)
+              (w t • riemannOp (leviCivitaConnection (I := I) g) (γ t)
                 ((e i).toFun t)
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))
             = w t • g.inner (γ t)
-              (riemannOp (LeviCivita (I := I) g) (γ t)
+              (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                 ((e i).toFun t)
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))) :=
@@ -307,14 +310,14 @@ private theorem sum_index_form_integrand_weighted
       rw [hL1]
       have hR1 :
           (w t • g.inner (γ t)
-              (riemannOp (LeviCivita (I := I) g) (γ t)
+              (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                 ((e i).toFun t)
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))))
             (w t • (e i).toFun t)
             = w t *
               (g.inner (γ t)
-                (riemannOp (LeviCivita (I := I) g) (γ t)
+                (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                   ((e i).toFun t)
                   (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                   (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))))
@@ -323,32 +326,32 @@ private theorem sum_index_form_integrand_weighted
       rw [hR1]
       have hR2 :
           (g.inner (γ t)
-              (riemannOp (LeviCivita (I := I) g) (γ t)
+              (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                 ((e i).toFun t)
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))))
             (w t • (e i).toFun t)
             = w t *
               (g.inner (γ t)
-                (riemannOp (LeviCivita (I := I) g) (γ t)
+                (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                   ((e i).toFun t)
                   (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                   (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))))
               ((e i).toFun t) := by
         have hms : (g.inner (γ t)
-            (riemannOp (LeviCivita (I := I) g) (γ t)
+            (riemannOp (leviCivitaConnection (I := I) g) (γ t)
               ((e i).toFun t)
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))))
               (w t • (e i).toFun t)
             = w t • (g.inner (γ t)
-              (riemannOp (LeviCivita (I := I) g) (γ t)
+              (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                 ((e i).toFun t)
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
                 (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))))
               ((e i).toFun t) :=
           (g.inner (γ t)
-            (riemannOp (LeviCivita (I := I) g) (γ t)
+            (riemannOp (leviCivitaConnection (I := I) g) (γ t)
               ((e i).toFun t)
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
               (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)))).map_smul (w t)
@@ -356,7 +359,8 @@ private theorem sum_index_form_integrand_weighted
         rw [hms, smul_eq_mul]
       rw [hR2, h_gp]
       ring
-    simp only [indexFormIntegrand]
+    delta indexFormIntegrand
+    dsimp only
     rw [h_ndV, h_V_val, h_inner_ND, h_inner_R]
   have h_sum_split :
       ∑ i : Fin (Module.finrank ℝ E - 1),
@@ -366,7 +370,7 @@ private theorem sum_index_form_integrand_weighted
         = (∑ _i : Fin (Module.finrank ℝ E - 1), (deriv w t) ^ 2)
           - w t ^ 2 * ∑ i : Fin (Module.finrank ℝ E - 1),
             g.inner (γ t)
-              (riemannOp (LeviCivita (I := I) g) (γ t)
+              (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                 ((e i).toFun t) (uPrime t) (uPrime t))
               ((e i).toFun t) := by
     rw [show (∑ i : Fin (Module.finrank ℝ E - 1),
@@ -377,7 +381,7 @@ private theorem sum_index_form_integrand_weighted
               ((deriv w t) ^ 2
                 - w t ^ 2 *
                   g.inner (γ t)
-                    (riemannOp (LeviCivita (I := I) g) (γ t)
+                    (riemannOp (leviCivitaConnection (I := I) g) (γ t)
                       ((e i).toFun t) (uPrime t) (uPrime t))
                     ((e i).toFun t))
         from Finset.sum_congr rfl (fun i _ => h_integrand_i i)]
@@ -390,7 +394,7 @@ private theorem sum_index_form_integrand_weighted
   have h_trace :
       (∑ i : Fin (Module.finrank ℝ E - 1),
           g.inner (γ t)
-            (riemannOp (LeviCivita (I := I) g) (γ t)
+            (riemannOp (leviCivitaConnection (I := I) g) (γ t)
               ((e i).toFun t) (uPrime t) (uPrime t))
             ((e i).toFun t))
         = ricciTensor (I := I) g (γ t) (uPrime t) (uPrime t) :=

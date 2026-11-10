@@ -16,6 +16,8 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -102,7 +104,7 @@ theorem isJacobiAlong_varFst_of_isGeodesic
   change covDerivAlong (I := I) g (fun v : ℝ => f 0 v)
       (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => f 0 v')
         (fun v' : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f u v') 0 (1 : ℝ)) v) t₀
-    + (riemannOp (LeviCivita (I := I) g) (f 0 t₀))
+    + (riemannOp (leviCivitaConnection (I := I) g) (f 0 t₀))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f u t₀) 0 (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f 0 u) t₀ (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f 0 u) t₀ (1 : ℝ)) = 0

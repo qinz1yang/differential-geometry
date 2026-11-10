@@ -28,6 +28,8 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
@@ -404,7 +406,7 @@ theorem curvDeriv_restrict
       nablaRiemannOp (I := I) g (γ t)
         ((mfderiv 𝓘(Real, Real) I γ t : Real →L[Real] _) (1 : Real))
         (X (γ t)) (Y (γ t)) (Z (γ t)) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let v : TangentSpace I (γ t) :=
     (mfderiv 𝓘(Real, Real) I γ t : Real →L[Real] _) (1 : Real)
   let D : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -472,8 +474,7 @@ theorem curvDeriv_restrict
       (fun s => X (γ s)) (fun s => Y (γ s)) (fun s => Z (γ s)) t =
     nablaRiemannOp (I := I) g (γ t) v (X (γ t)) (Y (γ t)) (Z (γ t))
   rw [show v = D (γ t) from hD.symm, nablaRiemannOp_sec]
-  rw [show leviCivitaConnection (I := I) g = cov from by
-    simp only [cov, LeviCivita_eq_leviCivitaConnection]]
+  rw [show leviCivitaConnection (I := I) g = cov from rfl]
   unfold curvDerivAlong
   rw [hR, hRcov]
   unfold curvAlong

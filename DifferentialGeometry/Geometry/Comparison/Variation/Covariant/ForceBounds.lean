@@ -22,6 +22,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)]
@@ -42,11 +44,11 @@ private theorem riemannOp_le_of_curvDerivNorm_zero
     (g : SmoothRiemannianMetric I M) {C : Real}
     (hC : ∀ x : M, curvDerivNorm 0 g x ≤ C)
     (x : M) (X Y Z : TangentSpace I x) :
-    let R := riemannOp (LeviCivita g) x X Y Z
+    let R := riemannOp (leviCivitaConnection g) x X Y Z
     Real.sqrt (g.inner x R R) ≤
       C * Real.sqrt (g.inner x X X) * Real.sqrt (g.inner x Y Y) *
         Real.sqrt (g.inner x Z Z) := by
-  let R := riemannOp (LeviCivita g) x X Y Z
+  let R := riemannOp (leviCivitaConnection g) x X Y Z
   let q := Real.sqrt (g.inner x R R)
   let A := C * Real.sqrt (g.inner x X X) * Real.sqrt (g.inner x Y Y) *
     Real.sqrt (g.inner x Z Z)
@@ -58,7 +60,9 @@ private theorem riemannOp_le_of_curvDerivNorm_zero
   have hRR : 0 ≤ g.inner x R R := metric_inner_self_nonneg (I := I) g x R
   have hbound := curv_apply_le (I := I) (M := M) g 0 x
     (vec4 (I := I) X Y Z R)
-  rw [curvZero_apply, abs_of_nonneg hRR] at hbound
+  rw [curvZero_apply] at hbound
+  simp only [LeviCivita_eq_leviCivitaConnection] at hbound
+  rw [abs_of_nonneg hRR] at hbound
   have hprod :
       (∏ a : Fin 4,
         Real.sqrt (g.inner x (vec4 (I := I) X Y Z R a)

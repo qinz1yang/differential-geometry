@@ -134,7 +134,7 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
     (hX : MDiffAt (T% X) (γ t))
     (hV : V =ᶠ[𝓝 t] (fun s => X (γ s))) :
     covDerivAlong (I := I) g γ V t =
-      (LeviCivita (I := I) g).toFun X (γ t)
+      (leviCivitaConnection (I := I) g).toFun X (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) := by
   classical
   set α : M := γ t with hα
@@ -143,7 +143,7 @@ theorem covDerivAlong_eq_leviCivita_of_eventuallyEq [T2Space M] [I.Boundaryless]
   have hgood : γ t ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [hα]
     exact self_mem_chartLeviCivitaGoodSet (I := I) α
-  have hLC : (LeviCivita (I := I) g).toFun X (γ t)
+  have hLC : (leviCivitaConnection (I := I) g).toFun X (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) =
       chartLeviCivita (I := I) g α X (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) := by
@@ -247,7 +247,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hX : MDiffAt (T% X) (γ r₀)) :
     covDerivAlong (I := I) g γ (fun r => X (γ r)) r₀ =
-      (LeviCivita (I := I) g) X (γ r₀) ((mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ)) := by
+      (leviCivitaConnection (I := I) g) X (γ r₀) ((mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ)) := by
   classical
   set α : M := γ r₀ with hα_def
   set v : TangentSpace I α := (mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ) with hv_def
@@ -263,9 +263,11 @@ theorem covDerivAlong_restrict_eq_leviCivita
     rw [show (extChartAt I α ∘ γ) = chartCurve (I := I) α γ from rfl]
     exact fderiv_apply_one_eq_deriv
   have hXmd : MDiffAt (T% (fun y => X y)) α := hX
-  rw [show (LeviCivita (I := I) g) X (γ r₀) ((mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ))
-        = (LeviCivita (I := I) g).toFun X α v from rfl]
-  rw [LeviCivita_chart_apply (I := I) g α hgood hXmd v]
+  rw [show (leviCivitaConnection (I := I) g) X (γ r₀) ((mfderiv 𝓘(ℝ, ℝ) I γ r₀ : ℝ →L[ℝ] _) (1 : ℝ))
+        = (leviCivitaConnection (I := I) g).toFun X α v from rfl]
+  have hchart := LeviCivita_chart_apply (I := I) g α hgood hXmd v
+  rw [LeviCivita_eq_leviCivitaConnection] at hchart
+  rw [hchart]
   rw [chartLeviCivita_apply (I := I) g α X hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
   rw [chartRepAt_restrict_eq_comp (I := I) γ X r₀]

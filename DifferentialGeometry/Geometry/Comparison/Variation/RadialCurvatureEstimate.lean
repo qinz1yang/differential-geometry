@@ -25,6 +25,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -38,14 +40,14 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
     (hkappa : 0 < kappa) (hL : 2 < L)
     (hcurvNonneg : ∀ t ∈ Set.Icc (0 : ℝ) L,
       0 ≤ g.inner (D.variation 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (D.variation 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (D.variation 0 t))
           (D.parallelField t)
           (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ)))
         (D.parallelField t))
     (hcurvLower : ∀ t ∈ Set.Icc (L - 1) L,
       kappa ≤ g.inner (D.variation 0 t)
-        ((riemannOp (LeviCivita (I := I) g) (D.variation 0 t))
+        ((riemannOp (leviCivitaConnection (I := I) g) (D.variation 0 t))
           (D.parallelField t)
           (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ)))
@@ -71,7 +73,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
   have hdensity (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) L) :
       density t = (1 / L) ^ 2 - (t / L) ^ 2 *
         g.inner (D.variation 0 t)
-          ((riemannOp (LeviCivita (I := I) g) (D.variation 0 t))
+          ((riemannOp (leviCivitaConnection (I := I) g) (D.variation 0 t))
             (D.parallelField t)
             (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ)))
@@ -127,7 +129,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
       nlinarith [sq_nonneg (t / L - 1 / 2)]
     have hweighted : kappa / 4 ≤ (t / L) ^ 2 *
         g.inner (D.variation 0 t)
-          ((riemannOp (LeviCivita (I := I) g) (D.variation 0 t))
+          ((riemannOp (leviCivitaConnection (I := I) g) (D.variation 0 t))
             (D.parallelField t)
             (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ)))
@@ -138,7 +140,7 @@ theorem RadialEndpointVariation.secondVariation_half_energy_le_inv_sub_quarter
           mul_le_mul_of_nonneg_right hweight hkappa.le
         _ ≤ (t / L) ^ 2 *
             g.inner (D.variation 0 t)
-              ((riemannOp (LeviCivita (I := I) g) (D.variation 0 t))
+              ((riemannOp (leviCivitaConnection (I := I) g) (D.variation 0 t))
                 (D.parallelField t)
                 (mfderiv 𝓘(ℝ, ℝ) I
                   (fun u : ℝ ↦ D.variation 0 u) t (1 : ℝ))

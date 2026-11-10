@@ -23,6 +23,8 @@ namespace Variation
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -36,7 +38,7 @@ def IsJacobiAt (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
   covDerivAlong (I := I) g γ
       (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
     + (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
         (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
     = 0
 
@@ -45,7 +47,7 @@ def IsJacobiAlong (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
   ∀ t : ℝ, IsJacobiAt (I := I) g γ J t
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-open DifferentialGeometry.Geometry.Connection (LeviCivita) in
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection) in
 theorem IsJacobiAt.congr_of_eventuallyEq
     {g : SmoothRiemannianMetric I M} {γ γ' : ℝ → M}
     {J : ∀ s, TangentSpace I (γ s)} {J' : ∀ s, TangentSpace I (γ' s)} {t : ℝ}
@@ -70,13 +72,13 @@ theorem IsJacobiAt.congr_of_eventuallyEq
   have hvel : (curveVelocity (I := I) γ t : E) = (curveVelocity (I := I) γ' t : E) := by
     exact congrArg (fun A : ℝ →L[ℝ] E => A (1 : ℝ)) hγ.mfderiv_eq
   have hpoint (x y : M) (hxy : x = y) (A B C : E) :
-      (riemannOp (LeviCivita (I := I) g) x A B C : E) =
-        (riemannOp (LeviCivita (I := I) g) y A B C : E) := by
+      (riemannOp (leviCivitaConnection (I := I) g) x A B C : E) =
+        (riemannOp (leviCivitaConnection (I := I) g) y A B C : E) := by
     subst y
     rfl
-  have hcurv : (riemannOp (LeviCivita (I := I) g) (γ t)
+  have hcurv : (riemannOp (leviCivitaConnection (I := I) g) (γ t)
       (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) : E) =
-      (riemannOp (LeviCivita (I := I) g) (γ' t)
+      (riemannOp (leviCivitaConnection (I := I) g) (γ' t)
         (J' t) (curveVelocity (I := I) γ' t) (curveVelocity (I := I) γ' t) : E) := by
     rw [hJ.eq_of_nhds, hvel]
     exact hpoint _ _ hγ.eq_of_nhds _ _ _
@@ -94,14 +96,14 @@ theorem isJacobiAlong_iff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
         covDerivAlong (I := I) g γ
             (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
           = - (DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
               (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) := by
   constructor
   · intro hJ t
     have h : covDerivAlong (I := I) g γ
           (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
         + (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
             (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
         = 0 := hJ t
     linear_combination (norm := module) h
@@ -110,7 +112,7 @@ theorem isJacobiAlong_iff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     change covDerivAlong (I := I) g γ
           (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
         + (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
             (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
         = 0
     linear_combination (norm := module) h
@@ -123,12 +125,12 @@ theorem jacobi_d2_eq
     covDerivAlong (I := I) g γ
         (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
       = - (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) := by
   change covDerivAlong (I := I) g γ
         (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
       + (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
       = 0 at hJ
   linear_combination (norm := module) hJ
@@ -165,10 +167,12 @@ theorem wronskian_deriv_at
   have hK2 := jacobi_d2_eq (I := I) g γ K hK
   have hcurv := DifferentialGeometry.Geometry.Curvature.riemannOp_diag_symm
     (I := I) g (γ t) (curveVelocity (I := I) γ t) (J t) (K t)
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hcurv
   refine (hsub.congr_deriv ?_)
   rw [hJ2, hK2]
   simp only [map_neg, neg_apply]
-  linarith
+  rw [hcurv]
+  ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_wronsk
@@ -323,10 +327,10 @@ theorem ode_bound_of_isJacobiAt
     (hcurv :
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
       ≤ K ^ 2 * g.inner (γ t) (J t) (J t)) :
     g.inner (γ t)
@@ -339,13 +343,13 @@ theorem ode_bound_of_isJacobiAt
       covDerivAlong (I := I) g γ
           (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
         = - (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
             (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) := by
     have h := hJ
     change covDerivAlong (I := I) g γ
           (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
         + (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
             (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
         = 0 at h
     linear_combination (norm := module) h

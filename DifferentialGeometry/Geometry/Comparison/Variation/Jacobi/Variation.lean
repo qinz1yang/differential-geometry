@@ -12,6 +12,8 @@ namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open AlongCurve CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -84,7 +86,7 @@ theorem isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
         (fun v' : ℝ => mfderiv (𝓘(ℝ, ℝ)) I
           (fun u : ℝ => F u v') 0 (1 : ℝ)) v) t₀
     + (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (F 0 t₀))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (F 0 t₀))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F u t₀) 0 (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) t₀ (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => F 0 u) t₀ (1 : ℝ)) = 0

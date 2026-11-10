@@ -13,6 +13,8 @@ namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -35,7 +37,7 @@ theorem jacobi_eq_zero_of_endpoints_eq_zero
     (hcurv : ∀ t ∈ Ioo a b,
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) (J t) ≤
         κ * g.inner (γ t) (J t) (J t)) :
     ∀ t ∈ Icc a b, J t = 0 := by

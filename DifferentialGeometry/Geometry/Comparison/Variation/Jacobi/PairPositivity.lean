@@ -15,6 +15,8 @@ namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -58,7 +60,7 @@ private theorem coeff_jacobi_ode
         (hFdiff i) hDYdiff (hFpar i) hY
       have hcoeff : g.inner (γ t) (F i t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
             (Y t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) =
           perpCurvOp (I := I) g γ F t (perpCoeff (I := I) g F Y t) i := by
         rw [parInner_curv_expand (I := I) g γ t F Y hON hcard i, perpCurvOp_apply]
@@ -90,7 +92,7 @@ theorem jacobi_pair_pos
     (hcurv : ∀ t ∈ Ioo a b,
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)) (J t) ≤
         κ * g.inner (γ t) (J t) (J t)) :
     0 < g.inner (γ b) (covDerivAlong (I := I) g γ J b) (J b) := by

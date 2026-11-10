@@ -16,6 +16,8 @@ open CovariantDerivativeAlong AlongCurve
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -49,7 +51,7 @@ private theorem curvature_section_apply_contMDiffAt
     (hZ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨γ s, Z s⟩ : TangentBundle I M)) t) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
-      (fun s => (⟨γ s, riemannOp (LeviCivita g) (γ s) (X s) (Y s) (Z s)⟩ :
+      (fun s => (⟨γ s, riemannOp (leviCivitaConnection g) (γ s) (X s) (Y s) (Z s)⟩ :
         TangentBundle I M)) t := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
@@ -58,25 +60,25 @@ private theorem curvature_section_apply_contMDiffAt
     ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
   have hR : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) 1
-      (fun s => (⟨γ s, riemannOp (LeviCivita g) (γ s)⟩ :
+      (fun s => (⟨γ s, riemannOp (leviCivitaConnection g) (γ s)⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
             TangentSpace I x))) t :=
     ((riemannOp_section_contMDiff g).contMDiffAt.of_le (show 1 ≤ ∞ by simp)).comp t hγ
   have hR1 : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E)) 1
-      (fun s => (⟨γ s, riemannOp (LeviCivita g) (γ s) (X s)⟩ :
+      (fun s => (⟨γ s, riemannOp (leviCivitaConnection g) (γ s) (X s)⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] E)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x))) t :=
     ContMDiffAt.clm_bundle_apply
       (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
-      (b := γ) (ϕ := fun s => riemannOp (LeviCivita g) (γ s)) (v := X) hR hX
+      (b := γ) (ϕ := fun s => riemannOp (leviCivitaConnection g) (γ s)) (v := X) hR hX
   exact ContMDiffAt.clm_bundle_apply₂
     (F₁ := E) (F₂ := E) (F₃ := E)
     (E₁ := fun x : M => TangentSpace I x)
     (E₂ := fun x : M => TangentSpace I x) (E₃ := fun x : M => TangentSpace I x)
-    (b := γ) (ψ := fun s => riemannOp (LeviCivita g) (γ s) (X s)) hR1 hY hZ
+    (b := γ) (ψ := fun s => riemannOp (leviCivitaConnection g) (γ s) (X s)) hR1 hY hZ
 
 private theorem curvature_contraction_contMDiffAt
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
@@ -87,7 +89,7 @@ private theorem curvature_contraction_contMDiffAt
     (hZ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨γ s, Z s⟩ : TangentBundle I M)) t) :
     ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
-      (fun s => (⟨γ s, ((riemannOp (LeviCivita g) (γ s)).flip (Y s)).flip (Z s)⟩ :
+      (fun s => (⟨γ s, ((riemannOp (leviCivitaConnection g) (γ s)).flip (Y s)).flip (Z s)⟩ :
         TotalSpace (E →L[ℝ] E) (fun x => TangentSpace I x →L[ℝ] TangentSpace I x))) t := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
@@ -115,9 +117,9 @@ private theorem curvature_contraction_contMDiffAt
   filter_upwards [hpre] with s hs
   rw [ContinuousLinearMap.inCoordinates_eq hs hs]
   change e.continuousLinearEquivAt ℝ (γ s) hs
-      (riemannOp (LeviCivita g) (γ s)
+      (riemannOp (leviCivitaConnection g) (γ s)
         ((e.continuousLinearEquivAt ℝ (γ s) hs).symm v) (Y s) (Z s)) =
-    (e (⟨γ s, riemannOp (LeviCivita g) (γ s) (e.symmL ℝ (γ s) v) (Y s) (Z s)⟩ :
+    (e (⟨γ s, riemannOp (leviCivitaConnection g) (γ s) (e.symmL ℝ (γ s) v) (Y s) (Z s)⟩ :
       TangentBundle I M)).2
   rw [e.symm_continuousLinearEquivAt_eq hs,
     Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ) e hs,
@@ -134,12 +136,12 @@ private theorem covDerivAlong_curvature_of_eq_zero
     (hZ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨γ s, Z s⟩ : TangentBundle I M)) t)
     (hzero : J t = 0) :
-    covDerivAlong g γ (fun s => riemannOp (LeviCivita g) (γ s) (J s) (Y s) (Z s)) t =
-      riemannOp (LeviCivita g) (γ t) (covDerivAlong g γ J t) (Y t) (Z t) := by
+    covDerivAlong g γ (fun s => riemannOp (leviCivitaConnection g) (γ s) (J s) (Y s) (Z s)) t =
+      riemannOp (leviCivitaConnection g) (γ t) (covDerivAlong g γ J t) (Y t) (Z t) := by
   let A : ∀ s, TangentSpace I (γ s) →L[ℝ] TangentSpace I (γ s) :=
-    fun s => ((riemannOp (LeviCivita g) (γ s)).flip (Y s)).flip (Z s)
+    fun s => ((riemannOp (leviCivitaConnection g) (γ s)).flip (Y s)).flip (Z s)
   have hA := curvature_contraction_contMDiffAt g Y Z hγ hY hZ
-  have hprod := (LeviCivita g).derivAlongWithin_clm_apply_of_eq_zero (LeviCivita g) γ A J (J := univ)
+  have hprod := (leviCivitaConnection g).derivAlongWithin_clm_apply_of_eq_zero (leviCivitaConnection g) γ A J (J := univ)
     (hA.mdifferentiableAt (by simp)).mdifferentiableWithinAt
     hJ.mdifferentiableWithinAt hzero
   have hAzero : A t (J t) = 0 := by rw [hzero, map_zero]
@@ -167,11 +169,11 @@ theorem jacobi_third_covariant_derivative_of_eq_zero
     (hJac : ∀ᶠ s in 𝓝 t, IsJacobiAt g γ J s) (hzero : J t = 0) :
     covDerivAlong g γ
       (fun s => covDerivAlong g γ (fun r => covDerivAlong g γ J r) s) t =
-      -riemannOp (LeviCivita g) (γ t) (covDerivAlong g γ J t)
+      -riemannOp (leviCivitaConnection g) (γ t) (covDerivAlong g γ J t)
         (curveVelocity γ t) (curveVelocity γ t) := by
   have heq : ∀ᶠ s in 𝓝 t,
       covDerivAlong g γ (fun r => covDerivAlong g γ J r) s =
-        (-1 : ℝ) • riemannOp (LeviCivita g) (γ s) (J s)
+        (-1 : ℝ) • riemannOp (leviCivitaConnection g) (γ s) (J s)
           (curveVelocity γ s) (curveVelocity γ s) := by
     filter_upwards [hJac] with s hs
     simpa only [neg_one_smul] using jacobi_d2_eq g γ J hs

@@ -272,7 +272,7 @@ theorem flow_cov_variation
     (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v : TangentSpace I x) :
     covDerivAlong (I := I) g (fun s : ℝ => (Φ_fam s : M → M) x)
         (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x v) t =
-      -((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+      -((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
         ((Φ_fam t : M → M) x)
         (mfderiv I I (Φ_fam t : M → M) x v)) := by
   classical
@@ -397,7 +397,7 @@ theorem flow_cov_variation
   have hR : covDerivAlong (I := I) g (fun r : ℝ => Gg t r)
         (fun r : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun w : ℝ => Gg w r) t
           (constantModelVectorField (1 : ℝ) t)) 0
-      = -((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+      = -((leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
         ((Φ_fam t : M → M) x)
         (mfderiv I I (Φ_fam t : M → M) x v)) := by
     have hRb : ∀ r : ℝ, Gg t r = (Φ_fam t : M → M) (cc r) := by
@@ -422,7 +422,7 @@ theorem flow_cov_variation
     have hleaf5 : covDerivAlong (I := I) g
           (fun r : ℝ => (Φ_fam t : M → M) (cc r))
           (fun r : ℝ => X t ((Φ_fam t : M → M) (cc r))) 0
-        = (LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
+        = (leviCivitaConnection (I := I) g) (X t : ∀ y : M, TangentSpace I y)
           ((Φ_fam t : M → M) (cc 0))
           (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => (Φ_fam t : M → M) (cc r)) 0
             (constantModelVectorField (1 : ℝ) 0)) := by
@@ -453,7 +453,7 @@ theorem conjugating_flow_covariant_variational_eq
     (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v : TangentSpace I x) :
     covDerivAlong (I := I) (g_DT t) (fun s : ℝ => (Φ_fam s : M → M) x)
         (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x v) t =
-      -((LeviCivita (I := I) (g_DT t))
+      -((leviCivitaConnection (I := I) (g_DT t))
         (fun y : M => deTurckVF (I := I) (g_DT t) g_bg y)
         ((Φ_fam t : M → M) x)
         (mfderiv I I (Φ_fam t : M → M) x v)) := by

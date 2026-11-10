@@ -13,6 +13,8 @@ namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -48,7 +50,7 @@ theorem IsJacobiAt.comp_affine
     covDerivAlong (I := I) g δ
         (fun s => covDerivAlong (I := I) g δ L s) t +
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (δ t))
         (L t) (curveVelocity (I := I) δ t)
         (curveVelocity (I := I) δ t) = 0

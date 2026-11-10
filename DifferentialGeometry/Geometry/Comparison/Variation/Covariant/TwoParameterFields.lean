@@ -18,6 +18,8 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
@@ -79,7 +81,7 @@ noncomputable def curvAlong
     (X Y Z : ∀ s : Real, TangentSpace I (γ s)) (t : Real) :
     TangentSpace I (γ t) :=
   (DifferentialGeometry.Geometry.Curvature.riemannOp
-    (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
     (X t) (Y t) (Z t)
 
 noncomputable def varCurv
@@ -220,7 +222,7 @@ theorem curvAlong_smooth
         TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x)
       (b := γ)
       (ϕ := fun s =>
-        riemannOp (LeviCivita (I := I) g) (γ s))
+        riemannOp (leviCivitaConnection (I := I) g) (γ s))
       (v := X) hR0 hX
   have hR2 :=
     ContMDiff.clm_bundle_apply
@@ -228,7 +230,7 @@ theorem curvAlong_smooth
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[Real] TangentSpace I x)
       (b := γ)
-      (ϕ := fun s => (riemannOp (LeviCivita (I := I) g) (γ s)) (X s))
+      (ϕ := fun s => (riemannOp (leviCivitaConnection (I := I) g) (γ s)) (X s))
       (v := Y) hR1 hY
   have hR3 :=
     ContMDiff.clm_bundle_apply
@@ -237,7 +239,7 @@ theorem curvAlong_smooth
       (E₂ := fun x : M => TangentSpace I x)
       (b := γ)
       (ϕ := fun s =>
-        (riemannOp (LeviCivita (I := I) g) (γ s)) (X s) (Y s))
+        (riemannOp (leviCivitaConnection (I := I) g) (γ s)) (X s) (Y s))
       (v := Z) hR2 hZ
   simpa only [curvAlong] using hR3
 
@@ -313,7 +315,7 @@ theorem jacobianCurv_smooth
         TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x)
       (b := F)
       (ϕ := fun q =>
-        riemannOp (LeviCivita (I := I) g) (F q))
+        riemannOp (leviCivitaConnection (I := I) g) (F q))
       (v := fun q => V q.1 q.2) hR0 hV
   have hR2 :=
     ContMDiff.clm_bundle_apply
@@ -322,7 +324,7 @@ theorem jacobianCurv_smooth
       (E₂ := fun x : M => TangentSpace I x →L[Real] TangentSpace I x)
       (b := F)
       (ϕ := fun q =>
-        (riemannOp (LeviCivita (I := I) g) (F q)) (V q.1 q.2))
+        (riemannOp (leviCivitaConnection (I := I) g) (F q)) (V q.1 q.2))
       (v := T) hR1 hT
   have hR3 :=
     ContMDiff.clm_bundle_apply
@@ -331,7 +333,7 @@ theorem jacobianCurv_smooth
       (E₂ := fun x : M => TangentSpace I x)
       (b := F)
       (ϕ := fun q =>
-        (riemannOp (LeviCivita (I := I) g) (F q))
+        (riemannOp (leviCivitaConnection (I := I) g) (F q))
           (V q.1 q.2) (T q))
       (v := T) hR2 hT
   simpa only [F, T, jacobianCurv, curvAlong] using hR3
@@ -1040,11 +1042,11 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem centeredChartTangentEquiv_riemannOp
     (g : SmoothRiemannianMetric I M) (x : M) (S T V : E) :
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x
-        ((riemannOp (LeviCivita (I := I) g) x)
+        ((riemannOp (leviCivitaConnection (I := I) g) x)
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm S)
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm T)
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm V)) =
-      (riemannOp (LeviCivita (I := I) g) x) S T V := by
+      (riemannOp (leviCivitaConnection (I := I) g) x) S T V := by
   rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
@@ -1087,7 +1089,7 @@ theorem cov_commute_curv
           covDerivAlong (I := I) g (fun s : Real => f s v)
             (fun s : Real => V s v) 0) t =
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (f 0 t))
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun s : Real => f s t) 0 (1 : Real))
@@ -1928,7 +1930,7 @@ theorem cov_commute_at
           covDerivAlong (I := I) g (fun u : Real ↦ f u v)
             (fun u : Real ↦ V u v) s) t =
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (f s t))
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun u : Real ↦ f u t) s (1 : Real))
@@ -2277,7 +2279,7 @@ theorem cov_commute_smooth
           covDerivAlong (I := I) g (fun s : Real => f s v)
             (fun s : Real => V s v) 0) t =
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (f 0 t))
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun s : Real => f s t) 0 (1 : Real))
@@ -2879,7 +2881,7 @@ theorem jacobi_var_eq
     unfold curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (varFst (I := I) f 0 t)
           (covSnd (I := I) g f
@@ -2913,14 +2915,14 @@ theorem jacobi_var_eq
     unfold curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
           (covFst (I := I) g f
             (fun a v => varSnd (I := I) f a v) 0 t)
           (varSnd (I := I) f 0 t) =
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
           (covSnd (I := I) g f
@@ -2943,14 +2945,14 @@ theorem jacobi_var_eq
     unfold curvAlong
     change
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
           (varSnd (I := I) f 0 t)
           (covFst (I := I) g f
             (fun a v => varSnd (I := I) f a v) 0 t) =
         (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (f 0 t))
           (V 0 t)
           (varSnd (I := I) f 0 t)

@@ -19,6 +19,8 @@ namespace Variation
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -40,7 +42,7 @@ def curveCurvGram (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
   Matrix.of fun i j =>
     g.inner (γ t)
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
         (V i t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
       (V j t)
 

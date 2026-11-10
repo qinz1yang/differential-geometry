@@ -9,11 +9,13 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 open Set Manifold Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature (riemannOp riemannOp_metric_skew)
-open DifferentialGeometry.Geometry.Connection (LeviCivita)
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
+
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -51,13 +53,14 @@ theorem inner_curveVelocity_eq_add_mul_of_isJacobiAt
       (hγ r (interior_subset hr)) (hgeo.hasGeodesicEquationAt hr)
   have hcurvzero r :
       g.inner (γ r)
-        (riemannOp (LeviCivita (I := I) g) (γ r) (J r)
+        (riemannOp (leviCivitaConnection (I := I) g) (γ r) (J r)
           (curveVelocity (I := I) γ r) (curveVelocity (I := I) γ r))
         (curveVelocity (I := I) γ r) = 0 := by
     have h := riemannOp_metric_skew (I := I) g (γ r) (J r)
       (curveVelocity (I := I) γ r) (curveVelocity (I := I) γ r)
       (curveVelocity (I := I) γ r)
     rw [g.symm (γ r) (curveVelocity (I := I) γ r)] at h
+    simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at h
     linarith
   have hfcont : ContinuousOn f s := by
     intro r hr

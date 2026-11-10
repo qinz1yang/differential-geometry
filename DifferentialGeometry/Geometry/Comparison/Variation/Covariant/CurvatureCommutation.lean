@@ -25,6 +25,8 @@ namespace Geometry
 namespace Riemannian
 namespace Variation
 
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -411,11 +413,11 @@ private lemma centered_chart_inverse_riemannOp_eq
     (g : SmoothRiemannianMetric I M) (p : M) (S T Z : E) :
     (trivializationAt E (TangentSpace I) p).symmL ℝ p
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p)
-        (riemannOp (Connection.LeviCivita (I := I) g) p
+        (riemannOp (Connection.leviCivitaConnection (I := I) g) p
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p).symm S)
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p).symm T)
           ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p).symm Z)))
-      = riemannOp (Connection.LeviCivita (I := I) g) p S T Z := by
+      = riemannOp (Connection.leviCivitaConnection (I := I) g) p S T Z := by
   simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
     tangentSpaceModelContinuousLinearEquiv_apply,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
@@ -449,7 +451,7 @@ theorem commute_ds_dt_curvature_innerS
         (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => f u v)
           (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f w v) u (1 : ℝ)) 0) t
       = (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (f 0 t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (f 0 t))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ)) := by
@@ -626,7 +628,7 @@ theorem commute_ds_dt_curvature
         (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => f u v)
           (fun u : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f u w) v (1 : ℝ)) 0) t
       = (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (f 0 t))
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (f 0 t))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ)) := by
@@ -801,11 +803,11 @@ theorem commute_ds_dt_curvature
   rw [hfoot_symmL, hβ]
   let S : E := mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ)
   let T : E := mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ)
-  change riemannOp (Connection.LeviCivita (I := I) g) (f 0 t)
+  change riemannOp (Connection.leviCivitaConnection (I := I) g) (f 0 t)
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f 0 t)).symm S)
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f 0 t)).symm T)
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f 0 t)).symm T) =
-    riemannOp (Connection.LeviCivita (I := I) g) (f 0 t) S T T
+    riemannOp (Connection.leviCivitaConnection (I := I) g) (f 0 t) S T T
   rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
