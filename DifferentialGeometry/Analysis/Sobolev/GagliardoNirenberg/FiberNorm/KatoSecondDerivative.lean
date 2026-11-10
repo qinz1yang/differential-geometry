@@ -429,8 +429,17 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
       riemannianFiberNormSq (I := I) (M := M) g r (p + 1) x
         ((covGrad (I := I) (M := M) g r p Q).toSection x) := by
     rw [covGrad_toSection_apply (I := I) (M := M) g r p Q x]
+    let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+      simpa only [LeviCivita_eq_leviCivitaConnection] using
+        (LeviCivita_isContMDiff (I := I) g)
+    change (∑ a : Fin n, ss a) =
+      riemannianFiberNormSq (I := I) (M := M) g r (p + 1) x
+        (Tensor0SBundle.covGradBundleEquiv r p x
+          ((TensorRSNabla.tensorRSCovariantDerivative I M r p
+            (leviCivitaConnection (I := I) g)).toFun
+            (fun y : M => Q.toSection y) x))
     rw [riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame_rs (I := I) (M := M) g r p x
-      (TensorRSNabla.tensorRSCovariantDerivative I M r p (LeviCivita (I := I) g)
+      (TensorRSNabla.tensorRSCovariantDerivative I M r p (leviCivitaConnection (I := I) g)
         Q.toSection x) e hn_def horth]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [hss_def, hV_def]

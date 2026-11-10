@@ -30,7 +30,7 @@ theorem of_chart_weighted_weak_equation
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (hg : MetricFamilySmoothOn Dg G.metric) {J : Set ℝ} (hJ : IsOpen J)
     (hJreg : J ⊆ Dg.regular) (hcarrier : D.carrier ⊆ J)
-    (hconnection : ∀ t ∈ D.regular, G.connection t = LeviCivita (I := I) (G.metric t))
+    (hconnection : ∀ t ∈ D.regular, G.connection t = leviCivitaConnection (I := I) (G.metric t))
     {R u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ))

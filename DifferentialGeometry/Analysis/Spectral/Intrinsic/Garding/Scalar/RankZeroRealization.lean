@@ -144,10 +144,11 @@ theorem rawLap_cc_scalar
   rw [hone, one_smul]
   change Tensor0SNabla.tensor0Iso I M x
       ((Tensor0SNabla.tensor0Iso I M x).symm
-        (laplacian (I := I) (LeviCivita (I := I) g) g f x)) = _
-  rw [ContinuousLinearEquiv.apply_symm_apply,
-    DifferentialGeometry.Geometry.Operator.laplacian_levi_eq
-      (I := I) g hf x]
+        (laplacian (I := I) (leviCivitaConnection (I := I) g) g f x)) = _
+  have hlap := DifferentialGeometry.Geometry.Operator.laplacian_levi_eq
+    (I := I) g hf x
+  rw [LeviCivita_eq_leviCivitaConnection] at hlap
+  rw [ContinuousLinearEquiv.apply_symm_apply, hlap]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -263,17 +264,17 @@ theorem grad2_repr_diag
             (tensorHsSmoothRepr (I := I) (M := M) v hv)).toSection x)
           (unitZeroSec (I := I) (M := M) x))
         (vec2 (I := I) (B x) (B x)) =
-      hessianSec (I := I) (LeviCivita (I := I) g)
+      hessianSec (I := I) (leviCivitaConnection (I := I) g)
         (by
-          simpa [LeviCivita] using
+          exact
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g))
         (reprScalar0 (I := I) (M := M) v hv)
         (reprScalar0_smooth (I := I) (M := M) v hv) x
         (vec2 (I := I) (B x) (B x)) := by
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) g) ∞ := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) g) ∞ := by
+    exact
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let m0 : Fin 0 → TangentSpace I x := fun i => Fin.elim0 i
@@ -322,7 +323,7 @@ theorem grad2_repr_diag
   rw [hunit, one_smul]
   change Tensor0SNabla.tensor0Iso I M x
       ((Tensor0SNabla.tensor0Iso I M x).symm
-        (hessianSec (I := I) (LeviCivita (I := I) g) hcov
+        (hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov
           (reprScalar0 (I := I) (M := M) v hv)
           (reprScalar0_smooth (I := I) (M := M) v hv) x
           (vec2 (I := I) (B x) (B x)))) = _
@@ -336,7 +337,7 @@ theorem rawLap_repr_scalar
         (tensorHsSmoothRepr (I := I) (M := M) v hv).toSection x =
       Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
-          (laplacian (I := I) (LeviCivita (I := I) g) g
+          (laplacian (I := I) (leviCivitaConnection (I := I) g) g
             (reprScalar0 (I := I) (M := M) v hv) x)) := by
   rw [← repr_eq_lift (I := I) (M := M) v hv]
   exact rawLap_scalar (I := I) (M := M) g

@@ -131,7 +131,7 @@ theorem parabolicNondivergenceOperator_coefficientExtension_eq_intrinsic_in_eucl
         (parabolicEuclideanChartRepresentation I chartCenter u) p =
       fderiv Real (fun t ↦
           u t (euclideanChartPoint (I := I) chartCenter p)) p.time 1 -
-        laplacian (I := I) (LeviCivita (I := I) (g p.time)) (g p.time)
+        laplacian (I := I) (leviCivitaConnection (I := I) (g p.time)) (g p.time)
           (u p.time) (euclideanChartPoint (I := I) chartCenter p) -
         V p.time (euclideanChartPoint (I := I) chartCenter p) *
           u p.time (euclideanChartPoint (I := I) chartCenter p) := by

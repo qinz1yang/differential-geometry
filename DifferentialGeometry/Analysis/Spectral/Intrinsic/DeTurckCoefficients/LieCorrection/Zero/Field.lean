@@ -1099,7 +1099,10 @@ private lemma lieCorrectionZero_riemLowered_basis_value (x : M) (i j ml kl : Fin
   rw [show Tensor0SSpace.toModel (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)
       ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ml,
         (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) kl] =
-    g₀.inner x (DifferentialGeometry.Geometry.Curvature.riemannOp (LeviCivita (I := I) g₀) x
+    g₀.inner x (DifferentialGeometry.Geometry.Curvature.riemannOp (leviCivitaConnection (I := I) g₀)
+        (hcov := by
+          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
+            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₀)) x
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x ml))
@@ -1120,7 +1123,9 @@ private lemma lieCorrectionZero_riemLowered_basis_value (x : M) (i j ml kl : Fin
     rw [lieCorrectionZeroRiemLoweredFib_toModel]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three]]
-  rw [DifferentialGeometry.Geometry.Connection.riemannOp_eq_chartRiemannCLM_apply (I := I) g₀ x]
+  have hchartRiemann := DifferentialGeometry.Geometry.Connection.riemannOp_eq_chartRiemannCLM_apply (I := I) g₀ x
+  simp only [DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection] at hchartRiemann
+  rw [hchartRiemann]
   rw [DifferentialGeometry.Geometry.Connection.chartRiemannCLM_basis_apply (I := I) g₀ x ml i j]
   rw [map_sum (g₀.inner x), sum_apply]
   refine Finset.sum_congr rfl (fun ρ _ => ?_)

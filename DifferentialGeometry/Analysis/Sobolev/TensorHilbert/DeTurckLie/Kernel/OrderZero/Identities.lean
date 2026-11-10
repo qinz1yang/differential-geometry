@@ -155,117 +155,117 @@ theorem deTurckLieCovariantDerivativeA_backgroundSplit
       RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)
         + RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)
     exact (connectionDifference_cocycle (I := I) g₁ g_bg g₀ b (P b) (Q b)).symm
-  have hadd := (LeviCivita (I := I) g₀).isCovariantDerivativeOnUniv.add
+  have hadd := (leviCivitaConnection (I := I) g₀).isCovariantDerivativeOnUniv.add
     (σ := fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b))
     (σ' := fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)) hσ hσB
-  have hsplit : (LeviCivita (I := I) g₀).toFun
+  have hsplit : (leviCivitaConnection (I := I) g₀).toFun
       (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x)
-      = (LeviCivita (I := I) g₀).toFun
+      = (leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (P b) (Q b)) x (X x)
-        - (LeviCivita (I := I) g₀).toFun
+        - (leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)) x (X x) := by
-    have h3 : (LeviCivita (I := I) g₀).toFun
+    have h3 : (leviCivitaConnection (I := I) g₀).toFun
         (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (P b) (Q b)) x (X x)
-        = (LeviCivita (I := I) g₀).toFun
+        = (leviCivitaConnection (I := I) g₀).toFun
             (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x)
-          + (LeviCivita (I := I) g₀).toFun
+          + (leviCivitaConnection (I := I) g₀).toFun
             (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)) x (X x) := by
       rw [hsum]
       have h2 := congrArg (fun L => L (X x)) hadd
       simpa using h2
     rw [h3]
     abel
-  have hout' : (LeviCivita (I := I) g₁).toFun
+  have hout' : (leviCivitaConnection (I := I) g₁).toFun
       (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x)
-      = (LeviCivita (I := I) g₀).toFun
+      = (leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x)
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x) (Q x)) (X x) := by
     have h : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x) (Q x)) (X x)
-        = (LeviCivita (I := I) g₁).toFun
+        = (leviCivitaConnection (I := I) g₁).toFun
             (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x)
-          - (LeviCivita (I := I) g₀).toFun
+          - (leviCivitaConnection (I := I) g₀).toFun
             (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x) :=
       RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun b : M =>
         RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) hσ (X x)
     rw [h]
     abel
-  have hinnP' : (LeviCivita (I := I) g₁).toFun P x (X x)
-      = (LeviCivita (I := I) g₀).toFun P x (X x)
+  have hinnP' : (leviCivitaConnection (I := I) g₁).toFun P x (X x)
+      = (leviCivitaConnection (I := I) g₀).toFun P x (X x)
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (P x) (X x) := by
     have h : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (P x) (X x)
-        = (LeviCivita (I := I) g₁).toFun P x (X x)
-          - (LeviCivita (I := I) g₀).toFun P x (X x) :=
+        = (leviCivitaConnection (I := I) g₁).toFun P x (X x)
+          - (leviCivitaConnection (I := I) g₀).toFun P x (X x) :=
       RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := P) hP (X x)
     rw [h]
     abel
-  have hinnQ' : (LeviCivita (I := I) g₁).toFun Q x (X x)
-      = (LeviCivita (I := I) g₀).toFun Q x (X x)
+  have hinnQ' : (leviCivitaConnection (I := I) g₁).toFun Q x (X x)
+      = (leviCivitaConnection (I := I) g₀).toFun Q x (X x)
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Q x) (X x) := by
     have h : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Q x) (X x)
-        = (LeviCivita (I := I) g₁).toFun Q x (X x)
-          - (LeviCivita (I := I) g₀).toFun Q x (X x) :=
+        = (leviCivitaConnection (I := I) g₁).toFun Q x (X x)
+          - (leviCivitaConnection (I := I) g₀).toFun Q x (X x) :=
       RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Q) hQ (X x)
     rw [h]
     abel
   have hsplitT2 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
-      ((LeviCivita (I := I) g₀).toFun P x (X x)
+      ((leviCivitaConnection (I := I) g₀).toFun P x (X x)
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (P x) (X x)) (Q x)
       = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
-          ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x)
+          ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x)
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (P x) (X x)) (Q x) := by
     rw [map_add]
     rfl
   have hsplitT3 : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x)
-      ((LeviCivita (I := I) g₀).toFun Q x (X x)
+      ((leviCivitaConnection (I := I) g₀).toFun Q x (X x)
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Q x) (X x))
       = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x)
-          ((LeviCivita (I := I) g₀).toFun Q x (X x))
+          ((leviCivitaConnection (I := I) g₀).toFun Q x (X x))
         + RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x)
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Q x) (X x)) :=
     map_add _ _ _
   have hT2c : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
-      ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x)
+      ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x)
       = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x)
+          ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
-            ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x) := by
+            ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x) := by
     have h := connectionDifference_cocycle (I := I) g₁ g_bg g₀ x
-      ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x)
+      ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x)
     rw [← h]
     abel
   have hT3c : RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x)
-      ((LeviCivita (I := I) g₀).toFun Q x (X x))
+      ((leviCivitaConnection (I := I) g₀).toFun Q x (X x))
       = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (P x)
-          ((LeviCivita (I := I) g₀).toFun Q x (X x))
+          ((leviCivitaConnection (I := I) g₀).toFun Q x (X x))
         - RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x (P x)
-            ((LeviCivita (I := I) g₀).toFun Q x (X x)) := by
+            ((leviCivitaConnection (I := I) g₀).toFun Q x (X x)) := by
     have h := connectionDifference_cocycle (I := I) g₁ g_bg g₀ x (P x)
-      ((LeviCivita (I := I) g₀).toFun Q x (X x))
+      ((leviCivitaConnection (I := I) g₀).toFun Q x (X x))
     rw [← h]
     abel
   have hA : covDerivConnectionDifference (I := I) g₀ g₁ X Q P x
-      = (LeviCivita (I := I) g₀).toFun
+      = (leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (P b) (Q b)) x (X x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (P x)
-            ((LeviCivita (I := I) g₀).toFun Q x (X x))
+            ((leviCivitaConnection (I := I) g₀).toFun Q x (X x))
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x) := rfl
+            ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x) := rfl
   have hB : covDerivConnectionDifference (I := I) g₀ g_bg X Q P x
-      = (LeviCivita (I := I) g₀).toFun
+      = (leviCivitaConnection (I := I) g₀).toFun
           (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)) x (X x)
         - RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x (P x)
-            ((LeviCivita (I := I) g₀).toFun Q x (X x))
+            ((leviCivitaConnection (I := I) g₀).toFun Q x (X x))
         - RicciFlow.DeTurck.connectionDifference (I := I) g_bg g₀ x
-            ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x) := rfl
-  change (LeviCivita (I := I) g₁).toFun
+            ((leviCivitaConnection (I := I) g₀).toFun P x (X x)) (Q x) := rfl
+  change (leviCivitaConnection (I := I) g₁).toFun
       (fun b : M => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)) x (X x)
       - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x
-          ((LeviCivita (I := I) g₁).toFun P x (X x)) (Q x)
+          ((leviCivitaConnection (I := I) g₁).toFun P x (X x)) (Q x)
       - RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x)
-          ((LeviCivita (I := I) g₁).toFun Q x (X x)) = _
+          ((leviCivitaConnection (I := I) g₁).toFun Q x (X x)) = _
   rw [hout', hinnP', hinnQ', hsplitT2, hsplitT3, hT2c, hT3c, hsplit, hA, hB]
   abel
 

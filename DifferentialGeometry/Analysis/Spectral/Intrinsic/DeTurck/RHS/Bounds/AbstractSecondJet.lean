@@ -128,7 +128,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemann_op_eq_chart_riemann_clm_apply_of_smooth_metric
     (g : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    riemannOp (cov := LeviCivita (I := I) (smoothRiemannianMetricToInfty (I := I) g)) x v w u =
+    riemannOp (cov := leviCivitaConnection (I := I) (smoothRiemannianMetricToInfty (I := I) g))
+        (hcov := by
+          simpa only [LeviCivita_eq_leviCivitaConnection] using
+            (LeviCivita_isContMDiff (I := I) (smoothRiemannianMetricToInfty (I := I) g))) x v w u =
       chartRiemannCLM (I := I) (smoothRiemannianMetricToInfty (I := I) g) x v w u :=
   riemannOp_eq_chartRiemannCLM_apply (I := I)
     (smoothRiemannianMetricToInfty (I := I) g) x v w u

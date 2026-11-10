@@ -310,9 +310,9 @@ private theorem grad2_cc_diag
           (iteratedCovGrad (I := I) (M := M) g 0 0 2 U).toSection x)
           (unitZeroSec (I := I) (M := M) x))
         (vec2 (I := I) (B x) (B x)) =
-      Tensor0SSpace.eval (hessianSec (I := I) (LeviCivita (I := I) g)
+      Tensor0SSpace.eval (hessianSec (I := I) (leviCivitaConnection (I := I) g)
         (by
-          simpa [LeviCivita] using
+          exact
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g))
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection)
@@ -323,8 +323,8 @@ private theorem grad2_cc_diag
   let hf := TensorRSField.scalar0_smooth
     (n := (∞ : WithTop ℕ∞)) U.toSection
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) g) ∞ := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) g) ∞ := by
+    exact
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let m0 : Fin 0 → TangentSpace I x := fun i => Fin.elim0 i
@@ -364,7 +364,7 @@ private theorem grad2_cc_diag
   rw [hunit, one_smul]
   change Tensor0SNabla.tensor0Iso I M x
       ((Tensor0SNabla.tensor0Iso I M x).symm
-        (hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x
+        (hessianSec (I := I) (leviCivitaConnection (I := I) g) hcov f hf x
           (vec2 (I := I) (B x) (B x)))) = _
   rw [ContinuousLinearEquiv.apply_symm_apply]
   rfl
@@ -382,22 +382,22 @@ theorem scalarLapDiff_eq
   let hf := TensorRSField.scalar0_smooth
     (n := (∞ : WithTop ℕ∞)) U.toSection
   let hcovh : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) h) ∞ := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) h) ∞ := by
+    exact
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) h)
   let hcovq : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (LeviCivita (I := I) q) ∞ := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) q) ∞ := by
+    exact
       (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) q)
   have hmch : IsMetricCompatible (I := I)
-      (LeviCivita (I := I) h) h := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) h) h := by
+    exact
       (leviCivitaConnection_isMetricCompatible (I := I) h)
   have hmcq : IsMetricCompatible (I := I)
-      (LeviCivita (I := I) q) q := by
-    simpa [LeviCivita] using
+      (leviCivitaConnection (I := I) q) q := by
+    exact
       (leviCivitaConnection_isMetricCompatible (I := I) q)
   let D2 : Tensor0SSpace 2 I x :=
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -408,14 +408,14 @@ theorem scalarLapDiff_eq
         (iteratedCovGrad (I := I) (M := M) q 0 0 1 U).toSection x)
       (unitZeroSec (I := I) (M := M) x))
   let Hs : Tensor0SSpace 2 I x :=
-    hessianSec (I := I) (LeviCivita (I := I) q) hcovq f hf x
+    hessianSec (I := I) (leviCivitaConnection (I := I) q) hcovq f hf x
   let CD : Tensor0SSpace 2 I x :=
     (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
       connectionDifferenceFib (I := I) h q x) D1
   let Correction : Tensor0SSpace 2 I x :=
     bilinearCovectorComp (I := I)
       (CovariantDerivative.difference
-        (LeviCivita (I := I) h) (LeviCivita (I := I) q) x)
+        (leviCivitaConnection (I := I) h) (leviCivitaConnection (I := I) q) x)
       (duSec (I := I) f hf x)
   have hsecond (a : SmoothRiemannianMetric I M) :
       Tensor0SSpace.toModel
@@ -446,7 +446,7 @@ theorem scalarLapDiff_eq
           (smoothOrthoFrame (I := I) h x i x)) =
         Tensor0SSpace.eval (bilinearCovectorComp (I := I)
           (CovariantDerivative.difference
-            (LeviCivita (I := I) h) (LeviCivita (I := I) q) x)
+            (leviCivitaConnection (I := I) h) (leviCivitaConnection (I := I) q) x)
           (duSec (I := I) f hf x))
           (vec2 (I := I)
             (smoothOrthoFrame (I := I) h x i x)
@@ -469,7 +469,9 @@ theorem scalarLapDiff_eq
       (connectionDifference (I := I) h q x
         (smoothOrthoFrame (I := I) h x i x)
         (smoothOrthoFrame (I := I) h x i x))]
-    rw [← connectionDifference_eq_difference (I := I) q h]
+    have hdiff := connectionDifference_eq_difference (I := I) q h
+    simp only [LeviCivita_eq_leviCivitaConnection] at hdiff
+    rw [← hdiff]
     rw [bilinearCovectorComp_apply]
     rw [duSec_apply]
     conv_rhs => rw [Tensor0SSpace.eval_eq]
@@ -480,10 +482,12 @@ theorem scalarLapDiff_eq
   rw [scalarLapDiff_apply (I := I) (M := M) q h U x,
     hsecond h, hsecond q, hconn]
   have hlap := lap_sub_conn (I := I) (M := M)
-    (LeviCivita (I := I) h) (LeviCivita (I := I) q)
+    (leviCivitaConnection (I := I) h) (leviCivitaConnection (I := I) q)
     hcovh hcovq h q hmch hmcq f hf x
-  rw [laplacian_levi_eq (I := I) h hf x,
-    laplacian_levi_eq (I := I) q hf x] at hlap
+  have hlaph := laplacian_levi_eq (I := I) h hf x
+  have hlapq := laplacian_levi_eq (I := I) q hf x
+  simp only [LeviCivita_eq_leviCivitaConnection] at hlaph hlapq
+  rw [hlaph, hlapq] at hlap
   simpa only [Hs, Correction, f, hf] using hlap.symm
 
 private theorem lapDiff_unit

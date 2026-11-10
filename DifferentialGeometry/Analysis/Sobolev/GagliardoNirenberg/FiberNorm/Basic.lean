@@ -530,9 +530,18 @@ private theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le
               (p + 1) U n e K J :=
       fun U => DifferentialGeometry.Analysis.Elliptic.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
         (I := I) (M := M) g (p + 1) x U e hnTan horth
+    let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+      simpa only [LeviCivita_eq_leviCivitaConnection] using
+        (LeviCivita_isContMDiff (I := I) g)
+    change (∑ a : Fin n, s a) =
+      riemannianFiberNormSq (I := I) (M := M) g 0 (p + 1) x
+        (Tensor0SBundle.covGradBundleEquiv 0 p x
+          ((TensorRSNabla.tensorRSCovariantDerivative I M 0 p
+            (leviCivitaConnection (I := I) g)).toFun
+            (fun y : M => Q.toSection y) x))
     rw [DifferentialGeometry.Analysis.Elliptic.riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame
       (I := I) (M := M) g p x
-      (TensorRSNabla.tensorRSCovariantDerivative I M 0 p (LeviCivita (I := I) g)
+      (TensorRSNabla.tensorRSCovariantDerivative I M 0 p (leviCivitaConnection (I := I) g)
         Q.toSection x) e K₀ hreprS hreprSucc]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [hs_def, hV_def]

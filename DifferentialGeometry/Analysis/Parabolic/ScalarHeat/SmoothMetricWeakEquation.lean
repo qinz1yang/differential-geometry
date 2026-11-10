@@ -45,7 +45,7 @@ theorem hasDerivAt_of_metricFamilySmoothOn_chart_weak_equation
         chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2 *
           fderiv ℝ φ p (0, chartModelBasis E i) ∂μ) :
     HasDerivAt (fun s => u s x)
-      (laplacian (I := I) (LeviCivita (I := I) (g t)) (g t) (u t) x -
+      (laplacian (I := I) (leviCivitaConnection (I := I) (g t)) (g t) (u t) x -
         r * u t x) t := by
   have hxext : x ∈ (extChartAt I α).source := by
     rwa [extChartAt_source_eq_chartAt_source (I := I)]

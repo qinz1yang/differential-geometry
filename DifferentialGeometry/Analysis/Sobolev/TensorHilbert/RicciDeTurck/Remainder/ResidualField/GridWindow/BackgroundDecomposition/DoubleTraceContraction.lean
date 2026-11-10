@@ -152,7 +152,10 @@ lemma bgRTermWeight_toModel (x : M) (D : Tensor0SSpace 2 I x)
       ∑ e : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
             ![(smoothOrthoFrame (I := I) g₀ x e x : E), (m 1 : E)] *
-          g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 2) (m 3))
+          g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀)
+        (hcov := by
+          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
+            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₀)) x (m 0) (m 2) (m 3))
             (smoothOrthoFrame (I := I) g₀ x e x) := by
   classical
   set Y : Tensor0SSpace 6 I x :=

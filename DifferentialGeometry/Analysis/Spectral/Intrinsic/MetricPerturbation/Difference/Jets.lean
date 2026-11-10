@@ -88,7 +88,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] 
 def metricDifference02Cov (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     TangentSpace I b →L[ℝ]
       (TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ) :=
-  (tensor02Cov (LeviCivita (I := I) g₀)).toFun
+  (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
     (metricDifference02 (I := I) g₁ g₂) b
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -96,22 +96,22 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem metricDifference02Cov_eq_sub
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     metricDifference02Cov (I := I) g₀ g₁ g₂ b =
-      (tensor02Cov (LeviCivita (I := I) g₀)).toFun
+      (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
           (metricTensor02 (I := I) g₁) b
-        - (tensor02Cov (LeviCivita (I := I) g₀)).toFun
+        - (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
           (metricTensor02 (I := I) g₂) b := by
   classical
   have hcovOn :=
-    (tensor02Cov (LeviCivita (I := I) g₀)).isCovariantDerivativeOnUniv
+    (tensor02Cov (leviCivitaConnection (I := I) g₀)).isCovariantDerivativeOnUniv
   have hT₁ : MDiffAtTensor02 (metricTensor02 (I := I) g₁) b :=
     metricTensor02_mdiff (I := I) g₁ b
   have hT₂ : MDiffAtTensor02 (metricTensor02 (I := I) g₂) b :=
     metricTensor02_mdiff (I := I) g₂ b
-  change (tensor02Cov (LeviCivita (I := I) g₀)).toFun
+  change (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun
       (metricTensor02 (I := I) g₁ - metricTensor02 (I := I) g₂) b =
-    (tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g₁) b -
-      (tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g₂) b
-  generalize tensor02Cov (LeviCivita (I := I) g₀) = cov at hcovOn ⊢
+    (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g₁) b -
+      (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g₂) b
+  generalize tensor02Cov (leviCivitaConnection (I := I) g₀) = cov at hcovOn ⊢
   have hTdiff : MDiffAtTensor02
       (metricTensor02 (I := I) g₁ - metricTensor02 (I := I) g₂) b := by
     rw [sub_eq_add_neg]
@@ -127,15 +127,18 @@ omit [SigmaCompactSpace M] in
 theorem metricTensor02Cov_mdiffAtTensor03
     (g₀ g : SmoothRiemannianMetric I M) (x : M) :
     MDiffAtTensor03 (I := I)
-      ((tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g)) x := by
+      ((tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g)) x := by
   classical
   have hmetric : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun (x : M) => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b
         (metricTensor02 (I := I) g b)) := g.contMDiff
+  let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (LeviCivita_isContMDiff (I := I) g₀)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-      (tensor02Cov (LeviCivita (I := I) g₀)) ∞ :=
-    tensor02Cov_isContMDiff (LeviCivita (I := I) g₀)
+      (tensor02Cov (leviCivitaConnection (I := I) g₀)) ∞ :=
+    tensor02Cov_isContMDiff (leviCivitaConnection (I := I) g₀)
   have h_le : (∞ : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) + 1 := by rw [ENat.coe_top_add_one]
   have hmetric₁ : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ((∞ : WithTop ℕ∞) + 1)
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -150,7 +153,7 @@ theorem metricTensor02Cov_mdiffAtTensor03
 def metricDifference02CovIterate (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     TangentSpace I b →L[ℝ]
       (TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ) :=
-  tensor02CovIterate (LeviCivita (I := I) g₀) (metricDifference02 (I := I) g₁ g₂) b
+  tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricDifference02 (I := I) g₁ g₂) b
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -158,10 +161,10 @@ omit [SigmaCompactSpace M] in
 theorem metricDifference02CovIterate_eq_sub
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     metricDifference02CovIterate (I := I) g₀ g₁ g₂ b =
-      tensor02CovIterate (LeviCivita (I := I) g₀) (metricTensor02 (I := I) g₁) b
-        - tensor02CovIterate (LeviCivita (I := I) g₀) (metricTensor02 (I := I) g₂) b := by
+      tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g₁) b
+        - tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g₂) b := by
   classical
-  set cov := LeviCivita (I := I) g₀ with hcov_def
+  set cov := leviCivitaConnection (I := I) g₀ with hcov_def
   have hinner_eq : (tensor02Cov cov).toFun (metricDifference02 (I := I) g₁ g₂) =
       (tensor02Cov cov).toFun (metricTensor02 (I := I) g₁)
         - (tensor02Cov cov).toFun (metricTensor02 (I := I) g₂) := by

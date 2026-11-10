@@ -265,8 +265,8 @@ private theorem metricDifference02Cov_contMDiff (g₀ g₁ g₂ : SmoothRiemanni
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun x : M =>
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) x
-        ((tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g₁) x
-          - (tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g₂) x)) := by
+        ((tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g₁) x
+          - (tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g₂) x)) := by
     funext c
     exact congrArg _ (metricDifference02Cov_eq_sub (I := I) g₀ g₁ g₂ c)
   rw [hsub]
@@ -390,8 +390,8 @@ private theorem metricDifference02CovIterate_contMDiff (g₀ g₁ g₂ : SmoothR
       (fun x : M => TotalSpace.mk' (E →L[ℝ] (E →L[ℝ] (E →L[ℝ] (E →L[ℝ] ℝ))))
         (E := fun x : M => TangentSpace I x →L[ℝ]
           (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] ℝ)))) x
-        (tensor02CovIterate (LeviCivita (I := I) g₀) (metricTensor02 (I := I) g₁) x
-          - tensor02CovIterate (LeviCivita (I := I) g₀) (metricTensor02 (I := I) g₂) x)) := by
+        (tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g₁) x
+          - tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g₂) x)) := by
     funext c
     exact congrArg _ (metricDifference02CovIterate_eq_sub (I := I) g₀ g₁ g₂ c)
   rw [hsub]

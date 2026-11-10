@@ -208,7 +208,10 @@ theorem lieCorrectionZeroRiemLoweredFib_toModel
     (g₀ : SmoothRiemannianMetric I M) (x : M) (v : Fin 4 → TangentSpace I x) :
     Tensor0SSpace.toModel (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) =
-      g₀.inner x (DifferentialGeometry.Geometry.Curvature.riemannOp (LeviCivita (I := I) g₀) x
+      g₀.inner x (DifferentialGeometry.Geometry.Curvature.riemannOp (leviCivitaConnection (I := I) g₀)
+        (hcov := by
+          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
+            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₀)) x
         (v 0) (v 1) (v 2)) (v 3) := by
   rw [Tensor0SSpace.toModel_apply_tangent, lieCorrectionZeroRiemLoweredFib,
     Tensor0SSpace.eval_eq, metricRm04At_eq_riemannCurvature04At]
@@ -216,10 +219,14 @@ theorem lieCorrectionZeroRiemLoweredFib_toModel
     funext i
     fin_cases i <;> rfl
   conv_lhs => rw [hv]
+  let : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+    exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
+      (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₀)
   have hcov := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g₀
+  simp only [LeviCivita_eq_leviCivitaConnection] at hcov ⊢
   rw [CovariantDerivative.riemannCurvature04At_apply_const
       (hcov := hcov),
-    connectionRiemannCurvatureField_tangentConst_eq_riemannOp (LeviCivita (I := I) g₀) hcov]
+    connectionRiemannCurvatureField_tangentConst_eq_riemannOp (leviCivitaConnection (I := I) g₀) hcov]
   exact g₀.symm x _ _
 
 def lieCorrectionZeroRiemPerm1 : Equiv.Perm (Fin 6) :=
@@ -479,10 +486,14 @@ theorem lieCorrectionZeroRiemLoweredFib_section_contMDiff
   obtain ⟨Y, hY⟩ := hframe.exists_contMDiffSection_eqOn_nhd e₁.open_baseSet he₁
   have hscalar : ContMDiff I 𝓘(ℝ) ∞
       (fun x : M => g₀.inner x
-        (DifferentialGeometry.Geometry.Curvature.riemannOp (LeviCivita (I := I) g₀) x
-          ((Y (σ 0)) x) ((Y (σ 1)) x) ((Y (σ 2)) x)) ((Y (σ 3)) x)) :=
-    DifferentialGeometry.Analysis.Spectral.mixedKernelScalar_global (I := I) g₀ g₀
-      (Y (σ 0)).contMDiff (Y (σ 3)).contMDiff (Y (σ 1)).contMDiff (Y (σ 2)).contMDiff
+        (DifferentialGeometry.Geometry.Curvature.riemannOp (leviCivitaConnection (I := I) g₀)
+        (hcov := by
+          exact (DifferentialGeometry.Geometry.Connection.LeviCivita_eq_leviCivitaConnection (I := I) g₀) ▸
+            (DifferentialGeometry.Geometry.Connection.LeviCivita_isContMDiff (I := I) g₀)) x
+          ((Y (σ 0)) x) ((Y (σ 1)) x) ((Y (σ 2)) x)) ((Y (σ 3)) x)) := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (DifferentialGeometry.Analysis.Spectral.mixedKernelScalar_global (I := I) g₀ g₀
+        (Y (σ 0)).contMDiff (Y (σ 3)).contMDiff (Y (σ 1)).contMDiff (Y (σ 2)).contMDiff)
   refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in nhds x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁
   filter_upwards [h_base₁, hY] with x hx₁ hYx

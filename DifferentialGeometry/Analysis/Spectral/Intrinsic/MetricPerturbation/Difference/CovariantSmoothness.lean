@@ -100,7 +100,10 @@ theorem tensor02Cov_metric_contMDiff
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun x : M =>
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) x
-        ((tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g) x)) := by
+        ((tensor02Cov (leviCivitaConnection (I := I) g₀)).toFun (metricTensor02 (I := I) g) x)) := by
+  let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (LeviCivita_isContMDiff (I := I) g₀)
   have h_metric : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun (x : M) => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b
@@ -112,7 +115,7 @@ theorem tensor02Cov_metric_contMDiff
         (metricTensor02 (I := I) g b)) Set.univ :=
     contMDiffOn_univ.mpr (h_metric.of_le h_le)
   exact contMDiffOn_univ.mp
-    ((tensor02Cov_isContMDiff (LeviCivita (I := I) g₀)).contMDiff.contMDiff
+    ((tensor02Cov_isContMDiff (leviCivitaConnection (I := I) g₀)).contMDiff.contMDiff
       (σ := metricTensor02 (I := I) g) h_metric₁)
 
 
@@ -126,9 +129,12 @@ theorem tensor02CovIterate_metric_contMDiff
         (E →L[ℝ] (E →L[ℝ] (E →L[ℝ] (E →L[ℝ] ℝ))))
         (E := fun x : M => TangentSpace I x →L[ℝ]
           (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] ℝ)))) x
-        (tensor02CovIterate (LeviCivita (I := I) g₀) (metricTensor02 (I := I) g) x)) := by
+        (tensor02CovIterate (leviCivitaConnection (I := I) g₀) (metricTensor02 (I := I) g) x)) := by
+  let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (LeviCivita_isContMDiff (I := I) g₀)
   exact DifferentialGeometry.Geometry.Connection.tensor03Cov_contMDiff
-    (LeviCivita (I := I) g₀) (tensor02Cov_metric_contMDiff (I := I) g₀ g)
+    (leviCivitaConnection (I := I) g₀) (tensor02Cov_metric_contMDiff (I := I) g₀ g)
 
 end Spectral
 end Analysis

@@ -121,7 +121,7 @@ private theorem leviCivitaSection_contMDiff (g : SmoothRiemannianMetric I M)
     (hσ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% σ)) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M =>
-        (⟨x, (LeviCivita (I := I) g).toFun σ x⟩ :
+        (⟨x, (leviCivitaConnection (I := I) g).toFun σ x⟩ :
           TotalSpace (E →L[ℝ] E) (fun x : M =>
             TangentSpace I x →L[ℝ] TangentSpace I x))) := by
   have hσ' : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% σ) Set.univ := by
@@ -160,7 +160,7 @@ theorem sharpTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x (V0 x) (W x))) := by
     have hΛcovW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-          ((LeviCivita (I := I) g₀).toFun
+          ((leviCivitaConnection (I := I) g₀).toFun
             (fun y : M => (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ y) (W y)) x (V0 x))) :=
       ContMDiff.clm_bundle_apply (b := id)
         (leviCivitaSection_contMDiff (I := I) g₀
@@ -168,13 +168,13 @@ theorem sharpTermEndo_inner_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
         V0.contMDiff
     have hcovWsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
-          ((LeviCivita (I := I) g₀).toFun (fun y : M => W y) x (V0 x))) :=
+          ((leviCivitaConnection (I := I) g₀).toFun (fun y : M => W y) x (V0 x))) :=
       ContMDiff.clm_bundle_apply (b := id)
         (leviCivitaSection_contMDiff (I := I) g₀ W.contMDiff) V0.contMDiff
     have hcovW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) x
           ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x)
-            ((LeviCivita (I := I) g₀).toFun (fun y : M => W y) x (V0 x)))) :=
+            ((leviCivitaConnection (I := I) g₀).toFun (fun y : M => W y) x (V0 x)))) :=
       endoApplySection_contMDiff_aux (I := I) (M := M) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
         ⟨_, hcovWsec⟩
     refine (hΛcovW.sub_section hcovW).congr (fun x => ?_)
@@ -280,14 +280,17 @@ def bilinEndoCovariantDerivative (g : SmoothRiemannianMetric I M) :
   HomConnection.homBundleCovariantDerivative I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (LeviCivita (I := I) g) (endoCovariantDerivative (I := I) (M := M) g)
+    (leviCivitaConnection (I := I) g) (endoCovariantDerivative (I := I) (M := M) g)
 
 instance bilinEndoCovariantDerivative_contMDiff (g : SmoothRiemannianMetric I M) :
-    (bilinEndoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ :=
-  HomConnection.homBundleCovariantDerivative_contMDiff I M
+    (bilinEndoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ := by
+  let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+    simpa only [LeviCivita_eq_leviCivitaConnection] using
+      (LeviCivita_isContMDiff (I := I) g)
+  exact HomConnection.homBundleCovariantDerivative_contMDiff I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (LeviCivita (I := I) g) (endoCovariantDerivative (I := I) (M := M) g)
+    (leviCivitaConnection (I := I) g) (endoCovariantDerivative (I := I) (M := M) g)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
@@ -297,11 +300,11 @@ theorem bilinEndoCovariantDerivative_apply (g : SmoothRiemannianMetric I M)
     (Y : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) (v : E) :
     ((bilinEndoCovariantDerivative (I := I) (M := M) g) Term x v) (Y x) =
       (endoCovariantDerivative (I := I) (M := M) g) (fun y => (Term y) (Y y)) x v -
-        (Term x) ((LeviCivita (I := I) g) (fun y => Y y) x v) :=
+        (Term x) ((leviCivitaConnection (I := I) g) (fun y => Y y) x v) :=
   HomConnection.homBundleCovariantDerivative_apply I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (LeviCivita (I := I) g) (endoCovariantDerivative (I := I) (M := M) g) Term Y x v
+    (leviCivitaConnection (I := I) g) (endoCovariantDerivative (I := I) (M := M) g) Term Y x v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

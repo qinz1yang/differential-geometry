@@ -343,17 +343,18 @@ theorem parabolicVariableMatrixLap_add_driftTerm_eq_laplacian_in_euclideanChart
           (parabolicEuclideanChartRepresentation I alpha u) p +
         parabolicDriftTerm (parabolicChartDriftCoefficient (I := I) g alpha)
           (parabolicEuclideanChartRepresentation I alpha u) p =
-      laplacian (I := I) (LeviCivita (I := I) (g p.time)) (g p.time)
+      laplacian (I := I) (leviCivitaConnection (I := I) (g p.time)) (g p.time)
         (u p.time) (euclideanChartPoint (I := I) alpha p) := by
   classical
   have hcoord : ContDiffAt Real ∞ (scalarOnE (I := I) alpha (u p.time))
       ((toEuclidean (E := E)).symm p.space) :=
     (scalarOnE_contDiffOn (I := I) alpha hu).contDiffAt
       ((isOpen_extChartAt_target (I := I) alpha).mem_nhds hp)
+  have hlap := laplacian_eq_chart_hessian_trace (I := I) (g p.time) alpha hu
+    (euclideanChartPoint_mem_source (I := I) alpha p hp)
+  rw [LeviCivita_eq_leviCivitaConnection] at hlap
   rw [parabolicVariableMatrixLap_euclideanChartRepresentation (I := I) g alpha u p hcoord,
-    parabolicDriftTerm_euclideanChartRepresentation (I := I) g alpha u p,
-    laplacian_eq_chart_hessian_trace (I := I) (g p.time) alpha hu
-      (euclideanChartPoint_mem_source (I := I) alpha p hp)]
+    parabolicDriftTerm_euclideanChartRepresentation (I := I) g alpha u p, hlap]
   simp_rw [chartHessianTensor_def, chartIteratedPartialDeriv_def,
     extChartAt_euclideanChartPoint (I := I) alpha p hp]
   unfold parabolicChartPrincipalCoefficient parabolicChartChristoffelCoefficient
@@ -373,7 +374,7 @@ theorem parabolicNondivergenceOperator_eq_intrinsic_in_euclideanChart
         (parabolicChartPotentialCoefficient (I := I) V alpha)
         (parabolicEuclideanChartRepresentation I alpha u) p =
       fderiv Real (fun t ↦ u t (euclideanChartPoint (I := I) alpha p)) p.time 1 -
-        laplacian (I := I) (LeviCivita (I := I) (g p.time)) (g p.time)
+        laplacian (I := I) (leviCivitaConnection (I := I) (g p.time)) (g p.time)
           (u p.time) (euclideanChartPoint (I := I) alpha p) -
         V p.time (euclideanChartPoint (I := I) alpha p) *
           u p.time (euclideanChartPoint (I := I) alpha p) := by
@@ -411,7 +412,7 @@ theorem parabolicNondivergenceOperatorInEuclideanChart_eq_intrinsic
         g V alpha u p =
       fderiv Real (fun t ↦ u t (euclideanChartPoint (I := I) alpha p))
           p.time 1 -
-        laplacian (I := I) (LeviCivita (I := I) (g p.time)) (g p.time)
+        laplacian (I := I) (leviCivitaConnection (I := I) (g p.time)) (g p.time)
           (u p.time) (euclideanChartPoint (I := I) alpha p) -
         V p.time (euclideanChartPoint (I := I) alpha p) *
           u p.time (euclideanChartPoint (I := I) alpha p) := by
@@ -426,7 +427,7 @@ theorem parabolicNondivergenceOperator_euclideanChartRepresentation_eq_laplacian
     (p : ParabolicPoint (Operator.EuclN E))
     (hu : ContMDiff I 𝓘(Real, Real) ∞ (u p.time))
     (hp : (toEuclidean (E := E)).symm p.space ∈ (extChartAt I alpha).target)
-    (hconn : G.connection p.time = LeviCivita (I := I) (G.metric p.time)) :
+    (hconn : G.connection p.time = leviCivitaConnection (I := I) (G.metric p.time)) :
     parabolicNondivergenceOperator
         (parabolicChartPrincipalCoefficient (I := I) G.metric alpha)
         (parabolicChartDriftCoefficient (I := I) G.metric alpha)

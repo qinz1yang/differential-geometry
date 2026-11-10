@@ -36,7 +36,7 @@ theorem hasDerivAt_of_chart_weighted_heat_balance
         partialDeriv i (chartVossWeylIntegrand (I := I) (g t) α (u t) i)
           (extChartAt I α x)) t) :
     HasDerivAt (fun s => u s x)
-      (laplacian (I := I) (LeviCivita (I := I) (g t)) (g t) (u t) x -
+      (laplacian (I := I) (leviCivitaConnection (I := I) (g t)) (g t) (u t) x -
         r * u t x) t := by
   have hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rwa [trivializationAt_baseSet_eq_chartAt_source]
@@ -50,7 +50,9 @@ theorem hasDerivAt_of_chart_weighted_heat_balance
     field_simp [hρne s]
   rw [heq] at hquot
   apply hquot.congr_deriv
-  rw [laplacian_levi_eq (I := I) (g t) hu x,
+  have hlap := laplacian_levi_eq (I := I) (g t) hu x
+  rw [LeviCivita_eq_leviCivitaConnection] at hlap
+  rw [hlap,
     voss_weyl_laplacian_formula_of_closed (I := I) (g t) α hu hx,
     chartVossWeylLaplacian_def]
   field_simp [hρne t]
@@ -78,7 +80,7 @@ theorem hasDerivAt_of_chart_spacetime_heat_balance
             chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2)
           (t, extChartAt I α x) (0, chartModelBasis E i)) :
     HasDerivAt (fun s => u s x)
-      (laplacian (I := I) (LeviCivita (I := I) (g t)) (g t) (u t) x -
+      (laplacian (I := I) (leviCivitaConnection (I := I) (g t)) (g t) (u t) x -
         r * u t x) t := by
   have hxext : x ∈ (extChartAt I α).source := by
     rwa [extChartAt_source_eq_chartAt_source (I := I)]
