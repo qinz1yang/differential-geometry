@@ -646,10 +646,10 @@ private theorem exists_prepared_event_of_finite_data
     (fun j => (d j).precision_pos) f hf hd R).1
   let _ : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
     (fun j => (d j).precision_pos) f hf hd R).2
-  obtain ⟨oQ, oRet, oDisc, rotationCap, B, aCap, hboundary, hchoice, hB, E,
-    hDisc, hCap, htrace, htubes, hG, hL, hOld, hBoundary, hpin, hfloor, hvol,
-    hrec, dCap, hcapMap, hcapSide, w, hOutput, hratio, hw, hcapPrecision, hlow⟩ := hevent
-  obtain ⟨δOrig, kOrig, NOrig, hδOrig, rotation, hmark, side, horder, hdata, hdet, hdatum⟩ :=
+  choose oQ oRet oDisc rotationCap B aCap hboundary hchoice hB E
+    hDisc hCap htrace htubes hG hL hOld hBoundary hpin hfloor hvol
+    hrec dCap hcapMap hcapSide w hOutput hratio hw hcapPrecision hlow using hevent
+  choose δOrig kOrig NOrig hδOrig rotation hmark side horder hdata hdet hdatum using
     horiginal
   let k := max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)
   have hk (j) : k ≤ kOrig j := by
@@ -974,9 +974,9 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
     (inv_pos.mpr (sq_pos_of_pos (mul_pos (pow_pos hδ 2) hρ))).trans hQnominal
   have hr : Real.sqrt Q⁻¹ < δ^2 * ρ :=
     sqrt_inv_lt_of_inv_sq_lt hQ (mul_pos (pow_pos hδ 2) hρ) hQnominal
-  obtain ⟨r, hrc, hle, lambda, hlambda, hQpos, Fhorn, Khorn, hK, hfix, hF, hcore,
-    e, a, ν, x₀, d, hscaleOrig, htrunc, ha, hside, hmap, hf, hd, hlocal, hRet,
-    hfaces, hboundRet, horiginal⟩ :=
+  choose r hrc hle lambda hlambda hQpos Fhorn Khorn hK hfix hF hcore
+    e a ν x₀ d hscaleOrig htrunc ha hside hmap hf hd hlocal hRet
+    hfaces hboundRet horiginal using
     hchoose P hε hεc hεcε hfine hcompat.2.1 hδ1 hcompat.2.2.2.1 m hm Q coreBound hQscale hQc
       hcoreBound
   let Padapt := (P.restrictHornCollars r hrc hle).rescaleHornParameters lambda hlambda

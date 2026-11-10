@@ -385,11 +385,11 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history :
   have hεfactory' : ε ≤ εfactory := hε.trans (min_le_left _ _)
   have hεη : 2 * ε ≤ ηstar := by
     have hh := hε.trans ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    exact (le_div_iff₀' zero_lt_two).mp hh
   have hεm : (mstar : ℝ) + 1 ≤ ε⁻¹ := by
     have hh : ε ≤ ((mstar : ℝ) + 1)⁻¹ := hε.trans ((min_le_right _ _).trans (min_le_right _ _))
     simpa only [inv_inv] using inv_anti₀ P.epsilon_pos hh
-  have hmFloor : mstar ≤ ⌊ε⁻¹⌋₊ + 1 := (Nat.le_floor (by linarith : (mstar : ℝ) ≤ ε⁻¹)).trans (Nat.le_succ _)
+  have hmFloor : mstar ≤ ⌊ε⁻¹⌋₊ + 1 := (Nat.le_floor ((le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1)).trans hεm)).trans (Nat.le_succ _)
   obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
     hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal,
     hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
@@ -562,14 +562,13 @@ theorem exists_horn_cutoff_record_at_scale_of_initialIdentification
   obtain ⟨εback, δold, hεback, hδold, hfactory⟩ :=
     hfactory Dtrace r tol a₀ Ctime ha₀ htol htolsmall hr hfit
   have hDbig : StandardCap.transitionEnd < Dbig := by
-    have := StandardCap.transitionEnd_pos
-    have := inv_pos.mpr htol
-    linarith
+    linarith only [StandardCap.transitionEnd_pos, inv_pos.mpr htol, hr, hfit, hmargin]
   obtain ⟨εscalar, hεscalar, hscalar⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window Dbig hDbig
   refine ⟨min εback εscalar, δold, lt_min hεback hεscalar, hδold, ?_⟩
   intro m accuracy haccuracy ηrecord hηrecord
   obtain ⟨δ, ε₀, Λq, hδ, hδ1, hδη, hε₀, hΛq, hmake⟩ :=
-    hfactory Dbig (StandardCap.transitionEnd_pos.trans hDbig) (by linarith) m accuracy haccuracy
+    hfactory Dbig (StandardCap.transitionEnd_pos.trans hDbig)
+      (hDbig.trans (lt_add_one _)) m accuracy haccuracy
       ηrecord hηrecord a ha Phi hPhi
   refine ⟨δ, ε₀, Λq, hδ, hδ1, hδη, hε₀, hΛq, ?_⟩
   intro q0 hq0 p₀ hpD hpm hpε H initial htime ρold hInv s G L hsing stepParameters hinit D
@@ -759,21 +758,23 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_above_scale_of_core_radi
   have hneck : coreFloor ≤ D.parameters.neckRadius D.endTime := by
     have hdelta_lt := D.parameters.delta_lt_one D.endTime hs
     have hneckpos := D.parameters.neckRadius_pos D.endTime hs
-    have hcoreEq := P.coreRadius_eq
-    nlinarith
+    exact hcore.trans (P.coreRadius_eq.trans_le
+      (mul_le_of_le_one_left hneckpos.le hdelta_lt.le))
   have hcoreInv : (P.coreRadius ^ 2)⁻¹ ≤ (coreFloor ^ 2)⁻¹ :=
-    inv_anti₀ (sq_pos_of_pos hcoreFloor) (by nlinarith [P.coreRadius_pos])
+    inv_anti₀ (sq_pos_of_pos hcoreFloor)
+      ((sq_le_sq₀ hcoreFloor.le P.coreRadius_pos.le).mpr hcore)
   have hbase : 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q := by
     apply lt_of_le_of_lt ?_ hcoreBound
-    apply mul_le_mul (by linarith : 2 * Λ ≤ 2 * Λmax) hcoreInv
+    apply mul_le_mul (mul_le_mul_of_nonneg_left hΛ zero_le_two) hcoreInv
     · exact inv_nonneg.mpr (sq_nonneg _)
-    · linarith
+    · exact mul_nonneg zero_le_two (zero_le_one.trans hΛmax)
   have hproduct : 0 < δ ^ 2 * coreFloor := mul_pos (sq_pos_of_pos hδ) hcoreFloor
   have hproduct_le : δ ^ 2 * coreFloor ≤ δ ^ 2 * D.parameters.neckRadius D.endTime :=
     mul_le_mul_of_nonneg_left hneck (sq_nonneg δ)
   have hnominal : ((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹ < Q := by
     apply lt_of_le_of_lt ?_ hneckBound
-    exact inv_anti₀ (sq_pos_of_pos hproduct) (by nlinarith)
+    exact inv_anti₀ (sq_pos_of_pos hproduct)
+      ((sq_le_sq₀ hproduct.le (hproduct.le.trans hproduct_le)).mpr hproduct_le)
   exact hmake q0 hq0 p₀ hpD hpm hpε H initial htime ρold hInv s G L hsing stepParameters hinit
     hderiv hfinal P hε Q hbase hnominal hQlarge.le
 
