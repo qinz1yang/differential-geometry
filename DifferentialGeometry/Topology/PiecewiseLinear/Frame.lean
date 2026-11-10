@@ -928,7 +928,9 @@ theorem section34MarginConditions
       have hp1 := hεpos (ends e).1
       have hp2 := hεpos (ends e).2
       refine Metric.mem_ball.mpr ?_
-      rcases hw with rfl | rfl <;> linarith
+      rcases hw with rfl | rfl
+      · exact hlt.trans (lt_add_of_pos_right _ hp2)
+      · exact hlt.trans (lt_add_of_pos_left _ hp1)
     constructor
     · rintro _ ⟨x, hx, rfl⟩
       exact interior_subset (hsnball e x hx (hmem _ (Or.inr rfl) x hx)).1
@@ -943,13 +945,13 @@ theorem section34MarginConditions
     have d2 : dist (G (ends e).2 x) (h y) < ε (ends e).1 := by
       rw [← hxy]; exact hGdist (ends e).1 y hyc
     have dt := dist_triangle (h x) (G (ends e).2 x) (h y)
-    linarith [hbt e x hx y hy]
+    linarith only [d1, d2, dt, hbt e x hx y hy]
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
     have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
     have d1 : dist (h x) (h y) < ε (ends e).1 := by
       rw [hxy, dist_comm]; exact hGdist (ends e).1 x hxc
-    linarith [hgraph e (ends e).1 (Or.inl rfl) x hx y hy]
+    linarith only [d1, hgraph e (ends e).1 (Or.inl rfl) x hx y hy]
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
     have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
@@ -959,7 +961,7 @@ theorem section34MarginConditions
     have d2 : dist (G (ends e).1 x) (h y) < ε (ends d).1 := by
       rw [← hxy]; exact hGdist (ends d).1 y hyc
     have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
-    linarith [htube e d hne x hx y hy]
+    linarith only [d1, d2, dt, htube e d hne x hx y hy]
   · rintro z ⟨⟨x, hx, rfl⟩, y, hy, hxy⟩
     have hxc : x ∈ Cc (ends e).1 := hCpBdCc _ hx
     have hyc : y ∈ Cc (ends e).2 := hCpBdCc _ hy
@@ -968,13 +970,13 @@ theorem section34MarginConditions
     have d2 : dist (G (ends e).1 x) (h y) < ε (ends e).2 := by
       rw [← hxy]; exact hGdist (ends e).2 y hyc
     have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
-    have hd : dist (h x) (h y) < ε (ends e).1 + ε (ends e).2 := by linarith
+    have hd : dist (h x) (h y) < ε (ends e).1 + ε (ends e).2 := dt.trans_lt (add_lt_add d1 d2)
     have hxA : x ∈ Aa e \ (Ab₀ e ∪ Ab₁ e) := by
       by_contra hcon
-      linarith [h29 e x ⟨hx, hcon⟩ y hy]
+      linarith only [hd, h29 e x ⟨hx, hcon⟩ y hy]
     have hyB : y ∈ Bb e \ (Bb₀ e ∪ Bb₁ e) := by
       by_contra hcon
-      linarith [h30 e x hx y ⟨hy, hcon⟩]
+      linarith only [hd, h30 e x hx y ⟨hy, hcon⟩]
     exact ⟨⟨x, hxA, rfl⟩, y, hyB, hxy⟩
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
@@ -985,7 +987,7 @@ theorem section34MarginConditions
     have d2 : dist (G (ends e).1 x) (h y) < ε (ends e).2 := by
       rw [← hxy]; exact hGdist (ends e).2 y hyc
     have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
-    linarith [h31 e x hx y hy]
+    linarith only [d1, d2, dt, h31 e x hx y hy]
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨y, hy, rfl⟩ ⟨x, hx, hxy⟩
     have hyc : y ∈ Cc w := hbodyCc w hy
@@ -995,7 +997,7 @@ theorem section34MarginConditions
     have d2 : dist (G (ends e).1 x) (h y) < ε w := by
       rw [hxy]; exact hGdist w y hyc
     have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
-    linarith [h35 e w x hx y hy]
+    linarith only [d1, d2, dt, h35 e w x hx y hy]
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
     have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
@@ -1005,7 +1007,7 @@ theorem section34MarginConditions
     have d2 : dist (G (ends e).1 x) (h y) < ε w := by
       rw [← hxy]; exact hGdist w y hyc
     have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
-    linarith [h36 e w hw1 hw2 x hx y hy]
+    linarith only [d1, d2, dt, h36 e w hw1 hw2 x hx y hy]
   · refine Set.disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
     have hxc : x ∈ Cc w := hCpCc w hx
@@ -1015,7 +1017,7 @@ theorem section34MarginConditions
     have d2 : dist (G w x) (h y) < ε w' := by
       rw [← hxy]; exact hGdist w' y hyc
     have dt := dist_triangle (h x) (G w x) (h y)
-    linarith [h37 w w' hdisj x hx y hy]
+    linarith only [d1, d2, dt, h37 w w' hdisj x hx y hy]
 
 end Margins
 

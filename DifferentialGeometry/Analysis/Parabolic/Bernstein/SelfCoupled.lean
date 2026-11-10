@@ -81,7 +81,7 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
       mul_le_mul_of_nonneg_right hq.2 (hF_nonneg q.1 hqslab.1 q.2)
     have h2 := hmax q hqslab
     rw [low.eq_at]
-    linarith
+    exact h1.trans h2
   have htend_time : Filter.Tendsto (fun s : Real => (s, x₀))
       (𝓝[Set.Icc 0 T] t₀) (𝓝[spacetimeSlab (M := M) T] (t₀, x₀)) := by
     rw [tendsto_nhdsWithin_iff]
@@ -162,7 +162,7 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
       rw [driftTerm_zero_drift]
       ring
     rw [parabolicOperatorWithDrift_eq, hheat]
-    linarith
+    exact sub_nonneg.mpr (hlap_nonpos.trans hderiv_nonneg)
   have hprod_rule := parabolic_mul_nhds (I := I) (G := G) T
     (fun _ y => (0 : TangentSpace I y)) low.phi F t₀ x₀
     low.time_diff hF_time hphi_sp hF_space low.grad_diff hF_grad
@@ -200,7 +200,7 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
           simp
   have hFnn : 0 ≤ F t₀ x₀ := hF_nonneg t₀ ht₀ x₀
   have hz0 : 0 ≤ χ t₀ x₀ * F t₀ x₀ := mul_nonneg hchi0 hFnn
-  have hp2 : χ t₀ x₀ ^ 2 ≤ 1 := by nlinarith
+  have hp2 : χ t₀ x₀ ^ 2 ≤ 1 := by nlinarith only [hchi0, hchi1]
   have hphi_eq : low.phi t₀ x₀ = χ t₀ x₀ := low.eq_at
   rw [hphi_eq] at hpara_nonneg hinner_eq
   have hPF' : t₀ * parabolicOperatorWithDrift (I := I) G T
@@ -219,7 +219,7 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
       2 * (F t₀ x₀ * (G.metric t₀).inner x₀
         (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
         (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)) := by
-    nlinarith [mul_nonneg hchi0 hpara_nonneg, hinner_eq]
+    nlinarith only [mul_nonneg hchi0 hpara_nonneg, hinner_eq]
   have hgradsq : (G.metric t₀).inner x₀
       (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
       (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀) ≤
@@ -249,6 +249,6 @@ theorem quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
         (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
         (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀))) :=
     mul_nonneg ht₀pos.le hmul
-  nlinarith [t1, t2, t3, t4, mul_nonneg hC (sub_nonneg.mpr hp2)]
+  nlinarith only [t1, t2, t3, t4, mul_nonneg hC (sub_nonneg.mpr hp2)]
 
 end DifferentialGeometry.Analysis.Parabolic

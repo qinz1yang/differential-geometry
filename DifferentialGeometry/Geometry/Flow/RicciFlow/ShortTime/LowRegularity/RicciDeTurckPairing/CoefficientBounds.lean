@@ -2267,7 +2267,7 @@ theorem exists_lieCorrectionCurvatureZeroCoefficient_pairing_secondOrder_bound
   let Q : SmoothCcTensor g 0 2 := s • U
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-  have hs2 : s ^ 2 ≤ (1 : ℝ) := by nlinarith [hs.1, hs.2]
+  have hs2 : s ^ 2 ≤ (1 : ℝ) := pow_le_one₀ hs.1 hs.2
   have hsabs : ‖s‖ ≤ (1 : ℝ) := by
     rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
     exact hs.2
@@ -2344,11 +2344,11 @@ theorem exists_lieCorrectionCurvatureZeroCoefficient_pairing_secondOrder_bound
   let ZU : SmoothCcTensor g 0 4 :=
     (-(s / 2) : ℝ) • riemannCurvatureCoefficientField (I := I) (M := M) g U
   let ZD : SmoothCcTensor g 0 4 := ZT - ZU
-  have hs22 : (s / 2) ^ 2 ≤ (1 : ℝ) := by nlinarith [hs.1, hs.2]
+  have hs22 : (s / 2) ^ 2 ≤ (1 : ℝ) := by nlinarith only [hs.1, hs.2]
   have hZT : covariantJetNormSq (I := I) (M := M) g 2 ZT ≤ Cc * R ^ 2 := by
     have hbase := (hcurv T).trans (mul_le_mul_of_nonneg_left hT2 hCc)
     simp only [ZT, covariantJetNormSq_smul]
-    have hcoef : (-(s / 2) : ℝ) ^ 2 ≤ 1 := by nlinarith
+    have hcoef : (-(s / 2) : ℝ) ^ 2 ≤ 1 := by simpa only [neg_sq] using hs22
     exact (mul_le_of_le_one_left
       (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _) hcoef).trans hbase
   have hZD : covariantJetNormSq (I := I) (M := M) g 2 ZD ≤ Cc * D2 ^ 2 := by
@@ -2362,7 +2362,7 @@ theorem exists_lieCorrectionCurvatureZeroCoefficient_pairing_secondOrder_bound
         (riemannCurvatureCoefficientField (I := I) (M := M) g T -
           riemannCurvatureCoefficientField (I := I) (M := M) g U) by
           simp only [ZD, ZT, ZU, smul_sub], covariantJetNormSq_smul]
-    have hcoef : (-(s / 2) : ℝ) ^ 2 ≤ 1 := by nlinarith
+    have hcoef : (-(s / 2) : ℝ) ^ 2 ≤ 1 := by simpa only [neg_sq] using hs22
     exact (mul_le_of_le_one_left
       (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _) hcoef).trans hbase
   let XT : SmoothCcTensor g 2 6 :=

@@ -23,7 +23,8 @@ theorem neckBuffer_le_of_le {δ δ' : ℝ} (hδ : 0 < δ) (h : δ ≤ δ') :
   intro x hx
   have hinv : δ'⁻¹ ≤ δ⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le hδ h
-  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  exact ⟨(sub_le_sub_right (neg_le_neg hinv) 1).trans_lt hx.1,
+    hx.2.trans_le (add_le_add hinv (le_refl 1))⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

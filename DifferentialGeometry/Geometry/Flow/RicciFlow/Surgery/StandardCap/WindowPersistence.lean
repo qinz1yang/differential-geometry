@@ -734,7 +734,7 @@ private theorem exists_prepared_incoming_window_control
     let wR : StandardCap.CanonicalStaticInsertionWitness d A hA Rflow m ζ :=
       w.restrictWindow hRflow hRDbig
     let JR : standardCapWindow Rflow → (H.stage first).Carrier := Jbig ∘ incR
-    have hJR : IsSmoothEmbedding ThreeModel ThreeModel ∞ JR := hJbig.comp hiRs (by simp)
+    have hJR : IsSmoothEmbedding ThreeModel ThreeModel ∞ JR := hJbig.comp hiRs (by decide)
     have hζhalf : ζ ≤ 1 / 2 := (hζ.trans (min_le_left _ _)).trans hεbaseHalf
     have hinner (y : standardCapWindow Rflow) : ‖(incR y).val‖ < Dbig :=
       y.property.trans_le hR
@@ -753,8 +753,8 @@ private theorem exists_prepared_incoming_window_control
       change w.windowMetric.inner (incR y) v a = _
       have hz := hzero (incR y) (show TangentSpace ThreeModel (incR y) from v)
         (show TangentSpace ThreeModel (incR y) from a)
-      have hd := mfderiv_comp y (hJbig.contMDiff.mdifferentiableAt (by simp))
-        (hiR.contMDiff.mdifferentiableAt (by simp))
+      have hd := mfderiv_comp y (hJbig.contMDiff.mdifferentiableAt (by decide))
+        (hiR.contMDiff.mdifferentiableAt (by decide))
       dsimp only [TangentSpace] at hd hz ⊢
       dsimp only [incR] at hd
       rw [mfderiv_opens_incl] at hd
@@ -900,7 +900,7 @@ private theorem exists_prepared_incoming_window_control
       let wR : StandardCap.CanonicalStaticInsertionWitness d A hA Rflow m ζ :=
         w.restrictWindow hRflow hRDbig
       let JR : standardCapWindow Rflow → (H.stage first).Carrier := Jbig ∘ incR
-      have hJR : IsSmoothEmbedding ThreeModel ThreeModel ∞ JR := hJbig.comp hiRs (by simp)
+      have hJR : IsSmoothEmbedding ThreeModel ThreeModel ∞ JR := hJbig.comp hiRs (by decide)
       have hinner (y : standardCapWindow Rflow) : ‖(incR y).val‖ < Dbig := y.property.trans_le hmargin
       have hupper : ∀ y : standardCapWindow Rflow, ∀ v : TangentSpace ThreeModel y,
           wR.windowMetric.inner y v v ≤ (3/2 : ℝ)*StandardCap.metric.inner y.val v v := by
@@ -917,8 +917,8 @@ private theorem exists_prepared_incoming_window_control
         change w.windowMetric.inner (incR y) v a = _
         have hz := hzero (incR y) (show TangentSpace ThreeModel (incR y) from v)
           (show TangentSpace ThreeModel (incR y) from a)
-        have hd := mfderiv_comp y (hJbig.contMDiff.mdifferentiableAt (by simp))
-          (hiR.contMDiff.mdifferentiableAt (by simp))
+        have hd := mfderiv_comp y (hJbig.contMDiff.mdifferentiableAt (by decide))
+          (hiR.contMDiff.mdifferentiableAt (by decide))
         dsimp only [TangentSpace] at hd hz ⊢
         dsimp only [incR] at hd
         rw [mfderiv_opens_incl] at hd
@@ -1013,7 +1013,7 @@ private theorem exists_prepared_incoming_window_control
         obtain ⟨hDR', F, hF, hFmetric, hFzero, hFgram, hFcurv, Q, hQ, hFclose⟩ :=
           hresetR S hS hSzero hgram hcurv
         exact ⟨F,hF,hFmetric,hFzero,hFgram,hFcurv,Q,hQ,hFclose⟩
-  have hhalf : 0 < δ / 2 := by linarith only [hδ]
+  have hhalf : 0 < δ / 2 := half_pos hδ
   have hmono : ∀ {T U : ℝ}, T ≤ U →
       preparedIncomingControl.{u, uE, uH, uM} Θ U C P Cstep Cbirth →
       preparedIncomingControl.{u, uE, uH, uM} Θ T C P Cstep Cbirth :=
