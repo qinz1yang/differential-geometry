@@ -27,8 +27,9 @@ theorem tendsto_LeviCivita_apply_of_tendsto_chartChristoffel
       (fun t => chartChristoffel (g t) α i j k (extChartAt I α x)) l
       (𝓝 (chartChristoffel g₀ α i j k (extChartAt I α x))))
     (v : TangentSpace I x) :
-    Tendsto (fun t => (LeviCivita (g t)) X x v) l (𝓝 ((LeviCivita g₀) X x v)) := by
-  simp_rw [LeviCivita_chart_apply _ α hx hX v, chartLeviCivita_apply _ α X hx v,
+    Tendsto (fun t => (leviCivitaConnection (g t)) X x v) l (𝓝 ((leviCivitaConnection g₀) X x v)) := by
+  simp_rw [← LeviCivita_eq_leviCivitaConnection,
+    LeviCivita_chart_apply _ α hx hX v, chartLeviCivita_apply _ α X hx v,
     christoffelCorrection_apply]
   apply ((trivFromE (I := I) α x).continuous.tendsto _).comp
   apply tendsto_const_nhds.add
@@ -48,8 +49,8 @@ theorem LeviCivita_eq_zero_of_tendsto_chartChristoffel
     (hΓ : ∀ i j k, Tendsto
       (fun t => chartChristoffel (g t) α i j k (extChartAt I α x)) l
       (𝓝 (chartChristoffel g₀ α i j k (extChartAt I α x))))
-    (hparallel : ∀ᶠ t in l, ∀ v : TangentSpace I x, (LeviCivita (g t)) X x v = 0)
-    (v : TangentSpace I x) : (LeviCivita g₀) X x v = 0 := by
+    (hparallel : ∀ᶠ t in l, ∀ v : TangentSpace I x, (leviCivitaConnection (g t)) X x v = 0)
+    (v : TangentSpace I x) : (leviCivitaConnection g₀) X x v = 0 := by
   apply tendsto_nhds_unique (tendsto_LeviCivita_apply_of_tendsto_chartChristoffel
     g g₀ α hx hX hΓ v)
   exact tendsto_const_nhds.congr' (hparallel.mono fun t ht => (ht v).symm)

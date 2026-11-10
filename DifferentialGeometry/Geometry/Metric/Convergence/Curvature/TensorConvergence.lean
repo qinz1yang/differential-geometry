@@ -30,11 +30,13 @@ theorem MetricCPConvergenceOn.tendsto_metricRm04StandardAt
     Tendsto (fun n => metricRm04StandardAt (G n) x v w u z) atTop
       (𝓝 (metricRm04StandardAt g x v w u z)) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
   have hc := hconv.change_reference hK g
   apply Metric.tendsto_atTop.mpr
   intro e he
   let n : ℝ := Module.finrank ℝ E
-  let V := riemannOp (cov := LeviCivita (I := I) g) x v w u
+  let V := riemannOp (cov := leviCivitaConnection (I := I) g) x v w u
   let A := Real.sqrt (g.inner x z z) * Real.sqrt (g.inner x V V) +
     864 * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) *
       Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x z z)

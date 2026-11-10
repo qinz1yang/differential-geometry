@@ -301,6 +301,10 @@ private theorem compactScalar_ricci_unit_difference
     |ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v| ≤
       (Module.finrank ℝ E : ℝ) * (48 * delta + 384 * delta ^ 2) := by
   classical
+  let _ : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := LeviCivita_isContMDiff (I := I) g
+  let _ : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) h) ∞ := LeviCivita_isContMDiff (I := I) h
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by
@@ -328,8 +332,8 @@ private theorem compactScalar_ricci_unit_difference
       ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i)) (b i)
     rw [hbi, Real.sqrt_one, mul_one] at hc
     change |g.inner x
-      (riemannOp (cov := LeviCivita (I := I) h) x (b i) v v -
-        riemannOp (cov := LeviCivita (I := I) g) x (b i) v v) (b i)| ≤ _ at hc
+      (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -
+        riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i)| ≤ _ at hc
     exact hc.trans hr
   rw [hsplit]
   calc

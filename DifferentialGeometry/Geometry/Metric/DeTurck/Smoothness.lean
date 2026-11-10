@@ -40,8 +40,9 @@ theorem connectionDifference_contMDiffOn_local (g g' : SmoothRiemannianMetric I 
   CovariantDerivative.difference_contMDiffOn_local
     (E := E) (H := H) (I := I) (M := M) (F := E)
     (V := fun x : M => TangentSpace I x)
-    (cov := LeviCivita (I := I) g) (cov' := LeviCivita (I := I) g')
-    inferInstance inferInstance hU hσ hτ
+    (cov := leviCivitaConnection (I := I) g) (cov' := leviCivitaConnection (I := I) g')
+    (LeviCivita_isContMDiff (I := I) g)
+    (LeviCivita_isContMDiff (I := I) g') hU hσ hτ
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -178,12 +179,12 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
     (h3 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V3)) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g0.inner x
-        (((LeviCivita (I := I) g1)
+        (((leviCivitaConnection (I := I) g1)
             (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x))
           - connectionDifference (I := I) g1 g_bg x
-              ((LeviCivita (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
+              ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
           - connectionDifference (I := I) g1 g_bg x (V2 x)
-              ((LeviCivita (I := I) g1) (fun b => V3 b) x (V1 x)))
+              ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)))
         (V0 x)) := by
   classical
   have hD : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -193,15 +194,16 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
     exact CovariantDerivative.difference_contMDiffOn_local
       (E := E) (H := H) (I := I) (M := M) (F := E)
       (V := fun x : M => TangentSpace I x)
-      (cov := LeviCivita (I := I) g1) (cov' := LeviCivita (I := I) g_bg)
-      inferInstance inferInstance isOpen_univ h2.contMDiffOn h3.contMDiffOn
+      (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
+      (LeviCivita_isContMDiff (I := I) g1)
+      (LeviCivita_isContMDiff (I := I) g_bg) isOpen_univ h2.contMDiffOn h3.contMDiffOn
   have hA : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
-        ((LeviCivita (I := I) g1)
+        ((leviCivitaConnection (I := I) g1)
           (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x))) := by
     have hcovD : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
         (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
-          ((LeviCivita (I := I) g1)
+          ((leviCivitaConnection (I := I) g1)
             (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x)) := by
       rw [← contMDiffOn_univ]
       exact (LeviCivita_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
@@ -209,60 +211,62 @@ theorem contMDiff_inner_connectionDifferenceCovDeriv
     exact ContMDiff.clm_bundle_apply (b := id) hcovD h1
   have hLV2 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
-        ((LeviCivita (I := I) g1) (fun b => V2 b) x)) := by
+        ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x)) := by
     rw [← contMDiffOn_univ]
     exact (LeviCivita_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
       isOpen_univ (by simpa using h2.contMDiffOn)
   have hLV2V1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
-        ((LeviCivita (I := I) g1) (fun b => V2 b) x (V1 x))) :=
+        ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x))) :=
     ContMDiff.clm_bundle_apply (b := id) hLV2 h1
   have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
         (connectionDifference (I := I) g1 g_bg x
-          ((LeviCivita (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x))) := by
+          ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x))) := by
     rw [← contMDiffOn_univ]
     exact CovariantDerivative.difference_contMDiffOn_local
       (E := E) (H := H) (I := I) (M := M) (F := E)
       (V := fun x : M => TangentSpace I x)
-      (cov := LeviCivita (I := I) g1) (cov' := LeviCivita (I := I) g_bg)
-      inferInstance inferInstance isOpen_univ (by simpa using hLV2V1.contMDiffOn) h3.contMDiffOn
+      (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
+      (LeviCivita_isContMDiff (I := I) g1)
+      (LeviCivita_isContMDiff (I := I) g_bg) isOpen_univ (by simpa using hLV2V1.contMDiffOn) h3.contMDiffOn
   have hLV3 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
-        ((LeviCivita (I := I) g1) (fun b => V3 b) x)) := by
+        ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x)) := by
     rw [← contMDiffOn_univ]
     exact (LeviCivita_isContMDiff (I := I) g1).contMDiffOn (U := Set.univ)
       isOpen_univ (by simpa using h3.contMDiffOn)
   have hLV3V1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
-        ((LeviCivita (I := I) g1) (fun b => V3 b) x (V1 x))) :=
+        ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x))) :=
     ContMDiff.clm_bundle_apply (b := id) hLV3 h1
   have hC : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
         (connectionDifference (I := I) g1 g_bg x (V2 x)
-          ((LeviCivita (I := I) g1) (fun b => V3 b) x (V1 x)))) := by
+          ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)))) := by
     rw [← contMDiffOn_univ]
     exact CovariantDerivative.difference_contMDiffOn_local
       (E := E) (H := H) (I := I) (M := M) (F := E)
       (V := fun x : M => TangentSpace I x)
-      (cov := LeviCivita (I := I) g1) (cov' := LeviCivita (I := I) g_bg)
-      inferInstance inferInstance isOpen_univ h2.contMDiffOn (by simpa using hLV3V1.contMDiffOn)
+      (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
+      (LeviCivita_isContMDiff (I := I) g1)
+      (LeviCivita_isContMDiff (I := I) g_bg) isOpen_univ h2.contMDiffOn (by simpa using hLV3V1.contMDiffOn)
   have hsum : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
-        ((LeviCivita (I := I) g1)
+        ((leviCivitaConnection (I := I) g1)
             (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x)
           - connectionDifference (I := I) g1 g_bg x
-              ((LeviCivita (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
+              ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
           - connectionDifference (I := I) g1 g_bg x (V2 x)
-              ((LeviCivita (I := I) g1) (fun b => V3 b) x (V1 x)))) :=
+              ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)))) :=
     (hA.sub_section hB).sub_section hC
   have hinner := contMDiff_g_inner_of_smooth_sections (I := I) (M := M) g0
-    ⟨fun x : M => (LeviCivita (I := I) g1)
+    ⟨fun x : M => (leviCivitaConnection (I := I) g1)
         (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x)
       - connectionDifference (I := I) g1 g_bg x
-          ((LeviCivita (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
+          ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
       - connectionDifference (I := I) g1 g_bg x (V2 x)
-          ((LeviCivita (I := I) g1) (fun b => V3 b) x (V1 x)), hsum⟩
+          ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)), hsum⟩
     ⟨V0, h0⟩
   simpa using hinner
 

@@ -221,15 +221,15 @@ theorem connectionDifference_symm (g g' : SmoothRiemannianMetric I M) (x : M) (w
   have hτ : MDiffAt (T% fun y => τ y) x := τ.mdifferentiableAt
   have hστ := connectionDifference_apply (I := I) g g' (σ := fun y => σ y) hσ (τ x)
   have hτσ := connectionDifference_apply (I := I) g g' (σ := fun y => τ y) hτ (σ x)
-  have htor1 := (CovariantDerivative.torsion_eq_zero_iff (cov := LeviCivita (I := I) g)).mp
+  have htor1 := (CovariantDerivative.torsion_eq_zero_iff (cov := leviCivitaConnection (I := I) g)).mp
     (LeviCivita_torsion_eq_zero (I := I) g) (X := fun y => τ y) (Y := fun y => σ y) hτ hσ
-  have htor0 := (CovariantDerivative.torsion_eq_zero_iff (cov := LeviCivita (I := I) g')).mp
+  have htor0 := (CovariantDerivative.torsion_eq_zero_iff (cov := leviCivitaConnection (I := I) g')).mp
     (LeviCivita_torsion_eq_zero (I := I) g') (X := fun y => τ y) (Y := fun y => σ y) hτ hσ
   rw [← hσx, ← hτx, hστ, hτσ]
-  have hkey : (LeviCivita (I := I) g).toFun (fun y => σ y) x (τ x)
-        - (LeviCivita (I := I) g).toFun (fun y => τ y) x (σ x)
-      = (LeviCivita (I := I) g').toFun (fun y => σ y) x (τ x)
-        - (LeviCivita (I := I) g').toFun (fun y => τ y) x (σ x) := by
+  have hkey : (leviCivitaConnection (I := I) g).toFun (fun y => σ y) x (τ x)
+        - (leviCivitaConnection (I := I) g).toFun (fun y => τ y) x (σ x)
+      = (leviCivitaConnection (I := I) g').toFun (fun y => σ y) x (τ x)
+        - (leviCivitaConnection (I := I) g').toFun (fun y => τ y) x (σ x) := by
     rw [htor1, htor0]
   have := hkey
   abel_nf
@@ -242,18 +242,22 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
     {X Y Z : Π b : M, TangentSpace I b}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) (x : M) :
-    (LeviCivita (I := I) g).toFun
-          (diffSec (LeviCivita (I := I) g_bg) (LeviCivita (I := I) g) Y Z) x (X x)
-        - connectionDifference (I := I) g g_bg x (Z x) (covApply (LeviCivita (I := I) g) X Y x)
-        - connectionDifference (I := I) g g_bg x (covApply (LeviCivita (I := I) g) X Z x) (Y x) =
+    (leviCivitaConnection (I := I) g).toFun
+          (diffSec (leviCivitaConnection (I := I) g_bg) (leviCivitaConnection (I := I) g) Y Z) x (X x)
+        - connectionDifference (I := I) g g_bg x (Z x) (covApply (leviCivitaConnection (I := I) g) X Y x)
+        - connectionDifference (I := I) g g_bg x (covApply (leviCivitaConnection (I := I) g) X Z x) (Y x) =
       covDerivConnectionDifference (I := I) g_bg g X Y Z x
         + (connectionDifference (I := I) g g_bg x (connectionDifference (I := I) g g_bg x (Z x) (Y x)) (X x)
             - connectionDifference (I := I) g g_bg x (Z x) (connectionDifference (I := I) g g_bg x (Y x) (X x))
             - connectionDifference (I := I) g g_bg x (connectionDifference (I := I) g g_bg x (Z x) (X x)) (Y x)) := by
   classical
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  set cov₀ := LeviCivita (I := I) g_bg with hcov₀
-  set cov₁ := LeviCivita (I := I) g with hcov₁
+  set cov₀ := leviCivitaConnection (I := I) g_bg with hcov₀
+  set cov₁ := leviCivitaConnection (I := I) g with hcov₁
+  let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₀ ∞ :=
+    LeviCivita_isContMDiff (I := I) g_bg
+  let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₁ ∞ :=
+    LeviCivita_isContMDiff (I := I) g
   have hAeq : connectionDifference (I := I) g g_bg =
       CovariantDerivative.difference cov₁ cov₀ := connectionDifference_eq_difference (I := I) g_bg g
   have hYx : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)
@@ -262,6 +266,7 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
   have hdiffYZ_at : MDiffAt (T% (diffSec cov₀ cov₁ Y Z)) x :=
     ((diffSec_contMDiff cov₀ cov₁ hY hZ1) x).mdifferentiableAt (by simp)
   rw [covDerivConnectionDifference_eq (I := I) g_bg g X Y Z x]
+  simp only [LeviCivita_eq_leviCivitaConnection]
   unfold covDerivDiff
   rw [← hcov₀, ← hcov₁]
   have hT1 : cov₁.toFun (diffSec cov₀ cov₁ Y Z) x (X x)

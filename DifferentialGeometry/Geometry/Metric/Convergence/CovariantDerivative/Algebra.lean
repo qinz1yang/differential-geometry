@@ -747,11 +747,10 @@ theorem diffStep_leibniz_eval
       intro a
       have hτaa : (fun y : M => (τ a a) y) = (fun y : M => (Dsec a) y) := by
         simp only [hτdef, Function.update_self]
-      rw [hτaa, covDerivConnectionDifference_eq,
-        show LeviCivita (I := I) g₂ = cov₂ from
-          (LeviCivita_eq_leviCivitaConnection g₂).trans hcdef₂.symm,
-        show LeviCivita (I := I) g₁ = cov₁ from
-          (LeviCivita_eq_leviCivitaConnection g₁).trans hcdef₁.symm]
+      rw [hτaa, covDerivConnectionDifference_eq]
+      simp only [LeviCivita_eq_leviCivitaConnection]
+      rw [show leviCivitaConnection (I := I) g₂ = cov₂ from hcdef₂.symm,
+        show leviCivitaConnection (I := I) g₁ = cov₁ from hcdef₁.symm]
       simp only [covDerivDiff, covApply, hDdef, ContMDiffSection.coeFn_mk]
       abel
     have hD :

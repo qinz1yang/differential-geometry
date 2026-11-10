@@ -65,6 +65,7 @@ theorem connectionDifference_push
   have hnatH :=
     LeviCivita_covariantDerivative_pullback_pointwise
       (I := I) h Φ v hσ
+  simp only [LeviCivita_eq_leviCivitaConnection] at hnatG hnatH
   have htgt := connectionDifference_apply (I := I)
     (Diffeomorph.pullbackMetric g Φ.symm) h hpush
     (mfderiv I I (Φ : M → M) x v)
@@ -78,20 +79,20 @@ theorem connectionDifference_push
         (connectionDifference (I := I) g (Diffeomorph.pullbackMetric h Φ) x (σ x) v) := by
           rw [hσx]
     _ = mfderiv I I (Φ : M → M) x
-        ((LeviCivita (I := I) g).toFun (fun z => σ z) x v -
-          (LeviCivita (I := I) (Diffeomorph.pullbackMetric h Φ)).toFun
+        ((leviCivitaConnection (I := I) g).toFun (fun z => σ z) x v -
+          (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric h Φ)).toFun
             (fun z => σ z) x v) := by
           rw [connectionDifference_apply (I := I) g
             (Diffeomorph.pullbackMetric h Φ) hσ v]
     _ = mfderiv I I (Φ : M → M) x
-          ((LeviCivita (I := I) g).toFun (fun z => σ z) x v) -
+          ((leviCivitaConnection (I := I) g).toFun (fun z => σ z) x v) -
         mfderiv I I (Φ : M → M) x
-          ((LeviCivita (I := I) (Diffeomorph.pullbackMetric h Φ)).toFun
+          ((leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric h Φ)).toFun
             (fun z => σ z) x v) := by rw [map_sub]
-    _ = (LeviCivita (I := I) (Diffeomorph.pullbackMetric g Φ.symm)).toFun
+    _ = (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ.symm)).toFun
           (Diffeomorph.pushforward Φ (fun z => σ z)) (Φ x)
           (mfderiv I I (Φ : M → M) x v) -
-        (LeviCivita (I := I) h).toFun
+        (leviCivitaConnection (I := I) h).toFun
           (Diffeomorph.pushforward Φ (fun z => σ z)) (Φ x)
           (mfderiv I I (Φ : M → M) x v) := by
           rw [hnatG, hnatH]

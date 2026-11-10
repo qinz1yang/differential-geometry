@@ -25,7 +25,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 def connectionDifference (g g' : SmoothRiemannianMetric I M) :
     Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
-  CovariantDerivative.difference (LeviCivita (I := I) g) (LeviCivita (I := I) g')
+  CovariantDerivative.difference (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g')
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -34,10 +34,10 @@ theorem connectionDifference_apply (g g' : SmoothRiemannianMetric I M)
     {σ : Π x : M, TangentSpace I x} {x : M} (hσ : MDiffAt (T% σ) x)
     (v : TangentSpace I x) :
     connectionDifference (I := I) g g' x (σ x) v =
-      (LeviCivita (I := I) g).toFun σ x v - (LeviCivita (I := I) g').toFun σ x v := by
+      (leviCivitaConnection (I := I) g).toFun σ x v - (leviCivitaConnection (I := I) g').toFun σ x v := by
   have h := IsCovariantDerivativeOn.difference_apply
-    (LeviCivita (I := I) g).isCovariantDerivativeOnUniv
-    (LeviCivita (I := I) g').isCovariantDerivativeOnUniv
+    (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv
+    (leviCivitaConnection (I := I) g').isCovariantDerivativeOnUniv
     (x := x) (mem_univ x) (σ := σ) hσ
   simp only [connectionDifference, CovariantDerivative.difference]
   rw [h]
@@ -58,8 +58,8 @@ theorem connectionDifference_self (g : SmoothRiemannianMetric I M) :
     (F := E) (V := (TangentSpace I : M → Type _)) x w
   have hσ : MDiffAt (T% fun y => σ y) x := σ.mdifferentiableAt
   have hval : connectionDifference (I := I) g g x (σ x) v =
-      (LeviCivita (I := I) g).toFun (fun y => σ y) x v -
-        (LeviCivita (I := I) g).toFun (fun y => σ y) x v :=
+      (leviCivitaConnection (I := I) g).toFun (fun y => σ y) x v -
+        (leviCivitaConnection (I := I) g).toFun (fun y => σ y) x v :=
     connectionDifference_apply (I := I) g g hσ v
   rw [sub_self] at hval
   simpa [hσx] using hval
@@ -71,7 +71,7 @@ private theorem leviCivita_section_contMDiff (g : SmoothRiemannianMetric I M)
     (hσ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% σ)) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M =>
-        (⟨x, (LeviCivita (I := I) g).toFun σ x⟩ :
+        (⟨x, (leviCivitaConnection (I := I) g).toFun σ x⟩ :
           TotalSpace (E →L[ℝ] E) (fun x : M =>
             TangentSpace I x →L[ℝ] TangentSpace I x))) := by
   have hσ' : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% σ) Set.univ := by
@@ -96,20 +96,20 @@ theorem connectionDifference_contMDiff (g g' : SmoothRiemannianMetric I M)
   have hg : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
         (TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x
-          ((LeviCivita (I := I) g).toFun σ x (τ x)))) :=
+          ((leviCivitaConnection (I := I) g).toFun σ x (τ x)))) :=
     ContMDiff.clm_bundle_apply (b := id) hcovg hτ
   have hg' : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
         (TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x
-          ((LeviCivita (I := I) g').toFun σ x (τ x)))) :=
+          ((leviCivitaConnection (I := I) g').toFun σ x (τ x)))) :=
     ContMDiff.clm_bundle_apply (b := id) hcovg' hτ
   have hdiff := hg.sub_section hg'
   refine hdiff.congr (fun x => ?_)
   have hσ_at : MDiffAt (T% σ) x := (hσ x).mdifferentiableAt (by simp)
   have hval := connectionDifference_apply (I := I) g g' hσ_at (τ x)
   change (⟨x, connectionDifference (I := I) g g' x (σ x) (τ x)⟩ : TotalSpace E (TangentSpace I)) =
-      ⟨x, ((fun y => (LeviCivita (I := I) g).toFun σ y (τ y)) -
-        (fun y => (LeviCivita (I := I) g').toFun σ y (τ y))) x⟩
+      ⟨x, ((fun y => (leviCivitaConnection (I := I) g).toFun σ y (τ y)) -
+        (fun y => (leviCivitaConnection (I := I) g').toFun σ y (τ y))) x⟩
   rw [Pi.sub_apply, hval]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -127,20 +127,20 @@ theorem connectionDifference_contMDiffOn (g g' : SmoothRiemannianMetric I M)
   have hg : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
         (TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x
-          ((LeviCivita (I := I) g).toFun σ x (τ x)))) U :=
+          ((leviCivitaConnection (I := I) g).toFun σ x (τ x)))) U :=
     ContMDiffOn.clm_bundle_apply (b := id) hcovg hτ
   have hg' : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
         (TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x
-          ((LeviCivita (I := I) g').toFun σ x (τ x)))) U :=
+          ((leviCivitaConnection (I := I) g').toFun σ x (τ x)))) U :=
     ContMDiffOn.clm_bundle_apply (b := id) hcovg' hτ
   have hdiff := hg.sub_section hg'
   refine hdiff.congr (fun x _hx => ?_)
   have hσ_at : MDiffAt (T% σ) x := (hσ x).mdifferentiableAt (by simp)
   have hval := connectionDifference_apply (I := I) g g' hσ_at (τ x)
   change (⟨x, connectionDifference (I := I) g g' x (σ x) (τ x)⟩ : TotalSpace E (TangentSpace I)) =
-      ⟨x, ((fun y => (LeviCivita (I := I) g).toFun σ y (τ y)) -
-        (fun y => (LeviCivita (I := I) g').toFun σ y (τ y))) x⟩
+      ⟨x, ((fun y => (leviCivitaConnection (I := I) g).toFun σ y (τ y)) -
+        (fun y => (leviCivitaConnection (I := I) g').toFun σ y (τ y))) x⟩
   rw [Pi.sub_apply, hval]
 
 end RicciFlow.DeTurck

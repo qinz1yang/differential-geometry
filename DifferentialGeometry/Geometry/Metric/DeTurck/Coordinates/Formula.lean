@@ -89,7 +89,7 @@ lemma LeviCivita_chartBasisVecFiber_eq
     (g : SmoothRiemannianMetric I M) (α : M)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (j : Fin (Module.finrank ℝ E)) (v : TangentSpace I b) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (fun b' : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b') b v =
       trivFromE (I := I) α b
         (christoffelCorrection (I := I) g α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) v) := by
@@ -113,23 +113,24 @@ lemma LeviCivita_chartBasisVecFiber_eq
   have hgood_nhds : chartLeviCivitaGoodSet (I := I) α ∈ 𝓝 b :=
     hgood_open.mem_nhds hb
   have hcov_eq :
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
           (fun b' : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b') b =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun b' : M =>
             chartParallelExtend (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) b') b := by
-    have hLC := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv
+    have hLC := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv
     exact hLC.congr_of_eventuallyEq hsection_diff hparallel_diff
       (Filter.univ_mem) heq
   rw [show
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
             (fun b' : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b') b v
-          = (LeviCivita (I := I) g).toFun
+          = (leviCivitaConnection (I := I) g).toFun
               (fun b' : M =>
                 chartParallelExtend (I := I) α b
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) b') b v from by
           rw [hcov_eq]]
-  rw [LeviCivita_chart_apply (I := I) g α hb hparallel_diff v]
+  rw [← LeviCivita_eq_leviCivitaConnection,
+    LeviCivita_chart_apply (I := I) g α hb hparallel_diff v]
   have hcompute := chartLeviCivita_chartParallelExtend_symm (I := I) g α hb
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (fun _ : M => v)
   rw [hcompute]
