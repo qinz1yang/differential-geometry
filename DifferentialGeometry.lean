@@ -6153,7 +6153,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRati
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
@@ -6281,7 +6280,6 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Localized
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
-public import DifferentialGeometry.Geometry.Collapse.DoubleCuspBoundaryCollapseSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
 public import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
 public import DifferentialGeometry.Geometry.Collapse.EdgeChart
@@ -6818,8 +6816,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPie
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspProductEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutProperness
@@ -6956,7 +6952,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSh
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerRow
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberCertificateExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificate
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberRowReadiness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNeighbourFrontier
@@ -7425,7 +7420,6 @@ public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 public import DifferentialGeometry.Geometry.Collapse.SlimLoopExitCoordinates
-public import DifferentialGeometry.Geometry.Collapse.SlimLoopExits
 public import DifferentialGeometry.Geometry.Collapse.SlimOrientationReordered
 public import DifferentialGeometry.Geometry.Collapse.SlimStage
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
@@ -7469,7 +7463,6 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecom
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecompositionValidity
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutRowsLink
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEPbr
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwo
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwoKernels
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
@@ -12583,6 +12576,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Bou
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRequestAssignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignmentDoubleCusp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRegister
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryThresholdAlternatives
@@ -12617,6 +12611,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsNumericBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedThresholdRowsScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.DoubleCuspBoundaryCollapseSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowCoreSectionApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
@@ -12666,6 +12661,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequest
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequestIdx
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspTaylor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionFromBases
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithEdgeParentInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithGeometricExports
@@ -12694,6 +12691,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamilyOn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamilySuccessor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamilyWithSlimValueAndEdgeFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryMemberCertificateExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryMemberLabelledCertificate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryMemberLabelledCertificateHP
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryMemberLabelledCertificateWithZeroSelectedCores
@@ -12795,10 +12793,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimArcExitWithFreeEndCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimArcExitWithSmoothEnds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitEndFibreConstancy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimLoopExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallEdgeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallResidualRows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallZeroRows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEComplete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEPbr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainEPbrZ
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainGate6b
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainLocalFacesHoriz

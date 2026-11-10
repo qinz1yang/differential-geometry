@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRealization
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
 
 @[expose] public section
