@@ -81,7 +81,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -411,7 +410,6 @@ private lemma correctionField_riemannBiContrFib_toModel_chartα
           (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x)).symm Dt (Bf a) (Bf b) :=
     fun a b => by
       rw [frameRiemannKernel_apply, hDt]
-      rfl
   rw [Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => hsummand a b))]
   rw [correctionField_double_frame_bilin_trace_chartα (I := I) g α hxbase
     (frameRiemannKernel (I := I) g x
@@ -422,7 +420,6 @@ private lemma correctionField_riemannBiContrFib_toModel_chartα
   refine congrArg (fun t => chartInvGramMatrix (I := I) g α x m n * t) ?_
   refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
   rw [frameRiemannKernel_apply, hDt]
-  rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

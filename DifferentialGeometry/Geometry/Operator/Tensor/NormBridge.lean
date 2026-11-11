@@ -139,7 +139,6 @@ private lemma iterCovGrad_unit_eq_iterCov
       (2 + j) (leviCivitaConnection (I := I) gBase) X
       (iterCov (I := I) gBase 2 (Tensor0SBundle.metricTensorField (I := I) h) j) x
       (Matrix.vecTail v)]
-    rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] in
