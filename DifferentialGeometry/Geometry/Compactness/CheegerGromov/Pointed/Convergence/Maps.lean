@@ -482,25 +482,6 @@ theorem metric_target_domain_sigma_compact
   change SigmaCompactSpace {x : (X.obj (subseq k)).M // x ∈ Φ.target k}
   exact isSigmaCompact_iff_sigmaCompactSpace.mp hσ
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
-theorem metric_cont_mdiff_open_cod
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ M] [IsManifold I ∞ N]
-    {U : TopologicalSpace.Opens N}
-    {f : M -> U}
-    (hf : ContMDiff I I (∞ : WithTop ℕ∞) (fun x : M => (f x : N))) :
-    ContMDiff I I (∞ : WithTop ℕ∞) f := by
-  have : IsManifold I ∞ U :=
-    { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  rw [contMDiff_iff_target] at hf ⊢
-  constructor
-  · exact Continuous.subtype_mk hf.1 (fun x => (f x).2)
-  · intro y
-    have hy := hf.2 (y : N)
-    simpa [Function.comp_def, extChartAt, TopologicalSpace.Opens.chartAt_eq,
-      Set.preimage_preimage] using hy
-
 noncomputable def metricSourceTargetDiffeomorph
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
@@ -553,7 +534,7 @@ noncomputable def metricSourceTargetDiffeomorph
       exact (contMDiffAt_subtype_iff
         (U := metricSourceOpenSubset (I := I) Φ k)
         (f := fun y : L.M => e y) (x := x)).2 hAt
-    exact metric_cont_mdiff_open_cod (I := I) (U := metricTargetOpenSubset (I := I) Φ k) hbase
+    exact (ContMDiff.subtypeVal_comp_iff (I := I) (I' := I) (metricTargetOpenSubset (I := I) Φ k) _).mp hbase
   · have hbase :
         ContMDiff I I (∞ : WithTop ℕ∞)
           (fun y : MetricTargetDomain (I := I) Φ k =>
@@ -568,7 +549,7 @@ noncomputable def metricSourceTargetDiffeomorph
       exact (contMDiffAt_subtype_iff
         (U := metricTargetOpenSubset (I := I) Φ k)
         (f := fun z : (X.obj (subseq k)).M => e.toPartialEquiv.symm z) (x := y)).2 hAt
-    exact metric_cont_mdiff_open_cod (I := I) (U := metricSourceOpenSubset (I := I) Φ k) hbase
+    exact (ContMDiff.subtypeVal_comp_iff (I := I) (I' := I) (metricSourceOpenSubset (I := I) Φ k) _).mp hbase
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 @[simp]

@@ -217,12 +217,6 @@ theorem edgeParent_rank (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) {p : 
   obtain ⟨q, rfl, hd, hη, ht⟩ := C.edge_loc5 j hj hp.2.le
   exact C.stage_rank_eq_edge hσ hb j hd (by linarith only [hη, hΔ]) ht
 
-include C in
-theorem later_isEmbedding_two :
-    IsEmbedding (fun x : C.toChain.nativeStageMap 2 '' C.baseSource 2 =>
-      C.toChain.later 2 x) :=
-  IsEmbedding.subtypeVal
-
 end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

@@ -33,7 +33,7 @@ theorem planeMap_fibre_norm (x : E2) (v : TangentSpace (𝓡 2) x) :
   rw [DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner
     DifferentialGeometry.RicciFlow.StandardCap.metric,
     DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner surfaceMetric]
-  rw [planeMap_mfderiv]
+  rw [ContinuousLinearMap.mfderiv_eq planeMap]
   exact congrArg (fun a : ℝ => ENNReal.ofReal (Real.sqrt a))
     (surfaceMetric_inner x (show E2 from v) (show E2 from v)).symm
 

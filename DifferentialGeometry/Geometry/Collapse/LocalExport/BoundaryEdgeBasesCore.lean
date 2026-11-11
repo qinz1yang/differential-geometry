@@ -51,7 +51,7 @@ theorem basesCore_hemb (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd :
   fin_cases st
   · exact C.circle_later_isEmbedding (by linarith) hβ2 hγ hd
   · exact C.edge_later_isEmbedding hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
-  · exact C.later_isEmbedding_two
+  · exact Topology.IsEmbedding.subtypeVal
 
 theorem basesCore_edgeParent (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

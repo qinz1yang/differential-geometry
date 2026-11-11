@@ -28,12 +28,6 @@ abbrev EuclideanModelSpace (m : ℕ) := EuclideanSpace ℝ (Fin m)
 noncomputable def stdBasis (m : ℕ) : OrthonormalBasis (Fin m) ℝ (EuclideanModelSpace m) :=
   EuclideanSpace.basisFun (Fin m) ℝ
 
-theorem stdBasis_inner (i j : Fin m) :
-    ⟪stdBasis m i, stdBasis m j⟫_ℝ = if i = j then 1 else 0 := by
-  have h := (stdBasis m).orthonormal
-  rw [orthonormal_iff_ite] at h
-  exact h i j
-
 variable (F : EuclideanModelSpace m → EuclideanModelSpace m) {U : Set (EuclideanModelSpace m)}
 
 noncomputable def confFactor (F : EuclideanModelSpace m → EuclideanModelSpace m) (x : EuclideanModelSpace m) : ℝ :=
@@ -49,7 +43,7 @@ theorem confFactorSq_eq (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
   obtain ⟨c, hc, huv⟩ := (isConformalMap_iff _).1 (hconf x hx)
   refine ⟨c, hc, huv, ?_⟩
   have h00 := huv (stdBasis m ⟨0, by omega⟩) (stdBasis m ⟨0, by omega⟩)
-  rw [stdBasis_inner, ite_eq_left rfl, mul_one] at h00
+  rw [OrthonormalBasis.inner_eq_ite, ite_eq_left rfl, mul_one] at h00
   rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, h00]
 
 theorem inner_fderiv_eq_confFactorSq_mul
@@ -102,7 +96,7 @@ theorem differentiable_confFactorSq (hF : ContDiff ℝ 3 F) :
 theorem inner_pF (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
     {x : EuclideanModelSpace m} (hx : x ∈ U) (i j : Fin m) :
     ⟪pF F i x, pF F j x⟫_ℝ = confFactorSq hm F x * (if i = j then 1 else 0) := by
-  rw [pF, pF, inner_fderiv_eq_confFactorSq_mul hm F hconf hx, stdBasis_inner]
+  rw [pF, pF, inner_fderiv_eq_confFactorSq_mul hm F hconf hx, OrthonormalBasis.inner_eq_ite]
 
 noncomputable def HessF (x : EuclideanModelSpace m) : EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m →L[ℝ] EuclideanModelSpace m :=
   fderiv ℝ (fderiv ℝ F) x

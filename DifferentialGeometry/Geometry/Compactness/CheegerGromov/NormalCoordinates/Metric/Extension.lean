@@ -184,22 +184,6 @@ noncomputable def normalBallDiffeo
     (normalBall_sub (I := I) Y x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem normalBallSigma
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
-    letI : TopologicalSpace Y.M := Y.topology
-    letI : ChartedSpace H Y.M := Y.charted
-    letI : IsManifold I ∞ Y.M := Y.smooth
-    letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    SigmaCompactSpace (normalBall (I := I) Y x) := by
-  let : TopologicalSpace Y.M := Y.topology
-  let : ChartedSpace H Y.M := Y.charted
-  let : IsManifold I ∞ Y.M := Y.smooth
-  let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : LocallyCompactSpace (normalBall (I := I) Y x) :=
-    (normalBall (I := I) Y x).2.locallyCompactSpace
-  infer_instance
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem normalImageSigma
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -212,7 +196,8 @@ theorem normalImageSigma
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalBall (I := I) Y x) :=
-    normalBallSigma (I := I) Y x
+    (letI := (normalBall (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   apply isSigmaCompact_univ_iff.mp
   have hrange : Set.range (normalBallDiffeo (I := I) Y x :
       normalBall (I := I) Y x → normalImage (I := I) Y x) = Set.univ :=
@@ -275,7 +260,8 @@ noncomputable def normalMetric
   letI : T2Space Y.M := Y.t2
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   letI : SigmaCompactSpace (normalBall (I := I) Y x) :=
-    normalBallSigma (I := I) Y x
+    (letI := (normalBall (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   letI : SigmaCompactSpace (normalImage (I := I) Y x) :=
     normalImageSigma (I := I) Y x
   exact Diffeomorph.pullbackMetricCross
@@ -303,7 +289,8 @@ theorem normalMetric_inner
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalBall (I := I) Y x) :=
-    normalBallSigma (I := I) Y x
+    (letI := (normalBall (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalImage (I := I) Y x) :=
     normalImageSigma (I := I) Y x
   rw [normalMetric, Diffeomorph.pullbackMetricCross_inner,
@@ -495,7 +482,8 @@ noncomputable def normalTotal
   letI : T2Space Y.M := Y.t2
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   letI : SigmaCompactSpace (normalBall (I := I) Y x) :=
-    normalBallSigma (I := I) Y x
+    (letI := (normalBall (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   exact (modelFlatMetric (I := I) Y x).bumpExtendOpen
     (normalBall (I := I) Y x) (normalMetric (I := I) Y x)
     (normalCut (I := I) Y x : E → Real)
@@ -524,7 +512,8 @@ theorem normalTotal_inner
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalBall (I := I) Y x) :=
-    normalBallSigma (I := I) Y x
+    (letI := (normalBall (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalImage (I := I) Y x) :=
     normalImageSigma (I := I) Y x
   intro z hz v w

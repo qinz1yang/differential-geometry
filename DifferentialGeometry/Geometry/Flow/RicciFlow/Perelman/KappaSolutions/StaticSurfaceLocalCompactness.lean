@@ -83,7 +83,7 @@ theorem exists_staticScalarNormalized_metric_compactness
     exact hbound (x i) (r i) (hQ i) (hlocal i) hi y hy
   obtain ⟨P, hcanonical, _hreference, hconnected⟩ :=
     exists_local_pointed_metric_compactness X hcomplete
-      (spatialRescaledPointedSeq_connected g x lam hlam) hinj hlocalJets
+      (fun _ => inferInstance) hinj hlocalJets
   exact ⟨P, hcanonical, hconnected⟩
 
 theorem static_surface_scalar_bddAbove_of_local_normalized_jets

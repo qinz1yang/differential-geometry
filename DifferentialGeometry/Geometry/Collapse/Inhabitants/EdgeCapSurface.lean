@@ -42,18 +42,14 @@ def planeEmbedding : E2 →ₗᵢ[ℝ] E3 where
     have h := planeMap_inner x x
     rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
     nlinarith [norm_nonneg (planeMap x), norm_nonneg x]
-theorem planeMap_mfderiv (x : E2) : mfderiv (𝓡 2) (𝓡 3) planeMap x = planeMap := by
-  rw [mfderiv_eq_fderiv]
-  exact planeMap.fderiv
-
 def surfaceMetric : SmoothRiemannianMetric (𝓡 2) E2 :=
   metric.pullback planeMap planeMap.contDiff.contMDiff
-    (fun x => by rw [planeMap_mfderiv]; exact planeEmbedding.injective)
+    (fun x => by rw [ContinuousLinearMap.mfderiv_eq planeMap]; exact planeEmbedding.injective)
 theorem surfaceMetric_inner (x v w : E2) :
     surfaceMetric.inner x v w = metric.inner (planeMap x) (planeMap v) (planeMap w) := by
   change metric.inner (planeMap x) (mfderiv (𝓡 2) (𝓡 3) planeMap x v)
     (mfderiv (𝓡 2) (𝓡 3) planeMap x w) = _
-  rw [planeMap_mfderiv]
+  rw [ContinuousLinearMap.mfderiv_eq planeMap]
   rfl
 
 def surfaceTargets : Prop :=

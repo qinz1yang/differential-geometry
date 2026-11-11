@@ -80,7 +80,7 @@ theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
       (fun p hp => C.toChain.native_scope 2 O hO p (C.baseSource_plateau 2 hp))
       (S.slimKappa1 j) (fun _ => rfl)
       (fun p _ => C.toChain.later_contDiffAt 2 p)
-      C.later_isEmbedding_two hq₀X hV hmem hδ hζs (fun w hw => (hl w hw).2) hmap
+      Topology.IsEmbedding.subtypeVal hq₀X hV hmem hδ hζs (fun w hw => (hl w hw).2) hmap
   have hB : C.baseSet 2 = (fun x => x) ''
       (C.toChain.nativeStageMap 2 '' C.baseSource 2) := C.baseSet_eq_later_native 2
   have hy0 : C.toChain.nativeStageMap 2 q₀.val = y := by

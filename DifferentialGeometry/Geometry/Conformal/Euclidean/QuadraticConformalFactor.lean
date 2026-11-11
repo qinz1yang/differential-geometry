@@ -150,7 +150,7 @@ theorem fderiv_eq_of_mem_ball_of_coord_eq {g : EuclideanModelSpace m → ℝ} {c
 theorem inner_sum_smul_stdBasis (B : Fin m → ℝ) (l : Fin m) :
     ⟪∑ j, B j • stdBasis m j, stdBasis m l⟫_ℝ = B l := by
   rw [sum_inner]
-  simp_rw [real_inner_smul_left, stdBasis_inner]
+  simp_rw [real_inner_smul_left, OrthonormalBasis.inner_eq_ite]
   simp_rw [mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq']
   simp

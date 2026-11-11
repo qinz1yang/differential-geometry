@@ -100,7 +100,8 @@ private noncomputable def quarterPull
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     SmoothRiemannianMetric I Y.M →
@@ -112,7 +113,8 @@ private noncomputable def quarterPull
   letI : T2Space Y.M := Y.t2
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   intro G
@@ -130,7 +132,8 @@ private theorem quarterPull_inner
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     ∀ (G : SmoothRiemannianMetric I Y.M)
@@ -148,7 +151,8 @@ private theorem quarterPull_inner
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   intro G z v w
@@ -197,7 +201,8 @@ private theorem quarter_norm_eq
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     ∀ (G : SmoothRiemannianMetric I Y.M) (a : Nat)
@@ -217,7 +222,8 @@ private theorem quarter_norm_eq
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   intro G a z
@@ -322,7 +328,8 @@ private theorem stagePull_coeff
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Yk ck) :=
-      normalQuarterSigma (I := I) Yk ck
+      (letI := (normalQuarter (I := I) Yk ck).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     ∀ (F : Yk.M → Yl.M) (G : SmoothRiemannianMetric I Yk.M)
       (z : normalQuarter (I := I) Yk ck),
       F (expMapDiffeo (I := I) Yk.metric ck (z : E)) ∈
@@ -359,7 +366,8 @@ private theorem stagePull_coeff
   let : T2Space Yl.M := Yl.t2
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Yk ck) :=
-    normalQuarterSigma (I := I) Yk ck
+    (letI := (normalQuarter (I := I) Yk ck).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   intro F G z htarget hF hG u v
   dsimp only
   let eK := expMapDiffeo (I := I) Yk.metric ck
@@ -477,7 +485,8 @@ private theorem local_norm_le
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     ∀ (V : TopologicalSpace.Opens E) [SigmaCompactSpace V] [T2Space V]
       (hVQ : V ≤ normalQuarter (I := I) Y x)
       (e : Module.Basis (Fin (Module.finrank Real E)) Real E)
@@ -541,7 +550,8 @@ private theorem local_norm_le
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   intro V _ _ hVQ e G Q a z bnd hbnd hQ hco hlow hdiff hcomp
   let B := normalCoordMetric (I := I) Y x
   let Gamma := fun w i j m ↦ e.coord m
@@ -1433,7 +1443,8 @@ theorem HasStageJetConvergence.fwd_norm_tail
       Lphi] using hraw
   let zV : V := ⟨z, hzV⟩
   let : SigmaCompactSpace (normalQuarter (I := I) Yk ck) :=
-    normalQuarterSigma (I := I) Yk ck
+    (letI := (normalQuarter (I := I) Yk ck).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let gQ := (normalTotal (I := I) Yk ck).restrictOpen
     (I := 𝓘(Real, E)) (normalQuarter (I := I) Yk ck)
   have hlocal := local_norm_le (I := I) Yk ck V hVQ e G Q a zV
@@ -1980,7 +1991,8 @@ theorem HasStageJetConvergence.inv_norm_tail
       ck, cl, Yk, Yl, Lphi] using hraw
   let wV : V := ⟨A z, hAzV⟩
   let : SigmaCompactSpace (normalQuarter (I := I) Yl cl) :=
-    normalQuarterSigma (I := I) Yl cl
+    (letI := (normalQuarter (I := I) Yl cl).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let gQ := (normalTotal (I := I) Yl cl).restrictOpen
     (I := 𝓘(Real, E)) (normalQuarter (I := I) Yl cl)
   have hlocal := local_norm_le (I := I) Yl cl V hVQ e G Q a wV

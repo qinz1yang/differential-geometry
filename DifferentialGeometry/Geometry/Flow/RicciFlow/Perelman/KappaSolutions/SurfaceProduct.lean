@@ -159,7 +159,7 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     (inp : MetricCompactnessAssumptions (I := I) (spatialRescaledPointedSeq g x lam hlam)) :
     let C := inp.metricCompactness (spatialRescaledPointedSeq_complete g hg x lam hlam)
-      (spatialRescaledPointedSeq_connected g x lam hlam)
+      (fun _ => inferInstance)
     let L := C.limit
     let _ : TopologicalSpace L.M := L.topology
     let _ : ChartedSpace H L.M := L.charted
@@ -202,12 +202,12 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
   let _ : T2Space (TangentBundle I L.M) := L.t2TangentBundle
   let _ : ConnectedSpace L.M := metricCompactness_limit_connected inp
     (spatialRescaledPointedSeq_complete g hg x lam hlam)
-    (spatialRescaledPointedSeq_connected g x lam hlam)
+    (fun _ => inferInstance)
   have hLsec : ∀ q : L.M, metricRm04At (I := I) L.metric q ∈
       tensor04SectionalNonnegativeCone (I := I) :=
     sectional_nonnegative_in_metricCompactness inp
       (spatialRescaledPointedSeq_complete g hg x lam hlam)
-      (spatialRescaledPointedSeq_connected g x lam hlam)
+      (fun _ => inferInstance)
       (spatialRescaledPointedSeq_sectional_nonnegative g hsec x lam hlam)
   have hLcomplete : RiemannianMetricComplete (I := I) L.metric :=
     ⟨MetricComplete.complete L C.limit_complete⟩

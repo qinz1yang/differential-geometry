@@ -76,14 +76,6 @@ theorem spatialRescaledPointedSeq_complete (g : SmoothRiemannianMetric I M)
   exact hscaled.complete
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem spatialRescaledPointedSeq_connected [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i) (i : ℕ) :
-    @ConnectedSpace ((spatialRescaledPointedSeq g x lam hlam).obj i).M
-      ((spatialRescaledPointedSeq g x lam hlam).obj i).topology :=
-  inferInstance
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem spatialRescaledPointedSeq_subseq (g : SmoothRiemannianMetric I M)
     (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i) (phi : ℕ → ℕ) :
     (spatialRescaledPointedSeq g x lam hlam).subseq phi =

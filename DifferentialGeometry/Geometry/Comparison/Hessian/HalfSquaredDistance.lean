@@ -179,7 +179,8 @@ theorem inv_cov_coord
     filter_upwards [hZexts] with y hy using hy ()
   let UQ := normalQuarter (I := I) Y x
   let WQ := normalQuarterImage (I := I) Y x
-  let : SigmaCompactSpace UQ := normalQuarterSigma (I := I) Y x
+  let : SigmaCompactSpace UQ := (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+    sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace WQ := normalQuarterImageSigma (I := I) Y x
   let zQ : UQ := ⟨z, hzQ⟩
   let Phi := normalQuarterDiffeo (I := I) Y x

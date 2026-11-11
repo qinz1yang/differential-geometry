@@ -166,7 +166,7 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     (inp : MetricCompactnessAssumptions (I := I) (spatialRescaledPointedSeq g x lam hlam)) :
     let C := inp.metricCompactness (spatialRescaledPointedSeq_complete g hg x lam hlam)
-      (spatialRescaledPointedSeq_connected g x lam hlam)
+      (fun _ => inferInstance)
     let L := C.limit
     let _ : TopologicalSpace L.M := L.topology
     let _ : ChartedSpace H L.M := L.charted
@@ -174,7 +174,7 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
     let P := properMetricOn (I := I) L C.limit_complete
       (metricCompactness_limit_connected inp
         (spatialRescaledPointedSeq_complete g hg x lam hlam)
-        (spatialRescaledPointedSeq_connected g x lam hlam))
+        (fun _ => inferInstance))
     let _ : MetricSpace L.M := P.ms.replaceTopology (ProperMetricOn.top_eq L P).symm
     ∃ gamma : ℝ → L.M, Isometry gamma ∧ gamma 0 = L.basepoint ∧
       ∀ s t : ℝ, riemannianEDistOf (I := I) L.metric (gamma s) (gamma t) =
@@ -182,10 +182,10 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
   exact exists_riemannian_line_of_canonical_rescaled_compactness
     g hg hsec p x lam hlam hescape hscaled
     (inp.canonicalMetricCompactness (spatialRescaledPointedSeq_complete g hg x lam hlam)
-      (spatialRescaledPointedSeq_connected g x lam hlam))
+      (fun _ => inferInstance))
     (metricCompactness_limit_connected inp
       (spatialRescaledPointedSeq_complete g hg x lam hlam)
-      (spatialRescaledPointedSeq_connected g x lam hlam))
+      (fun _ => inferInstance))
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

@@ -66,7 +66,7 @@ theorem isConformalMap_fderiv_inversion {x₀ y : EuclideanModelSpace m} (h : y 
 theorem confFactorSq_inversion (hm : 3 ≤ m) {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     confFactorSq hm (EuclideanGeometry.inversion x₀ 1) y = ((‖y - x₀‖^2)^2)⁻¹ := by
   rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, inner_inversion_fderiv h,
-    stdBasis_inner, ite_eq_left rfl, mul_one]
+    OrthonormalBasis.inner_eq_ite, ite_eq_left rfl, mul_one]
 
 theorem recipConfFactor_inversion (hm : 3 ≤ m) {x₀ y : EuclideanModelSpace m} (h : y ≠ x₀) :
     recipConfFactor hm (EuclideanGeometry.inversion x₀ 1) y = ‖y - x₀‖^2 := by
@@ -85,14 +85,14 @@ theorem confFactorSq_comp {F G : EuclideanModelSpace m → EuclideanModelSpace m
   obtain ⟨cF, -, hFuv⟩ := (isConformalMap_iff _).1 hFc
   obtain ⟨cG, -, hGuv⟩ := (isConformalMap_iff _).1 hGc
   have hfc : confFactorSq hm F (G y) = cF := by
-    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hFuv, stdBasis_inner,
+    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hFuv, OrthonormalBasis.inner_eq_ite,
       ite_eq_left rfl, mul_one]
   have hgc : confFactorSq hm G y = cG := by
-    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hGuv, stdBasis_inner,
+    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hGuv, OrthonormalBasis.inner_eq_ite,
       ite_eq_left rfl, mul_one]
   rw [hfc, hgc, confFactorSq, confFactor, (hF.hasFDerivAt.comp y hG.hasFDerivAt).fderiv,
     ContinuousLinearMap.comp_apply, ← real_inner_self_eq_norm_sq, hFuv, hGuv,
-    stdBasis_inner, ite_eq_left rfl, mul_one]
+    OrthonormalBasis.inner_eq_ite, ite_eq_left rfl, mul_one]
 
 theorem recipConfFactor_comp {F G : EuclideanModelSpace m → EuclideanModelSpace m} {y : EuclideanModelSpace m} (hm : 3 ≤ m)
     (hF : DifferentiableAt ℝ F (G y)) (hG : DifferentiableAt ℝ G y)
@@ -102,11 +102,11 @@ theorem recipConfFactor_comp {F G : EuclideanModelSpace m → EuclideanModelSpac
   obtain ⟨cF, hcF, hFuv⟩ := (isConformalMap_iff _).1 hFc
   obtain ⟨cG, hcG, hGuv⟩ := (isConformalMap_iff _).1 hGc
   have hposF : 0 < confFactorSq hm F (G y) := by
-    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hFuv, stdBasis_inner,
+    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hFuv, OrthonormalBasis.inner_eq_ite,
       ite_eq_left rfl, mul_one]
     exact hcF
   have hposG : 0 < confFactorSq hm G y := by
-    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hGuv, stdBasis_inner,
+    rw [confFactorSq, confFactor, ← real_inner_self_eq_norm_sq, hGuv, OrthonormalBasis.inner_eq_ite,
       ite_eq_left rfl, mul_one]
     exact hcG
   change (confFactorSq hm (F ∘ G) y) ^ (-(1/2 : ℝ))

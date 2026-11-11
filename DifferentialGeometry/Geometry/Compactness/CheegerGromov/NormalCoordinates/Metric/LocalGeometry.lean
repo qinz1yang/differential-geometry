@@ -94,22 +94,6 @@ noncomputable def normalQuarterDiffeo
     (normalQuarter_sub (I := I) Y x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem normalQuarterSigma
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
-    letI : TopologicalSpace Y.M := Y.topology
-    letI : ChartedSpace H Y.M := Y.charted
-    letI : IsManifold I ∞ Y.M := Y.smooth
-    letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    SigmaCompactSpace (normalQuarter (I := I) Y x) := by
-  let : TopologicalSpace Y.M := Y.topology
-  let : ChartedSpace H Y.M := Y.charted
-  let : IsManifold I ∞ Y.M := Y.smooth
-  let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : LocallyCompactSpace (normalQuarter (I := I) Y x) :=
-    (normalQuarter (I := I) Y x).2.locallyCompactSpace
-  infer_instance
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem normalQuarterImageSigma
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -122,7 +106,8 @@ theorem normalQuarterImageSigma
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   apply isSigmaCompact_univ_iff.mp
   have hrange : Set.range (normalQuarterDiffeo (I := I) Y x :
       normalQuarter (I := I) Y x → normalQuarterImage (I := I) Y x) =
@@ -211,7 +196,8 @@ theorem normalTotal_quarter
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     (normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E))
@@ -226,7 +212,8 @@ theorem normalTotal_quarter
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   apply metric_ext (M := normalQuarter (I := I) Y x)
@@ -280,7 +267,8 @@ theorem normal_cov_map
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     ∀ (V : ContMDiffSection 𝓘(Real, E) E (∞ : WithTop ℕ∞)
@@ -321,7 +309,8 @@ theorem normal_cov_map
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   intro V Z z v hEq
@@ -448,7 +437,8 @@ theorem normalGeo_map
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   let z0 : normalQuarter (I := I) Y x := ⟨0, by
