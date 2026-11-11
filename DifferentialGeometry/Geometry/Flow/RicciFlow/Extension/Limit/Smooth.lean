@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Gluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 
 @[expose] public section
@@ -141,45 +142,63 @@ theorem gluedFamily_pde_cross_of_matching
             (gluedFamily (I := I) g_fam r omega omega) x v w)
         (Set.Iic omega) omega := by
   intro x v w
-  set f : ℝ → ℝ := fun s => (gluedFamily (I := I) g_fam r omega s).inner x v w with hf
-  set g0 : ℝ → ℝ := fun s => (g_fam s).inner x v w with hg0
-  have hfg0 : ∀ s ∈ Set.Ioo α omega, f s = g0 s := by
-    intro s hs
-    simp only [hf, hg0, gluedFamily_of_lt (I := I) g_fam r omega hs.2]
-  have hg0_hasDeriv : ∀ s ∈ Set.Ioo α omega,
-      HasDerivAt g0
-        ((-2 : ℝ) *
-          DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_fam s) x v w) s := by
-    intro s hs
-    have hIci : Set.Ici α ∈ 𝓝 s := Ici_mem_nhds hs.1
-    exact (hleft s ⟨le_of_lt hs.1, hs.2⟩ x v w).hasDerivAt hIci
-  have hf_omega : f omega = (gomega).inner x v w := by
-    simp only [hf, gluedFamily_at_endpoint (I := I) g_fam r omega, hr0]
-  have hric_omega :
-      DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
-        (gluedFamily (I := I) g_fam r omega omega) x v w =
-      DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) gomega x v w := by
-    simp only [gluedFamily_at_endpoint (I := I) g_fam r omega, hr0]
-  rw [hric_omega]
-  refine hasDerivWithinAt_Iic_of_tendsto_deriv (s := Set.Ioo α omega) (e := (-2 : ℝ) *
-      DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) gomega x v w)
-    (f := f) ?_ ?_ (Ioo_mem_nhdsLT hαomega) ?_
-  · intro s hs
-    have hg0d : DifferentiableWithinAt ℝ g0 (Set.Ioo α omega) s :=
-      (hg0_hasDeriv s hs).differentiableAt.differentiableWithinAt
-    exact hg0d.congr (fun t ht => hfg0 t ht) (hfg0 s hs)
-  · have hg0_lim : Tendsto g0 (𝓝[Set.Ioo α omega] omega) (𝓝 ((gomega).inner x v w)) :=
-      (hcont x v w).mono_left (nhdsWithin_mono omega (fun s hs => hs.2))
-    have hf_lim : Tendsto f (𝓝[Set.Ioo α omega] omega) (𝓝 ((gomega).inner x v w)) := by
-      refine hg0_lim.congr' ?_
-      filter_upwards [self_mem_nhdsWithin] with s hs using (hfg0 s hs).symm
-    rw [ContinuousWithinAt, hf_omega]
-    exact hf_lim
-  · refine (hderiv_lim x v w).congr' ?_
+  set F : ℝ → ℝ := fun s => (g_fam s).inner x v w with hF
+  set e : ℝ := (-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) gomega x v w
+    with he
+  set G : ℝ → ℝ := fun u =>
+    if u ≤ 0 then (r u).inner x v w else (gomega).inner x v w + u * e with hG
+  have hG0 : G 0 = (gomega).inner x v w := by
+    simp [G, hr0]
+  have hG_eq : ∀ u ∈ Set.Ici (0 : ℝ), G u = (gomega).inner x v w + u * e := by
+    intro u hu
+    by_cases h : u ≤ 0
+    · have hu0 : u = 0 := le_antisymm h (Set.mem_Ici.mp hu)
+      rw [hu0]
+      simp [G, hr0]
+    · simp [G, h]
+  have hg : HasDerivWithinAt G e (Set.Ici 0) 0 := by
+    have hbase : HasDerivAt (fun u : ℝ => u * e) e 0 := by
+      simpa using (hasDerivAt_id (x := (0 : ℝ))).mul_const e
+    have hlin : HasDerivAt (fun u : ℝ => (gomega).inner x v w + u * e) e 0 := by
+      simpa only [Pi.add_apply] using hbase.const_add ((gomega).inner x v w)
+    exact hlin.hasDerivWithinAt.congr (fun u hu => hG_eq u hu) (by simp [G, hr0])
+  have hf : ∀ t ∈ Set.Ioo α omega, HasDerivAt F (deriv F t) t := by
+    intro t ht
+    have hd : HasDerivAt F
+        ((-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_fam t) x v w) t := by
+      simpa [F] using (hleft t ⟨ht.1.le, ht.2⟩ x v w).hasDerivAt (Ici_mem_nhds ht.1)
+    rw [hd.deriv]
+    exact hd
+  have hf_lim : Tendsto F (𝓝[<] omega) (𝓝 (G 0)) := by
+    rw [hG0]
+    exact hcont x v w
+  have hderiv_lim : Tendsto (deriv F) (𝓝[<] omega) (𝓝 e) := by
+    refine (hderiv_lim x v w).congr' ?_
     filter_upwards [Ioo_mem_nhdsLT hαomega] with s hs
-    have hev : f =ᶠ[𝓝 s] g0 := by
-      filter_upwards [Ioo_mem_nhds hs.1 hs.2] with t ht using hfg0 t ht
-    rw [hev.deriv_eq, (hg0_hasDeriv s hs).deriv]
+    have hd : HasDerivAt F
+        ((-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_fam s) x v w) s := by
+      simpa [F] using (hleft s ⟨hs.1.le, hs.2⟩ x v w).hasDerivAt (Ici_mem_nhds hs.1)
+    exact hd.deriv.symm
+  have hmain := DifferentialGeometry.Analysis.hasDerivAt_piecewise_of_tendsto_deriv
+    (F := ℝ) hαomega hf hf_lim hderiv_lim hg
+  have hcongr : ∀ t ∈ Set.Iic omega,
+      (if t < omega then F t else G (t - omega)) =
+        (gluedFamily (I := I) g_fam r omega t).inner x v w := by
+    intro t ht
+    by_cases hlt : t < omega
+    · simp [F, gluedFamily, hlt]
+    · have htω : t = omega := le_antisymm (Set.mem_Iic.mp ht) (not_lt.mp hlt)
+      rw [htω]
+      simp [G, gluedFamily, hr0]
+  have hderiv : HasDerivWithinAt (fun t => (gluedFamily (I := I) g_fam r omega t).inner x v w)
+      e (Set.Iic omega) omega :=
+    hmain.hasDerivWithinAt.congr (fun t ht => (hcongr t ht).symm) (hcongr omega (by simp)).symm
+  have hric : DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
+      (gluedFamily (I := I) g_fam r omega omega) x v w =
+      DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) gomega x v w := by
+    rw [gluedFamily_at_endpoint (I := I) g_fam r omega, hr0]
+  rw [hric]
+  exact hderiv
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in

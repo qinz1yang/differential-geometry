@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
 
 @[expose] public section
 
@@ -36,31 +37,6 @@ theorem dist_withLp_two_prod {α β : Type*} [PseudoMetricSpace α] [PseudoMetri
   rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
   norm_num
 
-theorem vertical_of_dist_add_dist_le {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}
-    {m : WithLp 2 (ℝ × Z)}
-    (h : dist (WithLp.toLp 2 (t, z)) m + dist m (WithLp.toLp 2 (t + ℓ, z)) ≤ ℓ) :
-    m.snd = z ∧ m.fst ∈ Icc t (t + ℓ) ∧ dist (WithLp.toLp 2 (t, z)) m = m.fst - t := by
-  have d₁ : dist (WithLp.toLp 2 (t, z)) m =
-      Real.sqrt ((m.fst - t) ^ 2 + dist m.snd z ^ 2) := by
-    rw [dist_withLp_two_prod]
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd]
-    rw [Real.dist_eq, sq_abs, dist_comm z]
-    congr 1
-    ring
-  have d₂ : dist m (WithLp.toLp 2 (t + ℓ, z)) =
-      Real.sqrt ((t + ℓ - m.fst) ^ 2 + dist m.snd z ^ 2) := by
-    rw [dist_withLp_two_prod]
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd]
-    rw [Real.dist_eq, sq_abs]
-    congr 1
-    ring
-  rw [d₁, d₂] at h
-  obtain ⟨hw, p₁, p₂⟩ := eq_zero_of_sqrt_add_sqrt_le (u₁ := m.fst - t) (u₂ := t + ℓ - m.fst)
-    (w := dist m.snd z) (by linarith)
-  refine ⟨dist_eq_zero.mp hw, ⟨by linarith, by linarith⟩, ?_⟩
-  rw [d₁, hw]
-  simpa using Real.sqrt_sq p₁
-
 theorem eq_vertical_of_isometry_segment {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}
     (γ : ℝ → WithLp 2 (ℝ × Z))
     (hγ : ∀ s ∈ Icc 0 ℓ, ∀ s' ∈ Icc 0 ℓ, dist (γ s) (γ s') = |s - s'|)
@@ -72,7 +48,7 @@ theorem eq_vertical_of_isometry_segment {Z : Type*} [MetricSpace Z] {t ℓ : ℝ
     rw [← h₀, hγ 0 ⟨le_rfl, hℓ0⟩ s hs, zero_sub, abs_neg, abs_of_nonneg hs.1]
   have e₂ : dist (γ s) (WithLp.toLp 2 (t + ℓ, z)) = ℓ - s := by
     rw [← hℓ, hγ s hs ℓ ⟨hℓ0, le_rfl⟩, abs_of_nonpos (by linarith [hs.2]), neg_sub]
-  obtain ⟨hsnd, -, hdist⟩ := vertical_of_dist_add_dist_le (t := t) (ℓ := ℓ) (z := z) (m := γ s) (by linarith)
+  obtain ⟨hsnd, -, hdist⟩ := DifferentialGeometry.Geometry.vertical_of_dist_add_dist_le (t := t) (ℓ := ℓ) (z := z) (m := γ s) (by linarith)
   have hfst : (γ s).fst = t + s := by linarith
   rw [← WithLp.toLp_ofLp (p := 2) (γ s)]
   congr 1

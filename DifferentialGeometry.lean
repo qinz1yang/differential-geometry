@@ -459,6 +459,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.NeumannSeries
@@ -522,6 +523,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarCo
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.TimeTower
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedDisplacement
@@ -2388,6 +2390,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdo
 public import DifferentialGeometry.Analysis.Integration.Measure.NullImage
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenCover
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenPartialHomeomorph
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenPos
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 public import DifferentialGeometry.Analysis.Integration.Measure.OrbitHaar
@@ -20885,6 +20888,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSub
 public import DifferentialGeometry.Geometry.Metric.TensorInner.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Naturality
 public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.QuadraticComparison
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.ContinuousRiemannianMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian

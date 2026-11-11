@@ -141,3 +141,79 @@ theorem fst_eq_affine_of_dist_eq_mul {c : ℝ → WithLp 2 (F × Y)} {a b lam : 
     abel
 
 end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry
+
+theorem vertical_of_dist_add_dist_le {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}
+    {m : WithLp 2 (ℝ × Z)}
+    (h : dist (WithLp.toLp 2 (t, z)) m + dist m (WithLp.toLp 2 (t + ℓ, z)) ≤ ℓ) :
+    m.snd = z ∧ m.fst ∈ Icc t (t + ℓ) ∧ dist (WithLp.toLp 2 (t, z)) m = m.fst - t := by
+  have hd1 : dist (WithLp.toLp 2 (t, z)) m ^ 2 =
+      (m.fst - t) ^ 2 + dist m.snd z ^ 2 := by
+    rw [WithLp.prod_dist_sq_eq_add_sq]
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd]
+    rw [Real.dist_eq, sq_abs, dist_comm z]
+    ring
+  have hd2 : dist m (WithLp.toLp 2 (t + ℓ, z)) ^ 2 =
+      (t + ℓ - m.fst) ^ 2 + dist m.snd z ^ 2 := by
+    rw [WithLp.prod_dist_sq_eq_add_sq]
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd]
+    rw [Real.dist_eq, sq_abs]
+    ring
+  have hℓ0 : 0 ≤ ℓ := le_trans
+    (add_nonneg (dist_nonneg (x := WithLp.toLp 2 (t, z)) (y := m))
+      (dist_nonneg (x := m) (y := WithLp.toLp 2 (t + ℓ, z)))) h
+  have hx1 : dist t m.fst ≤ dist (WithLp.toLp 2 (t, z)) m := by
+    have hx : dist t m.fst ^ 2 = (m.fst - t) ^ 2 := by
+      rw [Real.dist_eq, sq_abs]
+      ring
+    have h1 : dist t m.fst ^ 2 ≤ dist (WithLp.toLp 2 (t, z)) m ^ 2 := by
+      rw [hd1, hx]
+      nlinarith [sq_nonneg (dist m.snd z)]
+    nlinarith [dist_nonneg (x := t) (y := m.fst),
+      dist_nonneg (x := WithLp.toLp 2 (t, z)) (y := m)]
+  have hy2 : dist m.fst (t + ℓ) ≤ dist m (WithLp.toLp 2 (t + ℓ, z)) := by
+    have hy : dist m.fst (t + ℓ) ^ 2 = (t + ℓ - m.fst) ^ 2 := by
+      rw [Real.dist_eq, sq_abs]
+      ring
+    have h1 : dist m.fst (t + ℓ) ^ 2 ≤ dist m (WithLp.toLp 2 (t + ℓ, z)) ^ 2 := by
+      rw [hd2, hy]
+      nlinarith [sq_nonneg (dist m.snd z)]
+    nlinarith [dist_nonneg (x := m.fst) (y := t + ℓ),
+      dist_nonneg (x := m) (y := WithLp.toLp 2 (t + ℓ, z))]
+  have htri : dist t m.fst + dist m.fst (t + ℓ) ≤ ℓ := by linarith
+  have htri' : ℓ ≤ dist t m.fst + dist m.fst (t + ℓ) := by
+    have ht := dist_triangle t m.fst (t + ℓ)
+    rwa [Real.dist_eq, show t - (t + ℓ) = -ℓ by ring, abs_neg,
+      abs_of_nonneg hℓ0] at ht
+  have hsum : dist t m.fst + dist m.fst (t + ℓ) = ℓ := le_antisymm htri htri'
+  have hsumabs : |t - m.fst| + |m.fst - (t + ℓ)| = ℓ := by
+    rwa [Real.dist_eq, Real.dist_eq] at hsum
+  have h1 : m.fst - t ≤ |t - m.fst| := by
+    have := neg_le_abs (t - m.fst)
+    linarith
+  have h2 : t + ℓ - m.fst ≤ |m.fst - (t + ℓ)| := by
+    have := neg_le_abs (m.fst - (t + ℓ))
+    linarith
+  have hxeq : |t - m.fst| = -(t - m.fst) := by linarith
+  have hyeq : |m.fst - (t + ℓ)| = -(m.fst - (t + ℓ)) := by linarith
+  have hx0 : t ≤ m.fst := by
+    have := abs_eq_neg_self.mp hxeq
+    linarith
+  have hy0 : m.fst ≤ t + ℓ := by
+    have := abs_eq_neg_self.mp hyeq
+    linarith
+  have hxdist : dist t m.fst = m.fst - t := by
+    rw [Real.dist_eq, hxeq]
+    ring
+  have hd1eq : dist (WithLp.toLp 2 (t, z)) m = m.fst - t := by
+    have hd1' : dist (WithLp.toLp 2 (t, z)) m = dist t m.fst := by linarith
+    rw [hd1', hxdist]
+  have hsnd : m.snd = z := by
+    have hd := hd1
+    rw [hd1eq] at hd
+    have hzero : dist m.snd z ^ 2 = 0 := by nlinarith [sq_nonneg (dist m.snd z)]
+    exact dist_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hzero)
+  exact ⟨hsnd, ⟨hx0, hy0⟩, hd1eq⟩
+
+end DifferentialGeometry.Geometry

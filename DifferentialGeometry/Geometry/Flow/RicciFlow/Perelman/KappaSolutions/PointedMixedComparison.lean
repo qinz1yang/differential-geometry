@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntrinsicTimeJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.TimeTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricErrorJets
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
@@ -112,7 +113,7 @@ theorem eventually_pointed_mixed_comparison
       have hjet (r : ℕ) (s : ℝ) : jet r s = J i r s := by
         simp only [jet, heq, false_and, ↓reduceIte]
       simp only [hjet]
-      exact tensor_time_tower_derivWithin_Icc (J i) (hJderiv i) hab' hb q t ht x v
+      exact DifferentialGeometry.Analysis.Calculus.tensor_time_tower_derivWithin_Icc (J i) (hJderiv i) hab' hb q t ht x v
   · intro t ht x hx v
     have h := abs_le.mp (hquadratic t ht x hx v)
     change (1 - ε) * (L.S.base.metric t).inner x v v ≤ (G i t).inner x v v ∧

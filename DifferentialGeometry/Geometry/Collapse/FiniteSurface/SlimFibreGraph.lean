@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -61,7 +62,7 @@ theorem nonempty_homeomorph_zeroLevel_of_graph {Z X : Type*} [TopologicalSpace Z
     intro t ht z
     rw [hfeq t ht z]
     exact hval t ht z
-  obtain ⟨T, hTc, hT⟩ := exists_continuousOn_root (a := 0) hf hfmono hfval hc (by linarith)
+  obtain ⟨T, hTc, hT⟩ := DifferentialGeometry.Analysis.exists_continuousOn_unique_root (a := 0) hf hfmono hfval hc (by linarith)
   have h0 : (0 : ℝ) ∈ Icc (-0 : ℝ) 0 := ⟨by norm_num, le_rfl⟩
   have hTmem : ∀ z, T (0, z) ∈ Icc (-b) b := fun z => Ioo_subset_Icc_self (hT 0 h0 z).1
   have hTroot : ∀ z, η (P (T (0, z), z)) = 0 := fun z => by

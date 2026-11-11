@@ -2,6 +2,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenPos
+public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TorusFlatness
@@ -63,7 +66,7 @@ theorem not_exists_small_distortion_of_equilateral {X : Type*} [PseudoMetricSpac
 
 theorem root_of_fst {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) :
     ∃ T : ℝ × Unit → ℝ, ContinuousOn T (Icc (-1) 1 ×ˢ univ) ∧ T (s, ()) = s := by
-  obtain ⟨T, hT, hroot⟩ := exists_continuousOn_root (Z := Unit) (f := Prod.fst) (a := 1) (b := 2)
+  obtain ⟨T, hT, hroot⟩ := DifferentialGeometry.Analysis.exists_continuousOn_unique_root (Z := Unit) (f := Prod.fst) (a := 1) (b := 2)
     (c := 1) continuous_fst (fun _ => strictMono_id.strictMonoOn _) (fun t _ _ => by simp)
     one_pos (by norm_num)
   exact ⟨T, hT, ((hroot s hs ()).2.2.2 s ⟨by linarith [hs.1], by linarith [hs.2]⟩ rfl).symm⟩
@@ -77,7 +80,7 @@ theorem slim_constants_one_inequality :
 theorem eq_vertical_midpoint {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}
     {m : WithLp 2 (ℝ × Z)} (h₁ : dist (WithLp.toLp 2 (t, z)) m = ℓ / 2)
     (h₂ : dist m (WithLp.toLp 2 (t + ℓ, z)) = ℓ / 2) : m = WithLp.toLp 2 (t + ℓ / 2, z) := by
-  obtain ⟨hsnd, -, hdist⟩ := vertical_of_dist_add_dist_le (t := t) (ℓ := ℓ) (z := z) (m := m)
+  obtain ⟨hsnd, -, hdist⟩ := DifferentialGeometry.Geometry.vertical_of_dist_add_dist_le (t := t) (ℓ := ℓ) (z := z) (m := m)
     (by linarith)
   rw [← WithLp.toLp_ofLp (p := 2) m]
   congr 1
@@ -85,6 +88,6 @@ theorem eq_vertical_midpoint {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}
 
 theorem eq_zero_of_integral_line {f : ℝ → ℝ} (hf : Continuous f)
     (hnn : ∀ x, 0 ≤ f x) (hint : Integrable f) (h0 : ∫ x, f x = 0) : f = 0 :=
-  eq_zero_of_integral_eq_zero_of_continuous_nonneg volume hf hnn hint h0
+  DifferentialGeometry.Analysis.eq_zero_of_integral_eq_zero_of_continuous_nonneg volume hf hnn hint h0
 
 end DifferentialGeometry.Geometry.Collapse
