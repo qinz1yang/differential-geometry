@@ -61,7 +61,9 @@ theorem sum_toEuclidean_smul_chartModelBasis [FiniteDimensional ℝ E] (v : E) :
   conv_rhs => rw [← (toEuclidean (E := E)).symm_apply_apply v]
   congr 1
   ext j
-  simp [Finset.sum_apply, Pi.single_apply]
+  simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, PiLp.ofLp_single, Finset.sum_apply,
+    Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
+    Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 theorem exists_transpose_mul_self_eq_chartGramMatrix (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ R : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ,

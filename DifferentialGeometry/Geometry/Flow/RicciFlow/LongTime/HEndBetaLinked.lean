@@ -158,7 +158,8 @@ theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro ε R k hε hR
   obtain ⟨ε', R', k', hε', hR', hεε, hRR, hkk, Te, hTe⟩ := hend ε R k hε hR
   obtain ⟨δ, Tw, hδ, hw⟩ := dyadic_window_lift F H hLTF04 R' ε' k' hR' hε'
-  have hM : 0 < max (4 * R') ((k' : ℝ) + 3) := lt_of_lt_of_le (by positivity) (le_max_left _ _)
+  have hM : 0 < max (4 * R') ((k' : ℝ) + 3) :=
+    lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 4) hR') (le_max_left _ _)
   obtain ⟨Tb, hTb⟩ := exists_beta_threshold β hβ hβ0 hδ hM
   refine ⟨max Te (max Tw Tb), fun t t₂ ht hT ht₂ g₁ hg₁ => ?_⟩
   have hTe' : Te ≤ t := (le_max_left _ _).trans hT
@@ -171,7 +172,7 @@ theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
     hTe t t₂ ht hTe' ht₂ g₁ hg₁ f hf0 fun s hs => ⟨(hf s hs).1, (hf s hs).2.1, (hf s hs).2.2.1⟩
   have hsub : riemannianBallOf H.metric H.basepoint (4 * R) ⊆
       riemannianBallOf H.metric H.basepoint (4 * R') :=
-    riemannianBallOf_mono _ _ (by linarith)
+    riemannianBallOf_mono _ _ (by linarith only [hRR])
   refine ⟨f, E, g₂, hg₂, fun h0 p hp => hf0 h0 p (hsub hp), hE1, hE2, hE3, hE4, hE5, hEj, hE6,
     fun s hs => ⟨(hf s hs).1.mono hsub, (hf s hs).2.1.mono hsub, fun j hj p hp =>
       ((hf s hs).2.2.1 j (hj.trans hkk) p (hsub hp)).trans_le hεε, ?_⟩, hE7⟩

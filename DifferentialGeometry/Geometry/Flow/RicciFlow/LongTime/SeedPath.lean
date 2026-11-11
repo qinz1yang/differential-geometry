@@ -106,10 +106,14 @@ theorem smooth_path_first_exit_scaled (P : OrientedThreeStage.{u}) {D : RealTime
     have he : 9 * (K / r ^ 2) * (b - a) ≤ 9 * K * τ := by
       have heq : 9 * (K / r ^ 2) * (τ * r ^ 2) = 9 * K * τ := by
         field_simp
-      exact (mul_le_mul_of_nonneg_left htime (by positivity)).trans_eq heq
+      exact (mul_le_mul_of_nonneg_left htime
+        (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) (div_nonneg hK (sq_nonneg r)))).trans_eq heq
     have hlt := (Real.exp_le_exp.mpr he).trans_lt hτ
-    have hprod := mul_lt_mul_of_pos_right hlt (by positivity : 0 < 3 * r)
-    nlinarith
+    have hprod := mul_lt_mul_of_pos_right hlt (mul_pos (by norm_num : (0 : ℝ) < 3) hr)
+    calc
+      Real.exp (9 * (K / r ^ 2) * (b - a)) * (3 * r) < 2 * (3 * r) := hprod
+      _ = 6 * r := by ring
+      _ < 20 * r := by linarith only [hr]
   have hstay := smooth_path_first_exit P S hS hab (by positivity : 0 ≤ K / r ^ 2)
     (by positivity : 0 ≤ 3 * r) hcarrier hregular γ hγ hlen hroom hRm
   intro t ht s hs
