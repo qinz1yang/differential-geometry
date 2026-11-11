@@ -62,8 +62,7 @@ theorem height_no_interior_le (t : ℝ) (hlo : -1 < t) (hhi : t < 0)
   rw [← IsOpenMap.preimage_interior_eq_interior_preimage negativeSeamTime_open hcont (Iic t),
     interior_Iic] at hqInt
   change q.val.2 < t at hqInt
-  rw [hqt] at hqInt
-  exact lt_irrefl t hqInt
+  exact hqt.not_lt hqInt
 
 theorem height_no_interior_ge (t : ℝ) (hlo : -1 < t) (hhi : t < 0)
     (p : carrier.Carrier) (hp : height p = t) :
@@ -92,8 +91,7 @@ theorem height_no_interior_ge (t : ℝ) (hlo : -1 < t) (hhi : t < 0)
   rw [← IsOpenMap.preimage_interior_eq_interior_preimage negativeSeamTime_open hcont (Ici t),
     interior_Ici] at hqInt
   change t < q.val.2 at hqInt
-  rw [hqt] at hqInt
-  exact lt_irrefl t hqInt
+  exact hqt.not_gt hqInt
 
 theorem height_interior_le (t : ℝ) (hlo : -1 < t) (hhi : t < 0) :
     interior {p : carrier.Carrier | height p ≤ t} = {p | height p < t} := by
@@ -103,8 +101,7 @@ theorem height_interior_le (t : ℝ) (hlo : -1 < t) (hhi : t < 0) :
     have hm := interior_subset hp
     change height p ≤ t at hm
     change height p < t
-    by_contra! hn
-    exact height_no_interior_le t hlo hhi p (le_antisymm hm hn) hp
+    exact lt_of_le_of_ne hm fun heq => height_no_interior_le t hlo hhi p heq hp
   · intro hp
     have hs : {r : carrier.Carrier | height r < t} ⊆ {r | height r ≤ t} :=
       fun r hr => (show height r < t from hr).le
@@ -118,8 +115,7 @@ theorem height_interior_ge (t : ℝ) (hlo : -1 < t) (hhi : t < 0) :
     have hm := interior_subset hp
     change t ≤ height p at hm
     change t < height p
-    by_contra! hn
-    exact height_no_interior_ge t hlo hhi p (le_antisymm hn hm) hp
+    exact lt_of_le_of_ne hm fun heq => height_no_interior_ge t hlo hhi p heq.symm hp
   · intro hp
     have hs : {r : carrier.Carrier | t < height r} ⊆ {r | t ≤ height r} :=
       fun r hr => (show t < height r from hr).le

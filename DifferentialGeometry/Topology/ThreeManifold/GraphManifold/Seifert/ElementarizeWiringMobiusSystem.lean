@@ -136,8 +136,8 @@ theorem exists_syncedSeam_of_injOn {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : 
         S (t, s) = ΦR (QR.collar lR ((m t).1, halfSpacePoint s hs), (m t).2)) ∧
       (∀ y ∈ S.target, I.IsInteriorPoint y) ∧
       ∀ t, sideTorus QR lR ΦR (m t) = sideTorus QL lL ΦL t := by
-  set yL := sideTorus QL lL ΦL with hyL
-  set yR := sideTorus QR lR ΦR with hyR
+  let yL := sideTorus QL lL ΦL
+  let yR := sideTorus QR lR ΦR
   have hsweep := isLocalDiffeomorphOn_flowSweep QL lL hΦL hbL hφadd hsL
   have hne : (signedCollarSource : Set (Torus × ℝ)).Nonempty :=
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩

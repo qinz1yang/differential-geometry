@@ -47,7 +47,7 @@ theorem exists_circleLiftFlow_of_edgeCirclePiece {W : CompactCarrier.{u}}
   rw [P.fibre_range]
   change P.proj (Φ (2 * Real.pi) (P.fibre x)) = 1
   rw [hper]
-  have hx : P.fibre x ∈ P.proj ⁻¹' {1} := P.fibre_range ▸ mem_range_self x
+  have hx := P.fibre_range ▸ mem_range_self x
   exact hx
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

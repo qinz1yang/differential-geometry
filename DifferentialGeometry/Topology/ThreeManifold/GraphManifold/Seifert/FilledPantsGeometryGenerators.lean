@@ -147,7 +147,7 @@ theorem foldRel_gammaOne_disc {y : ModelCoordinates} (hy : zOf y ∈ discOne D h
   unfold tubeOneS
   have hspec := radiusOne_spec D hθ₁ hz.1 hz.2
   rw [flip_gammaOne, tubeOne_rhoOne D _ hspec.2.2.2.1
-    (by linarith [re_f_of_mem_discOne D hθ₁ hz (n := chartNumbers C m₁ m₂)]),
+    (by linarith only [re_f_of_mem_discOne D hθ₁ hz (n := chartNumbers C m₁ m₂)]),
     conjPair_conjPair]
 
 include hj hp hc₁ hc₂ in

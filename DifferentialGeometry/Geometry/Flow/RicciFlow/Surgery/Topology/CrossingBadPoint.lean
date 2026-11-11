@@ -61,15 +61,16 @@ theorem RetainedCoreHistory.exists_crossing_bad_point_terminal
     G.exists_sliver_forward_comparison (lt_max_of_lt_right one_pos) hζ ht₀ hK
   obtain ⟨δ, hδ, -, hclose⟩ := G.exists_forall_Icc_scalar_riemannNorm_metric_close ht₀ hζ'
   obtain ⟨S, hS, hSle⟩ := H.exists_forall_neck_scale_le records
-  set η : ℝ := min (min η₀ η₁) (min δ (ς / S)) with hηdef
+  let η : ℝ := min (min η₀ η₁) (min δ (ς / S))
   have hηη₀ : η ≤ η₀ := (min_le_left _ _).trans (min_le_left _ _)
   have hηη₁ : η ≤ η₁ := (min_le_left _ _).trans (min_le_right _ _)
   have hηδ : η ≤ δ := (min_le_right _ _).trans (min_le_left _ _)
   have hηS : η ≤ ς / S := (min_le_right _ _).trans (min_le_right _ _)
   have hηpos : 0 < η := lt_min (lt_min hη₀ hη₁) (lt_min hδ (div_pos hς hS))
-  refine ⟨η, hηpos, by linarith, G.derivativeBoundBefore_mono (by linarith) hder,
+  refine ⟨η, hηpos, by linarith only [hηη₁, hη₁s],
+    G.derivativeBoundBefore_mono (by linarith only [hηη₀]) hder,
     fun t ht x => ?_, ⟨S, hS, hSle, ?_⟩, ?_⟩
-  · have ht₁ : t ∈ Icc t₀ (t₀ + η₁) := ⟨ht.1, ht.2.trans (by linarith)⟩
+  · have ht₁ : t ∈ Icc t₀ (t₀ + η₁) := ⟨ht.1, ht.2.trans (by linarith only [ht.2, hηη₁])⟩
     obtain ⟨-, hR, hmet, -⟩ := hsl t ht₁
     refine ⟨?_, ?_, fun v => hmet x v⟩
     · obtain ⟨-, hRη⟩ := hR x
@@ -77,10 +78,11 @@ theorem RetainedCoreHistory.exists_crossing_bad_point_terminal
       · exact (mul_le_mul_of_nonneg_left hηη₁ h0).trans hRη
       · exact (mul_nonpos_of_nonpos_of_nonneg h0 hηpos.le).trans hζ.le
     · have hmax : max (H.time (Fin.last H.eventCount)) (t₀ - δ) ≤ t₀ :=
-        max_le ht₀.1 (by linarith)
-      exact (hclose t ⟨hmax.trans ht.1, by linarith [ht.2]⟩ t₀ ⟨hmax, by linarith⟩ x).1
+        max_le ht₀.1 (by linarith only [hδ])
+      exact (hclose t ⟨hmax.trans ht.1, by linarith only [ht.2, hηδ]⟩ t₀
+        ⟨hmax, by linarith only [hδ]⟩ x).1
   · have := (le_div_iff₀ hS).mp hηS
-    linarith
+    linarith only [this]
   · have hnot : ¬ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
         fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
           ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap :=

@@ -36,6 +36,7 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
       (∀ z, range (fun w => T (w, z)) = P.disk (g z)) ∧
       (∀ z, (fun w => T (w, z)) '' diskRim = P.rim (g z)) := by
   classical
+  have htop : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0 := WithTop.coe_ne_zero.mpr ENat.top_ne_zero
   have : ConnectedSpace (EdgeBundle.TotalC hg) := EdgeBundle.connectedSpace_totalC hg
   let oM : ManifoldOrientation (𝓡∂ 3) (EdgeBundle.TotalC hg) 3 :=
     DifferentialGeometry.Topology.Manifold.manifoldOrientationPullback (𝓡∂ 3) W.model
@@ -55,13 +56,12 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
   · intro q
     have hd1 : MDifferentiableAt (𝓡∂ 3) W.model
         (Subtype.val : EdgeBundle.TotalC hg → W.Carrier) (T q) :=
-      (P.contMDiff_total_val (T q)).mdifferentiableAt (by simp)
+      (P.contMDiff_total_val (T q)).mdifferentiableAt htop
     have hd2 : MDifferentiableAt ((𝓡∂ 2).prod (𝓡 1)) (𝓡∂ 3) T q :=
-      (T.contMDiff q).mdifferentiableAt (by simp)
-    have hc := mfderiv_comp q hd1 hd2
+      (T.contMDiff q).mdifferentiableAt htop
     change Bijective (mfderiv ((𝓡∂ 2).prod (𝓡 1)) W.model
       ((Subtype.val : EdgeBundle.TotalC hg → W.Carrier) ∘ T) q)
-    rw [hc, ContinuousLinearMap.coe_comp]
+    rw [mfderiv_comp q hd1 hd2, ContinuousLinearMap.coe_comp]
     exact (P.mfderiv_total_val_bijective (T q)).comp (mfderiv_diffeo_bijective T q)
   · exact Subtype.val_injective.comp T.injective
   · ext x

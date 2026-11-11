@@ -147,16 +147,13 @@ variable {E F H K M N Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
 
 theorem contMDiffOn_surgerySelfTransition (e : OpenPartialHomeomorph M Q) :
-    ContMDiffOn I I ∞ (e.trans e.symm) (e.trans e.symm).source := by
-  apply contMDiffOn_id.congr
-  intro x hx
-  exact e.left_inv hx.1
+    ContMDiffOn I I ∞ (e.trans e.symm) (e.trans e.symm).source :=
+  contMDiffOn_id.congr fun _ hx => e.left_inv hx.1
 
 theorem contMDiffOn_surgeryDisjointTransition (e : OpenPartialHomeomorph M Q)
     (f : OpenPartialHomeomorph N Q) (hd : Disjoint e.target f.target) :
-    ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source := by
-  intro x hx
-  exact False.elim (hd.le_bot ⟨e.map_source hx.1, hx.2⟩)
+    ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source :=
+  fun _ hx => False.elim (hd.le_bot ⟨e.map_source hx.1, hx.2⟩)
 
 end Transitions
 

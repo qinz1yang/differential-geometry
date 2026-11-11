@@ -102,11 +102,11 @@ theorem RegularCrossing.scalarEvolutionRate_eq {p : E.incoming.terminalRegularOp
         (E.outputMetric.restrictOpen V).inner (e x)
           (mfderiv ThreeModel ThreeModel e x v) (mfderiv ThreeModel ThreeModel e x w) := by
     intro x v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
+    change E.terminal.metric.inner x.val v w =
+      E.outputMetric.inner (F x.val) (mfderiv ThreeModel ThreeModel e x v)
+        (mfderiv ThreeModel ThreeModel e x w)
     have hd := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
       F (show (U : Set E.incoming.terminalRegularOpen) ⊆ F.source from Subset.rfl) x
-    change _ = E.outputMetric.inner (F x.val) (mfderiv ThreeModel ThreeModel e x v)
-      (mfderiv ThreeModel ThreeModel e x w)
     rw [hd v, hd w]
     exact (hmetric x.val x.property v w).symm
   have hk := scalarEvolutionRate_eq_of_local_isometry _ _ e e.isLocalDiffeomorph hiso ⟨p, hp⟩
