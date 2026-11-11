@@ -11,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

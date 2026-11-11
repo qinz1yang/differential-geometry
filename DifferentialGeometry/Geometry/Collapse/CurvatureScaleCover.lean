@@ -71,8 +71,14 @@ theorem lipschitzWith_curvatureScale [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p, curvatureRadius g p ≠ ⊤) (c : ℝ≥0) :
     letI := inducedMetricSpace g
     LipschitzWith c (fun p => (c : ℝ) * (curvatureRadius g p).toReal) :=
-  inducedMetricSpace_lipschitzWith_iff.2
-    (abs_curvatureScale_sub_le g hfin c.coe_nonneg)
+  inducedMetricSpace_lipschitzWith_iff.2 fun p q => by
+    have hc : 0 ≤ (c : ℝ) := c.coe_nonneg
+    calc
+      |(c : ℝ) * (curvatureRadius g p).toReal - (c : ℝ) * (curvatureRadius g q).toReal|
+          = (c : ℝ) * |(curvatureRadius g p).toReal - (curvatureRadius g q).toReal| := by
+            rw [← mul_sub, abs_mul, abs_of_nonneg hc]
+      _ ≤ (c : ℝ) * (riemannianEDistOf (I := I) g p q).toReal :=
+            mul_le_mul_of_nonneg_left (abs_toReal_curvatureRadius_sub_le g hfin p q) hc
 
 theorem exists_toReal_curvatureRadius_bounds [T3Space M] [ConnectedSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (hfin : ∀ p, curvatureRadius g p ≠ ⊤) :

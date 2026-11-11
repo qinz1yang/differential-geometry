@@ -10133,6 +10133,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAc
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.ParametricSmoothness
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.UnitEvaluation
 public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Curvature.Curve

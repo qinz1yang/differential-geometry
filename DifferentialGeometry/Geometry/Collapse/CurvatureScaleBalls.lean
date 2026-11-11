@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -43,23 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem ofReal_le_curvatureRadius (g : SmoothRiemannianMetric I M) {p : M} {r : ℝ}
-    (hr : 0 < r)
-    (hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) :
-    ENNReal.ofReal r ≤ curvatureRadius g p := by
-  unfold curvatureRadius
-  exact le_iSup_of_le r (le_iSup_of_le hr (le_iSup_of_le hP le_rfl))
-
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem curvatureRadius_le_iff {g : SmoothRiemannianMetric I M} {p : M} {a : ℝ≥0∞} :
-    curvatureRadius g p ≤ a ↔
-      ∀ r : ℝ, 0 < r →
-        (∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) →
-          ENNReal.ofReal r ≤ a := by
-  unfold curvatureRadius
-  simp only [iSup_le_iff]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_admissible_gt_of_ofReal_lt_curvatureRadius (g : SmoothRiemannianMetric I M)
@@ -106,60 +90,6 @@ theorem sectionalBoundedBelowAt_of_curvatureRadius_ne_top (g : SmoothRiemannianM
     have hne : (curvatureRadius g p).toReal ^ 2 ≠ 0 := by positivity
     exact (((continuousAt_id.pow 2).inv₀ hne).neg).mul continuousAt_const
   exact le_of_tendsto (hcont.tendsto.mono_left nhdsWithin_le_nhds) hev
-
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem curvatureRadius_le_add_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p q : M) :
-    curvatureRadius g p ≤ curvatureRadius g q + riemannianEDistOf (I := I) g p q := by
-  refine curvatureRadius_le_iff.mpr fun r hr hP => ?_
-  by_cases hle : ENNReal.ofReal r ≤ riemannianEDistOf (I := I) g p q
-  · exact hle.trans le_add_self
-  · rw [not_le] at hle
-    have hd : riemannianEDistOf (I := I) g p q ≠ ⊤ := ne_top_of_lt hle
-    have hdeq : riemannianEDistOf (I := I) g p q =
-        ENNReal.ofReal (riemannianEDistOf (I := I) g p q).toReal :=
-      (ENNReal.ofReal_toReal hd).symm
-    have hd0 : 0 ≤ (riemannianEDistOf (I := I) g p q).toReal := ENNReal.toReal_nonneg
-    have hdr : (riemannianEDistOf (I := I) g p q).toReal < r := by
-      rw [hdeq] at hle
-      exact (ENNReal.ofReal_lt_ofReal_iff hr).mp hle
-    have hs : 0 < r - (riemannianEDistOf (I := I) g p q).toReal := sub_pos.mpr hdr
-    have hP' : ∀ x ∈ riemannianBallOf g q (r - (riemannianEDistOf (I := I) g p q).toReal),
-        SectionalBoundedBelowAt g x
-          (-((r - (riemannianEDistOf (I := I) g p q).toReal) ^ 2)⁻¹) := by
-      intro x hx
-      have hxq : riemannianEDistOf (I := I) g q x <
-          ENNReal.ofReal (r - (riemannianEDistOf (I := I) g p q).toReal) := hx
-      have hxp : x ∈ riemannianBallOf g p r := by
-        change riemannianEDistOf (I := I) g p x < ENNReal.ofReal r
-        calc riemannianEDistOf (I := I) g p x
-            ≤ riemannianEDistOf (I := I) g p q + riemannianEDistOf (I := I) g q x :=
-              riemannianEDistOf_triangle g p q x
-          _ < riemannianEDistOf (I := I) g p q +
-              ENNReal.ofReal (r - (riemannianEDistOf (I := I) g p q).toReal) :=
-              ENNReal.add_lt_add_left hd hxq
-          _ = ENNReal.ofReal (riemannianEDistOf (I := I) g p q).toReal +
-              ENNReal.ofReal (r - (riemannianEDistOf (I := I) g p q).toReal) := by
-              rw [ENNReal.ofReal_toReal hd]
-          _ = ENNReal.ofReal r := by
-              rw [← ENNReal.ofReal_add hd0 hs.le]
-              congr 1
-              ring
-      refine (hP x hxp).mono ?_
-      have hpow : (r - (riemannianEDistOf (I := I) g p q).toReal) ^ 2 ≤ r ^ 2 :=
-        pow_le_pow_left₀ hs.le (by linarith) 2
-      have hinv : (r ^ 2)⁻¹ ≤ ((r - (riemannianEDistOf (I := I) g p q).toReal) ^ 2)⁻¹ :=
-        inv_anti₀ (by positivity) hpow
-      linarith
-    have hq := ofReal_le_curvatureRadius g hs hP'
-    calc ENNReal.ofReal r
-        = ENNReal.ofReal (r - (riemannianEDistOf (I := I) g p q).toReal) +
-            ENNReal.ofReal (riemannianEDistOf (I := I) g p q).toReal := by
-          rw [← ENNReal.ofReal_add hs.le hd0]
-          congr 1
-          ring
-      _ ≤ curvatureRadius g q + riemannianEDistOf (I := I) g p q := by
-          rw [← hdeq]
-          exact add_le_add hq le_rfl
 
 theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ p : M, ENNReal.ofReal ρ ≤ curvatureRadius g p := by
@@ -222,26 +152,8 @@ omit [SigmaCompactSpace M] in
 theorem curvatureRadius_scaleMetric_le (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (p : M) :
     curvatureRadius (scaleMetric c hc g) p ≤
-      ENNReal.ofReal (Real.sqrt c) * curvatureRadius g p := by
-  have hsc : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  refine curvatureRadius_le_iff.mpr fun s hs hP => ?_
-  obtain ⟨r, rfl⟩ : ∃ r : ℝ, s = Real.sqrt c * r :=
-    ⟨s / Real.sqrt c, by field_simp⟩
-  have hr : 0 < r := (mul_pos_iff_of_pos_left hsc).mp hs
-  have hPg : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
-    intro q hq
-    have hq' : q ∈ riemannianBallOf (scaleMetric c hc g) p (Real.sqrt c * r) := by
-      rw [riemannianBallOf_scaleMetric]
-      exact hq
-    have h1 := (sectionalBoundedBelowAt_scaleMetric_iff hc).mp (hP q hq')
-    have hK : -((Real.sqrt c * r) ^ 2)⁻¹ * c = -(r ^ 2)⁻¹ := by
-      rw [mul_pow, Real.sq_sqrt hc.le]
-      field_simp
-    rwa [hK] at h1
-  calc ENNReal.ofReal (Real.sqrt c * r)
-      = ENNReal.ofReal (Real.sqrt c) * ENNReal.ofReal r := ENNReal.ofReal_mul hsc.le
-    _ ≤ ENNReal.ofReal (Real.sqrt c) * curvatureRadius g p :=
-        mul_le_mul' le_rfl (ofReal_le_curvatureRadius g hr hPg)
+      ENNReal.ofReal (Real.sqrt c) * curvatureRadius g p :=
+  (curvatureRadius_scaleMetric g c hc p).le
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem abs_toReal_curvatureRadius_sub_le [ConnectedSpace M] (g : SmoothRiemannianMetric I M)
