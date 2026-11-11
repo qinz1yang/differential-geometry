@@ -2211,13 +2211,6 @@ theorem mobiusFold_rightCollarMatched_eventuallyEq (i : Fin 2) (t : Torus) :
   rw [halfPoint_eq_self q.2 h0 rfl] at h
   exact h
 
-theorem mfderiv_mobiusSeam_congr (i : Fin 2) (y₁ y₂ : Torus × ℝ) (h : y₁ = y₂)
-    (w : TangentSpace signedCollarModel y₁) :
-    mfderiv signedCollarModel (𝓡∂ 3) (mobiusSeamAt.{u} i) y₁ w =
-      mfderiv signedCollarModel (𝓡∂ 3) (mobiusSeamAt.{u} i) y₂ w := by
-  subst h
-  rfl
-
 theorem mfderiv_mobiusFold_leftCollar_apply (i : Fin 2) (t : Torus)
     (v : TangentSpace halfCollarModel ((t, halfZero) : Torus × EuclideanHalfSpace 1)) :
     mfderiv (𝓡∂ 3) (𝓡∂ 3) mobiusFold (mobiusLeftCollar.{u} i (t, halfZero))
@@ -2249,7 +2242,9 @@ theorem mfderiv_mobiusFold_leftCollar_apply (i : Fin 2) (t : Torus)
     (I' := 𝓡∂ 3) (mobiusFold_leftCollar_eventuallyEq.{u} i t)) v
   exact ((e1.symm.trans e4).trans e2).trans ((congrArg (mfderiv signedCollarModel (𝓡∂ 3)
     (mobiusSeamAt i) (seamReflection (halfCollarHeight (t, halfZero)))) e3).trans
-      (mfderiv_mobiusSeam_congr i _ _ (seamReflection_halfCollarHeight_zero t) _))
+      (DFunLike.congr_fun (mfderiv_congr_point (I := signedCollarModel) (I' := 𝓡∂ 3)
+        (f := (mobiusSeamAt.{u} i : Torus × ℝ → mobiusBundleSet.{u}))
+        (seamReflection_halfCollarHeight_zero t)) _))
 
 theorem mfderiv_mobiusFold_rightCollar_apply (i : Fin 2) (t : Torus)
     (v : TangentSpace halfCollarModel ((t, halfZero) : Torus × EuclideanHalfSpace 1)) :
