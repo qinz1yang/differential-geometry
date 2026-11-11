@@ -277,7 +277,7 @@ def cutOpenHomeoInterior (hext : G.externalCount = 0) :
 theorem bijective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Bijective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
-  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (G.pieceInteriorHomotopyEquiv i)
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.TorusPresentation.pieceInteriorHomotopyEquiv G i)
   change Function.Bijective (E.functor.map :
     (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
       (E.functor.obj (FundamentalGroupoid.mk y) ⟶

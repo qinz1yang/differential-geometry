@@ -47,7 +47,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.SphericalCapping
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
@@ -232,7 +232,7 @@ theorem exists_sideBall (t : Bool) :
       (∀ x, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖))) ∧
       ∀ x, 1 + r / 2 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
         Φ x = coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖)) := by
-  obtain ⟨r, hr, hr2, Φ₀, hloc, hinj, hin, hsurj, hshell, hshell'⟩ := exists_capBall K ((), t)
+  obtain ⟨r, hr, hr2, Φ₀, hloc, hinj, hin, hsurj, hshell, hshell'⟩ := exists_cap_ball K ((), t)
   set G : E3 → N.Carrier := fun x =>
     coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖)) with hG
   have hsh : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 1 + r →

@@ -1,6 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactComponentSpatialClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutNeckPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
@@ -208,7 +209,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKU⟩ :=
-    hU.some.exists_capCore_side_of_sphere_embedding (fun q : Sphere 2 => nk.map (q, a))
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hU.some (fun q : Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩

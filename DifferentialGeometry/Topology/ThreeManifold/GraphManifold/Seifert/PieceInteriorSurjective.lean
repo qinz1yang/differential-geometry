@@ -275,6 +275,12 @@ def pieceInwardInteriorHomotopy (i : Fin G.components.count) :
     exact congrArg Subtype.val (G.pieceInwardPush_zero i (G.pieceInteriorToPiece i x))
   map_one_left x := rfl
 
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+
+namespace DifferentialGeometry.Topology.TorusPresentation
+
+variable {W : CompactCarrier.{u}} (G : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
+
 def pieceInteriorHomotopyEquiv (i : Fin G.components.count) :
     G.cutCarrier.pieceInterior (G.components.piece i) ≃ₕ G.components.piece i where
   toFun := G.pieceInteriorToPiece i
@@ -282,10 +288,16 @@ def pieceInteriorHomotopyEquiv (i : Fin G.components.count) :
   left_inv := ⟨(G.pieceInwardInteriorHomotopy i).symm⟩
   right_inv := ⟨(G.pieceInwardHomotopy i).symm⟩
 
+end DifferentialGeometry.Topology.TorusPresentation
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+
+variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
+
 theorem surjective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Surjective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
-  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (G.pieceInteriorHomotopyEquiv i)
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.TorusPresentation.pieceInteriorHomotopyEquiv G i)
   change Function.Surjective (E.functor.map :
     (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
       (E.functor.obj (FundamentalGroupoid.mk y) ⟶

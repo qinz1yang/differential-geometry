@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalRegionBounds
+public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreGeometry
@@ -167,7 +168,7 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKU⟩ :=
-    hcap.some.exists_capCore_side_of_sphere_embedding (fun q : Sphere 2 => nk.map (q, a))
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hcap.some (fun q : Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩
@@ -594,7 +595,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
   have hlevel : |a| < eps⁻¹ := ha.trans_lt
     ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small]))
   obtain ⟨K, hK, _, _, hKfront, hKV⟩ :=
-    hV.some.exists_capCore_side_of_sphere_embedding (fun q : Sphere 2 => nk.map (q, a))
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hV.some (fun q : Sphere 2 => nk.map (q, a))
       (nk.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CapCoreCapping
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
@@ -135,7 +136,7 @@ theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
     have hcoords : (w', (0 : ℝ)) = (z, t) :=
       U.injOn (hU ⟨mem_univ _, by norm_num⟩) (hU hzt) (hw'.trans heq)
     exact (congrArg Prod.snd hcoords).symm
-  obtain ⟨capK⟩ := cap₀.nonempty_union_cylinder V hV hfront hside
+  obtain ⟨capK⟩ := DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap₀ V hV hfront hside
   apply C.isPoincareStandard_component_of_capCore_union_cap capK b₁
     (ConnectedComponents.mk (C.coreInclusion x))
   rw [himage, union_comm (range (C.cap b₀)), hcover, ClosedOrientedManifold.componentSet_mk]

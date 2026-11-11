@@ -91,12 +91,28 @@ theorem exists_cap_move_on_finite_spatial_neck_frontier
           K ∩ W = range (fun z : Sphere 2 => (neck i).map (z, level i)) ∧
           range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior V ∧
           next.card < alive.card)) := by
-  exact exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset alive point neck level
-    hlevel hdisjoint i hi cap.coreModel
+  classical
+  let F (j : ι) := range (fun z : Sphere 2 => (neck j).map (z, level j))
+  have hFclosed (j : ι) (hj : j ∈ alive) : IsClosed (F j) := by
+    have hlen : (4 : ℝ) < eps⁻¹ :=
+      (lt_inv_comm₀ (by norm_num) (neck j).eps_pos).mpr (by linarith [(neck j).eps_small])
+    apply IsCompact.isClosed
+    apply isCompact_range
+    exact (neck j).map.contMDiffOn_toFun.continuousOn.comp_continuous
+      (continuous_id.prodMk continuous_const)
+      (fun q => (neck j).domain ⟨mem_univ _, by constructor <;>
+        linarith [(abs_le.mp (hlevel j hj)).1, (abs_le.mp (hlevel j hj)).2]⟩)
+  have hdisjoint' : (alive : Set ι).Pairwise (fun j k => Disjoint (F j) (F k)) := by
+    intro j hj k hk hjk
+    exact hdisjoint hj hk hjk
+  refine DifferentialGeometry.Topology.ThreeManifold.exists_frontier_reduction_of_cap_filling
+    alive F hFclosed hdisjoint' i hi hcompact hfront ?_
+  intro R hR hfrontR hdisR
+  exact (neck i).exists_cap_filling_or_containment_of_sphere_subset (hlevel i hi) cap.coreModel
     (by
       rintro z ⟨v, rfl⟩
       exact (neck i).image_slab_subset_cap_core_of_center_in_slab heps q (hlevel i hi) hy cap hdepth
         ⟨(v, level i), ⟨mem_univ _, abs_le.mp (hlevel i hi)⟩, rfl⟩)
-    hcompact hW hconn hfront
+    hW hconn hR hfrontR hdisR
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

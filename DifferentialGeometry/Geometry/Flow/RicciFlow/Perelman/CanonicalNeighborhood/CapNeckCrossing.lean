@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
 public import DifferentialGeometry.Geometry.Neck.FrontierGraphAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
@@ -128,7 +129,7 @@ theorem exists_cap_inner_boundary_to_cut_neck_level_annulus_tolerance :
     obtain ⟨v, hv⟩ := hAf ▸ hx
     have he := A.toPartialEquiv.injOn (hA ⟨mem_univ _, by norm_num⟩) (hA ⟨mem_univ _, ha⟩) hv
     exact (congrArg Prod.snd he).symm
-  have hmodel := cap.coreModel.nonempty_union_cylinder A hA hAf hside
+  have hmodel := DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap.coreModel A hA hAf hside
   exact ⟨b, _, f, A, hb, hf, hsmall, hpoint, hA, hformula,
     fun z => (hzero z).trans (hmap z), hone, hcompact, hinter, hmodel,
     cap.core.compact.union hcompact, hreg, hnew⟩

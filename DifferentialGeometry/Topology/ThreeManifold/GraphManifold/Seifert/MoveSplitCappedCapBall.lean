@@ -366,7 +366,21 @@ theorem shellTwist_injective : Injective (shellTwist A J r) := by
       ← Manifold.norm_smul_sphereDirection poleS2 hy,
       hd', hn]
 
-theorem exists_capBall (b : T.Boundary) :
+end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem exists_cap_ball (b : T.Boundary) :
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 / 2 ∧ ∃ Φ : E3 → N.Carrier,
       (∀ x, ‖x‖ < 1 + r → IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ Φ x) ∧
       InjOn Φ (ball 0 (1 + r)) ∧
@@ -421,4 +435,4 @@ theorem exists_capBall (b : T.Boundary) :
     rw [hy, hRdef, sphereDirection_shellTwist (C.attaching b) J r hx0, shellStep_of_ge hr hx1, hJ1]
     simp
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
+end DifferentialGeometry.Topology.SphericalCapping

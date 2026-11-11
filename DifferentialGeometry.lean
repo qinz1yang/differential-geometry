@@ -28926,6 +28926,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CapShell
@@ -28940,6 +28941,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.ThreeManifold.CollaredSphereGluing
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associative
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associativity
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AttachmentIndependence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionDet
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionIsotopy
@@ -30788,6 +30790,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesTwoSi
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 public import DifferentialGeometry.Topology.ThreeManifold.SphereCut
+public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFundamentalClass
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideProjectiveCap

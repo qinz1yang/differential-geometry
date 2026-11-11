@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associativity
 
 @[expose] public section
 
@@ -27,24 +28,6 @@ private theorem oIso_trans {A B C : ConnectedClosedOrientedManifold.{u} 3}
 private theorem oIso_symm {A B : ConnectedClosedOrientedManifold.{u} 3} (h : OIso A B) :
     OIso B A :=
   h.elim fun f => ⟨f.symm⟩
-
-theorem finiteConnectedSum_map_flatten (Ls : List (List (ConnectedClosedOrientedManifold.{u} 3))) :
-    OIso (finiteConnectedSum (Ls.map finiteConnectedSum)) (finiteConnectedSum Ls.flatten) := by
-  induction Ls with
-  | nil => exact ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩
-  | cons l Ls ih =>
-    have h₁ : OIso (finiteConnectedSum ((l :: Ls).map finiteConnectedSum))
-        (connectedSum (finiteConnectedSum l) (finiteConnectedSum (Ls.map finiteConnectedSum))) :=
-      finiteConnectedSum_append_orientedDiffeomorph [finiteConnectedSum l] (Ls.map finiteConnectedSum)
-    have h₂ : OIso
-        (connectedSum (finiteConnectedSum l) (finiteConnectedSum (Ls.map finiteConnectedSum)))
-        (connectedSum (finiteConnectedSum l) (finiteConnectedSum Ls.flatten)) :=
-      ih.elim fun g => nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
-        (ClosedOrientedManifold.OrientedDiffeomorph.refl _) g
-    have h₃ : OIso (finiteConnectedSum (l ++ Ls.flatten))
-        (connectedSum (finiteConnectedSum l) (finiteConnectedSum Ls.flatten)) :=
-      finiteConnectedSum_append_orientedDiffeomorph l Ls.flatten
-    exact oIso_trans (oIso_trans h₁ h₂) (oIso_symm h₃)
 
 theorem finiteConnectedSum_map_flatten_append
     (Ls : List (List (ConnectedClosedOrientedManifold.{u} 3)))

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
+public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
@@ -95,7 +96,7 @@ theorem exists_capCore_cutting_side_of_boundary_spheres_subset
       frontier K = range (T.boundarySphere (a, side)) ∧ Disjoint K (T.removedBand a) := by
   classical
   choose K hK hcompact hreg hfront hKU using fun side =>
-    cap.exists_capCore_side_of_sphere_embedding (T.boundarySphere (a, side)) (hsmooth side) (hinside side)
+    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding cap (T.boundarySphere (a, side)) (hsmooth side) (hinside side)
   let q : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   have hex : ∃ side : Bool, T.tube a (q, ⟨0, by norm_num⟩) ∉ K side := by
     by_contra h

@@ -1,6 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
@@ -12,7 +13,6 @@ public import DifferentialGeometry.Geometry.Neck.CapAttachment
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
-
 
 set_option autoImplicit false
 noncomputable section
@@ -125,7 +125,7 @@ theorem SpatialLocalCap.nonempty_capCore_truncated_core
       refine ⟨(q, a / c), ⟨mem_univ _, div_nonneg ha.1 hc.1,
         (div_le_one hcpos).mpr ha.2⟩, ?_⟩
       rw [hT, mul_div_cancel₀ _ hc0]
-  simpa only [himage] using cap.coreModel.nonempty_union_cylinder T hsource hfront hside
+  simpa only [himage] using DifferentialGeometry.Topology.ThreeManifold.CapCore.nonempty_union_cylinder cap.coreModel T hsource hfront hside
 
 theorem SpatialLocalCap.exists_truncated_compactDomain
     (cap : SpatialLocalCap g eps x U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
