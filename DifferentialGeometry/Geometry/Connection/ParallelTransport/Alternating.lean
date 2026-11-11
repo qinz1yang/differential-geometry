@@ -172,7 +172,7 @@ end DifferentialGeometry.Geometry.Riemannian.Variation
 namespace ContMDiffVectorSubbundle
 
 attribute [local instance]
-  DifferentialGeometry.Geometry.Riemannian.Variation.leviCivitaConnection_isContMDiff
+  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Connection
