@@ -141,7 +141,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
   have hrs : r < radius / L := by
     dsimp only [r]
     exact div_lt_div_of_pos_left hradius hLpos (by linarith only [hLpos])
-  obtain ⟨hball, hcapture⟩ := closedBall_isCompact_subset_of_local_metric_lower
+  obtain ⟨hball, hcapture⟩ := DifferentialGeometry.Geometry.Metric.closedBall_isCompact_subset_of_local_metric_lower
     ((X.term i).S.base.metric 0) ((X.term i).S.base.metric (-delta)) y
     hradius hLpos hrs hcpt hmetric
   have hRr : R / Real.sqrt K = r := by

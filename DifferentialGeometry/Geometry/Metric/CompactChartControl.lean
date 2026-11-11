@@ -11,13 +11,12 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open CanonicalNeighborhood
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,7 +37,7 @@ private theorem pointed_chart_edist_ne_top [ConnectedSpace M]
   exact riemannianEDist_ne_top (I := I) p x
 
 omit [CompleteSpace E] in
-theorem exists_precompact_bounded_comparison_open
+theorem exists_precompact_bounded_open_of_isCompact
     [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (p : M) {K : Set M} (hK : IsCompact K) :
@@ -108,11 +107,37 @@ theorem uniform_on_compact_of_restricted_chart_bounds
   have hys := hyt.eventually ((isOpen_extChartAt_source (I := I) p).mem_nhds (mem_extChartAt_source p))
   obtain ⟨n, hn, hyQn, hysn⟩ := ((hindex.eventually_ge_atTop N).and (hyQ.and hys)).exists
   have hval : (extChartAt I (p : M)).symm (extChartAt I p (y n)) = x (σ n) := by
-    rw [← extChartAt_subtype_symm_eq V p ((extChartAt I p).map_source hysn)]
+    rw [← DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.extChartAt_subtype_symm_eq V p ((extChartAt I p).map_source hysn)]
     exact congrArg Subtype.val ((extChartAt I p).left_inv hysn)
   have hsmall := hN (k (σ n)) hn (τ (σ n)) (hτ (σ n))
     (extChartAt I p (y n)) (interior_subset hyQn)
   rw [hval] at hsmall
   exact (not_lt_of_ge hsmall) (hbad (σ n))
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+open CanonicalNeighborhood
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+omit [CompleteSpace E] in
+theorem exists_precompact_bounded_comparison_open
+    [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M]
+    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
+    (p : M) {K : Set M} (hK : IsCompact K) :
+    ∃ V : TopologicalSpace.Opens M, K ⊆ V ∧ IsCompact (closure (V : Set M)) ∧
+      ∃ A : ℝ, 0 < A ∧ (V : Set M) ⊆ riemannianClosedBallOf (I := I) g p A := by
+  exact DifferentialGeometry.Geometry.Metric.exists_precompact_bounded_open_of_isCompact
+    (I := I) g hg p hK
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

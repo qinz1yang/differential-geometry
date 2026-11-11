@@ -312,7 +312,7 @@ theorem WindowedModelWitness.terminal_ball_isCompact_subset_inner_ball
     rw [div_div]
     apply div_lt_div_of_pos_left zero_lt_one (by positivity)
     exact mul_lt_mul_of_pos_right (by norm_num : (2 : ℝ) < 4) hL
-  exact closedBall_isCompact_subset_of_local_metric_lower (P.base.metric (-1))
+  exact DifferentialGeometry.Geometry.Metric.closedBall_isCompact_subset_of_local_metric_lower (P.base.metric (-1))
     (P.base.metric 0) x (by norm_num) hL hr hhalf hlower
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

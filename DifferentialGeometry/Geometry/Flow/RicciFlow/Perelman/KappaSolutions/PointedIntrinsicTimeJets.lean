@@ -73,7 +73,7 @@ theorem pointed_error_jets_uniform_on_compacts
     exists_precompact_bounded_comparison_open (L.S.base.metric 0) hc L.basepoint hK
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
-  apply uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKV
+  apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKV
     (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
       (L.S.base.metric t) (L.S.base.metric t) x) (Icc a 0)
   intro p Q hQ hQt
@@ -236,7 +236,7 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
   let V : TopologicalSpace.Opens P.M := ⟨W, hW⟩
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
-  apply uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKW
+  apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKW
     (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
       (L.base.metric t) (L.base.metric t) x) J
   intro p Q hQ hQt

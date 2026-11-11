@@ -75,7 +75,7 @@ private theorem metric_time_jet_errors_uniform_on_compacts_of_inner_product_spac
         (S₀.base.metric t) (S₀.base.metric t) x ≤ ε := by
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
-  apply uniform_on_compact_of_restricted_chart_bounds (I := I) (⊤ : TopologicalSpace.Opens M)
+  apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) (⊤ : TopologicalSpace.Opens M)
     hK (fun _ _ => mem_univ _)
     (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
       (S₀.base.metric t) (S₀.base.metric t) x) (Icc c b)

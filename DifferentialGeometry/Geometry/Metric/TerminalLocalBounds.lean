@@ -26,7 +26,7 @@ noncomputable section
 open Filter
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
@@ -46,7 +46,7 @@ theorem closedBall_isCompact_subset_of_local_metric_lower
     IsCompact (riemannianClosedBallOf (I := I) g p r) ∧
       riemannianClosedBallOf (I := I) g p r ⊆ riemannianClosedBallOf (I := I) h p R := by
   let F := PartialDiffeomorph.refl (I := I) M
-  have hsub := closedBall_subset_image_of_metric_lower h g F p hR hL hr hcpt
+  have hsub := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower h g F p hR hL hr hcpt
     (Set.subset_univ _) (fun y hy v => by
       change h.inner y v v ≤ L ^ 2 * g.inner y
         (mfderiv I I (id : M → M) y v) (mfderiv I I (id : M → M) y v)
@@ -58,6 +58,18 @@ theorem closedBall_isCompact_subset_of_local_metric_lower
     simpa only [Set.image_id] using hsub
   refine ⟨hcpt.of_isClosed_subset ?_ hsub', hsub'⟩
   exact isClosed_le (continuous_riemannianEDist g p) continuous_const
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [I.Boundaryless] in
 theorem fixed_inner_ball_subset_of_local_metric_bounds
@@ -79,16 +91,16 @@ theorem fixed_inner_ball_subset_of_local_metric_bounds
   have hquarter : R / (4 * L) < R / L := by
     apply div_lt_div_of_pos_left hR hL
     linarith
-  obtain ⟨hfull, hfullsub⟩ := closedBall_isCompact_subset_of_local_metric_lower
+  obtain ⟨hfull, hfullsub⟩ := DifferentialGeometry.Geometry.Metric.closedBall_isCompact_subset_of_local_metric_lower
     h g p hR hL hhalf hcpt hlower
-  obtain ⟨hsmall, hsmallsub⟩ := closedBall_isCompact_subset_of_local_metric_lower
+  obtain ⟨hsmall, hsmallsub⟩ := DifferentialGeometry.Geometry.Metric.closedBall_isCompact_subset_of_local_metric_lower
     h g p hR hL hquarter hcpt hlower
   have hinner : R / (8 * L ^ 2) < (R / (4 * L)) / L := by
     rw [div_div]
     apply div_lt_div_of_pos_left hR (by positivity)
     nlinarith [sq_pos_of_pos hL]
   exact ⟨hfull, hfullsub,
-    (closedBall_isCompact_subset_of_local_metric_lower g h p (by positivity) hL hinner
+    (DifferentialGeometry.Geometry.Metric.closedBall_isCompact_subset_of_local_metric_lower g h p (by positivity) hL hinner
       hsmall (fun y hy v => hupper y (hsmallsub hy) v)).2⟩
 
 section Flow
