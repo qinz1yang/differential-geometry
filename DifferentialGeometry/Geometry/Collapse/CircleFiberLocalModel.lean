@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Tactic.Convert
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
@@ -81,11 +82,12 @@ theorem circleFiber_local_model (g : SmoothRiemannianMetric I M) (hEnorm : IsMet
         ∃ (hy : y₀ ∈ planeBallInner 100 R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
             ({x // f x = y₀} × planeBallInner 100 R) U ∞),
-          (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) :=
-  exists_trivial_proper_submersion_of_enclosure isOpen_ball hη hrank
+          (∀ q, f (Θ q).1 = q.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
+  convert exists_trivialization_of_proper_submersion (r := 100) isOpen_ball hη hrank
     (soul_isCompact_closedBall g hEnorm p 102) (closedBall_subset_ball (by norm_num))
     (fun x hx hx100 => ball_subset_closedBall (h102 x hx hx100)) (mem_ball_self (by norm_num)) hp
     (by norm_num : (4 : ℝ) < 100)
-    (fun x hx hx0 => joinedIn_of_lipschitz_two g hEnorm hlip hp (h2 x hx hx0))
+    (fun x hx hx0 => joinedIn_of_lipschitz_two g hEnorm hlip hp (h2 x hx hx0)) using 1
+  rfl
 
 end DifferentialGeometry.Geometry.Collapse

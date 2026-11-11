@@ -22570,6 +22570,7 @@ public import DifferentialGeometry.Topology.EMetricSpace.Convergence
 public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
 public import DifferentialGeometry.Topology.EMetricSpace.Geodesic
 public import DifferentialGeometry.Topology.EMetricSpace.InjectivityRadius
+public import DifferentialGeometry.Topology.EMetricSpace.IsometryLimit
 public import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
 public import DifferentialGeometry.Topology.EMetricSpace.Retraction
 public import DifferentialGeometry.Topology.EMetricSpace.ThickeningSeparation
@@ -24111,6 +24112,7 @@ public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 public import DifferentialGeometry.Topology.Manifold.Embedding.CrossModel
 public import DifferentialGeometry.Topology.Manifold.Embedding.Interior
 public import DifferentialGeometry.Topology.Manifold.Embedding.ProductRetraction
+public import DifferentialGeometry.Topology.Manifold.EmbeddingInterior
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLift
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 public import DifferentialGeometry.Topology.Manifold.EndSliceEmbedding

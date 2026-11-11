@@ -35,15 +35,6 @@ theorem sphereOrthogonal_square_has_fixed_point (A : OrthogonalThree) :
   change A (A ((‖v‖⁻¹ : ℝ) • v)) = (‖v‖⁻¹ : ℝ) • v
   simp only [map_smul, hfixed]
 
-theorem sphereOrthogonal_square_eq_one_of_mem_free_subgroup
-    (G : Subgroup OrthogonalThree)
-    (hfree : ∀ A : OrthogonalThree, A ∈ G → A ≠ 1 →
-      ∀ y : SphereTwo, A (y : SphereAmbient) ≠ (y : SphereAmbient))
-    (A : OrthogonalThree) (hA : A ∈ G) : A * A = 1 := by
-  by_contra hne
-  exact hne (LinearIsometryEquiv.sq_eq_one_of_forall_sq_apply_ne sphereAmbient_finrank_odd A
-    (fun y => hfree (A * A) (G.mul_mem hA hA) hne y))
-
 theorem sphereOrthogonal_eq_one_or_neg_of_mem_free_subgroup
     (G : Subgroup OrthogonalThree)
     (hfree : ∀ A : OrthogonalThree, A ∈ G → A ≠ 1 →
@@ -81,6 +72,17 @@ theorem sphereOrthogonal_eq_one_or_neg_of_mem_free_subgroup
     have hAH : A ∈ H := hAle hmem
     have hAH' : A ∈ ({1, LinearIsometryEquiv.neg ℝ} : Set OrthogonalThree) := hAH
     simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using hAH'
+
+theorem sphereOrthogonal_square_eq_one_of_mem_free_subgroup
+    (G : Subgroup OrthogonalThree)
+    (hfree : ∀ A : OrthogonalThree, A ∈ G → A ≠ 1 →
+      ∀ y : SphereTwo, A (y : SphereAmbient) ≠ (y : SphereAmbient))
+    (A : OrthogonalThree) (hA : A ∈ G) : A * A = 1 := by
+  rcases sphereOrthogonal_eq_one_or_neg_of_mem_free_subgroup G hfree A hA with h | h
+  · rw [h, mul_one]
+  · rw [h]
+    ext x
+    simp
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
