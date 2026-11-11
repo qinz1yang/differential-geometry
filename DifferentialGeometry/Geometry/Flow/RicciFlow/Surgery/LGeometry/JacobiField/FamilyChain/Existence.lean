@@ -62,8 +62,8 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
       linarith
     rw [← hi, Real.sq_sqrt hpos]
     ring
-  obtain ⟨n, c, hc0, hcn, hlt, hcF, ⟨m, hm0, hmn, hcm⟩, hcI, hcO⟩ :=
-    Topology.exists_partition_subordinate_of_isCompact_Icc hw' hw'v (Set.finite_range _) hwF' O hO
+  rcases Topology.exists_partition_subordinate_of_isCompact_Icc hw' hw'v (Set.finite_range _) hwF' O hO with
+    ⟨n, c, hc0, hcn, hlt, hcF, ⟨m, hm0, hmn, hcm⟩, hcI, hcO⟩
   have hpd : ∀ k, FamilyPiece hle hfst T w v p Z₀ (c (min k (n - 1))) (c (min k (n - 1) + 1)) := by
     intro k
     have hk : min k (n - 1) < n := (min_le_right _ _).trans_lt (by omega)
@@ -78,7 +78,9 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
   have hvT : 0 ≤ T - v ^ 2 := (H.time_nonneg fst).trans hvf.1.le
   have hmemI : ∀ j ≤ n, T - c j ^ 2 ∈ Icc (0 : ℝ) H.horizon := fun j hj => by
     have h := hcI j hj
-    constructor <;> nlinarith [h.1, h.2]
+    constructor
+    · nlinarith only [h.1, h.2, hvT]
+    · nlinarith only [h.1, hTh]
   let stg : ℕ → Fin (H.eventCount + 1) := fun j =>
     if j = 0 then last else if j = n then fst else
       if h : T - c j ^ 2 ∈ Icc (0 : ℝ) H.horizon then H.activeStage ⟨_, h⟩ else last
@@ -98,7 +100,7 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
   refine ⟨
     { n := n, c := c, c_zero := hc0, c_n := hcn, lt := hlt, lo := lo, hi := hi
       first_le := hlo, le_last := hhi, W := W, γ := γ, geodesic := ?_, piece := ?_
-      eqOn := ?_, contMDiff := hγ, stage := stg, stage_zero := (by simp [stg])
+      eqOn := ?_, contMDiff := hγ, stage := stg, stage_zero := (by simp only [stg, ite_eq_left rfl])
       stage_n := ?_, mem_stageDomain := hstgmem, lo_le_stage := ?_, stage_le_hi := ?_
       node := ?_, V := V, K := K, β := β, isOpen_V := hVo, mem_V := hZV, V_sub := hVdom
       isOpen_K := hKo, piece_K := ?_, K_W := hKW, smooth := hβ, family := hfam, curve := hcurve
@@ -115,7 +117,7 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
   · intro k _ j
     exact heq k j
   · show stg n = fst
-    simp [stg, show n ≠ 0 by omega]
+    simp only [stg, ite_eq_right (show n ≠ 0 by omega), ↓reduceIte]
   · intro k hk
     have h := hstlo k
     rw [hmin k hk] at h
@@ -136,7 +138,7 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
         · exact hlt i (by omega)
     have hpos : 0 < c (k + 1) := hc0 ▸ hmono 0 (k + 1) (by omega) hk.le
     have hcv : c (k + 1) < v := hcn ▸ hmono (k + 1) n hk le_rfl
-    have hT' : T - c (k + 1) ^ 2 < H.horizon := by nlinarith
+    have hT' : T - c (k + 1) ^ 2 < H.horizon := by nlinarith only [hpos, hTh]
     have hne : T - c (k + 1) ^ 2 ∉ range H.time := by
       rintro ⟨i, hi⟩
       apply hcF (k + 1) (by omega) hk
