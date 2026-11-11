@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AmbientCollarShortening
+public import DifferentialGeometry.Geometry.Metric.Collar.AmbientCollarShortening
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
+public import DifferentialGeometry.Geometry.Metric.PathLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
@@ -15,6 +18,7 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Collar
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -33,7 +37,7 @@ theorem exists_fixed_collar_minimizer_depth :
         ContMDiff 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ gamma ∧
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀)) ∧
         metricPathELength (g 0) gamma 0 1 = riemannianEDistOf (g 0) (F (p, 0)) (F (q, 0)) := by
-  obtain ⟨H₀, hH₀, htrap⟩ := exists_fixed_ambient_collar_trapping_constants (M := M)
+  obtain ⟨H₀, hH₀, htrap⟩ := exists_uniform_ambient_collar_trapping (M := M)
   refine ⟨H₀, hH₀, ?_⟩
   intro C h g F U times order eps cmp hmetric heps hepsHalf hzero hsource hslab p q
   have hcpt : IsCompact (F '' (univ ×ˢ Icc (-H₀) H₀)) :=
@@ -57,18 +61,6 @@ theorem exists_fixed_collar_minimizer_depth :
   apply htrap C h g F U times order eps cmp hmetric heps hepsHalf hzero hsource hslab
     p q gamma hsmooth hstart hend
   simpa only [hstart, hend] using hnear
-
-omit [T2Space M] [T2Space (TangentBundle ThreeSpaceModel M)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem metricPathELength_scaleMetric (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    {Q : ℝ} (hQ : 0 < Q) (gamma : ℝ → M) (a b : ℝ) :
-    metricPathELength (scaleMetric Q hQ g) gamma a b =
-      ENNReal.ofReal (Real.sqrt Q) * metricPathELength g gamma a b := by
-  rw [metricPathELength_eq, metricPathELength_eq,
-    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  refine setLIntegral_congr_fun measurableSet_Ioo fun s _hs => ?_
-  rw [scaleMetric_inner, Real.sqrt_mul hQ.le, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [T2Space (TangentBundle ThreeSpaceModel W)] [SigmaCompactSpace W]
@@ -106,7 +98,7 @@ theorem exists_finiteHorn_collar_minimizer_depth :
       (⌈H.neckPrecision⁻¹⌉₊) H.neckPrecision cmp rfl H.neck_precision_pos.le
       (by linarith [H.neck_precision_small]) (by simp) hsource hsubset q r
   refine ⟨gamma, hstart, hend, hsmooth, hmem, ?_⟩
-  rw [metricPathELength_scaleMetric, edistOf_scale] at hlength
+  rw [DifferentialGeometry.Geometry.Metric.metricPathELength_scaleMetric, edistOf_scale] at hlength
   exact (ENNReal.mul_right_inj
     (ENNReal.ofReal_ne_zero_iff.mpr (Real.sqrt_pos.mpr hQ)) ENNReal.ofReal_ne_top).mp hlength
 

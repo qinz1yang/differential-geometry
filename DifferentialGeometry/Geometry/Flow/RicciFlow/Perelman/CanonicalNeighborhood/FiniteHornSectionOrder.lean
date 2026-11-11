@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornLimitPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRadialNeighborhood
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
@@ -148,7 +149,7 @@ theorem finiteHorn_exists_inner_collar
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
   let e : ℝ := min eta delta
   have he : 0 < e := lt_min heta hdelta
-  obtain ⟨D, hD, hshortcuts⟩ := exists_uniform_transverse_shortcuts (M := W)
+  obtain ⟨D, hD, hshortcuts⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := W)
   obtain ⟨j, hj⟩ := H.cylindrical_tail
   obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H (half_pos he)
   obtain ⟨l, hl⟩ := H.curvature_diverges ((2 * D / e) ^ 2 + 1)

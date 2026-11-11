@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ theorem exists_finiteHorn_transverse_axis_bound :
       ∃ i, ∀ x ∈ H.subend i, 0 < metricScalarAt g x ∧
         ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
           dist x (H.axial.point s) ≤ D / Real.sqrt (metricScalarAt g x) := by
-  obtain ⟨D, hD, hshortcuts⟩ := exists_uniform_transverse_shortcuts (M := W)
+  obtain ⟨D, hD, hshortcuts⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := W)
   refine ⟨D, hD, ?_⟩
   intro g H
   obtain ⟨i, htail⟩ := H.cylindrical_tail

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 public import DifferentialGeometry.Geometry.Neck.Oscillation
+public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
@@ -162,8 +164,8 @@ theorem exists_spatial_neck_slab_oscillation_constant :
       exact ⟨(zx.1, t), ⟨mem_univ _, ⟨by linarith [ht.1, hzx.2.1],
         by linarith [ht.2, hzy.2.2]⟩⟩, rfl⟩
     refine ⟨γ, zx.2, zy.2, hheight_le', hγa, hγb, hγ, hinside, ?_⟩
-    have hpath := (collar_pathELength_bounds nk.cylinder (fun _ => gQ) nk.map nk.comparison
-      rfl nk.eps_pos.le (nk.eps_small.le.trans (by norm_num)) (by simp) nk.domain hcurve
+    have hpath := (DifferentialGeometry.Geometry.Metric.Collar.collar_pathELength_bounds nk.cylinder (fun _ => gQ) nk.map nk.comparison
+      rfl nk.eps_pos.le (by simp) nk.domain hcurve
       (fun t ht => hunit (hpairIcc t ht))).2
     have hmodel := nk.cylinder.axial_metricPathELength_le zx.1 zx.2 zy.2
     have hs : Real.sqrt (1 + eps) ≤ 2 := by

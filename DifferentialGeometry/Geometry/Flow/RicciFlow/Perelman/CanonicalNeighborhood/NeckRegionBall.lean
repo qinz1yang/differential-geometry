@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
+public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
@@ -54,8 +56,8 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
   have hdist := edistOf_le_metricPathELength
     (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) (by norm_num : (0 : ℝ) ≤ 1) hcomp
   simp only [Function.comp_apply, hstart, hend] at hdist
-  have hupper := (collar_pathELength_bounds nk.cylinder _ nk.map nk.comparison rfl
-    nk.eps_pos.le (by linarith [nk.eps_small]) (by norm_num) nk.domain hcyl hinside).2
+  have hupper := (DifferentialGeometry.Geometry.Metric.Collar.collar_pathELength_bounds nk.cylinder _ nk.map nk.comparison rfl
+    nk.eps_pos.le (by norm_num) nk.domain hcyl hinside).2
   have htrans := nk.cylinder.transverse_length_le 0 hgamma
   have hsqrt : Real.sqrt (2 : ℝ) ≤ 3 / 2 := by
     rw [Real.sqrt_le_iff]

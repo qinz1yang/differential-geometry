@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
@@ -59,7 +60,7 @@ theorem exists_fixed_neck_central_diameter :
       (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t) (p q : Sphere 2),
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
         (neck.map (p, 0)) (neck.map (q, 0)) ≤ ENNReal.ofReal Dc := by
-  obtain ⟨Dc, hDc, hshort⟩ := exists_uniform_transverse_shortcuts (M := M)
+  obtain ⟨Dc, hDc, hshort⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := M)
   refine ⟨Dc, hDc, ?_⟩
   intro J S eps x t neck p q
   have hinv : 0 < eps⁻¹ := inv_pos.mpr neck.eps_pos

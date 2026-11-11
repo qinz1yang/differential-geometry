@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
+public import DifferentialGeometry.Geometry.Metric.Collar.CollarDiameter
 
 @[expose] public section
 
@@ -13,6 +14,7 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Collar
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -35,23 +37,6 @@ private theorem collarEDist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) 
     riemannianEDistOf (I := ThreeSpaceModel) g x y = riemannianEDistOf (I := ThreeSpaceModel) g y x := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem exists_uniform_collar_section_diameter :
-    ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder)
-      (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
-      (U : Set Cylinder) (times : Set ℝ) (order : ℕ) (eps z : ℝ),
-      MetricComparisonOn h g F U times order eps → h 0 = C.metric 0 → 0 ≤ eps → eps ≤ 1 →
-      0 ∈ times → U ⊆ F.source → (∀ y : Sphere 2, (y, z) ∈ U) → ∀ p q : Sphere 2,
-      riemannianEDistOf (g 0) (F (p, z)) (F (q, z)) ≤ ENNReal.ofReal D := by
-  obtain ⟨D, hD, hshort⟩ := exists_uniform_transverse_shortcuts (M := M)
-  refine ⟨D, hD, ?_⟩
-  intro C h g F U times order eps z cmp hmetric heps heps1 hzero hsource hlevel p q
-  obtain ⟨gamma, hstart, hend, hgamma, -, hlen⟩ :=
-    hshort C h g F U times order eps z cmp hmetric heps heps1 hzero hsource hlevel p q
-  have hdist := edistOf_le_metricPathELength (g 0) (by norm_num : (0 : ℝ) ≤ 1) hgamma
-  rw [hstart, hend] at hdist
-  exact hdist.trans hlen
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_uniform_collar_band_diameter_of_axis :

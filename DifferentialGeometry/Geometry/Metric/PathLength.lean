@@ -31,7 +31,6 @@ theorem metricPathELength_le_of_inner_le (g h : SmoothRiemannianMetric I M)
   rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL] at hroot
   simpa only [ENNReal.ofReal_mul hL] using ENNReal.ofReal_le_ofReal hroot
 
-
 namespace Geometry.Metric
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -61,6 +60,17 @@ theorem exists_path_pathELength_lt_and_edist_lt_of_mem_closedBall
         Manifold.pathELength I gamma 0 1 :=
       Manifold.pathELength_mono le_rfl ht.2
     exact (hd.trans hm).trans_lt hlen
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+theorem metricPathELength_scaleMetric (g : SmoothRiemannianMetric I M)
+    {Q : ℝ} (hQ : 0 < Q) (gamma : ℝ → M) (a b : ℝ) :
+    metricPathELength (scaleMetric Q hQ g) gamma a b =
+      ENNReal.ofReal (Real.sqrt Q) * metricPathELength g gamma a b := by
+  rw [metricPathELength_eq, metricPathELength_eq,
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine setLIntegral_congr_fun measurableSet_Ioo fun s _hs => ?_
+  rw [scaleMetric_inner, Real.sqrt_mul hQ.le, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
 end Geometry.Metric
 

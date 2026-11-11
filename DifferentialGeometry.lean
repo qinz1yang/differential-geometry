@@ -8259,6 +8259,7 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.Radial
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
+public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
 public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
 public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
@@ -19733,6 +19734,10 @@ public import DifferentialGeometry.Geometry.Metric.CloudZeroSetManifold
 public import DifferentialGeometry.Geometry.Metric.CoarseBorder
 public import DifferentialGeometry.Geometry.Metric.CoarseClosure
 public import DifferentialGeometry.Geometry.Metric.CollapseProfile
+public import DifferentialGeometry.Geometry.Metric.Collar.AmbientCollarShortening
+public import DifferentialGeometry.Geometry.Metric.Collar.CollarDiameter
+public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
 public import DifferentialGeometry.Geometry.Metric.CompactChartControl
 public import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz

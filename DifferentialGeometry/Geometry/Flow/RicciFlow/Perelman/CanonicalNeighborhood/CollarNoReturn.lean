@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
+public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
@@ -76,7 +77,7 @@ theorem exists_fixed_collar_shortening_constants :
         (∀ s ∈ Icc (0 : ℝ) 1, shortcut s ∈ F '' (univ ×ˢ ({0} : Set ℝ))) ∧
         metricPathELength (g 0) shortcut 0 1 + ENNReal.ofReal (1 / 2 : ℝ) <
           metricPathELength (g 0) ((F : Cylinder → M) ∘ gamma) 0 1 := by
-  obtain ⟨D, hD, hshortcuts⟩ := exists_uniform_transverse_shortcuts (M := M)
+  obtain ⟨D, hD, hshortcuts⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := M)
   refine ⟨D + 1, by linarith, ?_⟩
   intro C h g F U times order eps cmp hmetric heps hepsHalf hzero hsource hlevel
     gamma hgamma hU hstart hend hvisit

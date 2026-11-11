@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AmbientCollarShortening
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Geometry.Metric.Collar.AmbientCollarShortening
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ theorem exists_finiteHorn_ambient_collar_trapping_depth :
             riemannianEDistOf (scaleMetric (metricScalarAt g x) hQ g) (gamma 0) (gamma 1) +
               ENNReal.ofReal (1 / 2 : ℝ) →
           ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ Icc (-H₀) H₀) := by
-  obtain ⟨H₀, hH₀, htrap⟩ := exists_fixed_ambient_collar_trapping_constants (M := W)
+  obtain ⟨H₀, hH₀, htrap⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_ambient_collar_trapping (M := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨i, htail⟩ := H.cylindrical_tail
