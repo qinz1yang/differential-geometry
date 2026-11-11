@@ -114,9 +114,30 @@ theorem ricciSharp_roundCylinder_difference_bound
   change 720 * ε * Real.sqrt (gRef.inner x v v) +
     ε * Real.sqrt (gRef.inner x (ricciSharp gRef x v) (ricciSharp gRef x v)) ≤
       1441 * ε * Real.sqrt (gRef.inner x v v) * (1 - ε)
-  have hb := mul_le_mul_of_nonneg_left hnorm hε0
-  have hc := mul_le_mul_of_nonneg_left hε
-    (show 0 ≤ 1441 * ε * Real.sqrt (gRef.inner x v v) by positivity)
-  nlinarith
+  have hb : ε * Real.sqrt (gRef.inner x (ricciSharp gRef x v) (ricciSharp gRef x v)) ≤
+      (1 / 2) * (ε * Real.sqrt (gRef.inner x v v)) := by
+    calc ε * Real.sqrt (gRef.inner x (ricciSharp gRef x v) (ricciSharp gRef x v))
+        ≤ ε * ((1 / 2) * Real.sqrt (gRef.inner x v v)) :=
+          mul_le_mul_of_nonneg_left hnorm hε0
+      _ = (1 / 2) * (ε * Real.sqrt (gRef.inner x v v)) := by ring
+  have hc : 1441 * (ε * Real.sqrt (gRef.inner x v v)) * ε ≤
+      (1 / 2) * (1441 * (ε * Real.sqrt (gRef.inner x v v))) := by
+    calc 1441 * (ε * Real.sqrt (gRef.inner x v v)) * ε
+        = 1441 * ε * Real.sqrt (gRef.inner x v v) * ε := by ring
+      _ ≤ 1441 * ε * Real.sqrt (gRef.inner x v v) * (1 / 2) :=
+          mul_le_mul_of_nonneg_left hε (by positivity)
+      _ = (1 / 2) * (1441 * (ε * Real.sqrt (gRef.inner x v v))) := by ring
+  calc
+    720 * ε * Real.sqrt (gRef.inner x v v) +
+        ε * Real.sqrt (gRef.inner x (ricciSharp gRef x v) (ricciSharp gRef x v))
+        = 720 * (ε * Real.sqrt (gRef.inner x v v)) +
+            ε * Real.sqrt (gRef.inner x (ricciSharp gRef x v) (ricciSharp gRef x v)) := by ring
+    _ ≤ 720 * (ε * Real.sqrt (gRef.inner x v v)) +
+          (1 / 2) * (ε * Real.sqrt (gRef.inner x v v)) := by linarith only [hb]
+    _ = (1441 / 2) * (ε * Real.sqrt (gRef.inner x v v)) := by ring
+    _ ≤ 1441 * (ε * Real.sqrt (gRef.inner x v v)) * (1 - ε) := by
+        rw [mul_sub, mul_one]
+        linarith only [hc]
+    _ = 1441 * ε * Real.sqrt (gRef.inner x v v) * (1 - ε) := by ring
 
 end DifferentialGeometry.Geometry.Curvature

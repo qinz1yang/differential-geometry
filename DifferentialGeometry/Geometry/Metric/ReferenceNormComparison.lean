@@ -145,8 +145,20 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
         Finset.sum_le_sum fun i hi => hbase i (le_trans (Nat.le_of_lt (Finset.mem_range.mp hi)) hj)
       _ = (j : ℝ) * (A ^ (2 + k) * ε) := by simp
       _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hj) (by positivity)
-  simp only [one_mul] at hf
-  exact hf.trans (by dsimp [C]; nlinarith [hbase j hj, mul_le_mul_of_nonneg_left hsum hCr])
+  have hsum' : Cr * (∑ i ∈ Finset.range j,
+      Real.sqrt (normSq0S R₁ x (2 + i) (iterCov R₀ 2 T i x))) ≤
+      Cr * ((k : ℝ) * (A ^ (2 + k) * ε)) :=
+    mul_le_mul_of_nonneg_left hsum hCr
+  calc
+    Real.sqrt (normSq0S R₁ x (2 + j) (iterCov R₁ 2 T j x))
+        ≤ Real.sqrt (normSq0S R₁ x (2 + j) (iterCov R₀ 2 T j x)) +
+            Cr * (∑ i ∈ Finset.range j,
+              Real.sqrt (normSq0S R₁ x (2 + i) (iterCov R₀ 2 T i x))) := by
+          simpa only [one_mul] using hf
+    _ ≤ A ^ (2 + k) * ε + Cr * ((k : ℝ) * (A ^ (2 + k) * ε)) :=
+          add_le_add (hbase j hj) hsum'
+    _ = (A ^ (2 + k) * (1 + (k : ℝ) * Cr)) * ε := by ring
+    _ = C * ε := by rfl
 
 
 private theorem exists_fixed_jet_bound (R₀ R₁ : SmoothRiemannianMetric I M)
