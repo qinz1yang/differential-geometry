@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.BallGrowth
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -82,48 +83,9 @@ theorem asymptoticVolumeRatio_lower_of_ball_volume_lower
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) :
     v / euclideanUnitBallVolume (Module.finrank ℝ E) ≤
       asymptoticVolumeRatio (I := I) g p := by
-  let n := Module.finrank ℝ E
-  let omega := euclideanUnitBallVolume n
-  have homega0 : omega ≠ 0 := (euclideanUnitBallVolume_pos n).ne'
-  have homegat : omega ≠ ⊤ := euclideanUnitBallVolume_ne_top n
-  change v / omega ≤ ⨅ (r : ℝ) (_ : 0 < r), normalizedBallVolumeRatio g p r
-  refine le_iInf fun r => le_iInf fun hr => ?_
-  have hp0 : ENNReal.ofReal (r ^ n) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (pow_pos hr n)).ne'
-  change v / omega ≤ riemannianVolumeMeasure (I := I) (M := M) g
-    (riemannianBallOf g p r) / (omega * ENNReal.ofReal (r ^ n))
-  apply (ENNReal.le_div_iff_mul_le (Or.inl (mul_ne_zero homega0 hp0))
-    (Or.inl (ENNReal.mul_ne_top homegat ENNReal.ofReal_ne_top))).2
-  calc
-    v / omega * (omega * ENNReal.ofReal (r ^ n)) =
-        (v / omega * omega) * ENNReal.ofReal (r ^ n) := (mul_assoc _ _ _).symm
-    _ = v * ENNReal.ofReal (r ^ n) := by rw [ENNReal.div_mul_cancel homega0 homegat]
-    _ ≤ _ := hvolume r hr
-
-theorem noncompact_of_positive_ball_volume_lower [NeZero (Module.finrank ℝ E)]
-    (g : SmoothRiemannianMetric I M) (p : M) (v : ℝ≥0∞) (hv : v ≠ 0)
-    (hvolume : ∀ r : ℝ, 0 < r →
-      v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
-        riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) :
-    NoncompactSpace M := by
-  constructor
-  intro hcompact
-  let _ : CompactSpace M := ⟨hcompact⟩
-  let mu := riemannianVolumeMeasure (I := I) (M := M) g
-  let _ : IsFiniteMeasure mu :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  let n := Module.finrank ℝ E
-  have hpow : Tendsto (fun r : ℝ => r ^ n) atTop atTop :=
-    tendsto_pow_atTop (NeZero.ne n)
-  have hlim : Tendsto (fun r : ℝ => v * ENNReal.ofReal (r ^ n)) atTop (𝓝 ⊤) := by
-    simpa only [ENNReal.mul_top hv, Function.comp_def] using
-      ENNReal.Tendsto.const_mul (a := v) (ENNReal.tendsto_ofReal_atTop.comp hpow)
-        (Or.inl ENNReal.top_ne_zero)
-  have htop : (⊤ : ℝ≥0∞) ≤ mu univ := by
-    apply le_of_tendsto hlim
-    filter_upwards [eventually_gt_atTop (0 : ℝ)] with r hr
-    exact (hvolume r hr).trans (measure_mono (subset_univ _))
-  exact (measure_lt_top mu univ).not_ge htop
+  simpa only [euclideanUnitBallVolume_eq_intrinsic, asymptoticVolumeRatio_eq_intrinsic] using
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower
+      g p v hvolume
 
 end Static
 
@@ -222,7 +184,7 @@ theorem pointed_ball_volume_lower_of_eventually
         dsimp only [s]
         field_simp [ne_of_gt h1]
       _ < r := (div_lt_iff₀ h1).2 (by nlinarith)
-  obtain ⟨k0, hk0⟩ := exists_pointed_buffered_ball_volume_le C hreference hcomplete
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Comparison.Volume.exists_pointed_buffered_ball_volume_le C hreference hcomplete
     hsj he hbuffer he
   obtain ⟨k1, hk1⟩ := eventually_atTop.mp (hsource (s j) hsj)
   exact (hk1 (max k0 k1) (Nat.le_max_right _ _)).trans
@@ -280,7 +242,7 @@ theorem pointed_ball_volume_lower_of_expanding_radii
   have hlimit := pointed_ball_volume_lower_of_eventually C hcanonical hcomplete v hfixed
   exact ⟨hlimit, asymptoticVolumeRatio_lower_of_ball_volume_lower
     (I := I) (M := L.M) L.metric L.basepoint v hlimit,
-    fun hv => noncompact_of_positive_ball_volume_lower
+    fun hv => DifferentialGeometry.Geometry.Comparison.Volume.noncompact_of_positive_ball_volume_lower
       (I := I) (M := L.M) L.metric L.basepoint v hv hlimit⟩
 
 end Pointed

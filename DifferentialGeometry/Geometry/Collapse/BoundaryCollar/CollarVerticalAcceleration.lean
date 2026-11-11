@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComp
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.Stability
 
 @[expose] public section
 
@@ -226,29 +227,13 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     rw [hdHs b c a, hdHs c a b] at h5
     rw [e1]
     linarith only [h1, h2, h3, h4, h5, e1]
-  set Dv : Ec := γ - Γ a b with hDvdef
   have hnT : ∀ x y z : Ec, |nT x y z| ≤ δ * Real.sqrt (Hp x x) * Real.sqrt (Hp y y) *
       Real.sqrt (Hp z z) := fun x y z =>
     e.abs_metricCovariantDerivative_metricError_le (g := g) hK hq x y z
-  have hDD := hkey Dv
-  have hlow : (1 - δ) * Hp Dv Dv ≤ Gp Dv Dv := e.one_sub_mul_le_pullback_inner hq Dv
-  set na := Real.sqrt (Hp a a) with hna
-  set nb := Real.sqrt (Hp b b) with hnb
-  set nD := Real.sqrt (Hp Dv Dv) with hnD
-  have hna0 : 0 ≤ na := Real.sqrt_nonneg _
-  have hnb0 : 0 ≤ nb := Real.sqrt_nonneg _
-  have hnD0 : 0 ≤ nD := Real.sqrt_nonneg _
-  have hDsq : Hp Dv Dv = nD ^ 2 := (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg _ _ _)).symm
-  have b1 := abs_le.mp (hnT a b Dv)
-  have b2 := abs_le.mp (hnT b Dv a)
-  have b3 := abs_le.mp (hnT Dv a b)
-  have hup : Gp Dv Dv ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
-    rw [hDD]
-    linarith [b1.2, b2.2, b3.1]
-  have hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
-    rw [← hDsq]
-    exact hlow.trans hup
-  exact norm_le_two_mul_of_metric_quadratic_bound hδ0 hδ hna0 hnb0 hnD0 hquad
+  exact DifferentialGeometry.Geometry.Connection.norm_leviCivita_sub_le_of_metric_close
+    (G := Gp) (H := Hp) (δ := δ) (γ := γ) (Γ := Γ a b) (a := a) (b := b)
+    hδ0 hδ (fun v => DifferentialGeometry.metric_inner_self_nonneg e.cusp.metric q v)
+    (fun v => e.one_sub_mul_le_pullback_inner hq v) nT hkey hnT
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

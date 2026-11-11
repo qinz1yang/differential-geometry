@@ -4,6 +4,7 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 
@@ -33,6 +34,10 @@ theorem euclideanUnitBallVolume_pos (n : ℕ) : 0 < euclideanUnitBallVolume n :=
 
 theorem euclideanUnitBallVolume_ne_top (n : ℕ) : euclideanUnitBallVolume n ≠ ⊤ :=
   measure_ball_lt_top.ne
+
+theorem euclideanUnitBallVolume_eq_intrinsic (n : ℕ) :
+    euclideanUnitBallVolume n =
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n := rfl
 
 private theorem avr_denominator_ne_zero (n : ℕ) {r : ℝ} (hr : 0 < r) :
     euclideanUnitBallVolume n * ENNReal.ofReal (r ^ n) ≠ 0 :=
@@ -67,6 +72,14 @@ def normalizedBallVolumeRatio (g : SmoothRiemannianMetric I M) (p : M)
 
 def asymptoticVolumeRatio (g : SmoothRiemannianMetric I M) (p : M) : ℝ≥0∞ :=
   ⨅ (r : ℝ) (_ : 0 < r), normalizedBallVolumeRatio g p r
+
+theorem normalizedBallVolumeRatio_eq_intrinsic (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
+    normalizedBallVolumeRatio g p r =
+      DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p r := rfl
+
+theorem asymptoticVolumeRatio_eq_intrinsic (g : SmoothRiemannianMetric I M) (p : M) :
+    asymptoticVolumeRatio g p =
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p := rfl
 
 theorem asymptoticVolumeRatio_le_ratio (g : SmoothRiemannianMetric I M) (p : M)
     {r : ℝ} (hr : 0 < r) :
@@ -109,24 +122,10 @@ theorem normalizedBallVolumeRatio_scaleMetric (g : SmoothRiemannianMetric I M)
 
 theorem asymptoticVolumeRatio_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (p : M) :
-    asymptoticVolumeRatio (scaleMetric c hc g) p = asymptoticVolumeRatio g p := by
-  have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  apply le_antisymm
-  · refine le_iInf fun r => le_iInf fun hr => ?_
-    calc
-      asymptoticVolumeRatio (scaleMetric c hc g) p ≤
-          normalizedBallVolumeRatio (scaleMetric c hc g) p (Real.sqrt c * r) :=
-        asymptoticVolumeRatio_le_ratio _ _ (mul_pos hs hr)
-      _ = normalizedBallVolumeRatio g p r := normalizedBallVolumeRatio_scaleMetric g c hc p r
-  · refine le_iInf fun r => le_iInf fun hr => ?_
-    calc
-      asymptoticVolumeRatio g p ≤ normalizedBallVolumeRatio g p (r / Real.sqrt c) :=
-        asymptoticVolumeRatio_le_ratio _ _ (div_pos hr hs)
-      _ = normalizedBallVolumeRatio (scaleMetric c hc g) p
-          (Real.sqrt c * (r / Real.sqrt c)) :=
-        (normalizedBallVolumeRatio_scaleMetric g c hc p _).symm
-      _ = normalizedBallVolumeRatio (scaleMetric c hc g) p r := by
-        rw [mul_div_cancel₀ r hs.ne']
+    asymptoticVolumeRatio (scaleMetric c hc g) p = asymptoticVolumeRatio g p :=
+by
+  simpa only [asymptoticVolumeRatio_eq_intrinsic] using
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_scaleMetric g c hc p
 
 section Bishop
 
@@ -222,29 +221,9 @@ theorem asymptoticVolumeRatio_le_one
 theorem tendsto_normalizedBallVolumeRatio_atTop
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : RicciBoundedBelow (I := I) g 0) (p : M) :
-    Tendsto (normalizedBallVolumeRatio g p) atTop (𝓝 (asymptoticVolumeRatio g p)) := by
-  have hanti := normalizedBallVolumeRatio_antitoneOn g hcomplete hRic p
-  let f : ℝ → ℝ≥0∞ := fun r => normalizedBallVolumeRatio g p (max 1 r)
-  have hpositive (r : ℝ) : max 1 r ∈ Ioi (0 : ℝ) := by
-    change (0 : ℝ) < max 1 r
-    exact lt_of_lt_of_le one_pos (le_max_left 1 r)
-  have hf : Antitone f := by
-    intro s R hsR
-    exact hanti (hpositive s) (hpositive R) (max_le_max_left 1 hsR)
-  have hinf : (⨅ r : ℝ, f r) = asymptoticVolumeRatio g p := by
-    apply le_antisymm
-    · refine le_iInf fun r => le_iInf fun hr => ?_
-      exact (iInf_le f r).trans
-        (hanti (Set.mem_Ioi.mpr hr) (hpositive r) (le_max_right 1 r))
-    · refine le_iInf fun r => ?_
-      exact asymptoticVolumeRatio_le_ratio g p
-        (lt_of_lt_of_le one_pos (le_max_left _ _))
-  have hlim : Tendsto f atTop (𝓝 (asymptoticVolumeRatio g p)) := by
-    rw [← hinf]
-    exact tendsto_atTop_iInf hf
-  apply hlim.congr'
-  filter_upwards [eventually_ge_atTop (1 : ℝ)] with r hr
-  exact congrArg (normalizedBallVolumeRatio g p) (max_eq_right hr)
+    Tendsto (normalizedBallVolumeRatio g p) atTop (𝓝 (asymptoticVolumeRatio g p)) :=
+  DifferentialGeometry.Geometry.Comparison.Volume.tendsto_normalizedBallVolumeRatio_atTop
+    g hcomplete hRic p
 
 end Bishop
 
@@ -347,86 +326,6 @@ theorem riemannianVolumeMeasure_ball_div_eq_pow_mul_normalizedBallVolumeRatio (g
     k * (V / (k * b)) = (k * V) / (k * b) := by
       simp only [div_eq_mul_inv, mul_assoc]
     _ = _ := ENNReal.mul_div_mul_left _ _ hk0 hkt
-
-section Basepoint
-
-variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [T2Space (TangentBundle I M)] [ConnectedSpace M]
-
-theorem asymptoticVolumeRatio_basepoint_le_mul
-    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
-    (hRic : RicciBoundedBelow (I := I) g 0) (p q : M)
-    (delta : ℝ) (hdelta : 0 < delta) :
-    asymptoticVolumeRatio g q ≤ ENNReal.ofReal ((1 + delta) ^ Module.finrank ℝ E) *
-      asymptoticVolumeRatio g p := by
-  let k : ℝ≥0∞ := ENNReal.ofReal ((1 + delta) ^ Module.finrank ℝ E)
-  have hk0 : k ≠ 0 := (ENNReal.ofReal_pos.mpr (by positivity)).ne'
-  have hkt : k ≠ ⊤ := ENNReal.ofReal_ne_top
-  let d : ℝ := (riemannianEDistOf g p q).toReal
-  have hd : 0 ≤ d := ENNReal.toReal_nonneg
-  have hddelta : 0 ≤ d / delta := div_nonneg hd hdelta.le
-  have hanti := normalizedBallVolumeRatio_antitoneOn g hcomplete hRic p
-  calc
-    asymptoticVolumeRatio g q ≤
-        ⨅ (rho : ℝ) (_ : 0 < rho), k * normalizedBallVolumeRatio g p rho := by
-      refine le_iInf fun rho => le_iInf fun hrho => ?_
-      let R : ℝ := rho + d / delta + 1
-      have hR : 0 < R := by dsimp only [R]; linarith
-      have hrhoR : rho ≤ R := by dsimp only [R]; linarith
-      have hdR : d ≤ delta * R := by
-        have hdiv : d / delta ≤ R := by dsimp only [R]; linarith
-        simpa only [mul_comm] using (div_le_iff₀ hdelta).mp hdiv
-      have hRlarge : R + d ≤ (1 + delta) * R := by nlinarith
-      have hscale : R ≤ (1 + delta) * R := by nlinarith
-      have hball : riemannianBallOf g q R ⊆ riemannianBallOf g p ((1 + delta) * R) :=
-        (riemannianBallOf_subset_add_distance g p q R).trans
-          (DifferentialGeometry.riemannianBallOf_mono g p hRlarge)
-      have hvolume := measure_mono (μ := riemannianVolumeMeasure (I := I) (M := M) g) hball
-      calc
-        asymptoticVolumeRatio g q ≤ normalizedBallVolumeRatio g q R :=
-          asymptoticVolumeRatio_le_ratio g q hR
-        _ ≤ riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p ((1 + delta) * R)) /
-            (euclideanUnitBallVolume (Module.finrank ℝ E) *
-              ENNReal.ofReal (R ^ Module.finrank ℝ E)) :=
-          mul_le_mul_left hvolume _
-        _ = k * normalizedBallVolumeRatio g p ((1 + delta) * R) :=
-          riemannianVolumeMeasure_ball_div_eq_pow_mul_normalizedBallVolumeRatio g p R (1 + delta) (by linarith)
-        _ ≤ k * normalizedBallVolumeRatio g p rho :=
-          mul_le_mul_right (hanti (Set.mem_Ioi.mpr hrho)
-            (Set.mem_Ioi.mpr (hR.trans_le hscale)) (hrhoR.trans hscale)) k
-    _ = k * asymptoticVolumeRatio g p := by
-      simp only [asymptoticVolumeRatio, ENNReal.mul_iInf_of_ne hk0 hkt]
-
-private theorem avr_basepoint_le
-    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
-    (hRic : RicciBoundedBelow (I := I) g 0) (p q : M) :
-    asymptoticVolumeRatio g q ≤ asymptoticVolumeRatio g p := by
-  have hp : asymptoticVolumeRatio g p ≠ ⊤ :=
-    ne_top_of_le_ne_top ENNReal.one_ne_top (asymptoticVolumeRatio_le_one g hcomplete hRic p)
-  let b : ℝ := (asymptoticVolumeRatio g p).toReal
-  have hcontinuous : Continuous (fun delta : ℝ =>
-      ENNReal.ofReal ((1 + delta) ^ Module.finrank ℝ E * b)) :=
-    ENNReal.continuous_ofReal.comp (by fun_prop)
-  have hlim : Tendsto (fun delta : ℝ =>
-      ENNReal.ofReal ((1 + delta) ^ Module.finrank ℝ E * b))
-      (𝓝[>] (0 : ℝ)) (𝓝 (asymptoticVolumeRatio g p)) := by
-    simpa only [add_zero, one_pow, one_mul, b, ENNReal.ofReal_toReal hp] using
-      (hcontinuous.tendsto 0).mono_left
-        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ))
-  apply ge_of_tendsto hlim
-  filter_upwards [self_mem_nhdsWithin] with delta (hdelta : 0 < delta)
-  have h := asymptoticVolumeRatio_basepoint_le_mul g hcomplete hRic p q delta hdelta
-  rw [ENNReal.ofReal_mul (pow_nonneg (by linarith) _), ENNReal.ofReal_toReal hp]
-  exact h
-
-theorem asymptoticVolumeRatio_basepoint_eq
-    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
-    (hRic : RicciBoundedBelow (I := I) g 0) (p q : M) :
-    asymptoticVolumeRatio g p = asymptoticVolumeRatio g q :=
-  le_antisymm (avr_basepoint_le g hcomplete hRic q p)
-    (avr_basepoint_le g hcomplete hRic p q)
-
-end Basepoint
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

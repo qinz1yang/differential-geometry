@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
@@ -122,8 +123,10 @@ theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E
     asymptoticVolumeRatio_le_of_additive_distance_and_metric_le (G t) (G 0)
       (hcomplete t ht) (hcomplete 0 le_rfl) (hRicNonneg t ht) (hRicNonneg 0 le_rfl) p hCdist
       hdistAll hmetric
-  have hbase : asymptoticVolumeRatio (G t) p = asymptoticVolumeRatio (G t) x :=
-    asymptoticVolumeRatio_basepoint_eq (G t) (hcomplete t ht) (hRicNonneg t ht) p x
+  have hbase : asymptoticVolumeRatio (G t) p = asymptoticVolumeRatio (G t) x := by
+    simpa only [asymptoticVolumeRatio_eq_intrinsic] using
+      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
+        (G t) (hcomplete t ht) (hRicNonneg t ht) p x
   have hlow : v / euclideanUnitBallVolume n ≤ asymptoticVolumeRatio (G 0) p :=
     asymptoticVolumeRatio_lower_of_ball_volume_lower (G 0) p v hv
   have hchain : v / euclideanUnitBallVolume n ≤ normalizedBallVolumeRatio (G t) x r :=

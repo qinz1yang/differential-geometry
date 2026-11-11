@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCore
+public import DifferentialGeometry.Geometry.Comparison.Volume.BallGrowth
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
@@ -338,7 +339,7 @@ theorem blowup_core_local
   obtain ⟨hanc, -⟩ := isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     P hG hG0 hconn hcomplete hcone hbound hv hkappa hbaseP
   have hnoncompact : NoncompactSpace P.M :=
-    noncompact_of_positive_ball_volume_lower P.metric P.basepoint (ENNReal.ofReal v) hv0
+    DifferentialGeometry.Geometry.Comparison.Volume.noncompact_of_positive_ball_volume_lower P.metric P.basepoint (ENNReal.ofReal v) hv0
       hlimvol
   have havr := asymptoticVolumeRatio_lower_of_ball_volume_lower P.metric P.basepoint
     (ENNReal.ofReal v) hlimvol

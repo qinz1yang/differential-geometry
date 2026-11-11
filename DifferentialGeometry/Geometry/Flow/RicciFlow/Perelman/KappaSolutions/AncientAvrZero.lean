@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAscrAllTimes
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitAvr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrFlowCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrLimitGeometry
@@ -114,12 +116,17 @@ theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)).obj i).metric
         (x i) := by
     rw [terminalCurvatureNormalizedFlowSeq_metric, asymptoticVolumeRatio_scaleMetric]
-    exact (asymptoticVolumeRatio_basepoint_eq (F.S.base.metric 0)
-      hcompleteSource hRicSource p (x i)).le
-  have hlower := asymptoticVolumeRatio_lower_of_pointed_metric_convergence
+    change v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio
+      (F.S.base.metric 0) (x i)
+    exact (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
+      (F.S.base.metric 0) hcompleteSource hRicSource p (x i)).le
+  have hlower := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_pointed_metric_convergence
     C hreference (hcomplete 0 le_rfl) v hsource
-  change v ≤ asymptoticVolumeRatio (I := I) (L.S.base.metric 0) L.basepoint at hlower
-  rw [hzero] at hlower
+  change v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio
+    (L.S.base.metric 0) L.basepoint at hlower
+  have hzero' : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio
+      (L.S.base.metric 0) L.basepoint = 0 := hzero
+  rw [hzero'] at hlower
   exact le_antisymm hlower bot_le
 
 end Terminal

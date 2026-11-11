@@ -9115,6 +9115,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRa
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.GlobalBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.BallGrowth
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallVolumeLowerBoundOfSectionalCurvature
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
@@ -9275,6 +9276,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.BallVolu
 public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
 public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.RadialFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicJetPoleValues
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidualCurvature

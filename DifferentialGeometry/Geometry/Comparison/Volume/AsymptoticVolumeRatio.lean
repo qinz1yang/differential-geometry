@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -277,5 +278,53 @@ theorem nonnegativeRicciAVR [ConnectedSpace M] [CompleteSpace M]
     exact ballVolume_le_euclidean g hEnorm p hRic hR
   · intro R hR
     exact asymptoticVolumeRatio_mul_euclidean_le_ballVolume g p hR
+
+section IntrinsicBasepoint
+
+variable [ConnectedSpace M]
+
+omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
+private theorem intrinsic_asymptoticVolumeRatio_basepoint_le
+    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
+    (hRic : RicciBoundedBelow (I := I) g 0) (p q : M) :
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g q ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p := by
+  have hp : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.one_ne_top
+      (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_le_one
+        g hcomplete hRic p)
+  let b : ℝ :=
+    (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p).toReal
+  have hcontinuous : Continuous (fun delta : ℝ =>
+      ENNReal.ofReal ((1 + delta) ^ Module.finrank ℝ E * b)) :=
+    ENNReal.continuous_ofReal.comp (by fun_prop)
+  have hlim : Tendsto (fun delta : ℝ =>
+      ENNReal.ofReal ((1 + delta) ^ Module.finrank ℝ E * b))
+      (𝓝[>] (0 : ℝ)) (𝓝
+        (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p)) := by
+    simpa only [add_zero, one_pow, one_mul, b, ENNReal.ofReal_toReal hp] using
+      (hcontinuous.tendsto 0).mono_left
+        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ))
+  apply ge_of_tendsto hlim
+  filter_upwards [self_mem_nhdsWithin] with delta (hdelta : 0 < delta)
+  have h := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_basepoint_le_mul
+    g hcomplete hRic p q delta hdelta
+  rw [ENNReal.ofReal_mul (pow_nonneg (by linarith) _), ENNReal.ofReal_toReal hp]
+  exact h
+
+omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
+theorem asymptoticVolumeRatio_basepoint_eq
+    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
+    (hRic : RicciBoundedBelow (I := I) g 0) (p q : M) :
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p =
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g q :=
+  le_antisymm (intrinsic_asymptoticVolumeRatio_basepoint_le g hcomplete hRic q p)
+    (intrinsic_asymptoticVolumeRatio_basepoint_le g hcomplete hRic p q)
+
+end IntrinsicBasepoint
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

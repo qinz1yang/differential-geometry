@@ -7,13 +7,19 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.MetricRicciDifferen
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
 open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [BoundarylessManifold I M]
+
+namespace DifferentialGeometry.Geometry
 
 private theorem pinching_from_three_error_bounds
     {R c B delta q hq r ric : ℝ}
@@ -48,12 +54,6 @@ private theorem pinching_from_three_error_bounds
     _ = (R / 3) * q - 1296 * delta * q := by ring
     _ ≤ ric := hric
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [BoundarylessManifold I M]
-
 theorem metric_ricci_pinching_of_relative_two_jets
     (g h : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)
     (x : M) {R c delta : ℝ} (hR : 0 < R) (hc : 0 ≤ c) (hcUpper : c < 1 / 3)
@@ -76,13 +76,13 @@ theorem metric_ricci_pinching_of_relative_two_jets
     rw [hEin v, abs_of_nonneg]
     exact mul_nonneg (div_nonneg hR.le (by norm_num))
       (DifferentialGeometry.metric_inner_self_nonneg g x v)
-  have hs := metricScalar_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet hKb
+  have hs := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalar_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet hKb
   rw [hdim, hscalar] at hs
   norm_num only [Nat.cast_ofNat, Nat.reducePow] at hs
   intro v
   have hq := DifferentialGeometry.metric_inner_self_nonneg g x v
   have hhq := DifferentialGeometry.metric_inner_self_nonneg h x v
-  have hr := metricRicci_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet v
+  have hr := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRicci_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet v
   rw [hdim, hEin v] at hr
   norm_num only [Nat.cast_ofNat] at hr
   have hm0 := metricQuadFormDiff_le_metricDerivNorm h g g x v
@@ -101,6 +101,10 @@ theorem metric_ricci_pinching_of_relative_two_jets
     nlinarith
   · have hupper := (abs_le.mp (hm0.trans hm1)).2
     nlinarith
+
+end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
     (gSeq : ℕ → SmoothRiemannianMetric I M) (g : SmoothRiemannianMetric I M)
@@ -134,7 +138,7 @@ theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
   refine ⟨k0, fun k hk x => ?_⟩
   have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm a (gSeq k) g g x ≤ delta :=
     (derivNorm_le_sup isCompact_univ ha (gSeq k) g g (mem_univ x)).trans (hk0 k hk).le
-  refine ⟨?_, metric_ricci_pinching_of_relative_two_jets g (gSeq k) hdim x hR hc hcUpper
+  refine ⟨?_, DifferentialGeometry.Geometry.metric_ricci_pinching_of_relative_two_jets g (gSeq k) hdim x hR hc hcUpper
     (hscalar x) (hEin x) hd0.le hd1 hdC hjet⟩
   have hKb : ∀ v : TangentSpace I x, |ricciTensor g x v v| ≤ (R / 3) * g.inner x v v := by
     intro v

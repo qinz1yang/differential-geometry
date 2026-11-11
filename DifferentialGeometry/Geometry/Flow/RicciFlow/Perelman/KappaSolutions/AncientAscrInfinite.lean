@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeRatioInvariant
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteAscrPositiveAvr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerAvr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
@@ -110,15 +112,22 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
         ((backwardSliceSequence F tau htau q).obj i).metric (q i) := by
     change v ≤ asymptoticVolumeRatio (I := I)
       (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) (q i)
-    rw [asymptoticVolumeRatio_scaleMetric,
-      asymptoticVolumeRatio_basepoint_eq (F.S.base.metric (-tau i))
-        (hcomplete (-tau i) (neg_nonpos.mpr (htau i).le))
-        (hRicBelow (-tau i) (neg_nonpos.mpr (htau i).le)) (q i) p,
-      htime (-tau i) (neg_lt_zero.mpr (htau i))]
-  have hlower := asymptoticVolumeRatio_lower_of_pointed_metric_convergence
-    C hreference hcompleteLimit v hsource
-  rw [hzero L.basepoint] at hlower
-  exact (not_le_of_gt hv) hlower
+    rw [asymptoticVolumeRatio_scaleMetric]
+    have hbase : asymptoticVolumeRatio (F.S.base.metric (-tau i)) (q i) =
+        asymptoticVolumeRatio (F.S.base.metric (-tau i)) p := by
+      simpa only [asymptoticVolumeRatio_eq_intrinsic] using
+        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
+          (F.S.base.metric (-tau i))
+          (hcomplete (-tau i) (neg_nonpos.mpr (htau i).le))
+          (hRicBelow (-tau i) (neg_nonpos.mpr (htau i).le)) (q i) p
+    rw [hbase, htime (-tau i) (neg_lt_zero.mpr (htau i))]
+  have hlower := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_pointed_metric_convergence
+    C hreference hcompleteLimit v (fun i => by
+      simpa only [asymptoticVolumeRatio_eq_intrinsic] using hsource i)
+  have hlower' : v ≤ asymptoticVolumeRatio (I := I) L.metric L.basepoint := by
+    simpa only [asymptoticVolumeRatio_eq_intrinsic] using hlower
+  rw [hzero L.basepoint] at hlower'
+  exact (not_le_of_gt hv) hlower'
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
