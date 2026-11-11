@@ -24,10 +24,6 @@ theorem liftedSphereSpace_finrank (n : ℕ) : finrank ℝ (liftedSphereSpace.{u}
   (ULift.moduleEquiv : liftedSphereSpace.{u} n ≃ₗ[ℝ]
     EuclideanSpace ℝ (Fin (n + 2))).finrank_eq.trans (by simp)
 
-instance liftedSphereSpace_finiteDimensional (n : ℕ) :
-    FiniteDimensional ℝ (liftedSphereSpace.{u} n) :=
-  FiniteDimensional.of_finrank_pos (by rw [liftedSphereSpace_finrank]; omega)
-
 abbrev liftedHomotopySphere (n : ℕ) :=
   ULift.{u} (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1)
 
