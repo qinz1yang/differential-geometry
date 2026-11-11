@@ -59,7 +59,7 @@ theorem tube_stage (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).
     subst hv'
     intro hav' hvt'
     exact htube v hav' hvt' ht2
-  exact key (towerIdx s m) hv (towerIdx_mono s hm) (towerIdx_mono s (Fin.le_last _))
+  exact key (towerIdx s m) hv ((Fin.castLE_le_castLE_iff _).mpr hm) ((Fin.castLE_le_castLE_iff _).mpr (Fin.le_last _))
 
 private theorem sm_aux_S146 (Ht : ObservedHistory.{u}) (m : Fin (Ht.eventCount + 1)) (i' : Fin Ht.eventCount)
     (hm : m = i'.castSucc) (t R Bd : ℝ) (u : (Ht.stage m).Carrier)

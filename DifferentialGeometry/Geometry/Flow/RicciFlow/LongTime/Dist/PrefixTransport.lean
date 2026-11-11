@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 
+public import Mathlib.Order.Fin.Basic
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -27,12 +29,6 @@ abbrev eIdx (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
     (m : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)) : Fin (K.eventCount + 1) :=
   Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt)) m
 
-theorem eIdx_mono (j : Fin K.eventCount) {T : ℝ} (hjT : K.time j.castSucc < T)
-    (hTj : T < K.time j.succ)
-    {f m : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)} (h : f ≤ m) :
-    K.eIdx j hjT hTj f ≤ K.eIdx j hjT hTj m :=
-  Fin.le_def.mpr (Fin.le_def.mp h)
-
 theorem exists_eventPrefixTrace (j : Fin K.eventCount) {T : ℝ}
     (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
     {f l : Fin ((K.eventPrefix j T hjT hTj).toHistory.eventCount + 1)}
@@ -49,10 +45,10 @@ theorem exists_eventPrefixTrace (j : Fin K.eventCount) {T : ℝ}
   obtain rfl := eq_of_heq hx
   refine ⟨{
       point := fun m h1 h2 => A'.point (K.eIdx j hjT hTj m)
-        (K.eIdx_mono j hjT hTj h1) (K.eIdx_mono j hjT hTj h2)
+        ((Fin.castLE_le_castLE_iff _).mpr h1) ((Fin.castLE_le_castLE_iff _).mpr h2)
       endpoint_eq := A'.endpoint_eq
       crossing := fun i hf hl => A'.crossing (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i)
-        (K.eIdx_mono j hjT hTj hf) (K.eIdx_mono j hjT hTj hl) }, ?_⟩
+        ((Fin.castLE_le_castLE_iff _).mpr hf) ((Fin.castLE_le_castLE_iff _).mpr hl) }, ?_⟩
   intro m h1 h2 h1' h2'
   rfl
 
@@ -113,11 +109,11 @@ theorem hasSmallParabolicCurvature_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     have hb := hA'.1 s' h1' h2'
     have hM1 : K.toHistory.activeStage a' ≤ K.eIdx j hjT hTj
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) :=
-      hf.le.trans (K.eIdx_mono j hjT hTj
+      hf.le.trans ((Fin.castLE_le_castLE_iff _).mpr
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono has))
     have hM2 : K.eIdx j hjT hTj ((K.eventPrefix j T hjT hTj).toHistory.activeStage s) ≤
         K.toHistory.activeStage τ' :=
-      (K.eIdx_mono j hjT hTj
+      ((Fin.castLE_le_castLE_iff _).mpr
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hst)).trans hl.symm.le
     have hb' := rm_bound_congr_C11G2 A' hs hM1 hM2
       (K.toHistory.activeStage_mono h1') (K.toHistory.activeStage_mono h2') s (Real.sqrt 3 * r) hb
@@ -128,9 +124,9 @@ theorem hasSmallParabolicCurvature_eventPrefix (j : Fin K.eventCount) {T : ℝ}
   · intro i hfi hli
     let i' : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i
     have hfK : K.toHistory.activeStage a' ≤ i'.castSucc :=
-      hf.le.trans (K.eIdx_mono j hjT hTj hfi)
+      hf.le.trans ((Fin.castLE_le_castLE_iff _).mpr hfi)
     have hlK : i'.succ ≤ K.toHistory.activeStage τ' :=
-      (K.eIdx_mono j hjT hTj hli).trans hl.symm.le
+      ((Fin.castLE_le_castLE_iff _).mpr hli).trans hl.symm.le
     have hb := hA'.2 i' hfK hlK
     have hpt : A.point i.castSucc hfi (i.castSucc_lt_succ.le.trans hli) =
         A'.point i'.castSucc hfK (i'.castSucc_lt_succ.le.trans hlK) :=

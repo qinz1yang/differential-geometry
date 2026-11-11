@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import Mathlib.Analysis.Normed.Module.Connected
 
 @[expose] public section
 
@@ -20,12 +21,6 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem isConnected_roundSphereTwo :
-    IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  apply isConnected_sphere _ _ (by norm_num)
-  rw [← Module.finrank_eq_rank]
-  norm_num
-
 omit [SigmaCompactSpace W] in
 theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g}
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d) (i : ℕ) :
@@ -38,7 +33,9 @@ omit [SigmaCompactSpace W] in
 theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
     (b : HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
-  let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace isConnected_roundSphereTwo
+  let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
+    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
   exact isConnected_range (b.embedding i).continuous
 
 theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ i, 0 < d i)
@@ -151,7 +148,7 @@ theorem eventually_exists_compact_connected_hornBarrier_in_annulus
 theorem exists_compact_connected_nonempty_sphere_three :
     ∃ K : Set (EuclideanSpace ℝ (Fin 3)), IsCompact K ∧ IsConnected K ∧ K.Nonempty := by
   have hconn : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_roundSphereTwo
+    isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) _ zero_le_one
   exact ⟨Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
     isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, hconn, hconn.nonempty⟩
 
