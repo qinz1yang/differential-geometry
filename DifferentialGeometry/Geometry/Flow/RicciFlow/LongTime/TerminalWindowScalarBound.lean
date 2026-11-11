@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.EMetricSpace.ChainBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
@@ -44,25 +45,14 @@ theorem edist_chain_le {M : Type*} [TopologicalSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
     (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf g (p k) r₀) :
     ∀ k ≤ N, riemannianEDistOf g (p 0) (p k) ≤ ENNReal.ofReal (k * r₀) := by
-  intro k
-  induction k with
-  | zero =>
-    intro _
-    rw [riemannianEDistOf_self]
-    exact zero_le
-  | succ k ih =>
-    intro hk
-    have h1 := ih (by omega)
-    have h2 : riemannianEDistOf g (p k) (p (k + 1)) < ENNReal.ofReal r₀ := hchain k (by omega)
-    calc riemannianEDistOf g (p 0) (p (k + 1)) ≤
-          riemannianEDistOf g (p 0) (p k) + riemannianEDistOf g (p k) (p (k + 1)) :=
-          riemannianEDistOf_triangle _ _ _ _
-      _ ≤ ENNReal.ofReal (k * r₀) + ENNReal.ofReal r₀ := add_le_add h1 h2.le
-      _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) * r₀) := by
-          rw [← ENNReal.ofReal_add (mul_nonneg (Nat.cast_nonneg k) hr₀) hr₀]
-          congr 1
-          push_cast
-          ring
+  let : PseudoEMetricSpace M :=
+    PseudoEMetricSpace.ofEDist (riemannianEDistOf g)
+      (fun x => riemannianEDistOf_self g x)
+      (fun x y => riemannianEDistOf_comm g x y)
+      (fun x y z => riemannianEDistOf_triangle g x y z)
+  change ∀ k ≤ N, edist (p 0) (p k) ≤ ENNReal.ofReal (k * r₀)
+  change ∀ k < N, edist (p k) (p (k + 1)) < ENNReal.ofReal r₀ at hchain
+  exact DifferentialGeometry.Topology.edist_le_nat_mul_of_chain p hr₀ hchain
 
 theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
