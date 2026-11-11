@@ -55,6 +55,7 @@ public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 public import DifferentialGeometry.Analysis.Calculus.ApproximateIsometry
 public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
+public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
 public import DifferentialGeometry.Analysis.Calculus.Arctan
 public import DifferentialGeometry.Analysis.Calculus.AreaVariationGluing
 public import DifferentialGeometry.Analysis.Calculus.Arithmetic
@@ -125,6 +126,7 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
 public import DifferentialGeometry.Analysis.Calculus.Complex.ChordLength
 public import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
 public import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
+public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Analysis.Calculus.Composition.SecondOrder
 public import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
 public import DifferentialGeometry.Analysis.Calculus.CompositionBounds

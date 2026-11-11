@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
 public import DifferentialGeometry.Geometry.Connection.Hessian.SmoothApproximation
+public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
 
 @[expose] public section
 
@@ -103,7 +104,7 @@ theorem CuspEmbedding.exists_smooth_height_C2 (e : CuspEmbedding W g K δ X) (hK
     calc ε' * c = ε' * c * 1 := (mul_one _).symm
       _ ≤ ε' * c * c := mul_le_mul_of_nonneg_left hc1 (by positivity)
       _ = ε := hεcc
-  obtain ⟨η, hη, hηB⟩ := exists_smooth_approx_C2_on_compact g hUo hUi hζ2 hBc hBU hε'0
+  obtain ⟨η, hη, hηB⟩ := DifferentialGeometry.Analysis.exists_smooth_approx_C2_on_compact g hUo hUi hζ2 hBc hBU hε'0
   refine ⟨η, hη, hη.contMDiffOn, fun p hp hz2 hz98 => ?_⟩
   obtain ⟨h0, h1, h2⟩ := hηB _ ⟨p, ⟨hz2, hz98⟩, rfl⟩
   have hζp : ζ (e.toFun p) = p.2.val 0 := by

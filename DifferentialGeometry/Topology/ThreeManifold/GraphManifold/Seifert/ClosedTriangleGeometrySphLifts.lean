@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
+public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -582,7 +583,7 @@ theorem isLocalDiffeomorphAt_tubeTwo {O : Set ℂ} (hO : IsOpen O)
 theorem isLocalDiffeomorphAt_tubeThree (x : ModelCoordinates) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeThree x := by
   have hμ : (Circle.exp (Real.pi / K.σ.p₃) : ℂ) ≠ 0 := Circle.coe_ne_zero _
-  have h := isLocalDiffeomorphAt_flatTubeLift hμ 0 K.a₃ K.p₃_pos.ne' K.ℓ_ne
+  have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatTubeLift hμ 0 K.a₃ K.p₃_pos.ne' K.ℓ_ne
     (β := fun _ => K.betaThree) isOpen_univ contDiffOn_const (mem_univ (planeOf x))
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
   simp only [tubeThree, sThree, sub_zero]

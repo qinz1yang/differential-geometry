@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryLift
+public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
@@ -726,7 +727,7 @@ theorem contDiffOn_betaTwo : ContDiffOn ℝ ∞ K.betaTwo (discTwo K.D) := by
 theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeOne x := by
   have hμ : -exp (-((K.σ.θ₃ : ℂ) * I)) ≠ 0 := neg_ne_zero.2 (Complex.exp_ne_zero _)
-  have h := isLocalDiffeomorphAt_flatTubeLift hμ K.σ.vertexOne K.a₁ K.p₁_pos.ne' K.ℓ_ne
+  have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatTubeLift hμ K.σ.vertexOne K.a₁ K.p₁_pos.ne' K.ℓ_ne
     (isOpen_discOne K.D) K.contDiffOn_betaOne hd
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
   simp only [tubeOne, sOne, EuclidShape.rotOne]
@@ -736,7 +737,7 @@ theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : planeOf x ∈ 
 theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeTwo x := by
   have hμ : -exp ((K.σ.θ₂ : ℂ) * I) ≠ 0 := neg_ne_zero.2 (Complex.exp_ne_zero _)
-  have h := isLocalDiffeomorphAt_flatTubeLift hμ K.σ.vertexTwo K.a₂ K.p₂_pos.ne' K.ℓ_ne
+  have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatTubeLift hμ K.σ.vertexTwo K.a₂ K.p₂_pos.ne' K.ℓ_ne
     (isOpen_discTwo K.D) K.contDiffOn_betaTwo hd
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
   simp only [tubeTwo, sTwo, EuclidShape.rotTwo]
@@ -746,7 +747,7 @@ theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : planeOf x ∈ 
 theorem isLocalDiffeomorphAt_tubeThree (x : ModelCoordinates) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeThree x := by
   have hμ : (Circle.exp (Real.pi / K.σ.p₃) : ℂ) ≠ 0 := Circle.coe_ne_zero _
-  have h := isLocalDiffeomorphAt_flatTubeLift hμ 0 K.a₃ K.p₃_pos.ne' K.ℓ_ne
+  have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatTubeLift hμ 0 K.a₃ K.p₃_pos.ne' K.ℓ_ne
     (β := fun _ => K.betaThree) isOpen_univ contDiffOn_const (mem_univ (planeOf x))
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
   simp only [tubeThree, sThree, sub_zero]

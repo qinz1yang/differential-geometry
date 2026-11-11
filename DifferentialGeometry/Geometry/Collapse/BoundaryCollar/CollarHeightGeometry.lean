@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Geometry.Connection.Hessian
 
 @[expose] public section
 
@@ -296,7 +297,8 @@ theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK :
     (e.contMDiffAt_height_of_pos hp hz).of_le (by exact_mod_cast Nat.succ_le_succ hK)
   have hη2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 η (e.toFun p) :=
     (hη _).of_le (by simp)
-  have h := hessian_add_apply_of_contMDiffAt (g := g) (hη2.sub hζ) hζ u w
+  have h := DifferentialGeometry.Geometry.Connection.hessian_add_apply_of_contMDiffAt
+    (g := g) (hη2.sub hζ) hζ u w
   have hfun : (fun y => (η y - (invFunOn e.toFun cuspDomain y).2.val 0) +
       (invFunOn e.toFun cuspDomain y).2.val 0) = η := funext fun y => by ring
   rw [hfun] at h

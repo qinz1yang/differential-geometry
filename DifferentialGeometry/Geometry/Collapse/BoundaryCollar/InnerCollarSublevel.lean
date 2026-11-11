@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
 
 @[expose] public section
 
@@ -509,7 +510,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   have hBhU : e.toFun '' {p : CuspHalfSpace | σ ≤ p.2.val 0 ∧ p.2.val 0 ≤ 98} ⊆
       e.toFun '' S₁ :=
     image_mono fun p hp => ⟨(half_lt_self hσ).trans_le hp.1, hp.2.trans_lt (by norm_num)⟩
-  obtain ⟨η, hη, hηB⟩ := exists_smooth_approx_C2_on_compact g hUo hUi hζ2 hBhc hBhU hε'0
+  obtain ⟨η, hη, hηB⟩ := DifferentialGeometry.Analysis.exists_smooth_approx_C2_on_compact g hUo hUi hζ2 hBhc hBhU hε'0
   have hηb : ∀ p : CuspHalfSpace, σ ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       |η (e.toFun p) - ζ (e.toFun p)| < ε' ∧
       (∀ X : TangentSpace W.model (e.toFun p),
