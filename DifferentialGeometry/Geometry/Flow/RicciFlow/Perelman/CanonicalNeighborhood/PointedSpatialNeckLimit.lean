@@ -53,7 +53,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
     KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   have hbuf : D / Real.sqrt Q < R / 2 := by
     apply (div_lt_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
-    nlinarith
+    linarith only [hsep, hD]
   have hbuflim : Tendsto (fun n => D / Real.sqrt (q n)) atTop (𝓝 (D / Real.sqrt Q)) :=
     tendsto_const_nhds.div hscalar.sqrt (Real.sqrt_pos.mpr hQ).ne'
   have hreference (n : ℕ) : (C.domain n).referenceMetric = (C.domain n).limitMetric := by
@@ -77,7 +77,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
         (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v) - L.metric.inner z v v at hh
     have hnonneg := HasCurvDerivBound.inner_self_nonneg (X.obj (f n)).metric
       (maps.partialDiffeomorph n z) (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) z v)
-    nlinarith
+    linarith only [hh, hnonneg]
   have houter (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) :
       nk.map y ∈ (maps.partialDiffeomorph n) '' K := by
     have hd := hdiam (X.obj (f n)).M (X.obj (f n)).metric (maps.partialDiffeomorph n x) nk y hy

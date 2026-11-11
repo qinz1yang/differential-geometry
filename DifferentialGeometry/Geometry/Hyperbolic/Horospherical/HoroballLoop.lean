@@ -44,7 +44,7 @@ def emb (u : E2) (t : ℝ) : E3 := incl u + t • kvec
 @[simp] theorem emb_two (u : E2) (t : ℝ) : emb u t 2 = t := by simp [emb]
 
 theorem continuous_emb : Continuous (fun p : E2 × ℝ => emb p.1 p.2) := by
-  unfold emb; fun_prop
+  exact (incl.continuous.comp continuous_fst).add (continuous_snd.smul continuous_const)
 
 def hp (t : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max t 0) (le_max_right _ _)
 
@@ -86,7 +86,8 @@ def scCurve (x0 x1 : E2) (R τ : ℝ) : E3 :=
     scH R τ • kvec
 
 theorem scCurve_two (x0 x1 : E2) (R τ : ℝ) : scCurve x0 x1 R τ 2 = scH R τ := by
-  simp [scCurve]
+  simp only [scCurve, PiLp.add_apply, PiLp.smul_apply, incl_apply_two, kvec_two,
+    smul_eq_mul, mul_zero, mul_one, zero_add, add_zero]
 
 theorem scCurve_neg {x0 x1 : E2} {R a : ℝ} (hFa : scF R a = ‖x1 - x0‖ / 2)
     (hHma : scH R (-a) = 1) (hℓ : x1 ≠ x0) : scCurve x0 x1 R (-a) = emb x0 1 := by
@@ -128,7 +129,7 @@ theorem unit_coords (v : E2) (hv : v ≠ 0) :
     rw [EuclideanSpace.norm_sq_eq]
     simp [Fin.sum_univ_two, sq]
   field_simp
-  nlinarith [this]
+  nlinarith only [this]
 
 theorem isGeodesicOn_warp_curve {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold (𝓡 3) ∞ M] (g : SmoothRiemannianMetric (𝓡 3) M) {F : E3 → M} {U : Set E3}
