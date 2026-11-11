@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.TerminalConstantRankFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

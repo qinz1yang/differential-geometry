@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankRigidity
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

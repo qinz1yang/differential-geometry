@@ -11498,6 +11498,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.SourceDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.TerminalConstantRankFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PrincipalDefectBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
@@ -11544,7 +11545,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Positi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Compactness.SmoothFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Extinction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.LimitRoundness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ProductRankPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
@@ -11661,7 +11661,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PositiveTim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciJointContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciLowerMetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarGradientSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLower
@@ -15806,8 +15805,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Compactness.SmoothFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Cover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Distance.TerminalScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.RicciTimeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.ScalarGradientSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Cutoff.FlowBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Derivatives.Local
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Metric.CarrierRegularity
@@ -16353,9 +16354,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalAttainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalBaseTime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalEnergy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalHarnack

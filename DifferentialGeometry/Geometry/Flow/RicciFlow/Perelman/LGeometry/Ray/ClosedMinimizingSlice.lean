@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarGradientSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.ScalarGradientSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.CompleteDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVector
 
