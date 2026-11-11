@@ -27,41 +27,37 @@ theorem abs_scalarDifferential_le_at_birth_of_gradientBoundBefore
         Real.sqrt ((G.flow.base.metric a).inner y v v) := by
   obtain ⟨c, hac, hcs⟩ := exists_between G.lt
   let S := G.closedPrefix c hac hcs
-  have hRcont : ContinuousOn (fun u : ℝ => G.flow.scalar u y) (Icc a c) :=
+  let N : ℝ → ℝ := fun u => (G.flow.base.metric u).inner y
+    (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
+    (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
+  let R : ℝ → ℝ := fun u => G.flow.scalar u y
+  have hRcont : ContinuousOn R (Icc a c) :=
     S.equation.scalarCont.comp (f := fun u : ℝ => (u, y))
       (continuousOn_id.prodMk continuousOn_const) (fun u hu => ⟨hu, mem_univ y⟩)
-  have hNcont : ContinuousOn (fun u : ℝ => (G.flow.base.metric u).inner y
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)) (Icc a c) :=
+  have hNcont : ContinuousOn N (Icc a c) :=
     S.scalar_gradient_norm_sq_continuousOn.comp (f := fun u : ℝ => (u, y))
       (continuousOn_id.prodMk continuousOn_const) (fun u hu => ⟨hu, mem_univ y⟩)
-  have hRci : ContinuousWithinAt (fun u : ℝ => G.flow.scalar u y) (Ici a) a :=
+  have hRci : ContinuousWithinAt R (Ici a) a :=
     (hRcont a ⟨le_rfl, hac.le⟩).mono_of_mem_nhdsWithin
       (Icc_mem_nhdsGE_of_mem ⟨le_rfl, hac⟩)
-  have hNci : ContinuousWithinAt (fun u : ℝ => (G.flow.base.metric u).inner y
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)) (Ici a) a :=
+  have hNci : ContinuousWithinAt N (Ici a) a :=
     (hNcont a ⟨le_rfl, hac.le⟩).mono_of_mem_nhdsWithin
       (Icc_mem_nhdsGE_of_mem ⟨le_rfl, hac⟩)
-  have hRright : ContinuousWithinAt (fun u : ℝ => G.flow.scalar u y) (Ioi a) a :=
+  have hRright : ContinuousWithinAt R (Ioi a) a :=
     hRci.mono Ioi_subset_Ici_self
-  have hf : ContinuousWithinAt (fun u : ℝ => (G.flow.base.metric u).inner y
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y) -
-      (Cgrad * G.flow.scalar u y * Real.sqrt (G.flow.scalar u y)) ^ 2) (Ioi a) a :=
+  have hf : ContinuousWithinAt (fun u : ℝ => N u -
+      (Cgrad * R u * Real.sqrt (R u)) ^ 2) (Ioi a) a :=
     (hNci.mono Ioi_subset_Ici_self).sub
       (((continuousWithinAt_const.mul hRright).mul hRright.sqrt).pow 2)
-  have hev : ∀ᶠ u in 𝓝[>] a, (G.flow.base.metric u).inner y
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
-      (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y) -
-      (Cgrad * G.flow.scalar u y * Real.sqrt (G.flow.scalar u y)) ^ 2 ≤ 0 := by
+  have hev : ∀ᶠ u in 𝓝[>] a, N u -
+      (Cgrad * R u * Real.sqrt (R u)) ^ 2 ≤ 0 := by
     filter_upwards [Ioo_mem_nhdsGT G.lt, hRright.eventually (lt_mem_nhds hRy)]
       with u hu hqu
-    have hRu : 0 < G.flow.scalar u y := hq.trans hqu
+    have hRu : 0 < R u := hq.trans hqu
     exact sub_nonpos.mpr (G.inner_gradientFun_scalar_le_sq_of_abs_scalarDifferential_le y
       (by positivity) (hgrad y u hu hqu))
   have hle := le_of_tendsto hf.tendsto hev
-  have hRa : 0 < G.flow.scalar a y := hq.trans hRy
+  have hRa : 0 < R a := hq.trans hRy
   exact G.abs_scalarDifferential_le_of_inner_gradientFun_le_sq y (by positivity)
     (sub_nonpos.mp hle) v
 

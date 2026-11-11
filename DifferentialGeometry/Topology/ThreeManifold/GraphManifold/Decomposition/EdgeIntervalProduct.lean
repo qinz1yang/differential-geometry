@@ -63,10 +63,9 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
     exact ⟨⟨x.2, by rw [hxc]; exact hβV _⟩, P.source_interior x.2⟩
   obtain ⟨D, hDφ, hDemb⟩ :=
     exists_interiorLift_isSmoothEmbedding W (edgeSlab P V hV) hφ₀ hφ₀Y
-  have hDsm : ContMDiff (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ D := hDemb.contMDiff
-  have hDinj : Injective D := hDemb.isEmbedding.injective
-  have hDimm : ∀ w, Injective (mfderiv (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) D w) :=
-    fun w => hDemb.isImmersion.mfderiv_injective (by simp) w
+  have hDsm := hDemb.contMDiff
+  have hDinj := hDemb.isEmbedding.injective
+  have hDimm := fun w => hDemb.isImmersion.mfderiv_injective (by simp) w
   have hDr : range D = {y | φ (P.proj (edgeSlabIncl P V hV y)) = 0 ∧
       0 ≤ P.level - P.height (edgeSlabIncl P V hV y)} := by
     ext y
@@ -79,13 +78,13 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
       change φ (P.proj (edgeSlabIncl P V hV (D w))) = 0 ∧
         0 ≤ P.level - P.height (edgeSlabIncl P V hV (D w))
       rw [hxe, hxc]
-      exact ⟨hβ0, by linarith⟩
+      exact ⟨hβ0, by linarith only [hxl]⟩
     · rintro ⟨hy0, hyB⟩
       have hpy : P.proj (edgeSlabIncl P V hV y) = β (iccEnd false) :=
         hφinj (hpV y) (hβV _) (hy0.trans hβ0.symm)
       have hmem : (y : W.Carrier) ∈ range φ₀ := by
         rw [hφ₀r]
-        exact ⟨edgeSlabIncl P V hV y, ⟨hpy, by linarith⟩, rfl⟩
+        exact ⟨edgeSlabIncl P V hV y, ⟨hpy, by linarith only [hyB]⟩, rfl⟩
       obtain ⟨w, hw⟩ := hmem
       exact ⟨w, Subtype.ext ((hDφ w).trans hw)⟩
   have hrimiff : ∀ w : ClosedCell 2,
@@ -95,8 +94,8 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
   obtain ⟨Hm, hHm, hinj, himm, hPB, hrangeHm, -, r', hr', hBHm, U, Fl, hFl, hFl0, hgrp, hDU,
     hHmFl, hFlP, hFlB⟩ :=
     exists_flowHandle hdim hP hB (a := -ε) (b := 1 + ε) (fun y _ _ => hreg y)
-      (fun y _ hy => hregb y hy) hprop (a₀ := -(ε / 2)) (b₀ := 1 + ε / 2) (by linarith)
-      (by linarith) (by linarith) (by linarith) D hDsm hDinj hDimm hDr
+      (fun y _ hy => hregb y hy) hprop (a₀ := -(ε / 2)) (b₀ := 1 + ε / 2) (by linarith only [hε])
+      (by linarith only [hε]) (by linarith only [hε]) (by linarith only [hε]) D hDsm hDinj hDimm hDr
   obtain ⟨hvalsm, hvalimm⟩ := pieceInterior_val_immersion (edgeSlab P V hV)
   obtain ⟨H, hH⟩ := exists_edgeHandle_of_immersion
     (Subtype.val : W.pieceInterior (edgeSlab P V hV) → W.Carrier) hvalsm
@@ -130,14 +129,14 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
       have hc : (⟨H.map (w, t), hx⟩ : P.source) = edgeSlabIncl P V hV (Hm (w, t)) :=
         Subtype.ext (hHmap _)
       rw [hc]
-      linarith
+      linarith only [h]
     · rintro ⟨x, ⟨hxc, hxl⟩, rfl⟩
       obtain ⟨y, hyx, hyi, hyg⟩ := hslab x t hxc
       have hyr : y ∈ range Hm := by
         rw [hrangeHm]
         refine ⟨by rw [hyg]; exact t.2, ?_⟩
         rw [hyi]
-        linarith
+        linarith only [hxl]
       obtain ⟨⟨w, t'⟩, hwt⟩ := hyr
       have ht' : t' = t := Subtype.ext (by
         have := (hPB (w, t')).1
@@ -182,7 +181,7 @@ theorem EdgeBundle.edge_interval_product (P : EdgeBundle W) (β : Icc (0 : ℝ) 
       have hc : (⟨H.map (w, t), hx⟩ : P.source) = edgeSlabIncl P V hV (Hm (w, t)) :=
         Subtype.ext (hHmap _)
       rw [hc]
-      linarith
+      linarith only [hBHm']
     · rintro ⟨x, ⟨hxc, hxl⟩, rfl⟩
       have hx : (x : W.Carrier) ∈ P.disk (β t) := ⟨x, ⟨hxc, hxl.le⟩, rfl⟩
       rw [← hdisk t] at hx

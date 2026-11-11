@@ -120,12 +120,10 @@ theorem NormalizedNeck.exists_historical_pullback_solution
         G t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
           (H.backwardSurvivorFootprintInterior first i hle K) := by
   let Φ := H.backwardSurvivorFootprintLift first i hle K htrace N.chart hinside
-  have hsm : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Φ :=
-    H.backwardSurvivorFootprintLift_isSmoothEmbedding first i hle K htrace N.chart hinside N.chart_smooth
-  have hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ := fun x =>
+  have hsm := H.backwardSurvivorFootprintLift_isSmoothEmbedding first i hle K htrace N.chart hinside N.chart_smooth
+  have hΦ := fun x =>
     Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
       (by simp [ThreeSpace, Module.finrank_prod]) (hsm.isImmersion.isImmersionAt x)
-  have hmap : H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart := rfl
   obtain ⟨G, hslabs, hlast, hterminal, _, hsol⟩ :=
     H.exists_backwardSurvivorFootprint_isSolutionOn first i hle K
   let D := RealTimeInterval.closed (H.time first) (H.time i.succ)
@@ -133,15 +131,15 @@ theorem NormalizedNeck.exists_historical_pullback_solution
   let T : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorFootprintInterior first i hle K) D := { base.metric := G }
   let U := T.parabolicClosedWindow (H.time i.succ) N.scale θ N.scale_pos hθ
-  have hU : IsSolutionOn U := isSolutionOn_parabolicClosedWindow T hsol N.scale_pos hθ
+  have hU := isSolutionOn_parabolicClosedWindow T hsol N.scale_pos hθ
     (fun t ht => ⟨hstart.trans ht.1, ht.2⟩)
     (fun t ht => ⟨hstart.trans_lt ht.1, ht.2⟩)
   let S := U.localPullback Φ hΦ
-  refine ⟨Φ, hΦ, G, S, hmap, hU.localPullback Φ hΦ, ?_, fun _ => rfl, hslabs, hlast⟩
+  refine ⟨Φ, hΦ, G, S, rfl, hU.localPullback Φ hΦ, ?_, fun _ => rfl, hslabs, hlast⟩
   change localPullMetric (scaleMetric N.scale N.scale_pos
     (G (H.time i.succ + 0 / N.scale))) Φ hΦ = N.normalizedMetric
   rw [zero_div, add_zero, hterminal]
-  exact N.pullback_normalizedMetric _ _ Φ hΦ hmap
+  exact N.pullback_normalizedMetric _ _ Φ hΦ rfl
 
 theorem NormalizedNeck.exists_historical_pullback_solution_with_scalar_bounds
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)

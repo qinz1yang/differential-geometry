@@ -51,14 +51,12 @@ theorem EdgeComponentModels.exists_edgeSlabFlow {P : EdgeBundle W}
     hcoord.2.2.2.2.2.2.1 hcoord.2.2.2.2.2.2.2.2
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 1 + 1 + Module.finrank ℝ ℝ := by
     simp
-  have hSB := exists_sideBoundary_interval_trivialization_preserving hdim hbody.1 hbody.2.1
+  obtain ⟨_, _, _, _, _, ⟨r', hr', _, U, hU, D, hD⟩, _, _, _, _, _, _⟩ :=
+    exists_sideBoundary_interval_trivialization_preserving hdim hbody.1 hbody.2.1
       (a := -ε) (b := 1 + ε)
       (fun y _ _ => hbody.2.2.1 y) (fun y _ hy => hbody.2.2.2.1 y hy) hbody.2.2.2.2
       (show -ε < -(ε / 2) by linarith) (show (0 : ℝ) ∈ Ioo (-(ε / 2)) (1 + ε / 2) by
         constructor <;> linarith) (show 1 + ε / 2 < 1 + ε by linarith)
-  obtain ⟨Θ, hSBbody⟩ := hSB
-  obtain ⟨r', hEr⟩ := hSBbody.2.2.2.2.1
-  obtain ⟨U, hU, D, hD⟩ := hEr.2.2
-  exact ⟨r', ⟨U, hU⟩, D, hEr.1, hD.1, hD.2.1, hD.2.2.1, hD.2.2.2.2.1, hD.2.2.2.2.2⟩
+  exact ⟨r', ⟨U, hU⟩, D, hr', hD.1, hD.2.1, hD.2.2.1, hD.2.2.2.2.1, hD.2.2.2.2.2⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
