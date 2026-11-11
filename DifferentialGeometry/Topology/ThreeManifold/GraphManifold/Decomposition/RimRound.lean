@@ -400,15 +400,16 @@ theorem exists_rounding_relative_normalizedCorners
               have hy : 0 ≤ ((K k).symm b).2 := by
                 have := hle (second k)
                 rw [hf2, neg_nonpos] at this
-                exact nonneg_of_mul_nonneg_right (by linarith) (hlam k)
+                exact nonneg_of_mul_nonneg_right this (hlam k)
               have hy2 : 2 ≤ ((K k).symm b).2 := by
                 by_contra hlt
                 refine hv2 ⟨by rw [hx, abs_zero]; norm_num, ?_⟩
                 rw [abs_of_nonneg hy]
-                linarith
+                exact not_le.mp hlt
               refine Filter.Eventually.mono (hopenT.mem_nhds ⟨hbU, ?_⟩) fun q hq => Or.inr ?_
               · change ((K k).symm b).1 + 1 / 4 < ((K k).symm b).2
-                linarith
+                rw [hx]
+                linarith only [hy2]
               · have hwq := hmapt k q hq.1
                 change -(lam k * standardRimRounding ((K k).symm q)) = f l q
                 rw [standardRimRounding_eq_fst (le_of_lt hq.2), hlk,
@@ -419,15 +420,16 @@ theorem exists_rounding_relative_normalizedCorners
               have hx : 0 ≤ ((K k).symm b).1 := by
                 have := hle (first k)
                 rw [hf1, neg_nonpos] at this
-                exact nonneg_of_mul_nonneg_right (by linarith) (hlam k)
+                exact nonneg_of_mul_nonneg_right this (hlam k)
               have hx2 : 2 ≤ ((K k).symm b).1 := by
                 by_contra hlt
                 refine hv2 ⟨?_, by rw [hy, abs_zero]; norm_num⟩
                 rw [abs_of_nonneg hx]
-                linarith
+                exact not_le.mp hlt
               refine Filter.Eventually.mono (hopenT'.mem_nhds ⟨hbU, ?_⟩) fun q hq => Or.inr ?_
               · change ((K k).symm b).2 + 1 / 4 < ((K k).symm b).1
-                linarith
+                rw [hy]
+                linarith only [hx2]
               · have hwq := hmapt k q hq.1
                 change -(lam k * standardRimRounding ((K k).symm q)) = f l q
                 rw [standardRimRounding_eq_snd (le_of_lt hq.2), hlk,

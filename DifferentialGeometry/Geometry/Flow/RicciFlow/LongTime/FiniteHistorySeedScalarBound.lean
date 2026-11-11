@@ -30,7 +30,12 @@ private theorem finite_seed_radius_budget_CXSP
   have hqp : 0 < q := zero_lt_one.trans_le hq
   let r0 := min 1 (min (1 / (L * q + 1))
     (min (d / (L + 1)) (rho / (L + 1))))
-  have hr0 : 0 < r0 := by dsimp [r0]; positivity
+  have hLq1 : 0 < L * q + 1 := by nlinarith only [hLp, hqp]
+  have hL1 : 0 < L + 1 := by linarith only [hLp]
+  have hr0 : 0 < r0 := by
+    dsimp [r0]
+    exact lt_min zero_lt_one (lt_min (one_div_pos.mpr hLq1)
+      (lt_min (div_pos hd hL1) (div_pos hrho hL1)))
   have hr01 : r0 ≤ 1 := min_le_left _ _
   refine ⟨r0, hr0, hr01, ?_⟩
   intro r hr hrr0
@@ -44,39 +49,43 @@ private theorem finite_seed_radius_budget_CXSP
     hrr0.trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _)))
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
-  have hr2r : r ^ 2 ≤ r := by nlinarith
-  have hqr : r * (L * q + 1) ≤ 1 :=
-    (le_div_iff₀ (by positivity : 0 < L * q + 1)).mp hrq
-  have hdr : r * (L + 1) ≤ d :=
-    (le_div_iff₀ (by positivity : 0 < L + 1)).mp hrd
-  have hrhor : r * (L + 1) ≤ rho :=
-    (le_div_iff₀ (by positivity : 0 < L + 1)).mp hrrho
-  have hqmul : L * q * r ^ 2 ≤ L * q * r :=
-    mul_le_mul_of_nonneg_left hr2r (mul_pos hLp hqp).le
-  have hdmul : L * r ^ 2 ≤ L * r :=
-    mul_le_mul_of_nonneg_left hr2r hLp.le
+  have hr2r : r ^ 2 ≤ r := by nlinarith only [hr, hr1]
+  have hqr : r * (L * q + 1) ≤ 1 := (le_div_iff₀ hLq1).mp hrq
+  have hdr : r * (L + 1) ≤ d := (le_div_iff₀ hL1).mp hrd
+  have hrhor : r * (L + 1) ≤ rho := (le_div_iff₀ hL1).mp hrrho
   refine ⟨?_, ?_, ?_⟩
   · rw [← div_eq_mul_inv]
     apply (lt_div_iff₀ hr2).mpr
-    nlinarith
+    have hLqr : L * q * r ≤ 1 := by nlinarith only [hqr, hr]
+    have hLqr2 : L * q * r ^ 2 ≤ 1 :=
+      (mul_le_mul_of_nonneg_left hr2r (mul_pos hLp hqp).le).trans hLqr
+    linarith only [hLqr2]
   · have heq : L / (4 * (r ^ 2)⁻¹) = L * r ^ 2 / 4 := by
       field_simp [hr.ne']
     rw [heq]
-    nlinarith
+    have hLr : L * r ≤ d := by
+      have h1 : L * r ≤ r * (L + 1) := by nlinarith only [hr.le]
+      exact h1.trans hdr
+    have hLr2 : L * r ^ 2 ≤ d :=
+      (mul_le_mul_of_nonneg_left hr2r hLp.le).trans hLr
+    nlinarith only [hLr2, hd]
   · rw [sqrt_seed_scale (by norm_num : (0 : ℝ) < 4) hr]
     have hs4 : Real.sqrt (4 : ℝ) = 2 := by norm_num
     rw [hs4, ← mul_div_assoc]
     apply (le_div_iff₀ hr).mpr
-    nlinarith
+    have hLr : L * r ≤ rho := by
+      have h1 : L * r ≤ r * (L + 1) := by nlinarith only [hr.le]
+      exact h1.trans hrhor
+    nlinarith only [hLr, hrho.le]
 
 private theorem scalar_seed_bound_of_compact_bound_CXSP
     {R M K r : ℝ} (hM : 0 ≤ M) (hRM : R ≤ M) (hMK : M ≤ K)
     (hr : 0 < r) (hr1 : r ≤ 1) : R ≤ K * (r ^ 2)⁻¹ := by
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
-  have hr21 : r ^ 2 ≤ 1 := by nlinarith
+  have hr21 : r ^ 2 ≤ 1 := by nlinarith only [hr, hr1]
   have hprod : R * r ^ 2 ≤ K := calc
     R * r ^ 2 ≤ M * r ^ 2 := mul_le_mul_of_nonneg_right hRM hr2.le
-    _ ≤ M := by nlinarith
+    _ ≤ M := by nlinarith only [hM, hr21]
     _ ≤ K := hMK
   simpa only [div_eq_mul_inv] using (le_div_iff₀ hr2).mpr hprod
 
@@ -153,11 +162,11 @@ theorem exists_finite_history_low_base_scalar_bound
   let q : ℝ := 1 + ∑ j : Fin V.eventCount, qj j
   have hsumq : 0 ≤ ∑ j : Fin V.eventCount, qj j :=
     Finset.sum_nonneg fun j _ => (hqj j).le
-  have hq : 1 ≤ q := by dsimp [q]; linarith
+  have hq : 1 ≤ q := by dsimp [q]; linarith only [hsumq]
   have hqjle (j : Fin V.eventCount) : qj j ≤ q := by
     have hsingle := Finset.single_le_sum (fun k _ => (hqj k).le) (Finset.mem_univ j)
     dsimp [q]
-    linarith
+    linarith only [hsingle]
   have hcan (j : Fin V.eventCount) (x : (V.stage j.castSucc).Carrier) (t : ℝ)
       (ht : t ∈ Ico (V.time j.castSucc) (V.time j.succ))
       (hR : q < (V.toHistory.event j).incoming.flow.scalar t x) :
@@ -186,7 +195,7 @@ theorem exists_finite_history_low_base_scalar_bound
   let den : ℝ := 1 + ∑ j : Fin V.eventCount, (dj j)⁻¹
   have hsumd : 0 ≤ ∑ j : Fin V.eventCount, (dj j)⁻¹ :=
     Finset.sum_nonneg fun j _ => (inv_pos.mpr (hdj j)).le
-  have hden : 0 < den := by dsimp [den]; linarith
+  have hden : 0 < den := by dsimp [den]; linarith only [hsumd]
   let d : ℝ := den⁻¹
   have hd : 0 < d := inv_pos.mpr hden
   have hdle (j : Fin V.eventCount) : d ≤ dj j := by
@@ -206,14 +215,14 @@ theorem exists_finite_history_low_base_scalar_bound
   have hsumM : 0 ≤ ∑ j : Fin V.eventCount, Mj j :=
     Finset.sum_nonneg fun j _ => hMj j
   let K : ℝ := 1 + Mf + (∑ j : Fin V.eventCount, Mj j) + 4 + 4 * B
-  have hK : 0 < K := by dsimp [K]; nlinarith
-  have hMfK : Mf ≤ K := by dsimp [K]; nlinarith
+  have hK : 0 < K := by dsimp [K]; linarith only [hMf, hsumM, hB]
+  have hMfK : Mf ≤ K := by dsimp [K]; linarith only [hsumM, hB]
   have hMjK (j : Fin V.eventCount) : Mj j ≤ K := by
     have hsingle := Finset.single_le_sum (fun k _ => hMj k) (Finset.mem_univ j)
     dsimp [K]
-    nlinarith
-  have h4K : 4 ≤ K := by dsimp [K]; nlinarith
-  have h4BK : 4 * B ≤ K := by dsimp [K]; linarith
+    linarith only [hsingle, hMf, hsumM, hB]
+  have h4K : 4 ≤ K := by dsimp [K]; linarith only [hMf, hsumM, hB]
+  have h4BK : 4 * B ≤ K := by dsimp [K]; linarith only [hMf, hsumM, hB]
   have hstage : ∀ (k : Fin (V.eventCount + 1)) (t : ℝ),
       t ∈ V.toHistory.stageDomain k →
       ∀ (p x : (V.stage k).Carrier) (r : ℝ), 0 < r → r ≤ r0 →
@@ -242,13 +251,12 @@ theorem exists_finite_history_low_base_scalar_bound
           (hEarly j t ⟨ht'.1, hearly⟩ x) (hMjK j) hr (hrr.trans hr01)
       have hlate : (V.time j.castSucc + V.time j.succ) / 2 < t :=
         lt_of_not_ge hearly
-      have hage : V.time j.castSucc < t := by
-        have hbirth := V.time_strictMono j.castSucc_lt_succ
-        linarith
+      have hbirth := V.time_strictMono j.castSucc_lt_succ
+      have hage : V.time j.castSucc < t := by linarith only [hbirth, hlate]
       have hdtime : d ≤ t - V.time j.castSucc := by
         have h := hdle j
         dsimp [dj] at h
-        linarith
+        linarith only [h, hbirth, hlate]
       obtain ⟨hscale, hdepth, hrscale⟩ := hbudget r hr hrr
       let H := V.prefixAt j.castSucc
       let Sl : (H.stage (Fin.last H.eventCount)).ClosedSlab
@@ -288,7 +296,7 @@ theorem exists_finite_history_low_base_scalar_bound
       have hr2 : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (sq_pos_of_pos hr)
       have hseed4 : metricScalarAt (G.flow.base.metric t) p ≤ 4 * (r ^ 2)⁻¹ := by
         change G.flow.scalar t p ≤ 4 * (r ^ 2)⁻¹
-        linarith
+        linarith only [hseed, hr2.le]
       have hbound := metricScalarAt_le_max_of_threshold_points (G.flow.base.metric t) p
         (q := 4 * (r ^ 2)⁻¹) (K := B) (mul_pos hA hr) hseed4
         (fun y _hy hyQ z hz => by
@@ -297,7 +305,7 @@ theorem exists_finite_history_low_base_scalar_bound
               t - L / Sl.flow.scalar t y := by
             rw [hyQ']
             change V.time j.castSucc ≤ t - L / (4 * (r ^ 2)⁻¹)
-            linarith
+            linarith only [hdtime, hdepth]
           have hrad : (4 * A) / Real.sqrt (Sl.flow.scalar t y) = 2 * (A * r) := by
             rw [hyQ']
             simpa only [show Real.sqrt (4 : ℝ) = 2 by norm_num,
