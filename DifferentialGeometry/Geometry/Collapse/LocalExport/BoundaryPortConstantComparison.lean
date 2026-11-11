@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
@@ -316,7 +318,7 @@ theorem circleCoord_derivative_comparison
           ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w₀ := map_smul _ _ _
       rw [hge]
       exact h2
-  have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hR := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
@@ -350,7 +352,7 @@ theorem circleCoord_value_comparison
     rw [circleRawCoord_eq_of_mem_centres P hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hdec : (ρ j / ρ i) • circleCoord P j hj x -
       A (circleCoord P i hi x) - (ρ j / ρ i) • circleRawCoord P j i =
       (ρ j / ρ i) • (circleCoord P j hj x - circleRawCoord P j x) +

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Fibration.HeightComparison
@@ -351,7 +352,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]
       exact hr
-  have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hR := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw

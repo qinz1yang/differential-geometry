@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 
@@ -453,7 +455,7 @@ theorem slim_coord_derivative_comparison
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]
       exact h2
-  have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hR := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
@@ -496,7 +498,7 @@ theorem slim_coord_value_comparison
     rw [circleRaw_eq_fst_split P' hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   set uj := slimRawFirstCoord P.toLocalChartFamily j
   set ηj := (P.slim.centre j hj).coord
   have hdec : (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x) -

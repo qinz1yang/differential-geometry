@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
@@ -389,7 +390,7 @@ theorem height_derivative_comparison
       rw [hge, hgdef]
       exact hr
   have : CompleteSpace (TangentSpace 𝓘(ℝ, E3) x) := FiniteDimensional.complete ℝ _
-  have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hR := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw

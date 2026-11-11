@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelBinding
 
 @[expose] public section
@@ -83,7 +84,7 @@ theorem norm_circleRow_le_one (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1))
   calc ‖(EuclideanSpace.proj (0 : Fin 1)).comp Ab‖
       ≤ ‖(EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)‖ * ‖Ab‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ 1 * 1 := mul_le_mul hp (ContinuousLinearMap.norm_le_one_of_comp_adjoint Ab hAb)
+    _ ≤ 1 * 1 := mul_le_mul hp (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint Ab hAb)
         (norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 

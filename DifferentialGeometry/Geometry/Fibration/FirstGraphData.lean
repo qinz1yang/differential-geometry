@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
@@ -357,7 +358,7 @@ theorem height_data
         P.edge.smoothing i / ρ i -
           (EuclideanSpace.proj (0 : Fin 1)).comp B (cgpCircleCoord P.toLocalChartFamily i hi i),
         norm_proj_comp_le B
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one B hB),
+          (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
         have hkl := (mem_tcpListedEdges (i := i)).mp hk

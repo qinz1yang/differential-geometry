@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
@@ -31,7 +33,7 @@ theorem zero_gain (A : ℝ² →L[ℝ] ℝ¹)
     (hy : ‖EuclideanSpace.single 0 ay - A Wy‖ < E₀) (hx : ‖EuclideanSpace.single 0 ax - A Wx‖ < E₀)
     (hl : ‖Wy - Wx - (400 : ℝ) • ξ‖ < 2 * β) :
     |ay - ax - 400| ≤ 2 * E₀ + 2 * β := by
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hdec : (EuclideanSpace.single 0 (ay - ax - 400) : ℝ¹) =
       (EuclideanSpace.single 0 ay - A Wy) - (EuclideanSpace.single 0 ax - A Wx) +
         A (Wy - Wx - (400 : ℝ) • ξ) := by
@@ -259,7 +261,7 @@ theorem circle_zero_derivative_comparison
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]
       exact hr
-  have hRz := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hRz := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
@@ -331,7 +333,7 @@ theorem circle_zero_value_comparison
     have h := (circleAdapted_physical P' hγ hi).1 x hxi
     rw [circleRaw_eq_fst_split P' hi]
     exact h
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
     have := A.le_opNorm (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)

@@ -284,27 +284,14 @@ theorem exists_minimizing_direction (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
         scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       intrinsicGeodesic gR hnR x v (dist x y) = y) := by
-  let hMc : CompleteSpace X := complete_of_compact
-  let : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
-  let : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-  let : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
-  let : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
-  let : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
-  let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-    scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-  have hmetricR : ∀ a b : X, riemannianEDistOf gR a b = ENNReal.ofReal (dist a b) := by
-    intro a b
-    rw [edistOf_scale (I := 𝓘(ℝ, E3)) (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g,
-      hmetric, Real.sqrt_sq (by positivity), ← ENNReal.ofReal_mul (by positivity)]
-    congr 1
-  obtain ⟨v, hv, hgeo⟩ :=
-    exists_unit_speed_geodesic (I := 𝓘(ℝ, E3)) (M := X) gR hmetricR x y hxy
-  refine ⟨v, ?_, ?_⟩
-  · simpa only [gR, scaleMetric_inner] using hv
-  · simpa only [intrinsicGeodesicWithMetric] using hgeo
+  let : CompleteSpace X := complete_of_compact
+  obtain ⟨w, hw, hgeo⟩ :=
+    DifferentialGeometry.Geometry.exists_forall_radial_scale_geodesic
+      (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
+  refine ⟨R • w, ?_, ?_⟩
+  · rw [SmoothRiemannianMetric.metric_inner_smul_self, hw, mul_one]
+    field_simp [hR.ne']
+  · simpa only [radialScaledBundle] using hgeo R hR
 
 theorem geodesic_point_dist (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}

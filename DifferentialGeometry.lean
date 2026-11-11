@@ -1841,6 +1841,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Cayley
 public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 public import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.CofactorNormal
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.CompactFamily
 public import DifferentialGeometry.Analysis.InnerProductSpace.Complexification
 public import DifferentialGeometry.Analysis.InnerProductSpace.ComplexificationRealPart
@@ -1855,6 +1856,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Convexity
 public import DifferentialGeometry.Analysis.InnerProductSpace.CrossProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.CrossTerm
 public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 public import DifferentialGeometry.Analysis.InnerProductSpace.DualMetric
 public import DifferentialGeometry.Analysis.InnerProductSpace.DualNormComparison

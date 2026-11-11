@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraph
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
@@ -237,25 +238,25 @@ theorem exists_blockModelGraph_approximation_at_centre
       (hBτ.trans one_le_two) hcount hcountE a
     · have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1)
+      exact ⟨_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Acf j.1)
           (hAcf j.1 hj hm).1,
         (hcirc j.1 hj hm).1⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       exact ⟨norm_proj_comp_le (Asf j.1)
-        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1)
+        (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Asf j.1)
           (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       exact norm_proj_comp_le (Azf k.1)
-        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Azf k.1)
+        (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Azf k.1)
           (hAzf k.1 hk hm).1)
     · have hm := (mem_listedEdgeTags (i := i)).mp hj
       have hjc := (Set.Finite.mem_toFinset _).mp j.2
       have hr := (hedge j.1 hjc hm).1
       exact ⟨norm_edge_row_le hr.1 (Aef j.1)
-        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Aef j.1)
+        (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Aef j.1)
           (hAef j.1 hjc hm).1), hr⟩
   · have hx : x ∈ ball i (10 * ρ i) :=
       mem_ball.mpr (_root_.DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.dist_lt_of_norm_coord_le P hi (mem_ball.mp hxi) h8)
@@ -288,7 +289,7 @@ theorem exists_blockModelGraph_approximation_at_centre
       have hsub1 := hgeom.2.2.1
       have hsub2 := hgeom.2.2.2.1
       exact ⟨hsub2 (hsub1 hx), hratio,
-        DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1) hco,
+        _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Acf j.1) hco,
         (hTC x hx).1,
         (hTC x hx).2⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hjS
@@ -305,7 +306,7 @@ theorem exists_blockModelGraph_approximation_at_centre
       exact ⟨hsub' (hsub hx), hratio'.1.le,
         (hsm.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp),
         norm_proj_comp_le (Asf j.1)
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1) hco),
+          (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Asf j.1) hco),
         slim_conv _ _ (hTC x hx).1, fun w => deriv_conv _ _ ((hTC x hx).2 w)⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -315,7 +316,7 @@ theorem exists_blockModelGraph_approximation_at_centre
       obtain ⟨-, O, hO, hDO, hsmO⟩ := hzero k.1 hk hm
       refine ⟨hzs k hkS, (hsmO.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp),
         norm_proj_comp_le (Azf k.1)
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Azf k.1) hco),
+          (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Azf k.1) hco),
         zero_conv _ _ (hTC x hx).1, fun w => ?_⟩
       have h := (hTC x hx).2 w
       rw [norm_single_sub] at h
@@ -328,7 +329,7 @@ theorem exists_blockModelGraph_approximation_at_centre
       have hr := (hedge k.1.1 hjc hm).1
       have hsm := (hE1 k.1.1 hjc hm).2
       refine ⟨hr, norm_edge_row_le hr.1 (Aef k.1.1)
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Aef k.1.1) hco),
+          (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Aef k.1.1) hco),
         hsm.contMDiffAt (isOpen_ball.mem_nhds hx),
         (edge_conv hr.1 _ _ (hTC x hx).1).trans (by linarith only [hθ0']), fun w => ?_⟩
       refine (edge_deriv_conv hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
@@ -64,11 +65,49 @@ theorem slim_derivative_comparison {E : Type*} [NormedAddCommGroup E] [InnerProd
   have hε : ε < 2 * (θ ^ 2 / 10 ^ 6) := by rw [hεdef]; linarith
   have hfε : ‖f‖ ≤ 1 + ε := by linarith
   have hgε : ‖g‖ ≤ 1 + ε := by linarith
-  have hsat := ContinuousLinearMap.norm_sub_le_of_common_unit_saturation f g hε0 hfε hgε w hw
-    hfw hgw
+  let e₀ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
+  have hu₀ : ‖e₀‖ = 1 := by simp [e₀]
+  let F : E →L[ℝ] EuclideanSpace ℝ (Fin 1) := f.smulRight e₀
+  let G : E →L[ℝ] EuclideanSpace ℝ (Fin 1) := g.smulRight e₀
+  have hF : ‖F‖ ≤ 1 + ε := by
+    rw [show ‖F‖ = ‖f‖ * ‖e₀‖ by simp [F], hu₀, mul_one]
+    exact hfε
+  have hG : ‖G‖ ≤ 1 + ε := by
+    rw [show ‖G‖ = ‖g‖ * ‖e₀‖ by simp [G], hu₀, mul_one]
+    exact hgε
+  have hA : (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).comp
+      (ContinuousLinearMap.adjoint (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)))) =
+      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) := by
+    rw [ContinuousLinearMap.adjoint_id, ContinuousLinearMap.comp_id]
+  have hrow : ∀ a : Fin 1,
+      ‖(EuclideanSpace.proj a : StrongDual ℝ _).comp F‖ ≤ 1 + ε := by
+    intro a
+    fin_cases a
+    change ‖(EuclideanSpace.proj (0 : Fin 1) : StrongDual ℝ _).comp F‖ ≤ 1 + ε
+    have hcomp : (EuclideanSpace.proj (0 : Fin 1) : StrongDual ℝ _).comp F = f := by
+      ext x
+      simp [F, e₀]
+    rwa [hcomp]
+  have htest : ∀ a : Fin 1, ∃ v : E, ‖v‖ = 1 ∧ 1 - ε ≤ (F v) a ∧
+      1 - ε ≤ ((ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))) (G v)) a := by
+    intro a
+    fin_cases a
+    refine ⟨w, hw, ?_, ?_⟩
+    · simpa [F, e₀] using hfw
+    · simpa [G, e₀] using hgw
+  have hmain := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions F G
+    (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))) hA hε0 hrow hG htest
+  have hmain' : ‖F - G‖ ≤ 2 * Real.sqrt (4 * ε + ε ^ 2) := by
+    simpa only [ContinuousLinearMap.id_comp, Nat.cast_one, one_mul] using hmain
+  have hFG : F - G = (f - g).smulRight e₀ := by
+    ext x
+    simp [F, G, sub_smul]
+  have hnorm : ‖F - G‖ = ‖f - g‖ := by
+    rw [hFG, ContinuousLinearMap.norm_smulRight_apply, hu₀, mul_one]
+  rw [hnorm] at hmain'
   have hsq : 4 * ε + ε ^ 2 < (θ / 2) ^ 2 := by nlinarith
   have hroot : Real.sqrt (4 * ε + ε ^ 2) < θ / 2 :=
     (Real.sqrt_lt' (by positivity)).mpr hsq
-  linarith
+  linarith [hmain']
 
 end DifferentialGeometry.Geometry.Collapse

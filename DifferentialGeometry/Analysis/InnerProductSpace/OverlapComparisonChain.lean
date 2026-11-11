@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
@@ -54,7 +55,7 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
     ‖dF - A.comp dG‖ ≤ 2 * Real.sqrt (k * (4 * max (αF + β / ℓ₀) (αG + (β + δ + 2 * E) / t) +
       max (αF + β / ℓ₀) (αG + (β + δ + 2 * E) / t) ^ 2)) := by
   set ε := max (αF + β / ℓ₀) (αG + (β + δ + 2 * E) / t)
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hcoord : ∀ (v : EuclideanSpace ℝ (Fin k)) i, |v i| ≤ ‖v‖ := fun v i => by
     simpa [Real.norm_eq_abs] using PiLp.norm_apply_le v i
   have hrow : ∀ i, ‖(EuclideanSpace.proj i : StrongDual ℝ _).comp (dF - A.comp dG)‖ ≤

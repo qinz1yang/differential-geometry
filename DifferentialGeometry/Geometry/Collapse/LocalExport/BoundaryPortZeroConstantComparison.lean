@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroAdaptedPhysicalTest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
@@ -228,7 +230,7 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]
       exact hr
-  have hRz := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hRz := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
@@ -301,7 +303,7 @@ theorem norm_zero_radial_value_sub_circleCoord_lt
     have h := (coord_sub_split_lt_and_lipschitz P' hγ hi).1 x hxi
     rw [circleRawCoord_eq_of_mem_centres P' hi]
     exact h
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have h3 : ‖A (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi x - circleRawCoord P' i x)‖ <
       γ := by
     refine lt_of_le_of_lt ?_ hvi

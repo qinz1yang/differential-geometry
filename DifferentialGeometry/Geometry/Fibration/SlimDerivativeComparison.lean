@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
 @[expose] public section
 
@@ -158,31 +159,75 @@ theorem exists_rescaled_minimizing (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
           scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
         have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
         ∀ c t : ℝ, c * t = 1 → intrinsicGeodesic gR hnR x (c • v) t = y := by
-  let hRB : RiemannianBundle (fun z : X => TangentSpace 𝓘(ℝ, E3) z) := ⟨g.toRiemannianMetric⟩
-  have hRM : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
-    change edist a b = riemannianEDistOf g a b
-    rw [edist_dist, hmetric]⟩
-  have hcont : IsContinuousRiemannianBundle E3 (fun z : X => TangentSpace 𝓘(ℝ, E3) z) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
-  have hM : CompleteSpace X := complete_of_compact
-  have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
-    exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ :=
-    minExp_of_ne_top g hEnorm x y hfin
-  have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  rw [hdlen] at hlen
-  refine ⟨v, ?_, fun R hR => ?_⟩
-  · rw [← hlen, Real.sq_sqrt (gInner_self_nonneg g x v)]
-  · intro hMc gR hnR c t hct
-    have h1 := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (c • v)
-    have h2 := intrinsicGeo_smul_apply g hEnorm x v c t
-    have h3 : intrinsicGeodesic g hEnorm x v 1 = y := hv
-    refine (congrFun h1 t).trans ?_
-    rw [h2, hct]
-    exact h3
+  let D : ℝ := @dist X mX.toDist x y
+  by_cases hxy : x = y
+  · subst y
+    refine ⟨0, by simp, ?_⟩
+    intro R hR
+    let hMc : CompleteSpace X := complete_of_compact
+    let : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
+    let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
+      scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
+    let : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨gR.toRiemannianMetric⟩
+    let : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+      Bundle.instIsContinuousRiemannianBundle gR.toContinuousRiemannianMetric
+    let : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+    let : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
+      have hn : IsMetricNorm gR := isMetricNorm_of_riemannianBundle gR
+      rw [← riemannianEDistOf_eq_riemannianEDist gR hn, edistOf_scale, hmetric,
+        Real.sqrt_sq (by positivity)]
+      rw [edist_dist]
+      change ENNReal.ofReal (R⁻¹ * @dist X mX.toDist a b) = _
+      exact ENNReal.ofReal_mul (by positivity)⟩
+    have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR :=
+      isMetricNorm_of_riemannianBundle gR
+    dsimp only
+    intro c t hct
+    change intrinsicGeodesic gR hnR x (c • (0 : TangentSpace 𝓘(ℝ, E3) x)) t = x
+    rw [smul_zero]
+    have hzero1 : intrinsicGeodesic gR hnR x (0 : TangentSpace 𝓘(ℝ, E3) x) 1 = x := by
+      simpa using intrinsicGeodesic_smul gR hnR x (0 : TangentSpace 𝓘(ℝ, E3) x) 0
+    simpa [hzero1] using
+      (intrinsicGeo_smul_apply gR hnR x (0 : TangentSpace 𝓘(ℝ, E3) x) t 1).symm
+  · obtain ⟨w, hw, hgeo⟩ :=
+      DifferentialGeometry.Geometry.exists_forall_radial_scale_geodesic
+        (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
+    refine ⟨D • w, ?_, ?_⟩
+    · rw [SmoothRiemannianMetric.metric_inner_smul_self, hw, mul_one]
+    · intro R hR
+      let hMc : CompleteSpace X := complete_of_compact
+      let : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
+      let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
+        scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
+      let : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨gR.toRiemannianMetric⟩
+      let : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+        Bundle.instIsContinuousRiemannianBundle gR.toContinuousRiemannianMetric
+      let : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+      let : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
+        have hn : IsMetricNorm gR := isMetricNorm_of_riemannianBundle gR
+        rw [← riemannianEDistOf_eq_riemannianEDist gR hn, edistOf_scale, hmetric,
+          Real.sqrt_sq (by positivity)]
+        rw [edist_dist]
+        change ENNReal.ofReal (R⁻¹ * @dist X mX.toDist a b) = _
+        exact ENNReal.ofReal_mul (by positivity)⟩
+      have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR :=
+        isMetricNorm_of_riemannianBundle gR
+      dsimp only
+      intro c t hct
+      have hdist : dist x y = R⁻¹ * D := by
+        rw [MetricSpace.rescale_dist]
+      have hcoef : (c * D / R) * t = dist x y := by
+        rw [hdist]
+        field_simp [hR.ne']
+        calc c * D * t = D * (c * t) := by ring
+          _ = D := by rw [hct, mul_one]
+      have hsmul : c • (D • w) = ((c * D / R) • (R • w) : TangentSpace 𝓘(ℝ, E3) x) := by
+        rw [smul_smul, smul_smul]
+        congr 1
+        field_simp [hR.ne']
+      change intrinsicGeodesic gR hnR x (c • (D • w)) t = y
+      rw [hsmul, intrinsicGeo_smul_apply gR hnR x (R • w) (c * D / R) t, hcoef]
+      exact hgeo R hR
 
 end Geodesic
 

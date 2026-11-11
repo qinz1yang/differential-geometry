@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
@@ -91,22 +93,11 @@ theorem exists_scaled_minimizing_dir (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
         scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       intrinsicGeodesic gR hnR x (R • w₀) (dist x y) = y := by
-  let _ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
-  have _ : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  have _ : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
-    change edist a b = riemannianEDistOf g a b
-    rw [edist_dist, hmetric]⟩
-  have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) g := isMetricNorm_of_riemannianBundle g
+  let : CompleteSpace X := complete_of_compact
   obtain ⟨w, hw, hgeo⟩ :=
-    exists_unit_speed_geodesic (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
-  change intrinsicGeodesic g hEnorm x w (dist x y) = y at hgeo
-  refine ⟨w, hw, fun R hR => ?_⟩
-  have hEq := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (R • w)
-  simp only at hEq ⊢
-  rw [hEq, intrinsicGeo_smul_apply g hEnorm x _ R, MetricSpace.rescale_dist, ← mul_assoc,
-    mul_inv_cancel₀ hR.ne', one_mul]
-  exact hgeo
+    DifferentialGeometry.Geometry.exists_forall_radial_scale_geodesic
+      (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
+  exact ⟨w, hw, hgeo⟩
 
 omit [CompactSpace X] in
 theorem norm_tangent_radialScaled (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ}
@@ -232,7 +223,7 @@ theorem listed_component_vector {k : ℕ}
   have hdecomp : R = ((s • Uy - A Wy - c) - (s • Ux - A Wx - c)) + A (Wy - Wx - (400 : ℝ) • ξ) := by
     rw [hR, map_sub, map_sub, map_smul, hAξ, smul_sub]
     abel
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have h3 : ‖A (Wy - Wx - (400 : ℝ) • ξ)‖ ≤ ‖Wy - Wx - (400 : ℝ) • ξ‖ := by
     have := A.le_opNorm (Wy - Wx - (400 : ℝ) • ξ)
     nlinarith [norm_nonneg (Wy - Wx - (400 : ℝ) • ξ)]
@@ -459,7 +450,7 @@ theorem circle_derivative_comparison
           ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀ := map_smul _ _ _
       rw [hge]
       exact h2
-  have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
+  have hR := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
@@ -491,7 +482,7 @@ theorem circle_value_comparison
     rw [circleRaw_eq_fst_split P hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
-  have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hdec : (ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
       A (cgpCircleCoord P.toLocalChartFamily i hi x) - (ρ j / ρ i) • circleRaw P j i =
       (ρ j / ρ i) • (cgpCircleCoord P.toLocalChartFamily j hj x - circleRaw P j x) +

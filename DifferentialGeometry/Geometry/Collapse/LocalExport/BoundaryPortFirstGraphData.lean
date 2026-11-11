@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
@@ -329,7 +330,7 @@ theorem exists_edgeHeight_approximation
         P.edgeB.smoothing i / ρ i -
           (EuclideanSpace.proj (0 : Fin 1)).comp B (circleCoord P i hi i),
         norm_proj_comp_le B
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one B hB),
+          (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
         have hkl := (mem_listedEdgeTags (i := i)).mp hk
