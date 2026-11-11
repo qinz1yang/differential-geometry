@@ -104,9 +104,25 @@ theorem cylindricalChart.not_mem_region_of_ricci_lower_bound [BoundarylessManifo
       C.domain G z hε (hsmall z hz)
   let w := mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v
   have hRicEq : ricciTensor G z v v = ricciTensor g (C.chart z).val w w := by
-    rw [ricciTensor_pullbackMetricCross, ricciTensor_scaleMetric,
-      DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
-      mfderiv_subtype_val_apply]
+    have h1 := ricciTensor_pullbackMetricCross
+      (g := scaleMetric C.scale C.scale_pos (g.restrictOpen C.target))
+      (Φ := C.chart) z v v
+    have h2 := ricciTensor_scaleMetric C.scale C.scale_pos
+      (g.restrictOpen C.target) (C.chart z) (mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v)
+      (mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v)
+    have h3 := DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen
+      (g := g) (U := C.target) (C.chart z)
+      (mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v)
+      (mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v)
+    have h4 : ricciTensor g (C.chart z).val
+        (mfderiv J J (Subtype.val : C.target → M) (C.chart z)
+          (mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v))
+        (mfderiv J J (Subtype.val : C.target → M) (C.chart z)
+          (mfderiv ((𝓡 2).prod 𝓘(ℝ)) J C.chart z v)) =
+        ricciTensor g (C.chart z).val w w := by
+      simp only [mfderiv_subtype_val_apply]
+      rfl
+    exact h1.trans (h2.trans (h3.trans h4))
   have hunit' : C.scale * g.inner (C.chart z).val w w = 1 := by
     exact hunit
   have hlow := mul_le_mul_of_nonneg_left (hRic w) C.scale_pos.le
