@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.AsymptoticScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarRatio
 
 @[expose] public section

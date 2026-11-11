@@ -9890,6 +9890,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.AmbientNeckChartLeastRicci
 public import DifferentialGeometry.Geometry.Curvature.AncientSplitting
 public import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
+public import DifferentialGeometry.Geometry.Curvature.AsymptoticScalarCurvature
 public import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
 public import DifferentialGeometry.Geometry.Curvature.Bochner.ContractedBianchi
 public import DifferentialGeometry.Geometry.Curvature.Bochner.HarmonicGradient
