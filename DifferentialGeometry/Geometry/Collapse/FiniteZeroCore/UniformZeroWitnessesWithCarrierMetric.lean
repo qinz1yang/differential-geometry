@@ -267,7 +267,7 @@ theorem uniform_joint_zero_witnesses_withCarrierMetric
         (M := fun j => X (a (k j))) (fun j => g (a (k j))) (fun j => hmetric (a (k j)))
         (fun j => (z (k j)).1.2) (fun j => (z (k j)).2.1) hGH Hc hcone Hb hHb hsecS
         hδ0 hδ1 hε hε1 he he1
-      have key : ∃ u : Ns → ℝ, ∃ R₄ : ℝ, 0 < R₄ ∧
+      let KeyType : Prop := ∃ u : Ns → ℝ, ∃ R₄ : ℝ, 0 < R₄ ∧
           (∀ R : ℝ, ∀ hR : 0 < R, R₄ ≤ R → ∀ᶠ j in atTop,
             ∀ (ηs : X (a (k j)) → ℝ) (eη : ℝ), eη < 1 / 40 →
               (letI := (mX (a (k j))).rescale (R * (z (k j)).1.2)⁻¹ (inv_pos.mpr (mul_pos hR (z (k j)).2.1))
@@ -311,7 +311,8 @@ theorem uniform_joint_zero_witnesses_withCarrierMetric
               Module.finrank ℝ F = 1 ∧ (∀ x, u x = ‖(D.symm x).2‖) ∧
               ∃ nB : ℕ∞ω, 2 ≤ nB ∧
                 ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
-                  ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂) := by
+                  ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂)
+      have key : KeyType := by
         rcases hcar with ⟨hcNs, hdiam, hGc⟩ | ⟨u, hclosed, hcases⟩
         · refine ⟨fun _ => 0, 10 * R₃, by positivity, fun R hR hRR => ?_, Or.inl ⟨hcNs, fun _ => rfl, hGc⟩⟩
           filter_upwards [hdiam, h3 R (by linarith only [hRR, hR₃])] with j hj h3j ηs eη heη hηs ρ hρ

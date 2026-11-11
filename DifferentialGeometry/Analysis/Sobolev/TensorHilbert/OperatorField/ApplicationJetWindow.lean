@@ -776,7 +776,7 @@ private theorem inverseMetricDifferenceSlotCoefficient_perOrder_l2_tame
               (f := fun m => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 m P).toSection x))
               (fun m _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + m) x _) h0mem
-            simpa using hsl
+            exact hsl
           have hLam2 : Lam ^ 2 = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R₀ ^ 2 := by
             rw [hLam, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
           have hchain : ∑ m ∈ Finset.range 3, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
@@ -910,7 +910,7 @@ private theorem inverseMetricDifferenceSlotCoefficient_perOrder_l2_tame
       rw [hz]
       have : (0 : ℝ) ≤ Kival * (1 + Rtop ^ 2) :=
         mul_nonneg hKival_nn (by positivity)
-      simpa using this
+      simpa only [pow_two, zero_mul] using this
 
 theorem deTurckPrincipalCometricCoeff_perOrder_l2_tame
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

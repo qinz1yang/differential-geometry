@@ -357,8 +357,6 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
     ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x) with hb_def
   have hb : ∀ l', 0 ≤ b l' :=
     fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _
-  have hW_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (i + 2) :=
-    Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
   rw [palatiniAlphaB]
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
@@ -475,15 +473,7 @@ private theorem palatiniWEndoInsertDiff_gridWindow (g₀ g_bg : SmoothRiemannian
     (palatiniAlphaB (I := I) (M := M) g₀ g₁ g_bg) x) ?_
   have h1 := hCAa g₁ P htie hδ_le hδ0 hbound i x
   have h2 := hCAb g₁ P htie hδ_le hδ0 hbound i x
-  have hW_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (i + 2) :=
-    Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
-  nlinarith [h1, h2, hW_nn,
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 i
-        (palatiniAlphaA (I := I) (M := M) g₀ g₁ g_bg)).toSection x),
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 i
-        (palatiniAlphaB (I := I) (M := M) g₀ g₁ g_bg)).toSection x)]
+  linarith only [h1, h2]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -515,107 +505,11 @@ private lemma palatiniReindexSwap_sub (g₀ : SmoothRiemannianMetric I M)
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) (X - Y))
         (Equiv.swap (0 : Fin 2) 1) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro m
-  rw [show ((reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
-        (Equiv.swap (0 : Fin 2) 1) -
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
-        (Equiv.swap (0 : Fin 2) 1)).toSection x) =
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
-        (Equiv.swap (0 : Fin 2) 1)).toSection x -
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
-        (Equiv.swap (0 : Fin 2) 1)).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  have hpt : ∀ (Z : SmoothCcTensor g₀ 2 2),
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Z)
-            (Equiv.swap (0 : Fin 2) 1)).toSection x) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from Z.toSection x)
-          (Tensor0SSpace.ofModel
-            (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-              (Tensor0SSpace.toModel D))))
-        (fun i => m ((Equiv.swap (0 : Fin 2) 1) i)) := by
-    intro Z
-    rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Z)
-          (Equiv.swap (0 : Fin 2) 1)).toSection x) D) =
-        reindexCoefficientInputSlotsFiber (I := I) 2 2 (Equiv.swap (0 : Fin 2) 1) x
-          (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
-              Z).toSection x) D from rfl]
-    rw [reindexCoefficientInputSlotsFiber_apply]
-    rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
-          Z).toSection x) =
-        (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-          tensorRSDomDomCongr (I := I) (M := M) (Equiv.swap (0 : Fin 2) 1)
-            (Z.toSection x)) from by
-      rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [show Tensor0SSpace.toModel
-      (((reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
-          (Equiv.swap (0 : Fin 2) 1)).toSection x -
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
-          (Equiv.swap (0 : Fin 2) 1)).toSection x) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
-            (Equiv.swap (0 : Fin 2) 1)).toSection x) D) m -
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
-            (Equiv.swap (0 : Fin 2) 1)).toSection x) D) m from by
-    rw [show (((reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
-          (Equiv.swap (0 : Fin 2) 1)).toSection x -
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
-          (Equiv.swap (0 : Fin 2) 1)).toSection x) D) =
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
-            (Equiv.swap (0 : Fin 2) 1)).toSection x) D) -
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
-            (Equiv.swap (0 : Fin 2) 1)).toSection x) D) from rfl]
-    rw [Tensor0SSpace.toModel_sub, sub_apply]]
-  rw [hpt X, hpt Y, hpt (X - Y)]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from (X - Y).toSection x)
-      (Tensor0SSpace.ofModel
-        (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-          (Tensor0SSpace.toModel D)))) =
-      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from X.toSection x)
-        (Tensor0SSpace.ofModel
-          (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-            (Tensor0SSpace.toModel D)))) -
-      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from Y.toSection x)
-        (Tensor0SSpace.ofModel
-          (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-            (Tensor0SSpace.toModel D)))) from by
-    rw [show ((X - Y).toSection x) = X.toSection x - Y.toSection x from by
-      rw [SmoothCcTensor.toSection_sub]; rfl]
-    rfl]
-  rw [Tensor0SSpace.toModel_sub, sub_apply]
+  rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g₀
+    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) X)
+    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) Y)
+    (Equiv.swap (0 : Fin 2) 1),
+    ← rsDomDomCongr_sub]
 
 private def palatiniWEndoSecDiff (g₁ g_bg g₀' : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] E) ∞
@@ -722,8 +616,6 @@ theorem palatiniEndoTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemannianM
     ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x) with hb_def
   have hb : ∀ l', 0 ≤ b l' :=
     fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _
-  have hW_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (i + 2) :=
-    Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
   have hbase : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
       ((iteratedCovGrad (I := I) g₀ 1 1 i
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
@@ -758,18 +650,7 @@ theorem palatiniEndoTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemannianM
     exact hA
   rw [palatiniDLbDiff_eq_slotInsert_sum (I := I) (M := M) g₀ g₁ g_bg]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 2 2 i _ _ x) ?_
-  nlinarith [hA, hB,
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
-          (palatiniWEndoSecDiff (I := I) (M := M) g₁ g_bg g₀))).toSection x),
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
-              (palatiniWEndoSecDiff (I := I) (M := M) g₁ g_bg g₀)))
-          (Equiv.swap (0 : Fin 2) 1))).toSection x)]
+  linarith only [hA, hB]
 
 theorem palatiniL2_tameEnvelope_of_gridWindow (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
