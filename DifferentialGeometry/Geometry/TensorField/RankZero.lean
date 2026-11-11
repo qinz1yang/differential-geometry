@@ -124,7 +124,7 @@ theorem TensorRSField.scalar0_add
   funext x
   simp only [TensorRSField.scalar0, Tensor0SField.toScalarField,
     TensorRSField.rs0_apply, ContMDiffSection.coe_add, Pi.add_apply]
-  rw [TensorRSSpace.add_apply, Tensor0SSpace.toModel_add, _root_.add_apply]
+  rw [_root_.add_apply, Tensor0SSpace.toModel_add, _root_.add_apply]
 
 omit [IsManifold I (n + 1) M] in
 @[simp]
@@ -136,7 +136,7 @@ theorem TensorRSField.scalar0_smul
   funext x
   simp only [TensorRSField.scalar0, Tensor0SField.toScalarField,
     TensorRSField.rs0_apply, ContMDiffSection.coe_smul, Pi.smul_apply, smul_eq_mul]
-  rw [TensorRSSpace.smul_apply, Tensor0SSpace.toModel_smul,
+  rw [_root_.smul_apply, Tensor0SSpace.toModel_smul,
     _root_.smul_apply, smul_eq_mul]
 
 omit [IsManifold I (n + 1) M] in

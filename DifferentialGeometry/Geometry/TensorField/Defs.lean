@@ -59,13 +59,6 @@ noncomputable instance tangentSpaceNormedSpace (x : M) :
     unfold TangentSpace at v ⊢
     exact norm_smul_le c v
 
-omit [IsManifold I 1 M] in
-omit [IsManifold I 1 M] in
-instance tangentSpace_moduleFree (x : M) :
-    Module.Free 𝕜 (TangentSpace I x) := by
-  change Module.Free 𝕜 E
-  infer_instance
-
 local instance tangentSpaceFiberBundleExplicit :
     FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
@@ -972,16 +965,6 @@ omit [FiniteDimensional 𝕜 E] in
 protected theorem TensorRSSpace.zero_apply (r s : ℕ) (x : M)
     (A : Tensor0SSpace r I x) :
     (0 : TensorRSSpace r s I x) A = 0 := rfl
-
-omit [FiniteDimensional 𝕜 E] in
-protected theorem TensorRSSpace.add_apply (r s : ℕ) (x : M)
-    (T U : TensorRSSpace r s I x) (A : Tensor0SSpace r I x) :
-    (T + U) A = T A + U A := rfl
-
-omit [FiniteDimensional 𝕜 E] in
-protected theorem TensorRSSpace.smul_apply (r s : ℕ) (x : M)
-    (c : 𝕜) (T : TensorRSSpace r s I x) (A : Tensor0SSpace r I x) :
-    (c • T) A = c • T A := rfl
 
 end
 end Tensor0SBundle

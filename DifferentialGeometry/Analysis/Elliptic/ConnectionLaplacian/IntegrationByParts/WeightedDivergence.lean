@@ -320,7 +320,7 @@ theorem integral_sq_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSup
       ext v
       simp only [ContinuousLinearMap.smulRight_apply, smul_apply,
         smul_smul, smul_eq_mul]
-    rw [hs, map_smul, TensorRSSpace.smul_apply, _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left]
+    rw [hs, map_smul, _root_.smul_apply, _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left]
     ring
   have hgreen := integral_weighted_covDiv0SField_eq_neg_metricNabla0S_of_hasCompactSupport
     g s (χ * χ) hχ.mul_right T V

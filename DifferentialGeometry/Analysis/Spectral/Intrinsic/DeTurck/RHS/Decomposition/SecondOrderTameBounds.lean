@@ -90,7 +90,7 @@ private theorem decompositionMono_smul
       ((a • (G.toSection x) : TensorRSSpace 0 4 I x)
           (unitZeroSec (I := I) (M := M) x)) =
         a • ((G.toSection x) (unitZeroSec (I := I) (M := M) x)) :=
-    TensorRSSpace.smul_apply 0 4 x a (G.toSection x)
+    _root_.smul_apply (G.toSection x) a
       (unitZeroSec (I := I) (M := M) x)
   have hGmodel (w : Fin 4 -> E) :
       Tensor0SSpace.toModel

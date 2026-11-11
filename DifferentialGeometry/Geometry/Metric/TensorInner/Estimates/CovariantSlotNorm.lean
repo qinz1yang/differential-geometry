@@ -40,7 +40,7 @@ theorem normSq0S_covGradBundleEquiv_smulRight
         (α.smulRight T))
         D) v = _
     rw [covGradBundleEquiv_apply_eval, ContinuousLinearMap.smulRight_apply,
-      TensorRSSpace.smul_apply]
+      _root_.smul_apply]
     change α (v 0) * (T D) (Matrix.vecTail v) = _
     rw [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.product_apply]
     have hhead : (fun i : Fin 1 => v (e (Fin.castAdd s i))) = fun _ => v 0 := by
