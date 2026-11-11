@@ -99,36 +99,4 @@ theorem ContinuousMultilinearMap.compContinuousLinearMapL_diag_contDiff_of_space
 
 end Smooth
 
-namespace ContinuousMultilinearMap
-
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-  {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
-  {W : Type*} [NormedAddCommGroup W] [NormedSpace 𝕜 W]
-
-noncomputable def compContinuousLinearEquiv (e : V ≃L[𝕜] W) (n : ℕ) :
-    ContinuousMultilinearMap 𝕜 (fun _ : Fin n => W) 𝕜 ≃L[𝕜]
-      ContinuousMultilinearMap 𝕜 (fun _ : Fin n => V) 𝕜 :=
-  ContinuousLinearEquiv.continuousMultilinearMapCongrLeft (F := 𝕜)
-    (E := fun _ : Fin n => V) (E₁ := fun _ : Fin n => W) fun _ => e
-
-@[simp]
-theorem compContinuousLinearEquiv_apply (e : V ≃L[𝕜] W) (n : ℕ)
-    (A : ContinuousMultilinearMap 𝕜 (fun _ : Fin n => W) 𝕜) :
-    compContinuousLinearEquiv e n A =
-      A.compContinuousLinearMap (fun _ : Fin n => e) :=
-  rfl
-
-@[simp]
-theorem compContinuousLinearEquiv_symm_apply (e : V ≃L[𝕜] W) (n : ℕ)
-    (A : ContinuousMultilinearMap 𝕜 (fun _ : Fin n => V) 𝕜) :
-    (compContinuousLinearEquiv e n).symm A =
-      A.compContinuousLinearMap (fun _ : Fin n => e.symm) :=
-  rfl
-
-theorem compContinuousLinearEquiv_symm (e : V ≃L[𝕜] W) (n : ℕ) :
-    (compContinuousLinearEquiv e n).symm = compContinuousLinearEquiv e.symm n :=
-  rfl
-
-end ContinuousMultilinearMap
-
 end Comp
