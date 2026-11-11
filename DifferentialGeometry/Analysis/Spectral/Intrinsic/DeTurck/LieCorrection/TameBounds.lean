@@ -4243,16 +4243,17 @@ theorem lieCorrectionZero_amixHalf_bounds (g₀ g_bg : SmoothRiemannianMetric I 
   obtain ⟨C2b, hC2b_nn, hC2b⟩ := lieCorrectionZero_twoTerm_fn (I := I) (M := M) g₀ 3 2 6 3
   obtain ⟨C2c, hC2c_nn, hC2c⟩ := lieCorrectionZero_twoTerm_fn (I := I) (M := M) g₀ 6 2 4 6
   obtain ⟨C2d, hC2d_nn, hC2d⟩ := lieCorrectionZero_twoTerm_fn (I := I) (M := M) g₀ 4 2 2 4
-  set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr
-  set ΛK0 : ℝ := fr ^ 2 * Λκ0 with hΛK0
-  have hΛK0_nn : 0 ≤ ΛK0 := mul_nonneg (by positivity) hΛκ0_nn
-  set FK0 : ℕ → ℝ := fun q => fr ^ 2 * Fκ0 q with hFK0
-  have hFK0_nn : ∀ q, 0 ≤ FK0 q := fun q => mul_nonneg (by positivity) (hFκ0_nn q)
-  set ΛKb : ℝ := fr ^ 3 * Λκb with hΛKb
-  have hΛKb_nn : 0 ≤ ΛKb := mul_nonneg (by positivity) hΛκb_nn
-  set FKb : ℕ → ℝ := fun q => fr ^ 3 * Fκb q with hFKb
-  have hFKb_nn : ∀ q, 0 ≤ FKb q := fun q => mul_nonneg (by positivity) (hFκb_nn q)
-  set Λ1 : ℝ := Λdt3 * ΛK0 with hΛ1
+  let fr : ℝ := (Module.finrank ℝ E : ℝ)
+  let ΛK0 : ℝ := fr ^ 2 * Λκ0
+  have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
+  have hΛK0_nn : 0 ≤ ΛK0 := mul_nonneg (sq_nonneg fr) hΛκ0_nn
+  let FK0 : ℕ → ℝ := fun q => fr ^ 2 * Fκ0 q
+  have hFK0_nn : ∀ q, 0 ≤ FK0 q := fun q => mul_nonneg (sq_nonneg fr) (hFκ0_nn q)
+  let ΛKb : ℝ := fr ^ 3 * Λκb
+  have hΛKb_nn : 0 ≤ ΛKb := mul_nonneg (pow_nonneg hfr_nn 3) hΛκb_nn
+  let FKb : ℕ → ℝ := fun q => fr ^ 3 * Fκb q
+  have hFKb_nn : ∀ q, 0 ≤ FKb q := fun q => mul_nonneg (pow_nonneg hfr_nn 3) (hFκb_nn q)
+  let Λ1 : ℝ := Λdt3 * ΛK0
   have hΛ1_nn : 0 ≤ Λ1 := mul_nonneg hΛdt3_nn hΛK0_nn
   set F1 : ℕ → ℝ := fun i => ∑ q ∈ Finset.range (i + 1),
     diagonalGridGrowthFactor (E := E) q * (C2a q * (ΛK0 * Fdt3 q + Λdt3 * FK0 q)) with hF1
@@ -4260,7 +4261,7 @@ theorem lieCorrectionZero_amixHalf_bounds (g₀ g_bg : SmoothRiemannianMetric I 
     Finset.sum_nonneg fun q _ => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) q)
       (mul_nonneg (hC2a_nn q) (add_nonneg (mul_nonneg hΛK0_nn (hFdt3_nn q))
         (mul_nonneg hΛdt3_nn (hFK0_nn q))))
-  set Λ2 : ℝ := ΛKb * Λ1 with hΛ2
+  let Λ2 : ℝ := ΛKb * Λ1
   have hΛ2_nn : 0 ≤ Λ2 := mul_nonneg hΛKb_nn hΛ1_nn
   set F2 : ℕ → ℝ := fun i => ∑ q ∈ Finset.range (i + 1),
     diagonalGridGrowthFactor (E := E) q * (C2b q * (Λ1 * FKb q + ΛKb * F1 q)) with hF2
@@ -4268,7 +4269,7 @@ theorem lieCorrectionZero_amixHalf_bounds (g₀ g_bg : SmoothRiemannianMetric I 
     Finset.sum_nonneg fun q _ => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) q)
       (mul_nonneg (hC2b_nn q) (add_nonneg (mul_nonneg hΛ1_nn (hFKb_nn q))
         (mul_nonneg hΛKb_nn (hF1_nn q))))
-  set Λ3 : ℝ := Λdt4 * Λ2 with hΛ3
+  let Λ3 : ℝ := Λdt4 * Λ2
   have hΛ3_nn : 0 ≤ Λ3 := mul_nonneg hΛdt4_nn hΛ2_nn
   set F3 : ℕ → ℝ := fun i => ∑ q ∈ Finset.range (i + 1),
     diagonalGridGrowthFactor (E := E) q * (C2c q * (Λ2 * Fdt4 q + Λdt4 * F2 q)) with hF3

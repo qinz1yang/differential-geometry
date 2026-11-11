@@ -131,7 +131,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
     exact ⟨Φ, subset_closure.trans hUΦ, hΦF⟩
   obtain ⟨G, hG, hGconv⟩ := IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_convergence
     (fun _ : ULift.{uE} (Fin (N + 1)) => A)
-    (fun _ => _root_.Metric.ball_subset_ball (by linarith : ρ / 8 ≤ ρ))
+    (fun _ => _root_.Metric.ball_subset_ball (div_le_self hρ.le (by norm_num) : ρ / 8 ≤ ρ))
     (fun i (z : A) => D.toGlueData.ι i z) hchart
     (fun i => (D.ι_isOpenEmbedding i).injective) U
     (fun x => D.ι_jointly_surjective (x : D.toGlueData.glued))
@@ -151,7 +151,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
     (fun i L hL hLV => hFtarget i L hL
       (hLV.trans (image_mono (preimage_mono hVsubsetW))))
   refine ⟨phi, hphi, D.toGlueData.glued, inferInstance, C, hman, ht2, hsecond, gQ, V, U,
-    D.toGlueData.ι (ULift.up 0) ⟨0, Metric.mem_ball_self (by positivity)⟩,
+    D.toGlueData.ι (ULift.up 0) ⟨0, Metric.mem_ball_self (div_pos hρ (by norm_num))⟩,
     F, G, hV, hVU, hKV hpK, hG.mono (fun _ hk => hk.2), hGconv, ?_⟩
   refine (hPhi.and hcapture).mono ?_
   rintro k ⟨hk, hcap⟩

@@ -73,7 +73,8 @@ lemma abs_chartAtlasPOU_le_one
     [T2Space M] [SigmaCompactSpace M] (α : M) (x : M) :
     |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x| ≤ 1 :=
-  abs_le.mpr ⟨by linarith [chartAtlasPOU_nonneg (I := I) (M := M) α x],
+  abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans
+    (chartAtlasPOU_nonneg (I := I) (M := M) α x),
     chartAtlasPOU_le_one (I := I) (M := M) α x⟩
 
 lemma sqrt_g_inner_gradFun_pou_mul_le
@@ -117,10 +118,10 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
     (ρ := (ρ : M → ℝ)) (u := u) (x := x) hρ_diff hu_diff
   rw [h_grad_eq]
   set gu : TangentSpace I x :=
-    DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x with hgu_def
+    DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x
   set gρ : TangentSpace I x :=
     DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-      ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x with hgρ_def
+      ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x
   set a : TangentSpace I x := ((ρ : M → ℝ)) x • gu
   set b : TangentSpace I x := u x • gρ
   have ha_self_eq : g.inner x a a = ((ρ : M → ℝ) x)^2 * g.inner x gu gu := by
@@ -149,7 +150,6 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
     · exact (g.pos x z hz).le
   have h_a_nn : 0 ≤ g.inner x a a := h_inner_self_nn _
   have h_b_nn : 0 ≤ g.inner x b b := h_inner_self_nn _
-  have h_apb_nn : 0 ≤ g.inner x (a + b) (a + b) := h_inner_self_nn _
   have h_apb_eq : g.inner x (a + b) (a + b) =
       g.inner x a a + 2 * g.inner x a b + g.inner x b b := by
     have h_step : g.inner x (a + b) (a + b) =
@@ -188,19 +188,16 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
   have h_sqrt_a : Real.sqrt (g.inner x a a) =
       |((ρ : M → ℝ)) x| * Real.sqrt (g.inner x gu gu) := by
     rw [ha_self_eq]
-    have hgu_nn : 0 ≤ g.inner x gu gu := h_inner_self_nn _
     rw [Real.sqrt_mul (sq_nonneg _)]
     rw [Real.sqrt_sq_eq_abs]
   have h_sqrt_b : Real.sqrt (g.inner x b b) =
       |u x| * Real.sqrt (g.inner x gρ gρ) := by
     rw [hb_self_eq]
-    have hgρ_nn : 0 ≤ g.inner x gρ gρ := h_inner_self_nn _
     rw [Real.sqrt_mul (sq_nonneg _)]
     rw [Real.sqrt_sq_eq_abs]
   rw [h_sqrt_a, h_sqrt_b]
   have hρ_abs : |((ρ : M → ℝ)) x| ≤ 1 := abs_chartAtlasPOU_le_one (I := I) (M := M) α x
   have hsqrt_gu_nn : 0 ≤ Real.sqrt (g.inner x gu gu) := Real.sqrt_nonneg _
-  have hsqrt_gρ_nn : 0 ≤ Real.sqrt (g.inner x gρ gρ) := Real.sqrt_nonneg _
   have h_term1 : |((ρ : M → ℝ)) x| * Real.sqrt (g.inner x gu gu) ≤
       Real.sqrt (g.inner x gu gu) := by
     calc |((ρ : M → ℝ)) x| * Real.sqrt (g.inner x gu gu)
@@ -214,7 +211,6 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
   have hM := le_max_left (1 : ℝ) K_grad_ρ
   have hM' := le_max_right (1 : ℝ) K_grad_ρ
   set K := max (1 : ℝ) K_grad_ρ
-  have hK_nn : 0 ≤ K := le_trans zero_le_one hM
   have h_step1 : Real.sqrt (g.inner x gu gu) ≤ K * Real.sqrt (g.inner x gu gu) := by
     have := mul_le_mul_of_nonneg_right hM hsqrt_gu_nn
     linarith

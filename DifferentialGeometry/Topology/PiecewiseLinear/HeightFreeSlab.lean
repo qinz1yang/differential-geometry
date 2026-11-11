@@ -64,7 +64,7 @@ theorem exists_convex_slab_cell_of_ne_closedStar
     (isHPolytope_convexHull_of_affineIndependent T (K.indep hT)).inter_preimage
       isHPolytope_Icc ℓ.toLinearMap.toAffineMap
   have hC : IsPLBall 3 C := by
-    have h := isPLBall_convexHull_inter_slab T (K.indep hT) (by simpa [hdim, C] using hcard)
+    have h := isPLBall_convexHull_inter_slab T (K.indep hT) (by simpa only [hdim] using hcard)
       ℓ.toLinearMap.toAffineMap hab hlow hhigh
     convert h using 1
     · exact hdim.symm

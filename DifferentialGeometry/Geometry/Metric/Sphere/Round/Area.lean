@@ -150,13 +150,6 @@ theorem sphereGraphParametrization_injOn (hv : ‖v‖ = 1) (R : E2 ≃ₗᵢ[�
   have hsq : Real.sqrt (1 - ‖y‖ ^ 2) = Real.sqrt (1 - ‖y'‖ ^ 2) := by
     have := congrArg (fun w : E3 => ⟪w, v⟫) hcoe
     simpa only [sphereGraphMap_inner_base hv R y, sphereGraphMap_inner_base hv R y'] using this
-  have hnorm : ‖y‖ = ‖y'‖ := by
-    have hle : ‖y‖ ≤ 1 := le_of_lt (mem_ball_zero_iff.mp hy)
-    have hle' : ‖y'‖ ≤ 1 := le_of_lt (mem_ball_zero_iff.mp hy')
-    have h1 : 1 - ‖y‖ ^ 2 = 1 - ‖y'‖ ^ 2 := by
-      refine (Real.sqrt_inj ?_ ?_).mp hsq <;> nlinarith [norm_nonneg y, norm_nonneg y', hle, hle']
-    have h2 : ‖y‖ ^ 2 = ‖y'‖ ^ 2 := by linarith
-    nlinarith [norm_nonneg y, norm_nonneg y']
   have hR : (R y : E3) = (R y' : E3) := by
     have h4 : (R y : E3) + Real.sqrt (1 - ‖y‖ ^ 2) • v =
         (R y' : E3) + Real.sqrt (1 - ‖y'‖ ^ 2) • v := hcoe
@@ -467,12 +460,12 @@ private theorem sphereGraphParametrization_mem_image (hv : ‖v‖ = 1)
     rw [← hdecomp] at h
     rw [← hynorm] at h
     rw [norm_smul, Real.norm_eq_abs, hv, mul_one, abs_of_pos hx] at h
-    nlinarith [h, hxnorm]
+    simpa only [hxnorm, pow_two, one_mul] using h
   have hlt : ‖y‖ < 1 := by
     have hpos : 0 < ⟪(x : E3), v⟫ ^ 2 := pow_pos hx 2
-    nlinarith [norm_nonneg y]
+    nlinarith only [hsq, hpos, norm_nonneg y]
   have hsqrt : Real.sqrt (1 - ‖y‖ ^ 2) = ⟪(x : E3), v⟫ := by
-    have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith [hsq]
+    have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith only [hsq]
     rw [h1, Real.sqrt_sq hx.le]
   refine ⟨y, mem_ball_zero_iff.mpr hlt, ?_⟩
   refine Subtype.ext ?_
