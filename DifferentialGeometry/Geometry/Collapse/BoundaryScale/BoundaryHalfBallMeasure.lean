@@ -43,6 +43,8 @@ theorem measure_ball_inter_nonnegative_halfspace (μ : Measure E) [Measure.IsAdd
     · rintro ⟨hx, hh⟩
       exact ⟨⟨hx, hh.le⟩, hh.ne'⟩
   rw [← measure_sdiff_null (s := ball (0 : E) r ∩ {x | 0 ≤ ell x}) hker,
-    hd, measure_ball_inter_positive_halfspace μ ell hell r]
+    hd]
+  simpa only [sub_zero] using
+    MeasureTheory.Measure.measure_ball_inter_halfspace μ ell hell 0 r
 
 end DifferentialGeometry.Geometry.Measure

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Analysis
 variable {V H E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup H]
   [Module ℝ H] [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
-theorem surjective_of_rank_le (B : V →ₗ[ℝ] H) (Q : H →ₗ[ℝ] H) (Tm : Submodule ℝ H)
+protected theorem surjective_of_rank_le (B : V →ₗ[ℝ] H) (Q : H →ₗ[ℝ] H) (Tm : Submodule ℝ H)
     [FiniteDimensional ℝ Tm] (hQ : LinearMap.range Q ≤ Tm) (κ : H →ₗ[ℝ] E)
     (hκ : Set.InjOn κ Tm) (hdim : Module.finrank ℝ Tm = Module.finrank ℝ E)
     (hrank : Module.finrank ℝ E ≤ Module.finrank ℝ (LinearMap.range (Q ∘ₗ B))) :
