@@ -87,12 +87,9 @@ instance realProjectiveTautologicalTotalSpaceTopology :
     TopologicalSpace (TotalSpace Real (RealProjectiveTautologicalFiber (A := A))) :=
   TopologicalSpace.induced tautologicalTotalEmbedding inferInstance
 
-theorem tautologicalTotalEmbedding_isInducing :
-    IsInducing (tautologicalTotalEmbedding (A := A)) := IsInducing.induced _
-
 theorem tautologicalTotalEmbedding_continuous :
     Continuous (tautologicalTotalEmbedding (A := A)) :=
-  tautologicalTotalEmbedding_isInducing.continuous
+  (IsInducing.induced (tautologicalTotalEmbedding (A := A))).continuous
 
 theorem tautologicalTotal_proj_continuous :
     Continuous (fun z : TotalSpace Real (RealProjectiveTautologicalFiber (A := A)) => z.1) :=
@@ -177,7 +174,7 @@ def realProjectiveTautologicalTrivialization
       (hs.comp tautologicalTotal_proj_continuous.continuousOn (fun _ h => h))).inner
         tautologicalTotal_vector_continuous.continuousOn
   continuousOn_invFun := by
-    apply tautologicalTotalEmbedding_isInducing.continuousOn_iff.mpr
+    apply (IsInducing.induced (tautologicalTotalEmbedding (A := A))).continuousOn_iff.mpr
     have hsec : ContinuousOn (fun z : RealProjectiveSpace A × Real => (s z.1 : A)) (U ×ˢ univ) :=
       continuous_subtype_val.comp_continuousOn
         (hs.comp continuous_fst.continuousOn (fun _ h => h.1))
@@ -206,7 +203,7 @@ instance realProjectiveTautologicalTrivialization_isLinear
 theorem tautologicalTotal_mk_isInducing (p : RealProjectiveSpace A) :
     IsInducing (TotalSpace.mk p : RealProjectiveTautologicalFiber p →
       TotalSpace Real (RealProjectiveTautologicalFiber (A := A))) := by
-  apply tautologicalTotalEmbedding_isInducing.of_comp_iff.mp
+  apply (IsInducing.induced (tautologicalTotalEmbedding (A := A))).of_comp_iff.mp
   exact (Topology.isInducing_const_prod.mpr IsInducing.subtypeVal)
 
 theorem projectiveQuotient_isLocalHomeomorph :
@@ -323,7 +320,9 @@ noncomputable def realProjectiveTautologicalTotalSpaceHomeomorph :
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := tautologicalTotalEmbedding_continuous.subtype_mk _
-  continuous_invFun := tautologicalTotalEmbedding_isInducing.continuous_iff.mpr continuous_subtype_val
+  continuous_invFun :=
+    (IsInducing.induced (tautologicalTotalEmbedding (A := A))).continuous_iff.mpr
+      continuous_subtype_val
 
 @[simp] theorem realProjectiveTautologicalTotalSpaceHomeomorph_apply
     (z : TotalSpace Real (RealProjectiveTautologicalFiber (A := A))) :

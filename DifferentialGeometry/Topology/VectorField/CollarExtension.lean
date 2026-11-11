@@ -136,11 +136,6 @@ def collarExtension (T : ∀ x : M, TangentSpace I x) (b : M → ℝ) (ρ : ℝ 
     (p : M × ℝ) : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p :=
   (T p.1, (1 - ρ p.2) * b p.1 + ρ p.2)
 
-theorem equivTangentBundleProd_collarExtension (T : ∀ x : M, TangentSpace I x)
-    (b : M → ℝ) (ρ : ℝ → ℝ) (p : M × ℝ) :
-    equivTangentBundleProd I M 𝓘(ℝ, ℝ) ℝ ⟨p, collarExtension T b ρ p⟩ =
-      (⟨p.1, T p.1⟩, ⟨p.2, (1 - ρ p.2) * b p.1 + ρ p.2⟩) := rfl
-
 theorem contMDiff_collarExtension [IsManifold I 1 M] {n : ℕ∞ω}
     {T : ∀ x : M, TangentSpace I x} {b : M → ℝ} {ρ : ℝ → ℝ}
     (hT : ContMDiff I I.tangent n (fun x ↦ (⟨x, T x⟩ : TangentBundle I M)))
