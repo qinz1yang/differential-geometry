@@ -476,7 +476,6 @@ theorem covGrad_step_jointContMDiffOn
   rw [Function.comp_apply,
     covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r sIdx x (φfield (x, t))]
   rw [covGrad_toSection_apply]
-  rfl
 
 end TensorSpectral
 end Parabolic

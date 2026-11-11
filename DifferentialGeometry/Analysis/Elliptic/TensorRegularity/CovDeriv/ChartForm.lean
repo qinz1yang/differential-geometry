@@ -349,7 +349,6 @@ lemma tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
         rw [tensorCovDerivAt_def,
           (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply,
           hXfield']
-        rfl
     _ = chartTensorRSCovariantDerivative (I := I) r s g α
           (fun y : M => S.toSection y) Xfield.toFun b := hagree.symm
     _ = chartTensorRSCovariantDerivative (I := I) r s g α
