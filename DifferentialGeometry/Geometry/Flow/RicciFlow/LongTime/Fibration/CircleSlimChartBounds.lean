@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimFibrePropertiesSlim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedChainRealization
 
 @[expose] public section

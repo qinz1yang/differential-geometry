@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ClosedSequenceDecompositionCertificate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedSequenceDecompositionCertificate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Decomposition.SequenceBindings
 
 @[expose] public section

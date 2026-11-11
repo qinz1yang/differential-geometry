@@ -6209,7 +6209,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedRowsAndCertificate
 public import DifferentialGeometry.Geometry.Collapse.ClosedRowsConsequences
 public import DifferentialGeometry.Geometry.Collapse.ClosedRowsScaleStrategy
 public import DifferentialGeometry.Geometry.Collapse.ClosedRowsSequenceRealization
-public import DifferentialGeometry.Geometry.Collapse.ClosedSequenceDecompositionCertificate
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
@@ -12610,6 +12609,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromFaceDescentAndJunctionRims
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromJunctionRimExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsNumericBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedSequenceDecompositionCertificate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedStaticThresholdsOfRows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedThresholdRowsScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
@@ -13361,6 +13361,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FarBallVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimChartBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimFibrePropertiesSlim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimLocalTrivialityExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ClosedCollapseDecomposition

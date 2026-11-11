@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.CircleSlimFibrePropertiesSlim
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
 
 @[expose] public section
