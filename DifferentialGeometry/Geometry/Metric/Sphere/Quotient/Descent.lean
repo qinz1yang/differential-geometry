@@ -210,8 +210,8 @@ theorem pullback_inner_eval {x : Q} (hx : x ∈ S.baseNeighborhood)
       = roundInner (n := n) (S.toSphere ⟨x, hx⟩)
           (mfderiv (𝓡 n) (𝓡 n) S.toSphere ⟨x, hx⟩ v)
           (mfderiv (𝓡 n) (𝓡 n) S.toSphere ⟨x, hx⟩ w) := by
-  rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-    mfderiv_toSphere_apply, mfderiv_toSphere_apply]
+  simp only [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    mfderiv_toSphere_apply]
   rfl
 
 theorem dproj_sec (hproj : ContMDiff (𝓡 n) (𝓡 n) ∞ proj) (r : S.baseNeighborhood) :
@@ -279,7 +279,7 @@ theorem gm_apply (x : D.Q) (v w : TangentSpace (𝓡 n) x) :
 
 theorem gm_symm (x : D.Q) (v w : TangentSpace (𝓡 n) x) : D.gm x v w = D.gm x w v :=
   by
-    rw [D.gm_apply, D.gm_apply]
+    simp only [D.gm_apply]
     exact (Diffeomorph.pullbackMetric
       ((roundMetric (E := E) (n := n)).restrictOpen (D.sectionAt x).sphereNeighborhood)
       (D.sectionAt x).localSection).symm _ _ _
@@ -356,15 +356,15 @@ theorem gm_locallyEq {x₁ x : D.Q} (hx : x ∈ (D.sectionAt x₁).baseNeighborh
         (D.sectionAt x₁).localSection).inner ⟨x, hx⟩
           (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ v)
           (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ w) := by
-  rw [D.gm_apply,
-    (D.sectionAt x).pullback_inner_eval (D.sectionAt x).mem_baseNeighborhood
-      (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
-        ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩ v)
-      (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
-        ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩ w),
-    (D.sectionAt x₁).pullback_inner_eval hx
-      (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ v)
-      (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ w)]
+  simp only [D.gm_apply]
+  rw [(D.sectionAt x).pullback_inner_eval (D.sectionAt x).mem_baseNeighborhood
+    (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
+      ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩ v)
+    (tangentOpenEquiv (D.sectionAt x).baseNeighborhood
+      ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩ w)]
+  rw [(D.sectionAt x₁).pullback_inner_eval hx
+    (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ v)
+    (tangentOpenEquiv (D.sectionAt x₁).baseNeighborhood ⟨x, hx⟩ w)]
   obtain ⟨γ, hq₁, hd⟩ := D.sections_agree hx
   rw [hd v, hd w, hq₁, roundInner_sphereDiffeo]
 
@@ -408,9 +408,13 @@ theorem gQuot_sectional_one (x : D.Q) (X Y : TangentSpace (𝓡 n) x) :
     metricRm04StandardAt (I := 𝓡 n) D.gQuot x X Y Y X =
       D.gQuot.inner x X X * D.gQuot.inner x Y Y
         - D.gQuot.inner x X Y * D.gQuot.inner x X Y := by
+  have : IsManifold (𝓡 n) 1 D.Q := inferInstance
   have : NeZero (finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
     rw [finrank_euclideanSpace_fin]; infer_instance
   set S := D.sectionAt x with hS
+  have : IsManifold (𝓡 n) 1 ↥S.baseNeighborhood := inferInstance
+  have : IsManifold (𝓡 n) 1 ↥S.sphereNeighborhood := inferInstance
+  have : IsManifold (𝓡 n) 1 (sphere (0 : E) 1) := inferInstance
   let xW : S.baseNeighborhood := ⟨x, S.mem_baseNeighborhood⟩
   let XW : TangentSpace (𝓡 n) xW := tangentOpenEquiv S.baseNeighborhood xW X
   let YW : TangentSpace (𝓡 n) xW := tangentOpenEquiv S.baseNeighborhood xW Y
@@ -478,15 +482,13 @@ theorem gQuot_sectional_one (x : D.Q) (X Y : TangentSpace (𝓡 n) x) :
       (tangentOpenEquiv S.baseNeighborhood xW v)
       (tangentOpenEquiv S.baseNeighborhood xW w)).symm.trans
         ((D.gm_apply x v w).symm.trans (D.gQuot_inner x v w).symm)
-  exact hB.trans ((congrArg
-    (fun g : SmoothRiemannianMetric (𝓡 n) S.baseNeighborhood =>
-      metricRm04StandardAt (I := 𝓡 n) g xW XW YW YW XW) hmetric).trans
-    (hC.trans ((roundMetric_sec_value (S.toSphere xW)
-      (mfderiv (𝓡 n) (𝓡 n) S.toSphere xW XW)
-      (mfderiv (𝓡 n) (𝓡 n) S.toSphere xW YW)).trans
-      (congrArg₂ (fun a b : ℝ => a - b)
-        (congrArg₂ (fun a b : ℝ => a * b) (hbridge X X) (hbridge Y Y))
-        (congrArg (fun a : ℝ => a * a) (hbridge X Y))))))
+  rw [hmetric] at hB
+  exact hB.trans (hC.trans ((roundMetric_sec_value (S.toSphere xW)
+    (mfderiv (𝓡 n) (𝓡 n) S.toSphere xW XW)
+    (mfderiv (𝓡 n) (𝓡 n) S.toSphere xW YW)).trans
+    (congrArg₂ (fun a b : ℝ => a - b)
+      (congrArg₂ (fun a b : ℝ => a * b) (hbridge X X) (hbridge Y Y))
+      (congrArg (fun a : ℝ => a * a) (hbridge X Y)))))
 
 theorem gQuot_constPosSec :
     ∃ c : ℝ, 0 < c ∧ ∀ (x : D.Q) (X Y : TangentSpace (𝓡 n) x),

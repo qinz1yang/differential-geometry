@@ -41,30 +41,30 @@ theorem capCos_gt_of_lt {s : ℝ} (hs : 0 ≤ s) (hs' : s < 13 / 10) : 2 / 5 < c
   have h := capCos_lt_capCos hs hs'
   have h2 : capCos (13 / 10) = 231 / 569 := by norm_num [capCos]
   rw [h2] at h
-  linarith
+  linarith only [h]
 
 theorem zoneHeight_mem {s t : ℝ} (hs : 0 ≤ s) (hs' : s < 13 / 10) (ht : -1 / 4 < t)
     (ht' : t < 5 / 4) : 3 / 10 < zoneHeight s t ∧ zoneHeight s t < 37 / 10 := by
   have hq := capCos_gt_of_lt hs hs'
   have hq1 := capCos_le_one s
-  have habs : |s| < 2 := by rw [abs_of_nonneg hs]; linarith
+  have habs : |s| < 2 := by rw [abs_of_nonneg hs]; linarith only [hs']
   have h1 := zoneHeight_lt habs ht
   have h2 := zoneHeight_lt habs ht'
   rw [zoneHeight_of_le (s := s) (t := -1 / 4) (by norm_num)] at h1
   rw [zoneHeight_of_ge (s := s) (t := 5 / 4) (by norm_num)] at h2
-  constructor <;> nlinarith
+  constructor <;> nlinarith only [h1, h2, hq, hq1, habs]
 
 theorem zoneRatio_pos (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {s u : ℝ} (hs : 0 ≤ s) (hs' : s < 13 / 10)
     (hu : 3 / 10 < u) (hu' : u < 37 / 10) : 0 < zoneRatio ε s u := by
   have hq := capCos_gt_of_lt hs hs'
   have hq1 := capCos_le_one s
-  have hq0 : 0 < capCos s := by linarith
+  have hq0 : 0 < capCos s := by linarith only [hq]
   have h1 : 1 / 4 ≤ 1 + (u / capCos s - 1) := by
     rw [add_sub_cancel, le_div_iff₀ hq0]
-    nlinarith
+    nlinarith only [hu, hq1]
   have h2 : 1 / 4 ≤ 1 + ((4 - u) / capCos s - 1) := by
     rw [add_sub_cancel, le_div_iff₀ hq0]
-    nlinarith
+    nlinarith only [hu', hq1]
   exact mul_pos (neckRatio_pos hε hε' h1) (neckRatio_pos hε hε' h2)
 
 theorem norm_zoneChartMap_fst (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) {y : ModelSpace}
@@ -82,7 +82,7 @@ theorem zoneChartMap_injOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
   have hU' := zoneHeight_mem (norm_nonneg y'.1) hy'.1 hy'.2.1 hy'.2.2
   rw [zoneChartMap_apply, zoneChartMap_apply, Prod.mk.injEq] at h
   obtain ⟨hw, hv⟩ := h
-  have hu : zoneHeight ‖y.1‖ y.2 = zoneHeight ‖y'.1‖ y'.2 := by linarith
+  have hu : zoneHeight ‖y.1‖ y.2 = zoneHeight ‖y'.1‖ y'.2 := by linarith only [hv]
   have hrad : zoneRadius ε ‖y.1‖ (zoneHeight ‖y.1‖ y.2) =
       zoneRadius ε ‖y'.1‖ (zoneHeight ‖y.1‖ y.2) := by
     have := congrArg norm hw
@@ -92,17 +92,17 @@ theorem zoneChartMap_injOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
     rw [zoneRadius, zoneRadius, mul_comm, this, mul_comm]
   have hs : ‖y.1‖ = ‖y'.1‖ := by
     rcases lt_trichotomy ‖y.1‖ ‖y'.1‖ with hlt | heq | hgt
-    · exact absurd hrad (zoneRadius_lt hε hε' (norm_nonneg _) hlt (by linarith [hy'.1])
-        (by linarith [hU.1]) (by linarith [hU.2])).ne
+    · exact absurd hrad (zoneRadius_lt hε hε' (norm_nonneg _) hlt (by linarith only [hy'.1])
+        (by linarith only [hU.1]) (by linarith only [hU.2])).ne
     · exact heq
-    · exact absurd hrad (zoneRadius_lt hε hε' (norm_nonneg _) hgt (by linarith [hy.1])
-        (by linarith [hU.1]) (by linarith [hU.2])).ne'
+    · exact absurd hrad (zoneRadius_lt hε hε' (norm_nonneg _) hgt (by linarith only [hy.1])
+        (by linarith only [hU.1]) (by linarith only [hU.2])).ne'
   rw [← hu, ← hs] at hw
   have hz : y.1 = y'.1 :=
     smul_right_injective _ (zoneRatio_pos hε hε' (norm_nonneg _) hy.1 hU.1 hU.2).ne' hw
   rw [hs] at hu
   have ht : y.2 = y'.2 :=
-    (zoneHeight_strictMono (s := ‖y'.1‖) (by rw [abs_of_nonneg (norm_nonneg _)]; linarith [hy'.1])
+    (zoneHeight_strictMono (s := ‖y'.1‖) (by rw [abs_of_nonneg (norm_nonneg _)]; linarith only [hy'.1])
       ).injective hu
   exact Prod.ext hz ht
 
@@ -122,25 +122,25 @@ theorem contDiff_zoneLift : ContDiff ℝ ∞ zoneLift := by
 theorem contDiffAt_zoneRatioSq (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {σ u : ℝ} (hσ : 0 ≤ σ)
     (hσ' : σ < 4) (hu : 3 / 10 < u) (hu' : u < 37 / 10) :
     ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => zoneRatioSq ε p.1 p.2) (σ, u) := by
-  have hq0 : 0 < capCosSq σ := div_pos (by linarith) (by linarith)
+  have hq0 : 0 < capCosSq σ := div_pos (by linarith only [hσ']) (by linarith only [hσ])
   have hq1 : capCosSq σ ≤ 1 := by
-    rw [capCosSq, div_le_one (by linarith)]
-    linarith
-  have hσ4 : σ ≠ -4 := by intro h; linarith
+    rw [capCosSq, div_le_one (by linarith only [hσ])]
+    linarith only [hσ]
+  have hσ4 : σ ≠ -4 := by intro h; linarith only [hσ, h]
   have hq : ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => capCosSq p.1) (σ, u) :=
     ContDiffAt.comp (g := capCosSq) (σ, u) (contDiffAt_capCosSq hσ4) contDiffAt_fst
   have hτ1 : ε / 4 < 1 + (u / capCosSq σ - 1) := by
     rw [add_sub_cancel]
     have : u ≤ u / capCosSq σ := by
       rw [le_div_iff₀ hq0]
-      nlinarith
-    linarith
+      nlinarith only [hq1, hu]
+    linarith only [this, hε', hu]
   have hτ2 : ε / 4 < 1 + ((4 - u) / capCosSq σ - 1) := by
     rw [add_sub_cancel]
     have : 4 - u ≤ (4 - u) / capCosSq σ := by
       rw [le_div_iff₀ hq0]
-      nlinarith
-    linarith
+      nlinarith only [hq1, hu']
+    linarith only [this, hε', hu']
   have hin1 : ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => (p.1, p.2 / capCosSq p.1 - 1)) (σ, u) :=
     contDiffAt_fst.prodMk ((contDiffAt_snd.fun_div hq hq0.ne').sub contDiffAt_const)
   have hin2 : ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => (p.1, (4 - p.2) / capCosSq p.1 - 1)) (σ, u) :=
@@ -211,7 +211,7 @@ theorem exists_hasDerivAt_zoneRatio (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {z : Mo
     have ht0 : 0 < t := by linarith [ht.1]
     have hts : 0 < t * s := mul_pos ht0 hspos
     rw [norm_smul, Real.norm_of_nonneg ht0.le, ← hs, mul_pow, ← mul_pow,
-      zoneRatioSq_sq hts.le, ← hg (t * s) hts (by nlinarith [ht.2]), zoneRadius]
+      zoneRatioSq_sq hts.le, ← hg (t * s) hts (by nlinarith only [ht.2, hz', ht0, hspos]), zoneRadius]
     field_simp
   have hline : HasDerivAt (fun t : ℝ => t * s) s 1 := by
     simpa using (hasDerivAt_id (1 : ℝ)).mul_const s
