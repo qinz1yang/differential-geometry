@@ -73,6 +73,7 @@ public import DifferentialGeometry.Analysis.Calculus.BoundedDerivative
 public import DifferentialGeometry.Analysis.Calculus.BumpFunction.Gluing
 public import DifferentialGeometry.Analysis.Calculus.BumpFunction.TwoCenter
 public import DifferentialGeometry.Analysis.Calculus.BumpPerturbation
+public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 public import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.AdditiveCost
 public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.BlockMinimizer
@@ -9997,6 +9998,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Coef
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CovariantDerivative
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CurvatureFromJet
@@ -10005,6 +10007,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.JetB
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.NormalCoordinateSecondJet
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ProductCurvature
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.RicciHessianConvergence
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian

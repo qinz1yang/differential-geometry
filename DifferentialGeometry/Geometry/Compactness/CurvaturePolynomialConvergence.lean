@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 
 @[expose] public section
 
@@ -45,7 +46,8 @@ theorem mapCInfConvergence_polynomial_eval {W : Set E} (hW : IsOpen W)
   | C c =>
     simpa only [MvPolynomial.eval_C] using (mapCInfConvergence_const (fun _ : E => c) (U := W))
   | add P Q hP hQ =>
-    have hh := mapCInfConvergence_scalar_binopOn hW (fun z => z.1 + z.2)
+    have hh := DifferentialGeometry.Analysis.Calculus.mapCInfConvergence_scalar_binopOn hW
+      (fun z => z.1 + z.2)
       (contDiff_fst.add contDiff_snd) hP hQ
       (fun n => polynomial_eval_contDiffOn (hv n) P)
       (polynomial_eval_contDiffOn hv₀ P)
@@ -53,7 +55,8 @@ theorem mapCInfConvergence_polynomial_eval {W : Set E} (hW : IsOpen W)
       (polynomial_eval_contDiffOn hv₀ Q)
     simpa only [map_add] using hh
   | mul_X P i hP =>
-    have hh := mapCInfConvergence_scalar_binopOn hW (fun z => z.1 * z.2)
+    have hh := DifferentialGeometry.Analysis.Calculus.mapCInfConvergence_scalar_binopOn hW
+      (fun z => z.1 * z.2)
       (contDiff_fst.mul contDiff_snd) hP (h i)
       (fun n => polynomial_eval_contDiffOn (hv n) P)
       (polynomial_eval_contDiffOn hv₀ P) (fun n => hv n i) (hv₀ i)

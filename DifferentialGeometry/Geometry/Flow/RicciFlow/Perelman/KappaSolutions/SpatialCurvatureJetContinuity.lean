@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Coor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 
 @[expose] public section
 
@@ -127,7 +128,8 @@ private theorem mapCInfConvergence_chartRmComponent_of_gram
   have hGc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
     (chartGramOnE_contDiffOn (I := I) m p (slots 3) l).mono hWt
   have hp (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    mapCInfConvergence_scalar_binopOn hW (fun z : ℝ × ℝ => z.1 * z.2)
+    DifferentialGeometry.Analysis.Calculus.mapCInfConvergence_scalar_binopOn hW
+      (fun z : ℝ × ℝ => z.1 * z.2)
       (contDiff_fst.mul contDiff_snd) (hR l) (hgram (slots 3) l)
       (fun n => hRc (g n) l) (hRc g₀ l) (fun n => hGc (g n) l) (hGc g₀ l)
   have hsum := mapCInfConvergence_sumOn hW Finset.univ hp

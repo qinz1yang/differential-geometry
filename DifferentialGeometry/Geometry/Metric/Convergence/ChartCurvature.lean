@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 
 @[expose] public section
 
@@ -154,7 +155,7 @@ theorem mapCInfConvergence_chartRmComponent_of_gram
   have hGc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
     (chartGramOnE_contDiffOn (I := I) m p (slots 3) l).mono hWt
   have hp (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.mapCInfConvergence_scalar_binopOn
+    DifferentialGeometry.Analysis.Calculus.mapCInfConvergence_scalar_binopOn
       hW (fun z : ℝ × ℝ => z.1 * z.2)
       (contDiff_fst.mul contDiff_snd) (hR l) (hgram (slots 3) l)
       (fun n => hRc (g n) l) (hRc g₀ l) (fun n => hGc (g n) l) (hGc g₀ l)

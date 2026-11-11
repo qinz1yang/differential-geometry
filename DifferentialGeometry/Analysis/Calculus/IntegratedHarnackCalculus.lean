@@ -17,60 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter MeasureTheory Set
 open scoped _root_.Topology Interval
 
-theorem compensated_monotoneOn_of_pointwise_of_uniform_bound
-    {a b : ℝ} (scalar energy : ℕ → ℝ → ℝ) (scalarLimit energyLimit : ℝ → ℝ)
-    (B : ℝ)
-    (henergy : ∀ i, ContinuousOn (energy i) (Icc a b))
-    (hbound : ∀ i, ∀ t ∈ Icc a b, ‖energy i t‖ ≤ B)
-    (hscalar : ∀ t ∈ Icc a b,
-      Tendsto (fun i => scalar i t) atTop (𝓝 (scalarLimit t)))
-    (hlimit : ∀ t ∈ Icc a b,
-      Tendsto (fun i => energy i t) atTop (𝓝 (energyLimit t)))
-    (hmono : ∀ i, MonotoneOn
-      (fun t => scalar i t + (1 / 2 : ℝ) * ∫ s in a..t, energy i s) (Icc a b)) :
-    MonotoneOn
-      (fun t => scalarLimit t + (1 / 2 : ℝ) * ∫ s in a..t, energyLimit s)
-      (Icc a b) := by
-  apply monotoneOn_of_frequently_monotoneOn_of_tendsto (l := (atTop : Filter ℕ))
-    (Eventually.of_forall hmono).frequently
-  intro t ht
-  have hsub : Ι a t ⊆ Icc a b := by
-    rw [uIoc_of_le ht.1]
-    intro s hs
-    exact ⟨hs.1.le, hs.2.trans ht.2⟩
-  have hintegral : Tendsto (fun i => ∫ s in a..t, energy i s)
-      atTop (𝓝 (∫ s in a..t, energyLimit s)) := by
-    apply intervalIntegral.tendsto_integral_filter_of_dominated_convergence
-      (fun _ => B)
-    · exact Eventually.of_forall (fun i =>
-        ((henergy i).mono hsub).aestronglyMeasurable measurableSet_uIoc)
-    · exact Eventually.of_forall (fun i =>
-        ae_of_all volume (fun s hs => hbound i s (hsub hs)))
-    · exact intervalIntegrable_const
-    · exact ae_of_all volume (fun s hs => hlimit s (hsub hs))
-  exact (hscalar t ht).add (hintegral.const_mul (1 / 2 : ℝ))
-
-theorem nonnegative_compensated_derivative_on_closed_interval
-    {a b t d : ℝ} (hab : a < b) (ht : t ∈ Icc a b)
-    (scalar energy : ℝ → ℝ)
-    (hscalar : HasDerivWithinAt scalar d (Icc a b) t)
-    (henergy : ContinuousOn energy (Icc a b))
-    (hmono : MonotoneOn
-      (fun s => scalar s + (1 / 2 : ℝ) * ∫ u in a..s, energy u) (Icc a b)) :
-    0 ≤ d + (1 / 2 : ℝ) * energy t := by
-  let _ : Fact (t ∈ Icc a b) := ⟨ht⟩
-  have hint : IntervalIntegrable energy volume a t :=
-    (henergy.mono (uIcc_subset_Icc ⟨le_rfl, hab.le⟩ ht)).intervalIntegrable
-  have hderiv : HasDerivWithinAt (fun s => ∫ u in a..s, energy u)
-      (energy t) (Icc a b) t :=
-    intervalIntegral.integral_hasDerivWithinAt_right hint
-      (henergy.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t)
-      (henergy t ht)
-  have htotal := hscalar.add (hderiv.const_mul (1 / 2 : ℝ))
-  have hacc : AccPt t (𝓟 (Icc a b)) :=
-    uniqueDiffWithinAt_iff_accPt.mp (uniqueDiffOn_Icc hab t ht)
-  exact HasDerivWithinAt.nonneg_of_monotoneOn hacc htotal hmono
-
 theorem terminal_harnack_of_endpoint_differences
     (spatial temporal energy : ℝ → ℝ) {tau ds dt e : ℝ}
     (hspace : HasDerivAt spatial ds 0)
@@ -162,5 +108,66 @@ theorem short_diagonal_average_tendsto
   simpa only [sub_sub_cancel, abs_of_pos hh.1] using hbound
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Analysis
+
+open Filter MeasureTheory Set
+open scoped _root_.Topology Interval
+
+theorem monotoneOn_compensated_of_tendsto
+    {a b : ℝ} (scalar energy : ℕ → ℝ → ℝ) (scalarLimit energyLimit : ℝ → ℝ)
+    (B : ℝ)
+    (henergy : ∀ i, ContinuousOn (energy i) (Icc a b))
+    (hbound : ∀ i, ∀ t ∈ Icc a b, ‖energy i t‖ ≤ B)
+    (hscalar : ∀ t ∈ Icc a b,
+      Tendsto (fun i => scalar i t) atTop (𝓝 (scalarLimit t)))
+    (hlimit : ∀ t ∈ Icc a b,
+      Tendsto (fun i => energy i t) atTop (𝓝 (energyLimit t)))
+    (hmono : ∀ i, MonotoneOn
+      (fun t => scalar i t + (1 / 2 : ℝ) * ∫ s in a..t, energy i s) (Icc a b)) :
+    MonotoneOn
+      (fun t => scalarLimit t + (1 / 2 : ℝ) * ∫ s in a..t, energyLimit s)
+      (Icc a b) := by
+  apply monotoneOn_of_frequently_monotoneOn_of_tendsto (l := (atTop : Filter ℕ))
+    (Eventually.of_forall hmono).frequently
+  intro t ht
+  have hsub : Ι a t ⊆ Icc a b := by
+    rw [uIoc_of_le ht.1]
+    intro s hs
+    exact ⟨hs.1.le, hs.2.trans ht.2⟩
+  have hintegral : Tendsto (fun i => ∫ s in a..t, energy i s)
+      atTop (𝓝 (∫ s in a..t, energyLimit s)) := by
+    apply intervalIntegral.tendsto_integral_filter_of_dominated_convergence
+      (fun _ => B)
+    · exact Eventually.of_forall (fun i =>
+        ((henergy i).mono hsub).aestronglyMeasurable measurableSet_uIoc)
+    · exact Eventually.of_forall (fun i =>
+        ae_of_all volume (fun s hs => hbound i s (hsub hs)))
+    · exact intervalIntegrable_const
+    · exact ae_of_all volume (fun s hs => hlimit s (hsub hs))
+  exact (hscalar t ht).add (hintegral.const_mul (1 / 2 : ℝ))
+
+theorem nonneg_deriv_add_half_energy_of_monotone_compensated
+    {a b t d : ℝ} (hab : a < b) (ht : t ∈ Icc a b)
+    (scalar energy : ℝ → ℝ)
+    (hscalar : HasDerivWithinAt scalar d (Icc a b) t)
+    (henergy : ContinuousOn energy (Icc a b))
+    (hmono : MonotoneOn
+      (fun s => scalar s + (1 / 2 : ℝ) * ∫ u in a..s, energy u) (Icc a b)) :
+    0 ≤ d + (1 / 2 : ℝ) * energy t := by
+  let _ : Fact (t ∈ Icc a b) := ⟨ht⟩
+  have hint : IntervalIntegrable energy volume a t :=
+    (henergy.mono (uIcc_subset_Icc ⟨le_rfl, hab.le⟩ ht)).intervalIntegrable
+  have hderiv : HasDerivWithinAt (fun s => ∫ u in a..s, energy u)
+      (energy t) (Icc a b) t :=
+    intervalIntegral.integral_hasDerivWithinAt_right hint
+      (henergy.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t)
+      (henergy t ht)
+  have htotal := hscalar.add (hderiv.const_mul (1 / 2 : ℝ))
+  have hacc : AccPt t (𝓟 (Icc a b)) :=
+    uniqueDiffWithinAt_iff_accPt.mp (uniqueDiffOn_Icc hab t ht)
+  exact HasDerivWithinAt.nonneg_of_monotoneOn hacc htotal hmono
+
+end DifferentialGeometry.Analysis
 
 end
