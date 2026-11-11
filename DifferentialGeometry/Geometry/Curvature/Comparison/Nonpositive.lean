@@ -28,7 +28,7 @@ theorem inner_riemannOp_le_zero_of_hasConstantSectionalCurvature_nonpos
     (hg : HasConstantSectionalCurvature g κ) (hκ : κ ≤ 0) (x : M)
     (v Y : TangentSpace I x) :
     g.inner x (riemannOp (leviCivitaConnection g) x v Y Y) v ≤ 0 := by
-  have h := riemannOp_eq_smul_of_hasConstantSectionalCurvature hg x v Y Y
+  rw [riemannOp_eq_smul_of_hasConstantSectionalCurvature hg x v Y Y]
   simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
   rw [g.symm x Y v]
   have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v Y
