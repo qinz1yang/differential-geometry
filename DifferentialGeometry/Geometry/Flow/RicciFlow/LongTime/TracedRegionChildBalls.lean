@@ -93,7 +93,8 @@ theorem children_at_parent_time {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hsec', hvol'⟩ := child_ball s u x z hr hθ hθ2 hz hsec hvol
   have hθr : θ * r ≤ r := mul_le_of_le_one_left hr.le (by linarith)
   have hsq : (θ * r) ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ (by positivity) hθr 2
-  have hwin : (u : ℝ) - Λ * r ^ 2 ≤ (u : ℝ) - Λ * (θ * r) ^ 2 := by nlinarith
+  have hwin : (u : ℝ) - Λ * r ^ 2 ≤ (u : ℝ) - Λ * (θ * r) ^ 2 :=
+    sub_le_sub_left (mul_le_mul_of_nonneg_left hsq hΛ) (u : ℝ)
   have hfloor : θ * Hp.parameters.neckRadius (u : ℝ) ≤ θ * r :=
     mul_le_mul_of_nonneg_left hneck.le hθ.le
   exact IH u z (θ * r) le_rfl hwin hfloor le_rfl hreg (hθr.trans hrb) hsec' hvol'

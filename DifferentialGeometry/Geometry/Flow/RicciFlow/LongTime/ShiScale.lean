@@ -79,19 +79,21 @@ theorem sqrt_normSq0S_ricci_le_of_quad (g : SmoothRiemannianMetric (𝓡 3) X)
     (hq : ∀ V : TangentSpace (𝓡 3) x, |ricciTensor g x V V| ≤ c * g.inner x V V) :
     Real.sqrt (normSq0S g x 2 (metricRicci g x)) ≤ 3 * c := by
   classical
+  let V := TangentSpace (𝓡 3) x
+  let n := Module.finrank ℝ V
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := 𝓡 3) g x
-  have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := finrank_euclideanSpace_fin
+  have hdim : n = 3 := finrank_euclideanSpace_fin
   have hinv : MetricInverseInBasis (I := 𝓡 3) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)))) := by
+      (identityInvMetric (Idx := Fin n)) := by
     intro i j
     constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
   let : Bundle.RiemannianBundle (TangentSpace (𝓡 3) : X → Type _) := ⟨g.toRiemannianMetric⟩
-  let : NormedAddCommGroup (TangentSpace (𝓡 3) x) :=
+  let : NormedAddCommGroup V :=
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
       (E := fun y : X => TangentSpace (𝓡 3) y) x
-  let : InnerProductSpace ℝ (TangentSpace (𝓡 3) x) :=
+  let : InnerProductSpace ℝ V :=
     Bundle.instInnerProductSpaceReal (E := fun y : X => TangentSpace (𝓡 3) y) x
-  have hinner : ∀ u v : TangentSpace (𝓡 3) x, (inner ℝ u v : ℝ) = g.inner x u v :=
+  have hinner : ∀ u v : V, (inner ℝ u v : ℝ) = g.inner x u v :=
     fun _ _ => rfl
   have hon : Orthonormal ℝ (fun i => basis i) := by
     rw [orthonormal_iff_ite]
@@ -99,20 +101,20 @@ theorem sqrt_normSq0S_ricci_le_of_quad (g : SmoothRiemannianMetric (𝓡 3) X)
     rw [hinner]
     exact hON i j
   have hsp : ⊤ ≤ Submodule.span ℝ (Set.range basis) := le_of_eq basis.span_eq.symm
-  let ob : OrthonormalBasis (Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x))) ℝ
-      (TangentSpace (𝓡 3) x) := OrthonormalBasis.mk hon hsp
-  have hob : (⇑ob : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) → TangentSpace (𝓡 3) x) = basis :=
+  let ob : OrthonormalBasis (Fin n) ℝ
+      V := OrthonormalBasis.mk hon hsp
+  have hob : (⇑ob : Fin n → V) = basis :=
     OrthonormalBasis.coe_mk hon hsp
-  let B : LinearMap.BilinForm ℝ (TangentSpace (𝓡 3) x) := (ricciTensor g x).toBilinForm
+  let B : LinearMap.BilinForm ℝ V := (ricciTensor g x).toBilinForm
   have hBs : LinearMap.BilinForm.IsSymm B := by
     refine ⟨fun v w => ?_⟩
     simp only [B, ContinuousLinearMap.toBilinForm_apply]
     exact ricciTensor_symm g x v w
-  have hqB : ∀ v : TangentSpace (𝓡 3) x, |B v v| ≤ c * inner ℝ v v := by
+  have hqB : ∀ v : V, |B v v| ≤ c * inner ℝ v v := by
     intro v
     simpa only [B, hinner, ContinuousLinearMap.toBilinForm_apply] using hq v
   have hsum := LinearMap.BilinForm.sum_sq_le_card_sq_of_quadratic_bound B hBs hc hqB ob
-  have hcomp : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+  have hcomp : ∀ slots : Fin 2 → Fin n,
       component0S basis (metricRicci g x) slots =
         ricciTensor g x (basis (slots 0)) (basis (slots 1)) := by
     intro slots
@@ -122,36 +124,36 @@ theorem sqrt_normSq0S_ricci_le_of_quad (g : SmoothRiemannianMetric (𝓡 3) X)
     rw [e1]
     change metricRicciAt (I := 𝓡 3) g x (vec2 (basis (slots 0)) (basis (slots 1))) = _
     rw [metricRicciAt_apply_eq_ricciTensor]
-  have hdouble : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+  have hdouble : (∑ slots : Fin 2 → Fin n,
         (component0S basis (metricRicci g x) slots) ^ 2) =
       ∑ i, ∑ j, (B (basis i) (basis j)) ^ 2 := by
     simp_rw [hcomp]
     rw [show (∑ i, ∑ j, (B (basis i) (basis j)) ^ 2) =
-        ∑ p : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) ×
-            Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+        ∑ p : Fin n ×
+            Fin n,
           (B (basis p.1)) (basis p.2) ^ 2 from
-      (Fintype.sum_prod_type (fun p : Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) ×
-          Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)) =>
+      (Fintype.sum_prod_type (fun p : Fin n ×
+          Fin n =>
         (B (basis p.1)) (basis p.2) ^ 2)).symm]
-    refine Fintype.sum_equiv (finTwoArrowEquiv (Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)))) _ _ ?_
+    refine Fintype.sum_equiv (finTwoArrowEquiv (Fin n)) _ _ ?_
     intro slots
     simp only [B, ContinuousLinearMap.toBilinForm_apply]
     rfl
-  have hcompSum : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+  have hcompSum : (∑ slots : Fin 2 → Fin n,
         (component0S basis (metricRicci g x) slots) ^ 2) ≤
-      ((Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c) ^ 2 := by
+      ((n : ℝ) * c) ^ 2 := by
     rw [hdouble]
     simpa only [hob, B, ContinuousLinearMap.toBilinForm_apply] using hsum
-  have hcard : (Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) = 3 := by
+  have hcard : (n : ℝ) = 3 := by
     rw [hdim]; norm_num
-  have hbound : Real.sqrt (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+  have hbound : Real.sqrt (∑ slots : Fin 2 → Fin n,
         (component0S basis (metricRicci g x) slots) ^ 2) ≤ 3 * c := by
     calc
-      Real.sqrt (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),
+      Real.sqrt (∑ slots : Fin 2 → Fin n,
           (component0S basis (metricRicci g x) slots) ^ 2)
-          ≤ Real.sqrt (((Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c) ^ 2) :=
+          ≤ Real.sqrt (((n : ℝ) * c) ^ 2) :=
             Real.sqrt_le_sqrt hcompSum
-      _ = (Module.finrank ℝ (TangentSpace (𝓡 3) x) : ℝ) * c :=
+      _ = (n : ℝ) * c :=
             Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) hc)
       _ = 3 * c := by rw [hcard]
   rw [normSq0S_identity_eq_sum_sq (I := 𝓡 3) g x 2 basis hinv (metricRicci g x)]
@@ -162,17 +164,21 @@ theorem sqrt_normSq0S_rm_le_of_defect (g : SmoothRiemannianMetric (𝓡 3) X)
     (hdef : ∀ V : TangentSpace (𝓡 3) x,
       |2 * t * ricciTensor g x V V + g.inner x V V| ≤ η * g.inner x V V) :
     Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ 189 / t := by
-  have hq : ∀ V : TangentSpace (𝓡 3) x, |ricciTensor g x V V| ≤ (1 / t) * g.inner x V V := by
+  let T := TangentSpace (𝓡 3) x
+  have hq : ∀ V : T, |ricciTensor g x V V| ≤ (1 / t) * g.inner x V V := by
     intro V
     have h1 := hdef V
     have hg : 0 ≤ g.inner x V V := metric_inner_self_nonneg _ _ _
     have h2 : |2 * t * ricciTensor g x V V| ≤ 2 * g.inner x V V := by
-      have := abs_sub_abs_le_abs_sub (2 * t * ricciTensor g x V V) (-(g.inner x V V))
-      rw [abs_neg, abs_of_nonneg hg] at this
-      have h3 : |2 * t * ricciTensor g x V V - -g.inner x V V| =
+      have htri : |2 * t * ricciTensor g x V V| - g.inner x V V ≤
           |2 * t * ricciTensor g x V V + g.inner x V V| := by
-        rw [sub_neg_eq_add]
-      nlinarith [h1, h3]
+        have h := abs_sub_abs_le_abs_sub
+          (2 * t * ricciTensor g x V V) (-(g.inner x V V))
+        rw [abs_neg, abs_of_nonneg hg, sub_neg_eq_add] at h
+        exact h
+      have hcoef : η * g.inner x V V ≤ g.inner x V V := by
+        simpa using mul_le_of_le_one_left hg hη
+      linarith [h1, htri, hcoef]
     rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * t)] at h2
     rw [show 1 / t * g.inner x V V = g.inner x V V / t by ring, le_div_iff₀ ht]
     nlinarith [h2]

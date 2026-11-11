@@ -64,6 +64,8 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
     have hpos : 0 < (α s)⁻¹ := inv_pos.mpr hα0
     linarith
   have hspos : 0 < s := hstart.trans_le hs
+  let gs : SmoothRiemannianMetric (𝓡 3) (postStage F.observation s).Carrier :=
+    scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)
   refine ⟨hαhalf, ?_⟩
   let U : TopologicalSpace.Opens Hold.Carrier :=
     ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α s)⁻¹), isOpen_riemannianBallOf Hold _⟩
@@ -75,25 +77,27 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
     exact congrArg Subtype.val this
   have hlow : ∀ p ∈ (U : Set Hold.Carrier), ∀ w : TangentSpace (𝓡 3) p,
       (1 - α s) * Hold.metric.inner p w w ≤
-        (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)).inner (mold s hs p)
+        (gs).inner (mold s hs p)
           (mfderiv (𝓡 3) (𝓡 3) (mold s hs) p w) (mfderiv (𝓡 3) (𝓡 3) (mold s hs) p w) := by
     intro p hp w
     have h0 := hck s hs 0 (Nat.zero_le _) p hp
     have := pullback_inner_ge_of_ckErr Hold (postMetric F.observation s) s⁻¹ (mold s hs) p h0 w
-    simpa using this
+    exact this
   have hup : ∀ p ∈ (U : Set Hold.Carrier), ∀ w : TangentSpace (𝓡 3) p,
-      (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)).inner (mold s hs p)
+      (gs).inner (mold s hs p)
           (mfderiv (𝓡 3) (𝓡 3) (mold s hs) p w) (mfderiv (𝓡 3) (𝓡 3) (mold s hs) p w) ≤
         (1 + α s) * Hold.metric.inner p w w := by
     intro p hp w
     have h0 := hck s hs 0 (Nat.zero_le _) p hp
     have := pullback_inner_le_of_ckErr Hold (postMetric F.observation s) s⁻¹ (mold s hs) p h0 w
-    simpa using this
+    exact this
   have hpos1 : 0 < 1 - α s := by linarith
   have hsq : 1 / 2 < Real.sqrt (1 - α s) := by
     rw [Real.lt_sqrt (by norm_num)]
     nlinarith
   have hsqpos : 0 < Real.sqrt (1 - α s) := by linarith
+  have hpos2 : 0 ≤ 1 + α s := by linarith
+  have hpos2pos : 0 < 1 + α s := by linarith
   obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_of_lower Hold _ (mold s hs) U hf hinj
     (δ := α s) (by linarith) hlow
   have hcpt : ∀ (x : Hold.Carrier) (ρ : ℝ), IsCompact (riemannianClosedBallOf Hold.metric x ρ) :=
@@ -116,7 +120,8 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
       (hRLof q hq).le hL.le (by linarith) (hmemC q (R - L) hq)).trans hRU
   refine ⟨?_, ?_⟩
   · intro q hq A hA y hy
-    have hAL : A < L * Real.sqrt (1 - α s) := by nlinarith
+    have hAL : A < L * Real.sqrt (1 - α s) :=
+    hA.trans (by simpa [div_eq_mul_inv] using mul_lt_mul_of_pos_left hsq hL)
     obtain ⟨q', hq', hq'y⟩ := member_of_drift Hold _ (mold s hs) U hf hinj (δ := α s)
       (by linarith) hlow hL hRU hAL ⟨q, hq, hy⟩
     refine ⟨q', hq', hq'y, ?_⟩
@@ -126,10 +131,10 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
       exact absurd hy (by simp)
     rw [← hΦ] at hy
     have hmain := (DifferentialGeometry.Geometry.Metric.edist_le_of_metric_bounds Hold.metric
-      (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)) Φ
+      (gs) Φ
       (q := q) (R := L) (L := Real.sqrt (1 - α s))
       (U := Real.sqrt (1 + α s)) (r := A)
-      hL hsqpos (Real.sqrt_pos.mpr (by linarith)) hA0 hAL
+      hL hsqpos (Real.sqrt_pos.mpr hpos2pos) hA0 hAL
       (hcpt q L) (by rw [hΦs]; exact hsub q hq)
       (fun x hx v => by
         have h1 := hlow x (hsub q hq hx) v
@@ -137,7 +142,7 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
         exact h1)
       (fun x hx v => by
         have h1 := hup x (hsub q hq hx) v
-        rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + α s), hΦ]
+        rw [Real.sq_sqrt hpos2, hΦ]
         exact h1)).2 y hy
     have hsymm : Φ.symm y = q' := by
       rw [← hq'y, ← hΦ]
@@ -146,10 +151,10 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
     exact hmain
   · intro q hq q' hd
     have hmain := (DifferentialGeometry.Geometry.Metric.edist_le_of_metric_bounds Hold.metric
-      (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)) Φ
+      (gs) Φ
       (q := q) (R := L) (L := Real.sqrt (1 - α s))
       (U := Real.sqrt (1 + α s)) (r := L * Real.sqrt (1 - α s) / 2)
-      hL hsqpos (Real.sqrt_pos.mpr (by linarith)) (by positivity)
+      hL hsqpos (Real.sqrt_pos.mpr hpos2pos) (by positivity)
       (by nlinarith [mul_pos hL hsqpos])
       (hcpt q L) (by rw [hΦs]; exact hsub q hq)
       (fun x hx v => by
@@ -158,7 +163,7 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
         exact h1)
       (fun x hx v => by
         have h1 := hup x (hsub q hq hx) v
-        rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + α s), hΦ]
+        rw [Real.sq_sqrt hpos2, hΦ]
         exact h1)).1 q' hd
     rw [hΦ] at hmain
     exact hmain
