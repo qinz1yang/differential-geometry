@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 
 @[expose] public section
@@ -20,22 +21,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
 
-theorem MinimizingArm.edistOf_eq {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
-    (a : MinimizingArm g x) {y z : ℝ} (hy : y ∈ Icc (0 : ℝ) a.length)
-    (hz : z ∈ Icc (0 : ℝ) a.length) :
-    riemannianEDistOf g (a.point y) (a.point z) = ENNReal.ofReal |y - z| := by
-  have hd : (riemannianEDistOf g (a.point y) (a.point z)).toReal = |y - z| :=
-    a.minimizing y hy z hz
-  rcases eq_or_ne (riemannianEDistOf g (a.point y) (a.point z)) ⊤ with htop | hne
-  · exfalso
-    rw [htop, ENNReal.toReal_top] at hd
-    have hyz : y = z := by
-      have h := abs_eq_zero.mp hd.symm
-      linarith
-    rw [hyz, riemannianEDistOf_self] at htop
-    exact (by simp : (0 : ℝ≥0∞) ≠ ⊤) htop
-  · exact (ENNReal.ofReal_toReal hne).symm.trans (congrArg ENNReal.ofReal hd)
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
@@ -50,7 +35,7 @@ theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRiemannianMetric
     intro y hy z hz
     rw [IsRiemannianManifold.out (I := ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
       one_mul, edist_dist, Real.dist_eq]
-    exact le_of_eq (a.edistOf_eq hy hz)
+    exact le_of_eq (DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hy hz)
   exact hlip.continuousOn
 
 theorem exists_spherePath (p q : Sphere 2) :

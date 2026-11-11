@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
 import all Mathlib.Data.Nat.Find
 
@@ -77,8 +78,8 @@ private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric Thre
   obtain ⟨s, hs, hsS⟩ := hmeet
   have h0 : (0 : ℝ) ∈ Icc 0 a.length := ⟨le_rfl, a.length_pos.le⟩
   have hL : a.length ∈ Icc 0 a.length := ⟨a.length_pos.le, le_rfl⟩
-  have e1 := a.edistOf_eq h0 hs
-  have e2 := a.edistOf_eq hs hL
+  have e1 := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a h0 hs
+  have e2 := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hs hL
   rw [a.start] at e1
   rw [hend] at e2
   have d1 := a.minimizing 0 h0 s hs

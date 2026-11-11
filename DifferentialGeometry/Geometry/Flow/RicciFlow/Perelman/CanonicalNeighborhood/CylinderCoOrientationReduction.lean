@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainCoOrientation
+public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 
 @[expose] public section
 
@@ -133,7 +134,7 @@ protected theorem CylinderCoOriented.symm (h : CylinderCoOriented Ψ) : Cylinder
   · rw [PartialDiffeomorph.symm_symm]
     exact h.1
   · intro z hz
-    exact CylinderCoOriented.axial_fderiv_symm_pos h hz
+    exact DifferentialGeometry.Geometry.CylinderCoOriented.axial_fderiv_symm_pos h hz
 
 protected theorem CylinderCoOriented.trans (hΦ : CylinderCoOriented Φ) (hΨ : CylinderCoOriented Ψ) :
     CylinderCoOriented (Φ.trans Ψ) := by

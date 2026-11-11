@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricArmComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckArmNoReturn
@@ -38,7 +39,7 @@ noncomputable def MinimizingArm.scaleMetric
     have ht' : t / Real.sqrt Q ∈ Icc 0 a.length :=
       ⟨div_nonneg ht.1 hq.le, (div_le_iff₀ hq).mpr (by simpa only [mul_comm] using ht.2)⟩
     change (riemannianEDistOf (DifferentialGeometry.scaleMetric _ _ _) _ _).toReal = _
-    rw [edistOf_scale, a.edistOf_eq hs' ht', ENNReal.toReal_mul,
+    rw [edistOf_scale, DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hs' ht', ENNReal.toReal_mul,
       ENNReal.toReal_ofReal hq.le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos hq, mul_div_cancel₀ _ hq.ne']
 
@@ -270,7 +271,7 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
       (v : ℝ) (hv : v ∈ Icc 0 (L i j)) :
       riemannianEDistOf (g i) ((normalized i j).point s) ((normalized i j).point v) =
         ENNReal.ofReal |s - v| :=
-    (normalized i j).edistOf_eq ⟨hs.1, hs.2.trans (hLlength i j)⟩
+    DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq (normalized i j) ⟨hs.1, hs.2.trans (hLlength i j)⟩
       ⟨hv.1, hv.2.trans (hLlength i j)⟩
   have hend (i : ℕ) (j : Fin 2) : (normalized i j).point (L i j) = (arms i j).point (ell i j) := by
     change (arms i j).point ((Real.sqrt (Q i) * ell i j) / Real.sqrt (Q i)) = _

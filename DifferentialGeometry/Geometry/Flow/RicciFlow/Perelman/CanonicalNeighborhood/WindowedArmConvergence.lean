@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
@@ -267,7 +268,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     have hs : (s : ℝ) / Real.sqrt (Q i) ∈ Icc 0 (arms i j).length :=
       ⟨div_nonneg s.coe_nonneg (hq i).le, (div_le_iff₀ (hq i)).mpr (by simpa only [mul_comm] using hj)⟩
     change (riemannianEDistOf (rescaledMetric _ _ _ _ 0) _ _).toReal = _
-    rw [edistOf_rescaledMetric_zero, (arms i j).edistOf_eq hr hs,
+    rw [edistOf_rescaledMetric_zero, DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq (arms i j) hr hs,
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (hq i).le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos (hq i), mul_div_cancel₀ _ (hq i).ne']
   have hsub (j k : Fin 2) (r s : ℝ≥0) :

@@ -20868,6 +20868,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.ContractionNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Derivative
 public import DifferentialGeometry.Geometry.Metric.TensorInner.EndomorphismTrace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
@@ -21494,6 +21495,7 @@ public import DifferentialGeometry.Geometry.Neck.CrossSectionStrip
 public import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 public import DifferentialGeometry.Geometry.Neck.CurveLength
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
+public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
@@ -21782,6 +21784,7 @@ public import DifferentialGeometry.Geometry.Operator.RicciCurvatureLinearization
 public import DifferentialGeometry.Geometry.Operator.RicciDeTurck
 public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 public import DifferentialGeometry.Geometry.Operator.RicciLinearization
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
@@ -21814,6 +21817,7 @@ public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
 public import DifferentialGeometry.Geometry.RicciSoliton.MunteanuWang
 public import DifferentialGeometry.Geometry.RicciSoliton.ScalarRigidity
 public import DifferentialGeometry.Geometry.Riemannian.Covering
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Spherical.TriangleArithmetic
 public import DifferentialGeometry.Geometry.Submanifold.AmbientGaussEquation
 public import DifferentialGeometry.Geometry.Submanifold.CalculusGeometryFrontier

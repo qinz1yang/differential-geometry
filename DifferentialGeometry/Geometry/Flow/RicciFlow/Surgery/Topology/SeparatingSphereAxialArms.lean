@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
 
 @[expose] public section
@@ -58,7 +59,7 @@ private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
     rintro _ ⟨s, hs, rfl⟩ hS
     have hb := nk.central_sphere_subset_closedBall hS
     have hs0 : s ∈ Icc (0 : ℝ) a.length := ⟨hell0.trans hs.1, hs.2⟩
-    have he := a.edistOf_eq h0 hs0
+    have he := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a h0 hs0
     rw [a.start] at he
     change riemannianEDistOf g x (a.point s) ≤ ENNReal.ofReal (7 / sQ) at hb
     rw [he, zero_sub, abs_neg, abs_of_nonneg hs0.1] at hb
@@ -110,12 +111,12 @@ private theorem exists_minimizingArms_of_separating_centralSphere_of_le
   have hal : ell ∈ Icc 0 a.length := ⟨hellpos.le, ha⟩
   have hbl : ell ∈ Icc 0 b.length := ⟨hellpos.le, hb⟩
   have hpx : riemannianEDistOf g p x ≠ ⊤ := by
-    have he := a.edistOf_eq hal ha0
+    have he := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hal ha0
     rw [a.start] at he
     rw [he]
     exact ENNReal.ofReal_ne_top
   have hxq : riemannianEDistOf g x q ≠ ⊤ := by
-    have he := b.edistOf_eq hb0 hbl
+    have he := DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq b hb0 hbl
     rw [b.start] at he
     rw [he]
     exact ENNReal.ofReal_ne_top
