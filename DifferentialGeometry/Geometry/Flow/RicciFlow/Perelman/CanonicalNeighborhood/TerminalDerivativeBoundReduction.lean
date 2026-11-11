@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalShiDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedCurvatureAtDistance
+public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
 @[expose] public section
 
@@ -62,122 +63,6 @@ theorem normSq_metricRm04_le_scalar_sq_of_ricci_nonnegative
     (Rm04 := metricRm04At (I := I) (M := M) g x) hdimx hsymm hRic
     (fun basis horth => metricRiemannFromRicci3DTraceDataAt (I := I) g x basis horth)
   simpa only [metricRm04_apply] using hbound
-
-omit [T2Space M] in
-theorem metricRicciAt_le_scalar_of_unit_of_ricci_nonnegative
-    (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
-    (hRic : RicciNonnegAt (I := I) (metricRicciAt (I := I) (M := M) g x))
-    (u : TangentSpace I x) (hu : g.inner x u u = 1) :
-    metricRicciAt (I := I) (M := M) g x (vec2 u u) ≤
-      metricScalarAt (I := I) (M := M) g x := by
-  classical
-  have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
-  let D := (tangentMetricData (I := I) g x).metric
-  let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
-  let : InnerProductSpace ℝ (TangentSpace I x) :=
-    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
-  have huInner : Inner.inner ℝ u u = 1 := by
-    calc Inner.inner ℝ u u = D.inner u u := MetricFiberData.toCore_inner D u u
-      _ = g.inner x u u := TangentMetricData.inner_eq (tangentMetricData (I := I) g x) u u
-      _ = 1 := hu
-  have huON : Orthonormal ℝ ((↑) : ({u} : Set (TangentSpace I x)) → TangentSpace I x) := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    have hi : (i : TangentSpace I x) = u := i.2
-    have hj : (j : TangentSpace I x) = u := j.2
-    have hij : i = j := Subtype.ext (hi.trans hj.symm)
-    rw [hi, hj, huInner, ite_eq_left hij]
-  obtain ⟨s, orthBasis, hus, horthBasis⟩ := huON.exists_orthonormalBasis_extension
-  let basis := orthBasis.toBasis
-  let iu : s := ⟨u, hus (Set.mem_singleton u)⟩
-  have hbasis (i : s) : basis i = (i : TangentSpace I x) := congrFun horthBasis i
-  have hbu : basis iu = u := by rw [hbasis]
-  have hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
-    intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
-    change D.inner (basis i) (basis j) = _
-    rw [← MetricFiberData.toCore_inner D]
-    exact orthonormal_iff_ite.mp orthBasis.orthonormal i j
-  have hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := s)) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
-  have hscalar : metricScalarAt (I := I) (M := M) g x =
-      ∑ i, metricRicciAt (I := I) (M := M) g x (vec2 (basis i) (basis i)) := by
-    calc metricScalarAt (I := I) (M := M) g x =
-        DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) g
-          (metricRicciAt (I := I) (M := M) g x) := metricScalarAt_def (I := I) g x
-      _ = ∑ i, metricRicciAt (I := I) (M := M) g x (vec2 (basis i) (basis i)) := by
-        rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
-          (I := I) g basis (identityInvMetric (Idx := s)) hinv]
-        simp [identityInvMetric, diagonalInvMetric]
-  have hrow : metricRicciAt (I := I) (M := M) g x (vec2 (basis iu) (basis iu)) ≤
-      ∑ i, metricRicciAt (I := I) (M := M) g x (vec2 (basis i) (basis i)) :=
-    Finset.single_le_sum
-      (s := (Finset.univ : Finset s))
-      (f := fun i => metricRicciAt (I := I) (M := M) g x (vec2 (basis i) (basis i)))
-      (fun i _ => hRic (basis i)) (Finset.mem_univ iu)
-  rw [← hscalar] at hrow
-  rwa [hbu] at hrow
-
-omit [T2Space M] in
-theorem metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative
-    (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
-    (hRic : RicciNonnegAt (I := I) (metricRicciAt (I := I) (M := M) g x))
-    (v : TangentSpace I x) :
-    metricRicciAt (I := I) (M := M) g x (vec2 v v) ≤
-      metricScalarAt (I := I) (M := M) g x * g.inner x v v := by
-  by_cases hv : v = 0
-  · subst hv
-    have hzero : metricRicciAt (I := I) (M := M) g x
-        (vec2 (0 : TangentSpace I x) 0) = 0 :=
-      (metricRicciAt (I := I) (M := M) g x).map_coord_zero (i := 0) (by simp [vec2])
-    rw [hzero, (g.inner x).map_zero, zero_apply, mul_zero]
-  · have hpos : 0 < g.inner x v v := g.pos x v hv
-    let r := Real.sqrt (g.inner x v v)
-    let u := r⁻¹ • v
-    have hr : 0 < r := Real.sqrt_pos.mpr hpos
-    have hu : g.inner x u u = 1 := by
-      dsimp only [u]
-      rw [(g.inner x).map_smul]
-      change r⁻¹ * ((g.inner x v) (r⁻¹ • v)) = 1
-      rw [(g.inner x v).map_smul]
-      simp only [smul_eq_mul]
-      have hrSq : r ^ 2 = g.inner x v v := by
-        dsimp only [r]
-        exact Real.sq_sqrt hpos.le
-      rw [← hrSq]
-      field_simp [ne_of_gt hr]
-    have hunit := metricRicciAt_le_scalar_of_unit_of_ricci_nonnegative
-      (I := I) g x hdim hRic u hu
-    have hvEq : v = r • u := by
-      dsimp only [u]
-      rw [smul_smul, mul_inv_cancel₀ (ne_of_gt hr), one_smul]
-    rw [hvEq]
-    have hricScale := tensor02_smul2 (I := I) (M := M)
-      (metricRicciAt (I := I) (M := M) g x) r u
-    have hricScale' : metricRicciAt (I := I) (M := M) g x
-        (vec2 (r • u) (r • u)) =
-        r * r * metricRicciAt (I := I) (M := M) g x (vec2 u u) := by
-      have hru : vec2 (I := I) (r • u) (r • u) = fun _ : Fin 2 => r • u := by
-        funext i
-        fin_cases i <;> rfl
-      have hu' : vec2 (I := I) u u = fun _ : Fin 2 => u := by
-        funext i
-        fin_cases i <;> rfl
-      rw [hru, hu']
-      simpa [tensorQuadraticForm] using hricScale
-    rw [hricScale']
-    have hinnerScale : g.inner x (r • u) (r • u) = r ^ 2 := by
-      rw [(g.inner x).map_smul]
-      change r * ((g.inner x u) (r • u)) = r ^ 2
-      rw [(g.inner x u).map_smul]
-      simp [smul_eq_mul, hu, pow_two]
-    rw [hinnerScale]
-    simpa [pow_two, mul_comm, mul_left_comm, mul_assoc] using
-      mul_le_mul_of_nonneg_left hunit (sq_nonneg r)
 
 theorem sqrt_normSq_metricRm04_le_hundred_mul_scalar_of_ricci_nonnegative
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)

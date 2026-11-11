@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderChartMetric
 public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Product
+public import DifferentialGeometry.Geometry.Metric.Euclidean
 
 @[expose] public section
 
@@ -26,48 +28,76 @@ open scoped Manifold ContDiff _root_.Topology BigOperators
 abbrev CylinderConnection.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderConnection.CylinderModel := CylinderConnection.SphereModel × ℝ
 
+private theorem scalarOneShrinkingCylinderMetric_eq_prod (s : ℝ) (hs : s < 1) :
+    scalarOneShrinkingCylinderMetric s hs =
+      (scaleMetric (2 * (1 - s))
+        (mul_pos (by norm_num) (sub_pos.mpr hs))
+        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
+        (euclideanMetric (E := ℝ)) := by
+  apply SmoothRiemannianMetric.ext_inner
+  change ∀ (y : SpatialNeckCylinder) (v w : CylinderConnection.CylinderModel),
+    (scalarOneShrinkingCylinderMetric s hs).inner y v w =
+      ((scaleMetric (2 * (1 - s)) (mul_pos (by norm_num) (sub_pos.mpr hs))
+        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
+        (euclideanMetric (E := ℝ))).inner y v w
+  rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
+  rw [scalarOneShrinkingCylinderMetric_inner s hs y z v w a b]
+  rw [SmoothRiemannianMetric.prod_inner (g := scaleMetric (2 * (1 - s))
+    (mul_pos (by norm_num) (sub_pos.mpr hs))
+    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)))
+    (h := euclideanMetric (E := ℝ)) (x := (y, z)) (v := (v, a)) (w := (w, b))]
+  have hscale : (((scaleMetric (2 * (1 - s)) (mul_pos (by norm_num) (sub_pos.mpr hs))
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).inner y) v) w =
+      2 * (1 - s) * (((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y) v) w := rfl
+  rw [hscale]
+  have heuclid : (((euclideanMetric (E := ℝ)).inner z) a) b = a * b := by
+    let a' : TangentSpace 𝓘(ℝ, ℝ) z := cast (by rfl : ℝ = TangentSpace 𝓘(ℝ, ℝ) z) a
+    let b' : TangentSpace 𝓘(ℝ, ℝ) z := cast (by rfl : ℝ = TangentSpace 𝓘(ℝ, ℝ) z) b
+    have h := euclideanMetric_inner (E := ℝ) z a' b'
+    have ha : a' = a := rfl
+    have hb : b' = b := rfl
+    rw [ha, hb] at h
+    exact h.trans (Real.inner_apply a b)
+  rw [heuclid]
+
 theorem shrinkingCylinder_chartChristoffelContraction (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w : CylinderConnection.CylinderModel) :
     chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p v w y =
       (chartChristoffelContraction
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 v.1 w.1 y.1, 0) := by
-  have hsource := (extChartAt SpatialNeckCylinderModel p).map_target hy
-  rw [extChartAt_source] at hsource
-  have hyint : y ∈ interior (extChartAt SpatialNeckCylinderModel p).target := by
-    rw [(isOpen_extChartAt_target (I := SpatialNeckCylinderModel) p).interior_eq]
-    exact hy
+  rw [scalarOneShrinkingCylinderMetric_eq_prod s hs]
+  let q : SpatialNeckCylinder :=
+    (extChartAt SpatialNeckCylinderModel p).symm y
+  have hyq : extChartAt SpatialNeckCylinderModel p q = y := by
+    dsimp only [q]
+    exact (extChartAt SpatialNeckCylinderModel p).right_inv hy
+  have hq : q ∈ chartLeviCivitaGoodSet (I := SpatialNeckCylinderModel) p := by
+    rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
+    exact (extChartAt SpatialNeckCylinderModel p).map_target hy
+  have hscale := chartChristoffelContraction_prod_scale_left
+    (I := 𝓡 2) (J := 𝓘(ℝ, ℝ))
+    (g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+    (h := euclideanMetric (E := ℝ)) (c := 2 * (1 - s))
+    (hc := mul_pos (by norm_num) (sub_pos.mpr hs)) p q hq v w
+  rw [hyq] at hscale
+  rw [hscale]
   have hyprod := hy
   rw [extChartAt_prod] at hyprod
-  have hysphere : y.1 ∈ interior (extChartAt (𝓡 2) p.1).target := by
-    rw [(isOpen_extChartAt_target (I := 𝓡 2) p.1).interior_eq]
-    exact hyprod.1
-  apply chartGramBilin_injective_on_source (scalarOneShrinkingCylinderMetric s hs) p hsource
-  apply ContinuousLinearMap.ext
-  intro u
-  calc
-    _ = MetricKoszul.koszulCov
-        (fderiv ℝ (fun z => chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
-          ((extChartAt SpatialNeckCylinderModel p).symm z)) y) v w u :=
-      DFunLike.congr_fun (chartChristoffelContraction_flat_eq_koszul
-        (scalarOneShrinkingCylinderMetric s hs) p hyint v w) u
-    _ = (2 * (1 - s)) * MetricKoszul.koszulCov
-        (fderiv ℝ (fun z => chartGramBilin
-          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1
-          ((extChartAt (𝓡 2) p.1).symm z)) y.1) v.1 w.1 u.1 := by
-      rw [shrinkingCylinder_chartGramBilin_fderiv s hs p y hy]
-      exact koszulCov_lineProduct _ _ u v w
-    _ = (2 * (1 - s)) * chartGramBilin
-        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1
-          ((extChartAt (𝓡 2) p.1).symm y.1)
-          (chartChristoffelContraction
-            (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 v.1 w.1 y.1) u.1 :=
-      congrArg (fun r : ℝ => (2 * (1 - s)) * r)
-        (DFunLike.congr_fun (chartChristoffelContraction_flat_eq_koszul
-          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 hysphere v.1 w.1) u.1).symm
-    _ = _ := by
-      rw [shrinkingCylinder_chartGramBilin_in_coordinates s hs p y hy]
-      simp only [lineProductMetricForm_apply, zero_mul, add_zero]
+  let q1 : SpatialNeckSphere :=
+    (extChartAt (𝓡 2) p.1).symm y.1
+  have hq1 : q1 ∈ chartLeviCivitaGoodSet (I := 𝓡 2) p.1 := by
+    rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
+    exact (extChartAt (𝓡 2) p.1).map_target hyprod.1
+  have hq1val : extChartAt (𝓡 2) p.1 q1 = y.1 := by
+    dsimp only [q1]
+    exact (extChartAt (𝓡 2) p.1).right_inv hyprod.1
+  have hprod := chartChristoffelContraction_prod_euclideanMetric
+    (I := 𝓡 2) (V := ℝ)
+    (g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+    (q := q1) p.1 hq1 p.2 y.2 v w
+  rw [hq1val] at hprod
+  simpa only [Prod.mk.eta] using hprod
 
 theorem shrinkingCylinder_chartChristoffel_eq (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel)
@@ -94,24 +124,18 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
       (T% sigma) x) (v : TangentSpace SpatialNeckCylinderModel x) :
     leviCivitaConnection (scalarOneShrinkingCylinderMetric s hs) sigma x v =
       leviCivitaConnection (scalarOneShrinkingCylinderMetric t ht) sigma x v := by
-  have hx := self_mem_chartLeviCivitaGoodSet (I := SpatialNeckCylinderModel) x
-  have htarget := (extChartAt SpatialNeckCylinderModel x).map_source (mem_extChartAt_source x)
-  have hcorrection : christoffelCorrection (scalarOneShrinkingCylinderMetric s hs) x x
-        (chartESectionRepr (I := SpatialNeckCylinderModel) x sigma x) v =
-      christoffelCorrection (scalarOneShrinkingCylinderMetric t ht) x x
-        (chartESectionRepr (I := SpatialNeckCylinderModel) x sigma x) v := by
-    simp only [christoffelCorrection_apply]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [shrinkingCylinder_chartChristoffel_eq s t hs ht x _ htarget i j k]
-  calc
-    _ = chartLeviCivita (scalarOneShrinkingCylinderMetric s hs) x sigma x v :=
-      leviCivitaConnection_chart_apply (scalarOneShrinkingCylinderMetric s hs) x hx hsigma v
-    _ = chartLeviCivita (scalarOneShrinkingCylinderMetric t ht) x sigma x v := by
-      rw [chartLeviCivita_apply _ x sigma hx v, chartLeviCivita_apply _ x sigma hx v,
-        hcorrection]
-    _ = _ := (leviCivitaConnection_chart_apply (scalarOneShrinkingCylinderMetric t ht) x hx hsigma v).symm
+  have _ : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel.tangent
+      (T% sigma) x := hsigma
+  rw [scalarOneShrinkingCylinderMetric_eq_prod s hs,
+    scalarOneShrinkingCylinderMetric_eq_prod t ht]
+  rw [leviCivita_prod_scale_left_eq (I := 𝓡 2) (J := 𝓘(ℝ, ℝ))
+        (g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+        (h := euclideanMetric (E := ℝ)) (c := 2 * (1 - s))
+        (hc := mul_pos (by norm_num) (sub_pos.mpr hs)),
+    leviCivita_prod_scale_left_eq (I := 𝓡 2) (J := 𝓘(ℝ, ℝ))
+        (g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+        (h := euclideanMetric (E := ℝ)) (c := 2 * (1 - t))
+        (hc := mul_pos (by norm_num) (sub_pos.mpr ht))]
 
 theorem shrinkingCylinder_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1) :

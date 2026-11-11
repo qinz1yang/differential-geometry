@@ -9256,6 +9256,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CentreVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.Collapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompactFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSlabVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
@@ -9584,6 +9585,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Product
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.PullbackScaling
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling

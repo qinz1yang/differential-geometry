@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompactFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSlabVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCutoff
 
@@ -46,7 +47,7 @@ theorem exists_scalar_doubling_scale [T2Space (TangentBundle I M)]
     intro t ht
     rcases Set.mem_singleton_iff.mp ht with rfl
     exact time.2
-  obtain ⟨ε, hε, hvol⟩ := family_compact_slab_volume S.family.metric hG
+  obtain ⟨ε, hε, hvol⟩ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_uniform_small_ball_volume_lower_bound_of_compact_family S.family.metric hG
     isCompact_singleton hK B.radius_pos
   let μ := riemannianVolumeMeasure I M (S.base.metric (time : ℝ))
   let : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _

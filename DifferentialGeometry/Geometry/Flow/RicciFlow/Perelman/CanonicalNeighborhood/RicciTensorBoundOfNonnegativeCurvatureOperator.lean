@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarBound
+public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
 @[expose] public section
 

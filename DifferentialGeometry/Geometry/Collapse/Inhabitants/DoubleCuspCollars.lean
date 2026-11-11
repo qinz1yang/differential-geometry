@@ -297,9 +297,11 @@ private theorem doubleCusp_nabla_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
     (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0)
-    {p : CuspHalfSpace} (hp : p ∈ U) : metricCovariantDerivative g s T p = 0 :=
-  DifferentialGeometry.Geometry.Connection.metricCovariantDerivative_eq_zero_of_eq_zero_on_open
-    g s T hU hT hp
+    {p : CuspHalfSpace} (hp : p ∈ U) : metricCovariantDerivative g s T p = 0 := by
+  have h :=
+    DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
+      g s T hU hT 1 p hp
+  simpa only [iteratedMetricCovariantDerivative, Nat.add_zero] using h
 
 private theorem doubleCusp_iterated_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
