@@ -272,8 +272,10 @@ theorem quasiIso_smallRelativeToFullRelativeChainMap
   let j := SSet.Subcomplex.homOfLE
     (le_sup_left : singularSubspaceRange (A := A) ≤
       singularSubspaceRange (A := A) ⊔ singularSubspaceRange (A := B))
-  let _ : Mono (SSet.chainComplexMap j (ModuleCat.of ℤ ℤ)) :=
-    mono_integerSimplicialChainMap j
+  let _ : Mono (SSet.chainComplexMap j (ModuleCat.of ℤ ℤ)) := by
+    dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
+      AlgebraicTopology.singularChainComplexFunctor]
+    apply +allowSynthFailures Functor.map_mono
   let _ : Mono (singularChainsLeftToSmall A B) := by
     dsimp [singularChainsLeftToSmall]
     infer_instance

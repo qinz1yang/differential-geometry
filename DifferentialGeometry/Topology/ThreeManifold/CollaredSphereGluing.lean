@@ -180,8 +180,6 @@ theorem not_orientedDiffeomorph_seamGluing_singleton_of_isSphereTwoTimesCircleFa
         not_orientedDiffeomorph_cons_cons_singleton_of_isSphereTwoTimesCircleFactor hS
           ⟨e.symm.trans e'⟩
 
-theorem isEmpty_seamIndex [IsEmpty B.Sphere] : IsEmpty (B.Sphere × B.Sphere) := inferInstance
-
 end CollaredBlock
 
 def standardThreeSphereBlock : CollaredBlock.{u} where

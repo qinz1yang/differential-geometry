@@ -70,13 +70,6 @@ theorem integerChains_isPushout_inf_sup
     ({ sup_eq := rfl, inf_eq := rfl } :
       SSet.Subcomplex.BicartSq (A ⊓ B) A B (A ⊔ B))
 
-theorem mono_integerSimplicialChainMap
-    {X Y : SSet} (f : X ⟶ Y) [Mono f] :
-    Mono (SSet.chainComplexMap f (ModuleCat.of ℤ ℤ)) := by
-  dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
-    AlgebraicTopology.singularChainComplexFunctor]
-  apply +allowSynthFailures Functor.map_mono
-
 theorem integerChains_mayerVietoris_shortExact
     {X : SSet} (A B : X.Subcomplex) :
     (integerChains_isPushout_inf_sup A B).shortComplex.ShortExact := by
@@ -84,8 +77,10 @@ theorem integerChains_mayerVietoris_shortExact
   let _ : Mono
       (SSet.chainComplexMap
         (SSet.Subcomplex.homOfLE (inf_le_left : A ⊓ B ≤ A))
-        (ModuleCat.of ℤ ℤ)) :=
-    mono_integerSimplicialChainMap _
+        (ModuleCat.of ℤ ℤ)) := by
+    dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
+      AlgebraicTopology.singularChainComplexFunctor]
+    apply +allowSynthFailures Functor.map_mono
   apply ShortComplex.ShortExact.mk'
   · exact h.exact_shortComplex
   · change Mono (biprod.lift
@@ -285,8 +280,10 @@ theorem integerSingularChains_mayerVietoris_shortExact_subspaces
   let iLeft := SSet.Subcomplex.homOfLE
     (inf_le_left : singularSubspaceRange (A := A) ⊓
       singularSubspaceRange (A := B) ≤ singularSubspaceRange (A := A))
-  let _ : Mono (SSet.chainComplexMap iLeft (ModuleCat.of ℤ ℤ)) :=
-    mono_integerSimplicialChainMap iLeft
+  let _ : Mono (SSet.chainComplexMap iLeft (ModuleCat.of ℤ ℤ)) := by
+    dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
+      AlgebraicTopology.singularChainComplexFunctor]
+    apply +allowSynthFailures Functor.map_mono
   let _ : Mono (singularChainsIntersectionToLeft A B) := by
     dsimp [singularChainsIntersectionToLeft]
     infer_instance
