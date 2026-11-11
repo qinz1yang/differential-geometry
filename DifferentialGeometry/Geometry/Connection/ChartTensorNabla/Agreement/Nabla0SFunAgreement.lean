@@ -113,7 +113,7 @@ theorem tensor0SCovariantDerivative_eval
     (hY := fun i : Fin s => (hV i).contMDiffAt.mdifferentiableAt (by simp))
     (X := X x)
 
-omit [SigmaCompactSpace M] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nabla0SFun_eq_tensor0SCovariantDerivative
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))

@@ -103,11 +103,12 @@ theorem leviCivitaConnection_contMDiffCovariantDerivativeLocally
     (leviCivitaConnection_homSection_contMDiffAt
       (I := I) e b g hxBase hσdiff hσAt).contMDiffWithinAt
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 instance leviCivitaConnection_contMDiffCovariantDerivative
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
+  haveI : CompleteSpace E := FiniteDimensional.complete Real E
   ⟨leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
     isOpen_univ⟩
 
