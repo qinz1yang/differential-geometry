@@ -127,32 +127,6 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Th
 
 attribute [local instance] EndAngles.metric
 
-private theorem tendsto_of_compact_zero
-    {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    (f : X → ℝ) (hf : Continuous f) (x : X)
-    (hzero : ∀ z, f z = 0 → z = x)
-    (y : ℕ → X) (hy : Tendsto (fun i => f (y i)) atTop (𝓝 0)) :
-    Tendsto y atTop (𝓝 x) := by
-  apply (isCompact_univ : IsCompact (univ : Set X)).tendsto_nhds_of_unique_mapClusterPt
-    (Eventually.of_forall fun _ => mem_univ _)
-  intro z _ hz
-  have hcluster := hz.continuousAt_comp hf.continuousAt
-  exact hzero z (eq_of_nhds_neBot (hcluster.clusterPt.mono hy))
-
-private theorem exists_convergent_annular_representatives
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
-    [CompactSpace (UniformSpace.Completion angles.quotient)]
-    {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
-    {a b : ℝ} (ha : 0 < a) (hab : a < b)
-    (x : ℝ × UniformSpace.Completion angles.quotient) (hx : x.1 ∈ Icc a b) :
-    ∃ (y : ℕ → ℝ × UniformSpace.Completion angles.quotient) (w : ℕ → W),
-      Tendsto y atTop (𝓝 x) ∧
-      (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
-        Metric.coneDistance x (y i) < C.error a b i) := by
-  let : Nonempty W := ⟨ray.point 0⟩
-  have h := C.toCone.exists_convergent_annular_representatives ha hab x hx
-  simpa only [AnnularConvergence.toCone] using h
-
 private theorem tendsto_of_sub_tendsto_zero
     {f h : ℕ → ℝ} {c : ℝ} (hf : Tendsto f atTop (𝓝 c))
     (hsub : Tendsto (fun i => f i - h i) atTop (𝓝 0)) :
@@ -185,12 +159,9 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
           (ray.point (d i)) (w i) < A := by
   classical
   have hab : a < b := ha1.trans h1b
-  have hrep : ∃ (y : ℕ → ℝ × UniformSpace.Completion angles.quotient) (w : ℕ → W),
-      Tendsto y atTop (𝓝 x) ∧
-      (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
-        Metric.coneDistance x (y i) < C.error a b i) :=
-    exists_convergent_annular_representatives C ha hab x hx
-  obtain ⟨y, w, hyx, hrel⟩ := hrep
+  let : Nonempty W := ⟨ray.point 0⟩
+  obtain ⟨y, w, hyx, hrel⟩ :=
+    C.toCone.exists_convergent_annular_representatives ha hab x hx
   let o : ℝ × UniformSpace.Completion angles.quotient :=
     (1, (angles.classOf ray : UniformSpace.Completion angles.quotient))
   have hcone' :=

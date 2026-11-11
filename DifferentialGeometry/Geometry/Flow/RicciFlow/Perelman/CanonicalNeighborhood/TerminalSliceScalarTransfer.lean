@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Comparison.NormBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredScalarBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
@@ -39,74 +40,6 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsMani
 private local instance sliceBridgeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-omit [SigmaCompactSpace M] in
-theorem metricDerivNorm_zero_le_of_equiv_pointwise
-    (gk g₀ : SmoothRiemannianMetric ThreeSpaceModel M) {C : ℝ} (hCge : 1 ≤ C) {y : M}
-    (hbounds : ∀ v : TangentSpace ThreeSpaceModel y,
-      C⁻¹ * g₀.inner y v v ≤ gk.inner y v v ∧ gk.inner y v v ≤ C * g₀.inner y v v) :
-    metricDerivNorm (I := ThreeSpaceModel) 0 gk g₀ g₀ y ≤
-      4 * (Module.finrank ℝ (TangentSpace ThreeSpaceModel y) : ℝ) * (C - 1) := by
-  classical
-  set nE : ℕ := Module.finrank ℝ (TangentSpace ThreeSpaceModel y) with hnE
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := ThreeSpaceModel) g₀ y
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := ThreeSpaceModel) g₀ y basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank ℝ (TangentSpace ThreeSpaceModel y)))) := by
-    have h := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := ThreeSpaceModel) g₀ basis hON
-    intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
-  have hCpos : 0 < C := lt_of_lt_of_le zero_lt_one hCge
-  have hq : ∀ v : TangentSpace ThreeSpaceModel y,
-      |gk.inner y v v - g₀.inner y v v| ≤ (C - 1) * g₀.inner y v v := by
-    intro v
-    have hgnn : 0 ≤ g₀.inner y v v := metric_inner_self_nonneg (I := ThreeSpaceModel) g₀ y v
-    obtain ⟨hlow, hhigh⟩ := hbounds v
-    have hCC : C⁻¹ * C = 1 := inv_mul_cancel₀ (ne_of_gt hCpos)
-    have hinvnn : 0 ≤ C⁻¹ * g₀.inner y v v :=
-      mul_nonneg (le_of_lt (inv_pos.mpr hCpos)) hgnn
-    rw [abs_le]
-    constructor <;> nlinarith [hlow, hhigh, hgnn, hCC, hinvnn, hCge,
-      mul_nonneg hgnn hgnn]
-  have hcomp := metricDifference_comp_le (I := ThreeSpaceModel) gk g₀ hCge y basis hON hq
-  have hnsq : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) g₀ y 2
-        (metricDiffCovDerivAt (I := ThreeSpaceModel) 0 gk g₀ g₀ y) ≤
-      (nE : ℝ) ^ 2 * (4 * (C - 1)) ^ 2 := by
-    rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := ThreeSpaceModel) g₀ y 2 basis hinv _]
-    have hterm : ∀ slots : Fin 2 → Fin nE,
-        (Tensor0SBundle.component0S (I := ThreeSpaceModel) basis
-          (metricDiffCovDerivAt (I := ThreeSpaceModel) 0 gk g₀ g₀ y) slots) ^ 2
-          ≤ (4 * (C - 1)) ^ 2 := by
-      intro slots
-      have heq : Tensor0SBundle.component0S (I := ThreeSpaceModel) basis
-            (metricDiffCovDerivAt (I := ThreeSpaceModel) 0 gk g₀ g₀ y) slots
-          = gk.inner y (basis (slots 0)) (basis (slots 1))
-            - g₀.inner y (basis (slots 0)) (basis (slots 1)) := by
-        rw [Tensor0SBundle.component0S_apply]
-        rw [show (fun a => basis (slots a))
-            = vec2 (I := ThreeSpaceModel) (basis (slots 0)) (basis (slots 1)) from by
-          funext a; fin_cases a <;> rfl]
-        exact metricDiffCovDerivAt_zero_apply (I := ThreeSpaceModel) gk g₀ g₀ y _ _
-      rw [heq, ← sq_abs]
-      exact pow_le_pow_left₀ (abs_nonneg _) (hcomp (slots 0) (slots 1)) 2
-    calc ∑ slots : Fin 2 → Fin nE,
-            (Tensor0SBundle.component0S (I := ThreeSpaceModel) basis
-              (metricDiffCovDerivAt (I := ThreeSpaceModel) 0 gk g₀ g₀ y) slots) ^ 2
-        ≤ ∑ _slots : Fin 2 → Fin nE, (4 * (C - 1)) ^ 2 :=
-          Finset.sum_le_sum (fun slots _ => hterm slots)
-      _ = (nE : ℝ) ^ 2 * (4 * (C - 1)) ^ 2 := by
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
-            Fintype.card_fin, nsmul_eq_mul]
-          push_cast; ring
-  have hCnn : 0 ≤ C - 1 := by linarith
-  rw [metricDerivNorm]
-  have hbnn : 0 ≤ 4 * (nE : ℝ) * (C - 1) := by positivity
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) g₀ y 2
-          (metricDiffCovDerivAt (I := ThreeSpaceModel) 0 gk g₀ g₀ y))
-      ≤ Real.sqrt ((nE : ℝ) ^ 2 * (4 * (C - 1)) ^ 2) := Real.sqrt_le_sqrt hnsq
-    _ = 4 * (nE : ℝ) * (C - 1) := by
-        rw [show (nE : ℝ) ^ 2 * (4 * (C - 1)) ^ 2 = (4 * (nE : ℝ) * (C - 1)) ^ 2
-          from by ring, Real.sqrt_sq hbnn]
-
 theorem metricComparisonOn_scalar_sub_le_of_ball
     {g₀ : SmoothRiemannianMetric ThreeSpaceModel N} (hg₀ : RiemannianMetricComplete g₀)
     {p : N} {R : ℝ} (hR : 0 < R)
@@ -138,7 +71,8 @@ theorem metricComparisonOn_scalar_sub_le_of_ball
         (witnessModelMetric F h s) xu ≤ delta := by
     intro a ha
     interval_cases a
-    · have hzero := metricDerivNorm_zero_le_of_equiv_pointwise
+    · have hzero := DifferentialGeometry.Geometry.Metric.metricDerivNorm_zero_le_of_equiv_pointwise
+        (I := ThreeSpaceModel) (y := xu)
         (witnessPullbackMetric F g s) (witnessModelMetric F h s) hEq.1
         (fun v => hEq.2 xu hxuK v)
       have hfin : (Module.finrank ℝ (TangentSpace ThreeSpaceModel xu) : ℝ) =

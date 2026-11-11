@@ -19799,6 +19799,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.LocalDiffeomorphBa
 public import DifferentialGeometry.Geometry.Metric.Comparison.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Metric.Comparison.MetricEquivalence
 public import DifferentialGeometry.Geometry.Metric.Comparison.Naturality
+public import DifferentialGeometry.Geometry.Metric.Comparison.NormBound
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
@@ -19991,6 +19992,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
 public import DifferentialGeometry.Geometry.Metric.Convergence.GramBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.IntegralFunctionals
 public import DifferentialGeometry.Geometry.Metric.Convergence.Locality
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.C1Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Closeness

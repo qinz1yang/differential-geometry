@@ -37,6 +37,15 @@ private theorem radial_inner_sq_le (x v : Distance.E3) :
   change metric.inner x x v * metric.inner x x v ≤ metric.inner x x x * metric.inner x v v at h
   simpa only [metric_inner_radial, real_inner_self_eq_norm_sq, pow_two] using h
 
+private theorem radial_inner_self_eq_norm_sq (x : Distance.E3) :
+    metric.inner x x x = ‖x‖ ^ 2 := by
+  rw [metric_inner_radial x x, real_inner_self_eq_norm_sq]
+
+private theorem radial_inner_cauchy_schwarz (x v : Distance.E3) :
+    metric.inner x x v ^ 2 ≤ metric.inner x x x * metric.inner x v v := by
+  rw [metric_inner_radial x v, metric_inner_radial x x, real_inner_self_eq_norm_sq]
+  exact radial_inner_sq_le x v
+
 theorem radial_difference_le_edist (x y : Distance.E3) :
     ENNReal.ofReal |‖y‖ - ‖x‖| ≤ riemannianEDistOf metric x y :=
   DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
@@ -50,7 +59,9 @@ theorem radial_difference_le_edist (x y : Distance.E3) :
   apply le_antisymm
   · simpa only [edist_dist, dist_zero_left] using edist_le_euclidean 0 x
   · simpa only [norm_zero, sub_zero, abs_of_nonneg (norm_nonneg _)] using
-      radial_difference_le_edist 0 x
+      DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
+        metric radial_inner_self_eq_norm_sq (fun x v => metric_inner_radial x v)
+        radial_inner_cauchy_schwarz 0 x
 
 protected theorem edist_ne_top (x y : Distance.E3) : riemannianEDistOf metric x y ≠ ⊤ :=
   ne_top_of_le_ne_top (_root_.edist_ne_top x y) (edist_le_euclidean x y)
@@ -70,7 +81,10 @@ theorem edist_radial {e : Distance.E3} (he : ‖e‖ = 1) {a b : ℝ} (ha : 0 �
   · refine (edist_le_euclidean (a • e) (b • e)).trans_eq ?_
     rw [edist_dist, dist_eq_norm, ← sub_smul, norm_smul, he, mul_one, Real.norm_eq_abs]
   · simpa only [norm_smul, Real.norm_eq_abs, he, mul_one, abs_of_nonneg ha,
-      abs_of_nonneg hb, abs_sub_comm] using radial_difference_le_edist (a • e) (b • e)
+      abs_of_nonneg hb, abs_sub_comm] using
+      DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
+        metric radial_inner_self_eq_norm_sq (fun x v => metric_inner_radial x v)
+        radial_inner_cauchy_schwarz (a • e) (b • e)
 
 private theorem compact_euclidean_radial_ball (r : ℝ) :
     IsCompact {x : Distance.E3 | ‖x‖ ≤ r} := by

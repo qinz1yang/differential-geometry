@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactEntropyConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.IntegralFunctionals
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.GlobalizedMetricConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
@@ -78,7 +79,9 @@ theorem ancientKappaSurface_exists_backward_entropy_minimum
     Diffeomorph.pullbackMetric (I := I)
       ((backwardSliceSequence F tau htau q).obj (phi (k0 + k))).metric (e k)
   have hGconv : MetricCInfConvergenceOnCompacts (I := I) G L.metric L.metric := hconv
-  obtain ⟨_, hCconv, hNconv⟩ := metric_integrals_tendsto_of_metricCInf G L.metric hGconv
+  obtain ⟨_, hCconv, hNconv⟩ :=
+    DifferentialGeometry.Geometry.Metric.Convergence.metric_integrals_tendsto_of_metricCInf
+      G L.metric hGconv
   let rho : ℕ → ℝ := fun k => tau (phi (k0 + k))
   have hrho : ∀ k : ℕ, 0 < rho k := fun k => htau (phi (k0 + k))
   have hshift : Tendsto (fun k : ℕ => k0 + k) atTop atTop := by
