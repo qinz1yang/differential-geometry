@@ -147,8 +147,7 @@ theorem laplacian_normalJacobian_inv_sqrt_centre
   rw [hHess] at htrace
   have hscalar := (Curvature.orthonormal_basis_bilin_trace g p
     (Curvature.ricciTensor g p) B hB).trans (Curvature.metric_scalar_at_eq_chart_ricci_sum g p).symm
-  rw [← hLap,
-    ← htrace]
+  rw [← hLap, Operator.laplacian_levi_eq g hF p, ← htrace]
   simp only [smul_apply, smul_eq_mul]
   rw [← Finset.mul_sum, hscalar]
 
