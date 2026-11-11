@@ -114,6 +114,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SplitPlane
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.SectionalBound
 
 @[expose] public section
 
@@ -420,34 +421,30 @@ private theorem real_gram (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
 theorem exists_doubleCuspRealMetric_sectionalBound :
     ∃ C : ℝ, 0 < C ∧ ∀ (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus),
       SectionalBoundedBelowAt (doubleCuspRealMetric a ha) p (-C) := by
-  obtain ⟨C, hC, hbound⟩ := doubleCuspLogProfile_derivatives_bounded
+  obtain ⟨C, hC, hlog⟩ := doubleCuspLogProfile_derivatives_bounded
   refine ⟨C, hC, ?_⟩
-  intro a ha p v w
-  let f : ℝ := doubleCuspWarp a p.1
-  let P : ℝ := deriv doubleCuspLogProfile p.1
-  let Q : ℝ := deriv (deriv doubleCuspLogProfile) p.1
-  let Z : ℝ := standardCuspTorusMetric.inner p.2
-    ((v.1 : ℝ) • w.2 - (w.1 : ℝ) • v.2) ((v.1 : ℝ) • w.2 - (w.1 : ℝ) • v.2)
-  let T : ℝ := standardCuspTorusMetric.inner p.2 v.2 v.2 *
-    standardCuspTorusMetric.inner p.2 w.2 w.2 - standardCuspTorusMetric.inner p.2 v.2 w.2 ^ 2
-  have hZ : 0 ≤ Z := DifferentialGeometry.metric_inner_self_nonneg
-    standardCuspTorusMetric p.2 _
-  have hT : 0 ≤ T := sub_nonneg.mpr
-    (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq standardCuspTorusMetric p.2 v.2 w.2)
-  have hb1 : P ^ 2 ≤ C := (hbound p.1).1
-  have hb2 : Q + P ^ 2 ≤ C := (hbound p.1).2
-  have h1 : f ^ 2 * (Q + P ^ 2) * Z ≤ f ^ 2 * C * Z :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb2 (sq_nonneg f)) hZ
-  have h2 : f ^ 4 * P ^ 2 * T ≤ f ^ 4 * C * T :=
-    mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hb1 (pow_nonneg (le_of_lt (doubleCuspWarp_pos ha p.1)) 4)) hT
-  change -C * ((doubleCuspRealMetric a ha).inner p v v *
-    (doubleCuspRealMetric a ha).inner p w w - (doubleCuspRealMetric a ha).inner p v w ^ 2) ≤ _
-  have hg := real_gram a ha p v w
-  have hr := real_sectional a ha p v w
-  erw [hg, hr, warp_deriv a p.1, warp_second a p.1]
-  change -C * (f ^ 2 * Z + f ^ 4 * T) ≤
-    -(f * (f * (Q + P ^ 2))) * Z - f ^ 2 * (f * P) ^ 2 * T
-  nlinarith only [h1, h2]
+  intro a ha p
+  have hlog_eq : (fun s => Real.log (doubleCuspWarp a s)) =
+      fun s => Real.log a + doubleCuspLogProfile s := by
+    funext s
+    rw [doubleCuspWarp, Real.log_mul (ne_of_gt ha) (ne_of_gt (Real.exp_pos _)),
+      Real.log_exp]
+  have hL1 : deriv (fun s => Real.log (doubleCuspWarp a s)) =
+      deriv doubleCuspLogProfile := by
+    rw [hlog_eq, deriv_const_add']
+  have hL2 : deriv (deriv (fun s => Real.log (doubleCuspWarp a s))) =
+      deriv (deriv doubleCuspLogProfile) := by
+    rw [hL1]
+  have hbd : ∀ r,
+      (deriv (fun s => Real.log (doubleCuspWarp a s)) r) ^ 2 ≤ C ∧
+      deriv (deriv (fun s => Real.log (doubleCuspWarp a s))) r +
+        (deriv (fun s => Real.log (doubleCuspWarp a s)) r) ^ 2 ≤ C := by
+    intro r
+    simpa only [hL1] using hlog r
+  have h := sectionalBoundedBelowAt_warpedProduct_of_log_derivative_bounds
+    (J := torusModel) (N := Topology.Torus)
+    standardCuspTorusMetric standardCuspTorusMetric_flat
+    (doubleCuspWarp a) (doubleCuspWarp_smooth a) (doubleCuspWarp_pos ha) hbd p
+  simpa [doubleCuspRealMetric] using h
 
 end DifferentialGeometry.Geometry.Collapse

@@ -10530,6 +10530,7 @@ public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.RealFiber
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.SectionalBound
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
 public import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
 public import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
