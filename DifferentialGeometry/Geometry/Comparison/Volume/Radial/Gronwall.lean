@@ -702,7 +702,7 @@ private theorem radialCurvTermFlat_apply_eq_metricRm04StandardAt
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ :=
-    ((DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
+    (DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
   have hflat :
       radialCurvTermFlat (I := I) g p x w t (fun _ : Fin 1 => W) =
         g.inner (radialCurve (I := I) g p x t)

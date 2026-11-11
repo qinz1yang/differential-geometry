@@ -342,7 +342,6 @@ private theorem laplacian_sq_le_dim_mul_chartHessFrobeniusSq_pointwise
     rw [abstractHessianLin_apply (I := I) g f x v w]
     rw [hT_def]
     rw [(abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x v w).symm]
-    rfl
   have hB_li : LinearIndependent ℝ B := by
     rw [linearIndependent_iff']
     intro s c hsum k hk_mem

@@ -118,7 +118,6 @@ theorem ricciCurvatureAt_leviCivita_apply_eq_ricciTensor
   rw [riemannCurvatureAt_apply_const,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := hcov₂),
     cotangentToDual_dualToCotangent, Module.Basis.coord_apply]
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
