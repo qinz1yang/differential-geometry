@@ -111,10 +111,25 @@ theorem exists_distance_smoothing_with_gradient (g : SmoothRiemannianMetric I M)
   refine ⟨F, O, hO, hCO, hFO, hclose, hout, fun x y => (hdiff x y).trans
     (mul_le_mul_of_nonneg_right hε'ε dist_nonneg), hlip.weaken ?_, fun x hx v hv => ?_⟩
   · exact Real.toNNReal_le_toNNReal (by linarith)
-  have hx0 : 0 < infDist x A := (hA.notMem_iff_infDist_pos hAne).1 (hUA (hCU hx))
+  have hxA : x ∉ A := hUA (hCU hx)
   have hFx : MDifferentiableAt I 𝓘(ℝ, ℝ) F x :=
     (hFO.contMDiffAt (hO.mem_nhds (hCO hx))).mdifferentiableAt (by simp)
-  have hin := inner_gradFun_le_of_mem_minimizingDirectionsTo g hEnorm hε'.le hdiff hx0 hFx hv
+  have hv' : v ∈ Bundle.ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo g A x := by
+    refine ⟨hv.1, ?_⟩
+    rw [show g.expMap (⟨x, Metric.infDist x A • v⟩ : TangentBundle I M) =
+        intrinsicGeodesic g hEnorm x v (Metric.infDist x A) from
+      Bundle.ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic g hEnorm x v
+        (Metric.infDist x A)]
+    exact hv.2
+  have hfirst :=
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_add_inner_le_of_lipschitz_infDist
+      (g := g) (r := ⊤) le_top hEnorm hA hxA hFx hε'.le (fun y => hdiff y x) hv' v
+  have hin : g.inner x (gradFun g F x) v ≤ -(1 - ε') := by
+    have h := (abs_le.mp hfirst).2
+    rw [hv.1, Real.sqrt_one, mul_one] at h
+    change g.inner x (gradientFun (I := I) g F x) v ≤ -(1 - ε')
+    rw [inner_gradientFun]
+    linarith
   have hgr := sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hlip hFx
   rw [Real.coe_toNNReal _ (by linarith)] at hgr
   have hnn := gInner_self_nonneg_of_isMetricNorm hEnorm (gradFun g F x)

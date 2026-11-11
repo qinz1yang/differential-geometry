@@ -75,14 +75,19 @@ theorem bufferedNeck_comparisonAngle_lt_pi_div_six {a r₁ r₂ w : ℝ} (ha : 0
   rw [Real.arccos_cos hpi0 hpile] at hangle
   exact (Real.arccos_le_arccos hq).trans_lt hangle
 
-theorem bufferedNeck_metricComparisonAngle_lt_pi_div_six
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+theorem metricComparisonAngle_lt_pi_div_six_of_dist_bounds
     {X : Type*} [MetricSpace X] {a : ℝ} (ha : 0 < a) (y z₁ z₂ : X)
     (h₁ : (11 / 12 : ℝ) * (5 * Real.pi) * a ≤ dist y z₁)
     (h₂ : (11 / 12 : ℝ) * (5 * Real.pi) * a ≤ dist y z₂)
     (hw : dist z₁ z₂ ≤ (13 / 12 : ℝ) * Real.pi * a) :
     metricComparisonAngle z₁ y z₂ < Real.pi / 6 :=
-  bufferedNeck_comparisonAngle_lt_pi_div_six ha h₁ h₂ dist_nonneg hw
+  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.bufferedNeck_comparisonAngle_lt_pi_div_six
+    ha h₁ h₂ dist_nonneg hw
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 end

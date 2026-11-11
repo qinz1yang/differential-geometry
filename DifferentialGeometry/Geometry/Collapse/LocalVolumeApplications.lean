@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeDimension
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
+public import DifferentialGeometry.Geometry.Comparison.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
 
 @[expose] public section

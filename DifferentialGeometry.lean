@@ -8129,6 +8129,7 @@ public import DifferentialGeometry.Geometry.Comparison.AngleReversal
 public import DifferentialGeometry.Geometry.Comparison.AngleShortening
 public import DifferentialGeometry.Geometry.Comparison.AngularDistanceEmbedding
 public import DifferentialGeometry.Geometry.Comparison.AngularObstruction
+public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
 public import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
 public import DifferentialGeometry.Geometry.Comparison.BalancedAngleDifference
@@ -8554,6 +8555,7 @@ public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Hessian
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
+public import DifferentialGeometry.Geometry.Comparison.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
@@ -8632,6 +8634,7 @@ public import DifferentialGeometry.Geometry.Comparison.LocalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
 public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
+public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumeRescaledApplications
 public import DifferentialGeometry.Geometry.Comparison.LongShortMidpoint
 public import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts

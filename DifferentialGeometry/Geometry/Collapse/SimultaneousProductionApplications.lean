@@ -114,9 +114,22 @@ theorem normalizedCenterMetric_joint_data (g : SmoothRiemannianMetric I M)
   have hαpos : 0 < α := by linarith
   have hlt : ENNReal.ofReal u < curvatureRadius g p :=
     ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hαpos hu)).mpr (by nlinarith)).trans_le hscale
-  obtain ⟨hvpos, hv⟩ := normalizedCenterMetric_noncollapse g hEnorm hdim p hw hu hρ hρu hvol
+  obtain ⟨hpos, hbound⟩ := sectionalThree_volume_lower_at_modified_scale
+    g hEnorm hdim p hw hu hρ hρu hvol
     (fun y hy => sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hy)
-  exact ⟨hvpos, hv, normalizedCenterMetric_sectional_buffer g p hαpos hu hρ hρu hscale,
+  have hs : sqrt ((ρ ^ 2)⁻¹) = ρ⁻¹ := by
+    rw [sqrt_inv, sqrt_sq_eq_abs, abs_of_pos hρ]
+  have he : sqrt ((ρ ^ 2)⁻¹) * ρ = 1 := by rw [hs, inv_mul_cancel₀ hρ.ne']
+  have hv := ballVolume_scaleMetric hdim (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
+  rw [he] at hv
+  have hvolnorm : (ballVolume (normalizedCenterMetric g ρ hρ) p 1).toReal =
+      (ballVolume g p ρ).toReal / ρ ^ 3 := by
+    unfold normalizedCenterMetric
+    rw [hv, ENNReal.toReal_mul, ENNReal.toReal_pow,
+      ENNReal.toReal_ofReal (sqrt_nonneg _), hs]
+    simp only [div_eq_mul_inv, inv_pow, mul_comm]
+  exact ⟨hpos, by rw [hvolnorm]; exact hbound,
+    normalizedCenterMetric_sectional_buffer g p hαpos hu hρ hρu hscale,
     normalizedCenterMetric_derivative_bounds g p K A hu hρ hρu hA hcurv⟩
 
 end Analytic

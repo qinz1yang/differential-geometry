@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeCubes
+public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
