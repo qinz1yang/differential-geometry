@@ -291,38 +291,38 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
       (H.componentExponent K)) (H.crossRightExponent K)) (H.cutoffExponent K) with he_max_def
   have hCqtot_nn : 0 ≤ Cqtot := by
     have : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact mul_nonneg this (H.highResolventConstant_nonneg K)
   have hCmid_α_nn : 0 ≤ Cmid_α := by
     refine Finset.sum_nonneg (fun β _ => ?_)
     have h1 : (0 : ℝ) ≤ ((transportChartCenters (I := I) (M := M) β).card : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact add_nonneg hCqtot_nn (mul_nonneg h1 hCqtot_nn)
   have hClow_α_nn : 0 ≤ Clow_α := by
     have hT : (0 : ℝ) ≤ ((transportChartCenters (I := I) (M := M) α).card : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     have hQ : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact mul_nonneg hT (mul_nonneg hQ (H.lowResolventConstant_nonneg K))
   have hCpar'_nn : 0 ≤ partialConstant' := by
     have hQ : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     have hk : (0 : ℝ) ≤ (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact mul_nonneg hQ (mul_nonneg hk (H.partialConstant_nonneg K))
   have hCcom'_nn : 0 ≤ componentConstant' := by
     have hQ : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact mul_nonneg hQ (H.componentConstant_nonneg K)
   have hCcR'_nn : 0 ≤ crossRightConstant' := by
     have hQ : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact mul_nonneg hQ (H.crossRightConstant_nonneg K)
   have hCcut'_nn : 0 ≤ cutoffConstant' := by
     have hQ : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     have hk : (0 : ℝ) ≤ (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) := by
-      exact_mod_cast Nat.zero_le _
+      exact Nat.cast_nonneg _
     exact mul_nonneg hQ (mul_nonneg hk (H.cutoffConstant_nonneg K))
   have hCagg_nn : 0 ≤ Cagg := by
     refine add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg
@@ -645,6 +645,11 @@ private lemma sharpDiffBdd_recursion
       exact hC_bd i
   | succ m ih =>
       intro K hKN l
+      let R (i : TensorEigenIdx (I := I) (M := M) g r s) (C : ℝ) (e : ℕ) : ℝ≥0∞ :=
+        ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ e) *
+          ENNReal.ofReal
+            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i‖
       have hKN_K : K + m + 1 ≤ N := by omega
       have hKN_K1 : (K + 1) + m + 1 ≤ N := by omega
       obtain ⟨C_K, e_K, hC_K_nn, hC_K_bd⟩ := ih K hKN_K (Fin.init l)
@@ -667,144 +672,82 @@ private lemma sharpDiffBdd_recursion
           eigenvectorChartRHSDiff_ae_zero_off_chartPouKernel
             (I := I) (M := M) g r s i α P₀ m (Fin.init l)
       have hKN_KmP1 : K + m + 1 ≤ N := hKN_K
-      have hAtomA_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
-          (a : Fin (Module.finrank ℝ E)),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal (H.eigenvectorConstant (K + m + 1) *
-              (i.fst.val)⁻¹ ^ (H.eigenvectorExponent (K + m + 1))) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec
-                  (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator
-                    (I := I) (M := M) g r s) i‖ := by
-        intro i a
-        have h_chart_compact_mem :
-            MemWkp (d := Module.finrank ℝ E) (K + (m + 1)) 2
-              (eigenvectorChartComponentFun (I := I) (M := M)
-                g r s i α P₀)
-              (chartTargetEuclid (I := I) (M := M) α) :=
-          eigenvector_chartComponent_memWkp_arbitrary
-            (I := I) (M := M) g r s i (K + (m + 1)) α P₀
-        have h_bridge :=
-          (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
-            (I := I) (M := M) g r s i α P₀ (m + 1) K
-            h_chart_compact_mem
-            (Fin.cons a (Fin.init l))).2
-        refine le_trans h_bridge ?_
-        have h_eig := H.eigenvector_bound i (K + (m + 1)) (by omega)
-        have h_arith : K + m + 1 = K + (m + 1) := by ring
-        rw [h_arith]
-        exact h_eig
-      have hAtomB_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
-          (a b : Fin (Module.finrank ℝ E)),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-                (d := Module.finrank ℝ E) 2 b
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-                (chartTargetEuclid (I := I) (M := M) α))
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal (H.eigenvectorConstant (K + m + 2) *
-              (i.fst.val)⁻¹ ^ (H.eigenvectorExponent (K + m + 2))) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec
-                  (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator
-                    (I := I) (M := M) g r s) i‖ := by
-        intro i a b
-        have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
-          (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l))) b
-        refine le_trans h_chosen ?_
-        have h_chart_compact_mem :
-            MemWkp (d := Module.finrank ℝ E) ((K + 1) + (m + 1)) 2
-              (eigenvectorChartComponentFun (I := I) (M := M)
-                g r s i α P₀)
-              (chartTargetEuclid (I := I) (M := M) α) :=
-          eigenvector_chartComponent_memWkp_arbitrary
-            (I := I) (M := M) g r s i ((K + 1) + (m + 1)) α P₀
-        have h_bridge :=
-          (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
-            (I := I) (M := M) g r s i α P₀ (m + 1) (K + 1)
-            h_chart_compact_mem
-            (Fin.cons a (Fin.init l))).2
-        refine le_trans h_bridge ?_
-        have h_eig := H.eigenvector_bound i ((K + 1) + (m + 1)) (by omega)
-        have h_arith : K + m + 2 = (K + 1) + (m + 1) := by ring
-        rw [h_arith]
-        exact h_eig
-      have hAtomC_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ m (Fin.init l))
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal (H.eigenvectorConstant (K + m) *
-              (i.fst.val)⁻¹ ^ (H.eigenvectorExponent (K + m))) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec
-                  (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator
-                    (I := I) (M := M) g r s) i‖ := by
-        intro i
-        have h_chart_compact_mem :
-            MemWkp (d := Module.finrank ℝ E) (K + m) 2
-              (eigenvectorChartComponentFun (I := I) (M := M)
-                g r s i α P₀)
-              (chartTargetEuclid (I := I) (M := M) α) :=
-          eigenvector_chartComponent_memWkp_arbitrary
-            (I := I) (M := M) g r s i (K + m) α P₀
-        have h_bridge :=
-          (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
-            (I := I) (M := M) g r s i α P₀ m K
-            h_chart_compact_mem
-            (Fin.init l)).2
-        refine le_trans h_bridge ?_
-        exact H.eigenvector_bound i (K + m) (by omega)
-      have hAtomD_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (eigenvectorChartRHSDiff (I := I) (M := M)
-                g r s i α P₀ m (Fin.init l))
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal (C_K * (i.fst.val)⁻¹ ^ e_K) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec
-                  (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator
-                    (I := I) (M := M) g r s) i‖ := hC_K_bd
-      have hAtomE_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-                (d := Module.finrank ℝ E) 2 (l (Fin.last m))
-                (eigenvectorChartRHSDiff (I := I) (M := M)
-                  g r s i α P₀ m (Fin.init l))
-                (chartTargetEuclid (I := I) (M := M) α))
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal (C_K1 * (i.fst.val)⁻¹ ^ e_K1) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec
-                  (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator
-                    (I := I) (M := M) g r s) i‖ := by
-        intro i
-        have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
-          (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
-          (eigenvectorChartRHSDiff (I := I) (M := M)
-            g r s i α P₀ m (Fin.init l)) (l (Fin.last m))
-        exact le_trans h_chosen (hC_K1_bd i)
       obtain ⟨Cnum, eNum, hCnum_nn, hCnum_bd⟩ :=
         eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
           (I := I) (M := M) g r s α P₀ m K l
           (fun i => eigenvectorChartRHSDiff (I := I) (M := M)
             g r s i α P₀ m (Fin.init l))
-          (H.eigenvectorConstant (K + m + 1)) (H.eigenvectorExponent (K + m + 1)) (H.eigenvectorConstant_nonneg _) hAtomA_bd
-          (H.eigenvectorConstant (K + m + 2)) (H.eigenvectorExponent (K + m + 2)) (H.eigenvectorConstant_nonneg _) hAtomB_bd
-          (H.eigenvectorConstant (K + m)) (H.eigenvectorExponent (K + m)) (H.eigenvectorConstant_nonneg _) hAtomC_bd
-          C_K e_K hC_K_nn hAtomD_bd
-          C_K1 e_K1 hC_K1_nn hAtomE_bd
+          (H.eigenvectorConstant (K + m + 1)) (H.eigenvectorExponent (K + m + 1)) (H.eigenvectorConstant_nonneg _) (by
+            intro i a
+            have h_chart_compact_mem :
+                MemWkp (d := Module.finrank ℝ E) (K + (m + 1)) 2
+                  (eigenvectorChartComponentFun (I := I) (M := M)
+                    g r s i α P₀)
+                  (chartTargetEuclid (I := I) (M := M) α) :=
+              eigenvector_chartComponent_memWkp_arbitrary
+                (I := I) (M := M) g r s i (K + (m + 1)) α P₀
+            have h_bridge :=
+              (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
+                (I := I) (M := M) g r s i α P₀ (m + 1) K
+                h_chart_compact_mem
+                (Fin.cons a (Fin.init l))).2
+            refine le_trans h_bridge ?_
+            have h_eig := H.eigenvector_bound i (K + (m + 1)) (by omega)
+            have h_arith : K + m + 1 = K + (m + 1) := by ring
+            rw [h_arith]
+            exact h_eig
+          )
+          (H.eigenvectorConstant (K + m + 2)) (H.eigenvectorExponent (K + m + 2)) (H.eigenvectorConstant_nonneg _) (by
+            intro i a b
+            have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
+              (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
+              (eigenvectorChartIteratedPartial (I := I) (M := M)
+                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l))) b
+            refine le_trans h_chosen ?_
+            have h_chart_compact_mem :
+                MemWkp (d := Module.finrank ℝ E) ((K + 1) + (m + 1)) 2
+                  (eigenvectorChartComponentFun (I := I) (M := M)
+                    g r s i α P₀)
+                  (chartTargetEuclid (I := I) (M := M) α) :=
+              eigenvector_chartComponent_memWkp_arbitrary
+                (I := I) (M := M) g r s i ((K + 1) + (m + 1)) α P₀
+            have h_bridge :=
+              (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
+                (I := I) (M := M) g r s i α P₀ (m + 1) (K + 1)
+                h_chart_compact_mem
+                (Fin.cons a (Fin.init l))).2
+            refine le_trans h_bridge ?_
+            have h_eig := H.eigenvector_bound i ((K + 1) + (m + 1)) (by omega)
+            have h_arith : K + m + 2 = (K + 1) + (m + 1) := by ring
+            rw [h_arith]
+            exact h_eig
+          )
+          (H.eigenvectorConstant (K + m)) (H.eigenvectorExponent (K + m)) (H.eigenvectorConstant_nonneg _) (by
+            intro i
+            have h_chart_compact_mem :
+                MemWkp (d := Module.finrank ℝ E) (K + m) 2
+                  (eigenvectorChartComponentFun (I := I) (M := M)
+                    g r s i α P₀)
+                  (chartTargetEuclid (I := I) (M := M) α) :=
+              eigenvector_chartComponent_memWkp_arbitrary
+                (I := I) (M := M) g r s i (K + m) α P₀
+            have h_bridge :=
+              (eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
+                (I := I) (M := M) g r s i α P₀ m K
+                h_chart_compact_mem
+                (Fin.init l)).2
+            refine le_trans h_bridge ?_
+            exact H.eigenvector_bound i (K + m) (by omega)
+          )
+          C_K e_K hC_K_nn hC_K_bd
+          C_K1 e_K1 hC_K1_nn (by
+            intro i
+            have h_chosen := wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E)
+              (p := 2) (Ω := chartTargetEuclid (I := I) (M := M) α) K
+              (eigenvectorChartRHSDiff (I := I) (M := M)
+                g r s i α P₀ m (Fin.init l)) (l (Fin.last m))
+            exact le_trans h_chosen (hC_K1_bd i)
+          )
           h_prev_mem_succ h_prev_ae_zero
       obtain ⟨Cden, hCden_nn, hCden_bd⟩ :=
         sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
