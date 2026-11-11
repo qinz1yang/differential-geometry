@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 
 @[expose] public section
 
@@ -256,16 +257,6 @@ private theorem symmDefect_comp_apply {E : Type*} [NormedAddCommGroup E] [Normed
     (symmDefect u v).comp (ContinuousLinearMap.apply ℝ (E →L[ℝ] E →L[ℝ] ℝ) w) D =
       D w u v - D w v u :=
   rfl
-
-theorem clm_apply_fderiv_eq_zero {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-    (L : F →L[ℝ] G) {f : E → F} {x : E} (hf : DifferentiableAt ℝ f x)
-    (h : ∀ᶠ y in 𝓝 x, L (f y) = 0) (w : E) : L (fderiv ℝ f x w) = 0 := by
-  have h1 : HasFDerivAt (fun y => L (f y)) (L.comp (fderiv ℝ f x)) x :=
-    L.hasFDerivAt.comp x hf.hasFDerivAt
-  have h2 : HasFDerivAt (fun y => L (f y)) (0 : E →L[ℝ] G) x :=
-    (hasFDerivAt_const (0 : G) x).congr_of_eventuallyEq h
-  exact DFunLike.congr_fun (h1.unique h2) w
 
 theorem eventually_fderiv_symm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hbd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ b y)

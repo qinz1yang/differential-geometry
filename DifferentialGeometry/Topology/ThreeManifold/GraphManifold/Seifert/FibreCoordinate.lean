@@ -124,6 +124,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.Covering.CircleLift
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.CircleArc
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi

@@ -336,6 +336,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 public import DifferentialGeometry.Analysis.Calculus.FDerivLinearIsotopy
 public import DifferentialGeometry.Analysis.Calculus.FaaDiBruno
 public import DifferentialGeometry.Analysis.Calculus.FaceLimit
@@ -710,6 +711,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
 public import DifferentialGeometry.Geometry.Fibration.StageChainE
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 
 @[expose] public section
 
@@ -36,15 +37,10 @@ theorem block_fderiv_eq_zero_of_zero {E : Type*} [NormedAddCommGroup E] [NormedS
     fderiv ℝ Φ a h t = 0 := by
   have := Fintype.ofFinite κ
   by_cases hd : DifferentiableAt ℝ Φ a
-  · have h1 : HasFDerivAt (fun u => PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t (Φ u))
-        ((PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t).comp (fderiv ℝ Φ a)) a :=
-      (PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t).hasFDerivAt.comp a hd.hasFDerivAt
-    have hfun : (fun u => PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t (Φ u)) = fun _ => 0 :=
-      funext hc
-    rw [hfun] at h1
-    have h3 := h1.unique (hasFDerivAt_const 0 a)
-    have h4 := congrArg (fun L : E →L[ℝ] WithLp 2 (W t × ℝ) => L h) h3
-    simpa using h4
+  · have hzero := DifferentialGeometry.Analysis.clm_apply_fderiv_eq_zero
+      (L := PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t) hd
+      (Filter.Eventually.of_forall fun u => by simp [hc u]) h
+    simpa using hzero
   · rw [fderiv_zero_of_not_differentiableAt hd]
     rfl
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitScalarBound
@@ -272,7 +273,7 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
         (I := ThreeSpaceModel) (S.base.metric 0) x⟩ K := by
     intro x
     simpa only [SolutionFamily.rm04, metricRm04_apply] using hKinit x
-  obtain ⟨Phi0, hPhi0, hPhi0ge⟩ := exists_admissiblePinchingFunction_ge
+  obtain ⟨Phi0, hPhi0, hPhi0ge⟩ := DifferentialGeometry.Analysis.exists_admissiblePinchingFunction_ge
     (psi := hamiltonIveyPinchingBound K)
     ((hamiltonIveyPinchingBound_monotone hKpos.le).monotoneOn (Set.Ici 0))
     (fun s _ => hamiltonIveyPinchingBound_nonneg hKpos.le s)
