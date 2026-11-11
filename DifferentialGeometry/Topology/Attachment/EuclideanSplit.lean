@@ -21,9 +21,6 @@ def posIdx (hk : k ≤ n) (j : Fin (n - k)) : Fin n :=
   ⟨k + j, by omega⟩
 
 @[simp]
-theorem negIdx_val (hk : k ≤ n) (i : Fin k) : (negIdx hk i).val = i.val := rfl
-
-@[simp]
 theorem posIdx_val (hk : k ≤ n) (j : Fin (n - k)) : (posIdx hk j).val = k + j.val := rfl
 
 def negPart (hk : k ≤ n) (y : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin k) :=

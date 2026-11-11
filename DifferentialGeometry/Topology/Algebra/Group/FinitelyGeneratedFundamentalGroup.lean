@@ -88,10 +88,6 @@ theorem groupFG_fundamentalGroup_finiteConnectedSum_chosenPoint
     Group.FG (FundamentalGroup (finiteConnectedSum L).Carrier y) :=
   groupFG_fundamentalGroup_finiteConnectedSum L (fun i => chosenPoint (L.get i)) h y
 
-theorem groupFG_fundamentalGroup_sphereThree (x : SphereThree) :
-    Group.FG (FundamentalGroup SphereThree x) :=
-  instIsMulFGOfFinite
-
 theorem groupFG_fundamentalGroup_circle (x : Circle) :
     Group.FG (FundamentalGroup Circle x) :=
   groupFG_of_mulEquiv
