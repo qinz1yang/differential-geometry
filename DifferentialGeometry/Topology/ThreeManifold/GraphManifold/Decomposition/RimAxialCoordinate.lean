@@ -36,9 +36,6 @@ theorem isImmersion_cellOne_val :
 theorem abs_apply_le_one (z : ClosedCell 1) : |(z : EuclideanSpace ℝ (Fin 1)) 0| ≤ 1 :=
   (PiLp.norm_apply_le (z : EuclideanSpace ℝ (Fin 1)) 0).trans z.2
 
-theorem single_apply_zero (a : ℝ) : (EuclideanSpace.single (0 : Fin 1) a) 0 = a := by
-  simp
-
 theorem eq_single (x : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace.single (0 : Fin 1) (x 0) = x := by
   ext i
   fin_cases i
@@ -89,7 +86,7 @@ def cellOneIccDiffeo : ClosedCell 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : �
   right_inv t := by
     apply Subtype.ext
     change ((EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)) 0 + 1) / 2 = t
-    rw [single_apply_zero]
+    rw [PiLp.single_eq_same]
     ring
   contMDiff_toFun := contMDiff_cellOneToIcc
   contMDiff_invFun := contMDiff_iccToCellOne
@@ -150,7 +147,7 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
   have haffz : ∀ t, cellAffine (iccToCellOne t : EuclideanSpace ℝ (Fin 1)) = t := by
     intro t
     change ((EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)) 0 + 1) / 2 = t
-    rw [single_apply_zero]
+    rw [PiLp.single_eq_same]
     ring
   have hVopen : IsOpen V :=
     j.symm.contMDiffOn.continuousOn.isOpen_inter_preimage j.open_target Metric.isOpen_ball
@@ -202,7 +199,7 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
       let r' : ℝ := r
       refine ⟨EuclideanSpace.single 0 (2 * r'), ?_⟩
       change (1 / 2 : ℝ) • ((EuclideanSpace.single (0 : Fin 1) (2 * r')) 0) = r'
-      rw [single_apply_zero, smul_eq_mul]
+      rw [PiLp.single_eq_same, smul_eq_mul]
       ring
     rw [hcomp] at hsurj
     exact Surjective.of_comp hsurj
@@ -217,12 +214,12 @@ theorem exists_axialCoordinate {N : Type*} [TopologicalSpace N]
     · intro hs
       have hxb : EuclideanSpace.single (0 : Fin 1) (2 * s - 1) ∈
           Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
-        rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, single_apply_zero, abs_lt]
+        rw [mem_ball_zero_iff, DifferentialGeometry.MetricGeometry.norm_euclideanSpace_fin_one, PiLp.single_eq_same, abs_lt]
         constructor <;> linarith [hs.1, hs.2]
       refine ⟨_, (hjV _ hxb).1, ?_⟩
       rw [(hjV _ hxb).2]
       change ((EuclideanSpace.single (0 : Fin 1) (2 * s - 1)) 0 + 1) / 2 = s
-      rw [single_apply_zero]
+      rw [PiLp.single_eq_same]
       ring
   · intro K hK hKsub
     have hAball : cellAffine ⁻¹' K ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := by
