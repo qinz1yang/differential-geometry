@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
 
 @[expose] public section
 
@@ -61,7 +62,8 @@ theorem CanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
     have hbt : b < t := hwindow.trans_lt hlt
     have hsub : Icc (t - 2 * (S.scalar t x)⁻¹) t ⊆ Icc b t := Icc_subset_Icc_left hwindow
     obtain ⟨L', _⟩ := htr N S' hS' hslab' hreg' F hF
-      (Cmp.restrictTimes hsub (uniqueDiffOn_Icc hlt) fun q s hs y hy v =>
+      (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.restrictTimes Cmp hsub
+        (uniqueDiffOn_Icc hlt) fun q s hs y hy v =>
         (Cmp.jet_contDiffOn_of_solutions S hS S' hS' hab hab hbt hslab hreg hslab' hreg' q y
           hy v).differentiableOn (by simp) s (hsub hs))
     exact ⟨.neck L'⟩

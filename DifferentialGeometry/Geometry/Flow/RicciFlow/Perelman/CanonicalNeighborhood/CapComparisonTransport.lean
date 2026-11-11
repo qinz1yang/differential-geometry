@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalToleranceMonotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalWitnessComparisonTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
 
 @[expose] public section
 
@@ -18,33 +19,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-section Restriction
-
-variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-  [FiniteDimensional ℝ E'] [CompleteSpace E']
-  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
-  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-  [T2Space N] [SigmaCompactSpace N]
-  {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-
-def MetricComparisonOn.restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U : Set N} {times times' : Set ℝ}
-    {order : ℕ} {eps : ℝ} (C : MetricComparisonOn h g F U times order eps)
-    (hsub : times' ⊆ times) (huniq : UniqueDiffOn ℝ times')
-    (hdiff : ∀ b, ∀ s ∈ times', ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-      DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s) :
-    MetricComparisonOn h g F U times' order eps where
-  pullback := C.pullback
-  pullback_eq := C.pullback_eq
-  jet := C.jet
-  jet_zero := C.jet_zero
-  jet_succ b s hs y hy v := (C.jet_succ b s (hsub hs) y hy v).trans
-    (derivWithin_subset hsub (huniq s hs) (hdiff b s hs y hy v)).symm
-  equivalence s hs := C.equivalence s (hsub hs)
-  close a b hab s hs := C.close a b hab s (hsub hs)
-
-end Restriction
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
@@ -101,7 +75,8 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
     have hsub : Icc (t - 2 * (S.scalar t (L.chain.centers i))⁻¹) t ⊆ Icc b t :=
       Icc_subset_Icc_left (hwindow i)
     exact htr i N S' hS' hslab' hreg' F hF
-      ((C.restrictTimes hsub (uniqueDiffOn_Icc hlt) fun q s hs y hy v =>
+      ((DifferentialGeometry.Geometry.Metric.MetricComparisonOn.restrictTimes C hsub
+        (uniqueDiffOn_Icc hlt) fun q s hs y hy v =>
         ((hjet q y hy v).differentiableOn (by simp) s (hsub hs))).mono (subset_refl _) le_rfl
         (Finset.inf'_le _ (Finset.mem_univ i)))
   choose necks hmap using hneck

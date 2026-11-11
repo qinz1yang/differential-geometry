@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
 
 @[expose] public section
 
@@ -227,7 +228,8 @@ def TruncatedNeck.ofStrongNeck {x : M} (nk : StrongNeck S eps x t) (hd : 0 < dep
   time_domain := fun _ hr => nk.time_domain
     ⟨le_trans (sub_le_sub_left (mul_le_of_le_one_left (inv_nonneg.mpr nk.Q_pos.le) hd1) t) hr.1,
       hr.2⟩
-  comparison := nk.comparison.restrictTimes (Icc_subset_Icc (neg_le_neg hd1) le_rfl)
+  comparison := DifferentialGeometry.Geometry.Metric.MetricComparisonOn.restrictTimes nk.comparison
+    (Icc_subset_Icc (neg_le_neg hd1) le_rfl)
     (uniqueDiffOn_Icc (neg_lt_zero.mpr hd)) hdiff
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

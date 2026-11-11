@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricBallSandwich
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
 
@@ -21,41 +22,6 @@ universe u v
 variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N] [T2Space M] [T2Space N]
-
-omit [T2Space M] [T2Space N] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem image_ball_subset_ball_of_metric_upper
-    (h : SmoothRiemannianMetric ThreeSpaceModel N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) (p : N) {R L : ℝ} (hL : 0 < L)
-    (hsource : riemannianBallOf h p R ⊆ F.source)
-    (hupper : ∀ y ∈ riemannianBallOf h p R, ∀ v : TangentSpace ThreeSpaceModel y,
-      g.inner (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) (mfderiv ThreeSpaceModel ThreeSpaceModel F y v) ≤
-        L ^ 2 * h.inner y v v) :
-    F '' riemannianBallOf h p R ⊆ riemannianBallOf g (F p) (L * R) := by
-  rintro _ ⟨y, hy, rfl⟩
-  obtain ⟨gamma, hstart, hend, hgamma, hlen⟩ := exists_lt_of_edistOf_lt h hy
-  have hstay : ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ riemannianBallOf h p R := by
-    intro s hs
-    have hd := edistOf_le_metricPathELength h hs.1
-      (hgamma.mono (Icc_subset_Icc le_rfl hs.2))
-    rw [hstart] at hd
-    exact (hd.trans (metricPathELength_mono h gamma le_rfl hs.2)).trans_lt hlen
-  have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel 1 (F ∘ gamma) (Icc 0 1) :=
-    (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma
-      (fun s hs => hsource (hstay s hs))
-  have hlength := metricPathELength_map_le h g (F : N → M) hL.le hgamma
-    (fun s hs => F.mdifferentiableAt (by simp) (hsource (hstay s ⟨hs.1.le, hs.2.le⟩)))
-    (fun s hs => hupper (gamma s) (hstay s ⟨hs.1.le, hs.2.le⟩))
-  have hd := edistOf_le_metricPathELength g (by norm_num : (0 : ℝ) ≤ 1) hFgamma
-  simp only [Function.comp_apply, hstart, hend] at hd
-  change riemannianEDistOf g (F p) (F y) < ENNReal.ofReal (L * R)
-  calc
-    _ ≤ ENNReal.ofReal L * metricPathELength h gamma 0 1 := hd.trans hlength
-    _ < ENNReal.ofReal L * ENNReal.ofReal R :=
-      ENNReal.mul_lt_mul_right (ENNReal.ofReal_ne_zero_iff.mpr hL)
-        ENNReal.ofReal_ne_top hlen
-    _ = _ := (ENNReal.ofReal_mul hL.le).symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -84,7 +50,7 @@ theorem CompactDomain.map_strict_ball_sandwich
     (PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h g F p ha hA hc
       (hinner.trans hU) hlower).trans (image_mono hinner)
   have hmap : (U.map F hU).carrier ⊆ riemannianBallOf g (F p) (L * b) :=
-    (image_mono houter).trans (image_ball_subset_ball_of_metric_upper h g F p hL hsource hupper)
+    (image_mono houter).trans (DifferentialGeometry.Geometry.Metric.image_ball_subset_ball_of_metric_upper h g F p hL hsource hupper)
   have hr : 0 < a / A := div_pos ha hA
   let margin := (2 * (a / A) - L * b) / (2 * (a / A))
   have hm : 0 < margin := div_pos (sub_pos.mpr hreserve) (by positivity)

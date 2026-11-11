@@ -19868,6 +19868,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Preco
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Sequential
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonGluing
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionEvaluation
@@ -19978,6 +19979,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticB
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricBallSandwich
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
