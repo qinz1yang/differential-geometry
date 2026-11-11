@@ -20492,6 +20492,7 @@ public import DifferentialGeometry.Geometry.Metric.MetricGeodesic
 public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Metric.MinimizingLog
 public import DifferentialGeometry.Geometry.Metric.MinimizingSegment
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
 public import DifferentialGeometry.Geometry.Metric.MorseGradientNormalForm
@@ -21791,6 +21792,7 @@ public import DifferentialGeometry.Geometry.Operator.LaplacianExponential
 public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
 public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 public import DifferentialGeometry.Geometry.Operator.LichnerowiczLaplacian
+public import DifferentialGeometry.Geometry.Operator.LieDerivative.Gradient
 public import DifferentialGeometry.Geometry.Operator.LocalLaplacian
 public import DifferentialGeometry.Geometry.Operator.MetricComparison
 public import DifferentialGeometry.Geometry.Operator.MetricTraceOrthonormalFrame
@@ -21809,6 +21811,7 @@ public import DifferentialGeometry.Geometry.Operator.RicciDeTurck
 public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 public import DifferentialGeometry.Geometry.Operator.RicciLinearization
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
@@ -21981,6 +21984,7 @@ public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
 public import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes

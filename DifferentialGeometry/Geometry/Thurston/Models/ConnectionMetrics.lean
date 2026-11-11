@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -1019,30 +1020,6 @@ def ConnectionAtlas (g : SmoothRiemannianMetric I M) (σ : BaseCoframe) (α : Fi
     Prop :=
   CoordinateInnerAtlas g (connectionInner σ α)
 
-theorem inner_trans_of_inner {F G K₁ K₂ N P : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-    [TopologicalSpace K₁] [TopologicalSpace K₂] {J : ModelWithCorners ℝ F K₁}
-    {L : ModelWithCorners ℝ G K₂} [TopologicalSpace N] [ChartedSpace K₁ N]
-    [TopologicalSpace P] [ChartedSpace K₂ P] (g : SmoothRiemannianMetric I M)
-    (e : PartialDiffeomorph J I N M ∞) (Θ : PartialDiffeomorph L J P N ∞)
-    (q : N → F → F → ℝ) (r : P → G → G → ℝ)
-    (he : ∀ y ∈ e.source, ∀ v w : TangentSpace J y,
-      g.inner (e y) (mfderiv J I e y v) (mfderiv J I e y w) = q y v w)
-    (hΘ : ∀ y ∈ Θ.source, ∀ v w : TangentSpace L y,
-      q (Θ y) (mfderiv L J Θ y v) (mfderiv L J Θ y w) = r y v w)
-    (y : P) (hy : y ∈ (Θ.trans e).source) (v w : TangentSpace L y) :
-    g.inner ((Θ.trans e) y) (mfderiv L I (Θ.trans e) y v) (mfderiv L I (Θ.trans e) y w) =
-      r y v w := by
-  have hyΘ : y ∈ Θ.source := hy.1
-  have hye : Θ y ∈ e.source := hy.2
-  have hΘd : MDifferentiableAt L J Θ y := Θ.mdifferentiableAt (by decide) hyΘ
-  have hed : MDifferentiableAt J I e (Θ y) := e.mdifferentiableAt (by decide) hye
-  have hcomp (u : TangentSpace L y) :
-      mfderiv L I (Θ.trans e) y u = mfderiv J I e (Θ y) (mfderiv L J Θ y u) :=
-    mfderiv_comp_apply y hed hΘd u
-  rw [hcomp, hcomp]
-  exact (he (Θ y) hye _ _).trans (hΘ y hyΘ v w)
-
 theorem CoordinateInnerAtlas.of_linearEquiv {g : SmoothRiemannianMetric I M}
     {q r : ModelCoordinates → ModelCoordinates → ModelCoordinates → ℝ}
     (L : ModelCoordinates ≃L[ℝ] ModelCoordinates)
@@ -1068,8 +1045,11 @@ theorem ConnectionAtlas.coordinateModelAtlas {g : SmoothRiemannianMetric I M}
 theorem ConnectionAtlas.modelAtlas_euclidean {g : SmoothRiemannianMetric I M}
     (h : ConnectionAtlas g .flat 0) : ModelAtlas g euclideanModelMetric := by
   intro x
-  obtain ⟨e, hx, he⟩ := h x
-  exact ⟨e, hx, fun p hp v w => (he p hp v w).trans (connectionInner_euclidean p v w)⟩
+  exact (CoordinateInnerAtlas.of_linearEquiv (g := g)
+    (q := connectionInner .flat 0)
+    (r := fun p v w => euclideanModelMetric.inner p v w)
+    (ContinuousLinearEquiv.refl ℝ ModelCoordinates)
+    (fun p v w => connectionInner_euclidean p v w) h) x
 
 theorem ConnectionAtlas.modelAtlas_sphericalProduct {g : SmoothRiemannianMetric I M}
     (h : ConnectionAtlas g (.round 1) 0) : ModelAtlas g sphericalProductModelMetric := by

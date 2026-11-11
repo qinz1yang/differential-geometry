@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentReduce
 
