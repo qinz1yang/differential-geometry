@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskT
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle
+public import DifferentialGeometry.Analysis.ODE.Flow.Growth
+public import DifferentialGeometry.Topology.LevelSet.BandProduct
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
 
@@ -72,7 +74,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       isClosed_singleton (singleton_nonempty z₀) y).1
     exact (one_half_lt_mvfderiv_of_gradient k hε (hgrad y hy.1 v hv (V y)) (hVR y)
       (hOout y hy.2 v hv)).le
-  have hFrate := add_mul_le_comp_flow_of_mvfderiv hWo (hFs.mono inter_subset_left) hΦ0 hder hdFV
+  have hFrate := DifferentialGeometry.Analysis.add_mul_le_comp_flow_of_mvfderiv hWo (hFs.mono inter_subset_left) hΦ0 hder hdFV
   have hC₀W : ∀ x, η x ∈ Icc (1 : ℝ) 9 → x ∈ W ∩ ({z₀} : Set Z)ᶜ := by
     intro x hx
     have hxd : dist x z₀ ∈ Icc (1 : ℝ) 9 := by rw [← hηd]; exact hx

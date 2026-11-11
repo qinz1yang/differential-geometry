@@ -2712,6 +2712,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.ExitTime
 public import DifferentialGeometry.Analysis.ODE.Flow.FirstIntegral
 public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 public import DifferentialGeometry.Analysis.ODE.Flow.Gluing
+public import DifferentialGeometry.Analysis.ODE.Flow.Growth
 public import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ChartLocalInfiniteOrder
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
@@ -2866,6 +2867,7 @@ public import DifferentialGeometry.Analysis.ODE.JetBootstrap
 public import DifferentialGeometry.Analysis.ODE.LevelFlow
 public import DifferentialGeometry.Analysis.ODE.Linear
 public import DifferentialGeometry.Analysis.ODE.Linear.Invariant
+public import DifferentialGeometry.Analysis.ODE.Linear.Reciprocal
 public import DifferentialGeometry.Analysis.ODE.Linear.SolutionOperator
 public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
 public import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
@@ -2991,6 +2993,7 @@ public import DifferentialGeometry.Analysis.Order.CommonProfileDecay
 public import DifferentialGeometry.Analysis.Order.CommonProfileFamily
 public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
 public import DifferentialGeometry.Analysis.Order.ENNRealMargin
+public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Analysis.Order.ENatSummation
 public import DifferentialGeometry.Analysis.Order.EventualBound
 public import DifferentialGeometry.Analysis.Order.FiniteDescent
@@ -23544,10 +23547,12 @@ public import DifferentialGeometry.Topology.Homotopy.SquareFilling
 public import DifferentialGeometry.Topology.Homotopy.TransportComposition
 public import DifferentialGeometry.Topology.Homotopy.TransportContinuity
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.LevelSet.BandProduct
 public import DifferentialGeometry.Topology.LevelSet.Connected
 public import DifferentialGeometry.Topology.LevelSet.Disk.CoordinateRange
 public import DifferentialGeometry.Topology.LevelSet.Disk.Regular
 public import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
+public import DifferentialGeometry.Topology.LevelSet.FlowBand
 public import DifferentialGeometry.Topology.LevelSet.Graph
 public import DifferentialGeometry.Topology.LevelSet.HalfSpace
 public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph

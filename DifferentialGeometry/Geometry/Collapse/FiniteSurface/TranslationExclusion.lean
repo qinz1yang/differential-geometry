@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import DifferentialGeometry.Geometry.Comparison.Distortion
 
 @[expose] public section
 
@@ -33,7 +34,7 @@ theorem two_mul_le_three_mul_of_translation {z₀ : Z} {q : Z → ℝ} {δ s : �
     rw [← τ.dist_eq z₀ p, hτ0, show τ p = z₀ from τ.apply_symm_apply z₀, dist_comm, hda]
   have hpa : dist p (γ s) = 2 * s := by
     rw [← τ.dist_eq p (γ s), show τ p = z₀ from τ.apply_symm_apply z₀, hτs, hdb]
-  have := dist_le_three_mul_of_level hq0 hqnn hdist hs10 hp hda
+  have := DifferentialGeometry.Geometry.dist_le_three_mul_of_level hq0 hqnn hdist hs10 hp hda
   rwa [hpa] at this
 
 theorem false_of_translation_of_lt {z₀ : Z} {q : Z → ℝ} {δ : ℝ} (hq0 : q z₀ = 0)

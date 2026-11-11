@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
+public import DifferentialGeometry.Analysis.ODE.Linear.Reciprocal
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Analysis.ODE.Riccati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
@@ -150,7 +151,7 @@ theorem ancient_einstein3_roundScaling
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [scaleMetric_inner]
-  refine eq_linear_scale_of_ancient_reciprocal_ode hT (hS.smoothMetric.coeff_cont x v w) ?_ ht
+  refine DifferentialGeometry.Analysis.ODE.eq_linear_scale_of_deriv_eq_neg_div hT (hS.smoothMetric.coeff_cont x v w) ?_ ht
   intro s hs
   have hd := metricDerivAt S hS ⟨s, hs⟩ x v w
   change HasDerivAt (fun r => (S.family.metric r).inner x v w)

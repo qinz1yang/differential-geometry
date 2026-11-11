@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 
 @[expose] public section
 
@@ -33,28 +34,6 @@ theorem curvatureAdmissible_anti (g : SmoothRiemannianMetric I X) (p : X) {r s :
   intro q hq
   refine (hP q (riemannianBallOf_mono g p hsr hq)).mono ?_
   exact neg_le_neg (inv_anti₀ (pow_pos hs 2) (pow_le_pow_left₀ hs.le hsr 2))
-
-theorem min_iSup_ofReal_le_of_agree {P Q : ℝ → Prop} {d : ℝ≥0∞}
-    (hP : ∀ r s : ℝ, 0 < s → s ≤ r → P r → P s)
-    (hPQ : ∀ r : ℝ, 0 < r → ENNReal.ofReal r ≤ d → P r → Q r) :
-    min (⨆ (r : ℝ) (_ : 0 < r) (_ : P r), ENNReal.ofReal r) d ≤
-      min (⨆ (r : ℝ) (_ : 0 < r) (_ : Q r), ENNReal.ofReal r) d := by
-  refine le_min ?_ (min_le_right _ _)
-  by_contra hlt
-  rw [not_le] at hlt
-  obtain ⟨t, -, hlt1, hlt2⟩ := ENNReal.lt_iff_exists_real_btwn.mp hlt
-  have htP : ENNReal.ofReal t < ⨆ (r : ℝ) (_ : 0 < r) (_ : P r), ENNReal.ofReal r :=
-    lt_of_lt_of_le hlt2 (min_le_left _ _)
-  have htd : ENNReal.ofReal t ≤ d := (lt_of_lt_of_le hlt2 (min_le_right _ _)).le
-  obtain ⟨r, hr⟩ := lt_iSup_iff.mp htP
-  obtain ⟨hr0, hr⟩ := lt_iSup_iff.mp hr
-  obtain ⟨hPr, hr⟩ := lt_iSup_iff.mp hr
-  have htpos : 0 < t := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hlt1)
-  have htr : t ≤ r := ((ENNReal.ofReal_lt_ofReal_iff hr0).mp hr).le
-  have hQt : Q t := hPQ t htpos htd (hP r t htpos htr hPr)
-  have hle : ENNReal.ofReal t ≤ ⨆ (r : ℝ) (_ : 0 < r) (_ : Q r), ENNReal.ofReal r :=
-    le_iSup_of_le t (le_iSup_of_le htpos (le_iSup_of_le hQt le_rfl))
-  exact (not_lt.mpr hle) hlt1
 
 end Admissible
 
@@ -191,13 +170,13 @@ theorem min_curvatureRadius_cutPieceMap (g : SmoothRiemannianMetric (𝓡 3) M.C
       min (curvatureRadius g (cutPieceMap D i p)) (distanceToBoundary (D.component i) h p) := by
   unfold curvatureRadius
   apply le_antisymm
-  · exact min_iSup_ofReal_le_of_agree
+  · exact DifferentialGeometry.Analysis.min_iSup_ofReal_le_of_agree
       (P := fun r => ∀ q ∈ riemannianBallOf h p r, SectionalBoundedBelowAt h q (-(r ^ 2)⁻¹))
       (Q := fun r => ∀ y ∈ riemannianBallOf g (cutPieceMap D i p) r,
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹))
       (fun _ _ hs hsr hP => curvatureAdmissible_anti h p hs hsr hP)
       (fun _ _ hrd => (curvatureAdmissible_cutPieceMap_iff g h hind hrd).mp)
-  · exact min_iSup_ofReal_le_of_agree
+  · exact DifferentialGeometry.Analysis.min_iSup_ofReal_le_of_agree
       (P := fun r => ∀ y ∈ riemannianBallOf g (cutPieceMap D i p) r,
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹))
       (Q := fun r => ∀ q ∈ riemannianBallOf h p r, SectionalBoundedBelowAt h q (-(r ^ 2)⁻¹))

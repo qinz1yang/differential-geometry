@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandBinding
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
+public import DifferentialGeometry.Geometry.Comparison.Distortion
+public import DifferentialGeometry.Topology.LevelSet.FlowBand
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
 
 @[expose] public section
@@ -172,7 +174,7 @@ theorem isPathConnected_sphere_of_farPoint
       have h := hy
       change infDist y ({z₀} : Set M) = a at h
       rwa [infDist_singleton, dist_comm] at h
-    have hxy := dist_le_three_mul_of_level hq0 hqnn hdist (by linarith only [ha.2]) hxa hya
+    have hxy := DifferentialGeometry.Geometry.dist_le_three_mul_of_level hq0 hqnn hdist (by linarith only [ha.2]) hxa hya
     obtain ⟨u, -, hiso, hend⟩ :=
       Bundle.ContMDiffRiemannianMetric.exists_unit_segment_expMap g hr hnorm x y
     set d := dist x y with hd
