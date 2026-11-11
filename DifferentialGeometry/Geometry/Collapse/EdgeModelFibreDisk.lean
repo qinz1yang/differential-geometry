@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
+public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.Lift
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -25,59 +27,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Manifold.RegularLevel DifferentialGeometry.Topology
-
-section Kernel
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {d : ℕ}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {H' : Type*} [TopologicalSpace H']
-  {J : ModelWithCorners ℝ F H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
-  {P : Type*} [TopologicalSpace P] [ChartedSpace (EuclideanHalfSpace (d + 1)) P]
-
-theorem nonempty_diffeomorph_regularSublevel_of_lift
-    (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)
-    {Ψ : M → G} (hΨ : ContMDiff I 𝓘(ℝ, G) ∞ Ψ) {B : M → ℝ} (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
-    (hreg : ∀ x, Ψ x = 0 → 0 ≤ B x → Surjective (mfderiv I 𝓘(ℝ, G) Ψ x))
-    (hregb : ∀ x, Ψ x = 0 → B x = 0 →
-      Surjective (mfderiv I 𝓘(ℝ, G × ℝ) (fun y => (Ψ y, B y)) x))
-    {b : P → Z} (hb : IsSmoothEmbedding (𝓡∂ (d + 1)) J ∞ b)
-    {π : M → Z} (hπ : ContMDiff I J ∞ π) {σ : P → M} (hσ : ContMDiff (𝓡∂ (d + 1)) I ∞ σ)
-    (hσS : ∀ c, Ψ (σ c) = 0 ∧ 0 ≤ B (σ c)) (hπσ : ∀ c, π (σ c) = b c)
-    (hSσ : ∀ x, Ψ x = 0 → 0 ≤ B x → ∃ c, σ c = x) :
-    letI := regularSublevelChartedSpace hdim hΨ hB hreg hregb
-    Nonempty (P ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯ {x : M // Ψ x = 0 ∧ 0 ≤ B x}) := by
-  let _ := regularSublevelChartedSpace hdim hΨ hB hreg hregb
-  let φ : P → {x : M // Ψ x = 0 ∧ 0 ≤ B x} := fun c => ⟨σ c, hσS c⟩
-  have hφ : ContMDiff (𝓡∂ (d + 1)) (𝓡∂ (d + 1)) ∞ φ :=
-    (regularSublevel_contMDiff_iff hdim hΨ hB hreg hregb).mpr hσ
-  let g : {x : M // Ψ x = 0 ∧ 0 ≤ B x} → Z := fun y => π y
-  have hg : ContMDiff (𝓡∂ (d + 1)) J ∞ g :=
-    hπ.comp (regularSublevel_contMDiff_val hdim hΨ hB hreg hregb)
-  have hgb : range g ⊆ range b := by
-    rintro _ ⟨y, rfl⟩
-    obtain ⟨c, hc⟩ := hSσ y y.2.1 y.2.2
-    exact ⟨c, by rw [← hπσ, hc]⟩
-  have hbψ : ∀ y, b (hb.lift g hgb y) = π y := hb.comp_lift hgb
-  have hleft : ∀ c, hb.lift g hgb (φ c) = c := fun c =>
-    hb.isEmbedding.injective (by rw [hbψ]; exact hπσ c)
-  have hright : ∀ y, φ (hb.lift g hgb y) = y := by
-    intro y
-    obtain ⟨c, hc⟩ := hSσ y y.2.1 y.2.2
-    have hy : hb.lift g hgb y = c :=
-      hb.isEmbedding.injective (by rw [hbψ, ← hπσ, hc])
-    apply Subtype.ext
-    change σ (hb.lift g hgb y) = (y : M)
-    rw [hy, hc]
-  exact ⟨{ toFun := φ
-           invFun := hb.lift g hgb
-           left_inv := hleft
-           right_inv := hright
-           contMDiff_toFun := hφ
-           contMDiff_invFun := hb.contMDiff_lift hg hgb }⟩
-
-end Kernel
 
 section Cylinder
 
@@ -115,7 +64,8 @@ theorem nonempty_diffeomorph_cylinderFibre_of_embedding [J.Boundaryless] {Z : Ty
   let σ : P → U := fun c => ⟨((0 : ℝ), b c), (hmem c).1⟩
   have hσ : ContMDiff (𝓡∂ (d + 1)) (𝓘(ℝ, ℝ).prod J) ∞ σ :=
     (ContMDiff.subtypeVal_comp_iff U σ).mp (contMDiff_const.prodMk hb.contMDiff)
-  refine nonempty_diffeomorph_regularSublevel_of_lift hdim hΨ hB hreg hregb hb
+  refine DifferentialGeometry.Manifold.RegularLevel.nonempty_diffeomorph_regular_sublevel_of_lift
+    hdim hΨ hB hreg hregb hb
     (π := fun x : U => (x : ℝ × Z).2) (contMDiff_snd.comp contMDiff_subtype_val) hσ
     (fun c => ⟨rfl, sub_nonneg.mpr (hmem c).2⟩) (fun c => rfl) ?_
   intro x hx1 hx2
@@ -241,7 +191,8 @@ theorem edgeModelCylinder_regular_boundary {z₀ : Z} {h : Z → ℝ} {W : Set Z
         (Δ • (mfderiv J 𝓘(ℝ, ℝ) h (x : ℝ × Z).2).comp
           ((ContinuousLinearMap.snd ℝ ℝ F).comp (ContinuousLinearMap.id ℝ (ℝ × F))))) :=
     ⟨hf.1.prodMk hg.1, hf.2.prodMk hg.2⟩
-  refine surjective_mfderiv_fst_sub_snd_of_apply (e := 4 * Δ) hv ((1 : ℝ), (0 : F))
+  refine DifferentialGeometry.Geometry.Manifold.surjective_mfderiv_fst_sub_snd_of_apply
+    (e := 4 * Δ) hv ((1 : ℝ), (0 : F))
     ((0 : ℝ), w) ?_
   change 1 * (Δ * mvfderiv J h (x : ℝ × Z).2 w) -
     0 * (Δ * mvfderiv J h (x : ℝ × Z).2 (0 : F)) ≠ 0

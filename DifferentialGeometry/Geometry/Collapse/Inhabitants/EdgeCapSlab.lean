@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Norm
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -253,7 +254,7 @@ theorem fibre_disk :
       (fun p _ _ => slabCoord_regular p) (fun p _ hb => slabBoundary_regular p hb)
     Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯
       {p : productSlab // slabCoord p = 0 ∧ 0 ≤ slabBoundary p}) := by
-  refine nonempty_diffeomorph_regularSublevel_of_lift
+  refine DifferentialGeometry.Manifold.RegularLevel.nonempty_diffeomorph_regular_sublevel_of_lift
     finrank_real_prod_euclideanTwo slabCoord_smooth slabBoundary_smooth
     (fun p _ _ => slabCoord_regular p) (fun p _ hb => slabBoundary_regular p hb)
     diskEmbedding_smoothEmbedding
@@ -472,7 +473,7 @@ theorem sourceFibre_disk :
       (fun x _ _ => sourceCoord_regular x) (fun x _ hb => sourceBoundary_regular x hb)
     Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯
       {x : sourceSlab // sourceCoord x = 0 ∧ 0 ≤ sourceBoundary x}) := by
-  exact nonempty_diffeomorph_regularSublevel_of_lift
+  exact DifferentialGeometry.Manifold.RegularLevel.nonempty_diffeomorph_regular_sublevel_of_lift
     finrank_real_prod_euclideanTwo sourceCoord_smooth sourceBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => sourceBoundary_regular x hb)
     diskEmbedding_smoothEmbedding sourceRadialProjection_smooth sourceDiskLift_smooth

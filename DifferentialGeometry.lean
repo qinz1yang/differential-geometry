@@ -19229,6 +19229,7 @@ public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
 public import DifferentialGeometry.Geometry.Manifold.Sublevel
+public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 public import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
 public import DifferentialGeometry.Geometry.Manifold.ZeroDifferential
 public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
@@ -24534,6 +24535,7 @@ public import DifferentialGeometry.Topology.Manifold.RegularLevel.Slice
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridge
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridgeApplications
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
