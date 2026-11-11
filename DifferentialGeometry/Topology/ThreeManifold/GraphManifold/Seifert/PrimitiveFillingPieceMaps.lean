@@ -58,9 +58,12 @@ theorem cutDiffeomorph_piece (i : Option (Fin n))
     B.cutDiffeomorph B' g x.val = (g i x).val := by
   rw [cutDiffeomorph, PrimitiveFillingComponents.diffeomorph_piece]
   change (g (B.piece.symm (B.piece i)) ⟨x.val, _⟩).val = (g i x).val
-  have he := PrimitiveFillingComponents.piece_point_eq_of_index_eq (fun a => B.presentation.components.piece (B.piece a)) x.val
-    (B.piece.symm (B.piece i)) i (B.piece.symm_apply_apply i)
-    (by rw [Equiv.apply_symm_apply]; exact x.property) x.property
+  have he :
+      (⟨B.piece.symm (B.piece i),
+        ⟨x.val, by rw [Equiv.apply_symm_apply]; exact x.property⟩⟩ :
+        (a : Option (Fin n)) × B.presentation.components.piece (B.piece a)) =
+        ⟨i, ⟨x.val, x.property⟩⟩ :=
+    Sigma.subtype_ext (B.piece.symm_apply_apply i) rfl
   exact congrArg (fun z : (a : Option (Fin n)) ×
     B.presentation.components.piece (B.piece a) => (g z.1 z.2).val) he
 

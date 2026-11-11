@@ -242,10 +242,6 @@ theorem pantsGroup_le_gamma1 : pantsGroup ≤ Gamma1 4 := by
     rw [h]
     decide
 
-theorem coe_sl_apply (γ : SL(2, ℤ)) (i j : Fin 2) :
-    ((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = ((γ i j : ℤ) : ℝ) := by
-  simp
-
 theorem det_coe_sl_pos (γ : SL(2, ℤ)) : 0 < (γ : GL (Fin 2) ℝ).det.val := by
   simp
 
@@ -268,7 +264,8 @@ theorem gamma1_four_free {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 4) {z : ℍ} (h 
   by_cases hcen : (γ : GL (Fin 2) ℝ) ∈ Subgroup.center (GL (Fin 2) ℝ)
   · obtain ⟨r, hr⟩ := GeneralLinearGroup.mem_center_iff_val_mem_range_scalar.1 hcen
     have e (i j : Fin 2) : Matrix.scalar (Fin 2) r i j = ((γ i j : ℤ) : ℝ) := by
-      rw [hr, coe_sl_apply]
+      rw [hr]
+      simp [Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
     have e01 := e 0 1
     have e10 := e 1 0
     have e00 := e 0 0
@@ -287,7 +284,8 @@ theorem gamma1_four_free {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 4) {z : ℍ} (h 
   · have hell := isElliptic_of_exists_smul_eq_self hg hcen ⟨z, h⟩
     have hell' : ((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).discr < 0 := hell
     rw [Matrix.discr_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two] at hell'
-    simp only [coe_sl_apply] at hell'
+    simp only [Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
+      Matrix.SpecialLinearGroup.coe_matrix_coe, Matrix.map_apply, Int.coe_castRingHom] at hell'
     have hint : (γ 0 0 + γ 1 1) ^ 2 - 4 * (γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0) < 0 := by
       exact_mod_cast hell'
     rw [hdet] at hint
