@@ -43,8 +43,11 @@ theorem zero_gain (A : ℝ² →L[ℝ] ℝ¹)
     simp
     ring
   have h3 : ‖A (Wy - Wx - (400 : ℝ) • ξ)‖ ≤ ‖Wy - Wx - (400 : ℝ) • ξ‖ := by
-    have := A.le_opNorm (Wy - Wx - (400 : ℝ) • ξ)
-    nlinarith [norm_nonneg (Wy - Wx - (400 : ℝ) • ξ)]
+    calc ‖A (Wy - Wx - (400 : ℝ) • ξ)‖
+        ≤ ‖A‖ * ‖Wy - Wx - (400 : ℝ) • ξ‖ := A.le_opNorm _
+      _ ≤ 1 * ‖Wy - Wx - (400 : ℝ) • ξ‖ :=
+          mul_le_mul_of_nonneg_right hAn (norm_nonneg _)
+      _ = ‖Wy - Wx - (400 : ℝ) • ξ‖ := one_mul _
   have hn : ‖(EuclideanSpace.single 0 (ay - ax - 400) : ℝ¹)‖ ≤ 2 * E₀ + 2 * β := by
     rw [hdec]
     calc _ ≤ ‖(EuclideanSpace.single 0 ay - A Wy) - (EuclideanSpace.single 0 ax - A Wx)‖ +
@@ -110,7 +113,7 @@ theorem zero_component_saturation
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hdpos; exact lt_irrefl _ hdpos
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith)
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
   rw [hyy] at hgy
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
   have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
@@ -124,8 +127,8 @@ theorem zero_component_saturation
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
     rw [hin]
     exact saturation_scalar hq hβ0 hβ le_rfl zero_le_one (by linarith) hc₁
-  have hown0 := zero_adapted_test_phys P hk h1 h2 hri hΛi hζ (by linarith)
-    (by nlinarith) w₀ hw₀ hgy
+  have hown0 := zero_adapted_test_phys P hk h1 h2 hri hΛi hζ
+    (by linarith only [hd1, hri]) (by nlinarith only [hζ1, hd1, hd2, hβ, hri]) w₀ hw₀ hgy
   have hg := zero_gain A hA hAξ (hTR y (by linarith)) (hTR x (by linarith)) hlift
   set r₂ := (ρ i)⁻¹ * (dist k y - dist k i) - (ρ i)⁻¹ * (dist k x - dist k i) - 400 with hr₂
   have hratio : (dist k y - dist k x) / dist x y = ρ i / dist x y * (400 + r₂) := by
@@ -336,8 +339,12 @@ theorem circle_zero_value_comparison
   have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)
-    nlinarith [norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)]
+    calc ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x)‖
+        ≤ ‖A‖ * ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x‖ :=
+          A.le_opNorm _
+      _ ≤ 1 * ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x‖ :=
+          mul_le_mul_of_nonneg_right hAn (norm_nonneg _)
+      _ = ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x‖ := one_mul _
   have h1 := zero_radial_value_comparison P hk hri x i
   set a := (P.zero.zero k hk).radius / ρ i *
     ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial i) with ha

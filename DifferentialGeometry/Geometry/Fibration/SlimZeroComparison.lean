@@ -408,7 +408,9 @@ theorem zero_derivative_comparison
           ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) :=
           mul_le_mul_of_nonneg_left hb hs0.le
       _ = (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := hk'
-      _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by gcongr
+      _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hζε])
+            (mul_nonneg (inv_pos.mpr hri).le (Real.sqrt_nonneg _))
   have hh : ∀ z, |h z| ≤ (1 + ε) * Real.sqrt (B z z) := by
     intro z
     have hb := (P.slim.centre i hi).abs_mvfderiv_le hσs.le hxLi z
@@ -416,7 +418,9 @@ theorem zero_derivative_comparison
     calc |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x z|
         ≤ (1 + σs) * (ρ i)⁻¹ * Real.sqrt (g.inner x z z) := hb
       _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by ring
-      _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by gcongr
+      _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hσε, le_max_left σs ζ])
+            (mul_nonneg (inv_pos.mpr hri).le (Real.sqrt_nonneg _))
   have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
   have hw : B ((ρ i / d) • v) ((ρ i / d) • v) = 1 := by
     change (ρ i)⁻¹ ^ 2 * g.inner x ((ρ i / d) • v) ((ρ i / d) • v) = 1

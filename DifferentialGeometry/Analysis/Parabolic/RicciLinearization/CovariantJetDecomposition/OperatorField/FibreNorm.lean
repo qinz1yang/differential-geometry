@@ -262,10 +262,8 @@ private lemma ricciCovariantTerm_compSq_le_indicator {A C R : ℝ} (hAbound : |A
     nlinarith only [sq_abs A, hAbound, abs_nonneg A]
   have hC2 : C ^ 2 ≤ R ^ 2 := by
     nlinarith only [sq_abs C, hCbound, abs_nonneg C]
-  have hR2nn : 0 ≤ R ^ 2 := sq_nonneg R
   rcases hχa01 with ha | ha <;> rcases hχb01 with hb | hb <;> rcases hχc01 with hc | hc <;>
-    rw [ha, hb, hc] <;> nlinarith only [hA2, hC2, hR2nn, sq_nonneg (A - C),
-      sq_nonneg (A + A), sq_nonneg (A + A - C), sq_nonneg A, sq_nonneg C]
+    rw [ha, hb, hc] <;> norm_num <;> nlinarith only [hA2, hC2]
 
 private lemma ricciCovariantTerm_indicatorSum_le {nn : ℕ} (K : Fin 4 → Fin nn) (R : ℝ) :
     (∑ J : Fin 2 → Fin nn,
@@ -394,8 +392,7 @@ theorem ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le
     · rw [horth (K 1) (K 1)]; simp
   have hcomp : ∀ J : Fin 2 → Fin (Module.finrank ℝ E),
       fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
-        (show TensorRSSpace 4 2 I x from
-          TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
+        (TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
         (Module.finrank ℝ E) e K J =
       (1 / 2 : ℝ) *
         (A * ((if K 1 = J 0 then (1 : ℝ) else 0) * (if K 2 = J 1 then (1 : ℝ) else 0))
@@ -403,8 +400,7 @@ theorem ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le
           - C * ((if K 2 = J 0 then (1 : ℝ) else 0) * (if K 3 = J 1 then (1 : ℝ) else 0))) := by
     intro J
     have hread : fiberNormSqComponent (I := I) (M := M) g₀ x 4 2
-        (show TensorRSSpace 4 2 I x from
-          TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
+        (TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
         (Module.finrank ℝ E) e K J =
         Tensor0SSpace.toModel
           ((ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x)

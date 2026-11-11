@@ -840,24 +840,24 @@ theorem hdepth_toHistory_eventSlab :
   subst hKh
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hφn := natCast_le_strictMono hφ
-  have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
+  have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith only [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
       δb (φ n) ≤ 1 / ((n : ℝ) + 1) := fun n => by
     obtain ⟨h1, h2, h3, h4, h5⟩ := hpar (φ n)
     have hdiv : 1 / ((φ n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
-      one_div_le_one_div_of_le (by positivity) (by linarith [hφn n])
-    exact ⟨h1.trans hdiv, by linarith [hφn n], h3, (Nat.add_le_add_right (hφ.id_le n) 2).trans h4,
+      one_div_le_one_div_of_le (by positivity) (by linarith only [hφn n])
+    exact ⟨h1.trans hdiv, by linarith only [hφn n, h2], h3, (Nat.add_le_add_right (hφ.id_le n) 2).trans h4,
       h5.trans hdiv⟩
   have hscale' : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan (φ n) ≤ ((records (φ n) i hi).static b).neck.scale := fun n i hi b => by
     have hq0 : 0 ≤ qcan (φ n) := by
-      linarith [hqcan (φ n), (Nat.cast_nonneg (φ n) : (0 : ℝ) ≤ φ n)]
-    exact (mul_le_mul_of_nonneg_right (by linarith [hφn n]) hq0).trans (hscale (φ n) i hi b)
+      linarith only [hqcan (φ n), (Nat.cast_nonneg (φ n) : (0 : ℝ) ≤ φ n)]
+    exact (mul_le_mul_of_nonneg_right (by linarith only [hφn n]) hq0).trans (hscale (φ n) i hi b)
   have hθcap' : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap (φ n) := fun n => by
     have hdiv : 1 / ((φ n : ℝ) + 2) ≤ 1 / ((n : ℝ) + 2) :=
-      one_div_le_one_div_of_le (by positivity) (by linarith [hφn n])
-    linarith [hθcap (φ n)]
+      one_div_le_one_div_of_le (by positivity) (by linarith only [hφn n])
+    linarith only [hθcap (φ n), hdiv]
   obtain ⟨ψ, hψ, hdep⟩ := exists_subseq_depth_toHistory_eventSlab hε hεX hεN hphi
     (K := fun n => K (φ n)) (j := fun n => j (φ n)) (t := fun n => t (φ n))
     (fun n => hjt (φ n)) (fun n => htj (φ n)) (D := fun n => D (φ n))
@@ -1484,24 +1484,24 @@ theorem hdepth_toHistory_finalSlab :
   subst hKh
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hφn := natCast_le_strictMono hφ
-  have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
+  have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith only [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
       δb (φ n) ≤ 1 / ((n : ℝ) + 1) := fun n => by
     obtain ⟨h1, h2, h3, h4, h5⟩ := hpar (φ n)
     have hdiv : 1 / ((φ n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
-      one_div_le_one_div_of_le (by positivity) (by linarith [hφn n])
-    exact ⟨h1.trans hdiv, by linarith [hφn n], h3, (Nat.add_le_add_right (hφ.id_le n) 2).trans h4,
+      one_div_le_one_div_of_le (by positivity) (by linarith only [hφn n])
+    exact ⟨h1.trans hdiv, by linarith only [hφn n, h2], h3, (Nat.add_le_add_right (hφ.id_le n) 2).trans h4,
       h5.trans hdiv⟩
   have hscale' : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan (φ n) ≤ ((records (φ n) i hi).static b).neck.scale := fun n i hi b => by
     have hq0 : 0 ≤ qcan (φ n) := by
-      linarith [hqcan (φ n), (Nat.cast_nonneg (φ n) : (0 : ℝ) ≤ φ n)]
-    exact (mul_le_mul_of_nonneg_right (by linarith [hφn n]) hq0).trans (hscale (φ n) i hi b)
+      linarith only [hqcan (φ n), (Nat.cast_nonneg (φ n) : (0 : ℝ) ≤ φ n)]
+    exact (mul_le_mul_of_nonneg_right (by linarith only [hφn n]) hq0).trans (hscale (φ n) i hi b)
   have hθcap' : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap (φ n) := fun n => by
     have hdiv : 1 / ((φ n : ℝ) + 2) ≤ 1 / ((n : ℝ) + 2) :=
-      one_div_le_one_div_of_le (by positivity) (by linarith [hφn n])
-    linarith [hθcap (φ n)]
+      one_div_le_one_div_of_le (by positivity) (by linarith only [hφn n])
+    linarith only [hθcap (φ n), hdiv]
   obtain ⟨ψ, hψ, hdep⟩ := exists_subseq_depth_toHistory_finalSlab hε hεX hεN hphi
     (K := fun n => K (φ n)) (t := fun n => t (φ n)) (fun n => htl (φ n)) (fun n => htK (φ n))
     (G := fun n => G (φ n)) (fun n => hG (φ n)) (D := fun n => D (φ n))
