@@ -96,18 +96,18 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
     rw [hK, c.coord_center, Real.dist_eq, sub_zero, hdist] at hlip
     refine ⟨?_, ?_⟩
     · change R⁻¹ * @dist M m.toDist x p < 10 ^ 6 * Δ
-      nlinarith only [hd, hΔ0]
+      linarith only [hd, hΔ0]
     · have h1 : (1 + σs) * (R⁻¹ * @dist M m.toDist x p) ≤ (1 + σs) * (2 * Δ) :=
         mul_le_mul_of_nonneg_left hd.le (add_pos zero_lt_one hσs).le
       nlinarith only [hlip, h1, hσs1, hΔ0]
   refine ⟨c, fun x hx => ?_, fun x hx => (hcoord x hx).2, fun x hx => ?_, fun x hx => ?_⟩
   · obtain ⟨hxL, hxc⟩ := hcoord x hx
-    refine ⟨mem_realSlabOpens_iff.mpr ⟨hxL, by nlinarith only [hxc, hΔ0]⟩, ?_⟩
-    exact c.cutoff_eq_one x hxL (by nlinarith only [hxc, hΔ0])
+    refine ⟨mem_realSlabOpens_iff.mpr ⟨hxL, by linarith only [hxc, hΔ0]⟩, ?_⟩
+    exact c.cutoff_eq_one x hxL (by linarith only [hxc, hΔ0])
   · obtain ⟨hxd, hxc⟩ := c.tsupport_cutoff hx
-    refine mem_realSlabOpens_iff.mpr ⟨?_, by nlinarith only [hxc, hΔ0]⟩
+    refine mem_realSlabOpens_iff.mpr ⟨?_, by linarith only [hxc, hΔ0]⟩
     change dist x p < 10 ^ 6 * Δ
-    nlinarith only [hxd, hΔ0]
+    linarith only [hxd, hΔ0]
   · obtain ⟨hxd, -⟩ := c.tsupport_cutoff hx
     have hxd' : R⁻¹ * @dist M m.toDist x p ≤ 91 / 100 * (10 ^ 6 * Δ) := hxd
     change @dist M m.toDist x p < 2000000 * (Δ * R)

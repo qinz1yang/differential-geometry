@@ -126,8 +126,13 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
   have hKB : K ≤ B ^ 4 :=
     (by dsimp only [B]; linarith only : K ≤ B).trans (le_self_pow₀ hB1 (by decide : 4 ≠ 0))
   let z := Real.sqrt (2 * T) + 2 * |c| * Harea * B ^ 3 / kappa + 1
-  have hquot : 0 ≤ 2 * |c| * Harea * B ^ 3 / kappa := by positivity
-  have hz : 0 < z := by dsimp only [z]; positivity
+  have hquot : 0 ≤ 2 * |c| * Harea * B ^ 3 / kappa :=
+    div_nonneg
+      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (abs_nonneg c)) hHarea)
+        (pow_nonneg hB.le 3)) hF.kappa_pos.le
+  have hz : 0 < z := by
+    dsimp only [z]
+    linarith only [Real.sqrt_nonneg (2 * T), hquot]
   have hzsqrt : Real.sqrt (2 * T) ≤ z := by
     dsimp only [z]
     linarith only [hquot]
@@ -140,7 +145,7 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
   let t := T - z ^ 2 / 2
   have ht : t ≤ 0 := by
     have hsquare := (sq_le_sq₀ (Real.sqrt_nonneg (2 * T)) hz.le).mpr hzsqrt
-    rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * T)] at hsquare
+    rw [Real.sq_sqrt (by linarith only [hT] : 0 ≤ 2 * T)] at hsquare
     dsimp only [t]
     linarith only [hsquare]
   have hscale : 2 * (T - t) = z ^ 2 := ancientCylinder_time_scale T z
@@ -228,9 +233,12 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
   rw [hvolscale] at htotal
   have hvol := (hlower.trans (measure_mono (subset_univ _))).trans htotal
   have hreal : kappa * r ^ 3 ≤ (2 * |c|) * (z ^ 2 * Harea) := by
-    apply (ENNReal.ofReal_le_ofReal_iff (by positivity : 0 ≤ (2 * |c|) * (z ^ 2 * Harea))).mp
+    apply (ENNReal.ofReal_le_ofReal_iff
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (abs_nonneg c))
+        (mul_nonneg (sq_nonneg z) hHarea))).mp
     simpa only [ENNReal.ofReal_mul hF.kappa_pos.le, ENNReal.ofReal_pow hr.le,
-      ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * |c|), ENNReal.ofReal_mul hzsq.le] using hvol
+      ENNReal.ofReal_mul (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (abs_nonneg c)),
+      ENNReal.ofReal_mul hzsq.le] using hvol
   have hcancel : kappa * z ≤ 2 * |c| * Harea * B ^ 3 := by
     have h := mul_le_mul_of_nonneg_right hreal (pow_nonneg hB.le 3)
     have hl : (kappa * r ^ 3) * B ^ 3 = (kappa * z) * z ^ 2 :=
