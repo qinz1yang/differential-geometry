@@ -61,11 +61,6 @@ theorem chartTransition_continuousOn (a : {a : ι × ι // near a.1 a.2 = true})
   (c a.val.2).continuousOn_symm.comp ((c a.val.1).continuousOn.mono (hU a.val.1))
     (hover a.val.1 a.val.2 a.property)
 
-include hU in
-theorem chartTransition_self (i : ι) (x : E) (hx : x ∈ U) :
-    (c i).symm (c i x) = x :=
-  (c i).left_inv (hU i hx)
-
 include hU hover in
 theorem chartTransition_inv (i j : ι) (h : near i j = true) (x : E)
     (hx : x ∈ U) : (c i).symm (c j ((c j).symm (c i x))) = x := by
@@ -88,7 +83,7 @@ def ofOpenPartialHomeomorphs : TopCat.GlueData.{u} :=
   ofTransitionMaps U hUopen near
     (fun a => (c a.val.2).symm ∘ c a.val.1)
     (chartTransition_continuousOn c U hU near hover) hrefl hsymm
-    (chartTransition_self c U hU)
+    (fun i x hx => (c i).left_inv (hU i hx))
     (fun i j h x hx _ => chartTransition_inv c U hU near hover i j h x hx)
     (chartTransition_trans c U hU near hfar hover)
 
