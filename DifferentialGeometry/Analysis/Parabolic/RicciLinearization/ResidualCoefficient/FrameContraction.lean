@@ -590,63 +590,10 @@ theorem decompositionKernelContractionField_toSection_eq_kernelFib_sum
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (1 / 2 : ℝ) • (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b) := by
     refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
-    rw [hF_def]
-    rw [show curvatureActionKernelCLM (I := I) (M := M) x
-        (Tensor0SSpace.toModel (𝕜 := ℝ) D
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)])
-        σ₁ σ₂ σ₃ σ₄
-        (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) =
-        (1 / 2 : ℝ) •
-          (curvatureActionMonomialCLM (I := I) (M := M) x
-              (Tensor0SSpace.toModel (𝕜 := ℝ) D
-                ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-                  (smoothOrthoFrame (I := I) g₁ x b x : E)]) σ₁
-              (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            + curvatureActionMonomialCLM (I := I) (M := M) x
-                (Tensor0SSpace.toModel (𝕜 := ℝ) D
-                  ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-                    (smoothOrthoFrame (I := I) g₁ x b x : E)]) σ₂
-                (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            - curvatureActionMonomialCLM (I := I) (M := M) x
-                (Tensor0SSpace.toModel (𝕜 := ℝ) D
-                  ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-                    (smoothOrthoFrame (I := I) g₁ x b x : E)]) σ₃
-                (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            - curvatureActionMonomialCLM (I := I) (M := M) x
-                (Tensor0SSpace.toModel (𝕜 := ℝ) D
-                  ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-                    (smoothOrthoFrame (I := I) g₁ x b x : E)]) σ₄
-                (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x))
-        from rfl]
-    rw [smul_apply, sub_apply,
-      sub_apply, add_apply]
+    rfl
   rw [hker]
-  have hsplit : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      (1 / 2 : ℝ) • (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)) =
-      (1 / 2 : ℝ) • ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b) := by
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [Finset.smul_sum]
-  have hdist : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)) =
-      (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₁ a b)
-        + (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₂ a b)
-        - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₃ a b)
-        - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₄ a b) := by
-    have hinner : ∀ a : Fin (Module.finrank ℝ E),
-        (∑ b : Fin (Module.finrank ℝ E),
-          (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)) =
-        (∑ b : Fin (Module.finrank ℝ E), F σ₁ a b)
-          + (∑ b : Fin (Module.finrank ℝ E), F σ₂ a b)
-          - (∑ b : Fin (Module.finrank ℝ E), F σ₃ a b)
-          - (∑ b : Fin (Module.finrank ℝ E), F σ₄ a b) := by
-      intro a
-      rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    rw [Finset.sum_congr rfl (fun a _ => hinner a), Finset.sum_sub_distrib,
-      Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  rw [hsplit, hdist]
+  simp only [smul_add, smul_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    Finset.smul_sum]
 
 omit [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in

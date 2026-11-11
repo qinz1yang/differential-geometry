@@ -342,8 +342,8 @@ theorem rank_one_reference_side (A : ℝ² →L[ℝ] ℝ¹)
   rw [hc0] at h0
   have hAv : ‖A (v - (1 / 400 : ℝ) • (Wz - Wx))‖ < γ := by
     refine lt_of_le_of_lt ?_ ht
-    have := A.le_opNorm (v - (1 / 400 : ℝ) • (Wz - Wx))
-    nlinarith [norm_nonneg (v - (1 / 400 : ℝ) • (Wz - Wx))]
+    exact (A.le_opNorm _).trans
+      ((mul_le_mul_of_nonneg_right hAn (norm_nonneg _)).trans_eq (one_mul _))
   have h1 := PiLp.norm_apply_le (A (v - (1 / 400 : ℝ) • (Wz - Wx))) 0
   have hc1 : A (v - (1 / 400 : ℝ) • (Wz - Wx)) 0 = A v 0 - (1 / 400) * A (Wz - Wx) 0 := by
     rw [map_sub, map_smul]
@@ -352,7 +352,7 @@ theorem rank_one_reference_side (A : ℝ² →L[ℝ] ℝ¹)
   rw [Real.norm_eq_abs] at h0 h1
   have h0' := (abs_le.mp h0).2
   have h1' := (abs_le.mp h1).1
-  linarith
+  linarith only [h0', h1', hd, hAv, hgain]
 
 theorem edge_own_side
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
@@ -423,50 +423,50 @@ theorem edge_reference_side
   obtain ⟨hs1, hs2⟩ := hs
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
-  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
+  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
   have hzi : dist z i < 410 * ρ i := by
     have := dist_triangle z x i
     rw [dist_comm z x] at this
-    linarith
-  have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
-  have hT := circle_test_of_scaled P hi hxi2 hzi2 (by linarith) w₀ hw₀ hgz
+    linarith only [this, hxz, hxi]
+  have hzi2 : z ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith only [hzi, hri]
+  have hT := circle_test_of_scaled P hi hxi2 hzi2 (by linarith only [hxz, hri]) w₀ hw₀ hgz
   rw [hxz] at hT
   have hq4 : ρ i / (400 * ρ i) = 1 / 400 := by field_simp
   rw [hq4] at hT
-  have hyjb : (ρ j)⁻¹ * dist y j < b⁻¹ := by linarith
+  have hyjb : (ρ j)⁻¹ * dist y j < b⁻¹ := by linarith only [hyj, hbinv, hΔ, hb1]
   have hzjb : (ρ j)⁻¹ * dist z j < b⁻¹ := by
     have h1 := dist_triangle z x j
     rw [dist_comm z x] at h1
-    have h2 : dist z j < ρ j * (500 + 14 * Δ) := by nlinarith
+    have h2 : dist z j < ρ j * (500 + 14 * Δ) := by
+      linarith only [h1, hxz, hxjd, hrj2, hrj]
     have := (inv_mul_lt_iff₀ hrj).mpr h2
-    linarith
+    linarith only [this, hbinv, hΔ]
   have hco := edge_raw_coarse P.toLocalChartFamily hj hyjb hzjb
   rw [dist_comm y z, hzy] at hco
   have h4 : (ρ j)⁻¹ * (400 * ρ i) = 400 * (ρ i / ρ j) := by field_simp
   have hdd : (ρ j)⁻¹ * (dist x y - 400 * ρ i) ≤ 200 * Δ + 3 * b - 400 * (ρ i / ρ j) := by
     rw [mul_sub, h4]
-    linarith [(abs_le.mp hdxy).2]
+    linarith only [(abs_le.mp hdxy).2]
   have hgz' : 400 * (ρ i / ρ j) - 6 * b ≤
       edgeRaw P.toLocalChartFamily j z - edgeRaw P.toLocalChartFamily j x := by
-    linarith [(abs_lt.mp hlift).1, (abs_le.mp hco).2]
+    linarith only [(abs_lt.mp hlift).1, (abs_le.mp hco).2, hdd]
   have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
   have h5 : (ρ j / ρ i) * (400 * (ρ i / ρ j)) = 400 := by field_simp
   have hgain : 400 - 6 * (ρ j / ρ i) * b ≤ (ρ j / ρ i) *
       (edgeRaw P.toLocalChartFamily j z - edgeRaw P.toLocalChartFamily j x) := by
     have := mul_le_mul_of_nonneg_left hgz' hs0
     rw [mul_sub, h5] at this
-    linarith
-  have hR := rank_one_reference_side A hA (hTR z (by linarith)) (hTR x (by linarith)) hgain hT
-  have hsb : 6 * (ρ j / ρ i) * b ≤ 400 * b := by
-    have : ρ j / ρ i ≤ 101 / 100 := hs2.le
-    nlinarith
+    linarith only [this]
+  have hR := rank_one_reference_side A hA (hTR z (by linarith only [hzi, hri])) (hTR x (by linarith only [hxi, hri])) hgain hT
+  have hsb : 6 * (ρ j / ρ i) * b ≤ 400 * b :=
+    mul_le_mul_of_nonneg_right (by linarith only [hs2]) hb0
   have hE0 : 0 ≤ E₀ := by
     have := hTR i (by rw [dist_self]; positivity)
     exact (norm_nonneg _).trans this.le
   have h6 : 1 - b - E₀ ≤ (400 - 6 * (ρ j / ρ i) * b - 2 * E₀) / 400 := by
     rw [le_div_iff₀ (by norm_num)]
-    linarith
-  linarith
+    linarith only [hsb, hE0]
+  linarith only [h6, hR]
 
 theorem edge_component_saturation
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
@@ -493,43 +493,50 @@ theorem edge_component_saturation
   have hbpos : 0 < b := by
     obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split P.toLocalChartFamily hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hbinv : 1000 * Δ ≤ b⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hbpos]
     rwa [one_div] at hb
   have hb1 : b ≤ 1 / 1000 := hb.trans (by
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith)
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [hΔ])
   have hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j := mem_ball.mp hxj
   obtain ⟨y, hdxy, hlift, hyj⟩ := edge_lift P.toLocalChartFamily hj (t := 200 * Δ) hxjd
-    (by positivity) (by linarith)
+    (by positivity) (by linarith only [hbinv, hb1, hΔ])
   have hD1 : (200 * Δ - 3 * b) * ρ j ≤ dist x y := by
-    have h' : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by linarith [(abs_le.mp hdxy).1]
+    have h' : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by linarith only [(abs_le.mp hdxy).1]
     have := (le_inv_mul_iff₀ hrj).mp h'
-    linarith
+    linarith only [this]
   have hD2 : dist x y ≤ (200 * Δ + 3 * b) * ρ j := by
-    have h' : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by linarith [(abs_le.mp hdxy).2]
+    have h' : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by linarith only [(abs_le.mp hdxy).2]
     have := (inv_mul_le_iff₀ hrj).mp h'
-    linarith
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
+    linarith only [this]
+  have hDpos : 0 < dist x y :=
+    (mul_pos (by linarith only [hΔ, hb1]) hrj).trans_le hD1
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
-  have h400 : 400 * ρ i ≤ dist x y := by nlinarith
+  have h400 : 400 * ρ i ≤ dist x y := by
+    have hlarge : (500 : ℝ) ≤ 200 * Δ - 3 * b := by linarith only [hΔ, hb1]
+    have hscale : 400 * ρ i ≤ 500 * ρ j := by linarith only [hrj2, hri]
+    exact hscale.trans ((mul_le_mul_of_nonneg_right hlarge hrj.le).trans hD1)
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith)
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
   rw [hyy] at hgy
-  have hx100 : x ∈ ball j (100 * Δ * ρ j) := by rw [mem_ball]; nlinarith
+  have hx100 : x ∈ ball j (100 * Δ * ρ j) :=
+    mem_ball.mpr (hxjd.trans_le
+      (mul_le_mul_of_nonneg_right (by linarith only [hΔ]) hrj.le))
   have hy1000 : y ∈ ball j (1000 * Δ * ρ j) := by
     rw [mem_ball]
-    have h' : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith
+    have h' : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith only [hyj, hΔ, hb1]
     have := (inv_mul_lt_iff₀ hrj).mp h'
-    linarith
+    linarith only [this]
   obtain ⟨hown, hσc⟩ := edge_own_side P.toLocalChartFamily hj hx100 hy1000 hΔ hbpos hb1 hD1
     hD2 hlift w₀ hw₀ hgy
   have href := edge_reference_side P hi hj hs hx hxjd hΔ hbinv hbpos.le hb1 hdxy hyj hlift hxz
     hzy
     w₀ hw₀ hgz A hA hTR
-  exact ⟨hσc, w₀, hw₀, by linarith, by linarith⟩
+  exact ⟨hσc, w₀, hw₀, by linarith only [hown, hγ0, hE0],
+    by linarith only [href, hσc]⟩
 
 theorem smulRight_single_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (L : V →L[ℝ] ℝ) (v : V) :

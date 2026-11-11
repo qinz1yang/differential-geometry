@@ -241,7 +241,7 @@ theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep H i N r θ)
   have hx' : TopologicalSpace.Opens.inclusion hle x ∈ neckClosedTest δ := by
     have hinv : δ'⁻¹ ≤ δ⁻¹ := by
       simpa only [one_div] using one_div_le_one_div_of_le N.delta_pos h
-    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+    exact ⟨(neg_le_neg hinv).trans hx.1, hx.2.trans hinv⟩
   have hh := hbound a b hab v (TopologicalSpace.Opens.inclusion hle x) hx'
   simp only [cylinderTensorCovDeriv_eq_tensor02CovDeriv] at hh ⊢
   change tensor02CovDerivNormWith a (restrictOpenTensor02FieldOfSubset hle

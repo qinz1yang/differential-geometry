@@ -107,9 +107,6 @@ theorem slotPermCLM_apply {d : ℕ} (ρ : Equiv.Perm (Fin d)) (x : M)
       Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
         (ContinuousMultilinearMap.domDomCongr ρ
           (Tensor0SBundle.Tensor0SSpace.toModel D)) := by
-  rw [slotPermCLM]
-  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
-    ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv]
   rfl
 
 noncomputable def tensorProdWithCLM (m k : ℕ) (x : M)

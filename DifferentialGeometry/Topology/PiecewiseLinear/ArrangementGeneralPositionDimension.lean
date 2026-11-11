@@ -74,8 +74,7 @@ theorem dimH_inter_lt_of_not_le [FiniteDimensional ℝ E] {L A : AffineSubspace 
       rwa [vsub_vadd] at hmem
   have heq : (A : Set E) ∩ L = ((A ⊓ L : AffineSubspace ℝ E) : Set E) ∩ L := by
     ext q
-    simp only [mem_inter_iff, SetLike.mem_coe, AffineSubspace.mem_inf_iff]
-    tauto
+    exact ⟨fun hq => ⟨⟨hq.1, hq.2⟩, hq.2⟩, fun hq => hq.1⟩
   rw [heq]
   exact dimH_inter_lt_of_finrank_direction_lt hrank
 
@@ -96,7 +95,7 @@ theorem exists_mem_inter_notMem_of_dimH_inter_lt [FiniteDimensional ℝ E]
       obtain ⟨c, hc⟩ : ∃ c : ℝ, c = r / (2 * ‖v‖) := ⟨_, rfl⟩
       have hcpos : 0 < c := by
         rw [hc]
-        positivity
+        exact div_pos hr (mul_pos two_pos hn)
       have hcv : c * ‖v‖ = r / 2 := by
         rw [hc]
         field_simp
@@ -104,7 +103,7 @@ theorem exists_mem_inter_notMem_of_dimH_inter_lt [FiniteDimensional ℝ E]
         refine ⟨AffineSubspace.vadd_mem_of_mem_direction (L.direction.smul_mem c hv) hx₀, ?_⟩
         rw [mem_ball, dist_eq_norm, vadd_eq_add, add_sub_cancel_right, norm_smul,
           Real.norm_eq_abs, abs_of_pos hcpos, hcv]
-        linarith
+        exact half_lt_self hr
       have h1 := vsub_mem_vectorSpan ℝ hmem hx₀s
       rw [vadd_vsub] at h1
       have h2 := (vectorSpan ℝ ((L : Set E) ∩ ball x₀ r)).smul_mem c⁻¹ h1
@@ -131,7 +130,7 @@ theorem exists_mem_openCell_notMem_affineSubspaces_notMem_ranges {κ ι η F : T
     direction_arrangementLayer l x
   have hm : 0 < Module.finrank ℝ (arrangementLayer l x).direction := by
     rw [hLdir]
-    omega
+    exact (Nat.zero_le _).trans_lt hF
   obtain ⟨V, hV, hVcell⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp
     (openCell_mem_nhdsWithin_arrangementLayer l x)
   have hpos : (0 : ENNReal) < Module.finrank ℝ (arrangementLayer l x).direction := by
