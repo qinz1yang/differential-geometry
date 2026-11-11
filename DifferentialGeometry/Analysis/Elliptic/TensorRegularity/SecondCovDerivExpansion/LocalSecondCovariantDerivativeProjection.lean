@@ -160,7 +160,6 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) := by
     rw [hcov_def, tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
   have hcov_chart :
       tensorCovDerivAt (I := I) (M := M) g r s S_k_packed b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
