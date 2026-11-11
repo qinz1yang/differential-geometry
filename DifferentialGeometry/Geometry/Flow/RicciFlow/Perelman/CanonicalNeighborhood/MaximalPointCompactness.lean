@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ExpandingIntervals
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ExpandingIntervals
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointMetricLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientConvergenceSubsequence

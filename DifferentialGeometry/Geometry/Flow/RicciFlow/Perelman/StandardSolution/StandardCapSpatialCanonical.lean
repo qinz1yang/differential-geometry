@@ -1,9 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.StandardCap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCap
 
 @[expose] public section
-
 
 noncomputable section
 

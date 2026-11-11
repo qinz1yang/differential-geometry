@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.NeckClosedness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckClosedness
 
 @[expose] public section
 
