@@ -431,7 +431,7 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
   have hu0 : 0 < ‖u‖ := by
     rw [norm_pos_iff]
     rintro rfl
-    simp at him
+    norm_num at him
   rcases le_or_gt (5 / 2) ‖u‖ with hbig | hsmall
   · let seg := (fun t : ℝ => (t : ℂ) * u) '' Set.Icc ((5 / 2) / ‖u‖) 1
     have hk : (5 / 2) / ‖u‖ ≤ 1 := (div_le_one hu0).2 hbig
@@ -443,7 +443,7 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
         have hnt : ‖(t : ℂ) * u‖ = t * ‖u‖ := by
           rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
         have hlo : 5 / 2 ≤ t * ‖u‖ := by rwa [div_le_iff₀ hu0] at ht1
-        have hhi : t * ‖u‖ ≤ ‖u‖ := by nlinarith
+        have hhi : t * ‖u‖ ≤ ‖u‖ := mul_le_of_le_one_left (norm_nonneg u) ht2
         refine ⟨(planarFunction_three_neg_iff _).2 ⟨by rw [hnt]; linarith, ?_, ?_⟩, ?_⟩
         · have h2 := norm_sub_norm_le ((t : ℂ) * u) (3 / 2 : ℂ)
           have : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
@@ -466,7 +466,7 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
       linarith
     have hq : 0 < 25 / 4 - u.re ^ 2 := by
       have := sq_lt_sq' (abs_lt.1 hre).1 (abs_lt.1 hre).2
-      nlinarith
+      nlinarith only [this]
     set T := Real.sqrt (25 / 4 - u.re ^ 2)
     have hT2 : T ^ 2 = 25 / 4 - u.re ^ 2 := Real.sq_sqrt hq.le
     have hT0 : 0 < T := Real.sqrt_pos.2 hq
