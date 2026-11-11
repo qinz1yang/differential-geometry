@@ -505,17 +505,14 @@ theorem cliffordHeight_ne_of_mem_hopfLower
   have h : sphereTwoHeight (hopfMap x.1.1) ≠ 1 := x.2
   rwa [sphereTwoHeight_hopfMap] at h
 
-theorem mem_comap_hopfProjection {V : TopologicalSpace.Opens SphereTwoLift.{u}}
-    {x : (⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier)}
-    (h : hopfMap x.val ∈ V) : x ∈ TopologicalSpace.Opens.comap hopfProjection V :=
-  h
-
 def hopfUpperTrivialization :
     TopologicalSpace.Opens.comap hopfProjection.{u} hopfUpper.{u} ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯
       (hopfUpper.{u} × Circle) where
   toFun x := (⟨hopfMap x.1.1, x.2⟩, unitOf (sphereFirst x.1.1))
   invFun q := ⟨⟨hopfUpperSection q, trivial⟩,
-    mem_comap_hopfProjection ((hopfMap_hopfUpperSection q).symm ▸ q.1.2)⟩
+    (TopologicalSpace.Opens.mem_comap.mpr
+      (show hopfMap (hopfUpperSection q) ∈ hopfUpper from
+        (hopfMap_hopfUpperSection q).symm ▸ q.1.2))⟩
   left_inv x := Subtype.ext (Subtype.ext (hopfUpperPoint_hopfMap x.1.1 x.2))
   right_inv q := Prod.ext (Subtype.ext (hopfMap_hopfUpperSection q))
     (unitOf_hopfUpperSection q)
@@ -538,7 +535,9 @@ def hopfLowerTrivialization :
       (hopfLower.{u} × Circle) where
   toFun x := (⟨hopfMap x.1.1, x.2⟩, unitOf (sphereSecond x.1.1))
   invFun q := ⟨⟨hopfLowerSection q, trivial⟩,
-    mem_comap_hopfProjection ((hopfMap_hopfLowerSection q).symm ▸ q.1.2)⟩
+    (TopologicalSpace.Opens.mem_comap.mpr
+      (show hopfMap (hopfLowerSection q) ∈ hopfLower from
+        (hopfMap_hopfLowerSection q).symm ▸ q.1.2))⟩
   left_inv x := Subtype.ext (Subtype.ext (hopfLowerPoint_hopfMap x.1.1 x.2))
   right_inv q := Prod.ext (Subtype.ext (hopfMap_hopfLowerSection q))
     (unitOf_hopfLowerSection q)
