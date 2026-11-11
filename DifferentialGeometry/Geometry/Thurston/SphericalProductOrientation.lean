@@ -302,7 +302,10 @@ theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : 
     rw [hdet] at hmap
     rw [hs]
     have hd0 : 0 < d := pos_of_mul_pos_right hmap (by positivity)
-    nlinarith
+    have hd_sq : d ^ 2 = 1 := by simpa [pow_two] using hsq
+    rcases sq_eq_one_iff.mp hd_sq with hd | hd
+    · exact hd
+    · linarith
   · have hL : HasFDerivAt (puncturedCylinderMap γ)
         (Real.exp (γ.2 0) • (A.comp ((1 / dist (unitPoint : E3) 0) ^ 2 •
           ((ℝ ∙ ((unitPoint : E3) - 0))ᗮ.reflection : E3 →L[ℝ] E3)))) (unitPoint : E3) := by
@@ -331,7 +334,10 @@ theorem det_eq_lineSign_of_comp_eq (o : ManifoldOrientation (𝓡 3) M 3) (γ : 
       push Not at h
       have : 0 ≤ Real.exp (γ.2 0) ^ 3 * d := by positivity
       linarith
-    nlinarith
+    have hd_sq : d ^ 2 = 1 := by simpa [pow_two] using hsq
+    rcases sq_eq_one_iff.mp hd_sq with hd | hd
+    · linarith
+    · exact hd
 
 end Orientation
 
