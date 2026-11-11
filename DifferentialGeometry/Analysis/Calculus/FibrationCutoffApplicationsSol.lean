@@ -63,7 +63,7 @@ theorem scaledCutoffBlock_domain_c1_le {X : Type*} [NormedAddCommGroup X]
     (hU x hx) (hV x hx) hε hL (hclose x hx) (hDclose x hx) (hDV x hx)
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem fixedJointCutoffNetwork_domain_c1_le {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
+theorem fixedJointCutoffNetwork_c1_lipschitzOn {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 ≤ Δ)
     (s : ι → ℝ) (hs : ∀ i, s i ∈ Icc (1 / 2) 2)
     (u : ι → E →L[ℝ] ℝ) (v : E →L[ℝ] ℝ)
     (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ‖v‖ ≤ 1)

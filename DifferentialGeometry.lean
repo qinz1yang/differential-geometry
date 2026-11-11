@@ -48,6 +48,7 @@ public import DifferentialGeometry.Analysis.Calculus.AffineComposition
 public import DifferentialGeometry.Analysis.Calculus.AffineFiber
 public import DifferentialGeometry.Analysis.Calculus.AffineGraph
 public import DifferentialGeometry.Analysis.Calculus.AffineInterval
+public import DifferentialGeometry.Analysis.Calculus.AffineOnInterval
 public import DifferentialGeometry.Analysis.Calculus.AffineShear
 public import DifferentialGeometry.Analysis.Calculus.AffineTimeReparametrization
 public import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
@@ -672,6 +673,7 @@ public import DifferentialGeometry.Analysis.Calculus.MultilinearZero
 public import DifferentialGeometry.Analysis.Calculus.NeumannSeries
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
 public import DifferentialGeometry.Analysis.Calculus.NormDerivative
+public import DifferentialGeometry.Analysis.Calculus.NormalDerivative
 public import DifferentialGeometry.Analysis.Calculus.NormalizedScale
 public import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
 public import DifferentialGeometry.Analysis.Calculus.NormedAlgebra.Bilinear
