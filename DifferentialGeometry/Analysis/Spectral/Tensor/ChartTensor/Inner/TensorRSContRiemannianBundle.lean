@@ -394,13 +394,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 @[reducible] def tensorRSSpaceFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (TensorRSSpace r s I (M := M)) :=
   Tensor0SBundle.tensorRSBundleFiber r s
-lemma tensorRSSpace_vectorBundle (r s : ℕ) :
-    VectorBundle ℝ (TensorRSModel r s ℝ E) (TensorRSSpace r s I (M := M)) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    (ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ)
-    (fun (x : M) => Tensor0SSpace r I x)
-    (ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
-    (fun (x : M) => Tensor0SSpace s I x)
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
