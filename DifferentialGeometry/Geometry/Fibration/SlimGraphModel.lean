@@ -560,7 +560,8 @@ theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     · exact (zero_block_iteratedFDeriv a hn1).le
     · exact sgpZeroModelBlock_iteratedFDeriv_le L Z i zsgn zc hzsgn k (hs0 _ _) a hn1 hn
     · exact (zero_block_iteratedFDeriv a hn1).le
-  have hmain := norm_iteratedFDeriv_orthogonalBlocks_le (sgpFullTag L Z i sgn c zsgn zc)
+  have hmain := DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le
+    (E := ℝ) (sgpFullTag L Z i sgn c zsgn zc)
     (fun t => (contDiff_sgpFullTag L Z i sgn c zsgn zc t).of_le (by simp)) hn a bd hbd
   have hN := sgpSlimList_ncard_le L hΔ0 hΛ hLΛ i.1
   have hN0 : (0 : ℝ) ≤ ((sgpSlimList L.slim i.1).ncard : ℝ) := Nat.cast_nonneg _

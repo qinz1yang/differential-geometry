@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Analysis.Calculus.DirectionalDerivative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
 
@@ -75,22 +76,6 @@ theorem fderiv_boxCutoff_eq_zero {v : ℝ × ℝ} (h : boxCutoff v = 0 ∨ boxCu
   · apply IsLocalMax.fderiv_eq_zero
     exact Filter.Eventually.of_forall fun y => by rw [h]; exact boxCutoff_le_one y
 
-theorem fderiv_diag_eq_one_of_add_diag {f : ℝ × ℝ → ℝ} {v : ℝ × ℝ}
-    (hf : DifferentiableAt ℝ f v) (hdiag : ∀ t : ℝ, f (v + (t, t)) = f v + t) :
-    fderiv ℝ f v (1, 1) = 1 := by
-  have hline : HasDerivAt (fun t : ℝ => v + t • ((1 : ℝ), (1 : ℝ))) ((1 : ℝ), (1 : ℝ)) 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const ((1 : ℝ), (1 : ℝ))).const_add v
-  have hcomp : HasDerivAt (fun t : ℝ => f (v + t • ((1 : ℝ), (1 : ℝ)))) (fderiv ℝ f v (1, 1)) 0 := by
-    have hd : HasFDerivAt f (fderiv ℝ f v) (v + (0 : ℝ) • ((1 : ℝ), (1 : ℝ))) := by
-      simpa using hf.hasFDerivAt
-    exact hd.comp_hasDerivAt (0 : ℝ) hline
-  have hfun : (fun t : ℝ => f (v + t • ((1 : ℝ), (1 : ℝ)))) = fun t => f v + t := by
-    funext t
-    have ht : t • ((1 : ℝ), (1 : ℝ)) = (t, t) := by simp
-    rw [ht, hdiag]
-  rw [hfun] at hcomp
-  exact hcomp.unique ((hasDerivAt_id (0 : ℝ)).const_add (f v))
-
 def scaledRimRounding (ε : ℝ) (v : ℝ × ℝ) : ℝ :=
   ε * standardRimRounding (ε⁻¹ • v)
 
@@ -107,7 +92,7 @@ theorem scaledRimRounding_add_diag {ε : ℝ} (hε : ε ≠ 0) (v : ℝ × ℝ) 
 
 theorem fderiv_scaledRimRounding_diag {ε : ℝ} (hε : ε ≠ 0) (v : ℝ × ℝ) :
     fderiv ℝ (scaledRimRounding ε) v (1, 1) = 1 :=
-  fderiv_diag_eq_one_of_add_diag
+  DifferentialGeometry.Analysis.fderiv_apply_one_one_of_add_diag
     ((contDiff_scaledRimRounding ε).differentiable (by simp) v) (scaledRimRounding_add_diag hε v)
 
 theorem standardRimRounding_eq_min {v : ℝ × ℝ} (h : 1 / 4 ≤ |v.1 - v.2|) :
@@ -264,9 +249,13 @@ theorem fderiv_boxBlend_diag_eq {ε : ℝ} (hε : ε ≠ 0) (v : ℝ × ℝ) :
     convert this using 1
     funext w
     rfl
+  have hstandard : fderiv ℝ standardRimRounding v (1, 1) = 1 :=
+    DifferentialGeometry.Analysis.fderiv_apply_one_one_of_add_diag
+      ((contDiff_standardRimRounding).differentiable (by simp) v)
+      (standardRimRounding_add_diag v)
   rw [hg.fderiv]
-  simp only [add_apply, smul_apply, neg_apply, smul_eq_mul, fderiv_scaledRimRounding_diag hε,
-    fderiv_standardRimRounding_diag]
+  simp only [add_apply, smul_apply, neg_apply, smul_eq_mul,
+    fderiv_scaledRimRounding_diag hε, hstandard]
   ring
 
 theorem fderiv_boxBlend_diag {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) {v : ℝ × ℝ}

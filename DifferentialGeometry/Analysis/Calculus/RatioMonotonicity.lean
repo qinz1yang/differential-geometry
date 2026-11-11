@@ -30,6 +30,65 @@ theorem ratio_anti_of_cross
     exact div_nonpos_of_nonpos_of_nonneg
       (sub_nonpos.mpr (hcross x hx')) (sq_nonneg (g x))
 
+theorem integralRatio_anti_on
+    {f g : Real → Real} {b : Real}
+    (hf : ContinuousOn f (Icc (0 : Real) b))
+    (hg : ContinuousOn g (Icc (0 : Real) b))
+    (hgpos : ∀ x ∈ Ioo (0 : Real) b, 0 < g x)
+    (hratio : AntitoneOn (fun x => f x / g x) (Ioo (0 : Real) b)) :
+    AntitoneOn
+      (fun r => (∫ x in (0 : Real)..r, f x) / ∫ x in (0 : Real)..r, g x)
+      (Ioo (0 : Real) b) := by
+  have hderiv_f : ∀ r ∈ Ioo (0 : Real) b,
+      HasDerivAt (fun s => ∫ x in (0 : Real)..s, f x) (f r) r := by
+    intro r hr
+    have hfr : ContinuousOn f (Icc (0 : Real) r) :=
+      hf.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
+    have hfAt : ContinuousAt f r :=
+      (hf r ⟨hr.1.le, hr.2.le⟩).continuousAt (Icc_mem_nhds hr.1 hr.2)
+    exact intervalIntegral.integral_hasDerivAt_right
+      (hfr.intervalIntegrable_of_Icc hr.1.le)
+      (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo
+        (hf.mono Ioo_subset_Icc_self) r hr) hfAt
+  have hderiv_g : ∀ r ∈ Ioo (0 : Real) b,
+      HasDerivAt (fun s => ∫ x in (0 : Real)..s, g x) (g r) r := by
+    intro r hr
+    have hgr : ContinuousOn g (Icc (0 : Real) r) :=
+      hg.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
+    have hgAt : ContinuousAt g r :=
+      (hg r ⟨hr.1.le, hr.2.le⟩).continuousAt (Icc_mem_nhds hr.1 hr.2)
+    exact intervalIntegral.integral_hasDerivAt_right
+      (hgr.intervalIntegrable_of_Icc hr.1.le)
+      (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo
+        (hg.mono Ioo_subset_Icc_self) r hr) hgAt
+  refine ratio_anti_of_cross hderiv_f hderiv_g ?_ ?_
+  · intro r hr
+    have hgr : ContinuousOn g (Icc (0 : Real) r) :=
+      hg.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
+    exact intervalIntegral.intervalIntegral_pos_of_pos_on
+      (hgr.intervalIntegrable_of_Icc hr.1.le)
+      (fun x hx => hgpos x ⟨hx.1, hx.2.trans hr.2⟩) hr.1
+  · intro r hr
+    have hpoint : ∀ x ∈ Ioo (0 : Real) r,
+        f r * g x ≤ g r * f x := by
+      intro x hx
+      have hxb : x ∈ Ioo (0 : Real) b := ⟨hx.1, hx.2.trans hr.2⟩
+      have hdiv := hratio hxb hr hx.2.le
+      have hmul := (div_le_div_iff₀ (hgpos r hr) (hgpos x hxb)).mp hdiv
+      simpa only [mul_comm] using hmul
+    have hfr : ContinuousOn f (Icc (0 : Real) r) :=
+      hf.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
+    have hgr : ContinuousOn g (Icc (0 : Real) r) :=
+      hg.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
+    have hleft : IntervalIntegrable (fun x : Real => f r * g x) volume 0 r :=
+      (continuousOn_const.mul hgr).intervalIntegrable_of_Icc hr.1.le
+    have hright : IntervalIntegrable (fun x : Real => g r * f x) volume 0 r :=
+      (continuousOn_const.mul hfr).intervalIntegrable_of_Icc hr.1.le
+    have hint := intervalIntegral.integral_mono_on_of_le_Ioo
+      (μ := volume) hr.1.le hleft hright hpoint
+    simpa only [intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_mul_const, mul_comm] using hint
+
 theorem integralRatio_anti
     {f g : ℝ → ℝ} {b : ℝ}
     (hf : Continuous f) (hg : Continuous g)
@@ -38,36 +97,7 @@ theorem integralRatio_anti
     AntitoneOn
       (fun r => (∫ x in 0..r, f x) / ∫ x in 0..r, g x)
       (Ioo (0 : ℝ) b) := by
-  refine ratio_anti_of_cross (f' := f) (g' := g) ?_ ?_ ?_ ?_
-  · intro r _hr
-    exact intervalIntegral.integral_hasDerivAt_right
-      (hf.intervalIntegrable 0 r)
-      hf.aestronglyMeasurable.stronglyMeasurableAtFilter hf.continuousAt
-  · intro r _hr
-    exact intervalIntegral.integral_hasDerivAt_right
-      (hg.intervalIntegrable 0 r)
-      hg.aestronglyMeasurable.stronglyMeasurableAtFilter hg.continuousAt
-  · intro r hr
-    exact intervalIntegral.intervalIntegral_pos_of_pos_on (hg.intervalIntegrable 0 r)
-      (fun x hx => hgpos x ⟨hx.1, hx.2.trans hr.2⟩) hr.1
-  · intro r hr
-    have hpoint : ∀ x ∈ Ioo (0 : ℝ) r,
-        f r * g x ≤ g r * f x := by
-      intro x hx
-      have hxb : x ∈ Ioo (0 : ℝ) b := ⟨hx.1, hx.2.trans hr.2⟩
-      have hdiv := hratio hxb hr hx.2.le
-      have hmul := (div_le_div_iff₀ (hgpos r hr) (hgpos x hxb)).mp hdiv
-      simpa only [mul_comm] using hmul
-    have hleft : Continuous (fun x : ℝ => f r * g x) := continuous_const.mul hg
-    have hright : Continuous (fun x : ℝ => g r * f x) := continuous_const.mul hf
-    have hint := intervalIntegral.integral_mono_on_of_le_Ioo
-      (μ := volume) hr.1.le
-      (hleft.intervalIntegrable (μ := volume) 0 r)
-      (hright.intervalIntegrable (μ := volume) 0 r) hpoint
-    simpa only [intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_mul_const, mul_comm] using hint
-
-
+  exact integralRatio_anti_on hf.continuousOn hg.continuousOn hgpos hratio
 
 end DifferentialGeometry.Analysis.Calculus
 

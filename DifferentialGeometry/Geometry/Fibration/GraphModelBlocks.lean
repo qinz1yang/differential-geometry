@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
+public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
 
 @[expose] public section
@@ -25,40 +28,73 @@ theorem modelBlock_pointwise_c1_sub_le {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW :
     (hd : |du - dv| ≤ θ) (hdv : |dv| ≤ 2) :
     ‖W u - W v‖ ≤ 4 * B * θ ∧ ‖fderiv ℝ W u du - fderiv ℝ W v dv‖ ≤ 4 * B * θ := by
   have hθ0 : 0 ≤ θ := (abs_nonneg _).trans huv
+  have hθ1' : θ ≤ 1 := hθ1
   have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
   have hDW : Differentiable ℝ (fderiv ℝ W) :=
     ((contDiff_succ_iff_fderiv (n := 1)).mp hW).2.2.differentiable (by norm_num)
-  have hv := (convex_univ : Convex ℝ (Set.univ : Set ℝ)).norm_image_sub_le_of_norm_fderiv_le
-    (fun y _ => hWd y) (fun y _ => hfirst y) (Set.mem_univ v) (Set.mem_univ u)
-  have hdd := (convex_univ : Convex ℝ (Set.univ : Set ℝ)).norm_image_sub_le_of_norm_fderiv_le
-    (fun y _ => hDW y) (fun y _ => hsecond y) (Set.mem_univ v) (Set.mem_univ u)
-  rw [Real.norm_eq_abs] at hv hdd
-  have hdu : |du| ≤ 3 := by
-    have := abs_sub_abs_le_abs_sub du dv
-    linarith
+  let U : ℝ → ℝ := fun t => u + t * du
+  let V : ℝ → ℝ := fun t => v + t * dv
+  have hU : fderiv ℝ U 0 = ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) du := by
+    rw [show U = fun t : ℝ => u + t • du by funext t; simp [U]]
+    rw [fderiv_const_add, fderiv_smul_const differentiableAt_id,
+      show (fun t : ℝ => t) = id by rfl, fderiv_id]
+  have hV : fderiv ℝ V 0 = ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) dv := by
+    rw [show V = fun t : ℝ => v + t • dv by funext t; simp [V]]
+    rw [fderiv_const_add, fderiv_smul_const differentiableAt_id,
+      show (fun t : ℝ => t) = id by rfl, fderiv_id]
+  have hUdiff : DifferentiableAt ℝ U 0 := by
+    rw [show U = fun t : ℝ => u + t • du by funext t; simp [U]]
+    fun_prop
+  have hVdiff : DifferentiableAt ℝ V 0 := by
+    rw [show V = fun t : ℝ => v + t • dv by funext t; simp [V]]
+    fun_prop
+  have hvalue : ‖U 0 - V 0‖ ≤ θ := by
+    simpa [U, V, Real.norm_eq_abs] using huv
+  have hderiv : ‖fderiv ℝ U 0 - fderiv ℝ V 0‖ ≤ θ := by
+    rw [hU, hV, show
+      ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) du -
+          ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) dv =
+        ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) (du - dv) by
+      ext
+      simp only [sub_apply, ContinuousLinearMap.smulRight_apply, smul_sub]]
+    calc
+      ‖ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) (du - dv)‖ =
+          ‖ContinuousLinearMap.id ℝ ℝ‖ * ‖du - dv‖ :=
+        ContinuousLinearMap.norm_smulRight_apply _ _
+      _ ≤ 1 * ‖du - dv‖ :=
+        mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_id_le (norm_nonneg _)
+      _ = ‖du - dv‖ := one_mul _
+      _ ≤ θ := by simpa [Real.norm_eq_abs] using hd
+  have hDV : ‖fderiv ℝ V 0‖ ≤ 2 := by
+    rw [hV]
+    calc
+      ‖ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) dv‖ =
+          ‖ContinuousLinearMap.id ℝ ℝ‖ * ‖dv‖ :=
+        ContinuousLinearMap.norm_smulRight_apply _ _
+      _ ≤ 1 * ‖dv‖ :=
+        mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_id_le (norm_nonneg _)
+      _ = ‖dv‖ := one_mul _
+      _ ≤ 2 := by simpa [Real.norm_eq_abs] using hdv
+  have hmain := c1_comp_sub_le_of_derivative_bounds
+    (W := W) (U := U) (V := V) (x := 0) hWd hDW hUdiff hVdiff
+    hB hB (by norm_num) hθ0 hfirst hsecond hvalue hderiv hDV
+  have hbound : max ‖W (U 0) - W (V 0)‖
+      ‖fderiv ℝ (W ∘ U) 0 - fderiv ℝ (W ∘ V) 0‖ ≤ 4 * B * θ :=
+    hmain.trans (by nlinarith [mul_nonneg hB hθ0, hθ1'])
+  have happly : (fderiv ℝ (W ∘ U) 0 - fderiv ℝ (W ∘ V) 0) 1 =
+      fderiv ℝ W u du - fderiv ℝ W v dv := by
+    rw [sub_apply, fderiv_comp 0 (hWd (U 0)) hUdiff,
+      fderiv_comp 0 (hWd (V 0)) hVdiff, hU, hV]
+    simp [U, V]
   constructor
-  · calc ‖W u - W v‖ ≤ B * |u - v| := hv
-      _ ≤ B * θ := mul_le_mul_of_nonneg_left huv hB
-      _ ≤ 4 * B * θ := by nlinarith
-  · have hsplit : fderiv ℝ W u du - fderiv ℝ W v dv =
-        (fderiv ℝ W u - fderiv ℝ W v) du + fderiv ℝ W v (du - dv) := by
-      rw [sub_apply, map_sub]
-      abel
-    rw [hsplit]
-    have h1 : ‖(fderiv ℝ W u - fderiv ℝ W v) du‖ ≤ B * |u - v| * |du| := by
-      refine ((fderiv ℝ W u - fderiv ℝ W v).le_opNorm du).trans ?_
-      rw [Real.norm_eq_abs]
-      exact mul_le_mul_of_nonneg_right hdd (abs_nonneg _)
-    have h2 : ‖fderiv ℝ W v (du - dv)‖ ≤ B * |du - dv| := by
-      refine ((fderiv ℝ W v).le_opNorm (du - dv)).trans ?_
-      rw [Real.norm_eq_abs]
-      exact mul_le_mul_of_nonneg_right (hfirst v) (abs_nonneg _)
-    have h3 : B * |u - v| * |du| ≤ B * θ * 3 :=
-      mul_le_mul (mul_le_mul_of_nonneg_left huv hB) hdu (abs_nonneg _)
-        (mul_nonneg hB hθ0)
-    have h4 : B * |du - dv| ≤ B * θ := mul_le_mul_of_nonneg_left hd hB
-    calc _ ≤ ‖(fderiv ℝ W u - fderiv ℝ W v) du‖ + ‖fderiv ℝ W v (du - dv)‖ := norm_add_le _ _
-      _ ≤ 4 * B * θ := by linarith
+  · simpa [U, V] using (le_max_left _ _).trans hbound
+  · have hcomp : ‖fderiv ℝ (W ∘ U) 0 - fderiv ℝ (W ∘ V) 0‖ ≤ 4 * B * θ :=
+      (le_max_right _ _).trans hbound
+    rw [← happly]
+    have hle := ContinuousLinearMap.le_opNorm
+      (fderiv ℝ (W ∘ U) 0 - fderiv ℝ (W ∘ V) 0) (1 : ℝ)
+    simp only [norm_one, mul_one] at hle
+    exact hle.trans hcomp
 
 end Pointwise
 

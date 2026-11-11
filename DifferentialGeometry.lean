@@ -308,6 +308,7 @@ public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityClosu
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 public import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
 public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Analysis.Calculus.DirectionalDerivative
 public import DifferentialGeometry.Analysis.Calculus.DiscreteNoZeno
 public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 public import DifferentialGeometry.Analysis.Calculus.Displacement

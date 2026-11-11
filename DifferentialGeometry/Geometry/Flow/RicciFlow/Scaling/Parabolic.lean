@@ -150,34 +150,17 @@ theorem parabolicInterval_closedOpen_carrier
         τ R hτ).carrier =
       Set.Ico (-(R * τ)) (R * (T - τ)) := by
   rw [parabolicInterval_carrier_eq_mapAffine (hR := hR)]
-  ext s
-  rw [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_carrier]
-  constructor
-  · rintro ⟨u, hu, rfl⟩
-    change u ∈ Set.Ico 0 T at hu
-    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
-      field_simp [ne_of_gt hR]
-      ring
-    change -(R * τ) + u / R⁻¹ ∈ Set.Ico (-(R * τ)) (R * (T - τ))
-    rw [harg]
-    constructor <;> nlinarith [hu.1, hu.2, hR]
-  · intro hs
-    refine ⟨τ + s / R, ?_, ?_⟩
-    · change τ + s / R ∈ Set.Ico 0 T
-      rw [Set.mem_Ico] at hs ⊢
-      constructor
-      · have h := div_le_div_of_nonneg_right hs.1 hR.le
-        have hcalc : (-(R * τ)) / R = -τ := by
-          field_simp [ne_of_gt hR]
-        rw [hcalc] at h
-        linarith
-      · have h := div_lt_div_of_pos_right hs.2 hR
-        have hcalc : (R * (T - τ)) / R = T - τ := by
-          field_simp [ne_of_gt hR]
-        rw [hcalc] at h
-        linarith
-    · field_simp [ne_of_gt hR]
-      ring
+  have h := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_closedOpen
+    (a := -(R * τ)) (b := R⁻¹) (c := 0) (d := T) hT (inv_pos.mpr hR)
+  change ((DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).mapAffine
+    (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).carrier = _
+  rw [h]
+  simp only [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen]
+  congr 1
+  · field_simp [ne_of_gt hR]
+    ring
+  · field_simp [ne_of_gt hR]
+    ring
 
 theorem parabolicInterval_closedOpen_regular
     {T τ R : Real} (hT : 0 < T) (hR : 0 < R)
@@ -187,34 +170,17 @@ theorem parabolicInterval_closedOpen_regular
         τ R hτ).regular =
       Set.Ioo (-(R * τ)) (R * (T - τ)) := by
   rw [parabolicInterval_regular_eq_mapAffine (hR := hR)]
-  ext s
-  rw [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_regular]
-  constructor
-  · rintro ⟨u, hu, rfl⟩
-    change u ∈ Set.Ioo 0 T at hu
-    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
-      field_simp [ne_of_gt hR]
-      ring
-    change -(R * τ) + u / R⁻¹ ∈ Set.Ioo (-(R * τ)) (R * (T - τ))
-    rw [harg]
-    constructor <;> nlinarith [hu.1, hu.2, hR]
-  · intro hs
-    refine ⟨τ + s / R, ?_, ?_⟩
-    · change τ + s / R ∈ Set.Ioo 0 T
-      rw [Set.mem_Ioo] at hs ⊢
-      constructor
-      · have h := div_lt_div_of_pos_right hs.1 hR
-        have hcalc : (-(R * τ)) / R = -τ := by
-          field_simp [ne_of_gt hR]
-        rw [hcalc] at h
-        linarith
-      · have h := div_lt_div_of_pos_right hs.2 hR
-        have hcalc : (R * (T - τ)) / R = T - τ := by
-          field_simp [ne_of_gt hR]
-        rw [hcalc] at h
-        linarith
-    · field_simp [ne_of_gt hR]
-      ring
+  have h := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.mapAffine_closedOpen
+    (a := -(R * τ)) (b := R⁻¹) (c := 0) (d := T) hT (inv_pos.mpr hR)
+  change ((DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).mapAffine
+    (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).regular = _
+  rw [h]
+  simp only [DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen]
+  congr 1
+  · field_simp [ne_of_gt hR]
+    ring
+  · field_simp [ne_of_gt hR]
+    ring
 
 def parabolicFamily
     (G : SolutionFamily (I := I) (M := M)) (τ R : Real) (hR : 0 < R) :
