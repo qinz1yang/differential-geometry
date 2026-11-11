@@ -527,7 +527,6 @@ private lemma rawConnLap_chartα_proj_eq_centredFrame_trace_sum
   rw [rawTensorConnLap_fixedFrame_def (I := I) g r s
     (smoothOrthoFrame (I := I) g b) (fun z : M => T₀.toSection z) b]
   rw [map_sum]
-  rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -579,7 +578,6 @@ private lemma chartProjCLM_covApply_chartBasis_eq_euclidPartial_add_lowerOrder
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)) := by
       rw [tensorCovDerivAt_def,
         (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
-      rfl
     rw [hCovDerivAt]
     exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       (I := I) (M := M) g r s T₀ α m (b := b) hb
