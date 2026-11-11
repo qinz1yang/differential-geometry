@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
@@ -315,7 +316,7 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
     sub_pos.2 (bridgeRe2_lt _ _)
   have hqp : 0 < Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y)) :=
     Real.sqrt_pos.2 (bridgeTwoImagSq_pos (holeInvIm_pos hY))
-  refine ⟨_, ?_, (hasDerivAt_arctan_div hR hI hRp.ne').const_sub Real.pi⟩
+  refine ⟨_, ?_, (DifferentialGeometry.Analysis.hasDerivAt_arctan_div hR hI hRp.ne').const_sub Real.pi⟩
   rw [neg_lt_zero]
   rcases eq_or_ne (1 + 2 * X) 0 with hx | hx
   · have hI0 : bridgeIm2 (holeInvRe X Y) (holeInvIm X Y) = 0 := by
@@ -338,7 +339,7 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
     have hI0 : bridgeIm2 (holeInvRe X Y) (holeInvIm X Y) ≠ 0 := by
       rw [bridgeIm2, wallTwo_holeInv hY]
       exact mul_ne_zero (div_ne_zero hx (by positivity)) hqp.ne'
-    rw [arctan_div_deriv_eq hR hI hK hI0, bridgeIm2, wallTwo_holeInv hY, neg_neg]
+    rw [DifferentialGeometry.Analysis.arctan_div_deriv_eq hR hI hK hI0, bridgeIm2, wallTwo_holeInv hY, neg_neg]
     rw [show k * (1 + 2 * X) / ((1 + 2 * X) / (16 * (X ^ 2 + Y ^ 2)) *
         Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y))) =
         16 * (X ^ 2 + Y ^ 2) * k / Real.sqrt (bridgeTwoImagSq (holeInvRe X Y) (holeInvIm X Y)) by

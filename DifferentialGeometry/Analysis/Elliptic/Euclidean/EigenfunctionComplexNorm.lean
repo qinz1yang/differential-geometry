@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 @[expose] public section
 
@@ -22,43 +23,7 @@ theorem clm_complex_apply (L : ℂ →L[ℝ] ℝ) (z : ℂ) : L z = z.re * L 1 +
 
 theorem norm_sq_clm_complex (L : ℂ →L[ℝ] ℝ) :
     ‖L‖ ^ 2 = (L 1) ^ 2 + (L Complex.I) ^ 2 := by
-  set s := Real.sqrt ((L 1) ^ 2 + (L Complex.I) ^ 2) with hs
-  have hs2 : s ^ 2 = (L 1) ^ 2 + (L Complex.I) ^ 2 := Real.sq_sqrt (by positivity)
-  have hs0 : 0 ≤ s := Real.sqrt_nonneg _
-  apply le_antisymm
-  · rw [← hs2]
-    apply pow_le_pow_left₀ (norm_nonneg _)
-    apply L.opNorm_le_bound hs0
-    intro z
-    rw [Real.norm_eq_abs, clm_complex_apply]
-    have hz : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-      rw [Complex.sq_norm, Complex.normSq_apply]
-      ring
-    apply abs_le_of_sq_le_sq _ (mul_nonneg hs0 (norm_nonneg _))
-    rw [mul_pow, hz, hs2]
-    nlinarith [sq_nonneg (z.re * L Complex.I - z.im * L 1)]
-  · by_cases h0 : s = 0
-    · rw [← hs2, h0]
-      simp
-    · have hspos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm h0)
-      let z : ℂ := ⟨L 1 / s, L Complex.I / s⟩
-      have hz : ‖z‖ = 1 := by
-        rw [Complex.norm_def, Complex.normSq_apply]
-        simp only [z]
-        rw [Real.sqrt_eq_one]
-        field_simp
-        nlinarith [hs2]
-      have hLz : L z = s := by
-        rw [clm_complex_apply]
-        simp only [z]
-        field_simp
-        nlinarith [hs2]
-      have hle : s ≤ ‖L‖ := by
-        have := L.le_opNorm z
-        rw [hz, mul_one, hLz, Real.norm_eq_abs, abs_of_pos hspos] at this
-        exact this
-      rw [← hs2]
-      exact pow_le_pow_left₀ hspos.le hle 2
+  simpa using OrthonormalBasis.norm_dual Complex.orthonormalBasisOneI L
 
 theorem integrable_gradSq {Ω : Set ℂ} {φ : ℂ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hc : HasCompactSupport φ) :

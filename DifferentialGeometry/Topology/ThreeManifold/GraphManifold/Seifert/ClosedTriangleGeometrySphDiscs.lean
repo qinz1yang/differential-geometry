@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -126,28 +127,6 @@ end Constants
 
 section Generic
 
-theorem norm_sub_le_four {v z : ℂ} (hv : ‖v‖ ≤ 1) (hz : 1 + conj v * z ≠ 0)
-    (hw : ‖discV v z‖ ≤ 1 / 2) : ‖z - v‖ ≤ 4 * ‖discV v z‖ := by
-  set w := discV v z with hwdef
-  have h : w * (1 + conj v * z) = z - v := by
-    rw [hwdef, discV, div_mul_cancel₀ _ hz]
-  have e : (z - v) * (1 - conj v * w) = w * (1 + conj v * v) := by
-    linear_combination (-1 : ℂ) * h
-  have h1 : ‖1 + conj v * v‖ ≤ 2 := by
-    calc ‖1 + conj v * v‖ ≤ ‖(1 : ℂ)‖ + ‖conj v * v‖ := norm_add_le _ _
-      _ ≤ 2 := by
-        rw [norm_one, norm_mul, Complex.norm_conj]
-        nlinarith only [hv, norm_nonneg v]
-  have h2 : 1 / 2 ≤ ‖1 - conj v * w‖ := by
-    have h2' := norm_sub_norm_le (1 : ℂ) (conj v * w)
-    rw [norm_one, norm_mul, Complex.norm_conj] at h2'
-    nlinarith only [h2', hv, hw, hwdef, norm_nonneg v, norm_nonneg w]
-  have h3 := congrArg norm e
-  rw [norm_mul, norm_mul] at h3
-  have h4 := mul_le_mul_of_nonneg_left h2 (norm_nonneg (z - v))
-  have h5 := mul_le_mul_of_nonneg_left h1 (norm_nonneg w)
-  linarith only [h3, h4, h5]
-
 theorem re_mul_ge (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z).re := by
   have h : (c * z).re = (c * u).re + (c * (z - u)).re := by
     rw [← add_re]
@@ -223,8 +202,9 @@ theorem vertexOne_im : K.σ.vertexOne.im = K.σ.sphTOneThree * Real.sin K.σ.θ�
 theorem norm_sub_vertexOne_lt {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
     ‖z - K.σ.vertexOne‖ < sphMu K / 4 := by
   have hn : ‖discV K.σ.vertexOne z‖ < radOne K := by rw [← norm_rotOne_eq]; exact hz.2
-  have h := norm_sub_le_four (by rw [norm_vertexOne]; exact tOne_le K) hz.1
-    (hn.le.trans (radOne_le_half K))
+  simp only [discV] at hn
+  have h := DifferentialGeometry.Analysis.norm_sub_le_four_of_disc
+    (by rw [norm_vertexOne]; exact tOne_le K) hz.1 (hn.le.trans (radOne_le_half K))
   have hr := radOne_le_rho K
   unfold rhoZero at hr
   linarith only [h, hn, hr]
@@ -232,8 +212,9 @@ theorem norm_sub_vertexOne_lt {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
 theorem norm_sub_vertexTwo_lt {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
     ‖z - K.σ.vertexTwo‖ < sphMu K / 4 := by
   have hn : ‖discV K.σ.vertexTwo z‖ < radTwo K := by rw [← norm_rotTwo_eq]; exact hz.2
-  have h := norm_sub_le_four (by rw [norm_vertexTwo]; exact tTwo_le K) hz.1
-    (hn.le.trans (radTwo_le_half K))
+  simp only [discV] at hn
+  have h := DifferentialGeometry.Analysis.norm_sub_le_four_of_disc
+    (by rw [norm_vertexTwo]; exact tTwo_le K) hz.1 (hn.le.trans (radTwo_le_half K))
   have hr := radTwo_le_rho K
   unfold rhoZero at hr
   linarith only [h, hn, hr]

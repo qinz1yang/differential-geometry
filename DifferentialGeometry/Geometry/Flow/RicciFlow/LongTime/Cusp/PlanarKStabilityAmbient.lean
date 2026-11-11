@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
 
 @[expose] public section
@@ -116,12 +117,8 @@ theorem planar_components_of_single {N : TopologicalSpace.Opens ℂ} {Ω : Set �
     (h : 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + w x * ψ x ^ 2)) :
     0 ≤ (∫ x in Ω, ((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2)) +
       ∫ x in Ω, w x * ψ x ^ 2 := by
-  have hI1 := (integrable_gradSq hψ hc).integrableOn (s := Ω)
-  have hI2 := (integrable_weight_sq hψ hc (hs.trans hΩ) hw).integrableOn (s := Ω)
-  have e : (∫ x in Ω, ((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2)) =
-      ∫ x in Ω, ‖fderiv ℝ ψ x‖ ^ 2 :=
-    integral_congr_ae (Eventually.of_forall fun x => (DifferentialGeometry.Analysis.Sobolev.Euclidean.norm_sq_clm_complex _).symm)
-  rw [e, ← integral_add hI1 hI2]
+  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_norm_form N.isOpen hΩ hw hψ hc
+    hs] at h
   exact h
 
 theorem IsMorreyDisk.stability_components_ambient

@@ -119,6 +119,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
 public import DifferentialGeometry.Analysis.Calculus.Compactness.UniformCoordinateJets
 public import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
+public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
 public import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
 public import DifferentialGeometry.Analysis.Calculus.Complex.ChordLength
 public import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
@@ -993,7 +994,9 @@ public import DifferentialGeometry.Analysis.Complex.DirectionalRegularity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Cayley
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
@@ -1022,6 +1025,7 @@ public import DifferentialGeometry.Analysis.Complex.LogarithmicGradient
 public import DifferentialGeometry.Analysis.Complex.Mobius
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.PolarCoordinates
 public import DifferentialGeometry.Analysis.Complex.PowerConjugation
 public import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
 
 @[expose] public section
 
@@ -9,18 +11,6 @@ set_option autoImplicit false
 open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-private theorem eq_polar_of_re_pos {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
-    (hn : a ^ 2 + b ^ 2 = r ^ 2) :
-    (⟨a, b⟩ : ℂ) = (r : ℂ) * Complex.exp (Complex.I * (Real.arctan (b / a) : ℂ)) := by
-  have hs : Real.sqrt (1 + (b / a) ^ 2) = r / a := by
-    rw [show 1 + (b / a) ^ 2 = (r / a) ^ 2 by field_simp; linarith]
-    exact Real.sqrt_sq (by positivity)
-  apply Complex.ext
-  · simp [Complex.exp_re, Real.cos_arctan, hs]
-    field_simp
-  · simp [Complex.exp_im, Real.sin_arctan, hs]
-    field_simp
 
 private theorem hasDerivAt_bridgeSigma (s : ℝ) :
     HasDerivAt bridgeSigma (-(16 * s) / (1 + 4 * s ^ 2) ^ 2) s := by
@@ -197,7 +187,7 @@ theorem exists_hasDerivAt_angleZero {x y : ℝ} (hy : 0 < y) :
       (1 * Real.sqrt (bridgeZeroImagSq x y) + x * deriv (fun t => Real.sqrt (bridgeZeroImagSq t y)) x) x :=
     (hasDerivAt_id' x).mul hgd.hasDerivAt
   have hR0 : bridgeRe0 x y ≠ 0 := (bridgeRe0_pos hy).ne'
-  refine ⟨_, ?_, hasDerivAt_arctan_div hR hI hR0⟩
+  refine ⟨_, ?_, DifferentialGeometry.Analysis.hasDerivAt_arctan_div hR hI hR0⟩
   have hsq : 0 < Real.sqrt (bridgeZeroImagSq x y) := Real.sqrt_pos.2 (bridgeZeroImagSq_pos hy)
   rcases eq_or_ne x 0 with hx | hx
   · subst hx
@@ -209,14 +199,14 @@ theorem exists_hasDerivAt_angleZero {x y : ℝ} (hy : 0 < y) :
   · have hK : ∀ s, (fun t => bridgeRe0 t y) s ^ 2 + (fun t => bridgeIm0 t y) s ^ 2 =
         bridgeRho y ^ 2 := fun s => bridgeRe0_sq_add_bridgeIm0_sq hy
     have hI0 : (fun t => bridgeIm0 t y) x ≠ 0 := mul_ne_zero hx hsq.ne'
-    rw [arctan_div_deriv_eq hR hI hK hI0]
+    rw [DifferentialGeometry.Analysis.arctan_div_deriv_eq hR hI hK hI0]
     simp only [bridgeIm0, neg_neg]
     rw [mul_div_mul_left _ _ hx]
     positivity
 
 theorem bridgeZero_eq_polar {z : ℂ} (hz : 0 < z.im) :
     bridgeZero z = (bridgeRho z.im : ℂ) * Complex.exp (Complex.I * (angleZero z.re z.im : ℂ)) :=
-  eq_polar_of_re_pos (by linarith [two_le_bridgeRho z.im]) (bridgeRe0_pos hz)
+  DifferentialGeometry.Analysis.eq_polar_of_re_pos (by linarith [two_le_bridgeRho z.im]) (bridgeRe0_pos hz)
     (bridgeRe0_sq_add_bridgeIm0_sq hz)
 
 theorem contDiffAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) (h : 3 / 2 < bridgeRe0 z.re z.im) :
@@ -277,7 +267,7 @@ theorem exists_hasDerivAt_angleZeroHole {X Y : ℝ} (hY : 0 < Y)
       X :=
     (hasDerivAt_holeInvRe hY).mul hgd.hasDerivAt
   have hR0 : bridgeRe0 (holeInvRe X Y) (holeInvIm X Y) - 3 / 2 ≠ 0 := (sub_pos.2 h).ne'
-  refine ⟨_, ?_, hasDerivAt_arctan_div hR hI hR0⟩
+  refine ⟨_, ?_, DifferentialGeometry.Analysis.hasDerivAt_arctan_div hR hI hR0⟩
   rcases eq_or_ne X 0 with hX | hX
   · subst hX
     have h0 : holeInvRe 0 Y = 0 := by simp [holeInvRe]
@@ -300,7 +290,7 @@ theorem exists_hasDerivAt_angleZeroHole {X Y : ℝ} (hY : 0 < Y)
       refine mul_ne_zero ?_ hsq.ne'
       have : 0 < 4 * (X ^ 2 + Y ^ 2) := by positivity
       exact div_ne_zero (neg_ne_zero.2 hX) this.ne'
-    rw [arctan_div_deriv_eq hR hI hK hI0]
+    rw [DifferentialGeometry.Analysis.arctan_div_deriv_eq hR hI hK hI0]
     simp only [bridgeIm0, neg_neg]
     exact div_neg_aux (c := 4 * (X ^ 2 + Y ^ 2)) hX hP hsq (by positivity)
 
@@ -310,7 +300,7 @@ theorem bridgeZero_sub_eq_polar {z : ℂ} (hz : 0 < z.im) (h : 3 / 2 < bridgeRe0
   have he : bridgeZero z - 3 / 2 = ⟨bridgeRe0 z.re z.im - 3 / 2, bridgeIm0 z.re z.im⟩ := by
     apply Complex.ext <;> simp [bridgeZero_re, bridgeZero_im]
   rw [he]
-  exact eq_polar_of_re_pos (by linarith [half_lt_bridgeSigma (heightOne z.re z.im)])
+  exact DifferentialGeometry.Analysis.eq_polar_of_re_pos (by linarith [half_lt_bridgeSigma (heightOne z.re z.im)])
     (by linarith) (bridgeRe0_sub_sq_add_bridgeIm0_sq hz)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

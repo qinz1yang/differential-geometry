@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.PlanarStabilityRadiusBound
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 
 @[expose] public section
 
@@ -19,32 +20,8 @@ theorem stab_components_of_norm {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ → �
     (h : 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + W x * ψ x ^ 2)) :
     0 ≤ (∫ z in Ω, ((fderiv ℝ ψ z 1) ^ 2 + (fderiv ℝ ψ z Complex.I) ^ 2)) +
       ∫ z in Ω, W z * ψ z ^ 2 := by
-  have hdψ : Continuous (fderiv ℝ ψ) := hψ.continuous_fderiv (by simp)
-  have hf1c : Continuous (fun z => (fderiv ℝ ψ z 1) ^ 2 + (fderiv ℝ ψ z Complex.I) ^ 2) := by
-    have h1 : Continuous (fun z => fderiv ℝ ψ z 1) := hdψ.clm_apply continuous_const
-    have h2 : Continuous (fun z => fderiv ℝ ψ z Complex.I) := hdψ.clm_apply continuous_const
-    exact (h1.pow 2).add (h2.pow 2)
-  have hf1s : HasCompactSupport
-      (fun z => (fderiv ℝ ψ z 1) ^ 2 + (fderiv ℝ ψ z Complex.I) ^ 2) := by
-    refine (hψc.fderiv (𝕜 := ℝ)).mono' fun z hz => ?_
-    by_contra hz0
-    have h0 : fderiv ℝ ψ z = 0 := image_eq_zero_of_notMem_tsupport hz0
-    exact hz (by simp [h0])
-  have hf1 : IntegrableOn (fun z => (fderiv ℝ ψ z 1) ^ 2 + (fderiv ℝ ψ z Complex.I) ^ 2) Ω :=
-    (hf1c.integrable_of_hasCompactSupport hf1s).integrableOn
-  have hK : IsCompact (tsupport ψ) := hψc
-  have hf2K : IntegrableOn (fun z => W z * ψ z ^ 2) (tsupport ψ) :=
-    ((hW.mono hψΩ).mul (hψ.continuous.pow 2).continuousOn).integrableOn_compact hK
-  have hf2 : IntegrableOn (fun z => W z * ψ z ^ 2) Ω := by
-    refine hf2K.of_forall_sdiff_eq_zero hΩ.measurableSet fun z hz => ?_
-    have : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz.2
-    simp [this]
-  have heq : ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + W x * ψ x ^ 2) =
-      ∫ x in Ω, (((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2) + W x * ψ x ^ 2) := by
-    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-    simp only
-    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.norm_sq_clm_complex]
-  rw [heq, integral_add hf1 hf2] at h
+  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_norm_form hΩ subset_rfl hW hψ
+    hψc hψΩ] at h
   exact h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
