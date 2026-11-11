@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowParametricIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowParametricIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialLaplacianEvolution
 import all Mathlib.Algebra.CharZero.Defs

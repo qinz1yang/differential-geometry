@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
 public import DifferentialGeometry.Geometry.Metric.HigherDerivativeReaction
 

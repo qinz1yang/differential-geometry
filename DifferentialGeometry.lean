@@ -17013,6 +17013,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowAreaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowMaximalTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowScalarCurvatureDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedDiameterAndScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
@@ -18510,6 +18512,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowGaugeLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowHessianTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowParametricIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowPotential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowScalarCurvatureRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGaugeLimitRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGradientFlowGauge
@@ -21950,11 +21954,7 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovarian
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianIdentity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowParametricIntegral
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowPotential
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureDecay
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiTower
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormNonnegativity
