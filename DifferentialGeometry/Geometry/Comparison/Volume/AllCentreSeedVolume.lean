@@ -117,7 +117,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.all_cen
     let := Manifold.metrizableSpace ThreeModel X
     infer_instance
   let : EMetricSpace X := inducedEMetricSpace g
-  let : IsRiemannianManifold ThreeModel X := inducedEMetricSpace_isRiemannianManifold g
+  let : IsRiemannianManifold ThreeModel X := inferInstance
   let : CompleteSpace X := complete_of_compact
   let : NeZero (Module.finrank ℝ ThreeSpace) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
@@ -145,7 +145,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.all_cen
   let : EMetricSpace C := inducedEMetricSpace gC
   let : PseudoEMetricSpace C := (inducedEMetricSpace gC).toPseudoEMetricSpace
   let : UniformSpace C := PseudoEMetricSpace.toUniformSpace
-  let : IsRiemannianManifold ThreeModel C := inducedEMetricSpace_isRiemannianManifold gC
+  let : IsRiemannianManifold ThreeModel C := inferInstance
   have hgC : RiemannianMetricComplete gC :=
     DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_restrictOpen_connCompOpen g x hgX
   let : CompleteSpace C := hgC.complete

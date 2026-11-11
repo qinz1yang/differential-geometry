@@ -187,7 +187,7 @@ private theorem inducedPackage_elim (g : SmoothRiemannianMetric I M)
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   let := inducedEMetricSpace g
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  have : IsRiemannianManifold I M := inducedEMetricSpace_isRiemannianManifold g
+  have : IsRiemannianManifold I M := inferInstance
   have : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : CompleteSpace M := riemannianMetricComplete_iff_inducedEMetricSpace.mp hg

@@ -61,7 +61,7 @@ private theorem ballVolume_cross_endpoint_connected
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   let hEm : EMetricSpace M := inducedEMetricSpace g
   let hRb : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  let hRiem : IsRiemannianManifold I M := inducedEMetricSpace_isRiemannianManifold g
+  let hRiem : IsRiemannianManifold I M := inferInstance
   let hCont : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
   have : T2Space (TangentBundle I M) := inferInstance

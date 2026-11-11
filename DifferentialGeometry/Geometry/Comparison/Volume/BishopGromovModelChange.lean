@@ -65,7 +65,7 @@ theorem bishopGromov_of_continuousLinearEquiv [ConnectedSpace M] (e : E ≃L[ℝ
     exact hRic (Φ x) _
   let : EMetricSpace M := inducedEMetricSpace g'
   let : RiemannianBundle (fun x : M => TangentSpace I' x) := ⟨g'.toRiemannianMetric⟩
-  let : IsRiemannianManifold I' M := inducedEMetricSpace_isRiemannianManifold g'
+  let : IsRiemannianManifold I' M := inferInstance
   let : IsContinuousRiemannianBundle F (fun x : M => TangentSpace I' x) :=
     Bundle.instIsContinuousRiemannianBundle (g'.toContinuousRiemannianMetric)
   have hEnorm : IsMetricNorm (I := I') (M := M) g' := isMetricNorm_of_smoothRiemannianMetric g'

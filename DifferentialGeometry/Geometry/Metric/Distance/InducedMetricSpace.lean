@@ -99,14 +99,6 @@ theorem inducedMetricSpace_lipschitzWith_iff [T3Space M] [ConnectedSpace M]
   rw [lipschitzWith_iff_dist_le_mul]
   rfl
 
-theorem inducedEMetricSpace_isRiemannianManifold [T3Space M] (g : SmoothRiemannianMetric I M) :
-    letI := inducedEMetricSpace g
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    IsRiemannianManifold I M := by
-  let := inducedEMetricSpace g
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  exact ⟨fun _ _ => rfl⟩
-
 theorem inducedMetricSpace_isRiemannianManifold [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     letI := inducedMetricSpace g
