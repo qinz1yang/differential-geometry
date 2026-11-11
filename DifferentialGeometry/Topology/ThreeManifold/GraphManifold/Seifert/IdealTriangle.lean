@@ -309,10 +309,6 @@ theorem isometry_glSMul (g : GL (Fin 2) ℝ) : Isometry (fun z : ℍ ↦ g • z
 instance glIsIsometricSMul : IsIsometricSMul (GL (Fin 2) ℝ) ℍ :=
   ⟨isometry_glSMul⟩
 
-theorem isometry_wallReflection_smul (i : Fin 3) :
-    Isometry (fun z : ℍ ↦ wallReflection i • z) :=
-  isometry_glSMul _
-
 theorem triangleGroup_le_range :
     triangleGroup ≤ (GeneralLinearGroup.map (n := Fin 2) (Int.castRingHom ℝ)).range := by
   rw [triangleGroup, Subgroup.closure_le]

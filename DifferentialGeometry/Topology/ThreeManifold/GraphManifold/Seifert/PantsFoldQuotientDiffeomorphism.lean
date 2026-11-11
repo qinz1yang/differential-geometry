@@ -190,7 +190,7 @@ theorem fold_hwall {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter�
         |1 + 2 * holeX (1 / 2 - ((wallReflection 2 • z : ℍ) : ℂ).re)
           ((wallReflection 2 • z : ℍ) : ℂ).im| < 1 / 5)}, ?_, ?_, ?_⟩
     · have hσ : Continuous fun z : ℍ => wallReflection 2 • z :=
-        (isometry_wallReflection_smul 2).continuous
+        (IsIsometricSMul.isometry_smul ℍ (wallReflection 2)).continuous
       have hA : IsOpen {z : ℍ | |wallTwo (z : ℂ).re (z : ℂ).im| < 1 / 250 ∧
           |1 + 2 * holeX (z : ℂ).re (z : ℂ).im| < 1 / 5 ∧
           |1 + 2 * holeX (1 / 2 - (z : ℂ).re) (z : ℂ).im| < 1 / 5} :=
