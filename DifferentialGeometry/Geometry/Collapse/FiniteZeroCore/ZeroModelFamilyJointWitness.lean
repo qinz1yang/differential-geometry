@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
 
 @[expose] public section
 
@@ -231,7 +232,7 @@ theorem exists_uniform_zeroModelFamily_with_jointZeroWitness
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right hεa'
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
-  obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
+  obtain ⟨L, hL0, hcut, hcutdisj⟩ := exists_pairwise_disjoint_annular_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1)
     (fun j _ => (hO j).1)

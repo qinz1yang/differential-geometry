@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
 public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 
 @[expose] public section
 
@@ -190,7 +191,7 @@ theorem exists_annularCutoff_of_kleinerLottApprox (g : SmoothRiemannianMetric I 
     rwa [Metric.infDist_singleton] at this
   have hband : F ⁻¹' Icc (1 / 5 : ℝ) (9 / 10) ⊆ F ⁻¹' Icc (1 / 5 : ℝ) 2 :=
     fun x hx => ⟨hx.1, hx.2.trans (by norm_num)⟩
-  obtain ⟨h1, h2, h3, h4, h5⟩ := annularCutoff_comp_radial cutoffProfile_contDiff
+  obtain ⟨h1, h2, h3, h4, h5⟩ := DifferentialGeometry.Analysis.annularCutoff_comp_radial cutoffProfile_contDiff
     cutoffProfile_mem_Icc (fun _ ht => cutoffProfile_eq_one ht)
     (fun _ ht => cutoffProfile_eq_zero ht) g p hε.le hLip.continuous hO hFO
     (fun x hx => hCO (hsub (hband hx))) hclose' (fun q hq => (hgrad q (hsub (hband hq))).2) hLΦ

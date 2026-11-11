@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -150,8 +151,31 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
     rw [← riemannianEDistOf_eq_riemannianEDist ĝ hEnorm, hid x y, edist_dist]⟩
   have : CompleteSpace (M α) :=
     (MetricSpace.rescale_completeSpace_iff (mM α) _ (inv_pos.mpr hcpos)).mpr inferInstance
-  obtain ⟨F, hF⟩ := exists_annularCutoff_of_kleinerLottApprox ĝ hEnorm φ Hc hsec' hε hε1 hδr
-    he he1
-  exact ⟨hid, ⟨C, mC, o, ⟨Hc⟩, ⟨φ⟩⟩, F, hF⟩
+  have : ProperSpace (M α) :=
+    ⟨DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall (I := I) ĝ hEnorm⟩
+  obtain ⟨F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip, hnn, hp0, hgrad, -, hsub, -⟩ :=
+    exists_radialFunction_of_kleinerLottApprox ĝ hEnorm φ Hc hsec' hε hε1 hδr he he1
+  obtain ⟨L, -, hL⟩ := exists_abs_deriv_annularCutoff_le cutoffProfile_contDiff
+    fun _ ht => cutoffProfile_eq_zero ht
+  have hbdd : BddAbove (range fun t => |deriv (annularCutoff cutoffProfile) t|) :=
+    ⟨L, by rintro _ ⟨t, rfl⟩; exact hL t⟩
+  have hLΦ : ∀ t, |deriv (annularCutoff cutoffProfile) t| ≤
+      ⨆ t, |deriv (annularCutoff cutoffProfile) t| := fun t => le_ciSup hbdd t
+  have hclose' : ∀ x, |F x - dist x p| < e := by
+    intro x
+    have := hclose x
+    rwa [Metric.infDist_singleton] at this
+  have hband : F ⁻¹' Icc (1 / 5 : ℝ) (9 / 10) ⊆ F ⁻¹' Icc (1 / 5 : ℝ) 2 :=
+    fun x hx => ⟨hx.1, hx.2.trans (by norm_num)⟩
+  obtain ⟨h1, h2, h3, h4, h5⟩ :=
+    DifferentialGeometry.Analysis.annularCutoff_comp_radial cutoffProfile_contDiff
+      cutoffProfile_mem_Icc (fun _ ht => cutoffProfile_eq_one ht)
+      (fun _ ht => cutoffProfile_eq_zero ht) ĝ p hε.le hLip.continuous hO hFO
+      (fun x hx => hCO (hsub (hband hx))) hclose'
+      (fun q hq => (hgrad q (hsub (hband hq))).2) hLΦ
+  exact ⟨hid, ⟨C, mC, o, ⟨Hc⟩, ⟨φ⟩⟩, F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip, hnn, hp0,
+    hgrad, hsub, h1,
+    hasCompactSupport_annularCutoff_comp_radial (fun _ ht => cutoffProfile_eq_zero ht) p hclose',
+    h2, h3, h4, h5⟩
 
 end DifferentialGeometry.Geometry.Collapse

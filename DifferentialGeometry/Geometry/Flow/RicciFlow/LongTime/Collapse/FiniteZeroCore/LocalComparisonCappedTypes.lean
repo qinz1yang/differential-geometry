@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypeClassification
 
 @[expose] public section
@@ -11,6 +12,20 @@ noncomputable section
 
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff ENNReal Topology NNReal
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Riemannian.Variation
+
+instance tangentVectorBundle {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] :
+    VectorBundle ℝ E (TangentSpace I : M → Type _) :=
+  TangentSpace.vectorBundle
+
+end DifferentialGeometry.Geometry.Riemannian.Variation
+
+end
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -267,7 +282,7 @@ theorem exists_selected_zeroModelFamily_with_sublevel_types
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right hεa'
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
-  obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
+  obtain ⟨L, hL0, hcut, hcutdisj⟩ := exists_pairwise_disjoint_annular_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1)
     (fun j _ => (hO j).1)

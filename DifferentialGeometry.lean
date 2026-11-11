@@ -173,6 +173,7 @@ public import DifferentialGeometry.Analysis.Calculus.CurvePerturbation
 public import DifferentialGeometry.Analysis.Calculus.CurveProjection
 public import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Adjustment
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BallExhaustion
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BallRadialFunction
@@ -5991,6 +5992,7 @@ public import DifferentialGeometry.Geometry.Bundle.VelocityLift.Continuity
 public import DifferentialGeometry.Geometry.CenterOfMass.Basic
 public import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equation
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
 public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
 public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
 
 @[expose] public section
 
@@ -88,7 +89,7 @@ theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E
   obtain ⟨β₀, hβ₀, hβ₀a, hS2⟩ := hS2 γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun β hβ2 hββ₀ hβ3 hβ1 hβone ζ hβζ hζone => ?_⟩
   obtain ⟨ε, δ', Λ', hε, -, hδ', hΛ', hZ⟩ :=
-    exists_zero_splitting_cover_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
+    exists_zero_splitting_cover_of_aligned_metric.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
       hβζ hζone
   refine ⟨ε, δ', Λ', hε, hδ', hΛ', fun σ hσ hσa hση Λ hΛ hΛs => ?_⟩
   obtain ⟨w₀, hw₀, hS2⟩ := hS2 β hβ2 hββ₀ hβ3 σ hσ hσa hση Λ hΛ hΛs
@@ -111,10 +112,21 @@ theorem eventually_zero_cutoff_family_of_assignment (hdim : Module.finrank ℝ E
       have hsV : r p / ρ p ≤ V := (div_le_iff₀ hρp).mpr (hupper p)
       have h := hzero (r p / ρ p) hs (by linarith) p y (by rw [hrp]; exact hy)
       rwa [hrp] at h
-    obtain ⟨J, hfin, hdisj, -, -, himp⟩ := hZ (X i) (g i) (hmetric i) r ρ hρsm.continuous
-      hρpos hT hTΛ hTV hlower hupper hsec N C n₀ o H δ η O he
+    obtain ⟨J, hfin, hdisj, -, -, himp⟩ := hZ (X i) (g i) (mX i) (hmetric i) N C n₀ o H δ η r ρ
+      hρsm.continuous hρpos hT hTΛ hTV hlower hupper
     refine ⟨J, hfin, hdisj, fun hdata => ?_⟩
-    obtain ⟨-, hcov, -, -, L, -, hcut, hdisjsupp⟩ := himp hdata
+    obtain ⟨-, hcov, -, -⟩ := himp fun j hj => by
+      obtain ⟨d1, d2, d3, d4, d5, d6, d7, -⟩ := hdata j hj
+      exact ⟨hsec j, d1, d2, d3, d4, d5, d6, d7⟩
+    obtain ⟨L, hL0, hcut, hdisjsupp⟩ :=
+      exists_pairwise_disjoint_annular_cutoffs (I := I) (g i) J r
+        (fun j => (mul_pos hT (hρpos j)).trans_le (hlower j)) hdisj η O hε.le he
+        (fun j hj => (hdata j hj).2.2.2.2.2.2.2.1)
+        (fun j hj => (hdata j hj).2.2.2.2.2.2.2.2.1)
+        (fun j hj => (hdata j hj).2.2.2.2.2.2.2.2.2.1)
+        (fun j hj => (hdata j hj).2.2.2.2.2.2.2.2.2.2.1)
+        (fun j hj => (hdata j hj).2.2.2.2.2.2.2.2.2.2.2.1)
+        (fun j hj => (hdata j hj).2.2.2.2.2.2.2.2.2.2.2.2)
     exact ⟨hcov, fun j hj => (hcut j hj).2.2.2.2.1, hdisjsupp⟩
 
 end DifferentialGeometry.Geometry.Collapse

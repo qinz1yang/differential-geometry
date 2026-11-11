@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -66,7 +67,7 @@ theorem exists_radial_cutoff_of_band {M : Type*} [MetricSpace M] [ChartedSpace H
     simpa only [Metric.infDist_singleton] using hclose x
   have hsmall : F ⁻¹' Icc (1 / 5 : ℝ) (9 / 10) ⊆ F ⁻¹' Icc (1 / 5 : ℝ) 2 :=
     fun x hx => ⟨hx.1, hx.2.trans (by norm_num)⟩
-  obtain ⟨h1, h2, h3, h4, h5⟩ := annularCutoff_comp_radial cutoffProfile_contDiff
+  obtain ⟨h1, h2, h3, h4, h5⟩ := DifferentialGeometry.Analysis.annularCutoff_comp_radial cutoffProfile_contDiff
     cutoffProfile_mem_Icc (fun _ ht => cutoffProfile_eq_one ht)
     (fun _ ht => cutoffProfile_eq_zero ht) g p hε hFc hO' hFO' (hsmall.trans hband) hclose'
     (fun q hq => hgrad q (hsub (hsmall hq))) hL
