@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.FixedDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.UniformJets
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ theorem exists_local_pullback_solutions_of_slab_curvature_bound
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
   obtain ⟨C, hC, hjets⟩ :=
-    source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
+    DifferentialGeometry.PDE.RicciFlow.Estimates.source_curvature_jets_uniform_on_closed_ball
       P hcanonical hw hwd p hradius hslab
   have hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) P.limit.metric :=
     ⟨MetricComplete.complete P.limit P.limit_complete⟩

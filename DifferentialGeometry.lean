@@ -11686,6 +11686,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarZeroPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximumSelfCoupled
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
@@ -11737,6 +11738,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.TimeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeIntegrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeWeighted
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.UniformJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.TerminalBallProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.BundleEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.ClosedCurvatureEvolution
@@ -11901,6 +11903,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Ricc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation

@@ -84,3 +84,53 @@ theorem metric_inner_le_reference_of_curvature_bound
     _ = _ := by ring
 
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab
+
+open Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  {D : RealTimeInterval}
+
+theorem inner_le_exp_two_mul_inner_of_normSq_le
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (hdim : Module.finrank ℝ E = 3) {t₀ τ b K : ℝ} (hK : 0 ≤ K)
+    (hcarrier : Icc t₀ b ⊆ D.carrier) (hregular : Ioo t₀ b ⊆ D.regular)
+    (hτ : t₀ ≤ τ) (hτb : τ ≤ b)
+    (hRm : ∀ u ∈ Icc t₀ b, ∀ x : M,
+      normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ K ^ 2)
+    (hKτ : 9 * K * (τ - t₀) ≤ 1) (x : M) (v : TangentSpace I x) :
+    (S.base.metric τ).inner x v v ≤ Real.exp 2 * (S.base.metric t₀).inner x v v := by
+  have h := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular x
+    (s := τ) (t := t₀) (fun u hu => hRm u hu x) ⟨hτ, hτb⟩ ⟨le_rfl, hτ.trans hτb⟩ v).2
+  refine h.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_)
+    (metric_inner_self_nonneg _ _ _))
+  rw [hdim, Real.sqrt_sq hK, abs_of_nonneg (sub_nonneg.mpr hτ)]
+  push_cast
+  nlinarith
+
+theorem inner_le_exp_two_mul_inner_of_normSq_le_reverse
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (hdim : Module.finrank ℝ E = 3) {t₀ τ b K : ℝ} (hK : 0 ≤ K)
+    (hcarrier : Icc t₀ b ⊆ D.carrier) (hregular : Ioo t₀ b ⊆ D.regular)
+    (hτ : t₀ ≤ τ) (hτb : τ ≤ b)
+    (hRm : ∀ u ∈ Icc t₀ b, ∀ x : M,
+      normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ K ^ 2)
+    (hKτ : 9 * K * (τ - t₀) ≤ 1) (x : M) (v : TangentSpace I x) :
+    (S.base.metric t₀).inner x v v ≤ Real.exp 2 * (S.base.metric τ).inner x v v := by
+  have h := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular x
+    (s := t₀) (t := τ) (fun u hu => hRm u hu x) ⟨le_rfl, hτ.trans hτb⟩ ⟨hτ, hτb⟩ v).2
+  refine h.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_)
+    (metric_inner_self_nonneg _ _ _))
+  rw [hdim, Real.sqrt_sq hK, abs_of_nonpos (sub_nonpos.mpr hτ)]
+  push_cast
+  nlinarith
+
+end DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab

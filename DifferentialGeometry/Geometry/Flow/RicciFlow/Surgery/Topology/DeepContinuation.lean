@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingToSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
@@ -23,25 +24,6 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem inner_le_exp_two_mul_inner_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀) (hτ : t₀ ≤ τ)
-    (hτb : τ ≤ b) (hbs : b < s) (hK : 0 ≤ K)
-    (hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
-      Tensor0SBundle.normSq0S (G.flow.base.metric u) x 4 (G.flow.base.rm04 u x) ≤ K ^ 2)
-    (hKτ : 9 * K * (τ - t₀) ≤ 1) (x : P.Carrier) (v : TangentSpace ThreeModel x) :
-    (G.flow.base.metric τ).inner x v v ≤ Real.exp 2 * (G.flow.base.metric t₀).inner x v v := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hcar : Icc t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
-    fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
-  have hreg : Ioo t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
-    fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
-  have h := (metric_inner_exp_bounds_of_curvature_bound G.flow G.equation hcar hreg x
-    (s := τ) (t := t₀) (fun u hu => hRm u hu x) ⟨hτ, hτb⟩ ⟨le_rfl, hτ.trans hτb⟩ v).2
-  refine h.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_)
-    (metric_inner_self_nonneg _ _ _))
-  rw [hdim, Real.sqrt_sq hK, abs_of_nonneg (sub_nonneg.mpr hτ)]
-  push_cast
-  nlinarith
-
 theorem riemannianBallOf_subset_exp_one_mul_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀)
     (hτ : t₀ ≤ τ) (hτb : τ ≤ b) (hbs : b < s) (hK : 0 ≤ K)
     (hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
@@ -49,11 +31,18 @@ theorem riemannianBallOf_subset_exp_one_mul_of_normSq_le {t₀ τ b K : ℝ} (ha
     (hKτ : 9 * K * (τ - t₀) ≤ 1) (p : P.Carrier) (ρ : ℝ) :
     riemannianBallOf (G.flow.base.metric t₀) p ρ ⊆
       riemannianBallOf (G.flow.base.metric τ) p (Real.exp 1 * ρ) := by
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hcar : Icc t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
+    fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
+  have hreg : Ioo t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
+    fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
   have h2 : Real.sqrt (Real.exp 2) = Real.exp 1 := by
     rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 1).le]
   have h := riemannianBallOf_subset_of_inner_le_mul (G.flow.base.metric t₀)
     (G.flow.base.metric τ) p (r := ρ) (Real.exp_pos 2)
-    (fun q _ v => G.inner_le_exp_two_mul_inner_of_normSq_le ha hτ hτb hbs hK hRm hKτ q v)
+    (fun q _ v =>
+      DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le
+        G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ q v)
   rwa [h2] at h
 
 theorem volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀)
@@ -70,15 +59,27 @@ theorem volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ
     fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
   have hreg : Ioo t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
     fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
-  have h := riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound G.flow G.equation
-    (s := t₀) (t := τ) hcar hreg hRm ⟨le_rfl, hτ.trans hτb⟩ ⟨hτ, hτb⟩ p ρ
-  rw [hdim, Real.sqrt_sq hK, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hτ)] at h
-  push_cast at h
-  refine h.trans (mul_le_mul' (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_))
-    (MeasureTheory.measure_mono (riemannianBallOf_mono _ _
-      (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hρ))))
-  · nlinarith
-  · nlinarith
+  have _ : 0 ≤ ρ := hρ
+  have hlow (x : P.Carrier) (v : TangentSpace ThreeModel x) :
+      (G.flow.base.metric t₀).inner x v v ≤
+        Real.exp 2 * (G.flow.base.metric τ).inner x v v :=
+    DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le_reverse
+      G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ x v
+  have hupp (x : P.Carrier) (v : TangentSpace ThreeModel x) :
+      (G.flow.base.metric τ).inner x v v ≤
+        Real.exp 2 * (G.flow.base.metric t₀).inner x v v :=
+    DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le
+      G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ x v
+  have h := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
+    (G.flow.base.metric t₀) (G.flow.base.metric τ) (Real.exp_pos 2) (Real.exp_pos 2)
+    p ρ (fun x _ v => hlow x v) (fun x v => hupp x v)
+  have hsqrt : Real.sqrt (Real.exp 2 ^ Module.finrank ℝ ThreeSpace) = Real.exp 3 := by
+    rw [hdim, ← Real.exp_nat_mul, ← Real.exp_half]
+    norm_num
+  have hradius : Real.sqrt (Real.exp 2) * ρ = Real.exp 1 * ρ := by
+    rw [← Real.exp_half]
+    norm_num
+  simpa only [hsqrt, hradius] using h
 
 private theorem ofReal_mul_exp_neg_six_mul_pow_le {κ r : ℝ} {V : ENNReal} (hκ : 0 < κ)
     (hr : 0 < r)
