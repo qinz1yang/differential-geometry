@@ -333,27 +333,6 @@ theorem blockEndpoint_hom_heq {C : Type u} [Category.{v} C]
   rw [hfg, R.map_comp, R.map_comp]
   simp only [CategoryTheory.eqToHom_map]
 
-theorem firstHalf_hom_heq_map_middle {C : Type u} [Category.{v} C]
-    {n : ℕ} (hn : 0 < n) (R : ComposableArrows C (2 * n)) :
-    (R.whiskerLeft (firstHalfVertexFunctor hn)).hom ≍
-      R.map' 0 n (hjn := by omega) := by
-  let A := firstHalfVertexFunctor hn
-  let m : Fin (2 * n + 1) := ⟨n, by omega⟩
-  let f : A.obj 0 ⟶ A.obj (Fin.last n) := A.map (homOfLE (Fin.zero_le _))
-  let g : (0 : Fin (2 * n + 1)) ⟶ m := homOfLE (Fin.zero_le _)
-  have h0 : A.obj 0 = (0 : Fin (2 * n + 1)) := by
-    apply Fin.ext
-    rfl
-  have h1 : A.obj (Fin.last n) = m := by
-    apply Fin.ext
-    rfl
-  have hfg : f = eqToHom h0 ≫ g ≫ eqToHom h1.symm := Subsingleton.elim _ _
-  change R.map f ≍ R.map g
-  apply (CategoryTheory.conj_eqToHom_iff_heq _ _
-    (congrArg R.obj h0) (congrArg R.obj h1)).mp
-  rw [hfg, R.map_comp, R.map_comp]
-  simp only [CategoryTheory.eqToHom_map]
-
 theorem secondHalf_hom_heq_map_middle {C : Type u} [Category.{v} C]
     {n : ℕ} (hn : 0 < n) (R : ComposableArrows C (2 * n)) :
     (R.whiskerLeft (secondHalfVertexFunctor n)).hom ≍
@@ -983,7 +962,7 @@ theorem assignedEvaluation_trans (hcover : U ∪ V = univ)
     have h₁ : (F.assignedChain hcover p σ).hom ≍
         (R.whiskerLeft (firstHalfVertexFunctor hn)).hom := by
       apply Functor.hcongr_hom hpChain
-    exact h₁.trans (firstHalf_hom_heq_map_middle hn R)
+    exact h₁.trans HEq.rfl
   have hqHom : (F.assignedChain hcover q τ).hom ≍ R.map' n (2 * n) := by
     have h₁ : (F.assignedChain hcover q τ).hom ≍
         (R.whiskerLeft (secondHalfVertexFunctor n)).hom := by

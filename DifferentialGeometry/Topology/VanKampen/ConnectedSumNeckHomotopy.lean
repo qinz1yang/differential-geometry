@@ -677,13 +677,6 @@ def connectedSumNeckReverseCylinderHomeomorph
     ConnectedSumNeckCylinder ≃ₜ ConnectedSumNeckCylinder :=
   glue.prodCongr unitInterval.symmHomeomorph
 
-@[simp]
-theorem connectedSumNeckReverseCylinderHomeomorph_apply
-    (glue : CellBoundary 3 ≃ₜ CellBoundary 3) (p : ConnectedSumNeckCylinder) :
-    connectedSumNeckReverseCylinderHomeomorph glue p =
-      (glue p.1, unitInterval.symm p.2) :=
-  rfl
-
 def connectedSumNeckReverseRawHomeomorph
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :

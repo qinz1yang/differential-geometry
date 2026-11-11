@@ -183,18 +183,6 @@ noncomputable instance ParenthesizedConnectedSumConstruction.orderedFactorFundam
     Group (c.orderedFactorFundamentalGroup i) := by
   infer_instance
 
-@[simp]
-theorem ParenthesizedConnectedSumConstruction.factorManifold_combine_inr
-    {r s : ℕ} {ι κ : Type}
-    {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
-    (left : ParenthesizedConnectedSumConstruction r ι leftResult) (left_nonempty : 0 < r)
-    (right : ParenthesizedConnectedSumConstruction s κ rightResult) (right_nonempty : 0 < s)
-    (result : BasedConnectedClosedSmoothThreeManifold)
-    (step : ConnectedSumStep leftResult rightResult result) (j : κ) :
-    (ParenthesizedConnectedSumConstruction.combine left left_nonempty right right_nonempty
-      result step).factorManifold (Sum.inr j) = right.factorManifold j := by
-  simp [ParenthesizedConnectedSumConstruction.factorManifold]
-
 noncomputable def combineLeftFactorEquiv
     {r s : ℕ} {ι κ : Type}
     {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
@@ -221,8 +209,7 @@ noncomputable def combineRightFactorEquiv
       result step).factorFundamentalGroup (Sum.inr j) ≃*
       right.factorFundamentalGroup j :=
   basedFundamentalGroupEquivOfEq
-    (ParenthesizedConnectedSumConstruction.factorManifold_combine_inr
-      left left_nonempty right right_nonempty result step j)
+    (Sum.elim_inr left.factorManifold right.factorManifold j)
 
 noncomputable def combineFactorEquiv
     {r s : ℕ} {ι κ : Type}
