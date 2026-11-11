@@ -22431,6 +22431,7 @@ public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 public import DifferentialGeometry.Topology.Connected.TwoSided
 public import DifferentialGeometry.Topology.Connected.UnboundedComplement
 public import DifferentialGeometry.Topology.Connected.UnboundedComponent
+public import DifferentialGeometry.Topology.Connected.Union
 public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
 public import DifferentialGeometry.Topology.ConnectedExhaustion
 public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
@@ -31046,6 +31047,7 @@ public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
 public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
 public import DifferentialGeometry.Topology.VanKampen.PoincareStandardConnectedSum
 public import DifferentialGeometry.Topology.VanKampen.ProjectiveConnectedSum
+public import DifferentialGeometry.Topology.VanKampen.PushoutDetection
 public import DifferentialGeometry.Topology.VanKampen.Representative
 public import DifferentialGeometry.Topology.VanKampen.RetractPushout
 public import DifferentialGeometry.Topology.VanKampen.SeamGluing

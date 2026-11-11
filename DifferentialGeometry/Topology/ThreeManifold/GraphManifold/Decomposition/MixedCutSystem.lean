@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.Manifold.Sigma
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
@@ -126,13 +127,13 @@ theorem fold_surjective : Surjective S.fold := by
   exact ⟨⟨i, x⟩, hx⟩
 
 theorem fold_smooth : ContMDiff k.model W.model ∞ S.fold :=
-  contMDiff_sigma S.map_smooth
+  DifferentialGeometry.Topology.Manifold.contMDiff_sigma S.map_smooth
 
 theorem fold_mfderiv_bijective (x : S.Cut) :
     Bijective (mfderiv k.model W.model S.fold x) := by
   obtain ⟨i, x⟩ := x
-  exact mfderiv_sigma_bijective (S.fold_smooth.mdifferentiableAt (by simp))
-    (S.map_mfderiv_bijective i x)
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_sigma_bijective
+    (S.fold_smooth.mdifferentiableAt (by simp)) (S.map_mfderiv_bijective i x)
 
 def cutOrientation : ManifoldOrientation k.model S.Cut 3 :=
   Manifold.manifoldOrientationPullback k.model W.model finrank_euclideanSpace_fin S.fold

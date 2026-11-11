@@ -2,6 +2,8 @@ module
 
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+public import DifferentialGeometry.Topology.VanKampen.PushoutDetection
+public import DifferentialGeometry.Topology.Connected.Union
 public import Mathlib.Algebra.Group.Int.TypeTags
 public import Mathlib.Data.Int.Star
 
@@ -18,21 +20,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section Detection
-variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Monoid (G i)] [Monoid H]
-  {φ : ∀ i, H →* G i} {K : Type*} [Monoid K]
-
-theorem injective_pushoutI_of_comp {L : Type*} [Monoid L] (f : ∀ i, G i →* K) (k : H →* K)
-    (hf : ∀ i, (f i).comp (φ i) = k) (i : ι) (g : L →* G i)
-    (hg : Function.Injective ((f i).comp g)) :
-    Function.Injective ((Monoid.PushoutI.of (φ := φ) i).comp g) := by
-  intro x y h
-  apply hg
-  have := congrArg (Monoid.PushoutI.lift f k hf) h
-  simpa only [MonoidHom.coe_comp, Function.comp_apply, Monoid.PushoutI.lift_of] using this
-
-end Detection
 
 abbrev SeamGroup := Multiplicative ℤ × Multiplicative ℤ
 
@@ -99,8 +86,8 @@ def filledBlockPort (p q r s : ℤ) (w : FreeGroup (Fin 2)) : SeamGroup →* Fil
 
 theorem filledBlockPort_injective {p : ℤ} (hp : p ≠ 0) (q r s : ℤ) {w : FreeGroup (Fin 2)}
     (hw : toAdd (bExponent w) ≠ 0) : Function.Injective (filledBlockPort p q r s w) := by
-  refine injective_pushoutI_of_comp (filledBlockDetect p q r s) (filledBlockSeamDetect p q r s)
-    (filledBlockDetect_comp p q r s) true _ ?_
+  refine Monoid.PushoutI.injective_of_comp (filledBlockDetect p q r s)
+    (filledBlockSeamDetect p q r s) (filledBlockDetect_comp p q r s) true _ ?_
   intro x y h
   have h1 := congrArg (fun z => toAdd z.1) h
   have h2 := congrArg (fun z => toAdd z.2) h
@@ -469,8 +456,12 @@ theorem connectedSpace_of_forall_piece (hcover : ∀ i, i = G.leftPiece j ∨ i 
     rcases hcover i with rfl | rfl
     · exact Or.inl ⟨x, hi, rfl⟩
     · exact Or.inr ⟨x, hi, rfl⟩
-  rw [connectedSpace_iff_univ, ← hU]
-  exact (himage _).union hI (himage _)
+  have hL : ConnectedSpace ↥(G.pieceImage (G.leftPiece j)) :=
+    isConnected_iff_connectedSpace.mp (himage _)
+  have hR : ConnectedSpace ↥(G.pieceImage (G.rightPiece j)) :=
+    isConnected_iff_connectedSpace.mp (himage _)
+  exact @connectedSpace_of_union_of_connected _ _ _ _ _ _ hL hR Subtype.val Subtype.val
+    continuous_subtype_val continuous_subtype_val (by simpa using hU) (by simpa using hI)
 
 end TorusPresentation
 

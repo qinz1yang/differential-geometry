@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.Manifold.Sigma
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
@@ -155,80 +156,6 @@ theorem isOpen_image_of_isLocalDiffeomorphAt {f : M → N} {U : Set M} (hU : IsO
 
 end InteriorInverse
 
-section SigmaSmooth
-
-variable {ι : Type*} {H : Type*} [TopologicalSpace H] [Nonempty H]
-  {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
-  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {I : ModelWithCorners ℝ E H}
-  [∀ i, IsManifold I ∞ (X i)]
-  {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-  {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-
-theorem contMDiffAt_sigma {f : (Σ j, X j) → N} {i : ι} {x : X i}
-    (hf : ContMDiffAt I J ∞ (fun y : X i => f ⟨i, y⟩) x) :
-    ContMDiffAt I J ∞ f ⟨i, x⟩ := by
-  obtain ⟨Φ, hx, hΦ⟩ := isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i x
-  have hΦx : Φ x = ⟨i, x⟩ := (hΦ hx).symm
-  have hxt : (⟨i, x⟩ : Σ j, X j) ∈ Φ.target := by
-    rw [← hΦx]
-    exact Φ.map_source hx
-  have hsym : Φ.symm ⟨i, x⟩ = x := by
-    rw [← hΦx]
-    exact Φ.left_inv hx
-  have hinv : ContMDiffAt I I ∞ Φ.symm ⟨i, x⟩ :=
-    Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds hxt)
-  have hcomp : ContMDiffAt I J ∞ ((fun y : X i => f ⟨i, y⟩) ∘ Φ.symm) ⟨i, x⟩ := by
-    refine ContMDiffAt.comp _ ?_ hinv
-    rw [hsym]
-    exact hf
-  apply hcomp.congr_of_eventuallyEq
-  filter_upwards [Φ.open_target.mem_nhds hxt] with y hy
-  have h1 : Φ (Φ.symm y) = y := Φ.right_inv hy
-  have h2 : Φ (Φ.symm y) = ⟨i, Φ.symm y⟩ := (hΦ (Φ.map_target hy)).symm
-  exact congrArg f (h1.symm.trans h2)
-
-theorem contMDiff_sigma {f : (Σ j, X j) → N}
-    (hf : ∀ i, ContMDiff I J ∞ (fun y : X i => f ⟨i, y⟩)) : ContMDiff I J ∞ f := by
-  rintro ⟨i, x⟩
-  exact contMDiffAt_sigma (hf i x)
-
-theorem mfderiv_sigma_bijective {f : (Σ j, X j) → N} {i : ι} {x : X i}
-    (hf : MDifferentiableAt I J f ⟨i, x⟩)
-    (hb : Function.Bijective (mfderiv I J (fun y : X i => f ⟨i, y⟩) x)) :
-    Function.Bijective (mfderiv I J f ⟨i, x⟩) := by
-  have hl := isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i x
-  have hmk : MDifferentiableAt I I (Sigma.mk i : X i → Σ j, X j) x :=
-    hl.mdifferentiableAt (by simp)
-  have hc := mfderiv_comp x hf hmk
-  have hcb : Function.Bijective (mfderiv I I (Sigma.mk i : X i → Σ j, X j) x) :=
-    (hl.mfderivToContinuousLinearEquiv (by simp)).bijective
-  change Function.Bijective (mfderiv I J (f ∘ Sigma.mk i) x) at hb
-  rw [hc] at hb
-  have hsurj : Function.Surjective (mfderiv I J f ⟨i, x⟩) := by
-    intro w
-    obtain ⟨v, hv⟩ := hb.2 w
-    exact ⟨_, hv⟩
-  refine ⟨fun a b hab => ?_, hsurj⟩
-  obtain ⟨a', rfl⟩ := hcb.2 a
-  obtain ⟨b', rfl⟩ := hcb.2 b
-  exact congrArg _ (hb.1 hab)
-
-theorem isInteriorPoint_sigmaMk_iff {i : ι} (x : X i) :
-    I.IsInteriorPoint (⟨i, x⟩ : Σ j, X j) ↔ I.IsInteriorPoint x :=
-  ((isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i x).isInteriorPoint_iff
-    (by simp)).symm
-
-theorem exists_sigmaMkPD [∀ i, Nonempty (X i)] (i : ι) :
-    ∃ Φ : PartialDiffeomorph I I (X i) (Σ j, X j) ∞, Φ.toPartialEquiv.source = univ ∧
-      Φ.toPartialEquiv.target = range (Sigma.mk i) ∧ Φ.toFun = Sigma.mk i := by
-  obtain ⟨Φ, h1, h2, h3⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    ((isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i).isLocalDiffeomorphOn univ)
-    isOpen_univ univ_nonempty sigma_mk_injective.injOn
-  exact ⟨Φ, h1, by rw [h2, image_univ], h3⟩
-
-end SigmaSmooth
-
-
 def clampHalf (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
 
 theorem continuous_clampHalf : Continuous clampHalf :=
@@ -239,8 +166,6 @@ theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : clampHalf s = halfSpacePo
   (halfPoint_eq_self (clampHalf s) hs (max_eq_left hs).symm).symm
 
 theorem clampHalf_zero : clampHalf 0 = halfZero := clampHalf_of_nonneg le_rfl
-
-
 
 instance (k : CarrierModel) : Nonempty k.Space := by
   cases k
@@ -306,13 +231,13 @@ def fold (x : S.Cut) : W.Carrier := S.map x.1 x.2
 theorem fold_mk (j : Fin S.count) (q : S.Piece j) : S.fold ⟨j, q⟩ = S.map j q := rfl
 
 theorem contMDiff_fold : ContMDiff k.model W.model ∞ S.fold :=
-  contMDiff_sigma fun j => S.smooth j
+  DifferentialGeometry.Topology.Manifold.contMDiff_sigma fun j => S.smooth j
 
 theorem mfderiv_fold_bijective (x : S.Cut) :
     Function.Bijective (mfderiv k.model W.model S.fold x) := by
   obtain ⟨j, q⟩ := x
-  exact mfderiv_sigma_bijective (S.contMDiff_fold.mdifferentiableAt (by simp))
-    (S.mfderiv_bijective j q)
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_sigma_bijective
+    (S.contMDiff_fold.mdifferentiableAt (by simp)) (S.mfderiv_bijective j q)
 
 def cutOrientation : ManifoldOrientation k.model S.Cut 3 :=
   Manifold.manifoldOrientationPullback k.model W.model finrank_euclideanSpace_fin S.fold
@@ -327,7 +252,7 @@ abbrev cutCarrier : CompactCarrier.{u} where
 
 theorem isInteriorPoint_mk_iff (j : Fin S.count) (q : S.Piece j) :
     k.model.IsInteriorPoint (⟨j, q⟩ : S.Cut) ↔ k.model.IsInteriorPoint q :=
-  isInteriorPoint_sigmaMk_iff q
+  DifferentialGeometry.Topology.Manifold.isInteriorPoint_sigmaMk_iff q
 
 def pieceOpen (j : Fin S.count) : TopologicalSpace.Opens S.Cut :=
   ⟨range (Sigma.mk j), isOpen_range_sigmaMk⟩
@@ -364,13 +289,13 @@ def components : S.cutCarrier.Components where
         continuous_sigmaMk.continuousOn⟩
 
 def mkPD (j : Fin S.count) : PartialDiffeomorph k.model k.model (S.Piece j) S.Cut ∞ :=
-  Classical.choose (exists_sigmaMkPD (I := k.model) (X := S.Piece) j)
+  Classical.choose (DifferentialGeometry.Topology.Manifold.exists_sigmaMkPD (I := k.model) (X := S.Piece) j)
 
 theorem mkPD_source (j : Fin S.count) : (S.mkPD j).source = univ :=
-  (Classical.choose_spec (exists_sigmaMkPD (I := k.model) (X := S.Piece) j)).1
+  (Classical.choose_spec (DifferentialGeometry.Topology.Manifold.exists_sigmaMkPD (I := k.model) (X := S.Piece) j)).1
 
 theorem mkPD_apply (j : Fin S.count) (q : S.Piece j) : S.mkPD j q = ⟨j, q⟩ :=
-  congrFun (Classical.choose_spec (exists_sigmaMkPD (I := k.model) (X := S.Piece) j)).2.2 q
+  congrFun (Classical.choose_spec (DifferentialGeometry.Topology.Manifold.exists_sigmaMkPD (I := k.model) (X := S.Piece) j)).2.2 q
 
 def sideCollar (σ : S.Side) :
     PartialDiffeomorph halfCollarModel k.model (Torus × EuclideanHalfSpace 1) S.Cut ∞ :=
@@ -411,7 +336,6 @@ theorem sideCollar_inj {σ σ' : S.Side} {p p' : Torus × EuclideanHalfSpace 1}
   refine ⟨rfl, ?_⟩
   exact (S.collar j l).toOpenPartialHomeomorph.injOn ((S.collar_source j l).symm ▸ hp)
     ((S.collar_source j l).symm ▸ hp') hq'
-
 
 def sideTorus (σ : S.Side) (t : Torus) : S.Cut := S.sideCollar σ (t, halfZero)
 

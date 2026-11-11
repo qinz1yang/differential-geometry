@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Order.Interval
@@ -169,12 +170,8 @@ variable {δ : ℝ}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {G : Type*} [TopologicalSpace G]
   {J : ModelWithCorners ℝ F G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-def halfShrink (hδ : 0 < δ) : (X × EuclideanHalfSpace 1) ≃ₘ⟮IX.prod (𝓡∂ 1), IX.prod (𝓡∂ 1)⟯
-    (X × EuclideanHalfSpace 1) :=
-  (Diffeomorph.refl IX X ∞).prodCongr (halfSpaceScale hδ)
-
 theorem halfShrink_apply (hδ : 0 < δ) (p : X × EuclideanHalfSpace 1) :
-    halfShrink (IX := IX) hδ p = (p.1, halfSpaceScale hδ p.2) := rfl
+    DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := IX) hδ p = (p.1, halfSpaceScale hδ p.2) := rfl
 
 theorem isOpen_collarSource : IsOpen {p : X × EuclideanHalfSpace 1 | p.2.1 0 < 1} :=
   isOpen_lt (((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp
@@ -195,7 +192,7 @@ def shrinkHalfCollar (hδ : 0 < δ)
     (c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞) :
     PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    ((halfShrink hδ).toPartialDiffeomorph.trans c) {p | p.2.1 0 < 1} isOpen_collarSource
+    ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale hδ).toPartialDiffeomorph.trans c) {p | p.2.1 0 < 1} isOpen_collarSource
 
 private theorem shrinkHalfCollar_apply_aux (hδ : 0 < δ)
     (c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞)
@@ -214,7 +211,7 @@ theorem shrinkHalfCollar_source (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (shrinkHalfCollar hδ c).source = {p | p.2.1 0 < 1} := by
   ext p
   refine ⟨fun hp => hp.2, fun hp => ⟨⟨mem_univ _, ?_⟩, hp⟩⟩
-  change halfShrink hδ p ∈ c.source
+  change DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale hδ p ∈ c.source
   rw [hc]
   exact halfSpaceScale_mem hδ hδ1 hp
 
@@ -236,7 +233,6 @@ variable {δ : ℝ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {G : 
 
 def signedShrink (hδ : 0 < δ) : (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) :=
   (Diffeomorph.refl torusModel Torus ∞).prodCongr (realScale hδ)
-
 
 def shrinkSignedCollar (hδ : 0 < δ) (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) :
     PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞ :=
@@ -575,7 +571,7 @@ section Shrink
 variable {δ : ℝ}
 
 theorem halfShrink_zero (hδ : 0 < δ) (t : Torus) :
-    halfShrink (IX := torusModel) hδ (t, halfZero) = (t, halfZero) := by
+    DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hδ (t, halfZero) = (t, halfZero) := by
   change (t, halfSpaceScale hδ halfZero) = (t, halfZero)
   rw [halfSpaceScale_halfZero]
 
@@ -672,7 +668,7 @@ theorem TorusPairing.mdifferentiableAt_matchedRight {C : CompactCarrier.{u}} (P 
   reversing i := by
     have hl : (↑(shrinkHalfCollar hδ (P.leftCollar i)).toPartialEquiv :
         Torus × EuclideanHalfSpace 1 → C.Carrier) =
-        P.leftCollar i ∘ halfShrink (IX := torusModel) hδ := by
+        P.leftCollar i ∘ DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hδ := by
       funext p
       rw [Function.comp_apply, shrinkHalfCollar_apply, halfShrink_apply]
     have hr : (fun p : Torus × EuclideanHalfSpace 1 =>
@@ -681,11 +677,11 @@ theorem TorusPairing.mdifferentiableAt_matchedRight {C : CompactCarrier.{u}} (P 
         (fun p : Torus × EuclideanHalfSpace 1 =>
           (↑(P.rightCollar i).toPartialEquiv : Torus × EuclideanHalfSpace 1 → C.Carrier)
             ((P.matching i) p.1, p.2)) ∘
-          halfShrink (IX := torusModel) hδ := by
+          DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hδ := by
       funext p
       rw [Function.comp_apply, shrinkHalfCollar_apply, halfShrink_apply]
     have h := reversesBoundaryOrientation_comp (P.reversing i)
-      (halfShrink (IX := torusModel) hδ) id
+      (DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hδ) id
       (halfShrink_zero hδ) (P.mdifferentiableAt_leftCollar i)
       (P.mdifferentiableAt_matchedRight i)
     rwa [← hl, ← hr] at h
@@ -933,7 +929,6 @@ def shrinkPiece (T : TorusPresentation W) (i : Fin T.components.count) {k : ℕ}
     exact congrArg Subtype.val (hcollar j (p.1, halfSpaceScale hδ p.2)
       (halfSpaceScale_mem hδ hδ1 hp) (halfSpaceScale_lt hδ hp))
   exact hstruct
-
 
 def recollar (T : TorusPresentation W) (kind : Fin T.components.count → ℕ)
     (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)) (base : ∀ i, PlanarBase.{u} (kind i))

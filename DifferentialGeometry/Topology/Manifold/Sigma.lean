@@ -3,6 +3,8 @@ module
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.Orientation
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Prod
 import all Mathlib.Algebra.Ring.Defs
@@ -276,3 +278,83 @@ theorem isLocalDiffeomorph_sigmaMk (i : ι) :
   rw [c.left_inv hy.1]
 
 end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Topology.Manifold
+
+universe u v
+
+section SigmaSmooth
+
+variable {ι : Type*} {H : Type*} [TopologicalSpace H] [Nonempty H]
+  {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {I : ModelWithCorners ℝ E H}
+  [∀ i, IsManifold I ∞ (X i)]
+  {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
+  {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
+
+theorem contMDiffAt_sigma {f : (Σ j, X j) → N} {i : ι} {x : X i}
+    (hf : ContMDiffAt I J ∞ (fun y : X i => f ⟨i, y⟩) x) :
+    ContMDiffAt I J ∞ f ⟨i, x⟩ := by
+  obtain ⟨Φ, hx, hΦ⟩ :=
+    DifferentialGeometry.Topology.isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i x
+  have hΦx : Φ x = ⟨i, x⟩ := (hΦ hx).symm
+  have hxt : (⟨i, x⟩ : Σ j, X j) ∈ Φ.target := by
+    rw [← hΦx]
+    exact Φ.map_source hx
+  have hsym : Φ.symm ⟨i, x⟩ = x := by
+    rw [← hΦx]
+    exact Φ.left_inv hx
+  have hinv : ContMDiffAt I I ∞ Φ.symm ⟨i, x⟩ :=
+    Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds hxt)
+  have hcomp : ContMDiffAt I J ∞ ((fun y : X i => f ⟨i, y⟩) ∘ Φ.symm) ⟨i, x⟩ := by
+    refine ContMDiffAt.comp _ ?_ hinv
+    rw [hsym]
+    exact hf
+  apply hcomp.congr_of_eventuallyEq
+  filter_upwards [Φ.open_target.mem_nhds hxt] with y hy
+  have h1 : Φ (Φ.symm y) = y := Φ.right_inv hy
+  have h2 : Φ (Φ.symm y) = ⟨i, Φ.symm y⟩ := (hΦ (Φ.map_target hy)).symm
+  exact congrArg f (h1.symm.trans h2)
+
+theorem contMDiff_sigma {f : (Σ j, X j) → N}
+    (hf : ∀ i, ContMDiff I J ∞ (fun y : X i => f ⟨i, y⟩)) : ContMDiff I J ∞ f := by
+  rintro ⟨i, x⟩
+  exact contMDiffAt_sigma (hf i x)
+
+theorem mfderiv_sigma_bijective {f : (Σ j, X j) → N} {i : ι} {x : X i}
+    (hf : MDifferentiableAt I J f ⟨i, x⟩)
+    (hb : Function.Bijective (mfderiv I J (fun y : X i => f ⟨i, y⟩) x)) :
+    Function.Bijective (mfderiv I J f ⟨i, x⟩) := by
+  have hl := DifferentialGeometry.Topology.isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i x
+  have hmk : MDifferentiableAt I I (Sigma.mk i : X i → Σ j, X j) x :=
+    hl.mdifferentiableAt (by simp)
+  have hc := mfderiv_comp x hf hmk
+  have hcb : Function.Bijective (mfderiv I I (Sigma.mk i : X i → Σ j, X j) x) :=
+    (hl.mfderivToContinuousLinearEquiv (by simp)).bijective
+  change Function.Bijective (mfderiv I J (f ∘ Sigma.mk i) x) at hb
+  rw [hc] at hb
+  have hsurj : Function.Surjective (mfderiv I J f ⟨i, x⟩) := by
+    intro w
+    obtain ⟨v, hv⟩ := hb.2 w
+    exact ⟨_, hv⟩
+  refine ⟨fun a b hab => ?_, hsurj⟩
+  obtain ⟨a', rfl⟩ := hcb.2 a
+  obtain ⟨b', rfl⟩ := hcb.2 b
+  exact congrArg _ (hb.1 hab)
+
+theorem isInteriorPoint_sigmaMk_iff {i : ι} (x : X i) :
+    I.IsInteriorPoint (⟨i, x⟩ : Σ j, X j) ↔ I.IsInteriorPoint x :=
+  ((DifferentialGeometry.Topology.isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i x).isInteriorPoint_iff
+    (by simp)).symm
+
+theorem exists_sigmaMkPD [∀ i, Nonempty (X i)] (i : ι) :
+    ∃ Φ : PartialDiffeomorph I I (X i) (Σ j, X j) ∞, Φ.toPartialEquiv.source = univ ∧
+      Φ.toPartialEquiv.target = range (Sigma.mk i) ∧ Φ.toFun = Sigma.mk i := by
+  obtain ⟨Φ, h1, h2, h3⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    ((DifferentialGeometry.Topology.isLocalDiffeomorph_sigmaMk (I := I) (n := ∞) (M := X) i).isLocalDiffeomorphOn univ)
+    isOpen_univ univ_nonempty sigma_mk_injective.injOn
+  exact ⟨Φ, h1, by rw [h2, image_univ], h3⟩
+
+end SigmaSmooth
+
+end DifferentialGeometry.Topology.Manifold

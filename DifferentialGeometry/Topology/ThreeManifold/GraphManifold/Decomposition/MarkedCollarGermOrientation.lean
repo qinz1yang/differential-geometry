@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -47,11 +48,11 @@ private theorem germScale_derivative {ρ : ℝ} (hρ : 0 < ρ)
 private theorem germShrink_positive {ρ : ℝ} (hρ : 0 < ρ) (t : Torus)
     (O : Orientation ℝ (TangentSpace halfCollarModel (t, halfZero)) (Fin 3)) :
     Orientation.map (Fin 3)
-      ((halfShrink (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
+      ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
         (by simp) (t, halfZero)).toLinearEquiv O = O := by
   let L : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
       TangentSpace halfCollarModel (t, halfZero) :=
-    ((halfShrink (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
+    ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
       (by decide) (t, halfZero)).toLinearEquiv
   have he : L.toLinearMap =
       LinearMap.prodMap
@@ -84,18 +85,18 @@ private theorem germRight_transfer (C : CompactCarrier.{u})
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hR : R.source = halfCollarSource) {ρ : ℝ} (hρ : 0 < ρ)
     (hgerm : ∀ t : Torus, r =ᶠ[𝓝 (t, halfZero)]
-      R ∘ halfShrink (IX := torusModel) hρ)
+      R ∘ DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ)
     (hrev : ReversesBoundaryOrientation C l r) : ReversesBoundaryOrientation C l R := by
   intro t
   obtain ⟨A, B, hA, hB, hO⟩ := hrev t
   let N : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
       TangentSpace halfCollarModel (t, halfZero) :=
-    ((halfShrink (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
+    ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
       (by decide) (t, halfZero)).toLinearEquiv
   let B' : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
       TangentSpace C.model (R (t, halfZero)) :=
     carrierSurgeryPatchTangentEquiv R (hR.symm ▸ zero_mem_halfCollarSource t)
-  have hfix : halfShrink (IX := torusModel) hρ (t, halfZero) = (t, halfZero) := by
+  have hfix : DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ (t, halfZero) = (t, halfZero) := by
     exact Prod.ext rfl (halfSpaceScale_halfZero hρ)
   have hzero : r (t, halfZero) = R (t, halfZero) :=
     (hgerm t).eq_of_nhds.trans (congrArg R hfix)
@@ -105,9 +106,9 @@ private theorem germRight_transfer (C : CompactCarrier.{u})
     have hd := congrArg (fun D => D v) ((hgerm t).mfderiv_eq (I := halfCollarModel) (I' := C.model))
     have hc := mfderiv_comp_apply (t, halfZero)
       (R.mdifferentiableAt (by decide) (by rw [hfix]; exact hR.symm ▸ zero_mem_halfCollarSource t))
-      ((halfShrink (IX := torusModel) hρ).contMDiff.mdifferentiableAt (by decide)) v
+      ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ).contMDiff.mdifferentiableAt (by decide)) v
     have hc' : mfderiv halfCollarModel C.model
-        (R ∘ halfShrink (IX := torusModel) hρ) (t, halfZero) v = B' (N v) := by
+        (R ∘ DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hρ) (t, halfZero) v = B' (N v) := by
       exact hc.trans (congrArg (fun D => D (N v))
         (_root_.mfderiv_congr_point (I := halfCollarModel) (I' := C.model) (f := R) hfix))
     exact (hB v).trans (hd.trans hc')

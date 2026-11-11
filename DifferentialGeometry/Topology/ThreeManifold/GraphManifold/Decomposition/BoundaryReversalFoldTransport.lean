@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
@@ -327,7 +328,7 @@ theorem firstQuotientSecondFold_reversal :
   let L1 := boundaryPortRightCollar N D hN hD (Γ.shrink hδ hδ1) 0
   let R1 := boundaryPortLeftCollar N D hN hD EN
   let S : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
-      (Torus × EuclideanHalfSpace 1) := halfShrink (IX := torusModel) hδ
+      (Torus × EuclideanHalfSpace 1) := DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := torusModel) hδ
   let Φ : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       (Torus × EuclideanHalfSpace 1) :=
     f.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)

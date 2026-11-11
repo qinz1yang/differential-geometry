@@ -1,10 +1,12 @@
 module
 
 public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 @[expose] public section
 
 open Set Function Topology Filter
+open scoped Manifold ContDiff
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -39,3 +41,46 @@ theorem exists_open_shorter_strip
   exact ⟨(b, zero), hδ, rfl⟩
 
 end DifferentialGeometry.Manifold.BoundaryCollar
+
+namespace DifferentialGeometry.Topology.Manifold.BoundaryCollar
+
+section ScaleProduct
+
+variable {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] {HX : Type*}
+  [TopologicalSpace HX] {IX : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X]
+  [ChartedSpace HX X] {δ : ℝ}
+
+protected noncomputable def halfSpaceScale (hδ : 0 < δ) :
+    (X × EuclideanHalfSpace 1) ≃ₘ⟮IX.prod (𝓡∂ 1), IX.prod (𝓡∂ 1)⟯
+      (X × EuclideanHalfSpace 1) :=
+  let hcoord : ∀ h : EuclideanHalfSpace 1, halfSpaceOneLift (h.1 0) = h := by
+    intro h
+    rw [halfSpaceOneLift]
+    have hT : (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm (h.1 0) = h.1 :=
+      (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm_apply_apply h.1
+    rw [hT]
+    exact modelWithCornersEuclideanHalfSpace_symm_apply_of_le h.2
+  let e : EuclideanHalfSpace 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ EuclideanHalfSpace 1 :=
+    { toFun := fun s => halfSpaceOneLift (δ * s.1 0)
+      invFun := fun s => halfSpaceOneLift (δ⁻¹ * s.1 0)
+      left_inv := by
+        intro s
+        change halfSpaceOneLift (δ⁻¹ * max (δ * s.1 0) 0) = s
+        rw [max_eq_left (mul_nonneg hδ.le s.2), inv_mul_cancel_left₀ hδ.ne']
+        exact hcoord s
+      right_inv := by
+        intro s
+        change halfSpaceOneLift (δ * max (δ⁻¹ * s.1 0) 0) = s
+        rw [max_eq_left (mul_nonneg (inv_nonneg.mpr hδ.le) s.2), mul_inv_cancel_left₀ hδ.ne']
+        exact hcoord s
+      contMDiff_toFun := contMDiffOn_halfSpaceOneLift.comp_contMDiff
+        ((contDiff_const.mul contDiff_id).contMDiff.comp contMDiff_halfSpaceOneCoordinate)
+        (fun s => mem_Ici.mpr (mul_nonneg hδ.le s.2))
+      contMDiff_invFun := contMDiffOn_halfSpaceOneLift.comp_contMDiff
+        ((contDiff_const.mul contDiff_id).contMDiff.comp contMDiff_halfSpaceOneCoordinate)
+        (fun s => mem_Ici.mpr (mul_nonneg (inv_nonneg.mpr hδ.le) s.2)) }
+  (Diffeomorph.refl IX X ∞).prodCongr e
+
+end ScaleProduct
+
+end DifferentialGeometry.Topology.Manifold.BoundaryCollar
