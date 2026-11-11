@@ -450,7 +450,9 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_sup_and_jetL2_bound_of_uni
       have hgrid0 : (∑ n ∈ Finset.range (0 + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n 0,
           ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) = 1 := by
-        simp
+        simp only [zero_add, Finset.range_one, Finset.sum_singleton,
+          Finset.Nat.antidiagonalTuple_zero_zero, Finset.univ_eq_empty,
+          Finset.prod_empty, Finset.sum_const, Finset.card_singleton, one_smul]
       rw [hgrid0, mul_one] at h2
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 4 x (W.toSection x)
           ≤ fr ^ 3 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x

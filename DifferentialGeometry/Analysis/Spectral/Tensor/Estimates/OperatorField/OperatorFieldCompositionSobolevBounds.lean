@@ -160,16 +160,16 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
       iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hΦjet
   have hΦ0 : ‖Φ‖ ≤ A := by
-    nlinarith [sq_nonneg ‖covGrad (I := I) (M := M) g r c Φ‖,
+    nlinarith only [hΦsq, hA, sq_nonneg ‖covGrad (I := I) (M := M) g r c Φ‖,
       norm_nonneg Φ]
   have hΦ1 : ‖covGrad (I := I) (M := M) g r c Φ‖ ≤ A := by
-    nlinarith [sq_nonneg ‖Φ‖,
+    nlinarith only [hΦsq, hA, sq_nonneg ‖Φ‖,
       norm_nonneg (covGrad (I := I) (M := M) g r c Φ)]
   have hΦH1 : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ≤ A := by
     have hsq : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ^ 2 ≤ A ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M) g r c Φ]
       exact hΦsq
-    nlinarith [norm_nonneg (⟨Φ⟩ : SmoothCcTensorH1 g r c)]
+    nlinarith only [hsq, hA, norm_nonneg (⟨Φ⟩ : SmoothCcTensorH1 g r c)]
   have hWsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g p r x
           (W.toSection x) ≤ (Cpt * B) ^ 2 := by
@@ -188,13 +188,13 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
         dsimp [G]
         simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
           iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero]
-        nlinarith [sq_nonneg ‖W‖]
+        nlinarith only [sq_nonneg ‖W‖]
       _ ≤ B ^ 2 := hWjet
   have hGH1 : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ≤ B := by
     have hsq : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ^ 2 ≤ B ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M) g p (r + 1) G]
       exact hGsq
-    nlinarith [norm_nonneg (⟨G⟩ : SmoothCcTensorH1 g p (r + 1))]
+    nlinarith only [hsq, hB, norm_nonneg (⟨G⟩ : SmoothCcTensorH1 g p (r + 1))]
   have hΦ6' :
       lpNorm (rsFiberFun g r c Φ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CΦ * A := by
@@ -342,7 +342,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
             iteratedCovGrad_zero, iteratedCovGrad_succ]
           exact le_add_of_nonneg_right (sq_nonneg _)
         _ ≤ B ^ 2 := hWjet
-    nlinarith [norm_nonneg W]
+    nlinarith only [h0, hB, norm_nonneg W]
   have hGW0 : ‖GW‖ ≤ B := by
     have h0 : ‖GW‖ ^ 2 ≤ B ^ 2 := by
       calc
@@ -353,7 +353,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
             iteratedCovGrad_zero, iteratedCovGrad_succ]
           exact le_add_of_nonneg_left (sq_nonneg _)
         _ ≤ B ^ 2 := hWjet
-    nlinarith [norm_nonneg GW]
+    nlinarith only [h0, hB, norm_nonneg GW]
   have hGΦsq :
       ‖GΦ‖ ^ 2 + ‖covGrad (I := I) (M := M) g r (c + 1) GΦ‖ ^ 2 ≤
         A ^ 2 := by
@@ -363,13 +363,13 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
         dsimp only [GΦ]
         simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
           iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero]
-        nlinarith [sq_nonneg ‖Φ‖]
+        nlinarith only [sq_nonneg ‖Φ‖]
       _ ≤ A ^ 2 := hΦjet
   have hGΦH1 : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ≤ A := by
     have hsq : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ^ 2 ≤ A ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M) g r (c + 1) GΦ]
       exact hGΦsq
-    nlinarith [norm_nonneg (⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))]
+    nlinarith only [hsq, hA, norm_nonneg (⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))]
   have hWsq :
       ‖W‖ ^ 2 + ‖covGrad (I := I) (M := M) g p r W‖ ^ 2 ≤ B ^ 2 := by
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
@@ -378,7 +378,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
     have hsq : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ^ 2 ≤ B ^ 2 := by
       rw [h1_norm_sq_jet (I := I) (M := M) g p r W]
       exact hWsq
-    nlinarith [norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g p r)]
+    nlinarith only [hsq, hB, norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g p r)]
   have hGΦ6' :
       lpNorm (rsFiberFun g r (c + 1) GΦ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * A := by

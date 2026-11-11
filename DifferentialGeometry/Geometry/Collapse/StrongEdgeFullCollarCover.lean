@@ -108,19 +108,19 @@ theorem exists_physical_coarse_border_chart_with_splitting {X : Type u} [mX : Me
     have hz1' : |((ρ p)⁻¹ • z).fst| ≤ 100 * Δ := by
       rw [WithLp.smul_fst, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hc), ← div_eq_inv_mul,
         div_le_iff₀ hc]
-      linarith
+      linarith only [hz1, hc.le]
     have hz2' : ((ρ p)⁻¹ • z).snd ∈ Icc 0 (100 * Δ) := by
       rw [WithLp.smul_snd, smul_eq_mul]
       refine ⟨mul_nonneg (inv_nonneg.mpr hc.le) hz2.1, ?_⟩
       rw [← div_eq_inv_mul, div_le_iff₀ hc]
-      linarith [hz2.2]
+      linarith only [hz2.2, hc.le]
     obtain ⟨x, hx, hxz⟩ := hSc ((ρ p)⁻¹ • z) hz1' hz2'
     refine ⟨x, by rw [← mul_assoc]; exact (hball _ x).mp hx, ?_⟩
     have hzz : z = (ρ p) • ((ρ p)⁻¹ • z) := by rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul]
     change dist ((ρ p) • S x) z ≤ τ * (Δ * (ρ p))
     rw [hzz, dist_smul₀, hcnorm]
     have h2 : (ρ p) * dist (S x) ((ρ p)⁻¹ • z) ≤ (ρ p) * (τ * Δ) := mul_le_mul_of_nonneg_left hxz.le hc.le
-    linarith
+    linarith only [h2]
   · rintro a ⟨haA, ha⟩
     have ha' : a ∈ @ball X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace p
         (190 * Δ) := (hball _ a).mpr (by rwa [mul_assoc])
@@ -128,11 +128,11 @@ theorem exists_physical_coarse_border_chart_with_splitting {X : Type u} [mX : Me
     change ((ρ p) • S a).snd ≤ τ * (Δ * (ρ p))
     rw [WithLp.smul_snd, smul_eq_mul]
     have h2 := mul_le_mul_of_nonneg_left h hc.le
-    linarith
+    linarith only [h2]
   · intro t ht
     have ht' : |t / (ρ p)| ≤ 100 * Δ := by
       rw [abs_div, abs_of_pos hc, div_le_iff₀ hc]
-      linarith
+      linarith only [ht]
     obtain ⟨y0, ⟨hy0E, hy0⟩, hy0t⟩ := hSbc (t / (ρ p)) ht'
     refine ⟨y0, ⟨subset_closure hy0E, by rw [← mul_assoc]; exact (hball _ y0).mp hy0⟩, ?_⟩
     have htt : (WithLp.toLp 2 (t, (0 : ℝ)) : WithLp 2 (ℝ × ℝ)) =
@@ -142,7 +142,7 @@ theorem exists_physical_coarse_border_chart_with_splitting {X : Type u} [mX : Me
     change dist ((ρ p) • S y0) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * (ρ p))
     rw [htt, dist_smul₀, hcnorm]
     have h2 := mul_le_mul_of_nonneg_left hy0t' hc.le
-    linarith
+    linarith only [h2]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -276,7 +276,7 @@ theorem exists_strong_edge_full_collar_cover {β γ : ℝ} (hβ : 0 < β) (hβγ
   have hvalR := radialScaled_value_clause (A := A) hr (hcent p hp).1
   have hscale' : Δ * (Λ : ℝ) ≤ 1 / 1000000 := by
     have h := (lt_div_iff₀ (by positivity : (0 : ℝ) < 1000000 * Δ)).mp hscale
-    nlinarith
+    linarith only [h.le]
   have hρ' := lipschitzWith_normalized_scale hρ hr
   have hpA : p ∈ A := (hQ p hp).2.2.2.2.1
   intro hmetric gR hnR f hfs hfL hfval htest
