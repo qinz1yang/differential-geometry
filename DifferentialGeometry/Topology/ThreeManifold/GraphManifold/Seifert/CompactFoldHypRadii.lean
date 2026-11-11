@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 public import Batteries.Tactic.OpenPrivate
@@ -16,25 +17,11 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof_pos)
+open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof_pos cay uncay cay_pos radTan oplus_radTan)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-def cay (t : ℝ) : ℝ := (1 + t) / (1 - t)
-
-def uncay (q : ℝ) : ℝ := (q - 1) / (q + 1)
-
-theorem cay_pos {t : ℝ} (h0 : -1 < t) (h1 : t < 1) : 0 < cay t :=
-  div_pos (by linarith) (by linarith)
-
-theorem uncay_cay {t : ℝ} (h1 : t < 1) : uncay (cay t) = t := by
-  have h : (1 : ℝ) - t ≠ 0 := by linarith
-  unfold uncay cay
-  rw [div_sub_one h, div_add_one h, div_div_div_cancel_right₀ h]
-  rw [div_eq_iff (by linarith)]
-  ring
 
 theorem uncay_lt_one {q : ℝ} (hq : 0 < q) : uncay q < 1 := by
   unfold uncay
@@ -48,20 +35,6 @@ theorem neg_one_lt_uncay {q : ℝ} (hq : 0 < q) : -1 < uncay q := by
 
 theorem uncay_pos {q : ℝ} (hq : 1 < q) : 0 < uncay q :=
   div_pos (by linarith) (by linarith)
-
-theorem oplus_uncay {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
-    oplus (uncay p) (uncay q) = uncay (p * q) := by
-  unfold oplus uncay
-  have h1 : p + 1 ≠ 0 := by linarith
-  have h2 : q + 1 ≠ 0 := by linarith
-  have h3 : 0 < p * q := mul_pos hp hq
-  have h4 : 1 + (p - 1) / (p + 1) * ((q - 1) / (q + 1)) =
-      2 * (p * q + 1) / ((p + 1) * (q + 1)) := by
-    field_simp
-    ring
-  rw [h4, div_add_div _ _ h1 h2, div_div_div_cancel_right₀ (mul_ne_zero h1 h2),
-    div_eq_div_iff (by positivity) (by linarith)]
-  ring
 
 theorem cay_mul_cay {a b : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb1 : b < 1) :
     cay a * cay b = cay (oplus a b) := by
@@ -80,21 +53,8 @@ theorem cay_lt_cay {a b : ℝ} (hb : b < 1) (hab : a < b) : cay a < cay b := by
   rw [div_lt_div_iff₀ (by linarith) (by linarith)]
   nlinarith
 
-def radTan (a b c : ℝ) : ℝ := uncay (Real.sqrt (cay a * cay b / cay c))
-
 theorem radTan_comm (a b c : ℝ) : radTan a b c = radTan b a c := by
   rw [radTan, radTan, mul_comm (cay a)]
-
-theorem oplus_radTan {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb1 : b < 1)
-    (hc0 : -1 < c) (hc1 : c < 1) : oplus (radTan a b c) (radTan a c b) = a := by
-  have pa := cay_pos ha0 ha1
-  have pb := cay_pos hb0 hb1
-  have pc := cay_pos hc0 hc1
-  rw [radTan, radTan, oplus_uncay (Real.sqrt_pos.2 (by positivity))
-    (Real.sqrt_pos.2 (by positivity)), ← Real.sqrt_mul (by positivity)]
-  have e : cay a * cay b / cay c * (cay a * cay c / cay b) = cay a ^ 2 := by
-    field_simp
-  rw [e, Real.sqrt_sq pa.le, uncay_cay ha1]
 
 theorem radTan_lt_one (a b c : ℝ) : radTan a b c < 1 := by
   unfold radTan uncay

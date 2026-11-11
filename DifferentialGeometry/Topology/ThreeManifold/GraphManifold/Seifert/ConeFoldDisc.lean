@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.Norm
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section
 
@@ -12,6 +13,8 @@ noncomputable section
 
 open Complex
 open scoped ComplexConjugate
+
+open DifferentialGeometry.Geometry.Hyperbolic (height_identity_inf height_identity_zero)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -224,20 +227,6 @@ theorem cuspZeroHeight_eq_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
   rw [cuspZeroHeight, h1, im_eq_coneDisc hv hz]
   field_simp
 
-theorem height_identity_inf (a r X Y : ℝ) (hr : r ^ 2 = X ^ 2 + Y ^ 2) (hr1 : r < 1)
-    (hrX : 0 < r + X) :
-    a * (1 + r) / (1 - r) - a * (1 - r ^ 2) / ((1 - X) ^ 2 + Y ^ 2) =
-      2 * a * (1 - r ^ 2) * Y ^ 2 / ((r + X) * (1 - r) ^ 2 * ((1 - X) ^ 2 + Y ^ 2)) := by
-  have h1 : 0 < 1 - r := by linarith
-  have hX : X < 1 := by nlinarith [sq_nonneg Y]
-  have hN : 0 < (1 - X) ^ 2 + Y ^ 2 := by
-    have : 0 < (1 - X) ^ 2 := by nlinarith
-    positivity
-  rw [div_sub_div _ _ h1.ne' hN.ne', div_eq_div_iff (by positivity) (by positivity)]
-  have hY : Y ^ 2 = (r - X) * (r + X) := by nlinarith
-  rw [hY]
-  ring_nf
-
 theorem coneHeight_sub_im {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
     (hX : 0 < ‖coneDisc v z‖ + (coneDisc v z).re) :
     coneHeight v z - z.im =
@@ -256,19 +245,6 @@ theorem coneHeight_sub_im {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
   rw [← hω, hN, ← Complex.sq_norm] at him
   rw [coneHeight, ← hω, him]
   exact height_identity_inf v.im ‖ω‖ ω.re ω.im hr (norm_coneDisc_lt_one hv hz) hX
-
-theorem height_identity_zero (r X Y : ℝ) (hr : r ^ 2 = X ^ 2 + Y ^ 2) (hr1 : r < 1)
-    (hrX : 0 < r + X) :
-    (1 + r) / (1 - r) * (((1 - X) ^ 2 + Y ^ 2) / (1 - r ^ 2)) - 1 =
-      2 * Y ^ 2 / ((r + X) * (1 - r) ^ 2) := by
-  have h1 : 0 < 1 - r := by linarith
-  have h2 : 0 < 1 + r := by nlinarith [sq_nonneg X, sq_nonneg Y]
-  have h3 : 1 - r ^ 2 = (1 - r) * (1 + r) := by ring
-  rw [h3]
-  field_simp
-  have hY : Y ^ 2 = (r - X) * (r + X) := by nlinarith
-  rw [hY]
-  ring_nf
 
 theorem normSq_rot (v ω : ℂ) (hv : v ≠ 0) : normSq (conj v / v * ω) = normSq ω := by
   rw [map_mul, map_div₀, Complex.normSq_conj, div_self (normSq_eq_zero.not.2 hv), one_mul]

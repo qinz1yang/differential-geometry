@@ -18804,6 +18804,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Displacement
 public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
 public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.CovariantDerivativeErrorEstimates
@@ -19127,6 +19128,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDoma
 public import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
 public import DifferentialGeometry.Geometry.Hyperbolic.PantsCusp
 public import DifferentialGeometry.Geometry.Hyperbolic.PeripheralCover
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectedNormalizedCoverJet
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
