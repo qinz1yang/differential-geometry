@@ -136,8 +136,8 @@ private lemma garding_l1_sum_le
         tensorSobolevWeight (I := I) (M := M) i (-p) := by
       have hne : tensorSobolevWeight (I := I) (M := M) i σ ≠ 0 :=
         ne_of_gt (tensorSobolevWeight_pos (I := I) (M := M) i σ)
-      field_simp [hne]
-      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i σ (-p)]
+      rw [div_eq_iff hne]
+      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (-p) σ]
       congr 1
       rw [hσ_def]
       ring
@@ -163,7 +163,7 @@ private lemma garding_l1_sum_le
         (I := I) (M := M) (g := g) (r := r) (s := s) σ T i
     rw [hinner, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
     dsimp only [w]
-    field_simp [ne_of_gt hsqrt_pos]
+    rw [← mul_div_assoc, mul_assoc, mul_div_cancel_left₀ _ (ne_of_gt hsqrt_pos)]
   have hprod_summ : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
       |⟪b i, T⟫_ℝ| * w i) := by
     have hc_summ : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
