@@ -30609,6 +30609,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SplitMove
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SquareArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SurfaceCoreDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPiece
@@ -30682,6 +30683,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationNatura
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationRealization
 public import DifferentialGeometry.Topology.ThreeManifold.LoopClass
 public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
@@ -30815,6 +30817,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRound
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesTransitivity
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesTwoSided
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 public import DifferentialGeometry.Topology.ThreeManifold.SphereCut
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
@@ -30961,6 +30964,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.SeamExamples
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable

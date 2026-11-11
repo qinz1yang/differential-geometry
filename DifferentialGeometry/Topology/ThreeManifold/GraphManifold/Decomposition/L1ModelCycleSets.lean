@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycle
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ noncomputable section
 
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped ContDiff Topology Manifold
 
 universe u
@@ -37,7 +39,7 @@ theorem eq_zero_of_shift {len : ℕ} (hlen : 0 < len) {x y : ℝ} {m : ℤ}
 
 theorem modelBall_finRotate {len : ℕ} (hlen : 0 < len)
     (k : Fin len) (x : ClosedCell 3) :
-    modelBall.{u} len ε (finRotate len k) x = modelSphere.{u} len
+    modelBall.{u} len ε (finRotate len k) x = cliffordParametrization.{u} len
       ((ballMap ε (modelBase k) (x : EuclideanSpace ℝ (Fin 3))).1,
         (ballMap ε (modelBase k) (x : EuclideanSpace ℝ (Fin 3))).2 + 4) := by
   unfold modelBall ballSphere
@@ -71,7 +73,7 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
     have hBr := ballMap_range hε hε' (modelBase k) x
     have hu := neck_height_mem hε hε' hq
     have hcos := capCos_neck_bounds (s := ‖q.1‖) (norm_nonneg _) (by linarith [hq.1])
-    have hxB : ∃ d : ℝ, modelSphere.{u} len (B.1, B.2 + d) = modelSphere.{u} len P ∧
+    have hxB : ∃ d : ℝ, cliffordParametrization.{u} len (B.1, B.2 + d) = cliffordParametrization.{u} len P ∧
         (b = false → d = 0) ∧ (b = true → d = 4) := by
       cases b
       · refine ⟨0, ?_, fun _ => rfl, fun h => absurd h (by simp)⟩

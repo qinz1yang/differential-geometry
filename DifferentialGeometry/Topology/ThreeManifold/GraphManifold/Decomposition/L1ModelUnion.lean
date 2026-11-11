@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycleSets
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -12,6 +13,7 @@ noncomputable section
 
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped ContDiff Topology Manifold
 
 universe u
@@ -76,7 +78,7 @@ theorem modelHandle_mem_solidTorusSet (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : 
   have hz' := handleInclusion_mem_zoneDomain q
   have h0 := norm_nonneg (zoneChartMap ε (modelBase k) (handleInclusion q)).1
   have h2 : ‖(zoneChartMap ε (modelBase k) (handleInclusion q)).1‖ ^ 2 ≤ 2 := by nlinarith [hz]
-  change modelSphere.{u} len (zoneChartMap ε (modelBase k) (handleInclusion q)) ∈ solidTorusSet.{u}
+  change cliffordParametrization.{u} len (zoneChartMap ε (modelBase k) (handleInclusion q)) ∈ solidTorusSet.{u}
   rw [modelSphere_mem_solidTorusSet_iff len h2]
   rw [norm_zoneChartMap_fst hε hε' _ hz']
   have hs1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.2

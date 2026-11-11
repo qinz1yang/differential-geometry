@@ -2,17 +2,19 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopHandleChart_eq_modelSphere (y : ModelSpace) :
-    loopHandleChart y = modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
+    loopHandleChart y = cliffordParametrization.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
   rw [loopHandleChart, modelHandleChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, zoneSphere]

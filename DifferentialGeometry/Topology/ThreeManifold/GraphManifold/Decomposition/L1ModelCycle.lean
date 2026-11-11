@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -14,6 +15,7 @@ noncomputable section
 
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped ContDiff Topology Manifold
 
 universe u
@@ -223,7 +225,7 @@ theorem modelHandle_injective (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 /
 
 theorem modelSphere_eq_shift {len : ℕ} (hlen : 0 < len) {p p' : ModelSpace}
     (hp : ‖p.1‖ < 13 / 10) (hp' : ‖p'.1‖ < 13 / 10)
-    (h : modelSphere.{u} len p = modelSphere.{u} len p') :
+    (h : cliffordParametrization.{u} len p = cliffordParametrization.{u} len p') :
     p.1 = p'.1 ∧ ∃ m : ℤ, p'.2 = p.2 + 4 * len * m := by
   have h1 : ‖p.1‖ ^ 2 < 2 := by nlinarith [norm_nonneg p.1]
   have h2 : ‖p'.1‖ ^ 2 < 2 := by nlinarith [norm_nonneg p'.1]
@@ -269,8 +271,8 @@ theorem ballMap_add (ε c d : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
   ring
 
 theorem modelBase_finRotate {len : ℕ} (hlen : 0 < len) (k : Fin len) (x : ModelPlane) (v : ℝ) :
-    modelSphere.{u} len (x, modelBase (finRotate len k) + v) =
-      modelSphere.{u} len (x, modelBase k + 4 + v) := by
+    cliffordParametrization.{u} len (x, modelBase (finRotate len k) + v) =
+      cliffordParametrization.{u} len (x, modelBase k + 4 + v) := by
   obtain ⟨m, hm⟩ := finRotate_eq_add_one k
   have hm' : modelBase (finRotate len k) = modelBase k + 4 + 4 * len * m := by
     unfold modelBase

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedBelow
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SplitMove
 
 @[expose] public section
 
@@ -109,7 +110,9 @@ theorem fibreFillingSphereSurgery_of_sideData
   obtain ⟨δ₀, hδ₀, hside⟩ := hN4 Q E h hlin hX X.capping a
   obtain ⟨D⟩ := hside (min δ₁ δ₀) (lt_min hδ₁ hδ₀) (min_le_right _ _)
   have hC := hcond (min δ₁ δ₀) (lt_min hδ₁ hδ₀) (min_le_left _ _)
-  have hE := exists_cappedElementary_of_sideData E h X a D hC
+  have hE :=
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_capped_elementary_of_side_data
+      E h X a D hC
   rcases hdich with ⟨hne, hd⟩ | ⟨heq, hd⟩
   · obtain ⟨EA, EB, hc⟩ := hE.1 hne
     exact Or.inl ⟨_, _, EA, EB, hd, hc⟩

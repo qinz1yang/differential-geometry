@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
 import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
 
@@ -13,6 +14,7 @@ noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -44,11 +46,11 @@ private theorem cornerRadius_bound {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
 
 private theorem cornerPoint_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     actualLoopRim b (θ, v) =
-      modelSphere.{0} 1 (cornerRadius v • planeOfCircle θ, cornerHeight b v) := by
+      cliffordParametrization.{0} 1 (cornerRadius v • planeOfCircle θ, cornerHeight b v) := by
   change (modelNeck.{0} (len := 1) (ε := (1 / 16 : ℝ))
     (by norm_num) (by norm_num) (by norm_num) 0 b) (neckRim (1 / 16) (θ, v)) = _
   rw [modelNeck_apply]
-  change modelSphere.{0} 1
+  change cliffordParametrization.{0} 1
     (zoneChartMap (1 / 16) (modelBase (0 : Fin 1))
       (neckFlip b (neckRim (1 / 16) (θ, v)))) = _
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
@@ -57,7 +59,7 @@ private theorem cornerPoint_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v
   have hn : ‖(neckRim (1 / 16) (θ, v)).1‖ = 1 + (1 / 16 : ℝ) * v.1 := by
     rw [neckRim, norm_smul, Real.norm_of_nonneg hs, norm_planeOfCircle_eq_one, mul_one]
   rw [hn]
-  change modelSphere.{0} 1
+  change cliffordParametrization.{0} 1
     (neckRatio (1 / 16) (1 + (1 / 16 : ℝ) * v.1) ((1 / 16 : ℝ) * v.2) •
       ((1 + (1 / 16 : ℝ) * v.1) • planeOfCircle θ),
       if b then 0 + 4 - (1 + (1 / 16 : ℝ) * v.2) * capCos (1 + (1 / 16 : ℝ) * v.1)
@@ -207,7 +209,7 @@ theorem loopRim_core_disjoint (b : Bool) :
   have hv : ((actualLoopRim b).symm p).2 ∈ rimBox 2 :=
     (standardLoopBallHandleCycle.rim_source
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).mp hq
-  have he : p = modelSphere.{0} 1
+  have he : p = cliffordParametrization.{0} 1
       (cornerRadius ((actualLoopRim b).symm p).2 •
         planeOfCircle ((actualLoopRim b).symm p).1,
         cornerHeight b ((actualLoopRim b).symm p).2) :=

@@ -34,8 +34,12 @@ theorem exists_inverseMonodromy_preservesOrientation {M : Type u} [TopologicalSp
     (hrange : range fibre = p ⁻¹' {1}) (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2) :
     ∃ ν : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2,
       (∀ x, Φ (2 * Real.pi) (fibre (ν x)) = fibre x) ∧ ν.preservesOrientation o o := by
-  obtain ⟨μ, hμ, hμo⟩ := exists_monodromy_preservesOrientation oM p hp Φ hΦ hΦ0 hΦadd hΦp fibre
-    hfibre hrange o
+  let μ := monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange
+  have hμ : ∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x) :=
+    fibre_monodromyDiffeomorph hΦ hΦadd hΦp hfibre hrange
+  have hμo : μ.preservesOrientation o o :=
+    DifferentialGeometry.Topology.ThreeManifold.monodromyDiffeomorph_preservesOrientation
+      oM hp hΦ hΦ0 hΦadd hΦp hfibre hrange o
   refine ⟨μ.symm, fun x => ?_, Diffeomorph.preservesOrientation_symm hμo⟩
   rw [← hμ, Diffeomorph.apply_symm_apply]
 

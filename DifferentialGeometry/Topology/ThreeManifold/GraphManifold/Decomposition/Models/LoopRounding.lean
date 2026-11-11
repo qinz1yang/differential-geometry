@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCorners
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ noncomputable section
 
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -86,12 +88,12 @@ theorem loopInnerRounding_corner (b : Bool) (v : ℝ × ℝ) (hv : v ∈ rimBox 
     rw [hnP]
     nlinarith
   have he : standardLoopBallHandleCycle.rimChart
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1, v) = modelSphere.{0} 1 P := by
+      ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1, v) = cliffordParametrization.{0} 1 P := by
     change (modelNeck.{0} (len := 1) (ε := (1 / 16 : ℝ))
       (by norm_num) (by norm_num) (by norm_num) 0 b) q = _
     rw [modelNeck_apply]
     rfl
-  have hh := norm_sphereSecond_sq_eq (modelSphere.{0} 1 P)
+  have hh := norm_sphereSecond_sq_eq (cliffordParametrization.{0} 1 P)
   rw [cliffordHeight_modelSphere 1 hP, hnP] at hh
   have hz : ‖loopCornerChart b v‖ ^ 2 =
       (1 - (neckRadius (1 / 16) ‖q.1‖ q.2 ^ 2 - 1)) / 2 := by

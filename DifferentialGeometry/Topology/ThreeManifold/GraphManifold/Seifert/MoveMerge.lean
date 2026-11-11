@@ -238,7 +238,8 @@ theorem isConnected_region (h : E.IsMergeSeam j b) (hf : E.HostSelfSeamFree j b)
     (hext : ∀ i, E.toTorus.externalPiece i ∉ E.toTorus.seamPair j) :
     IsConnected (Set.range (E.toTorus.restrictMap (E.toTorus.seamPair j)) \
       E.toTorus.crossingSurface (E.toTorus.seamPair j)) :=
-  E.toTorus.isConnected_region_seamPair j (fun _ hl hr => h.eq_of_internal hf hl hr) hext
+  DifferentialGeometry.Topology.TorusPresentation.isConnected_region_seamPair E.toTorus j
+    (fun _ hl hr => h.eq_of_internal hf hl hr) hext
 
 end IsMergeSeam
 

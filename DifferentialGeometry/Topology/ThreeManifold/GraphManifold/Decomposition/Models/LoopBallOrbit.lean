@@ -3,17 +3,19 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem ballOrbit_chart (x : EuclideanSpace ℝ (Fin 3)) :
-    loopBallChart x = modelSphere.{0} 1 (ballMap (1 / 16) 0 x) := by
+    loopBallChart x = cliffordParametrization.{0} 1 (ballMap (1 / 16) 0 x) := by
   rw [loopBallChart, modelBallChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, ballSphere]

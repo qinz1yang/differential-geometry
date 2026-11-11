@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelRadial
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Analysis.Complex.LocalPower
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -13,6 +14,7 @@ noncomputable section
 
 open Set Function Complex
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped ContDiff Topology Manifold Real
 
 universe u
@@ -21,122 +23,36 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
-def modelPlaneComplex : ModelPlane ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
-
-def modelAngleScale (len : ℕ) : ℝ := 2 * π / (4 * len)
-
-theorem modelAngleScale_pos {len : ℕ} (hlen : 0 < len) : 0 < modelAngleScale len := by
-  unfold modelAngleScale
-  have : (0 : ℝ) < len := Nat.cast_pos.mpr hlen
-  positivity
-
-theorem modelAngleScale_mul {len : ℕ} (hlen : 0 < len) :
-    modelAngleScale len * (4 * len) = 2 * π := by
-  unfold modelAngleScale
-  have : (len : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hlen.ne'
-  field_simp
-
-def modelFirst (w : ModelPlane) : ℂ := (Real.sqrt 2)⁻¹ • modelPlaneComplex w
-
-def modelSecond (len : ℕ) (p : ModelSpace) : ℂ :=
-  (Real.sqrt (1 - ‖p.1‖ ^ 2 / 2) : ℂ) * (Circle.exp (modelAngleScale len * p.2) : ℂ)
-
-theorem norm_modelFirst_sq (w : ModelPlane) : ‖modelFirst w‖ ^ 2 = ‖w‖ ^ 2 / 2 := by
-  rw [modelFirst, norm_smul, LinearIsometryEquiv.norm_map, mul_pow, norm_inv,
-    Real.norm_of_nonneg (Real.sqrt_nonneg 2), inv_pow, Real.sq_sqrt (by norm_num)]
-  ring
-
-theorem norm_modelSecond_sq (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    ‖modelSecond len p‖ ^ 2 = 1 - ‖p.1‖ ^ 2 / 2 := by
-  rw [modelSecond, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
-    Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (by linarith)]
-
-theorem modelSphere_norm (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    ‖modelFirst p.1‖ ^ 2 + ‖modelSecond len p‖ ^ 2 = 1 := by
-  rw [norm_modelFirst_sq, norm_modelSecond_sq len hp]
-  ring
-
-def modelSphere (len : ℕ) (p : ModelSpace) : SphereCarrier.{u} :=
-  if hp : ‖p.1‖ ^ 2 ≤ 2 then sphereOfPair (modelFirst p.1) (modelSecond len p) (modelSphere_norm len hp)
-  else sphereOfPair 1 0 (by simp)
-
 theorem modelSphere_of_le (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    modelSphere.{u} len p = sphereOfPair (modelFirst p.1) (modelSecond len p)
+    cliffordParametrization.{u} len p = sphereOfPair (modelFirst p.1) (modelSecond len p)
       (modelSphere_norm len hp) := by
-  rw [modelSphere, dite_eq_left hp]
+  exact cliffordParametrization_of_le len hp
 
 theorem sphereFirst_modelSphere (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    sphereFirst (modelSphere.{u} len p) = modelFirst p.1 := by
-  rw [modelSphere_of_le len hp, sphereFirst_sphereOfPair]
+    sphereFirst (cliffordParametrization.{u} len p) = modelFirst p.1 := by
+  rw [sphereFirst_cliffordParametrization len hp]
 
 theorem sphereSecond_modelSphere (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    sphereSecond (modelSphere.{u} len p) = modelSecond len p := by
-  rw [modelSphere_of_le len hp, sphereSecond_sphereOfPair]
+    sphereSecond (cliffordParametrization.{u} len p) = modelSecond len p := by
+  rw [sphereSecond_cliffordParametrization len hp]
 
 theorem cliffordHeight_modelSphere (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    cliffordHeight (modelSphere.{u} len p) = ‖p.1‖ ^ 2 - 1 := by
-  rw [cliffordHeight, sphereFirst_modelSphere len hp, sphereSecond_modelSphere len hp,
-    norm_modelFirst_sq, norm_modelSecond_sq len hp]
-  ring
+    cliffordHeight (cliffordParametrization.{u} len p) = ‖p.1‖ ^ 2 - 1 := by
+  rw [cliffordHeight_cliffordParametrization len hp]
 
 theorem modelSphere_mem_solidTorusSet_iff (len : ℕ) {p : ModelSpace} (hp : ‖p.1‖ ^ 2 ≤ 2) :
-    modelSphere.{u} len p ∈ solidTorusSet.{u} ↔ ‖p.1‖ ≤ 1 := by
-  change cliffordHeight (modelSphere.{u} len p) ≤ 0 ↔ _
-  rw [cliffordHeight_modelSphere len hp, sub_nonpos, sq_le_one_iff₀ (norm_nonneg _)]
+    cliffordParametrization.{u} len p ∈ solidTorusSet.{u} ↔ ‖p.1‖ ≤ 1 := by
+  rw [cliffordParametrization_mem_solidTorusSet_iff len hp]
 
 theorem modelSphere_add_period {len : ℕ} (hlen : 0 < len) (p : ModelSpace) (m : ℤ) :
-    modelSphere.{u} len (p.1, p.2 + 4 * len * m) = modelSphere.{u} len p := by
-  by_cases hp : ‖p.1‖ ^ 2 ≤ 2
-  · have he : Circle.exp (modelAngleScale len * (p.2 + 4 * len * m)) =
-        Circle.exp (modelAngleScale len * p.2) := by
-      rw [Circle.exp_eq_exp]
-      refine ⟨m, ?_⟩
-      rw [mul_add, show modelAngleScale len * (4 * len * m) = m * (modelAngleScale len * (4 * len))
-        by ring, modelAngleScale_mul hlen]
-    apply sphere_ext
-    · rw [sphereFirst_modelSphere len (p := (p.1, p.2 + 4 * len * m)) hp,
-        sphereFirst_modelSphere len hp]
-    · rw [sphereSecond_modelSphere len (p := (p.1, p.2 + 4 * len * m)) hp,
-        sphereSecond_modelSphere len hp]
-      simp only [modelSecond, he]
-  · rw [modelSphere, dite_eq_right hp, modelSphere, dite_eq_right hp]
+    cliffordParametrization.{u} len (p.1, p.2 + 4 * len * m) = cliffordParametrization.{u} len p := by
+  exact cliffordParametrization_add_period hlen p m
 
 theorem modelSphere_eq_iff {len : ℕ} (hlen : 0 < len) {p p' : ModelSpace} (hp : ‖p.1‖ ^ 2 < 2)
     (hp' : ‖p'.1‖ ^ 2 < 2) :
-    modelSphere.{u} len p = modelSphere.{u} len p' ↔
+    cliffordParametrization.{u} len p = cliffordParametrization.{u} len p' ↔
       p.1 = p'.1 ∧ ∃ m : ℤ, p'.2 = p.2 + 4 * len * m := by
-  constructor
-  · intro h
-    have h1 := congrArg sphereFirst h
-    have h2 := congrArg sphereSecond h
-    rw [sphereFirst_modelSphere len hp.le, sphereFirst_modelSphere len hp'.le] at h1
-    rw [sphereSecond_modelSphere len hp.le, sphereSecond_modelSphere len hp'.le] at h2
-    have hw : p.1 = p'.1 := by
-      have := (smul_right_injective ℂ (inv_ne_zero (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne')
-        |>.comp modelPlaneComplex.injective) h1
-      exact this
-    refine ⟨hw, ?_⟩
-    simp only [modelSecond, hw] at h2
-    have hr : (Real.sqrt (1 - ‖p'.1‖ ^ 2 / 2) : ℂ) ≠ 0 := by
-      rw [Complex.ofReal_ne_zero]
-      exact (Real.sqrt_pos.mpr (by linarith)).ne'
-    have he := mul_left_cancel₀ hr h2
-    have he' : Circle.exp (modelAngleScale len * p.2) = Circle.exp (modelAngleScale len * p'.2) :=
-      Subtype.ext he
-    obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp he'
-    refine ⟨-m, ?_⟩
-    have hk := modelAngleScale_mul hlen
-    have hκ := modelAngleScale_pos hlen
-    have : modelAngleScale len * (p'.2 - (p.2 + 4 * len * (-m : ℤ))) = 0 := by
-      push_cast
-      rw [← hk] at hm
-      linear_combination (-1 : ℝ) * hm
-    rcases mul_eq_zero.mp this with h0 | h0
-    · exact absurd h0 hκ.ne'
-    · linarith
-  · rintro ⟨hw, m, hm⟩
-    have : p' = (p.1, p.2 + 4 * len * m) := Prod.ext hw.symm hm
-    rw [this, modelSphere_add_period hlen]
+  exact cliffordParametrization_eq_iff hlen hp hp'
 
 def modelSlab (len : ℕ) (a : ℝ) : Set ModelSpace :=
   {p | ‖p.1‖ < 13 / 10 ∧ a < p.2 ∧ p.2 < a + 4 * len}
@@ -192,7 +108,7 @@ theorem arg_modelSecond_mul_exp {len : ℕ} (hlen : 0 < len) {a : ℝ} {p : Mode
 
 def modelSphereChart {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     PartialDiffeomorph 𝓘(ℝ, ModelSpace) (𝓡 3) ModelSpace SphereCarrier.{u} ∞ where
-  toFun := modelSphere.{u} len
+  toFun := cliffordParametrization.{u} len
   invFun := modelSlabInv.{u} len a
   source := modelSlab len a
   target := modelSlabTarget.{u} len a
@@ -252,11 +168,11 @@ def modelSphereChart {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     have hp2 := (norm_sq_lt_two_of_mem_modelSlab hp).le
     have hκ := modelAngleScale_pos hlen
     refine Prod.ext ?_ ?_
-    · change Real.sqrt 2 • modelPlaneComplex.symm (sphereFirst (modelSphere.{u} len p)) = p.1
+    · change Real.sqrt 2 • modelPlaneComplex.symm (sphereFirst (cliffordParametrization.{u} len p)) = p.1
       rw [sphereFirst_modelSphere len hp2, modelFirst, map_smul,
         LinearIsometryEquiv.symm_apply_apply, smul_smul,
         mul_inv_cancel₀ (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne', one_smul]
-    · change a + 2 * len + arg (sphereSecond (modelSphere.{u} len p) *
+    · change a + 2 * len + arg (sphereSecond (cliffordParametrization.{u} len p) *
         (Circle.exp (-modelSlabAngle len a) : ℂ)) / modelAngleScale len = p.2
       rw [sphereSecond_modelSphere len hp2, arg_modelSecond_mul_exp hlen hp, modelSlabAngle]
       field_simp
@@ -272,7 +188,7 @@ def modelSphereChart {len : ℕ} (hlen : 0 < len) (a : ℝ) :
       rw [this]
       have h0 : 0 ≤ Real.sqrt 2 * ‖sphereFirst q‖ := by positivity
       nlinarith
-    change modelSphere.{u} len (modelSlabInv.{u} len a q) = q
+    change cliffordParametrization.{u} len (modelSlabInv.{u} len a q) = q
     apply sphere_ext
     · rw [sphereFirst_modelSphere len hw, modelSlabInv, modelFirst,
         LinearIsometryEquiv.map_smul, LinearIsometryEquiv.apply_symm_apply, smul_smul,
@@ -368,7 +284,7 @@ def modelSphereChart {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     exact hfirst.prodMk_space hsecond
 
 theorem modelSphereChart_apply {len : ℕ} (hlen : 0 < len) (a : ℝ) (p : ModelSpace) :
-    modelSphereChart.{u} hlen a p = modelSphere.{u} len p := rfl
+    modelSphereChart.{u} hlen a p = cliffordParametrization.{u} len p := rfl
 
 theorem modelSphereChart_source {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     (modelSphereChart.{u} hlen a).source = modelSlab len a := rfl

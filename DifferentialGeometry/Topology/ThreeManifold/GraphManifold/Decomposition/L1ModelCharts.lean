@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -11,6 +12,7 @@ noncomputable section
 
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped ContDiff Topology Manifold
 
 universe u
@@ -40,7 +42,7 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGr
   exact isInvertible_of_injective_of_finrank_eq hEF (hd x hx)
 
 theorem modelSphere_injOn_slab {len : ℕ} (hlen : 0 < len) (a : ℝ) :
-    InjOn (modelSphere.{u} len) (modelSlab len a) := by
+    InjOn (cliffordParametrization.{u} len) (modelSlab len a) := by
   intro p hp p' hp' h
   obtain ⟨hw, m, hm⟩ := (modelSphere_eq_iff hlen (norm_sq_lt_two_of_mem_modelSlab hp)
     (norm_sq_lt_two_of_mem_modelSlab hp')).mp h
@@ -65,7 +67,7 @@ theorem modelSphere_injOn_slab {len : ℕ} (hlen : 0 < len) (a : ℝ) :
 
 theorem isLocalDiffeomorphAt_modelSphere {len : ℕ} (hlen : 0 < len) {a : ℝ} {p : ModelSpace}
     (hp : p ∈ modelSlab len a) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ModelSpace) (𝓡 3) ∞ (modelSphere.{u} len) p :=
+    IsLocalDiffeomorphAt 𝓘(ℝ, ModelSpace) (𝓡 3) ∞ (cliffordParametrization.{u} len) p :=
   (modelSphereChart.{u} hlen a).isLocalDiffeomorphAt _ _ _ hp
 
 theorem zoneChartMap_mem_modelSlab (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 0 < len)
@@ -86,7 +88,7 @@ theorem zoneChartMap_mem_modelSlab (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : �
     linarith [hU.2]
 
 def zoneSphere (len : ℕ) (ε c : ℝ) (y : ModelSpace) : SphereCarrier.{u} :=
-  modelSphere.{u} len (zoneChartMap ε c y)
+  cliffordParametrization.{u} len (zoneChartMap ε c y)
 
 theorem zoneSphere_injOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 0 < len) (c : ℝ) :
     InjOn (zoneSphere.{u} len ε c) zoneDomain := fun _ hy _ hy' h =>
@@ -130,7 +132,7 @@ theorem zoneChart_spec (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 
     (fun _ hx _ hx' h => g.injective (zoneSphere_injOn hε hε' hlen c (hSz hx) (hSz hx') h))).choose_spec
 
 def ballSphere (len : ℕ) (ε c : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : SphereCarrier.{u} :=
-  modelSphere.{u} len (ballMap ε c x)
+  cliffordParametrization.{u} len (ballMap ε c x)
 
 theorem ballMap_mem_modelSlab (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {len : ℕ} (hlen : 0 < len)
     (c : ℝ) {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖ < 6 / 5) :

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CapChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -9,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology InnerProductSpace
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -103,30 +105,30 @@ private theorem rimCapPoint_model (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv 
     linarith [(abs_lt.mp hv.1).2]
   have hh := rimCapPoint_height_bound b θ hv
   rw [loopBallChart, modelBallChart_apply]
-  change modelSphere.{0} 1 (ballMap (1 / 16) (modelBase (0 : Fin 1)) x) =
+  change cliffordParametrization.{0} 1 (ballMap (1 / 16) (modelBase (0 : Fin 1)) x) =
     (modelNeck.{0} (len := 1) (ε := (1 / 16))
       (by norm_num) (by norm_num) (by norm_num) 0 b) q
   rw [modelNeck_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb]
-  change modelSphere.{0} 1 (ballMap (1 / 16) 0 x) =
-    modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 (neckFlip b q))
+  change cliffordParametrization.{0} 1 (ballMap (1 / 16) 0 x) =
+    cliffordParametrization.{0} 1 (zoneChartMap (1 / 16) 0 (neckFlip b q))
   cases b
   · change (ballCoord x).2 ≤ -1 / 4 at hh
     have he := ballMap_eq_zoneChartMap_south (by norm_num : (0 : ℝ) < 1 / 16)
       (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8) 0 hl hu hh hz
     rw [capMap_capInv hq] at he
-    exact congrArg (modelSphere.{0} 1) he
+    exact congrArg (cliffordParametrization.{0} 1) he
   · change 1 / 4 ≤ (ballCoord x).2 at hh
     have he := ballMap_eq_zoneChartMap_north (by norm_num : (0 : ℝ) < 1 / 16)
       (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8) 0 hl hu hh hz
     rw [capMap_capInv hq] at he
-    have hp : modelSphere.{0} 1 (ballMap (1 / 16) (0 + 4) x) =
-        modelSphere.{0} 1 (ballMap (1 / 16) 0 x) := by
+    have hp : cliffordParametrization.{0} 1 (ballMap (1 / 16) (0 + 4) x) =
+        cliffordParametrization.{0} 1 (ballMap (1 / 16) 0 x) := by
       rw [ballMap_add]
       simpa only [Nat.cast_one, Int.cast_one, mul_one] using
         modelSphere_add_period.{0} (by norm_num : 0 < 1) (ballMap (1 / 16) 0 x) (1 : ℤ)
-    exact hp.symm.trans (congrArg (modelSphere.{0} 1) he)
+    exact hp.symm.trans (congrArg (cliffordParametrization.{0} 1) he)
 
 theorem loopBallChart_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)

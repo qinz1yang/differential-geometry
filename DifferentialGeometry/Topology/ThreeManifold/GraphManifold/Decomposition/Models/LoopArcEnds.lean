@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -8,6 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -25,7 +27,7 @@ private theorem arcEnd_radius (b : Bool) :
 
 private theorem arcEnd_rimModel (b : Bool) (θ : Circle) :
     standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ,(0,0)) =
-    modelSphere.{0} 1 (neckRadius (1/16) 1 0 • planeOfCircle θ, if b then 4-3/5 else 3/5) := by
+    cliffordParametrization.{0} 1 (neckRadius (1/16) 1 0 • planeOfCircle θ, if b then 4-3/5 else 3/5) := by
   have hθ : ‖planeOfCircle θ‖ = 1 := by simp [planeOfCircle]
   have hq : neckRim (1/16) (θ,(0,0)) = (planeOfCircle θ,0) := by
     simp [neckRim]
@@ -39,7 +41,7 @@ private theorem arcEnd_rimModel (b : Bool) (θ : Circle) :
   change modelNeck.{0} (len := 1) (ε := (1/16))
     (by norm_num) (by norm_num) (by norm_num) 0 b (neckRim (1/16) (θ,(0,0))) = _
   rw [hq,modelNeck_apply]
-  change modelSphere.{0} 1 (zoneChartMap (1/16) (modelBase (0 : Fin 1))
+  change cliffordParametrization.{0} 1 (zoneChartMap (1/16) (modelBase (0 : Fin 1))
     (neckFlip b (planeOfCircle θ,0))) = _
   rw [zoneChartMap_neckFlip (by norm_num) (by norm_num) _ b hd]
   rw [hθ]

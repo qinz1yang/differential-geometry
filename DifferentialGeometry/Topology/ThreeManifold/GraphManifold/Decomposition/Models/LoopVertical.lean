@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -11,6 +12,7 @@ noncomputable section
 
 open Set Function Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -34,14 +36,14 @@ private theorem verticalRadius_le (t : Icc (0 : ℝ) 1) : verticalRadius t ≤ 1
 private theorem verticalHandle_eq (t : Icc (0 : ℝ) 1) (θ : Circle) :
     (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map
       (circleRimPoint θ, t) =
-    modelSphere.{0} 1 (verticalRadius t • planeOfCircle θ, zoneHeight 1 t) := by
-  change modelSphere.{0} 1
+    cliffordParametrization.{0} 1 (verticalRadius t • planeOfCircle θ, zoneHeight 1 t) := by
+  change cliffordParametrization.{0} 1
     (zoneChartMap (1 / 16) (modelBase (0 : Fin 1))
       ((circleRimPoint θ : ModelPlane), (t : ℝ))) = _
   rw [zoneChartMap_apply, circleRimPoint_val]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb]
-  change modelSphere.{0} 1
+  change cliffordParametrization.{0} 1
     (zoneRatio (1 / 16) ‖planeOfCircle θ‖ (zoneHeight ‖planeOfCircle θ‖ t) •
       planeOfCircle θ, 0 + zoneHeight ‖planeOfCircle θ‖ t) = _
   rw [norm_planeOfCircle_eq_one, zero_add]

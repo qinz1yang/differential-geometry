@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 
@@ -9,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -58,8 +60,8 @@ theorem loopBallArcImageRadius_le (t : Set.Icc (0 : ℝ) 1) : loopBallArcImageRa
 
 theorem loopBallAnnulus_model (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopBallAnnulus (θ, t) =
-      modelSphere.{0} 1 (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t) := by
-  change modelSphere.{0} 1
+      cliffordParametrization.{0} 1 (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t) := by
+  change cliffordParametrization.{0} 1
     (ballMap (1 / 16) (modelBase (0 : Fin 1)) (loopBallLatitudePoint θ t).val) = _
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, ballMap_apply, latitudeCoord]
