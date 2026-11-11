@@ -210,7 +210,7 @@ theorem lieCorrectionZeroRiemLoweredFib_toModel
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) =
       g₀.inner x (DifferentialGeometry.Geometry.Curvature.riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₀)) x
+          exact ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₀)) x
         (v 0) (v 1) (v 2)) (v 3) := by
   rw [Tensor0SSpace.toModel_apply_tangent, lieCorrectionZeroRiemLoweredFib,
     Tensor0SSpace.eval_eq, metricRm04At_eq_riemannCurvature04At]
@@ -219,7 +219,7 @@ theorem lieCorrectionZeroRiemLoweredFib_toModel
     fin_cases i <;> rfl
   conv_lhs => rw [hv]
   let : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-    exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₀)
+    exact ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₀)
   have hcov := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g₀
   rw [CovariantDerivative.riemannCurvature04At_apply_const
       (hcov := hcov),
@@ -485,7 +485,7 @@ theorem lieCorrectionZeroRiemLoweredFib_section_contMDiff
       (fun x : M => g₀.inner x
         (DifferentialGeometry.Geometry.Curvature.riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
-          exact (DifferentialGeometry.Geometry.Connection.(DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₀)) x
+          exact ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) g₀)) x
           ((Y (σ 0)) x) ((Y (σ 1)) x) ((Y (σ 2)) x)) ((Y (σ 3)) x)) := by
     exact
       (DifferentialGeometry.Analysis.Spectral.mixedKernelScalar_global (I := I) g₀ g₀
