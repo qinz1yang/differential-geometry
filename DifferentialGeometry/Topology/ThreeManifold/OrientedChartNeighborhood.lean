@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
 public import DifferentialGeometry.Analysis.Normed.CompactFamilyScaling
+public import DifferentialGeometry.Analysis.Calculus.CompactFamily
 
 @[expose] public section
 
@@ -87,8 +88,9 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
     exact (DifferentialGeometry.VectorBundle.map_orientation_trans_between
       (tangentChartEquiv M p y (hU hy)) L.toLinearEquiv (o.orientation y)).symm.trans
         ((congrArg (Orientation.map (Fin 3) L.toLinearEquiv) (hconst y hy)).trans hL)
-  obtain ⟨r, hr, hins⟩ := compact_family_small_scaling positiveTetrahedron
-    e.open_target (e.map_source hyE)
+  obtain ⟨r, hr, hins⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_forall_add_smul_mem_of_compact positiveTetrahedron
+      e.open_target (e.map_source hyE)
   have hins' : ∀ q : Convexity.StdSimplex ℝ (Fin 4),
       e y + r • positiveTetrahedron q ∈ e.target :=
     hins r ⟨hr.le, le_rfl⟩

@@ -103,40 +103,6 @@ theorem ray_scalar_mul_sq_le_of_spatialNeck_sequence
       simpa only [mul_assoc] using
         mul_le_mul_of_nonneg_left hup (show (0 : ℝ) ≤ 2 by norm_num)
 
-private theorem eventually_ray_scalar_le_of_product_bounds
-    {M : Type u} [TopologicalSpace M] {b a C : ℝ}
-    (g : C(Ico 0 b, M)) (Q : M → ℝ) (hcont : Continuous Q)
-    (times : ℕ → Ico 0 b)
-    (hQ : Tendsto (fun n => Q (g (times n))) atTop atTop)
-    (ha : 0 < a) (hC : 0 < C) (cutoff : Ico 0 b)
-    (hlower : ∀ n, a ≤ Q (g (times n)) * (b - (times n : ℝ)) ^ 2)
-    (hcone : ∀ s : Ico 0 b, (cutoff : ℝ) ≤ s →
-      Q (g s) * (b - (s : ℝ)) ^ 2 ≤ 2 * C) :
-    ∀ᶠ n in atTop, ∀ s : Ico 0 b, (s : ℝ) ≤ times n →
-      Q (g s) ≤ max 1 (2 * C / a) * Q (g (times n)) := by
-  let q : ℝ → ℝ := fun s => if hs : s ∈ Set.Ico 0 b then Q (g ⟨s, hs⟩) else 0
-  have hq : ContinuousOn q (Set.Ico 0 b) := by
-    rw [continuousOn_iff_continuous_domRestrict]
-    have heq : (Set.Ico 0 b).domRestrict q = fun s : Set.Ico 0 b => Q (g s) := by
-      funext s
-      simp only [Set.domRestrict_apply, q, s.2, dite_eq_left]
-    rw [heq]
-    exact hcont.comp g.continuous
-  have hqQ : ∀ s : Set.Ico 0 b, q (s : ℝ) = Q (g s) := by
-    intro s
-    simp only [q, s.2, dite_eq_left]
-  have hQ' : Tendsto (fun n => q (times n)) atTop atTop := by
-    simpa only [hqQ] using hQ
-  have hgen := DifferentialGeometry.Analysis.eventually_le_mul_of_product_bounds
-    (q := q) (b := b) (a := a) (C := C) hq ha hC
-    (fun n => (times n).2) hQ' (cutoff := (cutoff : ℝ)) cutoff.2
-    (fun n => by simpa only [hqQ] using hlower n)
-    (fun s hs hcs => by
-      have h := hcone ⟨s, hs⟩ hcs
-      simpa only [hqQ ⟨s, hs⟩] using h)
-  filter_upwards [hgen] with n hn s hs
-  simpa only [hqQ] using hn (s : ℝ) s.2 hs
-
 theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     (metric : SmoothRiemannianMetric ThreeSpaceModel M)
@@ -250,12 +216,30 @@ theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
   refine ⟨W, hW, qW, delta, hdelta, hmissing, hmap, hcompact, hcover, x, times,
     hux, htimes, hx, hxdist, hQ, hlower, hupper', happrox,
     max 1 (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)), le_max_left _ _, ?_⟩
-  exact eventually_ray_scalar_le_of_product_bounds g (metricScalarAt metric)
-    (metricScalar_smooth metric).continuous times
-    (by simpa only [metricScalarAt_restrictOpen, hux] using hQ)
-    hc₀ hCpos (t (N₁ + 2))
+  let qfun : ℝ → ℝ := fun s =>
+    if hs : s ∈ Set.Ico 0 b then metricScalarAt metric (g ⟨s, hs⟩) else 0
+  have hqfun : ContinuousOn qfun (Set.Ico 0 b) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have heq : (Set.Ico 0 b).domRestrict qfun =
+        fun s : Set.Ico 0 b => metricScalarAt metric (g s) := by
+      funext s
+      simp only [Set.domRestrict_apply, qfun, s.2, dite_eq_left]
+    rw [heq]
+    exact (metricScalar_smooth metric).continuous.comp g.continuous
+  have hqfunQ : ∀ s : Set.Ico 0 b, qfun (s : ℝ) = metricScalarAt metric (g s) := by
+    intro s
+    simp only [qfun, s.2, dite_eq_left]
+  have hQ' : Tendsto (fun n => qfun (times n)) atTop atTop := by
+    simpa only [hqfunQ, metricScalarAt_restrictOpen, hux] using hQ
+  have hgen := DifferentialGeometry.Analysis.eventually_le_mul_of_product_bounds
+    (q := qfun) (b := b) (a := ((2 * alpha)⁻¹) ^ 2 / 8) (C := C)
+    hqfun hc₀ hCpos (fun n => (times n).2) hQ' (cutoff := (t (N₁ + 2))) (t (N₁ + 2)).2
     (fun n => by
-      simpa only [metricScalarAt_restrictOpen, hux, hxdist] using hlower n)
-    hcone
+      simpa only [hqfunQ, metricScalarAt_restrictOpen, hux, hxdist] using hlower n)
+    (fun s hs hcs => by
+      have h := hcone ⟨s, hs⟩ hcs
+      simpa only [hqfunQ ⟨s, hs⟩] using h)
+  filter_upwards [hgen] with n hn s hs
+  simpa only [hqfunQ] using hn (s : ℝ) s.2 hs
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

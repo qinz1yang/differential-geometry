@@ -89,6 +89,7 @@ public import DifferentialGeometry.Analysis.Calculus.ChartRegularity
 public import DifferentialGeometry.Analysis.Calculus.CircleResolvent
 public import DifferentialGeometry.Analysis.Calculus.CompactBounds
 public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
+public import DifferentialGeometry.Analysis.Calculus.CompactFamily
 public import DifferentialGeometry.Analysis.Calculus.CompactInnerProduct
 public import DifferentialGeometry.Analysis.Calculus.CompactSupportExtension
 public import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
@@ -334,6 +335,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
+public import DifferentialGeometry.Analysis.Calculus.FDerivLinearIsotopy
 public import DifferentialGeometry.Analysis.Calculus.FaaDiBruno
 public import DifferentialGeometry.Analysis.Calculus.FaceLimit
 public import DifferentialGeometry.Analysis.Calculus.FibrationCalculusRows
