@@ -172,16 +172,10 @@ theorem qGam_level (π : PIdx D) (l : Fin (lcs π).k) (t : Circle) :
   rw [qLvl]
   split_ifs at h ⊢ <;> exact h
 
-theorem level_qLvl (π : PIdx D) (l : Fin (lcs π).k) :
-    D.level (qLvl D lcs π l) =
-      if (lcs π).lev l then D.level π.1.succ else D.level π.1.castSucc := by
-  rw [qLvl]
-  split_ifs <;> rfl
-
 theorem range_qGam (π : PIdx D) (l : Fin (lcs π).k) :
     range ((lcs π).gam l) = connectedComponentIn (D.f ⁻¹' {D.level (qLvl D lcs π l)})
       ((lcs π).gam l 1) := by
-  rw [level_qLvl]
+  rw [qLvl, apply_ite D.level]
   exact (lcs π).range_gam l
 
 theorem qGam_mem_pK (π : PIdx D) (l : Fin (lcs π).k) (t : Circle) :
