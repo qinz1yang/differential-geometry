@@ -76,6 +76,8 @@ private lemma hessianSec_leviCivita_eq_hessTensorAt
     funext a
     fin_cases a <;> rfl
   simp only [component0S_apply, hslots, hessTensorAt_apply]
+  rw [hessSec_inner_cov (I := I) (leviCivitaConnection (I := I) g) hcov g
+    (leviCivitaConnection_isMetricCompatible (I := I) g) f hf x]
   exact (hessFun_eq_cov_grad (I := I) g hf x
     (basis (slots 0)) (basis (slots 1))).symm
 
@@ -96,6 +98,10 @@ theorem lap_eq_hess_on [I.Boundaryless]
     laplacian_congr_of_eventuallyEq (I := I) (leviCivitaConnection (I := I) g) g
       (hf.contMDiffAt (hU.mem_nhds hx)) hF.contMDiffAt hFf.symm
   rw [hlap]
+  rw [laplacian_eq_metricTrace_hessian (I := I)
+    (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g)
+    g (leviCivitaConnection_isMetricCompatible (I := I) g) hF x]
   rw [hessianSec_leviCivita_eq_hessTensorAt (I := I) g hF x]
   have hH : hessTensorAt (I := I) g F x = hessTensorAt (I := I) g f x := by
     unfold hessTensorAt

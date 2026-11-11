@@ -244,6 +244,9 @@ lemma covGrad_covDeriv_inner_leadingSlot_eq_abstractIter
       (covApply (tensorCov (I := I) g 0 s) Y (fun z : M => S.toSection z)) from
       funext (fun y => hσapp y)]]
   rw [covDeriv_unit_eval_eq (I := I) (M := M) g s σ x w]
+  simp only [hσapp]
+  rw [covApply_unit_eval_eq (I := I) (M := M) g s S.toSection Y]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covGrad_covDeriv_leadingSlot_commutation
