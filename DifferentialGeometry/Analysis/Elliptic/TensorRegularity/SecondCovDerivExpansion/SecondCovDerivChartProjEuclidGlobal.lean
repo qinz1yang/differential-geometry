@@ -284,7 +284,6 @@ private lemma chartPushedRaw_S_k_packed_eqOn
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
       rw [tensorCovDerivAt_def]
       simp only [ContinuousLinearEquiv.symm_apply_apply]
-      rfl
     rw [hCovDerivAt]
     exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       (I := I) (M := M) g r s T₀ α k (b := b) hb_good
@@ -404,7 +403,6 @@ private lemma LHS_eq_covDerivComponentEuclid_S_k_packed
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) := by
     rw [tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
   rw [hcov_tensor]
   have hcov_chart :
       tensorCovDerivAt (I := I) (M := M) g r s S_k_packed b
