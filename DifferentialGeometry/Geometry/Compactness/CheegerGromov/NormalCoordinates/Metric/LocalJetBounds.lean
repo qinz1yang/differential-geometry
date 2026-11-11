@@ -167,7 +167,6 @@ theorem HasCurvDerivBound.riemann_op_le_local
     have hraw := HasCurvDerivBound.apply_le_local (I := I) P p hP x hx
       (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z y)
     rw [curvZero_apply] at hraw
-      at hraw
     have hprod :
         (∏ a : Fin 4,
             Real.sqrt (P.metric.inner x

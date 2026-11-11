@@ -73,7 +73,6 @@ private theorem riemannOp_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
   let R := riemannOp (leviCivitaConnection (I := I) g) x X Y Z
   have hinner : g.inner x R R = 0 := by
     have hformula := DifferentialGeometry.eq_inner_riem (I := I) g x X Y Z R
-      at hformula
     rw [← hformula]
     have happly := congrArg
       (fun A : Tensor04At (I := I) (M := M) x => A (vec4 X Y Z R)) hRmzero
