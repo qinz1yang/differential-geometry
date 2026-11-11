@@ -78,23 +78,6 @@ theorem curveAt_map_of_mfderiv_eq
 
 end TargetFlow
 
-section IdentityRegression
-
-variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-
-theorem curveAt_map_id
-    (hX : ∀ x, ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ X)
-    (hXsmooth : ContMDiff I I.tangent 1
-      (fun x : M ↦ (⟨x, X x⟩ : TangentBundle I M)))
-    (x : M) (t : ℝ) :
-    (id : M → M) (curveAt X hX x t) =
-      curveAt X hX ((id : M → M) x) t := by
-  exact curveAt_map_of_mfderiv_eq (I := I) (J := I)
-    (f := id) (X := X) (Z := X) contMDiff_id hX hX hXsmooth
-    (by intro y; simp [mfderiv_id]) x t
-
-end IdentityRegression
-
 section CompactSupportFlow
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E]

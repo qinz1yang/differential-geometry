@@ -86,16 +86,6 @@ theorem liftPath_interval (γ : C(I, B)) (e : E) (he : γ 0 = p e) (a b : I) :
       (hp.liftPath γ e he).comp (intervalMap a b) := by
   simpa [intervalMap] using liftPath_comp hp γ e he (intervalMap a b)
 
-theorem liftPath_concat {x y z : B} (e : E) (he : x = p e)
-    (γ : Path x y) (δ : Path y z) :
-    let Γ := hp.liftPath γ e (γ.source.trans he)
-    hp.liftPath (γ.trans δ) e (by simpa) =
-      (⟨Γ, hp.liftPath_zero .., rfl⟩ : Path e (Γ 1)).trans
-        ⟨hp.liftPath δ (Γ 1)
-          (by simpa using (congrFun (hp.liftPath_lifts γ e (γ.source.trans he)) 1).symm),
-          hp.liftPath_zero .., rfl⟩ :=
-  hp.liftPath_trans he γ δ
-
 theorem squareLift_comp (H : C(I × I, B)) (h₀ : C(I, E))
     (he : ∀ s, p (h₀ s) = H (s, 0)) (r : C(I × I, I × I)) :
     squareLift hp (H.comp r)

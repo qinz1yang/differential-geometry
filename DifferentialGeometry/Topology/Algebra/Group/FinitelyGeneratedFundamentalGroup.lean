@@ -33,29 +33,6 @@ theorem groupFG_abelianization {G : Type u} [Group G] (h : Group.FG G) :
   exact Group.fg_of_surjective (f := (Abelianization.of : G →* Abelianization G))
     (fun b => QuotientGroup.induction_on b (fun a => ⟨a, rfl⟩))
 
-theorem groupFG_prod {G H : Type u} [Group G] [Group H] (hG : Group.FG G) (hH : Group.FG H) :
-    Group.FG (G × H) := by
-  have h1 : ((MonoidHom.inl G H : G →* G × H).range).FG := by
-    have := hG
-    exact (Group.fg_iff_subgroup_fg _).mp
-      (Group.fg_of_surjective (f := (MonoidHom.inl G H).rangeRestrict)
-        (MonoidHom.inl G H).rangeRestrict_surjective)
-  have h2 : ((MonoidHom.inr G H : H →* G × H).range).FG := by
-    have := hH
-    exact (Group.fg_iff_subgroup_fg _).mp
-      (Group.fg_of_surjective (f := (MonoidHom.inr G H).rangeRestrict)
-        (MonoidHom.inr G H).rangeRestrict_surjective)
-  rw [Group.fg_def]
-  have htop : (MonoidHom.inl G H : G →* G × H).range ⊔
-      (MonoidHom.inr G H : H →* G × H).range = ⊤ := by
-    rw [eq_top_iff]
-    rintro ⟨g, h⟩ -
-    have hg : (g, (1 : H)) ∈ (MonoidHom.inl G H : G →* G × H).range := ⟨g, rfl⟩
-    have hh : ((1 : G), h) ∈ (MonoidHom.inr G H : H →* G × H).range := ⟨h, rfl⟩
-    simpa using Subgroup.mul_mem_sup hg hh
-  rw [← htop]
-  exact h1.sup h2
-
 theorem groupFG_coprodI {ι : Type v} [Finite ι] (G : ι → Type u) [∀ i, Group (G i)]
     (h : ∀ i, Group.FG (G i)) : Group.FG (Monoid.CoprodI G) := by
   have htop : (⨆ i, (Monoid.CoprodI.of : G i →* Monoid.CoprodI G).range) = ⊤ := by
@@ -124,9 +101,10 @@ theorem groupFG_fundamentalGroup_circle (x : Circle) :
 
 theorem groupFG_fundamentalGroup_circleTimesCircle (x : Circle × Circle) :
     Group.FG (FundamentalGroup (Circle × Circle) x) :=
-  groupFG_of_mulEquiv (fundamentalGroupProdEquiv x.1 x.2)
-    (groupFG_prod (groupFG_fundamentalGroup_circle x.1)
-      (groupFG_fundamentalGroup_circle x.2))
+  groupFG_of_mulEquiv (fundamentalGroupProdEquiv x.1 x.2) (by
+    have := groupFG_fundamentalGroup_circle x.1
+    have := groupFG_fundamentalGroup_circle x.2
+    exact Monoid.instIsMulFGProd)
 
 theorem groupFG_fundamentalGroup_sphereTwoTimesCircle (x : SphereTwoTimesCircle) :
     Group.FG (FundamentalGroup SphereTwoTimesCircle x) :=
