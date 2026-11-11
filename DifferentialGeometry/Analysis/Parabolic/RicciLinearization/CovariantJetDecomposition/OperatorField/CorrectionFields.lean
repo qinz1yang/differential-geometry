@@ -260,7 +260,7 @@ theorem exists_correctionFieldChristoffelConst (g₀ : SmoothRiemannianMetric I 
           - linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)) =
         fun s => linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s := by
       funext s
-      exact (linearizedRicciConnectionDifferenceOrder0Coeff_eq_base_add_sub (I := I) g₀ T T' hδ hδ' s).symm
+      exact add_sub_cancel _ _
     change linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (fun s => linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s +
         (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s
@@ -274,7 +274,7 @@ theorem exists_correctionFieldChristoffelConst (g₀ : SmoothRiemannianMetric I 
           - linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)) =
         fun s => linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s := by
       funext s
-      exact (linearizedRicciConnectionDifferenceOrder1Coeff_eq_base_add_sub (I := I) g₀ T T' hδ hδ' s).symm
+      exact add_sub_cancel _ _
     change linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3
       (fun s => linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s +
         (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s

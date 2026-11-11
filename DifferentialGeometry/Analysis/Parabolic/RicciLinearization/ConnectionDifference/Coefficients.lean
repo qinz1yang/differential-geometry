@@ -81,7 +81,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma toModel_empty_eq_iso {y : M} (T : Tensor0SBundle.Tensor0SSpace 0 I y)
@@ -2266,8 +2265,7 @@ theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : Smoo
     rw [ccTensorBilin_sub, ccTensorBilin_sub, hTsymm b p q, hT'symm b p q]
   have hcollapse : ccTensor02Symm (I := I) (M := M) g₀ (T - T') = T - T' :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
-  rw [← linearizedRicciConnectionDifferenceOrder0Coeff_eq_base_add_sub (I := I) g₀ T T' hδ hδ' s,
-    ← linearizedRicciConnectionDifferenceOrder1Coeff_eq_base_add_sub (I := I) g₀ T T' hδ hδ' s]
+  rw [add_sub_cancel, add_sub_cancel]
   let A := operatorFieldApply (I := I) (M := M) g₀ 2 2
     (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s)
     (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))

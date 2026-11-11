@@ -508,34 +508,6 @@ omit [NeZero (Module.finrank ℝ E)] in
         linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x) := rfl
 
-omit [SigmaCompactSpace M] in
-theorem linearizedRicciConnectionDifferenceOrder0Coeff_eq_base_add_sub
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (s : ℝ) :
-    linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s =
-      linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s
-        + (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s
-            - linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s) := by
-  abel
-
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-theorem linearizedRicciConnectionDifferenceOrder1Coeff_eq_base_add_sub
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (s : ℝ) :
-    linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s =
-      linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s
-        + (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s
-            - linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s) := by
-  abel
-
 end TensorSpectral
 end Parabolic
 end Analysis
