@@ -197,23 +197,6 @@ lemma chartTensorRSInputSlotCorrection_apply (r s : ℕ)
   unfold chartTensorRSInputSlotCorrection
   rfl
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensorRSInputSlotCorrection_add (r s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (T₁ T₂ : Π b' : M, TensorRSSpace r s I b')
-    (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
-    chartTensorRSInputSlotCorrection (I := I) r s g α (T₁ + T₂) X b k =
-      chartTensorRSInputSlotCorrection (I := I) r s g α T₁ X b k
-        + chartTensorRSInputSlotCorrection (I := I) r s g α T₂ X b k := by
-  classical
-  unfold chartTensorRSInputSlotCorrection
-  have hT_add : ((T₁ + T₂) b
-      : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) =
-      (T₁ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-        + (T₂ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) := rfl
-  rw [hT_add]
-  exact ContinuousLinearMap.add_comp _ _ _
-
 noncomputable def chartTensorRSOutputSlotCorrection (r s : ℕ)
     (g : SmoothRiemannianMetric I M) (α : M)
     (T : Π b' : M, TensorRSSpace r s I b')
@@ -368,7 +351,13 @@ lemma chartTensorRSCovariantDerivative_add (r s : ℕ)
               chartTensorRSInputSlotCorrection (I := I) r s g α T₂ X b k) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    exact chartTensorRSInputSlotCorrection_add (I := I) r s g α T₁ T₂ X b k
+    unfold chartTensorRSInputSlotCorrection
+    have hT_add : ((T₁ + T₂) b
+        : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) =
+        (T₁ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
+          + (T₂ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) := rfl
+    rw [hT_add]
+    exact ContinuousLinearMap.add_comp _ _ _
   rw [hsplit_input]
   have hsplit_output :
       (∑ l : Fin s,

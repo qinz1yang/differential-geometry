@@ -118,16 +118,6 @@ theorem homTensorRSApply_smul_right (g : SmoothRiemannianMetric I M) (r a c : �
     rw [SmoothCcTensor.toSection_smul]; rfl]
   rw [map_smul (Ψ x)]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem homTensorRSApplyFib_add_left (g : SmoothRiemannianMetric I M) (r a c : ℕ)
-    (Ψ₁ Ψ₂ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
-    (W : SmoothCcTensor g r a) (x : M) :
-    homTensorRSApplyFib (I := I) (M := M) g r a c (fun y => Ψ₁ y + Ψ₂ y) W x =
-      homTensorRSApplyFib (I := I) (M := M) g r a c Ψ₁ W x +
-        homTensorRSApplyFib (I := I) (M := M) g r a c Ψ₂ W x := by
-  rw [homTensorRSApplyFib, homTensorRSApplyFib, homTensorRSApplyFib, add_apply]
-
 noncomputable def slotInsertHomTensorRSFib (r a c : ℕ) (x : M)
     (A : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) :
     TensorRSSpace r (a + 1) I x →L[ℝ] TensorRSSpace r (c + 1) I x :=
