@@ -1096,6 +1096,32 @@ private lemma lieCorrectionZero_riemLowered_basis_value (x : M) (i j ml kl : Fin
         DifferentialGeometry.Geometry.Curvature.chartRiemannTensor (I := I) g₀ x
             ml i j ρ (extChartAt I x x) *
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x x ρ kl := by
+  rw [show Tensor0SSpace.toModel (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)
+      ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ml,
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) kl] =
+    g₀.inner x (DifferentialGeometry.Geometry.Curvature.riemannOp (leviCivitaConnection (I := I) g₀)
+        (hcov := by
+          exact (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x
+      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
+      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
+      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x ml))
+      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x kl) from by
+    rw [show (![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ml,
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) kl] : Fin 4 → E) =
+      fun n => tangentSpaceModelContinuousLinearEquiv (I := I) x
+        ((![DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i,
+          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j,
+          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x ml,
+          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x kl] : Fin 4 → TangentSpace I x) n) from by
+      funext n
+      fin_cases n
+      · exact (DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis (I := I) x i).symm
+      · exact (DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis (I := I) x j).symm
+      · exact (DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis (I := I) x ml).symm
+      · exact (DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis (I := I) x kl).symm]
+    rw [lieCorrectionZeroRiemLoweredFib_toModel]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three]]
   have hchartRiemann := DifferentialGeometry.Geometry.Connection.riemannOp_eq_chartRiemannCLM_apply (I := I) g₀ x
   rw [hchartRiemann]
   rw [DifferentialGeometry.Geometry.Connection.chartRiemannCLM_basis_apply (I := I) g₀ x ml i j]
