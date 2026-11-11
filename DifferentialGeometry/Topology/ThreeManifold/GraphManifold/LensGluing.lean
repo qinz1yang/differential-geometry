@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 public import Mathlib.Data.Int.Star
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -56,15 +57,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
-
-protected theorem mfderiv_congr_point {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] (f : M → M')
-    (y₁ y₂ : M) (h : y₁ = y₂) (w : TangentSpace I y₁) :
-    mfderiv I I' f y₁ w = mfderiv I I' f y₂ w := by
-  subst h
-  rfl
 
 theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     [TopologicalSpace W] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] [IsManifold (𝓡 3) ∞ W]
@@ -140,7 +132,9 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     have e2 := DFunLike.congr_fun (mfderiv_comp q0 hSm' (hρ.comp q0 hj)) v
     have e3 := DFunLike.congr_fun (mfderiv_comp q0 hρ hj) v
     exact (((e1.symm.trans e4).trans e2).trans (congrArg (mfderiv signedCollarModel (𝓡 3) S
-      (seamReflection y0)) e3)).trans (GraphManifold.mfderiv_congr_point S _ _ hρy0 _)
+      (seamReflection y0)) e3)).trans (congrArg (fun L => L (mfderiv signedCollarModel signedCollarModel
+      seamReflection y0 (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v)))
+        (_root_.mfderiv_congr_point (I := signedCollarModel) (I' := 𝓡 3) (f := S) hρy0))
   have hright : ∀ v, D (r' q0) (R v) =
       dS (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v) := by
     intro v
