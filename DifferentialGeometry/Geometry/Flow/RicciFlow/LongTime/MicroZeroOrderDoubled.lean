@@ -116,7 +116,7 @@ theorem micro_zero_order_doubled (Hp : DifferentialGeometry.RicciFlow.LongTime.A
   · calc metricScalarAt s.metric q ≤ D / ρ ^ 2 := hq'
       _ ≤ Q * D / ρ ^ 2 := by
           apply div_le_div_of_nonneg_right _ hρ2.le
-          nlinarith
+          exact le_mul_of_one_le_left hD0.le hQ
   · push Not at hq'
     have hy₀' : y₀ ∈ riemannianBallOf s.metric p (2 * ρ) := by
       change riemannianEDistOf s.metric p y₀ < ENNReal.ofReal (2 * ρ)
@@ -126,9 +126,9 @@ theorem micro_zero_order_doubled (Hp : DifferentialGeometry.RicciFlow.LongTime.A
     have hanti : Hp.parameters.neckRadius s.time ≤ Hp.parameters.neckRadius 0 :=
       Hp.radius_antitone (mem_Ici.mpr le_rfl) (mem_Ici.mpr hs0) hs0
     have hrad : ρ ≤ Hp.parameters.neckRadius s.time := by
-      have := Hp.parameters.neckRadius_pos s.time hs0
+      have hN0 := (Hp.parameters.neckRadius_pos s.time hs0).le
       have hc1 : c ≤ 1 := min_le_left _ _
-      nlinarith
+      exact hρc.trans (mul_le_of_le_one_left hN0 hc1)
     have hρΛ : ρ ≤ Real.sqrt (D / Λk) :=
       hρc.trans ((mul_le_mul_of_nonneg_left hanti hc.le).trans hcr)
     have hΛz : Λk ≤ metricScalarAt s.metric z := by
@@ -145,7 +145,8 @@ theorem micro_zero_order_doubled (Hp : DifferentialGeometry.RicciFlow.LongTime.A
       have h1 : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ (ρ ^ 2)⁻¹ :=
         inv_anti₀ hρ2 (pow_le_pow_left₀ hρ.le hrad 2)
       have h2 : (ρ ^ 2)⁻¹ ≤ D / ρ ^ 2 := by
-        rw [div_eq_mul_inv]; nlinarith [inv_pos.mpr hρ2]
+        rw [div_eq_mul_inv]
+        exact le_mul_of_one_le_left (inv_nonneg.mpr hρ2.le) hD
       exact h1.trans h2
     have hrad4 : 4 * Real.sqrt D / Real.sqrt (metricScalarAt s.metric z) = 4 * ρ := by
       rw [hRz, Real.sqrt_div' _ hρ2.le, Real.sqrt_sq hρ.le]

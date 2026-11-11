@@ -68,11 +68,16 @@ theorem IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
     have hB := hbound t ⟨hat, le_of_not_gt ht⟩ x
     change Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x) ≤ K at hB
     have hNK := (le_max_right (L ^ 2) (K ^ 2)).trans_lt hN
-    nlinarith [Real.sqrt_nonneg (curvatureNormSq G.flow G.flow.base.rm04 t x)]
+    have hNsq : curvatureNormSq G.flow G.flow.base.rm04 t x ≤ K ^ 2 := by
+      calc curvatureNormSq G.flow G.flow.base.rm04 t x
+          = Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x) ^ 2 :=
+            (Real.sq_sqrt hN0).symm
+        _ ≤ K ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hB 2
+    exact (not_le_of_gt hNK) hNsq
   refine ⟨t, ⟨hdb.trans hlate, hts⟩, x, ?_⟩
   change L < Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x)
   have hNL := (le_max_left (L ^ 2) (K ^ 2)).trans_lt hN
-  nlinarith [Real.sqrt_nonneg (curvatureNormSq G.flow G.flow.base.rm04 t x)]
+  exact Real.lt_sqrt_of_sq_lt hNL
 
 theorem exists_closedSlab_or_maximal_incomingSlab
     (P : OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :

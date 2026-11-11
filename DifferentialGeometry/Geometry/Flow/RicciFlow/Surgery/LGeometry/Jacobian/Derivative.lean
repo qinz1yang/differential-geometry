@@ -69,8 +69,7 @@ private theorem hasDerivAt_log_bracket_nonpos {Hd E D src L A v tr : ℝ} (hv : 
     ring
   rw [key]
   refine mul_nonpos_of_nonneg_of_nonpos (by positivity) ?_
-  have : 0 < 2 * v := by positivity
-  nlinarith
+  exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith only [htr])
 
 theorem exists_hasDerivAt_historyReducedJacobianAlong
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
@@ -86,8 +85,9 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
   set κ := H.historyStage T v with hκdef
   have hvd := mem_stageDomain_historyStage (mem_Icc_of_historyLExpDomain Z₀ hv hvw.le)
   have hTh : T - v ^ 2 < H.horizon := by
-    have := (H.le_stageEndTime_of_mem_stageDomain hT).trans (H.stageEndTime_le_horizon last)
-    nlinarith
+    have hTle := (H.le_stageEndTime_of_mem_stageDomain hT).trans (H.stageEndTime_le_horizon last)
+    have hv2 : 0 < v ^ 2 := pow_pos hv 2
+    linarith only [hTle, hv2]
   have hvk := mem_Ioo_of_mem_stageDomain hvd hvF hTh
   have hfκ : first ≤ κ := le_historyStage Z₀ hv hvw.le
   have hκl : κ ≤ last := historyStage_le_last Z₀ hv hvw.le

@@ -109,14 +109,20 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
       metricRicciAt_apply_eq_ricciTensor _ _ _ _
     rw [hSr, hm]
     rw [hm] at hin
-    have hmul := mul_le_mul_of_nonneg_right hPm hin
-    nlinarith
+    have h3 : (3 : ℝ) * Phi (metricScalarAt (H.stageMetric (H.activeStage τI) τ) (f Jτ q)) ≤
+        3 * Phi (9 * K) := by linarith [hPm]
+    have hmul3 := mul_le_mul_of_nonneg_right h3 hin
+    rw [hδdef]
+    linarith only [hmul3, hric]
   have hexp : ∀ τ ∈ Icc t' (s : ℝ), Real.exp (2 * δ * ((s : ℝ) - t')) ≤ L ^ 2 := by
     intro _ _
     rw [hLdef, sq, ← Real.exp_add]
     apply Real.exp_le_exp.2
-    have : (s : ℝ) - t' ≤ θ := by linarith
-    nlinarith
+    have hst : (s : ℝ) - t' ≤ θ := by linarith
+    have h2δ : 0 ≤ 2 * δ := by linarith
+    have hmul : 2 * δ * ((s : ℝ) - t') ≤ 2 * δ * θ :=
+      mul_le_mul_of_nonneg_left hst h2δ
+    linarith only [hmul]
   have hcarr : Icc t' (s : ℝ) ⊆ (RealTimeInterval.closed (a : ℝ) s hat).carrier :=
     fun _ h => ⟨hat'.trans h.1, h.2⟩
   have hregl : Ioo t' (s : ℝ) ⊆ (RealTimeInterval.closed (a : ℝ) s hat).regular :=
@@ -206,7 +212,7 @@ theorem scalar_le_of_twoStep_survival (H : ObservedHistory.{u})
       ENNReal.ofReal ℓ₁ := by
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hx
-  have hrad1 : r + L * ℓ₁ ≤ ρ := by nlinarith [mul_pos hL hℓ₂]
+  have hrad1 : r + L * ℓ₁ ≤ ρ := by linarith only [hrad, mul_pos hL hℓ₂]
   obtain ⟨x', -, hxx', A, hA, -⟩ := H.survives_of_traced_ball σ y hPhi hbound hpinJ haP
     htr hK hℓ₁ hrad1 x₁ hx₁ j.castSucc hjσ tr v hvθ hvσ hdomv x hx'
   have hr : 0 ≤ r := by

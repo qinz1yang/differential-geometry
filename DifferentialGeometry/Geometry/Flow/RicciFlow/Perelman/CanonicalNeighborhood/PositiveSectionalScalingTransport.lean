@@ -132,7 +132,7 @@ theorem secLower_image_of_openPullbackMetric
     ha, hb] at hab
   have hcurv := metricRm04StandardAt_pullback_localDiffeo g V Ω Φ y' a b b a
   dsimp only [Φ] at hcurv
-  erw [PartialDiffeomorph.mfderiv_toOpensDiffeo F (sourceOpen_subset F) y' a,
+  rw [PartialDiffeomorph.mfderiv_toOpensDiffeo F (sourceOpen_subset F) y' a,
     PartialDiffeomorph.mfderiv_toOpensDiffeo F (sourceOpen_subset F) y' b] at hcurv
   change metricRm04StandardAt (openPullbackMetric F Ω (sourceOpen_subset F) g) y' a b b a =
     metricRm04StandardAt g (F y) (mfderiv ThreeSpaceModel ThreeSpaceModel F y a) (mfderiv ThreeSpaceModel ThreeSpaceModel F y b)
@@ -144,7 +144,7 @@ theorem secLower_image_of_openPullbackMetric
     ext i
     fin_cases i <;> rfl
   simp only [metricRm04StandardAt_apply] at hcurv
-  erw [htuple, htuple] at hcurv
+  rw [htuple, htuple] at hcurv
   exact hcurv ▸ hab
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
