@@ -353,8 +353,8 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
       exact ⟨k, rfl⟩
     · rintro ⟨k, rfl⟩
       exact ⟨_, Subgroup.mem_zpowers_iff.mpr ⟨k, rfl⟩, rfl⟩
-  exact nonempty_diffeomorph_of_same_fibres pr.proj pr.isLocalDiffeomorph pr.surjective v hv
-    (cylinderUntwist_surjective hc) hfib
+  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres
+    pr.proj pr.isLocalDiffeomorph pr.surjective v hv (cylinderUntwist_surjective hc) hfib
 
 theorem cyclicCylinderQuotientIsSphereTwoTimesCircle :
     CyclicCylinderQuotientIsSphereTwoTimesCircle.{u} := by

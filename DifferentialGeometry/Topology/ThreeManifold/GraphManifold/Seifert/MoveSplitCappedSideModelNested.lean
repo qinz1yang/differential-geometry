@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.Injective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -183,6 +184,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold (isLocalDiffeomorphAt_of_injective_mfderiv)
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube

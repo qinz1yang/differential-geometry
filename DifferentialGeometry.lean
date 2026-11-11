@@ -24204,6 +24204,7 @@ public import DifferentialGeometry.Topology.Manifold.IntervalReflection
 public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomain
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.Injective
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
@@ -28933,6 +28934,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedF
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ProjectiveSumDihedral
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedImageBall
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedPair
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedQuotient

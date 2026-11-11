@@ -44,6 +44,43 @@ theorem roundedMin_eq_min {ε a b : ℝ} (hε : 0 < ε) (h : ε ≤ |a - b|) :
     roundedMin ε a b = min a b := by
   rw [min_eq_half, roundedMin, Real.smoothAbs.eq_abs_of_le hε h]
 
+theorem roundedMin_mono_left (ε : ℝ) {a a' : ℝ} (b : ℝ) (h : a ≤ a') :
+    roundedMin ε a b ≤ roundedMin ε a' b := by
+  rw [roundedMin, roundedMin]
+  have hl := (Real.smoothAbs.lipschitzWith ε).dist_le_mul (a' - b) (a - b)
+  rw [Real.dist_eq, Real.dist_eq, NNReal.coe_one, one_mul,
+    show a' - b - (a - b) = a' - a by ring, abs_of_nonneg (sub_nonneg.mpr h)] at hl
+  have := (abs_le.mp hl).2
+  linarith
+
+theorem roundedMin_mono_right (ε a : ℝ) {b b' : ℝ} (h : b ≤ b') :
+    roundedMin ε a b ≤ roundedMin ε a b' := by
+  rw [roundedMin, roundedMin]
+  have hl := (Real.smoothAbs.lipschitzWith ε).dist_le_mul (a - b) (a - b')
+  rw [Real.dist_eq, Real.dist_eq, NNReal.coe_one, one_mul,
+    show a - b - (a - b') = b' - b by ring, abs_of_nonneg (sub_nonneg.mpr h)] at hl
+  have := (abs_le.mp hl).1
+  linarith
+
+theorem roundedMin_mono (ε : ℝ) {a a' b b' : ℝ} (ha : a ≤ a') (hb : b ≤ b') :
+    roundedMin ε a b ≤ roundedMin ε a' b' :=
+  (roundedMin_mono_left ε b ha).trans (roundedMin_mono_right ε a' hb)
+
+theorem roundedMin_add_right (ε a b d : ℝ) :
+    roundedMin ε (a + d) (b + d) = roundedMin ε a b + d := by
+  rw [roundedMin, roundedMin, show a + d - (b + d) = a - b by ring]
+  ring
+
+theorem roundedMin_lt_of_lt {ε a a' b b' : ℝ} (ha : a < a') (hb : b < b') :
+    roundedMin ε a b < roundedMin ε a' b' := by
+  let d := min (a' - a) (b' - b)
+  have hd : 0 < d := lt_min (sub_pos.mpr ha) (sub_pos.mpr hb)
+  have h1 : roundedMin ε (a + d) (b + d) ≤ roundedMin ε a' b' :=
+    roundedMin_mono ε (by linarith [min_le_left (a' - a) (b' - b)])
+      (by linarith [min_le_right (a' - a) (b' - b)])
+  rw [roundedMin_add_right] at h1
+  linarith
+
 theorem roundedMin_nonneg_iff {ε a b : ℝ} :
     0 ≤ roundedMin ε a b ↔ Real.smoothAbs ε (a - b) ≤ a + b := by
   rw [roundedMin]

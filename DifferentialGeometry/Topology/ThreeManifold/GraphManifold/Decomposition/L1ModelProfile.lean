@@ -172,44 +172,24 @@ theorem neckRadius_eq_right (hε : 0 < ε) {s τ : ℝ} (h : 1 + τ + ε / 4 ≤
 
 theorem neckRadius_add_diag (ε s τ d : ℝ) :
     neckRadius ε (s + d) (τ + d) = neckRadius ε s τ + d := by
-  rw [neckRadius_def, neckRadius_def, show s + d - (1 + (τ + d)) = s - (1 + τ) by ring]
-  ring
+  rw [neckRadius, neckRadius, show 1 + (τ + d) = (1 + τ) + d by ring]
+  exact roundedMin_add_right (ε / 4) s (1 + τ) d
 
 theorem neckRadius_mono_left (ε : ℝ) {s s' : ℝ} (τ : ℝ) (h : s ≤ s') :
-    neckRadius ε s τ ≤ neckRadius ε s' τ := by
-  rw [neckRadius_def, neckRadius_def]
-  have hl := (Real.smoothAbs.lipschitzWith (ε / 4)).dist_le_mul (s' - (1 + τ)) (s - (1 + τ))
-  rw [Real.dist_eq, Real.dist_eq, NNReal.coe_one, one_mul,
-    show s' - (1 + τ) - (s - (1 + τ)) = s' - s by ring] at hl
-  have h2 : |s' - s| = s' - s := abs_of_nonneg (by linarith)
-  rw [h2] at hl
-  have := (abs_le.mp hl).2
-  linarith
+    neckRadius ε s τ ≤ neckRadius ε s' τ :=
+  roundedMin_mono_left (ε / 4) (1 + τ) h
 
 theorem neckRadius_mono_right (ε s : ℝ) {τ τ' : ℝ} (h : τ ≤ τ') :
-    neckRadius ε s τ ≤ neckRadius ε s τ' := by
-  rw [neckRadius_def, neckRadius_def]
-  have hl := (Real.smoothAbs.lipschitzWith (ε / 4)).dist_le_mul (s - (1 + τ)) (s - (1 + τ'))
-  rw [Real.dist_eq, Real.dist_eq, NNReal.coe_one, one_mul,
-    show s - (1 + τ) - (s - (1 + τ')) = τ' - τ by ring] at hl
-  have h2 : |τ' - τ| = τ' - τ := abs_of_nonneg (by linarith)
-  rw [h2] at hl
-  have := (abs_le.mp hl).1
-  linarith
+    neckRadius ε s τ ≤ neckRadius ε s τ' :=
+  roundedMin_mono_right (ε / 4) s (by linarith : 1 + τ ≤ 1 + τ')
 
 theorem neckRadius_mono (ε : ℝ) {s s' τ τ' : ℝ} (hs : s ≤ s') (hτ : τ ≤ τ') :
     neckRadius ε s τ ≤ neckRadius ε s' τ' :=
-  (neckRadius_mono_left ε τ hs).trans (neckRadius_mono_right ε s' hτ)
+  roundedMin_mono (ε / 4) hs (by linarith : 1 + τ ≤ 1 + τ')
 
 theorem neckRadius_lt_of_lt (ε : ℝ) {s s' τ τ' : ℝ} (hs : s < s') (hτ : τ < τ') :
-    neckRadius ε s τ < neckRadius ε s' τ' := by
-  set d := min (s' - s) (τ' - τ)
-  have hd : 0 < d := lt_min (by linarith) (by linarith)
-  have h1 : neckRadius ε (s + d) (τ + d) ≤ neckRadius ε s' τ' :=
-    neckRadius_mono ε (by linarith [min_le_left (s' - s) (τ' - τ)])
-      (by linarith [min_le_right (s' - s) (τ' - τ)])
-  rw [neckRadius_add_diag] at h1
-  linarith
+    neckRadius ε s τ < neckRadius ε s' τ' :=
+  roundedMin_lt_of_lt hs (by linarith : 1 + τ < 1 + τ')
 
 theorem contDiff_neckRadius (ε : ℝ) :
     ContDiff ℝ ∞ (fun p : ℝ × ℝ => neckRadius ε p.1 p.2) := by
