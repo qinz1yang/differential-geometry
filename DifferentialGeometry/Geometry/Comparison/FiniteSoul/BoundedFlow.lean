@@ -30,7 +30,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 public import DifferentialGeometry.Geometry.TensorField.Defs
 

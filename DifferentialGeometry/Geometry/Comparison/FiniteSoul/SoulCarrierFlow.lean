@@ -7,7 +7,7 @@ public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier

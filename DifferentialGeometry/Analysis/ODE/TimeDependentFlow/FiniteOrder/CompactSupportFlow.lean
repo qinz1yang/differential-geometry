@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

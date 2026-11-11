@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
 import all Mathlib.Algebra.Group.Basic

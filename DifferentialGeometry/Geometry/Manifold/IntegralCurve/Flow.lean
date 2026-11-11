@@ -3,11 +3,17 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
+/-
+Modified by the DifferentialGeometry authors (2026-11-11). Adapted from TauCetiProject/TauCeti commit 680bd1855971,
+original path `TauCeti/Geometry/Manifold/IntegralCurve/Flow.lean`; the license file is
+`DifferentialGeometry/External/TauCeti/LICENSE`. Changes: the module paths, imports and module-system syntax are
+adapted to this library; the mathematics is unchanged.
+-/
 
 module
 
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.SmoothDependence
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.SmoothDependence
 public import Mathlib.Topology.Connected.Clopen
 
 @[expose] public section

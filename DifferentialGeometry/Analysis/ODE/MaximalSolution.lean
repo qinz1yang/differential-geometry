@@ -4,7 +4,7 @@ public import Mathlib.Order.Zorn
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
 public import DifferentialGeometry.Analysis.ODE.Uniqueness
 public import DifferentialGeometry.Topology.Order.Interval
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 

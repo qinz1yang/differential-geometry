@@ -3,6 +3,14 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
+/-
+Modified by the DifferentialGeometry authors (2026-11-11). Adapted from TauCetiProject/TauCeti commit 680bd1855971,
+original path `TauCeti/Geometry/Manifold/IntegralCurve/SmoothDependence.lean`; the license file is
+`DifferentialGeometry/External/TauCeti/LICENSE`. Changes: the local flow near `(x₀, 0)` comes from
+`DifferentialGeometry.Analysis.ODE.exists_contDiffAt_integralCurve_family` instead of Tau Ceti's
+`ODE.exists_contDiffAt_localFlow` (`TauCeti.Analysis.ODE.InitialCondition`), and the module paths, imports and
+module-system syntax are adapted to this library.
+-/
 
 module
 

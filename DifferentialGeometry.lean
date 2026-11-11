@@ -5762,9 +5762,7 @@ public import DifferentialGeometry.External.TauCeti.Analysis.ODE.Regularity
 public import DifferentialGeometry.External.TauCeti.Analysis.ODE.UniformTime
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Basic
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Extension
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
-public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.SmoothDependence
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import DifferentialGeometry.Geometry.Affine.AffineBasisEquiv
@@ -19216,6 +19214,8 @@ public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
 public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.SmoothDependence
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
