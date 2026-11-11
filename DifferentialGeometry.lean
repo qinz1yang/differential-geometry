@@ -716,6 +716,7 @@ public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
 public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
 public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
 public import DifferentialGeometry.Analysis.Calculus.PositiveEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PositiveShrink
@@ -878,6 +879,7 @@ public import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
 public import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
 public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Convergence
@@ -5904,6 +5906,7 @@ public import DifferentialGeometry.Geometry.Boundary.UniformCollar
 public import DifferentialGeometry.Geometry.Boundary.UniformFlow
 public import DifferentialGeometry.Geometry.Boundary.UniformGradientFlow
 public import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
+public import DifferentialGeometry.Geometry.Bundle.BasisFamily
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
@@ -9643,6 +9646,7 @@ public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.Hom
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.Principal
 public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.SelfAdjoint
+public import DifferentialGeometry.Geometry.Connection.ParallelFrame
 public import DifferentialGeometry.Geometry.Connection.ParallelLine
 public import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential

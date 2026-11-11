@@ -5,6 +5,9 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameMetricInverse
+public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
+public import DifferentialGeometry.Geometry.Bundle.BasisFamily
+public import DifferentialGeometry.Geometry.Connection.ParallelFrame
 
 @[expose] public section
 
@@ -221,8 +224,8 @@ theorem component0S_totalNabla_curvatureJetPolynomial
   classical
   set w : TangentSpace I x := basis (slots 0) with hw
   obtain ⟨V, hVx, hVpar, hVsm⟩ :=
-    exists_tangentField_parallel_direction (I := I) n x basis w (S.family.connection t)
-  obtain ⟨basisOf, hbasisOf⟩ := exists_basis_apply_eq_of_frame (I := I) n x basis V hVx
+    DifferentialGeometry.Geometry.Connection.exists_localFrame_parallelAt (I := I) n x basis w (S.family.connection t)
+  obtain ⟨basisOf, hbasisOf⟩ := DifferentialGeometry.VectorBundle.exists_basis_family_eventually_eq_of_frame_at (I := I) n x basis V hVx
     (fun a => (hVsm a).contMDiffAt.of_le (by simp))
   have hbasisOfx : basisOf x = basis := by
     ext a
@@ -367,7 +370,7 @@ theorem component0S_totalNabla_curvatureJetPolynomial
             (fun i => MvPolynomial.C
               (mvfderiv I (fun p => curvatureJetPolynomialValues S N t (basisOf p) i) x w))
             (P (Fin.tail slots))) :=
-          mvfderiv_mvPolynomial_eval (I := I) _ _ hv
+          DifferentialGeometry.Analysis.mvfderiv_mvPolynomial_eval (I := I) _ _ hv
     _ = MvPolynomial.eval (curvatureJetPolynomialValues S N t basis)
           (MvPolynomial.mkDerivation ℝ
             (fun i => MvPolynomial.C

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Data.Set.Prod
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 
 @[expose] public section
 
@@ -13,42 +14,6 @@ open Bundle Filter Set DifferentialGeometry
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Metric
-
-namespace TimeJets
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem derivWithin_time_eq_fderivWithin
-    {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
-    (hJ : UniqueDiffOn ℝ J) (hf : ContDiffOn ℝ ∞ f (J ×ˢ V))
-    {t : ℝ} (ht : t ∈ J) {x : E} (hx : x ∈ V) :
-    derivWithin (fun s => f (s, x)) J t =
-      fderivWithin ℝ f (J ×ˢ V) (t, x) (1, 0) := by
-  have hd := (hf.differentiableOn (by simp) (t, x) ⟨ht, hx⟩).hasFDerivWithinAt
-  have hparam : HasDerivWithinAt (fun s : ℝ => (s, x)) (1, 0) J t :=
-    ((hasDerivAt_id t).prodMk (hasDerivAt_const t x)).hasDerivWithinAt
-  have hmaps : MapsTo (fun s : ℝ => (s, x)) J (J ×ˢ V) := fun _ hs => ⟨hs, hx⟩
-  exact (hd.comp_hasDerivWithinAt t hparam hmaps).derivWithin (hJ t ht)
-
-theorem contDiffOn_iteratedDerivWithin_time
-    {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
-    (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
-    (hf : ContDiffOn ℝ ∞ f (J ×ˢ V)) (k : ℕ) :
-    ContDiffOn ℝ ∞
-      (fun q : ℝ × E => iteratedDerivWithin k (fun s => f (s, q.2)) J q.1)
-      (J ×ˢ V) := by
-  induction k with
-  | zero => simpa only [iteratedDerivWithin_zero] using hf
-  | succ k hk =>
-    have hd := (hk.fderivWithin (hJ.prod hV.uniqueDiffOn) (m := ∞) (by simp)).clm_apply
-      (contDiffOn_const (c := (1, (0 : E))))
-    apply hd.congr
-    rintro ⟨t, x⟩ ⟨ht, hx⟩
-    rw [iteratedDerivWithin_succ]
-    exact derivWithin_time_eq_fderivWithin hJ hk ht hx
-
-end TimeJets
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
@@ -166,7 +131,7 @@ private theorem exists_metric_timeJet_field
   have hpV : extChartAt I p p ∈ V :=
     (extChartAt I p).map_source (mem_extChartAt_source p)
   have hgram := chartGramOnE_joint_contDiffOn (I := I) g (Icc c b) hg p
-  have hjet := TimeJets.contDiffOn_iteratedDerivWithin_time
+  have hjet := DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hcb) hV (hgram (slots 0) (slots 1)) q
   have hmaps : MapsTo (fun y : E => (t, y)) V (Icc c b ×ˢ V) := fun _ hy => ⟨ht, hy⟩
   have hcoord : ContDiffOn ℝ ∞ (fun y => iteratedDerivWithin q

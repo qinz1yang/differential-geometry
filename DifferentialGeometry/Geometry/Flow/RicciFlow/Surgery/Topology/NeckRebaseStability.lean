@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTimeJetConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTimeJetConvergence
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -227,7 +228,7 @@ private theorem metric_time_tower_chart_contDiffOn_closed
     solution_chartGram_contDiffOn_closed S hS hac hcb hslab hreg p
   refine ⟨V, hV, hpV, hVt, ?_⟩
   intro q slots
-  have hjet := Geometry.Metric.TimeJets.contDiffOn_iteratedDerivWithin_time (uniqueDiffOn_Icc hcb) hV
+  have hjet := DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time (uniqueDiffOn_Icc hcb) hV
     (hgram (slots 0) (slots 1)) q
   apply hjet.congr
   rintro ⟨t, z⟩ ⟨ht, hz⟩

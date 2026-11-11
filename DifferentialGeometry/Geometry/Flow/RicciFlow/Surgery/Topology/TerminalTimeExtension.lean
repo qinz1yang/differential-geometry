@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -392,7 +393,7 @@ theorem TerminalLimitMetric.chartGram_timeJets_contDiffOn_closed
     ContDiffOn ℝ ∞ (fun q : ℝ × ThreeSpace => iteratedDerivWithin m
       (fun t => chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j q.2)
       (Icc b s) q.1) (Icc b s ×ˢ (extChartAt ThreeModel p).target) :=
-  Geometry.Metric.TimeJets.contDiffOn_iteratedDerivWithin_time
+  DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hbs) (isOpen_extChartAt_target p)
     (L.chartGram_contDiffOn_closed hab hbs p i j) m
 
