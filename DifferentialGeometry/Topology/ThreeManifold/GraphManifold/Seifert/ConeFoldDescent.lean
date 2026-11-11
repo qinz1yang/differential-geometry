@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.FoldDescent
+public import DifferentialGeometry.Geometry.Metric.FoldDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentBound
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentSurj
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryNormalise

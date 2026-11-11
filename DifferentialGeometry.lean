@@ -19658,6 +19658,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.BilinearTrace
 public import DifferentialGeometry.Geometry.Metric.Bilipschitz
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
 public import DifferentialGeometry.Geometry.Metric.BundleAlternating
 public import DifferentialGeometry.Geometry.Metric.BundleContinuity
@@ -20322,6 +20323,7 @@ public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
 public import DifferentialGeometry.Geometry.Metric.FirstVariation
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
+public import DifferentialGeometry.Geometry.Metric.FoldDescent
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
@@ -20341,6 +20343,7 @@ public import DifferentialGeometry.Geometry.Metric.HalfSpaceExtension
 public import DifferentialGeometry.Geometry.Metric.HausdorffRescaling
 public import DifferentialGeometry.Geometry.Metric.HigherDerivativeReaction
 public import DifferentialGeometry.Geometry.Metric.HomModelNorm
+public import DifferentialGeometry.Geometry.Metric.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
@@ -20496,6 +20499,7 @@ public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Smooth
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Torsor
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Trace
+public import DifferentialGeometry.Geometry.Metric.Packing
 public import DifferentialGeometry.Geometry.Metric.ParallelFlow
 public import DifferentialGeometry.Geometry.Metric.ParameterDerivative
 public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
@@ -20520,6 +20524,7 @@ public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 public import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
 public import DifferentialGeometry.Geometry.Metric.PointPicking
 public import DifferentialGeometry.Geometry.Metric.PointPickingSequence
+public import DifferentialGeometry.Geometry.Metric.PointSelection
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
@@ -24951,6 +24956,7 @@ public import DifferentialGeometry.Topology.MetricSpace.CompactPackingTransport
 public import DifferentialGeometry.Topology.MetricSpace.CompactPathAvoidance
 public import DifferentialGeometry.Topology.MetricSpace.CompactSup
 public import DifferentialGeometry.Topology.MetricSpace.ComparisonAngle
+public import DifferentialGeometry.Topology.MetricSpace.Complete
 public import DifferentialGeometry.Topology.MetricSpace.Completeness
 public import DifferentialGeometry.Topology.MetricSpace.Completion
 public import DifferentialGeometry.Topology.MetricSpace.CompletionTendsto

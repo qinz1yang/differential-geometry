@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.FoldDescent
+public import DifferentialGeometry.Geometry.Metric.FoldDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
