@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 
@@ -101,39 +102,6 @@ noncomputable def matrixCLM
   classical
   simp [matrixCLM, Finset.sum_apply]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-protected theorem contMDiffOn_finsetSum
-    {ι V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
-    {n : WithTop ℕ∞}
-    {t : Set (Real × M)}
-    {s : Finset ι} {f : ι -> Real × M -> V}
-    (hf : forall a, a ∈ s ->
-      ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, V) n (f a) t) :
-    ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, V) n
-      (fun p => s.sum (fun a => f a p)) t := by
-  classical
-  revert hf
-  refine Finset.induction_on s ?base ?step
-  · intro hf
-    simpa using
-      (contMDiffOn_const
-        (I := 𝓘(Real, Real).prod I) (I' := 𝓘(Real, V))
-        (n := n) (s := t) (c := 0))
-  · intro a s ha ih hf
-    have hfa : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, V) n
-        (f a) t := by
-      exact hf a (Finset.mem_insert_self a s)
-    have hsum : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, V) n
-        (fun p => s.sum (fun x => f x p)) t := by
-      exact ih (fun x hx => hf x (Finset.mem_insert_of_mem hx))
-    rw [show (fun p => (insert a s).sum fun x => f x p) =
-        f a + fun p => s.sum fun x => f x p by
-      funext p
-      rw [Finset.sum_insert ha]
-      simp only [Pi.add_apply]]
-    exact hfa.add hsum
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem frameGramCLM_spacetimeSmooth
     [DecidableEq Idx]
@@ -152,9 +120,9 @@ theorem frameGramCLM_spacetimeSmooth
       (D.carrier ×ˢ u) := by
   classical
   unfold frameGramCLM
-  apply RicciFlow.contMDiffOn_finsetSum
+  apply _root_.contMDiffOn_finsetSum
   intro i _hi
-  apply RicciFlow.contMDiffOn_finsetSum
+  apply _root_.contMDiffOn_finsetSum
   intro j _hj
   exact (hreg.frameMetricSpacetimeSmooth i j).smul contMDiffOn_const
 
@@ -508,9 +476,9 @@ theorem coordFrameGramCLM_spacetimeSmooth
       (D.regular ×ˢ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
   classical
   unfold frameGramCLM
-  apply RicciFlow.contMDiffOn_finsetSum
+  apply _root_.contMDiffOn_finsetSum
   intro i _hi
-  apply RicciFlow.contMDiffOn_finsetSum
+  apply _root_.contMDiffOn_finsetSum
   intro j _hj
   exact (coordMetricSmooth (I := I) S hS x0 i j).smul contMDiffOn_const
 

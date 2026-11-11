@@ -85,15 +85,6 @@ noncomputable def uhlenbeckCurvatureOperatorReaction
     let d := (bivectorIndex3 ij.2).1;
     -2 * (B t x a b c d - B t x a b d c + B t x a c b d - B t x a d b c))
 
-omit [CompleteSpace E] [TopologicalSpace M] in
-theorem uhlenbeckCurvatureOperatorReaction_lipschitz
-    (B : FourComp M (Fin 3)) (t : Real) (x : M) :
-    LipschitzWith 0 (fun _ : EuclideanSpace ℝ (Fin 3 × Fin 3) =>
-      uhlenbeckCurvatureOperatorReaction B t x) := by
-  refine LipschitzWith.of_dist_le_mul ?_
-  intro a b
-  simp [uhlenbeckCurvatureOperatorReaction, dist_eq_norm]
-
 omit [CompleteSpace E] in
 theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

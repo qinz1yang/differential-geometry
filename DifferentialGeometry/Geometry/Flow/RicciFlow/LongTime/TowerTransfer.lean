@@ -33,7 +33,8 @@ theorem embed_lift_heq {H K : ObservedHistory.{u}} (E : HistEmb H K)
     (h1 : embIdx E.le first ≤ j') (h2 : j' ≤ embIdx E.le last)
     (z : H.backwardSurvivorDomain first last ordered) :
     HEq (K.backwardSurvivorMap (embIdx E.le first) (embIdx E.le last)
-      (embIdx_le E.le ordered) j' h1 h2 (E.domMap first last ordered z))
+      (let h : embIdx E.le first ≤ embIdx E.le last :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr ordered; h) j' h1 h2 (E.domMap first last ordered z))
       (H.backwardSurvivorMap first last ordered j hj1 hj2 z) := by
   subst hj'
   exact ((E.survivorMap_domMap first last ordered j hj1 hj2 z).symm ▸
@@ -57,7 +58,9 @@ theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((T.history n).backwardSurvivorMap first last ordered
               ((T.history n).activeStage r) hr.1 hr.2 (φ p)) := by
   let E := HistEmb.tower T n N hnN
-  refine ⟨embIdx E.le first, embIdx E.le last, embIdx_le E.le ordered,
+  refine ⟨embIdx E.le first, embIdx E.le last,
+    (let h : embIdx E.le first ≤ embIdx E.le last :=
+      (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr ordered; h),
     fun x => E.domMap first last ordered (φ x), ?_, ?_⟩
   · exact (contMDiff_domMap E first last ordered).comp_contMDiffOn hφ
   · intro r r' hrr hr
@@ -66,9 +69,9 @@ theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
       have hr'' : r' = ⟨r.1, r.2.1, r.2.2.trans E.horizon_le⟩ := Subtype.ext hrr
       rw [hr'', ← h]
     have h1 : embIdx E.le first ≤ (T.history N).activeStage r' := by
-      rw [hact]; exact embIdx_le E.le hr.1
+      rw [hact]; exact (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hr.1
     have h2 : (T.history N).activeStage r' ≤ embIdx E.le last := by
-      rw [hact]; exact embIdx_le E.le hr.2
+      rw [hact]; exact (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hr.2
     exact ⟨⟨h1, h2⟩, fun p =>
       embed_lift_heq E ordered _ hr.1 hr.2 _ hact h1 h2 (φ p)⟩
 

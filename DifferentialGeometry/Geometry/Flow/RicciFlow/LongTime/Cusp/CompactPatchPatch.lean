@@ -29,7 +29,8 @@ def patchDatum (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀) (ι : 
       (Ioo p.a p.b ∩ Ici T₀) (ι ⁻¹' (p.neighborhood : Set Hm.Carrier))
       (embIdx (HistEmb.tower F.observation p.n N hnN).le p.first)
       (embIdx (HistEmb.tower F.observation p.n N hnN).le p.last)
-      (embIdx_le _ p.ordered) := by
+      (let h : embIdx (HistEmb.tower F.observation p.n N hnN).le p.first ≤ embIdx (HistEmb.tower F.observation p.n N hnN).le p.last :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ (HistEmb.tower F.observation p.n N hnN).le)).mpr p.ordered; h) := by
   let E := HistEmb.tower F.observation p.n N hnN
   have hN : ∀ t : ℝ, t ≤ (p.n : ℝ) → t ≤ ((F.observation.history N).horizon) := by
     intro t ht
@@ -55,8 +56,8 @@ def patchDatum (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀) (ι : 
       agrees := ?_ }
   · intro t ht
     rw [← hact t ht]
-    exact ⟨embIdx_le E.le (p.stages (tn t ht) ht.1).1,
-      embIdx_le E.le (p.stages (tn t ht) ht.1).2⟩
+    exact ⟨(Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr (p.stages (tn t ht) ht.1).1,
+      (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr (p.stages (tn t ht) ht.1).2⟩
   · refine (E.domMap p.first p.last p.ordered).continuous.comp_continuousOn ?_
     refine p.smooth.continuousOn.comp (by fun_prop) ?_
     rintro ⟨t, y⟩ ⟨ht, hy⟩
@@ -64,7 +65,9 @@ def patchDatum (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀) (ι : 
   · intro t ht y hy
     have key : ∀ j (e : embIdx E.le ((F.observation.history p.n).activeStage (tn t ht)) = j)
         (h1 : embIdx E.le p.first ≤ j) (h2 : j ≤ embIdx E.le p.last),
-        HEq ((F.observation.history N).backwardSurvivorMap _ _ (embIdx_le _ p.ordered) j h1 h2
+        HEq ((F.observation.history N).backwardSurvivorMap _ _
+          (let h : embIdx E.le p.first ≤ embIdx E.le p.last :=
+            (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr p.ordered; h) j h1 h2
           (E.domMap p.first p.last p.ordered (p.map (t, ι y)))) (f t ht.2 (ι y)) := by
       intro j e
       subst e

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
@@ -39,11 +40,6 @@ theorem blockGraph_apply (φ : ∀ t, ℝ → V t) (a : ℝ) (t : κ) :
     blockGraph φ a t = φ t a :=
   rfl
 
-theorem contDiff_blockGraph {φ : ∀ t, ℝ → V t} {n : WithTop ℕ∞}
-    (hφ : ∀ t, ContDiff ℝ n (φ t)) : ContDiff ℝ n (blockGraph φ) := by
-  have h : ContDiff ℝ n (fun a => fun t => φ t a) := contDiff_pi.2 hφ
-  exact (PiLp.continuousLinearEquiv 2 ℝ V).symm.contDiff.comp h
-
 omit [Fintype κ] in
 theorem fderiv_blockGraph_apply [Finite κ] {φ : ∀ t, ℝ → V t} (hφ : ∀ t, Differentiable ℝ (φ t))
     (a x : ℝ) (t : κ) :
@@ -69,7 +65,7 @@ theorem blockGraph_bounds {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff ℝ 2
   have hcomp2 : ∀ (x y : ℝ) (t : κ),
       fderiv ℝ (fderiv ℝ (blockGraph φ)) a x y t = fderiv ℝ (fderiv ℝ (φ t)) a x y := by
     intro x y t
-    have hΦ : ContDiff ℝ 2 (blockGraph φ) := contDiff_blockGraph hφ
+    have hΦ : ContDiff ℝ 2 (blockGraph φ) := contDiff_piLp' 2 hφ
     have hDΦ : Differentiable ℝ (fderiv ℝ (blockGraph φ)) :=
       ((contDiff_succ_iff_fderiv (n := 1)).mp hΦ).2.2.differentiable (by norm_num)
     let π : PiLp 2 V →L[ℝ] V t := PiLp.proj 2 V t
@@ -341,7 +337,7 @@ theorem contDiff_egpModelGraph
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : X)
     (sgn c : GlobalBlockIndex L Z → ℝ) : ContDiff ℝ ∞ (egpModelGraph L Z i sgn c) :=
-  contDiff_blockGraph (contDiff_egpModelComponent L Z i sgn c)
+  contDiff_piLp' 2 (contDiff_egpModelComponent L Z i sgn c)
 
 theorem egpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)

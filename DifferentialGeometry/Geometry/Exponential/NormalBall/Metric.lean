@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
@@ -69,18 +70,11 @@ noncomputable def ballDiffeo {p : M}
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
-theorem ballSigma {p : M}
-    (c : NormalBallChart (I := I) p) :
-    SigmaCompactSpace c.ball := by
-  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
-  infer_instance
-
-omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-    [T2Space (TangentBundle I M)] in
 theorem imageSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.image := by
-  let : SigmaCompactSpace c.ball := c.ballSigma
+  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   apply isSigmaCompact_univ_iff.mp
   have hrange : Set.range (c.ballDiffeo : c.ball → c.image) = Set.univ :=
     Set.range_eq_univ.mpr c.ballDiffeo.surjective
@@ -154,7 +148,8 @@ private theorem ballDiffeo_mfd {p : M}
 noncomputable def localMetric (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) c.ball := by
-  letI : SigmaCompactSpace c.ball := c.ballSigma
+  letI : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  letI : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   letI : SigmaCompactSpace c.image := c.imageSigma
   exact Diffeomorph.pullbackMetricCross
     (g.restrictOpen (I := I) c.image) c.ballDiffeo
@@ -168,7 +163,8 @@ theorem localMetric_inner (g : SmoothRiemannianMetric I M) {p : M}
         ((tangentSpaceModelContinuousLinearEquiv
           (I := modelWithCornersSelf Real E) z).symm w) =
       c.metric g z v w := by
-  let : SigmaCompactSpace c.ball := c.ballSigma
+  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   let : SigmaCompactSpace c.image := c.imageSigma
   rw [localMetric, Diffeomorph.pullbackMetricCross_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
@@ -236,7 +232,8 @@ noncomputable def flatMetric :
 noncomputable def totalMetric (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) E := by
-  letI : SigmaCompactSpace c.ball := c.ballSigma
+  letI : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  letI : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   exact (flatMetric (E := E)).bumpExtendOpen c.ball (c.localMetric g)
     (c.cut : E → Real) c.cut_smooth c.cut_range c.cut_support
 
@@ -250,7 +247,8 @@ theorem totalMetric_inner (g : SmoothRiemannianMetric I M) {p : M}
         ((tangentSpaceModelContinuousLinearEquiv
           (I := modelWithCornersSelf Real E) z).symm w) =
       c.metric g z v w := by
-  let : SigmaCompactSpace c.ball := c.ballSigma
+  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   let : SigmaCompactSpace c.image := c.imageSigma
   have hsub := c.inner_subset
   calc

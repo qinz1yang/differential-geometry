@@ -159,7 +159,7 @@ theorem contDiff_edgeModelGraph
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (sgn c : BlockTag L Z → ℝ) : ContDiff ℝ ∞ (edgeModelGraph L Z i sgn c) :=
-  contDiff_blockGraph (contDiff_edgeModelComponent L Z i sgn c)
+  contDiff_piLp' 2 (contDiff_edgeModelComponent L Z i sgn c)
 
 theorem edgeModelGraph_own_block
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

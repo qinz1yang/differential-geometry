@@ -103,7 +103,8 @@ def patchSmoothDatumC (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
       (p.neighborhood : Set Hm.Carrier)
       (embIdx (HistEmb.tower F.observation p.n N hnN).le p.first)
       (embIdx (HistEmb.tower F.observation p.n N hnN).le p.last)
-      (embIdx_le _ p.ordered) where
+      (let h : embIdx (HistEmb.tower F.observation p.n N hnN).le p.first ≤ embIdx (HistEmb.tower F.observation p.n N hnN).le p.last :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ (HistEmb.tower F.observation p.n N hnN).le)).mpr p.ordered; h) where
   toLocalDatum :=
     (patchDatum p (ContinuousMap.id Hm.Carrier) N hnN).mono
       (fun t ht => ht) (fun y hy => hy)

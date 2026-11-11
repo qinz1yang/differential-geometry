@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Order.Fin.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 
 @[expose] public section
@@ -18,11 +19,6 @@ universe u
 def embIdx {H K : ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eventCount)
     (j : Fin (H.eventCount + 1)) : Fin (K.eventCount + 1) :=
   Fin.castLE (Nat.succ_le_succ hHK) j
-
-theorem embIdx_le {H K : ObservedHistory.{u}} (hHK : H.eventCount ≤ K.eventCount)
-    {a b : Fin (H.eventCount + 1)} (h : a ≤ b) : embIdx hHK a ≤ embIdx hHK b := by
-  rw [Fin.le_iff_val_le_val] at h ⊢
-  exact h
 
 structure HistEmb (H K : ObservedHistory.{u}) : Prop where
   le : H.eventCount ≤ K.eventCount
@@ -50,7 +46,8 @@ def preIdx {last : Fin (H.eventCount + 1)} (j' : Fin (K.eventCount + 1))
 def traceMap {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x) :
     BackwardPointTrace K (embIdx E.le first) (embIdx E.le last)
-      (embIdx_le E.le hle) (E.cst last x) where
+      (let h : embIdx E.le first ≤ embIdx E.le last :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hle; h) (E.cst last x) where
   point j' hf hl :=
     E.cst (E.preIdx j' hl)
       (A.point (E.preIdx j' hl) (by
@@ -69,7 +66,8 @@ def traceMap {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
 def domMap (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
     C(H.backwardSurvivorDomain first last hle,
       K.backwardSurvivorDomain (embIdx E.le first) (embIdx E.le last)
-        (embIdx_le E.le hle)) :=
+        (let h : embIdx E.le first ≤ embIdx E.le last :=
+          (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hle; h)) :=
   ⟨fun z => ⟨E.cst last z.val, ⟨E.traceMap (Classical.choice z.property)⟩⟩,
     Continuous.subtype_mk ((E.cst last).continuous.comp continuous_subtype_val) _⟩
 
@@ -81,8 +79,13 @@ theorem survivorMap_domMap (first last : Fin (H.eventCount + 1)) (hle : first �
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last)
     (z : H.backwardSurvivorDomain first last hle) :
     K.backwardSurvivorMap (embIdx E.le first) (embIdx E.le last)
-      (embIdx_le E.le hle) (embIdx E.le j) (embIdx_le E.le hj)
-      (embIdx_le E.le hl) (E.domMap first last hle z) =
+      (let h : embIdx E.le first ≤ embIdx E.le last :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hle; h)
+      (embIdx E.le j)
+      (let h : embIdx E.le first ≤ embIdx E.le j :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hj; h)
+      (let h : embIdx E.le j ≤ embIdx E.le last :=
+        (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr hl; h) (E.domMap first last hle z) =
     E.cst j (H.backwardSurvivorMap first last hle j hj hl z) := by
   rw [K.backwardSurvivorMap_eq_point _ _ _ _ _ _ _ (E.traceMap (Classical.choice z.property)),
     H.backwardSurvivorMap_eq_point _ _ _ _ _ _ _ (Classical.choice z.property)]

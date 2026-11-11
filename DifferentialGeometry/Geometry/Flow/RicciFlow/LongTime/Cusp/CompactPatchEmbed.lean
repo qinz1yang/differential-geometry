@@ -97,6 +97,6 @@ theorem HistEmb.activeStage {H K : ObservedHistory.{u}} (E : HistEmb H K)
       have : H.time k0 ≤ t.1 := by rw [E.time_eq k0, hk0]; exact hk
       have := H.le_activeStage t k0 this
       rw [← hk0]
-      exact embIdx_le E.le this
+      exact (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr this
 
 end DifferentialGeometry.RicciFlow.LongTime
