@@ -195,10 +195,10 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
           rw [UniversalCover.normSq0S_metricRm04At_liftedMetric, hp]
         _ = normSq0S (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP p 4
             (metricRm04At (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP p) :=
-          (metricRmNormSq_pullbackCross
+          (DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross
             (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Psi p).symm
         _ = normSq0S (I := 𝓡 2) hScaled p.1 4 (metricRm04At (I := 𝓡 2) hScaled p.1) :=
-          metricRmNormSq_product_real_of_inner_eq hScaled gP hprod p.1 p.2
+          metricRmNormSq_prod_real hScaled gP hprod p.1 p.2
         _ = (z ^ 2)⁻¹ ^ 2 * normSq0S (I := 𝓡 2) h p.1 4
             (metricRm04At (I := 𝓡 2) h p.1) := ancientCylinder_sphere_norm_scale h (z ^ 2) hzsq p.1
         _ ≤ (z ^ 2)⁻¹ ^ 2 * K := mul_le_mul_of_nonneg_left (hnorm p.1) (sq_nonneg _)

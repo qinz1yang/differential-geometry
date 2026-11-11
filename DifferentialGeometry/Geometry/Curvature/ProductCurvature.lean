@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -86,10 +86,10 @@ private theorem surfaceProduct_curvature_fst
     exact Prod.eta (v a)
   exact (congrArg (fun w : Fin 4 → TangentSpace (I.prod 𝓘(ℝ, ℝ)) (y, s) =>
     metricRm04At (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s) w) hpair).symm.trans
-    (metricRm04At_product_real_of_inner_eq h gP hproduct y s
+    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRm04At_product_real_of_inner_eq h gP hproduct y s
       (fun a => (v a).1) (fun a => (v a).2))
 
-theorem metricRmNormSq_product_real_of_inner_eq
+theorem metricRmNormSq_prod_real
     (h : SmoothRiemannianMetric I M)
     (gP : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (hproduct : ∀ (y : M) (s : ℝ) (v w : TangentSpace I y) (a c : ℝ),
@@ -147,7 +147,7 @@ theorem metricRmNormSq_product_real_of_inner_eq
     rw [hcomp, component0S_apply]
     simp only [e, bP, surfaceProduct_basis_inl]
 
-theorem metricAlgebraicCurvatureTensorAt_product_real_mem_operatorCone_iff
+theorem metricAlgebraicCurvatureTensorAt_prod_real_mem_operatorCone_iff
     (h : SmoothRiemannianMetric I M)
     (gP : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (hproduct : ∀ (y : M) (s : ℝ) (v w : TangentSpace I y) (a c : ℝ),
@@ -184,6 +184,6 @@ theorem metricAlgebraicCurvatureTensorAt_product_real_mem_operatorCone_iff
     have ht := hh n c (fun i => (v i).1) (fun i => (w i).1)
     with_unfolding_all simpa only [hRm] using ht
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

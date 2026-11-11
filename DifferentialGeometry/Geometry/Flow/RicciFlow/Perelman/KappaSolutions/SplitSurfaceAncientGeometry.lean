@@ -102,7 +102,7 @@ theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
   have hsurface : metricAlgebraicCurvatureTensorAt (I := 𝓡 2)
       (G.S.family.metric t) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 2) :=
-    (metricAlgebraicCurvatureTensorAt_product_real_mem_operatorCone_iff
+    (metricAlgebraicCurvatureTensorAt_prod_real_mem_operatorCone_iff
       (G.S.family.metric t) gP hP y 0).mp hcross
   intro n c v w
   have htest :=
@@ -122,8 +122,8 @@ theorem splitSurface_rmNormSq_eq
     exact (Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Phi
       (q, s) (a, c) (b, d)).trans (hproduct t ht q s a b c d)
-  have hp := metricRmNormSq_product_real_of_inner_eq (G.S.family.metric t) gP hP y 0
-  have hc := metricRmNormSq_pullbackCross
+  have hp := metricRmNormSq_prod_real (G.S.family.metric t) gP hP y 0
+  have hc := DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross
     (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Phi (y, 0)
   have hl := UniversalCover.normSq0S_metricRm04At_liftedMetric
     (F.S.family.metric t) (Phi (y, 0))

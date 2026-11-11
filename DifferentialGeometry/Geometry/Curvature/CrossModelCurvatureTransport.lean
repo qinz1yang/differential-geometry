@@ -7,9 +7,8 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Curvat
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -63,6 +62,29 @@ theorem metricRmNormSq_pullbackCross [SigmaCompactSpace M]
     (metricRm04At (I := J) g (Phi x))
     (metricRm04_pullbackCross_apply_slots g Phi x)
 
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
+open scoped Manifold ContDiff BigOperators
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [CompleteSpace F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+  [T2Space N]
+
+private local instance crossModelCurvatureSourceC1 : IsManifold I 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 section CurvatureOperator
 
 private local instance crossModelCurvatureSourceC2 : IsManifold I 2 M :=
@@ -71,14 +93,30 @@ private local instance crossModelCurvatureSourceC2 : IsManifold I 2 M :=
 private local instance crossModelCurvatureSourceC3 : IsManifold I 3 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
+private local instance crossModelCurvatureTargetC1 : IsManifold J 1 N :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance crossModelCurvatureTargetC2 : IsManifold J 2 N :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance crossModelCurvatureTargetC3 : IsManifold J 3 N :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 theorem metricCurvatureOperatorNonnegative_pullbackCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
     (hR : metricAlgebraicCurvatureTensorAt (I := J) g (Phi x) ∈
       algebraicCurvatureOperatorNonnegativeCone (I := J)) :
     metricAlgebraicCurvatureTensorAt (I := I)
         (Diffeomorph.pullbackMetricCross g Phi) x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := I) :=
-  (metricAlgebraicCurvatureTensorAt_pullbackMetricCross_mem_nonnegativeCone_iff g Phi x).mpr hR
+      algebraicCurvatureOperatorNonnegativeCone (I := I) := by
+  rw [metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff]
+  intro n c v w
+  have hR' :=
+    (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
+      (I := J) (M := N) g (Phi x)).mp hR n c
+        (fun i => mfderiv I J (Phi : M → N) x (v i))
+        (fun i => mfderiv I J (Phi : M → N) x (w i))
+  simpa only [metricRm04Standard_pullbackCross] using hR'
 
 end CurvatureOperator
 

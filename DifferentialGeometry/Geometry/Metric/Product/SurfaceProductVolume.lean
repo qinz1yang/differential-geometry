@@ -47,6 +47,14 @@ theorem measure_cast_apply {X : Type*}
   cases hm
   rfl
 
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open MeasureTheory Set
+open DifferentialGeometry.Integral.Measure
+open scoped Manifold ContDiff ENNReal
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -56,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance surfaceProductVolumeMeasurable : MeasurableSpace M := borel M
 private local instance surfaceProductVolumeBorel : BorelSpace M := ⟨rfl⟩
 
-theorem surfaceProduct_ball_volume_le
+theorem volume_prod_ball_le
     (h : SmoothRiemannianMetric I M)
     (gP : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (hprod : ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p),
@@ -77,16 +85,33 @@ theorem surfaceProduct_ball_volume_le
         riemannianVolumeMeasure (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) gP
           ({z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} ×ˢ
             Set.Ioo (-r) r) :=
-      measure_mono (surfaceProduct_ball_subset h gP hprod y r hr)
+      measure_mono (DifferentialGeometry.Geometry.Metric.prod_ball_subset h gP hprod y r hr)
     _ = riemannianVolumeMeasure (I := I) (M := M) h
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} *
         (volume : Measure ℝ) (Set.Ioo (-r) r) := by
-      rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
-        measure_cast_apply (BorelSpace.measurable_eq (α := M × ℝ)),
+      rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
+        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.measure_cast_apply (BorelSpace.measurable_eq (α := M × ℝ)),
         Measure.prod_prod]
     _ = ENNReal.ofReal (2 * r) * riemannianVolumeMeasure (I := I) (M := M) h
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} := by
       rw [Real.volume_Ioo, sub_neg_eq_add, ← two_mul, mul_comm]
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open MeasureTheory Set
+open DifferentialGeometry.Integral.Measure
+open scoped Manifold ContDiff ENNReal
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+private local instance volumeProdBallMeasurable : MeasurableSpace M := borel M
+private local instance volumeProdBallBorel : BorelSpace M := ⟨rfl⟩
 
 theorem surfaceProduct_half_noncollapse_of_volume_lower
     (h : SmoothRiemannianMetric I M)
@@ -119,7 +144,7 @@ theorem surfaceProduct_half_noncollapse_of_volume_lower
       rw [ENNReal.ofReal_mul hkappa, ENNReal.ofReal_pow hr.le]
     _ ≤ ENNReal.ofReal (2 * r) * riemannianVolumeMeasure (I := I) (M := M) h
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} :=
-      hlower.trans (surfaceProduct_ball_volume_le h gP hprod y r hr)
+      hlower.trans (DifferentialGeometry.Geometry.Metric.volume_prod_ball_le h gP hprod y r hr)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

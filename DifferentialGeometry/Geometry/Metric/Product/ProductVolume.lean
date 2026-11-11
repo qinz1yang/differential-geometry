@@ -57,7 +57,7 @@ theorem surfaceProduct_tensor_half_noncollapsed
   have hproduct (w : M) (s : ℝ) (v u : TangentSpace I w) (a c : ℝ) :
       gP.inner (w, s) (v, a) (u, c) = h.inner w v u + a * c :=
     hprod (w, s) (v, a) (u, c)
-  have hnorm := metricRmNormSq_product_real_of_inner_eq h gP hproduct z.1 z.2
+  have hnorm := metricRmNormSq_prod_real h gP hproduct z.1 z.2
   rw [hnorm]
   exact hcurvature z.1 hbase
 

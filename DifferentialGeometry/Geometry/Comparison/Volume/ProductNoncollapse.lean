@@ -111,7 +111,7 @@ private theorem noncollapsed_pullbackMetricCross_geometry
       intro z hz
       rw [← hball] at hz
       obtain ⟨w, hw, rfl⟩ := hz
-      simpa only [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRmNormSq_pullbackCross]
+      simpa only [DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross]
         using hcurvature w hw
     _ = riemannianVolumeMeasure (I := J) (M := X)
         (Diffeomorph.pullbackMetricCross g Phi)

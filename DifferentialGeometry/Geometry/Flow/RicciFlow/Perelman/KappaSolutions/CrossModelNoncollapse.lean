@@ -59,7 +59,7 @@ theorem tensor_noncollapsed_pullbackMetricCross
   intro y hy
   rw [← image_riemannianBallOf_pullbackMetricCross g Phi x r] at hy
   obtain ⟨z, hz, rfl⟩ := hy
-  simpa only [metricRmNormSq_pullbackCross] using hcurvature z hz
+  simpa only [DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross] using hcurvature z hz
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
