@@ -19510,6 +19510,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomi
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
@@ -20479,6 +20480,7 @@ public import DifferentialGeometry.Geometry.Metric.MarkedSmoothedWitness
 public import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
 public import DifferentialGeometry.Geometry.Metric.MatrixHarnack
+public import DifferentialGeometry.Geometry.Metric.Measure.ChartSource
 public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.MetricAgreement
 public import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
@@ -20569,6 +20571,7 @@ public import DifferentialGeometry.Geometry.Metric.Product.ProductBall
 public import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DeckGroup
+public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DevelopingMap
 public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.UniversalCover
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinder
@@ -20693,6 +20696,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChowLuYang
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactAnisotropy
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactRankReduction
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonal
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalProjectiveSlice
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
@@ -21483,6 +21487,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Width.Initial
 public import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
 public import DifferentialGeometry.Geometry.MinimalSurface.Width.MetricContinuity
 public import DifferentialGeometry.Geometry.MinimalSurface.Width.SmoothRepresentatives
+public import DifferentialGeometry.Geometry.ModelGeometry.RadialProfile
 public import DifferentialGeometry.Geometry.Neck.AxialSubmersion
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.BoundaryAtlas

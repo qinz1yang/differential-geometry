@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
+public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 
 @[expose] public section
 

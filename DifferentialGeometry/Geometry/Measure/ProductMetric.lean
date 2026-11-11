@@ -13,6 +13,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ProductModel
 public import DifferentialGeometry.Geometry.Measure.Product
 public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+public import DifferentialGeometry.Geometry.Metric.Measure.ChartSource
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -469,14 +470,14 @@ theorem riemannianVolumeMeasure_prod
     have hsfQ₂ : SFinite (chartLocalMeasure (I := J) k α.2) := by
       rw [chartLocalMeasure_def]
       infer_instance
-    rw [RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrict_chartSource
+    rw [DifferentialGeometry.Geometry.Metric.riemannianVolumeMeasure_restrict_chartSource
         (I := I.prod J) (h.prod k) α,
       RicciFlow.Perelman.KappaSolutions.cast_measure_restrict (productBorelEq (M := M) (N := N) J)
         ((riemannianVolumeMeasure (I := I) (M := M) h).prod (riemannianVolumeMeasure (I := J) (M := N) k))
         (chartAt (ModelProd H H₂) α).source,
       hU, ← Measure.prod_restrict,
-      RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrict_chartSource (I := I) h α.1,
-      RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrict_chartSource (I := J) k α.2,
+      DifferentialGeometry.Geometry.Metric.riemannianVolumeMeasure_restrict_chartSource (I := I) h α.1,
+      DifferentialGeometry.Geometry.Metric.riemannianVolumeMeasure_restrict_chartSource (I := J) k α.2,
       Measure.prod_restrict,
       ← RicciFlow.Perelman.KappaSolutions.cast_measure_restrict (productBorelEq (M := M) (N := N) J)
         ((chartLocalMeasure (I := I) h α.1).prod

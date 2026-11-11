@@ -6,7 +6,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighb
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_diagonal_slab_ball_sandwich_and_depth_with_margin)
+open DifferentialGeometry.Geometry.Metric (exists_diagonal_quotient_ball_slab_sandwich)
 
 set_option autoImplicit false
 
@@ -53,7 +53,7 @@ theorem exists_localCap_diagonal_shrinking_model
           (d (cylinderDiagonalQuotientMap p)) y := by
   have hstatic := pullbackMetric_diagonal_at_zero S d hmetric
   obtain ⟨L, hpL, hmargin, hsandwich⟩ :=
-    exists_diagonal_slab_ball_sandwich_and_depth_with_margin (S.base.metric 0) d hstatic p
+    exists_diagonal_quotient_ball_slab_sandwich (S.base.metric 0) d hstatic p
       (max H eps⁻¹)
   have hLeps : eps⁻¹ < L := by
     have hbig : eps⁻¹ ≤ max 10000 (max H eps⁻¹) := (le_max_right _ _).trans (le_max_right _ _)
