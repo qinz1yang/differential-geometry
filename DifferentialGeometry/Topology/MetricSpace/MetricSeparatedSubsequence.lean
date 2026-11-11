@@ -11,9 +11,9 @@ set_option autoImplicit false
 open Filter Set
 open scoped _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology
 
-theorem exists_metric_separated_subsequence
+theorem exists_strictMono_pairwise_dist_gt
     {X : Type*} [MetricSpace X] {x : ℕ → X} (p : X)
     (hescape : Tendsto (fun i => dist p (x i)) atTop atTop)
     (R : ℝ) (hR : 0 < R) :
@@ -47,6 +47,10 @@ theorem exists_metric_separated_subsequence
   have htriangle := dist_triangle p (x (phi i)) (x (phi j))
   linarith
 
+end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 theorem exists_disjoint_closedBall_subsequence
     {X : Type*} [MetricSpace X] {x : ℕ → X} (p : X)
     (hescape : Tendsto (fun i => dist p (x i)) atTop atTop)
@@ -54,7 +58,8 @@ theorem exists_disjoint_closedBall_subsequence
     ∃ phi : ℕ → ℕ, StrictMono phi ∧
       Pairwise (fun i j : ℕ => Disjoint (Metric.closedBall (x (phi i)) r)
         (Metric.closedBall (x (phi j)) r)) := by
-  obtain ⟨phi, hphi, hsep⟩ := exists_metric_separated_subsequence p hescape (2 * r) (by positivity)
+  obtain ⟨phi, hphi, hsep⟩ :=
+    DifferentialGeometry.Topology.exists_strictMono_pairwise_dist_gt p hescape (2 * r) (by positivity)
   refine ⟨phi, hphi, ?_⟩
   intro i j hij
   have hfar : 2 * r < dist (x (phi i)) (x (phi j)) := by

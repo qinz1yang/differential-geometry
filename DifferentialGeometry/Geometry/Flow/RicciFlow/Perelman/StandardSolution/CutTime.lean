@@ -124,28 +124,6 @@ private theorem lInjDomain_meas_of_down
   intro q
   exact hslice (q.1 : ℝ) ((le_max_right tau 0).trans_lt q.2)
 
-private theorem lCutTime_measurable_of_inj
-    (S : SolutionOn (I := I) (M := M) D)
-    (T : ℝ) (x : M)
-    (hinj : ∀ tau : ℝ,
-      MeasurableSet (lInjDomain S T x tau)) :
-    Measurable (lCutTime S T x) := by
-  apply measurable_of_Ioi (f := lCutTime S T x)
-  intro a
-  by_cases ha : a = (∞ : ℝ≥0∞)
-  · subst a
-    simpa only [Ioi_top, preimage_empty] using
-      (MeasurableSet.empty : MeasurableSet (∅ : Set E))
-  · have heq :
-        (lCutTime S T x) ⁻¹' Ioi a =
-          lInjDomain S T x a.toReal := by
-      ext Z
-      change a < lCutTime S T x Z ↔ _
-      simpa only [ENNReal.ofReal_toReal ha] using
-        (ofReal_lt_lCutTime_iff S T x a.toReal Z)
-    rw [heq]
-    exact hinj a.toReal
-
 end Measurable
 
 private theorem downward_minimality_of_regular_slab_bounds
@@ -203,6 +181,19 @@ theorem measurable_lCutTime_of_rm
         normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K) :
     @Measurable E ℝ≥0∞ (borel E) (borel ℝ≥0∞) (lCutTime S T x) := by
   let : MeasurableSpace E := borel E
-  exact lCutTime_measurable_of_inj S T x
-    (measurableSet_lInjDomain_of_rm S hS T x hRm)
+  apply measurable_of_Ioi (f := lCutTime S T x)
+  intro a
+  by_cases ha : a = (∞ : ℝ≥0∞)
+  · subst a
+    simpa only [Ioi_top, preimage_empty] using
+      (MeasurableSet.empty : MeasurableSet (∅ : Set E))
+  · have heq :
+        (lCutTime S T x) ⁻¹' Ioi a =
+          lInjDomain S T x a.toReal := by
+      ext Z
+      change a < lCutTime S T x Z ↔ _
+      simpa only [ENNReal.ofReal_toReal ha] using
+        (ofReal_lt_lCutTime_iff S T x a.toReal Z)
+    rw [heq]
+    exact measurableSet_lInjDomain_of_rm S hS T x hRm a.toReal
 end DifferentialGeometry.RicciFlow

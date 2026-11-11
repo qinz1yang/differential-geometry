@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevel
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
 public import DifferentialGeometry.Topology.Embedding.CrossModelLinear
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
