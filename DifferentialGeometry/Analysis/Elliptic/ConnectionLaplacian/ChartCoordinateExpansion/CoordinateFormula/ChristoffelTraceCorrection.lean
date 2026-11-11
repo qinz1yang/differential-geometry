@@ -146,7 +146,6 @@ theorem rawConnLap_chartα_minus_invGramPrincipalSum_eq_christoffelTrace
     rw [hΨ_def, tensorHessianBilinAt_apply (I := I) g r s
       (fun z : M => T₀.toSection z) hT_total (hChartBasis_mdiff k) (hChartBasis_mdiff l)]
     rw [hproj_apply, ContinuousLinearMap.map_sub, ContinuousLinearMap.map_sub]
-    rfl
   set A : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun k l =>
       chartInvGramMatrix (I := I) g α b k l *

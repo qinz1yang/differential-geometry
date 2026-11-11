@@ -137,7 +137,6 @@ private theorem chartPushedRaw_eqOn_covDerivComponentEuclid_uniform
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
     rw [tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
   rw [hCovDerivAt]
   exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
     (I := I) (M := M) g r s T₀ α k (b := b) hb_good

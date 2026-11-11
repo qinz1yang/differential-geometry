@@ -47,7 +47,6 @@ theorem eq_inner [BoundarylessManifold I M]
     CovariantDerivative.riemannCurvature04At_apply_const,
     DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (cov := leviCivitaConnection (I := I) g) (hcov := hcov)]
-  rfl
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

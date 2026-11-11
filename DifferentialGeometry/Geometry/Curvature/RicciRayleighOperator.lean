@@ -160,7 +160,6 @@ theorem two_mul_leastUpperRicciAt_mul_inner_le_ricciTensor
       metricRm04StandardAt g x (B i) v v (B i) =
         g.inner x (riemannOp (leviCivitaConnection g) x (B i) v v) (B i) := by
     rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp, g.symm]
-    rfl
   rw [Finset.sum_congr rfl (fun i _ => hcurv i), ← htrace] at hsum
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := finrank_euclideanSpace_fin
   rw [hdim] at hsum
