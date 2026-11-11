@@ -24047,6 +24047,7 @@ public import DifferentialGeometry.Topology.Manifold.CurveExtension
 public import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 public import DifferentialGeometry.Topology.Manifold.CurveSplice
 public import DifferentialGeometry.Topology.Manifold.CurveTransversality
+public import DifferentialGeometry.Topology.Manifold.Cutoff
 public import DifferentialGeometry.Topology.Manifold.Cutoff.Finite
 public import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
 public import DifferentialGeometry.Topology.Manifold.CylinderAnnulus

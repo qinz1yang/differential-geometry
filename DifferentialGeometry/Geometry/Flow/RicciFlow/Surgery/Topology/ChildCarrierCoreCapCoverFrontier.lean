@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreComponentRetraction
+public import DifferentialGeometry.Topology.Manifold.InteriorImage
 
 @[expose] public section
 
@@ -10,24 +11,6 @@ noncomputable section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff ContinuousMap unitInterval
-
-namespace DifferentialGeometry.Topology.Manifold
-
-theorem isOpen_image_of_isImmersion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I' : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I' ∞ M]
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
-    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ E' G}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
-    {f : M → N} (hf : IsImmersion I' J ∞ f)
-    (hdim : Module.finrank ℝ E = Module.finrank ℝ E')
-    {W : Set M} (hW : IsOpen W) (hWi : W ⊆ I'.interior M) : IsOpen (f '' W) := by
-  rw [isOpen_iff_mem_nhds]
-  rintro y ⟨x, hxW, rfl⟩
-  exact immersion_image_mem_nhds (hf.isImmersionAt x) hdim (hWi hxW) (hW.mem_nhds hxW)
-
-end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

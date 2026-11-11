@@ -65,7 +65,8 @@ theorem exists_oriented_subsequence_with_canonical_domains
           PreservesTangentOrientationAt O (o ((f ∘ σ) i))
             ((F.compSubseq σ hσ).partialDiffeomorph i) y hg := by
   obtain ⟨σ, hσ, O, hO⟩ :=
-    exists_subsequence_preserves_tangentOrientation F (fun i => (hconn i).isPreconnected) o
+    DifferentialGeometry.Topology.Manifold.exists_subsequence_preserves_tangentOrientation
+      F (fun i => (hconn i).isPreconnected) o
   refine ⟨σ, hσ, O, hf.comp hσ, ?_, ?_, fun i => hcompact (σ i),
     fun i => hconn (σ i), ?_, hO⟩
   · intro k

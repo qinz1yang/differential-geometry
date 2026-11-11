@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 
 @[expose] public section
 
@@ -47,16 +48,42 @@ theorem nonempty_smoothOrientation_of_ball_chart
   let o' : ManifoldOrientation I3 M (Module.finrank ℝ E3) :=
     Eq.rec (motive := fun m _ => ManifoldOrientation I3 M m) o o.dimension_eq.symm
   let oM := smoothOrientationOfManifoldOrientation I3 o'
-  have hloc : IsLocalDiffeomorph (IB.prod 𝓘(ℝ, F)) I3 ∞ (fun z => Ψ.symm (D z)) := fun z =>
-    (D.isLocalDiffeomorph z).comp (hg := PartialDiffeomorph.isLocalDiffeomorphAt I3 I3 ∞
-      Ψ.symm (by rw [PartialDiffeomorph.symm_source, hΨ]; exact mem_univ _))
-  have hbij : ∀ z, Bijective (mfderiv (IB.prod 𝓘(ℝ, F)) I3 (fun z => Ψ.symm (D z)) z) := by
-    intro z
-    obtain ⟨L, hL⟩ := hloc.isInvertible_mfderiv (by simp) z
-    rw [← hL]
-    exact L.bijective
-  exact DifferentialGeometry.Manifold.nonempty_smoothOrientation_of_localDiffeomorph
-    (f := fun z => Ψ.symm (D z)) hloc hbij oM
+  let U : TopologicalSpace.Opens M := ⟨Ψ.source, Ψ.open_source⟩
+  have hmem : ∀ y : Ns, y ∈ Ψ.symm.source := by
+    intro y
+    rw [PartialDiffeomorph.symm_source, hΨ]
+    exact mem_univ y
+  let f : Ns → U := fun y => ⟨Ψ.symm y, by
+    have h := Ψ.symm.map_source (hmem y)
+    rwa [show Ψ.symm.target = Ψ.source from rfl] at h⟩
+  let e : U ≃ₜ Ns :=
+    { toFun := fun x : U => Ψ x.val
+      invFun := f
+      left_inv := fun x : U => by
+        apply Subtype.ext
+        exact Ψ.left_inv x.property
+      right_inv := fun y : Ns => Ψ.right_inv (hmem y)
+      continuous_toFun := Ψ.contMDiffOn.continuousOn.comp_continuous continuous_subtype_val
+        (fun x => x.property)
+      continuous_invFun := by
+        apply Continuous.subtype_mk
+        exact Ψ.contMDiffOn_invFun.continuousOn.comp_continuous continuous_id hmem }
+  have hf : ContMDiff I3 I3 ∞ (fun x : U => Ψ x.val) := by
+    intro x
+    rw [contMDiffAt_subtype_iff]
+    exact Ψ.contMDiffOn.contMDiffAt (Ψ.open_source.mem_nhds x.property)
+  have hg : ContMDiff I3 I3 ∞ e.symm := by
+    intro y
+    change ContMDiffAt I3 I3 ∞ f y
+    have hcomp : ContMDiffAt I3 I3 ∞ (fun y : Ns => (f y).val) y := by
+      simpa [f] using Ψ.contMDiffOn_invFun.contMDiffAt (by rw [hΨ]; exact univ_mem)
+    exact (ContMDiffAt.subtypeVal_comp_iff U f y).mp hcomp
+  let Φ : Diffeomorph I3 (IB.prod 𝓘(ℝ, F)) U (TotalSpace F V) ∞ :=
+    { toEquiv := e.toEquiv.trans D.toEquiv.symm
+      contMDiff_toFun := D.symm.contMDiff.comp hf
+      contMDiff_invFun := hg.comp D.contMDiff }
+  exact DifferentialGeometry.Manifold.nonempty_smoothOrientation_of_diffeomorph
+    (I := I3) (J := IB.prod 𝓘(ℝ, F)) (o := restrictSmoothOrientation I3 U oM) Φ
 
 def CompactModelSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
     (oM : ManifoldOrientation I3 M 3) (Nc : Type) [TopologicalSpace Nc] [ChartedSpace E3 Nc]
