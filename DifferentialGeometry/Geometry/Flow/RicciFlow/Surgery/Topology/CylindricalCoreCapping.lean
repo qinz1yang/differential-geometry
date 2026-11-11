@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapping
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CapCoreCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
 
 @[expose] public section

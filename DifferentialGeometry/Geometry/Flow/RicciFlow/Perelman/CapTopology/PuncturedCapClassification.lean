@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapping
-public import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CapCoreCapping
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapCover
 
 @[expose] public section
 

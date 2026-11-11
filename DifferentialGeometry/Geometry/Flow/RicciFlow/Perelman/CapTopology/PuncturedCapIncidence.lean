@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapCapture
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.Manifold.BallCharts.Frontier
 
 @[expose] public section

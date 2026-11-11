@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Win
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ShortTimeCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeCurvatureBound
 
 @[expose] public section
 

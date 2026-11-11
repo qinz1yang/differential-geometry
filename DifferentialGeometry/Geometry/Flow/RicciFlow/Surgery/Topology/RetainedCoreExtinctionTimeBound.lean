@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ExtinctionTimeBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ExtinctionTimeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreUniformRecords
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ShortTimeCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeCurvatureBound
 
 @[expose] public section
 

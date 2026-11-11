@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.BufferedRotation
 public import DifferentialGeometry.Geometry.Neck.Recentering
 import all Mathlib.Algebra.Group.Basic

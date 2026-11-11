@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryBallHoles
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryProjectiveHoles
-public import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 
 @[expose] public section

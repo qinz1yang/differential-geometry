@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckDatum
+public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion

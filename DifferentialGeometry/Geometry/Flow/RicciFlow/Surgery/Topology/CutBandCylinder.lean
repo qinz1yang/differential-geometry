@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 import all Mathlib.Algebra.Group.Basic
