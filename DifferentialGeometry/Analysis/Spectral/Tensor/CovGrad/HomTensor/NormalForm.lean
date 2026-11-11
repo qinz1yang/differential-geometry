@@ -136,21 +136,13 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
       covGrad g r (rr + d + p) (op p rr W) -
         castCcTensorRank g r hcd
           (op p (rr + 1) (covGrad g r rr W)) := by
-    rw [covGrad_op p rr W]; abel
+    rw [covGrad_op p rr W, add_sub_cancel_right]
   rw [hrec, hQr W]
   rw [covGrad_sum_homTensorRSFieldApply_iteratedCovGrad (I := I) (M := M) g r d p rr Qr W]
   rw [hQr1 (covGrad g r rr W), castCcTensorRank_finset_sum]
   simp only [castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad]
   rw [Finset.sum_add_distrib]
-  rw [Finset.sum_range_succ' (fun j =>
-    homTensorRSFieldApply (I := I) (M := M) g r (rr + j) (rr + d + (p + 1))
-      ((match j with
-        | 0 => homTensorRSCovGradSec (I := I) (M := M) g r (rr + 0) (rr + d + p) (Qr 0)
-        | (k + 1) =>
-            (if h : k + 1 < p + 1 then
-              homTensorRSCovGradSec (I := I) (M := M) g r (rr + (k + 1)) (rr + d + p) (Qr (k + 1))
-              else 0) + Tk k))
-      (iteratedCovGrad g r rr j W)) (p + 1)]
+  rw [Finset.sum_range_succ' (n := p + 1)]
   simp only [homTensorRSFieldApply_add_left]
   rw [Finset.sum_add_distrib]
   simp only [hTk_def, homTensorRSFieldApply_sub_left]
@@ -169,10 +161,7 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
     rw [dite_eq_right (Nat.lt_irrefl (p + 1) : ¬ (p + 1 < p + 1)), homTensorRSFieldApply_zero_left, add_zero]
     refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [dite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
-  rw [Finset.sum_range_succ' (fun k =>
-    homTensorRSFieldApply (I := I) (M := M) g r (rr + k) (rr + d + (p + 1))
-      (homTensorRSCovGradSec (I := I) (M := M) g r (rr + k) (rr + d + p) (Qr k))
-      (iteratedCovGrad g r rr k W)) p]
+  rw [Finset.sum_range_succ' (n := p)]
   simp only [iteratedCovGrad_zero]
   abel
 
