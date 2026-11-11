@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.UniformSpace.Equiv
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
@@ -52,3 +53,27 @@ theorem rescale_closedBall {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c
   exact mul_le_mul_iff_right₀ hc
 
 end MetricSpace
+
+namespace DifferentialGeometry.Geometry
+
+open Manifold MeasureTheory
+open scoped ENNReal
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+
+theorem riemannianEDist_eq_mul_of_enorm_eq_mul [TopologicalSpace M] [ChartedSpace H M]
+    (n₁ n₂ : ∀ x : M, ENorm (TangentSpace I x))
+    {a : ℝ≥0∞} (ha0 : a ≠ 0) (hatop : a ≠ ⊤)
+    (h : ∀ (x : M) (v : TangentSpace I x), @enorm _ (n₂ x) v = a * @enorm _ (n₁ x) v)
+    (x y : M) :
+    (letI := n₂; riemannianEDist I x y) = a * (letI := n₁; riemannianEDist I x y) := by
+  simp only [Manifold.riemannianEDist]
+  rw [ENNReal.mul_iInf_of_ne ha0 hatop]
+  refine iInf_congr fun γ => ?_
+  rw [ENNReal.mul_iInf_of_ne ha0 hatop]
+  refine iInf_congr fun _ => ?_
+  rw [← lintegral_const_mul' a _ hatop]
+  exact lintegral_congr fun t => h _ _
+
+end DifferentialGeometry.Geometry

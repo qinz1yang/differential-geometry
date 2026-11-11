@@ -504,7 +504,8 @@ theorem nestedOn_fam : NestedOn D.famC D.famR (Icc 0 3) := by
       sub_self, norm_zero, sub_pos]
     exact strictAntiOn_vRadius l (mem_Ici.mpr (by linarith [hρ₁.1]))
       (mem_Ici.mpr (by linarith [hρ₂.1])) (by linarith)
-  · exact nestedOn_of_deriv (c' := D.famC') (r' := D.famR') (by norm_num)
+  · exact DifferentialGeometry.Analysis.nestedOn_of_norm_deriv_le
+      (c' := D.famC') (r' := D.famR') (by norm_num)
       (fun x hx => D.hasDerivAt_famC ⟨by linarith [hx.1], by linarith [hx.2]⟩)
       (fun x hx => D.hasDerivAt_famR ⟨by linarith [hx.1], by linarith [hx.2]⟩)
       (fun x hx => D.famDeriv_bound hx)

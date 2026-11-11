@@ -2567,6 +2567,7 @@ public import DifferentialGeometry.Analysis.Matrix.FrozenGram
 public import DifferentialGeometry.Analysis.Matrix.InverseCongruence
 public import DifferentialGeometry.Analysis.Matrix.InverseNorm
 public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+public import DifferentialGeometry.Analysis.Matrix.NonsingularInverse
 public import DifferentialGeometry.Analysis.Matrix.PosSemidefTrace
 public import DifferentialGeometry.Analysis.Matrix.PositiveDefinite
 public import DifferentialGeometry.Analysis.Matrix.PositiveRankOne
@@ -2874,6 +2875,7 @@ public import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
 public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
 public import DifferentialGeometry.Analysis.ODE.PowerNormalized
 public import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
+public import DifferentialGeometry.Analysis.ODE.QuadraticComparison
 public import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
 public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
 public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
@@ -20711,6 +20713,7 @@ public import DifferentialGeometry.Geometry.Metric.RoundCylindrical
 public import DifferentialGeometry.Geometry.Metric.RoundNormal
 public import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
 public import DifferentialGeometry.Geometry.Metric.RoundingJets
+public import DifferentialGeometry.Geometry.Metric.ScalarComparison
 public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
 public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 public import DifferentialGeometry.Geometry.Metric.Scaling

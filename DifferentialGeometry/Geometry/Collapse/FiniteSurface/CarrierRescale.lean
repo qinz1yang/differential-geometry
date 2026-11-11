@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Matrix.NonsingularInverse
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
@@ -18,17 +19,6 @@ namespace DifferentialGeometry.Analysis
 section JetScaling
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
-
-theorem inv_smul_matrix_of_ne_zero {c : ℝ} (hc : c ≠ 0) (A : Matrix (Fin n) (Fin n) ℝ) :
-    (c • A)⁻¹ = c⁻¹ • A⁻¹ := by
-  by_cases h : IsUnit A.det
-  · let invertible_LFR28R12 : Invertible c := invertibleOfNonzero hc
-    rw [Matrix.inv_smul A c h, invOf_eq_inv]
-  · have h' : ¬IsUnit (c • A).det := by
-      rw [Matrix.det_smul, isUnit_iff_ne_zero, mul_ne_zero_iff, not_and_or, not_not, not_not]
-      exact Or.inr (by simpa only [isUnit_iff_ne_zero, not_not] using h)
-    rw [Matrix.nonsing_inv_apply_not_isUnit _ h, Matrix.nonsing_inv_apply_not_isUnit _ h',
-      smul_zero]
 
 theorem matrixOf_inv_smul_jet {c : ℝ} (hc : c ≠ 0) (p : MatJet E n) :
     (Matrix.of (c • p.1))⁻¹ = c⁻¹ • (Matrix.of p.1)⁻¹ :=
@@ -140,20 +130,6 @@ section Distance
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem riemannianEDist_eq_mul_of_enorm_eq_mul [TopologicalSpace M] [ChartedSpace H M]
-    (n₁ n₂ : ∀ x : M, ENorm (TangentSpace I x))
-    {a : ℝ≥0∞} (ha0 : a ≠ 0) (hatop : a ≠ ⊤)
-    (h : ∀ (x : M) (v : TangentSpace I x), @enorm _ (n₂ x) v = a * @enorm _ (n₁ x) v)
-    (x y : M) :
-    (letI := n₂; riemannianEDist I x y) = a * (letI := n₁; riemannianEDist I x y) := by
-  simp only [Manifold.riemannianEDist]
-  rw [ENNReal.mul_iInf_of_ne ha0 hatop]
-  refine iInf_congr fun γ => ?_
-  rw [ENNReal.mul_iInf_of_ne ha0 hatop]
-  refine iInf_congr fun _ => ?_
-  rw [← lintegral_const_mul' a _ hatop]
-  exact lintegral_congr fun t => h _ _
-
 variable [mM : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem isRiemannianManifold_rescale_finiteScaleMetric {n : ℕ∞ω}
@@ -186,7 +162,8 @@ theorem isRiemannianManifold_rescale_finiteScaleMetric {n : ℕ∞ω}
     change Real.sqrt (c ^ 2 * G.inner x w w) = _
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hc.le]
   have ha0 : ENNReal.ofReal c ≠ 0 := (ENNReal.ofReal_pos.mpr hc).ne'
-  have key : ∀ x y : M, _ := fun x y => riemannianEDist_eq_mul_of_enorm_eq_mul
+  have key : ∀ x y : M, _ := fun x y =>
+    DifferentialGeometry.Geometry.riemannianEDist_eq_mul_of_enorm_eq_mul
     (fun _ => (letI := b; inferInstance))
     (fun _ => (letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨Gc.toRiemannianMetric⟩;
       inferInstance)) ha0 ENNReal.ofReal_ne_top hscale x y
