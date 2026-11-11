@@ -127,8 +127,8 @@ theorem backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {
     rw [hexp]
     nlinarith [sq_nonneg ((n : ℝ))]
   have hsqrt : 2 * (n : ℝ) ≤ Real.sqrt ((3 / 2 : ℝ) ^ (2 + n)) := by
-    calc 2 * (n : ℝ) = Real.sqrt ((2 * (n : ℝ)) ^ 2) := (Real.sqrt_sq hn0).symm
-      _ ≤ Real.sqrt ((3 / 2 : ℝ) ^ (2 + n)) := Real.sqrt_le_sqrt hsq
+    rw [← Real.sqrt_sq hn0]
+    exact Real.sqrt_le_sqrt hsq
   have hb : 2 * (n : ℝ) + 2 ≤ backgroundJetBudget E' n := by
     have h := sqrt_add_two_le_backgroundJetBudget E' n
     linarith
@@ -137,13 +137,8 @@ theorem backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {
     mul_le_mul_of_nonneg_left hb halpha.le
   have hmul : 1 < alpha * backgroundJetBudget E' n := by nlinarith [hone, hprod, halpha]
   have hfin : (backgroundJetBudget E' n)⁻¹ < alpha := by
-    have h3 := mul_lt_mul_of_pos_left hmul (inv_pos.mpr hbudpos)
-    rw [mul_one] at h3
-    have hassoc : (backgroundJetBudget E' n)⁻¹ * (alpha * backgroundJetBudget E' n)
-        = ((backgroundJetBudget E' n)⁻¹ * backgroundJetBudget E' n) * alpha := by ring
-    have heq : (backgroundJetBudget E' n)⁻¹ * (alpha * backgroundJetBudget E' n) = alpha := by
-      rw [hassoc, inv_mul_cancel₀ hbudpos.ne', one_mul]
-    rw [heq] at h3
+    have h3 := mul_lt_mul_of_pos_right hmul (inv_pos.mpr hbudpos)
+    rw [one_mul, mul_assoc, mul_inv_cancel₀ hbudpos.ne', mul_one] at h3
     exact h3
   exact lt_of_le_of_lt (backgroundJetSmallness_le_inv E' n) hfin
 

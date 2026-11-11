@@ -110,20 +110,21 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
   set U' : Set W.Carrier := ej.toFun '' {q : CuspHalfSpace | q.2.val 0 < 193 / 2} with hU'
   have hU'o : IsOpen U' := ej.isOpen_image_height_lt (by unfold cuspDepth; norm_num)
   have hxc : ∀ s ∈ Icc s₁ (975 / 10), ContinuousAt x s := fun s hs =>
-    ei.continuousAt_vertical t (by linarith [hs.1]) (by unfold cuspDepth; linarith [hs.2])
+    ei.continuousAt_vertical t (by linarith only [hs.1, hs₁3]) (by unfold cuspDepth; linarith only [hs.2])
   have hq₁low : 239 / 100 ≤ q₁.2.val 0 := by
     have hx₁' : ei.toFun (t, halfSpaceOneLift s₁) =
         ej.toFun (q₁.1, halfSpaceOneLift (q₁.2.val 0)) := by rw [← cusp_eq_lift]; exact hx₁
-    have h1 := B.height_lower_of_mem_two_collars hij (by linarith) (by linarith) q₁.2.2
+    have h1 := B.height_lower_of_mem_two_collars hij (by linarith only [hs₁3]) (by linarith only [hs₁]) q₁.2.2
       hq₁ hx₁'
-    have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - s₁)
+    have hs19 : (0 : ℝ) ≤ 999 / 10 - s₁ := by linarith only [hs₁]
+    have h2 := mul_le_mul_of_nonneg_right hs1 hs19
     have h3 := mul_le_mul_of_nonneg_right hs2 q₁.2.2
-    nlinarith
+    nlinarith only [h1, h2, h3, q₁.2.2, hs₁, hs₁3]
   have hηx₁ : η (x s₁) ≤ q₁.2.val 0 + ε := by
-    have h := hηz q₁ hq₁ (by linarith) (by linarith)
+    have h := hηz q₁ hq₁ (by linarith only [hq₁low]) (by linarith only [hq₁z])
     change η (ei.toFun (t, halfSpaceOneLift s₁)) ≤ _
     rw [hx₁]
-    linarith [(abs_lt.mp h).2]
+    linarith only [(abs_lt.mp h).2]
   have hU'sub : ∀ s, x s ∈ U' → x s ∈ ej.toFun '' {q : CuspHalfSpace | q.2.val 0 < 97} := by
     rintro s ⟨q, hq, hqx⟩
     exact ⟨q, lt_trans (show q.2.val 0 < 193 / 2 from hq) (by norm_num), hqx⟩
@@ -136,7 +137,7 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
     have hbdd : BddBelow T := ⟨s₁, fun s hs => hs.1.1⟩
     set τ : ℝ := sInf T with hτ
     have hτT : τ ∈ T := hTc.csInf_mem ⟨τ₀, hτ₀⟩ hbdd
-    have hx₁U : x s₁ ∈ U' := ⟨q₁, show q₁.2.val 0 < 193 / 2 by linarith, hx₁.symm⟩
+    have hx₁U : x s₁ ∈ U' := ⟨q₁, show q₁.2.val 0 < 193 / 2 by linarith only [hq₁z], hx₁.symm⟩
     have hτpos : s₁ < τ := by
       rcases hτT.1.1.lt_or_eq with hlt | heq
       · exact hlt
@@ -147,7 +148,7 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
     have hbefore : ∀ s, s₁ ≤ s → s < τ → x s ∈ U' := by
       intro s h0 hlt
       by_contra hnot
-      have hmem : s ∈ T := ⟨⟨h0, by linarith [hτT.1.2]⟩, hnot⟩
+      have hmem : s ∈ T := ⟨⟨h0, by linarith only [hlt, hτT.1.2]⟩, hnot⟩
       exact absurd (csInf_le hbdd hmem) (not_le.mpr hlt)
     have hanti := B.vertical_antitone hij hK hδ hη hε1 hηz hηv hdη hH t hs₁3 hτT.1.2
       (fun s hs => hU'sub s (hbefore s hs.1.le hs.2))
@@ -171,9 +172,9 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
     have hητ := hηz qτ hqτd (by rw [hqτ']; norm_num) (by rw [hqτ']; norm_num)
     rw [hqτ', hqτx] at hητ
     have := (abs_lt.mp hητ).1
-    have h7 : 0 ≤ 7 / 10 * (τ - s₁) := by nlinarith
+    have h7 : 0 ≤ 7 / 10 * (τ - s₁) := by linarith only [hτpos]
     change η (x τ) + 7 / 10 * τ ≤ η (x s₁) + 7 / 10 * s₁ at hdropτ
-    linarith
+    linarith only [hdropτ, this, hηx₁, hq₁z, h7, hε1]
   have hall : ∀ s ∈ Icc s₁ (975 / 10), x s ∈ U' := by
     intro s hs
     by_contra hnot
@@ -186,7 +187,7 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
     (fun s hs' => hU'sub s (hall s ⟨hs'.1.le, hs'.2.le⟩))
   have h := hanti ⟨le_rfl, hs₁⟩ hs hs.1
   simp only at h
-  linarith
+  linarith only [h]
 
 theorem NearlyCuspidalBoundary.level_spread (B : NearlyCuspidalBoundary W g K δ)
     (i j : Fin B.count) (hδ : δ ≤ 1 / 1000) {H : ℝ} (hH0 : 0 ≤ H) (hH : H < cuspDepth)
@@ -206,12 +207,12 @@ theorem NearlyCuspidalBoundary.level_spread (B : NearlyCuspidalBoundary W g K δ
     rw [← hq]
     have h1 := (B.collar i).riemannianEDistOf_le_of_min_height hd₀ hd
     rw [cusp_height_lift t₀ hH0, sub_self, zero_pow (by norm_num), zero_add, min_self] at h1
-    have hT := B.torus_riemannianEDistOf_le_two_mul (by linarith) i t₀ t
+    have hT := B.torus_riemannianEDistOf_le_two_mul (by linarith only [hδ]) i t₀ t
     have hT' : (riemannianEDistOf (B.collar i).cusp.torusMetric t₀ t).toReal ≤ 2 * δ :=
-      ENNReal.toReal_le_of_le_ofReal (by linarith) hT
+      ENNReal.toReal_le_of_le_ofReal (by linarith only [hδ0]) hT
     have hT0 : 0 ≤ (riemannianEDistOf (B.collar i).cusp.torusMetric t₀ t).toReal :=
       ENNReal.toReal_nonneg
-    have hexp : Real.exp (-H) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+    have hexp : Real.exp (-H) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith only [hH0])
     have hexp0 : 0 < Real.exp (-H) := Real.exp_pos _
     refine h1.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
     rw [Real.sqrt_lt' (by positivity)]
@@ -225,11 +226,11 @@ theorem NearlyCuspidalBoundary.level_spread (B : NearlyCuspidalBoundary W g K δ
     have hA' : (1 + δ) * (Real.exp (-H) *
         (riemannianEDistOf (B.collar i).cusp.torusMetric t₀ t).toReal ^ 2) ≤
         (1 + δ) * (2 * δ) ^ 2 :=
-      mul_le_mul_of_nonneg_left hA (by linarith)
+      mul_le_mul_of_nonneg_left hA (by linarith only [hδ0])
     have hB : (999 / 1000 * (1 / 100 / 2)) ^ 2 ≤ (Real.sqrt (1 - δ) * (1 / 100 / 2)) ^ 2 :=
       pow_le_pow_left₀ (by norm_num) (mul_le_mul_of_nonneg_right hs1 (by norm_num)) 2
-    have hC : (1 + δ) * (2 * δ) ^ 2 < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by nlinarith
-    linarith
+    have hC : (1 + δ) * (2 * δ) ^ 2 < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by nlinarith only [hδ, hδ0]
+    linarith only [hA', hB, hC]
   exact (B.collar j).exists_preimage_of_riemannianEDistOf_lt
     (by unfold cuspDepth; linarith) hdist
 
@@ -268,17 +269,19 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
   have hb0 : 0 ≤ b := pj.2.2
   have ha0 : 0 ≤ a := pi.2.2
   have hale : 788 / 100 ≤ a := by
-    have h1 := B.height_lower_of_mem_two_collars hij.symm (by linarith) (by linarith) ha0
-      (by unfold cuspDepth; linarith) hy₀.symm
-    have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - b)
+    have h1 := B.height_lower_of_mem_two_collars hij.symm (by linarith only [hb0]) (by linarith only [hb, hpjz]) ha0
+      (by unfold cuspDepth; linarith only [ha, hpiz]) hy₀.symm
+    have hb9 : (0 : ℝ) ≤ 999 / 10 - b := by linarith only [hb, hpjz]
+    have h2 := mul_le_mul_of_nonneg_right hs1 hb9
     have h3 := mul_le_mul_of_nonneg_right hs2 ha0
-    nlinarith
+    nlinarith only [h1, h2, h3, hb0, hb9, ha0, hb, hpjz]
   have hble : 2 ≤ b := by
-    have h1 := B.height_lower_of_mem_two_collars hij (by linarith) (by linarith) hb0
-      (by unfold cuspDepth; linarith) hy₀
-    have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - a)
+    have h1 := B.height_lower_of_mem_two_collars hij (by linarith only [ha0]) (by linarith only [ha, hpiz]) hb0
+      (by unfold cuspDepth; linarith only [hb, hpjz]) hy₀
+    have ha9 : (0 : ℝ) ≤ 999 / 10 - a := by linarith only [ha, hpiz]
+    have h2 := mul_le_mul_of_nonneg_right hs1 ha9
     have h3 := mul_le_mul_of_nonneg_right hs2 hb0
-    nlinarith
+    nlinarith only [h1, h2, h3, ha0, ha9, hb0, ha, hpiz]
   have hlow : ∃ q ∈ cuspDomain, (B.collar j).toFun q =
       (B.collar i).toFun (t₀, halfSpaceOneLift H) ∧ q.2.val 0 < 9225 / 100 := by
     rcases le_or_gt a H with haH | haH
@@ -291,41 +294,42 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
         have hxq : (B.collar i).toFun (t₀, halfSpaceOneLift H) =
             (B.collar j).toFun (q.1, halfSpaceOneLift (q.2.val 0)) := by
           rw [← cusp_eq_lift, hqx]
-        have h1 := B.height_lower_of_mem_two_collars hij (by linarith) (by linarith) q.2.2
+        have h1 := B.height_lower_of_mem_two_collars hij (by linarith only [hH1]) (by linarith only [hH2]) q.2.2
           hqd hxq
-        have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - H)
+        have hH9 : (0 : ℝ) ≤ 999 / 10 - H := by linarith only [hH2]
+        have h2 := mul_le_mul_of_nonneg_right hs1 hH9
         have h3 := mul_le_mul_of_nonneg_right hs2 q.2.2
-        nlinarith
-      have h1 := hηz q hqd (by linarith) (by linarith)
-      have h2 := hηz pj hpj hble (by linarith)
+        nlinarith only [h1, h2, h3, q.2.2, hH9, hH2]
+      have h1 := hηz q hqd (by linarith only [hqlow]) (by linarith only [hq'])
+      have h2 := hηz pj hpj hble (by linarith only [hpjz])
       rw [hqx] at h1
       have hy₀' : (B.collar i).toFun (t₀, halfSpaceOneLift a) = (B.collar j).toFun pj := by
         rw [hy₀, ← cusp_eq_lift]
       rw [← hy₀'] at h2
-      have h7 : 0 ≤ 7 / 10 * (H - a) := by nlinarith
+      have h7 : 0 ≤ 7 / 10 * (H - a) := by linarith only [haH]
       refine ⟨q, hqd, hqx, ?_⟩
       have := (abs_lt.mp h1).1
       have := (abs_lt.mp h2).2
       linarith
     · have hd1 := (B.collar i).riemannianEDistOf_vertical_le t₀ (a := a) (b := H) ha0
-        (by unfold cuspDepth; linarith) (by linarith) (by unfold cuspDepth; linarith)
-      rw [hy₀, abs_of_pos (by linarith : (0 : ℝ) < a - H)] at hd1
+        (by unfold cuspDepth; linarith only [ha, hpiz]) (by linarith only [hH1]) (by unfold cuspDepth; linarith only [hH2])
+      rw [hy₀, abs_of_pos (by linarith only [haH] : (0 : ℝ) < a - H)] at hd1
       have hd2 : riemannianEDistOf g ((B.collar j).toFun (pj.1, halfSpaceOneLift b))
           ((B.collar i).toFun (t₀, halfSpaceOneLift H)) <
           ENNReal.ofReal (Real.sqrt (1 - δ) * ((1 / 4) / 2)) := by
         refine hd1.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
-        have h1 := mul_le_mul_of_nonneg_right hs2 (by linarith : (0 : ℝ) ≤ a - H)
+        have h1 := mul_le_mul_of_nonneg_right hs2 (by linarith only [haH] : (0 : ℝ) ≤ a - H)
         have h2 := mul_le_mul_of_nonneg_right hs1 (by norm_num : (0 : ℝ) ≤ (1 / 4) / 2)
-        nlinarith
+        nlinarith only [h1, h2, ha, hpiz, hH1, haH]
       obtain ⟨q, hqd, hqx, hqz⟩ := (B.collar j).exists_preimage_of_riemannianEDistOf_lt
         (q₀ := (pj.1, halfSpaceOneLift b)) (a := 1 / 4)
-        (by rw [cusp_height_lift pj.1 hb0]; unfold cuspDepth; linarith) hd2
+        (by rw [cusp_height_lift pj.1 hb0]; unfold cuspDepth; linarith only [hpjz]) hd2
       rw [cusp_height_lift pj.1 hb0] at hqz
-      exact ⟨q, hqd, hqx, by linarith [(abs_lt.mp hqz).2]⟩
+      exact ⟨q, hqd, hqx, by linarith only [(abs_lt.mp hqz).2, hpjz]⟩
   obtain ⟨q, hqd, hqx, hqz⟩ := hlow
-  obtain ⟨q', hq'd, hq'x, hq'z⟩ := B.level_spread i j hδ (by linarith)
-    (by unfold cuspDepth; linarith) t t₀ (q := q) (by linarith) hqx.symm
-  exact ⟨q', hq'd, hq'x, by linarith [(abs_lt.mp hq'z).2]⟩
+  obtain ⟨q', hq'd, hq'x, hq'z⟩ := B.level_spread i j hδ (by linarith only [hH1])
+    (by unfold cuspDepth; linarith only [hH2]) t t₀ (q := q) (by linarith only [hqz]) hqx.symm
+  exact ⟨q', hq'd, hq'x, by linarith only [(abs_lt.mp hq'z).2, hqz]⟩
 
 theorem NearlyCuspidalBoundary.overlap_cover [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) {i j : Fin B.count} (hij : i ≠ j) (hK : 1 ≤ K)
