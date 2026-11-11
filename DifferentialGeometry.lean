@@ -1,5 +1,4 @@
 module
-
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
 public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier

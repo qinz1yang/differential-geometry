@@ -98,8 +98,6 @@ theorem riemannOp_eq_of_constant_sectional_numerator
       K • (g.inner x v w • u - g.inner x u w • v) := by
   apply SmoothRiemannianMetric.eq_of_inner_eq g
   intro z
-  change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x u v w) z =
-    g.inner x (K • (g.inner x v w • u - g.inner x u w • v)) z
   rw [g.symm x (riemannOp (leviCivitaConnection (I := I) g) x u v w) z,
     ← metricRm04StandardAt_eq_inner_riemannOp,
     metricRm04StandardAt_eq_of_constant_sectional_numerator g x K hsec]

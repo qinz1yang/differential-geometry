@@ -34,8 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M]
   [I.Boundaryless] [SigmaCompactSpace M] in
-
-
 noncomputable def modelRankCast {m n : ℕ} (h : m = n) :
     Tensor0SBundle.Tensor0SModel m ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E :=
   (ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ

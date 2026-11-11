@@ -47,7 +47,6 @@ variable {D : RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
-
 noncomputable def lRegularizedJacobiPair
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
     (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
