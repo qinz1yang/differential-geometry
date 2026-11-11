@@ -89,20 +89,6 @@ local instance pointwiseTensorRSNormedAddCommGroup
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem deTurckRHS_diff_frame_component_apply
-    (g_bg g₁ g₂ : SmoothRiemannianMetric I M) (α x : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    (deTurckRicciRHS (I := I) g_bg g₁ x - deTurckRicciRHS (I := I) g_bg g₂ x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
-      deTurckRicciRHS (I := I) g_bg g₁ x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-      - deTurckRicciRHS (I := I) g_bg g₂ x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by
-  rw [sub_apply, sub_apply]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
 theorem deTurckRHS_diff_frame_component_contMDiffOn
     (g_bg g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -122,7 +108,7 @@ theorem deTurckRHS_diff_frame_component_contMDiffOn
       (chartAt H α).source :=
     combine_smoothness_of_summands (I := I) g_bg g₂ α i j
   refine (h₁.sub h₂).congr (fun x _ => ?_)
-  exact deTurckRHS_diff_frame_component_apply (I := I) g_bg g₁ g₂ α x i j
+  rw [_root_.sub_apply, _root_.sub_apply]
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace

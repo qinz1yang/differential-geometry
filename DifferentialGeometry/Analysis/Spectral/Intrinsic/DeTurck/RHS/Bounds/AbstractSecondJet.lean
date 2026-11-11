@@ -77,7 +77,7 @@ theorem abstractRHSFrameComponent_diff_eq
               (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g₂)
                 (smoothRiemannianMetricToInfty (I := I) g_bg)) x
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) := by
-  rw [deTurckRHS_diff_frame_component_apply (I := I) g_bg g₁ g₂ α x i j,
+  rw [_root_.sub_apply, _root_.sub_apply,
     abstractRHSFrameComponent_eq_ricci_add_lie (I := I) g_bg g₁ α x i j,
     abstractRHSFrameComponent_eq_ricci_add_lie (I := I) g_bg g₂ α x i j]
   ring
