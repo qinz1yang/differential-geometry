@@ -67,8 +67,27 @@ theorem exists_slim_base_interval_union {α β α' β' : ℝ} (hα : α' < α) (
     ∃ I : Finset (ℝ × ℝ), (∀ ab ∈ I, ab.1 < ab.2) ∧
       IsCompact (⋃ ab ∈ I, Icc ab.1 ab.2) ∧ (⋃ ab ∈ I, Icc ab.1 ab.2) ⊆ Ioo α' β' ∧
       Icc α β ⊆ interior (⋃ ab ∈ I, Icc ab.1 ab.2) ∧
-      Disjoint (frontier (⋃ ab ∈ I, Icc ab.1 ab.2)) F :=
-  exists_compact_interval_union_avoiding isCompact_Icc isOpen_Ioo
-    (fun _ hx => ⟨hα.trans_le hx.1, hx.2.trans_lt hβ⟩) hF
+      Disjoint (frontier (⋃ ab ∈ I, Icc ab.1 ab.2)) F := by
+  obtain ⟨I, hI, hcov⟩ :=
+    DifferentialGeometry.Topology.exists_finite_Icc_cover_avoiding isCompact_Icc isOpen_Ioo
+      (fun _ hx => ⟨hα.trans_le hx.1, hx.2.trans_lt hβ⟩) hF
+  set K := ⋃ ab ∈ I, Icc ab.1 ab.2 with hK
+  have hIooK : ∀ ab ∈ I, Ioo ab.1 ab.2 ⊆ interior K := fun ab hab =>
+    interior_maximal ((Ioo_subset_Icc_self).trans (subset_biUnion_of_mem (u := fun ab : ℝ × ℝ =>
+      Icc ab.1 ab.2) hab)) isOpen_Ioo
+  refine ⟨I, fun ab hab => (hI ab hab).1, I.isCompact_biUnion fun _ _ => isCompact_Icc,
+    iUnion₂_subset fun ab hab => (hI ab hab).2.1, fun x hx => ?_, ?_⟩
+  · obtain ⟨ab, hab, hxab⟩ := mem_iUnion₂.mp (hcov hx)
+    exact hIooK ab hab hxab
+  · rw [Set.disjoint_left]
+    intro x hx hxF
+    have hclosed : IsClosed K := isClosed_biUnion_finset fun _ _ => isClosed_Icc
+    have hxK : x ∈ K := hclosed.closure_subset hx.1
+    obtain ⟨ab, hab, hxab⟩ := mem_iUnion₂.mp hxK
+    rcases eq_or_lt_of_le hxab.1 with h1 | h1
+    · exact (hI ab hab).2.2.1 (h1 ▸ hxF)
+    rcases eq_or_lt_of_le hxab.2 with h2 | h2
+    · exact (hI ab hab).2.2.2 (h2 ▸ hxF)
+    exact hx.2 (hIooK ab hab ⟨h1, h2⟩)
 
 end DifferentialGeometry.Geometry.Collapse.BoundaryCloud

@@ -93,8 +93,35 @@ theorem exists_scalarSpatialPointSelection
       Tendsto (fun i => d p (x i) / r i) atTop atTop ∧
       ∀ i z, d z (x i) < r i → metricScalarAt (I := I) g z ≤
         4 * metricScalarAt (I := I) g (x i) := by
-  exact exists_spatialPointSelection_riemannian g hcomplete
-    (metricScalar_smooth (I := I) g).continuous hnonneg hunbounded p
+  classical
+  by_cases hz : Module.finrank ℝ E = 0
+  · let : Subsingleton E := Module.finrank_zero_iff.mp hz
+    let : Subsingleton H := I.injective.subsingleton
+    let : DiscreteTopology H := inferInstance
+    let : DiscreteTopology M := ChartedSpace.discreteTopology H M
+    let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
+    apply (hunbounded ?_).elim
+    refine ⟨metricScalarAt (I := I) g p, ?_⟩
+    rintro b ⟨x, rfl⟩
+    exact le_of_eq (congrArg (metricScalarAt (I := I) g) (Subsingleton.elim x p))
+  · let : NeZero (Module.finrank ℝ E) := ⟨hz⟩
+    let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+    let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+    let : T3Space M := inferInstance
+    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+    let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+      ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
+    let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+    let : CompleteSpace M := hcomplete.complete
+    have hEnorm : IsMetricNorm (I := I) (M := M) g := fun x v =>
+      tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    let : MetricSpace M := riemMetricSpace (I := I) (M := M)
+    let : ProperSpace M := properSpace_riemMetric (I := I) hcomplete.complete g hEnorm
+    have hd (a b : M) : dist a b = (riemannianEDistOf (I := I) g a b).toReal := by
+      rw [riemMetric_dist_eq (I := I),
+        ← riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
+    simpa only [hd] using DifferentialGeometry.Topology.exists_pointSelection
+      (metricScalar_smooth (I := I) g).continuous hnonneg hunbounded p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

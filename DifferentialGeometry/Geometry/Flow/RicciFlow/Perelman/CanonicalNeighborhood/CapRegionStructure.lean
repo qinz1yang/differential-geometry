@@ -198,7 +198,13 @@ theorem StrongNeck.frontier_window_eq_union_boundary_spheres {eps : ℝ} {x : M}
     isCompact_univ.prod isCompact_Icc
   have hci : IsClosed (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) :=
     (hcompact.image_of_continuousOn (nk.map.contMDiffOn_toFun.continuousOn.mono hsub)).isClosed
-  rw [frontier_image_univ_prod_Icc (by norm_num : (0 : ℝ) ≤ 1) nk.map hsub hci]
+  have h' : frontier (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) =
+      nk.map '' (Set.univ ×ˢ ({0, 1} : Set ℝ)) := by
+    have h := nk.map.toOpenPartialHomeomorph.image_frontier_of_subset_source hsub
+      (isClosed_univ.prod isClosed_Icc) hci
+    simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph, frontier_univ_prod_eq,
+      frontier_Icc (by norm_num : (0 : ℝ) ≤ 1)] using h.symm
+  rw [h']
   have hset : ({0, 1} : Set ℝ) = ({0} : Set ℝ) ∪ {1} := by
     ext y; simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_union]
   simp only [hset, Set.prod_union, Set.image_union]
