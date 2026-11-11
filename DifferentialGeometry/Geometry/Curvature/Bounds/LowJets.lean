@@ -113,7 +113,6 @@ theorem connectionDifferenceSup_le
   intro x v w
   have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
   unfold DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
-    DifferentialGeometry.Geometry.Connection.LeviCivita
   simpa [connectionDifferenceZeroC, mul_assoc, mul_left_comm, mul_comm] using h
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup

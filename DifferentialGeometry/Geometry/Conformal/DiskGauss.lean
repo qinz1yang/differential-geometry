@@ -41,7 +41,7 @@ theorem diskMap_gauss_identity [T2Space M]
         g.inner (U z) (diskMapNormalPartial g U z Complex.I 1)
           (diskMapNormalPartial g U z Complex.I 1)) / diskMapConformalCoefficient g U z := by
   change -(1 / 2 : ℝ) * Laplacian.laplacian (fun q => Real.log (diskMapConformalCoefficient g U q)) z =
-    g.inner (U z) (riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita g) (U z)
+    g.inner (U z) (riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) (U z)
         (diskMapPartial U z 1) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I))
       (diskMapPartial U z 1) /
         diskMapConformalCoefficient g U z -
