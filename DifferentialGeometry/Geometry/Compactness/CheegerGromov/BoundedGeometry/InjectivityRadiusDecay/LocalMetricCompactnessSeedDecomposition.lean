@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessSeed
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessStaircase
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Exponential
 
 @[expose] public section
 
@@ -205,7 +206,7 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
     exact intrinsicPullVol_le_hyperbolic_of_ricciBoundedBelowOn
       (I := I) (X'.obj k).metric hEnorm x hq hR hno hRic
   obtain ⟨a, C, ha, hC, hdec⟩ :=
-    exists_ball_injectivity_radius_decay (I := I) X' hcomplete' hconn' hbase' A hA
+    exists_exponential_injectivityRadius_lower_bound (I := I) X' hcomplete' hconn' hbase' A hA
       (hball.C N 0) (hball.nonneg N 0) hrm' hpull'
   refine ⟨σ, fun i j hij => Nat.add_lt_add_left hij N, a, C, ha, hC, ?_⟩
   intro k
