@@ -108,11 +108,6 @@ theorem area_tendsto_of_metric_tendsto [FiniteDimensional ℝ E]
       (Eventually.of_forall fun z => (hpt z).2)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem coe_extChartAt_eq (p : M) : (extChartAt 𝓘(ℝ, E) p : M → E) = chartAt E p := by
-  ext x
-  simp [extChartAt]
-
-omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem extChartAt_source_eq (p : M) :
     (extChartAt 𝓘(ℝ, E) p).source = (chartAt E p).source := by
   simp
@@ -130,7 +125,8 @@ theorem tendsto_areaDensity_of_chart
     Tendsto (fun n => riemannianAreaDensity G (U n) z) atTop
       (𝓝 (riemannianAreaDensity G U₀ z)) := by
   rw [extChartAt_source_eq] at hp hmaps
-  rw [coe_extChartAt_eq] at h0 h1
+  rw [show (extChartAt 𝓘(ℝ, E) p : M → E) = chartAt E p from
+    extChartAt_coe (I := 𝓘(ℝ, E)) p] at h0 h1
   have hc : ContinuousAt (fun q : E × (ℂ →L[ℝ] E) => chartAreaDensity G p q.1 q.2)
       ((chartAt E p (U₀ z)), fderiv ℝ (fun w => chartAt E p (U₀ w)) z) := by
     apply (continuousOn_chartAreaDensity G p).continuousAt
