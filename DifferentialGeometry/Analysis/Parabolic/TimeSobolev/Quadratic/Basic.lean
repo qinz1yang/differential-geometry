@@ -54,7 +54,7 @@ theorem timeQuad_eq_integral
     (u : timeL2 X T) :
     timeQuad A hA C hC u =
       ∫ t in (0 : ℝ)..T, inner ℝ (A t (u t)) (u t) := by
-  rw [timeQuad, inner_def, intervalIntegral.integral_of_le hT,
+  rw [timeQuad, MeasureTheory.L2.inner_def, intervalIntegral.integral_of_le hT,
     ← integral_Icc_eq_integral_Ioc]
   apply integral_congr_ae
   filter_upwards [timeOp_apply_ae A hA C hC u] with t ht
