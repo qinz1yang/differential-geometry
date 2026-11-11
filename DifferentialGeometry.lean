@@ -1924,6 +1924,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveTrace
 public import DifferentialGeometry.Analysis.InnerProductSpace.PrismEstimate
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwinerApplications
@@ -2068,6 +2069,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBo
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
 public import DifferentialGeometry.Analysis.Integration.DominatedConvergenceWeight
 public import DifferentialGeometry.Analysis.Integration.ENNRealBounds
+public import DifferentialGeometry.Analysis.Integration.Entropy.LogSobolev
 public import DifferentialGeometry.Analysis.Integration.Entropy.MulLogMinimum
 public import DifferentialGeometry.Analysis.Integration.EntropyJensen
 public import DifferentialGeometry.Analysis.Integration.EntropyLp
@@ -2353,6 +2355,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.Me
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.ThickPartCompactness
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.Unimodularity
 public import DifferentialGeometry.Analysis.Integration.Measure.HaarQuasiMeasurePreserving
+public import DifferentialGeometry.Analysis.Integration.Measure.HalfBallRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffImage
@@ -4293,6 +4296,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakProduct
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakSmoothDensity
 public import DifferentialGeometry.Analysis.Sobolev.JetSummation
+public import DifferentialGeometry.Analysis.Sobolev.L2Normalization
 public import DifferentialGeometry.Analysis.Sobolev.LinearDifferentialOperator
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.ChartSmoothFactors

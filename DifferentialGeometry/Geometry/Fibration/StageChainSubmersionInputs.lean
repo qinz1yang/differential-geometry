@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 
 @[expose] public section
@@ -50,15 +51,6 @@ theorem orthogonalProjectionOnto_add_orthogonal {H : Type*} [NormedAddCommGroup 
     L.orthogonalProjectionOnto ((t : H) + (n : H)) = t := by
   rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
     Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal n.2, add_zero]
-
-theorem orthogonalProjectionOnto_graph {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (x : H) (t : L)
-    (n : Lᗮ) :
-    L.orthogonalProjectionOnto (x + orthogonalCoordinateSum L (t, n) - x) = t := by
-  rw [add_sub_cancel_left]
-  apply Subtype.ext
-  change L.starProjection ((t : H) + (n : H)) = (t : H)
-  exact Submodule.eq_starProjection_of_mem_orthogonal' t.2 n.2 rfl
 
 theorem StageOutput.ambient_tangent_coframe {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
