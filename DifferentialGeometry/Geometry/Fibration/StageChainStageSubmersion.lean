@@ -55,7 +55,8 @@ theorem surjective_of_pp_tangent {V H E : Type*} [AddCommGroup V] [Module ℝ V]
       exact h12
     have h := hcof _ hw
     rw [h0, norm_zero, mul_zero] at h
-    have hn : ‖w₁ - w₂‖ = 0 := le_antisymm (by nlinarith [norm_nonneg (w₁ - w₂)]) (norm_nonneg _)
+    have hn : ‖w₁ - w₂‖ = 0 := le_antisymm
+      (le_of_not_gt fun hn => (mul_pos hm hn).not_ge h) (norm_nonneg _)
     rw [norm_eq_zero, sub_eq_zero] at hn
     exact hn
   have hs := DifferentialGeometry.Analysis.surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT
@@ -99,7 +100,8 @@ theorem surjective_of_unit_pp_tangent {V H E : Type*} [AddCommGroup V] [Module �
       exact h12
     have h := hcof _ hw
     rw [h0, norm_zero, mul_zero] at h
-    have hn : ‖w₁ - w₂‖ = 0 := le_antisymm (by nlinarith [norm_nonneg (w₁ - w₂)]) (norm_nonneg _)
+    have hn : ‖w₁ - w₂‖ = 0 := le_antisymm
+      (le_of_not_gt fun hn => (mul_pos hm hn).not_ge h) (norm_nonneg _)
     rw [norm_eq_zero, sub_eq_zero] at hn
     exact hn
   exact DifferentialGeometry.Analysis.surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT
@@ -271,10 +273,7 @@ theorem mvfderiv_projMap_two (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c
     (C.globalMap_smooth p).mdifferentiableAt (by simp)
   have h := ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).hasFDerivAt.hasMFDerivAt.comp p hF.hasMFDerivAt
   rw [hfun]
-  change (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
-    ((fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection y) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p) w = _
-  rw [h.mfderiv]
-  rfl
+  exact DFunLike.congr_fun h.mfderiv w
 
 theorem edge_unit_derivative_error (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (p : X) {i : X} (w₀ : TangentSpace 𝓘(ℝ, E3) p) (hw₀u : (ρ i)⁻¹ ^ 2 * g.inner p w₀ w₀ = 1)
@@ -295,19 +294,14 @@ theorem edge_unit_derivative_error (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
         (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) p w₀ = _
     rw [C.mvfderiv_projMap_two p, ← smul_sub, ← map_sub]
   rw [h0, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρi)]
-  have h1 := ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection).le_opNorm (mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀ -
-    mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w₀)
-  have h2 : ‖((gafStageQ P.toLocalChartFamily P.zero 1).starProjection : _ →L[ℝ] _)‖ ≤ 1 := Submodule.starProjection_norm_le _
   have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner p w₀ w₀) =
       (ρ i)⁻¹ * Real.sqrt (g.inner p w₀ w₀) := by
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   rw [hw₀u, Real.sqrt_one] at hsq
-  have hn := norm_nonneg (mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀ -
-    mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w₀)
   have h3 : ‖(gafStageQ P.toLocalChartFamily P.zero 1).starProjection (mvfderiv 𝓘(ℝ, E3) C.g₁ p w₀ -
       mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w₀)‖ ≤
       Hd * Real.sqrt (g.inner p w₀ w₀) :=
-    h1.trans ((mul_le_of_le_one_left hn h2).trans hder)
+    ((gafStageQ P.toLocalChartFamily P.zero 1).norm_starProjection_apply_le _).trans hder
   have h4 := mul_le_mul_of_nonneg_left h3 (inv_nonneg.mpr hρi.le)
   calc _ ≤ (ρ i)⁻¹ * (Hd * Real.sqrt (g.inner p w₀ w₀)) := h4
     _ = Hd * ((ρ i)⁻¹ * Real.sqrt (g.inner p w₀ w₀)) := by ring

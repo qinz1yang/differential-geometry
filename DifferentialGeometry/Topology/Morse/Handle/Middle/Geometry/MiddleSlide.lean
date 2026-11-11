@@ -3239,8 +3239,7 @@ theorem CollarChart.exists_twist
   have hTj : ∀ y j, j ≠ 1 → j ≠ n - 1 - 1 → coordN (slideTwist (n - 1) y) j = coordN y j := by
     intro y j hj1 hjm
     rw [hTdef]
-    unfold coordN
-    split_ifs <;> simp_all
+    simp only [coordN, hj1, hjm, ↓reduceIte]
   have hG1 : ∀ y, coordN (G y) 1 =
       Real.cos (θ y) * coordN y 1 + Real.sin (θ y) * coordN y (n - 1 - 1) := by
     intro y
@@ -3251,9 +3250,7 @@ theorem CollarChart.exists_twist
     simp [G, coordN, hcm, Ne.symm h1m]
   have hGj : ∀ y j, j ≠ 1 → j ≠ n - 1 - 1 → coordN (G y) j = coordN y j := by
     intro y j hj1 hjm
-    simp only [G]
-    unfold coordN
-    split_ifs <;> simp_all
+    simp only [coordN, G, hj1, hjm, ↓reduceIte]
   have hT0 : ∀ y, coordN (slideTwist (n - 1) y) 0 = coordN y 0 :=
     fun y => hTj y 0 (by omega) (by omega)
   have hθT : ∀ y, θ (slideTwist (n - 1) y) = θ y := fun y => by simp only [θ, hT0]

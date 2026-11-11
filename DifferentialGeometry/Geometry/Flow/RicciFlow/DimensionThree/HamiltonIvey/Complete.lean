@@ -671,7 +671,7 @@ theorem curvatureOperator_nonnegative_of_complete_ancient
     by_contra h
     have hneg := lt_of_not_ge h
     let q := -(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x A)
-    have hq : 0 < q := by dsimp [q]; linarith
+    have hq : 0 < q := neg_pos.mpr (mul_neg_of_pos_of_neg zero_lt_two hneg)
     let a := t - Real.exp (S.scalar t x / q + 4) / q
     have ha : 0 < t - a := by
       dsimp [a]
@@ -700,7 +700,7 @@ theorem curvatureOperator_nonnegative_of_complete_ancient
     rw [harg, Real.log_exp] at hpinch
     have hcancel : q * (S.scalar t x / q) = S.scalar t x :=
       mul_div_cancel₀ _ hq.ne'
-    nlinarith [hpinch]
+    linarith only [hpinch, hcancel, hq]
   exact (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
     (I := I) (M := M) (S.base.metric t) hdim).mp hnonneg
 

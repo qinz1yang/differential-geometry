@@ -53,9 +53,7 @@ theorem norm_slimCoord_le (j : P.slim.finite_centres.toFinset) :
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
     change ‖axisCoordCLM‖ * ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily
       P.zero => ℝ²) (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero)‖ ≤ 1
-    nlinarith only [h1, h2, norm_nonneg axisCoordCLM, norm_nonneg (blockVectorCLM
-      (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inl j) : GlobalBlockIndex P.toLocalChartFamily P.zero))])
+    exact (mul_le_mul h1 h2 (norm_nonneg _) zero_le_one).trans (one_mul 1).le)
 
 theorem slimCoord_sgpFullGraph (j : P.slim.finite_centres.toFinset)
     (sgn cc zsgn zc : X → ℝ) (a : ℝ) :

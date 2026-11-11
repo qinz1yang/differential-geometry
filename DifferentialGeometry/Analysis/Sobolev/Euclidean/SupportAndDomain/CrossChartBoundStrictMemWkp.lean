@@ -187,88 +187,19 @@ lemma wkpNorm_eq_of_tsupport_subset
     MemWkp (d := d) k p u Ω' ∧
     iteratedWeakSobolevNorm (d := d) k p u Ω = iteratedWeakSobolevNorm (d := d) k p u Ω' := by
   classical
-  have hp_zero : p ≠ 0 := by
-    intro hpz; rw [hpz] at hp_one
-    exact absurd hp_one (by norm_num)
   have h_mem_Ω' : MemWkp (d := d) k p u Ω' := by
+    clear hu_support
     induction k generalizing u with
     | zero =>
         rw [MemWkp_zero] at hu ⊢
         exact hu.mono_measure (Measure.restrict_mono_set volume hΩΩ')
     | succ k ih =>
         rw [MemWkp_succ] at hu ⊢
-        have hu_memW1p : DeGiorgi.MemW1p (d := d) p u Ω := hu.1
-        have hu_memW1p_Ω' : DeGiorgi.MemW1p (d := d) p u Ω' :=
-          DeGiorgi.MemW1pWitness.restrict (d := d) hΩ' hΩΩ'
-            hu_memW1p.someWitness |>.memW1p
-        refine ⟨hu_memW1p_Ω', fun i => ?_⟩
-        have h_partial_ae :
-            chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict Ω']
-              chosenWeakPartialOrZero (d := d) p i u Ω' :=
-          chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hΩ' hΩΩ'
-            hu_memW1p i
-        have h_partial_mem_Ω : MemWkp (d := d) k p
-            (chosenWeakPartialOrZero (d := d) p i u Ω) Ω := hu.2 i
-        have h_partial_mem_Ω' : MemWkp (d := d) k p
-            (chosenWeakPartialOrZero (d := d) p i u Ω) Ω' := by
-          set f : EuclideanSpace ℝ (Fin d) → ℝ :=
-            chosenWeakPartialOrZero (d := d) p i u Ω with hf_def
-          have hf_mem : MemWkp (d := d) k p f Ω := h_partial_mem_Ω
-          set U : Set (EuclideanSpace ℝ (Fin d)) := Ω \ tsupport u with hU_def
-          have hU_open : IsOpen U := hΩ.sdiff (isClosed_tsupport _)
-          have hU_sub : U ⊆ Ω := fun x hx => hx.1
-          have hf_zero : f =ᵐ[volume.restrict U] (fun _ => 0) := by
-            rw [hf_def]
-            have hu_U_zero : u =ᵐ[volume.restrict U] (fun _ => 0) := by
-              refine (ae_restrict_iff' hU_open.measurableSet).mpr ?_
-              refine Filter.Eventually.of_forall ?_
-              intro x hx
-              exact image_eq_zero_of_notMem_tsupport hx.2
-            have hu_memW1p_Ω : DeGiorgi.MemW1p (d := d) p u Ω := hu.1
-            have h_ae_eq : chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict U]
-                chosenWeakPartialOrZero (d := d) p i u U :=
-              chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hU_open hU_sub hu_memW1p_Ω i
-            have h_ae_zero : chosenWeakPartialOrZero (d := d) p i u U =ᵐ[volume.restrict U]
-                (fun _ => 0) :=
-              chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp_one hU_open hu_U_zero i
-            exact h_ae_eq.trans h_ae_zero
-          have h_inner : MemWkp (d := d) k p f Ω' :=
-            Nat.rec
-              (by
-                intro g hg_mem _
-                rw [MemWkp_zero] at hg_mem ⊢
-                exact hg_mem.mono_measure (Measure.restrict_mono_set volume hΩΩ'))
-              (fun m ih g hg_mem hg_zero => by
-                rw [MemWkp_succ] at hg_mem ⊢
-                have hg_memW1p : DeGiorgi.MemW1p (d := d) p g Ω := hg_mem.1
-                have hg_memW1p_Ω' : DeGiorgi.MemW1p (d := d) p g Ω' :=
-                  DeGiorgi.MemW1pWitness.restrict (d := d) hΩ' hΩΩ'
-                    hg_memW1p.someWitness |>.memW1p
-                refine ⟨hg_memW1p_Ω', fun i' => ?_⟩
-                set g_partial : EuclideanSpace ℝ (Fin d) → ℝ :=
-                  chosenWeakPartialOrZero (d := d) p i' g Ω with hg_partial_def
-                have hg_partial_mem : MemWkp (d := d) m p g_partial Ω := hg_mem.2 i'
-                have hg_partial_zero : g_partial =ᵐ[volume.restrict U] (fun _ => 0) := by
-                  rw [hg_partial_def]
-                  have h_ae_eq : chosenWeakPartialOrZero (d := d) p i' g Ω =ᵐ[volume.restrict U]
-                      chosenWeakPartialOrZero (d := d) p i' g U :=
-                    chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hU_open hU_sub
-                      hg_memW1p i'
-                  have h_ae_zero : chosenWeakPartialOrZero (d := d) p i' g U =ᵐ[volume.restrict U]
-                      (fun _ => 0) :=
-                    chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp_one hU_open hg_zero i'
-                  exact h_ae_eq.trans h_ae_zero
-                have h_ih_inner : MemWkp (d := d) m p g_partial Ω' :=
-                  ih g_partial hg_partial_mem hg_partial_zero
-                rw [hg_partial_def] at h_ih_inner
-                have h_ae_eq' : chosenWeakPartialOrZero (d := d) p i' g Ω =ᵐ[volume.restrict Ω']
-                    chosenWeakPartialOrZero (d := d) p i' g Ω' :=
-                  chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hΩ' hΩΩ'
-                    hg_memW1p i'
-                exact (MemWkp_congr_ae (d := d) hp_one hΩ' h_ae_eq').mp h_ih_inner)
-              k f hf_mem hf_zero
-          simpa [hf_def] using h_inner
-        exact (MemWkp_congr_ae (d := d) hp_one hΩ' h_partial_ae.symm).mpr h_partial_mem_Ω'
+        refine ⟨DeGiorgi.MemW1pWitness.restrict (d := d) hΩ' hΩΩ'
+          hu.1.someWitness |>.memW1p, fun i => ?_⟩
+        exact (MemWkp_congr_ae (d := d) hp_one hΩ'
+          (chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hΩ' hΩΩ' hu.1 i)).mp
+            (ih (hu.2 i))
   have h_norm_eq : iteratedWeakSobolevNorm (d := d) k p u Ω = iteratedWeakSobolevNorm (d := d) k p u
     Ω' := by
     unfold iteratedWeakSobolevNorm
@@ -742,8 +673,9 @@ theorem cross_chart_bound_strict_strong_memWkp
     intro y
     have h := mul_le_mul (a := ‖η_γ_local y‖) (b := 1) (c := ‖ργE y‖) (d := 1)
       (hη_γ_local_norm_one y) (hργE_norm_one y) (norm_nonneg _) zero_le_one
-    rw [show η_combined y = η_γ_local y * ργE y from rfl, norm_mul, mul_one] at *
-    exact h
+    change ‖η_γ_local y * ργE y‖ ≤ 1
+    rw [norm_mul]
+    exact h.trans (one_mul 1).le
   set C_combined_grad : ℝ := C_η_γ_grad + C_ργE_grad with hC_combined_grad_def
   have hC_combined_grad_bound : ∀ y : EuclN, ‖fderiv ℝ η_combined y‖ ≤ C_combined_grad := by
     intro y
@@ -760,13 +692,14 @@ theorem cross_chart_bound_strict_strong_memWkp
       rw [norm_smul]
       have : ‖η_γ_local y‖ * ‖fderiv ℝ ργE y‖ ≤ 1 * C_ργE_grad :=
         mul_le_mul (hη_γ_local_norm_one y) (hC_ργE_grad y) (norm_nonneg _) zero_le_one
-      simpa using this
+      simpa only [one_mul] using this
     have h2 : ‖ργE y • fderiv ℝ η_γ_local y‖ ≤ C_η_γ_grad := by
       rw [norm_smul]
       have : ‖ργE y‖ * ‖fderiv ℝ η_γ_local y‖ ≤ 1 * C_η_γ_grad :=
         mul_le_mul (hργE_norm_one y) (hC_η_γ_grad y) (norm_nonneg _) zero_le_one
-      simpa using this
-    linarith [h1, h2]
+      simpa only [one_mul] using this
+    calc _ ≤ C_ργE_grad + C_η_γ_grad := add_le_add h1 h2
+      _ = C_combined_grad := add_comm _ _
   set Cmax_combined : ℝ := max 1 C_combined_grad with hCmax_combined_def
   have hCmax_combined_norm : ∀ y : EuclN, ‖η_combined y‖ ≤ Cmax_combined :=
     fun y => (hη_combined_bound y).trans (le_max_left _ _)
@@ -829,7 +762,7 @@ theorem cross_chart_bound_strict_strong_memWkp
         (f := fun j => (Fintype.card (Fin j → Fin (Module.finrank ℝ E)) : ℝ))
         (fun j _ => by positivity) h_zero_in
       rw [h_at_zero] at h_le
-      linarith
+      exact lt_of_lt_of_le zero_lt_one h_le
     have h_kfact_D_pos : 0 < ((1 : ℕ).factorial : ℝ) * Φ.derivBoundMaxOne ^ 1 := by
       refine mul_pos ?_ ?_
       · exact_mod_cast Nat.factorial_pos 1
