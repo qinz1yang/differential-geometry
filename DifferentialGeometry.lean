@@ -20184,8 +20184,10 @@ public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLi
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.CompactBounds
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.SpacetimeLipschitz
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.TestFunctions
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialNormalization
 public import DifferentialGeometry.Geometry.Metric.Distance.RestrictOpen
 public import DifferentialGeometry.Geometry.Metric.Distance.ScalarGradient
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 public import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSideBallClause
 public import DifferentialGeometry.Geometry.Metric.Distance.SeparatedSidePoint
 public import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer

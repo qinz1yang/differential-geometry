@@ -74,6 +74,20 @@ def doubleSphereCylinderMetric :
     (scaleMetric 2 (by norm_num) unitCylinderMetric)
     (cylinderAxialScale (Real.sqrt 2) (by positivity)).symm
 
+theorem cylinderAxialScale_pullback_doubleSphereCylinderMetric :
+    DifferentialGeometry.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
+        (cylinderAxialScale (Real.sqrt 2) (by positivity)) =
+      scaleMetric 2 (by norm_num) unitCylinderMetric := by
+  rw [doubleSphereCylinderMetric, DifferentialGeometry.Diffeomorph.pullbackMetric_trans,
+    _root_.Diffeomorph.self_trans_symm, DifferentialGeometry.Diffeomorph.pullbackMetric_refl]
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open scoped Manifold ContDiff
+
 theorem doubleSphereCylinderMetric_inner (y : SpatialNeckSphere) (s : ℝ)
     (v w : TangentSpace (𝓡 2) y) (a b : ℝ) :
     doubleSphereCylinderMetric.inner (y, s) (v, a) (w, b) =
@@ -119,22 +133,19 @@ theorem doubleSphereCylinderMetric_inner (y : SpatialNeckSphere) (s : ℝ)
         2 * ((Real.sqrt 2)⁻¹ * (Real.sqrt 2)⁻¹) * (a * b) := by ring
     _ = _ := by rw [hcoefficient]; ring
 
-theorem cylinderAxialScale_pullback_doubleSphereCylinderMetric :
-    DifferentialGeometry.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
-        (cylinderAxialScale (Real.sqrt 2) (by positivity)) =
-      scaleMetric 2 (by norm_num) unitCylinderMetric := by
-  rw [doubleSphereCylinderMetric, DifferentialGeometry.Diffeomorph.pullbackMetric_trans,
-    _root_.Diffeomorph.self_trans_symm, DifferentialGeometry.Diffeomorph.pullbackMetric_refl]
+end DifferentialGeometry.Geometry.Metric.Cylinder
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem cylinderAxialScale_normalized_doubleSphereCylinderMetric :
     scaleMetric (1 / 2) (by norm_num)
         (DifferentialGeometry.Diffeomorph.pullbackMetric doubleSphereCylinderMetric
           (cylinderAxialScale (Real.sqrt 2) (by positivity))) = unitCylinderMetric := by
-  rw [cylinderAxialScale_pullback_doubleSphereCylinderMetric]
+  rw [cylinderAxialScale_pullback_doubleSphereCylinderMetric, scaleMetric_scaleMetric]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   simp only [scaleMetric_inner]
-  ring
+  norm_num
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

@@ -223,7 +223,7 @@ theorem cylinderDeck_snd_eq_at_point (x y : SphereTwo) (s : ℝ) :
   exact (DifferentialGeometry.isLocallyConstant_of_mfderiv_eq_zero
     (hf.mdifferentiable (by decide)) hz).apply_eq_of_preconnectedSpace x y
 
-theorem cylinderDeck_exists_product_affine :
+theorem _root_.DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sphere_isometry_line_affine :
     ∃ (A : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo) (b : ℝ ≃ᵃⁱ[ℝ] ℝ),
       (∀ (x : SphereTwo) (v w : TangentSpace (𝓡 2) x),
         (sphereMetric).inner (A x)
@@ -337,7 +337,7 @@ theorem cylinderDeck_exists_orthogonal_product :
       epsilon ^ 2 = 1 ∧ ∀ (x : SphereTwo) (s : ℝ),
         Phi (x, s) = (sphereDiffeo (n := 2) e x, epsilon * s + c) := by
   obtain ⟨A, b, hA, hproduct, epsilon, c, hε, hb⟩ :=
-    cylinderDeck_exists_product_affine Phi hdifferent hmetric
+    DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sphere_isometry_line_affine Phi hdifferent hmetric
   obtain ⟨e, he⟩ := cylinderProduct_sphere_orthogonal A hA
   refine ⟨e, epsilon, c, hε, ?_⟩
   intro x s

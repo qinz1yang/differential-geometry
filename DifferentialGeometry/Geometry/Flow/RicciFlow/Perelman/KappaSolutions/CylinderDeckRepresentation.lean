@@ -187,7 +187,7 @@ theorem exists_cylinderDeckRepresentation
       rcases ht with rfl | rfl
       · exact neg_nonpos.mpr zero_le_one
       · exact le_rfl
-    obtain ⟨A, b, hA, hfactor, -⟩ := cylinderDeck_exists_product_affine
+    obtain ⟨A, b, hA, hfactor, -⟩ := DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sphere_isometry_line_affine
       (Phi gamma) (T := T) (t₀ := -1) (t₁ := 0) (neg_ne_zero.mpr one_ne_zero)
       (fun t ht' p v w a b =>
         cylinderRepresentation_metric_preserved g T Psi hproduct gamma t (ht t ht') p v w a b)

@@ -54,7 +54,7 @@ private theorem cylinder_scalar_native_from_connection (p : SpatialNeckCylinder)
       (v w : TangentSpace (𝓡 2) y) (a c : ℝ) :
       gP.inner (y, z) (v, a) (w, c) = h.inner y v w + a * c := by
     rw [scaleMetric_inner]
-    exact doubleSphereCylinderMetric_inner y z v w a c
+    exact DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner y z v w a c
   obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := 𝓡 2) h x
   let Idx := Fin (Module.finrank ℝ (TangentSpace (𝓡 2) x))
   let bP := cylinder_scalar_basis b s

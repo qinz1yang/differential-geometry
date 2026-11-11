@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
 public import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
+public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 
 @[expose] public section
 
@@ -22,25 +23,18 @@ theorem diskSegLength_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (p p' : ℂ) :
     diskSegLength (scaleMetric c hc g) q p p' =
       ENNReal.ofReal (Real.sqrt c) * diskSegLength g q p p' := by
-  unfold diskSegLength riemannianCurveELength
-  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  refine lintegral_congr fun t => ?_
-  rw [DifferentialGeometry.RicciFlow.LongTime.riemannianCurveSpeed_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
+  unfold diskSegLength
+  exact riemannianCurveELength_scaleMetric c hc g
+    (diskExtension q ∘ fun t : ℝ => p + t • (p' - p)) 0 1
 
 theorem diskEDist_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (z w : ℂ) :
     diskEDist (scaleMetric c hc g) q z w =
       ENNReal.ofReal (Real.sqrt c) * diskEDist g q z w := by
-  have h0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 := by
-    simpa using Real.sqrt_pos.mpr hc
-  change DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
-      (diskSegLength (scaleMetric c hc g) q) z w =
-    ENNReal.ofReal (Real.sqrt c) *
-      DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
-        (diskSegLength g q) z w
-  unfold DifferentialGeometry.Geometry.chainEDist
-  simp_rw [diskSegLength_scaleMetric, ← Finset.mul_sum,
-    ENNReal.mul_iInf_of_ne h0 ENNReal.ofReal_ne_top]
+  simp only [diskEDist]
+  exact DifferentialGeometry.Geometry.chainEDist_scaleMetric c hc
+    (Metric.ball (0 : ℂ) 1) g
+    (fun p p' => diskExtension q ∘ fun t : ℝ => p + t • (p' - p)) 0 1 z w
 
 theorem radius_bound_scale [FiniteDimensional ℝ E]
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}

@@ -64,7 +64,7 @@ theorem metricScalarAt_roundCylinder_of_inner_eq
 theorem doubleSphereCylinderMetric_scalar (p : SpatialNeckCylinder) :
     metricScalarAt (I := SpatialNeckCylinderModel) doubleSphereCylinderMetric p = 1 := by
   have h := metricScalarAt_roundCylinder_of_inner_eq doubleSphereCylinderMetric 2
-    (by norm_num) doubleSphereCylinderMetric_inner p
+    (by norm_num) DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner p
   norm_num at h ⊢
   exact h
 
@@ -165,7 +165,7 @@ theorem exists_marked_normalized_cylinder
   rcases W with ⟨w, b⟩
   have hpull := Diffeomorph.pullbackMetricCross_inner (g 0) e (x, s) (v, a) (w, b)
   have hzero := hmetric 0 le_rfl x s v w a b
-  have hmodel := doubleSphereCylinderMetric_inner x s v w a b
+  have hmodel := DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner x s v w a b
   exact hpull.trans (hzero.trans (by simpa only [sub_zero, mul_one] using hmodel.symm))
 
 end Marking

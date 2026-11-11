@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialNormalization
 
 @[expose] public section
 

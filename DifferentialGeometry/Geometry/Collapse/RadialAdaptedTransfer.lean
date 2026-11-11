@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialNormalization
 public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 
 @[expose] public section

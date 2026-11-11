@@ -27,7 +27,7 @@ theorem shrinkingCylinder_scaled_time_error_inner
   rcases v with ⟨v, r⟩
   rcases w with ⟨w, t⟩
   erw [scaleMetric_inner, scalarOneShrinkingCylinderMetric_inner,
-    scalarOneShrinkingCylinderMetric_inner, doubleSphereCylinderMetric_inner]
+    scalarOneShrinkingCylinderMetric_inner, DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner]
   field_simp [ha.ne']
   ring
 

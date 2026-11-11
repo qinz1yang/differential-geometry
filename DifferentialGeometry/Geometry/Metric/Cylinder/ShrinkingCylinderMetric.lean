@@ -68,7 +68,7 @@ theorem scalarOneShrinkingCylinderMetric_zero :
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
   apply (scalarOneShrinkingCylinderMetric_inner 0 (by norm_num) y z v w a b).trans
-  apply Eq.trans _ (doubleSphereCylinderMetric_inner y z v w a b).symm
+  apply Eq.trans _ (DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner y z v w a b).symm
   ring
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

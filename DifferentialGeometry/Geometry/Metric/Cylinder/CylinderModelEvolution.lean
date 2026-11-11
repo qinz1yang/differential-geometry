@@ -34,7 +34,7 @@ theorem doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric :
     norm_num
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
-  erw [doubleSphereCylinderMetric_inner, roundThreeCylinderShrinkerMetric, hsphere,
+  erw [DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner, roundThreeCylinderShrinkerMetric, hsphere,
     SmoothRiemannianMetric.prod_inner, scaleMetric_inner]
   change _ = _ + inner ℝ a b
   rw [Real.inner_apply]
@@ -44,7 +44,7 @@ theorem doubleSphereCylinderMetric_eq_roundCylinderMetric :
       Geometry.Metric.roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2) := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
-  erw [doubleSphereCylinderMetric_inner, Geometry.Metric.roundCylinderMetric_inner,
+  erw [DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner, Geometry.Metric.roundCylinderMetric_inner,
     roundMetric_inner]
 
 private theorem roundThreeCylinderShrinkerMetric_inner_evolution

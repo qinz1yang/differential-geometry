@@ -91,7 +91,7 @@ private theorem cylinderReference_zero_eq_double (C : CylinderReference) :
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have hC := C.inner_eq 0 le_rfl z v w
-  have hD := doubleSphereCylinderMetric_inner z.1 z.2 v.1 w.1 v.2 w.2
+  have hD := DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner z.1 z.2 v.1 w.1 v.2 w.2
   simp only [sub_zero, mul_one] at hC
   apply hC.trans
   have hr : (DifferentialGeometry.Geometry.roundMetric
@@ -382,7 +382,7 @@ private theorem cylinderReference_zero_eq_inverse_axial :
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have hC := cylinderReferenceMetric_zero_inner z v w
-  have hD := doubleSphereCylinderMetric_inner z.1 z.2 v.1 w.1 v.2 w.2
+  have hD := DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner z.1 z.2 v.1 w.1 v.2 w.2
   exact hC.trans hD.symm
 
 private theorem spatialNeckWitness_embedding_deriv
