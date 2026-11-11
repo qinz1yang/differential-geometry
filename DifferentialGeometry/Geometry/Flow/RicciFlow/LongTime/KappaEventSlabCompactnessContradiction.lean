@@ -318,7 +318,7 @@ theorem false_of_eventSlab_without_canonicalTimeControl_of_compactness :
     exact h2.trans ((hjt n).le.trans (htTK n))
   have hq0 (n : ℕ) : 0 < qcan n :=
     lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hqcan n)
-  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
+  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := rfl
   have hderG : ∀ n, ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore (2 * Ctime)
       (2 * qcan n) (t n) := fun n x v hv hR => by
     have hlt : qcan n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x :=

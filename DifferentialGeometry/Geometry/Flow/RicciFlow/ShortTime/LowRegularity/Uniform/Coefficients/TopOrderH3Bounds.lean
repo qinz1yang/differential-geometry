@@ -548,12 +548,12 @@ theorem pureTrace_h3_uniform
       _ ≤ Kp := le_max_right _ _
   have happ2raw := happ2 g hEq Tr2 S3 (Real.sqrt D2) (Real.sqrt W3)
     (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    (fun x => by simpa [Real.sq_sqrt hD2] using hTr2pt x)
-    (fun x => by simpa [Real.sq_sqrt hW3] using hS3pt x)
+    (fun x => by simpa only [Real.sq_sqrt hD2] using hTr2pt x)
+    (fun x => by simpa only [Real.sq_sqrt hW3] using hS3pt x)
   have happ4raw := happ4 g hEq Tr4 S5 (Real.sqrt D4) (Real.sqrt W5)
     (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    (fun x => by simpa [Real.sq_sqrt hD4] using hTr4pt x)
-    (fun x => by simpa [Real.sq_sqrt hW5] using hS5pt x)
+    (fun x => by simpa only [Real.sq_sqrt hD4] using hTr4pt x)
+    (fun x => by simpa only [Real.sq_sqrt hW5] using hS5pt x)
   have hp2jet : (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 4 2 j
         (pureTrace (I := I) (M := M) g gm 2)‖ ^ 2) ≤
@@ -561,7 +561,7 @@ theorem pureTrace_h3_uniform
     rw [pureTrace, pureDoubleTraceField_eq_trace_fullRaised]
     refine happ2raw.trans ?_
     rw [Real.sq_sqrt hD2, Real.sq_sqrt hW3]
-    have hone : 1 ≤ (1 + N) ^ 2 := by nlinarith
+    have hone : 1 ≤ (1 + N) ^ 2 := by nlinarith only [hN, sq_nonneg N]
     calc
       Ca2 * (W3 * (∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 4 2 j Tr2‖ ^ 2) +
@@ -594,7 +594,7 @@ theorem pureTrace_h3_uniform
     rw [pureTrace, pureDoubleTraceField_eq_trace_fullRaised]
     refine happ4raw.trans ?_
     rw [Real.sq_sqrt hD4, Real.sq_sqrt hW5]
-    have hone : 1 ≤ (1 + N) ^ 2 := by nlinarith
+    have hone : 1 ≤ (1 + N) ^ 2 := by nlinarith only [hN, sq_nonneg N]
     calc
       Ca4 * (W5 * (∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 6 4 j Tr4‖ ^ 2) +
@@ -2086,7 +2086,7 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_uniform
   have hxP : x * (1 + N) ≤ 2 * N := by
     have hxn : x * N ≤ N := by
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hx1 hN
-    nlinarith
+    linarith only [hxN, hxn]
   have hxPsq : x ^ 2 * (1 + N) ^ 2 ≤ 4 * N ^ 2 := by
     have hs := pow_le_pow_left₀ (mul_nonneg hx (by positivity)) hxP 2
     calc
@@ -2233,7 +2233,7 @@ theorem ricciDeTurckTopOrderCoefficient_h3_uniform_bound
         2 * ((CL * N) ^ 2 + (CP * N) ^ 2) := by
     exact (jet_four_add (I := I) (M := M) g L P).trans
       (mul_le_mul_of_nonneg_left (add_le_add hL hP) (by norm_num))
-  have ha2 : a ^ 2 ≤ 1 := by nlinarith [ha.1, ha.2]
+  have ha2 : a ^ 2 ≤ 1 := by nlinarith only [ha.1, ha.2]
   have hRs : (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 4 2 j ((-2 * a : ℝ) • R)‖ ^ 2) ≤
         4 * (CR * N) ^ 2 := by
@@ -2244,7 +2244,7 @@ theorem ricciDeTurckTopOrderCoefficient_h3_uniform_bound
           4 * (∑ j ∈ Finset.range 4,
             ‖iteratedCovGrad (I := I) g 4 2 j R‖ ^ 2) := by
         apply mul_le_mul_of_nonneg_right
-        · nlinarith
+        · nlinarith only [ha2]
         · exact Finset.sum_nonneg fun j _ => sq_nonneg _
       _ ≤ 4 * (CR * N) ^ 2 := mul_le_mul_of_nonneg_left hR (by norm_num)
   change (∑ j ∈ Finset.range 4,

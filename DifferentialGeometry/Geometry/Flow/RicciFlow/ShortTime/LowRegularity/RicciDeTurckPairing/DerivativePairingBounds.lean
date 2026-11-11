@@ -1100,7 +1100,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
           exact mul_le_mul_of_nonneg_left (add_le_add hCU0 le_rfl)
             (by norm_num)
       _ ≤ (2 * (Bt R * R + S0)) ^ 2 := by
-        nlinarith [mul_nonneg (hBt R hR) hR,
+        nlinarith only [mul_nonneg (mul_nonneg (hBt R hR) hR) hS0,
           sq_nonneg (Bt R * R), sq_nonneg S0]
       _ = (Tu R) ^ 2 := by rfl
   have hDT0 :
@@ -1345,7 +1345,7 @@ theorem exists_ricciConnectionDifferenceDerivativeCoefficient_pairing_secondOrde
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add haa' hda') (by norm_num)
     _ ≤ (2 * (x + y)) ^ 2 := by
-      nlinarith [sq_nonneg x, sq_nonneg y, mul_nonneg hx0 hy0]
+      nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx0 hy0]
     _ = (B R * (1 + A) * (D3 + D2 + A * D2 + N)) ^ 2 := by
       simp only [B, x, y, D, Q]
       ring
@@ -1461,7 +1461,7 @@ theorem exists_lowOrderFirstDerivativeCoefficient_pairing_secondOrder_bound
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   have hs2 : s ^ 2 ≤ (1 : ℝ) := by
-    nlinarith [hs.1, hs.2]
+    nlinarith only [hs.1, hs.2]
   have hsabs : ‖s‖ ≤ (1 : ℝ) := by
     rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
     exact hs.2
@@ -1499,7 +1499,7 @@ theorem exists_lowOrderFirstDerivativeCoefficient_pairing_secondOrder_bound
     have hraw := convexPerturbation_gFibreOpBound_abs
       (I := I) g T 0 hδT hδZ s x u v
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
+      rw [abs_of_nonneg (sub_nonneg.mpr hs.2 : (0 : ℝ) ≤ 1 - s),
         abs_of_nonneg hs.1]
       ring
     simpa only [P, convexPerturbation, smul_zero, zero_add, heq] using hraw
@@ -1509,7 +1509,7 @@ theorem exists_lowOrderFirstDerivativeCoefficient_pairing_secondOrder_bound
     have hraw := convexPerturbation_gFibreOpBound_abs
       (I := I) g U 0 hδU hδZ s x u v
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
+      rw [abs_of_nonneg (sub_nonneg.mpr hs.2 : (0 : ℝ) ≤ 1 - s),
         abs_of_nonneg hs.1]
       ring
     simpa only [Q, convexPerturbation, smul_zero, zero_add, heq] using hraw
@@ -1601,16 +1601,16 @@ theorem exists_lowOrderFirstDerivativeCoefficient_pairing_secondOrder_bound
   have hfac : 0 ≤ (1 + A) * D := mul_nonneg honeA hD
   have hcr : 2 * Br R ≤ C R := by
     simp only [C]
-    linarith [hBv R hR, hBa R hR, hBq R hR]
+    linarith only [hBv R hR, hBa R hR, hBq R hR]
   have hcv : Bv R ≤ C R := by
     simp only [C]
-    linarith [hBr R hR, hBa R hR, hBq R hR]
+    linarith only [hBr R hR, hBa R hR, hBq R hR]
   have hca : Ba R ≤ C R := by
     simp only [C]
-    linarith [hBr R hR, hBv R hR, hBq R hR]
+    linarith only [hBr R hR, hBv R hR, hBq R hR]
   have hcq : Bq R ≤ C R := by
     simp only [C]
-    linarith [hBr R hR, hBv R hR, hBa R hR]
+    linarith only [hBr R hR, hBv R hR, hBa R hR]
   have hcrX : 2 * Br R * (1 + A) * D ≤ X := by
     have h := mul_le_mul_of_nonneg_right hcr hfac
     simpa only [X, mul_assoc] using h

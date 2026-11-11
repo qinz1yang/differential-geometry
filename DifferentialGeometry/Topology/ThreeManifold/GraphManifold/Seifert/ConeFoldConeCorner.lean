@@ -63,11 +63,11 @@ theorem halfArg_polar_self {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re)
 theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : ℝ} (hab : a < b)
     (hy₁ : 0 < y₁) (hK : 0 < K) (hη : y₁ < η) :
     ∃ S' : ℝ, 0 < S' ∧ HasDerivAt (coneRadial p a b y₁ K) S' η := by
-  have hη0 : 0 < η := by linarith
-  have hd : η + y₁ ≠ 0 := by linarith
+  have hη0 : 0 < η := hy₁.trans hη
+  have hd : η + y₁ ≠ 0 := (add_pos hη0 hy₁).ne'
   set ϖ := (η - y₁) / (η + y₁) with hϖ
-  have hϖ0 : 0 < ϖ := div_pos (by linarith) (by linarith)
-  have hϖ1 : ϖ < 1 := by rw [hϖ, div_lt_one (by linarith)]; linarith
+  have hϖ0 : 0 < ϖ := div_pos (sub_pos.mpr hη) (add_pos hη0 hy₁)
+  have hϖ1 : ϖ < 1 := by rw [hϖ, div_lt_one (add_pos hη0 hy₁)]; linarith only [hy₁]
   have hw : HasDerivAt (fun s => (s - y₁) / (s + y₁)) (2 * y₁ / (η + y₁) ^ 2) η := by
     have := ((hasDerivAt_id η).sub_const y₁).div ((hasDerivAt_id η).add_const y₁) hd
     refine this.congr_deriv ?_
@@ -95,15 +95,15 @@ theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : �
   have hGh := half_lt_coneProfile hK hη0.ne'
   have hpow : ϖ ^ p / 2 < 1 / 2 := by
     have : ϖ ^ p < 1 := pow_lt_one₀ hϖ0.le hϖ1 (by omega)
-    linarith
+    linarith only [this]
   have hG' : 0 < 4 * K * η / (η ^ 2 + K) ^ 2 := by positivity
   have hpw : 0 < (p : ℝ) * ϖ ^ (p - 1) * (2 * y₁ / (η + y₁) ^ 2) / 2 := by
     have : (0 : ℝ) < p := by exact_mod_cast hp
     positivity
   have h1 : 0 ≤ deriv (coneStep a b) η * (coneProfile K η - ϖ ^ p / 2) :=
-    mul_nonneg hτ' (by linarith)
+    mul_nonneg hτ' (sub_nonneg.mpr (hpow.le.trans hGh.le))
   have h2 := convex_comb_pos hτ0 hτ1 hpw hG'
-  linarith
+  exact add_pos_of_nonneg_of_pos h1 h2
 
 theorem radial_identity {y₁ r : ℝ} (hy : 0 < y₁) (hr : r < 1) (hr0 : 0 ≤ r) :
     (y₁ * (1 + r) / (1 - r) - y₁) / (y₁ * (1 + r) / (1 - r) + y₁) = r := by
@@ -131,18 +131,18 @@ theorem radial_vector_ne {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z �
   simp only [sub_re, mul_re, ofReal_re, ofReal_im, conj_re, conj_im, sub_im, mul_im, mul_zero,
     sub_zero, zero_re, zero_im, normSq_apply] at hre him
   have hx : z.re = v.re := by
-    have : (z.re - v.re) * (4 * z.im * v.im) = 0 := by linarith
+    have : (z.re - v.re) * (4 * z.im * v.im) = 0 := by linarith only [hre]
     rcases mul_eq_zero.1 this with h1 | h1
-    · linarith
-    · nlinarith [mul_pos hz hv]
+    · linarith only [h1]
+    · nlinarith only [h1, mul_pos hz hv]
   rw [hx] at him
   have hy : z.im = v.im := by
-    have : (z.im - v.im) * (z.im + v.im) * (2 * v.im) = 0 := by nlinarith
+    have : (z.im - v.im) * (z.im + v.im) * (2 * v.im) = 0 := by nlinarith only [him]
     rcases mul_eq_zero.1 this with h1 | h1
     · rcases mul_eq_zero.1 h1 with h2 | h2
-      · linarith
-      · linarith
-    · linarith
+      · linarith only [h2]
+      · linarith only [h2, hz, hv]
+    · linarith only [h1, hv]
   exact hzv (Complex.ext hx hy)
 
 namespace ConeShape
@@ -440,7 +440,7 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
     σ.angleTwoCone z ≤ σ.angleOneCone z := by
   have hK := σ.constK_pos
   set G := coneProfile σ.constK (σ.etaOne z)
-  have hG : 0 < G := by have := half_le_coneProfile hK (σ.etaOne z); linarith
+  have hG : 0 < G := by have := half_le_coneProfile hK (σ.etaOne z); linarith only [this]
   have h1 : ((σ.bridgeOne z).re + 3 / 2) ^ 2 + (σ.bridgeOne z).im ^ 2 = G ^ 2 := by
     have := sq_add_sq_eq_of_norm (σ.norm_bridgeOne_add hz1)
     simpa using this
@@ -469,30 +469,32 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
     unfold angleTwoCone halfArg
     have := Real.arctan_lt_pi_div_two ((σ.bridgeTwo z).im /
       (coneProfile σ.constK (σ.etaOne z) + ((σ.bridgeTwo z).re + 3 / 2)))
-    linarith
+    linarith only [this]
   have hΘ1π : σ.angleOneCone z ≤ Real.pi := by
     unfold angleOneCone negHalfArg
     have := Real.arctan_nonneg.2 (div_nonneg hI1 hp1.le)
-    linarith
+    linarith only [this]
   have hc1 := negHalfArg_cos hG hp1 h1
   have hc2 := halfArg_cos hG hp2 h2
   have hR : (σ.bridgeOne z).re < (σ.bridgeTwo z).re := by
     have n1 := sq_add_sq_eq_of_norm (σ.norm_bridgeOne hz1)
     have n2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
-      have := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
-      have := σ.norm_bridgeTwo_lt_two hθ hz2
-      nlinarith [norm_nonneg (σ.bridgeTwo z)]
+      have hs := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
+      have hn := σ.norm_bridgeTwo_lt_two hθ hz2
+      have hp := mul_nonneg (norm_nonneg (σ.bridgeTwo z)) (sub_nonneg.mpr hn.le)
+      nlinarith only [hs, hn, hp]
     have hR2 : 2 < 3 / 2 + coneProfile σ.constK z.im := by
       have := half_lt_coneProfile hK hz1.1.ne'
-      linarith
-    nlinarith
+      linarith only [this]
+    nlinarith only [n1, n2, h1, h2, hR2,
+      sq_nonneg (3 / 2 + coneProfile σ.constK z.im - 2)]
   by_contra hc
   have hlt : σ.angleOneCone z < σ.angleTwoCone z := not_le.1 hc
   have := Real.cos_le_cos_of_nonneg_of_le_pi hΘ1 hΘ2π hlt.le
   rw [angleOneCone, angleTwoCone, hc1, hc2] at this
   have : (σ.bridgeTwo z).re + 3 / 2 ≤ (σ.bridgeOne z).re + 3 / 2 := by
     rwa [div_le_div_iff_of_pos_right hG] at this
-  linarith
+  linarith only [this, hR]
 
 end ConeShape
 

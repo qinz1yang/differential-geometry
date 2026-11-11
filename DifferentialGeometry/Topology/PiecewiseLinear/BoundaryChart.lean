@@ -142,7 +142,7 @@ private theorem exists_boundary_chart_of_product_chart
     have hv := congrArg (fun l : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ => l (L (0, 1))) h
     change (L.symm (L (0, 1))).2 = 0 at hv
     rw [L.symm_apply_apply] at hv
-    norm_num at hv
+    exact one_ne_zero hv
   refine ⟨e, ℓ, mem_maximalAtlas_of_piece_parametrization B e φ
     (hφ.mono e.open_target htarget) hmaps heq, hℓ, ?_, ?_⟩
   · exact ⟨⟨⟨z₀, hz₀⟩, mem_univ _, hfy⟩, mem_univ _⟩

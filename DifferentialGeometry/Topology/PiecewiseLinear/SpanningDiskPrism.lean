@@ -76,11 +76,11 @@ theorem IsPLBall.exists_centered_prism_subset_of_boundary_neighborhood
   have hε1 : ε < 1 := by
     dsimp [ε]
     have h := min_le_right δ 1
-    linarith
+    linarith only [h]
   have hsmall : Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-ε) ε ⊆
       Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-1 : ℝ) 1 := by
     rintro ⟨x, t⟩ ⟨hx, ht⟩
-    exact ⟨hx, by linarith [ht.1], by linarith [ht.2]⟩
+    exact ⟨hx, (neg_le_neg hε1.le).trans ht.1, ht.2.trans hε1.le⟩
   have hwallS : φ '' (stdSimplexBoundary 2 ×ˢ Icc (-ε) ε) ⊆ S := by
     rintro y ⟨⟨x, t⟩, ⟨hx, ht⟩, rfl⟩
     have hxtV : (x, t) ∈ V := by
@@ -100,7 +100,8 @@ theorem IsPLBall.exists_centered_prism_subset_of_boundary_neighborhood
     refine ⟨?_, ?_, ?_⟩
     · intro t ht
       rw [hτapply]
-      exact ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩
+      exact ⟨by simpa only [mul_neg_one] using mul_le_mul_of_nonneg_left ht.1 hε.le,
+        by simpa only [mul_one] using mul_le_mul_of_nonneg_left ht.2 hε.le⟩
     · intro s _ t _ heq
       rw [hτapply, hτapply] at heq
       exact mul_left_cancel₀ hε.ne' heq
@@ -108,9 +109,9 @@ theorem IsPLBall.exists_centered_prism_subset_of_boundary_neighborhood
       refine ⟨t / ε, ?_, ?_⟩
       · constructor
         · apply (le_div_iff₀ hε).mpr
-          linarith [ht.1]
+          simpa only [neg_one_mul] using ht.1
         · apply (div_le_iff₀ hε).mpr
-          linarith [ht.2]
+          simpa only [one_mul] using ht.2
       · rw [hτapply]
         field_simp
   let N := φ '' (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-ε) ε)
@@ -144,9 +145,9 @@ theorem IsPLBall.exists_centered_prism_subset_of_boundary_neighborhood
       rcases hw with hends | hside
       · rcases hends.2 with ht | ht
         · have ht' : z.2 = -1 := ht
-          linarith [hz.2.1]
+          linarith only [hz.2.1, ht', hε1]
         · have ht' : z.2 = 1 := ht
-          linarith [hz.2.2]
+          linarith only [hz.2.2, ht', hε1]
       · exact ⟨z, ⟨hside.1, hz.2⟩, rfl⟩
     · intro y hy
       exact ⟨hwallS hy, (image_mono (prod_mono (fun _ hx => hx.1) Subset.rfl)) hy⟩
@@ -297,7 +298,7 @@ theorem IsPLHomeomorphOn.exists_wall_and_caps_of_centered_prism
     have ht := congrArg Prod.snd heq'
     have hw' : w.2 = 1 := hw.2
     have hz' : z.2 = -1 := hz.2
-    linarith
+    linarith only [ht, hw', hz']
   have hfront' : frontier N = W ∪ D₀ ∪ D₁ := by
     rw [hfront, show Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ {(-1 : ℝ), 1} =
       Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ {(-1 : ℝ)} ∪ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ {(1 : ℝ)} by
