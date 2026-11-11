@@ -3837,9 +3837,11 @@ public import DifferentialGeometry.Analysis.ParameterSelection.SlowRadius
 public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
 public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
 public import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
+public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
 public import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
 public import DifferentialGeometry.Analysis.Real.EscapeRadius
+public import DifferentialGeometry.Analysis.Real.HeightIdentities
 public import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
 public import DifferentialGeometry.Analysis.Real.Reciprocal
@@ -3908,6 +3910,7 @@ public import DifferentialGeometry.Analysis.Schauder.Parabolic.EvolvingMetric
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
 public import DifferentialGeometry.Analysis.Sequences.MonotoneRecurrence
+public import DifferentialGeometry.Analysis.Series.MultiplicativeDensity
 public import DifferentialGeometry.Analysis.Sobolev.Absorption
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Composition
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.Holder

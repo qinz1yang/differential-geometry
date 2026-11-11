@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalDerivativeBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NoControlledRadiusShell
 
@@ -21,48 +22,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem rescalePinchingFunction_le_phi_one_mul_max_of_one_le_le
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) {Q C u : ℝ}
-    (hQ : 1 ≤ Q) (hu1 : 1 ≤ u) (hu : u ≤ max C 1) :
-    rescalePinchingFunction Q Phi u ≤ Phi 1 * max C 1 := by
-  have ht1 : (1 : ℝ) ≤ Q * u := one_le_mul_of_one_le_of_one_le hQ hu1
-  have hquot := hPhi.quotientAntitoneOn (show (1 : ℝ) ∈ Set.Ioi 0 by norm_num)
-    (show Q * u ∈ Set.Ioi 0 from lt_of_lt_of_le zero_lt_one ht1) ht1
-  have hquot' : Phi (Q * u) / (Q * u) ≤ Phi 1 := by simpa using hquot
-  have hkey : Q⁻¹ * Phi (Q * u) = u * (Phi (Q * u) / (Q * u)) := by
-    field_simp
-  calc rescalePinchingFunction Q Phi u = Q⁻¹ * Phi (Q * u) := rfl
-    _ = u * (Phi (Q * u) / (Q * u)) := hkey
-    _ ≤ u * Phi 1 := mul_le_mul_of_nonneg_left hquot' (le_trans zero_le_one hu1)
-    _ ≤ max C 1 * Phi 1 := mul_le_mul_of_nonneg_right hu (le_of_lt (hPhi.pos 1))
-    _ = Phi 1 * max C 1 := by ring
-
-private theorem rescalePinchingFunction_le_phi_one_mul_max_of_le_one
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) {Q C u : ℝ}
-    (hQ : 1 ≤ Q) (hu1 : u ≤ 1) :
-    rescalePinchingFunction Q Phi u ≤ Phi 1 * max C 1 := by
-  have hQpos : 0 < Q := lt_of_lt_of_le zero_lt_one hQ
-  have hQu : Q * u ≤ Q := by nlinarith
-  have hinv : (0 : ℝ) ≤ Q⁻¹ := le_of_lt (inv_pos.mpr hQpos)
-  have hquot := hPhi.quotientAntitoneOn (show (1 : ℝ) ∈ Set.Ioi 0 by norm_num)
-    (show Q ∈ Set.Ioi 0 from hQpos) hQ
-  have hquot' : Phi Q / Q ≤ Phi 1 := by simpa using hquot
-  have hM : Phi 1 ≤ Phi 1 * max C 1 := by
-    nlinarith [hPhi.pos 1, le_max_right C 1]
-  calc rescalePinchingFunction Q Phi u = Q⁻¹ * Phi (Q * u) := rfl
-    _ ≤ Q⁻¹ * Phi Q := mul_le_mul_of_nonneg_left (hPhi.mono hQu) hinv
-    _ = Phi Q / Q := by rw [div_eq_inv_mul]
-    _ ≤ Phi 1 := hquot'
-    _ ≤ Phi 1 * max C 1 := hM
-
-theorem rescalePinchingFunction_le_phi_one_mul_max
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) {Q C u : ℝ}
-    (hQ : 1 ≤ Q) (hu : u ≤ max C 1) :
-    rescalePinchingFunction Q Phi u ≤ Phi 1 * max C 1 := by
-  rcases le_or_gt 1 u with h1 | h1
-  · exact rescalePinchingFunction_le_phi_one_mul_max_of_one_le_le hPhi hQ h1 hu
-  · exact rescalePinchingFunction_le_phi_one_mul_max_of_le_one hPhi hQ h1.le
-
 theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) {C : ℝ}
@@ -82,9 +41,9 @@ theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
         basis horth ha
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim ht y hP hub
-  have hfour := rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C)
+  have hfour := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C)
     (u := 4 * (max C 1 / 4)) (by rw [hquarter])
-  have hzero := rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
+  have hzero := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
     (show (0 : ℝ) ≤ max C 1 from le_trans zero_le_one (le_max_right C 1))
   have hle : 2 * (2 * Real.sqrt 3) *
       (max C 1 / 4 + rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTensorBoundOfNonnegativeCurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTensorBoundReduction
 
@@ -53,9 +54,9 @@ private theorem terminalWindowRmNormSqLe_of_scalarUpperBound_and_pinching
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim (terminalWindow_subset_carrier X i hs)
     y hP hub
-  have hfour := rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C)
+  have hfour := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C)
     (u := 4 * (max C 1 / 4)) (by rw [hquarter])
-  have hzero := rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
+  have hzero := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
     (show (0 : ℝ) ≤ max C 1 from le_trans zero_le_one (le_max_right C 1))
   have hle : 2 * (2 * Real.sqrt 3) *
       (max C 1 / 4 + rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
