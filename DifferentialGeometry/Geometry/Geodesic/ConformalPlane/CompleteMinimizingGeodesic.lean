@@ -91,10 +91,6 @@ theorem continuous_riemannianEDistOf {E : Type*} [NormedAddCommGroup E]
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   exact continuous_const.edist continuous_id
 
-theorem t2Space_tangentBundle_complex : T2Space (TangentBundle 𝓘(ℝ, ℂ) ℂ) :=
-  haveI : T2Space (ModelProd ℂ ℂ) := inferInstanceAs (T2Space (ℂ × ℂ))
-  (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).isEmbedding.t2Space
-
 theorem neZero_finrank_complex : NeZero (Module.finrank ℝ ℂ) :=
   ⟨(Module.finrank_pos (R := ℝ) (M := ℂ)).ne'⟩
 

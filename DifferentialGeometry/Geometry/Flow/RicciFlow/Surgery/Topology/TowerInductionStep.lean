@@ -591,7 +591,7 @@ theorem appendEvent_isPrefixOf (H : ObservedHistory.{u}) {Q : OrientedThreeStage
   have hinitm (j : Fin ((K.restrict b).eventCount + 1)) :
       HEq ((K.restrict b).initialMetric j)
         (H.initialMetric (Fin.cast (congrArg (· + 1) hc) j)) :=
-    (restrict_initialMetric_heq K b j).trans
+    (HEq.rfl (a := (K.restrict b).initialMetric j)).trans
       ((congr_arg_heq K.initialMetric (hidxT j)).trans
         (appendEvent_initialMetric_castSucc_heq H hs E hinit
           (Fin.cast (congrArg (· + 1) hc) j)))

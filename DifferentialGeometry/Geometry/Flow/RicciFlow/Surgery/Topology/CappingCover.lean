@@ -19,14 +19,8 @@ open scoped unitInterval
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-instance instCompactSpaceThreeBall : CompactSpace ThreeBall :=
-  isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : ThreeSpace) 1)
-
 instance instContractibleSpaceThreeBall : ContractibleSpace ThreeBall :=
   (convex_closedBall (0 : ThreeSpace) 1).contractibleSpace ⟨0, by simp⟩
-
-instance instSimplyConnectedSpaceThreeBall : SimplyConnectedSpace ThreeBall :=
-  SimplyConnectedSpace.ofContractible ThreeBall
 
 noncomputable def sphereNorth : Sphere 2 :=
   ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩

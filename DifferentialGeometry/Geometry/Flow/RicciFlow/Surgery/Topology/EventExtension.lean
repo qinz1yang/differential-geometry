@@ -364,13 +364,6 @@ theorem restrict_stage_apply (K : ObservedHistory.{u}) (b : Icc (0 : ℝ) K.hori
       K.stage (Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (K.activeStage b).isLt) 1) m) :=
   rfl
 
-theorem restrict_initialMetric_heq (K : ObservedHistory.{u}) (b : Icc (0 : ℝ) K.horizon)
-    (m : Fin ((K.activeStage b).val + 1)) :
-    HEq ((K.restrict b).initialMetric m)
-      (K.initialMetric
-        (Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (K.activeStage b).isLt) 1) m)) :=
-  HEq.rfl
-
 theorem restrict_event_apply (K : ObservedHistory.{u}) (b : Icc (0 : ℝ) K.horizon)
     (i : Fin (K.activeStage b).val) :
     (K.restrict b).event i =

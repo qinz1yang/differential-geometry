@@ -36,11 +36,6 @@ def retainedCoreOpens (X : SmoothCutCapTransition P Q D N) :
 
 end SmoothCutCapTransition
 
-theorem isManifold_opens {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
-    (U : TopologicalSpace.Opens M) : IsManifold (𝓡∂ 3) ∞ (↥U) :=
-  inferInstance
-
 structure RetainedCoreEvent (P Q : OrientedThreeStage.{u}) (a s : ℝ) where
   discarded : OrientedThreeStage.{u}
   capped : OrientedThreeStage.{u}
@@ -84,7 +79,8 @@ def toMetricCutCapEvent (E : RetainedCoreEvent P Q a s) : MetricCutCapEvent P Q 
     old_compact := (CutCapTopology.isClopen_retainedCore E.transition.trace).isClosed.isCompact
     old_retained := subset_rfl
     oldCharts := E.transition.coreOpensCharts E.transition.retainedCoreOpens
-    oldSmooth := isManifold_opens E.transition.retainedCoreOpens
+    oldSmooth := TopologicalSpace.Opens.instIsManifoldSubtypeMem
+      E.transition.retainedCoreOpens
     old_induced := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_restrictOpen
       (𝓡∂ 3) ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
     oldTerminal := E.oldTerminal

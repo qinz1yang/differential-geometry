@@ -70,10 +70,6 @@ instance InsertionQuotient.quotientSecondCountable {B : ℝ} {hB : 0 < B} :
     SecondCountableTopology (InsertionQuotient hB) :=
   radialCapAttachment_secondCountableTopology transitionEnd_pos hB
 
-instance InsertionQuotient.quotientRegularSpace {B : ℝ} {hB : 0 < B} :
-    RegularSpace (InsertionQuotient hB) :=
-  (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace
-
 namespace InsertionQuotient
 
 instance quotientSigmaCompact {B : Real} {hB : 0 < B} :

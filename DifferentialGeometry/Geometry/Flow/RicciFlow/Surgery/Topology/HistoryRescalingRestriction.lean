@@ -145,16 +145,4 @@ theorem restrict_rescale (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
 
 end ObservedHistory
 
-namespace InitialIdentification
-
-theorem restrict_rescale_map {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {H : ObservedHistory.{u}} (A : InitialIdentification P g H)
-    (t : Icc (0 : ℝ) H.horizon) (r : ℝ) (hr : 0 < r) :
-    HEq ((A.restrict t).rescale r hr).map
-      ((A.rescale r hr).restrict
-        ⟨t.1 / r, div_nonneg t.2.1 hr.le, (div_le_div_iff_of_pos_right hr).mpr t.2.2⟩).map :=
-  HEq.rfl
-
-end InitialIdentification
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -53,7 +53,7 @@ def restrict (H : RetainedCoreHistory.{u})
     have htime : K.time i.castSucc = H.time j.castSucc := by
       exact ObservedHistory.restrict_time_apply H.toHistory t i.castSucc
     have hinit : HEq (K.initialMetric i.castSucc) (H.initialMetric j.castSucc) :=
-      ObservedHistory.restrict_initialMetric_heq H.toHistory t i.castSucc
+      HEq.rfl
     exact eq_of_heq (hE.trans ((heq_of_eq (congrArg
       (fun s : ℝ => (H.coreEvent j).toMetricCutCapEvent.incoming.flow.base.metric s)
       htime)).trans ((heq_of_eq (H.event_initial j)).trans hinit.symm)))
@@ -67,7 +67,7 @@ def restrict (H : RetainedCoreHistory.{u})
       (H.coreEvent j)
     have hout := H.event_output j
     have hmetric : HEq (K.initialMetric i.succ) (H.initialMetric j.succ) :=
-      ObservedHistory.restrict_initialMetric_heq H.toHistory t i.succ
+      HEq.rfl
     exact eq_of_heq (hE.trans ((heq_of_eq hout).trans hmetric.symm))
 
 @[simp] theorem restrict_toHistory (H : RetainedCoreHistory.{u})

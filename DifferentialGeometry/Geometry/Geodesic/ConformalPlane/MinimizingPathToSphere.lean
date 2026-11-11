@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ArcReparametrization
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ConformalMetricComplete
@@ -147,7 +149,9 @@ theorem exists_minimizing_path_to_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u
     intro h
     rw [← h, hdp] at hyd
     exact hr.ne hyd
-  have := t2Space_tangentBundle_complex
+  have : T2Space (TangentBundle 𝓘(ℝ, ℂ) ℂ) := by
+    have : T2Space (ModelProd ℂ ℂ) := inferInstanceAs (T2Space (ℂ × ℂ))
+    exact (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).isEmbedding.t2Space
   have := neZero_finrank_complex
   obtain ⟨γ, Lh, hLh, hγ0, hγL, hγsm, hunit, hmin, hdist, hdle⟩ :=
     exists_minimizing_geodesic_of_complete g hg p y hpy
