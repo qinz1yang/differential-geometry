@@ -3562,17 +3562,17 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   intro k
   obtain ⟨W, hW, hWW₃⟩ := hall k
   let P := circleHsPiInclusion g₀ (Fin n)
-    (by linarith : (k : ℝ) + 2 ≤ (k : ℝ) + 3)
+    (by linarith only : (k : ℝ) + 2 ≤ (k : ℝ) + 3)
   refine ⟨fun t => P (W t), P.continuous.comp_continuousOn hW, ?_⟩
   intro t htt
   have hlink : circleHsPiInclusion g₀ (Fin n)
       (by
         have hk := Nat.cast_nonneg (α := ℝ) k;
         norm_num only [Nat.cast_one];
-        linarith : ((1 : ℕ) : ℝ) ≤ (k : ℝ) + 2)
+        linarith only [hk] : ((1 : ℕ) : ℝ) ≤ (k : ℝ) + 2)
         (P (W t)) = circleHsPiInclusion g₀ (Fin n) (by norm_num : ((1 : ℕ) : ℝ) ≤ 3)
           (circleHsPiInclusion g₀ (Fin n)
-            (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (3 : ℝ) ≤ (k : ℝ) + 3)
+            (by have hk := Nat.cast_nonneg (α := ℝ) k; linarith only [hk] : (3 : ℝ) ≤ (k : ℝ) + 3)
               (W t)) := by
     apply PiLp.ext
     intro i

@@ -100,16 +100,14 @@ private theorem scaled_coefficient_radius_bounds
   have hJ : 0 < 1 + (J : ℝ) := by positivity
   have hρ : 0 < ρ := div_pos hR hJ
   have hρeq : (1 + (J : ℝ)) * ρ = R := by
-    dsimp only [ρ]
-    field_simp
-  have hρR : ρ ≤ R := by nlinarith [J.coe_nonneg]
-  have hJρ : (J : ℝ) * ρ ≤ R := by nlinarith
+    exact (mul_comm _ _).trans (div_mul_cancel₀ _ hJ.ne')
+  have hρR : ρ ≤ R := by nlinarith only [hρeq, mul_nonneg J.coe_nonneg hρ.le]
+  have hJρ : (J : ℝ) * ρ ≤ R := by linarith only [hρeq, hρ.le]
   have hden : 0 < 32 * ((m : ℝ) * Q + 1) := by positivity
   have hscaled : (Ca : ℝ) * R * (32 * ((m : ℝ) * Q + 1)) ≤ 1 :=
     (le_div_iff₀ hden).mp hCa
-  have hmQ : 0 ≤ (m : ℝ) * Q := mul_nonneg m.coe_nonneg Q.coe_nonneg
   have hbound : 2 * (m : ℝ) * Q * (Ca : ℝ) * R ≤ 1 / 16 := by
-    nlinarith [mul_nonneg Ca.coe_nonneg hR.le]
+    nlinarith only [hscaled, mul_nonneg Ca.coe_nonneg hR.le]
   have hA : ((m : ℝ) * (2 * Ca * (1 + (J : ℝ))) * Q) * ρ ≤ 1 / 16 := by
     calc
       _ = 2 * (m : ℝ) * Q * (Ca : ℝ) * ((1 + (J : ℝ)) * ρ) := by ring
@@ -120,7 +118,7 @@ private theorem scaled_coefficient_radius_bounds
     _ ≤ (m : ℝ) * Ca * Q * R := by
       gcongr
     _ ≤ 2 * (m : ℝ) * Q * Ca * R := by
-      nlinarith [mul_nonneg (mul_nonneg (mul_nonneg m.coe_nonneg Ca.coe_nonneg)
+      nlinarith only [mul_nonneg (mul_nonneg (mul_nonneg m.coe_nonneg Ca.coe_nonneg)
         Q.coe_nonneg) hR.le]
     _ ≤ 1 / 16 := hbound
 
@@ -945,16 +943,11 @@ private theorem ambient_reference_uniform_solutions_le
       (E := E) (H := H) (M := M) (I := I) (n := n)
       c₀ g (e := e) he (r := r) (U := U) hr hEU hleft β
       (a fref 0 zref) ha0
-  have hs0 := reference_circle_uniform_solutions_le_of_coefficients (n := n)
+  have hs4 := reference_circle_uniform_solutions_le_of_coefficients (n := n)
     (c₀.pullbackMetric (g 0)) (ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2))
-  have hs1 := hs0 J P F G S hδ.le hR δcap
-  have hs2 := hs1 a b Ca Cb
-  have hs3 := hs2 halip hblip hbaseline
-  have hs4 := hs3 haclose hbclose hCa
+    J P F G S hδ.le hR δcap a b Ca Cb halip hblip hbaseline haclose hbclose hCa
   dsimp only [P, J₀, K₀, g₀, F, G, S] at hs4
-  have hs5a := hs4 hrange
-  have hs5b := hs5a haeval
-  have hs5 := hs5b hbeval
+  have hs5 := hs4 hrange haeval hbeval
   obtain ⟨ρ, hρ, hρR, alpha, reaction, hcoeff, hsol⟩ := hs5
   exact ⟨min δ δcap, ρ, lt_min hδ hδcap, hρ, min_le_right _ _, hρR.trans hRcap,
     alpha, reaction, hcoeff, hsol⟩

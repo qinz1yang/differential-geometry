@@ -1407,7 +1407,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_pr
   let q := fun x t => E (AddCircle.scalarHsTimeFirstJet g (k + 1 + 1)
     (σ x + t, fHigh x + W x t))
   let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+    (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith only [hk] :
       (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1)
   let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => A)
   have hrep (x : X) := exists_continuousOn_sobolev_principal_coefficient
@@ -1455,7 +1455,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_pr
     filter_upwards [htop x, haHigh x, ae_restrict_mem measurableSet_Icc] with t hat ht htt
     rw [hat]
     apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
-      (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
+      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith only [hk] :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1)
     change A (ac x t) = A (C (aHigh x t))
     rw [hactual x t htt, ← ht]

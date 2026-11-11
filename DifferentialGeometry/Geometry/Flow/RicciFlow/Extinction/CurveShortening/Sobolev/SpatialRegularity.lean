@@ -110,7 +110,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   have hfield : ‖field‖ ≤ (1 + T) * ρ / 4 := by
     exact (norm_maximalRegularityDuhamelVectorField_zero_le hT gforce).trans
       (by simpa only [mul_div_assoc] using
-        mul_le_mul_of_nonneg_left hforce (by linarith : 0 ≤ 1 + T))
+        mul_le_mul_of_nonneg_left hforce (by linarith only [hT] : 0 ≤ 1 + T))
   refine ⟨aa, bb, ?_, ?_, han.trans (hanorm.trans ?_), hbn.trans (hbnorm.trans ?_)⟩
   · filter_upwards [S.coeFn_compLpL a₂, ha₂] with t hta hta₂
     change H (aa t) = _
@@ -2408,9 +2408,9 @@ private theorem exists_pos_parameterPrincipal_norm_le {n : ℕ}
   have hεeq : ε * (Ch + Cl + 1) = 1 / 4 := by
     exact div_mul_cancel₀ _ (by positivity)
   have hChε : Ch * ε ≤ 1 / 4 := by
-    nlinarith [mul_nonneg hCl hε.le]
+    nlinarith only [hεeq, mul_nonneg hCl hε.le, hε.le]
   have hClε : Cl * ε ≤ 1 / 4 := by
-    nlinarith [mul_nonneg hCh hε.le]
+    nlinarith only [hεeq, mul_nonneg hCh hε.le, hε.le]
   refine ⟨ε, hε, ?_⟩
   intro a ht
   constructor
@@ -2470,7 +2470,7 @@ private theorem exists_pos_parameterDrift_norm_lt {n : ℕ}
       (K * A * (Real.sqrt T + (1 + T) * ρ / 4) + Real.sqrt T * B) < 1 / 4 := by
     have hs := hsmall hT.le hTρ hρδ
     simp only [zero_mul, zero_add] at hs
-    nlinarith
+    linarith only [hs]
   let hh := AddCircle.memLp_parameterDriftOperatorHsPi (ι := Fin n) g₀ (Lp.memLp a₂)
   let hl := AddCircle.memLp_parameterDriftOperatorH0Pi (ι := Fin n) g₀ (Lp.memLp a₂)
   have hnh : ‖hh.toLp (fun t => AddCircle.parameterDriftOperatorHsPi (ι := Fin n) g₀ (a₂ t))‖ ≤
@@ -2692,14 +2692,14 @@ private theorem ambient_coefficients_h2_norm_le_of_translated_state
     change K (f - f₀) + w t = K ((TimeSobolev.const T (f - f₀) + field) t)
     rw [hsum, Pi.add_apply, hc, map_add, ht]
   have hb' (t : ℝ) (ht : t ∈ Icc 0 T) : ‖w' t‖ ≤ δ := by
-    exact (norm_add_le _ _).trans (by linarith [hbound t ht])
+    exact (norm_add_le _ _).trans (by linarith only [hKf, hbound t ht, hρδ])
   obtain ⟨a₂, b₂, ha₂, hb₂, hanorm, hbnorm⟩ :=
-    hab T (by linarith) field' w' hw' hwu' hb'
+    hab T (by linarith only [hTρ, hρδ, hδ]) field' w' hw' hwu' hb'
   obtain ⟨aa, bb, haa, hbb, haanorm, hbbnorm⟩ :=
     exists_normalized_timeL2_h2_coefficients g₀ a₂ b₂
   have hfield : ‖field‖ ≤ (1 + T) * ρ / 4 :=
     (norm_maximalRegularityDuhamelVectorField_zero_le hT gforce).trans
-      (by simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left hforce (by linarith : 0 ≤ 1 + T))
+      (by simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left hforce (by linarith only [hT] : 0 ≤ 1 + T))
   have hfield' : ‖field'‖ ≤ Real.sqrt T * (δ / 2) + (1 + T) * ρ / 4 := by
     calc
       ‖field'‖ ≤ ‖TimeSobolev.const T (f - f₀)‖ + ‖field‖ := norm_add_le _ _
@@ -2708,7 +2708,7 @@ private theorem ambient_coefficients_h2_norm_le_of_translated_state
   have htotal : Real.sqrt T + ‖field'‖ ≤ D * (Real.sqrt T + (1 + T) * ρ / 4) := by
     dsimp only [D]
     have hpos : 0 ≤ (1 + T) * ρ / 4 := by have : 0 ≤ ρ := hT.le.trans hTρ; positivity
-    nlinarith [mul_nonneg (by positivity : 0 ≤ δ / 2) hpos]
+    nlinarith only [hfield', mul_nonneg (by positivity : 0 ≤ δ / 2) hpos]
   refine ⟨aa, bb, haa.trans ha₂, hbb.trans hb₂,
     haanorm.trans (hanorm.trans ?_), hbbnorm.trans (hbnorm.trans ?_)⟩
   · change A * (Real.sqrt T + ‖field'‖) ≤ (A * D) * (Real.sqrt T + (1 + T) * ρ / 4)

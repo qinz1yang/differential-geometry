@@ -1239,7 +1239,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   have hsmall : ‖alpha f t z - ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
       (scalarCc (c₀.pullbackMetric (g 0))
         (AddCircle.laplacianPrincipalCoefficient (c₀.pullbackMetric (g 0))))‖ ≤ ε :=
-    hraw.trans (by nlinarith [hCaHalf])
+    hraw.trans (by linarith only [hCaHalf])
   exact parameter_principal_bounds_of_norm_sub_le (c₀.pullbackMetric (g 0))
     hprincipal (alpha f t z) hsmall
 

@@ -606,7 +606,6 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
             force =ᵐ[timeMeasure T] (fun t => V t - L (W t - f₀)) ∧
             P.compLpL 2 (timeMeasure T) field = u.toFunL2 ∧
             timeH1.timeDeriv _ T u = L.compLpL 2 (timeMeasure T) field + force := by
-  generalize hC : ambientCoefficients c₀ g ht₀ e.smooth hr hEU hleft β hG = C₁
   intro C g₀ f₀ J K P S Q m L T hT hTR c hc hi hinit heq hsmall
   obtain ⟨W, hWcont, hWzero, hWslice, hWeval⟩ :=
     exists_continuousOn_fixedAmbientSobolev_curve_with_initial e (g 0) c₀ hT hc hi hinit
@@ -635,7 +634,6 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   have hRraw := ambient_rhs_eval_of_curve_state_projected_at
     (c₀ := c₀) (g := g) (ht₀ := ht₀) (e := e.map) (he := e.smooth)
     (hr := hr) (hEU := hEU) (hleft := hleft) (β := β) (hG := hG)
-  rw [hC] at hRraw
   dsimp only [C, g₀, f₀, J, K] at hJW
   have hR (x t : ℝ) (ht : t ∈ Icc 0 T) :
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)) (R x t) =
@@ -769,20 +767,20 @@ private theorem exists_pos_shifted_tame_radius_window
   obtain ⟨r, hr, hrR, hr1, hAr, hCr⟩ :=
     exists_small_coefficient_radius hR Aconst Cconst
   have hbase : (Aconst : ℝ) * r * (1 + T) < 1 := by
-    have hbound := mul_le_mul_of_nonneg_left (show 1 + T ≤ 2 by linarith)
+    have hbound := mul_le_mul_of_nonneg_left (show 1 + T ≤ 2 by linarith only [hT1])
       (mul_nonneg Aconst.coe_nonneg hr.le)
-    nlinarith
+    linarith only [hbound, hAr]
   let P := Real.sqrt (1 + T)
   obtain ⟨δ, hδ, hδT, hsmall⟩ := exists_pos_l2_slice_pair_contraction_lt hT field₁ field₂
     hbase (mul_nonneg Bconst.coe_nonneg (Real.sqrt_nonneg (1 + T)))
       (mul_nonneg Cconst.coe_nonneg (Real.sqrt_nonneg (1 + T)))
   refine ⟨r, hr, hrR, hr1, hAr, hCr, δ, hδ, hδT, ?_⟩
   intro a b ha hbT hd hdδ
-  have hdT : b - a ≤ T := by linarith
-  have hP : Real.sqrt (1 + (b - a)) ≤ P := Real.sqrt_le_sqrt (by linarith)
+  have hdT : b - a ≤ T := by linarith only [ha, hbT]
+  have hP : Real.sqrt (1 + (b - a)) ≤ P := Real.sqrt_le_sqrt (by linarith only [hdT])
   have hnorm : 0 ≤ ‖timeL2.slice field₁ a b ha hbT‖ +
       ‖timeL2.slice field₂ a b ha hbT‖ := by positivity
-  have hA := mul_le_mul_of_nonneg_left (show 1 + (b - a) ≤ 1 + T by linarith)
+  have hA := mul_le_mul_of_nonneg_left (show 1 + (b - a) ≤ 1 + T by linarith only [hdT])
     (mul_nonneg Aconst.coe_nonneg hr.le)
   have hB := mul_le_mul_of_nonneg_left hP
     (mul_nonneg Bconst.coe_nonneg (Real.sqrt_nonneg (b - a)))
@@ -790,7 +788,7 @@ private theorem exists_pos_shifted_tame_radius_window
     (mul_le_mul_of_nonneg_left hP Cconst.coe_nonneg) hnorm
   have h := hsmall a b ha hbT hd hdδ
   dsimp only [P] at hB hC
-  nlinarith
+  linarith only [hA, hB, hC, h]
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

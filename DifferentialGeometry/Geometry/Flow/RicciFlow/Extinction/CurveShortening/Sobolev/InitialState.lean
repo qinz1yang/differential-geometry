@@ -498,15 +498,11 @@ private theorem initial_diffusion_H1
     a = ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
       (scalarCc (c₀.pullbackMetric (g 0))
         (AddCircle.laplacianPrincipalCoefficient (c₀.pullbackMetric (g 0)))) := by
-  have h_original : a = ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
-      (scalarCc (c₀.pullbackMetric (g 0))
-        (AddCircle.laplacianPrincipalCoefficient (c₀.pullbackMetric (g 0)))) := by
-    apply scalarH1ToContinuous_injective (c₀.pullbackMetric (g 0))
-    apply ContinuousMap.ext
-    intro z
-    rw [ha, initial_diffusion_eval c₀ g he hr hEU hleft β z,
-      scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
-  exact h_original
+  apply scalarH1ToContinuous_injective (c₀.pullbackMetric (g 0))
+  apply ContinuousMap.ext
+  intro z
+  rw [ha, initial_diffusion_eval c₀ g he hr hEU hleft β z,
+    scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
@@ -899,9 +895,8 @@ private theorem precomposed_circle_solution_spec_with_radius_le
                 (field t) + gforce t =
               m (alpha t (J (field t))) (Q (f₀ + field t)) + reaction t (J (field t))) := by
   unfold PrecomposedCircleSolution at sol
-  change sol.val ≤ ρcap at hcap
-  obtain ⟨hr, hrR, hr1, hsol⟩ := sol.property
-  exact ⟨sol.val, hr, hrR, hr1, hcap, hsol⟩
+  rcases sol with ⟨r, hr, hrR, hr1, hsol⟩
+  exact ⟨r, hr, hrR, hr1, hcap, hsol⟩
 
 private theorem precomposed_circle_solution_spec
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1493,29 +1488,8 @@ private theorem coefficients_eval_of_eq_circleFirstJet
       (scalarH1TimeCoordinate g₀ (t, ambientFirstJet c₀ (g 0) e he + v.val)) z) = q := by
     rw [hv]
     exact firstJetCoordinates_ambientFirstJet_add_deriv c₀ (g 0) e he u t x
-  have h := coefficients_eval g₀ C t ht v z
-  refine ⟨?_, ?_, ?_⟩
-  · have hm := h.1
-    change firstJetCoordinates n
-      (scalarH1PiToContinuous g₀
-        (scalarH1TimeCoordinate g₀ (t, ambientFirstJet c₀ (g 0) e he + v.val)) z) ∈ curveShorteningChartFirstJetDomain D
-        (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β at hm
-    rwa [hq] at hm
-  · have hd := h.2.1
-    change _ = curveShorteningChartDiffusionCoefficient
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β
-      (firstJetCoordinates n
-        (scalarH1PiToContinuous g₀
-          (scalarH1TimeCoordinate g₀ (t, ambientFirstJet c₀ (g 0) e he + v.val)) z)) at hd
-    rwa [hq] at hd
-  · intro j
-    have hb := h.2.2 j
-    change _ = curveShorteningParametricChartReaction
-      (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β
-      (firstJetCoordinates n
-        (scalarH1PiToContinuous g₀
-          (scalarH1TimeCoordinate g₀ (t, ambientFirstJet c₀ (g 0) e he + v.val)) z)) j at hb
-    rwa [hq] at hb
+  rw [← hq]
+  exact coefficients_eval g₀ C t ht v z
 
 private theorem ambientCoefficients_eval_of_eq_circleFirstJet
     (c₀ : SmoothImmersion (I := I) (M := M))
