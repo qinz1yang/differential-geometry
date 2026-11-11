@@ -1,4 +1,5 @@
 module
+
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
 public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
@@ -17063,7 +17064,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Int
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.BasepointMotion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.ConjugatingDiffeoFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.EvalFormChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde

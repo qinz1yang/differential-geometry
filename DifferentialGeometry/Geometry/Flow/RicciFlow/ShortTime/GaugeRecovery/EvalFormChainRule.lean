@@ -1,7 +1,11 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.BasepointMotion
+public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 
 @[expose] public section
@@ -95,11 +99,6 @@ omit [SigmaCompactSpace M] in
 theorem evalForm_pullbackPart_hasDerivWithinAt_neg_lieDerivMetric_deTurckVF
     (g_DT : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M)
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦ_orbit : ∀ x : M, ∀ s ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) x)
-        (Set.Ici (0 : ℝ)) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (-(deTurckVF (I := I) (g_DT s) g_bg ((Φ_fam s : M → M) x)))))
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
@@ -174,14 +173,8 @@ theorem evalForm_pullbackPart_hasDerivWithinAt_neg_lieDerivMetric_deTurckVF
   have hpart2 : HasDerivWithinAt (fun s : ℝ => R (t, s)) (R' (0, 1))
       (Set.Ici (0 : ℝ)) t :=
     evalForm_jointFDeriv_partial_snd R t ht0 R' hR'
-  have hΦ_orbit' : ∀ s ∈ Set.Ioo (0 : ℝ) T, ∀ y : M,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) y)
-        (Set.Ici (0 : ℝ)) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (-(deTurckVF (I := I) (g_DT s) g_bg ((Φ_fam s : M → M) y)))) :=
-    fun s hs y => hΦ_orbit y s hs
-  have hbase := basepoint_motion_datum (I := I) g_DT g_bg T Φ_fam hΦ_orbit'
-    Dbase h_regularity_base h_compat_base t ht x v w
+  have hbase :=
+    (h_regularity_base t ht x v w).congr_deriv (h_compat_base t ht x v w)
   have hR10 : R' (1, 0)
       = -metricTransportResidual (I := I) (g_DT t)
           (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w :=
