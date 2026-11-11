@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterRadial
+public import DifferentialGeometry.Topology.Manifold.RadialCollarCompression
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -82,7 +83,8 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
       ∀ (θ : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
         R ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint s hs)) =
           (discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint (k * s) (mul_nonneg hk.le hs)) := by
-  obtain ⟨D, hfix, hray, hdisc⟩ := exists_ambientCollarCompression hk hk1
+  obtain ⟨D, hfix, hray, hdisc⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_radialDiffeomorph_collar hk hk1
   refine ⟨compressionDisc D hdisc, ?_, ?_⟩
   · intro z hz
     apply Subtype.ext

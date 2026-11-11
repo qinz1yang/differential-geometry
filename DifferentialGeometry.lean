@@ -2771,6 +2771,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareOrbitStrip
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseCoordinates
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TrappedPlanarOrbit
+public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression
 public import DifferentialGeometry.Analysis.ODE.Flow.Sublevel
 public import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
 public import DifferentialGeometry.Analysis.ODE.Flow.Transversality
@@ -2880,6 +2881,7 @@ public import DifferentialGeometry.Analysis.ODE.RiccatiBlowup
 public import DifferentialGeometry.Analysis.ODE.RiccatiCeiling
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
 public import DifferentialGeometry.Analysis.ODE.RiccatiComparison
+public import DifferentialGeometry.Analysis.ODE.RiccatiModel
 public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
 public import DifferentialGeometry.Analysis.ODE.ScalarComparison
 public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
@@ -24492,6 +24494,7 @@ public import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
 public import DifferentialGeometry.Topology.Manifold.Quotient
 public import DifferentialGeometry.Topology.Manifold.QuotientMap
 public import DifferentialGeometry.Topology.Manifold.QuotientOrientation
+public import DifferentialGeometry.Topology.Manifold.RadialCollarCompression
 public import DifferentialGeometry.Topology.Manifold.RadialExponential
 public import DifferentialGeometry.Topology.Manifold.RadialShell
 public import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
