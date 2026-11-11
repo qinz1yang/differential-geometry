@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCir
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 

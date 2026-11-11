@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModelApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 @[expose] public section
 

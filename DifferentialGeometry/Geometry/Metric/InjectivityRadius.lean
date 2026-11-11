@@ -171,41 +171,6 @@ private theorem intrinsicGeodesic_radial_bound (p z : InjectivityRadius.E3) {t :
   exact (ENNReal.ofReal_le_ofReal_iff (norm_nonneg z)).mp
     ((radial_difference_le_edist p _).trans hdist)
 
-private theorem injectivityRadius_le_of_partialIso
-    (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) InjectivityRadius.E3 InjectivityRadius.E3 ∞)
-    (U : Opens InjectivityRadius.E3) (hU : (U : Set InjectivityRadius.E3) ⊆ Φ.source)
-    (hpres : ∀ x ∈ U, ∀ v w : TangentSpace (𝓡 3) x,
-      metric.inner x v w = metric.inner (Φ x)
-        (mfderiv (𝓡 3) (𝓡 3) Φ x v) (mfderiv (𝓡 3) (𝓡 3) Φ x w))
-    (p : InjectivityRadius.E3) (hp : p ∈ U) (ρ : ℝ)
-    (hρ : ENNReal.ofReal ρ < intrinsicInjRadius metric cap_enorm (Φ p))
-    (hstay : ∀ z : InjectivityRadius.E3, ‖z‖ < ρ →
-      MapsTo (intrinsicGeodesic metric cap_enorm p (normalFrame metric p z))
-        (Icc (-1 : ℝ) 1) U) :
-    ENNReal.ofReal ρ ≤ intrinsicInjRadius metric cap_enorm p := by
-  have hbridge (q : InjectivityRadius.E3) :
-      intrinsicInjectivityRadiusOf metric metric_complete q =
-        intrinsicInjRadius metric cap_enorm q := by
-    rw [intrinsicInjectivityRadiusOf_model_eq]
-    rfl
-  have hρ' : ENNReal.ofReal ρ <
-      intrinsicInjectivityRadiusOf metric metric_complete (Φ p) := by
-    simpa only [hbridge (Φ p)] using hρ
-  have hstay' : ∀ z : InjectivityRadius.E3, ‖z‖ < ρ →
-      MapsTo (fun t : ℝ => expMap metric p (t • normalFrame metric p z))
-        (Icc (-1 : ℝ) 1) U := by
-    intro z hz t ht
-    let cap_enormI : IsMetricNorm metric := cap_enorm
-    have hEq : expMap metric p (t • normalFrame metric p z) =
-        intrinsicGeodesic metric cap_enormI p (normalFrame metric p z) t := by
-      rw [expMap_eq_expMapIntrinsic metric cap_enormI p]
-      rw [expMapIntrinsic_def metric cap_enormI p,
-        intrinsicGeodesic_smul metric cap_enormI p (normalFrame metric p z) t]
-    simpa only [hEq] using hstay z hz ht
-  have h := DifferentialGeometry.Geometry.Metric.le_intrinsicInjRadius_of_local_isometry
-    metric metric_complete Φ U hU hpres p hp ρ hρ' hstay'
-  simpa only [hbridge p] using h
-
 theorem exists_pos_le_intrinsicInjectivityRadius :
     ∃ ι : ℝ, 0 < ι ∧ ∀ p : InjectivityRadius.E3,
       ENNReal.ofReal ι ≤ intrinsicInjectivityRadius metric metric_complete p := by
@@ -230,17 +195,41 @@ theorem exists_pos_le_intrinsicInjectivityRadius :
         intrinsicInjRadius metric cap_enorm (radialTranslationDiffeomorph s p) :=
       ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr hισ).trans_le (hbound _ href.le)
     change ENNReal.ofReal ι ≤ intrinsicInjRadius metric cap_enorm p
-    apply injectivityRadius_le_of_partialIso (radialTranslationDiffeomorph s)
-      (endTranslationDomain s) (endTranslationDomain_subset_source s)
-      (endTranslationDiffeomorph_metric_inner s) p hpin ι hrefInj
-    intro z hz t ht
-    have hrad := intrinsicGeodesic_radial_bound p z ht
-    have hlower := (abs_le.mp hrad).1
-    change transitionEnd < ‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ ∧
-      transitionEnd < ‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ + s
-    constructor
-    · linarith [lt_of_not_ge hp]
-    · dsimp only [s]
-      linarith
+    have hbridge (q : InjectivityRadius.E3) :
+        intrinsicInjectivityRadiusOf metric metric_complete q =
+          intrinsicInjRadius metric cap_enorm q := by
+      rw [intrinsicInjectivityRadiusOf_model_eq]
+      rfl
+    have hρ' : ENNReal.ofReal ι <
+        intrinsicInjectivityRadiusOf metric metric_complete
+          (radialTranslationDiffeomorph s p) := by
+      simpa only [hbridge (radialTranslationDiffeomorph s p)] using hrefInj
+    have hstay' : ∀ z : InjectivityRadius.E3, ‖z‖ < ι →
+        MapsTo (fun t : ℝ => expMap metric p (t • normalFrame metric p z))
+          (Icc (-1 : ℝ) 1) (endTranslationDomain s) := by
+      intro z hz t ht
+      have hmem : intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t ∈
+          endTranslationDomain s := by
+        have hrad := intrinsicGeodesic_radial_bound p z ht
+        have hlower := (abs_le.mp hrad).1
+        change transitionEnd < ‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ ∧
+          transitionEnd < ‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ + s
+        constructor
+        · linarith [lt_of_not_ge hp]
+        · dsimp only [s]
+          linarith
+      have hEq : expMap metric p (t • normalFrame metric p z) =
+          intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t := by
+        rw [expMap_eq_expMapIntrinsic metric cap_enorm p]
+        rw [expMapIntrinsic_def metric cap_enorm p,
+          intrinsicGeodesic_smul metric cap_enorm p (normalFrame metric p z) t]
+      dsimp only
+      rw [hEq]
+      exact hmem
+    have h := DifferentialGeometry.Geometry.Metric.le_intrinsicInjRadius_of_local_isometry
+      metric metric_complete (radialTranslationDiffeomorph s) (endTranslationDomain s)
+      (endTranslationDomain_subset_source s) (endTranslationDiffeomorph_metric_inner s)
+      p hpin ι hρ' hstay'
+    simpa only [hbridge p] using h
 
 end DifferentialGeometry.RicciFlow.StandardCap

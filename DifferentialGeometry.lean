@@ -19511,6 +19511,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
 public import DifferentialGeometry.Geometry.Metric.Approximation.FixedTargetTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.GeometricProductLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry

@@ -81,11 +81,8 @@ private theorem scaleMetric_prod {E₂ : Type*} [NormedAddCommGroup E₂] [Norme
     {N : Type*} [TopologicalSpace N] [ChartedSpace H₂ N] [IsManifold J ∞ N] [T2Space N]
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric (𝓡 2) SphereTwo)
     (h : SmoothRiemannianMetric J N) :
-    scaleMetric c hc (g.prod h) = (scaleMetric c hc g).prod (scaleMetric c hc h) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  simp only [scaleMetric_inner, SmoothRiemannianMetric.prod_inner]
-  ring
+    scaleMetric c hc (g.prod h) = (scaleMetric c hc g).prod (scaleMetric c hc h) :=
+  DifferentialGeometry.Geometry.Metric.scaleMetric_prod c hc g h
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem scaleMetric_one {E' : Type*} [NormedAddCommGroup E']
