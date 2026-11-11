@@ -102,13 +102,13 @@ theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicModel.{u})
         mem_iUnion.mpr ⟨σ₀ i, _, ?_, rfl⟩, (hcusp₀ i p).symm⟩
       have hp' : S < p.2.val 0 := hp
       change 1 + S / 2 < 1 + p.2.val 0 / 2
-      linarith
+      linarith only [hp']
     · rintro ⟨y, hy, rfl⟩
       obtain ⟨ξ, hξ⟩ := mem_iUnion.mp hy
       obtain ⟨⟨s, z⟩, hq, rfl⟩ := hξ
       change 1 + S / 2 < z.val at hq
       obtain ⟨i, rfl⟩ := σ₀.surjective ξ
-      have hz : 0 ≤ 2 * (z.val - 1) := by linarith
+      have hz : 0 ≤ 2 * (z.val - 1) := by linarith only [hS, hq]
       have hlift : (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
           (2 * (z.val - 1))).val 0 = 2 * (z.val - 1) := max_eq_left hz
       obtain ⟨u, hu⟩ := diffeomorph_surjective_HGD (F₀ (σ₀ i)) s
@@ -118,7 +118,7 @@ theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicModel.{u})
       · change S < (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
           (2 * (z.val - 1))).val 0
         rw [hlift]
-        linarith
+        linarith only [hS, hq]
       · rw [hcusp₀]
         congr 2
         refine Prod.ext hu (Subtype.ext ?_)
@@ -129,7 +129,7 @@ theorem exists_depth_tower_of_thick_thin (H : FiniteVolumeHyperbolicModel.{u})
   refine ⟨Tr₀, fun S hS => ?_⟩
   obtain ⟨_, _, _, _, Tr, _, _, _, hrange, _, _, _⟩ :=
     D.exists_hyperbolicTruncation_of_translation_lattices H e he hmetric a ha Λ hP
-      (fun _ => 1 + S / 2) (fun _ => by linarith)
+      (fun _ => 1 + S / 2) (fun _ => by linarith only [hS])
   exact ⟨Tr, (hcompl Tr (1 + S / 2) hrange).trans (hshift S hS).symm⟩
 
 end DifferentialGeometry.Geometry.Hyperbolic
