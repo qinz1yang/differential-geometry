@@ -15,6 +15,7 @@ public import Mathlib.Data.Finset.Interval
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 
 @[expose] public section
 

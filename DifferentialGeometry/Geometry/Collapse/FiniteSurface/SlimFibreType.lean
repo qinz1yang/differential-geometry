@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -44,24 +45,14 @@ omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank
   [IsRiemannianManifold I N] [CompleteSpace N] in
 theorem isCompact_splitting_zeroFactor [CompactSpace W] (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) :
     IsCompact {x : N | (Φ x).fst = 0} := by
-  have hc : Continuous fun w : W => Φ.symm (toLp 2 ((0 : ℝ), w)) :=
-    Φ.symm.continuous.comp ((WithLp.prod_continuous_toLp 2 ℝ W).comp
-      (continuous_const.prodMk continuous_id))
-  have heq : {x : N | (Φ x).fst = 0} = range fun w : W => Φ.symm (toLp 2 ((0 : ℝ), w)) := by
-    ext x
-    constructor
-    · intro hx
-      refine ⟨(Φ x).snd, ?_⟩
-      apply Φ.injective
-      rw [Φ.apply_symm_apply]
-      change toLp 2 ((0 : ℝ), (Φ x).snd) = toLp 2 ((Φ x).fst, (Φ x).snd)
-      rw [show (Φ x).fst = 0 from hx]
-    · rintro ⟨w, rfl⟩
-      change (Φ (Φ.symm (toLp 2 ((0 : ℝ), w)))).fst = 0
-      rw [Φ.apply_symm_apply]
-      rfl
-  rw [heq]
-  exact isCompact_range hc
+  convert isCompact_splitting_cylinder Φ 0 using 1
+  ext x
+  simp only [Set.mem_ofPred_eq, abs_le, neg_zero]
+  constructor
+  · intro hx
+    constructor <;> linarith
+  · rintro ⟨h1, h2⟩
+    linarith
 
 theorem nonempty_homeomorph_zeroLevel_of_splitting [CompactSpace W]
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))

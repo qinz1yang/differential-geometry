@@ -310,7 +310,16 @@ theorem scalar_le_terminal_of_strongNeck_above
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (hterminal : q ≤ S.scalar b x) {t : ℝ} (ht : t ∈ Icc a b) :
     S.scalar t x ≤ S.scalar b x := by
-  simpa only [max_eq_right hterminal] using
-    scalar_le_max_terminal_of_strongNeck_above hS x hslab hneck hregular ht
+  have h := DifferentialGeometry.Analysis.le_max_endpoint_of_deriv_nonneg_above
+    (q := q) (fun s hs => (hS.scalarTime hs hslab x).continuousWithinAt) ?_ ht
+  · rwa [max_eq_right hterminal] at h
+  · intro s hs hhigh
+    obtain ⟨eps, ⟨nk⟩⟩ := hneck s hs hhigh
+    have hd := (hS.scalarTime hs (Ioo_subset_Icc_self.trans hslab) x).differentiableAt
+      (Ioo_mem_nhds hs.1 hs.2)
+    refine ⟨hd, ?_⟩
+    have hleft := hd.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic s)
+    rw [← hleft]
+    exact (nk.scalar_derivWithin_pos hS (hregular s hs hhigh)).le
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

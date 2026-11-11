@@ -68,20 +68,23 @@ theorem edgeModelCore_eq_iff {s : ℝ} (hs : 2 < s) {x : Z} :
 
 theorem edgeCoreSublevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : edgeCoreSublevel r F s = {x | F x ≤ s} := by
+  have h := sublevel_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile)
+    monotone_edgeSublevelProfile (fun t ht => edgeSublevelProfile_le_two ht)
+    (fun t ht => edgeSublevelProfile_eq_self ht) F (by linarith [hs.1] : (2 : ℝ) ≤ s)
   ext x
-  simp only [edgeCoreSublevel, mem_ofPred_eq,
-    edgeModelCore_le_iff (by linarith [hs.1] : (2 : ℝ) ≤ s)]
-  refine ⟨fun h => h.2, fun h => ⟨?_, h⟩⟩
-  have := (abs_lt.mp (hFr x)).1
-  linarith [hs.2]
+  simp only [edgeCoreSublevel, mem_ofPred_eq, edgeModelCore]
+  exact ⟨fun hx => (Set.ext_iff.mp h x).mp hx.2,
+    fun hx => ⟨by linarith [(abs_lt.mp (hFr x)).1, hs.2], (Set.ext_iff.mp h x).mpr hx⟩⟩
 
 theorem edgeCoreLevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : {x | r x < 9 ∧ edgeModelCore F x = s} = {x | F x = s} := by
+  have h := level_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile)
+    monotone_edgeSublevelProfile (fun t ht => edgeSublevelProfile_le_two ht)
+    (fun t ht => edgeSublevelProfile_eq_self ht) F (by linarith [hs.1] : (2 : ℝ) < s)
   ext x
-  simp only [mem_ofPred_eq, edgeModelCore_eq_iff (by linarith [hs.1] : (2 : ℝ) < s)]
-  refine ⟨fun h => h.2, fun h => ⟨?_, h⟩⟩
-  have := (abs_lt.mp (hFr x)).1
-  linarith [hs.2]
+  simp only [mem_ofPred_eq, edgeModelCore]
+  exact ⟨fun hx => (Set.ext_iff.mp h x).mp hx.2,
+    fun hx => ⟨by linarith [(abs_lt.mp (hFr x)).1, hs.2], (Set.ext_iff.mp h x).mpr hx⟩⟩
 
 theorem subset_edgeCoreSublevel (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : {x | r x ≤ s - μ} ⊆ edgeCoreSublevel r F s := by

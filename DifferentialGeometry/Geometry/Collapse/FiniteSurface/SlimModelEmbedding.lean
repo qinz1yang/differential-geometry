@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -143,7 +144,7 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
   have hCyl : IsCompact Cyl := isCompact_splitting_cylinder Φ b
   have hDb : ∀ x ∈ Cyl, dist x q < 96 / 100 * L := by
     intro x hx
-    refine (dist_le_of_splitting hD Φ hq0 hx).trans_lt ?_
+    refine (dist_le_of_splitting_zero_factor hD Φ hq0 hx).trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
     dsimp only [b, L]
     nlinarith only [sq_pos_of_pos hΔ0]
@@ -154,7 +155,7 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
       exact (abs_add_le _ _).trans (by
         rw [abs_of_pos hℓ]
         exact add_le_add (show |(Φ x).fst| ≤ b from hx) (le_refl ℓ))
-    refine (dist_le_of_splitting hD Φ hq0 hx').trans_lt ?_
+    refine (dist_le_of_splitting_zero_factor hD Φ hq0 hx').trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
     dsimp only [b, ℓ, L]
     nlinarith only [sq_pos_of_pos hΔ0]

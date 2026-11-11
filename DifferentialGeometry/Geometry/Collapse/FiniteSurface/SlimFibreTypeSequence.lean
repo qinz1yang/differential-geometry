@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
@@ -39,40 +40,6 @@ open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
-
-section Cylinder
-
-variable {N W : Type*} [MetricSpace N] [MetricSpace W]
-
-theorem isCompact_splitting_cylinder [CompactSpace W] (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (b : ℝ) :
-    IsCompact {x : N | |(Φ x).fst| ≤ b} := by
-  have hc : Continuous fun q : ℝ × W => Φ.symm (toLp 2 q) :=
-    Φ.symm.continuous.comp (WithLp.prod_continuous_toLp 2 ℝ W)
-  have heq : {x : N | |(Φ x).fst| ≤ b} =
-      (fun q : ℝ × W => Φ.symm (toLp 2 q)) '' (Icc (-b) b ×ˢ univ) := by
-    ext x
-    constructor
-    · intro hx
-      refine ⟨((Φ x).fst, (Φ x).snd), ⟨abs_le.mp hx, mem_univ _⟩, ?_⟩
-      apply Φ.injective
-      rw [Φ.apply_symm_apply]
-      rfl
-    · rintro ⟨⟨t, w⟩, ⟨ht, -⟩, rfl⟩
-      change |(Φ (Φ.symm (toLp 2 (t, w)))).fst| ≤ b
-      rw [Φ.apply_symm_apply]
-      exact abs_le.mpr ht
-  rw [heq]
-  exact (isCompact_Icc.prod isCompact_univ).image hc
-
-theorem dist_le_of_splitting {D : ℝ} (hD : ∀ a b : W, dist a b ≤ D) (Φ : N ≃ᵢ WithLp 2 (ℝ × W))
-    {q x : N} (hq : (Φ q).fst = 0) {c : ℝ} (hx : |(Φ x).fst| ≤ c) :
-    dist x q ≤ Real.sqrt (c ^ 2 + D ^ 2) := by
-  rw [← Φ.dist_eq]
-  apply dist_withLp_le_sqrt _ (hD _ _)
-  rw [hq, sub_zero]
-  exact hx
-
-end Cylinder
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -135,7 +102,7 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
   have hCyl : IsCompact Cyl := isCompact_splitting_cylinder Φ b
   have hDb : ∀ x ∈ Cyl, dist x q < 96 / 100 * L := by
     intro x hx
-    refine (dist_le_of_splitting hD Φ hq0 hx).trans_lt ?_
+    refine (dist_le_of_splitting_zero_factor hD Φ hq0 hx).trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
     dsimp [b, L]
     nlinarith only [sq_pos_of_pos hΔ0]
@@ -144,7 +111,7 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     have hx' : |(Φ (sh x)).fst| ≤ b + ℓ := by
       rw [hshfst]
       exact (abs_add_le _ _).trans (by rw [abs_of_pos hℓ]; exact add_le_add hx (le_refl ℓ))
-    refine (dist_le_of_splitting hD Φ hq0 hx').trans_lt ?_
+    refine (dist_le_of_splitting_zero_factor hD Φ hq0 hx').trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
     dsimp [b, ℓ, L]
     nlinarith only [sq_pos_of_pos hΔ0]

@@ -187,6 +187,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Enclosure
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.ExponentialProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.FinitePartitionOfUnity
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Gluing
@@ -19609,6 +19610,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoff
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatibilityTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
@@ -20801,6 +20803,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereShortConne
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 public import DifferentialGeometry.Geometry.Metric.Sphere.SlimCases
 public import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
 public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
 public import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear

@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Enclosure
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
@@ -169,7 +171,7 @@ theorem slimChart_properties_of_coordinate (g : SmoothRiemannianMetric I M)
       (c := 95 / 100 * L) (by positivity) hcL hcβ
     refine (Icc_subset_Icc ?_ ?_).trans h <;> linarith
   · intro ψ c hψ hca' hψc
-    exact contMDiff_indicator_comp_of_enclosure hO (ball_subset_closedBall.trans hLO) hη hηc hψ
+    exact DifferentialGeometry.Analysis.contMDiff_indicator_comp_of_enclosure hO (ball_subset_closedBall.trans hLO) hη hηc hψ
       hψc hrL hcpt fun x hx hxc => (hencl x hx (hxc.trans hca')).le
 
 end DifferentialGeometry.Geometry.Collapse

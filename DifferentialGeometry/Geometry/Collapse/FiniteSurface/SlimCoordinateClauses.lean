@@ -10,6 +10,7 @@ public import Mathlib.Topology.MetricSpace.GromovHausdorff
 public import Mathlib.Topology.UniformSpace.Dini
 public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 
@@ -36,45 +37,11 @@ variable {Y : Type*} [MetricSpace Y]
 theorem abs_fst_sub_le_dist_withLp (u v : WithLp 2 (ℝ × Y)) : |u.fst - v.fst| ≤ dist u v := by
   simpa only [Real.dist_eq] using WithLp.dist_fst_le u v
 
-theorem dist_withLp_le_sqrt {u v : WithLp 2 (ℝ × Y)} {c D : ℝ} (hc : |u.fst - v.fst| ≤ c)
-    (hD : dist u.snd v.snd ≤ D) : dist u v ≤ Real.sqrt (c ^ 2 + D ^ 2) := by
-  have h := WithLp.prod_dist_sq_eq_add_sq u v
-  rw [← Real.sqrt_sq (dist_nonneg (x := u) (y := v)), h]
-  apply Real.sqrt_le_sqrt
-  have h1 : dist u.fst v.fst ^ 2 ≤ c ^ 2 := by
-    rw [Real.dist_eq]
-    exact pow_le_pow_left₀ (abs_nonneg _) hc 2
-  have h2 : dist u.snd v.snd ^ 2 ≤ D ^ 2 := pow_le_pow_left₀ dist_nonneg hD 2
-  linarith
-
 end L2
 
 section Metric
 
 variable {X : Type*} [MetricSpace X] {Y : Type*} [MetricSpace Y]
-
-theorem dist_le_of_abs_fst_le {p : X} {y₀ : Y} {β D c : ℝ}
-    (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) (hD : ∀ y : Y, dist y y₀ ≤ D)
-    {x : X} (hx : x ∈ ball p β⁻¹) (hc : |(α.toFun x).fst| ≤ c) :
-    dist x p ≤ Real.sqrt (c ^ 2 + D ^ 2) + β := by
-  have hrad := α.radial_error x hx
-  have hq : dist (α.toFun x) (WithLp.toLp 2 ((0 : ℝ), y₀)) ≤ Real.sqrt (c ^ 2 + D ^ 2) := by
-    apply dist_withLp_le_sqrt
-    · simpa using hc
-    · simpa using hD (α.toFun x).snd
-  have := (abs_le.mp hrad).1
-  linarith
-
-theorem dist_le_of_abs_coord_le {p : X} {y₀ : Y} {β D c e L : ℝ}
-    (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) (hD : ∀ y : Y, dist y y₀ ≤ D)
-    {η : X → ℝ} (hval : ∀ x ∈ ball p L, |η x - (α.toFun x).fst| < e) (hLβ : L ≤ β⁻¹)
-    {x : X} (hx : x ∈ ball p L) (hc : |η x| ≤ c) :
-    dist x p ≤ Real.sqrt ((c + e) ^ 2 + D ^ 2) + β := by
-  refine dist_le_of_abs_fst_le α hD (_root_.Metric.ball_subset_ball hLβ hx) ?_
-  have h1 := hval x hx
-  have h2 := abs_sub_abs_le_abs_sub (α.toFun x).fst (η x)
-  rw [abs_sub_comm] at h2
-  linarith
 
 theorem isProperMap_slabCoord {η : X → ℝ} (hη : Continuous η) {p : X} {L a r : ℝ}
     (hr : r < L) (hcpt : IsCompact (closedBall p r))
@@ -118,46 +85,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem contMDiff_indicator_comp_of_enclosure {η : M → ℝ} {O : Set M} (hO : IsOpen O)
-    {p : M} {L c r : ℝ} (hLO : ball p L ⊆ O) (hη : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η O)
-    (hηc : Continuous η) {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : ∀ s, c < |s| → ψ s = 0)
-    (hr : r < L) (hcpt : IsCompact (closedBall p r))
-    (hencl : ∀ x ∈ ball p L, |η x| ≤ c → dist x p ≤ r) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ ((ball p L).indicator (ψ ∘ η)) ∧
-      HasCompactSupport ((ball p L).indicator (ψ ∘ η)) ∧
-      tsupport ((ball p L).indicator (ψ ∘ η)) ⊆ {x | dist x p ≤ r ∧ |η x| ≤ c} := by
-  set χ := (ball p L).indicator (ψ ∘ η) with hχ
-  have hS : IsClosed {x : M | dist x p ≤ r ∧ |η x| ≤ c} :=
-    (isClosed_le (continuous_id.dist continuous_const) continuous_const).inter
-      (isClosed_le (continuous_abs.comp hηc) continuous_const)
-  have hsupp : Function.support χ ⊆ {x | dist x p ≤ r ∧ |η x| ≤ c} := by
-    intro x hx
-    by_cases hxL : x ∈ ball p L
-    · have hne : ψ (η x) ≠ 0 := by
-        rw [Function.mem_support, hχ, Set.indicator_of_mem hxL] at hx
-        exact hx
-      have hle : |η x| ≤ c := by
-        by_contra h
-        exact hne (hψc _ (not_le.mp h))
-      exact ⟨hencl x hxL hle, hle⟩
-    · exact absurd (Set.indicator_of_notMem hxL _) hx
-  have hts : tsupport χ ⊆ {x | dist x p ≤ r ∧ |η x| ≤ c} := closure_minimal hsupp hS
-  refine ⟨contMDiff_of_tsupport fun x hx => ?_, ?_, hts⟩
-  · have hxL : x ∈ ball p L := mem_ball.mpr ((hts hx).1.trans_lt hr)
-    have hev : ψ ∘ η =ᶠ[𝓝 x] χ := by
-      filter_upwards [isOpen_ball.mem_nhds hxL] with y hy
-      rw [hχ, Set.indicator_of_mem hy]
-    have hcomp : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (ψ ∘ η) x :=
-      hψ.contMDiff.contMDiffAt.comp x
-        ((hη x (hLO hxL)).contMDiffAt (hO.mem_nhds (hLO hxL)))
-    exact hcomp.congr_of_eventuallyEq hev.symm
-  · exact IsCompact.of_isClosed_subset hcpt (isClosed_tsupport χ)
-      (hts.trans fun x hx => mem_closedBall.mpr hx.1)
 
 theorem isPreconnected_ball_of_complete (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (p : M) (L : ℝ) : IsPreconnected (ball p L) := by
