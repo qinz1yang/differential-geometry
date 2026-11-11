@@ -243,10 +243,6 @@ def reducedHomologyZeroIsoOfHomeomorph {X Y : Type u} [TopologicalSpace X] [Topo
     reducedHomologyZero R (TopCat.of X) ≅ reducedHomologyZero R (TopCat.of Y) :=
   reducedHomologyZeroIso R e.toHomotopyEquiv
 
-theorem isZero_reducedHomologyZero_of_pathConnected (X : TopCat.{u}) [PathConnectedSpace X] :
-    IsZero (reducedHomologyZero R X) :=
-  (isZero_zero _).of_iso (kernel.ofMono (ε R X))
-
 section two
 
 variable {ι : Type u} (a b : ι)

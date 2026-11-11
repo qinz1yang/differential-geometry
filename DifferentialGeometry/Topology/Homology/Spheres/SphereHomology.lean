@@ -186,7 +186,7 @@ def singularHomologyOneLiftedSphereSuccIso (n : ℕ) : singularHomology R (lifte
     reducedHomologyZeroIso R (liftedEquatorHomotopyEquiv n)
 
 theorem isZero_reducedHomologyZero_sphere_succ (n : ℕ) : IsZero (reducedHomologyZero R (liftedSphere.{u} (n + 1))) :=
-  isZero_reducedHomologyZero_of_pathConnected R (liftedSphere.{u} (n + 1))
+  Limits.isZero_kernel_of_mono (ε R (liftedSphere.{u} (n + 1)))
 
 instance isIso_ε_sphere_succ (n : ℕ) : IsIso (ε R (liftedSphere.{u} (n + 1))) :=
   isIso_ε_of_pathConnected R (liftedSphere.{u} (n + 1))

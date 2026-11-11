@@ -110,9 +110,6 @@ lemma pairOfLE_comp {A B C : K.Subcomplex} (h : A ≤ B) (h' : B ≤ C) :
   rw [pairOfLE, pairOfLE, ← Functor.map_comp]
   rfl
 
-lemma pairOfLE_refl (A : K.Subcomplex) : pairOfLE (le_refl A) = 𝟙 A.pair :=
-  (SSet.Subcomplex.toPairFunctor K).map_id A
-
 variable (R : ModuleCat.{u} ℤ)
 
 abbrev quotMap {A B : K.Subcomplex} (h : A ≤ B) :
@@ -124,7 +121,8 @@ lemma quotMap_comp {A B C : K.Subcomplex} (h : A ≤ B) (h' : B ≤ C) :
   rw [quotMap, quotMap, quotMap, ← Functor.map_comp, pairOfLE_comp]
 
 lemma quotMap_refl (A : K.Subcomplex) : quotMap R (le_refl A) = 𝟙 _ := by
-  rw [quotMap, pairOfLE_refl]
+  rw [quotMap, show pairOfLE (le_refl A) = 𝟙 A.pair from
+    (SSet.Subcomplex.toPairFunctor K).map_id A]
   exact CategoryTheory.Functor.map_id _ _
 
 lemma chainComplexMap_pairOfLE_right {A B : K.Subcomplex} (h : A ≤ B) :
@@ -329,7 +327,8 @@ lemma quotHomologyMap_comp {A B C : K.Subcomplex} (h : A ≤ B) (h' : B ≤ C) (
 
 lemma quotHomologyMap_refl (A : K.Subcomplex) (n : ℕ) :
     quotHomologyMap R (le_refl A) n = 𝟙 _ := by
-  rw [quotHomologyMap, pairOfLE_refl, SSetPair.homologyMap_id]
+  rw [quotHomologyMap, show pairOfLE (le_refl A) = 𝟙 A.pair from
+    (SSet.Subcomplex.toPairFunctor K).map_id A, SSetPair.homologyMap_id]
 
 @[reassoc (attr := simp)]
 lemma homologyπ_quotHomologyMap {A B : K.Subcomplex} (h : A ≤ B) (n : ℕ) :

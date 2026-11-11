@@ -19,9 +19,6 @@ variable (R : ModuleCat.{u} ℤ)
 theorem isZero_singularHomology (n k : ℕ) (hk : k ≠ 0) : IsZero (singularHomology R (TopCat.of (EuclideanSpaceULift.{u} n)) k) :=
   isZero_of_contractible R (EuclideanSpaceULift n) k hk
 
-theorem isZero_reducedHomologyZero (n : ℕ) : IsZero (reducedHomologyZero R (TopCat.of (EuclideanSpaceULift.{u} n))) :=
-  isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift n)))
-
 lemma compl_mapsTo {X : TopCat.{u}} {A : Set X} {x : X} (hx : x ∈ A) :
     Set.MapsTo (𝟙 X) Aᶜ {x}ᶜ :=
   fun y hy (h : y = x) => hy (h ▸ hx)
@@ -70,9 +67,11 @@ theorem isIso_ptRes_of_convex (hn : 1 ≤ n) (hC : Convex ℝ C) (hCc : IsCompac
   | 1 =>
     have hsq := δred_natural R (𝟙 (TopCat.of (EuclideanSpaceULift n))) (compl_mapsTo hx)
     have h₁ : IsIso (δred R (TopCat.of (EuclideanSpaceULift n)) Cᶜ) :=
-      isIso_δred_of_isZero R _ _ (isZero_singularHomology R n 1 one_ne_zero) (isZero_reducedHomologyZero R n)
+      isIso_δred_of_isZero R _ _ (isZero_singularHomology R n 1 one_ne_zero)
+          (Limits.isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift n))))
     have h₂ : IsIso (δred R (TopCat.of (EuclideanSpaceULift n)) {x}ᶜ) :=
-      isIso_δred_of_isZero R _ _ (isZero_singularHomology R n 1 one_ne_zero) (isZero_reducedHomologyZero R n)
+      isIso_δred_of_isZero R _ _ (isZero_singularHomology R n 1 one_ne_zero)
+          (Limits.isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift n))))
     have h₃ : IsIso (reducedHomologyZeroMap R (restr (𝟙 (TopCat.of (EuclideanSpaceULift n))) (compl_mapsTo hx))) :=
       have := isIso_singularHomologyMap_restr_id_compl R hC hCb hx 0
       isIso_reducedHomologyZeroMap R _
@@ -113,7 +112,8 @@ theorem isZero_relativeHomology_euclideanSpace_compl_singleton {n : ℕ} (hn : 1
   | 1, hk =>
     exact ((Sphere.isZero_reducedHomologyZero_sphere R m (by omega)).of_iso
       (Sphere.reducedHomologyZeroIsoOfHomotopyEquivSphere R e)).of_iso
-      (δredIsoOfIsZero R _ _ (isZero_singularHomology R (m + 1) 1 one_ne_zero) (isZero_reducedHomologyZero R (m + 1)))
+      (δredIsoOfIsZero R _ _ (isZero_singularHomology R (m + 1) 1 one_ne_zero)
+        (Limits.isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift (m + 1))))))
   | i + 2, hk =>
     exact ((Sphere.isZero_singularHomology_sphere R m (i + 1) (by omega) (by omega)).of_iso
       (Sphere.homologyIsoSphere R e (i + 1))).of_iso
@@ -125,7 +125,8 @@ def relativeHomologyEuclideanPointIso {n : ℕ} (hn : 1 ≤ n) (x : EuclideanSpa
   match n, hn, x with
   | 0, hn, _ => absurd hn (by decide)
   | 1, _, x =>
-    δredIsoOfIsZero R _ _ (isZero_singularHomology R 1 1 one_ne_zero) (isZero_reducedHomologyZero R 1) ≪≫
+    δredIsoOfIsZero R _ _ (isZero_singularHomology R 1 1 one_ne_zero)
+        (Limits.isZero_kernel_of_mono (ε R (TopCat.of (EuclideanSpaceULift 1)))) ≪≫
       Sphere.reducedHomologyZeroIsoOfHomotopyEquivZeroSphere R (puncturedEuclideanSpaceHomotopyEquivUnitSphere 0 x)
   | j + 2, _, x =>
     δIsoOfIsZero R _ _ j (isZero_singularHomology R (j + 2) (j + 2) (by omega))

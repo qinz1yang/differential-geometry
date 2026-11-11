@@ -131,8 +131,6 @@ lemma relativeHomologyInfIso_hom (k : ℕ) :
 
 variable {P Q}
 
-lemma id_comp_mapsTo {A B : Set X} (h : A ⊆ B) : Set.MapsTo (𝟙 X ≫ 𝟙 X) A B := h
-
 lemma restr_id_eq_inclOfLE {A B : Set X} (h : A ⊆ B) :
     restr (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) = inclOfLE h := rfl
 
@@ -217,9 +215,13 @@ variable (P Q) in
 @[reassoc]
 lemma relMVLift_relMVDesc (k : ℕ) : relMVLift R P Q k ≫ relMVDesc R P Q k = 0 := by
   rw [biprod.lift_desc, Preadditive.neg_comp, ← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) _ _
-    (id_comp_mapsTo (Set.inter_subset_left.trans Set.subset_union_left)),
+    (show Set.MapsTo (𝟙 X ≫ 𝟙 X) (P ∩ Q) (P ∪ Q) from
+      Set.mapsTo_iff_subset_preimage.mpr
+        (Set.inter_subset_left.trans Set.subset_union_left)),
     ← relativeHomologyMap_comp R (𝟙 X) (𝟙 X) _ _
-    (id_comp_mapsTo (Set.inter_subset_right.trans Set.subset_union_right)),
+    (show Set.MapsTo (𝟙 X ≫ 𝟙 X) (P ∩ Q) (P ∪ Q) from
+      Set.mapsTo_iff_subset_preimage.mpr
+        (Set.inter_subset_right.trans Set.subset_union_right)),
     add_neg_cancel]
 
 @[reassoc (attr := simp)]

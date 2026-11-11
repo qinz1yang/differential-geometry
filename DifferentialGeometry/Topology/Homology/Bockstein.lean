@@ -24,9 +24,6 @@ instance ab4_moduleCat_int : AB4 (ModuleCat.{u} ℤ) := AB4.of_AB5 _
 
 abbrev sigmaFun (ι : Type u) : ModuleCat.{u} ℤ ⥤ ModuleCat.{u} ℤ := sigmaConst.flip.obj ι
 
-lemma sigmaFun_map (ι : Type u) {R R' : ModuleCat.{u} ℤ} (φ : R ⟶ R') :
-    (sigmaFun ι).map φ = Limits.Sigma.map (fun _ : ι => φ) := rfl
-
 def sigmaFunIso (ι : Type u) :
     (Functor.const (Discrete ι) ⋙ colim : ModuleCat.{u} ℤ ⥤ _) ≅ sigmaFun ι :=
   NatIso.ofComponents (fun _ => HasColimit.isoOfNatIso Discrete.natIsoFunctor) (by
