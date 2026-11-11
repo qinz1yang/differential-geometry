@@ -467,61 +467,6 @@ theorem ricci_upper_bound_parabolic
       rw [ricciUpperBoundReact_eval (I := I) S t x v]
       exact ricciUpperBoundReactAt_of_solution (I := I) S (hdim x) (t := t) (x := x) v)
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem twoBlockDet_nonneg
-    {A : RawTwoTensorField (I := I) (M := M)} {x : M}
-    (hsym : TwoTensorSymmetricAt (I := I) (M := M) A x)
-    (hbilin : TwoTensorBilinearAt (I := I) (M := M) A x)
-    (hpsd : TwoTensorNonnegativeAt (I := I) (M := M) A x)
-    (e1 e2 : TangentSpace I x) (a b c : Real)
-    (h11 : A x e1 e1 = a) (h22 : A x e2 e2 = b) (h12 : A x e1 e2 = c) :
-    0 ≤ a * b - c ^ 2 := by
-  have hb : 0 ≤ b := by
-    have h := hpsd e2
-    rwa [h22] at h
-  have ha : 0 ≤ a := by
-    have h := hpsd e1
-    rwa [h11] at h
-  by_cases ha0 : a = 0
-  · subst ha0
-    have h21 : A x e2 e1 = c := by
-      simpa [h12] using hsym e2 e1
-    by_cases hc0 : c = 0
-    · subst hc0
-      simp
-    · have hc : c ≠ 0 := hc0
-      let t : Real := -(b + 1) / c
-      have hw : 0 ≤ A x (e2 + t • e1) (e2 + t • e1) := hpsd _
-      rw [raw_quad_add_smul_eq (I := I) (M := M) hsym hbilin (v := e2) (w := e1) (a := t)] at hw
-      rw [h22, h21, h11] at hw
-      have hlt : b + 2 * t * c < 0 := by
-        dsimp [t]
-        field_simp [hc]
-        ring_nf
-        nlinarith
-      nlinarith [hlt, hb]
-  · have hpos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
-    have h21 : A x e2 e1 = c := by
-      simpa [h12] using hsym e2 e1
-    have hw : 0 ≤ A x ((-c) • e1 + a • e2) ((-c) • e1 + a • e2) := hpsd _
-    have hquad := raw_quad_add_smul_eq (I := I) (M := M) hsym hbilin
-      (v := (-c) • e1) (w := e2) (a := a)
-    rw [hquad] at hw
-    have hvc : A x ((-c) • e1) ((-c) • e1) = c ^ 2 * a := by
-      rw [hbilin.smul_left (-c) e1 ((-c) • e1),
-        hbilin.smul_right (-c) e1 e1, h11]
-      ring
-    have hvw : A x ((-c) • e1) e2 = -c * c := by
-      rw [hbilin.smul_left (-c) e1 e2, h12]
-    have hx : 0 ≤ a * (a * b - c ^ 2) := by
-      rw [hvc, hvw, h22] at hw
-      nlinarith
-    have hx2 : 0 ≤ (a * (a * b - c ^ 2)) * a⁻¹ :=
-      mul_nonneg hx (inv_nonneg.mpr (le_of_lt hpos))
-    have hcancel : (a * (a * b - c ^ 2)) * a⁻¹ = a * b - c ^ 2 := by
-      field_simp [ha0]
-    rwa [hcancel] at hx2
-
 private theorem ricciUpperBoundReactAt_block
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))

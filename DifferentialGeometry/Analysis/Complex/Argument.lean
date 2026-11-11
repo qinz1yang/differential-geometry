@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
 @[expose] public section
 
@@ -18,6 +19,15 @@ theorem HasDerivAt.arg_of_mem_slitPlane {f : ℝ → ℂ} {f' : ℂ} {x : ℝ}
   simpa only [Function.comp_def, Complex.imCLM_apply, Complex.log_im] using h
 
 namespace Complex
+
+def unitCircleOf (z : ℂ) : Circle :=
+  if h : z = 0 then 1 else
+    ⟨z / (‖z‖ : ℂ), by
+      change z / (‖z‖ : ℂ) ∈ Metric.sphere (0 : ℂ) 1
+      rw [mem_sphere_zero_iff_norm, norm_div,
+        Complex.norm_real, Real.norm_of_nonneg (norm_nonneg z), div_self (norm_ne_zero_iff.mpr h)]⟩
+
+def circleArg (z : ℂ) : AddCircle (1 : ℝ) := AddCircle.diffeomorphCircle.symm (unitCircleOf z)
 
 private theorem im_circle_deriv_div_offset (d θ : ℝ) :
     ((circleMap 0 1 θ * I) / (circleMap 0 1 θ - (d : ℂ))).im =

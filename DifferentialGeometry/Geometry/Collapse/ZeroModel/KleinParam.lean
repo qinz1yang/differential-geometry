@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Analysis.Complex.LocalPower
+public import DifferentialGeometry.Analysis.Complex.Argument
 
 @[expose] public section
 
@@ -16,17 +17,8 @@ namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
 attribute [local instance] finrank_real_complex_fact'
 
-def unitCircleOf (z : ℂ) : Circle :=
-  if h : z = 0 then 1 else
-    ⟨z / (‖z‖ : ℂ), by
-      change z / (‖z‖ : ℂ) ∈ Metric.sphere (0 : ℂ) 1
-      rw [mem_sphere_zero_iff_norm, norm_div,
-        Complex.norm_real, Real.norm_of_nonneg (norm_nonneg z), div_self (norm_ne_zero_iff.mpr h)]⟩
-
 theorem coe_unitCircleOf {z : ℂ} (hz : z ≠ 0) : (unitCircleOf z : ℂ) = z / (‖z‖ : ℂ) := by
   simp only [unitCircleOf, hz, ↓reduceDIte]
-
-def circleArg (z : ℂ) : AddCircle (1 : ℝ) := AddCircle.diffeomorphCircle.symm (unitCircleOf z)
 
 theorem diffeomorphCircle_apply (a : AddCircle (1 : ℝ)) :
     AddCircle.diffeomorphCircle a = AddCircle.toCircle a :=

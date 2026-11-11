@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.EuclideanDomain.Basic
@@ -335,15 +336,34 @@ theorem closing_wallTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
   have h1' : 1 + conj (𝒦).σ.vertexOne * reflA a (exp (-(2 * ((𝒦).σ.θ₂ : ℂ) * I))) z ≠ 0 := by
     rw [hrefl]
     exact slitPlane_ne_zero (L.main_slit _ hm').1
-  have hang := psiS_wallTwo_angle hw₁ hz hb hd h1 h1'
+  have hang := disk_coordinate_gauge_defect hw₁ hz hb hd h1 h1'
   rw [hrefl] at hang
   have hwin := L.patchTwo_window z hp
   rw [hv2] at hwin ⊢
+  have hang' : ((-(psiS (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) -
+      psiS (↑a) z - psiS (↑a) ((𝒦).σ.refl 2 z)) : ℝ) : Real.Angle) =
+      ((-2 * arg (1 + (↑a) * (𝒦).σ.vertexOne) : ℝ) : Real.Angle) := by
+    rw [← hang]
+    congr 1
+    rw [psiS_ofReal a z, psiS_ofReal a ((𝒦).σ.refl 2 z), psiS, psiS]
+    ring_nf
+  have heq : psiS (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) -
+      psiS (↑a) z - psiS (↑a) ((𝒦).σ.refl 2 z) = 2 * arg (1 + (↑a) * (𝒦).σ.vertexOne) := by
+    have hbound : |(-(psiS (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) -
+        psiS (↑a) z - psiS (↑a) ((𝒦).σ.refl 2 z)) -
+          (-2 * arg (1 + (↑a) * (𝒦).σ.vertexOne)))| < 2 * Real.pi := by
+      rw [show -(psiS (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) -
+          psiS (↑a) z - psiS (↑a) ((𝒦).σ.refl 2 z)) -
+            (-2 * arg (1 + (↑a) * (𝒦).σ.vertexOne)) =
+          -(psiS (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) -
+            psiS (↑a) z - psiS (↑a) ((𝒦).σ.refl 2 z) -
+              2 * arg (1 + (↑a) * (𝒦).σ.vertexOne)) by ring_nf, abs_neg]
+      linarith [Real.pi_pos, hwin]
+    have h := DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.eq_of_angle_eq
+      hang' hbound
+    linarith
   have hex := two_mul_arg_one_add_vertexTwo_mul_vertexOne (𝒦).σ (𝒦).hσ
   rw [hv2] at hex
-  have heq := DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.eq_of_angle_eq hang (by linarith [Real.pi_pos, abs_nonneg (psiS
-    (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) - psiS (↑a) z -
-      psiS (↑a) ((𝒦).σ.refl 2 z) - 2 * arg (1 + ↑a * (𝒦).σ.vertexOne))])
   rw [heq, hex, (𝒦).closing_phase]
 
 theorem screwTwoInv_mem_conjMain (y : ModelCoordinates) :

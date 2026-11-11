@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
@@ -236,7 +237,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 def kleinDeck (p : T2) : T2 := (p.1 + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -p.2)
 
 def kleinCoordMap (ν : T2 → TotalSpace F V) (m : ℂ × ℂ) : TotalSpace F V :=
-  rankOneParam ν ((circleArg m.1, circleArg m.2), kleinT m.2)
+  rankOneParam ν ((Complex.circleArg m.1, Complex.circleArg m.2), kleinT m.2)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
@@ -246,7 +247,7 @@ theorem kleinCoordMap_deck (ν : T2 → TotalSpace F V)
   rw [kleinCoordMap, kleinCoordMap, modelDeck]
   dsimp only
   rw [circleArg_neg h1, circleArg_inv h2, kleinT_inv]
-  exact rankOneParam_deck ν kleinDeck hνneg (circleArg m.1, circleArg m.2) (kleinT m.2)
+  exact rankOneParam_deck ν kleinDeck hνneg (Complex.circleArg m.1, Complex.circleArg m.2) (kleinT m.2)
 
 def kleinSphereMap (ν : T2 → TotalSpace F V) (x : S3) : TotalSpace F V :=
   if (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 = 0 then ν (0, 0)
@@ -311,14 +312,14 @@ theorem contMDiffAt_kleinCoordMap (ν : T2 → TotalSpace F V)
     (hν : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (IB.prod 𝓘(ℝ, F)) ∞ ν) {m : ℂ × ℂ}
     (h1 : m.1 ≠ 0) (h2 : m.2 ≠ 0) :
     ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (IB.prod 𝓘(ℝ, F)) ∞ (kleinCoordMap ν) m := by
-  have ha1 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => circleArg m.1) m :=
+  have ha1 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => Complex.circleArg m.1) m :=
     (contMDiffAt_circleArg h1).comp m contDiffAt_fst.contMDiffAt
-  have ha2 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => circleArg m.2) m :=
+  have ha2 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => Complex.circleArg m.2) m :=
     (contMDiffAt_circleArg h2).comp m contDiffAt_snd.contMDiffAt
   have hT : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => kleinT m.2) m :=
     ((contMDiffAt_kleinT h2).comp m contDiffAt_snd).contMDiffAt
   have hνm : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (IB.prod 𝓘(ℝ, F)) ∞
-      (fun m : ℂ × ℂ => ν (circleArg m.1, circleArg m.2)) m :=
+      (fun m : ℂ × ℂ => ν (Complex.circleArg m.1, Complex.circleArg m.2)) m :=
     (hν _).comp m (ha1.prodMk ha2)
   exact (DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul _).comp m (hT.prodMk hνm)
 

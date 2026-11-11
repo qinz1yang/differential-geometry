@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 
 @[expose] public section
@@ -51,7 +52,7 @@ theorem exists_sphere_rep_lensUp (y : mobiusBundleSet.{u}) :
 
 theorem kleinTheta_coords_eq {x : S3}
     (hx : (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 ≠ 0) :
-    kleinTheta.{u} ((circleArg (modelPoint (lensPair x)).1, circleArg (modelPoint (lensPair x)).2),
+    kleinTheta.{u} ((Complex.circleArg (modelPoint (lensPair x)).1, Complex.circleArg (modelPoint (lensPair x)).2),
         kleinT (modelPoint (lensPair x)).2) = lensUp (mobiusLensGroup.projection x) := by
   rw [kleinTheta]
   congr 1
@@ -59,8 +60,8 @@ theorem kleinTheta_coords_eq {x : S3}
   rw [modelPoint_kleinRepSphere]
   have hz := modelFibrePoint_ne_zero hx
   have hu := modelAnnulusPoint_ne_zero hx
-  change ((AddCircle.toCircle (circleArg (modelFibrePoint (lensPair x))) : ℂ),
-      kleinU (AddCircle.toCircle (circleArg (modelAnnulusPoint (lensPair x))))
+  change ((AddCircle.toCircle (Complex.circleArg (modelFibrePoint (lensPair x))) : ℂ),
+      kleinU (AddCircle.toCircle (Complex.circleArg (modelAnnulusPoint (lensPair x))))
         (kleinT (modelAnnulusPoint (lensPair x)))) =
     (modelFibrePoint (lensPair x), modelAnnulusPoint (lensPair x))
   rw [coe_toCircle_circleArg hz, coe_toCircle_circleArg hu, kleinU_kleinT hu,
@@ -72,8 +73,8 @@ theorem kleinLensMap_lensUp_of_ne (ν : T2 → TotalSpace F V)
     (hνneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩) {x : S3}
     (hx : (lensPair x).1 ^ 2 - (lensPair x).2 ^ 2 ≠ 0) :
     kleinLensMap.{u} ν hνneg (lensUp (mobiusLensGroup.projection x)) =
-      rankOneParam ν ((circleArg (modelPoint (lensPair x)).1,
-        circleArg (modelPoint (lensPair x)).2), kleinT (modelPoint (lensPair x)).2) := by
+      rankOneParam ν ((Complex.circleArg (modelPoint (lensPair x)).1,
+        Complex.circleArg (modelPoint (lensPair x)).2), kleinT (modelPoint (lensPair x)).2) := by
   rw [kleinLensMap_lensUp, kleinSphereMap_of_ne ν hx]
   rfl
 

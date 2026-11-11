@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPhase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
 
 @[expose] public section
 
@@ -16,140 +18,144 @@ namespace ClosedTriangle
 
 namespace Sph
 
-def discA (a : ℝ) (z : ℂ) : ℂ := (z - a) / (1 + a * z)
-
-def discInvA (a : ℝ) (w : ℂ) : ℂ := (w + a) / (1 - a * w)
-
-def reflA (a : ℝ) (κ z : ℂ) : ℂ := discInvA a (κ * conj (discA a z))
-
-theorem one_add_conj_mul_div {a : ℝ} {b z : ℂ} (hz : 1 + a * z ≠ 0) (hb : 1 + a * b ≠ 0) :
-    (1 + conj b * z) / (1 + a * z) =
-      conj (1 + a * b) / (1 + (a : ℂ) ^ 2) * (1 + conj (discA a b) * discA a z) := by
-  have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
-    have : (0 : ℝ) < 1 + a ^ 2 := by positivity
-    exact_mod_cast this.ne'
-  have hcb : conj (1 + (a : ℂ) * b) = 1 + a * conj b := by
-    rw [map_add, map_one, map_mul, conj_ofReal]
-  have hb' : (1 + (a : ℂ) * conj b) ≠ 0 := by
-    rw [← hcb]
-    exact (map_ne_zero _).2 hb
-  unfold discA
-  rw [map_div₀, map_sub, conj_ofReal, hcb, div_mul_div_comm, one_add_div (mul_ne_zero hb' hz),
-    mul_div_assoc', eq_div_iff (mul_ne_zero hb' hz), div_mul_eq_mul_div, div_mul_eq_mul_div,
-    div_eq_div_iff hz ha]
-  ring
-
-theorem discA_discInvA {a : ℝ} {u : ℂ} (hu : 1 - a * u ≠ 0) : discA a (discInvA a u) = u := by
-  unfold discA discInvA
-  have h : 1 + (a : ℂ) * ((u + a) / (1 - a * u)) = (1 + (a : ℂ) ^ 2) / (1 - a * u) := by
-    rw [eq_div_iff hu, add_mul, one_mul, mul_assoc, div_mul_cancel₀ _ hu]
-    ring
-  have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
-    have : (0 : ℝ) < 1 + a ^ 2 := by positivity
-    exact_mod_cast this.ne'
-  have e1 : (u + a) / (1 - a * u) - a = u * (1 + (a : ℂ) ^ 2) / (1 - a * u) := by
-    rw [eq_div_iff hu, sub_mul, div_mul_cancel₀ _ hu]
-    ring
-  rw [e1, h, div_div_div_cancel_right₀ hu, mul_div_assoc, div_self ha, mul_one]
-
-theorem one_add_mul_discInvA {a : ℝ} {u : ℂ} (hu : 1 - a * u ≠ 0) :
-    1 + a * discInvA a u ≠ 0 := by
-  unfold discInvA
-  have h : 1 + (a : ℂ) * ((u + a) / (1 - a * u)) = (1 + (a : ℂ) ^ 2) / (1 - a * u) := by
-    rw [eq_div_iff hu, add_mul, one_mul, mul_assoc, div_mul_cancel₀ _ hu]
-    ring
-  have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
-    have : (0 : ℝ) < 1 + a ^ 2 := by positivity
-    exact_mod_cast this.ne'
-  rw [h]
-  exact div_ne_zero ha hu
-
 theorem psiS_ofReal (a : ℝ) (z : ℂ) : psiS a z = -arg (1 + a * z) := by
   rw [psiS, conj_ofReal]
-
-theorem arg_conj_div_ofReal (B : ℂ) (a : ℝ) :
-    (arg (conj B / (1 + (a : ℂ) ^ 2)) : Real.Angle) = -(arg B : Real.Angle) := by
-  have hr : (0 : ℝ) < 1 / (1 + a ^ 2) := by positivity
-  rw [div_eq_mul_inv, mul_comm, show ((1 + (a : ℂ) ^ 2))⁻¹ = ((1 / (1 + a ^ 2) : ℝ) : ℂ) by
-    push_cast; ring, arg_real_mul _ hr, arg_conj_coe_angle]
-
-theorem psiS_wallTwo_angle {a : ℝ} {b κ z : ℂ} (hw₁ : κ * conj (discA a b) = discA a b)
-    (hz : 1 + a * z ≠ 0) (hb : 1 + a * b ≠ 0) (hd : 1 - a * (κ * conj (discA a z)) ≠ 0)
-    (h1 : 1 + conj b * z ≠ 0) (h1' : 1 + conj b * reflA a κ z ≠ 0) :
-    ((psiS b z + psiS b (reflA a κ z) - psiS a z - psiS a (reflA a κ z) : ℝ) : Real.Angle) =
-      ((2 * arg (1 + a * b) : ℝ) : Real.Angle) := by
-  have hdz' : discA a (reflA a κ z) = κ * conj (discA a z) := discA_discInvA hd
-  have hz'0 : 1 + a * reflA a κ z ≠ 0 := one_add_mul_discInvA hd
-  have hB : (1 + (a : ℂ) * b) ≠ 0 := hb
-  have hR := one_add_conj_mul_div hz hb
-  have hR' := one_add_conj_mul_div (z := reflA a κ z) hz'0 hb
-  rw [hdz'] at hR'
-  have hY' : 1 + conj (discA a b) * (κ * conj (discA a z)) =
-      conj (1 + conj (discA a b) * discA a z) := by
-    rw [map_add, map_one, map_mul, conj_conj, ← mul_assoc, mul_comm (conj (discA a b)) κ, hw₁]
-  rw [hY'] at hR'
-  have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
-    have : (0 : ℝ) < 1 + a ^ 2 := by positivity
-    exact_mod_cast this.ne'
-  have hY : 1 + conj (discA a b) * discA a z ≠ 0 := by
-    intro h
-    rw [h, mul_zero] at hR
-    exact div_ne_zero h1 hz hR
-  have hcB : conj (1 + (a : ℂ) * b) / (1 + (a : ℂ) ^ 2) ≠ 0 :=
-    div_ne_zero ((map_ne_zero _).2 hB) ha
-  have e1 := arg_div_coe_angle h1 hz
-  have e2 := arg_div_coe_angle h1' hz'0
-  rw [hR, arg_mul_coe_angle hcB hY, arg_conj_div_ofReal _ a] at e1
-  rw [hR', arg_mul_coe_angle hcB ((map_ne_zero _).2 hY), arg_conj_div_ofReal _ a,
-    arg_conj_coe_angle] at e2
-  have key : ((psiS b z + psiS b (reflA a κ z) - psiS a z - psiS a (reflA a κ z) : ℝ) :
-        Real.Angle) =
-      -((arg (1 + conj b * z) : Real.Angle) - arg (1 + a * z)) -
-        ((arg (1 + conj b * reflA a κ z) : Real.Angle) - arg (1 + a * reflA a κ z)) := by
-    rw [psiS_ofReal, psiS_ofReal]
-    unfold psiS
-    simp only [Real.Angle.coe_add, Real.Angle.coe_sub, Real.Angle.coe_neg]
-    abel
-  rw [key, ← e1, ← e2, show (2 * arg (1 + (a : ℂ) * b) : ℝ) =
-    arg (1 + (a : ℂ) * b) + arg (1 + (a : ℂ) * b) by ring, Real.Angle.coe_add]
-  abel
 
 theorem psiS_sub_psiS_of_wall {a : ℝ} {b z : ℂ} (hz : 0 < (1 + a * z).re)
     (hB : 0 < (1 + a * b).re) (hY : 0 < (1 + conj (discA a b) * discA a z).re)
     (hY' : (1 + conj (discA a b) * discA a z).im = 0) :
     psiS b z - psiS a z = arg (1 + a * b) := by
   have hz0 : 1 + (a : ℂ) * z ≠ 0 := fun h => by rw [h] at hz; simp at hz
+  have hz0' : 1 + z * (a : ℂ) ≠ 0 := by simpa [mul_comm] using hz0
   have hb0 : 1 + (a : ℂ) * b ≠ 0 := fun h => by rw [h] at hB; simp at hB
-  have hR := one_add_conj_mul_div hz0 hb0
-  set Y := 1 + conj (discA a b) * discA a z with hYdef
-  have hYr : Y = ((Y.re : ℝ) : ℂ) := by
-    apply Complex.ext <;> simp [hY']
-  set r := Y.re with hrdef
-  have hpos : (0 : ℝ) < r / (1 + a ^ 2) := by positivity
-  have h1 : 1 + conj b * z = ((r / (1 + a ^ 2) : ℝ) : ℂ) * (conj (1 + a * b) * (1 + a * z)) := by
-    rw [← div_mul_cancel₀ (1 + conj b * z) hz0, hR, hYr]
-    push_cast
-    ring
-  have hcB : conj (1 + (a : ℂ) * b) ≠ 0 := (map_ne_zero _).2 hb0
-  have hargB : |arg (1 + (a : ℂ) * b)| < Real.pi / 2 := abs_arg_lt_pi_div_two_iff.2 (Or.inl hB)
-  have hargz : |arg (1 + (a : ℂ) * z)| < Real.pi / 2 := abs_arg_lt_pi_div_two_iff.2 (Or.inl hz)
-  have hne : arg (1 + (a : ℂ) * b) ≠ Real.pi := by
+  have hYne : 1 + conj (discA a b) * discA a z ≠ 0 := by
     intro h
-    rw [h, abs_of_pos Real.pi_pos] at hargB
-    linarith [Real.pi_pos]
-  have hconj : arg (conj (1 + (a : ℂ) * b)) = -arg (1 + (a : ℂ) * b) := by
-    rw [arg_conj]
-    simp [hne]
-  have hmul : arg (conj (1 + (a : ℂ) * b) * (1 + a * z)) =
-      arg (conj (1 + (a : ℂ) * b)) + arg (1 + a * z) := by
-    apply arg_mul hcB hz0
-    rw [hconj]
-    constructor <;> linarith [abs_lt.1 hargB, abs_lt.1 hargz]
-  rw [psiS_ofReal, psiS, h1, arg_real_mul _ hpos, hmul, hconj]
-  ring
+    rw [h] at hY
+    simp at hY
+  have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
+    have : (0 : ℝ) < 1 + a ^ 2 := by positivity
+    exact_mod_cast this.ne'
+  have hR := one_add_conj_mul_div hz0 hb0
+  have hcB : conj (1 + (a : ℂ) * b) / (1 + (a : ℂ) ^ 2) ≠ 0 :=
+    div_ne_zero ((map_ne_zero (starRingEnd ℂ)).2 hb0) ha
+  have h1 : 1 + conj b * z ≠ 0 := by
+    intro h
+    rw [h, zero_div] at hR
+    exact (mul_ne_zero hcB hYne) hR.symm
+  by_cases hdb : discA a b = 0
+  · have hba : b = (a : ℂ) := by
+      have hnum : b - (a : ℂ) = 0 := by
+        have h := hdb
+        unfold discA at h
+        exact (div_eq_zero_iff.mp h).resolve_right hb0
+      exact sub_eq_zero.mp hnum
+    subst hba
+    have harg : arg (1 + (a : ℂ) * (a : ℂ)) = 0 := by
+      rw [show 1 + (a : ℂ) * (a : ℂ) = ((1 + a ^ 2 : ℝ) : ℂ) by push_cast; ring,
+        arg_ofReal_of_nonneg (le_of_lt (by positivity))]
+    rw [harg, sub_self]
+  · let κ : ℂ := discA a b / conj (discA a b)
+    have hconjdb0 : conj (discA a b) ≠ 0 := (map_ne_zero (starRingEnd ℂ)).2 hdb
+    have hκ : κ * conj (discA a b) = discA a b := by
+      dsimp only [κ]
+      exact div_mul_cancel₀ _ hconjdb0
+    have hYreal : conj (discA a b) * discA a z =
+        (((conj (discA a b) * discA a z).re : ℝ) : ℂ) := by
+      apply Complex.ext
+      · simp
+      · simpa using hY'
+    have hcross : discA a b * conj (discA a z) = conj (discA a b) * discA a z := by
+      calc
+        discA a b * conj (discA a z) = conj (conj (discA a b) * discA a z) := by simp
+        _ = conj (((conj (discA a b) * discA a z).re : ℝ) : ℂ) := by
+          conv_lhs => rw [hYreal]
+        _ = ((conj (discA a b) * discA a z).re : ℝ) := by simp
+        _ = conj (discA a b) * discA a z := hYreal.symm
+    have hκz : κ * conj (discA a z) = discA a z := by
+      dsimp only [κ]
+      rw [div_mul_eq_mul_div, hcross]
+      field_simp [hconjdb0]
+    have hdenz : 1 - (a : ℂ) * discA a z ≠ 0 := by
+      unfold discA
+      rw [show 1 - (a : ℂ) * ((z - (a : ℂ)) / (1 + (a : ℂ) * z)) =
+          (1 + (a : ℂ) ^ 2) / (1 + (a : ℂ) * z) by field_simp [hz0]; ring]
+      exact div_ne_zero ha hz0
+    have hdiscInv : discInvA a (discA a z) = z := by
+      unfold discInvA
+      rw [div_eq_iff hdenz]
+      unfold discA
+      field_simp [hz0, hz0']
+      ring
+    have hrefl : reflA a κ z = z := by
+      unfold reflA
+      rw [hκz]
+      exact hdiscInv
+    have hd0 : 1 - (a : ℂ) * (κ * conj (discA a z)) ≠ 0 := by
+      rw [hκz]
+      exact hdenz
+    have h1' : 1 + conj b * reflA a κ z ≠ 0 := by
+      rw [hrefl]
+      exact h1
+    have hang := disk_coordinate_gauge_defect (a := a) (b := b) (κ := κ) (z := z)
+      hκ hz0 hb0 hd0 h1 h1'
+    rw [hrefl] at hang
+    set Y := 1 + conj (discA a b) * discA a z with hYdef
+    have hYr : Y = ((Y.re : ℝ) : ℂ) := by
+      apply Complex.ext
+      · simp
+      · simpa using hY'
+    set r := Y.re with hrdef
+    have hpos : (0 : ℝ) < r / (1 + a ^ 2) := by
+      have hrpos : 0 < r := by simpa [hrdef] using hY
+      positivity
+    have heq : 1 + conj b * z =
+        ((r / (1 + a ^ 2) : ℝ) : ℂ) * (conj (1 + a * b) * (1 + a * z)) := by
+      rw [← div_mul_cancel₀ (1 + conj b * z) hz0, hR, hYr]
+      push_cast
+      ring
+    have hcB' : conj (1 + (a : ℂ) * b) ≠ 0 := (map_ne_zero (starRingEnd ℂ)).2 hb0
+    have hargB : |arg (1 + (a : ℂ) * b)| < Real.pi / 2 :=
+      abs_arg_lt_pi_div_two_iff.2 (Or.inl hB)
+    have hargz : |arg (1 + (a : ℂ) * z)| < Real.pi / 2 :=
+      abs_arg_lt_pi_div_two_iff.2 (Or.inl hz)
+    have hne : arg (1 + (a : ℂ) * b) ≠ Real.pi := by
+      intro h
+      rw [h, abs_of_pos Real.pi_pos] at hargB
+      linarith [Real.pi_pos]
+    have hconj : arg (conj (1 + (a : ℂ) * b)) = -arg (1 + (a : ℂ) * b) := by
+      rw [arg_conj]
+      simp [hne]
+    have hmul : arg (conj (1 + (a : ℂ) * b) * (1 + a * z)) =
+        arg (conj (1 + (a : ℂ) * b)) + arg (1 + a * z) := by
+      apply arg_mul hcB' hz0
+      rw [hconj]
+      constructor <;> linarith [abs_lt.1 hargB, abs_lt.1 hargz]
+    have hargs : arg (1 + conj b * z) = -arg (1 + (a : ℂ) * b) + arg (1 + a * z) := by
+      rw [heq, arg_real_mul _ hpos, hmul, hconj]
+    have hang' : ((2 * (arg (1 + conj b * z) - arg (1 + a * z)) : ℝ) : Real.Angle) =
+        ((-2 * arg (1 + (a : ℂ) * b) : ℝ) : Real.Angle) := by
+      rw [← hang]
+      congr 1
+      ring
+    have hbound : |2 * (arg (1 + conj b * z) - arg (1 + a * z)) -
+        (-2 * arg (1 + (a : ℂ) * b))| < 2 * Real.pi := by
+      rw [hargs]
+      ring_nf
+      rw [abs_zero]
+      positivity
+    have hreal := DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.eq_of_angle_eq
+      hang' hbound
+    rw [psiS, psiS, conj_ofReal]
+    linarith
 
 end Sph
 
 end ClosedTriangle
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end Seifert
+
+end ThreeManifold
+
+end Topology
+
+end DifferentialGeometry

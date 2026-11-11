@@ -1013,6 +1013,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Cayley
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
