@@ -23,6 +23,7 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.VectorBundle.Riemannian
 
 @[expose] public section
 
@@ -96,14 +97,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] 
 def radialScaledBundle (g : SmoothRiemannianMetric I M) (lam : ℝ) (hlam : 0 < lam) :
     RiemannianBundle (fun x : M => TangentSpace I x) :=
   ⟨(scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toRiemannianMetric⟩
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem radialScaledBundle_isContinuous (g : SmoothRiemannianMetric I M) (lam : ℝ)
-    (hlam : 0 < lam) :
-    let := radialScaledBundle g lam hlam
-    IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-  Bundle.instIsContinuousRiemannianBundle
-    ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem radialScaledManifold (g : SmoothRiemannianMetric I M)
