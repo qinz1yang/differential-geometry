@@ -234,18 +234,18 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       g x hdim).mpr (hsec x)
   have hpres := metric_curvature_operator_nonnegative_preserved
-    (smoothOfSolution P.S P.isSolution) (fun _ => hdim) (T := T / 2) (by linarith)
-    (fun r hr => ⟨hr.1, by linarith [hr.2]⟩) (fun r hr => ⟨hr.1, by linarith [hr.2]⟩) hinit
+    (smoothOfSolution P.S P.isSolution) (fun _ => hdim) (T := T / 2) (by linarith only [hT])
+    (fun r hr => ⟨by linarith only [hr.1, hT], by linarith only [hr.2, hT]⟩) (fun r hr => ⟨by linarith only [hr.1, hT], by linarith only [hr.2, hT]⟩) hinit
   have hR : ∀ r ∈ Set.Icc (T / 4) (T / 2), ∀ x,
       (⟨metricRm04At (P.S.family.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (P.S.family.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := 𝓡 3) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := M) :=
-    fun r hr x => hpres r ⟨by linarith [hr.1], hr.2⟩ x
-  have hst : T / 4 < T / 2 := by linarith
+    fun r hr x => hpres r ⟨by linarith only [hr.1, hT], hr.2⟩ x
+  have hst : T / 4 < T / 2 := by linarith only [hT]
   have hreg : Set.Icc (T / 4) (T / 2) ⊆
       (RealTimeInterval.closedOpen 0 T P.time_pos).regular :=
-    fun r hr => ⟨by linarith [hr.1], by linarith [hr.2]⟩
+    fun r hr => ⟨by linarith only [hr.1, hT], by linarith only [hr.2, hT]⟩
   obtain ⟨x₀⟩ := (inferInstance : Nonempty M)
   let gt := P.S.family.metric (T / 2)
   have hcone : ∀ x, metricAlgebraicCurvatureTensorAt gt x ∈
