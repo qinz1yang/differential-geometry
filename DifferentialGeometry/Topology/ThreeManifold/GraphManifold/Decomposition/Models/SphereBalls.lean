@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.MetricSpace.Algebra
 public import DifferentialGeometry.Topology.Manifold.StereographicCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
@@ -36,10 +37,7 @@ def sphereBallsPole : SphereBalls.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
 section sphereBallsScaleSection
 
-theorem sphereBallsScaleContinuousSMul : ContinuousSMul ℝ SphereBalls.E3 :=
-  IsBoundedSMul.continuousSMul
-
-attribute [local instance] sphereBallsScaleContinuousSMul
+attribute [local instance] IsBoundedSMul.continuousSMul
 
 def sphereBallsScale : SphereBalls.E3 ≃L[ℝ] SphereBalls.E3 :=
   (LinearEquiv.smulOfNeZero ℝ SphereBalls.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Bases
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCarrier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusHeight
@@ -40,8 +41,6 @@ instance cuspSmooth : IsManifold (𝓡∂ 3) ∞ cuspSet := cuspAtlas.isManifold
 instance cuspCompact : CompactSpace cuspSet :=
   isCompact_iff_compactSpace.mp
     (isClosed_le (bandDefiner_smooth (-(1 / 4 : ℝ)) 0).continuous continuous_const).isCompact
-
-instance cuspSecondCountable : SecondCountableTopology cuspSet := inferInstance
 
 def cuspToCarrier (p : cuspSet) : carrier.Carrier :=
   ⟨p.val, (bandDefiner_nonpos_iff (by norm_num)).mp p.property |>.2⟩
