@@ -136,10 +136,6 @@ variable {M : Type*} [TopologicalSpace M]
 
 abbrev QuotientType := orbitRel.Quotient G M
 
-theorem quotientMap_isLocalHomeomorph :
-    IsLocalHomeomorph (Quotient.mk (orbitRel G M)) :=
-  isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul.isCoveringMap.isLocalHomeomorph
-
 noncomputable abbrev quotientRepresentative
     (x : QuotientType (G := G) (M := M)) : M :=
   (Quotient.mk_surjective (s := orbitRel G M)).hasRightInverse.choose x
@@ -151,14 +147,14 @@ variable {x : QuotientType (G := G) (M := M)}
 noncomputable abbrev localInverseAt
     (x : QuotientType (G := G) (M := M)) :
     OpenPartialHomeomorph (QuotientType (G := G) (M := M)) M :=
-  quotientMap_isLocalHomeomorph.localInverseAt (quotientRepresentative x)
+  isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt (quotientRepresentative x)
 
 private lemma localInverseAt_apply_mk {g : G} {m : M}
     (hm : g • m ∈ (localInverseAt x).target) :
     localInverseAt x (Quotient.mk'' m) = g • m := by
   change localInverseAt x (⟦m⟧ : QuotientType (G := G) (M := M)) = g • m
   rw [← orbitRel.Quotient.quotient_smul_eq (g := g),
-    ← quotientMap_isLocalHomeomorph.localInverseAt_symm,
+    ← isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt_symm,
     (localInverseAt x).right_inv hm]
 
 private lemma localInverseAt_symm_trans_eqOn_smul
@@ -167,7 +163,7 @@ private lemma localInverseAt_symm_trans_eqOn_smul
       ((localInverseAt x).symm.trans (localInverseAt y)) (g • ·) := by
   intro m hm
   simpa only [OpenPartialHomeomorph.coe_trans, Function.comp_apply,
-    quotientMap_isLocalHomeomorph.localInverseAt_symm]
+    isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt_symm]
     using localInverseAt_apply_mk hm
 
 private lemma exists_smul_mem_localInverseAt_target {m : M}
@@ -176,7 +172,7 @@ private lemma exists_smul_mem_localInverseAt_target {m : M}
     ∃ g : G, g • m ∈ (localInverseAt x).target := by
   obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp ((MulAction.orbitRel_apply).mp
     (Quotient.exact
-      (quotientMap_isLocalHomeomorph.apply_localInverseAt_of_mem hm)))
+      (isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.apply_localInverseAt_of_mem hm)))
   exact ⟨g, by simpa [hg] using (localInverseAt x).map_source hm⟩
 
 variable (x y : QuotientType (G := G) (M := M))
@@ -213,7 +209,7 @@ private lemma transitionMap_locally_smul {h : H}
     Set.mem_preimage] at hh
   obtain ⟨_, ⟨_, hmid⟩, _⟩ := hh
   obtain ⟨g, hg⟩ := exists_smul_mem_localInverseAt_target
-    (by rwa [quotientMap_isLocalHomeomorph.localInverseAt_symm] at hmid)
+    (by rwa [isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt_symm] at hmid)
   exact ⟨g, hg, transitionMap_eqOn_smul x y g⟩
 
 end orbitRel.Quotient
@@ -317,19 +313,19 @@ private lemma quotientChartPartialDiffeomorph_apply_self
     quotientChartPartialDiffeomorph (n := n) I x x = quotientRepresentative x := by
   rw [quotientChartPartialDiffeomorph_apply (n := n) I x
     (quotientChartPartialDiffeomorph_mem_source (n := n) I x)]
-  change quotientMap_isLocalHomeomorph.localInverseAt
+  change isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt
     (quotientRepresentative x) x = quotientRepresentative x
   have hx : Quotient.mk (orbitRel G M) (quotientRepresentative x) = x :=
     (Quotient.mk_surjective
       (s := orbitRel G M)).hasRightInverse.choose_spec x
   calc
-    _ = quotientMap_isLocalHomeomorph.localInverseAt
+    _ = isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt
         (quotientRepresentative x)
         (Quotient.mk (orbitRel G M) (quotientRepresentative x)) :=
       congrArg _ hx.symm
     _ = quotientRepresentative x :=
       IsLocalHomeomorph.localInverseAt_apply_self
-        (f := Quotient.mk (orbitRel G M)) quotientMap_isLocalHomeomorph
+        (f := Quotient.mk (orbitRel G M)) isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul
 
 private lemma quotientChartPartialDiffeomorph_symm_apply
     [ContMDiffConstSMul I n G M]
@@ -353,7 +349,7 @@ private lemma quotientChartPartialDiffeomorph_symm_apply
   rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm]
   simp only [OpenPartialHomeomorph.coe_trans, Function.comp_apply]
   rw [(chartAt H (quotientRepresentative x)).left_inv hm'.1]
-  rw [quotientMap_isLocalHomeomorph.localInverseAt_symm]
+  rw [isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt_symm]
 
 noncomputable def smulDiffeomorph
     [ContMDiffConstSMul I n G M] (g : G) : M ≃ₘ^n⟮I, I⟯ M where
