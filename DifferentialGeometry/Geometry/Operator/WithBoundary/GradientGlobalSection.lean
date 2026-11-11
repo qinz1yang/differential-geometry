@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
@@ -81,7 +82,7 @@ lemma gradChartCoeffWithin_contMDiffOn
       partialDerivWithin_scalarOnE_contMDiffOn_target (I := I) α hf j
     have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
         (chartAt H α).source :=
-      extChartAt_contMDiffOn_chartAt_source (I := I) α
+      contMDiffOn_extChartAt (I := I) (x := α)
     have hsubset : (chartAt H α).source ⊆
         (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
       chart_source_subset_preimage_target (I := I) α

@@ -16,10 +16,6 @@ noncomputable def finSuccProdIsometry (k : ℕ) :
       (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ _)
         (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm)
 
-instance instContinuousSMulWithLpProd (k : ℕ) :
-    ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin k) × ℝ)) :=
-  IsBoundedSMul.continuousSMul
-
 end EuclideanSpace
 
 namespace IsometryEquiv

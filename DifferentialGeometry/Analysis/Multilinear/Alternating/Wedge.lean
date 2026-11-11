@@ -8,6 +8,7 @@ Modified by: Ziyang Qin
 module
 
 public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Derivative
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Placement
@@ -325,16 +326,6 @@ noncomputable def wedgeProductL (f : N →L[𝕜] N' →L[𝕜] N'') :
 @[simp] theorem wedge_productL_apply (f : N →L[𝕜] N' →L[𝕜] N'')
     (g : M [⋀^Fin m]→L[𝕜] N) (h : M [⋀^Fin n]→L[𝕜] N') :
     wedgeProductL f g h = wedgeProduct g h f := rfl
-
-theorem uncurryFin_wedge_productL_precompL_apply (f : N →L[𝕜] N' →L[𝕜] N'')
-    (g' : M →L[𝕜] (M [⋀^Fin m]→L[𝕜] N)) (h : M [⋀^Fin n]→L[𝕜] N')
-    (v : Fin (m + n + 1) → M) :
-    alternatizeUncurryFin ((wedgeProductL f).precompL M g' h) v =
-      ∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
-        wedgeProduct (g' (v k)) h f (k.removeNth v) := by
-  rw [alternatizeUncurryFin_apply]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  simp only [ContinuousLinearMap.precompL_apply, wedge_productL_apply]
 
 theorem wedge_product_uncurryFin_apply (f : N →L[𝕜] N' →L[𝕜] N'')
     (g' : M →L[𝕜] (M [⋀^Fin m]→L[𝕜] N)) (h : M [⋀^Fin n]→L[𝕜] N')
@@ -1506,7 +1497,8 @@ theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
     fun q => summand (derivShuffleLeftInsertRankedRepresentative
       (derivShuffleEquivLeft.symm q).1 (Quot.out (derivShuffleEquivLeft.symm q).2)) q.2
   have hleft : alternatizeUncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := by
-    rw [uncurryFin_wedge_productL_precompL_apply f g' h v]
+    rw [alternatizeUncurryFin_apply]
+    simp only [ContinuousLinearMap.precompL_apply, wedge_productL_apply]
     calc
       (∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
           wedgeProduct (g' (v k)) h f (k.removeNth v)) =

@@ -90,15 +90,6 @@ theorem mixedToModelL_apply {r s : ℕ} {x : B}
     (mixedToModelL (𝕜 := 𝕜) (F := F) (E := E) r s x).toFun T = mixedToModel T := rfl
 
 @[simp]
-theorem mixedToModel_add {r s : ℕ} {x : B}
-    (T₁ T₂ : Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
-             Bundle.continuousMultilinearMap 𝕜 s F E x) :
-    mixedToModel (𝕜 := 𝕜) (F := F) (E := E) (T₁ + T₂) =
-      mixedToModel T₁ + mixedToModel T₂ :=
-  map_add (mixedContinuousLinearEquivAt (𝕜 := 𝕜) (F := F) (E := E) r s x).toContinuousLinearMap
-    T₁ T₂
-
-@[simp]
 theorem mixedToModel_smul {r s : ℕ} {x : B}
     (c : 𝕜) (T : Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
                   Bundle.continuousMultilinearMap 𝕜 s F E x) :
@@ -112,21 +103,6 @@ theorem mixedToModel_zero {r s : ℕ} {x : B} :
       (0 : Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
            Bundle.continuousMultilinearMap 𝕜 s F E x) = 0 :=
   map_zero (mixedContinuousLinearEquivAt (𝕜 := 𝕜) (F := F) (E := E) r s x).toContinuousLinearMap
-
-@[simp]
-theorem mixedToModel_neg {r s : ℕ} {x : B}
-    (T : Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
-         Bundle.continuousMultilinearMap 𝕜 s F E x) :
-    mixedToModel (𝕜 := 𝕜) (F := F) (E := E) (-T) = -mixedToModel T := by
-  ext m; simp only [mixedToModel, neg_apply]; rfl
-
-@[simp]
-theorem mixedToModel_sub {r s : ℕ} {x : B}
-    (T₁ T₂ : Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
-             Bundle.continuousMultilinearMap 𝕜 s F E x) :
-    mixedToModel (𝕜 := 𝕜) (F := F) (E := E) (T₁ - T₂) =
-      mixedToModel T₁ - mixedToModel T₂ := by
-  ext m; simp only [mixedToModel, sub_apply]; rfl
 
 @[simp]
 theorem mixedOfModel_mixedToModel {r s : ℕ} {x : B}

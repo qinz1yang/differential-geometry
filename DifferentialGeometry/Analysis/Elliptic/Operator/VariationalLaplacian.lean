@@ -245,13 +245,6 @@ theorem laplacianOp_symmetric (g : SmoothRiemannianMetric I M)
     rw [h_swap, real_inner_comm]
   linarith [h_swap_inner]
 
-theorem h1Inner_symmetric_on_laplacianDomain
-    (g : SmoothRiemannianMetric I M)
-    (u v : laplacianDomain (I := I) (M := M) g) :
-    ⟪(u : H1Compl g), (v : H1Compl g)⟫_ℝ =
-      ⟪(v : H1Compl g), (u : H1Compl g)⟫_ℝ :=
-  real_inner_comm _ _
-
 end Laplacian
 end Analysis
 end DifferentialGeometry
