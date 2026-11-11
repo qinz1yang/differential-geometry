@@ -370,6 +370,19 @@ lemma covDerivAlong_tsupport_subset
     ext x
     rw [Function.mem_support]
     rw [covDerivAlong_toFun_apply]
+    rw [show TensorRSSpace.toModel
+        (tensorCovDerivAt (I := I) (M := M) g r s S x
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x))) =
+        TensorRSSpace.toModel
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+            (fun y : M => S.toSection y) x (V x)) from by
+      rw [tensorCovDerivAt_def]
+      exact congrArg
+        (fun v : TangentSpace I x =>
+          TensorRSSpace.toModel
+            (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+              (fun y : M => S.toSection y) x v))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply (V x))]
     constructor
     · intro hx hzero
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
@@ -428,6 +441,21 @@ lemma covDerivAlongGrad_tsupport_subset
           (gradFun (I := I) g (ζ : M → ℝ) x) ≠ 0} := by
     ext x
     rw [Function.mem_support, covDerivAlongGrad_toFun_apply]
+    rw [show TensorRSSpace.toModel
+        (tensorCovDerivAt (I := I) (M := M) g r s S x
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (gradFun (I := I) g (ζ : M → ℝ) x))) =
+        TensorRSSpace.toModel
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+            (fun y : M => S.toSection y) x (gradFun (I := I) g (ζ : M → ℝ) x)) from by
+      rw [tensorCovDerivAt_def]
+      exact congrArg
+        (fun v : TangentSpace I x =>
+          TensorRSSpace.toModel
+            (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+              (fun y : M => S.toSection y) x v))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply
+          (gradFun (I := I) g (ζ : M → ℝ) x))]
     constructor
     · intro hx hzero
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])

@@ -40,14 +40,6 @@ theorem diskMap_gauss_identity [T2Space M]
       (g.inner (U z) (diskMapNormalPartial g U z 1 1) (diskMapNormalPartial g U z 1 1) +
         g.inner (U z) (diskMapNormalPartial g U z Complex.I 1)
           (diskMapNormalPartial g U z Complex.I 1)) / diskMapConformalCoefficient g U z := by
-  change -(1 / 2 : ℝ) * Laplacian.laplacian (fun q => Real.log (diskMapConformalCoefficient g U q)) z =
-    g.inner (U z) (riemannOp (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) (U z)
-        (diskMapPartial U z 1) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I))
-      (diskMapPartial U z 1) /
-        diskMapConformalCoefficient g U z -
-      (g.inner (U z) (diskMapNormalPartial g U z 1 1) (diskMapNormalPartial g U z 1 1) +
-        g.inner (U z) (diskMapNormalPartial g U z Complex.I 1)
-          (diskMapNormalPartial g U z Complex.I 1)) / diskMapConformalCoefficient g U z
   have hc := hconf z hz
   have hq : g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) ≠ 0 := by
     rw [← hc.2]
@@ -97,11 +89,6 @@ theorem DiskMapConformalAt.sectional_mul_coefficient [T2Space M]
       g.inner (U z) (riemannOp (leviCivitaConnection g) (U z) (diskMapPartial U z 1)
           (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) (diskMapPartial U z 1) /
         diskMapConformalCoefficient g U z := by
-  have hOp :
-      riemannOp (leviCivitaConnection g) (U z) =
-        riemannOp (leviCivitaConnection g) (U z) :=
-    Curvature.riemannOp_congr (leviCivitaConnection g) (leviCivitaConnection g)
-      (fun σ y _ => rfl) (U z)
   have hsec :
       sectionalCurvature g (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I) =
         g.inner (U z) (diskMapPartial U z 1)
@@ -111,12 +98,6 @@ theorem DiskMapConformalAt.sectional_mul_coefficient [T2Space M]
             g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) -
             (g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I)) ^ 2) := by
     rw [sectionalCurvature_eq_riemann]
-    exact congrArg (fun L =>
-      g.inner (U z) (diskMapPartial U z 1)
-        (L (diskMapPartial U z 1) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)) /
-      (g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) *
-        g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) -
-        (g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I)) ^ 2)) hOp
   by_cases ha : diskMapConformalCoefficient g U z = 0
   · rw [hsec]
     simp only [ha, mul_zero, div_zero]
