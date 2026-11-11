@@ -282,12 +282,12 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
       · filter_upwards [hcc.eventually (lt_mem_nhds hpos)] with y hy
         refine intervalPlateauProfile_zero_right (by norm_num) ?_
         rw [le_div_iff₀ hΔ]
-        linarith
-      · have hneg' : u x < -(9 * Δ) := by linarith
+        linarith only [hy]
+      · have hneg' : u x < -(9 * Δ) := by linarith only [hneg]
         filter_upwards [hcc.eventually (gt_mem_nhds hneg')] with y hy
         refine intervalPlateauProfile_zero_left (by norm_num) ?_
         rw [div_le_iff₀ hΔ]
-        linarith
+        linarith only [hy]
     have h0 : (fun y => edgeCoordinateProfile (u y / Δ) * edgeHeightProfile (t y / Δ)) =ᶠ[𝓝 x]
         fun _ => (0 : ℝ) := by
       filter_upwards [hA0] with y hy
@@ -321,20 +321,20 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
           have he : cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν =
               cgpProfileBound * (1 + σc) / Δ * ν +
                 cgpProfileBound * (100 / 99 * (1 + γc)) / Δ * ν := by ring
-          linarith
+          linarith only [he, h0]
   rw [not_lt] at h8
   have htx : t x = Δ * (t x / Δ) := by field_simp [hΔ.ne']
   have hc1 : Δ / 10 ≤ F.smoothing x / ρ x := by
     change Δ / 10 ≤ t x
     rw [htx]
-    nlinarith
+    nlinarith only [h8, hΔ]
   have hc2 : F.smoothing x / ρ x ≤ 10 * Δ := by
     change t x ≤ 10 * Δ
     rw [htx]
-    nlinarith
+    nlinarith only [h9, hΔ]
   have hcoord10 : |F.coord j x| ≤ 10 * Δ := by
     change |u x| ≤ 10 * Δ
-    linarith
+    linarith only [hcx, hΔ]
   obtain ⟨hratio, htlip⟩ := F.height_lipschitz_of_collar hj hxb hcoord10 hc1 hc2
   have htd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) t x :=
     (F.contMDiffAt_height_of_collar hj hxb hcoord10 hc1 hc2).mdifferentiableAt (by simp)
@@ -348,7 +348,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
   have hratio' : ρ j / ρ x ≤ 100 / 99 := by
     rw [div_le_iff₀ hrx]
     rw [le_div_iff₀ hrj] at hratio
-    linarith
+    linarith only [hratio]
   have hT1 : |edgeCoordinateProfile (u x / Δ) *
       mvfderiv 𝓘(ℝ, E3) (fun y => edgeHeightProfile (t y / Δ)) x v| ≤
       cgpProfileBound / Δ * ((1 + γc) / ρ x * ν) := by
@@ -375,7 +375,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
   have hrjx : ρ j * ((1 + γc) / ρ x) ≤ 100 / 99 * (1 + γc) := by
     rw [mul_div_assoc', mul_comm (ρ j), mul_div_assoc]
     calc (1 + γc) * (ρ j / ρ x) ≤ (1 + γc) * (100 / 99) :=
-          mul_le_mul_of_nonneg_left hratio' (by linarith)
+          mul_le_mul_of_nonneg_left hratio' (by linarith only [hγc])
       _ = 100 / 99 * (1 + γc) := by ring
   calc ρ j * |edgeCoordinateProfile (u x / Δ) *
           mvfderiv 𝓘(ℝ, E3) (fun y => edgeHeightProfile (t y / Δ)) x v +

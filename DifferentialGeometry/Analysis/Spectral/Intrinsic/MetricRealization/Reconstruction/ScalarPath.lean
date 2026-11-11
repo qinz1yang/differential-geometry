@@ -189,8 +189,7 @@ theorem scalarSpec_cc
         TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection x| ≤
       C * ‖ccToHsLin (I := I) (M := M) g 0 σ (P F - S)‖ at h
     rw [map_sub, ccToHsLin_apply, ccToHsLin_apply] at h
-    change _ ≤ C * ‖ccTensorToHs (I := I) (M := M) g 0 σ (P F) - V‖ at h
-    exact h
+    simpa only [V] using h
   have hP_scalar (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0)) :
       TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) (P F).toSection x =
         ∑ i ∈ F, V.coeff i *

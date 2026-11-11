@@ -322,13 +322,13 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
       (metric.restrictOpen (standardCapWindow D)) (g n) hquad
       (show ‖y.val‖ ≤ r+eps⁻¹ by linarith) v
     simp only [SmoothRiemannianMetric.restrictOpen_inner, hmetric n] at hb
-    nlinarith [metric_inner_self_nonneg metric y.val v]
+    linarith only [hb.1, hb.2, metric_inner_self_nonneg metric y.val v]
   · intro y hy v
     have hb := inner_bounds_of_metricDerivENormSupOn_lt
       (metric.restrictOpen (standardCapWindow D)) (g n) hquad
       (show ‖y.val‖ ≤ r+eps⁻¹ by linarith) v
     simp only [SmoothRiemannianMetric.restrictOpen_inner, hmetric n] at hb
-    nlinarith [metric_inner_self_nonneg metric y.val v]
+    linarith only [hb.1, hb.2, metric_inner_self_nonneg metric y.val v]
   · simp only [riemannianEDistOf_self, ENNReal.ofReal_zero, le_refl]
   · linarith
 
