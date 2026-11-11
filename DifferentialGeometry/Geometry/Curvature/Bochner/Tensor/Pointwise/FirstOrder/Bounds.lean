@@ -866,7 +866,6 @@ lemma nablaTensorCurvSec_tensorRSCov_unitEval
       funext b
       exact riemannSec_tensorRSCov_unitEval (I := I) (M := M) g s Y Z τ b
     rw [hsec_eq]
-    simp only [hA]
   · have h2 := riemannSec_tensorRSCov_unitEval (I := I) (M := M) g s covXY Z τ x
     have hCovXY_app : ∀ b, covXY b = covApply (leviCivitaConnection (I := I) g)
         (fun b' => X b') (fun b' => Y b') b := fun b => rfl
