@@ -23,19 +23,12 @@ def actualNormalDisc [InnerProductSpace ℝ H] (k : ℕ) (Z : Set H)
     [ChartedSpace (Fin k → ℝ) Z] (V : Set Z) (ρ : ℝ) : Set (Z × H) :=
   {yn | yn.1 ∈ V ∧ yn.2 ∈ (actualZeroSetTangentSpace k Z yn.1)ᗮ ∧ ‖yn.2‖ ≤ ρ}
 
-theorem nearestResidualCoordinates_reconstruct (Ω : TopologicalSpace.Opens H) (Z : Set H)
-    (p : Ω → Z) (z : Ω) :
-    ((nearestResidualCoordinates Ω Z p z).1 : H) +
-      (nearestResidualCoordinates Ω Z p z).2 = (z : H) := by
-  dsimp only [nearestResidualCoordinates]
-  abel
-
 theorem nearestResidualCoordinates_injective (Ω : TopologicalSpace.Opens H) (Z : Set H)
     (p : Ω → Z) : Function.Injective (nearestResidualCoordinates Ω Z p) := by
   intro z w hzw
   apply Subtype.ext
-  rw [← nearestResidualCoordinates_reconstruct Ω Z p z,
-    ← nearestResidualCoordinates_reconstruct Ω Z p w, hzw]
+  have h := congrArg (fun q : Z × H => (q.1 : H) + q.2) hzw
+  simpa only [nearestResidualCoordinates, add_sub_cancel] using h
 
 theorem nearestResidualCoordinates_continuous (Ω : TopologicalSpace.Opens H) (Z : Set H)
     (p : Ω → Z) (hp : Continuous p) : Continuous (nearestResidualCoordinates Ω Z p) :=
@@ -47,7 +40,9 @@ theorem nearestResidualCoordinates_isEmbedding (Ω : TopologicalSpace.Opens H) (
   have hr : Continuous recover :=
     (continuous_subtype_val.comp continuous_fst).add continuous_snd
   have heq : recover ∘ nearestResidualCoordinates Ω Z p = (Subtype.val : Ω → H) :=
-    funext (nearestResidualCoordinates_reconstruct Ω Z p)
+    funext fun z => by
+      change (p z : H) + ((z : H) - (p z : H)) = (z : H)
+      exact add_sub_cancel _ _
   apply IsEmbedding.of_comp (nearestResidualCoordinates_continuous Ω Z p hp) hr
   rw [heq]
   exact IsEmbedding.subtypeVal
@@ -67,7 +62,7 @@ theorem mem_nearestDiscCoordinatesImage_iff {Ω : TopologicalSpace.Opens H} {Z :
   constructor
   · rintro ⟨z, hz, rfl⟩
     refine ⟨hz.1, hz.2, ?_⟩
-    have heq := nearestResidualCoordinates_reconstruct Ω Z p z
+    have heq : (p z : H) + ((z : H) - (p z : H)) = (z : H) := add_sub_cancel _ _
     refine ⟨heq.symm ▸ z.property, ?_⟩
     congr 1
     exact Subtype.ext heq
