@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
 
 @[expose] public section
@@ -18,17 +19,6 @@ open scoped ContDiff Manifold ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open CanonicalNeighborhood
-
-private theorem sqrt_mul_exp_neg_le_exp_neg_half (x : ℝ) :
-    Real.sqrt x * Real.exp (-x) ≤ Real.exp (-x / 2) := by
-  have hx : x ≤ Real.exp x :=
-    (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 by norm_num)).trans
-      (Real.add_one_le_exp x)
-  calc
-    Real.sqrt x * Real.exp (-x) ≤ Real.sqrt (Real.exp x) * Real.exp (-x) :=
-      mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hx) (Real.exp_nonneg _)
-    _ = Real.exp (x / 2) * Real.exp (-x) := by rw [← Real.exp_half x]
-    _ = Real.exp (-x / 2) := by rw [← Real.exp_add]; congr 1; ring
 
 universe u uE uH
 
@@ -114,7 +104,7 @@ theorem ancient_sqrt_redLength_mul_redDensity_tail_le_of_redLength_le
     apply ENNReal.ofReal_le_ofReal
     rw [hdensity, mul_left_comm]
     simpa only [neg_div] using mul_le_mul_of_nonneg_left
-      (sqrt_mul_exp_neg_le_exp_neg_half (redLength F.S 0 p x tau))
+      (Real.sqrt_mul_exp_neg_le_exp_neg_half (redLength F.S 0 p x tau))
       (show 0 ≤ A from Real.exp_nonneg _)
   exact (lintegral_mono hpoint).trans
     (lintegral_exp_neg_le_gaussianTail_of_quadratic_lower_bound

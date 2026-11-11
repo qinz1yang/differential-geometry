@@ -38,7 +38,7 @@ theorem abs_sub_lt_div_of_escape_radius_bounds {R d : ℝ} {k : ℕ} (hR : 0 < R
   rw [abs_lt]
   constructor <;> linarith
 
-theorem exists_subsequence_escape_points {M : ℕ → Type u}
+theorem exists_subsequence_tendsto_distance_curvature_atTop {M : ℕ → Type u}
     (distance curvature : ∀ i : ℕ, M i → ℝ) {R : ℝ} (hR : 0 < R)
     (hinner : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
       distance i y < r → curvature i y ≤ C)
@@ -205,5 +205,20 @@ theorem exists_escapeRadius_of_unbounded_at_distance
     exact absurd (le_csSup hSbdd hmem) (not_le.mpr hlt)
   exact ⟨R, nonneg_of_unbounded_beyond distance curvature hdist_nonneg houter,
     hinner, houter⟩
+
+theorem exists_subsequence_escape_points {M : ℕ → Type u}
+    (distance curvature : ∀ i : ℕ, M i → ℝ) {R : ℝ} (hR : 0 < R)
+    (hinner : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
+      distance i y < r → curvature i y ≤ C)
+    (houter : ∀ r : ℝ, R < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i,
+      distance i y < r ∧ C < curvature i y)
+    (hprefix : ∀ N : ℕ, ∃ C : ℝ, ∀ i : ℕ, i < N → ∀ y : M i,
+      curvature i y ≤ C) :
+    ∃ (subseq : ℕ → ℕ), StrictMono subseq ∧ ∃ points : ∀ k : ℕ, M (subseq k),
+      Tendsto (fun k : ℕ => distance (subseq k) (points k))
+        atTop (nhds R) ∧
+      Tendsto (fun k : ℕ => curvature (subseq k) (points k))
+        atTop atTop :=
+  exists_subsequence_tendsto_distance_curvature_atTop distance curvature hR hinner houter hprefix
 
 end DifferentialGeometry.Analysis

@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -66,6 +69,17 @@ theorem le_four_mul_of_inv_max_sub_le
 end DifferentialGeometry.Analysis.Calculus
 
 namespace Real
+
+theorem sqrt_mul_exp_neg_le_exp_neg_half (x : ℝ) :
+    Real.sqrt x * Real.exp (-x) ≤ Real.exp (-x / 2) := by
+  have hx : x ≤ Real.exp x :=
+    (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 by norm_num)).trans
+      (Real.add_one_le_exp x)
+  calc
+    Real.sqrt x * Real.exp (-x) ≤ Real.sqrt (Real.exp x) * Real.exp (-x) :=
+      mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hx) (Real.exp_nonneg _)
+    _ = Real.exp (x / 2) * Real.exp (-x) := by rw [← Real.exp_half x]
+    _ = Real.exp (-x / 2) := by rw [← Real.exp_add]; congr 1; ring
 
 instance fact_neg_two_lt_two : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 

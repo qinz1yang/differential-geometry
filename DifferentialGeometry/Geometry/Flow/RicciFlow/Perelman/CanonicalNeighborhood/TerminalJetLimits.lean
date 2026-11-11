@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import DifferentialGeometry.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
@@ -19,22 +20,6 @@ section Calculus
 variable {E F J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {l : Filter J} [NeBot l] {U : Set E}
-
-theorem tendstoUniformlyOn_fderiv_of_uniformCauchySeqOn
-    (hU : IsOpen U) (f : J → E → F) (f₀ : E → F)
-    (hf : ∀ i, DifferentiableOn ℝ (f i) U)
-    (hc : UniformCauchySeqOn (fun i => fderiv ℝ (f i)) l U)
-    (hlim : ∀ x ∈ U, Tendsto (fun i => f i x) l (𝓝 (f₀ x))) :
-    TendstoUniformlyOn (fun i => fderiv ℝ (f i)) (fderiv ℝ f₀) l U := by
-  let q : E → E →L[ℝ] F := fun x => limUnder l (fun i => fderiv ℝ (f i) x)
-  have hq (x : E) (hx : x ∈ U) :
-      Tendsto (fun i => fderiv ℝ (f i) x) l (𝓝 (q x)) :=
-    (hc.cauchy_map hx).le_nhds_lim
-  have hconv := hc.tendstoUniformlyOn_of_tendsto hq
-  refine hconv.congr_right fun x hx => ?_
-  exact (hasFDerivAt_of_tendstoUniformlyOn hU hconv
-    (fun i y hy => ((hf i y hy).differentiableAt (hU.mem_nhds hy)).hasFDerivAt)
-    hlim hx).fderiv.symm
 
 theorem tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn
     (hU : IsOpen U) (f : J → E → F) (f₀ : E → F) (N : ℕ)
@@ -58,7 +43,7 @@ theorem tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn
           (fun i => fderiv ℝ (iteratedFDeriv ℝ r (f i))) l U := by
         simpa only [fderiv_iteratedFDeriv] using
           C.isometry.uniformContinuous.comp_uniformCauchySeqOn (hc (r + 1) hN)
-      have hd := tendstoUniformlyOn_fderiv_of_uniformCauchySeqOn hU
+      have hd := DifferentialGeometry.Analysis.tendstoUniformlyOn_fderiv_of_uniformCauchySeqOn hU
         (fun i => iteratedFDeriv ℝ r (f i)) (iteratedFDeriv ℝ r f₀)
         (fun i x hx =>
           (((hf i x hx).contDiffAt (hU.mem_nhds hx)).differentiableAt_iteratedFDeriv
