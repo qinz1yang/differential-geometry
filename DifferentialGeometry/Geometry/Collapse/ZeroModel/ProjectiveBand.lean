@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
+public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjectionManifold
 
 @[expose] public section
 
@@ -330,23 +331,22 @@ theorem unitS2_coe (x : S2) : unitS2 (x : E3) = x := by
 
 theorem contMDiffAt_unitS2 {v : E3} (hv : v ≠ 0) :
     ContMDiffAt 𝓘(ℝ, E3) (𝓡 2) ∞ unitS2 v := by
-  let U : TopologicalSpace.Opens E3 := ⟨{w | w ≠ 0}, isOpen_ne⟩
-  have hmem : ∀ w : U, ‖(w : E3)‖⁻¹ • (w : E3) ∈ sphere (0 : E3) 1 := by
-    intro w
-    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
-      inv_mul_cancel₀ (norm_ne_zero_iff.mpr w.2)]
-  have hval : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (fun w : U => ‖(w : E3)‖⁻¹ • (w : E3)) := by
-    intro w
-    have hn : ContDiffAt ℝ ∞ (fun z : E3 => ‖z‖⁻¹) w :=
-      (contDiffAt_norm ℝ w.2).inv (norm_ne_zero_iff.mpr w.2)
-    exact (contMDiffAt_subtype_iff (f := fun z : E3 => ‖z‖⁻¹ • z)).mpr
-      (hn.smul contDiffAt_id).contMDiffAt
-  have hc : ContMDiff 𝓘(ℝ, E3) (𝓡 2) ∞ (fun w : U => unitS2 (w : E3)) := by
-    refine (hval.codRestrict_sphere hmem).congr fun w => ?_
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.contMDiffOn_unitSphereNormalize
+    (E := E3) (n := 2)
+  have hAt := h.contMDiffAt
+    (x := (⟨v, hv⟩ : (⟨{w : E3 | w ≠ 0}, isOpen_ne⟩ : TopologicalSpace.Opens E3)))
+    (by simp)
+  have hEq : (fun w : (⟨{w : E3 | w ≠ 0}, isOpen_ne⟩ : TopologicalSpace.Opens E3) =>
+      unitS2 (w : E3)) =
+      fun w : (⟨{w : E3 | w ≠ 0}, isOpen_ne⟩ : TopologicalSpace.Opens E3) =>
+        DifferentialGeometry.Analysis.InnerProductSpace.unitSphereNormalize
+          ⟨(w : E3), show (w : E3) ≠ 0 from w.2⟩ := by
+    funext w
     apply Subtype.ext
-    rw [coe_unitS2 w.2]
+    rw [coe_unitS2 (show (w : E3) ≠ 0 from w.2)]
     rfl
-  exact contMDiffAt_subtype_iff.mp (hc ⟨v, hv⟩)
+  rw [← hEq] at hAt
+  exact contMDiffAt_subtype_iff.mp hAt
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} [TopologicalSpace HB]

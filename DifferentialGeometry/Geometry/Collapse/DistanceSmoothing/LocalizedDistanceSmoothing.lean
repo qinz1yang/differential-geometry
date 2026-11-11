@@ -83,15 +83,17 @@ theorem sqrt_inner_sub_le_arccos (g : SmoothRiemannianMetric I M) {q : M}
     {v v' : TangentSpace I q} (hv : g.inner q v v = 1) (hv' : g.inner q v' v' = 1) :
     Real.sqrt (g.inner q (v - v') (v - v')) ≤ Real.arccos (g.inner q v v') := by
   have _ : FiniteDimensional ℝ E := inferInstance
-  have h := DifferentialGeometry.Analysis.InnerProductSpace.sqrt_bilin_self_sub_le_arccos
-    (H := (g.inner q).toBilinForm)
-    (fun x y => by
-      rw [ContinuousLinearMap.toBilinForm_apply, ContinuousLinearMap.toBilinForm_apply]
-      exact g.symm q x y)
-    (fun x => metric_inner_self_nonneg g q x)
-    (by rw [ContinuousLinearMap.toBilinForm_apply]; exact hv)
-    (by rw [ContinuousLinearMap.toBilinForm_apply]; exact hv')
-  simpa only [ContinuousLinearMap.toBilinForm_apply] using h
+  let _ : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
+    ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
+  have hinner (x y : TangentSpace I q) : inner ℝ x y = g.inner q x y := rfl
+  have hnorm (x : TangentSpace I q) : ‖x‖ = Real.sqrt (g.inner q x x) := by
+    rw [norm_eq_sqrt_real_inner, hinner x x]
+  have hvnorm : ‖v‖ = 1 := by rw [hnorm, hv, Real.sqrt_one]
+  have hv'norm : ‖v'‖ = 1 := by rw [hnorm, hv', Real.sqrt_one]
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.norm_sub_le_arccos_inner
+    hvnorm hv'norm
+  rw [hnorm (v - v'), hinner v v'] at h
+  exact h
 
 theorem exists_localized_distance_smoothing_of_arccos (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {ε : ℝ} (hε : 0 < ε) {Y U C : Set M} (hY : IsClosed Y)
