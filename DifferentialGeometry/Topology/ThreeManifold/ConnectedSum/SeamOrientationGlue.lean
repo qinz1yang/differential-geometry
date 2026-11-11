@@ -1607,19 +1607,13 @@ section IndexReindex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-theorem reindex_symm_reindex {ι ι' : Type*} (e : ι ≃ ι') (o : Orientation ℝ E ι) :
-    Orientation.reindex ℝ E e.symm (Orientation.reindex ℝ E e o) = o := by
-  rw [← Orientation.reindex_symm]
-  exact (Orientation.reindex ℝ E e).symm_apply_apply o
-
-omit [FiniteDimensional ℝ E] in
 theorem reindex_symm_map_reindex {ι ι' : Type*} (e : ι ≃ ι') (f : E ≃ₗ[ℝ] E)
     (o : Orientation ℝ E ι) :
     Orientation.reindex ℝ E e.symm
         (Orientation.map ι' f (Orientation.reindex ℝ E e o)) =
       Orientation.map ι f o := by
   rw [orientation_reindex_map_comm (R := ℝ) (e := e.symm) f (Orientation.reindex ℝ E e o)]
-  rw [reindex_symm_reindex e o]
+  exact congrArg (Orientation.map ι f) ((Orientation.reindex ℝ E e).symm_apply_apply o)
 
 end IndexReindex
 
