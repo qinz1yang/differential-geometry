@@ -137,8 +137,6 @@ theorem ambientVal_toAmbient (x : interiorOpens B) : ambientVal (toAmbient x) = 
 theorem ambientVal_mem (x : Ambient B) : ambientVal x ∈ interiorOpens B :=
   (show interiorOpens B from x).2
 
-theorem ambientVal_injective : Injective (ambientVal (B := B)) := Subtype.val_injective
-
 theorem isOpenEmbedding_ambientVal : IsOpenEmbedding (ambientVal (B := B)) :=
   (interiorOpens B).isOpen.isOpenEmbedding_subtypeVal
 
@@ -195,9 +193,6 @@ theorem contMDiff_opensVal :
 def opensRange : Set B.Carrier := range (opensVal N')
 
 theorem isOpen_opensRange : IsOpen (opensRange N') := (isOpenEmbedding_opensVal N').isOpen_range
-
-theorem exists_opensVal_eq {y : B.Carrier} (hy : y ∈ opensRange N') :
-    ∃ x : N', opensVal N' x = y := hy
 
 open Classical in
 def opensInv (x₀ : N') (y : B.Carrier) : N' :=
@@ -339,7 +334,7 @@ theorem mfderiv_ambientFun_ne_zero (hf : ContMDiff (SurfaceModel.model B.kind) �
   have h' : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) (ambientFun f ∘ ambientInv x)
       (ambientVal x) ≠ 0 := by
     rwa [heq.mfderiv_eq]
-  have hx : ambientInv x (ambientVal x) = x := ambientVal_injective
+  have hx : ambientInv x (ambientVal x) = x := Subtype.val_injective
     (ambientVal_ambientInv x (ambientVal_mem x))
   have hres := mfderiv_ne_zero_of_comp
     ((contMDiff_ambientFun hf).mdifferentiableAt (by simp)) hs h'
@@ -2769,7 +2764,7 @@ theorem mk_eq_of_component_inter (i : Fin D.m) {x x' : Ambient B} (hx : x ∈ sl
     exact (mem_slabSet_iff (level_castSucc_lt_succ D i).le x').mp hx'
   rw [← ambientVal_image_slabComponent] at hx'm
   obtain ⟨y, hy, hyx⟩ := hx'm
-  have hyx' : y = x' := ambientVal_injective hyx
+  have hyx' : y = x' := Subtype.val_injective hyx
   subst hyx'
   rw [connectedComponentIn_eq_image hx] at hy
   obtain ⟨z, hz, hzy⟩ := hy
