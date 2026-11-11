@@ -19121,6 +19121,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
 public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidityConjugacy
 public import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDomain
 public import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
+public import DifferentialGeometry.Geometry.Hyperbolic.PantsCusp
 public import DifferentialGeometry.Geometry.Hyperbolic.PeripheralCover
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectedNormalizedCoverJet
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
