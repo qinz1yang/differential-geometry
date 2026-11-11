@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalInvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
 public import DifferentialGeometry.Topology.Morse.EuclideanModelReverse
@@ -92,12 +93,8 @@ theorem exists_antipodal_diffeomorph_of_scalar_pos_involution (o : SmoothOrienta
   have heσ : ∀ x : Metric.sphere (0 : E3) 1, e (x : E3) = (σ x : E3) := fun x => by
     rw [← he]
     rfl
-  have heneg : ∀ x : Metric.sphere (0 : E3) 1, σ x = -x := by
-    intro x
-    apply Subtype.ext
-    rw [← heσ, coe_neg_sphere]
-    refine linearIsometryEquiv_apply_eq_neg_of_involutive_of_fixedPoint_free e ?_ ?_ x
-      (mem_sphere_zero_iff_norm.mp x.property)
+  have heEq : e = LinearIsometryEquiv.neg ℝ := by
+    refine LinearIsometryEquiv.eq_neg_of_involutive_of_forall_unit_ne e ?_ ?_
     · intro y hy
       let y' : Metric.sphere (0 : E3) 1 := ⟨y, mem_sphere_zero_iff_norm.mpr hy⟩
       have h1 := heσ y'
@@ -113,6 +110,11 @@ theorem exists_antipodal_diffeomorph_of_scalar_pos_involution (o : SmoothOrienta
       apply hτfree (Φ.symm y')
       apply Φ.injective
       exact h3.trans (Φ.apply_symm_apply y').symm
+  have heneg : ∀ x : Metric.sphere (0 : E3) 1, σ x = -x := by
+    intro x
+    apply Subtype.ext
+    rw [← heσ, coe_neg_sphere, heEq]
+    rfl
   refine ⟨Φ.symm.trans Ψ, fun x => ?_⟩
   have hx : -x = Φ (τ (Φ.symm x)) := (heneg x).symm.trans (hσ x)
   change Ψ (Φ.symm (-x)) = τ (Ψ (Φ.symm x))

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import DifferentialGeometry.Topology.GroupAction.SphereOrthogonalFixedPoint
 public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalInvolution
 
 @[expose] public section
 
@@ -103,12 +104,13 @@ theorem cylinderFreeGroup_sphere_eq_antipodal
   have hsquare := cylinderFreeGroup_square_eq_one G hfree hnoTranslation gamma hgamma
   obtain ⟨s, hs⟩ := (cylinderFree_line_square_and_fixed gamma.2
     (cylinderFreeGroup_line_eq_one_or_reflection G hnoTranslation gamma hgamma)).2
-  apply cylinderDeck_involution_eq_neg_of_sphere_free gamma.1
-  · intro v
+  apply LinearIsometryEquiv.eq_neg_of_involutive_of_forall_unit_ne gamma.1
+  · intro v _
     exact congrArg (fun delta : CylinderIsometry => delta.1 v) hsquare
-  · intro y hy
-    apply hfree gamma hgamma hne (y, s)
-    exact Prod.ext hy hs
+  · intro y hy hfix
+    apply hfree gamma hgamma hne
+      (⟨y, by simpa [Metric.mem_sphere, dist_zero_right] using hy⟩, s)
+    exact Prod.ext hfix hs
 
 theorem cylinderFreeGroup_nonidentity_unique
     (gamma delta : CylinderIsometry) (hgamma : gamma ∈ G) (hdelta : delta ∈ G)
@@ -159,7 +161,25 @@ theorem cylinderFreeGroup_eq_zpowers_and_two_elements
       exact Subgroup.mem_zpowers gamma
   · exact Subgroup.zpowers_le.mpr hgamma
 
-theorem cylinderFreeGroup_classification :
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
+local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
+local notation "OrthogonalThree" => SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient
+local notation "LineIsometry" => ℝ ≃ᵃⁱ[ℝ] ℝ
+local notation "CylinderIsometry" => OrthogonalThree × LineIsometry
+
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
+
+theorem free_subgroup_eq_bot_or_zpowers_antipodal
+    (G : Subgroup CylinderIsometry)
+    (hfree : ∀ gamma : CylinderIsometry, gamma ∈ G → gamma ≠ 1 →
+      ∀ p : SphereTwo × ℝ,
+        (gamma.1 (p.1 : SphereAmbient), gamma.2 p.2) ≠ ((p.1 : SphereAmbient), p.2))
+    (hnoTranslation : ∀ gamma : CylinderIsometry, gamma ∈ G → ∀ c : ℝ,
+      gamma.2 = AffineIsometryEquiv.vaddConst ℝ c → c = 0) :
     G = ⊥ ∨
       G = Subgroup.zpowers
         ((LinearIsometryEquiv.neg ℝ : OrthogonalThree), (1 : LineIsometry)) ∨
@@ -196,6 +216,6 @@ theorem cylinderFreeGroup_classification :
     by_contra hne
     exact hexists ⟨gamma, hgamma, hne⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

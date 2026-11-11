@@ -7,6 +7,7 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexStructure
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalInvolution
 
 @[expose] public section
 
@@ -24,27 +25,11 @@ theorem cylinderDeck_involution_eq_neg_of_sphere_free
     (hinvolution : Function.Involutive (A : CylinderAmbient → CylinderAmbient))
     (hfree : ∀ y : SphereTwo, A (y : CylinderAmbient) ≠ (y : CylinderAmbient)) :
     A = LinearIsometryEquiv.neg ℝ := by
-  classical
-  apply LinearIsometryEquiv.ext
-  intro v
-  change A v = -v
-  let w : CylinderAmbient := v + A v
-  have hwfixed : A w = w := by
-    change A (v + A v) = v + A v
-    rw [map_add, hinvolution v]
-    exact add_comm _ _
-  have hwzero : w = 0 := by
-    by_contra hwne
-    have hnorm : ‖(‖w‖⁻¹ : ℝ) • w‖ = 1 := norm_smul_inv_norm hwne
-    let y : SphereTwo := ⟨(‖w‖⁻¹ : ℝ) • w, by
-      simpa only [Metric.mem_sphere, dist_zero_right] using hnorm⟩
-    apply hfree y
-    change A ((‖w‖⁻¹ : ℝ) • w) = (‖w‖⁻¹ : ℝ) • w
-    rw [map_smul, hwfixed]
-  apply (add_eq_zero_iff_eq_neg).mp
-  change v + A v = 0 at hwzero
-  rw [add_comm]
-  exact hwzero
+  refine LinearIsometryEquiv.eq_neg_of_involutive_of_forall_unit_ne A ?_ ?_
+  · intro y _
+    exact hinvolution y
+  · intro y hy
+    exact hfree ⟨y, by simpa only [Metric.mem_sphere, dist_zero_right] using hy⟩
 
 theorem cylinderDeck_not_square_neg
     (A : CylinderAmbient ≃ₗᵢ[ℝ] CylinderAmbient) :
@@ -68,10 +53,12 @@ theorem cylinderDeck_reflection_eq_neg_of_free
     A = LinearIsometryEquiv.neg ℝ := by
   have hinvolution : Function.Involutive (A : CylinderAmbient → CylinderAmbient) :=
     hsquare.resolve_right (cylinderDeck_not_square_neg A)
-  apply cylinderDeck_involution_eq_neg_of_sphere_free A hinvolution
-  intro y hy
-  apply hfree (y, 0)
-  exact Prod.ext hy (neg_zero : -(0 : ℝ) = 0)
+  apply LinearIsometryEquiv.eq_neg_of_involutive_of_forall_unit_ne A
+  · intro y _
+    exact hinvolution y
+  · intro y hy hfix
+    exact hfree (⟨y, by simpa only [Metric.mem_sphere, dist_zero_right] using hy⟩, 0)
+      (Prod.ext hfix (neg_zero : -(0 : ℝ) = 0))
 
 theorem cylinderDeck_antipodal_comp_reflection_fixes_central
     (A : CylinderAmbient ≃ₗᵢ[ℝ] CylinderAmbient)

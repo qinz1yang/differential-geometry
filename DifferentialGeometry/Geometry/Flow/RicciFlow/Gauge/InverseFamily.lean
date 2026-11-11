@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
@@ -70,7 +71,8 @@ private theorem contMDiffAt_inverseFamily
     exact hF_inj ((hFG r).trans (hlocal.localInverse_right_inv hr).symm)
   have hlocal_smooth : ContMDiffAt (𝓘(ℝ, ℝ).prod I)
       (𝓘(ℝ, ℝ).prod I) ∞ hlocal.localInverse (F p) :=
-    hlocal.contMDiffAt_localInverse
+    hlocal.contMDiffOn_localInverse.contMDiffAt
+      (hlocal.localInverse_open_source.mem_nhds hlocal.localInverse_mem_source)
   have hG_at : ContMDiffAt (𝓘(ℝ, ℝ).prod I)
       (𝓘(ℝ, ℝ).prod I) ∞ G (F p) :=
     hlocal_smooth.congr_of_eventuallyEq hG_event
