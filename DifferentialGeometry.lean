@@ -20537,6 +20537,8 @@ public import DifferentialGeometry.Geometry.Metric.Product.Isometry
 public import DifferentialGeometry.Geometry.Metric.Product.ProductBall
 public import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
+public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DeckGroup
+public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.UniversalCover
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinder
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
@@ -20734,6 +20736,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.EuclideanBalls
 public import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
 public import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Metric.Scaling.Product
+public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry

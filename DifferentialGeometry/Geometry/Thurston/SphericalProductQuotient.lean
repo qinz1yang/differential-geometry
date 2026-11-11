@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DeckGroup
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
@@ -153,7 +154,7 @@ theorem classification [T2Space Z] [CompactSpace Z] (pr : CylinderQuotientPresen
       ∃ c₁ c₂ : ℝ, c₁ ≠ c₂ ∧ G = Subgroup.closure
         {(LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₁),
           (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₂)} :=
-  cylinderCocompactGroup_classification G
+  cylinderDiscreteFreeGroup_classification G
     (fun γ hγ hne => (free_iff_cylinderAct γ).mpr (hfree γ hγ hne)) horient
     (pr.discrete hfree) pr.infinite
 

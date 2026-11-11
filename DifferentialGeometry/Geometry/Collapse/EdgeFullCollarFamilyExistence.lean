@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
 
 @[expose] public section
 
@@ -295,7 +296,7 @@ theorem exists_edge_full_collar_family_with_low_collar_smoothing {β γ : ℝ} (
       hF0 hFL hρ hρs (hcent p hp).1 (hcent p hp).2.1 (hcent p hp).2.2.1 (hcent p hp).2.2.2.1, ?_⟩⟩
   obtain ⟨-, hCO, hgrad, -⟩ := hcent p hp
   have hr : 0 < ρ p := hρpos p
-  have hchart := radialScaled_chart_clauses (A := A) hr (hQp p hp) (hdist p hp) (hheight p hp)
+  have hchart := DifferentialGeometry.Geometry.Metric.radial_scaled_chart_clauses (A := A) hr (hQp p hp) (hdist p hp) (hheight p hp)
     (hcover p hp) (hborder p hp) (hbordercover p hp)
   have hsecR := radialScaled_sectional_bound g (r := 10000 * Δ) hr
     (fun z hz => hsec p hp z (by rwa [mul_assoc] at hz))
