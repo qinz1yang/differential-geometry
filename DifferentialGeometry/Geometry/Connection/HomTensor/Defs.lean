@@ -42,11 +42,6 @@ def HomTensorRSModel (r a c : ℕ) (𝕜 : Type*) (E : Type*) [NontriviallyNorme
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] :=
   TensorRSModel r a 𝕜 E →L[𝕜] TensorRSModel r c 𝕜 E
 
-instance tensor0SModel_smulCommClass (s : ℕ) :
-    SMulCommClass 𝕜 𝕜 (Tensor0SModel s 𝕜 E) := by
-  unfold Tensor0SModel
-  infer_instance
-
 instance tensorRSModel_smulCommClass (r c : ℕ) :
     SMulCommClass 𝕜 𝕜 (TensorRSModel r c 𝕜 E) := by
   let : NormedSpace 𝕜 (Tensor0SModel r 𝕜 E) := tensor0SModelNormedSpace r

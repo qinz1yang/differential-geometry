@@ -29,7 +29,6 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-attribute [-instance] DifferentialGeometry.Geometry.Riemannian.Variation.tangentVectorBundle
 attribute [-instance] DifferentialGeometry.Geometry.Riemannian.Variation.tangentFiberBundle
 
 local instance unitLineTangentFiberBundle :
