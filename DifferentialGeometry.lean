@@ -13513,7 +13513,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HcofWire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hdist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HeqStart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HfamPackaging
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HfamWrap

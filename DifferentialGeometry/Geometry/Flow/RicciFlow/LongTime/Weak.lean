@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HeqStart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IcoDatum
@@ -170,6 +169,6 @@ theorem hico {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeomet
   intro r hr hrt p hp
   have hr' : r = τ0 := Subtype.ext hrt
   subst hr'
-  exact heq_start n τ0 f last ordered φ p (hφJ p hp) (stages τ0 hr).1 (stages τ0 hr).2
+  exact heq_of_eq_cast _ (hφJ p hp)
 
 end DifferentialGeometry.RicciFlow.LongTime
