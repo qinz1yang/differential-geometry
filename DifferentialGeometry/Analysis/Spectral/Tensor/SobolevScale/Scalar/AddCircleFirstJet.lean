@@ -78,7 +78,7 @@ theorem firstJetHs_injective
   intro u v huv
   apply PiLp.ext
   intro i
-  exact tensorHsInclusion_injective (show (n : ℝ) ≤ (n : ℝ) + 1 by linarith)
+  exact tensorHsInclusion_injective (show (n : ℝ) ≤ (n : ℝ) + 1 by exact le_add_of_nonneg_right zero_le_one)
     (congrArg (fun w => w (.inl i)) huv)
 
 theorem firstJetHs_apply_ccTensorToHs
@@ -91,7 +91,7 @@ theorem firstJetHs_apply_ccTensorToHs
   intro j
   cases j with
   | inl i =>
-    change tensorHsInclusion (show (n : ℝ) ≤ (n : ℝ) + 1 by linarith)
+    change tensorHsInclusion (show (n : ℝ) ≤ (n : ℝ) + 1 by exact le_add_of_nonneg_right zero_le_one)
       (ccTensorToHs g 0 ((n : ℝ) + 1) (S i)) = ccTensorToHs g 0 (n : ℝ) (S i)
     rw [tensorHsInclusion_ccTensorToHs]
   | inr i => exact parameterDerivativeHs_apply_ccTensorToHs g n (S i)

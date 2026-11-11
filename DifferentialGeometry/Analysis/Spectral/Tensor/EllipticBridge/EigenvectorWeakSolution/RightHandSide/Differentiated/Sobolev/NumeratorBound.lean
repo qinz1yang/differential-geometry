@@ -98,6 +98,7 @@ private lemma wkpNorm_coef_mul_factor_le
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
               (chartTargetEuclid (I := I) (M := M) α) := by
   classical
+  have hp_two : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kα : Set EuclN := chartPouKernel (I := I) (M := M) α with hKα_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -130,11 +131,11 @@ private lemma wkpNorm_coef_mul_factor_le
   have h_prod_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => (χ y * coef y) * factor y) Ω :=
     MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hχ_coef_smooth
+      hp_two hΩ_open hχ_coef_smooth
       (fun j _hj y _hy => hC₀_bd y j _hj) hfactor_memWkp
   obtain ⟨Kc, _hKc_pos, hKc_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hχ_coef_smooth
+      hp_two (by norm_num) hΩ_open hχ_coef_smooth
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   set Cδ : Set EuclN := Metric.cthickening δ Kα with hCδ_def
   have hCδ_closed : IsClosed Cδ := Metric.isClosed_cthickening
@@ -149,7 +150,7 @@ private lemma wkpNorm_coef_mul_factor_le
       refine Filter.Eventually.of_forall fun y hy => ?_
       have hχy : χ y = 1 := hχ_one y hy
       change (χ y * coef y) * factor y = coef y * factor y
-      rw [hχy]; ring
+      rw [hχy, one_mul]
     have hKα_in_Cδ : Kα ⊆ Cδ := Metric.self_subset_cthickening _
     have h_diff_sub : Ω \ Cδ ⊆ Ω \ Kα := fun y hy =>
       ⟨hy.1, fun hyK => hy.2 (hKα_in_Cδ hyK)⟩
@@ -165,7 +166,7 @@ private lemma wkpNorm_coef_mul_factor_le
         (fun y => coef y * factor y) := by
       filter_upwards [h_factor_ae_zero_diff] with y hy
       show (χ y * coef y) * factor y = coef y * factor y
-      rw [hy]; ring
+      rw [hy, mul_zero, mul_zero]
     have h_eq_on_inter : (fun y => (χ y * coef y) * factor y)
         =ᵐ[(volume : Measure EuclN).restrict (Ω ∩ Cδ)]
         (fun y => coef y * factor y) := by
@@ -192,14 +193,14 @@ private lemma wkpNorm_coef_mul_factor_le
   have h_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => coef y * factor y) Ω :=
     (MemWkp_congr_ae (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).mp h_prod_memWkp
+      hp_two hΩ_open h_ae_eq).mp h_prod_memWkp
   refine ⟨h_memWkp, Kc, le_of_lt _hKc_pos, ?_⟩
   have h_norm_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
       (fun y => coef y * factor y) Ω =
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
         (fun y => (χ y * coef y) * factor y) Ω :=
     (wkpNorm_congr_ae (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).symm
+      hp_two hΩ_open h_ae_eq).symm
   rw [h_norm_eq]
   exact hKc_bd hfactor_memWkp
 
@@ -367,6 +368,7 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
               (chartTargetEuclid (I := I) (M := M) α) := by
   classical
+  have hp_two : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kα : Set EuclN := chartPouKernel (I := I) (M := M) α with hKα_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -398,7 +400,7 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
       (d := Module.finrank ℝ E) hχ_coef_smooth hχ_coef_cs K
   obtain ⟨Kc, _hKc_pos, hKc_bd⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hΩ_open hχ_coef_smooth
+      hp_two (by norm_num) hΩ_open hχ_coef_smooth
       hC₀_nn (fun j _hj y _hy => hC₀_bd y j _hj)
   set Cδ : Set EuclN := Metric.cthickening δ Kα with hCδ_def
   have hCδ_closed : IsClosed Cδ := Metric.isClosed_cthickening
@@ -407,7 +409,7 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
   have h_prod_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => (χ y * coef y) * factor y) Ω :=
     MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E) K
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hχ_coef_smooth
+      hp_two hΩ_open hχ_coef_smooth
       (fun j _hj y _hy => hC₀_bd y j _hj) hfactor_memWkp
   have h_ae_eq : (fun y => (χ y * coef y) * factor y)
       =ᵐ[(volume : Measure EuclN).restrict Ω]
@@ -419,7 +421,7 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
       refine Filter.Eventually.of_forall fun y hy => ?_
       have hχy : χ y = 1 := hχ_one y hy
       change (χ y * coef y) * factor y = coef y * factor y
-      rw [hχy]; ring
+      rw [hχy, one_mul]
     have hKα_in_Cδ : Kα ⊆ Cδ := Metric.self_subset_cthickening _
     have h_diff_sub : Ω \ Cδ ⊆ Ω \ Kα := fun y hy =>
       ⟨hy.1, fun hyK => hy.2 (hKα_in_Cδ hyK)⟩
@@ -435,7 +437,7 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
         (fun y => coef y * factor y) := by
       filter_upwards [h_factor_ae_zero_diff] with y hy
       show (χ y * coef y) * factor y = coef y * factor y
-      rw [hy]; ring
+      rw [hy, mul_zero, mul_zero]
     have h_eq_on_inter : (fun y => (χ y * coef y) * factor y)
         =ᵐ[(volume : Measure EuclN).restrict (Ω ∩ Cδ)]
         (fun y => coef y * factor y) := by
@@ -462,14 +464,14 @@ private lemma wkpNorm_coef_mul_factor_le_uniform
   have h_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => coef y * factor y) Ω :=
     (MemWkp_congr_ae (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).mp h_prod_memWkp
+      hp_two hΩ_open h_ae_eq).mp h_prod_memWkp
   refine ⟨h_memWkp, ?_⟩
   have h_norm_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
       (fun y => coef y * factor y) Ω =
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
         (fun y => (χ y * coef y) * factor y) Ω :=
     (wkpNorm_congr_ae (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).symm
+      hp_two hΩ_open h_ae_eq).symm
   rw [h_norm_eq]
   exact hKc_bd hfactor_memWkp
 

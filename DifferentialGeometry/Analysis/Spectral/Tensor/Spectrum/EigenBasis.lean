@@ -237,8 +237,7 @@ theorem tensorResolventEigenbasisVec_orthonormal
       (tensorResolventEigenspaceONB
         (I := I) (M := M) h_compact μ).orthonormal
   have h_sig := h_fam.orthonormal_sigma_orthonormal h_each
-  convert h_sig using 1
-  rfl
+  exact h_sig
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma span_tensorResolventEigenbasisVec_le_iSup_eigenspace
@@ -272,81 +271,21 @@ private lemma tensorResolventEigenspace_le_span_tensorResolventEigenbasisVec
   let : FiniteDimensional ℝ
       (tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :=
     μ.finiteDimensional_ofCompact h_compact
-  set b := tensorResolventEigenspaceONB
-    (I := I) (M := M) h_compact μ
-  have h_basis_span : Submodule.span ℝ
-      (Set.range (b.toBasis :
-        Fin (Module.finrank ℝ
-          (tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) →
-        tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) = ⊤ :=
-    b.toBasis.span_eq
-  have h_subtype_apply :
-      ((tensorResolventEigenspace
-          (I := I) (M := M) g r s μ.val).subtype '' Set.range b) =
-      Set.range (fun k =>
-        ((b k : tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :
-          TensorL2 r s g)) := by
-    ext y
-    simp only [Set.mem_image, Set.mem_range]
-    constructor
-    · rintro ⟨z, ⟨k, hk⟩, hzy⟩
-      exact ⟨k, by rw [← hzy, ← hk]; rfl⟩
-    · rintro ⟨k, hk⟩
-      exact ⟨b k, ⟨k, rfl⟩, hk⟩
-  have h_in_basis_set : ∀ k : Fin (Module.finrank ℝ
-        (tensorResolventEigenspace (I := I) (M := M) g r s μ.val)),
-      ((b k :
-          tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :
-            TensorL2 r s g) ∈
-      Set.range
-        (tensorResolventEigenbasisVec
-          (I := I) (M := M) (g := g) (r := r) (s := s) h_compact) := by
-    intro k
-    refine ⟨⟨μ, k⟩, ?_⟩
-    rfl
-  have h_subtype_subset : Set.range (fun k =>
-      ((b k :
-          tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :
-            TensorL2 r s g)) ⊆
-      Set.range
-        (tensorResolventEigenbasisVec
-          (I := I) (M := M) (g := g) (r := r) (s := s) h_compact) := by
-    rintro y ⟨k, rfl⟩
-    exact h_in_basis_set k
-  have hx_subtype : x =
-      (tensorResolventEigenspace
-        (I := I) (M := M) g r s μ.val).subtype ⟨x, hx⟩ := rfl
-  have h_top_mem :
-      (⟨x, hx⟩ :
-        tensorResolventEigenspace (I := I) (M := M) g r s μ.val) ∈
-      Submodule.span ℝ (Set.range (b.toBasis :
-        Fin (Module.finrank ℝ
-          (tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) →
-        tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) := by
-    rw [h_basis_span]; trivial
-  have h_after_map : x ∈ Submodule.map
-        (tensorResolventEigenspace
-          (I := I) (M := M) g r s μ.val).subtype
-        (Submodule.span ℝ (Set.range (b.toBasis :
-          Fin (Module.finrank ℝ
-            (tensorResolventEigenspace
-              (I := I) (M := M) g r s μ.val)) →
-          tensorResolventEigenspace
-            (I := I) (M := M) g r s μ.val))) := by
-    refine ⟨⟨x, hx⟩, h_top_mem, rfl⟩
-  rw [Submodule.map_span] at h_after_map
-  have h_eq_basis : ((b.toBasis :
-        Fin (Module.finrank ℝ
-          (tensorResolventEigenspace
-            (I := I) (M := M) g r s μ.val)) →
-        tensorResolventEigenspace
-          (I := I) (M := M) g r s μ.val)) = (b : _ → _) := by
-    funext k
-    have := OrthonormalBasis.coe_toBasis b
-    exact congr_fun this k
-  rw [h_eq_basis] at h_after_map
-  rw [h_subtype_apply] at h_after_map
-  exact Submodule.span_mono h_subtype_subset h_after_map
+  let b := tensorResolventEigenspaceONB (I := I) (M := M) h_compact μ
+  have hmap : Submodule.map
+      (tensorResolventEigenspace (I := I) (M := M) g r s μ.val).subtype
+      (Submodule.span ℝ (Set.range b)) ≤
+      Submodule.span ℝ (Set.range
+        (tensorResolventEigenbasisVec (I := I) (M := M)
+          (g := g) (r := r) (s := s) h_compact)) := by
+    rw [Submodule.map_span]
+    apply Submodule.span_mono
+    rintro y ⟨z, ⟨k, rfl⟩, rfl⟩
+    exact ⟨⟨μ, k⟩, rfl⟩
+  apply hmap
+  refine ⟨⟨x, hx⟩, ?_, rfl⟩
+  rw [← OrthonormalBasis.coe_toBasis b, b.toBasis.span_eq]
+  trivial
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem span_tensorResolventEigenbasisVec_eq_iSup_eigenspace
