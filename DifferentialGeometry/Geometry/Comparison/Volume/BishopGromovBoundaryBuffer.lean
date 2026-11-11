@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
@@ -222,7 +223,7 @@ theorem ballVolume_eq_of_isometricOn [CompactSpace N] [J.Boundaryless]
       h.inner x v w = g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
     {p : N} {r : ℝ} (hball : riemannianBallOf h p r ⊆ Φ.source) :
     ballVolume g (Φ p) r = ballVolume h p r := by
-  have himage := image_riemannianBallOf_eq_of_isometricOn h g Φ hball
+  have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn h g Φ hball
     (fun x hx v => (hmetric x (hball hx) v v).symm)
   unfold ballVolume
   rw [← himage]
@@ -284,7 +285,7 @@ theorem localBishopGromov_cross_of_isometricOn
       ENNReal.ofReal (modelVolume (-κ) 3 R) * ballVolume h p s := by
   have hballs : riemannianBallOf h p s ⊆ Φ.source :=
     (riemannianBallOf_mono h p hsR).trans hball
-  have himage := image_riemannianBallOf_eq_of_isometricOn h g Φ hball
+  have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn h g Φ hball
     (fun x hx v => (hmetric x (hball hx) v v).symm)
   have hsecM : ∀ q ∈ riemannianBallOf g (Φ p) R, SectionalBoundedBelowAt g q (-κ) := by
     rw [← himage]
@@ -365,7 +366,7 @@ theorem pieceInteriorMetric_ball_and_volume (p : W.pieceInterior U) {r : ℝ}
   have hball : riemannianBallOf g p r ⊆ Ψ.symm.source := fun y hy =>
     ⟨⟨y, hU hy, riemannianBallOf_subset_interior W g hr hy⟩, trivial, rfl⟩
   have hp : Ψ.symm p = p := Ψ.left_inv' trivial
-  have himage := image_riemannianBallOf_eq_of_isometricOn g (pieceInteriorMetric W g U) Ψ.symm
+  have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn g (pieceInteriorMetric W g U) Ψ.symm
     hball (fun x hx v => (hmetric x (hball hx) v v).symm)
   have hvol := ballVolume_eq_of_isometricOn g (pieceInteriorMetric W g U) Ψ.symm hmetric hball
   rw [hp] at himage hvol

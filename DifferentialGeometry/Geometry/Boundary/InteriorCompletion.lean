@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.Distance
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
@@ -151,7 +152,7 @@ theorem image_val_riemannianBallOf_completion
       (lt_of_le_of_lt zero_le (h5 x hx))
   have hsource : riemannianBallOf g q.val r ⊆ Φ.source :=
     fun x hx => mem_interiorInclusion_target W (hint x hx)
-  have himage := image_riemannianBallOf_eq_of_isometricOn g ĝ Φ hsource
+  have himage := DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn g ĝ Φ hsource
     (fun x hx v => interiorInclusion_symm_isometric_of_eq W g ĝ heq (h5 x hx) v v)
   rw [hΦ, interiorInclusion_symm_val W q] at himage
   rw [← himage, Set.image_image]
@@ -177,7 +178,7 @@ theorem riemannianEDistOf_completion_eq
   have hball := image_val_riemannianBallOf_completion W g ĝ heq q (by linarith) hq4
   have hx' : x.val ∈ riemannianBallOf g q.val (r / 4) := hball ▸ ⟨x, hx, rfl⟩
   have hy' : y.val ∈ riemannianBallOf g q.val (r / 4) := hball ▸ ⟨y, hy, rfl⟩
-  have h := riemannianEDistOf_map_eq_of_isometricOn g ĝ Φ hsource
+  have h := DifferentialGeometry.Geometry.riemannianEDistOf_map_eq_of_isometricOn g ĝ Φ hsource
     (fun z hz v => interiorInclusion_symm_isometric_of_eq W g ĝ heq (h5 z hz) v v) hx' hy'
   rwa [hΦ, interiorInclusion_symm_val W x, interiorInclusion_symm_val W y] at h
 
@@ -190,7 +191,7 @@ private theorem riemannianEDistOf_val_eq_of_mem_quarterBall
   set Φ := (interiorInclusion W).symm with hΦ
   have hsource : riemannianBallOf g x.val s ⊆ Φ.source := fun w hw =>
     mem_interiorInclusion_target W (riemannianBallOf_subset_interior W g hsd hw)
-  have h := riemannianEDistOf_map_eq_of_isometricOn g (pieceInteriorMetric W g ⊤) Φ hsource
+  have h := DifferentialGeometry.Geometry.riemannianEDistOf_map_eq_of_isometricOn g (pieceInteriorMetric W g ⊤) Φ hsource
     (fun w hw v => (interiorInclusion_symm_isometric W g w (hsource hw) v v).symm)
     hy hz
   rw [hΦ, interiorInclusion_symm_val W y, interiorInclusion_symm_val W z] at h

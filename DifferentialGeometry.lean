@@ -19807,6 +19807,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Comparison.PathLength
 public import DifferentialGeometry.Geometry.Metric.Comparison.PullbackSpeed
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistance
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialLipschitz
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound

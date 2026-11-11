@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialLipschitz
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
@@ -25,16 +26,20 @@ theorem norm_le_add_of_quad_edist
     {z y : EuclideanSpace ℝ (Fin 3)} {a : ℝ} (ha : 0 ≤ a)
     (hzy : riemannianEDistOf (I := ThreeSpaceModel) g z y ≤ ENNReal.ofReal a) :
     ‖y‖ ≤ ‖z‖ + Real.sqrt c * a := by
-  have hcap := edistOf_le_of_quad (I := ThreeSpaceModel) g StandardCap.metric hc hu z y
-  have hrad := StandardCap.radial_difference_le_edist z y
-  have hmul : riemannianEDistOf (I := ThreeSpaceModel) StandardCap.metric z y ≤
-      ENNReal.ofReal (Real.sqrt c * a) := by
-    refine hcap.trans ?_
-    rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
-    exact mul_le_mul' le_rfl hzy
-  have h := hrad.trans hmul
-  rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at h
-  have := (le_abs_self (‖y‖ - ‖z‖)).trans h
-  linarith only [this]
+  have hf : ∀ y z : EuclideanSpace ℝ (Fin 3),
+      ‖y‖ ≤ ‖z‖ +
+        (riemannianEDistOf (I := ThreeSpaceModel) StandardCap.metric y z).toReal := by
+    intro y z
+    have hfin : riemannianEDistOf (I := ThreeSpaceModel) StandardCap.metric z y ≠ ⊤ :=
+      riemannianEDistOf_ne_top (I := ThreeSpaceModel) StandardCap.metric z y
+    have hrad := ENNReal.toReal_mono hfin
+      (StandardCap.radial_difference_le_edist z y)
+    rw [ENNReal.toReal_ofReal (abs_nonneg _)] at hrad
+    have h1 : ‖y‖ - ‖z‖ ≤ |‖y‖ - ‖z‖| := le_abs_self _
+    rw [riemannianEDistOf_comm]
+    linarith
+  exact DifferentialGeometry.Geometry.Metric.le_add_of_quad_le_of_edist_le
+    (I := ThreeSpaceModel) (M := EuclideanSpace ℝ (Fin 3))
+    StandardCap.metric g hc hu hf ha hzy
 
 end DifferentialGeometry.RicciFlow.LongTime

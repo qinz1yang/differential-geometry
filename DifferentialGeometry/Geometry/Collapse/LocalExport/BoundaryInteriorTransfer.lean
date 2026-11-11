@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -94,7 +95,7 @@ theorem image_riemannianBallOf_of_isometricOnOpen [CompactSpace N]
       g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
     {p : N} {r : ℝ} (hball : riemannianBallOf g₁ p r ⊆ S) :
     Φ '' riemannianBallOf g₁ p r = riemannianBallOf h₁ (Φ p) r :=
-  image_riemannianBallOf_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
+  DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
     (fun x hx v => (hiso x (hball hx) v v).symm)
 
 omit [FiniteDimensional ℝ F] in
@@ -107,7 +108,7 @@ theorem riemannianEDistOf_of_isometricOnOpen [CompactSpace N]
     {p : N} {r : ℝ} (hball : riemannianBallOf g₁ p r ⊆ S) {x y : N}
     (hx : x ∈ riemannianBallOf g₁ p (r / 4)) (hy : y ∈ riemannianBallOf g₁ p (r / 4)) :
     riemannianEDistOf h₁ (Φ x) (Φ y) = riemannianEDistOf g₁ x y :=
-  riemannianEDistOf_map_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
+  DifferentialGeometry.Geometry.riemannianEDistOf_map_eq_of_isometricOn g₁ h₁ Φ (hball.trans hSs)
     (fun z hz v => (hiso z (hball hz) v v).symm) hx hy
 
 theorem ballVolume_of_isometricOnOpen [CompactSpace N] [J.Boundaryless]

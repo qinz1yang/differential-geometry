@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 @[expose] public section
@@ -70,57 +71,15 @@ theorem image_riemannianBallOf_cutPieceMap
           (Φ.toPartialEquiv : (D.component i).Carrier → M.Carrier) z =
         mfderiv (D.component i).model (𝓡 3) (cutPieceMap D i) z :=
       mfderiv_congr (I := (D.component i).model) (I' := 𝓡 3) (x := z) hΦmap
-    have hcpt : IsCompact (riemannianClosedBallOf h p (R : ℝ)) :=
-      (Geometry.Metric.isClosed_riemannianClosedBallOf h p (R : ℝ)).isCompact
-    have hsource : riemannianClosedBallOf h p (R : ℝ) ⊆ Φ.source := by
+    have hsource : riemannianBallOf h p r ⊆ Φ.source := by
       rw [hΦsource]
-      exact hsub
-    have hupper : ∀ z ∈ riemannianClosedBallOf h p (R : ℝ),
-        ∀ v : TangentSpace (D.component i).model z,
-        g.inner (Φ z) (mfderiv (D.component i).model (𝓡 3) Φ z v)
-          (mfderiv (D.component i).model (𝓡 3) Φ z v) ≤ (1 : ℝ) ^ 2 * h.inner z v v := by
-      intro z _ v
-      rw [hΦder z, congrFun hΦmap z, one_pow, one_mul]
-      exact (hinduced z v v).ge
-    have hlower : ∀ z ∈ riemannianClosedBallOf h p (R : ℝ),
-        ∀ v : TangentSpace (D.component i).model z,
-        h.inner z v v ≤ (1 : ℝ) ^ 2 *
-          g.inner (Φ z) (mfderiv (D.component i).model (𝓡 3) Φ z v)
-            (mfderiv (D.component i).model (𝓡 3) Φ z v) := by
-      intro z _ v
-      rw [hΦder z, congrFun hΦmap z, one_pow, one_mul]
-      exact (hinduced z v v).le
-    apply Set.Subset.antisymm
-    · rintro y ⟨x, hx, rfl⟩
-      have hxR : riemannianEDistOf h p x < ENNReal.ofReal (R : ℝ) :=
-        hx.trans ((ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hrRreal)
-      have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
-        h g Φ p x hRpos (show (0 : ℝ) < 1 by norm_num) hsource hupper hxR
-      have hle' : riemannianEDistOf g (cutPieceMap D i p) (cutPieceMap D i x) ≤
-          riemannianEDistOf h p x := by
-        simpa only [hΦmap, _root_.ENNReal.ofReal_one, one_mul] using hle
-      exact hle'.trans_lt hx
-    · intro y hy
-      have hfin : riemannianEDistOf g (cutPieceMap D i p) y ≠ ⊤ :=
-        ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy.le
-      let d := (riemannianEDistOf g (cutPieceMap D i p) y).toReal
-      have hd : 0 ≤ d := ENNReal.toReal_nonneg
-      have hdr : d < r := ENNReal.toReal_lt_of_lt_ofReal hy
-      have hdeq : ENNReal.ofReal d = riemannianEDistOf g (cutPieceMap D i p) y :=
-        ENNReal.ofReal_toReal hfin
-      have hyΦ : y ∈ riemannianClosedBallOf g (Φ p) d := by
-        change riemannianEDistOf g (Φ p) y ≤ ENNReal.ofReal d
-        rw [hΦmap, hdeq]
-      obtain ⟨hyt, hxd⟩ := PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
-        h g Φ p hd (show (0 : ℝ) < 1 by norm_num)
-        (by simpa only [one_mul] using hdr.trans hrRreal) hcpt hsource hlower y hyΦ
-      refine ⟨Φ.symm y, ?_, ?_⟩
-      · have hxd' : riemannianEDistOf h p (Φ.symm y) ≤ ENNReal.ofReal d := by
-          change riemannianEDistOf h p (Φ.symm y) ≤ ENNReal.ofReal (1 * d) at hxd
-          simpa only [one_mul] using hxd
-        exact hxd'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hrpos).mpr hdr)
-      · have hright : Φ (Φ.symm y) = y := Φ.right_inv' hyt
-        simpa only [hΦmap] using hright
+      intro q hq
+      exact hsub (hq.le.trans ((ENNReal.ofReal_le_ofReal_iff hRpos.le).mpr hrRreal.le))
+    simpa only [hΦmap] using
+      DifferentialGeometry.Geometry.image_riemannianBallOf_eq_of_isometricOn h g Φ hsource
+        (fun z _ v => by
+          rw [hΦder z, congrFun hΦmap z]
+          exact (hinduced z v v).symm)
   · have hrnonpos : r ≤ 0 := le_of_not_gt hrpos
     simp [riemannianBallOf, ENNReal.ofReal_eq_zero.mpr hrnonpos]
 
