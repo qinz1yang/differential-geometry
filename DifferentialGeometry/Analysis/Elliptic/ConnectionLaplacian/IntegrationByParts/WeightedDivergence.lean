@@ -8,9 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreemen
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_eq_inner0S tensorInnerPointwise_smul_left tensorInnerPointwise_symm)
 

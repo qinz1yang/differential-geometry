@@ -29,9 +29,6 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 noncomputable section
 set_option autoImplicit false
 

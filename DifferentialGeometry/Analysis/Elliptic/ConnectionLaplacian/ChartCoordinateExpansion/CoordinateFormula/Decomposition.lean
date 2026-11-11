@@ -6,9 +6,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -46,7 +43,7 @@ noncomputable def chartInvGramPrincipalSum
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (b : M) : ℝ :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   ∑ k : Fin (Module.finrank ℝ E),
     ∑ l : Fin (Module.finrank ℝ E),
       chartInvGramMatrix (I := I) g α b k l *
@@ -68,7 +65,7 @@ noncomputable def chartFrameCoordMatrixWeightedDoubleSum
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (b : M) : ℝ :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ l : Fin (Module.finrank ℝ E),
       chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b *
@@ -99,7 +96,7 @@ noncomputable def chartFrameTraceΓCorrection
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (b : M) : ℝ :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   ∑ i : Fin (Module.finrank ℝ E),
     tensorChartComponentProjection (E := E) r s Idx Jdx
       ((trivializationAt (TensorRSModel r s ℝ E)

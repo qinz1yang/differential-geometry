@@ -6,9 +6,6 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter

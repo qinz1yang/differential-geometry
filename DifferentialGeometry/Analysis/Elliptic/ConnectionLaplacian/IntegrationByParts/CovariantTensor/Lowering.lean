@@ -6,9 +6,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices lowerAllUpperIndices_apply)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

@@ -43,7 +43,7 @@ private theorem riemann_model
       fderiv ℝ (fun y => coeff g y u z) x v +
       coeff g x u (coeff g x v z) - coeff g x v (coeff g x u z) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := leviCivitaConnection_isContMDiff g
+      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative g
   have hc (p q : E) := covApply_mdifferentiableAt
     (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) (x := x)
     (const_smooth p) (const_smooth q)

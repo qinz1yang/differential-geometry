@@ -202,10 +202,10 @@ theorem connectionDifference_koszul_deriv
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g₁) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g₁
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g₂) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by change IsManifold I ∞ M; infer_instance

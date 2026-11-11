@@ -63,7 +63,7 @@ theorem isSolutionOn_const_euclidean_real (D : RealTimeInterval) :
     have : CovariantDerivative.ContMDiffCovariantDerivative
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ))) ∞ := by
       exact
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
     exact riemannOp_eq_zero_of_finrank_le_one (leviCivitaConnection (euclideanMetric (E := ℝ)))
       (by simp) x z v w
   rw [hz, map_zero]

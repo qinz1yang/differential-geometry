@@ -193,7 +193,7 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound_of_m
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓡 3) (G)) ∞ := by
     exact
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := 𝓡 3) (G))
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) (G))
   have hmodel (a b c : TangentSpace (𝓡 3) (f z)) :
       Real.sqrt (G.inner (f z) (riemannOp (leviCivitaConnection G) (f z) a b c)
         (riemannOp (leviCivitaConnection G) (f z) a b c)) ≤

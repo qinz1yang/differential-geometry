@@ -7,9 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basi
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -194,7 +191,7 @@ private lemma covApply_frameVec_eq_coord_sum_on_goodSet
             (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
             (fun z : M => T₀.toSection z) y := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   change (TensorRSNabla.tensorRSCovariantDerivative I M r s
         (leviCivitaConnection (I := I) g)).toFun (fun z : M => T₀.toSection z) y
@@ -259,7 +256,7 @@ lemma mdifferentiableAt_covApply_chartBasisVecFiber_of_mem_trivialization_baseSe
           (fun w : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k w)
           (fun w : M => T₀.toSection w) z)) b := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   have hcov_RS_smooth :
       CovariantDerivative.ContMDiffCovariantDerivative
@@ -346,7 +343,7 @@ lemma tensorRSCovariantDerivative_finset_sum_smul_section_apply
             (leviCivitaConnection (I := I) g)).toFun (σ i) b v +
           mvfderiv I (f i) b v • σ i b) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   let cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
     (leviCivitaConnection (I := I) g)

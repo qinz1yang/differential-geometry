@@ -540,7 +540,7 @@ theorem metricRm04StandardAt_eq_inner_riemannOp
         = riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl,
     riemannCurvature04At_apply_const]
   have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff g
+    leviCivitaConnection_contMDiffCovariantDerivative g
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z

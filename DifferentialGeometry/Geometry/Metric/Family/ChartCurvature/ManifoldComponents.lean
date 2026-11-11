@@ -51,11 +51,11 @@ private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x n l := by
   classical
   have : CovariantDerivative.ContMDiffCovariantDerivative
-      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := leviCivitaConnection_isContMDiff (I := I) g₂
+      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have hlevi : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g₂) (∞ : WithTop ℕ∞) := by
     exact
-      (leviCivitaConnection_isContMDiff (I := I) g₂)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂)
   have hriem :
       riemannOp (cov := leviCivitaConnection (I := I) g₂) x
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)

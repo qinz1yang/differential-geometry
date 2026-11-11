@@ -4,9 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorB
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 set_option autoImplicit false
 
 noncomputable section

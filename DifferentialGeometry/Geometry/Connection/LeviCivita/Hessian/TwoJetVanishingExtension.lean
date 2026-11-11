@@ -415,7 +415,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   set B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
   set Γ := chartChristoffel (I := I) g x₀
   set c := extChartAt I x₀ x₀
@@ -843,7 +843,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   set φ := extChartAt I x₀ with hφ_def
   set c := extChartAt I x₀ x₀ with hc_def
   set S : Π b : M, TangentSpace I b :=
@@ -1510,7 +1510,7 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   obtain ⟨C, hC_sm, hC_x, hC_grad, hC_hess⟩ :=
     exists_linExtJetCancellingCorrection (I := I) g x₀ v
   refine ⟨fun b => linearExtensionTangent (I := I) x₀ v b + C b, ?_, ?_, ?_, ?_⟩
@@ -1581,7 +1581,7 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   set Z : Π b : M, TangentSpace I b := linearExtensionTangent (I := I) x₀ (Y x₀) with hZ_def
   have hZ_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z) :=
     linearExtensionTangent_smooth (I := I) x₀ (Y x₀)

@@ -12,9 +12,6 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric (modelInnerAt modelInnerAt_apply tensorInnerPointwise
   tensorInnerPointwise_add_left tensorInnerPointwise_smul_left)
 open DifferentialGeometry.Analysis.Elliptic
@@ -63,7 +60,7 @@ def dirichletForm
     (TensorRSSpace.toModel (v.toSection b))
   map_add' X Y := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
-        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (X + Y) =
         tensorCovDerivAt (I := I) (M := M) g 0 2 T b X +
           tensorCovDerivAt (I := I) (M := M) g 0 2 T b Y := by
@@ -74,7 +71,7 @@ def dirichletForm
     rw [hcov, TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   map_smul' c X := by
     let : CovariantDerivative.ContMDiffCovariantDerivative
-        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (c • X) =
         c • tensorCovDerivAt (I := I) (M := M) g 0 2 T b X := by
       change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun

@@ -7,9 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 set_option autoImplicit false
 
 noncomputable section
@@ -175,9 +172,9 @@ private theorem palQuad_smooth
     ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (palQuad (I := I) gB g₀ (fun p => X p) (fun p => Y p) (fun p => Z p))) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) gB) ∞ :=leviCivitaConnection_isContMDiff (I := I) gB
+      (leviCivitaConnection (I := I) gB) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) gB
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g₀) ∞ :=leviCivitaConnection_isContMDiff (I := I) g₀
+      (leviCivitaConnection (I := I) g₀) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀
   have htop : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by
     rw [ENat.coe_top_add_one]
   have hinner : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)

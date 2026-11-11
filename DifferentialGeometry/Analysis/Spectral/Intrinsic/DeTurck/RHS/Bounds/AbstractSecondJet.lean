@@ -131,7 +131,7 @@ theorem riemann_op_eq_chart_riemann_clm_apply_of_smooth_metric
     riemannOp (cov := leviCivitaConnection (I := I) (smoothRiemannianMetricToInfty (I := I) g))
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) (smoothRiemannianMetricToInfty (I := I) g))) x v w u =
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) (smoothRiemannianMetricToInfty (I := I) g))) x v w u =
       chartRiemannCLM (I := I) (smoothRiemannianMetricToInfty (I := I) g) x v w u :=
   riemannOp_eq_chartRiemannCLM_apply (I := I)
     (smoothRiemannianMetricToInfty (I := I) g) x v w u

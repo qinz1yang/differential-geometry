@@ -5,9 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Tensor0SBundle

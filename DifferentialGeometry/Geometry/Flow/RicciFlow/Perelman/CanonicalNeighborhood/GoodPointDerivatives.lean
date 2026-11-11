@@ -171,8 +171,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M)
     {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ a b c : TangentSpace I z,
-      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_isContMDiff (I := I) g) z a b c)
-          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_isContMDiff (I := I) g) z a b c)) ≤
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z a b c)) ≤
         C * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
           Real.sqrt (g.inner z c c)) :
     normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤
@@ -189,7 +189,7 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
     intro v
     have heq : metricRm04At (I := I) g z v =
         g.inner z (v 3)
-          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_isContMDiff (I := I) g) z (v 0) (v 1) (v 2)) := by
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2)) := by
       erw [← metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
         (v 0) (v 1) (v 2) (v 3)]
       change metricRm04At (I := I) g z v =
@@ -200,12 +200,12 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
     calc
       |metricRm04At (I := I) g z v|
           = |g.inner z (v 3)
-              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_isContMDiff (I := I) g) z (v 0) (v 1) (v 2))| := by
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))| := by
             rw [heq]
       _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
             Real.sqrt (g.inner z
-              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_isContMDiff (I := I) g) z (v 0) (v 1) (v 2))
-              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_isContMDiff (I := I) g) z (v 0) (v 1) (v 2))) :=
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (v 0) (v 1) (v 2))) :=
             abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _
       _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
             (C * Real.sqrt (g.inner z (v 0) (v 0)) *

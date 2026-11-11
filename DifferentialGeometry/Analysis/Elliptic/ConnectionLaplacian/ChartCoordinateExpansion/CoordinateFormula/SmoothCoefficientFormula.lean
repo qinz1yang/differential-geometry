@@ -10,9 +10,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.C
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -146,7 +143,7 @@ private lemma secondCovDeriv_GlobalCorrection_pointwise
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
             ((toEuclidean (E := E)) ((extChartAt I α) b))) :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   (Classical.choose_spec
       (Classical.choose_spec
         (secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn

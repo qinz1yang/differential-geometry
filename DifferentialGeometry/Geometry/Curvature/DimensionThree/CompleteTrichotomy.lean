@@ -9,9 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSp
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 noncomputable section
 
 open DifferentialGeometry.Geometry.Connection

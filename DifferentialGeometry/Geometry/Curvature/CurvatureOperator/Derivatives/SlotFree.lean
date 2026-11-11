@@ -6,9 +6,6 @@ import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 

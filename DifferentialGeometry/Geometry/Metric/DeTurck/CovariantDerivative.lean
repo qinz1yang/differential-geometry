@@ -232,9 +232,9 @@ theorem deTurckVF_covDeriv_eq (g g_bg : SmoothRiemannianMetric I M) (x : M)
   classical
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g_bg) ∞ := leviCivitaConnection_isContMDiff (I := I) g_bg
+      (leviCivitaConnection (I := I) g_bg) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g_bg
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hXx : smoothExtensionTangent (I := I) x v x = v :=
     smoothExtensionTangent_eq (I := I) x v
   have hBsm : ∀ i : Fin (Module.finrank ℝ E),

@@ -208,10 +208,10 @@ theorem connectionDifference_koszul_deriv2
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g₁) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g₁
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₁
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g₂) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g₂
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have hAsm : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
       (T% (diffSec (leviCivitaConnection (I := I) g₂) (leviCivitaConnection (I := I) g₁)
         (fun b => X b) (fun b => Y b))) :=

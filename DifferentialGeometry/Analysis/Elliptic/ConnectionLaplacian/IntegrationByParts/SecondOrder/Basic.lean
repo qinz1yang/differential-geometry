@@ -8,9 +8,6 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -53,7 +50,7 @@ def covDerivAlongVFraw
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Π y : M, TensorRSSpace 0 2 I y :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   covApply (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g))
     (fun y : M => B y) (fun y : M => T y)
 

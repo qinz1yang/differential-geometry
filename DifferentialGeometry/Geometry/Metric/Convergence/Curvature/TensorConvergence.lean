@@ -31,7 +31,7 @@ theorem MetricCPConvergenceOn.tendsto_metricRm04StandardAt
       (𝓝 (metricRm04StandardAt g x v w u z)) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hc := hconv.change_reference hK g
   apply Metric.tendsto_atTop.mpr
   intro e he

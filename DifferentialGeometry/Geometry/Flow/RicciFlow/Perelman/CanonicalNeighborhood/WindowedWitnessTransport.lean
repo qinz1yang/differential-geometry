@@ -157,10 +157,10 @@ theorem MetricComparisonOn.riemannOp_sub_norm_le
     {s : ℝ} (hs : s ∈ J) {y : sourceOpen F}
     (hy : (y : N) ∈ riemannianClosedBallOf g₀ p R) (v w u : TangentSpace ThreeSpaceModel y) :
     Real.sqrt ((witnessModelMetric F h s).inner y
-      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_isContMDiff (witnessPullbackMetric F g s)) y v w u -
-        riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_isContMDiff (witnessModelMetric F h s)) y v w u)
-      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_isContMDiff (witnessPullbackMetric F g s)) y v w u -
-        riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_isContMDiff (witnessModelMetric F h s)) y v w u)) ≤
+      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y v w u -
+        riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y v w u)
+      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y v w u -
+        riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y v w u)) ≤
       witnessRiemannC eps * Real.sqrt ((witnessModelMetric F h s).inner y v v) *
         Real.sqrt ((witnessModelMetric F h s).inner y w w) *
         Real.sqrt ((witnessModelMetric F h s).inner y u u) := by
@@ -182,14 +182,14 @@ theorem MetricComparisonOn.riemannOp_norm_le
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ a b c : TangentSpace ThreeSpaceModel y,
       (witnessModelMetric F h s).inner y
-        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_isContMDiff (witnessModelMetric F h s)) y a b c)
-        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_isContMDiff (witnessModelMetric F h s)) y a b c) ≤
+        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y a b c)
+        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y a b c) ≤
         Kb * (witnessModelMetric F h s).inner y a a *
           (witnessModelMetric F h s).inner y b b * (witnessModelMetric F h s).inner y c c)
     (v w u : TangentSpace ThreeSpaceModel y) :
     Real.sqrt ((witnessPullbackMetric F g s).inner y
-      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_isContMDiff (witnessPullbackMetric F g s)) y v w u)
-      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_isContMDiff (witnessPullbackMetric F g s)) y v w u)) ≤
+      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y v w u)
+      (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y v w u)) ≤
       witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt Kb) *
         Real.sqrt ((witnessPullbackMetric F g s).inner y v v) *
         Real.sqrt ((witnessPullbackMetric F g s).inner y w w) *
@@ -214,8 +214,8 @@ theorem MetricComparisonOn.riemannOp_norm_le
       rw [← mul_assoc, mul_inv_cancel₀ hLpos.ne', one_mul] at hmul
       exact hmul
     exact (Real.sqrt_le_sqrt hup).trans_eq (Real.sqrt_mul hL0 _)
-  let Rv := riemannOp (cov := leviCivitaConnection pb) (hcov := leviCivitaConnection_isContMDiff pb) y v w u
-  let Rh := riemannOp (cov := leviCivitaConnection href) (hcov := leviCivitaConnection_isContMDiff href) y v w u
+  let Rv := riemannOp (cov := leviCivitaConnection pb) (hcov := leviCivitaConnection_contMDiffCovariantDerivative pb) y v w u
+  let Rh := riemannOp (cov := leviCivitaConnection href) (hcov := leviCivitaConnection_contMDiffCovariantDerivative href) y v w u
   have htri : Real.sqrt (href.inner y Rv Rv) ≤
       Real.sqrt (href.inner y (Rv - Rh) (Rv - Rh)) + Real.sqrt (href.inner y Rh Rh) := by
     have hh := sqrt_inner_add_le href y (Rv - Rh) Rh

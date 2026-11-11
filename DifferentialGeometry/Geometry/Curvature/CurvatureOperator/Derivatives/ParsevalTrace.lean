@@ -7,9 +7,6 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -53,7 +50,7 @@ private lemma nablaCurvSec_add_left
         + nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X' b) (fun b => Y b) (fun b => Z b)
             (fun b => W b) x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hX' := X'.contMDiff; have hY := Y.contMDiff
@@ -215,7 +212,7 @@ private lemma nablaCurvSec_add_right
         + nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y' b) (fun b => Z b)
             (fun b => W b) x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hY := Y.contMDiff; have hY' := Y'.contMDiff
@@ -334,7 +331,7 @@ private lemma nablaCurvSec_smul_right
       f x • nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hY := Y.contMDiff
@@ -567,7 +564,7 @@ private lemma nablaCurvSec_eq_of_Y_eventuallyEq
     nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x =
       nablaCurvSec (leviCivitaConnection (I := I) g) X Y' Z W x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [nablaCurvSec_def, nablaCurvSec_def]

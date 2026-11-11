@@ -7,9 +7,6 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -63,7 +60,7 @@ private lemma covRS_covApply_B_i_T₀_at_B_i_eq_coord_sum_outer
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) := by
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hExpand :
       (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b =
         ∑ l : Fin (Module.finrank ℝ E),

@@ -162,9 +162,6 @@ end DifferentialGeometry.Geometry.Riemannian.Variation
 
 namespace ContMDiffVectorSubbundle
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
-
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Variation

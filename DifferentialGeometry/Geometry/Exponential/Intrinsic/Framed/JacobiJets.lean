@@ -12,9 +12,6 @@ noncomputable section
 open Bundle
 open scoped Bundle Manifold ContDiff ENNReal Topology
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian

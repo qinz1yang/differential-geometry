@@ -59,7 +59,7 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := ThreeModel) (L.metric)) ∞ := by
     exact
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := ThreeModel) (L.metric))
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := ThreeModel) (L.metric))
   let A := Real.sqrt (L.metric.inner x z z) *
       Real.sqrt (L.metric.inner x (riemannOp (cov := leviCivitaConnection L.metric) x v w u)
         (riemannOp (cov := leviCivitaConnection L.metric) x v w u)) +

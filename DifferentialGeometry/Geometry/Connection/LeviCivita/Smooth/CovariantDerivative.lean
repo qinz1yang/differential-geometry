@@ -104,7 +104,7 @@ theorem leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) e b g hxBase hσdiff hσAt).contMDiffWithinAt
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivitaConnection_contMDiffCovariantDerivative
+instance leviCivitaConnection_contMDiffCovariantDerivative
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=

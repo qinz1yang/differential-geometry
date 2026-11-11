@@ -212,7 +212,7 @@ private theorem hasDerivWithinAt_ricciFlow_prod_real_pullback
         have : CovariantDerivative.ContMDiffCovariantDerivative
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ))) ∞ := by
           exact
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
         exact riemannOp_eq_zero_of_finrank_le_one (leviCivitaConnection (euclideanMetric (E := ℝ)))
           (by simp) y z u v
       rw [hz, map_zero]

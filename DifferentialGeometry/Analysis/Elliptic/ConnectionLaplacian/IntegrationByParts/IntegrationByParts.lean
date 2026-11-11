@@ -8,9 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreemen
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 noncomputable section
 
 set_option autoImplicit false

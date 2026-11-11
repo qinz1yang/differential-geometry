@@ -6,9 +6,6 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 set_option autoImplicit false
 
 noncomputable section
@@ -45,7 +42,7 @@ private theorem metricRm04StdAt_eq_inner_riemannOp
       from rfl,
     riemannCurvature04At_apply_const]
   have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff g
+    leviCivitaConnection_contMDiffCovariantDerivative g
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z =

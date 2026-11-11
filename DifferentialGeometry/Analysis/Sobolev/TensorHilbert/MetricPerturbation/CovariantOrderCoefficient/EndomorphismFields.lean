@@ -286,7 +286,7 @@ instance bilinEndoCovariantDerivative_contMDiff (g : SmoothRiemannianMetric I M)
     (bilinEndoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ := by
   let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
     exact
-      (leviCivitaConnection_isContMDiff (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
   exact HomConnection.homBundleCovariantDerivative_contMDiff I M
     E (fun x : M => TangentSpace I x)
     (E →L[ℝ] E) (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)

@@ -15,9 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry.Geometry.FlatSurface
 
 variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]

@@ -11,9 +11,6 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open Connection Curvature

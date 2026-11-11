@@ -9,9 +9,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Exterior
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 noncomputable section
 
 open Bundle CovariantDerivative

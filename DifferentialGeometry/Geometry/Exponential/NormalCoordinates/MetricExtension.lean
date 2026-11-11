@@ -18,9 +18,6 @@ noncomputable section
 open Bundle Manifold Set TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 open Exponential Geodesic

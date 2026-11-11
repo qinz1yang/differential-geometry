@@ -109,9 +109,9 @@ theorem not_sectionalBoundedBelow_neg_one_eighth {P : OrientedThreeStage.{u}} {g
     rw [href u v, hu, hv, huv]; norm_num
   have hmodel : Real.sqrt ((B.model i).metric.inner y
       (riemannOp (cov := leviCivitaConnection (I := 𝓡 3) (B.model i).metric)
-        (hcov := leviCivitaConnection_isContMDiff (I := 𝓡 3) (B.model i).metric) y u v v)
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) (B.model i).metric) y u v v)
       (riemannOp (cov := leviCivitaConnection (I := 𝓡 3) (B.model i).metric)
-        (hcov := leviCivitaConnection_isContMDiff (I := 𝓡 3) (B.model i).metric) y u v v)) ≤ 2 :=
+        (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓡 3) (B.model i).metric) y u v v)) ≤ 2 :=
     (sqrt_inner_riemannOp_self_eq_abs_of_constant_sectional_numerator
       (B.model i).metric y (-(1 / 4 : ℝ)) href u v hu hv huv).trans_le (by norm_num)
   have hnot := not_sectionalBoundedBelowAt_neg_one_eighth_of_small_metric_derivatives q

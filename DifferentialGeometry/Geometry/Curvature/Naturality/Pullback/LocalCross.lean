@@ -220,7 +220,7 @@ private theorem metricRm04StandardAt_eq_inner_riemannOp_local
     riemannCurvature04At_apply_const]
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (metricCov (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff g
+    leviCivitaConnection_contMDiffCovariantDerivative g
   rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (metricCov (I := I) g) (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z =

@@ -6,9 +6,6 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.C
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -58,7 +55,7 @@ private lemma tensorChartComponentProjection_covApply_eq_covDerivComponentEuclid
       covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx
         ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   have hb_source : b ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb_good

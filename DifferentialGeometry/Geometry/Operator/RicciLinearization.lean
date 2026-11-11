@@ -45,12 +45,12 @@ theorem ricciContractionWeights_unitModel_eq_riemannKernel (g₀ : SmoothRiemann
       smoothCcTensorBilinForm (I := I) g₀ S x (riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) g₀)) x v0 p q) v1 +
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x v0 p q) v1 +
         smoothCcTensorBilinForm (I := I) g₀ S x q
           (riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) g₀)) x v0 p v1) := by
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x v0 p v1) := by
   classical
   rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) (M := M) g₀ 4
     (ricciContractionWeightA (I := I) (M := M) g₀ S) (ricciContractionWeightB (I := I) (M := M) g₀ S) x,
@@ -60,7 +60,7 @@ theorem ricciContractionWeights_unitModel_eq_riemannKernel (g₀ : SmoothRiemann
       smoothCcTensorBilinForm (I := I) g₀ S x (riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) g₀)) x v0 p q) v1 := by
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x v0 p q) v1 := by
     rw [show ricciContractionWeightA (I := I) (M := M) g₀ S =
         ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 (Equiv.swap (1 : Fin 6) 3)
@@ -110,7 +110,7 @@ theorem ricciContractionWeights_unitModel_eq_riemannKernel (g₀ : SmoothRiemann
         g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) g₀)) x v0 p q)
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x v0 p q)
           (smoothOrthoFrame (I := I) g₀ x e x) := by
       rw [show (![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
             (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
@@ -149,7 +149,7 @@ theorem ricciContractionWeights_unitModel_eq_riemannKernel (g₀ : SmoothRiemann
       smoothCcTensorBilinForm (I := I) g₀ S x q (riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) g₀)) x v0 p v1) := by
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x v0 p v1) := by
     rw [show ricciContractionWeightB (I := I) (M := M) g₀ S =
         ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 ricciContractionWeightBPerm
@@ -199,7 +199,7 @@ theorem ricciContractionWeights_unitModel_eq_riemannKernel (g₀ : SmoothRiemann
         g₀.inner x (riemannOp (leviCivitaConnection (I := I) g₀)
         (hcov := by
           exact
-            (leviCivitaConnection_isContMDiff (I := I) g₀)) x v0 p v1)
+            (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)) x v0 p v1)
           (smoothOrthoFrame (I := I) g₀ x e x) := by
       rw [show (![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
             (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)

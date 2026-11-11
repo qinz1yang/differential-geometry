@@ -7,9 +7,6 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 set_option autoImplicit false
 
 noncomputable section

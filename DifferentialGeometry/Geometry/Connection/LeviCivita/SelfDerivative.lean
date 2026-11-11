@@ -40,7 +40,7 @@ theorem contMDiff_leviCivita_self
       (fun x => (⟨x, (leviCivitaConnection (I := I) g).toFun X x (X x)⟩ : TangentBundle I M)) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   exact Connection.contMDiff_covariantDerivative_self (leviCivitaConnection (I := I) g) X hX
 
 end DifferentialGeometry.Geometry

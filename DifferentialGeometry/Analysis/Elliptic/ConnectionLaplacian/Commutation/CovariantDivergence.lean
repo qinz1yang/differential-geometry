@@ -41,9 +41,6 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right)
 

@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -196,11 +197,6 @@ lemma leviCivitaConnection_section_contMDiffOn_univ (g : SmoothRiemannianMetric 
     intro v
     exact leviCivitaConnection_chart_apply (I := I) g x hy hσ_at v
   simp [hfib]
-
-instance leviCivitaConnection_isContMDiff (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (leviCivitaConnection (I := I) g) ∞ where
-  contMDiff :=
-    { contMDiff := fun hσ => leviCivitaConnection_section_contMDiffOn_univ (I := I) g hσ }
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

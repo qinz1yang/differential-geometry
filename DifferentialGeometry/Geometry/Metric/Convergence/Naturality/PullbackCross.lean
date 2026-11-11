@@ -134,10 +134,10 @@ theorem ricciTensor_cross
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I)
         (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)) ∞ :=
-    leviCivitaConnection_isContMDiff (I := I)
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I)
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := J) g) ∞ := leviCivitaConnection_isContMDiff (I := J) g
+      (leviCivitaConnection (I := J) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := J) g
   obtain ⟨basis, hON⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x

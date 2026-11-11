@@ -5,9 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLapla
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

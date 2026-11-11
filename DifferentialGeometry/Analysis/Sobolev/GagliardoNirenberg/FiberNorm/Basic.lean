@@ -532,7 +532,7 @@ private theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le
         (I := I) (M := M) g (p + 1) x U e hnTan horth
     let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
       exact
-        (leviCivitaConnection_isContMDiff (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
     change (∑ a : Fin n, s a) =
       riemannianFiberNormSq (I := I) (M := M) g 0 (p + 1) x
         (Tensor0SBundle.covGradBundleEquiv 0 p x

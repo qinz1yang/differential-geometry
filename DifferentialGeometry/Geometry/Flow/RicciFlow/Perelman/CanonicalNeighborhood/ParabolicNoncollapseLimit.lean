@@ -56,16 +56,16 @@ theorem MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le
     exact hrm
   have hKb : ∀ a b c : TangentSpace ThreeSpaceModel y',
       (witnessModelMetric F h s).inner y'
-        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_isContMDiff (witnessModelMetric F h s)) y' a b c)
-        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_isContMDiff (witnessModelMetric F h s)) y' a b c) ≤
+        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y' a b c)
+        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y' a b c) ≤
         K ^ 2 * (witnessModelMetric F h s).inner y' a a *
           (witnessModelMetric F h s).inner y' b b * (witnessModelMetric F h s).inner y' c c :=
     fun a b c => riemannOp_normSq_le_of_rmNormSq_le (witnessModelMetric F h s) y' hmodelnorm a b c
   let Cop := witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2))
   have hT2 : ∀ a b c : TangentSpace ThreeSpaceModel y',
       Real.sqrt ((witnessPullbackMetric F g s).inner y'
-        (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_isContMDiff (witnessPullbackMetric F g s)) y' a b c)
-        (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_isContMDiff (witnessPullbackMetric F g s)) y' a b c)) ≤
+        (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y' a b c)
+        (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y' a b c)) ≤
         Cop * Real.sqrt ((witnessPullbackMetric F g s).inner y' a a) *
           Real.sqrt ((witnessPullbackMetric F g s).inner y' b b) *
           Real.sqrt ((witnessPullbackMetric F g s).inner y' c c) := by

@@ -36,7 +36,7 @@ private theorem ricciTensor_prod_real_self_eq_zero_iff
       have : CovariantDerivative.ContMDiffCovariantDerivative
           (Connection.leviCivitaConnection (euclideanMetric (E := ℝ))) ∞ := by
         exact
-          (Connection.leviCivitaConnection_isContMDiff (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
+          (Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
       change riemannOp (Connection.leviCivitaConnection (euclideanMetric (E := ℝ))) x.2 w v.2 v.2 = 0
       exact riemannOp_eq_zero_of_finrank_le_one
         (I := 𝓘(ℝ, ℝ)) (F := ℝ) (Connection.leviCivitaConnection (euclideanMetric (E := ℝ)))

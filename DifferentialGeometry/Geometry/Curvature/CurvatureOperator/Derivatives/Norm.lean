@@ -4,9 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Connection
@@ -117,7 +114,7 @@ theorem curvZero_apply
       CovariantDerivative.ContMDiffCovariantDerivative
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g) ∞ :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
       (I := I) (M := M) g
   rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
     (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)

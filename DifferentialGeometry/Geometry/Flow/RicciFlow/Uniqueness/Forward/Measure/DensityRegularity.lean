@@ -221,11 +221,11 @@ theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x n l := by
   classical
   have : CovariantDerivative.ContMDiffCovariantDerivative
-      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := leviCivitaConnection_isContMDiff (I := I) g₂
+      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (g₂)) ∞ := by
     exact
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isContMDiff (I := I) (g₂))
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g₂))
   have hchart := riemannOp_chartBasisVec_alpha_eq (I := I) g₂ α i j k hx
   rw [CovariantDerivative.riemannCurvature04At_apply_const,
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g₂)

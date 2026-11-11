@@ -7,9 +7,6 @@ public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTr
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise fiberNormSqComponent
   tensor00Scalar tensor00Scalar_apply tensor0SAsRS_apply tensor0SToTensorRS tensorInnerPointwise
   tensorInnerPointwise_0s_eq_diag_sum_orthoFrame tensorInnerPointwise_add_right
@@ -174,7 +171,7 @@ noncomputable def covDivergenceBilinear
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (y : M) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace 0 s I y :=
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   TensorialAt.mkHom₂
     (I := I) (F := E) (F' := E)
     (V := (TangentSpace I : M → Type _))

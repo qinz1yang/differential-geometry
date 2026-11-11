@@ -39,9 +39,6 @@ noncomputable section
 
 open scoped Manifold ContDiff Bundle
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

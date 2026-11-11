@@ -10,9 +10,6 @@ noncomputable section
 
 open scoped Manifold ContDiff Bundle
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 private theorem hyperboloid_riemannOp {E : Type*} [NormedAddCommGroup E]

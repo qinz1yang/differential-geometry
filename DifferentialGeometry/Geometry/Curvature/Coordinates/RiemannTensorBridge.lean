@@ -35,7 +35,7 @@ theorem metricRm04StandardAt_eq_chartRiemannCLM
     show metricRm04At (I := I) g x
         = riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl,
     riemannCurvature04At_apply_const]
-  have : ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ := leviCivitaConnection_isContMDiff g
+  have : ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative g
   rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
       (metricCov_smooth (I := I) g) x X Y Z,
     show riemannOp (cov := metricCov (I := I) g) x X Y Z

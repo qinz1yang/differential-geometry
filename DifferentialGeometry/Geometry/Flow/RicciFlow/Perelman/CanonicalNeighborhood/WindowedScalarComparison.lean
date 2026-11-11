@@ -40,8 +40,8 @@ private theorem abs_ricciTensor_le_of_rmNormSq_le
     (v w : TangentSpace ThreeSpaceModel z) :
     |ricciTensor g z v w| ≤ (3 * K) * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := by
   have hKr (a b c : TangentSpace ThreeSpaceModel z) :
-      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_isContMDiff g) z a b c)
-        (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_isContMDiff g) z a b c)) ≤
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) z a b c)
+        (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) z a b c)) ≤
         K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) * Real.sqrt (g.inner z c c) := by
     apply (Real.sqrt_le_iff).mpr
     refine ⟨by positivity, ?_⟩

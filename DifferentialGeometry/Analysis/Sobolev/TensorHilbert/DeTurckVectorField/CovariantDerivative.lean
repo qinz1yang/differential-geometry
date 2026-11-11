@@ -255,7 +255,7 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
     Tensor0SSpace.toModel
         ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel 1 ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace 1 I x) from by
           let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-            exact (leviCivitaConnection_isContMDiff (I := I) g₀)
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
           exact Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)) V x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           (fun i => Fin.elim0 i)) =
@@ -274,7 +274,7 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
   have hbase : Tensor0SSpace.toModel
       ((show CovariantDerivative I (Tensor0SBundle.Tensor0SModel 0 ℝ E) (fun x : M => Tensor0SBundle.Tensor0SSpace 0 I x) from by
         let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
-          exact (leviCivitaConnection_isContMDiff (I := I) g₀)
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
         exact Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀))
         (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
       (fun i => Fin.elim0 i) =

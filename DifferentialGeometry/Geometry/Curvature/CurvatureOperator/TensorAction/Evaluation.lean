@@ -5,9 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Ten
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 

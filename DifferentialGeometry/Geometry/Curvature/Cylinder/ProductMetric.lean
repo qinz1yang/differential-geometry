@@ -6,9 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 set_option autoImplicit false
 noncomputable section
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Connection

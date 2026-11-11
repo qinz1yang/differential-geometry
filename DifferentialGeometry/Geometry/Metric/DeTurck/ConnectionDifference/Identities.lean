@@ -255,9 +255,9 @@ theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I
   set cov₀ := leviCivitaConnection (I := I) g_bg with hcov₀
   set cov₁ := leviCivitaConnection (I := I) g with hcov₁
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₀ ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g_bg
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g_bg
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov₁ ∞ :=
-    leviCivitaConnection_isContMDiff (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hAeq : connectionDifference (I := I) g g_bg =
       CovariantDerivative.difference cov₁ cov₀ := connectionDifference_eq_difference (I := I) g_bg g
   have hYx : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)

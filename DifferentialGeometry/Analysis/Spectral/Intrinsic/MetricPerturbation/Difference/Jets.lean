@@ -135,7 +135,7 @@ theorem metricTensor02Cov_mdiffAtTensor03
         (metricTensor02 (I := I) g b)) := g.contMDiff
   let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
     exact
-      (leviCivitaConnection_isContMDiff (I := I) g₀)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative
       (tensor02Cov (leviCivitaConnection (I := I) g₀)) ∞ :=
     tensor02Cov_isContMDiff (leviCivitaConnection (I := I) g₀)

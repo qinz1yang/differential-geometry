@@ -11,9 +11,6 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped ContDiff ENNReal Manifold Topology
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential

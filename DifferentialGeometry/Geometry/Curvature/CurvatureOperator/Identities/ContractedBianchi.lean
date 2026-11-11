@@ -7,9 +7,6 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTr
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -667,7 +664,7 @@ theorem nablaCurvSec_antisymm23
     nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x =
       - nablaCurvSec (leviCivitaConnection (I := I) g) X Z Y W x := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [nablaCurvSec_def, nablaCurvSec_def]

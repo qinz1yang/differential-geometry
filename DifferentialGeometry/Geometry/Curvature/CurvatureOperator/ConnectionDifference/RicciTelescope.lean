@@ -4,9 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Connecti
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection

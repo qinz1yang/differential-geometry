@@ -302,9 +302,9 @@ private theorem compactScalar_ricci_unit_difference
       (Module.finrank ℝ E : ℝ) * (48 * delta + 384 * delta ^ 2) := by
   classical
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_isContMDiff (I := I) g
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   let _ : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) h) ∞ := leviCivitaConnection_isContMDiff (I := I) h
+      (leviCivitaConnection (I := I) h) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) h
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by

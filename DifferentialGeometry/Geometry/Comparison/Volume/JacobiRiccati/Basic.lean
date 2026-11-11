@@ -89,7 +89,7 @@ theorem curvTrace_eq_ricci
   classical
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=
-    (leviCivitaConnection_isContMDiff (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
   let φ : TangentSpace I (γ t) →ₗ[ℝ] ℝ := (g.inner (γ t) u).toLinearMap
   let W : Submodule ℝ (TangentSpace I (γ t)) := LinearMap.ker φ
   have hφu : 0 < φ u := hu
