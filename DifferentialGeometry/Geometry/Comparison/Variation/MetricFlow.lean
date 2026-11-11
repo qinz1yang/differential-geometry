@@ -199,7 +199,6 @@ private theorem flow_pairing_hasDerivWithinAt_of_neg
             ((Φ_fam t : M → M) x)
             (mfderiv I I (Φ_fam t : M → M) x w)) := by
     rw [hW, hG2w, map_neg]
-    rfl
   have hsumval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
         + g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
       = -lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)

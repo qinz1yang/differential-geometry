@@ -44,7 +44,6 @@ private theorem horizontal_horizontal
   erw [hm, hz]
   simp only [mul_zero, zero_smul, sub_zero, ContMDiffSection.coe_zero, Pi.zero_apply]
   erw [smul_zero, smul_zero, zero_add, zero_add]
-  rfl
 
 end DifferentialGeometry.Geometry.Curvature
 
