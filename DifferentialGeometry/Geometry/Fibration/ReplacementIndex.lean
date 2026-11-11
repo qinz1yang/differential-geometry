@@ -41,30 +41,31 @@ theorem replacement_of_comparison
           |ρ j / ρ i * L.edge.coord j x - (a * L.edge.coord i x + c)| < θ) →
         dist q j < 7 * Δ * ρ j ∧ |L.edge.coord j q| < 1001 / 1000 * R + 31 / 1000 * Δ ∧
           L.edge.cutoff j q = 1 := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hrj := hρ j
-  have hκ : Δ * Λ ≤ 1 / 10 ^ 11 := by nlinarith
+  have hκ : Δ * Λ ≤ 1 / 10 ^ 11 := by nlinarith only [hLΛ, hΛ]
   have hq'j2 : dist q' j < 2 * Δ * ρ j := by
     have := mul_le_mul_of_nonneg_right hR hrj.le
-    linarith
+    linarith only [hq'j, this]
   have hij : dist i j < 41 / 10 * Δ * ρ i + 2 * Δ * ρ j := by
     have h := dist_triangle i q' j
     rw [dist_comm i q'] at h
-    linarith
+    linarith only [h, hq'i, hq'j2]
   have hρij : |ρ j - ρ i| ≤ 41 / 10 * (Δ * Λ) * ρ i + 2 * (Δ * Λ) * ρ j := by
     have h1 := L.lipschitz_scale.dist_le_mul j i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq, dist_comm] at h1
     have h2 : Λ * dist i j ≤ Λ * (41 / 10 * Δ * ρ i + 2 * Δ * ρ j) :=
       mul_le_mul_of_nonneg_left hij.le hΛ
-    linarith
+    linarith only [h1, h2]
   have hκi : (Δ * Λ) * ρ i ≤ 1 / 10 ^ 11 * ρ i := mul_le_mul_of_nonneg_right hκ hri.le
   have hκj : (Δ * Λ) * ρ j ≤ 1 / 10 ^ 11 * ρ j := mul_le_mul_of_nonneg_right hκ hrj.le
-  have hr1 : 99 / 100 * ρ i ≤ ρ j := by linarith [(abs_le.mp hρij).1]
-  have hr2 : 99 / 100 * ρ j ≤ ρ i := by linarith [(abs_le.mp hρij).2]
+  have hr1 : 99 / 100 * ρ i ≤ ρ j := by linarith only [(abs_le.mp hρij).1, hκi, hκj, hri]
+  have hr2 : 99 / 100 * ρ j ≤ ρ i := by linarith only [(abs_le.mp hρij).2, hκi, hκj, hrj]
   have hlip' := L.edge.coord_lipschitz_max hj q' j
   rw [L.edge.coord_self hj, sub_zero] at hlip'
-  have hmax : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith) (by norm_num)
+  have hmax : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith only [hσc])
+    (by norm_num)
   have hcq' : |L.edge.coord j q'| < 1001 / 1000 * R := by
     have h1 : max (1 + σc) 0 / ρ j * dist q' j ≤ 1001 / 1000 / ρ j * dist q' j :=
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hmax hrj.le) dist_nonneg
@@ -72,24 +73,25 @@ theorem replacement_of_comparison
       mul_lt_mul_of_pos_left hq'j (by positivity)
     have h3 : 1001 / 1000 / ρ j * (R * ρ j) = 1001 / 1000 * R := by
       field_simp
-    linarith
+    linarith only [h1, h2, h3, hlip']
   have hDj : 0 < Δ * ρ j := mul_pos hΔ0 hrj
   have hDi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hq'jB : q' ∈ ball j (100 * Δ * ρ j) := by
     rw [mem_ball]
-    linarith
+    linarith only [hq'j2, hDj]
   have hζq' : L.edge.cutoff j q' = 1 :=
-    L.edge.cutoff_eq_one_of_le hΔ0 hj hq'jB (by linarith) (by linarith)
+    L.edge.cutoff_eq_one_of_le hΔ0 hj hq'jB
+      (by linarith only [hcq', hR, hΔ0]) (by linarith only [ht', hΔ0])
   have hq'D : q' ∈ ball i (20 * Δ * ρ i) := by
     rw [mem_ball]
-    linarith
+    linarith only [hq'i, hDi]
   have hlist : j ∈ egpEdgeList L i :=
     ⟨hj, q', subset_tsupport _ (by rw [Function.mem_support, hζq']; norm_num), hq'D⟩
   refine ⟨hlist, fun a θ c ha hθ hEC => ?_⟩
   have hqD : q ∈ ball i (20 * Δ * ρ i) := by
     rw [mem_ball]
     have h := dist_triangle q q' i
-    linarith
+    linarith only [h, hqq', hq'i, hDi]
   have h1 := hEC q hqD
   have h2 := hEC q' hq'D
   set sj := ρ j / ρ i with hsj
@@ -105,7 +107,7 @@ theorem replacement_of_comparison
             L.edge.coord i q' - L.edge.coord i q := by ring
         rw [he]
         exact hη'
-    have hs0 : 0 ≤ sj := by linarith
+    have hs0 : 0 ≤ sj := by linarith only [hsj99]
     rw [← abs_of_nonneg hs0, ← abs_mul, mul_sub]
     have h3 := abs_sub_le (sj * L.edge.coord j q) (a * L.edge.coord i q + c)
       (sj * L.edge.coord j q')
@@ -115,25 +117,26 @@ theorem replacement_of_comparison
         a * L.edge.coord i q - a * L.edge.coord i q' := by ring
     rw [h5] at h4
     rw [abs_sub_comm (a * L.edge.coord i q' + c)] at h4
-    linarith
+    linarith only [h1, h2, h3, h4, hai, hθ, hΔ]
   have hdiff' : |L.edge.coord j q - L.edge.coord j q'| < 31 / 1000 * Δ := by
     have h3 : 99 / 100 * |L.edge.coord j q - L.edge.coord j q'| ≤
         sj * |L.edge.coord j q - L.edge.coord j q'| :=
       mul_le_mul_of_nonneg_right hsj99 (abs_nonneg _)
-    linarith
+    linarith only [h3, hdiff, hΔ0]
   have hcq : |L.edge.coord j q| < 1001 / 1000 * R + 31 / 1000 * Δ := by
     have h3 := abs_sub_abs_le_abs_sub (L.edge.coord j q) (L.edge.coord j q')
-    linarith
+    linarith only [h3, hcq', hdiff']
   have hqj : dist q j < 7 * Δ * ρ j := by
     have h3 := dist_triangle q q' j
     have h4 : 99 / 100 * (Δ * ρ i) ≤ Δ * ρ j := by
       have := mul_le_mul_of_nonneg_left hr1 hΔ0.le
-      linarith
+      linarith only [this]
     linarith
   have hqjB : q ∈ ball j (100 * Δ * ρ j) := by
     rw [mem_ball]
-    linarith
-  exact ⟨hqj, hcq, L.edge.cutoff_eq_one_of_le hΔ0 hj hqjB (by linarith) (by linarith)⟩
+    linarith only [hqj, hDj]
+  exact ⟨hqj, hcq, L.edge.cutoff_eq_one_of_le hΔ0 hj hqjB
+    (by linarith only [hcq, hR, hΔ0]) (by linarith only [htq, hΔ0])⟩
 
 end Kernel
 

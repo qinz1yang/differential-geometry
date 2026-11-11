@@ -96,11 +96,11 @@ theorem hsmall_of_wide_window_late_seedScale (D : ℝ)
   have hRnr : R ≤ nr v / 50 := min_le_left _ _
   have hRv : R ^ 2 ≤ (v : ℝ) := by
     have hR0 : 0 ≤ R := hρ'.le.trans hρR.le
-    have hRM : R ≤ M / 50 := hRnr.trans (by linarith [hnrM v])
+    have hRM : R ≤ M / 50 := hRnr.trans (by linarith only [hnrM v])
     have hsq : R ^ 2 ≤ (M / 50) ^ 2 := pow_le_pow_left₀ hR0 hRM 2
     have hTM : 2 * (M / 50) ^ 2 ≤ (t : ℝ) :=
       ((le_max_right _ _).trans (le_max_left _ _)).trans hTt
-    nlinarith
+    nlinarith only [hsq, hTM, hv, hr, hvt, hR0]
   have hθ := seedRatio_lt_one hA
   have hseed : ∀ q : ℝ, max (1 / 2) ((A + 1 / 100) / (A + 1)) * R ≤ q → q < R →
       H.isParabolicallyRmControlledBall v x q →
@@ -118,7 +118,7 @@ theorem hsmall_of_wide_window_late_seedScale (D : ℝ)
         have h1 : 1 / 2 * R ≤ max (1 / 2) ((A + 1 / 100) / (A + 1)) * R :=
           mul_le_mul_of_nonneg_right (le_max_left _ _) hR0
         rw [hRe] at h1 hθq
-        linarith
+        linarith only [h1, hRe, hθq]
       have hup : q ≤ (A + 1) * r := hqR.le.trans (min_le_right _ _)
       have h := hK n t p r (((le_max_left _ _).trans (le_max_left _ _)).trans hTt) hr hsm hvol
         aSeed haT hclock seedTrace
@@ -132,7 +132,7 @@ theorem hsmall_of_wide_window_late_seedScale (D : ℝ)
         have he : (A + 1 / 100) / (A + 1) * R = (A + 1 / 100) * r := by
           rw [hRe]
           field_simp
-        linarith
+        linarith only [h1, he, hθq]
       have hup : q ≤ (A + 1) * r := hRe ▸ hqR.le
       have hshift := hasSmallParabolicCurvature_at_half_depth haT p r A hr hclock hsm hvol seedTrace v hav
         hvt hv
@@ -142,12 +142,13 @@ theorem hsmall_of_wide_window_late_seedScale (D : ℝ)
   have hmain := hU H v x hball hρR hRv (fun i _ _ => rfl)
     (fun i b _ _ => hcapS n i b)
     (fun v' hv'v w s hs hsR hvs hcont => by
-      have hsM : s ≤ M / 50 := (hsR.trans_le hRnr).le.trans (by linarith [hnrM v])
+      have hsM : s ≤ M / 50 := (hsR.trans_le hRnr).le.trans (by linarith only [hnrM v])
       have hs2 : s ^ 2 ≤ (M / 50) ^ 2 := pow_le_pow_left₀ hs.le hsM 2
       have hT0t : 4 * T₀ ≤ (t : ℝ) := (le_max_right _ _).trans hTt
       have hTM : 2 * (M / 50) ^ 2 ≤ (t : ℝ) :=
         ((le_max_right _ _).trans (le_max_left _ _)).trans hTt
-      have hT0 : T₀ ≤ (v' : ℝ) := by nlinarith [sq_nonneg r]
+      have hT0 : T₀ ≤ (v' : ℝ) :=
+        by nlinarith only [hT0t, hv, hvs, hr, hs2, hTM, hvt, sq_nonneg r]
       exact hcan n v v' hT0 hv'v w s hs (hsR.trans_le hRnr) hvs hcont)
     (hdeg n) hθ hκRpos.le hseed
   rw [ofReal_mul_ofReal_cube _ hρ'.le] at hmain

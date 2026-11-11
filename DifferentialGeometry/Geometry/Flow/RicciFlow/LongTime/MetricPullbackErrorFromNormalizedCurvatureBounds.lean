@@ -81,7 +81,9 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
   let Kc : Set U := {x | riemannianEDistOf H.metric H.basepoint (x : H.Carrier) ≤
     ENNReal.ofReal (2 * R - ℓ)}
   have hℓR : ℓ ≤ R := by
-    have : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) (k + 1); linarith
+    have : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1 := by
+      have := Nat.cast_nonneg (α := ℝ) (k + 1)
+      linarith only [this]
     exact div_le_self hR.le this
   have hKc : IsCompact Kc := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
@@ -91,7 +93,8 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
     · rintro ⟨x, hx, rfl⟩; exact hx
     · intro hy
       refine ⟨⟨y, ?_⟩, hy, rfl⟩
-      exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff (by linarith) |>.2 (by linarith))
+      exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff
+        (by linarith only [hR, hℓR, hℓ]) |>.2 (by linarith only [hℓ]))
   obtain ⟨B0, hB00, hB⟩ := hReferenceJets H U k (fun _ => Kc) hKc Set.univ isOpen_univ
     (Set.subset_univ _) (Λ := 2) (KShi := KShi) (by norm_num) hKShi (fun _ => 1)
     (fun _ => zero_le_one)
@@ -206,9 +209,11 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
       D S' hS hreg hmet' j hj r hr x hxK
     exact this.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
       (hr0' r (Ioo_subset_Icc_self hr)).le)
-  have hgeo := fun (j : ℕ) (hj : j < k) => LongTime.hgeo H U hR hU (k + 1) (j + 1) (by omega)
+  have hgeo := fun (j : ℕ) (hj : j < k) =>
+    LongTime.hgeo H U hR hU (k + 1) (j + 1) (Nat.succ_lt_succ hj)
   intro j hj s hs p hp
-  have hpU : p ∈ (U : Set H.Carrier) := riemannianBallOf_mono H.metric H.basepoint (by linarith) hp
+  have hpU : p ∈ (U : Set H.Carrier) :=
+    riemannianBallOf_mono H.metric H.basepoint (by linarith only [hR]) hp
   exact wbCore H g f U hF hinj k (fun j => ballLevel H U R (k + 1) (j + 1))
     (fun j => ballLevel_succ_subset H U hR (k + 1) (j + 1)) hℓ hB1 hε ht S' hS hreg hgram hmet'
     hRef hgeo hdef0
