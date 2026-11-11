@@ -42,10 +42,6 @@ theorem bijective_mfderiv_pieceInteriorVal (x : W.pieceInterior ⊤) :
   rwa [← ContinuousLinearEquiv.coe_coe,
     IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe] at h
 
-theorem isOpenEmbedding_pieceInteriorVal :
-    Topology.IsOpenEmbedding (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
-  (W.pieceInterior ⊤).isOpen.isOpenEmbedding_subtypeVal
-
 variable {W}
 
 theorem diffeo_val_mem_interior (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier)
@@ -85,7 +81,7 @@ theorem exists_zeroDomains {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder 
   choose O hO hfO _ using Z.ratio_near
   have hι := contMDiff_pieceInteriorVal W
   have hιb := bijective_mfderiv_pieceInteriorVal W
-  have hιo := isOpenEmbedding_pieceInteriorVal W
+  have hιo := (W.pieceInterior ⊤).isOpenEmbedding'
   have hιi : Injective (Subtype.val : W.pieceInterior ⊤ → W.Carrier) := Subtype.val_injective
   let σ : Fin (Fintype.card S.ZeroIdx) ≃ S.ZeroIdx := (Fintype.equivFin _).symm
   have hrange : ∀ k, range ((Q k).pieceVia Subtype.val hι hιb hιi (Ψ k)).map =

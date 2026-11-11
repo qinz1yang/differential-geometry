@@ -196,11 +196,6 @@ theorem seamPiece_symm_collarRight (G : CollaredGluing I X ι) [IsManifold I 1 X
   rw [← hpiece]
   exact OpenPartialHomeomorph.left_inv _ (Set.mem_univ p)
 
-theorem boundaryManifold_prod_isInteriorPoint
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (p : BoundaryManifold I X × ℝ) :
-    (hI.boundaryI.prod 𝓘(ℝ, ℝ)).IsInteriorPoint p :=
-  BoundarylessManifold.isInteriorPoint
-
 end CollaredGluing
 
 section UnitInterval
