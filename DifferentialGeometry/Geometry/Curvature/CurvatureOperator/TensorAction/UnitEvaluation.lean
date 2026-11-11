@@ -9,9 +9,6 @@ public import DifferentialGeometry.Analysis.Multilinear.SlotDerivation
 
 @[expose] public section
 
-attribute [local instance]
-  DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
-
 open DifferentialGeometry.TensorMetric
   (coframeS
     coframeS_apply
