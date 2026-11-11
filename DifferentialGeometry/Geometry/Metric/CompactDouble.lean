@@ -89,19 +89,23 @@ private theorem chartMetric_pullback (north : CompactDouble.S3) (R : ℝ) (x v w
     (chartMetric north R).inner (compactDoubleCapChart north R x)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x w) = metric.inner x v w := by
-  let D := compactDoubleCapChart north R
-  have he : (D.symm : stereographicImage north → CompactDouble.E3) ∘ D = id := funext D.symm_apply_apply
-  have hd := mfderiv_comp x (D.symm.contMDiff.mdifferentiable (by simp) (D x))
-    (D.contMDiff.mdifferentiable (by simp) x)
+  have he : ((compactDoubleCapChart north R).symm : stereographicImage north → CompactDouble.E3) ∘
+      compactDoubleCapChart north R = id := funext (compactDoubleCapChart north R).symm_apply_apply
+  have hd := mfderiv_comp x
+    ((compactDoubleCapChart north R).symm.contMDiff.mdifferentiable (by simp)
+      ((compactDoubleCapChart north R) x))
+    ((compactDoubleCapChart north R).contMDiff.mdifferentiable (by simp) x)
   rw [he, mfderiv_id] at hd
-  have hv := congrArg (fun A => A v) hd.symm
-  have hw := congrArg (fun A => A w) hd.symm
-  change metric.inner (D.symm (D x))
-    (mfderiv (𝓡 3) (𝓡 3) D.symm (D x) (mfderiv (𝓡 3) (𝓡 3) D x v))
-    (mfderiv (𝓡 3) (𝓡 3) D.symm (D x) (mfderiv (𝓡 3) (𝓡 3) D x w)) = _
-  dsimp only [TangentSpace] at hv hw ⊢
-  erw [hv, hw, D.symm_apply_apply]
-  rfl
+  have hv : mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R).symm
+      ((compactDoubleCapChart north R) x)
+      (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x v) = v :=
+    congrArg (fun A => A v) hd.symm
+  have hw : mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R).symm
+      ((compactDoubleCapChart north R) x)
+      (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x w) = w :=
+    congrArg (fun A => A w) hd.symm
+  simp only [chartMetric, Diffeomorph.pullbackMetricCross_inner, hv, hw]
+  rw [Diffeomorph.symm_apply_apply]
 
 def leftOpen (north : CompactDouble.S3) : TopologicalSpace.Opens CompactDouble.S3 :=
   stereographicBallImage (n := 3) north (2 * Real.exp 1)
@@ -377,9 +381,9 @@ theorem metric_overlap (north : CompactDouble.S3) (R : ℝ)
   obtain ⟨b, hb⟩ := ((compactDoubleCapChart north R).mfderivToContinuousLinearEquiv (by simp) x).surjective w
   change mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x a = v at ha
   change mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x b = w at hb
-  erw [compactDoubleCapChart_mfderiv] at ha hb
+  simp only [compactDoubleCapChart_mfderiv] at ha hb
   dsimp only [TangentSpace] at ha hb ⊢
-  erw [← ha, ← hb]
+  rw [← ha, ← hb]
   exact (leftMetric_pullback north R x hpL a b).trans
     (rightMetric_pullback_on_overlap north R hR x hpL hpR a b).symm
 
@@ -415,8 +419,7 @@ private theorem compactDoubleMetric_left (north : CompactDouble.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R) (p : CompactDouble.S3) (hp : p ∈ leftOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (compactDoubleMetric north R hR).inner p v w = (leftMetric north R).inner ⟨p, hp⟩ v w := by
-  unfold compactDoubleMetric
-  rw [Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
+  simp only [compactDoubleMetric, Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_left (leftOpen north) (rightOpen north)
     (leftMetric north R) (rightMetric north R) (metric_overlap north R hR) ⟨p, hp⟩ v w
 
@@ -424,8 +427,7 @@ private theorem compactDoubleMetric_right (north : CompactDouble.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R) (p : CompactDouble.S3) (hp : p ∈ rightOpen north)
     (v w : TangentSpace (𝓡 3) p) :
     (compactDoubleMetric north R hR).inner p v w = (rightMetric north R).inner ⟨p, hp⟩ v w := by
-  unfold compactDoubleMetric
-  rw [Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
+  simp only [compactDoubleMetric, Diffeomorph.pullbackMetricCross_inner, wholeUnionChart_mfderiv]
   exact DifferentialGeometry.Geometry.Metric.glueMetric_inner_right (leftOpen north) (rightOpen north)
     (leftMetric north R) (rightMetric north R) (metric_overlap north R hR) ⟨p, hp⟩ v w
 
