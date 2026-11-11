@@ -351,18 +351,4 @@ theorem isCompact_closure_source_of_subset_closedBall
   exact _root_.DifferentialGeometry.Topology.isCompact_closure_source_of_subset_closedBall
     (I := ThreeSpaceModel) F hcomplete hbounded
 
-theorem metricScalarAt_limit_le_of_eventually_le
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
-    (conv : MetricConvergenceData F)
-    (hcanonical : ∀ k, conv.domain k =
-      CanonicalMetricCompactness.canonicalSourceData F k)
-    (C : ℝ) (h : ∀ x : P.M, ∀ᶠ i in Filter.atTop,
-      metricScalarAt (I := ThreeSpaceModel) (X.obj (f i)).metric (F.partialDiffeomorph i x) ≤ C) :
-    ∀ x : P.M, metricScalarAt (I := ThreeSpaceModel) P.metric x ≤ C :=
-  fun x => le_of_tendsto
-    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
-      (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Phi := F) conv hcanonical x)
-    (h x)
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

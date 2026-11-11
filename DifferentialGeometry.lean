@@ -2884,6 +2884,7 @@ public import DifferentialGeometry.Analysis.ODE.Linear.SolutionOperator
 public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
 public import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
 public import DifferentialGeometry.Analysis.ODE.LinearOrthonormalFrame
+public import DifferentialGeometry.Analysis.ODE.LinearUniqueness
 public import DifferentialGeometry.Analysis.ODE.MatrixGram
 public import DifferentialGeometry.Analysis.ODE.MatrixJacobiComparison
 public import DifferentialGeometry.Analysis.ODE.MaximalSolution
@@ -8148,6 +8149,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Sl
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCGv3
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ThickLimitApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
 public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
 public import DifferentialGeometry.Geometry.Compactness.NormalizedNeckDetection
@@ -9808,6 +9810,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Me
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundled
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant

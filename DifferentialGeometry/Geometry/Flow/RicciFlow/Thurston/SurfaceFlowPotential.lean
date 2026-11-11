@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowParametricIntegral
+public import DifferentialGeometry.Analysis.ODE.LinearUniqueness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialGaugeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfacePotentialLaplacianEvolution
 import all Mathlib.Algebra.CharZero.Defs
@@ -206,7 +207,8 @@ theorem surfaceFlow_poisson_of_ode (hdim : Module.finrank ℝ E = 2)
   have hP0 : ΔG (S.family.metric t₀) (u t₀) x -
       (S.scalar t₀ x - 1 / (flowExtinctionTime S - t₀)) = 0 := by
     rw [h₀ x, sub_self]
-  have hz := eqOn_zero_of_hasDerivAt_mul (P := fun s => ΔG (S.family.metric s) (u s) x -
+  have hz := DifferentialGeometry.Analysis.ODE.eqOn_zero_of_hasDerivAt_mul
+    (P := fun s => ΔG (S.family.metric s) (u s) x -
       (S.scalar s x - 1 / (flowExtinctionTime S - s)))
     (k := fun s => S.scalar s x + 1 / (flowExtinctionTime S - s)) ht₀ (hRc.add hrc)
     (fun s hs => surfaceFlow_poisson_defect_hasDerivAt hdim S hS u hu hs (hpos s hs) (hd s hs) x)

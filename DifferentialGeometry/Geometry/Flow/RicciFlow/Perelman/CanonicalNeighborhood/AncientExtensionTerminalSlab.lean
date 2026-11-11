@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitFrontierInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalScalarEscape
 
@@ -32,7 +33,8 @@ theorem terminalLimitScalarBoundFrontier_of_uniformTerminalScalarUpperBoundShell
   obtain ⟨epsStar, hepsStar, hbound⟩ := h
   refine ⟨epsStar, hepsStar, fun eps heps hle X _ _ P hcanon _ _ _ _ _ _ _ => ?_⟩
   obtain ⟨C, _hC, hCbound⟩ := hbound eps heps hle X
-  refine ⟨C, fun x => metricScalarAt_limit_le_of_eventually_le P.maps P.convergence.metrics
+  refine ⟨C, fun x => DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_limit_le_of_eventually_le
+    P.maps P.convergence.metrics
     hcanon C (fun x => Filter.Eventually.of_forall fun i => ?_) x⟩
   exact hCbound (P.subseq i) (P.maps.partialDiffeomorph i x)
 

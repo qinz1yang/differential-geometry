@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
@@ -12,7 +14,7 @@ universe u v w
 noncomputable section
 
 open Filter MeasureTheory Set
-open scoped Topology
+open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
@@ -171,5 +173,38 @@ theorem contDiffOn_integral_of_isCompact
   intro v _
   simp only [Function.comp_apply, ← L.integral_comp_comm, L.apply_symm_apply]
   exact (integral_subtype_comap hK.measurableSet (fun x : X => f (v, x))).symm
+
+namespace Calculus
+
+theorem contDiffOn_intervalIntegral_param {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) {U : Set V} (hU : IsOpen U) {G : ℝ × V → ℝ}
+    (hG : ContDiffOn ℝ ∞ G (Ioo a b ×ˢ U)) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × V => ∫ s in t₀..p.1, G (s, p.2)) (Ioo a b ×ˢ U) := by
+  let φ : (ℝ × V) × ℝ → ℝ × V := fun q => ((q.1.1 - t₀) * q.2 + t₀, q.1.2)
+  have hφ : ContDiff ℝ ∞ φ :=
+    (((contDiff_fst.fst.sub contDiff_const).mul contDiff_snd).add contDiff_const).prodMk
+      contDiff_fst.snd
+  have hΩ : IsOpen (φ ⁻¹' (Ioo a b ×ˢ U)) := (isOpen_Ioo.prod hU).preimage hφ.continuous
+  have hsub : (Ioo a b ×ˢ U) ×ˢ Icc (0 : ℝ) 1 ⊆ φ ⁻¹' (Ioo a b ×ˢ U) := by
+    rintro ⟨⟨t, y⟩, u⟩ ⟨⟨ht, hy⟩, hu⟩
+    refine ⟨?_, hy⟩
+    have he : (t - t₀) * u + t₀ = (1 - u) * t₀ + u * t := by ring
+    change (t - t₀) * u + t₀ ∈ Ioo a b
+    rw [he]
+    exact (convex_Ioo a b) h0 ht (by linarith [hu.2]) hu.1 (by ring)
+  have hf : ContDiffOn ℝ ∞ (G ∘ φ) (φ ⁻¹' (Ioo a b ×ˢ U)) :=
+    hG.comp hφ.contDiffOn (fun _ hq => hq)
+  have hint := contDiffOn_integral_of_isCompact (⊤ : ℕ∞) isCompact_Icc (volume : Measure ℝ)
+    (isOpen_Ioo.prod hU) hΩ hsub hf
+  have hmul := (contDiffOn_fst.sub (contDiffOn_const (c := t₀))).mul hint
+  refine hmul.congr ?_
+  rintro ⟨t, y⟩ -
+  have hsub' := intervalIntegral.smul_integral_comp_mul_add (a := 0) (b := 1)
+    (fun s => G (s, y)) (t - t₀) t₀
+  simp only [mul_zero, zero_add, mul_one, sub_add_cancel, smul_eq_mul] at hsub'
+  change (∫ s in t₀..t, G (s, y)) = (t - t₀) * ∫ s in Icc 0 1, G ((t - t₀) * s + t₀, y)
+  rw [← hsub', intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
+
+end Calculus
 
 end DifferentialGeometry.Analysis

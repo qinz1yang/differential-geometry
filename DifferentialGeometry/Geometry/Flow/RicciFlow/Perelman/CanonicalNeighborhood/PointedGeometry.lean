@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
 
 @[expose] public section
@@ -45,7 +46,8 @@ theorem ConvergesOn.scalar_le_of_eventually_le
     {t : ℝ} (ht : t ∈ D.carrier) (x : P.M) :
     S.scalar t x ≤ B := by
   obtain ⟨C, hcanonical⟩ := hconv.exists_canonical_metric_convergence ht
-  apply metricScalarAt_limit_le_of_eventually_le (X.sliceMaps F S.base.metric t)
+  apply DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_limit_le_of_eventually_le
+    (X.sliceMaps F S.base.metric t)
     C hcanonical B _ x
   intro y
   filter_upwards [hf.tendsto_atTop.eventually hbound,

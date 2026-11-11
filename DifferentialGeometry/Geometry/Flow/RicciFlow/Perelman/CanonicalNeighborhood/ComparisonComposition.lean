@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
 public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
 public import DifferentialGeometry.Geometry.Neck.Spatial
@@ -217,12 +218,12 @@ protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
         c₁.pullback s y w + T.tower 0 s y w - (h s).inner y (w 0) (w 1)
       rw [c₁.jet_zero s y w]
       ring
-    · refine le_trans (DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_add_le (J := J) 0 (c₁.jet 0 s)
+    · refine le_trans (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le (J := J) 0 (c₁.jet 0 s)
         (T.tower 0 s) (h s) (h s) y) ?_
       exact add_le_add (c₁.close 0 0 (by simp) s hs y hy) (T.close 0 0 (by simp) s hs y hy)
   close := by
     intro a b hab s hs y hy
-    refine le_trans (DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_add_le (J := J) a (c₁.jet b s)
+    refine le_trans (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le (J := J) a (c₁.jet b s)
       (T.tower b s) (h s) (h s) y) ?_
     exact add_le_add (c₁.close a b hab s hs y hy) (T.close a b hab s hs y hy)
 

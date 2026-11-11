@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 
 @[expose] public section
@@ -70,75 +72,81 @@ theorem ricciEdgeMetric
       (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x) := by
     exact tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hG hK
   have haD : a ∈ Set.Ico a b := ⟨le_rfl, hab⟩
-  have hGa : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
-      (Set.Icc a c)
-      (fun _ x => Tensor0SBundle.metricTensorField (I := I) (g a) x) := by
-    exact tensor0SFamilyContinuousOnSet.comp_time (I := I) (M := M)
-      (K := Set.Icc a c) (L := Set.Ico a b) hG
-      (continuous_const : Continuous (fun _ : Real => a))
-      (fun _ _ => haD)
-  have hquadT : Continuous
-      (metricTimeBundleQuad (I := I) (M := M) g (Set.Icc a c)) := by
-    have hq := tensor0SFamily_quadCont (I := I) (M := M) hGt
-    exact hq.congr fun _ => rfl
-  have hquadA : Continuous
-      (metricTimeBundleQuad (I := I) (M := M) (fun _ => g a) (Set.Icc a c)) := by
-    have hq := tensor0SFamily_quadCont (I := I) (M := M) hGa
-    exact hq.congr fun _ => rfl
-  have hcompactT := metricUnitTimeSlab_icc_compact_of_bundle
-    (I := I) (M := M) g a c (g a) hquadT
-  have hcompactA := metricUnitTimeSlab_icc_compact_of_bundle
-    (I := I) (M := M) (fun _ => g a) a c (g a) hquadA
-  have htotalT := tensor0SFamilyContinuousOnSet.tangentBundle
-    (I := I) (M := M) hGt
-  have htotalA := tensor0SFamilyContinuousOnSet.tangentBundle
-    (I := I) (M := M) hGa
-  have habsT := timeSlabAbsQuadCont (I := I) (M := M)
-    (G := fun _ => g a)
-    (A := fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x)
-    (Set.Icc a c) htotalT
-  have habsA := timeSlabAbsQuadCont (I := I) (M := M)
-    (G := g)
-    (A := fun _ x => Tensor0SBundle.metricTensorField (I := I) (g a) x)
-    (Set.Icc a c) htotalA
-  obtain ⟨C₁, hC₁, hupper⟩ := compactUnitTimeSlab_absBound
-    (I := I) (M := M) (fun _ => g a)
-    (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x)
-    (Set.Icc a c) hcompactA habsT
-  obtain ⟨C₂, hC₂, hlower⟩ := compactUnitTimeSlab_absBound
-    (I := I) (M := M) g
-    (fun _ x => Tensor0SBundle.metricTensorField (I := I) (g a) x)
-    (Set.Icc a c) hcompactT habsA
-  let Λ : Real := max 1 (max C₁ C₂)
-  have hΛ : 1 ≤ Λ := le_max_left _ _
-  have hΛpos : 0 < Λ := lt_of_lt_of_le zero_lt_one hΛ
-  refine ⟨Λ, hΛ, ?_⟩
-  intro t ht x v
-  have hq₀ : 0 ≤ (g a).inner x v v := by
-    rcases eq_or_ne v 0 with rfl | hv
-    · simp
-    · exact ((g a).pos x v hv).le
-  have hqt : 0 ≤ (g t).inner x v v := by
-    rcases eq_or_ne v 0 with rfl | hv
-    · simp
-    · exact ((g t).pos x v hv).le
-  have huAbs := hupper t ht x v
-  have hlAbs := hlower t ht x v
-  simp only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] at huAbs hlAbs
-  have hu : (g t).inner x v v ≤ C₁ * (g a).inner x v v :=
-    (le_abs_self _).trans huAbs
-  have hl : (g a).inner x v v ≤ C₂ * (g t).inner x v v :=
-    (le_abs_self _).trans hlAbs
-  have hC₁Λ : C₁ ≤ Λ := le_trans (le_max_left C₁ C₂) (le_max_right 1 _)
-  have hC₂Λ : C₂ ≤ Λ := le_trans (le_max_right C₁ C₂) (le_max_right 1 _)
-  have hlΛ : (g a).inner x v v ≤ Λ * (g t).inner x v v :=
-    hl.trans (mul_le_mul_of_nonneg_right hC₂Λ hqt)
-  constructor
-  · calc
-      Λ⁻¹ * (g a).inner x v v ≤ Λ⁻¹ * (Λ * (g t).inner x v v) :=
-        mul_le_mul_of_nonneg_left hlΛ (inv_nonneg.mpr hΛpos.le)
-      _ = (g t).inner x v v := by simp [hΛpos.ne']
-  · exact hu.trans (mul_le_mul_of_nonneg_right hC₁Λ hq₀)
+  by_cases hac : a ≤ c
+  · have hquadT : Continuous
+        (metricTimeBundleQuad (I := I) (M := M) g (Set.Icc a c)) := by
+      have hq := tensor0SFamily_quadCont (I := I) (M := M) hGt
+      exact hq.congr fun _ => rfl
+    have hcref : Continuous
+        (metricUnitTimeSlabRefQuad (I := I) (M := M) g (Set.Icc a c) (g a)) :=
+      metricUnitTimeSlabRefQuad_cont_of_bundle (I := I) (M := M) g (Set.Icc a c) (g a) hquadT
+    let X := MetricUnitTangent (I := I) (M := M) (g a)
+    let W : X → ℝ →L[ℝ] ℝ →L[ℝ] ℝ := fun _ => ContinuousLinearMap.mul ℝ ℝ
+    let Q : ℝ → X → ℝ →L[ℝ] ℝ →L[ℝ] ℝ := fun t u =>
+      metricUnitTimeSlabRefQuad (I := I) (M := M) g (Set.Icc a c) (g a)
+        (Set.projIcc a c hac t, u) • ContinuousLinearMap.mul ℝ ℝ
+    have hcomp : CompactSpace X := isCompact_univ_iff.mp (by
+      simpa only [X] using metricUnit_compact (I := I) (M := M) (g a))
+    have hW : ∀ x v, v ≠ 0 → 0 < W x v v := by
+      intro x v hv
+      simp only [W, ContinuousLinearMap.mul_apply']
+      exact mul_self_pos.mpr hv
+    have hWc : Continuous W := continuous_const
+    have hQpos : ∀ t x v, v ≠ 0 → 0 < Q t x v v := by
+      intro t x v hv
+      have hxvec : MetricUnitTangent.vec (I := I) (M := M) x ≠ 0 := by
+        intro h0
+        have h1 := MetricUnitTangent.unit (I := I) (M := M) x
+        rw [h0] at h1
+        simp at h1
+      have hpos : 0 < metricUnitTimeSlabRefQuad (I := I) (M := M) g (Set.Icc a c) (g a)
+          (Set.projIcc a c hac t, x) := by
+        change 0 < (g (Set.projIcc a c hac t).1).inner
+          (MetricUnitTangent.base (I := I) (M := M) x)
+          (MetricUnitTangent.vec (I := I) (M := M) x)
+          (MetricUnitTangent.vec (I := I) (M := M) x)
+        exact (g (Set.projIcc a c hac t).1).pos _ _ hxvec
+      simp only [Q, smul_apply, ContinuousLinearMap.mul_apply',
+        smul_eq_mul]
+      exact mul_pos hpos (mul_self_pos.mpr hv)
+    have hQc : Continuous (fun p : ℝ × X => Q p.1 p.2) := by
+      have hproj : Continuous (fun p : ℝ × X => (Set.projIcc a c hac p.1, p.2)) :=
+        ((continuous_projIcc (a := a) (b := c) (h := hac)).comp continuous_fst).prodMk
+          continuous_snd
+      exact (hcref.comp hproj).smul continuous_const
+    obtain ⟨Λ, hΛ, hbound⟩ :=
+      _root_.DifferentialGeometry.Geometry.Metric.exists_uniform_metricEquiv_on_compact
+        (X := X) (E := ℝ) W Q hW hWc hQpos hQc (a := a) (c := c)
+    refine ⟨Λ, hΛ, ?_⟩
+    intro t ht x v
+    by_cases hv : v = 0
+    · subst v
+      have h0a : (g a).inner x (0 : TangentSpace I x) 0 = 0 := by
+        rw [((g a).inner x).map_zero, zero_apply]
+      have h0t : (g t).inner x (0 : TangentSpace I x) 0 = 0 := by
+        rw [((g t).inner x).map_zero, zero_apply]
+      rw [h0a, h0t, mul_zero, mul_zero]
+      exact ⟨le_refl 0, le_refl 0⟩
+    let s : ℝ := Real.sqrt ((g a).inner x v v)
+    have hspos : 0 < s := Real.sqrt_pos.mpr ((g a).pos x v hv)
+    have hss : s * s = (g a).inner x v v := Real.mul_self_sqrt ((g a).pos x v hv).le
+    let u : X := ⟨⟨x, s⁻¹ • v⟩, by
+      change (g a).inner x (s⁻¹ • v) (s⁻¹ • v) = 1
+      rw [metric_smul2 (I := I) (M := M) (g a)]
+      rw [← hss]
+      field_simp [hspos.ne']⟩
+    have hQval : Q t u s s = (g t).inner x v v := by
+      simp only [Q, Set.projIcc_of_mem (h := hac) ht, smul_apply,
+        ContinuousLinearMap.mul_apply', smul_eq_mul, metricUnitTimeSlabRefQuad]
+      change (g t).inner x (s⁻¹ • v) (s⁻¹ • v) * (s * s) = (g t).inner x v v
+      rw [metric_smul2 (I := I) (M := M) (g t)]
+      field_simp [hspos.ne']
+    have hWval : W u s s = s * s := by
+      simp only [W, ContinuousLinearMap.mul_apply']
+    obtain ⟨hlo, hhi⟩ := hbound t ht u s
+    rw [hQval, hWval, hss] at hlo hhi
+    exact ⟨hlo, hhi⟩
+  · exact ⟨1, le_rfl, fun t ht => absurd (le_trans ht.1 ht.2) hac⟩
 
 omit [NeZero (Module.finrank ℝ E)]
   [CompactSpace M] in

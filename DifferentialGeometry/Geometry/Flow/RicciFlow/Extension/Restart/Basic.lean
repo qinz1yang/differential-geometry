@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Bootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.GaugeRemoval
@@ -353,43 +354,40 @@ theorem metricEquiv_of_ricBound
       rw [((g_fam s).inner x).map_zero, zero_apply]
     rw [h0α, h0s, mul_zero, mul_zero]
     exact ⟨le_refl 0, le_refl 0⟩
-  have hpos : ∀ t : ℝ, 0 < (g_fam t).inner x v v := fun t => (g_fam t).pos x v hv
-  have hs_lt : s < omega := hs.2
-  have hα_le_s : α ≤ s := hs.1
-  have hsub : Set.Icc α s ⊆ Set.Ico α omega := fun y hy => ⟨hy.1, lt_of_le_of_lt hy.2 hs_lt⟩
-  have hderiv : ∀ y ∈ Set.Icc α s,
-      HasDerivWithinAt (fun t : ℝ => Real.log ((g_fam t).inner x v v))
-        ((-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v / (g_fam y).inner x v v)
-        (Set.Icc α s) y := by
-    intro y hy
-    have hd : HasDerivWithinAt (fun t : ℝ => (g_fam t).inner x v v)
-        ((-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v) (Set.Ici α) y := hpde y (hsub hy) x v v
-    exact (hd.mono fun z hz => hz.1).log (ne_of_gt (hpos y))
-  have hbound : ∀ y ∈ Set.Icc α s,
-      ‖(-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v / (g_fam y).inner x v v‖ ≤ 2 * K := by
-    intro y hy
-    have hfy : 0 < (g_fam y).inner x v v := hpos y
-    have hric_y := hric y (hsub hy) x v
-    rw [Real.norm_eq_abs, abs_div, abs_of_pos hfy, div_le_iff₀ hfy]
-    have habs2 : |(-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v|
-        = 2 * |ricciTensor (I := I) (g_fam y) x v v| := by rw [abs_mul]; norm_num
-    rw [habs2]
-    nlinarith [hric_y]
-  have hmvt := (convex_Icc α s).norm_image_sub_le_of_norm_hasDerivWithin_le
-    hderiv hbound (Set.left_mem_Icc.mpr hα_le_s) (Set.right_mem_Icc.mpr hα_le_s)
-  have hlogdiff : |Real.log ((g_fam s).inner x v v) - Real.log ((g_fam α).inner x v v)|
-      ≤ 2 * K * (s - α) := by
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ s - α by linarith)]
-      at hmvt
-    exact hmvt
-  obtain ⟨hlo, hhi⟩ := exp_bounds_of_abs_log_sub_le (hpos α) (hpos s) hlogdiff
-  have hfα_nn : 0 ≤ (g_fam α).inner x v v := (hpos α).le
+  have hpos : ∀ t ∈ Set.Icc α s, 0 < (g_fam t).inner x v v :=
+    fun t _ => (g_fam t).pos x v hv
+  have hcont : ContinuousOn (fun t : ℝ => (g_fam t).inner x v v) (Set.Icc α s) := by
+    intro t ht
+    exact ((hpde t ⟨ht.1, lt_of_le_of_lt ht.2 hs.2⟩ x v v).continuousWithinAt).mono
+      Set.Icc_subset_Ici_self
+  have hderiv : ∀ t ∈ Set.Ioo α s,
+      HasDerivAt (fun t : ℝ => (g_fam t).inner x v v)
+        ((-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v) t := by
+    intro t ht
+    exact (hpde t ⟨ht.1.le, lt_trans ht.2 hs.2⟩ x v v).hasDerivAt
+      (Ici_mem_nhds ht.1)
+  have hbound : ∀ t ∈ Set.Ioo α s,
+      |(-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v| ≤
+        (2 * K) * (g_fam t).inner x v v := by
+    intro t ht
+    have hric_t := hric t ⟨ht.1.le, lt_trans ht.2 hs.2⟩ x v
+    have hfy : 0 < (g_fam t).inner x v v := (g_fam t).pos x v hv
+    have habs : |(-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v|
+        = 2 * |ricciTensor (I := I) (g_fam t) x v v| := by rw [abs_mul]; norm_num
+    rw [habs]
+    nlinarith [hric_t, hfy.le]
+  obtain ⟨hlo, hhi⟩ :=
+    DifferentialGeometry.Analysis.ODE.exp_neg_mul_le_of_abs_deriv_le_mul
+      (u := fun t : ℝ => (g_fam t).inner x v v)
+      (u' := fun t : ℝ => (-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v)
+      hs.1 (mul_nonneg (by norm_num) hK) hpos hcont hderiv hbound
+      (Set.right_mem_Icc.mpr hs.1)
+  have hfα_nn : 0 ≤ (g_fam α).inner x v v := (hpos α (Set.left_mem_Icc.mpr hs.1)).le
   have hle_exp : 2 * K * (s - α) ≤ 2 * K * (omega - α) :=
-    mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (by norm_num) hK)
+    mul_le_mul_of_nonneg_left (by linarith [hs.2]) (mul_nonneg (by norm_num) hK)
   refine ⟨?_, ?_⟩
   · rw [← Real.exp_neg]
-    exact le_trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hle_exp)) hfα_nn)
-      hlo
+    exact le_trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hle_exp)) hfα_nn) hlo
   · exact le_trans hhi (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hle_exp) hfα_nn)
 
 end DifferentialGeometry.RicciFlow

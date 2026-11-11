@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
@@ -100,7 +101,7 @@ def MetricComparisonOn.staticRescale
       rw [tensor02CovDerivNormWith_smul_scaleMetric, abs_of_pos hc]
       exact mul_le_mul_of_nonneg_left (C.close a 0 (by simpa using ha) t ht y hy)
         (mul_nonneg (Real.sqrt_nonneg _) hc.le)
-    exact ((DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_add_le a _ _ _ _ y).trans
+    exact ((DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le a _ _ _ _ y).trans
       (add_le_add herr hmetric)).trans (hweight a ha)
   let jet := fun b (_s : ℝ) => if b = 0 then A else 0
   refine {

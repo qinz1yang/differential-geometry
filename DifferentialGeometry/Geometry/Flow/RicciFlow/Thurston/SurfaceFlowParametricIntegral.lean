@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral
 public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
@@ -53,38 +54,6 @@ theorem contMDiffAt_prod_of_chart {F : ℝ → M → ℝ} {t₀ : ℝ} {x₀ : M
   filter_upwards [hsrc] with p hp
   simp only [Function.comp_apply, (extChartAt I x₀).left_inv hp]
 
-theorem contDiffOn_intervalIntegral_param {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) {U : Set V} (hU : IsOpen U) {G : ℝ × V → ℝ}
-    (hG : ContDiffOn ℝ ∞ G (Ioo a b ×ˢ U)) :
-    ContDiffOn ℝ ∞ (fun p : ℝ × V => ∫ s in t₀..p.1, G (s, p.2)) (Ioo a b ×ˢ U) := by
-  let φ : (ℝ × V) × ℝ → ℝ × V := fun q => ((q.1.1 - t₀) * q.2 + t₀, q.1.2)
-  have hφ : ContDiff ℝ ∞ φ :=
-    (((contDiff_fst.fst.sub contDiff_const).mul contDiff_snd).add contDiff_const).prodMk
-      contDiff_fst.snd
-  have hΩ : IsOpen (φ ⁻¹' (Ioo a b ×ˢ U)) := (isOpen_Ioo.prod hU).preimage hφ.continuous
-  have hsub : (Ioo a b ×ˢ U) ×ˢ Icc (0 : ℝ) 1 ⊆ φ ⁻¹' (Ioo a b ×ˢ U) := by
-    rintro ⟨⟨t, y⟩, u⟩ ⟨⟨ht, hy⟩, hu⟩
-    refine ⟨?_, hy⟩
-    have he : (t - t₀) * u + t₀ = (1 - u) * t₀ + u * t := by ring
-    change (t - t₀) * u + t₀ ∈ Ioo a b
-    rw [he]
-    exact (convex_Ioo a b) h0 ht (by linarith [hu.2]) hu.1 (by ring)
-  have hf : ContDiffOn ℝ ∞ (G ∘ φ) (φ ⁻¹' (Ioo a b ×ˢ U)) :=
-    hG.comp hφ.contDiffOn (fun _ hq => hq)
-  have hint := contDiffOn_integral_subtype_of_isCompact (⊤ : ℕ∞) isCompact_Icc
-    (volume : Measure unitInterval) (isOpen_Ioo.prod hU) hΩ hsub hf
-  have hmul := (contDiffOn_fst.sub (contDiffOn_const (c := t₀))).mul hint
-  refine hmul.congr ?_
-  rintro ⟨t, y⟩ -
-  have hsub' := intervalIntegral.smul_integral_comp_mul_add (a := 0) (b := 1)
-    (fun s => G (s, y)) (t - t₀) t₀
-  simp only [mul_zero, zero_add, mul_one, sub_add_cancel, smul_eq_mul] at hsub'
-  change (∫ s in t₀..t, G (s, y)) = (t - t₀) * ∫ u : unitInterval, G ((t - t₀) * u + t₀, y)
-  rw [← hsub', intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc,
-    unitInterval.volume_def]
-  congr 1
-  exact (integral_subtype_comap measurableSet_Icc (fun u => G ((t - t₀) * u + t₀, y))).symm
-
 omit [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] in
 theorem contMDiffOn_intervalIntegral_time {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) (G : ℝ → M → ℝ)
     (hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => G q.1 q.2)
@@ -95,7 +64,8 @@ theorem contMDiffOn_intervalIntegral_time {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a 
   refine ContMDiffAt.contMDiffWithinAt ?_
   apply contMDiffAt_prod_of_chart (F := fun t x => ∫ s in t₀..t, G s x)
   have hc := scalarOnE_contDiffOn_prod (I := I) x hG
-  have hi := contDiffOn_intervalIntegral_param h0 (isOpen_extChartAt_target (I := I) x) hc
+  have hi := DifferentialGeometry.Analysis.Calculus.contDiffOn_intervalIntegral_param h0
+    (isOpen_extChartAt_target (I := I) x) hc
   exact hi.contDiffAt ((isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) x)).mem_nhds
     ⟨ht, mem_extChartAt_target (I := I) x⟩)
 
@@ -147,35 +117,6 @@ theorem surfaceFlow_contDiffOn_integral
   refine hH.congr fun t _ => ?_
   simpa only [smul_eq_mul] using
     integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul q (S.family.metric t) (G t)
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] in
-theorem eqOn_zero_of_hasDerivAt_mul {a b t₀ : ℝ} (h0 : t₀ ∈ Ioo a b) {P k : ℝ → ℝ}
-    (hk : ContinuousOn k (Ioo a b)) (hP : ∀ t ∈ Ioo a b, HasDerivAt P (k t * P t) t)
-    (hP0 : P t₀ = 0) : ∀ t ∈ Ioo a b, P t = 0 := by
-  let K : ℝ → ℝ := fun t => ∫ s in t₀..t, k s
-  have hK : ∀ t ∈ Ioo a b, HasDerivAt K (k t) t := by
-    intro t ht
-    have hsub : uIcc t₀ t ⊆ Ioo a b := (ordConnected_Ioo).uIcc_subset h0 ht
-    exact intervalIntegral.integral_hasDerivAt_right ((hk.mono hsub).intervalIntegrable)
-      (hk.stronglyMeasurableAtFilter isOpen_Ioo t ht) (hk.continuousAt (isOpen_Ioo.mem_nhds ht))
-  let Q : ℝ → ℝ := fun t => P t * Real.exp (-K t)
-  have hQ : ∀ t ∈ Ioo a b, HasDerivAt Q 0 t := by
-    intro t ht
-    have he := ((hK t ht).neg).exp
-    have h := (hP t ht).mul he
-    refine h.congr_deriv ?_
-    ring
-  intro t ht
-  have hQt : Q t = Q t₀ := isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
-    (fun t ht => (hQ t ht).differentiableAt.differentiableWithinAt)
-    (fun t ht => (hQ t ht).deriv) ht h0
-  have hQ0 : Q t₀ = 0 := by simp only [Q, hP0, zero_mul]
-  have hpos : 0 < Real.exp (-K t) := Real.exp_pos _
-  have hzero : P t * Real.exp (-K t) = 0 := hQt.trans hQ0
-  rcases mul_eq_zero.mp hzero with h | h
-  · exact h
-  · exact absurd h hpos.ne'
 
 end DifferentialGeometry.Geometry
 

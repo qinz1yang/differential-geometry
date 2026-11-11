@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
@@ -32,32 +33,6 @@ theorem derivWithin_add_of_eq {f₁ f₂ : ℝ → ℝ} {T : Set ℝ} {s d₁ d�
   · have e0 : ∀ f : ℝ → ℝ, derivWithin f T s = 0 := fun f =>
       derivWithin_zero_of_not_uniqueDiffWithinAt (f := f) hu
     rw [e0, ← h₁, ← h₂, e0, e0, add_zero]
-section TensorAlgebra
-
-variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-  [FiniteDimensional ℝ E'] [CompleteSpace E']
-  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
-  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
-
-theorem tensor02CovDeriv_add
-    (A B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
-    (gRef : SmoothRiemannianMetric J N) (a : ℕ) :
-    tensor02CovDeriv (I := J) (A + B) gRef a =
-      tensor02CovDeriv (I := J) A gRef a + tensor02CovDeriv (I := J) B gRef a := by
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_add]
-
-theorem tensor02CovDerivNormWith_add_le (a : ℕ)
-    (A B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
-    (cov nrm : SmoothRiemannianMetric J N) (y : N) :
-    tensor02CovDerivNormWith (I := J) a (A + B) cov nrm y ≤
-      tensor02CovDerivNormWith (I := J) a A cov nrm y +
-        tensor02CovDerivNormWith (I := J) a B cov nrm y := by
-  unfold tensor02CovDerivNormWith
-  rw [tensor02CovDeriv_add (J := J) A B cov a]
-  exact _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le (I := J) nrm y (a + 2)
-    (tensor02CovDeriv (I := J) A cov a y) (tensor02CovDeriv (I := J) B cov a y)
-
-end TensorAlgebra
 section Restriction
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -227,12 +202,12 @@ def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
         c₁.pullback s y w + T.tower 0 s y w - (h s).inner y (w 0) (w 1)
       rw [c₁.jet_zero s y w]
       ring
-    · refine le_trans (tensor02CovDerivNormWith_add_le (J := J) 0 (c₁.jet 0 s)
+    · refine le_trans (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le (J := J) 0 (c₁.jet 0 s)
         (T.tower 0 s) (h s) (h s) y) ?_
       exact add_le_add (c₁.close 0 0 (by simp) s hs y hy) (T.close 0 0 (by simp) s hs y hy)
   close := by
     intro a b hab s hs y hy
-    refine le_trans (tensor02CovDerivNormWith_add_le (J := J) a (c₁.jet b s)
+    refine le_trans (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le (J := J) a (c₁.jet b s)
       (T.tower b s) (h s) (h s) y) ?_
     exact add_le_add (c₁.close a b hab s hs y hy) (T.close a b hab s hs y hy)
 
