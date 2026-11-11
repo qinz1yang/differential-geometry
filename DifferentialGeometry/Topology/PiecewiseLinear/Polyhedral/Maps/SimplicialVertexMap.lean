@@ -21,21 +21,15 @@ def geometricSimplicialVertexMap (L : SimplicialComplex ℝ E) (T : SimplicialCo
     change {f x.val} ∈ T.faces
     simpa using hmap {x.val} x.property⟩
 
-theorem geometricSimplicialVertexMap_image_val
-    (L : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F)
-    (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces) (s : Finset L.vertices) :
-    (s.image (geometricSimplicialVertexMap L T f hmap)).image Subtype.val =
-      (s.image Subtype.val).image f := by
-  rw [Finset.image_image, Finset.image_image]
-  rfl
-
 theorem geometricSimplicialVertexMap_face
     (L : SimplicialComplex ℝ E) (T : SimplicialComplex ℝ F)
     (f : E → F) (hmap : ∀ s ∈ L.faces, s.image f ∈ T.faces)
     {s : Finset L.vertices} (hs : s ∈ (abstractVertexComplex L).faces) :
     s.image (geometricSimplicialVertexMap L T f hmap) ∈ (abstractVertexComplex T).faces := by
   change (s.image (geometricSimplicialVertexMap L T f hmap)).image Subtype.val ∈ T.faces
-  rw [geometricSimplicialVertexMap_image_val]
+  rw [Finset.image_comm (f := (Subtype.val : T.vertices → F))
+    (g := geometricSimplicialVertexMap L T f hmap) (f' := (Subtype.val : L.vertices → E))
+    (g' := f) (by intro a; rfl)]
   exact hmap (s.image Subtype.val) hs
 
 theorem geometricSimplicialVertexMap_image_complex
@@ -56,7 +50,9 @@ theorem geometricSimplicialVertexMap_image_complex
     refine ⟨s, hs, ?_⟩
     change s.image (geometricSimplicialVertexMap L T f hmap) = t
     apply Finset.image_injective Subtype.val_injective
-    rw [geometricSimplicialVertexMap_image_val]
+    rw [Finset.image_comm (f := (Subtype.val : T.vertices → F))
+      (g := geometricSimplicialVertexMap L T f hmap) (f' := (Subtype.val : L.vertices → E))
+      (g' := f) (by intro a; rfl)]
     change s.image Subtype.val = u at hsu
     rw [hsu, hut]
 
