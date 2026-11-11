@@ -603,11 +603,11 @@ theorem chain_limit_metric_eq_pullback
   have hFv :
       mfderiv I I (metricSourceTargetDiffeomorph (I := I) Φ k) x v =
         mfderiv I I (Φ.map k) z v := by
-    convert! metric_source_target_diffeomorph_mfderiv (I := I) Φ k x v using 1
+    exact metric_source_target_diffeomorph_mfderiv (I := I) Φ k x v
   have hFw :
       mfderiv I I (metricSourceTargetDiffeomorph (I := I) Φ k) x w =
         mfderiv I I (Φ.map k) z w := by
-    convert! metric_source_target_diffeomorph_mfderiv (I := I) Φ k x w using 1
+    exact metric_source_target_diffeomorph_mfderiv (I := I) Φ k x w
   rw [hFv, hFw]
   have hxSource : z ∈ (S.inclPartialDiffeo k).source := by
     change z ∈ Set.range (S.toSeqSystem.incl k)
