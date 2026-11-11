@@ -94,12 +94,13 @@ private theorem hasDerivAt_realization
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))
-  have h := AddCircle.hasDerivAt_scalarH1PiToContinuous g (L (w t)) x
-  have hlo : (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let low : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num)) :
-        PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
-          PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (L (w t)) = u.toFun t := by
+        (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num))
+  have h := AddCircle.hasDerivAt_scalarH1PiToContinuous g (L (w t)) x
+  have hlo : low (L (w t)) = u.toFun t := by
     rw [← hproducer t ht]
     apply PiLp.ext
     intro i
@@ -250,13 +251,12 @@ theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_firstJet
             ((maximalRegularityDuhamelVectorMap hT u₀ F).toFun p.time)
             (x : AddCircle (1 : ℝ))) p.space))
         (parabolicCylinder (Icc 0 T) (Icc 0 1)) := by
-  let u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T :=
-    maximalRegularityDuhamelVectorMap hT u₀ F
+  let u := maximalRegularityDuhamelVectorMap hT u₀ F
   obtain ⟨w, hw, hlo, hhi, _⟩ :=
     maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivative
       (ι := ι) g hT u₀ F
-  exact ⟨w, hw, hlo, hhi,
-    fun t ht x => hasDerivAt_realization (ι := ι) g u w hlo ht x,
-    exists_holderOnWith_firstJet_of_timeH1 (ι := ι) g u w hw hlo⟩
+  refine ⟨w, hw, hlo, hhi, ?_, ?_⟩
+  · exact fun t ht x => hasDerivAt_realization (ι := ι) g u w hlo ht x
+  · exact exists_holderOnWith_firstJet_of_timeH1 (ι := ι) g u w hw hlo
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

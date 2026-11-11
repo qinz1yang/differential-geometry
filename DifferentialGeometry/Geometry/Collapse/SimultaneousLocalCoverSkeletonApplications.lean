@@ -73,6 +73,6 @@ theorem eventually_nonzero_families_cover_with_multiplicity (hdim : Module.finra
   obtain ⟨ρ, hρpos, -, -, -, -, -, -, -, -, -, J, hJfin, -, -, -, hJmult, Js, Je, hJsfin, -, -, -,
     hJsmult, hJefin, -, -, -, -, hJemult, hcov, -⟩ := hi
   refine ⟨ρ, hρpos, J, Js, Je, hJfin, hJsfin, hJefin, hcov, fun x => ?_⟩
-  linarith [hJmult x, hJsmult x, hJemult x]
+  linarith only [hJmult x, hJsmult x, hJemult x]
 
 end DifferentialGeometry.Geometry.Collapse
