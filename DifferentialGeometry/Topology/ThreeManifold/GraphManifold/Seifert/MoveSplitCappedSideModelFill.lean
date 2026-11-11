@@ -142,22 +142,22 @@ theorem levelArc_mem (l : Fin 3) (t : Bool) {Y : ℝ} (hY : |Y| ≤ vRadius l 0)
   have hR := two_le_vRadius l (le_refl 0) (by norm_num)
   have hY2 : Y ^ 2 ≤ vRadius l 0 ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg Y) hY 2
-  have hs := Real.sq_sqrt (show 0 ≤ vRadius l 0 ^ 2 - Y ^ 2 by linarith)
+  have hs := Real.sq_sqrt (sub_nonneg.mpr hY2)
   refine ⟨?_, ?_⟩
   · have e : ‖levelArc l t Y‖ ^ 2 = vRadius l 0 ^ 2 := by
       rw [Complex.sq_norm, Complex.normSq_apply, levelArc_re, levelArc_im]
       have := sgnR_mul_self t
-      nlinarith
-    have := (pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero).mp e
-    linarith
+      nlinarith only [this, hs, hY2]
+    have hle : 0 ≤ vRadius l 0 := le_trans (by norm_num : (0 : ℝ) ≤ 2) hR
+    have hnorm := (pow_left_inj₀ (norm_nonneg _) hle two_ne_zero).mp e
+    linarith only [hnorm]
   · rw [stripLevel_eq, levelArc_re, levelArc_im]
     have hW := stripWidth_pos Y
     have hden : 0 < tubeSlope * stripWidth Y := mul_pos (by norm_num [tubeSlope]) hW
     have key :
         sgnR t * (stripCenter l * stripBump Y) - Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) ≤ 0 := by
       by_cases h1 : 1 ≤ |Y|
-      · rw [stripBump_of_one_le h1]
-        simp only [mul_zero, zero_sub, neg_nonpos]
+      · simp only [stripBump_of_one_le h1, mul_zero, zero_sub, neg_nonpos]
         exact Real.sqrt_nonneg _
       · push Not at h1
         have hc := abs_stripCenter_le l
@@ -166,25 +166,25 @@ theorem levelArc_mem (l : Fin 3) (t : Bool) {Y : ℝ} (hY : |Y| ≤ vRadius l 0)
         have hcb : sgnR t * (stripCenter l * stripBump Y) ≤ 1 / 4 := by
           have : |sgnR t * (stripCenter l * stripBump Y)| ≤ 1 / 4 := by
             rw [SplitCharts.abs_sgnR_mul, abs_mul, abs_of_nonneg hB0]
-            nlinarith [abs_nonneg (stripCenter l)]
+            nlinarith only [hc, hB0, hB1, abs_nonneg (stripCenter l)]
           exact (abs_le.mp this).2
-        have hY1 : Y ^ 2 < 1 := by rw [← sq_abs]; nlinarith [abs_nonneg Y]
+        have hY1 : Y ^ 2 < 1 := by rw [← sq_abs]; nlinarith only [h1, abs_nonneg Y]
         have hsq : 1 / 4 ≤ Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) := by
           rw [show (1 / 4 : ℝ) = Real.sqrt ((1 / 4) ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
-          exact Real.sqrt_le_sqrt (by nlinarith)
-        linarith
+          exact Real.sqrt_le_sqrt (by nlinarith only [hR, hY1])
+        linarith only [hcb, hsq]
     rw [← mul_div_assoc, div_lt_iff₀ hden]
     have := sgnR_mul_self t
     have e : sgnR t * (stripCenter l * stripBump Y - sgnR t * Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2)) =
         sgnR t * (stripCenter l * stripBump Y) - Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2) := by
       linear_combination (-Real.sqrt (vRadius l 0 ^ 2 - Y ^ 2)) * this
     rw [e]
-    linarith
+    linarith only [key, hden]
 
 theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelDisc l t) := by
-  set R := vRadius l 0 with hRdef
+  let R := vRadius l 0
   have hR := two_le_vRadius l (le_refl 0) (by norm_num)
-  set Γ := levelArc l t '' Icc (-R) R with hΓ
+  let Γ := levelArc l t '' Icc (-R) R
   have hcont : Continuous (levelArc l t) := by
     unfold levelArc
     fun_prop
@@ -192,7 +192,7 @@ theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelD
   have hΓs : Γ ⊆ levelDisc l t := by
     rintro _ ⟨Y, hY, rfl⟩
     exact levelArc_mem l t (abs_le.mpr ⟨hY.1, hY.2⟩)
-  have h0 : levelArc l t 0 ∈ levelDisc l t := levelArc_mem l t (by rw [abs_zero]; linarith)
+  have h0 : levelArc l t 0 ∈ levelDisc l t := levelArc_mem l t (by rw [abs_zero]; linarith only [hR])
   refine isPreconnected_of_forall (levelArc l t 0) fun w hw => ?_
   have hY : |w.im| ≤ R := (Complex.abs_im_le_norm w).trans hw.1
   set w' := levelArc l t w.im with hw'
@@ -206,7 +206,7 @@ theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelD
         _ ≤ a * R + c * R := by
             have := hw'm.1
             have := hw.1
-            nlinarith
+            nlinarith only [hw'm.1, hw.1, ha, hc, hac]
         _ = R := by rw [← add_mul, hac, one_mul]
     · rw [stripLevel_affine l (by rw [hw', levelArc_im]) hac]
       have hx : sgnR t * stripLevel l w < 2 := hw.2
@@ -218,9 +218,9 @@ theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelD
       · rw [← h0] at hac ⊢
         rw [zero_add] at hac
         rw [hac]
-        linarith
-      · nlinarith [mul_lt_mul_of_pos_left hx hpos, mul_le_mul_of_nonneg_left hy.le hc]
-  refine ⟨segment ℝ w w' ∪ Γ, union_subset hseg hΓs, Or.inr ⟨0, ⟨by linarith, by linarith⟩, rfl⟩,
+        linarith only [hy]
+      · nlinarith only [hx, hy, hpos, hc, hac]
+  refine ⟨segment ℝ w w' ∪ Γ, union_subset hseg hΓs, Or.inr ⟨0, ⟨by linarith only [hR], by linarith only [hR]⟩, rfl⟩,
     Or.inl (left_mem_segment ℝ w w'), ?_⟩
   exact (convex_segment w w').isPreconnected.union w' (right_mem_segment ℝ w w')
     ⟨w.im, ⟨(abs_le.mp hY).1, (abs_le.mp hY).2⟩, rfl⟩ hΓc
@@ -228,14 +228,14 @@ theorem isPreconnected_levelDisc (l : Fin 3) (t : Bool) : IsPreconnected (levelD
 theorem isPreconnected_levelPoints (l : Fin 3) (t : Bool) :
     IsPreconnected {p : Circle × ℝ | p.2 ∈ Icc (0 : ℝ) 3 ∧
       sgnR t * stripLevel l ((sideData l t).point p) < 2} := by
-  set K : Set (Circle × ℝ) := univ ×ˢ Icc (0 : ℝ) 3 with hK
+  let K : Set (Circle × ℝ) := univ ×ˢ Icc (0 : ℝ) 3
   have hKc : IsCompact K := isCompact_univ.prod isCompact_Icc
   have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
   let P : K → ℂ := fun k => (sideData l t).point k.val
   have hPc : Continuous P := (sideData l t).continuousOn_point.domRestrict
   have hPi : Injective P := fun k k' he => Subtype.ext ((sideData l t).point_injOn k.2 k'.2 he)
   have hemb : Topology.IsClosedEmbedding P := hPc.isClosedEmbedding hPi
-  set S' : Set K := {k | sgnR t * stripLevel l (P k) < 2} with hS'
+  let S' : Set K := {k | sgnR t * stripLevel l (P k) < 2}
   have h0 : (sideData l t).famC 0 = 0 := (sideData l t).famC_of_le (by norm_num)
   have hr0 : (sideData l t).famR 0 = vRadius l 0 := by
     rw [(sideData l t).famR_of_le (by norm_num), mul_zero]
@@ -307,7 +307,7 @@ theorem isOpen_fakeSet (t : Bool) : IsOpen (E.fakeSet h t) := by
     (isOpen_lt continuous_id continuous_const)
 
 theorem isPreconnected_fakeSet (t : Bool) : IsPreconnected (E.fakeSet h t) := by
-  set l := E.hostSide h
+  let l := E.hostSide h
   have hS := isPreconnected_levelPoints l t
   have himg : (fun x : Circle × (Circle × ℝ) => ((x.2.2 : ℝ) • (x.1 : ℂ), x.2.1)) ''
       (univ ×ˢ {p : Circle × ℝ | p.2 ∈ Icc (0 : ℝ) 3 ∧
@@ -348,8 +348,8 @@ theorem exists_capFill (t : Bool) :
       ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ shellSet ∧
         ∀ x ∈ V, G x = E.shellMap h hlin t x := by
   obtain ⟨F, hFs, hF⟩ := E.exists_shellPD h hlin t
-  set D := E.fakeSet h t with hD
-  set U := torusPD '' D with hU
+  let D := E.fakeSet h t
+  let U := torusPD '' D
   have hDsrc : D ⊆ torusPD.source := fun q hq => show ‖q.1‖ < 4 by linarith [hq.1]
   have hUo : IsOpen U := torusPD.toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (E.isOpen_fakeSet h t) hDsrc
@@ -357,7 +357,7 @@ theorem exists_capFill (t : Bool) :
     (by rintro _ ⟨q, hq, rfl⟩; exact mem_closedBall_zero_iff.mpr (norm_torusPD_le hq.1.le))
   have hUc : IsPreconnected U := (E.isPreconnected_fakeSet h t).image _
     (torusPD.toOpenPartialHomeomorph.continuousOn.mono hDsrc)
-  set Dc : Set (ℂ × Circle) := {q | ‖q.1‖ ≤ 3 ∧ sgnR t * E.sideLevel h t q ≤ 2} with hDc
+  let Dc : Set (ℂ × Circle) := {q | ‖q.1‖ ≤ 3 ∧ sgnR t * E.sideLevel h t q ≤ 2}
   have hDc_lt : ∀ q ∈ Dc, ‖q.1‖ < 3 := by
     intro q hq
     by_contra hc
