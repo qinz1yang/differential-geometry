@@ -363,9 +363,6 @@ def nablaTensor0SCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (A : Π b : M, Tensor0SSpace s I b) (x : M) : Tensor0SSpace s I x :=
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=(@leviCivitaConnection_contMDiffCovariantDerivative E _ _ _ H _ I M _ _ _ (by assumption) (by assumption) g)
   nablaRiemannSec (leviCivitaConnection (I := I) g)
     (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
     (fun b => X b) (fun b => Y b) (fun b => Z b) A x
