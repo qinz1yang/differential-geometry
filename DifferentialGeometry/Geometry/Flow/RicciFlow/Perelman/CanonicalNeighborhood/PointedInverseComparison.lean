@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticRescalingComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
 
 @[expose] public section
 

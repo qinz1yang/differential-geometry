@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SlidingRegularWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCarrierBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.CarrierComparison
 public import DifferentialGeometry.Geometry.Metric.TerminalLocalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 

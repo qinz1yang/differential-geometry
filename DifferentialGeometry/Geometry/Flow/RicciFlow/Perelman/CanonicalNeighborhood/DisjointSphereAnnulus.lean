@@ -3,15 +3,15 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.Powerset
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import Mathlib.Topology.Order.IntermediateValue
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+import all DifferentialGeometry.Geometry.Neck.CompactDomain
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_compactDomain_of_cylinder_slab)
+open DifferentialGeometry.Geometry.Neck (exists_compactDomain_of_cylinder_slab)
 
 set_option autoImplicit false
 noncomputable section

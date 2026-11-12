@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalJetLimits
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalMetricTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TerminalJetLimits
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalTimeLipschitz
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import DifferentialGeometry.Topology.LocalHomeomorphism

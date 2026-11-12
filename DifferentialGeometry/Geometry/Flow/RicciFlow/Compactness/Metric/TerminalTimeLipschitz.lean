@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.LocalBoundsLipschitz
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCovariantBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

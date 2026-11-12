@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureTimeBounds
 
 @[expose] public section

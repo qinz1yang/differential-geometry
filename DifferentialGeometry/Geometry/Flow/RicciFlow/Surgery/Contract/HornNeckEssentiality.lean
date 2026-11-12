@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
 public import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
+public import DifferentialGeometry.Topology.Covering.CylindricalModel
 
 @[expose] public section
 

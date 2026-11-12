@@ -2,8 +2,13 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

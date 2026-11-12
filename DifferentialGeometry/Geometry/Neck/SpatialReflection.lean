@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
+public import DifferentialGeometry.Geometry.Neck.AxialReflection
+public import DifferentialGeometry.Geometry.Neck.Spatial
 
 @[expose] public section
 

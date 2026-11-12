@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCovariantBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Convergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import all Mathlib.Algebra.Group.Basic

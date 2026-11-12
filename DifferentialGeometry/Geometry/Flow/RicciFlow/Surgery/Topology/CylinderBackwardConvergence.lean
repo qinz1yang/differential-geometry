@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CylinderReset
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylinderReset
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Cylindrical
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field

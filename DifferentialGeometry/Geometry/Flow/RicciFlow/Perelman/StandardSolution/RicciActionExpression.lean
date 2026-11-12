@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
+public import DifferentialGeometry.Geometry.Metric.CovariantTimeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ResidualExpression
 public import DifferentialGeometry.Geometry.Neck.RicciActionExpression
 
 @[expose] public section

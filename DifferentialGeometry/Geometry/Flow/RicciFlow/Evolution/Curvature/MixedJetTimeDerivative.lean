@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ResidualExpression
 import all DifferentialGeometry.Geometry.Neck.ExpressionBounds
 
 @[expose] public section

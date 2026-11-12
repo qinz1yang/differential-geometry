@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Geometry.Neck.AxialReflection
 
 @[expose] public section
 
@@ -15,49 +16,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section CylinderReparametrization
-
-def cylinderAxialReflection : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
-  toPartialEquiv :=
-    { toFun := fun y : Cylinder => (y.1, -y.2)
-      invFun := fun y : Cylinder => (y.1, -y.2)
-      source := Set.univ
-      target := Set.univ
-      map_source' := fun _ _ => trivial
-      map_target' := fun _ _ => trivial
-      left_inv' := fun _ _ => by simp
-      right_inv' := fun _ _ => by simp }
-  open_source := isOpen_univ
-  open_target := isOpen_univ
-  contMDiffOn_toFun := (contMDiff_fst.prodMk (contMDiff_snd.neg)).contMDiffOn
-  contMDiffOn_invFun := (contMDiff_fst.prodMk (contMDiff_snd.neg)).contMDiffOn
-
-@[simp]
-theorem cylinderAxialReflection_apply (y : Cylinder) :
-    cylinderAxialReflection y = (y.1, -y.2) := rfl
-
-theorem cylinderAxialReflection_symm_apply (y : Cylinder) :
-    cylinderAxialReflection.symm y = (y.1, -y.2) := rfl
-
-theorem cylinderAxialReflection_axial_fderiv (z : Cylinder) :
-    fderiv ℝ (fun a : ℝ => (cylinderAxialReflection (z.1, a)).2) z.2 1 = -1 := by
-  have h : (fun a : ℝ => (cylinderAxialReflection (z.1, a)).2) = fun a : ℝ => -a := by
-    funext a
-    rw [cylinderAxialReflection_apply]
-  rw [h]
-  simp
-
-def cylinderAxialReflectionTangent (y : Cylinder) (v : TangentSpace CylinderModel y) :
-    TangentSpace CylinderModel (cylinderAxialReflection y) :=
-  (v.1, -v.2)
-
-theorem CylinderReference.inner_axialReflection (h : CylinderReference) {s : ℝ} (hs : s ≤ 0)
-    (y : Cylinder) (v w : TangentSpace CylinderModel y) :
-    (h.metric s).inner (cylinderAxialReflection y)
-        (cylinderAxialReflectionTangent y v) (cylinderAxialReflectionTangent y w) =
-      (h.metric s).inner y v w := by
-  rw [h.inner_eq s hs (cylinderAxialReflection y) _ _, h.inner_eq s hs y v w]
-  simp only [cylinderAxialReflection_apply, cylinderAxialReflectionTangent, neg_mul_neg]
-  ac_rfl
 
 def cylinderAxialShift (c : ℝ) : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
   toPartialEquiv :=

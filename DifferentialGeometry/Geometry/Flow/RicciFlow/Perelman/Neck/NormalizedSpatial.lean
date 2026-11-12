@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.CompactSide
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

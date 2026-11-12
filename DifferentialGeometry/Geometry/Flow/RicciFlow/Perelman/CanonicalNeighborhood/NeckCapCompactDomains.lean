@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+public import DifferentialGeometry.Geometry.Neck.CompactDomain
 
 @[expose] public section
 
@@ -13,51 +13,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-
-private theorem exists_compactDomain_of_cylinder_slab
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
-    (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
-    (hsrc : univ ×ˢ Icc a b ⊆ F.source) :
-    ∃ K : CompactDomain M, K.carrier = F '' (univ ×ˢ Icc a b) := by
-  let U : Set Cylinder := univ ×ˢ Ioo a b
-  let B : Set Cylinder := univ ×ˢ Icc a b
-  have hUc : closure U = B := by
-    rw [closure_prod_eq, closure_univ, closure_Ioo hab.ne]
-  have hUB : U ⊆ B := prod_mono subset_rfl Ioo_subset_Icc_self
-  have hBc : IsCompact B := isCompact_univ.prod isCompact_Icc
-  have hFc : IsCompact (F '' B) :=
-    hBc.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hsrc)
-  let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-      (0 : EuclideanSpace ℝ (Fin 3)) zero_le_one)
-  have hconnected : IsConnected B := isConnected_univ.prod
-    ((convex_Icc a b).isConnected ⟨a, le_rfl, hab.le⟩)
-  have hregular : closure (interior (F '' B)) = F '' B := by
-    apply subset_antisymm
-    · exact closure_minimal interior_subset hFc.isClosed
-    · have hFUopen : IsOpen (F '' U) := DifferentialGeometry.image_opens_isOpen F
-        (U := ⟨U, isOpen_univ.prod isOpen_Ioo⟩) (hUB.trans hsrc)
-      have hFUi : F '' U ⊆ interior (F '' B) :=
-        interior_maximal (image_mono hUB) hFUopen
-      have hcont : ContinuousOn F (closure U) := by
-        rw [hUc]
-        exact F.contMDiffOn_toFun.continuousOn.mono hsrc
-      have hh : F '' closure U ⊆ closure (F '' U) := hcont.image_closure
-      rw [hUc] at hh
-      exact hh.trans (closure_mono hFUi)
-  refine ⟨{ carrier := F '' B
-            compact := hFc
-            connected := hconnected.image F (F.contMDiffOn_toFun.continuousOn.mono hsrc)
-            regular_closed := hregular
-            boundary_chart := ?_ }, rfl⟩
-  intro x hx
-  have hf : frontier (F '' B) = F '' (univ ×ˢ ({a, b} : Set ℝ)) :=
-    frontier_image_univ_prod_Icc hab.le F hsrc hFc.isClosed
-  rw [hf] at hx
-  obtain ⟨⟨p, z⟩, hz, rfl⟩ := hx
-  rcases (show z = a ∨ z = b from hz.2) with rfl | rfl
-  · exact DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_lower_boundary_chart F hab hsrc p
-  · exact DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_upper_boundary_chart F hab hsrc p
 
 universe u
 
@@ -73,7 +28,7 @@ theorem StrongNeck.exists_compactDomain_region (nk : StrongNeck S eps x t) :
   have hsrc : univ ×ˢ Icc (-10 : ℝ) 10 ⊆ nk.map.source := by
     intro z hz
     exact nk.domain ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
-  obtain ⟨K, hK⟩ := exists_compactDomain_of_cylinder_slab nk.map
+  obtain ⟨K, hK⟩ := DifferentialGeometry.Geometry.Neck.exists_compactDomain_of_cylinder_slab nk.map
     (by norm_num : (-10 : ℝ) < 10) hsrc
   have hU : IsOpen (nk.map '' (univ ×ˢ Ioo (-10 : ℝ) 10)) :=
     DifferentialGeometry.image_opens_isOpen nk.map
@@ -105,7 +60,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [SigmaCompactSpace M] in
 theorem LocalCap.exists_compactDomain (cap : LocalCap S eps x t U) :
     ∃ K : CompactDomain M, K.carrier = U ∧ x ∈ interior K.carrier := by
-  obtain ⟨T, hT⟩ := exists_compactDomain_of_cylinder_slab cap.tubeMap
+  obtain ⟨T, hT⟩ := DifferentialGeometry.Geometry.Neck.exists_compactDomain_of_cylinder_slab cap.tubeMap
     (by norm_num : (0 : ℝ) < 1) cap.tube_domain
   have hTtube : T.carrier = cap.tube := hT.trans cap.tube_eq
   have hU : U = cap.core.carrier ∪ T.carrier := by rw [hTtube]; exact cap.union_eq

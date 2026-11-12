@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalJointSpatialJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TerminalJointSpatialJets
 public import DifferentialGeometry.Geometry.Metric.Family.Descent
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import all Mathlib.Algebra.Group.Action.Pi

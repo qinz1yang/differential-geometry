@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
 public import DifferentialGeometry.Geometry.Neck.FrontierGraphAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 
 @[expose] public section
 

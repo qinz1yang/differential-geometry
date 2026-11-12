@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Stability
+public import DifferentialGeometry.Geometry.Neck.Stability
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

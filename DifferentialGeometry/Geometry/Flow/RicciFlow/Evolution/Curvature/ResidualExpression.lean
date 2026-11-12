@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalCurvatureEvolution
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpression
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CanonicalCurvatureEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CurvatureExpression
 public import DifferentialGeometry.Geometry.Neck.ResidualExpression
 
 @[expose] public section

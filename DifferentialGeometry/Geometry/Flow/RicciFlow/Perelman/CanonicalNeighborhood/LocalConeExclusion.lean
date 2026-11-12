@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ConeExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import all Mathlib.Algebra.CharZero.Defs

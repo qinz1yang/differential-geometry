@@ -47,7 +47,7 @@ private theorem frontier_image_univ_prod_Icc
   rw [inter_eq_right.mpr hs0, inter_eq_right.mpr ht] at h
   rw [← h, frontier_univ_prod_eq, frontier_Icc hab]
 
-private theorem exists_compactDomain_of_cylinder_slab
+theorem exists_compactDomain_of_cylinder_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
     (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞) {a b : ℝ} (hab : a < b)
     (hsrc : univ ×ˢ Icc a b ⊆ F.source) :
