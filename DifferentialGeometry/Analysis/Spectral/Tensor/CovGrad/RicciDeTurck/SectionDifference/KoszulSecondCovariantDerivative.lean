@@ -267,12 +267,10 @@ theorem covDerivConnectionDifference_eq_invGramSharp_graded
     exact (connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ Z Y b).symm
   set W : Π b : M, TangentSpace I b :=
     fun b => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ b (Y b) (Z b) with hWdef
-  have hW_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (W b)) :=
-    RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Y.contMDiff Z.contMDiff
   have hW_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (W b)) x :=
-    (hW_sm x).mdifferentiableAt (by simp)
+    (RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ Y.contMDiff Z.contMDiff x).mdifferentiableAt
+      (by simp)
   have hWsharp_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
         (inverseMetricSharpFib (I := I) g₁ b (K b))) x := by
@@ -441,9 +439,8 @@ theorem combinedTrace42Model_apply
   congr 1
   rw [sub_apply, sub_apply, add_apply, add_apply]
   rw [modelDoubleTrace_apply (E := E) 2 L D m]
-  rw [ContinuousLinearMap.comp_apply, hcongr_eq, hT03 m]
-  rw [ContinuousLinearMap.comp_apply, hswap_eq, ContinuousMultilinearMap.domDomCongr_apply,
-    ContinuousLinearMap.comp_apply, hcongr_eq, hT03 (fun i => m (Equiv.swap (0 : Fin 2) 1 i))]
+  simp only [ContinuousLinearMap.comp_apply, hcongr_eq, hT03, hswap_eq,
+    ContinuousMultilinearMap.domDomCongr_apply]
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun k _ => ?_
   have htuple : (![m (Equiv.swap (0 : Fin 2) 1 0), m (Equiv.swap (0 : Fin 2) 1 1),
@@ -556,12 +553,8 @@ theorem ricciDeTurckPrincipalCoefficientFiber_contMDiff (g₁ : SmoothRiemannian
     rw [ricciDeTurckPrincipalCoefficientFiber_toModel]
     simp only [Tensor0SBundle.Tensor0SSpace.toModel_smul, Tensor0SBundle.Tensor0SSpace.toModel_sub,
       Tensor0SBundle.Tensor0SSpace.toModel_add, cometricDoubleTraceFib_toModel,
-      Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-    rw [ricciPrincipalCoefficientDoubleTraceModel]
-    rw [smul_apply, sub_apply,
-      add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.comp_apply,
-      ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+      Tensor0SBundle.Tensor0SSpace.toModel_ofModel, ricciPrincipalCoefficientDoubleTraceModel,
+      smul_apply, sub_apply, add_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv]
     rfl
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
@@ -986,18 +979,6 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
   let DX := fun A : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ =>
     (leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x (X x)
   rw [cotangentToDual_apply, dualToCotangent_apply, ContinuousLinearMap.coe_coe]
-  change ((cotangentCov (leviCivitaConnection (I := I) g₀)).toFun θ x (X x)) ζ =
-    (1 / 2 : ℝ) *
-      (Tensor0SSpace.eval T₄ ![X x, Z x, Y x, ζ]
-        + Tensor0SSpace.eval T₄ ![X x, Y x, Z x, ζ]
-        - Tensor0SSpace.eval T₄ ![X x, ζ, Z x, Y x])
-      + (1 / 2 : ℝ) *
-        (Tensor0SSpace.eval T₃ ![DX Z, Y x, ζ]
-          + Tensor0SSpace.eval T₃ ![Z x, DX Y, ζ]
-          + Tensor0SSpace.eval T₃ ![DX Y, Z x, ζ]
-          + Tensor0SSpace.eval T₃ ![Y x, DX Z, ζ]
-          - Tensor0SSpace.eval T₃ ![ζ, DX Z, Y x]
-          - Tensor0SSpace.eval T₃ ![ζ, Z x, DX Y])
   have hθ := koszulCovGradCovecCLM_mdiffAtCotangent (I := I) (M := M) g₀ g₁ Z Y x
   let ζf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x ζ, smoothExtensionTangent_contMDiff (I := I) x ζ⟩
@@ -1050,25 +1031,20 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
         smoothExtensionTangent_contMDiff (I := I) x (DX ζf)⟩
     have hwfx : wf x = DX ζf := smoothExtensionTangent_eq (I := I) x (DX ζf)
     have h := koszulCovGradCovec_dual_apply_covGrad (I := I) (M := M) g₀ g₁ S hbil Z Y wf x
-    rw [show θ x (DX ζf) =
-        cotangentToDual (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x) (wf x) from by
-      rw [hwfx]; rfl]
-    rw [h]
-    have hcg : ∀ (A B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
-        covGradEval (I := I) (M := M) g₀ S A B wf x =
-          Tensor0SSpace.eval T₃ ![A x, B x, DX ζf] := by
-      intro A B
+    have hθeq : θ x (DX ζf) =
+        cotangentToDual (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x) (wf x) := by
+      rw [hwfx]; rfl
+    rw [hθeq, h]
+    have hcg : ∀ (A B C : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
+        covGradEval (I := I) (M := M) g₀ S A B C x =
+          Tensor0SSpace.eval T₃ ![A x, B x, C x] := by
+      intro A B C
       dsimp only [T₃]
-      rw [covGradEval, unitEvalSection_apply, hwfx]
+      rw [covGradEval, unitEvalSection_apply]
       congr 1
-    have hcg2 : covGradEval (I := I) (M := M) g₀ S wf Z Y x =
-        Tensor0SSpace.eval T₃ ![DX ζf, Z x, Y x] := by
-      dsimp only [T₃]
-      rw [covGradEval, unitEvalSection_apply, hwfx]
-      congr 1
-    rw [hcg Z Y, hcg Y Z, hcg2]
-  rw [hcov, cotangentScalar_def, hext, hθext]
-  rw [covGradEval_directionalDeriv (I := I) (M := M) g₀ S Z Y ζf x (X x),
+    rw [hcg Z Y wf, hcg Y Z wf, hcg wf Z Y, hwfx]
+  rw [hcov, cotangentScalar_def, hext, hθext,
+      covGradEval_directionalDeriv (I := I) (M := M) g₀ S Z Y ζf x (X x),
       covGradEval_directionalDeriv (I := I) (M := M) g₀ S Y Z ζf x (X x),
       covGradEval_directionalDeriv (I := I) (M := M) g₀ S ζf Z Y x (X x), hζfx]
   exact koszulSecondCovGrad_algebra _ _ _ _ _ _ _ _ _ _ _ _

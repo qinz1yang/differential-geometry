@@ -137,6 +137,6 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf
     hG₀ hΦ hΦ₀ hι hextA hut huW hconfA hharmA hmin ?_ hβ
   rw [hG₀] at hbound
   rw [hAreaEq]
-  linarith [hbound]
+  linarith only [hbound]
 
 end DifferentialGeometry.RicciFlow.LongTime

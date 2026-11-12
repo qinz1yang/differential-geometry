@@ -28,7 +28,10 @@ theorem inner_equiv_of_half (G g : SmoothRiemannianMetric (𝓡 3) X) (y : X)
     (2 : ℝ)⁻¹ * G.inner y v v ≤ g.inner y v v ∧ g.inner y v v ≤ 2 * G.inner y v v := by
   obtain ⟨hl, hu⟩ := inner_bounds_of_metricDerivNorm_le G g y h v
   have h0 := metric_inner_self_nonneg G y v
-  constructor <;> nlinarith
+  have hhalf : (1 - (1 / 2 : ℝ)) = (2 : ℝ)⁻¹ := by norm_num
+  rw [hhalf] at hl
+  refine ⟨hl, hu.trans ?_⟩
+  nlinarith only [h0]
 
 theorem sqrt_iterCov_eq_curvDerivNorm (g : SmoothRiemannianMetric (𝓡 3) X) (s : ℕ) (y : X) :
     Real.sqrt (normSq0S g y (4 + s) (iterCov g 4 (metricRm04 g) s y)) = curvDerivNorm s g y := by
@@ -123,7 +126,7 @@ theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
     have hle : rG ≤ ρ / 2 := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num : (0 : ℝ) < 2)]
       have hρ : 0 ≤ ρ := hρ.le
-      nlinarith [Real.one_le_sqrt.mpr (by norm_num : (1 : ℝ) ≤ 2)]
+      nlinarith only [hρ, Real.one_le_sqrt.mpr (by norm_num : (1 : ℝ) ≤ 2)]
     calc
       riemannianEDistOf H.metric H.basepoint (y : H.Carrier)
           ≤ riemannianEDistOf H.metric H.basepoint (x : H.Carrier) +
@@ -141,10 +144,9 @@ theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
     (G := H.metric.restrictOpen (ballU H R)) (x := x) (r := rG)
     (c := 2) (by norm_num) hcomp hK
   have hrad : rG / Real.sqrt 2 = ρ / 4 := by
-    have hsqrt : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt2
     dsimp only [rG]
-    field_simp [hsqrt]
-    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+    rw [div_div, mul_assoc, Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+    norm_num
   simpa only [riemannianClosedBallOf, hrad] using hmain
 
 end Ball

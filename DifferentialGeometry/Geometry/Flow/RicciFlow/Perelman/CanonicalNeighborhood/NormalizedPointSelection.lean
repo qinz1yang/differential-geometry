@@ -44,7 +44,7 @@ theorem NormalizedSequence.exists_terminal_scalar_point_selection
   have hB0 (i : ℕ) : 0 ≤ B i := by dsimp only [B]; positivity
   have hzero (i : ℕ) : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
+    exact ⟨by linarith only [X.depth_pos i], le_rfl⟩
   have hB (i : ℕ) (p : (X.term i).M) : (X.term i).S.scalar 0 p ≤ B i := by
     have hrm := (hC i 0 (hzero i) p).trans (le_max_left (C i) 0)
     have hscal := scalar_abs_le_rm (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) p
@@ -82,13 +82,13 @@ theorem NormalizedSequence.exists_terminal_scalar_point_selection
     have hc : RiemannianMetricComplete ((X.term (ind n)).S.base.metric 0) :=
       ⟨X.complete (ind n) 0 (hzero (ind n))⟩
     have hfy : 0 < (X.term (ind n)).S.scalar 0 (y n) := by
-      linarith [hlarge n, Nat.cast_nonneg (α := ℝ) n]
+      linarith only [hlarge n, Nat.cast_nonneg (α := ℝ) n]
     obtain ⟨p, hp, hfp, hw, hb⟩ :=
       (((X.term (ind n)).S.base.metric 0).exists_weighted_point_selection
         (f := (X.term (ind n)).S.scalar 0) (eta := 1 / 4)
         (hc.closedEBall_isCompact (X.term (ind n)).basepoint (D + 1))
         (metricScalar_smooth (I := ThreeSpaceModel) ((X.term (ind n)).S.base.metric 0)).continuous.continuousOn
-        (by change metricDistance _ _ _ < D + 1; linarith [hdist n]) hfy (by norm_num))
+        (by change metricDistance _ _ _ < D + 1; linarith only [hdist n]) hfy (by norm_num))
     refine ⟨p, hp, hfp, hw, fun z hz => ?_⟩
     have hh := hb z (by simpa only [metricDistance, div_eq_mul_inv, one_mul, mul_comm] using hz)
     refine ⟨hh.1, hh.2.trans ?_⟩
@@ -105,17 +105,18 @@ theorem NormalizedSequence.exists_terminal_scalar_point_selection
   have hprod : Tendsto (fun n => (X.term (ind n)).S.scalar 0 (x n) * r n ^ 2) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) (tendsto_natCast_atTop_atTop (R := ℝ))
     have hmargin : 1 ≤ D + 1 - metricDistance ((X.term (ind n)).S.base.metric 0)
-        (X.term (ind n)).basepoint (y n) := by linarith [hdist n]
+        (X.term (ind n)).basepoint (y n) := by linarith only [hdist n]
     have hsquare := (sq_le_sq₀ zero_le_one (zero_le_one.trans hmargin)).mpr hmargin
     have hmul := mul_le_mul_of_nonneg_left hsquare
-      (by linarith [hlarge n, Nat.cast_nonneg (α := ℝ) n] : 0 ≤ (X.term (ind n)).S.scalar 0 (y n))
+      (by linarith only [hlarge n, Nat.cast_nonneg (α := ℝ) n] : 0 ≤ (X.term (ind n)).S.scalar 0 (y n))
     dsimp only [r]
-    nlinarith [hweight n, hlarge n]
+    nlinarith only [hweight n, hlarge n, hsquare, hmul]
   have hvalue : Tendsto (fun n => (X.term (ind n)).S.scalar 0 (x n)) atTop atTop := by
     apply Tendsto.atTop_of_const_mul₀ (sq_pos_of_pos (by linarith : 0 < D + 1))
     apply tendsto_atTop_mono (fun n => ?_) hprod
     have hsquare := (sq_le_sq₀ (hrpos n).le (by linarith : 0 ≤ D + 1)).mpr (hrle n).le
-    nlinarith [mul_le_mul_of_nonneg_left hsquare (hpos n).le]
+    have hmul2 := mul_le_mul_of_nonneg_left hsquare (hpos n).le
+    nlinarith only [hmul2]
   obtain ⟨phi, hphi, hmono⟩ := strictMono_subseq_of_id_le hind
   exact ⟨D, hD, ind ∘ phi, hmono, (fun n => x (phi n)), r ∘ phi,
     (fun n => ⟨hrpos (phi n), hrle (phi n), hx (phi n), hpos (phi n)⟩),

@@ -74,7 +74,6 @@ theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
     L.S.base.metric T hT d hmetric L.basepoint hLbase
   have hmodel (s : ℝ) (hs : s ≤ 0) : Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
       scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)) := by
-    as_aux_lemma =>
       apply SmoothRiemannianMetric.ext_inner
       intro z V W
       have hpull := Diffeomorph.pullbackMetricCross_inner (L.S.base.metric s) e z V W
@@ -89,25 +88,24 @@ theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
     epsilon eta hepsilon hepsilon1 heta
   filter_upwards [hnecks] with i hi
   obtain ⟨W, V, hW, hV, hcentral⟩ := hi
-  as_aux_lemma =>
-    let W' : StrongNeckWitness F.S mark (x (phi i)) 0 epsilon :=
-      W.ofCurvatureNormalization F.S F.isSolution rfl mark (x (phi i)) 0 (by simp) (hQ (phi i))
-    let property (g : SmoothRiemannianMetric ThreeSpaceModel F.M) : Prop :=
-      ∃ Vs : SpatialNeckWitness g mark (x (phi i)) eta,
-        (∀ z : spatialNeckBuffer eta, Vs.embedding z = hPhi.map i
-          (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
-        W.embedding '' spatialNeckCentralDomain epsilon = Vs.centralSphere
-    have hproperty : property ((Y.term (phi i)).S.base.metric 0) := ⟨V, hV, hcentral⟩
-    have heq := terminalCurvatureNormalizedFlowSeq_metric F hK x hQ (phi i)
-    have hscaledProperty : property (scaleMetric (F.S.scalar 0 (x (phi i))) (hQ (phi i)) (F.S.base.metric 0)) :=
-      Eq.mp (congrArg property heq) hproperty
-    obtain ⟨Vscaled, hVscaled, hcentralScaled⟩ := hscaledProperty
-    let V' : SpatialNeckWitness (F.S.base.metric 0) mark (x (phi i)) eta :=
-      Vscaled.ofScaleMetric (F.S.scalar 0 (x (phi i))) (hQ (phi i))
-    refine ⟨W', V', ?_, ?_, ?_⟩
-    · exact hW
-    · exact hVscaled
-    · exact hcentralScaled
+  let W' : StrongNeckWitness F.S mark (x (phi i)) 0 epsilon :=
+    W.ofCurvatureNormalization F.S F.isSolution rfl mark (x (phi i)) 0 (by simp) (hQ (phi i))
+  let property (g : SmoothRiemannianMetric ThreeSpaceModel F.M) : Prop :=
+    ∃ Vs : SpatialNeckWitness g mark (x (phi i)) eta,
+      (∀ z : spatialNeckBuffer eta, Vs.embedding z = hPhi.map i
+        (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
+      W.embedding '' spatialNeckCentralDomain epsilon = Vs.centralSphere
+  have hproperty : property ((Y.term (phi i)).S.base.metric 0) := ⟨V, hV, hcentral⟩
+  have heq := terminalCurvatureNormalizedFlowSeq_metric F hK x hQ (phi i)
+  have hscaledProperty : property (scaleMetric (F.S.scalar 0 (x (phi i))) (hQ (phi i)) (F.S.base.metric 0)) :=
+    Eq.mp (congrArg property heq) hproperty
+  obtain ⟨Vscaled, hVscaled, hcentralScaled⟩ := hscaledProperty
+  let V' : SpatialNeckWitness (F.S.base.metric 0) mark (x (phi i)) eta :=
+    Vscaled.ofScaleMetric (F.S.scalar 0 (x (phi i))) (hQ (phi i))
+  refine ⟨W', V', ?_, ?_, ?_⟩
+  · exact hW
+  · exact hVscaled
+  · exact hcentralScaled
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
