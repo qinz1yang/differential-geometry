@@ -586,6 +586,7 @@ private theorem dLieCovGradVal_jointContMDiffOn {d : ℕ} {S : Set ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private theorem dLieCovGradVal_toNabla {d : ℕ} (g₀ : SmoothRiemannianMetric I M)
     (F : SmoothCcTensor g₀ 0 d) (x : M) (v0 : TangentSpace I x)
     (m : Fin d → TangentSpace I x) :

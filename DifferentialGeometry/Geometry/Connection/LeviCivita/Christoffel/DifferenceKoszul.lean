@@ -134,6 +134,7 @@ def metricDiffCovDeriv (g₁ g₀ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem metricDiffCovDeriv_eq_metricCovDeriv (g₁ g₀ : SmoothRiemannianMetric I M)
     {X Y Z : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :

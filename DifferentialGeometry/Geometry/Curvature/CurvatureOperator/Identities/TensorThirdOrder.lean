@@ -289,6 +289,7 @@ theorem covApplyRS_contMDiff
   intro b
   exact hOn.contMDiffAt (Filter.univ_mem)
 
+omit [BoundarylessManifold I M] in
 theorem frame_trace_thirdCovDeriv_swap
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {W : Π b : M, TangentSpace I b} {T : Π b : M, TensorRSSpace r s I b} {x : M}

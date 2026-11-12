@@ -74,6 +74,7 @@ private theorem inner_cov_gradient_pullbackCross
   rw [hconn] at hc1
   exact add_right_cancel (hc1.symm.trans (hdv'.trans hc2))
 
+omit [BoundarylessManifold I M] [T2Space N] [BoundarylessManifold J N] in
 theorem laplacian_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     {f : N → ℝ} {x : M} (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (Φ x)) :

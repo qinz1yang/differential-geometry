@@ -284,6 +284,7 @@ private lemma lrKT_unitModel (g₀ : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma lrUnitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin (n + 1) → TangentSpace I x) :
     unitModel (I := I) (M := M) g (n + 1) (covGrad (I := I) (M := M) g 0 n W) x

@@ -45,6 +45,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem tensorH1Inner_symm (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s S T =
@@ -59,6 +60,7 @@ theorem tensorH1Inner_symm (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem tensorH1Inner_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     0 ≤ tensorH1Inner (I := I) (M := M) g r s S S := by

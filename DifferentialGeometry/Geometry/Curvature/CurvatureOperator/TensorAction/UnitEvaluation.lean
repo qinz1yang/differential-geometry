@@ -111,6 +111,7 @@ private lemma tensorRSCov_toFun_unitEval (g : SmoothRiemannianMetric I M) (t : �
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma riemannSec_tensorRSCov_unitEval (g : SmoothRiemannianMetric I M) (t : ℕ)
     (X W : Π y : M, TangentSpace I y)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))

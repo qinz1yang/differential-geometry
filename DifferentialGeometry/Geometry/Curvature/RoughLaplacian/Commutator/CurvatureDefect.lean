@@ -90,6 +90,7 @@ lemma covGradRoughLapMovingFrameResidual_def
         fixedFrameSwapTraceUnit (I := I) (M := M) g T₀ x w := rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem rhs_curry_eq_swap_add_residual
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -215,6 +216,7 @@ lemma covGradRoughLapMovingFrameResidual_gen_def
         fixedFrameSwapTraceUnitCovariantTensor (I := I) (M := M) g s T₀ x w := rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem rhs_curry_eq_swap_add_residual_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

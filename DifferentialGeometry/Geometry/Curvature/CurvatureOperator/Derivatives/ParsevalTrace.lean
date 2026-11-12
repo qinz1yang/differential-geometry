@@ -40,6 +40,7 @@ abbrev ParsevalTrace.TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_add_left
     (g : SmoothRiemannianMetric I M)
     (X X' Y Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
@@ -202,6 +203,7 @@ private lemma nablaCurvSec_smul_left
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_add_right
     (g : SmoothRiemannianMetric I M)
     (X Y Y' Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
@@ -323,6 +325,7 @@ private lemma mvfderiv_apply_smooth
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_smul_right
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (X Y Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
@@ -552,6 +555,7 @@ private lemma riemannSec_eq_of_X_eventuallyEq
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_eq_of_Y_eventuallyEq
     (g : SmoothRiemannianMetric I M)
     {X Y Y' Z W : Π b : M, TangentSpace I b} {x : M}

@@ -105,6 +105,7 @@ lemma genuineCurvTraceFixedFrameCovDeriv_smoothOrthoFrame
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma genuineCurvTraceFixedFramePureR_summand_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     {W : Π b : M, TangentSpace I b}
@@ -151,6 +152,7 @@ theorem genuineCurvTraceFixedFramePureR_contMDiff
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma genuineCurvTraceFixedFrameCovDeriv_summand_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     {W : Π b : M, TangentSpace I b}

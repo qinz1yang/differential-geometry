@@ -88,6 +88,7 @@ private lemma covRS_covApply_B_i_T₀_at_B_i_eq_coord_sum_outer
   rw [Lcov.map_smul]
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma chart_α_proj_covRS_covApply_B_i_T₀_at_B_i_eq_coord_sum_outer
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

@@ -126,6 +126,7 @@ private theorem add_sub_sub_cancel_right {A : Type*} [AddCommGroup A]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
     (r q : ℕ) (S : SmoothCcTensor g r q)
     (W : ∀ y : M, Tensor0SSpace r I y)
@@ -159,6 +160,7 @@ private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
     (leviCivitaConnection (I := I) g) S.toSection w x v
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_section_apply_add
     (g : SmoothRiemannianMetric I M) (r q : ℕ) (S : SmoothCcTensor g r q)
     (W : ∀ y : M, Tensor0SSpace r I y)
@@ -185,6 +187,7 @@ private theorem tensorCovDerivAt_section_apply_add
   exact h.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_curried_apply_section
     (g : SmoothRiemannianMetric I M) (r q : ℕ)
     (S : SmoothCcTensor g r (q + 1))

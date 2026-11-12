@@ -381,6 +381,7 @@ private lemma centred_covApply_frameVec_eq_coord_sum
   rw [L.map_smul]
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma centred_cov_RS_covApply_frameVec_eq_coord_expansion
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α c : M)
     (T₀ : Integral.L2.SmoothCcTensor g r s)

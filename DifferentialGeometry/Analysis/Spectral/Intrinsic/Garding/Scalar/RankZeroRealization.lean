@@ -194,6 +194,7 @@ theorem repr_eq_lift
     (TensorRSField.lift_scalar0 (n := (∞ : WithTop ℕ∞))
       (tensorHsSmoothRepr (I := I) (M := M) v hv).toSection)
 
+omit [BoundarylessManifold I M] in
 theorem grad_repr_apply
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

@@ -40,6 +40,7 @@ private theorem mvfderiv_exp_two (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞
 
 variable [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M]
 
+omit [T2Space M] [BoundarylessManifold I M] in
 private theorem metricCovDeriv_conformalMetric
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :

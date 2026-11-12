@@ -416,6 +416,7 @@ private lemma lintegral_ofReal_le_mul_finset_sum
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNormPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

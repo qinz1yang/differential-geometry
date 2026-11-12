@@ -91,6 +91,7 @@ lemma curry_covGrad_unit_eval_two (g : SmoothRiemannianMetric I M)
   exact curry_covGrad_unit_eval (I := I) (M := M) g 2 S x w
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma curry_abstract_covDeriv_unitGrad_unfold
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b} {x : M}

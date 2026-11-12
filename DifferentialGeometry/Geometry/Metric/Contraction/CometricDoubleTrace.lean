@@ -918,6 +918,7 @@ theorem cometricDoubleTraceFib_eq_orthoFrame_diag (g₀ : SmoothRiemannianMetric
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem orthoFrame_skew_correction_cancel (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
     (v : TangentSpace I x) (T : Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)
     (mm : Fin p → E) :
@@ -1129,6 +1130,7 @@ private theorem orthoFrame_curriedSection_contMDiff (g₀ : SmoothRiemannianMetr
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
     (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (p + 2) I y)
     (hw : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)) ∞

@@ -292,6 +292,7 @@ theorem connectionDifference_gJet_le
       gcongr
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covDerivConnectionDifference_g1_le
     (g₂ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
     Real.sqrt (g₁.inner x

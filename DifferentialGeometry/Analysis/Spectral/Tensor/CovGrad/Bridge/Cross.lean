@@ -97,6 +97,7 @@ private lemma smulRight_smul_right (r s : ℕ) {x : M}
     ContinuousLinearMap.smulRight_apply, smul_comm]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma prependGradCLM_eq_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M) :

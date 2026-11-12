@@ -210,6 +210,7 @@ lemma covDeriv_unit_eval_eq
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma covApply_unit_eval_eq_three
     (g : SmoothRiemannianMetric I M)
     (σ : Cₛ^∞⟮I; TensorRSModel 0 3 ℝ E, (fun y : M => TensorRSSpace 0 3 I y)⟯)
@@ -239,6 +240,7 @@ noncomputable def covApplyCovGradSection
       (covGrad_contMDiff_totalSpaceMk (I := I) (M := M) g T₀) hX)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma covApplyCovGradSection_apply
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X : Π b : M, TangentSpace I b}
@@ -449,6 +451,7 @@ noncomputable def covApplyCovGradSectionCovariantTensor
       (covGrad_contMDiff_totalSpaceMk_covariantTensor (I := I) (M := M) g s S) hX)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma covApplyCovGradSectionCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {X : Π b : M, TangentSpace I b}
@@ -459,6 +462,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma covApply_unit_eval_eq
     (g : SmoothRiemannianMetric I M) (t : ℕ)
     (σ : Cₛ^∞⟮I; TensorRSModel 0 t ℝ E, (fun y : M => TensorRSSpace 0 t I y)⟯)
@@ -533,6 +537,7 @@ private lemma curry_unitGradFieldCovariantTensor_eq_tensorCov_unit
         (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm_apply_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma covDeriv_curried_unitGradFieldCovariantTensor_eq_tensorCov_unit
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {Y : Π y : M, TangentSpace I y}

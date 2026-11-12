@@ -85,6 +85,7 @@ lemma tensor0SCovariantDerivative_zero_toModel_apply
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_zero_eval_apply
     (g : SmoothRiemannianMetric I M)
     (T : Π x : M, Tensor0SSpace 0 I x) (x : M) (v : TangentSpace I x) :
@@ -111,6 +112,7 @@ lemma tensorInnerPointwise_0s_zero_eq_scalarFn_mul
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
     (g : SmoothRiemannianMetric I M)
     (W T : Π x : M, Tensor0SSpace 0 I x) {x : M}
@@ -657,6 +659,7 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz
 open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_succ_consEval_peel
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
@@ -703,6 +706,7 @@ lemma tensor0SCovariantDerivative_succ_consEval_peel
 open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_succ_consEval_peel_natural
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
@@ -830,6 +834,7 @@ private lemma tensorSectionMDiffAt_curriedSection_apply'
 
 open DifferentialGeometry.Tensor0SNabla in
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 private lemma tensorMetricCompatDiff_succ_eq_sum
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W T : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}

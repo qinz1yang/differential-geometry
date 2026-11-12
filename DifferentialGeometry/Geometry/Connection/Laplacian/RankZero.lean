@@ -289,6 +289,7 @@ private theorem cov0_diag_hess
     differential1FormFun_apply_eq_mvfderiv]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem secondRS_scalar
     (g : SmoothRiemannianMetric I M)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally

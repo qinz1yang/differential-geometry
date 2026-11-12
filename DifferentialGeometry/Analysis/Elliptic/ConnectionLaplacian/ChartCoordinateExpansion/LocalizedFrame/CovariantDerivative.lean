@@ -400,6 +400,7 @@ lemma tensorRSCovariantDerivative_finset_sum_smul_section_apply
         (Finset.sum_insert (f := A) hkt).symm
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem cov_RS_covApply_frameVec_eq_coord_expansion
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

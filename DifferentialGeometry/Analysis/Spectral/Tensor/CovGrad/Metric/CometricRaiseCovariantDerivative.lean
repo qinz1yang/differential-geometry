@@ -128,6 +128,7 @@ private lemma covDeriv_sharp_field_eq (g₀ : SmoothRiemannianMetric I M)
   rw [covDeriv_one_eq_dualToCotangent_cotangentCov (I := I) (M := M) g₀ w x v0]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g₀ 0 (s + 2)) (x : M) (v : E) :
     tensorCovDerivAt (I := I) (M := M) g₀ 1 (s + 1)

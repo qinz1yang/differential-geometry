@@ -48,6 +48,7 @@ theorem leibniz_inner
   exact (leviCivitaConnection_isMetricCompatible (I := I) g).apply hV_at hW_at X
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem leibniz_inner_globally (g : SmoothRiemannianMetric I M)
     {V W : Π b : M, TangentSpace I b}
     (hV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V))
@@ -344,6 +345,7 @@ theorem sum_abstractHessian_smoothOrthoFrame_eq_laplacian [I.Boundaryless]
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem abstractHessian_innerSelf_apply (g : SmoothRiemannianMetric I M)
     {V : Π b : M, TangentSpace I b}
     (hV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V))

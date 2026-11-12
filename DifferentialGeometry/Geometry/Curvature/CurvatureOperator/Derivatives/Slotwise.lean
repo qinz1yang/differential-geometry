@@ -391,6 +391,7 @@ lemma nablaTensor0SCurv_def
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma riemannSec_tensor0SCov_zero_raw_eq_zero
     (g : SmoothRiemannianMetric I M)
     {P Q : Π b : M, TangentSpace I b}

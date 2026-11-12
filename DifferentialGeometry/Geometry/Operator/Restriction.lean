@@ -100,6 +100,7 @@ private theorem inner_cov_gradient_restrictOpen
     ((congrArg₂ (fun a b : ℝ => a + b) hterm hconn).symm.trans
       (hc1.symm.trans (hdv'.trans (hd2.symm.trans hc2))))
 
+omit [BoundarylessManifold I M] in
 theorem laplacian_restrictOpen_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     {f : M → ℝ} {x : U} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f (x : M)) :

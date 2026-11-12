@@ -299,6 +299,7 @@ lemma mvfderiv_inner_self
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 lemma mvfderiv_inner_self_eq_globally (g : SmoothRiemannianMetric I M)
     {V : Π b : M, TangentSpace I b}
     (hV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V))

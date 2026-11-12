@@ -181,6 +181,7 @@ lemma tensorCovDerivCrossRight_def
                   ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInner_scalarSmul_left_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M)
@@ -221,6 +222,7 @@ private lemma tensorCovDerivPointwiseInner_scalarSmul_left_summand
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInner_scalarSmul_right_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M)
@@ -262,6 +264,7 @@ private lemma tensorCovDerivPointwiseInner_scalarSmul_right_summand
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma smul_const_tensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :

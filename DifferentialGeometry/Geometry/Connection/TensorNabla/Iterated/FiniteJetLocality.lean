@@ -405,6 +405,7 @@ private theorem finiteJet_congr (G : SmoothRiemannianMetric I M) {r : ℕ}
   unfold metricCovariantDerivative
   rw [hfd, hx]
 
+omit [CompleteSpace E] in
 theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianMetric I M)
     {s : ℕ} (T T' : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (hT : ContDiffWithinAt ℝ 2

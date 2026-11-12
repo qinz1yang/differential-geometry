@@ -115,6 +115,7 @@ lemma tensorCovDerivPointwiseInner_symm
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivPointwiseInner_add_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ T : SmoothCcTensor g r s) (x : M) :
@@ -138,6 +139,7 @@ lemma tensorCovDerivPointwiseInner_add_left
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivPointwiseInner_smul_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (S T : SmoothCcTensor g r s) (x : M) :

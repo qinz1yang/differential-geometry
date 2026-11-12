@@ -241,6 +241,7 @@ theorem riemannianFiberNormSq_slotExtend_eq (g : SmoothRiemannianMetric I M) (r 
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma fiberNormSqComponent_covGrad_slotExtend_eq_swap
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (Φ : SmoothCcTensor g r s)
     {n : ℕ} (e : Fin n → TangentSpace I x)
@@ -550,6 +551,7 @@ private theorem riemannianFiberNormSq_toSection_heq_congr_rs (g : SmoothRiemanni
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma covGrad_slotExtend_toSection_rsDomDomCongr
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) (x : M) :
     (covGrad (I := I) (M := M) g (r + 1) (s + 1)

@@ -390,6 +390,7 @@ private lemma frameTrace_zeroth_sum
     _ = ∑ a, ∑ b, ∑ i, ∑ m, C i m * (B m a b * U a b) :=
       Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
 
+omit [BoundarylessManifold I M] in
 theorem chartFrameTraceΓCorrection_eq_T₀_linear
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

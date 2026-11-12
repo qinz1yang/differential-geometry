@@ -328,6 +328,7 @@ private lemma chartTensorCovDeriv_innerMatrix_eq_transition
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma chartTensorCovDerivPointwiseInner_eq_tensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) {b : M}
@@ -531,6 +532,7 @@ private lemma frameInnerMatrix_eq_transition
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivPointwiseInner_eq_frameGram_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) (b : M)

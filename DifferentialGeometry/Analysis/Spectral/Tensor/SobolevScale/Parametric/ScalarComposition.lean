@@ -136,6 +136,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 
+omit [BoundarylessManifold I M] in
 theorem covGrad_scalar0_apply_eq_mvfderiv (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) (X : TangentSpace I x) :
     Tensor0SSpace.eval

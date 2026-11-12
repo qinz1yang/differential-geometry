@@ -30,6 +30,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem inverseMetricSharp_covDeriv_eq (g : SmoothRiemannianMetric I M)
     {X : Π x : M, TangentSpace I x} {x : M}
     (hX : MDifferentiableAt I (I.prod 𝓘(ℝ, E))

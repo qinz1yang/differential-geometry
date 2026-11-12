@@ -28,6 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
+omit [I.Boundaryless] [T2Space M] in
 theorem abstractHessian_eq_inner_cov_gradientFun_of_contMDiffAt_two
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) (v w : TangentSpace I x) :

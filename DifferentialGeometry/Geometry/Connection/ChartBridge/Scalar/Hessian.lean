@@ -109,6 +109,7 @@ theorem abstractHessian_eq_inner_cov_gradFun_extend [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem abstractHessian_eq_inner_cov_gradFun_smooth [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -276,6 +277,7 @@ theorem frobeniusSqFun_hessFun_eq_frobeniusSqFun_abstractHessianBilin_of_matrix_
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem chartHessianTensor_eq_inner_cov_gradFun_basis_of_matrix_identity
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)

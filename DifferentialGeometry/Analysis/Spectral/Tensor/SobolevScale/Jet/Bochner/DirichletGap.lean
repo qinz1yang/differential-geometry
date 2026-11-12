@@ -445,6 +445,7 @@ private lemma riemannianFiberNormSq_contract_le_succ_local
     (fun a _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 s x _) (Finset.mem_univ i)
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma covDivergenceRaw_eq_sum_contract_covDeriv_local
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
     covDivergenceRaw (I := I) (M := M) g₀ s V b =
@@ -469,6 +470,7 @@ private lemma covDivergenceRaw_eq_sum_contract_covDeriv_local
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma riemannianFiberNormSq_covGrad_eq_sum_frame_local
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + 1 + 1) b

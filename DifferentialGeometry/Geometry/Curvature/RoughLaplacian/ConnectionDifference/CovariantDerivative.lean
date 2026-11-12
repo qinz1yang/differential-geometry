@@ -281,6 +281,7 @@ omit [NeZero (Module.finrank ℝ E)] in
       connectionDifferenceFib (I := I) g₁ g₀ x := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private lemma connectionDifferenceSection_tensorCovDerivAt_homSplit
     (g₁ g₀ : SmoothRiemannianMetric I M)
     (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, (fun x : M => Tensor0SSpace 1 I x)⟯)

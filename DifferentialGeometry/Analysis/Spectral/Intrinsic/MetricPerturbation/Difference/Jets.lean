@@ -159,6 +159,7 @@ def metricDifference02CovIterate (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem metricDifference02CovIterate_eq_sub
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (b : M) :
     metricDifference02CovIterate (I := I) g₀ g₁ g₂ b =

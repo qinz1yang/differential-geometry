@@ -80,6 +80,7 @@ noncomputable def tangentHomTensorCovariantDerivative (g : SmoothRiemannianMetri
 omit [I.Boundaryless] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0S_curry_tensor0SCov_succ_eq_tangentHomTensorCovariantDerivative
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : Π b : M, Tensor0SSpace (s + 1) I b)

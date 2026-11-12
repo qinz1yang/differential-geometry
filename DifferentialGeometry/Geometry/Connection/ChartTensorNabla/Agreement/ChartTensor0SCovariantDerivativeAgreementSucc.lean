@@ -84,6 +84,7 @@ private lemma leviCivitaConnection_chartParallelExtend_eq_parallelCLM
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∀ (s : ℕ) (T : Π b' : M, Tensor0SSpace (s + 1) I b')
