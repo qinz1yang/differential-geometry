@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.FixedPoint.Brouwer
 public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Manifold.IsotopyOrientationModel
 public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -55,44 +56,6 @@ local instance diskSmoothMonodromyModel : IsManifold (𝓡∂ 2) ∞ (ClosedCell
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 attribute [local instance] finrank_real_complex_fact'
-
-theorem det_eq_det_of_invariant_of_fixed {V W G : Type*} [AddCommGroup V] [Module ℝ V]
-    [FiniteDimensional ℝ V] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
-    [AddCommGroup G] [Module ℝ G]
-    (hdim : Module.finrank ℝ V = Module.finrank ℝ W + 1)
-    (i : W →ₗ[ℝ] V) (hi : Injective i) (ℓ : V →ₗ[ℝ] G) (hℓi : ∀ w, ℓ (i w) = 0) (X : V)
-    (hX : ℓ X ≠ 0) (T : V →ₗ[ℝ] V) (A : W →ₗ[ℝ] W) (hTA : ∀ w, T (i w) = i (A w))
-    (hTX : T X = X) :
-    LinearMap.det T = LinearMap.det A := by
-  let e₀ : (W × ℝ) →ₗ[ℝ] V := LinearMap.coprod i (LinearMap.toSpanSingleton ℝ V X)
-  have he₀ : ∀ w c, e₀ (w, c) = i w + c • X := by
-    intro w c
-    simp [e₀, LinearMap.toSpanSingleton_apply]
-  have hinj : Injective e₀ := by
-    rw [injective_iff_map_eq_zero]
-    rintro ⟨w, c⟩ h
-    rw [he₀] at h
-    have hc : c = 0 := by
-      have h1 := congrArg ℓ h
-      rw [map_add, map_smul, hℓi, zero_add, map_zero] at h1
-      exact (smul_eq_zero.mp h1).resolve_right hX
-    rw [hc, zero_smul, add_zero] at h
-    have hw : w = 0 := hi (by rw [h, map_zero])
-    rw [hw, hc]
-    rfl
-  have hdim' : Module.finrank ℝ (W × ℝ) = Module.finrank ℝ V := by
-    rw [Module.finrank_prod, Module.finrank_self, hdim]
-  let e : (W × ℝ) ≃ₗ[ℝ] V := LinearMap.linearEquivOfInjective e₀ hinj hdim'
-  have hconj : (e : (W × ℝ) →ₗ[ℝ] V) ∘ₗ (A.prodMap LinearMap.id) ∘ₗ (e.symm : V →ₗ[ℝ] W × ℝ) =
-      T := by
-    apply LinearMap.ext
-    intro v
-    obtain ⟨⟨w, c⟩, rfl⟩ := e.surjective v
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-      LinearEquiv.symm_apply_apply, LinearMap.prodMap_apply, LinearMap.id_coe, id_eq]
-    change e₀ (A w, c) = T (e₀ (w, c))
-    rw [he₀, he₀, map_add, map_smul, hTA, hTX]
-  rw [← hconj, LinearMap.det_conj, LinearMap.det_prodMap, LinearMap.det_id, mul_one]
 
 theorem preservesOrientation_iff_det_mfderiv_pos_of_apply_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -338,7 +301,7 @@ theorem monodromyDiffeomorph_preservesOrientation [ConnectedSpace M]
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) + 1 := by
     simp
-  have hdet := det_eq_det_of_invariant_of_fixed hdim i.toLinearMap hi ℓ.toLinearMap hℓi X hX
+  have hdet := LinearMap.det_eq_det_of_invariant_of_fixed hdim i.toLinearMap hi ℓ.toLinearMap hℓi X hX
     T.toLinearMap A.toLinearMap hTA hTX
   change 0 < LinearMap.det A.toLinearMap
   rw [← hdet]

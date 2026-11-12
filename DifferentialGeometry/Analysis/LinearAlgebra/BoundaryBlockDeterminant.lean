@@ -1,12 +1,59 @@
 module
 
 public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 
 noncomputable section
 open Module
+
+namespace LinearMap
+
+theorem det_eq_det_of_invariant_of_fixed
+    {K V W G : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    [AddCommGroup W] [Module K W] [FiniteDimensional K W]
+    [AddCommGroup G] [Module K G]
+    (hdim : Module.finrank K V = Module.finrank K W + 1)
+    (i : W →ₗ[K] V) (hi : Function.Injective i)
+    (ℓ : V →ₗ[K] G) (hℓi : ∀ w, ℓ (i w) = 0)
+    (X : V) (hX : ℓ X ≠ 0)
+    (T : V →ₗ[K] V) (A : W →ₗ[K] W)
+    (hTA : ∀ w, T (i w) = i (A w)) (hTX : T X = X) :
+    LinearMap.det T = LinearMap.det A := by
+  let e₀ : (W × K) →ₗ[K] V := LinearMap.coprod i (LinearMap.toSpanSingleton K V X)
+  have he₀ : ∀ w c, e₀ (w, c) = i w + c • X := by
+    intro w c
+    simp [e₀, LinearMap.toSpanSingleton_apply]
+  have hinj : Function.Injective e₀ := by
+    rw [injective_iff_map_eq_zero]
+    rintro ⟨w, c⟩ h
+    rw [he₀] at h
+    have hc : c = 0 := by
+      have h1 := congrArg ℓ h
+      rw [map_add, map_smul, hℓi, zero_add, map_zero] at h1
+      exact (smul_eq_zero.mp h1).resolve_right hX
+    rw [hc, zero_smul, add_zero] at h
+    have hw : w = 0 := hi (by rw [h, map_zero])
+    rw [hw, hc]
+    rfl
+  have hdim' : Module.finrank K (W × K) = Module.finrank K V := by
+    rw [Module.finrank_prod, Module.finrank_self, hdim]
+  let e : (W × K) ≃ₗ[K] V := LinearMap.linearEquivOfInjective e₀ hinj hdim'
+  have hconj : (e : (W × K) →ₗ[K] V) ∘ₗ (A.prodMap LinearMap.id) ∘ₗ (e.symm : V →ₗ[K] W × K) =
+      T := by
+    apply LinearMap.ext
+    intro v
+    obtain ⟨⟨w, c⟩, rfl⟩ := e.surjective v
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      LinearEquiv.symm_apply_apply, LinearMap.prodMap_apply, LinearMap.id_coe, id_eq]
+    change e₀ (A w, c) = T (e₀ (w, c))
+    rw [he₀, he₀, map_add, map_smul, hTA, hTX]
+  rw [← hconj, LinearMap.det_conj, LinearMap.det_prodMap, LinearMap.det_id, mul_one]
+
+end LinearMap
 
 namespace DifferentialGeometry.Analysis
 

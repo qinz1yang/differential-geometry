@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
 public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 
 @[expose] public section
 
@@ -167,7 +168,7 @@ theorem monodromy_preservesOrientation [ConnectedSpace M]
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) + 1 := by
     simp
-  have hdet := det_eq_det_of_invariant_of_fixed hdim i.toLinearMap hi ℓ.toLinearMap hℓi X hX
+  have hdet := LinearMap.det_eq_det_of_invariant_of_fixed hdim i.toLinearMap hi ℓ.toLinearMap hℓi X hX
     T.toLinearMap A.toLinearMap hTA hTX
   change 0 < LinearMap.det A.toLinearMap
   rw [← hdet]
