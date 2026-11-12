@@ -40,7 +40,7 @@ theorem exists_finiteHorn_compact_complete_metric_depth :
                 metricPathELength g gamma 0 1 ≤
                   ENNReal.ofReal (dist x y) + ENNReal.ofReal eta →
                 ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
-  obtain ⟨Hsave, hHsave, hsave⟩ := exists_finiteHorn_no_endpoint_shortcut_depth (W := W)
+  obtain ⟨Hsave, hHsave, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
   obtain ⟨Hmin, _hHmin, hmin⟩ := exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨max Hsave Hmin, hHsave.trans_le (le_max_left _ _), ?_⟩
   intro g H hdepth outer

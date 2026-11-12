@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeConvergence
+public import DifferentialGeometry.Geometry.Comparison.Ends.Shortcut
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ theorem exists_finiteHorn_end_geometry_depth :
       ∀ angles : EndAngles H, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
         ∀ s t : ℝ, s ∈ Ioc 0 (min a.length d) → t ∈ Ioc 0 (min b.length d) →
           endComparisonAngle a b s t ≤ angles.angle a b := by
-  obtain ⟨H₀, hH₀, hsave⟩ := exists_no_endpoint_shortcut_depth_uniform_in_manifold.{u}
+  obtain ⟨H₀, hH₀, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth_uniform_in_manifold.{u}
   refine ⟨H₀, hH₀, ?_⟩
   intro W _ _ _ _ g H hdepth
   have hno := hsave W g H hdepth

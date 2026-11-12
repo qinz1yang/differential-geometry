@@ -47,7 +47,7 @@ theorem exists_finiteHorn_compact_connectors_depth :
               (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K) ∧
               ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
                 dist (gamma s) (gamma t) = |s - t| * dist x y := by
-  obtain ⟨Hsave, hHsave, hsave⟩ := exists_finiteHorn_no_endpoint_shortcut_depth (W := W)
+  obtain ⟨Hsave, hHsave, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
   obtain ⟨Hmin, hHmin, hmin⟩ := exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨max Hsave Hmin, hHsave.trans_le (le_max_left _ _), ?_⟩
   intro g H hdepth outer

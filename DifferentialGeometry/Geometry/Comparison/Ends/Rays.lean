@@ -1,11 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornLimitPoint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRadialNeighborhood
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 
 @[expose] public section
 
+set_option autoImplicit false
 noncomputable section
 open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -18,12 +20,143 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
+  [IsManifold ThreeSpaceModel ∞ W]
+theorem exists_finiteHorn_transverse_axis_bound :
+    ∃ D : ℝ, 0 < D ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
+      ∃ i, ∀ x ∈ H.subend i, 0 < metricScalarAt g x ∧
+        ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
+          dist x (H.axial.point s) ≤ D / Real.sqrt (metricScalarAt g x) := by
+  obtain ⟨D, hD, hshortcuts⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := W)
+  refine ⟨D, hD, ?_⟩
+  intro g H
+  obtain ⟨i, htail⟩ := H.cylindrical_tail
+  refine ⟨i, ?_⟩
+  intro x hx
+  obtain ⟨C, F, p, hcenter, ⟨G⟩, hsource, hQ, ⟨cmp⟩⟩ := htail x hx
+  obtain ⟨q, haxis⟩ := G.axis_crosses
+  have hlevel : ∀ y : Sphere 2, (y, (0 : ℝ)) ∈
+      univ ×ˢ Icc (-H.collarDepth) H.collarDepth := by
+    intro y
+    exact ⟨mem_univ _, by constructor <;> linarith [H.collar_depth_pos]⟩
+  obtain ⟨gamma, hstart, hend, hsmooth, _hmem, hlength⟩ :=
+    hshortcuts C (fun _ => C.metric 0)
+      (fun _ => scaleMetric (metricScalarAt g x) hQ g) F
+      (univ ×ˢ Icc (-H.collarDepth) H.collarDepth) {0}
+      (⌈H.neckPrecision⁻¹⌉₊) H.neckPrecision 0 cmp rfl H.neck_precision_pos.le
+      (by linarith [H.neck_precision_small]) (by simp) hsource hlevel p q
+  have hdist := (edistOf_le_metricPathELength
+    (scaleMetric (metricScalarAt g x) hQ g) (by norm_num : (0 : ℝ) ≤ 1) hsmooth).trans hlength
+  rw [hstart, hend, hcenter, haxis, edistOf_scale] at hdist
+  have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
+    ENNReal.toReal_ofReal hD.le] at hreal
+  change Real.sqrt (metricScalarAt g x) * metricDistance g x (H.axial.point G.crossingParameter) ≤ D at hreal
+  rw [← H.intrinsic] at hreal
+  refine ⟨hQ, G.crossingParameter, G.crossing_mem, ?_⟩
+  apply (le_div_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
+  nlinarith
 
+theorem finiteHorn_subend_near_axis (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+    {eta : ℝ} (heta : 0 < eta) :
+    ∃ i, ∀ x ∈ H.subend i, ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
+      dist x (H.axial.point s) < eta := by
+  obtain ⟨D, hD, hbound⟩ := exists_finiteHorn_transverse_axis_bound (W := W)
+  obtain ⟨i, hi⟩ := hbound g H
+  obtain ⟨j, hj⟩ := H.curvature_diverges ((D / eta) ^ 2 + 1)
+  have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
+  refine ⟨max i j, ?_⟩
+  intro x hx
+  obtain ⟨hQ, s, hs, hdist⟩ := hi x (hmono (le_max_left i j) hx)
+  have hlarge := hj x (hmono (le_max_right i j) hx)
+  have hsqrt : D / eta < Real.sqrt (metricScalarAt g x) := by
+    have hsq := Real.sq_sqrt hQ.le
+    have hnonneg : 0 ≤ D / eta := (div_pos hD heta).le
+    nlinarith [Real.sqrt_nonneg (metricScalarAt g x)]
+  refine ⟨s, hs, hdist.trans_lt ?_⟩
+  apply (div_lt_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
+  have hmul := (div_lt_iff₀ heta).mp hsqrt
+  nlinarith
+
+
+omit [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] in
+private theorem endRay_continuousOn {E : UniformSpace.Completion W} (a : EndRay E) :
+    ContinuousOn a.point (Ioc (0 : ℝ) a.length) := by
+  have hlip : LipschitzOnWith 1 a.point (Ioc (0 : ℝ) a.length) := by
+    apply LipschitzOnWith.of_dist_le_mul
+    intro s hs t ht
+    simpa only [a.minimizing s hs t ht, NNReal.coe_one, one_mul, Real.dist_eq]
+      using (le_rfl : |s - t| ≤ |s - t|)
+  exact hlip.continuousOn
+
+theorem finiteHorn_subend_separated_from_compact (g : SmoothRiemannianMetric ThreeSpaceModel W)
+    (H : FiniteHorn g) {K : Set W} (hK : IsCompact K) :
+    ∃ i, ∃ delta : ℝ, 0 < delta ∧
+      ∀ x ∈ H.subend i, ∀ y ∈ K, delta ≤ dist x y := by
+  by_cases hne : K.Nonempty
+  · obtain ⟨y₀, _hy₀, hmin⟩ := hK.exists_isMinOn hne H.tube.continuous_height.continuousOn
+    have hypos : 0 < H.tube.height y₀ := (H.tube.height_mem y₀).1
+    let U : Set W := {x | H.tube.height y₀ / 2 < H.tube.height x}
+    have hUopen : IsOpen U := isOpen_lt continuous_const H.tube.continuous_height
+    have hKU : K ⊆ U := by
+      intro y hy
+      have hlow : H.tube.height y₀ ≤ H.tube.height y := hmin hy
+      change H.tube.height y₀ / 2 < H.tube.height y
+      linarith
+    obtain ⟨delta, hdelta, hthick⟩ := hK.exists_thickening_subset_open hUopen hKU
+    obtain ⟨i, hi⟩ := ((tendsto_order.mp H.cut_height_zero).2
+      (H.tube.height y₀ / 2) (by positivity)).exists
+    refine ⟨i, delta, hdelta, ?_⟩
+    intro x hx y hy
+    apply le_of_not_gt
+    intro hdist
+    have hxU : x ∈ U := hthick (Metric.mem_thickening_iff.mpr ⟨y, hy, hdist⟩)
+    rw [H.subend_eq i] at hx
+    change H.tube.height x < H.cutHeight i at hx
+    change H.tube.height y₀ / 2 < H.tube.height x at hxU
+    linarith
+  · refine ⟨0, 1, by norm_num, ?_⟩
+    intro _x _hx y hy
+    exact (hne ⟨y, hy⟩).elim
+
+theorem finiteHorn_subend_radial_small (g : SmoothRiemannianMetric ThreeSpaceModel W)
+    (H : FiniteHorn g) {eta : ℝ} (heta : 0 < eta) :
+    ∃ i, ∀ x ∈ H.subend i, dist (x : UniformSpace.Completion W) H.endpoint < eta := by
+  let r : ℝ := min (eta / 2) (H.axial.length / 2)
+  have hr : 0 < r := lt_min (half_pos heta) (half_pos H.axial.length_pos)
+  let K : Set W := H.axial.point '' Icc r H.axial.length
+  have hK : IsCompact K := isCompact_Icc.image_of_continuousOn
+    ((endRay_continuousOn H.axial).mono (fun s hs => ⟨hr.trans_le hs.1, hs.2⟩))
+  obtain ⟨i, delta, hdelta, hseparate⟩ := finiteHorn_subend_separated_from_compact g H hK
+  obtain ⟨j, hnear⟩ := finiteHorn_subend_near_axis g H
+    (lt_min (half_pos heta) hdelta)
+  have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
+  refine ⟨max i j, ?_⟩
+  intro x hx
+  obtain ⟨s, hs, hxs⟩ := hnear x (hmono (le_max_right i j) hx)
+  have hsr : s < r := by
+    by_contra hnot
+    have hyK : H.axial.point s ∈ K := ⟨s, ⟨le_of_not_gt hnot, hs.2⟩, rfl⟩
+    have hlow := hseparate x (hmono (le_max_left i j) hx) _ hyK
+    exact (not_lt_of_ge hlow) (hxs.trans_le (min_le_right _ _))
+  calc
+    dist (x : UniformSpace.Completion W) H.endpoint ≤
+        dist (x : UniformSpace.Completion W) (H.axial.point s : UniformSpace.Completion W) +
+          dist (H.axial.point s : UniformSpace.Completion W) H.endpoint := dist_triangle _ _ _
+    _ = dist x (H.axial.point s) + s := by
+      rw [UniformSpace.Completion.dist_eq, H.axial.radial s hs]
+    _ < eta := by
+      have hxhalf := hxs.trans_le (min_le_left _ _)
+      have hrhalf : r ≤ eta / 2 := min_le_left _ _
+      linarith
+
+
+omit [IsManifold ThreeSpaceModel ∞ W] in
 private theorem height_map (T : GlobalNeckTube W) (p : Sphere 2)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : T.height (T.map (p, q)) = q := by
   change (T.map.invFun (T.map (p, q))).2 = q
   rw [T.map.left_inv' (by rw [T.source_eq]; exact ⟨mem_univ _, hq⟩)]
 
+omit [IsManifold ThreeSpaceModel ∞ W] in
 private theorem isConnected_upper_side (T : GlobalNeckTube W)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : IsConnected {x : W | q ≤ T.height x} := by
   let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
@@ -48,6 +181,7 @@ private theorem isConnected_upper_side (T : GlobalNeckTube W)
   rw [T.source_eq]
   exact ⟨hy.1, hq.1.trans_le hy.2.1, hy.2.2⟩
 
+omit [IsManifold ThreeSpaceModel ∞ W] in
 private theorem not_isCompact_upper_half (T : GlobalNeckTube W) :
     ¬ IsCompact {x : W | (1 / 2 : ℝ) ≤ T.height x} := by
   classical
@@ -77,7 +211,6 @@ private theorem not_isCompact_upper_half (T : GlobalNeckTube W) :
   dsimp [q] at hle
   linarith
 
-variable [IsManifold ThreeSpaceModel ∞ W]
 
 theorem GlobalNeckCrossSection.outer_side_of_center_in_subend
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
@@ -240,5 +373,6 @@ theorem GlobalNeckCrossSection.endRay_meets_center
   refine ⟨s, ⟨hs₀.trans_le hs.1, hs.2⟩, y.1, ?_⟩
   rw [← G.center_eq, ← hyq]
   exact hys
+
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
