@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridges
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -20530,6 +20530,8 @@ public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Metric.MinimizingLog
 public import DifferentialGeometry.Geometry.Metric.MinimizingSegment
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas.Composition
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas.Descent
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
