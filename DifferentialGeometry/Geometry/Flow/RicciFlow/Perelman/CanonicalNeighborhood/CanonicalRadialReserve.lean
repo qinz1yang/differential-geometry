@@ -53,9 +53,8 @@ theorem CanonicalWitness.exists_radial_reserve
   let margin := (2 * a - b) / (2 * a)
   have hm : 0 < margin := div_pos (by linarith) (by positivity)
   have hmargin : b < (2 - margin) * a := by
-    have hmul : margin * a = (2 * a - b) / 2 := by
-      dsimp only [margin]
-      field_simp [ha.ne']
+    dsimp only [margin]
+    field_simp [ha.ne']
     nlinarith
   exact ⟨a, b, margin, ha, har, hm, hmargin,
     (riemannianBallOf_mono (S.base.metric t) x har.le).trans W.ball_inside, houter⟩

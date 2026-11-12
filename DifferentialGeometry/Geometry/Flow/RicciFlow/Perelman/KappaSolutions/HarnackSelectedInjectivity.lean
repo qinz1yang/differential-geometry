@@ -78,9 +78,7 @@ theorem terminalCurvatureNormalizedFlowSeq_smallBall_volume (hK : KLim kappa F)
   have hcontrol : B.IsSpatiallyRmControlled := by
     intro z hz
     change F.M at z
-    have hz0 : @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
-        (x i) z < ENNReal.ofReal s := hz
+    have hz0 := hz
     have hzreal : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
         (((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)).obj i).metric
         z (x i)).toReal < r * Real.sqrt (F.S.scalar 0 (x i)) := by

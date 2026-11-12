@@ -206,48 +206,36 @@ private lemma lamHalfTame {A B C : ℝ≥0} {R T : ℝ} (hR : 0 ≤ R)
         2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤ 1 / 2 := by
   have h1T : (1 : ℝ) + T ≤ 2 := by linarith
   have hsqrt1T : Real.sqrt (1 + T) ≤ 2 := by
-    have hsq : Real.sqrt (1 + T) ≤ 1 + T := by
-      calc
-        Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
-        _ = 1 + T := Real.sqrt_sq (by linarith)
-    linarith
-  have harm1 : (A : ℝ) * R * (1 + T) ≤ 1 / 8 := by
-    have hARnn : 0 ≤ (A : ℝ) * R := mul_nonneg A.coe_nonneg hR
-    calc
-      (A : ℝ) * R * (1 + T) ≤ (A : ℝ) * R * 2 :=
-        mul_le_mul_of_nonneg_left h1T hARnn
-      _ ≤ (1 / 16 : ℝ) * 2 := mul_le_mul_of_nonneg_right hsmallA (by positivity)
-      _ = 1 / 8 := by norm_num
+    rw [Real.sqrt_le_iff]
+    exact ⟨by norm_num, by linarith⟩
+  have hsq : T ≤ (1 / (8 * ((B : ℝ) + 1))) ^ 2 := by
+    have hd : (1 / (8 * ((B : ℝ) + 1))) ^ 2 = 1 / (64 * ((B : ℝ) + 1) ^ 2) := by
+      rw [div_pow, one_pow, mul_pow]
+      norm_num
+    rw [hd]
+    exact hTlo
   have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((B : ℝ) + 1)) := by
-    rw [show (1 : ℝ) / (8 * ((B : ℝ) + 1)) =
-      Real.sqrt ((1 / (8 * ((B : ℝ) + 1))) ^ 2) from
-        (Real.sqrt_sq (by positivity)).symm]
-    refine Real.sqrt_le_sqrt (le_trans hTlo ?_)
-    rw [div_pow, one_pow, mul_pow]
-    norm_num
+    rw [Real.sqrt_le_iff]
+    exact ⟨by positivity, hsq⟩
+  have harm1 : (A : ℝ) * R * (1 + T) ≤ 1 / 8 := by
+    have hAR : 0 ≤ (A : ℝ) * R := mul_nonneg A.coe_nonneg hR
+    calc (A : ℝ) * R * (1 + T) ≤ (A : ℝ) * R * 2 := mul_le_mul_of_nonneg_left h1T hAR
+      _ ≤ (1 / 16 : ℝ) * 2 := mul_le_mul_of_nonneg_right hsmallA (by norm_num)
+      _ = 1 / 8 := by norm_num
   have harm2 : (B : ℝ) * (2 * Real.sqrt T) ≤ 1 / 4 := by
-    calc
-      (B : ℝ) * (2 * Real.sqrt T) = 2 * (B : ℝ) * Real.sqrt T := by ring
-      _ ≤ 2 * (B : ℝ) * (1 / (8 * ((B : ℝ) + 1))) :=
-        mul_le_mul_of_nonneg_left hsqrtT (by positivity)
-      _ = (B : ℝ) / ((B : ℝ) + 1) * (1 / 4) := by
-        field_simp
-        ring
+    calc (B : ℝ) * (2 * Real.sqrt T)
+        ≤ (B : ℝ) * (2 * (1 / (8 * ((B : ℝ) + 1)))) := by
+          apply mul_le_mul_of_nonneg_left _ B.coe_nonneg
+          exact mul_le_mul_of_nonneg_left hsqrtT (by norm_num)
       _ ≤ 1 / 4 := by
-        have hfrac : (B : ℝ) / ((B : ℝ) + 1) ≤ 1 := by
-          rw [div_le_one (by positivity)]
+          rw [mul_one_div, ← mul_div_assoc]
+          rw [div_le_iff₀ (by positivity : (0 : ℝ) < 8 * ((B : ℝ) + 1))]
           linarith [B.coe_nonneg]
-        nlinarith [hfrac,
-          div_nonneg B.coe_nonneg (by positivity : (0 : ℝ) ≤ (B : ℝ) + 1)]
-  have harm3 :
-      2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤ 1 / 8 := by
-    calc
-      2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤
-          2 * (C : ℝ) * (R / 4) * 2 * 2 := by
-        gcongr
-      _ = 2 * ((C : ℝ) * R) := by ring
-      _ ≤ 2 * (1 / 16 : ℝ) := mul_le_mul_of_nonneg_left hsmallC (by positivity)
+  have harm3 : 2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤ 1 / 8 := by
+    have hfac : 2 * (C : ℝ) * (R / 4) = ((C : ℝ) * R) / 2 := by ring
+    rw [hfac]
+    calc ((C : ℝ) * R / 2) * Real.sqrt (1 + T) * (1 + T)
+        ≤ (1 / 16 / 2) * 2 * 2 := by gcongr
       _ = 1 / 8 := by norm_num
   linarith
 
@@ -291,21 +279,11 @@ theorem projFixTame_dist_le
   have h2R : 2 * (R / 4) ≤ R := by linarith
   have hSs := field_mem_lower (I := I) (M := M) g₀ a hT hT1 h2R fstar hsB
   have hSN := field_mem_lower (I := I) (M := M) g₀ a hT hT1 h2R fN hNB
-  have hstarFix :
-      nemytskiiTame (I := I) (M := M) g₀ a hR.le hcont hsingle
-          (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fstar) hSs =
-        fstar :=
+  have hstarFix : _ :=
     MeasureTheory.Lp.ext
       ((nemytskiiTame_coeFn (I := I) (M := M) g₀ a hR.le hcont hsingle _ hSs).trans
         hsE.symm)
-  have hNfix :
-      nemytskiiTame (I := I) (M := M) g₀ a hR.le
-          (projN_cont (I := I) (M := M) g₀ a N hcont)
-          (projN_tame (I := I) (M := M) g₀ a N hsingle)
-          (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) fN) hSN =
-        fN :=
+  have hNfix : _ :=
     MeasureTheory.Lp.ext
       ((nemytskiiTame_coeFn (I := I) (M := M) g₀ a hR.le
         (projN_cont (I := I) (M := M) g₀ a N hcont)
