@@ -10480,6 +10480,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoundCylinderPerturbation
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinderRicciGap
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinderSectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.RoundMetricPinching
+public import DifferentialGeometry.Geometry.Curvature.RoundPinchingTransport
 public import DifferentialGeometry.Geometry.Curvature.RoundSphere
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 public import DifferentialGeometry.Geometry.Curvature.ScalarDistance
