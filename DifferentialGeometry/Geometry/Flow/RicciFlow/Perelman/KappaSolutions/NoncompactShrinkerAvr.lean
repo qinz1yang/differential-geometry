@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactAsymptoticShrinker
 
 @[expose] public section
@@ -75,7 +76,7 @@ theorem exists_noncompact_backward_three_limit_avr_zero
   refine ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete,
     hconnected, hnoncompactLimit, ?_⟩
   intro p
-  exact cylinderCover_asymptoticVolumeRatio_eq_zero (I := I) L.metric hdim h Psi hprod p
+  exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.cylinderCover_asymptoticVolumeRatio_eq_zero (I := I) L.metric hdim h Psi hprod p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

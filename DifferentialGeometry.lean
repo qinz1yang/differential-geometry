@@ -9295,6 +9295,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMee
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparisonApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
+public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
 public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
@@ -9355,6 +9356,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianTrace
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTaylorRemainder
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 public import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
+public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiBounds
@@ -9399,6 +9401,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Conformal.ConformalGaussBonnet
@@ -16079,8 +16082,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactnessFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ConstantRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CoverBallVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
@@ -20656,6 +20657,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 public import DifferentialGeometry.Geometry.Metric.Pullback.ConvexBounds
 public import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossDifferential
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality

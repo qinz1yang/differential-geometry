@@ -1,19 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
-public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle _root_.Manifold MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -117,35 +114,6 @@ theorem image_riemannianBallOf_pullbackMetricCross
     rw [riemannianEDistOf_pullbackMetricCross, Phi.apply_symm_apply]
     exact hy
 
-section Volume
-
-variable [I.Boundaryless] [FiniteDimensional ℝ F] [CompleteSpace E] [CompleteSpace F]
-  [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
-
-private local instance crossModelBallMeasurableM : MeasurableSpace M := borel M
-private local instance crossModelBallBorelM : BorelSpace M := ⟨rfl⟩
-private local instance crossModelBallMeasurableN : MeasurableSpace N := borel N
-private local instance crossModelBallBorelN : BorelSpace N := ⟨rfl⟩
-
-omit [CompleteSpace E] [CompleteSpace F] in
-theorem riemannianBallOf_volume_pullbackMetricCross
-    (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
-    (x : M) (r : ℝ) :
-    riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross g Phi)
-        (riemannianBallOf (I := I) (Diffeomorph.pullbackMetricCross g Phi) x r) =
-      riemannianVolumeMeasure (I := J) (M := N) g
-        (riemannianBallOf (I := J) g (Phi x) r) := by
-  have hPhi : MeasurableEmbedding (Phi : M → N) :=
-    Phi.toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have hvolume :=
-    (volumeMeasurePreserving_pullbackMetricCross g Phi).measure_preimage_emb hPhi
-      (riemannianBallOf (I := J) g (Phi x) r)
-  rw [preimage_riemannianBallOf_pullbackMetricCross] at hvolume
-  exact hvolume
-
-end Volume
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

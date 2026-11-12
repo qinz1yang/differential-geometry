@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitSurface
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -68,7 +69,7 @@ theorem ancientKappa_null_plane_asymptoticVolumeRatio_eq_zero {kappa : ℝ}
         hSphere.inner x v w + a * b := by
     intro x s v w a b
     simpa only [hSphere, scaleMetric_inner] using hproduct t ht x s v w a b
-  exact cylinderCover_asymptoticVolumeRatio_eq_zero (I := I)
+  exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.cylinderCover_asymptoticVolumeRatio_eq_zero (I := I)
     (F.S.family.metric t) hdim hSphere Psi hslice p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

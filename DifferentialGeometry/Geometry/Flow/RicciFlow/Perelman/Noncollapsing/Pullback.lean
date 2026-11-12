@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
 
 @[expose] public section
@@ -41,7 +42,7 @@ theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
     intro y hy
     change y ∈ riemannianBallOf (I := J) (S.base.metric (time : ℝ))
       (Phi B.center) B.radius at hy
-    rw [← image_riemannianBallOf_pullbackMetricCross
+    rw [← DifferentialGeometry.Geometry.Metric.image_riemannianBallOf_pullbackMetricCross
       (S.base.metric (time : ℝ)) Phi B.center B.radius] at hy
     obtain ⟨z, hz, rfl⟩ := hy
     have hzB : z ∈ B.set := hz
@@ -61,7 +62,7 @@ theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
       (Diffeomorph.pullbackMetricCross (S.base.metric (time : ℝ)) Phi)
       (riemannianBallOf (I := I)
         (Diffeomorph.pullbackMetricCross (S.base.metric (time : ℝ)) Phi) B.center B.radius)
-  rw [hdim, riemannianBallOf_volume_pullbackMetricCross]
+  rw [hdim, DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross]
   exact hNC'.2
 
 end DifferentialGeometry.RicciFlow.Perelman

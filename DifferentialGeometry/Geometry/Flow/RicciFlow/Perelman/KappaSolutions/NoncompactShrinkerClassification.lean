@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerCover
 
@@ -102,7 +103,7 @@ theorem noncompact_backward_three_shrinker_classification
     intro y s v w a b
     simpa only [h, scaleMetric_inner] using hproduct' y s v w a b
   intro p
-  exact cylinderCover_asymptoticVolumeRatio_eq_zero L.metric hdim h Psi hprod p
+  exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.cylinderCover_asymptoticVolumeRatio_eq_zero L.metric hdim h Psi hprod p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

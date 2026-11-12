@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
 
 @[expose] public section
@@ -54,10 +56,10 @@ theorem tensor_noncollapsed_pullbackMetricCross
       riemannianVolumeMeasure (I := I) (M := M)
         (Diffeomorph.pullbackMetricCross g Phi)
         (riemannianBallOf (I := I) (Diffeomorph.pullbackMetricCross g Phi) x r) := by
-  rw [riemannianBallOf_volume_pullbackMetricCross]
+  rw [DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross]
   apply hnoncollapse (Phi x) r hr
   intro y hy
-  rw [← image_riemannianBallOf_pullbackMetricCross g Phi x r] at hy
+  rw [← DifferentialGeometry.Geometry.Metric.image_riemannianBallOf_pullbackMetricCross g Phi x r] at hy
   obtain ⟨z, hz, rfl⟩ := hy
   simpa only [DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross] using hcurvature z hz
 

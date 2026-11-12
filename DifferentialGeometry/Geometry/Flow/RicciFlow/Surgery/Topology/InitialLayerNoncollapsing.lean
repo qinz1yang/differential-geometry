@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
+public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
 
@@ -54,7 +54,7 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
       (prod_mono hslab subset_rfl)
   obtain ⟨y, rfl⟩ := φ.surjective x
   have hv := hbound S hS hinit hslab hregular hgram t ⟨ht.1, le_rfl⟩ htτ y r hr hrρ
-  have hvolume := Perelman.KappaSolutions.riemannianBallOf_volume_pullbackMetricCross
+  have hvolume := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross
     (G.flow.base.metric t) φ y r
   apply (show ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
     riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric t)

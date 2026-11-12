@@ -9,17 +9,15 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -68,7 +66,7 @@ theorem universalCover_image_ball_liftedMetric
     intro z v
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 1
-  ext y
+  ext z
   constructor
   · rintro ⟨x', hx', rfl⟩
     have hlip := UniversalCover.proj_lipschitzWith_one (I := I) (M := M) g hnorm hnormL
@@ -78,9 +76,9 @@ theorem universalCover_image_ball_liftedMetric
       IsRiemannianManifold.out (I := I) (M := M) (UniversalCover.proj x)
         (UniversalCover.proj x')] at h
     exact lt_of_le_of_lt h hx'
-  · intro hy
+  · intro hz
     obtain ⟨γ, hγ0, hγ1, hγsmooth, hγlen⟩ :=
-      Manifold.exists_lt_of_riemannianEDist_lt (I := I) (M := M) hy
+      Manifold.exists_lt_of_riemannianEDist_lt (I := I) (M := M) hz
     let γc : C(unitInterval, M) :=
       ⟨fun t => γ (t : ℝ),
         hγsmooth.continuousOn.comp_continuous continuous_subtype_val (fun t => t.2)⟩
@@ -131,19 +129,6 @@ theorem universalCover_image_ball_liftedMetric
     · rw [hproj_Γℝ 1 (by norm_num)]
       exact hγ1
 
-variable [SecondCountableTopology M]
-
-private local instance upstreamCoverVolumeMeasurable : MeasurableSpace M := borel M
-private local instance upstreamCoverVolumeBorel : BorelSpace M := ⟨rfl⟩
-private local instance upstreamCoverVolumeLiftMeasurable :
-    MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
-private local instance upstreamCoverVolumeLiftBorel :
-    BorelSpace (UniversalCover M) := ⟨rfl⟩
-private local instance upstreamCoverVolumeC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance upstreamCoverVolumeLiftC1 :
-    IsManifold I 1 (UniversalCover M) := IsManifold.of_le (n := ∞) (by decide)
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

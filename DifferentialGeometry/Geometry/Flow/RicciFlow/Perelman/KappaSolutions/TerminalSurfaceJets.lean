@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimSpatialJets
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.CurvatureDerivatives
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
 
 @[expose] public section
 
@@ -33,7 +34,7 @@ private theorem riemannianEDistOf_proj_le [LocallyPathConnectedSpace M₁]
     (g : SmoothRiemannianMetric I₁ M₁) (x' y' : UniversalCover M₁) :
     riemannianEDistOf (I := I₁) g (UniversalCover.proj x') (UniversalCover.proj y') ≤
       riemannianEDistOf (I := I₁) (UniversalCover.liftedMetric (I := I₁) g) x' y' := by
-  refine riemannianEDistOf_le_of_pullback_inner (UniversalCover.liftedMetric (I := I₁) g) g
+  refine DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_of_pullback_inner (UniversalCover.liftedMetric (I := I₁) g) g
     UniversalCover.proj UniversalCover.proj_contMDiff ?_ x' y'
   intro z v w
   rw [(UniversalCover.proj_hasMFDerivAt_id (I := I₁) (M := M₁) z).mfderiv]
@@ -47,7 +48,7 @@ private theorem riemannianEDistOf_prodMk_le
     (s : ℝ) (z y : M₁) :
     riemannianEDistOf (I := I₁.prod 𝓘(ℝ, ℝ)) gP (z, s) (y, s) ≤
       riemannianEDistOf (I := I₁) h z y := by
-  refine riemannianEDistOf_le_of_pullback_inner h gP (fun p : M₁ => (p, s))
+  refine DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_of_pullback_inner h gP (fun p : M₁ => (p, s))
     (contMDiff_id.prodMk contMDiff_const) ?_ z y
   intro p v w
   have hd : ∀ t : TangentSpace I₁ p,
@@ -183,7 +184,7 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
       _ ≤ riemannianEDistOf (I := I) gU (P.Phi (q, 0)) (P.Phi (y, 0)) :=
         riemannianEDistOf_proj_le g (P.Phi (q, 0)) (P.Phi (y, 0))
       _ = riemannianEDistOf (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP (q, 0) (y, 0) :=
-        (riemannianEDistOf_pullbackMetricCross gU P.Phi (q, 0) (y, 0)).symm
+        (DifferentialGeometry.Geometry.Metric.riemannianEDistOf_pullbackMetricCross gU P.Phi (q, 0) (y, 0)).symm
       _ ≤ riemannianEDistOf (I := 𝓡 2) h q y :=
         riemannianEDistOf_prodMk_le h gP c hgP 0 q y
       _ ≤ ENNReal.ofReal A := hy
