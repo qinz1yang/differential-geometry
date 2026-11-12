@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
 @[expose] public section
@@ -15,64 +16,6 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
-    (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
-    ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _) where
-  inner x := c • G.inner x
-  symm x v w := by
-    simp [smul_apply, smul_eq_mul, G.symm x v w]
-  pos x v hv := by
-    simpa [smul_apply, smul_eq_mul] using mul_pos hc (G.pos x v hv)
-  isVonNBounded x := by
-    by_cases hlarge : 1 ≤ c
-    · refine (G.isVonNBounded x).subset ?_
-      intro v hv
-      simp only [Set.mem_ofPred_eq] at hv ⊢
-      by_cases hv0 : v = 0
-      · simp [hv0]
-      · have hpos := G.pos x v hv0
-        simp only [smul_apply, smul_eq_mul] at hv
-        nlinarith
-    · have hsmall : c < 1 := lt_of_not_ge hlarge
-      let L : TangentSpace I x →L[ℝ] TangentSpace I x :=
-        c⁻¹ • (1 : TangentSpace I x →L[ℝ] TangentSpace I x)
-      refine ((G.isVonNBounded x).image L).subset ?_
-      intro v hv
-      simp only [Set.mem_ofPred_eq] at hv
-      refine ⟨c • v, ?_, ?_⟩
-      · simp only [Set.mem_ofPred_eq]
-        simp only [smul_apply, smul_eq_mul] at hv
-        have hscale : G.inner x (c • v) (c • v) = c * (c * G.inner x v v) := by
-          simp [smul_eq_mul]
-        rw [hscale]
-        nlinarith
-      · calc
-          L (c • v) = c⁻¹ • (c • v) := by
-            simp [L, smul_smul, mul_comm]
-          _ = v := by rw [smul_smul, inv_mul_cancel₀ (ne_of_gt hc), one_smul]
-  contMDiff := by
-    let _ : ∀ x : M, ContinuousAdd (TangentSpace I x →L[ℝ] ℝ) := fun _ => inferInstance
-    simpa only [Pi.smul_apply] using
-      (G.contMDiff.const_smul_section (I := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
-        (V := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) (a := c))
-
-@[simp] theorem finiteScaleMetric_inner {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
-    (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (x : M) (v w : TangentSpace I x) :
-    (finiteScaleMetric c hc G).inner x v w = c * G.inner x v w :=
-  rfl
-
-theorem finiteScaleMetric_eq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) :
-    finiteScaleMetric c hc g = scaleMetric c hc g :=
-  rfl
-
-end DifferentialGeometry
 
 namespace DifferentialGeometry.MetricKoszul
 
