@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+public import DifferentialGeometry.Geometry.Exponential.CartanHadamard
 public import DifferentialGeometry.Geometry.Curvature.Comparison.Nonpositive
 
 @[expose] public section
@@ -33,6 +34,7 @@ theorem inner_riemannOp_le_zero_of_hyperbolic' (g : GeometricStructure (𝓡 3) 
     (hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA) (by norm_num) x v Y
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

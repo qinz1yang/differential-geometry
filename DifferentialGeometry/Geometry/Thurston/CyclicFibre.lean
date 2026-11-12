@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.PlaneFibre
 public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
 public import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -38,7 +39,7 @@ theorem exists_torusFibre_of_cyclicDeck (Q : ConnectedClosedOrientedManifold 3)
       Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
   obtain ⟨ell, hel, hlin, hint, hk⟩ := exists_cyclicDeck_planeCoordinate
     (by simp) G hdisc hcov hfree hdet hcyclic
-  obtain ⟨a, ha, hel', _hker, hint', hprim⟩ := exists_primitive_deck_covector G ell hel hlin
+  obtain ⟨a, ha, hel', _hker, hint', hprim⟩ := DifferentialGeometry.Geometry.Exponential.exists_primitive_affine_covector G ell hel hlin
     hint (affineTranslationModule_span_eq_top G hdisc hcov hfree)
   let ell' := a • ell
   have hlin' (γ : G) (v : E3) : ell' (γ.val.linearIsometryEquiv v) = ell' v := by

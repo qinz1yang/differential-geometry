@@ -82,7 +82,7 @@ theorem metric_ricci_pinching_of_relative_two_jets
   intro v
   have hq := DifferentialGeometry.metric_inner_self_nonneg g x v
   have hhq := DifferentialGeometry.metric_inner_self_nonneg h x v
-  have hr := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRicci_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet v
+  have hr := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_sub_le_of_metric_jets g h x hd0 hdOne hdimSmall hjet v
   rw [hdim, hEin v] at hr
   norm_num only [Nat.cast_ofNat] at hr
   have hm0 := metricQuadFormDiff_le_metricDerivNorm h g g x v

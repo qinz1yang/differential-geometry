@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+public import DifferentialGeometry.Geometry.Exponential.CartanHadamard
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
@@ -59,7 +60,7 @@ theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     rw [closure_Ioo (by linarith)]
   let z : E := (normalFrame (I := I) g q).symm v
   have hcov : IsCoveringMap (framedExpMap (I := I) g q) :=
-    DifferentialGeometry.Geometry.framedExpMap_isCoveringMap_of_nonpos g hEnorm q hR
+    DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isCoveringMap_of_nonpos g hEnorm q hR
   have hlift : ∀ r : ℝ, framedExpMap (I := I) g q (r • z) = Γ₂ r := by
     intro r
     rw [framedExpMap_apply, map_smul]

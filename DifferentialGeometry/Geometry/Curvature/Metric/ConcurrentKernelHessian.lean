@@ -185,7 +185,7 @@ theorem sum_secondCovDeriv_concurrent_kernel
     ← two_mul]
   exact (Finset.mul_sum ..).symm
 
-theorem metricNabla2Ric_concurrent
+theorem _root_.DifferentialGeometry.Geometry.Curvature.metricNabla2Ric_concurrent
     (g : SmoothRiemannianMetric I M)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) {x : M}
     (hZ : ∀ᶠ y in 𝓝 x, ∀ v : TangentSpace I y, metricCov g Z y v = v)
@@ -221,7 +221,7 @@ theorem trace_metricNabla2Ric_concurrent
   classical
   rw [metricScalarAt_def,
     DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis g basis gInv hinv]
-  simp_rw [metricNabla2Ric_concurrent g Z hZ]
+  simp_rw [DifferentialGeometry.Geometry.Curvature.metricNabla2Ric_concurrent g Z hZ]
   simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _

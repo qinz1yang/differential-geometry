@@ -96,7 +96,7 @@ theorem MetricComparisonOn.ricciQuadratic_sub_le
         ((h s).restrictOpen U) ((h s).restrictOpen U) y ≤ eps := by
     rw [P.openPullback_metricDerivNorm U hU hUK]
     exact P.close a 0 (by omega) s hs (y : N) (hUK y.2)
-  have hb := KappaSolutions.metricRicci_difference_le_relative_two_jets
+  have hb := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_sub_le_of_metric_jets
     ((h s).restrictOpen U) (openPullbackMetric F U hU (g s)) y heps heps1 hsmall hjet v
   have hp := slabOpenPullback_ricci F U hU (g s) y v v
   have hr := DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (h s) U y v v

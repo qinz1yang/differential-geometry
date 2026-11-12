@@ -6325,19 +6325,13 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScaleApplications
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.DirectionTestIntegration
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Applications
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.GlobalSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximation
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
@@ -10070,6 +10064,7 @@ public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
 public import DifferentialGeometry.Geometry.Curvature.ContractionBounds
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
+public import DifferentialGeometry.Geometry.Curvature.Convergence.Ricci
 public import DifferentialGeometry.Geometry.Curvature.Convergence.RicciDefect
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartGramRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
@@ -10617,6 +10612,7 @@ public import DifferentialGeometry.Geometry.Exponential.BranchTrivialization
 public import DifferentialGeometry.Geometry.Exponential.Cartan.Local
 public import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
 public import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
+public import DifferentialGeometry.Geometry.Exponential.CartanHadamard
 public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Chart
@@ -10667,6 +10663,7 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseS
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckOrientation
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
@@ -30819,6 +30816,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClo
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardUnion
 public import DifferentialGeometry.Topology.ThreeManifold.PresentationSplice
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeCovering
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible

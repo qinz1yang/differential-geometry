@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Connection
@@ -26,6 +26,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+private theorem ricciTensor_eq_sum_riemannOp_of_orthonormal
+    (g k : SmoothRiemannianMetric I M) (x : M)
+    (B : Fin (Module.finrank ℝ (TangentSpace I x)) → TangentSpace I x)
+    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0)
+    (v : TangentSpace I x) :
+    ricciTensor k x v v =
+      ∑ i, g.inner x (riemannOp (cov := leviCivitaConnection k) x (B i) v v) (B i) := by
+  rw [ricciTensor_apply]
+  rw [trace_eq_ortho_sum (I := I) g x (ricciEndo (I := I) k x v v) B hB]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [ricciEndo_apply]
+
 private theorem ricci_difference_le_two_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (heq : MetricUniformEquivalentOn (I := I) {x} g h 2)
@@ -37,34 +49,35 @@ private theorem ricci_difference_le_two_jets
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by
-    rw [← metricDerivNorm_succ_eq_metricCovDerivNorm g h x 0]
+    rw [← DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricDerivNorm_succ_eq_metricCovDerivNorm g h x 0]
     exact hjet 1 (by norm_num)
   have h2 : metricCovDerivNorm (I := I) 2 h g x ≤ delta := by
-    rw [← metricDerivNorm_succ_eq_metricCovDerivNorm g h x 1]
+    rw [← DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricDerivNorm_succ_eq_metricCovDerivNorm g h x 1]
     exact hjet 2 (by norm_num)
   have hv : 0 ≤ g.inner x v v :=
     DifferentialGeometry.metric_inner_self_nonneg g x v
   have hsplit : ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v =
       ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
-        g.inner x ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i))
-          (b i) := by
-    with_unfolding_all
-      rw [ricciTensor_apply, ricciTensor_apply,
-        ← map_sub (LinearMap.trace ℝ (TangentSpace I x)),
-        trace_eq_ortho_sum (I := I) g x _ b hb]
-      rfl
+        g.inner x
+          (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -
+            riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i) := by
+    rw [ricciTensor_eq_sum_riemannOp_of_orthonormal g h x b hb v,
+      ricciTensor_eq_sum_riemannOp_of_orthonormal g g x b hb v,
+      ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_sub, sub_apply]
   have hterm (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
-      |g.inner x ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i))
-        (b i)| ≤ (48 * delta + 384 * delta ^ 2) * g.inner x v v := by
+      |g.inner x
+        (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -
+          riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i)| ≤
+        (48 * delta + 384 * delta ^ 2) * g.inner x v v := by
     have hbi : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
-    have hr := riemannOp_difference_le_metric_jets heq h1 h2 (b i) v v
+    have hr := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannOp_difference_le_metric_jets heq h1 h2 (b i) v v
     simp only [hbi, Real.sqrt_one, mul_one] at hr
     have hc := Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x
-      ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i)) (b i)
-    rw [hbi, Real.sqrt_one, mul_one] at hc
-    change |g.inner x
       (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -
-        riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i)| ≤ _ at hc
+        riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i)
+    rw [hbi, Real.sqrt_one, mul_one] at hc
     apply hc.trans
     calc
       _ ≤ (48 * delta + 384 * delta ^ 2) * Real.sqrt (g.inner x v v) *
@@ -73,8 +86,10 @@ private theorem ricci_difference_le_two_jets
   rw [hsplit]
   calc
     _ ≤ ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
-        |g.inner x ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v)
-          (b i)) (b i)| := Finset.abs_sum_le_sum_abs _ _
+        |g.inner x
+          (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -
+            riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v)
+          (b i)| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I x)),
         (48 * delta + 384 * delta ^ 2) * g.inner x v v :=
       Finset.sum_le_sum fun i _ => hterm i
@@ -82,7 +97,7 @@ private theorem ricci_difference_le_two_jets
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
         nsmul_eq_mul, hdim, mul_assoc]
 
-theorem metricRicci_difference_le_relative_two_jets
+theorem abs_ricciTensor_sub_le_of_metric_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (hdelta0 : 0 ≤ delta) (hdelta1 : delta ≤ 1)
     (hsmall : (Module.finrank ℝ E : ℝ) * delta ≤ 1 / 2)
@@ -90,7 +105,7 @@ theorem metricRicci_difference_le_relative_two_jets
     (v : TangentSpace I x) :
     |ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v| ≤
       (Module.finrank ℝ E : ℝ) * (432 * delta) * g.inner x v v := by
-  have heq := metricUniformEquivalentOn_singleton_two_of_metricDerivNorm_le g h x hsmall (hjet 0 (by norm_num))
+  have heq := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricUniformEquivalentOn_singleton_two_of_metricDerivNorm_le g h x hsmall (hjet 0 (by norm_num))
   have hb := ricci_difference_le_two_jets g h x heq hjet v
   have hd : delta ^ 2 ≤ delta := by nlinarith
   have hc : 48 * delta + 384 * delta ^ 2 ≤ 432 * delta := by linarith
@@ -98,6 +113,6 @@ theorem metricRicci_difference_le_relative_two_jets
     (mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _))
     (DifferentialGeometry.metric_inner_self_nonneg g x v))
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

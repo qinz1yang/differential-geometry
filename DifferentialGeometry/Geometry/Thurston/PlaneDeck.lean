@@ -6,6 +6,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
 public import DifferentialGeometry.Geometry.Thurston.CyclicCovector
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
@@ -117,13 +118,21 @@ theorem exists_cyclicAffine_planeCoordinate {ι : Type*} [instIndex : Finite ι]
       ∀ γ : G, ell (γ.val 0) = 0 → ∀ x, γ.val x = x + γ.val 0 := by
   obtain ⟨ell, hel, hlin, hint, _hlat⟩ :=
     DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector G b hb g (hfree g hg) p hp horder hcyclic
-  refine ⟨ell, hel, hlin, hint, ?_⟩
+  have hspan : Submodule.span ℝ (affineTranslationModule G : Set V) = ⊤ := by
+    rw [← hb, Submodule.span_span_of_tower, b.span_eq]
+  obtain ⟨a, ha, hasurj, _hker, haint, _hprim⟩ :=
+    DifferentialGeometry.Geometry.Exponential.exists_primitive_affine_covector G ell hel hlin hint hspan
+  let ell' : V →L[ℝ] ℝ := a • ell
+  have hlin' (γ : G) (v : V) : ell' (γ.val.linearIsometryEquiv v) = ell' v := by
+    change a * ell (γ.val.linearIsometryEquiv v) = a * ell v
+    rw [hlin]
+  refine ⟨ell', hasurj, hlin', haint, ?_⟩
   intro γ hzero x
   by_cases he : γ = 1
   · subst γ
     simp
-  · exact affine_translation_of_zero_coordinate hdim ell hel γ.val
-      (hlin γ) hzero (hdet γ) (hfree γ he) x
+  · exact affine_translation_of_zero_coordinate hdim ell' hasurj γ.val
+      (hlin' γ) hzero (hdet γ) (hfree γ he) x
 
 theorem exists_cyclicFreeAction_planeCoordinate (hdim : finrank ℝ V = 3)
     (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R : ℝ}
