@@ -621,7 +621,8 @@ private theorem dLieNabla3_consEval_leibnizDefect
     Tensor0SBundle.Tensor0SSpace.eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀) V x v)
         (Fin.cons (A x) (Fin.cons (B x) ![C x])) =
-      directionalDeriv (I := I) (dLieTriEvalFn (I := I) (M := M) V A B C) x v
+      NormedSpace.fromTangentSpace (dLieTriEvalFn (I := I) (M := M) V A B C x)
+        (mfderiv I 𝓘(ℝ) (dLieTriEvalFn (I := I) (M := M) V A B C) x v)
         - Tensor0SBundle.Tensor0SSpace.eval (V x)
             (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x v) (Fin.cons (B x) ![C x]))
         - Tensor0SBundle.Tensor0SSpace.eval (V x)
@@ -648,7 +649,8 @@ private theorem dLieNabla3_consEval_leibnizDefect
       (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v)
       (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I) (dLieTriEvalFn (I := I) (M := M) V A B C) x v := by
+      NormedSpace.fromTangentSpace (dLieTriEvalFn (I := I) (M := M) V A B C x)
+        (mfderiv I 𝓘(ℝ) (dLieTriEvalFn (I := I) (M := M) V A B C) x v) := by
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v]
     have hscalar : Tensor0SNabla.scalarFn I M
@@ -680,7 +682,8 @@ private theorem dLieNabla3_consEval_leibnizDefect
       apply congrArg
       funext k
       fin_cases k <;> rfl
-    rw [hscalar]
+    exact congrArg (fun g => NormedSpace.fromTangentSpace (g x)
+      ((mfderiv I 𝓘(ℝ, ℝ) g x) v)) hscalar
   have hcorrC : Tensor0SBundle.Tensor0SSpace.eval (W₁ x)
         (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i)) =
       Tensor0SBundle.Tensor0SSpace.eval (V x)
@@ -1326,7 +1329,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg b (Af b) (Bf b)) (Uf b)) := by
     funext b
     exact hmetricEval b (Af b) (Bf b) (Uf b)
-  rw [htri, directionalDeriv_eq]
+  rw [htri]
   have hDsec := RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) g₁ g_bg
     (σ := fun b => Af b) (τ := fun b => Bf b) Af.contMDiff Bf.contMDiff
   have hYm := (hDsec x).mdifferentiableAt (by simp)

@@ -493,7 +493,8 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
       rw [smul_apply]
       rw [map_sub, map_sub, sub_apply, sub_apply]
       rw [map_smul, smul_apply, smul_eq_mul]
-    have hmc : directionalDeriv (I := I) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x (X0 x)
+    have hmc : NormedSpace.fromTangentSpace (gs.inner x (Ψ x) (Z1 x))
+          (mfderiv I 𝓘(ℝ) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x (X0 x))
         - gs.inner x ((leviCivitaConnection (I := I) gs).toFun Ψ x (X0 x)) (Z1 x)
         - gs.inner x (Ψ x) ((leviCivitaConnection (I := I) gs).toFun Z1 x (X0 x)) = 0 :=
       metricCovDeriv_self_eq_zero (I := I) gs hσΨ hσZ1
@@ -621,13 +622,13 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
         fin_cases k <;> rfl]
       rw [hKTsec_def]
       congr 1
-    have hED : directionalDeriv (I := I) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x v0 =
+    have hED : mfderiv I 𝓘(ℝ) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x v0 =
         mvfderiv (I := I) (Tensor0SNabla.scalarFn I M
           (fun y : M => Tensor0SNabla.curriedSection I M
             (fun z : M => Tensor0SNabla.curriedSection I M
               (fun u : M => Tensor0SNabla.curriedSection I M KTsec u (Z1s u)) z (Ps z))
             y (Qs y))) x v0 := by
-      rw [directionalDeriv_eq, lrExtDerivFun_apply_scalar, hscal_eq]
+      rw [lrExtDerivFun_apply_scalar, hscal_eq]
       rfl
     have hKW : ∀ (a b c : TangentSpace I x),
         Tensor0SSpace.toModel (KTsec x)
@@ -718,7 +719,8 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
           + gs.inner x (Ψ x) (RicciFlow.DeTurck.connectionDifference (I := I) gs g₀ x v1 v0) := by
       rw [hZ1hat, map_add]
       rw [hΨinner ((leviCivitaConnection (I := I) g₀).toFun Z1 x v0)]
-    have hmc' : directionalDeriv (I := I) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x v0 =
+    have hmc' : NormedSpace.fromTangentSpace (gs.inner x (Ψ x) (Z1 x))
+        (mfderiv I 𝓘(ℝ) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x v0) =
         gs.inner x ((leviCivitaConnection (I := I) g₀).toFun Ψ x v0) v1
           + gs.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gs g₀ x (Ψ x) v0) v1
           + (unitModel (I := I) (M := M) g₀ 3 (linearizedKoszulTensor (I := I) (M := M) g₀ T) x
@@ -732,6 +734,7 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
             + gs.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gs g₀ x (Ψ x) v0) v1 := by
         rw [hΨhat, map_add, add_apply]
       rw [← hΨZ1hat, ← h1]
+      rw [hZ1x]
       linarith [hmc]
     have hpeel' : Tensor0SSpace.toModel
         (Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀)
@@ -739,7 +742,8 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x v1,
             tangentSpaceModelContinuousLinearEquiv (I := I) x p,
             tangentSpaceModelContinuousLinearEquiv (I := I) x q] =
-        directionalDeriv (I := I) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x v0
+        NormedSpace.fromTangentSpace (gs.inner x (Ψ x) (Z1 x))
+          (mfderiv I 𝓘(ℝ) (fun b : M => gs.inner b (Ψ b) (Z1 b)) x v0)
           - unitModel (I := I) (M := M) g₀ 3 (linearizedKoszulTensor (I := I) (M := M) g₀ T) x
               ![tangentSpaceModelContinuousLinearEquiv (I := I) x
                   ((leviCivitaConnection (I := I) g₀).toFun Z1 x v0),

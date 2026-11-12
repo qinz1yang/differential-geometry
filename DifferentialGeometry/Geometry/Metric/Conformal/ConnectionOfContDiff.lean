@@ -52,7 +52,7 @@ private theorem metricCovDeriv_conformalMetric
     (X := X) (Y := Y) (Z := Z)
     (Y.contMDiff.mdifferentiable (by simp) x) (Z.contMDiff.mdifferentiable (by simp) x)
   unfold metricCovDeriv at hmc ⊢
-  simp only [directionalDeriv_eq, conformalMetricOfContDiff_inner] at hmc ⊢
+  simp only [conformalMetricOfContDiff_inner] at hmc ⊢
   change mvfderiv I (fun b => Real.exp (2 * F b) * g.inner b (Y b) (Z b)) x (X x) -
       Real.exp (2 * F x) * g.inner x ((leviCivitaConnection g) Y x (X x)) (Z x) -
       Real.exp (2 * F x) * g.inner x (Y x) ((leviCivitaConnection g) Z x (X x)) = _

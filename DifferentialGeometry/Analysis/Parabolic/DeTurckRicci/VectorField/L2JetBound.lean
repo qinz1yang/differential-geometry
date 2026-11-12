@@ -275,11 +275,15 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
         (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀) V x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           (fun i => Fin.elim0 i)) =
-      directionalDeriv (I := I)
-          (fun b : M =>
-            Tensor0SSpace.toModel (V b)
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-                (fun i => Fin.elim0 i))) x v
+      NormedSpace.fromTangentSpace
+          (Tensor0SSpace.toModel (V x)
+            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+              (fun i => Fin.elim0 i)))
+          (mfderiv I 𝓘(ℝ)
+            (fun b : M =>
+              Tensor0SSpace.toModel (V b)
+                (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
+                  (fun i => Fin.elim0 i))) x v)
         - Tensor0SSpace.toModel (V x)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v))
@@ -291,7 +295,7 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
       (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
         (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
       (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I)
+      mfderiv I 𝓘(ℝ)
         (fun b : M =>
           Tensor0SSpace.toModel (V b)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
@@ -312,6 +316,7 @@ private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
         (T := V b) (v0 := Y b) (vs := (fun i => Fin.elim0 i))]
     rw [hfun]
   rw [hpeel, hbase]
+  rfl
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -420,7 +425,9 @@ private lemma wAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I
       (fun b : M => g₀.inner b (deTurckVFRaw (I := I) (M := M) g₁ g_bg b) (Y b)) := by
     funext b
     exact unitEvalSection_wOmega_toModel (I := I) (M := M) g₀ g₁ g_bg b (Y b)
-  rw [hscal, directionalDeriv_eq]
+  rw [hscal]
+  change (mfderiv I 𝓘(ℝ)
+      (fun b : M => g₀.inner b (deTurckVFRaw (I := I) (M := M) g₁ g_bg b) (Y b)) x) w - _ = _
   have hlei := leibniz_inner (I := I) (M := M) g₀
     (V := deTurckVFRaw (I := I) (M := M) g₁ g_bg) (W := fun b => Y b)
     (wVF_contMDiff (I := I) (M := M) g₁ g_bg) Y.contMDiff (x := x) w
@@ -434,7 +441,7 @@ private lemma wAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I
         ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x w) from
     unitEvalSection_wOmega_toModel (I := I) (M := M) g₀ g₁ g_bg x _]
   rw [hYx]
-  ring
+  rw [add_sub_cancel_right]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

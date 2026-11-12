@@ -22,7 +22,8 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 def metricCovDeriv (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X Y Z : Π x : M, TangentSpace I x) (x : M) : ℝ :=
-  directionalDeriv (I := I) (fun b => g.inner b (Y b) (Z b)) x (X x)
+  NormedSpace.fromTangentSpace (g.inner x (Y x) (Z x))
+      (mfderiv I 𝓘(ℝ) (fun b => g.inner b (Y b) (Z b)) x (X x))
     - g.inner x (cov.toFun Y x (X x)) (Z x)
     - g.inner x (Y x) (cov.toFun Z x (X x))
 
@@ -34,8 +35,12 @@ theorem metricCovDeriv_self_eq_zero (g : SmoothRiemannianMetric I M)
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     metricCovDeriv (I := I) g (leviCivitaConnection (I := I) g) X Y Z x = 0 := by
   have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply hY hZ (X x)
+  have hmc' : NormedSpace.fromTangentSpace (g.inner x (Y x) (Z x))
+      ((mfderiv I 𝓘(ℝ) (fun b => g.inner b (Y b) (Z b)) x) (X x)) =
+      g.inner x ((leviCivitaConnection (I := I) g).toFun Y x (X x)) (Z x) +
+        g.inner x (Y x) ((leviCivitaConnection (I := I) g).toFun Z x (X x)) := hmc
   unfold metricCovDeriv
-  rw [directionalDeriv_eq, hmc]
+  rw [hmc']
   ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -64,9 +69,12 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
       - metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀) Z X Y x := by
   have hK1 :
       2 * g₁.inner x ((leviCivitaConnection (I := I) g₁).toFun Y x (X x)) (Z x) =
-        directionalDeriv (I := I) (fun b => g₁.inner b (Y b) (Z b)) x (X x)
-        + directionalDeriv (I := I) (fun b => g₁.inner b (X b) (Z b)) x (Y x)
-        - directionalDeriv (I := I) (fun b => g₁.inner b (X b) (Y b)) x (Z x)
+        NormedSpace.fromTangentSpace (g₁.inner x (Y x) (Z x))
+          (mfderiv I 𝓘(ℝ) (fun b => g₁.inner b (Y b) (Z b)) x (X x))
+        + NormedSpace.fromTangentSpace (g₁.inner x (X x) (Z x))
+          (mfderiv I 𝓘(ℝ) (fun b => g₁.inner b (X b) (Z b)) x (Y x))
+        - NormedSpace.fromTangentSpace (g₁.inner x (X x) (Y x))
+          (mfderiv I 𝓘(ℝ) (fun b => g₁.inner b (X b) (Y b)) x (Z x))
         + g₁.inner x (VectorField.mlieBracket I X Y x) (Z x)
         - g₁.inner x (VectorField.mlieBracket I X Z x) (Y x)
         - g₁.inner x (VectorField.mlieBracket I Y Z x) (X x) := by
@@ -80,11 +88,8 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
     rw [g₁.symm x (X x) (VectorField.mlieBracket I Y Z x),
       g₁.symm x (Y x) (VectorField.mlieBracket I X Z x),
       g₁.symm x (Z x) (VectorField.mlieBracket I X Y x)] at h
-    have hcast (a : ℝ) (v : TangentSpace 𝓘(ℝ) a) :
-        NormedSpace.fromTangentSpace a v = v := rfl
-    simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv, hcast] at h
+    simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv] at h
     change 2 * g₁.inner x (leviCivitaConnection g₁ Y x (X x)) (Z x) = _
-    simp only [directionalDeriv_eq]
     linarith [h]
   have hTF : ∀ ⦃A B : Π y : M, TangentSpace I y⦄ ⦃y : M⦄,
       MDiffAt (T% A) y → MDiffAt (T% B) y →
@@ -103,8 +108,7 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
   set nZY := (leviCivitaConnection (I := I) g₀).toFun Y x (Z x) with hnZY
   rw [RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ hY (X x)]
   unfold metricCovDeriv
-  simp only [directionalDeriv_eq, ← hnXY, ← hnYX, ← hnXZ, ← hnZX, ← hnYZ, ← hnZY]
-  simp only [directionalDeriv_eq] at hK1
+  simp only [← hnXY, ← hnYX, ← hnXZ, ← hnZX, ← hnYZ, ← hnZY]
   rw [← tf_XY, ← tf_XZ, ← tf_YZ] at hK1
   have hlin : ∀ a b c : TangentSpace I x,
       g₁.inner x (a - b) c = g₁.inner x a c - g₁.inner x b c := fun a b c => by

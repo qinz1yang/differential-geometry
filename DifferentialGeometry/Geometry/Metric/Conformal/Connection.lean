@@ -52,7 +52,6 @@ private theorem metricCovDeriv_conformalMetric
     (x := x) Y.mdifferentiableAt Z.mdifferentiableAt (X x)
   unfold metricCovDeriv
   simp_rw [conformalMetric_inner]
-  rw [directionalDeriv_eq]
   change mvfderiv I (fun y => Real.exp (2 * u y) * g.inner y (Y y) (Z y)) x (X x) - _ - _ = _
   rw [mvfderiv_mul_at (X x) (hcoeff.mdifferentiableAt (by simp))
     (hpair.mdifferentiableAt (by simp))]

@@ -244,7 +244,7 @@ private lemma mvfderiv_apply_contMDiff
       (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (Y b))).2) :=
     hsnd.comp hcomp
   refine hresult.congr fun b => ?_
-  simp only [tangentMap_snd, directionalDeriv_eq]
+  simp only [tangentMap_snd]
   with_unfolding_all rfl
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]

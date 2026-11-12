@@ -98,7 +98,8 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
     Tensor0SSpace.eval
         ((Tensor0SNabla.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)).toFun V x v)
         (Fin.cons (Y x) ![Z x]) =
-      directionalDeriv (I := I) (bilinEvalFn (I := I) (M := M) V Y Z) x v
+      NormedSpace.fromTangentSpace (bilinEvalFn (I := I) (M := M) V Y Z x)
+        (mfderiv I 𝓘(ℝ) (bilinEvalFn (I := I) (M := M) V Y Z) x v)
         - Tensor0SSpace.eval (V x)
             (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v) ![Z x])
         - Tensor0SSpace.eval (V x)
@@ -116,12 +117,14 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
       ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)).toFun
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x v)
       (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I) (bilinEvalFn (I := I) (M := M) V Y Z) x v := by
+      NormedSpace.fromTangentSpace (bilinEvalFn (I := I) (M := M) V Y Z x)
+        (mfderiv I 𝓘(ℝ) (bilinEvalFn (I := I) (M := M) V Y Z) x v) := by
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x v]
     rw [show (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) =
         bilinCurriedSec (I := I) (M := M) V Y Z from rfl]
     rw [scalarFn_bilinCurriedSec (I := I) (M := M) V Y Z]
+    rfl
   have hcorr2 : Tensor0SSpace.eval (W₁ x)
         (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v) (fun i => Fin.elim0 i)) =
       Tensor0SSpace.eval (V x)
@@ -153,9 +156,12 @@ theorem covGrad02_unitModel_eval_eq_leibnizDefect
           (covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
           (unitZeroSec (I := I) (M := M) x))
         (Fin.cons v (Fin.cons (Y x) ![Z x])) =
-      directionalDeriv (I := I)
+      NormedSpace.fromTangentSpace
           (bilinEvalFn (I := I) (M := M)
-            (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z) x v
+            (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z x)
+          (mfderiv I 𝓘(ℝ)
+            (bilinEvalFn (I := I) (M := M)
+              (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z) x v)
         - Tensor0SSpace.eval
             (unitEvalSection (I := I) (M := M) g₀ 2 S x)
             (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v) ![Z x])
@@ -241,11 +247,14 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
   have hg₁' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun b : M => g₁'.inner b (Y b) (Z b)) x :=
     (DifferentialGeometry.Geometry.Operator.contMDiff_g_inner_of_smooth_sections
       (I := I) (M := M) g₁' Y Z x).mdifferentiableAt (by simp)
-  have hsplit : directionalDeriv (I := I)
-        (fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b)) x (X x) =
-      directionalDeriv (I := I) (fun b : M => g₁.inner b (Y b) (Z b)) x (X x)
-        - directionalDeriv (I := I) (fun b : M => g₁'.inner b (Y b) (Z b)) x (X x) := by
-    rw [directionalDeriv_eq, directionalDeriv_eq, directionalDeriv_eq]
+  have hsplit : NormedSpace.fromTangentSpace
+        (g₁.inner x (Y x) (Z x) - g₁'.inner x (Y x) (Z x))
+        (mfderiv I 𝓘(ℝ)
+          (fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b)) x (X x)) =
+      NormedSpace.fromTangentSpace (g₁.inner x (Y x) (Z x))
+          (mfderiv I 𝓘(ℝ) (fun b : M => g₁.inner b (Y b) (Z b)) x (X x))
+        - NormedSpace.fromTangentSpace (g₁'.inner x (Y x) (Z x))
+            (mfderiv I 𝓘(ℝ) (fun b : M => g₁'.inner b (Y b) (Z b)) x (X x)) := by
     rw [show (fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b)) =
         (fun b : M => g₁.inner b (Y b) (Z b)) - (fun b : M => g₁'.inner b (Y b) (Z b)) from rfl]
     rw [mfderiv_sub hg₁ hg₁']

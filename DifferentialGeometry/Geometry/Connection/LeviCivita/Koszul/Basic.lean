@@ -44,20 +44,6 @@ variable
     (Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x)}
   {g : SmoothRiemannianMetric I M}
 
-@[reducible] def directionalDeriv (f : M → ℝ) (x : M) (v : TangentSpace I x) : ℝ :=
-  (mfderiv I 𝓘(ℝ) f x) v
-
-@[reducible] def directionalDerivAt (f : M → ℝ) (x : M) (v : TangentSpace I x) : ℝ :=
-  directionalDeriv (I := I) f x v
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-@[simp] lemma directionalDeriv_eq (f : M → ℝ) (x : M) (v : TangentSpace I x) :
-    directionalDeriv (I := I) f x v = (mfderiv I 𝓘(ℝ) f x) v := rfl
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-@[simp] lemma directionalDerivAt_eq (f : M → ℝ) (x : M) (v : TangentSpace I x) :
-    directionalDerivAt (I := I) f x v = (mfderiv I 𝓘(ℝ) f x) v := rfl
-
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 theorem koszul_identity_on
     {s : Set M}
@@ -69,19 +55,25 @@ theorem koszul_identity_on
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x)
     (hxs : x ∈ s) :
     2 * g.inner x (cov Y x (X x)) (Z x) =
-      directionalDeriv (I := I) (fun b => g.inner b (Y b) (Z b)) x (X x)
-      + directionalDeriv (I := I) (fun b => g.inner b (X b) (Z b)) x (Y x)
-      - directionalDeriv (I := I) (fun b => g.inner b (X b) (Y b)) x (Z x)
+      NormedSpace.fromTangentSpace (g.inner x (Y x) (Z x))
+        (mfderiv I 𝓘(ℝ) (fun b => g.inner b (Y b) (Z b)) x (X x))
+      + NormedSpace.fromTangentSpace (g.inner x (X x) (Z x))
+        (mfderiv I 𝓘(ℝ) (fun b => g.inner b (X b) (Z b)) x (Y x))
+      - NormedSpace.fromTangentSpace (g.inner x (X x) (Y x))
+        (mfderiv I 𝓘(ℝ) (fun b => g.inner b (X b) (Y b)) x (Z x))
       + g.inner x (VectorField.mlieBracket I X Y x) (Z x)
       - g.inner x (VectorField.mlieBracket I X Z x) (Y x)
       - g.inner x (VectorField.mlieBracket I Y Z x) (X x) := by
-  have eq1 : directionalDeriv (I := I) (fun b => g.inner b (Y b) (Z b)) x (X x) =
+  have eq1 : NormedSpace.fromTangentSpace (g.inner x (Y x) (Z x))
+      (mfderiv I 𝓘(ℝ) (fun b => g.inner b (Y b) (Z b)) x (X x)) =
       g.inner x (cov Y x (X x)) (Z x) + g.inner x (Y x) (cov Z x (X x)) :=
     hMC hY hZ hxs (X x)
-  have eq2 : directionalDeriv (I := I) (fun b => g.inner b (X b) (Z b)) x (Y x) =
+  have eq2 : NormedSpace.fromTangentSpace (g.inner x (X x) (Z x))
+      (mfderiv I 𝓘(ℝ) (fun b => g.inner b (X b) (Z b)) x (Y x)) =
       g.inner x (cov X x (Y x)) (Z x) + g.inner x (X x) (cov Z x (Y x)) :=
     hMC hX hZ hxs (Y x)
-  have eq3 : directionalDeriv (I := I) (fun b => g.inner b (X b) (Y b)) x (Z x) =
+  have eq3 : NormedSpace.fromTangentSpace (g.inner x (X x) (Y x))
+      (mfderiv I 𝓘(ℝ) (fun b => g.inner b (X b) (Y b)) x (Z x)) =
       g.inner x (cov X x (Z x)) (Y x) + g.inner x (X x) (cov Y x (Z x)) :=
     hMC hX hY hxs (Z x)
   have tf_XY : cov Y x (X x) - cov X x (Y x) = VectorField.mlieBracket I X Y x :=

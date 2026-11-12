@@ -377,17 +377,21 @@ private lemma metricDiffCovDeriv_metricPerturbationPath_affine
   have hval : ∀ (p q : TangentSpace I x),
       gsf.inner x p q = gs0.inner x p q + (s - s₀) * (gT.inner x p q - gT'.inner x p q) :=
     fun p q => metricPerturbationPath_inner_affine (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs₀ hs x p q
-  have hmfapp : directionalDeriv (I := I) (fun b : M => gsf.inner b (Y b) (Z b)) x (X x) =
-      directionalDeriv (I := I) F0 x (X x)
-        + (s - s₀) *
-          (directionalDeriv (I := I) FT x (X x) - directionalDeriv (I := I) FT' x (X x)) := by
-    simp only [directionalDeriv_eq]
+  have hmfapp : mvfderiv I (fun b : M => gsf.inner b (Y b) (Z b)) x (X x) =
+      mvfderiv I F0 x (X x)
+        + (s - s₀) * (mvfderiv I FT x (X x) - mvfderiv I FT' x (X x)) := by
+    simp only [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
     rw [hfun, mfderiv_add hd0 hdSmul, const_smul_mfderiv hdSub, mfderiv_sub hdT hdT']
     rfl
   simp only [metricDiffCovDeriv, metricCovDeriv]
   rw [show (fun b : M => gs0.inner b (Y b) (Z b)) = F0 from hF0.symm,
     show (fun b : M => gT.inner b (Y b) (Z b)) = FT from hFT.symm,
     show (fun b : M => gT'.inner b (Y b) (Z b)) = FT' from hFT'.symm]
+  rw [← DifferentialGeometry.mvfderiv_real_eq_mfderiv (I := I)
+        (fun b : M => gsf.inner b (Y b) (Z b)) x (X x),
+      ← DifferentialGeometry.mvfderiv_real_eq_mfderiv (I := I) F0 x (X x),
+      ← DifferentialGeometry.mvfderiv_real_eq_mfderiv (I := I) FT x (X x),
+      ← DifferentialGeometry.mvfderiv_real_eq_mfderiv (I := I) FT' x (X x)]
   rw [hmfapp]
   rw [hval ((leviCivitaConnection (I := I) gs0).toFun (fun b => Y b) x (X x)) (Z x),
     hval (Y x) ((leviCivitaConnection (I := I) gs0).toFun (fun b => Z b) x (X x))]

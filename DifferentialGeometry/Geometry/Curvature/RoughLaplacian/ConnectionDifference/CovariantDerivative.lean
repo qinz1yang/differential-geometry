@@ -372,8 +372,10 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
           (fun y : M => connectionDifferencePairing (I := I) g₁ g₀ y (om y)) x (X x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]) =
-      directionalDeriv (I := I)
-          (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x)
+      NormedSpace.fromTangentSpace
+          (om x (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)))
+          (mfderiv I 𝓘(ℝ)
+            (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x))
         - om x (fun _ : Fin 1 =>
             connectionDifference (I := I) g₁ g₀ x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x))
         - om x (fun _ : Fin 1 =>
@@ -433,12 +435,15 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
           (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x))
         (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I)
-        (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
+      NormedSpace.fromTangentSpace
+        (om x (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)))
+        (mfderiv I 𝓘(ℝ)
+          (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x)) := by
     have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x)
     rw [hzero]
-    apply congrArg (fun f : M → ℝ => directionalDeriv (I := I) f x (X x))
+    refine congrArg (fun g => NormedSpace.fromTangentSpace (g x)
+      ((mfderiv I 𝓘(ℝ, ℝ) g x) (X x))) ?_
     funext b
     rw [scalarFn_eq_toModel_elim0 (I := I) (M := M), hcurry 0 W₁, hW_eval]
   rw [hpeel1]
@@ -460,8 +465,10 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀)
           (fun y : M => om y) x (X x))
         (Fin.cons (Y x) ![Z x]) =
-      directionalDeriv (I := I)
-          (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x)
+      NormedSpace.fromTangentSpace
+          (om x (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)))
+          (mfderiv I 𝓘(ℝ)
+            (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x))
         - om x (fun _ : Fin 1 =>
             (leviCivitaConnection (I := I) g₀).toFun
               (fun b => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b)) x (X x)) := by
@@ -496,13 +503,15 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
           (fun y : M => Tensor0SNabla.curriedSection I M (fun y : M => om y) y (WYZ y)) x (X x))
         (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I)
-        (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
+      NormedSpace.fromTangentSpace
+        (om x (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)))
+        (mfderiv I 𝓘(ℝ)
+          (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x)) := by
     have hzero := tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun y : M => Tensor0SNabla.curriedSection I M (fun y : M => om y) y (WYZ y)) x (X x)
     rw [hzero]
-    rw [directionalDeriv_eq]
-    refine congrArg (fun f => (mfderiv I 𝓘(ℝ, ℝ) f x) (X x)) ?_
+    refine congrArg (fun g => NormedSpace.fromTangentSpace (g x)
+      ((mfderiv I 𝓘(ℝ, ℝ) g x) (X x))) ?_
     funext b
     rw [scalarFn_eq_toModel_elim0 (I := I) (M := M)]
     show Tensor0SSpace.toModel

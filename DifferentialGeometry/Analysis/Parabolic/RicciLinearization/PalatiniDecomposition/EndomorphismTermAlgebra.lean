@@ -365,11 +365,15 @@ private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
         (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (leviCivitaConnection (I := I) g₀) V x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
           (fun i => Fin.elim0 i)) =
-      directionalDeriv (I := I)
-          (fun b : M =>
-            Tensor0SSpace.toModel (V b)
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-                (fun i => Fin.elim0 i))) x v
+      NormedSpace.fromTangentSpace
+          (Tensor0SSpace.toModel (V x)
+            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+              (fun i => Fin.elim0 i)))
+          (mfderiv I 𝓘(ℝ)
+            (fun b : M =>
+              Tensor0SSpace.toModel (V b)
+                (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
+                  (fun i => Fin.elim0 i))) x v)
         - Tensor0SSpace.toModel (V x)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v))
@@ -381,11 +385,15 @@ private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
       (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)
         (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
       (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I)
-        (fun b : M =>
-          Tensor0SSpace.toModel (V b)
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-              (fun i => Fin.elim0 i))) x v := by
+      NormedSpace.fromTangentSpace
+        (Tensor0SSpace.toModel (V x)
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+            (fun i => Fin.elim0 i)))
+        (mfderiv I 𝓘(ℝ)
+          (fun b : M =>
+            Tensor0SSpace.toModel (V b)
+              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
+                (fun i => Fin.elim0 i))) x v) := by
     rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) x v]
     have hfun : Tensor0SNabla.scalarFn I M
@@ -399,7 +407,8 @@ private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
       rw [Tensor0SNabla.curriedSection_apply (s := 0) (T := V)]
       rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
         (T := V b) (v0 := Y b) (vs := (fun i => Fin.elim0 i))]
-    rw [hfun]
+    exact congrArg (fun g => NormedSpace.fromTangentSpace (g x)
+      ((mfderiv I 𝓘(ℝ, ℝ) g x) v)) hfun
   rw [hpeel, hbase]
 
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -538,10 +547,12 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
       (fun b : M => g₀.inner b (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) (Y b)) := by
     funext b
     exact palatiniUnitEvalSection_bdOmega_toModel (I := I) (M := M) g₀ g₁ g_bg b (Y b)
-  rw [hscal, directionalDeriv_eq]
+  rw [hscal]
   have hlei := leibniz_inner (I := I) (M := M) g₀
     (V := fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) (W := fun b => Y b)
     (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀).contMDiff Y.contMDiff (x := x) w
+  change ((mfderiv I 𝓘(ℝ)
+      (fun b : M => g₀.inner b (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) (Y b)) x) w : ℝ) - _ = _
   rw [hlei]
   rw [show Tensor0SSpace.toModel
       (unitEvalSection (I := I) (M := M) g₀ 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x)
@@ -552,7 +563,7 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
         ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x w) from
     palatiniUnitEvalSection_bdOmega_toModel (I := I) (M := M) g₀ g₁ g_bg x _]
   rw [hYx]
-  ring
+  abel
 
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
   (g0FlatCLM cotangentToDual_g0FlatCLM inverseMetricSharpFib_g0FlatCLM) in

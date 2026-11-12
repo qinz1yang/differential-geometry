@@ -726,7 +726,8 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
     Tensor0SSpace.eval
         ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀)).toFun V x v)
         (Fin.cons (A x) (Fin.cons (B x) ![C x])) =
-      directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v
+      NormedSpace.fromTangentSpace (trilinearSectionEvalFn (I := I) (M := M) V A B C x)
+        (mfderiv I 𝓘(ℝ) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v)
         - Tensor0SSpace.eval (V x)
             (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => A b) x v) (Fin.cons (B x) ![C x]))
         - Tensor0SSpace.eval (V x)
@@ -753,7 +754,8 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
       ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)).toFun
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v)
       (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v := by
+      NormedSpace.fromTangentSpace (trilinearSectionEvalFn (I := I) (M := M) V A B C x)
+        (mfderiv I 𝓘(ℝ) (trilinearSectionEvalFn (I := I) (M := M) V A B C) x v) := by
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) x v]
     have hscalar : Tensor0SNabla.scalarFn I M
@@ -761,6 +763,7 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
         trilinearSectionEvalFn (I := I) (M := M) V A B C := by
       exact trilinearScalarFn_eq_evalFn (I := I) (M := M) V A B C
     rw [hscalar]
+    rfl
   have hcorrC : Tensor0SSpace.eval (W₁ x)
         (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i)) =
       Tensor0SSpace.eval (V x)
@@ -845,7 +848,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma covGradEval_directionalDeriv
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (A B C : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :
-    directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S A B C b) x v =
+    mfderiv I 𝓘(ℝ) (fun b : M => covGradEval (I := I) (M := M) g₀ S A B C b) x v =
       Tensor0SSpace.eval
           (unitEvalSection (I := I) (M := M) g₀ 4
             (iteratedCovGrad (I := I) g₀ 0 2 2 S) x)
@@ -869,7 +872,9 @@ private lemma covGradEval_directionalDeriv
   have hprin := covGrad2UnitV_nabla3_eq_iteratedCovGrad (I := I) (M := M) g₀ S x v
     (Fin.cons (A x) (Fin.cons (B x) ![C x]))
   rw [covGradEval_eq_triEvalFn (I := I) (M := M) g₀ S A B C]
-  rw [show directionalDeriv (I := I) (trilinearSectionEvalFn (I := I) (M := M)
+  change (mfderiv I 𝓘(ℝ) (trilinearSectionEvalFn (I := I) (M := M)
+      (covGradUnitEvalSection (I := I) (M := M) g₀ S) A B C) x v : ℝ) = _
+  rw [show mfderiv I 𝓘(ℝ) (trilinearSectionEvalFn (I := I) (M := M)
         (covGradUnitEvalSection (I := I) (M := M) g₀ S) A B C) x v =
       Tensor0SSpace.eval
         ((Tensor0SNabla.tensor0SCovariantDerivative I M 3 (leviCivitaConnection (I := I) g₀)).toFun
@@ -881,7 +886,7 @@ private lemma covGradEval_directionalDeriv
             (Fin.cons (A x) (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => B b) x v) ![C x]))
         + Tensor0SSpace.eval (covGradUnitEvalSection (I := I) (M := M) g₀ S x)
             (Fin.cons (A x) (Fin.cons (B x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => C b) x v]))
-      from by rw [hpeel]; ring]
+      from by rw [hpeel]; ring; rfl]
   rw [hprin]
   rfl
 
@@ -999,12 +1004,15 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
     exact koszulCovGradCovec_dual_apply_covGrad (I := I) (M := M) g₀ g₁ S hbil Z Y ζf b
   have hext : mvfderiv (I := I) (fun b : M => θ b (ζf b)) x (X x) =
       (1 / 2 : ℝ) *
-        (directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S Z Y ζf b)
-            x (X x)
-          + directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S Y Z ζf b)
-            x (X x)
-          - directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S ζf Z Y b)
-            x (X x)) := by
+        (NormedSpace.fromTangentSpace (covGradEval (I := I) (M := M) g₀ S Z Y ζf x)
+            (mfderiv I 𝓘(ℝ) (fun b : M => covGradEval (I := I) (M := M) g₀ S Z Y ζf b)
+              x (X x))
+          + NormedSpace.fromTangentSpace (covGradEval (I := I) (M := M) g₀ S Y Z ζf x)
+            (mfderiv I 𝓘(ℝ) (fun b : M => covGradEval (I := I) (M := M) g₀ S Y Z ζf b)
+              x (X x))
+          - NormedSpace.fromTangentSpace (covGradEval (I := I) (M := M) g₀ S ζf Z Y x)
+            (mfderiv I 𝓘(ℝ) (fun b : M => covGradEval (I := I) (M := M) g₀ S ζf Z Y b)
+              x (X x))) := by
     have hf := covGradEval_mdifferentiableAt (I := I) (M := M) g₀ S Z Y ζf x
     have hg := covGradEval_mdifferentiableAt (I := I) (M := M) g₀ S Y Z ζf x
     have hh := covGradEval_mdifferentiableAt (I := I) (M := M) g₀ S ζf Z Y x

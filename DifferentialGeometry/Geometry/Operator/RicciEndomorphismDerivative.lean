@@ -65,7 +65,7 @@ lemma mvfderivApply_contMDiff
       (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))).2) :=
     hsnd.comp hcomp
   refine hresult.congr fun b => ?_
-  simp only [tangentMap_snd, directionalDeriv_eq]
+  simp only [tangentMap_snd]
   with_unfolding_all rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
