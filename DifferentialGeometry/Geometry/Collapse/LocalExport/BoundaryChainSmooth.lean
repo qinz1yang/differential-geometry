@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
@@ -62,14 +63,6 @@ theorem norm_starProjection_adjust_sub_le (Q P : Submodule ℝ H) (a : H → H) 
         congr 1; abel
     _ ≤ E + ‖w - x‖ := (norm_add_le _ _).trans (add_le_add ha h2)
 
-theorem norm_adjustmentMap_sub_le (Q : Submodule ℝ H) (a : H → H) (ψ : H → ℝ) (z : H)
-    (hψ : ψ z ∈ Icc (0 : ℝ) 1) :
-    ‖adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z - z‖ ≤
-      ‖Q.starProjection (a (Q.starProjection z)) - Q.starProjection z‖ := by
-  rw [adjustmentMap_apply, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
-    abs_of_nonneg hψ.1]
-  exact mul_le_of_le_one_left (norm_nonneg _) hψ.2
-
 theorem norm_adjustmentMap_sub_le_of_affine (Q P : Submodule ℝ H) (a : H → H) (ψ : H → ℝ)
     {x z w : H} (hw : Q.starProjection z = w) (hψ : ψ z ∈ Icc (0 : ℝ) 1) {E : ℝ}
     (ha : ‖a w - (x + P.starProjection (w - x))‖ ≤ E) :
@@ -77,10 +70,6 @@ theorem norm_adjustmentMap_sub_le_of_affine (Q P : Submodule ℝ H) (a : H → H
   subst hw
   exact (norm_adjustmentMap_sub_le Q a ψ z hψ).trans
     (norm_starProjection_adjust_sub_le Q P a (Q.starProjection_apply_mem z) ha)
-
-theorem adjustmentMap_eq_of_notMem_tsupport (Q : Submodule ℝ H) (a : H → H) (ψ : H → ℝ)
-    {z : H} (hz : z ∉ tsupport ψ) : adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z = z := by
-  rw [adjustmentMap_apply, image_eq_zero_of_notMem_tsupport hz, zero_smul, add_zero]
 
 private theorem projected_tube_lt_BAUGD {d e c sg ρ : ℝ}
     (hd : d ≤ e) (he : e < c * ρ) (hc : c ≤ 3 * sg / 10)

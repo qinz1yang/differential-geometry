@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
 public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications

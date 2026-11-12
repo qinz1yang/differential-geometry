@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
@@ -115,5 +116,40 @@ theorem ne_zero_of_unit_pp_comparison {V H : Type*} [AddCommGroup V] [Module ℝ
   have h := pp_comparison_lower L D0 B Q w₀ hw₀ hnormal.le hup hB hQ hΞ
   rw [h0, norm_zero] at h
   linarith
+
+theorem surjective_comp_of_rank_comparison {V H E : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (L : Submodule ℝ H) (Bf : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (N : V → ℝ) (hNpos : ∀ v, v ≠ 0 → 0 < N v)
+    (D0 B : V →ₗ[ℝ] H) (Q : H →L[ℝ] H) {e δ Ξ Cu : ℝ}
+    (hsurj : Surjective fun v => L.orthogonalProjectionOnto (D0 v))
+    (hnormal : ∀ v, ‖D0 v - (L.orthogonalProjectionOnto (D0 v) : H)‖ ≤ e * N v)
+    (hlow : ∀ v, (∀ k, L.orthogonalProjectionOnto (D0 k) = 0 → Bf v k = 0) →
+      1 / 2 * N v ≤ ‖L.orthogonalProjectionOnto (D0 v)‖)
+    (hup : ∀ v, ‖L.orthogonalProjectionOnto (D0 v)‖ ≤ Cu * N v)
+    (hB : ∀ v, ‖B v - D0 v‖ ≤ δ * N v) (hQ : ‖Q - L.starProjection‖ ≤ Ξ)
+    (hΞ : 0 ≤ Ξ) (hsmall : δ + Ξ * (Cu + e + δ) < 1 / 2)
+    (Tm : Submodule ℝ H) (hQT : LinearMap.range (Q : H →ₗ[ℝ] H) ≤ Tm)
+    (hTdim : Module.finrank ℝ Tm = Module.finrank ℝ L)
+    (hLdim : Module.finrank ℝ L = Module.finrank ℝ E) (κ : H →L[ℝ] E) {m a : ℝ}
+    (hcof : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖κ w‖) (hm : 0 < m) :
+    Surjective fun v => κ (Q (B v)) := by
+  have hrank := rank_ge_of_pp_comparison L Bf N hNpos D0 B Q hsurj hnormal hlow hup hB hQ hΞ
+    hsmall
+  have hinj : Set.InjOn (κ : H →ₗ[ℝ] E) Tm := by
+    intro w₁ h₁ w₂ h₂ h12
+    have hw : w₁ - w₂ ∈ Tm := Tm.sub_mem h₁ h₂
+    have h0 : κ (w₁ - w₂) = 0 := by
+      rw [map_sub, sub_eq_zero]
+      exact h12
+    have h := hcof _ hw
+    rw [h0, norm_zero, mul_zero] at h
+    have hn : ‖w₁ - w₂‖ = 0 := le_antisymm
+      (le_of_not_gt fun hn => (mul_pos hm hn).not_ge h) (norm_nonneg _)
+    rw [norm_eq_zero, sub_eq_zero] at hn
+    exact hn
+  have hs := DifferentialGeometry.Analysis.surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT
+    (κ : H →ₗ[ℝ] E) hinj (hTdim.trans hLdim) (hLdim ▸ hrank)
+  exact hs
 
 end DifferentialGeometry.Analysis

@@ -1980,6 +1980,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjectionMa
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialScaling
 public import DifferentialGeometry.Analysis.InnerProductSpace.RankOneKernelProjection.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.RankOneKernelProjection.Regularity
+public import DifferentialGeometry.Analysis.InnerProductSpace.RankOneSaturation
 public import DifferentialGeometry.Analysis.InnerProductSpace.RankTwoOperator
 public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
 public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
@@ -2330,6 +2331,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionO
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Thickening
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.TensorPullback
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.TimeGradientResidual
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.WeightedRestriction
 public import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.ComplexImageStrip

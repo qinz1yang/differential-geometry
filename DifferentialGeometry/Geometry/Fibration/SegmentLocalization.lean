@@ -28,15 +28,6 @@ section Generic
 variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-theorem adjustmentMap_apply_eq (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
-    (Pst : H → H) (ψ : H → ℝ) (J : H →L[ℝ] V) (hJQ : ∀ y, J (Q.starProjection y) = J y)
-    {x : H} {c : V} (hy : J (Pst (Q.starProjection x)) = c) (hψ : ψ x = 1 ∨ J x = c) :
-    J (adjustmentMap Q Pst ψ x) = c := by
-  rw [adjustmentMap_apply, map_add, map_smul, map_sub, hy, hJQ]
-  rcases hψ with h | h
-  · rw [h, one_smul, add_sub_cancel]
-  · rw [h, sub_self, smul_zero, add_zero]
-
 end Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
