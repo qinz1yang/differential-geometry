@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
@@ -61,6 +62,42 @@ theorem inducedMetricSpace_hmetric [T3Space M] [ConnectedSpace M]
   let := inducedMetricSpace g
   intro a b
   exact edist_dist a b
+
+section RiemannianCompleteness
+
+variable [FiniteDimensional ℝ E]
+
+theorem riemannianMetricComplete_iff_inducedEMetricSpace
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T3Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I M} :
+    RiemannianMetricComplete (I := I) g ↔
+      letI := inducedEMetricSpace g
+      CompleteSpace M :=
+  ⟨fun h => h.complete, fun h => ⟨h⟩⟩
+
+theorem riemannianMetricComplete_iff_completeSpace_of_edist
+    {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric I M}
+    (hedist : ∀ a b : M, edist a b = riemannianEDistOf (I := I) g a b) :
+    RiemannianMetricComplete (I := I) g ↔ CompleteSpace M := by
+  have heq : (inducedEMetricSpace g).toPseudoEMetricSpace =
+      (‹EMetricSpace M›).toPseudoEMetricSpace := by
+    apply PseudoEMetricSpace.ext
+    ext a b
+    exact (hedist a b).symm
+  rw [riemannianMetricComplete_iff_inducedEMetricSpace]
+  exact (congrArg (@CompleteSpace M)
+    (congrArg (fun m : PseudoEMetricSpace M => m.toUniformSpace) heq)).to_iff
+
+theorem riemannianMetricComplete_iff_completeSpace
+    {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric I M}
+    (hmetric : ∀ a b : M, riemannianEDistOf (I := I) g a b = ENNReal.ofReal (dist a b)) :
+    RiemannianMetricComplete (I := I) g ↔ CompleteSpace M :=
+  riemannianMetricComplete_iff_completeSpace_of_edist fun a b => by
+    rw [hmetric, edist_dist]
+
+end RiemannianCompleteness
 
 theorem inducedMetricSpace_toTopologicalSpace [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
