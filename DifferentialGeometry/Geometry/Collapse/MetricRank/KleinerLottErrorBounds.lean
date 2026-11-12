@@ -40,7 +40,7 @@ theorem exists_reals_dist_close_to_one :
     (IsometryEquiv.refl ℝ).toKleinerLottApprox rfl (by norm_num) (by norm_num)
   obtain ⟨x, hx, hpair, hrad⟩ := f.kl_witness_error_three_twentieths
     (fun i : Fin 2 => ((i : ℕ) + 1 : ℝ)) (fun i => by
-      fin_cases i <;> simp [Real.dist_eq] <;> norm_num)
+      fin_cases i <;> simp <;> norm_num)
   refine ⟨x 0, x 1, ?_, ?_, ?_, ?_, ?_⟩
   · simpa [Real.dist_eq] using hx 0
   · simpa [Real.dist_eq] using hx 1
@@ -49,7 +49,7 @@ theorem exists_reals_dist_close_to_one :
   · have := hrad 0
     simpa [Real.dist_eq] using this
   · have := hrad 1
-    simp [Real.dist_eq] at this
+    simp at this
     linarith
 
 end DifferentialGeometry.MetricGeometry
