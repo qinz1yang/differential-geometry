@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 
 @[expose] public section
 

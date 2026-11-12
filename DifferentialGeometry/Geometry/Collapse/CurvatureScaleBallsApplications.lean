@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

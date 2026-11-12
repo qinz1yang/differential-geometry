@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData

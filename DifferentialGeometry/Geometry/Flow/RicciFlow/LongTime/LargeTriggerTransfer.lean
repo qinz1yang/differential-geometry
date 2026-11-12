@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
 

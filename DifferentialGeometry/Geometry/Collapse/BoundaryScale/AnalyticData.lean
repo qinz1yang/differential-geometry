@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer

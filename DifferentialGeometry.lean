@@ -6296,8 +6296,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.CompactBounds
 public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusConvergencePort
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusNormBound
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusPullback
@@ -10188,7 +10186,9 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAc
 public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Curvature.Curve

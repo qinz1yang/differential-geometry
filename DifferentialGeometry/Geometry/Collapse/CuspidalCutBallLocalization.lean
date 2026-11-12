@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
 
