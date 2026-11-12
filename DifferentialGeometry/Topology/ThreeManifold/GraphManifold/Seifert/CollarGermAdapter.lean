@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
+public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Order.Interval
@@ -103,8 +104,11 @@ theorem preservesOrientation_of_preconnected_cover (Φ : M ≃ₘ⟮I, I⟯ M)
     intro U hU hUc y hy z hz hzo
     let V : TopologicalSpace.Opens M := ⟨U, hU⟩
     have : PreconnectedSpace V := Subtype.preconnectedSpace hUc
-    have hV := ManifoldOrientation.eq_of_eq_at (O'.restrictOpen V) (o.restrictOpen V) ⟨z, hz⟩ hzo
-    exact congrArg (fun q : ManifoldOrientation I V n => q.orientation ⟨y, hy⟩) hV
+    have hV := Diffeomorph.preservesOrientation_of_eq_at
+      (Diffeomorph.refl I V ∞) (O'.restrictOpen V) (o.restrictOpen V) ⟨z, hz⟩
+      ((Diffeomorph.preservesOrientation_refl (o := O'.restrictOpen V) ⟨z, hz⟩).trans hzo)
+    exact ((Diffeomorph.preservesOrientation_refl (o := O'.restrictOpen V) ⟨y, hy⟩).symm.trans
+      (hV ⟨y, hy⟩))
   have hall : ∀ y, O'.orientation y = o.orientation y := fun y =>
     (h y).elim (hbase y) fun ⟨U, hU, hUc, hy, z, hz, hzid⟩ =>
       hprop U hU hUc y hy z hz (hbase z hzid)
