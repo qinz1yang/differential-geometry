@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
 public import DifferentialGeometry.Topology.Compactness.UniformAvoidance
+public import DifferentialGeometry.Topology.ThreeManifold.TubeAvoidance
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -100,31 +101,6 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin E.toTorus.pair
       (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact (E.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampPants hmem)).symm
 
-theorem exists_seam_avoid {T : SphericalTubeSystem Q.toClosedOrientedManifold}
-    (c : Fin E.toTorus.pairing.count) (hdisj : ∀ a q τ, T.tube a q ≠ E.toTorus.seam c (τ, 0)) :
-    ∃ ε > 0, ∀ τ s, |s| < ε → ∀ a q, T.tube a q ≠ E.toTorus.seam c (τ, s) := by
-  set Z : Set Q.Carrier := ⋃ a, range (T.tube a)
-  have hZ : IsClosed Z := (isCompact_iUnion fun a => isCompact_range (T.tube a).continuous).isClosed
-  set n : Set (Torus × ℝ) := (E.toTorus.seam c).source ∩ (E.toTorus.seam c) ⁻¹' Zᶜ
-  have hn : IsOpen n := (E.toTorus.seam c).contMDiffOn_toFun.continuousOn.isOpen_inter_preimage
-    (E.toTorus.seam c).open_source hZ.isOpen_compl
-  have hsub : (univ : Set Torus) ×ˢ ({0} : Set ℝ) ⊆ n := by
-    rintro ⟨τ, s⟩ ⟨-, hs⟩
-    simp only [mem_singleton_iff] at hs
-    subst hs
-    refine ⟨by rw [E.toTorus.seam_source]; constructor <;> norm_num, ?_⟩
-    simp only [mem_preimage, mem_compl_iff, Z, mem_iUnion, mem_range, not_exists]
-    exact fun a q => hdisj a q τ
-  obtain ⟨ε, hε, hav⟩ :=
-    DifferentialGeometry.Topology.exists_pos_forall_ne_of_compact
-      (f := fun p : Torus × ℝ => p) continuous_id hn.isClosed_compl
-      (fun τ => by simpa using hsub ⟨mem_univ τ, by simp⟩)
-  refine ⟨ε, hε, fun τ s hs a q he => ?_⟩
-  have hmem : (τ, s) ∈ n := by
-    by_contra hnot
-    exact hav τ s hs hnot
-  exact hmem.2 (mem_iUnion.mpr ⟨a, q, he⟩)
-
 theorem core_of_not_tube {T : SphericalTubeSystem Q.toClosedOrientedManifold} {x : Q.Carrier}
     (hx : ∀ a q, T.tube a q ≠ x) : x ∈ T.core ∧ ∀ b' z, T.boundarySphere b' z ≠ x := by
   refine ⟨?_, fun b' z => hx b'.1 (z, SphericalTubeSystem.boundaryLevel b'.2)⟩
@@ -147,7 +123,11 @@ theorem exists_cappedConditions {T : SphericalTubeSystem Q.toClosedOrientedManif
     intro c
     by_cases hc : c = j
     · exact ⟨1, one_pos, fun hc' => absurd hc hc'⟩
-    · obtain ⟨ε, hε, hav⟩ := E.exists_seam_avoid c (hdisj c hc)
+    · obtain ⟨ε, hε, hav⟩ :=
+        exists_collar_disjoint_of_compact_disjoint
+          (T := E.splitSeamTube j b h hlin) (Φ := E.toTorus.seam c)
+          (fun τ => by rw [E.toTorus.seam_source]; constructor <;> norm_num)
+          (hdisj c hc)
       exact ⟨ε, hε, fun _ => hav⟩
   choose ε hε hav using hex
   have : Nonempty (Fin E.toTorus.pairing.count) := ⟨j⟩

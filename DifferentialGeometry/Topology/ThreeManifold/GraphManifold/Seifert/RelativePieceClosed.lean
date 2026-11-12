@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+public import DifferentialGeometry.Topology.ThreeManifold.PresentationSplice
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -238,7 +239,7 @@ theorem exists_piecewisePresentation {W : CompactCarrier.{u}} (T : TorusPresenta
         (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
   by_cases hT : T.cutCarrier.kind = .withBoundary
   · exact T.exists_piecewisePresentation_of_withBoundary R port hcollar hT
-  · refine TorusPresentation.LocalCutSystem.exists_piecewisePresentation
+  · refine _root_.DifferentialGeometry.Topology.TorusPresentation.LocalCutSystem.exists_piecewise_presentation
       (k := .withBoundary) fun i => ?_
     by_cases h : (R i).cutCarrier.kind = .withBoundary
     · exact TorusPresentation.LocalCutSystem.ofPresentation (R i) h (port i) (hcollar i)
