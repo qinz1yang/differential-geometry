@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Sequences.RatioRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
 
 @[expose] public section
@@ -16,32 +17,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem seed_ratio_regime_subsequence (r nr : ℕ → ℝ) (hnr : ∀ i, 0 < nr i) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ((∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ i, r (φ i) ≤ Λ * nr (φ i)) ∨
-        ((∀ i, nr (φ i) ≤ r (φ i)) ∧
-          Tendsto (fun i => r (φ i) / nr (φ i)) atTop atTop)) := by
-  by_cases hbounded : ∃ Λ : ℝ, ∃ᶠ i in atTop, r i / nr i ≤ Λ
-  · obtain ⟨Λ, hΛ⟩ := hbounded
-    obtain ⟨φ, hφ, hbound⟩ := extraction_of_frequently_atTop hΛ
-    refine ⟨φ, hφ, Or.inl ⟨max Λ 1, le_max_right _ _, ?_⟩⟩
-    intro i
-    exact (div_le_iff₀ (hnr (φ i))).mp ((hbound i).trans (le_max_left _ _))
-  · have hlim : Tendsto (fun i => r i / nr i) atTop atTop := by
-      apply tendsto_atTop.mpr
-      intro B
-      have hB : ¬ ∃ᶠ i in atTop, r i / nr i ≤ B := fun h => hbounded ⟨B, h⟩
-      have hgt : ∀ᶠ i in atTop, B < r i / nr i := by
-        simpa only [not_frequently, not_le] using hB
-      exact hgt.mono fun _ h => h.le
-    obtain ⟨N, hN⟩ := eventually_atTop.mp (hlim.eventually_ge_atTop 1)
-    let φ : ℕ → ℕ := fun i => i + N
-    have hφ : StrictMono φ := fun i j h => Nat.add_lt_add_right h N
-    refine ⟨φ, hφ, Or.inr ⟨?_, hlim.comp hφ.tendsto_atTop⟩⟩
-    intro i
-    have h := (le_div_iff₀ (hnr (φ i))).mp (hN (φ i) (Nat.le_add_left N i))
-    simpa only [one_mul] using h
 
 theorem exists_prepared_scalar_bad_regimes
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -78,8 +53,9 @@ theorem exists_prepared_scalar_bad_regimes
   obtain ⟨idx, t, p, x, r, hr, ht, htime, hacc, hsmall, hvol, hscale,
     hx, hbad, hratio, hescape, hlate⟩ :=
     exists_prepared_scalar_bad_sequence S F hTower hA hnot
-  obtain ⟨φ, hφ, hregime⟩ := seed_ratio_regime_subsequence
-    r (fun i => q.neckRadius (t i)) (fun i => q.neckRadius_pos _ (t i).2.1)
+  obtain ⟨φ, hφ, hregime⟩ := DifferentialGeometry.Topology.Sequences.exists_ratio_bdd_or_reverse
+    (r := r) (nr := fun i => q.neckRadius (t i))
+    (fun i => q.neckRadius_pos _ (t i).2.1)
   refine ⟨idx ∘ φ, (fun i => t (φ i)), (fun i => p (φ i)),
     (fun i => x (φ i)), r ∘ φ, (fun i => hr (φ i)), (fun i => ht (φ i)),
     (fun i => htime (φ i)), (fun i => hacc (φ i)), (fun i => hsmall (φ i)),

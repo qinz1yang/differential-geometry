@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
 
 @[expose] public section
@@ -47,7 +48,7 @@ theorem torusTurnLoop_coordinates :
   let g : FundamentalGroup Torus torusBase :=
     FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop torusBase))
   have hfst : FundamentalGroup.map ContinuousMap.fst torusBase g = 1 := by
-    exact fundamentalGroup_map_const (1 : Circle) (1 : Circle)
+    exact DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) (1 : Circle)
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1)))
   have hsnd : FundamentalGroup.map ContinuousMap.snd torusBase g =
       FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1)) := rfl
@@ -76,7 +77,7 @@ theorem solidMeridian_map_eq_one (P : SolidTorusPiece T i)
       apply Prod.ext (Subsingleton.elim _ _)
       change FundamentalGroup.map ContinuousMap.snd torusBase
         (FundamentalGroup.map circleInc 1 a) = 1
-      refine Eq.trans ?_ (fundamentalGroup_map_const (1 : Circle) (1 : Circle) a)
+      refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) (1 : Circle) a)
       induction a using Path.Homotopic.Quotient.ind
       rfl
     _ = P.fundamentalGroupEquiv (P.base.boundaryCircle 0 1) 1 1 := (map_one _).symm

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingFactor
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalSurfaceProductEuclidean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
 public import DifferentialGeometry.Topology.Manifold.ULift

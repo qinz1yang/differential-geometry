@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 public import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
 public import DifferentialGeometry.Topology.VanKampen.SeamGluing
@@ -126,7 +127,7 @@ theorem fundamentalGroup_map_eq_one_of_homotopy {X Y : Type*} [TopologicalSpace 
   have h := congrArg (fun φ => φ a) (DifferentialGeometry.Topology.homotopy_track f _ H x)
   have h1 : FundamentalGroup.map f x a = 1 := by
     rw [← h]
-    simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, fundamentalGroup_map_const, map_one]
+    simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, DifferentialGeometry.Topology.fundamentalGroup_map_const, map_one]
   simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, h1, map_one]
 
 def circleInc : C(Circle, Torus) := ⟨fun t => (t, 1), by fun_prop⟩
@@ -141,7 +142,7 @@ theorem toAdd_torusCoordinates_circleInc (b : FundamentalGroup Circle 1) :
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map circleInc 1 b) = 1 := by
-    refine Eq.trans ?_ (fundamentalGroup_map_const (1 : Circle) (1 : Circle) b)
+    refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) (1 : Circle) b)
     induction b using Path.Homotopic.Quotient.ind
     rfl
   rw [h1, h2]

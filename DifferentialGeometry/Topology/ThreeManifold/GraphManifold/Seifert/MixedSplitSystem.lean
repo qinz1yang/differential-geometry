@@ -342,6 +342,22 @@ theorem card_seam_restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pi
     Fintype.card (P.restrict K hK).Seam = Fintype.card {c : P.Seam // P.seamComp c = K} :=
   Fintype.card_congr (Equiv.refl _)
 
+end Component
+
+end MixedClosedSystem
+
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Topology.PieceSystem
+
+universe u
+
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.MixedClosedSystem
+
+variable {kind : CarrierModel}
+variable {N : ClosedOrientedManifold.{u} 3} (P : MixedClosedSystem.{u} N.Carrier kind)
+
 open Classical in
 theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne : K₁ ≠ K₂)
     (h₁ : ∃ i, P.pieceComp i = K₁) (h₂ : ∃ i, P.pieceComp i = K₂)
@@ -349,7 +365,7 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
     Fintype.card (P.restrict K₁ h₁).Seam + Fintype.card (P.restrict K₂ h₂).Seam =
       Fintype.card P.Seam := by
   classical
-  rw [card_seam_restrict, card_seam_restrict]
+  rw [MixedClosedSystem.card_seam_restrict, MixedClosedSystem.card_seam_restrict]
   have e : {c : P.Seam // P.seamComp c = K₂} ≃ {c : P.Seam // ¬ P.seamComp c = K₁} :=
     Equiv.subtypeEquivRight fun c => by
       constructor
@@ -360,8 +376,4 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
   rw [Fintype.card_congr e, Fintype.card_subtype_compl, Nat.add_sub_cancel' (by
     exact Fintype.card_subtype_le _)]
 
-end Component
-
-end MixedClosedSystem
-
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.PieceSystem

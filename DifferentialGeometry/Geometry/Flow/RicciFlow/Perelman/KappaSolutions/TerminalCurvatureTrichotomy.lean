@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalSurfaceProductEuclidean
 public import DifferentialGeometry.Topology.Manifold.ULift
 public import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy

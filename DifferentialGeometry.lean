@@ -22987,6 +22987,7 @@ public import DifferentialGeometry.Topology.FunctionSpace.JetTopology
 public import DifferentialGeometry.Topology.FundamentalGroup.AreaObstruction
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.BicollarBoundary
 public import DifferentialGeometry.Topology.FundamentalGroup.BicollarKernel
 public import DifferentialGeometry.Topology.FundamentalGroup.Carrying
@@ -23553,6 +23554,7 @@ public import DifferentialGeometry.Topology.Homotopy.ClosedCell
 public import DifferentialGeometry.Topology.Homotopy.ClosedCoverHomotopy
 public import DifferentialGeometry.Topology.Homotopy.CollapseMaps
 public import DifferentialGeometry.Topology.Homotopy.Connectivity
+public import DifferentialGeometry.Topology.Homotopy.ContractibleSlices
 public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 public import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
 public import DifferentialGeometry.Topology.Homotopy.CubeBoundaryAdjunction
@@ -23998,6 +24000,7 @@ public import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 public import DifferentialGeometry.Topology.Manifold.ChartSupportedIsotopy
 public import DifferentialGeometry.Topology.Manifold.ChartTube
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.CircleComponents
 public import DifferentialGeometry.Topology.Manifold.CircleIsotopyApplications
 public import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
@@ -28579,6 +28582,7 @@ public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 public import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation
 public import DifferentialGeometry.Topology.Sequences.GuardRegime
 public import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+public import DifferentialGeometry.Topology.Sequences.RatioRegime
 public import DifferentialGeometry.Topology.Sequences.RescalingFactor
 public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 public import DifferentialGeometry.Topology.Sequences.Subsequence

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
@@ -77,7 +78,7 @@ theorem fundamentalGroupEquiv_baseSlice (b : P.base.surface.Carrier)
         (FundamentalGroup.map f b a) =
           FundamentalGroup.map (ContinuousMap.const _ (1 : Circle)) b a :=
       (DFunLike.congr_fun (DifferentialGeometry.Topology.fundamentalGroup_map_comp f ContinuousMap.snd b) a).symm
-    exact hconst.trans (fundamentalGroup_map_const (1 : Circle) b a)
+    exact hconst.trans (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) b a)
 
 def closedTriangleFibreSlice (b : P.base.surface.Carrier) :
     C(Circle, T.components.piece i) :=
@@ -116,7 +117,7 @@ theorem fundamentalGroupEquiv_turnLoop (b : P.base.surface.Carrier) :
       (FundamentalGroup.map ((ContinuousMap.const _ b).prodMk
         (ContinuousMap.id _)) 1
           (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1)))) = 1
-    exact fundamentalGroup_map_const b 1
+    exact DifferentialGeometry.Topology.fundamentalGroup_map_const b 1
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1)))
   · rfl
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 
 @[expose] public section
@@ -127,21 +128,12 @@ theorem torusMapMatrix_mul (F G : C(Torus, Torus)) :
   rw [Matrix.add_mulVec, torusMapMatrix_mulVec, torusMapMatrix_mulVec, torusMapMatrix_mulVec,
     torusAut_mul_apply, map_mul, toAdd_mul]
 
-theorem fundamentalGroup_map_const {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
-    (c : Z) (x : X) (g : FundamentalGroup X x) :
-    FundamentalGroup.map (ContinuousMap.const X c) x g = 1 := by
-  induction g using Path.Homotopic.Quotient.ind with
-  | mk p =>
-    change Path.Homotopic.Quotient.mk (p.map continuous_const) = Path.Homotopic.Quotient.refl c
-    rw [← Path.Homotopic.Quotient.mk_refl]
-    congr 1
-
 theorem torusMapMatrix_const (c : Torus) : torusMapMatrix (ContinuousMap.const Torus c) = 0 := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   rw [torusMapMatrix_mulVec, Matrix.zero_mulVec,
     torusAut_eq _ (PathConnectedSpace.somePath torusBase c)]
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, fundamentalGroup_map_const, map_one,
+  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, DifferentialGeometry.Topology.fundamentalGroup_map_const, map_one,
     toAdd_one]
 
 theorem torusMapMatrix_one : torusMapMatrix (1 : C(Torus, Torus)) = 0 :=
@@ -187,7 +179,7 @@ theorem torusMapMatrix_torusFst : torusMapMatrix torusFst = !![1, 0; 0, 0] := by
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map torusFst torusBase g) = 1 := by
-    refine Eq.trans ?_ (fundamentalGroup_map_const (1 : Circle) torusBase g)
+    refine Eq.trans ?_ (DifferentialGeometry.Topology.fundamentalGroup_map_const (1 : Circle) torusBase g)
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2' : fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.snd torusBase

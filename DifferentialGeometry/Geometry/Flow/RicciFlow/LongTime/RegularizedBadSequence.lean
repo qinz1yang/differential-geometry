@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Sequences.RatioRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardRegularSeed
 
@@ -135,7 +136,8 @@ theorem exists_regularized_scalar_bad_sequence
     (fun _ => rfl), hρ, hτpos, htime', hsmall', hvol', hball', hR', hRnew, hproduct,
     hescape', hratio', hlate', hshift', ?_⟩
   intro q
-  exact seed_ratio_regime_subsequence ρ (fun i => q.neckRadius (τ i))
+  exact DifferentialGeometry.Topology.Sequences.exists_ratio_bdd_or_reverse
+    (r := ρ) (nr := fun i => q.neckRadius (τ i))
     (fun i => q.neckRadius_pos _ (τ i).2.1)
 
 end DifferentialGeometry.RicciFlow.LongTime
