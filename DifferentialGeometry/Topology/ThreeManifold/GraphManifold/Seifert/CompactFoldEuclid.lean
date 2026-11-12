@@ -924,7 +924,11 @@ theorem order_le_six {a b c : ℕ} (hb : 2 ≤ b) (hc : 2 ≤ c)
     obtain ⟨h1, -, -⟩ := h <;> omega
 
 theorem orders_nat_eq : σ.p₂ * σ.p₃ + σ.p₁ * σ.p₃ + σ.p₁ * σ.p₂ = σ.p₁ * σ.p₂ * σ.p₃ := by
-  have hmem := σ.orders_mem
+  have hQ : (1 : ℚ) / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃ = 1 := by
+    apply (Rat.cast_injective (α := ℝ))
+    push_cast
+    exact σ.sum_inv
+  have hmem := three_reciprocals_eq_one σ.two_le_p₁ σ.two_le_p₂ σ.two_le_p₃ hQ
   simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hmem
   rcases hmem with h | h | h | h | h | h | h | h | h | h
   all_goals

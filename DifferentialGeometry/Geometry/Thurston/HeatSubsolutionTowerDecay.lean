@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.MetricFamilyTimeShift
+import DifferentialGeometry.Analysis.Parabolic.Comparison
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
@@ -25,70 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M]
   {T : ℝ} {hT : 0 < T}
-
-omit [T2Space M] in
-theorem flow_heat_subsolution_window_le
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (u : ℝ → M → ℝ)
-    (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
-    {t₁ t₂ K B : ℝ} (ht₁ : 0 < t₁) (h12 : t₁ ≤ t₂) (ht₂ : t₂ < T)
-    (hevol : ∀ t ∈ Ioo t₁ t₂, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => u s x) d t ∧
-      d ≤ laplacianAt (flowG S) t (u t) x + K)
-    (hinit : ∀ y, u t₁ y ≤ B) :
-    ∀ x, u t₂ x ≤ B + K * (t₂ - t₁) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hslice : ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := fun t ht =>
-    contMDiff_slice_of_contMDiffOn isOpen_Ioo hu ht
-  have hIcc : ∀ s ∈ Icc t₁ t₂, s ∈ Ioo 0 T := fun s hs =>
-    ⟨ht₁.trans_le hs.1, hs.2.trans_lt ht₂⟩
-  let w : ℝ → M → ℝ := fun s y => u s y - K * (s - t₁)
-  have hlin : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => K * (q.1 - t₁)) :=
-    contMDiff_const.mul (contMDiff_fst.sub contMDiff_const)
-  have hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed t₁ t₂ h12) (flowG S)
-      (fun _ _ => 0) w :=
-    { jointSmooth := (hu.mono (prod_mono (fun s hs =>
-          (⟨ht₁.trans hs.1, hs.2.trans ht₂⟩ : s ∈ Ioo 0 T)) le_rfl)).sub hlin.contMDiffOn
-      jointCont := (hu.continuousOn.mono (prod_mono (fun s hs => hIcc s hs) le_rfl)).sub
-          hlin.continuous.continuousOn
-      sliceSmooth := fun s hs => (hslice s (hIcc s hs)).sub contMDiff_const
-      timeDiff := fun s hs y => by
-        obtain ⟨d, hd, -⟩ := hevol s hs y
-        exact hd.differentiableAt.sub
-          ((differentiableAt_id.sub_const t₁).const_mul K)
-      equation_le := fun s hs y => by
-        obtain ⟨d, hd, hle⟩ := hevol s hs y
-        have hw : HasDerivAt (fun r => w r y) (d - K) s := by
-          have h2 : HasDerivAt (fun r : ℝ => K * (r - t₁)) K s := by
-            simpa using ((hasDerivAt_id s).sub_const t₁).const_mul K
-          exact hd.sub h2
-        rw [hw.deriv]
-        have hlap : laplacianAt (flowG S) s (w s) y = laplacianAt (flowG S) s (u s) y := by
-          unfold laplacianAt
-          exact laplacian_sub_const _ _ (K * (s - t₁))
-            (fun z => ((hslice s ⟨ht₁.trans hs.1, hs.2.trans ht₂⟩).mdifferentiableAt
-              (by simp))) y
-        rw [hlap]
-        linarith }
-  have hT' : (0 : ℝ) ≤ t₂ - t₁ := sub_nonneg.mpr h12
-  have hsh := isHeatPotSubsolutionOn_timeShift_flowG
-    (Dsub' := RealTimeInterval.closed 0 (t₂ - t₁) hT') S (fun _ _ => 0) w t₁ hsub
-    (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + t₁ ∈ Icc t₁ t₂))
-    (fun s hs => (⟨by linarith [hs.1], by linarith [hs.2]⟩ : s + t₁ ∈ Ioo t₁ t₂))
-  have hcmp := scalar_weak_maximum_principle_ode_compare_subsolution_of_heat_pot
-    (flowG (S.timeShift t₁)) (t₂ - t₁) hT' (fun s y => w (s + t₁) y) (fun _ => B)
-    (fun _ _ => 0) 0 (fun _ _ => 0) hsh continuousOn_const
-    (fun _ _ _ => differentiableWithinAt_const B)
-    (fun _ _ _ => by simp)
-    (fun s hs hs0 => by simp)
-    (fun y => by
-      change u (0 + t₁) y - K * (0 + t₁ - t₁) ≤ B
-      rw [zero_add, sub_self, mul_zero, sub_zero]
-      exact hinit y)
-    (fun _ _ => LipschitzWith.lipschitzOnWith (LipschitzWith.const 0))
-  intro x
-  have h := hcmp (t₂ - t₁) ⟨hT', le_rfl⟩ x
-  change u (t₂ - t₁ + t₁) x - K * (t₂ - t₁ + t₁ - t₁) ≤ B at h
-  rw [sub_add_cancel] at h
-  linarith
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private theorem laplacianAt_lincomb
@@ -187,8 +124,9 @@ private theorem tower_first_region [Nonempty M]
   have hv : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => v p.1 p.2)
       (Ioo 0 T ×ˢ univ) :=
     (he.contMDiff.comp contMDiff_fst).contMDiffOn.mul (hu (q + 1))
-  have hwin := flow_heat_subsolution_window_le S v hv (K := K₂) (B := B₀) ht₀.1 ht.1
-    ht.2 (fun s hs y => ?_) (fun y => ?_)
+  have hwin := heat_subsolution_window_le (G := flowG S) (a := 0) (b := T)
+    (u := v) (t₁ := t₀) (t₂ := t) (K := K₂) (B := B₀) ht₀.1 ht.1 ht.2 hv
+    (fun s hs y => ?_) (fun y => ?_)
   · have hvt := hwin x
     have het : e t * Real.exp (L * (t - t₀)) = 1 := by
       simp only [e]
@@ -322,9 +260,10 @@ private theorem tower_second_region
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => F p.1 p.2)
       (Ioo 0 T ×ˢ univ) :=
     (hθs.contMDiffOn.mul (hu (q + 1))).add (contMDiffOn_const.mul (hu q))
-  have hwin := flow_heat_subsolution_window_le S F hF (K := Q * (2 * τ₂) ^ c * (2 * τ₂)⁻¹)
-    (B := A * (Kq * (2 * τ₂) ^ c)) (ht₀.1.trans ht₀₁) ht₁t.le ht.2 (fun s hs y => ?_)
-    (fun y => ?_)
+  have hwin := heat_subsolution_window_le (G := flowG S) (a := 0) (b := T)
+    (u := F) (t₁ := t₁) (t₂ := t) (K := Q * (2 * τ₂) ^ c * (2 * τ₂)⁻¹)
+    (B := A * (Kq * (2 * τ₂) ^ c)) (ht₀.1.trans ht₀₁) ht₁t.le ht.2 hF
+    (fun s hs y => ?_) (fun y => ?_)
   · have hFt := hwin x
     have htt : t - t₁ = τ₂ := by rw [ht₁, hτ₂]; ring
     have hτne : τ₂ ≠ 0 := hτ₂0.ne'

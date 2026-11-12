@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 
 @[expose] public section
 
@@ -13,17 +14,7 @@ open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-def sphMoeb (a z : ℂ) : ℂ := (z - a) / (1 + conj a * z)
-
 def sphMoebInv (a w : ℂ) : ℂ := (w + a) / (1 - conj a * w)
-
-theorem one_add_conj_mul_self_ne_sph (a : ℂ) : 1 + conj a * a ≠ 0 := by
-  rw [← Complex.normSq_eq_conj_mul_self]
-  have := Complex.normSq_nonneg a
-  intro h
-  have h' := congrArg Complex.re h
-  simp only [add_re, one_re, ofReal_re, zero_re] at h'
-  linarith
 
 theorem sphMoeb_zero (w : ℂ) : sphMoeb 0 w = w := by
   simp [sphMoeb]
@@ -65,40 +56,6 @@ theorem one_add_conj_mul_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
   rw [mul_div_assoc', add_div' _ _ _ h]
   ring_nf
 
-theorem one_add_mul_conj_ne_sph {a b : ℂ} (h : 1 + conj a * b ≠ 0) : 1 + a * conj b ≠ 0 := by
-  intro h'
-  apply h
-  have := congrArg conj h'
-  simpa [mul_comm] using this
-
-theorem one_add_conj_sphMoeb_mul {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0)
-    (h2 : 1 + conj a * b ≠ 0) :
-    1 + conj (sphMoeb a b) * sphMoeb a z =
-      (1 + conj a * a) * (1 + conj b * z) / ((1 + a * conj b) * (1 + conj a * z)) := by
-  have h2' := one_add_mul_conj_ne_sph h2
-  unfold sphMoeb
-  rw [map_div₀, map_sub, map_add, map_one, map_mul, Complex.conj_conj, div_mul_div_comm,
-    add_div' _ _ _ (mul_ne_zero h2' h1)]
-  congr 1
-  ring
-
-theorem sphMoeb_comp {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a * b ≠ 0)
-    (h3 : 1 + conj b * z ≠ 0) :
-    sphMoeb (sphMoeb a b) (sphMoeb a z) = sphMoeb b z * ((1 + a * conj b) / (1 + conj a * b)) := by
-  have h2' := one_add_mul_conj_ne_sph h2
-  have ha := one_add_conj_mul_self_ne_sph a
-  have hd := one_add_conj_sphMoeb_mul h1 h2
-  have n : sphMoeb a z - sphMoeb a b =
-      (1 + conj a * a) * (z - b) / ((1 + conj a * z) * (1 + conj a * b)) := by
-    unfold sphMoeb
-    rw [div_sub_div _ _ h1 h2]
-    congr 1
-    ring
-  rw [sphMoeb, hd, n, div_div_div_eq, sphMoeb, div_mul_div_comm]
-  rw [div_eq_div_iff (mul_ne_zero (mul_ne_zero h1 h2) (mul_ne_zero ha h3))
-    (mul_ne_zero h3 h2)]
-  ring
-
 theorem norm_one_add_div_conj_sph {c : ℂ} (h : 1 + conj c ≠ 0) :
     ‖(1 + c) / (1 + conj c)‖ = 1 := by
   have e : 1 + conj c = conj (1 + c) := by simp
@@ -111,7 +68,7 @@ theorem norm_one_add_div_conj_sph {c : ℂ} (h : 1 + conj c ≠ 0) :
 theorem norm_sphMoeb_comp {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a * b ≠ 0)
     (h3 : 1 + conj b * z ≠ 0) :
     ‖sphMoeb (sphMoeb a b) (sphMoeb a z)‖ = ‖sphMoeb b z‖ := by
-  rw [sphMoeb_comp h1 h2 h3, norm_mul]
+  rw [Complex.sphMoeb_comp h1 h2 h3, norm_mul]
   have e : conj (a * conj b) = conj a * b := by simp
   rw [← e, norm_one_add_div_conj_sph (by rw [e]; exact h2), mul_one]
 
@@ -890,7 +847,7 @@ theorem rotOne_eq_rotTwo_sph {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
       (sphMoeb σ.vertexOne z * ((1 + σ.vertexTwo * conj σ.vertexOne) /
         (1 + σ.vertexTwo * σ.vertexOne))) := by
     rw [← rotTwo_vertexOne_sph hs, rotTwo_eq_mul_sph hs, rotTwo_eq_mul_sph hs, sphMoeb_mul_unit hu,
-      sphMoeb_comp h2 hv h1, conj_vertexTwo_sph]
+      Complex.sphMoeb_comp h2 hv h1, conj_vertexTwo_sph]
   have hex := excess_identity_sph hs
   have hne := one_add_vertexTwo_mul_vertexOne_ne_sph hs
   rw [e1, rotOne_eq_mul_sph hs]

@@ -1069,6 +1069,7 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExte
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
 public import DifferentialGeometry.Analysis.Complex.SmoothImageCircle
 public import DifferentialGeometry.Analysis.Complex.SquareRoot
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.StrictRadius
 public import DifferentialGeometry.Analysis.Complex.Univalent
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
@@ -3055,6 +3056,7 @@ public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegular
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.SmoothRegularity
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.TimeDerivatives
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.WeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.Comparison
 public import DifferentialGeometry.Analysis.Parabolic.ConditionStability
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
