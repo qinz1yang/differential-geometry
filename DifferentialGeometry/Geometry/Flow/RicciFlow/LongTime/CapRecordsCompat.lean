@@ -57,30 +57,25 @@ theorem capScale_facts (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
   set N := (Hp.records n i).nominalRadius ⟨b'.1.1⟩ with hNdef
   have hN : 0 < N := (Hp.records n i).nominal_pos _
   have hNt : N ^ 2 ≤ (F.tower.history n).time i.succ := (Hp.records n i).nominal_time _
-  have hN2 : 0 < N ^ 2 := by positivity
+  have hN2 : 0 < N ^ 2 := pow_pos hN 2
   set tj := (sliceHistory F s).time j.succ with htj
   have htj' : N ^ 2 ≤ tj := htime ▸ hNt
   have htj0 : 0 < tj := lt_of_lt_of_le hN2 htj'
   have hq1 : (N ^ 2)⁻¹ ≤ Ccmp * q := hnom
   have hq2 : tj⁻¹ ≤ (N ^ 2)⁻¹ := inv_anti₀ hN2 htj'
-  have hq3 : 1 ≤ Ccmp * tj * q := by
-    have h := hq2.trans hq1
-    have h' : tj⁻¹ * tj ≤ Ccmp * q * tj := mul_le_mul_of_nonneg_right h htj0.le
-    rw [inv_mul_cancel₀ htj0.ne'] at h'
-    nlinarith
   have hqinv : q⁻¹ ≤ Ccmp * tj := by
-    rw [inv_le_comm₀ hq (by positivity)]
-    rw [inv_eq_one_div, div_le_iff₀ (by positivity)]
-    nlinarith
+    rw [inv_le_comm₀ hq (mul_pos hC htj0), inv_eq_one_div, div_le_iff₀ (mul_pos hC htj0)]
+    have h := mul_le_mul_of_nonneg_right (hq2.trans hq1) htj0.le
+    rw [inv_mul_cancel₀ htj0.ne'] at h
+    simpa only [mul_assoc, mul_comm, mul_left_comm] using h
   have hage2 : s.time - tj ≤ tj := by
     have h1' : θ * q⁻¹ ≤ θ * (Ccmp * tj) := mul_le_mul_of_nonneg_left hqinv hθ.le
     have h2' : θ * (Ccmp * tj) ≤ tj := by
-      have : θ * (Ccmp * tj) = (θ * Ccmp) * tj := by ring
-      rw [this]
-      nlinarith
-    linarith
+      rw [show θ * (Ccmp * tj) = (θ * Ccmp) * tj by ring]
+      exact mul_le_of_le_one_left htj0.le hθC
+    linarith only [hage, h1', h2']
   have hmem : (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time :=
-    htime ▸ ⟨by linarith, hts⟩
+    htime ▸ ⟨by linarith only [hage2], hts⟩
   have hNle : N ≤ ε * Hp.parameters.neckRadius s.time := hT s.time hTs n i hmem _
   have hr : 0 < Hp.parameters.neckRadius s.time :=
     Hp.parameters.neckRadius_pos _ s.positive.le
@@ -96,10 +91,10 @@ theorem capScale_facts (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       inv_anti₀ hN2 hNsq
     have h2' : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ =
         ε ^ 2 * (ε ^ 2 * Hp.parameters.neckRadius s.time ^ 2)⁻¹ := by
-      field_simp
+      rw [mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero 2 hε.ne'), one_mul]
     rw [h2']
-    have := mul_le_mul_of_nonneg_left (h1'.trans hq1) (sq_nonneg ε)
-    linarith
+    have h := mul_le_mul_of_nonneg_left (h1'.trans hq1) (sq_nonneg ε)
+    simpa only [mul_assoc] using h
   · have hNsq0 : N ^ 2 ≤ ε ^ 2 * Hp.parameters.neckRadius 0 ^ 2 := by
       have := pow_le_pow_left₀ hN.le (hNle.trans (mul_le_mul_of_nonneg_left hanti hε.le)) 2
       rwa [mul_pow] at this

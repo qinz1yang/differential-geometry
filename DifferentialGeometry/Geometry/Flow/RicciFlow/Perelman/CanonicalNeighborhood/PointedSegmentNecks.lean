@@ -49,22 +49,19 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
   have hreference (n : ℕ) : (C.domain n).referenceMetric = (C.domain n).limitMetric := by
     rw [hcanonical n]
     rfl
-  have hupper (K : Set L.M) (hK : IsCompact K) (D : ℝ) (hD : 1 < D) :
-      ∀ᶠ n in atTop, ∀ y ∈ K, ∀ v : TangentSpace ThreeSpaceModel y,
-        ((X.term (f n)).S.base.metric 0).inner (maps.partialDiffeomorph n y)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v)
-          (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v) ≤ D ^ 2 * L.metric.inner y v v := by
+  have hdist := by
+    refine maps.tendsto_edist_map_zero ?_ hconv
+    intro K hK D hD
     obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
       C hreference K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro y hy v
     have hh := (abs_le.mp ((hN n hn).2 y hy v)).2
-    change ((X.term (f n)).S.base.metric 0).inner (maps.partialDiffeomorph n y)
+    change (((X.atTime 0).obj (f n)).metric.inner (maps.partialDiffeomorph n y))
       (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v)
       (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
         (D ^ 2 - 1) * L.metric.inner y v v at hh
-    nlinarith only [hh]
-  have hdist := maps.tendsto_edist_map_zero hupper hconv
+    linarith only [hh]
   have hsource : Tendsto (fun n => riemannianEDistOf ((X.term (f n)).S.base.metric 0)
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by
     apply hdist.congr'
@@ -110,7 +107,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_limits.{u}
       kappa ha hsmall
-  refine ⟨2 * A, epsStar, by positivity, hepsStar, ?_⟩
+  refine ⟨2 * A, epsStar, mul_pos (by norm_num) hA, hepsStar, ?_⟩
   intro eps sigma Phi X heps f γ ell rho hrho hell hsegment L maps C hcanonical
     g hstay hconv hblow hquant
   have htime : Tendsto (Subtype.val : Ico 0 rho → ℝ)
@@ -121,7 +118,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
     hleft.eventually (eventually_gt_atTop (A ^ 2))] with tau ht hR hl
   have hr : A ^ 2 < metricScalarAt L.metric (g tau) * (rho - tau) ^ 2 := by
     have hh := hquant tau hR
-    nlinarith [sq_pos_of_pos hA]
+    nlinarith only [hh, hl, sq_pos_of_pos hA]
   exact hneck eps sigma Phi X heps f γ ell rho tau hell ht tau.property.2 hsegment
     L maps C hcanonical (g tau) hR (hstay tau) (hconv tau) hl hr
 

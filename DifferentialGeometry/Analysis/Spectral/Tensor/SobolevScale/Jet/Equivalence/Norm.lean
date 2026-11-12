@@ -158,10 +158,7 @@ theorem exists_smoothCcToTensorHs_even_le_iteratedCovGrad_sum
     unfold covariantJetNormSq
     exact Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
   have heq : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S =
-      ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * k : ℕ) : ℝ) S := by
-    refine TensorHs.ext ?_
-    funext i
-    rfl
+      ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * k : ℕ) : ℝ) S := rfl
   rw [heq]
   exact hbound S _ hQ hjet
 
@@ -179,9 +176,8 @@ private theorem tensorL2Inner_eq_tsum_tensorL2Coeff_cross
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
             (SmoothCcTensor.toL2 B) i := by
   classical
-  set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-    with hcompact_def
-  set b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M) h_compact with hb_def
+  let h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
+  let b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M) h_compact
   have hinner_eq : tensorL2Inner (I := I) (M := M) g₀ 0 2 A.toFun B.toFun =
       (⟪SmoothCcTensor.toL2 A, SmoothCcTensor.toL2 B⟫_ℝ : ℝ) := by
     rw [DifferentialGeometry.Integral.L2.SmoothCcTensor.inner_toL2
@@ -193,8 +189,7 @@ private theorem tensorL2Inner_eq_tsum_tensorL2Coeff_cross
   refine tsum_congr (fun i => ?_)
   rw [tensorL2Coeff_eq_inner (I := I) (M := M) h_compact (SmoothCcTensor.toL2 A) i,
     tensorL2Coeff_eq_inner (I := I) (M := M) h_compact (SmoothCcTensor.toL2 B) i]
-  rw [show (⟪SmoothCcTensor.toL2 A, b i⟫_ℝ : ℝ) = ⟪b i, SmoothCcTensor.toL2 A⟫_ℝ from
-    real_inner_comm _ _]
+  rw [real_inner_comm (SmoothCcTensor.toL2 A) (b i)]
 
 private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     (g₀ : SmoothRiemannianMetric I M) (i : ℕ) (S : SmoothCcTensor g₀ 0 2) :
@@ -207,9 +202,8 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (SmoothCcTensor.toL2 S) m) ^ 2 := by
   classical
-  set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-    with hcompact_def
-  set U : SmoothCcTensor g₀ 0 2 := rawTensorConnLapIter (I := I) g₀ 0 2 i S with hU_def
+  let h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
+  let U : SmoothCcTensor g₀ 0 2 := rawTensorConnLapIter (I := I) g₀ 0 2 i S
   have hnorm_sq : ‖covGrad (I := I) (M := M) g₀ 0 2 U‖ ^ 2 =
       tensorL2Inner (I := I) (M := M) g₀ 0 3
         (covGrad (I := I) (M := M) g₀ 0 2 U).toFun
@@ -220,15 +214,17 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner_covariantTensor (I := I) (M := M) g₀ 2 U]
   have hraw_eq : rawTensorConnLapSmooth (I := I) g₀ 0 2 U =
       rawTensorConnLapIter (I := I) g₀ 0 2 (i + 1) S := by
-    rw [hU_def, rawTensorConnLapIter_succ]
+    dsimp only [U]
+    rw [rawTensorConnLapIter_succ]
   rw [hraw_eq, tensorL2Inner_eq_tsum_tensorL2Coeff_cross (I := I) (M := M) g₀
-    (rawTensorConnLapIter (I := I) g₀ 0 2 (i + 1) S) U, hU_def]
+    (rawTensorConnLapIter (I := I) g₀ 0 2 (i + 1) S) U]
   rw [← tsum_neg]
   refine tsum_congr (fun m => ?_)
   rw [tensorL2Coeff_ofCompact_rawTensorConnLapIter (I := I) (M := M) g₀ h_compact S m (i + 1),
     tensorL2Coeff_ofCompact_rawTensorConnLapIter (I := I) (M := M) g₀ h_compact S m i]
-  set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
-  set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
+  let c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m
+  let L := TensorEigenIdx.lambda (I := I) (M := M) m
+  change -(((-L) ^ (i + 1) * c) * ((-L) ^ i * c)) = L ^ (2 * i + 1) * c ^ 2
   have hpow : ((-L) ^ (i + 1) * c) * ((-L) ^ i * c) = (-L) ^ (2 * i + 1) * c ^ 2 := by
     rw [show (2 * i + 1) = (i + 1) + i by ring, pow_add]
     ring
@@ -246,14 +242,13 @@ private theorem rawConnLapIter_l2NormSq_eq_tsum
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (SmoothCcTensor.toL2 S) m) ^ 2 := by
   classical
-  set h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-    with hcompact_def
+  let h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   rw [← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S))]
   refine tsum_congr (fun m => ?_)
   rw [tensorL2Coeff_ofCompact_rawTensorConnLapIter (I := I) (M := M) g₀ h_compact S m t]
-  set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
-  set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
+  let c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m
+  let L := TensorEigenIdx.lambda (I := I) (M := M) m
   rw [mul_pow, ← pow_mul, mul_comm t 2, (even_two_mul t).neg_pow L]
 
 private theorem exists_spectralModeTsum_le_iteratedCovGrad_sum_sq
@@ -271,77 +266,53 @@ private theorem exists_spectralModeTsum_le_iteratedCovGrad_sum_sq
   rcases Nat.even_or_odd j with ⟨t, ht⟩ | ⟨t, ht⟩
   · obtain ⟨Cfun, hCfun_nn, hCfun⟩ :=
       exists_iteratedCovGrad_rawConnLapIter_l2Norm_le (I := I) (M := M) g₀ t 2
-    refine ⟨(Cfun 0) ^ 2, by positivity, fun S => ?_⟩
+    refine ⟨(Cfun 0) ^ 2, sq_nonneg _, fun S => ?_⟩
     have hj2t : j = 2 * t := by omega
-    have htsum : ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-          (I := I) (M := M) g₀ 0 2,
-          (TensorEigenIdx.lambda (I := I) (M := M) m) ^ j *
-            (tensorL2Coeff (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-                (SmoothCcTensor.toL2 S) m) ^ 2 =
-        ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ^ 2 := by
-      rw [rawConnLapIter_l2NormSq_eq_tsum (I := I) (M := M) g₀ t S, hj2t]
-    rw [htsum]
-    have hnorm_le : ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ≤
-        Cfun 0 * ∑ a ∈ Finset.range (j + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ := by
+    rw [hj2t, ← rawConnLapIter_l2NormSq_eq_tsum (I := I) (M := M) g₀ t S,
+      SmoothCcTensor.norm_toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)]
+    let W := ‖rawTensorConnLapIter (I := I) g₀ 0 2 t S‖
+    let G := ∑ a ∈ Finset.range (2 * t + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖
+    change W ^ 2 ≤ (Cfun 0) ^ 2 * G ^ 2
+    have hnorm_le : W ≤ Cfun 0 * G := by
       have h := hCfun 0 S
       rw [iteratedCovGrad_zero (I := I) g₀ 0 2
         (rawTensorConnLapIter (I := I) g₀ 0 2 t S)] at h
-      rw [SmoothCcTensor.norm_toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)]
-      have hrange : 2 * t + 0 + 1 = j + 1 := by omega
+      have hrange : 2 * t + 0 + 1 = 2 * t + 1 := by omega
       rw [hrange] at h
       exact h
-    have hsum_nn : 0 ≤ ∑ a ∈ Finset.range (j + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ :=
-      Finset.sum_nonneg (fun a _ => norm_nonneg _)
-    have hnn : 0 ≤ ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ :=
-      norm_nonneg _
-    calc ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ^ 2
-        ≤ (Cfun 0 * ∑ a ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖) ^ 2 := by
+    have hsum_nn : 0 ≤ G := Finset.sum_nonneg (fun a _ => norm_nonneg _)
+    have hnn : 0 ≤ W := norm_nonneg _
+    calc W ^ 2
+        ≤ (Cfun 0 * G) ^ 2 := by
           apply sq_le_sq'
-          · linarith [mul_nonneg (hCfun_nn 0) hsum_nn]
+          · linarith only [mul_nonneg (hCfun_nn 0) hsum_nn, hnn]
           · exact hnorm_le
-      _ = (Cfun 0) ^ 2 * (∑ a ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖) ^ 2 := by ring
+      _ = (Cfun 0) ^ 2 * G ^ 2 := by ring
   · obtain ⟨Cfun, hCfun_nn, hCfun⟩ :=
       exists_iteratedCovGrad_rawConnLapIter_l2Norm_le (I := I) (M := M) g₀ t 2
-    refine ⟨(Cfun 1) ^ 2, by positivity, fun S => ?_⟩
+    refine ⟨(Cfun 1) ^ 2, sq_nonneg _, fun S => ?_⟩
     have hj2t : j = 2 * t + 1 := by omega
-    have htsum : ∑' m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-          (I := I) (M := M) g₀ 0 2,
-          (TensorEigenIdx.lambda (I := I) (M := M) m) ^ j *
-            (tensorL2Coeff (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-                (SmoothCcTensor.toL2 S) m) ^ 2 =
-        ‖covGrad (I := I) (M := M) g₀ 0 2
-            (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ^ 2 := by
-      rw [covGrad_rawConnLapIter_l2NormSq_eq_tsum (I := I) (M := M) g₀ t S, hj2t]
-    rw [htsum]
-    have hnorm_le : ‖covGrad (I := I) (M := M) g₀ 0 2
-          (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ≤
-        Cfun 1 * ∑ a ∈ Finset.range (j + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ := by
+    rw [hj2t, ← covGrad_rawConnLapIter_l2NormSq_eq_tsum (I := I) (M := M) g₀ t S]
+    let W := ‖covGrad (I := I) (M := M) g₀ 0 2
+      (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖
+    let G := ∑ a ∈ Finset.range (2 * t + 1 + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖
+    change W ^ 2 ≤ (Cfun 1) ^ 2 * G ^ 2
+    have hnorm_le : W ≤ Cfun 1 * G := by
       have h := hCfun 1 S
       have hcov : iteratedCovGrad (I := I) g₀ 0 2 1
             (rawTensorConnLapIter (I := I) g₀ 0 2 t S) =
           covGrad (I := I) (M := M) g₀ 0 2
             (rawTensorConnLapIter (I := I) g₀ 0 2 t S) := rfl
       rw [hcov] at h
-      have hrange : 2 * t + 1 + 1 = j + 1 := by omega
-      rw [hrange] at h
       exact h
-    have hsum_nn : 0 ≤ ∑ a ∈ Finset.range (j + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ :=
-      Finset.sum_nonneg (fun a _ => norm_nonneg _)
-    have hnn : 0 ≤ ‖covGrad (I := I) (M := M) g₀ 0 2
-        (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ := norm_nonneg _
-    calc ‖covGrad (I := I) (M := M) g₀ 0 2
-            (rawTensorConnLapIter (I := I) g₀ 0 2 t S)‖ ^ 2
-        ≤ (Cfun 1 * ∑ a ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖) ^ 2 := by
+    have hsum_nn : 0 ≤ G := Finset.sum_nonneg (fun a _ => norm_nonneg _)
+    have hnn : 0 ≤ W := norm_nonneg _
+    calc W ^ 2
+        ≤ (Cfun 1 * G) ^ 2 := by
           apply sq_le_sq'
-          · linarith [mul_nonneg (hCfun_nn 1) hsum_nn]
+          · linarith only [mul_nonneg (hCfun_nn 1) hsum_nn, hnn]
           · exact hnorm_le
-      _ = (Cfun 1) ^ 2 * (∑ a ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖) ^ 2 := by ring
+      _ = (Cfun 1) ^ 2 * G ^ 2 := by ring
 
 theorem exists_smoothCcToTensorHs_le_iteratedCovGrad_sum
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
@@ -361,10 +332,7 @@ theorem exists_smoothCcToTensorHs_le_iteratedCovGrad_sum
     unfold covariantJetNormSq
     exact Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
   have heq : smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) S =
-      ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) S := by
-    refine TensorHs.ext ?_
-    funext i
-    rfl
+      ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) S := rfl
   rw [heq]
   exact hbound S _ hQ hjet
 
