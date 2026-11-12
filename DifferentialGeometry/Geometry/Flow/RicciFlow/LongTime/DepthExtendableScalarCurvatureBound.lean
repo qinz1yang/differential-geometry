@@ -45,21 +45,7 @@ theorem j14_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
                 ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq (P := fun n C =>
-            ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-              (D / Real.sqrt (R n)),
-          ∀ s : ℝ, (σ n : ℝ) - T / R n < s → s < σ n → (Kh n).time ((Kh n).activeStage (σ n)) < s →
-            riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s)
-                ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                  ((Kh n).activeStage_mono (hsT n))) x ≤
-              riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-                  ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                    ((Kh n).activeStage_mono (hsT n))) (y n) +
-                ENNReal.ofReal (L n / Real.sqrt (R n)) →
-            ∀ z : ((Kh n).stageAt (σ n)).Carrier,
-              riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) x z <
-                  ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
-                metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n) ?_
+  refine exists_const_eventually_of_subseq ?_
   intro φ hφ
   obtain ⟨ψ, hψ, hdx⟩ := hDext φ hφ
   obtain ⟨K, hK0, htr⟩ := hdx T hT (2 * D) (by positivity)

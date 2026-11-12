@@ -90,8 +90,6 @@ theorem smoothCcTensor_rawChartComponent_eigenSeries_tsum_eq_local
       ∑' i, d i * tensorChartComponentRaw (I := I) (M := M) g 0 2
         (eigenvectorSmooth (I := I) (M := M) g 0 2 i) α ![] Jdx x := by
   classical
-  let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H)
-    (I := I) (M := M) 0 2
   set u : TensorL2 0 2 g := SmoothCcTensor.toL2 (g := g) (r := 0) (s := 2) S with hu_def
   have hcoeff_u : ∀ i, tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i = d i := hd
@@ -464,8 +462,6 @@ theorem spectralPathFiniteOrder_section_jointContMDiffOn_local
         ((T_rep p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) := by
   classical
-  let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H)
-    (I := I) (M := M) 0 2
   refine contMDiffOn_of_locally_contMDiffOn ?_
   rintro ⟨x₀, s₀⟩ ⟨-, hs₀⟩
   refine ⟨(chartAt H x₀).source ×ˢ (Set.univ : Set ℝ),
