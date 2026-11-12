@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
@@ -10,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter Set
+open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

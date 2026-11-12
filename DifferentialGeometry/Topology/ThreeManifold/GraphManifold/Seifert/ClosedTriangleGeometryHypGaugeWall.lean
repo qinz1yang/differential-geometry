@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 
@@ -288,7 +289,7 @@ theorem two_arg_vertex :
   have hπ2 : (Real.pi : Real.Angle) + (Real.pi : Real.Angle) = 0 := by
     rw [← Real.Angle.coe_add, ← two_mul, Real.Angle.coe_two_pi]
   have hb := abs_lt.mp (abs_arg_lt_of_re_pos hre)
-  apply eq_of_angle_eq
+  apply Real.Angle.eq_of_coe_angle_eq_of_abs_sub_lt_two_pi
   · simp only [two_mul, Real.Angle.coe_add, Real.Angle.coe_sub]
     rw [Real.Angle.coe_neg] at e
     rw [← sub_eq_zero]

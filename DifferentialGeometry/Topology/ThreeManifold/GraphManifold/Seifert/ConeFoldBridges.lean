@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
 
@@ -10,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex
+open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

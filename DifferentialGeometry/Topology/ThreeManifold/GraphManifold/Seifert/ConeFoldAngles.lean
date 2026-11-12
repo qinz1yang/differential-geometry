@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 
@@ -10,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter
+open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -29,7 +31,7 @@ theorem twoCircle_swap (a b A B w P : ℝ) : twoCircle a b A B w P = twoCircle b
 theorem sq_add_sq_of_twoCircle {a b A B w P : ℝ} (hab : a ≠ b) (hP : 0 ≤ P)
     (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
     ((twoCircle a b A B w P).re - a) ^ 2 + (twoCircle a b A B w P).im ^ 2 = A ^ 2 := by
-  have h := twoCircle_normSq_sub_left hab hP hH
+  have h := (DifferentialGeometry.Geometry.Euclidean.twoCircle_mem_circles hab hP hH).1
   rw [normSq_apply] at h
   simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero] at h
   nlinarith [h]

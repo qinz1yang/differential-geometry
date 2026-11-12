@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTrig
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
@@ -18,6 +19,8 @@ open scoped ComplexConjugate
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
+
+open DifferentialGeometry.Geometry.Hyperbolic
 
 variable (σ : CompactShape)
 

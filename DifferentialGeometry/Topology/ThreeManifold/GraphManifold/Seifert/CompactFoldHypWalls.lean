@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 public import DifferentialGeometry.Topology.GroupAction.Involution
@@ -11,6 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter Set
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

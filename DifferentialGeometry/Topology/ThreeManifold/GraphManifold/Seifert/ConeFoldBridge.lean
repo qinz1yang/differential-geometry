@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Algebra.Order.Field.Pi
@@ -53,73 +54,29 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex
+open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-def twoCircle (a b A B w P : ℝ) : ℂ :=
-  ((a + (A ^ 2 - B ^ 2 + (b - a) ^ 2) / (2 * (b - a)) : ℝ) : ℂ) +
-    ((w * Real.sqrt P / (2 * |b - a|) : ℝ) : ℂ) * I
-
 variable {a b A B w P : ℝ}
-
-@[simp] theorem twoCircle_re (a b A B w P : ℝ) :
-    (twoCircle a b A B w P).re = a + (A ^ 2 - B ^ 2 + (b - a) ^ 2) / (2 * (b - a)) := by
-  simp only [twoCircle, add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im]
-  ring
-
-@[simp] theorem twoCircle_im (a b A B w P : ℝ) :
-    (twoCircle a b A B w P).im = w * Real.sqrt P / (2 * |b - a|) := by
-  simp only [twoCircle, add_im, ofReal_re, mul_im, ofReal_im, I_re, I_im]
-  ring
 
 theorem heron_identity (A B d : ℝ) :
     4 * d ^ 2 * A ^ 2 - (A ^ 2 - B ^ 2 + d ^ 2) ^ 2 =
       ((A + B) ^ 2 - d ^ 2) * (d ^ 2 - (A - B) ^ 2) := by
   ring
 
-theorem twoCircle_normSq_sub_left (hab : a ≠ b) (hP : 0 ≤ P)
-    (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
-    normSq (twoCircle a b A B w P - a) = A ^ 2 := by
-  have hd : b - a ≠ 0 := sub_ne_zero.2 hab.symm
-  have hd2 : |b - a| ^ 2 = (b - a) ^ 2 := sq_abs _
-  rw [normSq_apply]
-  simp only [sub_re, sub_im, twoCircle_re, twoCircle_im, ofReal_re, ofReal_im, sub_zero,
-    add_sub_cancel_left]
-  have habs : |b - a| ≠ 0 := abs_ne_zero.2 hd
-  have e : w * Real.sqrt P / (2 * |b - a|) * (w * Real.sqrt P / (2 * |b - a|)) =
-      w ^ 2 * P / (4 * (b - a) ^ 2) := by
-    rw [div_mul_div_comm, ← hd2]
-    congr 1
-    · rw [mul_mul_mul_comm, Real.mul_self_sqrt hP]
-      ring
-    · ring
-  rw [e, ← hH]
-  field_simp
-  ring
-
 theorem twoCircle_normSq_sub_right (hab : a ≠ b) (hP : 0 ≤ P)
     (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
-    normSq (twoCircle a b A B w P - b) = B ^ 2 := by
-  have h := twoCircle_normSq_sub_left hab hP hH
-  have hd : b - a ≠ 0 := sub_ne_zero.2 hab.symm
-  rw [normSq_apply] at h ⊢
-  simp only [sub_re, sub_im, twoCircle_re, twoCircle_im, ofReal_re, ofReal_im, sub_zero,
-    add_sub_cancel_left] at h ⊢
-  set m := (A ^ 2 - B ^ 2 + (b - a) ^ 2) / (2 * (b - a)) with hm
-  set y := w * Real.sqrt P / (2 * |b - a|)
-  have hm' : m * (2 * (b - a)) = A ^ 2 - B ^ 2 + (b - a) ^ 2 := by
-    rw [hm]
-    field_simp
-  have e : a + m - b = m - (b - a) := by ring
-  rw [e]
-  nlinarith [hm', h]
+    normSq (twoCircle a b A B w P - b) = B ^ 2 :=
+  (DifferentialGeometry.Geometry.Euclidean.twoCircle_mem_circles hab hP hH).2.1
 
 theorem norm_twoCircle_sub_left (hab : a ≠ b) (hP : 0 ≤ P) (hA : 0 ≤ A)
     (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :
     ‖twoCircle a b A B w P - a‖ = A := by
-  conv_rhs => rw [← Real.sqrt_sq hA, ← twoCircle_normSq_sub_left hab hP hH, ← Complex.sq_norm,
-    Real.sqrt_sq (norm_nonneg _)]
+  conv_rhs => rw [← Real.sqrt_sq hA,
+    ← (DifferentialGeometry.Geometry.Euclidean.twoCircle_mem_circles hab hP hH).1,
+    ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
 
 theorem norm_twoCircle_sub_right (hab : a ≠ b) (hP : 0 ≤ P) (hB : 0 ≤ B)
     (hH : ((A + B) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A - B) ^ 2) = w ^ 2 * P) :

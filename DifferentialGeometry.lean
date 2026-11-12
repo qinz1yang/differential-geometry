@@ -4645,6 +4645,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
 public import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.GramDeterminant
 public import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
 public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
@@ -10578,6 +10579,7 @@ public import DifferentialGeometry.Geometry.DifferentialForm.ModelDifferentialFo
 public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
 public import DifferentialGeometry.Geometry.DifferentialForm.Pullback
 public import DifferentialGeometry.Geometry.DifferentialForm.ZeroForm
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
 public import DifferentialGeometry.Geometry.EuclideanDisk.FinitePunctures
 public import DifferentialGeometry.Geometry.Exponential.AreaFormula
@@ -19230,6 +19232,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionDistance
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionLocalFiniteness
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
 public import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CoreCapture
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTower
