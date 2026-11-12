@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ theorem not_splitting_ge_three_of_planar_ball {X : Type*} [MetricSpace X] {p : X
   have hside : ∀ i j, i ≠ j → ‖w i - w j‖ = 5 := fun i j hij => by
     have := hwd i j hij
     nlinarith [norm_nonneg (w i - w j)]
-  obtain ⟨z, hz, -⟩ := exists_images_of_vertices hβ f π
+  obtain ⟨z, -, hz, -⟩ := exists_images_of_vertices_with_sources hβ f π
     (fun x hx y hy => by rw [dist_eq_norm]; exact hπ x hx y hy) w hnorm
   refine not_four_points_plane_five (e := 19 / 25) le_rfl z (fun i j hij => ?_)
   have h := hz i j

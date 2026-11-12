@@ -19523,6 +19523,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomi
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetRescaling
@@ -20688,6 +20689,8 @@ public import DifferentialGeometry.Geometry.Metric.RadialField
 public import DifferentialGeometry.Geometry.Metric.RadialFrame
 public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
 public import DifferentialGeometry.Geometry.Metric.RadialTranslation
+public import DifferentialGeometry.Geometry.Metric.Rank.LineThreePoints
+public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 public import DifferentialGeometry.Geometry.Metric.Ray
 public import DifferentialGeometry.Geometry.Metric.RayCone
 public import DifferentialGeometry.Geometry.Metric.RayDistance

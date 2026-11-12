@@ -2,10 +2,14 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
 
 set_option autoImplicit false
+
+open Set Metric
 
 namespace DifferentialGeometry.MetricGeometry
 
@@ -43,6 +47,60 @@ theorem coverage_witness (f : KleinerLottApprox p q δ)
     linarith [f.coverage y hy, f.error_pos]
   obtain ⟨z, ⟨x, hx, rfl⟩, hz⟩ := (Metric.infDist_lt_iff f.image_nonempty).mp h
   exact ⟨x, hx, hz⟩
+
+theorem witness_error (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
+    (hy : ∀ i, dist (y i) q < δ⁻¹ - δ) :
+    ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p δ⁻¹) ∧
+      (∀ i, dist (y i) (f.toFun (x i)) < 2 * δ) ∧
+      (∀ i j, |dist (x i) (x j) - dist (y i) (y j)| < 5 * δ) ∧
+      (∀ i, dist (x i) p < dist (y i) q + 3 * δ) := by
+  choose x hx hxy using fun i => f.coverage_witness (y i) (hy i)
+  refine ⟨x, hx, hxy, ?_, ?_⟩
+  · intro i j
+    have hd := f.distortion (x i) (hx i) (x j) (hx j)
+    have h1 := hxy i
+    have h2 := hxy j
+    have h3 := dist_triangle4 (f.toFun (x i)) (y i) (y j) (f.toFun (x j))
+    have h4 := dist_triangle4 (y i) (f.toFun (x i)) (f.toFun (x j)) (y j)
+    rw [dist_comm (f.toFun (x i)) (y i)] at h3
+    rw [dist_comm (f.toFun (x j)) (y j)] at h4
+    rw [abs_lt]
+    rw [abs_le] at hd
+    constructor <;> linarith [hd.1, hd.2]
+  · intro i
+    have hr := f.radial_error (x i) (hx i)
+    have h1 := hxy i
+    have h2 := dist_triangle (f.toFun (x i)) (y i) q
+    rw [dist_comm (f.toFun (x i)) (y i)] at h2
+    rw [abs_le] at hr
+    linarith [hr.1, hr.2]
+
+theorem projection_distortion {A Z : Type*} [MetricSpace A] [MetricSpace Z]
+    {a : A} {z : Z} {D : ℝ} (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ)
+    (hZ : ∀ z₁ z₂ : Z, dist z₁ z₂ ≤ D) :
+    ∃ π : X → A, π p = a ∧ ∀ x ∈ Metric.ball p δ⁻¹, ∀ y ∈ Metric.ball p δ⁻¹,
+      -δ ≤ dist x y - dist (π x) (π y) ∧ dist x y - dist (π x) (π y) ≤ δ + D := by
+  refine ⟨fun x => (f.toFun x).fst, ?_, fun x hx y hy => ?_⟩
+  · change (f.toFun p).fst = a
+    rw [f.basepoint]
+    rfl
+  · have hdist := f.distortion x hx y hy
+    rw [abs_le] at hdist
+    have hsq := WithLp.prod_dist_sq_eq_add_sq (f.toFun x) (f.toFun y)
+    have hzz := hZ (f.toFun x).snd (f.toFun y).snd
+    have ha := dist_nonneg (x := (f.toFun x).fst) (y := (f.toFun y).fst)
+    have hb := dist_nonneg (x := (f.toFun x).snd) (y := (f.toFun y).snd)
+    have hd := dist_nonneg (x := f.toFun x) (y := f.toFun y)
+    have hle : dist (f.toFun x).fst (f.toFun y).fst ≤ dist (f.toFun x) (f.toFun y) := by
+      nlinarith
+    have hge : dist (f.toFun x) (f.toFun y) ≤
+        dist (f.toFun x).fst (f.toFun y).fst + dist (f.toFun x).snd (f.toFun y).snd := by
+      nlinarith [mul_nonneg ha hb]
+    constructor
+    · change -δ ≤ dist x y - dist (f.toFun x).fst (f.toFun y).fst
+      linarith [hdist.1, hdist.2]
+    · change dist x y - dist (f.toFun x).fst (f.toFun y).fst ≤ δ + D
+      linarith [hdist.1, hdist.2]
 
 theorem raw_buffer {β : ℝ} (f : KleinerLottApprox p q β) (hβδ : 3 * β < δ)
     (hR : R + β ≤ β⁻¹) :
@@ -97,6 +155,67 @@ def toClosedBall (f : KleinerLottApprox p q δ)
     linarith [f.error_pos]
 
 end KleinerLottApprox
+
+theorem prod_punit_dist {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 (A × PUnit.{1})) :
+    dist a b = ‖a.fst - b.fst‖ := by
+  have h := WithLp.prod_dist_sq_eq_add_sq a b
+  have h0 : dist a.snd b.snd = 0 := dist_eq_zero.mpr (Subsingleton.elim _ _)
+  have h1 : dist a.fst b.fst = ‖a.fst - b.fst‖ := dist_eq_norm _ _
+  rw [h0, h1] at h
+  have h2 : dist a b ^ 2 = ‖a.fst - b.fst‖ ^ 2 := by rw [h]; ring
+  exact (sq_eq_sq₀ dist_nonneg (norm_nonneg _)).mp h2
+
+noncomputable def kleinerLottApprox_of_thin_chart {X : Type*} [m : MetricSpace X] {A : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] {p : X} {R δ D : ℝ} (hR : 0 < R) (hδ : 0 < δ)
+    (hδ1 : δ < 1) (ell : X → A) (hp : ell p = 0)
+    (hdist : ∀ q ∈ ball p (R * δ⁻¹), ∀ q' ∈ ball p (R * δ⁻¹),
+      ‖ell q - ell q'‖ ≤ dist q q' ∧ dist q q' ≤ ‖ell q - ell q'‖ + D)
+    (hD : D ≤ R * δ)
+    (hcov : ∀ u : A, ‖u‖ < R * δ⁻¹ → ∃ q ∈ ball p (R * δ⁻¹), ell q = u) :
+    @KleinerLottApprox X (WithLp 2 (A × PUnit.{1})) (m.rescale R⁻¹ (inv_pos.mpr hR)) _ p
+      (WithLp.toLp 2 ((0 : A), PUnit.unit)) δ := by
+  have hRi := inv_pos.mpr hR
+  have hball : ∀ x : X, R⁻¹ * dist x p < δ⁻¹ → x ∈ ball p (R * δ⁻¹) := by
+    intro x hx
+    rw [mem_ball]
+    rwa [inv_mul_lt_iff₀ hR] at hx
+  refine @KleinerLottApprox.mk X (WithLp 2 (A × PUnit.{1})) (m.rescale R⁻¹ hRi) _ p _ δ hδ hδ1
+    (fun x => WithLp.toLp 2 (R⁻¹ • ell x, PUnit.unit)) ?_ ?_ ?_
+  · simp [hp]
+  · intro x hx x' hx'
+    have h := hdist x (hball x hx) x' (hball x' hx')
+    rw [prod_punit_dist]
+    simp only [WithLp.toLp_fst]
+    change |‖R⁻¹ • ell x - R⁻¹ • ell x'‖ - R⁻¹ * dist x x'| ≤ δ
+    rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hRi, ← mul_sub, abs_mul,
+      abs_of_pos hRi]
+    have h3 : |‖ell x - ell x'‖ - dist x x'| ≤ D := by
+      rw [abs_le]; constructor <;> linarith [h.1, h.2]
+    calc R⁻¹ * |‖ell x - ell x'‖ - dist x x'| ≤ R⁻¹ * (R * δ) :=
+          mul_le_mul_of_nonneg_left (h3.trans hD) hRi.le
+      _ = δ := by field_simp
+  · intro y hy
+    have hy1 : ‖y.fst‖ < δ⁻¹ - δ := by
+      have h : dist y (WithLp.toLp 2 ((0 : A), PUnit.unit)) = ‖y.fst‖ := by
+        rw [prod_punit_dist]
+        simp
+      rw [← h]
+      exact hy
+    obtain ⟨q, hq, hqy⟩ := hcov (R • y.fst) (by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR]
+      exact mul_lt_mul_of_pos_left (by linarith) hR)
+    have hq' : q ∈ @ball X (m.rescale R⁻¹ hRi).toPseudoMetricSpace p δ⁻¹ := by
+      have hq2 : dist q p < R * δ⁻¹ := hq
+      change R⁻¹ * dist q p < δ⁻¹
+      rwa [inv_mul_lt_iff₀ hR]
+    have himg : y ∈ (fun x => (WithLp.toLp 2 (R⁻¹ • ell x, PUnit.unit) :
+        WithLp 2 (A × PUnit.{1}))) '' @ball X (m.rescale R⁻¹ hRi).toPseudoMetricSpace p δ⁻¹ := by
+      refine ⟨q, hq', ?_⟩
+      change (WithLp.toLp 2 (R⁻¹ • ell q, PUnit.unit) : WithLp 2 (A × PUnit.{1})) = y
+      rw [hqy, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
+      rfl
+    rw [Metric.infDist_zero_of_mem himg]
+    exact hδ.le
 
 namespace PointedBallApprox
 

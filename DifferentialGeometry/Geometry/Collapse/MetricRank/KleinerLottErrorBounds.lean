@@ -3,6 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section
 
@@ -14,40 +15,13 @@ namespace KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {p : X} {q : Y} {δ : ℝ}
 
-theorem kl_witness_error (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
-    (hy : ∀ i, dist (y i) q < δ⁻¹ - δ) :
-    ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p δ⁻¹) ∧
-      (∀ i, dist (y i) (f.toFun (x i)) < 2 * δ) ∧
-      (∀ i j, |dist (x i) (x j) - dist (y i) (y j)| < 5 * δ) ∧
-      (∀ i, dist (x i) p < dist (y i) q + 3 * δ) := by
-  choose x hx hxy using fun i => f.coverage_witness (y i) (hy i)
-  refine ⟨x, hx, hxy, ?_, ?_⟩
-  · intro i j
-    have hd := f.distortion (x i) (hx i) (x j) (hx j)
-    have h1 := hxy i
-    have h2 := hxy j
-    have h3 := dist_triangle4 (f.toFun (x i)) (y i) (y j) (f.toFun (x j))
-    have h4 := dist_triangle4 (y i) (f.toFun (x i)) (f.toFun (x j)) (y j)
-    rw [dist_comm (f.toFun (x i)) (y i)] at h3
-    rw [dist_comm (f.toFun (x j)) (y j)] at h4
-    rw [abs_lt]
-    rw [abs_le] at hd
-    constructor <;> linarith [hd.1, hd.2]
-  · intro i
-    have hr := f.radial_error (x i) (hx i)
-    have h1 := hxy i
-    have h2 := dist_triangle (f.toFun (x i)) (y i) q
-    rw [dist_comm (f.toFun (x i)) (y i)] at h2
-    rw [abs_le] at hr
-    linarith [hr.1, hr.2]
-
 theorem kl_witness_error_three_twentieths (f : KleinerLottApprox p q (3 / 20)) {ι : Type*}
     (y : ι → Y) (hy : ∀ i, dist (y i) q < 391 / 60) :
     ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p (20 / 3)) ∧
       (∀ i j, |dist (x i) (x j) - dist (y i) (y j)| < 3 / 4) ∧
       (∀ i, dist (x i) p < dist (y i) q + 9 / 20) := by
   have hinv : (3 / 20 : ℝ)⁻¹ = 20 / 3 := by norm_num
-  obtain ⟨x, hx, -, hpair, hrad⟩ := f.kl_witness_error y (fun i => by
+  obtain ⟨x, hx, -, hpair, hrad⟩ := f.witness_error y (fun i => by
     have := hy i
     rw [hinv]
     linarith)

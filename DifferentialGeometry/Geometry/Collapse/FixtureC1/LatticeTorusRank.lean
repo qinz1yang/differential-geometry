@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.ThinPlaneKleinerLott
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 
 @[expose] public section
@@ -29,7 +30,7 @@ def torusPlaneKleinerLott (Λ : TorusPeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0
     @KleinerLottApprox (Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
       ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ (torPi Λ pt)
       (WithLp.toLp 2 ((0 : ℝ²), PUnit.unit)) δ := by
-  refine kleinerLott_of_thin_chart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ pt)
+  refine kleinerLottApprox_of_thin_chart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ pt)
     (ell_base Λ pt) (fun q hq q' hq' => ?_) (by linarith) (fun u hu => ?_)
   · exact ell_dist_bounds Λ pt q q' (r := R * δ⁻¹) (by linarith)
       (by rw [dist_comm]; exact hq) (by rw [dist_comm]; exact hq')
