@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedC
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associativity
+public import DifferentialGeometry.Topology.Combinatorics.ListPerm
 
 @[expose] public section
 
@@ -43,20 +44,6 @@ theorem finiteConnectedSum_map_flatten_append
       nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph f
         (ClosedOrientedManifold.OrientedDiffeomorph.refl _)
   exact oIso_trans (oIso_trans h₁ h₃) (oIso_symm h₂)
-
-theorem perm_flatten_map_append_replicate {ι : Type w} {α : Type v} (x : α) (B : ι → List α)
-    (c : ι → ℕ) (l : List ι) :
-    ((l.map fun i => B i ++ List.replicate (c i) x).flatten).Perm
-      ((l.map B).flatten ++ List.replicate (l.map c).sum x) := by
-  induction l with
-  | nil => simp
-  | cons a l ih =>
-    simp only [List.map_cons, List.flatten_cons, List.sum_cons, List.replicate_add,
-      List.append_assoc]
-    refine List.Perm.append_left (B a) ?_
-    refine (List.Perm.append_left (List.replicate (c a) x) ih).trans ?_
-    rw [← List.append_assoc, ← List.append_assoc]
-    exact List.Perm.append_right _ List.perm_append_comm
 
 variable {S : Type v} (carrier : S → ConnectedClosedOrientedManifold.{u} 3)
   (X : ConnectedClosedOrientedManifold.{u} 3) (prot : S → Type w) (pred : ∀ s, prot s → Prop)
@@ -148,7 +135,7 @@ def bind {G G' : S → Prop} {s : S} (E : Expansion carrier X prot pred G s)
         simp only [Function.comp_apply, List.map_map]
         rfl
       rw [he, List.replicate_add, ← List.append_assoc]
-      exact List.Perm.append_right _ (perm_flatten_map_append_replicate X B (fun i => (F i).count)
+      exact List.Perm.append_right _ (DifferentialGeometry.Topology.Combinatorics.perm_flatten_map_append_replicate X B (fun i => (F i).count)
         E.enum)
     exact oIso_trans (oIso_symm (finiteConnectedSum_perm hp))
       (oIso_trans (oIso_symm h₂) (oIso_trans h₁ E.reconstruction))

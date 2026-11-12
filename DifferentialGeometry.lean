@@ -19195,6 +19195,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
+public import DifferentialGeometry.Geometry.Hyperbolic.ModularGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadIsometry
 public import DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadRigidity
 public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
@@ -22274,6 +22275,7 @@ public import DifferentialGeometry.Topology.Combinatorics.HeightConnectivity
 public import DifferentialGeometry.Topology.Combinatorics.IncidenceGraph
 public import DifferentialGeometry.Topology.Combinatorics.IntersectionChain
 public import DifferentialGeometry.Topology.Combinatorics.LineMultiplicity
+public import DifferentialGeometry.Topology.Combinatorics.ListPerm
 public import DifferentialGeometry.Topology.Combinatorics.OrderedSpanningTree
 public import DifferentialGeometry.Topology.Combinatorics.SigmaGet
 public import DifferentialGeometry.Topology.Combinatorics.StableUnion

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IdealTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+public import DifferentialGeometry.Geometry.Hyperbolic.ModularGroup
 
 @[expose] public section
 
@@ -67,7 +68,7 @@ theorem eq_one_of_mem_pantsGroup_of_smul_mem_idealTriangle {γ : SL(2, ℤ)} (h�
     {z : ℍ} (hz : z ∈ idealTriangle) (hγz : γ • z ∈ idealTriangle) : γ = 1 := by
   obtain ⟨w, hw, -, hγw⟩ := exists_triangleGroup_smul_eq hγ
   rw [hγw] at hγz
-  exact gamma1_four_free (pantsGroup_le_gamma1 hγ)
+  exact DifferentialGeometry.Geometry.Hyperbolic.gamma1_four_free (pantsGroup_le_gamma1 hγ)
     (by rw [hγw]; exact (smul_mem_idealTriangle hw hz hγz).1)
 
 theorem eq_one_of_mem_pantsGroup_of_smul_mem_reflected {γ : SL(2, ℤ)} (hγ : γ ∈ pantsGroup)
@@ -79,7 +80,7 @@ theorem eq_one_of_mem_pantsGroup_of_smul_mem_reflected {γ : SL(2, ℤ)} (hγ : 
   have h := (smul_mem_idealTriangle hw' hz (by
     rw [mul_smul, mul_smul, wallReflection_smul_smul, ← hγw]; exact hγz)).1
   rw [mul_smul, mul_smul, wallReflection_smul_smul] at h
-  refine gamma1_four_free (pantsGroup_le_gamma1 hγ) (z := z) ?_
+  refine DifferentialGeometry.Geometry.Hyperbolic.gamma1_four_free (pantsGroup_le_gamma1 hγ) (z := z) ?_
   have h' := congrArg (fun u : ℍ => wallReflection 0 • u) h
   simp only [wallReflection_smul_smul] at h'
   rw [hγw]
