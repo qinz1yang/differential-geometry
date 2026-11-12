@@ -19449,6 +19449,7 @@ public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Measure.UniversalCover
 public import DifferentialGeometry.Geometry.Measure.UniversalCoverCollapse
 public import DifferentialGeometry.Geometry.Measure.UniversalCoverDomain
+public import DifferentialGeometry.Geometry.Measure.Volume.BallLowerBound
 public import DifferentialGeometry.Geometry.Measure.VolumeComparison
 public import DifferentialGeometry.Geometry.Metric.AddCircle
 public import DifferentialGeometry.Geometry.Metric.AffineChartCoefficients

@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Geometry.Measure.Volume.BallLowerBound
 public import DifferentialGeometry.Geometry.Measure.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
@@ -305,21 +306,28 @@ theorem exists_pos_le_normalized_tip_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
             (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
             (riemannianBallOf (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
               w.data.tip ρ) := by
-  let μ := riemannianVolumeMeasure ThreeModel ThreeSpace metric
-  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure metric
-  have hpos : 0 < μ (Metric.ball (0 : ThreeSpace) (ρ / 4)) :=
-    Metric.isOpen_ball.measure_pos μ ⟨0, Metric.mem_ball_self (by positivity)⟩
-  obtain ⟨v, _, hv, hbound⟩ := ENNReal.lt_iff_exists_real_btwn.mp hpos
-  have hvpos : 0 < v := ENNReal.ofReal_pos.mp hv
-  refine ⟨v / 4, by positivity, ?_⟩
+  obtain ⟨ν, hν, hνbound⟩ :=
+    DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
+      (n := 3) (g := metric) (K := ({0} : Set ThreeSpace)) (isCompact_singleton)
+      (r0 := ρ / 4) (by positivity)
+  refine ⟨ν * (ρ / 4) ^ 3 / 4, by positivity, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ε w heps hρD
-  calc ENNReal.ofReal (v / 4)
-      = ENNReal.ofReal (1 / 4 : ℝ) * ENNReal.ofReal v := by
-          rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 4)]
+  have hball := hνbound 0 (by simp) (ρ / 4) (by positivity) le_rfl
+  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.ball 0 (ρ / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall 0 (ρ / 4)) :=
+    measure_mono Metric.ball_subset_closedBall
+  calc ENNReal.ofReal (ν * (ρ / 4) ^ 3 / 4)
+      = ENNReal.ofReal (1 / 4 : ℝ) *
+          (ENNReal.ofReal ν * ENNReal.ofReal (ρ / 4) ^ 3) := by
+          rw [← ENNReal.ofReal_pow (by positivity : 0 ≤ ρ / 4),
+            ← ENNReal.ofReal_mul hν.le,
+            ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 4)]
           congr 1
           ring
-    _ ≤ ENNReal.ofReal (1 / 4 : ℝ) * μ (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) :=
-      mul_le_mul' le_rfl (hbound.le.trans (measure_mono Metric.ball_subset_closedBall))
+    _ ≤ ENNReal.ofReal (1 / 4 : ℝ) *
+          riemannianVolumeMeasure ThreeModel ThreeSpace metric
+            (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) :=
+      mul_le_mul' le_rfl (hball.trans hmono)
     _ ≤ _ := w.normalized_tip_ball_volume_ge heps hρ hρD
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -329,60 +337,26 @@ theorem exists_uniform_standard_cap_coordinate_ball_volume_lower (R : ℝ) :
       ∀ r : ℝ, 0 < r → r ≤ 1 →
         ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
           riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
-  obtain ⟨c, C, hc, _, hb⟩ := Geometry.exists_compact_source_metric_ellipticity
-    (f := id) (U := univ) metric isOpen_univ contMDiff_id.contMDiffOn
-    (isCompact_closedBall (0 : ThreeSpace) (R + 1)) (subset_univ _)
-    (by intro x hx; simpa using Function.injective_id)
-  have hbound (x : ThreeSpace) (hx : ‖x‖ ≤ R + 1) (v : ThreeSpace) :
-      c * ‖v‖ ^ 2 ≤ metric.inner x v v := by
-    have hid : mfderiv ThreeModel ThreeModel (@id ThreeSpace) x v = v := by
-      rw [mfderiv_id]
-      rfl
-    simpa only [hid, id_eq] using (hb x (by simpa using hx) v).1
-  let ν := Real.sqrt c ^ 3 * (Real.pi * 4 / 3) / 4 ^ 3
-  have hν : 0 < ν := by dsimp [ν]; positivity
-  refine ⟨ν, hν, ?_⟩
+  obtain ⟨ν₀, hν₀, hν₀bound⟩ :=
+    DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
+      (n := 3) (g := metric) (K := Metric.closedBall (0 : ThreeSpace) R)
+      (isCompact_closedBall 0 R) (r0 := 1 / 4) (by norm_num)
+  refine ⟨ν₀ * (1 / 4 : ℝ) ^ 3, by positivity, ?_⟩
   intro p hp r hr hr1
-  let gE : SmoothRiemannianMetric ThreeModel ThreeSpace := euclideanMetric (E := ThreeSpace)
-  let gC := scaleMetric c hc gE
-  have hS : MeasurableSet (Metric.closedBall p (r / 4)) := Metric.isClosed_closedBall.measurableSet
-  have hcomp : ∀ x ∈ Metric.closedBall p (r / 4), ∀ v : TangentSpace ThreeModel x,
-      gC.inner x v v ≤ 1 * metric.inner x v v := by
-    intro x hx v
-    have hxR : ‖x‖ ≤ R + 1 := by
-      have hxp : ‖x - p‖ ≤ r / 4 := by simpa only [Metric.mem_closedBall, dist_eq_norm] using hx
-      have htri : ‖x‖ ≤ ‖x - p‖ + ‖p‖ := norm_le_norm_sub_add x p
-      linarith
-    change c * @inner ℝ ThreeSpace _ (show ThreeSpace from v) (show ThreeSpace from v) ≤
-      1 * metric.inner x v v
-    rw [real_inner_self_eq_norm_sq, one_mul]
-    exact hbound x hxR v
-  have hvol := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le metric gC one_pos hS hcomp
-  have hlow : riemannianVolumeMeasure ThreeModel ThreeSpace gC
-      (Metric.closedBall p (r / 4)) ≤
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
-    simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hvol
-  have heq : riemannianVolumeMeasure ThreeModel ThreeSpace gC
-      (Metric.closedBall p (r / 4)) = ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 := by
-    rw [volume_scale_apply]
-    rw [show gE = euclideanMetric (E := ThreeSpace) from rfl,
-      riemannianVolumeMeasure_euclideanMetric]
-    have hv : (volume : Measure ThreeSpace) (Metric.closedBall p (r / 4)) =
-        ENNReal.ofReal (r / 4) ^ 3 * ENNReal.ofReal (Real.pi * 4 / 3) := by
-      have hv := InnerProductSpace.volume_closedBall_of_dim_odd (E := ThreeSpace) (k := 1)
-        (by simp [ThreeSpace]) p (r / 4)
-      rw [hv]
-      norm_num [Nat.doubleFactorial]
-    rw [hv]
-    rw [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]]
-    rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg c), ← ENNReal.ofReal_pow (by positivity : 0 ≤ r / 4),
-      ← ENNReal.ofReal_mul (by positivity : 0 ≤ (r / 4) ^ 3),
-      ← ENNReal.ofReal_mul (by positivity : 0 ≤ Real.sqrt c ^ 3),
-      ← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_mul hν.le]
+  have hpK : p ∈ Metric.closedBall (0 : ThreeSpace) R := by
+    rwa [Metric.mem_closedBall, dist_zero_right]
+  have hsmall := hν₀bound p hpK (r / 4) (by positivity) (by nlinarith)
+  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.ball p (r / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) :=
+    measure_mono Metric.ball_subset_closedBall
+  have heq : ENNReal.ofReal (ν₀ * (1 / 4 : ℝ) ^ 3) * ENNReal.ofReal r ^ 3 =
+      ENNReal.ofReal ν₀ * ENNReal.ofReal (r / 4) ^ 3 := by
+    rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_pow (by positivity : 0 ≤ r / 4)]
+    rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ ν₀ * (1 / 4 : ℝ) ^ 3)]
+    rw [← ENNReal.ofReal_mul hν₀.le]
     congr 1
-    dsimp only [ν]
     ring
-  exact heq.symm.le.trans hlow
+  exact heq.trans_le (hsmall.trans hmono)
 
 namespace CanonicalStaticInsertionWitness
 
