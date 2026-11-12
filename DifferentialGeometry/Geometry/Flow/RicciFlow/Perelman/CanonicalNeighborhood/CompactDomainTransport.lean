@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import Mathlib.Order.CompletePartialOrder
@@ -25,12 +26,8 @@ variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
 theorem compactDomain_isImage (U : CompactDomain M)
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     F.toOpenPartialHomeomorph.IsImage U.carrier (F '' U.carrier) := by
-  apply OpenPartialHomeomorph.IsImage.of_image_eq
-  change F '' (F.source ∩ U.carrier) = F.target ∩ (F '' U.carrier)
-  have htarget : F '' U.carrier ⊆ F.target := by
-    rintro _ ⟨x, hx, rfl⟩
-    exact F.map_source' (hU hx)
-  rw [inter_eq_right.mpr hU, inter_eq_right.mpr htarget]
+  simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using
+    OpenPartialHomeomorph.isImage_image_of_subset_source F.toOpenPartialHomeomorph hU
 
 theorem CompactDomain.image_interior (U : CompactDomain M)
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :

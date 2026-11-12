@@ -437,56 +437,77 @@ theorem stereoHeight_lt_one {r : ℝ} (hr : 0 < r) : (4 - r ^ 2) / (r ^ 2 + 4) <
 theorem stereoHeight_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 2) : 0 < (4 - r ^ 2) / (r ^ 2 + 4) :=
   div_pos (by nlinarith) (by positivity)
 
+private theorem exists_stereoChart_symm_of_inner_le {r : ℝ} (hr : 0 ≤ r)
+    (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1}
+    (hθ : (r ^ 2 - 4) / (r ^ 2 + 4) ≥
+      ⟪(θ : EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ) :
+    ∃ x : EuclideanSpace ℝ (Fin 2), ‖x‖ ≤ r ∧
+      (DifferentialGeometry.Topology.Handle.stereoChart p).symm x = θ := by
+  have ha : (r ^ 2 - 4) / (r ^ 2 + 4) < 1 := by
+    have h4 : (0 : ℝ) < r ^ 2 + 4 := by positivity
+    rw [div_lt_one h4]
+    linarith
+  have hθp : θ ≠ p := by
+    intro hθeq
+    have hpp : ⟪((p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3)),
+        (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ = 1 := by
+      rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere]
+      norm_num
+    rw [hθeq, hpp] at hθ
+    linarith
+  set x := DifferentialGeometry.Topology.Handle.stereoChart p θ
+  have hl : (DifferentialGeometry.Topology.Handle.stereoChart p).symm x = θ :=
+    (DifferentialGeometry.Topology.Handle.stereoChart p).left_inv
+      (by rw [DifferentialGeometry.Topology.Handle.stereoChart_source]; exact hθp)
+  refine ⟨x, ?_, hl⟩
+  have hratio : 4 * (1 + (r ^ 2 - 4) / (r ^ 2 + 4)) / (1 - (r ^ 2 - 4) / (r ^ 2 + 4)) = r ^ 2 := by
+    field_simp
+    ring
+  have hle : ⟪((DifferentialGeometry.Topology.Handle.stereoChart p).symm x :
+      EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ ≤
+      (r ^ 2 - 4) / (r ^ 2 + 4) := by
+    rw [hl]
+    exact hθ
+  by_contra hcon
+  have hrx : r < ‖x‖ := not_le.mp hcon
+  have hx2 : r ^ 2 < ‖x‖ ^ 2 := by nlinarith [norm_nonneg x]
+  have hnot : ¬ ⟪((DifferentialGeometry.Topology.Handle.stereoChart p).symm x :
+      EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ <
+      (r ^ 2 - 4) / (r ^ 2 + 4) := by
+    intro h
+    rw [DifferentialGeometry.Topology.Handle.inner_stereoChart_symm_lt_iff p (y := x) ha,
+      hratio] at h
+    linarith
+  have heq : ⟪((DifferentialGeometry.Topology.Handle.stereoChart p).symm x :
+      EuclideanSpace ℝ (Fin 3)), (p : EuclideanSpace ℝ (Fin 3))⟫_ℝ =
+      (r ^ 2 - 4) / (r ^ 2 + 4) :=
+    le_antisymm hle (not_lt.mp hnot)
+  rw [DifferentialGeometry.Topology.Handle.inner_stereoChart_symm p x] at heq
+  have h4 : (0 : ℝ) < r ^ 2 + 4 := by positivity
+  have h5 : (0 : ℝ) < ‖x‖ ^ 2 + 4 := by positivity
+  rw [div_eq_div_iff h5.ne' h4.ne'] at heq
+  have hxr : ‖x‖ ^ 2 = r ^ 2 := by nlinarith
+  linarith
+
 theorem exists_stereoNorth_of_cap {r : ℝ} (hr : 0 ≤ r) (θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (hθ : (4 - r ^ 2) / (r ^ 2 + 4) ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
       ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ) :
     ∃ x : EuclideanSpace ℝ (Fin 2), ‖x‖ ≤ r ∧
       (DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x = θ := by
-  have hθn : θ ≠ northPole := by
-    rintro rfl
-    rw [inner_north_south] at hθ
-    linarith [stereoHeight_gt_neg_one r]
-  set x := DifferentialGeometry.Topology.Handle.stereoChart northPole θ
-  have hl : (DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x = θ :=
-    (DifferentialGeometry.Topology.Handle.stereoChart northPole).left_inv
-      (by rw [DifferentialGeometry.Topology.Handle.stereoChart_source]; exact hθn)
-  refine ⟨x, ?_, hl⟩
-  have h := inner_stereoNorth_symm_south x
-  rw [hl] at h
-  rw [h] at hθ
-  by_contra hlt
-  exact (not_lt.mpr hθ) ((stereoHeight_lt_iff hr (norm_nonneg x)).mpr (not_le.mp hlt))
+  refine exists_stereoChart_symm_of_inner_le hr northPole ?_
+  have h := inner_south_eq_neg_inner_north (θ : EuclideanSpace ℝ (Fin 3))
+  have hneg : (r ^ 2 - 4) / (r ^ 2 + 4) = -((4 - r ^ 2) / (r ^ 2 + 4)) := by ring
+  linarith
 
 theorem exists_stereoSouth_of_cap {r : ℝ} (hr : 0 ≤ r) (θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (hθ : (4 - r ^ 2) / (r ^ 2 + 4) ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
       ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ) :
     ∃ x : EuclideanSpace ℝ (Fin 2), ‖x‖ ≤ r ∧
       (DifferentialGeometry.Topology.Handle.stereoChart southPole).symm x = θ := by
-  have hθs : θ ≠ southPole := by
-    rintro rfl
-    have h1 : ⟪((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3)),
-        ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-          EuclideanSpace ℝ (Fin 3))⟫_ℝ = -1 := by
-      rw [real_inner_comm, inner_north_south]
-    rw [h1] at hθ
-    linarith [stereoHeight_gt_neg_one r]
-  set x := DifferentialGeometry.Topology.Handle.stereoChart southPole θ
-  have hl : (DifferentialGeometry.Topology.Handle.stereoChart southPole).symm x = θ :=
-    (DifferentialGeometry.Topology.Handle.stereoChart southPole).left_inv
-      (by rw [DifferentialGeometry.Topology.Handle.stereoChart_source]; exact hθs)
-  refine ⟨x, ?_, hl⟩
-  have h := inner_stereoSouth_symm_south x
-  rw [hl, inner_south_eq_neg_inner_north] at h
-  have h' : ⟪(θ : EuclideanSpace ℝ (Fin 3)), ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-      EuclideanSpace ℝ (Fin 3))⟫_ℝ = (4 - ‖x‖ ^ 2) / (‖x‖ ^ 2 + 4) := by
-    have hpos : (0 : ℝ) < ‖x‖ ^ 2 + 4 := by positivity
-    rw [neg_eq_iff_eq_neg] at h
-    rw [h]
-    field_simp
-    ring
-  rw [h'] at hθ
-  by_contra hlt
-  exact (not_lt.mpr hθ) ((stereoHeight_lt_iff hr (norm_nonneg x)).mpr (not_le.mp hlt))
+  refine exists_stereoChart_symm_of_inner_le hr southPole ?_
+  have h := inner_south_eq_neg_inner_north (θ : EuclideanSpace ℝ (Fin 3))
+  have hneg : (r ^ 2 - 4) / (r ^ 2 + 4) = -((4 - r ^ 2) / (r ^ 2 + 4)) := by ring
+  linarith
 
 theorem monotone_compress {l a : ℝ} (hl : 0 < l) (ha : 0 ≤ a) : Monotone (compress l ha) := by
   apply StrictMono.monotone

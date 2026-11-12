@@ -70,92 +70,14 @@ private theorem connectedSpace_ioo : ContractibleSpace (Ioo (0 : ℝ) 1) :=
 
 theorem collarDeckHom_mem_stabilizer (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Topology.Torus t₀) :
     collarDeckHom hp hsurj hφ s₀ t₀ e a ∈
-      MulAction.stabilizer (coveringDeckGroup p) (connectedComponentIn (p ⁻¹' range φ) e) := by
-  apply inv_mem_iff.mp
-  rw [MulAction.mem_stabilizer_iff,
-    smul_connectedComponentIn_eq_self_iff _ _ (show (e : E3) ∈ p ⁻¹' range φ from by
-      change p e ∈ range φ
-      rw [e.2]
-      exact ⟨_, rfl⟩),
-    collarDeckHom_inv_smul]
-  induction a using Path.Homotopic.Quotient.ind with
-  | mk α =>
-    change (hp.monodromy (Path.Homotopic.Quotient.mk (α.map (collarTorus hφ s₀).continuous))
-      e : E3) ∈ _
-    exact liftPath_mem_connectedComponentIn hp _ (W := range φ) (fun t => ⟨(α t, s₀), rfl⟩) _ _ 1
+      MulAction.stabilizer (coveringDeckGroup p) (connectedComponentIn (p ⁻¹' range φ) e) :=
+  DifferentialGeometry.Topology.IsCoveringMap.collarDeckHom_mem_stabilizer hp hsurj hφ s₀ t₀ e a
 
 theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDeckGroup p)
     (hg : g ∈ MulAction.stabilizer (coveringDeckGroup p)
       (connectedComponentIn (p ⁻¹' range φ) e)) :
-    g ∈ (collarDeckHom hp hsurj hφ s₀ t₀ e).range := by
-  let e' : E3 := g⁻¹ • (e : E3)
-  have := connectedSpace_ioo
-  have he : (e : E3) ∈ p ⁻¹' range φ := by
-    change p e ∈ range φ
-    rw [e.2]
-    exact ⟨_, rfl⟩
-  have hg' : e' ∈ connectedComponentIn (p ⁻¹' range φ) e := by
-    rw [← smul_connectedComponentIn_eq_self_iff _ _ he]
-    exact (MulAction.mem_stabilizer_iff.mp (inv_mem hg))
-  have hopen : IsOpen (connectedComponentIn (p ⁻¹' range φ) (e : E3)) :=
-    (hφ.isOpen_range.preimage hp.continuous).connectedComponentIn
-  have hpc : IsPathConnected (connectedComponentIn (p ⁻¹' range φ) (e : E3)) :=
-    hopen.isConnected_iff_isPathConnected.mp
-      (isConnected_connectedComponentIn_iff.mpr he)
-  obtain ⟨δ, hδ⟩ := hpc.joinedIn _ (mem_connectedComponentIn he) _ hg'
-  have hδW : ∀ t, p (δ t) ∈ range φ := fun t =>
-    connectedComponentIn_subset (p ⁻¹' range φ) (e : E3) (hδ t)
-  let β : Path (φ (t₀, s₀)) (φ (t₀, s₀)) :=
-    { toFun := fun t => p (δ t)
-      continuous_toFun := hp.continuous.comp δ.continuous
-      source' := by
-        simp only [Path.source]
-        exact e.2
-      target' := by
-        simp only [Path.target]
-        rw [coveringDeckGroup_map (p := p)]
-        exact e.2 }
-  let H := hφ.isEmbedding.toHomeomorph
-  have hH : ∀ q : Topology.Torus × Ioo (0 : ℝ) 1, H.symm ⟨φ q, ⟨q, rfl⟩⟩ = q :=
-    hφ.isEmbedding.toHomeomorph_symm_apply
-  let γ' : Path (t₀, s₀) (t₀, s₀) :=
-    { toFun := fun t => H.symm ⟨β t, hδW t⟩
-      continuous_toFun := H.symm.continuous.comp (β.continuous.subtype_mk hδW)
-      source' := by
-        exact (congrArg H.symm (Subtype.ext β.source)).trans (hH (t₀, s₀))
-      target' := by
-        exact (congrArg H.symm (Subtype.ext β.target)).trans (hH (t₀, s₀)) }
-  have hφγ : ∀ t, φ (γ' t) = β t := fun t => by
-    change φ (H.symm ⟨β t, hδW t⟩) = β t
-    have h := congrArg Subtype.val (H.apply_symm_apply ⟨β t, hδW t⟩)
-    exact h
-  let a : FundamentalGroup Topology.Torus t₀ :=
-    Path.Homotopic.Quotient.mk (γ'.map continuous_fst)
-  refine ⟨a, ?_⟩
-  have hβ : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
-      FundamentalGroup.map (collarTorus hφ s₀) t₀ a := by
-    have h1 : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
-        (Path.Homotopic.Quotient.mk γ').map ⟨φ, hφ.continuous⟩ := by
-      apply congrArg Path.Homotopic.Quotient.mk
-      ext t
-      exact (hφγ t).symm
-    rw [h1, ← Path.Homotopic.prod_projLeft_projRight (Path.Homotopic.Quotient.mk γ')]
-    have h2 : Path.Homotopic.projRight (Path.Homotopic.Quotient.mk γ') =
-        Path.Homotopic.Quotient.mk (Path.refl s₀) := Subsingleton.elim _ _
-    rw [h2]
-    rfl
-  have hmono : (hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a) e : E3) =
-      e' := by
-    change (hp.monodromy (FundamentalGroup.toPath
-      (FundamentalGroup.map (collarTorus hφ s₀) t₀ a)) e : E3) = _
-    rw [← hβ]
-    exact monodromy_val_of_lift hp β e δ rfl δ.source ▸ δ.target
-  rw [← collarDeckHom_inv_smul hp hsurj hφ s₀ t₀ e a] at hmono
-  have hfix : (g * (collarDeckHom hp hsurj hφ s₀ t₀ e a)⁻¹) • (e : E3) = e := by
-    rw [mul_smul, hmono, smul_inv_smul]
-  have h1 := coveringDeckGroup_eq_one_of_apply_eq hp _ _ hfix
-  rw [mul_inv_eq_one] at h1
-  exact h1.symm
+    g ∈ (collarDeckHom hp hsurj hφ s₀ t₀ e).range :=
+  DifferentialGeometry.Topology.IsCoveringMap.mem_range_collarDeckHom hp hsurj hφ s₀ t₀ e g hg
 
 theorem range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) :
     (collarDeckHom hp hsurj hφ s₀ t₀ e).range =
