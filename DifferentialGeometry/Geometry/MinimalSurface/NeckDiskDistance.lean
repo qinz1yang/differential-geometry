@@ -7,6 +7,7 @@ public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Geometry.Metric.CurveLength
 public import DifferentialGeometry.Geometry.Metric.GradientCurveLengthBound
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 public import DifferentialGeometry.Geometry.Metric.ChainDistance
@@ -82,10 +83,14 @@ theorem chain_exit (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk
       have hcm1 : c (m + 1) ∈ Metric.ball (0 : ℂ) 1 := hc (m + 1) hm
       rw [Finset.sum_range_succ]
       rcases ih hm' with ⟨hin, hlen⟩ | hex
-      · have hseg := stay_or_exit g hN hZ hcl hdz
+      · have hseg := DifferentialGeometry.Geometry.stay_or_exit_of_gradient_bound g hN hZ
+          (by norm_num : (0 : ℝ) < 2) hcl
+          (fun p hp hlt w => by
+            simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using hdz p hp hlt w)
           (diskSegCurve_contMDiffOn hq hcm hcm1) (by simpa using (hin m le_rfl).1)
           (by simpa using (hin m le_rfl).2)
-        simp only [Function.comp_apply, zero_smul, add_zero, one_smul, add_sub_cancel] at hseg
+        simp only [Function.comp_apply, zero_smul, add_zero, one_smul, add_sub_cancel,
+          ENNReal.ofReal_ofNat] at hseg
         have hσ : diskSegLength g q (c m) (c (m + 1)) =
             riemannianCurveELength g (U ∘ fun t : ℝ => c m + t • (c (m + 1) - c m)) 0 1 := rfl
         rcases hseg with ⟨hall, hlen2⟩ | hex2

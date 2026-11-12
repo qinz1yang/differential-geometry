@@ -47,7 +47,8 @@ theorem curvature_derivative_bound_on_fixed_inner_ball
   intro m t ht x hx
   have hstart : t - tau ∈ Set.Icc a b := by
     constructor <;> linarith [ht.1, ht.2]
-  obtain ⟨hball, hcapture, hinner⟩ := fixed_inner_ball_subset_of_local_metric_bounds
+  obtain ⟨hball, hcapture, hinner⟩ :=
+    DifferentialGeometry.Geometry.Metric.fixed_inner_ball_subset_of_local_metric_bounds
     h (S.base.metric (t - tau)) p hR hL hcpt (hlower _ hstart) (hupper _ hstart)
   have hsk : Real.sqrt K ≠ 0 := (Real.sqrt_pos.mpr hK).ne'
   have hfull : (R * Real.sqrt K / (2 * L)) / Real.sqrt K = R / (2 * L) := by

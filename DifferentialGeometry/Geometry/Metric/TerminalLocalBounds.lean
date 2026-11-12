@@ -61,7 +61,7 @@ theorem closedBall_isCompact_subset_of_local_metric_lower
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
@@ -109,4 +109,4 @@ variable [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessMani
 
 end Flow
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric

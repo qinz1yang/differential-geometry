@@ -38,7 +38,9 @@ theorem metric_polar_pullback_cylindrical (q : Polar.Sphere2 × ℝ)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q v)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q w) =
       (roundCylinderMetric (E := Polar.E3) (n := 2)).inner q v w := by
-  rw [metric_polar_pullback q (transitionEnd_pos.trans_le hq),
+  rw [DifferentialGeometry.Geometry.Metric.metric_polar_pullback metric warpingFunction
+      (fun x hx v w => metric_inner_of_ne_zero hx v w) q
+      (transitionEnd_pos.trans_le hq),
     warpingFunction_eq_sqrt_two hq, Real.sq_sqrt (by norm_num),
     roundCylinderMetric_inner]
   exact congrArg (fun t : ℝ => 2 * t + v.2 * w.2) (roundMetric_inner q.1 v.1 w.1)

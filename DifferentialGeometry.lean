@@ -10258,6 +10258,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIve
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.LeastEigenvalueNullPlane
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.LocalProduct
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.NullSectionalRank
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingReaction
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
@@ -19943,6 +19944,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
 public import DifferentialGeometry.Geometry.Metric.Conformal.VectorFieldCurvature
 public import DifferentialGeometry.Geometry.Metric.ConformalAsymptotics
 public import DifferentialGeometry.Geometry.Metric.ConformalChart
+public import DifferentialGeometry.Geometry.Metric.ConformalCylinder
 public import DifferentialGeometry.Geometry.Metric.ConformalEstimates
 public import DifferentialGeometry.Geometry.Metric.ConformalFactor
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponent
