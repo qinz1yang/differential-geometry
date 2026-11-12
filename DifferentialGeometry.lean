@@ -11976,6 +11976,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthBounds
@@ -16942,6 +16943,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FarRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FiniteDistanceCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallMovingControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallScalarGradient

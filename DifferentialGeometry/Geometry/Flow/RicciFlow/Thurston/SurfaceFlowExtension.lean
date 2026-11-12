@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionRestart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionSlice
 
 @[expose] public section
@@ -59,6 +60,7 @@ theorem surfaceFlow_extendsPastEndpoint_of_scalar_bounded (hdim : Module.finrank
     (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
     extendsPastTerminalTime (I := I) hTm S := by
   obtain ⟨ε, hε, k, hk, hksmooth⟩ := surfaceFlow_exists_smooth_endpoint_family hdim hTm S hS hbound
-  exact extendsPastEndpoint_of_smooth_endpoint_family hTm S hS hε k hk hksmooth
+  exact DifferentialGeometry.PDE.RicciFlow.extendsPastEndpoint_of_smooth_endpoint_family
+    hTm S hS hε k hk hksmooth
 
 end DifferentialGeometry.Geometry
