@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.LeastEigenvalueNullPlane
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalLeastEigenvalue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalLeastEigenvalue
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

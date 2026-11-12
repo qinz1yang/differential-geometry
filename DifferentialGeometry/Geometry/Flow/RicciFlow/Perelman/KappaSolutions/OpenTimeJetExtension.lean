@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.IntrinsicTimeJetConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.IntrinsicTimeJetConvergence
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets

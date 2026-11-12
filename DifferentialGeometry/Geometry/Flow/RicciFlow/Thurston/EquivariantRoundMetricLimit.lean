@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricNormalization
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

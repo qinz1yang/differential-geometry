@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimePolynomialEvolution
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
 
 @[expose] public section

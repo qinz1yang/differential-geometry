@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 
 @[expose] public section
 

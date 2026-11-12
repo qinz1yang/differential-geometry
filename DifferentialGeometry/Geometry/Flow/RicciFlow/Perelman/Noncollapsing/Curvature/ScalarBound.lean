@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 
 @[expose] public section
 

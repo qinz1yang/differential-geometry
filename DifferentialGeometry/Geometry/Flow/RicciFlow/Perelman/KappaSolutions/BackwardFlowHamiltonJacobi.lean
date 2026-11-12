@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback

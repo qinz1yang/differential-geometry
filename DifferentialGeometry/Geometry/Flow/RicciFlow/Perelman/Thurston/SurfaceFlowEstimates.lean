@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra

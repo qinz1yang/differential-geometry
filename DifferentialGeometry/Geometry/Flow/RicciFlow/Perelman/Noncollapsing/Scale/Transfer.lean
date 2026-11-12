@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 
 @[expose] public section

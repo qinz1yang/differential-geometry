@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.OpenTimeJetExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenTimeJetExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
 
 @[expose] public section

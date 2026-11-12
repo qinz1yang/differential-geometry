@@ -11497,8 +11497,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Ca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.HalfLineOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.InitialTimeConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.IntrinsicTimeJetConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.OpenTimeJetExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.ParabolicRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.CountableInitialConvergence
@@ -11517,8 +11515,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Ti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.LocalBoundsLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.TimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeJetConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTensorNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSliceApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ScalarBoundPropagation
@@ -11543,8 +11539,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackFlat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullPlane
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankOne
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankPersistence
@@ -11590,7 +11584,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankOnePersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalCylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalLeastEigenvalue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalProductSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRank
@@ -11602,6 +11595,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Univer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.NonnegativeSectionalSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceCommonExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.TerminalRound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Span
@@ -11817,6 +11812,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.VariationInvariant
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CoordinateRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CurvaturePolynomialConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Bound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
@@ -11860,6 +11856,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.I
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomialBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetCovariantDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
@@ -11872,12 +11870,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.P
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.RmJetEvolutionPolynomial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ScalarDifferential
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.SpatialCurvatureJetContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TailEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Terminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ThreeQuadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimePolynomialEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.DirichletEnergy
@@ -11898,6 +11898,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Seam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TailFrameRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimePolynomialField
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.RegularityHypotheses
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Bianchi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
@@ -15216,6 +15217,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessCeilingComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WitnessFootprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.ForwardTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.VolumeDistortion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AffineEndRayCompactBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AmbientCollarShortening
@@ -15909,6 +15913,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNegativeNonflatness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNegativeScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNonflatness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNullPlane
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNullRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPoleEndpointWeakLaplacian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPotentialMeasurability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPrefix
@@ -16059,9 +16065,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvaturePolynomialConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTrichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderBackgroundJets
@@ -16105,6 +16109,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackSurfaceBounded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackSurfaceClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackTerminalJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.IntrinsicTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimAlmostAncientCollapseReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimFixedKappaCompactness
@@ -16139,8 +16144,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalPointedMetricCompactnessSource
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LongSegmentNecks
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactAsymptoticShrinker
@@ -16162,6 +16165,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedRoundRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NullPlaneSplittingReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenTimeJetExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryCylinderMass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
@@ -16366,7 +16370,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderTimeChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmallBallEuclideanRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothSmallBallBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialCurvatureJetContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckEscapingContradiction
@@ -16384,8 +16387,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckDetection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckRescaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropySolitonRigidity
@@ -16404,6 +16405,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalEnergy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalHarnack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalKernelAnnihilation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalLeastEigenvalue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMinimizingSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedCylinder
@@ -16419,10 +16421,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSliceCurvatureRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductModelTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformCovariantTensorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformOrdinaryMetricJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformSpatialNeckCenters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTensorNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformVolumeCollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
@@ -16848,7 +16851,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Functional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.EarlierTimeVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FiniteTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Calabi
@@ -16856,7 +16858,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.VolumeComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invariance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
@@ -16870,7 +16871,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Collapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Transfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.TerminalTime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.VolumeDistortion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.CompactParabolicLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension
@@ -18582,7 +18582,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Volu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WholeCanonicalComponentSeedVolumePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricModel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowCovariantTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
@@ -21985,9 +21987,7 @@ public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetric
-public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricLimit
 public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricModel
-public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
 public import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
 public import DifferentialGeometry.Geometry.Thurston.FlatPrime
 public import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords

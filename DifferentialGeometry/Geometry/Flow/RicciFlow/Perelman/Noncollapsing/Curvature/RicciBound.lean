@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 
 @[expose] public section
 

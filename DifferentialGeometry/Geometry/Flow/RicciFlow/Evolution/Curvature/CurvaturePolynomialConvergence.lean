@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialCurvatureJetContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.SpatialCurvatureJetContinuity
 public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
 
 @[expose] public section

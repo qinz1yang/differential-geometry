@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimePolynomialField
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 import all Mathlib.Algebra.Group.Basic

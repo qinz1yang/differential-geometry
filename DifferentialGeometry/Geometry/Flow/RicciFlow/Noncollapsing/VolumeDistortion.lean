@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.ForwardTransfer
 
 @[expose] public section
 

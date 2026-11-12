@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTimeJetConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
 import all Mathlib.Algebra.GroupWithZero.Defs

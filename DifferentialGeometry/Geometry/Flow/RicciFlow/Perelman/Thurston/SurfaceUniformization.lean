@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowMaximalTime
-public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricLimit
 public import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
 

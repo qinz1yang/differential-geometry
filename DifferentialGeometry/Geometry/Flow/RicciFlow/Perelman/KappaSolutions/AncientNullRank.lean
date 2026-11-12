@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullPlane
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientNullPlane
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
 import all Mathlib.Algebra.Group.Basic
