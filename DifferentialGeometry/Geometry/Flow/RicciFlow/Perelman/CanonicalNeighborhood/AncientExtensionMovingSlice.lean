@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredFarField
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalPropagationOfHarnackCollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalSliceScalarTransfer
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem recentered_source_bound_of_harnackCollapseBound_and_boundedAtDistanceShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hharnack : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hshell : BoundedAtDistanceShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -44,7 +45,7 @@ theorem recentered_source_bound_of_harnackCollapseBound_and_boundedAtDistanceShe
 
 theorem uniform_moving_slice_propagation_of_harnackCollapseBound_and_boundedAtDistanceShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hharnack : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hshell : BoundedAtDistanceShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

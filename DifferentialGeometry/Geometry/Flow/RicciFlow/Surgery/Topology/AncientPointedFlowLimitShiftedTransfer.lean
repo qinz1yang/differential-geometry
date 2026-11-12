@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Anci
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
 public import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -574,10 +575,10 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_tim
         SolutionOn (I := ThreeSpaceModel) (M := W k n)
           (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
             (neg_nonpos.mpr (Nat.cast_nonneg _))))) →
-      ∀ {Q : ℕ → ℝ}, Tendsto Q atTop atTop → ∀ {Phi : ℝ → ℝ}, AdmissiblePinchingFunction Phi →
+      ∀ {Q : ℕ → ℝ}, Tendsto Q atTop atTop → ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n t) x (metricAlgebraicCurvatureTensorAt (h k n t) x)
-          (rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x))) →
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x))) →
       (∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         ∀ σ' ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
           ∀ z : W k n, (z : (X.obj n).M) ∈

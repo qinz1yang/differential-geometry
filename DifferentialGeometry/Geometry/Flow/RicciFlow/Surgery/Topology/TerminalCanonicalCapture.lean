@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 public import DifferentialGeometry.Topology.Compactness.SublevelCapture
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ theorem exists_compact_subset_terminalRegularRegion_containing_scalar_sublevels
     (G : P.IncomingSlab a s) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi) (A : ℝ) :
     ∃ K : Set P.Carrier, IsCompact K ∧ K ⊆ G.terminalRegularRegion ∧
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x : P.Carrier,
@@ -52,7 +53,7 @@ theorem TerminalLimitMetric.isCompact_scalar_sublevel_of_time_derivative_bound
     (L : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi) (A : ℝ) :
     IsCompact {x : G.terminalRegularOpen | metricScalarAt L.metric x ≤ A} := by
   obtain ⟨K, hK, hKreg, d, hd, hcapture⟩ :=
@@ -85,7 +86,7 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
       Nonempty (CanonicalWitness G.flow eps C1 C2 x t))
     (hbound : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) (hx : q < metricScalarAt L.metric x) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧

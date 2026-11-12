@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarNonnegativeOfRicciNonnegative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEscapeGeodesic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLocalCompactness
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ f : ℕ → ℕ, StrictMono f → ∀ p : ∀ n, (X.term (f n)).M,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (p n)) atTop atTop →
@@ -94,7 +95,7 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkapp
 theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ f : ℕ → ℕ, StrictMono f → ∀ p : ∀ n, (X.term (f n)).M,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (p n)) atTop atTop →
@@ -204,7 +205,7 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ f : ℕ → ℕ, StrictMono f → ∀ p : ∀ n, (X.term (f n)).M,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (p n)) atTop atTop →
@@ -373,7 +374,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
     {kappa : ℝ} (hkappa : 0 < kappa) {A : ℝ} (hA : 0 ≤ A) :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ¬ BoundedAtDistance X → ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
               ∃ F : FiniteControlledRadius (X.reindex f hf), ∃ r : ℕ → ℝ,

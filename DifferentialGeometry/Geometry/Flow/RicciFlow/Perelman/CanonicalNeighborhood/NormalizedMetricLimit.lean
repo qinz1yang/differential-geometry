@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedPointSelection
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 noncomputable section
@@ -193,7 +194,7 @@ private theorem rescaled_sequence_pinching
     ∀ i (y : ((X.terminalCurvatureRescaledSequence f x hQ).obj i).M),
       curvatureOperatorLowerBoundAt ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric y
         (metricAlgebraicCurvatureTensorAt ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric y)
-        (rescalePinchingFunction ((X.term (f i)).S.scalar 0 (x i) * X.scale (f i)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction ((X.term (f i)).S.scalar 0 (x i) * X.scale (f i)) Phi
           (metricScalarAt ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric y)) := by
   intro i y
   change (X.term (f i)).M at y
@@ -204,14 +205,14 @@ private theorem rescaled_sequence_pinching
   let g := (X.term (f i)).S.base.metric 0
   change curvatureOperatorLowerBoundAt (scaleMetric Q (hQ i) g) y
     (metricAlgebraicCurvatureTensorAt (scaleMetric Q (hQ i) g) y)
-    (rescalePinchingFunction (Q * X.scale (f i)) Phi
+    (DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale (f i)) Phi
       (metricScalarAt (scaleMetric Q (hQ i) g) y))
   rw [metricAlgebraicCurvatureTensorAt_scaleMetric, curvatureOperatorLowerBoundAt_scaleMetric,
     metricScalarAt_scaleMetric]
-  have heq : Q * rescalePinchingFunction (Q * X.scale (f i)) Phi
-      (Q⁻¹ * metricScalarAt g y) = rescalePinchingFunction (X.scale (f i)) Phi
+  have heq : Q * DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale (f i)) Phi
+      (Q⁻¹ * metricScalarAt g y) = DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi
       (metricScalarAt g y) := by
-    simp only [rescalePinchingFunction, mul_inv]
+    simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_inv]
     have harg : Q * X.scale (f i) * (Q⁻¹ * metricScalarAt g y) =
         X.scale (f i) * metricScalarAt g y := by
       calc
@@ -224,7 +225,7 @@ private theorem rescaled_sequence_pinching
 theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ¬ BoundedAtDistance X →
           ∃ D : ℝ, 0 < D ∧ ∃ f : ℕ → ℕ, StrictMono f ∧
             ∃ (x : ∀ i, (X.term (f i)).M) (r : ℕ → ℝ)
@@ -366,7 +367,7 @@ private theorem rescaled_sequence_basepoint_escapes
 theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ¬ BoundedAtDistance X →
           ∃ D : ℝ, 0 < D ∧ ∃ f : ℕ → ℕ, StrictMono f ∧
             ∃ (x : ∀ i, (X.term (f i)).M) (r : ℕ → ℝ)

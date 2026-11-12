@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedReindexing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarDistanceLimit
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -31,7 +32,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ ell : ℝ, 0 < ell →
               ∀ (y : ∀ i, ℝ → (X.term i).M) (points : ∀ i, (X.term i).M),

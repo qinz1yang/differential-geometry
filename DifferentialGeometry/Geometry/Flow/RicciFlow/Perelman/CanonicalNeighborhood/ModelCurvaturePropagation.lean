@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedUniformCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ theorem NormalizedSequence.carrier_mem_nhdsLE
 
 theorem NormalizedSequence.local_propagation_of_bounds
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (hPhi : AdmissiblePinchingFunction Phi) (i : ℕ) {CStar : ℝ} (hCStar : 0 ≤ CStar)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (i : ℕ) {CStar : ℝ} (hCStar : 0 ≤ CStar)
     (hdepth : 2 * localPropagationRadius CStar ≤ X.depth i)
     (hbound : ∀ (w : (X.term i).M) (t : ℝ), t ∈ Icc (-X.depth i) 0 →
       2 ≤ (X.term i).S.scalar t w →
@@ -87,7 +88,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
   have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
   have hPhi' := hPhi.rescale (X.scale_pos i)
   have hpinch : PhiAlmostNonnegative S (X.interval i).carrier
-      (rescalePinchingFunction (X.scale i) Phi) := X.pinching i
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi) := X.pinching i
   have hlower := neg_six_mul_phi_zero_le_scalar hPhi' hpinch hdim hv y
   have hbridge : RmNormBoundOn S (2 * Real.sqrt 3) :=
     fun t w basis horth a ha =>
@@ -95,21 +96,21 @@ theorem NormalizedSequence.local_propagation_of_bounds
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel)
     (mul_nonneg (by norm_num) (Real.sqrt_nonneg 3)) hbridge hPhi' hpinch hdim hv y hL hscalar
   have hrhs : 2 * (2 * Real.sqrt 3) *
-      (L + rescalePinchingFunction (X.scale i) Phi (4 * L) +
-        rescalePinchingFunction (X.scale i) Phi 0) =
+      (L + DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * L) +
+        DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0) =
       4 * Real.sqrt 3 * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
-    simp only [rescalePinchingFunction, mul_zero]
+    simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
     rw [show X.scale i * (4 * L) = 4 * X.scale i * L by ring]
     ring
   rw [hrhs] at hrm
   refine ⟨?_, hscalar, hrm⟩
-  simpa only [rescalePinchingFunction, mul_zero, mul_assoc] using hlower
+  simpa only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero, mul_assoc] using hlower
 
 theorem local_propagation_of_modelBound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
               let L := 1 + |(X.term i).S.scalar s z|
@@ -147,7 +148,7 @@ theorem local_propagation_of_modelBound
 theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
               let L := 1 + |(X.term i).S.scalar s z|
@@ -164,7 +165,7 @@ theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kap
 theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ (s : ℕ → ℝ) (z y : ∀ i, (X.term i).M) (A : ℝ),
               (∀ᶠ i in atTop, s i ∈ Icc (-(X.depth i / 2)) 0) →
@@ -196,7 +197,7 @@ theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < k
 theorem eventually_edist_gt_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ (s : ℕ → ℝ) (z y : ∀ i, (X.term i).M) (A : ℝ),
               (∀ᶠ i in atTop, s i ∈ Icc (-(X.depth i / 2)) 0) →
@@ -247,7 +248,7 @@ theorem exists_curvature_radius_lower_bound_of_scalar_tendsto_atTop {r : ℝ} (h
 
 theorem NormalizedSequence.pinching_error_eventually
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (hPhi : AdmissiblePinchingFunction Phi) {L0 eta : ℝ} (heta : 0 < eta) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {L0 eta : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in atTop, ∀ L ∈ Icc (1 : ℝ) L0,
       (Phi (4 * X.scale i * L) + Phi 0) / X.scale i < eta := by
   obtain ⟨Q0, _, hQ0⟩ := exists_pinching_error_lt (L0 := L0) hPhi heta
@@ -272,7 +273,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem pinching_term_le_of_scale_ge_one
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {scale Q L : ℝ} (hs : 1 ≤ scale) (hQ : 1 ≤ Q) (hL : L ≤ 3 * Q) :
     (Phi (4 * scale * L) + Phi 0) / scale ≤ 13 * Phi 1 * Q := by
   have hspos : 0 < scale := zero_lt_one.trans_le hs
@@ -295,7 +296,7 @@ theorem exists_local_curvature_cylinder_at_scale
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, 1 ≤ Q → ∀ z : (X.term i).M,
               |(X.term i).S.scalar 0 z| ≤ 2 * Q →
@@ -341,7 +342,7 @@ theorem exists_rescaled_local_curvature_cylinder
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, ∀ hQ : 0 < Q, 1 ≤ Q → ∀ z : (X.term i).M,
               |(X.term i).S.scalar 0 z| ≤ 2 * Q →

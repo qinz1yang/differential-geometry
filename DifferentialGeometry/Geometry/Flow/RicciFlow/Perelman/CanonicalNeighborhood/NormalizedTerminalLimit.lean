@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 noncomputable section
@@ -40,7 +41,7 @@ private theorem terminalCurvatureRescale_atTime_zero
 theorem exists_noncompact_terminalLimit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ¬ BoundedAtDistance X →
           ∃ D : ℝ, 0 < D ∧ ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
             ∃ (x : ∀ i, (X.term (f i)).M) (r : ℕ → ℝ)

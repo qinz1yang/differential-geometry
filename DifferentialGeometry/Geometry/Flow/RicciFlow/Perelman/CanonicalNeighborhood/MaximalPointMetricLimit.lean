@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureInjectivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequenceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -112,7 +113,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
   have hpin : ∀ i (y : ((X.atTime 0).obj i).M),
       curvatureOperatorLowerBoundAt ((X.atTime 0).obj i).metric y
         (metricAlgebraicCurvatureTensorAt ((X.atTime 0).obj i).metric y)
-        (rescalePinchingFunction (S.scalar (t i) (x i)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi
           (metricScalarAt ((X.atTime 0).obj i).metric y)) := by
     intro i y
     have hzero : 0 ∈ (highCurvatureInterval hT S x t htpos hpos i).carrier :=
@@ -122,7 +123,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
         ⟨(X.term i).S.base.rm04 0 y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := ThreeSpaceModel) ((X.term i).S.base.metric 0) y⟩
-        (rescalePinchingFunction (S.scalar (t i) (x i)) Phi ((X.term i).S.scalar 0 y)) :=
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi ((X.term i).S.scalar 0 y)) :=
       hpar 0 (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hzero) y
     have hval : ((X.term i).S.base.rm04 (0 : ℝ)) y =
         metricRm04At ((X.term i).S.base.metric 0) y := by

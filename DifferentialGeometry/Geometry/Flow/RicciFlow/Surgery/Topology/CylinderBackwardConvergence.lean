@@ -52,6 +52,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -128,9 +129,9 @@ private theorem cylinder_reset_bounds_on_subinterval
         q i < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
           C * (S n i).scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ i in atTop, PhiAlmostNonnegative (S n i)
-      (Icc (-T) 0) (rescalePinchingFunction (Q i) Phi))
+      (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi))
     {h : ℝ} (he : (12 * ((C : ℝ) + 1))⁻¹ = 2 * h)
     (rho : ℕ → ℕ) (hrho : StrictMono rho) (b : ℝ) (hb : b ≤ 0)
     (hbT : -T ≤ b - 2 * h)
@@ -163,7 +164,7 @@ private theorem cylinder_reset_bounds_on_subinterval
     exact (hrho.tendsto_atTop.eventually (hderiv n K hK)).mono
       fun i hi x hx t ht hq => hi x hx t (htreg ht) hq
   have hp : ∀ᶠ i in atTop, PhiAlmostNonnegative (S n (rho i))
-      (Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b) (rescalePinchingFunction (Q (rho i)) Phi) :=
+      (Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (rho i)) Phi) :=
     (hrho.tendsto_atTop.eventually (hpinch n)).mono fun i hi t htt x => hi t (ht htt) x
   have hr := exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     (hδ n) hb (fun i => S n (rho i)) (fun i => hS n (rho i)) C
@@ -194,9 +195,9 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
         q i < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
           C * (S n i).scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ i in atTop, PhiAlmostNonnegative (S n i)
-      (Icc (-T) 0) (rescalePinchingFunction (Q i) Phi))
+      (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi))
     {h : ℝ} (hh : h = (12 * ((C : ℝ) + 1))⁻¹ / 2)
     {N : ℕ} (hNpos : 0 < N) (hN : ((N : ℝ) + 1) * h ≤ T) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
@@ -342,7 +343,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
             (@metricAlgebraicCurvatureTensorAt _ _ _ hModelFinite hModelComplete _ _
               NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferManifold n)
               (hBufferManifold1 n) (hBufferManifold2 n) (hBufferManifold3 n) (hBufferT2 n) ((base n (rho i)).metric t) x)
-            (rescalePinchingFunction (Q (rho (i + 0))) Phi
+            (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (rho (i + 0))) Phi
               (@metricScalarAt _ _ _ hModelFinite _ _
                 NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferManifold n)
                 (hBufferManifold1 n) hModelComplete ((base n (rho i)).metric t) x)) := by
@@ -404,9 +405,9 @@ private theorem exists_subsequence_cylinder_convergence_on_subinterval_of_aligne
         q i < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
           C * (S n i).scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ i in atTop, PhiAlmostNonnegative (S n i)
-      (Icc (-T) 0) (rescalePinchingFunction (Q i) Phi)) :
+      (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi)) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-L) 0,
@@ -461,9 +462,9 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scal
         q (i + N n) < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
           C * (S n i).scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ i in atTop, PhiAlmostNonnegative (S n i)
-      (Icc (-T) 0) (rescalePinchingFunction (Q (i + N n)) Phi)) :
+      (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi)) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-L) 0,
@@ -489,7 +490,7 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scal
       eventually_ge_atTop (N n)] with i hi hNi
     rwa [Nat.sub_add_cancel hNi] at hi
   have hpinch' : ∀ n, ∀ᶠ i in atTop, PhiAlmostNonnegative (S' n i)
-      (Icc (-T) 0) (rescalePinchingFunction (Q i) Phi) := by
+      (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi) := by
     intro n
     filter_upwards [(tendsto_sub_atTop_nat (N n)).eventually (hpinch n),
       eventually_ge_atTop (N n)] with i hi hNi

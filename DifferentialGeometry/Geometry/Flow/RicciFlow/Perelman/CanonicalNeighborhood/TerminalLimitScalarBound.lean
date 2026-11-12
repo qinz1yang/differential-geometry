@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSpatialNeckScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCompactOrNeck
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi) : TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi := by
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) : TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi := by
   obtain ⟨alpha0, ha0, hsmall0, hneckbound⟩ := exists_eventually_spatialNeck_scalar_upper_bound.{u}
   let alpha := neckModelTolerance alpha0 / 2
   have htol : neckModelTolerance alpha0 < alpha0 :=
@@ -95,7 +96,7 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     exact ⟨W.embedding y, hball, ⟨nk⟩, hcompare⟩
 
 theorem terminal_limit_exists {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) :=
@@ -112,7 +113,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 universe u
 
 theorem terminal_limit_global_bound {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) := by

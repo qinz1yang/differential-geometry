@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarLaplacianJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ def ClosedOpenLocalPropagation (I : ModelWithCorners ℝ E H) (kappa c C : ℝ) 
     {T : ℝ} {hT : (0 : ℝ) < T}
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
     IsSolutionOn (I := I) S →
-    ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+    ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 4 →
     ∀ Q : ℝ, ∀ hQ : 0 < Q, ∀ t0 : ℝ,
     ∀ ht0 : t0 ∈ (RealTimeInterval.closedOpen 0 T hT).carrier,

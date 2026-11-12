@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredScalarBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 public import DifferentialGeometry.Geometry.Metric.IntermediateValueDistance
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -409,7 +410,7 @@ theorem recenteredScalarBoundBeyondRadius_of_coneExclusion
 
 theorem recentered_source_bound_of_boundedAtDistanceShell
     {kappa sigma c : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) (hc : 0 < c)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hc : 0 < c)
     (hlocal : TerminalLocalPropagationBound.{u} kappa c)
     (hshell : BoundedAtDistanceShell.{u} kappa sigma Phi) :
     RecenteredSourceBound.{u} kappa sigma Phi :=

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarUpperBound
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -160,7 +161,7 @@ theorem terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_terminalRi
     (terminalParabolicBallNesting_modelDepth_of_ricciTensorBound X hp hK hb)
 
 theorem terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_ricciNonnegativeShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscl : UniformScalarUpperBoundShell.{u} kappa sigma Phi)
     (hric : TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
@@ -170,7 +171,7 @@ theorem terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_ricciNo
       (terminalWindowScalarUpperBoundShell_of_uniformScalarUpperBoundShell hscl) hric)
 
 theorem terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_coneShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscl : UniformScalarUpperBoundShell.{u} kappa sigma Phi)
     (hcone : TerminalWindowCurvatureOperatorConeShell.{u} kappa sigma Phi) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
@@ -178,7 +179,7 @@ theorem terminalDerivativeBoundShell_of_uniformScalarUpperBoundShell_and_coneShe
     hPhi hscl (terminalWindowRicciNonnegativeShell_of_curvatureOperatorConeShell hcone)
 
 theorem terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_ricciNonnegativeShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscl : UniformScalarBoundShell.{u} kappa sigma Phi)
     (hric : TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi :=

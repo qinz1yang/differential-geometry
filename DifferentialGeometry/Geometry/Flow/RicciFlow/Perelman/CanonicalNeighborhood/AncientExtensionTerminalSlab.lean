@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitFrontierInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalScalarEscape
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -39,7 +40,7 @@ theorem terminalLimitScalarBoundFrontier_of_uniformTerminalScalarUpperBoundShell
   exact hCbound (P.subseq i) (P.maps.partialDiffeomorph i x)
 
 theorem terminal_limit_global_bound_of_compactnessFrontier_and_uniformTerminalScalarUpperBoundShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hcompact : TerminalLimitCompactnessFrontier.{u} kappa sigma Phi)
     (hscal : UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -51,7 +52,7 @@ theorem terminal_limit_global_bound_of_compactnessFrontier_and_uniformTerminalSc
 theorem
   uniformTerminalScalarUpperBoundShell_of_harnackCollapseBound_and_noSubsequenceCurvatureEscapeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hsigma : 0 < sigma)
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hdiam : BoundedDistanceToBasepointShell.{u} kappa sigma Phi)
     (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hescape : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
@@ -159,7 +160,7 @@ theorem terminalSlabAnalyticShell_of_uniformRmNormSqBoundShell_and_terminalSlabJ
     hgeom, hcurv⟩
 
 theorem exists_terminalLimit_and_backwardExtension_of_frontiers
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hcompact : TerminalLimitCompactnessFrontier.{u} kappa sigma Phi)
     (hscal : UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi)
     (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)

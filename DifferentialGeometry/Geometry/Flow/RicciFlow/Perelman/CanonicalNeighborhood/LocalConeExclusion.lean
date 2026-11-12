@@ -41,6 +41,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -76,12 +77,12 @@ theorem pointed_local_flow_rescaled_cone_exclusion
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
-        (rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x)))
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x)))
     (hV : PathConnectedSpace V) :
     let _ : PathConnectedSpace V := hV
     let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
@@ -154,12 +155,12 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
       (∀ K : Set V, IsCompact K → ∀ m : ℕ,
         ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ z ∈ K,
           curvDerivNorm m ((S n).base.metric t) z ≤ B) →
-      ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ Q : ℕ → ℝ, (∀ n, 0 < Q n) → Tendsto Q atTop atTop →
       (∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ z : V,
         curvatureOperatorLowerBoundAt ((S n).base.metric t) z
           (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z))) →
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z))) →
       ∀ hV : PathConnectedSpace V,
       let _ : PathConnectedSpace V := hV
       let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
@@ -241,12 +242,12 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) (F.partialDiffeomorph n x) ≤ B)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
-        (rescalePinchingFunction (Q n) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
           (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric ThreeSpaceModel W)
@@ -291,7 +292,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   have hpin : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ z : V,
       curvatureOperatorLowerBoundAt ((L n).base.metric t) z
         (metricAlgebraicCurvatureTensorAt ((L n).base.metric t) z)
-        (rescalePinchingFunction (Q n) Phi (metricScalarAt ((L n).base.metric t) z)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((L n).base.metric t) z)) := by
     intro t ht
     filter_upwards [hpinching t ht] with n hn
     intro z

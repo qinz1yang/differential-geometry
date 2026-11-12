@@ -4,6 +4,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceLocalRicciFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedPinching
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -69,11 +70,11 @@ private theorem metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
 private theorem secLower_zero_of_metricCInf_admissible_pinching
     (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel M) (g r : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : MetricCInfConvergenceOnCompacts G g r)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (A : ℕ → ℝ) (hA : ∀ i, 0 < A i) (hescape : Tendsto A atTop atTop)
     (hpin : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (G i) x
       (metricAlgebraicCurvatureTensorAt (G i) x)
-      (rescalePinchingFunction (A i) Phi (metricScalarAt (G i) x))) :
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (A i) Phi (metricScalarAt (G i) x))) :
     SecLower g 0 univ := by
   intro x _ v w
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -95,7 +96,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
     {kappa : ℝ} (hkappa : 0 < kappa) (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar c C : ℝ, ∃ hc : 0 < c, 0 < epsStar ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∃ B : ℕ → ℝ, ∃ eta : ℝ, (∀ m, 0 ≤ B m) ∧ 0 < eta ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ H : RealizedFiniteHorn X.toFlowSequence,
@@ -275,7 +276,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
       exact ⟨hdepth.trans htdiv, div_nonpos_of_nonpos_of_nonneg ht.2 hq.le⟩
     have hpin : curvatureOperatorLowerBoundAt ((S (nseq k)).base.metric t) (f (rho k) z)
         (metricAlgebraicCurvatureTensorAt ((S (nseq k)).base.metric t) (f (rho k) z))
-        (rescalePinchingFunction (A k) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (A k) Phi
           (metricScalarAt ((S (nseq k)).base.metric t) (f (rho k) z))) := by
       rw [hmetric (nseq k) t]
       exact X.curvatureOperatorLowerBoundAt_scaleMetric (J k) hq t htime (f (rho k) z)

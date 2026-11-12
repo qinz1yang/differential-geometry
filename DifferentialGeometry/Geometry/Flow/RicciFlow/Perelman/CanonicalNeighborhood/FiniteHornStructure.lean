@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedBoundedCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBounds
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -1474,7 +1475,7 @@ theorem finiteControlledRadius_false_of_boundedAtDistance {eps kappa sigma : ℝ
   exact absurd hi₁ (not_lt.mpr hi₂)
 
 theorem finite_horn_construction {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -1491,7 +1492,7 @@ theorem finite_horn_construction {kappa sigma : ℝ} {Phi : ℝ → ℝ}
 
 theorem finite_horn_smooth_cone_patch {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hkappa : 0 < kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (H : RealizedFiniteHorn X.toFlowSequence) (endData : EndGeometry H.horn)
     (angles : EndAngles H.horn)
     (annuli : AnnularConvergence H.horn angles H.horn.axial H.radii)
@@ -1510,7 +1511,7 @@ theorem finite_horn_smooth_cone_patch {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
   exact coneFlowLimit_not_nonempty
 
 theorem finite_horn_produces_cone {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         FiniteControlledRadius X → ¬ Nonempty (ConeFlowLimit X.toFlowSequence) := by
@@ -1702,7 +1703,7 @@ theorem boundedAtDistance_of_recentered_scalar_bound {kappa sigma : ℝ} {Phi : 
   · exact le_trans (hN i (le_of_not_gt hlt) y hy) (le_max_left _ _)
 
 theorem bounded_curvature_at_distance {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X := by

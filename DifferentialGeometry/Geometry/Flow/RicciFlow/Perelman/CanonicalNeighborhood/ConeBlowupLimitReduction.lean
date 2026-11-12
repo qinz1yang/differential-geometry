@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EscapeReindexingReduction
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -160,7 +161,7 @@ theorem curvatureEscapeRealization_of_smallScale_of_coneBlowupLimitRealization
 theorem boundedAtDistanceShell_of_modelCurvatureBound_of_coneBlowupLimitRealization
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) (hsigma : 0 < sigma)
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : ConeBlowupLimitRealization.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
   obtain ⟨e, r, he, hr, hb⟩ := exists_pos_curvatureBoundedWithin_of_modelScale hmod

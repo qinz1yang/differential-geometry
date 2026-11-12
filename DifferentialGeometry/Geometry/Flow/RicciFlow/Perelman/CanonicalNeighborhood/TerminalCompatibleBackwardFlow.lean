@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCommonExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalBackwardFlow
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_compatible_local_backward_flows_of_terminal_scalar_bound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
@@ -105,7 +106,7 @@ theorem exists_compatible_local_backward_flows_of_terminal_scalar_bound
 private theorem compatible_backward_flows_on_bounded_open_sets
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =
@@ -179,7 +180,7 @@ private theorem compatible_backward_flows_on_bounded_open_sets
 theorem exists_compatible_local_backward_flows_on_exhaustion_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =

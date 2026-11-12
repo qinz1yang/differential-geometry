@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedCurvatureWindows
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ private theorem exists_eventually_curvDerivNorm_le_on_scalar_sublevel
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ A : ℝ, ∀ m : ℕ,
             ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop, ∀ p : (X.term i).M,
               (X.term i).S.scalar 0 p ≤ A →
@@ -90,7 +91,7 @@ private theorem exists_prefix_curvDerivNorm_bound {eps kappa sigma : ℝ} {Phi :
 theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ A : ℝ, ∀ m : ℕ,
             ∃ B : ℝ, 0 ≤ B ∧ ∀ i, ∀ p : (X.term i).M,
               (X.term i).S.scalar 0 p ≤ A →
@@ -110,7 +111,7 @@ theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} (hkappa : 0 < k
 theorem exists_terminalDerivativeBounds_of_boundedAtDistance {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             BoundedAtDistance X → TerminalDerivativeBounds X := by
   obtain ⟨epsStar, hepsStar, hbound⟩ := exists_curvDerivNorm_le_on_scalar_sublevel hkappa
@@ -123,7 +124,7 @@ theorem exists_terminalDerivativeBounds_of_boundedAtDistance {kappa : ℝ} (hkap
 theorem exists_curvDerivNorm_bound_on_terminal_ball {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar rho : ℝ, 0 < epsStar ∧ 0 < rho ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ m : ℕ,
             ∃ B : ℝ, 0 ≤ B ∧ ∀ i, ∀ y : (X.term i).M,
               metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →

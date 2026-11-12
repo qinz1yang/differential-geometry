@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.OperatorScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -44,11 +45,11 @@ theorem parabolicRescale {S S' : SolutionOn (I := I) (M := M) D} {Phi : ℝ → 
       (Phi (metricScalarAt g x)) := hpinch (s + t / Q) ht' x
   change curvatureOperatorLowerBoundAt (S'.base.metric t) x
     (metricAlgebraicCurvatureTensorAt (S'.base.metric t) x)
-    (rescalePinchingFunction Q Phi (metricScalarAt (S'.base.metric t) x))
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S'.base.metric t) x))
   rw [hmetric t ht, metricScalarAt_scaleMetric]
-  have hcoef : rescalePinchingFunction Q Phi
+  have hcoef : DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi
       (Q⁻¹ * metricScalarAt g x) = Q⁻¹ * Phi (metricScalarAt g x) := by
-    unfold rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     rw [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul]
   rw [hcoef]
   exact (curvatureOperatorLowerBoundAt_scaleMetric_iff g Q hQ x

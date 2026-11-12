@@ -27,6 +27,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -65,12 +66,12 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_of_neck_terminal_conve
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
       (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a 0, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
-        (rescalePinchingFunction (Q (i + N n)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).base.metric t) x)))
     {C : ℝ}
     (hbound : ∀ n, ∀ t ∈ Icc a 0, ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,

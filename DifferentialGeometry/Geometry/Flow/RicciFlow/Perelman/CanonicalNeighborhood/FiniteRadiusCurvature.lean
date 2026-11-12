@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalScalarJets
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ theorem FiniteControlledRadius.exists_scalar_upper_bound_on_closedBall
 theorem exists_eventually_curvature_bound_below_controlled_radius
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ F : FiniteControlledRadius X, ∀ r : ℝ, 0 ≤ r → r < F.radius →
             ∃ delta K : ℝ, 0 < delta ∧ 0 < K ∧ ∀ᶠ i in atTop,
@@ -73,7 +74,7 @@ theorem exists_eventually_curvature_bound_below_controlled_radius
 theorem exists_eventually_curvDerivNorm_bound_below_controlled_radius
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ F : FiniteControlledRadius X, ∀ r : ℝ, 0 ≤ r → r < F.radius →
             ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,

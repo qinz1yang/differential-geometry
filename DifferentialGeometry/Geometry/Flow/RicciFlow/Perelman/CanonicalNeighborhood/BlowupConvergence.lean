@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -59,7 +60,7 @@ structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
   noncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale
     (term i).S (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)
   pinching : ∀ i, PhiAlmostNonnegative (term i).S (interval i).carrier
-    (rescalePinchingFunction (scale i) Phi)
+    (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)
   higher_good : ∀ i t, t ∈ Set.Icc (-depth i) 0 → ∀ x,
     2 ≤ (term i).S.scalar t x → OrientedWitness (term i).S (orientation i) eps kappa x t
 
@@ -85,7 +86,7 @@ def subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
   basepoint_map i := F.basepoint_map (k i)
 
 theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : AdmissiblePinchingFunction Phi)
+    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
     (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) P f)
     (conv : MetricConvergenceData F)
@@ -98,7 +99,7 @@ theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   have hpin : ∀ i (y : (Y.obj i).M),
       curvatureOperatorLowerBoundAt (Y.obj i).metric y
         (metricAlgebraicCurvatureTensorAt (Y.obj i).metric y)
-        (rescalePinchingFunction (X.scale i) Phi (metricScalarAt (Y.obj i).metric y)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (metricScalarAt (Y.obj i).metric y)) := by
     intro i y
     have h0 : (0:ℝ) ∈ (X.interval i).carrier := by
       rw [X.carrier_eq i]

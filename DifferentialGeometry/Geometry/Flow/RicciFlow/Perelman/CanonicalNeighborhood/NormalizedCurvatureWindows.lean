@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
     (hkappa : 0 < kappa) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M, (X.term i).S.scalar 0 p ≤ Q →
               Icc (-c / Q) 0 ⊆ (X.interval i).carrier ∧
@@ -36,7 +37,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
   refine ⟨epsStar, c / 3, 4 * C, hepsStar, by positivity, by positivity, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X
   obtain ⟨S0, hS0, hsmall⟩ :=
-    exists_forall_rescalePinchingFunction_le (B := 12) hPhi (by norm_num : (0 : ℝ) < 1 / 2)
+    DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le (B := 12) hPhi (by norm_num : (0 : ℝ) < 1 / 2)
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X,
     X.scale_tendsto.eventually_ge_atTop (max S0 (6 * Phi 0))] with i hlocal hscale
   intro Q hQ p hp
@@ -50,7 +51,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
   have hlow' : -1 ≤ (X.term i).S.scalar 0 p := by
     have hs : 6 * Phi 0 ≤ X.scale i := (le_max_right _ _).trans hscale
     have hratio : 6 * Phi 0 / X.scale i ≤ 1 := (div_le_one (X.scale_pos i)).mpr hs
-    dsimp only [rescalePinchingFunction] at hlow
+    dsimp only [DifferentialGeometry.Analysis.rescalePinchingFunction] at hlow
     simp only [mul_zero] at hlow
     rw [div_eq_mul_inv] at hratio
     linarith only [hlow, hratio]
@@ -73,7 +74,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
   have hsmall0 := hsmall (X.scale i * Q) hscaleQ 0 (by norm_num)
   have herror : (Phi (4 * X.scale i * L) + Phi 0) / X.scale i ≤ Q := by
     have heq : (X.scale i * Q) * (4 * L / Q) = 4 * X.scale i * L := by field_simp
-    simp only [rescalePinchingFunction, heq, mul_zero] at hsmallL hsmall0
+    simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, heq, mul_zero] at hsmallL hsmall0
     have hh : (Phi (4 * X.scale i * L) + Phi 0) / (X.scale i * Q) ≤ 1 := by
       rw [add_div, div_eq_mul_inv, div_eq_mul_inv]
       linarith only [hsmallL, hsmall0]
@@ -106,7 +107,7 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ}
     (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M, (X.term i).S.scalar 0 p ≤ Q →
               ∀ m : ℕ, curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤
@@ -163,7 +164,7 @@ theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} (hkappa : 
     ∃ epsStar tau r : ℝ, 0 < epsStar ∧ 0 < tau ∧ 0 < r ∧
       ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             Icc (-(2 * tau)) 0 ⊆ (X.interval i).carrier ∧
             Ico (-(2 * tau)) 0 ⊆ (X.interval i).regular ∧

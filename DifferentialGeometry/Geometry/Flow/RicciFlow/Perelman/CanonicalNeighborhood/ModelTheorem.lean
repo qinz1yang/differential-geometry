@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BadPointSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -115,7 +116,7 @@ def SelectedSequenceEventuallyGood (I : ModelWithCorners Real E H)
     (S : ∀ i, SolutionOn (I := I) (M := Mi i)
       (RealTimeInterval.closedOpen 0 (T i) (hT i))),
     0 < eps → eps < 1 → 0 < kappa → 0 < sigma →
-    Module.finrank Real E = 3 → AdmissiblePinchingFunction Phi →
+    Module.finrank Real E = 3 → DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i, ModelFlowHypotheses (I := I) kappa sigma Phi (T i) (hT i) (S i)) →
     ∀ (Tsel : ℕ → Real), (∀ i, Tsel i < T i) →
     ∀ (depth : ℕ → Real) (xhat : ∀ i, Mi i) (that : ℕ → Real) (x : ∀ i, Mi i) (t : ℕ → Real),
@@ -208,7 +209,7 @@ variable {I : ModelWithCorners Real E H}
 theorem exists_modelRadius_of_selectedSequenceEventuallyGood
     {eps kappa sigma : Real} {Phi : Real → Real}
     (heps : 0 < eps) (heps1 : eps < 1) (hkappa : 0 < kappa) (hsigma : 0 < sigma)
-    (hdim : Module.finrank Real E = 3) (hPhi : AdmissiblePinchingFunction Phi)
+    (hdim : Module.finrank Real E = 3) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (orient : OrientationDatum.{u, uE, uH} I)
     (hblock : SelectedSequenceEventuallyGood.{u, uE, uH} I eps kappa sigma Phi orient) :
     ∃ r0 : Real, 0 < r0 ∧ r0 ≤ Real.sqrt eps ∧

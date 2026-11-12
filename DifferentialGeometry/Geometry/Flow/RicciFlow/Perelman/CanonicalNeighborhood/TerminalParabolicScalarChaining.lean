@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarComparison
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -130,7 +131,7 @@ theorem exists_scalar_le_mul_pow_of_modelCurvatureBound_chain {kappa : Real}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : Real, 0 < epsStar ∧ 1 < D ∧
       ∀ eps : Real, 0 < eps → eps ≤ epsStar → ∀ sigma : Real, 0 < sigma →
-        ∀ Phi : Real → Real, AdmissiblePinchingFunction Phi →
+        ∀ Phi : Real → Real, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
             ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ p : ℕ → (X.term i).M, p 0 = x →
@@ -164,7 +165,7 @@ theorem riemannianEDistOf_lt_geomSeries_of_modelCurvatureBound_chain {kappa : Re
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : Real, 0 < epsStar ∧ 1 < D ∧
       ∀ eps : Real, 0 < eps → eps ≤ epsStar → ∀ sigma : Real, 0 < sigma →
-        ∀ Phi : Real → Real, AdmissiblePinchingFunction Phi →
+        ∀ Phi : Real → Real, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
             ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ p : ℕ → (X.term i).M, p 0 = x →
@@ -189,7 +190,7 @@ theorem scalar_le_mul_on_parabolicBall_of_modelCurvatureBound {kappa : Real}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : Real, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : Real, 0 < eps → eps ≤ epsStar → ∀ sigma : Real, 0 < sigma →
-        ∀ Phi : Real → Real, AdmissiblePinchingFunction Phi →
+        ∀ Phi : Real → Real, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
             ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ z : (X.term i).M, ∀ A : Real,
               2 ≤ (X.term i).S.scalar t z → (X.term i).S.scalar t z ≤ A →

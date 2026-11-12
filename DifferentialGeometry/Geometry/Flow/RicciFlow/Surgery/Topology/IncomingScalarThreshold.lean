@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCrossingTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -20,7 +21,7 @@ universe u
 
 theorem OrientedThreeStage.IncomingSlab.exists_scalar_gt_of_singularEndpoint
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
-    (hsing : G.SingularEndpoint) {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    (hsing : G.SingularEndpoint) {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (B : ℝ) {d : ℝ} (hd : d ∈ Ico a s) :
     ∃ t ∈ Ioo d s, ∃ x : P.Carrier, B < G.flow.scalar t x := by
@@ -43,7 +44,7 @@ theorem OrientedThreeStage.IncomingSlab.exists_scalar_gt_of_singularEndpoint
 theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
     ∃ C : ℝ, 0 < C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ}
       (G : P.IncomingSlab a s), G.SingularEndpoint →
-      ∀ {Phi : ℝ → ℝ}, AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       PhiAlmostNonnegative G.flow (Ico a s) Phi →
       ∀ {A B : ℝ}, 0 < A → A < B →
       (∀ x : P.Carrier, G.flow.scalar a x ≤ A) →
@@ -78,7 +79,7 @@ theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
 theorem exists_incomingSlab_singular_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ}
       (G : P.IncomingSlab a s), G.SingularEndpoint →
-      ∀ {Phi : ℝ → ℝ}, AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       PhiAlmostNonnegative G.flow (Ico a s) Phi →
       ∀ {A : ℝ}, 0 < A →
       (∀ x : P.Carrier, G.flow.scalar a x ≤ A) →

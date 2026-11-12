@@ -51,6 +51,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -90,12 +91,12 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
         curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
     (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).base.metric 0)
       (X.obj (f n)).basepoint (F.partialDiffeomorph n z) ≤ ENNReal.ofReal (r/4))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
-        (rescalePinchingFunction (Q n) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
           (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric ThreeSpaceModel W)
@@ -163,12 +164,12 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
         curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
     (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).base.metric 0)
       (X.obj (f n)).basepoint (F.partialDiffeomorph n z) ≤ ENNReal.ofReal (r/4))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
-        (rescalePinchingFunction (Q n) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
           (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric ThreeSpaceModel W)
@@ -263,13 +264,13 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
     (hflowBound : ∀ n, ∀ t ∈ Icc (-tau) 0,
       ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
         curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop,
       ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
         curvatureOperatorLowerBoundAt ((S n).base.metric t) z
           (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z)))
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z)))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
@@ -352,13 +353,13 @@ theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
         ENNReal.ofReal (κ * a ^ 3) ≤
           Integral.Measure.riemannianVolumeMeasure ThreeSpaceModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric z a))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop,
       ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj n).basepoint r,
         curvatureOperatorLowerBoundAt ((S n).base.metric t) z
           (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z)))
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z)))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)

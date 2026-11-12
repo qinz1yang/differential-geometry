@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLocalBackwardFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSourceComparison
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -84,7 +85,7 @@ private theorem exists_connected_terminal_patch
 theorem exists_local_backward_limit_with_end_comparison
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       ∀ (N : Type v) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N],
       ∀ H : ℕ → SmoothRiemannianMetric ThreeSpaceModel N, ∀ x : ℕ → N,
@@ -210,7 +211,7 @@ theorem exists_local_backward_limit_with_end_comparison
 
 theorem exists_terminal_rescaled_local_backward_limit {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       ∀ f : ℕ → ℕ, StrictMono f →
       ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,
@@ -287,7 +288,7 @@ theorem exists_terminal_rescaled_local_backward_limit {kappa : ℝ} (hkappa : 0 
 
 theorem exists_local_backward_limit_on_normalized_end {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
       ∀ f : ℕ → ℕ, StrictMono f →
       ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -56,17 +57,17 @@ theorem ConvergesOn.scalar_le_of_eventually_le
 
 theorem ConvergesOn.secLower_zero_of_admissible_pinching
     (hconv : ConvergesOn F S) (hf : StrictMono f)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction (Q i) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi))
     {t : ℝ} (ht : t ∈ D.carrier) :
     SecLower (S.base.metric t) 0 Set.univ := by
   obtain ⟨C, hcanonical⟩ := hconv.exists_canonical_metric_convergence ht
   have hpin : ∀ᶠ i in atTop, ∀ y : ((X.atTime t).obj (f i)).M,
       curvatureOperatorLowerBoundAt ((X.atTime t).obj (f i)).metric y
         (metricAlgebraicCurvatureTensorAt ((X.atTime t).obj (f i)).metric y)
-        (rescalePinchingFunction (Q (f i)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f i)) Phi
           (metricScalarAt ((X.atTime t).obj (f i)).metric y)) := by
     filter_upwards [hconv.eventually_mem_carrier ht] with i hi
     intro y
@@ -74,7 +75,7 @@ theorem ConvergesOn.secLower_zero_of_admissible_pinching
         ⟨(X.term (f i)).S.base.rm04 t y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
             (I := ThreeSpaceModel) ((X.term (f i)).S.base.metric t) y⟩
-        (rescalePinchingFunction (Q (f i)) Phi ((X.term (f i)).S.scalar t y)) :=
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f i)) Phi ((X.term (f i)).S.scalar t y)) :=
       hpinching (f i) t hi y
     have hval : (X.term (f i)).S.base.rm04 t y =
         metricRm04At ((X.term (f i)).S.base.metric t) y := by
@@ -99,10 +100,10 @@ theorem ConvergesOn.secLower_zero_of_admissible_pinching
 
 theorem ConvergesOn.scalar_nonneg_of_admissible_pinching
     (hconv : ConvergesOn F S) (hf : StrictMono f)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction (Q i) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi))
     {t : ℝ} (ht : t ∈ D.carrier) (x : P.M) :
     0 ≤ S.scalar t x :=
   scalar_nonneg_of_secLower_zero S
@@ -110,10 +111,10 @@ theorem ConvergesOn.scalar_nonneg_of_admissible_pinching
 
 theorem ConvergesOn.rmNormSq_le_of_admissible_pinching_of_scalar_le
     (hconv : ConvergesOn F S) (hf : StrictMono f)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction (Q i) Phi)) {B : ℝ}
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi)) {B : ℝ}
     (hbound : ∀ᶠ i in atTop, ∀ t ∈ (X.interval i).carrier,
       ∀ x : (X.term i).M, (X.term i).S.scalar t x ≤ B)
     {t : ℝ} (ht : t ∈ D.carrier) (x : P.M) :

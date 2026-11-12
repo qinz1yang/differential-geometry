@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicBallOfCylinder
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -34,7 +35,7 @@ def NormalizedSequence.TerminalSliceNoncollapsed {eps kappa sigma : ℝ} {Phi : 
       B.IsKappaNoncollapsed kappa'
 
 theorem exists_terminalSliceNoncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
-    ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+    ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∃ kappa' : ℝ, 0 < kappa' ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ,
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, X.TerminalSliceNoncollapsed kappa' := by
   obtain ⟨epsStar, hepsStar, hcyl⟩ :=

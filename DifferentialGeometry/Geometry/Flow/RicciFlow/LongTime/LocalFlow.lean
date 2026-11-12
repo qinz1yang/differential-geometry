@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowJets
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem exists_local_flow_of_unit_windows
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel)
-    (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : AdmissiblePinchingFunction Phi)
+    (θ : ℝ) (hθ : 0 < θ) (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Lambda : ℕ → ℝ) (hLambdaPos : ∀ n, 0 < Lambda n)
     (hLambdaTop : Tendsto Lambda atTop atTop)
     (J : ℕ → ℝ) (hJ : ∀ m, 1 ≤ J m)
@@ -41,7 +42,7 @@ theorem exists_local_flow_of_unit_windows
         (∀ s ∈ Icc (-θ) 0, ∀ x : U,
           curvatureOperatorLowerBoundAt (B.base.metric s) x
             (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
-            (rescalePinchingFunction (Lambda n) Phi (metricScalarAt (B.base.metric s) x))) ∧
+            (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda n) Phi (metricScalarAt (B.base.metric s) x))) ∧
         ∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : U,
           x.val ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (1 / 16) →
             curvDerivNorm m (B.base.metric s) x ≤ J m)
@@ -74,7 +75,7 @@ theorem exists_local_flow_of_unit_windows
   have hwindowPinching (n : ℕ) (s : ℝ) (hs : s ∈ Icc (-θ) 0) (x : U n) :
       curvatureOperatorLowerBoundAt ((B n).base.metric s) x
         (metricAlgebraicCurvatureTensorAt ((B n).base.metric s) x)
-        (rescalePinchingFunction (Lambda n) Phi (metricScalarAt ((B n).base.metric s) x)) :=
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda n) Phi (metricScalarAt ((B n).base.metric s) x)) :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).2.2.1 s hs x
   have hambient (n m : ℕ) (s : ℝ) (hs : s ∈ Icc (-(θ / 2)) 0) (x : U n)
       (hx : x.val ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (1 / 16)) :
@@ -147,7 +148,7 @@ theorem exists_local_flow_of_unit_windows
   have hpinching : ∀ s ∈ Icc (-(θ / 2)) 0, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric s) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric s) x)
-        (rescalePinchingFunction (Lambda (f (shift n))) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda (f (shift n))) Phi
           (metricScalarAt ((S n).base.metric s) x)) := by
     intro s hs
     refine Eventually.of_forall fun n x => ?_
@@ -156,7 +157,7 @@ theorem exists_local_flow_of_unit_windows
       (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x
       (metricAlgebraicCurvatureTensorAt
         (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x)
-      (rescalePinchingFunction (Lambda (f (shift n))) Phi
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda (f (shift n))) Phi
         (metricScalarAt
           (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x))
     rw [metricScalarAt_localPull]
@@ -241,7 +242,7 @@ theorem guard_stageLocalFlow
         (∀ s ∈ Icc (-θ) 0, ∀ x : U,
           curvatureOperatorLowerBoundAt (B.base.metric s) x
             (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
-            (rescalePinchingFunction ((a₀ + (t n : ℝ) - θ / R n) * R n) Phi
+            (DifferentialGeometry.Analysis.rescalePinchingFunction ((a₀ + (t n : ℝ) - θ / R n) * R n) Phi
               (metricScalarAt (B.base.metric s) x))) ∧
         ∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : U,
           x.val ∈ riemannianClosedBallOf (scaleMetric (R n) (hR n)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -23,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ m : ℕ, ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
@@ -69,8 +70,8 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar 0 y := by
     have hh := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) (by simp [ThreeSpace]) hzero y
-    have hres : rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
-      simp only [rescalePinchingFunction, mul_zero]
+    have hres : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
+      simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
     rw [hres] at hh
     have hinv : (X.scale i)⁻¹ * Phi 0 ≤ Phi 0 := by
       have h1 : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale

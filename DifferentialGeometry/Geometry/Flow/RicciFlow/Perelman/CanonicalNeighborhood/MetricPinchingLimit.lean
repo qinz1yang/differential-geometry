@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricPinchingLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -30,11 +31,11 @@ attribute [local instance] PointedRiemannianManifold.topology
 theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_innerProductSpace
     (G : ℕ → SmoothRiemannianMetric I M) (g r : SmoothRiemannianMetric I M)
     (hconv : MetricCInfConvergenceOnCompacts G g r)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (G i) x
       (metricAlgebraicCurvatureTensorAt (G i) x)
-      (rescalePinchingFunction (Q i) Phi (metricScalarAt (G i) x))) :
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi (metricScalarAt (G i) x))) :
     ∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
   intro x

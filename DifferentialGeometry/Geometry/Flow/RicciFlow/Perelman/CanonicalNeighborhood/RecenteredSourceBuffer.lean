@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ theorem exists_uniform_recentered_backward_curvature_bound
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-        ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ A : ℝ, ∃ r δ C : ℝ, 0 < r ∧ 0 < δ ∧ 0 < C ∧
             ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
               ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
@@ -58,8 +59,8 @@ theorem exists_uniform_recentered_backward_curvature_bound
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar s z := by
     have hb := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) (by simp [ThreeSpace]) hscarrier z
-    have hres : rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
-      simp only [rescalePinchingFunction, mul_zero]
+    have hres : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
+      simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
     rw [hres] at hb
     have hinv : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale
     nlinarith

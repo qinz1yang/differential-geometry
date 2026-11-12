@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceCurvature
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ i : ℕ, ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ y : (X.term i).M,
@@ -98,7 +99,7 @@ theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ i : ℕ, ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ y : (X.term i).M,
@@ -107,9 +108,9 @@ theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
                 curvDerivNormSq (I := ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤
                   (2 * (2 * Real.sqrt 3) *
                     (D * (X.term i).S.scalar t x / 4 +
-                      rescalePinchingFunction (X.scale i) Phi
+                      DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi
                         (D * (X.term i).S.scalar t x) +
-                      rescalePinchingFunction (X.scale i) Phi 0)) ^ 2 := by
+                      DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0)) ^ 2 := by
   obtain ⟨e, D, he, hD, hcmp⟩ :=
     exists_scalar_le_mul_scalar_of_modelCurvatureBound (kappa := kappa) hmod
   refine ⟨e, D, he, hD, ?_⟩

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.BackwardCurvature
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -39,7 +40,7 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_tendstoUniformlyOn_sca
       q i < (F i).S.scalar t (f i x) →
       |derivWithin (fun s => (F i).S.scalar s (f i x)) (Iic t) t| ≤
         C * (F i).S.scalar t (f i x) ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ᶠ i in l,
       PhiAlmostNonnegative (F i).S (Icc (b - (6 * C * max σ 1)⁻¹) b) Phi) :
     0 < (6 * C * max σ 1)⁻¹ ∧
@@ -77,11 +78,11 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_rescaled_pinching
       q i < (F i).S.scalar t (f i x) →
       |derivWithin (fun s => (F i).S.scalar s (f i x)) (Iic t) t| ≤
         C * (F i).S.scalar t (f i x) ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscale : ∀ᶠ i in l, 1 ≤ scale i)
     (hpinch : ∀ᶠ i in l,
       PhiAlmostNonnegative (F i).S (Icc (b - (6 * C * max σ 1)⁻¹) b)
-        (rescalePinchingFunction (scale i) Phi)) :
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) :
     0 < (6 * C * max σ 1)⁻¹ ∧
       ∀ᶠ i in l, ∀ x ∈ K, ∀ t ∈ Icc (b - (6 * C * max σ 1)⁻¹) b,
         Real.sqrt ((F i).rmNormSq t (f i x)) ≤
@@ -92,7 +93,7 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_rescaled_pinching
   apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
     (F i).S _ Phi hdim).mpr
   have heigen := (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    (F i).S _ (rescalePinchingFunction (scale i) Phi) hdim).mp hip
+    (F i).S _ (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi) hdim).mp hip
   intro t ht x
   exact (neg_le_neg (hPhi.rescale_le his ((F i).S.scalar t x))).trans (heigen t ht x)
 
@@ -109,11 +110,11 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_rescaling_tendsto_atTo
       q i < (F i).S.scalar t (f i x) →
       |derivWithin (fun s => (F i).S.scalar s (f i x)) (Iic t) t| ≤
         C * (F i).S.scalar t (f i x) ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscale : Tendsto scale l atTop)
     (hpinch : ∀ᶠ i in l,
       PhiAlmostNonnegative (F i).S (Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b)
-        (rescalePinchingFunction (scale i) Phi)) :
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) :
     0 < (12 * ((C : ℝ) + 1))⁻¹ ∧
       ∀ᶠ i in l, ∀ x ∈ K, ∀ t ∈ Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b,
         Real.sqrt ((F i).rmNormSq t (f i x)) ≤ 12 * Real.sqrt 3 := by
@@ -139,7 +140,7 @@ theorem eventually_riemannNorm_le_on_backward_interval_of_rescaling_tendsto_atTo
       have hwithin := hderiv.hasDerivAt.hasDerivWithinAt (s := Iic t)
       rw [hwithin.derivWithin (uniqueDiffWithinAt_Iic t)]
       exact hderiv.hasDerivAt
-  obtain ⟨Q0, hQ0, hsmall⟩ := exists_forall_rescalePinchingFunction_le hPhi
+  obtain ⟨Q0, hQ0, hsmall⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le hPhi
     (B := 2) (show (0 : ℝ) < 1 by norm_num)
   filter_upwards [hscalar, hpinch, hscale.eventually (eventually_ge_atTop Q0)] with i hsi hpi hQi
   intro x hx t ht

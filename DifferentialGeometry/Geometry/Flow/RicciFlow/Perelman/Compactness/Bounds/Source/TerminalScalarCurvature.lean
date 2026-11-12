@@ -38,6 +38,7 @@ import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -68,10 +69,10 @@ theorem exists_eventually_riemannNorm_bound_of_terminal_convergence_of_deriv_non
     (hbound : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
       0 ≤ derivWithin (fun r => (S n).scalar r x) (Iic t) t)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscale : Tendsto scale atTop atTop)
     (hpinch : ∀ᶠ n in atTop, PhiAlmostNonnegative (S n) (Icc a b)
-      (rescalePinchingFunction (scale n) Phi)) :
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale n) Phi)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc a b, ∀ x ∈ K,
         Real.sqrt (FlowMetricBall.rmNormSq (S n) t x) ≤ C := by
@@ -80,7 +81,7 @@ theorem exists_eventually_riemannNorm_bound_of_terminal_convergence_of_deriv_non
       S hS R Rref hK hslab hterminal hq hbound
   have hBpos : 0 < B := zero_lt_one.trans_le hB
   refine ⟨4 * Real.sqrt 3 * (B + 2), by positivity, ?_⟩
-  obtain ⟨Q0, hQ0, hsmall⟩ := exists_forall_rescalePinchingFunction_le hPhi
+  obtain ⟨Q0, hQ0, hsmall⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le hPhi
     (B := 4 * B) (show (0 : ℝ) < 1 by norm_num)
   filter_upwards [hscalar, hpinch, hscale.eventually (eventually_ge_atTop Q0)] with n hn hnpi hnscale
   intro t ht x hx
@@ -109,10 +110,10 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_deriv_n
     (hbound : ∀ K : Set M, IsCompact K → ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →
       0 ≤ derivWithin (fun r => (S n).scalar r x) (Iic t) t)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscale : Tendsto scale atTop atTop)
     (hpinch : ∀ᶠ n in atTop, PhiAlmostNonnegative (S n) (Icc a b)
-      (rescalePinchingFunction (scale n) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale n) Phi))
     (K : Set M) (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ n in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
@@ -152,10 +153,10 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_strongN
     (hneckRegular : ∀ K : Set M0, IsCompact K → ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x → ∀ s ∈ Ioo (-1 : ℝ) 0,
         parabolicTime t ((S n).scalar t x) s ∈ (D n).regular)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscale : Tendsto scale atTop atTop)
     (hpinch : ∀ᶠ n in atTop, PhiAlmostNonnegative (S n) (Icc a b)
-      (rescalePinchingFunction (scale n) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale n) Phi))
     (K : Set M0) (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ n in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,

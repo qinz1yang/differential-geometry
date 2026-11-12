@@ -35,6 +35,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -65,12 +66,12 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
         metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
           ((G t).restrictOpen (neckBuffer (δ n)))
           (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
-        (rescalePinchingFunction (Q (i + N n)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).base.metric t) x))) :
     ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
@@ -95,7 +96,7 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
   have hpinchj : ∀ᶠ i in atTop, ∀ y : U, curvatureOperatorLowerBoundAt
       ((S n (j i)).base.metric t) y
       (metricAlgebraicCurvatureTensorAt ((S n (j i)).base.metric t) y)
-      (rescalePinchingFunction (Q (j i + N n)) Phi
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (j i + N n)) Phi
         (metricScalarAt ((S n (j i)).base.metric t) y)) := by
     exact hj.eventually (hpinching n t ht)
   have hconvU : MetricCInfConvergenceOnCompacts
@@ -177,12 +178,12 @@ theorem exists_global_complete_nonnegative_neck_limit
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
       (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
-        (rescalePinchingFunction (Q (i + N n)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).base.metric t) x))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder,
@@ -290,12 +291,12 @@ theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
       (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
       curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
-        (rescalePinchingFunction (Q (i + N n)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
           (metricScalarAt ((S n i).base.metric t) x)))
     {C : ℝ}
     (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,

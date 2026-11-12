@@ -19,6 +19,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckConvergence
 import all DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -521,9 +522,9 @@ private theorem exists_common_cylindrical_reset
       ∀ x ∈ K, ∀ t ∈ Ioo (-T) 0,
         q (i + N n) < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤ C * (S n i).scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ i in atTop, PhiAlmostNonnegative (S n i)
-      (Icc (-T) 0) (rescalePinchingFunction (Q (i + N n)) Phi))
+      (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi))
     (H : ℕ → ObservedHistory.{u}) (s : ℕ → ℝ) :
     ∃ (rho : ℕ → ℕ) (v : ℝ), StrictMono rho ∧ v ∈ Ioo a b ∧
       (∀ i, s i + v / Q i ∉ range (H i).time) ∧

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
-      ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
             ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,

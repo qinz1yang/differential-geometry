@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.So
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedLocalCompactness
 public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem secLower_zero_of_local_normalized_metric_convergence
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : AdmissiblePinchingFunction Phi)
+    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (f : ℕ → ℕ) (hf : StrictMono f)
     (L : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel)
     (V : TopologicalSpace.Opens L.M) (hp : L.basepoint ∈ V)
@@ -85,7 +86,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     exact ⟨by linarith [X.depth_pos (f i)], ht⟩
   have hpin : ∀ᶠ i in atTop, ∀ x : V, curvatureOperatorLowerBoundAt (G i) x
       (metricAlgebraicCurvatureTensorAt (G i) x)
-      (rescalePinchingFunction (X.scale (f i)) Phi (metricScalarAt (G i) x)) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi (metricScalarAt (G i) x)) := by
     filter_upwards [htime] with i hi
     intro x
     rw [hscalar, hg, curvatureOperatorLowerBoundAt_localPullMetric_iff]
@@ -112,7 +113,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
 theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar tau r : ℝ, 0 < epsStar ∧ 0 < tau ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∃ f : ℕ → ℕ, StrictMono f ∧
             ∃ L : PointedRiemannianManifold.{0, 0, 0} ThreeSpaceModel,

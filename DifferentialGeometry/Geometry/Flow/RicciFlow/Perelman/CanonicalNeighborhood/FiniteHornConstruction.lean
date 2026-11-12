@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallNesting
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -23,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 theorem finite_horn_construction_of_boundedAtDistance {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbd : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, BoundedAtDistance X) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
@@ -43,7 +44,7 @@ theorem finite_horn_construction_of_boundedAtDistance {kappa sigma : ℝ} {Phi :
 
 theorem finite_horn_construction_of_rmBallBound_and_ricciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
-    (hPhi : AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
     (hrm : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ →
         TerminalParabolicRmBallBound X (-(modelDepth eps)) ρ)

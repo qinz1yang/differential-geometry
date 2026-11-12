@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicRmBallWindow
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -77,7 +78,7 @@ theorem terminalDerivativeBoundShell_of_boundedAtDistance_and_terminalDerivative
   exact ⟨e, he, fun eps hp hle X => (hb eps hp hle X).2⟩
 
 theorem bounded_curvature_at_distance_of_parabolic_scalar_ball_and_ricci_bounds
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscl : TerminalScalarBallBoundAtSameTimeShell.{u} kappa sigma Phi)
     (hric : UniformRicciTensorBound.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

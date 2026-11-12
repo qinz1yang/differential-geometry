@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Disc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ theorem TerminalLimitMetric.eventually_scalar_gt_on_closed_set
     (g : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C*G.flow.scalar t x^2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {F : Set P.Carrier} (hF : IsClosed F) {Q L : ℝ} (hQL : Q < L)
     (hlower : ∀ x : G.terminalRegularOpen, x.val ∈ F → L < metricScalarAt g.metric x) :
@@ -54,7 +55,7 @@ theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
     (g : G.TerminalLimitMetric) {eps C1 C2 Q : ℝ} (hQ : 0 < Q) (hC2 : 0 ≤ C2)
     (hcanonical : ∀ x : P.Carrier, ∀ t ∈ Ico a s, Q ≤ G.flow.scalar t x →
       Nonempty (CanonicalWitness G.flow eps C1 C2 x t))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {ι : Type*} [Finite ι] {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i)
     (f : ∀ i, bufferedCylinder (δ i) → P.Carrier)
@@ -90,7 +91,7 @@ theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
 
 theorem TerminalLimitMetric.exists_canonical_threshold_discarded_core
     (g : G.TerminalLimitMetric)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 Q : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < Q ∧
@@ -127,7 +128,7 @@ private theorem exists_late_scalar_gt_on_discarded_core_of_pinching
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), q0 < (H.event i).incoming.flow.scalar t x →
         |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
           Ctime * (H.event i).incoming.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
@@ -185,7 +186,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonica
         Q < (H.event i).incoming.flow.scalar t x →
           |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
             Ctime * (H.event i).incoming.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
@@ -215,7 +216,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts
         Q < (H.event i).incoming.flow.scalar t x →
           |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
             Ctime * (H.event i).incoming.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :

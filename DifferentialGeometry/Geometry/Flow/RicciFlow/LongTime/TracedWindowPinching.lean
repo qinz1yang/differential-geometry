@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ universe u
 
 theorem exists_prepared_traced_window_pinching
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
+    ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
         (chain : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
         F.tower = chain.tower → ∀ n : ℕ,
@@ -48,7 +49,7 @@ theorem exists_prepared_traced_window_pinching
             curvDerivNormSq 0 (B.base.metric s) x ≤ K ^ 2 ∧
             curvatureOperatorLowerBoundAt (B.base.metric s) x
               (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
-              (rescalePinchingFunction Lambda Phi (metricScalarAt (B.base.metric s) x)) := by
+              (DifferentialGeometry.Analysis.rescalePinchingFunction Lambda Phi (metricScalarAt (B.base.metric s) x)) := by
   obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   obtain ⟨Phi, hPhi, hpin⟩ := exists_age_normalized_pinching.{u}
   refine ⟨a₀, Phi, ha₀, hPhi, ?_⟩

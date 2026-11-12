@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -46,10 +47,10 @@ theorem tendsto_recenteredDepth {iota : Type*} {l : Filter iota}
   nlinarith
 
 theorem rescalePinchingFunction_rescale (B Q : ℝ) (Phi : ℝ → ℝ) :
-    rescalePinchingFunction B (rescalePinchingFunction Q Phi) =
-      rescalePinchingFunction (B * Q) Phi := by
+    DifferentialGeometry.Analysis.rescalePinchingFunction B (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) =
+      DifferentialGeometry.Analysis.rescalePinchingFunction (B * Q) Phi := by
   funext u
-  simp only [rescalePinchingFunction, mul_inv]
+  simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_inv]
   have harg : Q * (B * u) = B * Q * u := by ring
   rw [harg]
   ring
@@ -104,7 +105,7 @@ theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
       (∀ (x : M) (u : ℝ), u ∈ Set.Icc (-(B * (Hd + s))) 0 →
         2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR x u) ∧
       PhiAlmostNonnegative (I := I) (M := M) SR (Set.Icc (-(B * (Hd + s))) 0)
-        (rescalePinchingFunction B Phi) ∧
+        (DifferentialGeometry.Analysis.rescalePinchingFunction B Phi) ∧
       SpatiallyKappaNoncollapsedBelowScale (I := I) SR kappa (Real.sqrt B * rho) := by
   dsimp only
   have hBpos : 0 < B := by linarith

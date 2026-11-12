@@ -35,6 +35,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
     {S : SolutionOn (I := I) (M := M) D} {W : Set ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t ∈ W) (x : M) :
     Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤

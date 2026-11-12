@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBoundedCurvature
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -58,24 +59,24 @@ theorem terminalParabolicScalarBallBoundAtSameTime_of_rmBallBoundAtSameTime
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
 
 private theorem exists_forall_lt_rescalePinchingFunction_le (Phi : ℝ → ℝ) (Q : ℕ → ℝ) (B : ℝ) :
-    ∀ N : ℕ, ∃ tol : ℝ, ∀ i, i < N → rescalePinchingFunction (Q i) Phi B ≤ tol := by
+    ∀ N : ℕ, ∃ tol : ℝ, ∀ i, i < N → DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi B ≤ tol := by
   intro N
   induction N with
   | zero => exact ⟨0, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
   | succ N ih =>
     obtain ⟨tol, htol⟩ := ih
-    refine ⟨max tol (rescalePinchingFunction (Q N) Phi B), fun i hi => ?_⟩
+    refine ⟨max tol (DifferentialGeometry.Analysis.rescalePinchingFunction (Q N) Phi B), fun i hi => ?_⟩
     rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | heq
     · exact le_trans (htol i hlt) (le_max_left _ _)
     · subst heq
       exact le_max_right _ _
 
 private theorem pinchingTolerance_of_tendsto {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi) {Q : ℕ → ℝ} (hQ : ∀ i, 0 < Q i)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {Q : ℕ → ℝ} (hQ : ∀ i, 0 < Q i)
     (hQtend : Filter.Tendsto Q Filter.atTop Filter.atTop) (B : ℝ) :
     ∃ tol : ℝ, 0 < tol ∧ ∀ i, ∀ u ∈ Set.Icc 0 B,
-      rescalePinchingFunction (Q i) Phi u ≤ tol := by
-  obtain ⟨Q₀, hQ₀, htail⟩ := exists_forall_rescalePinchingFunction_le hPhi one_pos (B := B)
+      DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi u ≤ tol := by
+  obtain ⟨Q₀, hQ₀, htail⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le hPhi one_pos (B := B)
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hQtend.eventually (Filter.eventually_ge_atTop Q₀))
   obtain ⟨tol, htol⟩ := exists_forall_lt_rescalePinchingFunction_le Phi Q B N
   refine ⟨max tol 1, lt_of_lt_of_le one_pos (le_max_right _ _), fun i u hu => ?_⟩
@@ -86,7 +87,7 @@ private theorem pinchingTolerance_of_tendsto {Phi : ℝ → ℝ}
 
 theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (hPhi : AdmissiblePinchingFunction Phi) (start ρ : ℝ)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (start ρ : ℝ)
     (hcarrier : ∀ i, Set.Icc start 0 ⊆ (X.interval i).carrier)
     (hscl : TerminalParabolicScalarBallBoundAtSameTime X start ρ) :
     TerminalParabolicRmBallBoundAtSameTime X start ρ := by
@@ -104,13 +105,13 @@ theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
   have hub : (X.term i).S.scalar t y ≤ 4 * (C / 4) := by linarith [hscl i t ht y hy]
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim (hcarrier i ht) y hP hub
-  have hA : rescalePinchingFunction (X.scale i) Phi (4 * (C / 4)) ≤ tol :=
+  have hA : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * (C / 4)) ≤ tol :=
     htol i (4 * (C / 4)) ⟨by linarith [hP], le_rfl⟩
-  have hB : rescalePinchingFunction (X.scale i) Phi 0 ≤ tol :=
+  have hB : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 ≤ tol :=
     htol i 0 ⟨le_rfl, by linarith [hP]⟩
   have hle : 2 * (2 * Real.sqrt 3) *
-        (C / 4 + rescalePinchingFunction (X.scale i) Phi (4 * (C / 4)) +
-          rescalePinchingFunction (X.scale i) Phi 0) ≤
+        (C / 4 + DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * (C / 4)) +
+          DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0) ≤
       2 * (2 * Real.sqrt 3) * (C / 4 + tol + tol) :=
     mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   have hsq : FlowMetricBall.rmNormSq (X.term i).S t y ≤
@@ -122,7 +123,7 @@ theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
 
 theorem terminalParabolicRmBallBoundAtSameTime_iff_scalarBallBoundAtSameTime
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (hPhi : AdmissiblePinchingFunction Phi) (start ρ : ℝ)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (start ρ : ℝ)
     (hcarrier : ∀ i, Set.Icc start 0 ⊆ (X.interval i).carrier) :
     TerminalParabolicRmBallBoundAtSameTime X start ρ ↔
       TerminalParabolicScalarBallBoundAtSameTime X start ρ :=
@@ -130,7 +131,7 @@ theorem terminalParabolicRmBallBoundAtSameTime_iff_scalarBallBoundAtSameTime
     terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime X hPhi start ρ hcarrier⟩
 
 theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTensorBound
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hK : 0 ≤ K)
     (hscl : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ →
@@ -154,7 +155,7 @@ theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTens
 
 theorem finite_horn_construction_of_scalarBallBoundAtSameTime_and_ricciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ} {K : ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
-    (hPhi : AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
     (hscl : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ →
         TerminalParabolicScalarBallBoundAtSameTime X (-(modelDepth eps)) ρ)

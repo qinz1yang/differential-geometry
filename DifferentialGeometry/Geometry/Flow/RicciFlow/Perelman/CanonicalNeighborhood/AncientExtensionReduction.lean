@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -79,7 +80,7 @@ theorem terminal_compactnessInput_of_terminalLimit_exists {kappa sigma : ℝ} {P
     L.nested, ⟨L.orientation, L.orientation_preserved⟩, L.scalar_bound, L.noncollapse⟩
 
 theorem terminal_compactnessInput_iff_exists_terminalLimit {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     TerminalCompactnessInput.{u} kappa sigma Phi ↔
       (∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -128,7 +129,7 @@ theorem terminal_compactnessInput_of_metricCompactnessInput {kappa sigma : ℝ} 
 
 theorem terminal_limit_global_bound_of_metricCompactnessInput {kappa sigma : ℝ}
     {Phi : ℝ → ℝ} (hkappa : 0 < kappa) (hsigma : 0 < sigma)
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : TerminalLimitMetricCompactnessInput.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,

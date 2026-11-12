@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Ray
 public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -165,7 +166,7 @@ theorem exists_source_tail_endpoint_distance_lower
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ i : ℕ,
           ∀ p q : (X.term i).M,
           (X.term i).S.scalar 0 p = 2 →
@@ -222,7 +223,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_eventually_nontrivial_high_scalar_tail
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (heps : 0 < eps) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (heps : 0 < eps) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (hX : FiniteControlledRadius X) :
     ∃ epsStar D : ℝ, 0 < epsStar ∧ 0 < D ∧

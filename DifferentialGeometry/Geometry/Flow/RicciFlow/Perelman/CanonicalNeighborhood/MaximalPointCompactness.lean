@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientConvergenceSubsequence
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -63,7 +64,7 @@ theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       (I := ThreeSpaceModel) hT S hS (by simp [ThreeSpace])
   have hpin : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
     intro i s hs y
     exact phiAlmostNonnegative_paraSolution (I := ThreeSpaceModel) S (hpos i) (htmem i)
       hpinching s (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hs) y

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -100,7 +101,7 @@ universe u
 
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion
     {a₀ : ℝ} (ha₀ : 0 < a₀) :
-    ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X],
         ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := X) D)
@@ -547,7 +548,7 @@ universe u
 theorem curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
     {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
-    {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {a₀ : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, a₀ ≤ a → ∀ R ν : ℝ,
       (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
     (g : SmoothRiemannianMetric ThreeModel X) {a : ℝ} (ha : a₀ ≤ a) (x : X)
@@ -565,7 +566,7 @@ theorem curvatureOperatorLowerBoundAt_of_fixedHamiltonIveyRegion
 
 theorem exists_admissiblePinchingFunction_for_observedHistories_of_preservation
     {a₀ : ℝ} (ha₀ : 0 < a₀) :
-    ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (H : ObservedHistory.{u}),
         (∀ i : Fin H.eventCount, ∀ b : ℝ, 0 < b →
           (∀ x, InFixedHamiltonIveyRegion (H.event i).terminal.metric b x) →
@@ -608,7 +609,7 @@ theorem exists_admissiblePinchingFunction_for_observedHistories_of_preservation
 
 theorem exists_admissiblePinchingFunction_for_observedHistories
     {a₀ : ℝ} (ha₀ : 0 < a₀) :
-    ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters),
         (∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters) →
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
@@ -691,7 +692,7 @@ universe u
 
 theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
       ∀ (parameters : CutoffParameters),
         (∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters) →

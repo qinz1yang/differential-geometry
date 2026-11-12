@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardMetricLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.OpenPullback
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_backward_extension_of_model_curvature_bound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
     {sigma : ℝ} {Phi : ℝ → ℝ} (hsigma : 0 < sigma)
-    (hPhi : AdmissiblePinchingFunction Phi) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
         ∃ delta : ℝ, ∃ hd : 0 < delta,

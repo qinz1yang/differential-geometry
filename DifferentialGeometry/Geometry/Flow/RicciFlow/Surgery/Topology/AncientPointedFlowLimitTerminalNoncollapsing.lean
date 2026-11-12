@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Anci
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -239,10 +240,10 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of
           (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ x : W k n,
       curvatureOperatorLowerBoundAt (h k n t) x (metricAlgebraicCurvatureTensorAt (h k n t) x)
-        (rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x)))
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x)))
     (ρ : ℝ) (hρ : 0 < ρ) :
     ParabolicallyKappaNoncollapsedBelowScale ({ base.metric := G } :
       SolutionOn (I := ThreeSpaceModel) (M := P.M) ancientTimeInterval) (κ / 250) ρ := by

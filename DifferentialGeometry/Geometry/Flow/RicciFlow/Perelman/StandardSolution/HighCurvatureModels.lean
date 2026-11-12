@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RicciRayleighOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -136,8 +137,8 @@ theorem exists_standard_high_scalar_model_threshold
   have hκ : 0 < κ := standardModelKappa_pos
   let σ := Real.sqrt A * Real.sqrt (5000 * a)
   have hσ : 0 < σ := mul_pos (Real.sqrt_pos.mpr hA) (Real.sqrt_pos.mpr (by positivity))
-  let Φ := rescalePinchingFunction A (fun _ : ℝ => (1 : ℝ))
-  have hΦ : AdmissiblePinchingFunction Φ := (admissiblePinchingFunction_const zero_lt_one).rescale hA
+  let Φ := DifferentialGeometry.Analysis.rescalePinchingFunction A (fun _ : ℝ => (1 : ℝ))
+  have hΦ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Φ := (admissiblePinchingFunction_const zero_lt_one).rescale hA
   obtain ⟨r, hr, _, hmodel⟩ := abstract_model_theorem (eps := ε) (kappa := κ)
     (sigma := σ) (Phi := Φ) hε hε1 hκ hσ hΦ
   refine ⟨A / r ^ 2, div_pos hA (sq_pos_of_pos hr), ?_⟩

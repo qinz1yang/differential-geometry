@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -17,8 +17,6 @@ noncomputable section
 open Set
 
 namespace DifferentialGeometry.Analysis
-
-open DifferentialGeometry.RicciFlow.Perelman
 
 theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {θ : ℝ} (hθ : 0 < θ) :

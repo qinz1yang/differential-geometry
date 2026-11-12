@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCommonExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalBackwardFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalSliceScalarTransfer
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ radius delta C : ℝ, 0 < radius ∧ 0 < delta ∧ 0 < C ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
@@ -64,8 +65,8 @@ theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar s z := by
     have h := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) (by simp [ThreeSpace]) htime z
-    have hres : rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
-      simp only [rescalePinchingFunction, mul_zero]
+    have hres : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
+      simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
     rw [hres] at h
     have hinv : (X.scale i)⁻¹ * Phi 0 ≤ Phi 0 := by
       have h1 : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale
@@ -105,7 +106,7 @@ theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
 theorem exists_source_curvature_bound_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ A : ℝ, ∃ radius delta C : ℝ, 0 < radius ∧ 0 < delta ∧ 0 < C ∧
           ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -162,7 +163,7 @@ theorem exists_source_curvature_bound_before_time_of_scalar_le
 theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
           (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
@@ -215,7 +216,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_local_pullback_solutions_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -301,7 +302,7 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
 theorem exists_local_pullback_solutions_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
@@ -363,7 +364,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem NormalizedSequence.secLower_zero_of_slice_convergence
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : AdmissiblePinchingFunction Phi)
+    (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {t : ℝ} (ht : t ≤ 0) {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {f : ℕ → ℕ} (hf : Tendsto f atTop atTop)
     {F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime t) P f}
@@ -378,7 +379,7 @@ theorem NormalizedSequence.secLower_zero_of_slice_convergence
   have hpinching : ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
       curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric t) y
         (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.base.metric t) y)
-        (rescalePinchingFunction (X.scale (f i)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi
           (metricScalarAt ((X.term (f i)).S.base.metric t) y)) := by
     filter_upwards [htime] with i hi
     intro y
@@ -427,7 +428,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -656,7 +657,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
 theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
@@ -732,7 +733,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_convergent_backward_flow_before_time_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ width : ℝ, ∃ hw : 0 < width,
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -934,7 +935,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
 theorem exists_convergent_backward_flow_before_time_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →

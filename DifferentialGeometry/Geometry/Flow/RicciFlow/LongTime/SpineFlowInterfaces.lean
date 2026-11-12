@@ -51,6 +51,7 @@ import all Mathlib.Topology.Instances.Rat
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.NhdsWithin
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -280,12 +281,12 @@ theorem exists_local_flow_at_cone_points
         (∀ K : Set V, IsCompact K → ∀ m : ℕ,
           ∃ Bd : ℝ, 0 ≤ Bd ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ z ∈ K,
             curvDerivNorm m ((S n).base.metric t) z ≤ Bd) →
-      ∀ {Phi : ℝ → ℝ}, AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ Qs : ℕ → ℝ, (∀ n, 0 < Qs n) → Tendsto Qs atTop atTop →
         (∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ z : V,
           curvatureOperatorLowerBoundAt ((S n).base.metric t) z
             (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-            (rescalePinchingFunction (Qs n) Phi (metricScalarAt ((S n).base.metric t) z))) →
+            (DifferentialGeometry.Analysis.rescalePinchingFunction (Qs n) Phi (metricScalarAt ((S n).base.metric t) z))) →
       let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) V
         ⟨⟨P₂.basepoint, hp⟩⟩
       let A := fun n => inc.trans (F₂.partialDiffeomorph n)

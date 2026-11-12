@@ -27,6 +27,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -62,12 +63,12 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
-        (rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x))) :
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I V,
       g b = P.metric.restrictOpen V ∧
       IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := V)
@@ -139,12 +140,12 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) (F.partialDiffeomorph n x) ≤ B)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
-        (rescalePinchingFunction (Q n) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
           (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x)))) :
     ∃ L : ℕ → SolutionOn (I := I) (M := V) D,
       (∀ n, IsSolutionOn (L n)) ∧
@@ -185,7 +186,7 @@ theorem exists_nonnegative_local_flow_subsequence_of_pointed_terminal_convergenc
   have hpinchL : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((L n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((L n).base.metric t) x)
-        (rescalePinchingFunction (Q n) Phi (metricScalarAt ((L n).base.metric t) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((L n).base.metric t) x)) := by
     intro t ht
     filter_upwards [hpinching t ht] with n hn
     intro x

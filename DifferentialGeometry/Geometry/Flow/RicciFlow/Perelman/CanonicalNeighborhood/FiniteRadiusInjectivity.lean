@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteRadiusCurvature
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (F : FiniteControlledRadius X) {kappa' : ℝ} (hnc : X.TerminalSliceNoncollapsed kappa')
-    (hPhi : AdmissiblePinchingFunction Phi) {r : ℝ} (hr : 0 ≤ r)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {r : ℝ} (hr : 0 ≤ r)
     (hrF : r < F.radius) :
     ∃ eta : ℝ, 0 < eta ∧ ∀ᶠ i in atTop,
       ∀ y ∈ riemannianClosedBallOf

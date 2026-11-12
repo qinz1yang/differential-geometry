@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -33,7 +34,7 @@ abbrev normalizedTerminalCurvatureRescale
     (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
       (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction (scale i) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi))
     (hgood : ∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
       2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t)
     (x : ∀ i, (X.term i).M) (hQ : ∀ i, 1 ≤ (X.term i).S.scalar 0 (x i))
@@ -123,7 +124,7 @@ theorem FlowSequence.exists_normalized_terminalCurvatureRescale_of_pos_lower_bou
     (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
       (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction (scale i) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi))
     (hgood : ∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
       2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t)
     (x : ∀ i, (X.term i).M)

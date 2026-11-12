@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.ConeExclusion
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
@@ -41,7 +42,7 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-        (rescalePinchingFunction (scale i) Phi)) →
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
@@ -92,7 +93,7 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
 
 theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
@@ -105,7 +106,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-        (rescalePinchingFunction (scale i) Phi)) →
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
@@ -176,7 +177,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
 
 theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
@@ -189,7 +190,7 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-        (rescalePinchingFunction (scale i) Phi)) →
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,

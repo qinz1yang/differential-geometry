@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Sequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornSourceTail
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem exists_positive_tail_length_subsequence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ hX : FiniteControlledRadius X,
           ∃ (phi : ℕ → ℕ) (ell : ℝ)
             (gamma : ∀ i, ℝ → (X.term (phi i)).M) (a : ℕ → ℝ),

@@ -3,6 +3,7 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt B * Real.sqrt 1250)) ∧
     (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-      (rescalePinchingFunction B (fun _ => 1))) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction B (fun _ => 1))) := by
   let X := standardParabolicSequence B hB S time point htime
   have hdom (i : ℕ) (s : ℝ) (hs : s ∈ Icc (-(B / 2)) 0) :
       time i + s / B ∈ (S i).domain :=
@@ -203,7 +204,7 @@ theorem exists_standard_parabolic_sequence_model_threshold
           (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S
             (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt B * Real.sqrt 1250)) ∧
           (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-            (rescalePinchingFunction B (fun _ => 1))) ∧
+            (DifferentialGeometry.Analysis.rescalePinchingFunction B (fun _ => 1))) ∧
           ∃ orientation : ∀ i, Surgery.Topology.TangentOrientationSection (X.term i).M,
             ∀ i s, s ∈ Icc (-(B / 4)) 0 → ∀ x,
               2 ≤ (X.term i).S.scalar s x →

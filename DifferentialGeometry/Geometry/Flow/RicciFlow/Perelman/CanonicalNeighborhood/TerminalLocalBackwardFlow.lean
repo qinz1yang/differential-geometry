@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.FixedDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.UniformJets
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -104,7 +105,7 @@ theorem exists_local_pullback_solutions_of_slab_curvature_bound
 theorem exists_local_pullback_solutions_of_terminal_scalar_bound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta : ℝ, ∃ hd : 0 < delta,
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
@@ -160,7 +161,7 @@ theorem exists_local_pullback_solutions_of_terminal_scalar_bound
 theorem exists_local_pullback_solutions_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =
@@ -250,7 +251,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_local_pullback_curvature_bounds_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =
@@ -335,7 +336,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_local_metric_subsequence_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =
@@ -419,7 +420,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_local_backward_flow_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =

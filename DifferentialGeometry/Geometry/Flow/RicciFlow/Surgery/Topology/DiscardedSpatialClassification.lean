@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCapClassification
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ theorem exists_late_spatiallyCanonical_on_discarded_core
     {eps C1 C2 Q : ℝ} {Ctime : ℝ≥0} (hQ : 0 < Q)
     (hcanonical : (H.event i).incoming.SpatiallyCanonicalBefore eps C1 C2 Q (H.time i.succ))
     (hbound : (H.event i).incoming.DerivativeBoundBefore Ctime Q (H.time i.succ))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
@@ -251,7 +252,7 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance_of_spatia
             (G.neck j).scale) →
           (H.event i).incoming.SpatiallyCanonicalBefore eps C1 C Q (H.time i.succ) →
           ∀ Ctime : ℝ≥0, (H.event i).incoming.DerivativeBoundBefore Ctime Q (H.time i.succ) →
-          ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+          ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
             PhiAlmostNonnegative (H.event i).incoming.flow
               (Ico (H.time i.castSucc) (H.time i.succ)) Phi →
             ∀ _ : SmoothCutCapCompletion (H.event i).transition,

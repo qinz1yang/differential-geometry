@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -75,7 +76,7 @@ def RecenteredSourceBound (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
             (X.term i).S.scalar s y ≤ C
 
 theorem recentered_source_bound_of_canonical_beyondRadius {kappa sigma c : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) (hc : 0 < c)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hc : 0 < c)
     (hlocal : TerminalLocalPropagationBound.{u} kappa c)
     (hfar : RecenteredScalarBoundBeyondRadius.{u} kappa sigma Phi 1) :
     RecenteredSourceBound.{u} kappa sigma Phi :=
@@ -258,7 +259,7 @@ theorem uniform_moving_slice_propagation_of_recenteredSourceBound_and_scalarTran
 
 theorem uniform_moving_slice_propagation_of_canonical_beyondRadius_and_scalarTransfer
     {kappa sigma c : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) (hc : 0 < c)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hc : 0 < c)
     (hlocal : TerminalLocalPropagationBound.{u} kappa c)
     (hfar : RecenteredScalarBoundBeyondRadius.{u} kappa sigma Phi 1)
     (htr : TerminalSliceScalarTransfer.{u} kappa sigma Phi) :

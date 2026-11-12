@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -111,7 +112,7 @@ def TerminalLimitFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
     TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi
 
 theorem terminal_limit_global_bound_of_terminalLimitFrontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi) (h : TerminalLimitFrontier.{u} kappa sigma Phi) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (h : TerminalLimitFrontier.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) :=
@@ -178,7 +179,7 @@ theorem terminalLimitCompactnessFrontier_of_sourceCompactness {kappa sigma : ℝ
   exact hmain eps heps (hle.trans (min_le_left e₁ e₂)) X hb hd hcomplete hinj
 
 theorem terminal_limit_global_bound_of_sourceFrontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hprod : TerminalLimitSourceCompactness.{u} kappa sigma Phi)
     (hsrc : TerminalLimitSourceData.{u} kappa sigma Phi)
     (hscalar : TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi) :

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalDerivativeBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NoControlledRadiusShell
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -23,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) {C : ℝ}
     (hscal : PointedFlowScalarBounded (X.term i) C) (hQ : 1 ≤ X.scale i) :
     PointedFlowRmNormSqBounded (X.term i)
@@ -46,8 +47,8 @@ theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
   have hzero := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
     (show (0 : ℝ) ≤ max C 1 from le_trans zero_le_one (le_max_right C 1))
   have hle : 2 * (2 * Real.sqrt 3) *
-      (max C 1 / 4 + rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
-        rescalePinchingFunction (X.scale i) Phi 0) ≤
+      (max C 1 / 4 + DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
+        DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0) ≤
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) := by
     have hsqrt3 : (0 : ℝ) ≤ 2 * Real.sqrt 3 := by positivity
     have hK : (0 : ℝ) ≤ Phi 1 * max C 1 :=
@@ -70,7 +71,7 @@ theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
 
 theorem uniformRmNormSqBound_of_uniformScalarBound_and_pinching
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) {C : ℝ}
     (hscal : ∀ i : ℕ, PointedFlowScalarBounded (X.term i) C) :
     UniformRmNormSqBound X :=
@@ -92,7 +93,7 @@ theorem uniformScalarBoundShell_of_uniformScalarBoundAndRicciNonnegativeShell
   exact ⟨epsStar, hepsStar, C, hC, hscal⟩
 
 theorem uniformRmNormSqBoundShell_of_uniformScalarBoundShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : UniformScalarBoundShell.{u} kappa sigma Phi) :
     UniformRmNormSqBoundShell.{u} kappa sigma Phi := by
   obtain ⟨epsStar, hepsStar, C, _, hscal⟩ := h
@@ -123,7 +124,7 @@ theorem uniformRmNormSqBoundShell_of_uniformScalarBound_and_curvatureOperatorNon
       (hscal eps heps hle X) (hcone eps heps hle X)⟩
 
 theorem boundedAtDistanceShell_of_uniformScalarBoundShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : UniformScalarBoundShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
   boundedAtDistanceShell_of_uniformRmNormSqBoundShell

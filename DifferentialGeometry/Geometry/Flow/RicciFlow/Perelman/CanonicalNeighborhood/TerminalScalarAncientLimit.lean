@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ScalarTerminalBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCommonExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source.TerminalScalarCurvature
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -42,10 +43,10 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_scalar_deriv_non
     (N : ℕ → ℕ) {q scale : ℕ → ℝ} {q0 : ℕ → ℝ}
     (hq : ∀ n, ∀ᶠ i in atTop, q i ≤ q0 n)
     (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi))
     (hsign : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ᶠ j in atTop,
       ∀ x ∈ K, ∀ t ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0,
         q (j + N n) < (S n j).scalar t x →
@@ -115,10 +116,10 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_strongNeck_above
     (N : ℕ → ℕ) {q scale : ℕ → ℝ} {q0 : ℕ → ℝ}
     (hq : ∀ n, ∀ᶠ i in atTop, q i ≤ q0 n)
     (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi))
     (hneck : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ᶠ j in atTop,
       ∀ x ∈ K, ∀ t ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0,
         q (j + N n) < (S n j).scalar t x →
@@ -234,10 +235,10 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
         metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
           ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon)
     {scale : ℕ → ℝ} (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi)) :
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi)) :
     ∀ t ≤ 0, ∀ x : P.limit.M, metricAlgebraicCurvatureTensorAt (G t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) := by
   intro t ht x
@@ -271,7 +272,7 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
   have hpinchU : ∀ᶠ i in atTop, ∀ y : U n,
       curvatureOperatorLowerBoundAt ((S n (j i)).base.metric t) y
         (metricAlgebraicCurvatureTensorAt ((S n (j i)).base.metric t) y)
-        (rescalePinchingFunction (Q i) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi
           (metricScalarAt ((S n (j i)).base.metric t) y)) := by
     filter_upwards [hj.eventually (hpinch n)] with i hi
     exact hi t htlong
@@ -298,10 +299,10 @@ theorem exists_complete_nonnegative_ancient_limit_of_scalar_deriv_nonneg_above
     (N : ℕ → ℕ) {q scale : ℕ → ℝ} {q0 : ℕ → ℝ}
     (hq : ∀ n, ∀ᶠ i in atTop, q i ≤ q0 n)
     (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi))
     (hsign : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ᶠ j in atTop,
       ∀ x ∈ K, ∀ t ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0,
         q (j + N n) < (S n j).scalar t x →
@@ -364,10 +365,10 @@ theorem
     (N : ℕ → ℕ) {q scale : ℕ → ℝ} {q0 : ℕ → ℝ}
     (hq : ∀ n, ∀ᶠ i in atTop, q i ≤ q0 n)
     (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi))
     (hneck : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ᶠ j in atTop,
       ∀ x ∈ K, ∀ t ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0,
         q (j + N n) < (S n j).scalar t x →
@@ -444,10 +445,10 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg
     (hq : ∀ᶠ i in atTop, q i ≤ q0)
     (hterminalBound : ∀ x : P.limit.M, metricScalarAt P.limit.metric x ≤ B)
     (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi))
     (hsign : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ᶠ j in atTop,
       ∀ x ∈ K, ∀ t ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0,
         q (j + N n) < (S n j).scalar t x →
@@ -507,10 +508,10 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
     (hq : ∀ᶠ i in atTop, q i ≤ q0)
     (hterminalBound : ∀ x : P.limit.M, metricScalarAt P.limit.metric x ≤ B)
     (hscale : Tendsto scale atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n, ∀ᶠ j in atTop, PhiAlmostNonnegative (S n j)
       (Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0)
-      (rescalePinchingFunction (scale (j + N n)) Phi))
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (scale (j + N n)) Phi))
     (hneck : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ᶠ j in atTop,
       ∀ x ∈ K, ∀ t ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0,
         q (j + N n) < (S n j).scalar t x →

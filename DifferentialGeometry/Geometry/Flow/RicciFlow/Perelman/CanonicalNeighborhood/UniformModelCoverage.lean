@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelRestriction
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -19,7 +20,7 @@ universe u
 private theorem high_curvature_model_threshold_of_connected
     {eps kappa sigma eta : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) (hkappa : 0 < kappa)
-    (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M],
@@ -33,7 +34,7 @@ private theorem high_curvature_model_threshold_of_connected
   let A := eta⁻¹
   have hA : 0 < A := inv_pos.mpr heta
   obtain ⟨r,hr,hrsmall,hmodel⟩ := abstract_model_theorem (eps := eps) (kappa := kappa)
-    (sigma := Real.sqrt A * sigma) (Phi := rescalePinchingFunction A Phi)
+    (sigma := Real.sqrt A * sigma) (Phi := DifferentialGeometry.Analysis.rescalePinchingFunction A Phi)
     heps heps1 hkappa (mul_pos (Real.sqrt_pos.mpr hA) hsigma) (hPhi.rescale hA)
   refine ⟨A/r^2,div_pos hA (sq_pos_of_pos hr),?_⟩
   intro M _ _ _ _ _ _ D S hS o a b hcarrier hregular hpinch hnoncollapse x t ht hhigh
@@ -68,7 +69,7 @@ private theorem high_curvature_model_threshold_of_connected
     parabolicallyKappaNoncollapsedBelowScale_timeRestrict hsub
       (parabolicallyKappaNoncollapsedBelowScale_parabolicSolution S a A hA ha _ sigma hnoncollapse)
   have hpin := phiAlmostNonnegative_paraSolution S hA ha hpinch
-  have hpinL : PhiAlmostNonnegative L D'.carrier (rescalePinchingFunction A Phi) := by
+  have hpinL : PhiAlmostNonnegative L D'.carrier (DifferentialGeometry.Analysis.rescalePinchingFunction A Phi) := by
     intro s hs y
     exact hpin s (htime s hs) y
   have hcurv : ∀ c d : ℝ, c ≤ d → Icc c d ⊆ D'.carrier →
@@ -79,7 +80,7 @@ private theorem high_curvature_model_threshold_of_connected
     intro s hs y
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
       SolutionOn.family_metric] using hC s hs y
-  have hhyp : ClosedModelHypotheses L kappa (Real.sqrt A*sigma) (rescalePinchingFunction A Phi) :=
+  have hhyp : ClosedModelHypotheses L kappa (Real.sqrt A*sigma) (DifferentialGeometry.Analysis.rescalePinchingFunction A Phi) :=
     ⟨hL,fun _ _ => RiemannianMetricComplete.of_compact _,hcurv,hpinL,hnoncol⟩
   have hnormtime : parabolicTime a A (A*(t-a)) = t := by
     unfold parabolicTime
@@ -124,7 +125,7 @@ private theorem pinching_restrict_open
 theorem exists_uniform_high_curvature_model_threshold
     {eps kappa sigma eta : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) (hkappa : 0 < kappa)
-    (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
@@ -155,7 +156,7 @@ theorem exists_uniform_high_curvature_model_threshold
 theorem exists_uniform_incoming_high_curvature_model_threshold
     {eps kappa sigma eta : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) (hkappa : 0 < kappa)
-    (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (heta : 0 < eta) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],

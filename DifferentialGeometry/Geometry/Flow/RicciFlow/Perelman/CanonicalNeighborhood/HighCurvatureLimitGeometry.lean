@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureLimitConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequenceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ScalarBlowup
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -53,7 +54,7 @@ theorem highCurvatureFlowSequence_sectional_nonnegative_of_metric_convergence
   have hpin : ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
       curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric s) y
         (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.base.metric s) y)
-        (rescalePinchingFunction (S.scalar (t (f i)) (x (f i))) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t (f i)) (x (f i))) Phi
           (metricScalarAt ((X.term (f i)).S.base.metric s) y)) := by
     filter_upwards [htime] with i hi
     intro y

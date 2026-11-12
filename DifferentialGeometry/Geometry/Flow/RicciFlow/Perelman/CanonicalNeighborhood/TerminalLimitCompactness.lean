@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -86,7 +87,7 @@ theorem NormalizedSequence.exists_oriented_metric_compact_limit
     Q.maps Q.convergence.metrics hcanonical' Q.limit_complete
 
 theorem terminal_limit_compactness_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hkappa : 0 < kappa) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     TerminalLimitCompactnessFrontier.{u} kappa sigma Phi := by
   obtain ⟨epsNC, hepsNC, hnc⟩ := exists_terminalSliceNoncollapsed.{u} hkappa
   obtain ⟨kappa', hkappa', hncX⟩ := hnc Phi hPhi

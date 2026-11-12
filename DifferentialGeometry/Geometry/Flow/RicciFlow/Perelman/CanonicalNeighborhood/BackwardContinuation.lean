@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardTimeExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonGluing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -213,7 +214,7 @@ private theorem backwardExtension_of_overlapping_flow
 theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (a : ℝ) (ha : a < 0)
@@ -255,7 +256,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
 theorem exists_backwardExtension_before_limit_of_scalar_le
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ A : ℝ, ∃ width : ℝ, 0 < width ∧
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -297,7 +298,7 @@ theorem exists_backwardExtension_before_limit_of_scalar_le
 theorem exists_backwardExtension_before_left_endpoint_of_uniform_scalar_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ A : ℝ, ∃ width : ℝ, 0 < width ∧
@@ -346,7 +347,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_uniform_scalar_bound
 theorem exists_backwardExtension_before_time_of_uniform_scalar_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
@@ -437,7 +438,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_cofinal_backwardExtensions_of_scalar_bounds
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa)
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)

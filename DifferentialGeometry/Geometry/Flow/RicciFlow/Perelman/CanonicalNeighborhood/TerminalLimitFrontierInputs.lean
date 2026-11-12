@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitConstruction
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -68,7 +69,7 @@ def TerminalLimitScalarBoundFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : P
             ∃ C : ℝ, ∀ x, metricScalarAt P.limit.metric x ≤ C
 
 theorem terminal_limit_global_bound_of_frontiers {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hcompact : TerminalLimitCompactnessFrontier.{u} kappa sigma Phi)
     (hbounded : TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -170,7 +171,7 @@ theorem terminal_limit_scalar_bound_frontier_of_noncompact {kappa sigma : ℝ} {
   · exact hmain eps heps hle X hb hd P hcanon hconn hcap hpre hcd hnested hor hnc hcompact
 
 theorem terminal_limit_global_bound_of_noncompact_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hcompact : TerminalLimitCompactnessFrontier.{u} kappa sigma Phi)
     (hnoncompact : TerminalLimitNoncompactScalarBoundFrontier.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

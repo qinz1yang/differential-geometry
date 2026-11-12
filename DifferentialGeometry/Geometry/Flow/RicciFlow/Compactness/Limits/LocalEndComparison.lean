@@ -20,6 +20,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -61,12 +62,12 @@ theorem exists_nonnegative_local_flow_with_end_comparison
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
         curvDerivNorm m ((S n).base.metric t) x ≤ B)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ n, 0 < Q n) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ x : V,
       curvatureOperatorLowerBoundAt ((S n).base.metric t) x
         (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
-        (rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x)))
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x)))
     (Hn : ℕ → SmoothRiemannianMetric I N) (x : ℕ → N)
     (B : ∀ n, PartialDiffeomorph I I N (X.obj (f n)).M ∞)
     {R : ℝ} (hR : 0 < R)

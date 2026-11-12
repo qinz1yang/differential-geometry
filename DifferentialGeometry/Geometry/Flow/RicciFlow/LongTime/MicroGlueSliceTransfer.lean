@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -298,7 +299,7 @@ theorem slice_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
     (Hp.pinching τ (((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans h1))
 
 theorem slice_pinching (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
-    ∃ phi : ℝ → ℝ, AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       ∀ s : RegularSlice F.observation,
         (sliceHistory F s).EventSlabsPinched phi ∧
         PhiAlmostNonnegative (sliceSlab F s).flow

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 import all DifferentialGeometry.Analysis.Calculus.SqrtComparison
 import all DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 import all DifferentialGeometry.Geometry.Operator.GradientEstimate
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -411,10 +412,10 @@ end ThresholdGradient
 section LimitClause
 
 theorem exists_pinching_error_lt {Phi : Real → Real}
-    (hPhi : AdmissiblePinchingFunction Phi) {L0 eta : Real} (heta : 0 < eta) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {L0 eta : Real} (heta : 0 < eta) :
     ∃ Q0 : Real, 0 < Q0 ∧ ∀ Q : Real, Q0 ≤ Q → ∀ L ∈ Set.Icc (1 : Real) L0,
       (Phi (4 * Q * L) + Phi 0) / Q < eta := by
-  obtain ⟨Q0, hQ0pos, hQ0⟩ := exists_forall_rescalePinchingFunction_le
+  obtain ⟨Q0, hQ0pos, hQ0⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le
     (Phi := Phi) hPhi (eps := eta / 3) (B := 4 * L0) (by positivity)
   refine ⟨Q0, hQ0pos, ?_⟩
   intro Q hQ L hL
@@ -425,7 +426,7 @@ theorem exists_pinching_error_lt {Phi : Real → Real}
     ⟨le_rfl, by linarith [hL.2]⟩
   have hA := hQ0 Q hQ (4 * L) hmem
   have hB := hQ0 Q hQ 0 hzero
-  rw [rescalePinchingFunction] at hA hB
+  rw [DifferentialGeometry.Analysis.rescalePinchingFunction] at hA hB
   have hAeq : Q * (4 * L) = 4 * Q * L := by ring
   rw [hAeq] at hA
   rw [mul_zero] at hB
@@ -453,7 +454,7 @@ variable {D : RealTimeInterval}
 omit [SigmaCompactSpace M] in
 theorem neg_six_mul_phi_zero_le_scalar
     {S : SolutionOn (I := I) (M := M) D} {W : Set Real} {Phi : Real → Real}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank Real E = 3)
     {t : Real} (ht : t ∈ W) (x : M) :
@@ -502,7 +503,7 @@ omit [SigmaCompactSpace M] in
 theorem sqrt_rmNormSq_le_of_scalar_le
     {S : SolutionOn (I := I) (M := M) D} {W : Set Real} {Phi : Real → Real} {C3 : Real}
     (hC3 : 0 ≤ C3) (hbridge : RmNormBoundOn (I := I) S C3)
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank Real E = 3)
     {t : Real} (ht : t ∈ W) (x : M) {P : Real} (hP : 0 < P)
@@ -595,7 +596,7 @@ theorem local_propagation_paraSolution
     {Phi : Real → Real} {eps kappa CStar C3 Q Hd L t0 sbar vbar : Real} {z y : M}
     (hCStar : 0 ≤ CStar) (hC3 : 0 ≤ C3) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (hdim : Module.finrank Real E = 3)
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S (Set.Icc (t0 - Hd / Q) t0) Phi)
     (hbridge : RmNormBoundOn (I := I) S C3)
     (hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar)
@@ -715,7 +716,7 @@ theorem exists_local_propagation_constants {kappa : Real}
         [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
         (S : SolutionOn (I := I) (M := M) D), IsSolutionOn (I := I) S →
         Module.finrank Real E = 3 →
-        ∀ Phi : Real → Real, AdmissiblePinchingFunction Phi →
+        ∀ Phi : Real → Real, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ eps : Real, 0 < eps → eps ≤ epsStar →
         ∀ Q : Real, ∀ hQ : 0 < Q, ∀ t0 : Real, ∀ ht0 : t0 ∈ D.carrier,
         ∀ Hd : Real, 2 * c ≤ Hd →

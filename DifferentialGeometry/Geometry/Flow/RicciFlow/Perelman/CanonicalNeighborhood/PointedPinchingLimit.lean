@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -34,13 +35,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
     (C : MetricConvergenceData F)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
     (hQ : Tendsto (fun k => Q (subseq k)) atTop atTop)
     (hpinching : ∀ᶠ k in atTop, ∀ y : (X.obj (subseq k)).M, curvatureOperatorLowerBoundAt
       (X.obj (subseq k)).metric y
       (metricAlgebraicCurvatureTensorAt (X.obj (subseq k)).metric y)
-      (rescalePinchingFunction (Q (subseq k)) Phi
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (subseq k)) Phi
         (metricScalarAt (X.obj (subseq k)).metric y))) :
     ∀ x : L.M, metricAlgebraicCurvatureTensorAt L.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
@@ -83,13 +84,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem sectional_nonnegative_of_pointed_admissible_pinching_eventually
     (C : MetricConvergenceData F)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
     (hQ : Tendsto (fun k => Q (subseq k)) atTop atTop)
     (hpinching : ∀ᶠ k in atTop, ∀ y : (X.obj (subseq k)).M, curvatureOperatorLowerBoundAt
       (X.obj (subseq k)).metric y
       (metricAlgebraicCurvatureTensorAt (X.obj (subseq k)).metric y)
-      (rescalePinchingFunction (Q (subseq k)) Phi
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (subseq k)) Phi
         (metricScalarAt (X.obj (subseq k)).metric y))) :
     ∀ (x : L.M) (v w : TangentSpace I x),
       0 ≤ metricRm04StandardAt L.metric x v w w v := by
@@ -106,12 +107,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem sectional_nonnegative_of_pointed_admissible_pinching
     (C : MetricConvergenceData F)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i)
     (hQ : Tendsto (fun k => Q (subseq k)) atTop atTop)
     (hpinching : ∀ i (y : (X.obj i).M), curvatureOperatorLowerBoundAt
       (X.obj i).metric y (metricAlgebraicCurvatureTensorAt (X.obj i).metric y)
-      (rescalePinchingFunction (Q i) Phi (metricScalarAt (X.obj i).metric y))) :
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi (metricScalarAt (X.obj i).metric y))) :
     ∀ (x : L.M) (v w : TangentSpace I x),
       0 ≤ metricRm04StandardAt L.metric x v w w v := by
   exact sectional_nonnegative_of_pointed_admissible_pinching_eventually C hcanonical hPhi

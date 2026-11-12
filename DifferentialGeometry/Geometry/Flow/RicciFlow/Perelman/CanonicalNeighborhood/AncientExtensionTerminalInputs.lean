@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitConstruction
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 set_option autoImplicit false
@@ -50,7 +51,7 @@ def TerminalCompactnessInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
         (∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' (Set.Ioc 0 1))
 
 theorem terminal_limit_global_bound_of_compactnessInput {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : TerminalCompactnessInput.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
@@ -63,7 +64,7 @@ def TerminalSlabInputShell (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
       TerminalLimitSlabInputs X L
 
 theorem first_backward_slab_of_slabInputShell {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : TerminalSlabInputShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
@@ -76,7 +77,7 @@ theorem first_backward_slab_of_slabInputShell {kappa sigma : ℝ} {Phi : ℝ →
 
 def TerminalLocalPropagationBound (kappa : ℝ) (c : ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-    ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+    ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
         ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
           Set.Icc (s - c / (1 + |(X.term i).S.scalar s z|)) s ⊆ (X.interval i).carrier ∧
@@ -87,7 +88,7 @@ def TerminalLocalPropagationBound (kappa : ℝ) (c : ℝ) : Prop :=
 theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ} {c : ℝ}
     (hc : 0 < c) (hlocal : TerminalLocalPropagationBound.{u} kappa c) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, 0 < A → ∃ C : ℝ, 0 < C ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
             ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
@@ -118,8 +119,8 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar s z := by
     have h := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) hdim3 hcarrier z
-    have hres : rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
-      simp only [rescalePinchingFunction, mul_zero]
+    have hres : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
+      simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
     rw [hres] at h
     have hinv : (X.scale i)⁻¹ * Phi 0 ≤ Phi 0 := by
       have h1 : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale
@@ -163,7 +164,7 @@ def RecenteredScalarBoundBeyondRadius (kappa sigma : ℝ) (Phi : ℝ → ℝ) (c
             (X.term i).S.scalar s y ≤ C
 
 theorem recentered_source_bound_of_beyondRadius {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) {c : ℝ} (hc : 0 < c)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {c : ℝ} (hc : 0 < c)
     (hlocal : TerminalLocalPropagationBound.{u} kappa c)
     (hfar : RecenteredScalarBoundBeyondRadius.{u} kappa sigma Phi c) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

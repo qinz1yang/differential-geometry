@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatur
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTensorBoundOfNonnegativeCurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTensorBoundReduction
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ private theorem terminalWindow_subset_carrier {eps kappa sigma : ℝ} {Phi : ℝ
   exact ⟨by linarith [X.depth_buffer i, X.depth_pos i, hs.1], hs.2⟩
 
 private theorem terminalWindowRmNormSqLe_of_scalarUpperBound_and_pinching
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) {C : ℝ}
     (hscal : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
       (X.term i).S.scalar s x ≤ C) {i : ℕ} (hQ : 1 ≤ X.scale i)
@@ -60,8 +61,8 @@ private theorem terminalWindowRmNormSqLe_of_scalarUpperBound_and_pinching
   have hzero := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
     (show (0 : ℝ) ≤ max C 1 from le_trans zero_le_one (le_max_right C 1))
   have hle : 2 * (2 * Real.sqrt 3) *
-      (max C 1 / 4 + rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
-        rescalePinchingFunction (X.scale i) Phi 0) ≤
+      (max C 1 / 4 + DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
+        DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0) ≤
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) := by
     have hsqrt3 : (0 : ℝ) ≤ 2 * Real.sqrt 3 := by positivity
     have hK : (0 : ℝ) ≤ Phi 1 * max C 1 :=
@@ -100,7 +101,7 @@ private theorem exists_terminalWindowRmNormSqBound_prefix
       exact le_trans (hK' s (terminalWindow_subset_carrier X _ hs) x) (le_max_right K K')
 
 theorem terminalWindowRmNormSqBound_of_scalarUpperBound_and_pinching
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) {C : ℝ}
     (hscal : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
       (X.term i).S.scalar s x ≤ C) :
@@ -190,7 +191,7 @@ theorem bounded_curvature_at_distance_of_terminalWindowScalarUpperBoundShell_and
     (terminalParabolicBallNesting_modelDepth_of_ricciTensorBound X hp hK' hric')
 
 theorem bounded_curvature_at_distance_of_terminalWindowScalarUpperBoundShell_and_ricciNonnegativeShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscl : TerminalWindowScalarUpperBoundShell.{u} kappa sigma Phi)
     (hric : TerminalWindowRicciNonnegativeShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

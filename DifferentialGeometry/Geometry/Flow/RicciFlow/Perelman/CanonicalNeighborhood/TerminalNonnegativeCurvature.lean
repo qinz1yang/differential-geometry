@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCompatibleBackwardFlow
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem secLower_zero_of_normalized_pullback_metric_convergence
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (P : MetricCompactLimit (X.toFlowSequence.atTime 0))
     (U : TopologicalSpace.Opens P.limit.M) (hpU : P.limit.basepoint ∈ U)
     (N : ℕ) (rho : ℕ → ℕ) (hrho : StrictMono rho)
@@ -61,7 +62,7 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
   have hpinching : ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
       curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric t) y
         (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.base.metric t) y)
-        (rescalePinchingFunction (X.scale (f i)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi
           (metricScalarAt ((X.term (f i)).S.base.metric t) y)) := by
     filter_upwards [htime] with i hi
     intro y
@@ -83,7 +84,7 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
   have hpinchG : ∀ᶠ i in atTop, ∀ y : U,
       curvatureOperatorLowerBoundAt (G (rho i - N)) y
         (metricAlgebraicCurvatureTensorAt (G (rho i - N)) y)
-        (rescalePinchingFunction (X.scale (f i)) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi
           (metricScalarAt (G (rho i - N)) y)) := by
     filter_upwards [hpinching] with i hi
     intro y
@@ -106,7 +107,7 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
       DifferentialGeometry.CheegerGromovCompactness.curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
         Phi' U hsource' (G (rho i - N))
         ((X.term (P.subseq (rho i - N + N))).S.base.metric t) hmet' y
-        (rescalePinchingFunction (X.scale (P.subseq (rho i - N + N))) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (P.subseq (rho i - N + N))) Phi
           (metricScalarAt ((X.term (P.subseq (rho i - N + N))).S.base.metric t) (Phi' y)))
         (hi (Phi' y))
   have hnonneg :=
@@ -127,7 +128,7 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
 theorem exists_compatible_nonnegative_local_backward_flows_on_exhaustion_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =

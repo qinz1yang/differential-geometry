@@ -57,6 +57,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -87,9 +88,9 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       ∀ x ∈ K, ∀ t ∈ Ioo (b - (12 * ((C : ℝ) + 1))⁻¹) b,
         q n < (S n).scalar t x →
         |derivWithin (fun s => (S n).scalar s x) (Iic t) t| ≤ C * (S n).scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ᶠ n in atTop, PhiAlmostNonnegative (S n)
-      (Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b) (rescalePinchingFunction (Q n) Phi)) :
+      (Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi)) :
     (∀ K : Set (neckBuffer δ), IsCompact K → ∀ᶠ n in atTop,
       ∀ t ∈ Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b, ∀ x ∈ K,
         curvDerivNormSq 0 ((S n).base.metric t) x ≤ (12 * Real.sqrt 3) ^ 2) ∧

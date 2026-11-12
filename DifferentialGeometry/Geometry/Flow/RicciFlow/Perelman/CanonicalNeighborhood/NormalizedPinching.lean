@@ -5,6 +5,7 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -29,18 +30,18 @@ theorem NormalizedSequence.curvatureOperatorLowerBoundAt_scaleMetric
     (y : (X.term i).M) :
     let g := scaleMetric Q hQ ((X.term i).S.base.metric (t / Q))
     curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y)
-      (rescalePinchingFunction (Q * X.scale i) Phi (metricScalarAt g y)) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale i) Phi (metricScalarAt g y)) := by
   let g := (X.term i).S.base.metric (t / Q)
   have hbase := X.pinching i (t / Q) ht y
   have hp : curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y)
-      (rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y)) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y)) := by
     exact hbase
   dsimp only
   rw [curvatureOperatorLowerBoundAt_scaleMetric_iff]
-  have hcoefficient : Q * rescalePinchingFunction (Q * X.scale i) Phi
+  have hcoefficient : Q * DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale i) Phi
       (metricScalarAt (scaleMetric Q hQ g) y) =
-      rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y) := by
-    rw [metricScalarAt_scaleMetric, rescalePinchingFunction, rescalePinchingFunction]
+      DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y) := by
+    rw [metricScalarAt_scaleMetric, DifferentialGeometry.Analysis.rescalePinchingFunction, DifferentialGeometry.Analysis.rescalePinchingFunction]
     rw [show Q * X.scale i * (Q⁻¹ * metricScalarAt g y) =
       X.scale i * metricScalarAt g y by field_simp]
     rw [mul_inv]

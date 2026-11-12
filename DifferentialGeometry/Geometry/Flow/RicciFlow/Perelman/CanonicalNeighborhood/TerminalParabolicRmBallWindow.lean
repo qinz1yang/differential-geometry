@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedAtDistanceFromRmBallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBall
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -164,7 +165,7 @@ abbrev TerminalScalarBallBoundAtSameTimeShell.{v} (kappa sigma : ℝ) (Phi : ℝ
       TerminalParabolicScalarBallBoundAtSameTime X (-(modelDepth eps)) ρ
 
 theorem terminalDerivativeBoundShell_of_terminalScalarBallBoundAtSameTimeShell_and_uniformRicciTensorBound
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hscl : TerminalScalarBallBoundAtSameTimeShell.{u} kappa sigma Phi)
     (hric : UniformRicciTensorBound.{u} kappa sigma Phi) :
     TerminalDerivativeBoundShell.{u} kappa sigma Phi := by

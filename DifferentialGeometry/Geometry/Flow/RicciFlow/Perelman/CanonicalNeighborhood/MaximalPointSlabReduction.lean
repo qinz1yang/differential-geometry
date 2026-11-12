@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelFrontier
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -82,7 +83,7 @@ theorem highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
   obtain ⟨Phi, hPhi, hanc⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen (I := ThreeSpaceModel) hT S hS hdim
   obtain ⟨Q₀, _, hQ⟩ :=
-    exists_forall_rescalePinchingFunction_le hPhi (eps := 1) (B := 1) one_pos
+    DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le hPhi (eps := 1) (B := 1) one_pos
   have hQev : ∀ᶠ i in Filter.atTop, Q₀ ≤ S.scalar (t i) (x i) :=
     hscalar.eventually (Filter.eventually_ge_atTop Q₀)
   filter_upwards [hQev] with i hi s hs y
@@ -100,7 +101,7 @@ theorem highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
   have hanc'' : PhiAlmostNonnegative (I := ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S
       (highCurvatureInterval hT S x t htpos hpos i).carrier
-      (rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
     intro s' hs' y'
     exact hanc' s' (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hs') y'
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel) (by positivity) hbridge

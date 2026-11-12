@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FixedDepthEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarGeodesic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScaledTerminalRay
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -106,7 +107,7 @@ theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤
   obtain ⟨gamma, ell, g, hell, hgamma, hendpoint, hg, _, _, hconv, _, hscalar,
     q, hq, _, _⟩ := hrest
   have hdepth : 0 < B / 4 := div_pos hB (by norm_num)
-  have hPhi : AdmissiblePinchingFunction (fun _ : ℝ => 1) :=
+  have hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction (fun _ : ℝ => 1) :=
     admissiblePinchingFunction_const zero_lt_one
   apply hexclude eps heps hepsStar' (Real.sqrt 1250) (by positivity) (fun _ => 1)
     hPhi X (fun _ => B / 4) (fun _ => B) (B / 4) B hdepth hB

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarUpperBound
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -222,7 +223,7 @@ private theorem exists_forall_inv_le_of_tendsto_atTop (Q : ℕ → ℝ) {c : ℝ
       (le_max_right C c⁻¹)
 
 theorem exists_terminalScalarLowerBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) :
     ∃ c : ℝ, ∀ i : ℕ, ∀ x : (X.term i).M, c ≤ (X.term i).S.scalar 0 x := by
   obtain ⟨C, _hC, hle⟩ :=
@@ -235,8 +236,8 @@ theorem exists_terminalScalarLowerBound {eps kappa sigma : ℝ} {Phi : ℝ → �
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
   have hlow := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
     (X.pinching i) hdim hmem x
-  have hval : rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
-    simp only [rescalePinchingFunction, mul_zero]
+  have hval : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
+    simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
   rw [hval] at hlow
   have hPhi0 : 0 < Phi 0 := hPhi.pos 0
   have hstep : (X.scale i)⁻¹ * Phi 0 ≤ C * Phi 0 :=

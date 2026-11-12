@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedCurvatureWindows
 public import DifferentialGeometry.Topology.MetricSpace.CompactBall
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -195,7 +196,7 @@ private theorem normalized_end_curvature_radius_bound {a c Q : ℝ}
 theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar a tau C : ℝ, 0 < epsStar ∧ 0 < a ∧ a ≤ 1 / 2 ∧ 0 < tau ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ f : ℕ → ℕ, StrictMono f →
           ∀ L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel,

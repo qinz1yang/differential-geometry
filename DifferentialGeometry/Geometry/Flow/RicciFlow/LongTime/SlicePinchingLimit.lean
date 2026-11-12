@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -23,14 +24,14 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_age_normalized_pinching :
-    ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X]
         (g : SmoothRiemannianMetric ThreeModel X) (a Q : ℝ) (hQ : 0 < Q) (x : X),
         0 < a → InFixedHamiltonIveyRegion g a x →
         curvatureOperatorLowerBoundAt (scaleMetric Q hQ g) x
           (metricAlgebraicCurvatureTensorAt (scaleMetric Q hQ g) x)
-          (rescalePinchingFunction (a * Q) Phi
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (a * Q) Phi
             (metricScalarAt (scaleMetric Q hQ g) x)) := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
     exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
@@ -85,7 +86,7 @@ theorem exists_age_normalized_pinching :
   have hscalar₀ : metricScalarAt g₀ x = a * metricScalarAt g x := by
     simp only [g₀, metricScalarAt_scaleMetric, inv_inv]
   rw [hscalar₀] at hscaledbound
-  simp only [rescalePinchingFunction, metricScalarAt_scaleMetric]
+  simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, metricScalarAt_scaleMetric]
   have harg : (a * Q) * (Q⁻¹ * metricScalarAt g x) = a * metricScalarAt g x := by
     field_simp [hQ.ne']
   rw [harg]
@@ -110,14 +111,14 @@ theorem exists_history_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
 theorem exists_history_slice_rescaled_pinching {P : OrientedThreeStage.{u}}
     {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) :
-    ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
+    ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ n, let H := (F.tower.history n).toHistory;
       ∀ (t : Icc (0 : ℝ) H.horizon) (Q : ℝ) (hQ : 0 < Q) (x : (H.stageAt t).Carrier),
         curvatureOperatorLowerBoundAt
           (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) x
           (metricAlgebraicCurvatureTensorAt
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) x)
-          (rescalePinchingFunction (((a₀ : ℝ) + t) * Q) Phi
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (((a₀ : ℝ) + t) * Q) Phi
             (metricScalarAt (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) x)) := by
   obtain ⟨a₀, ha₀, hhist⟩ := exists_history_pinching F records
   obtain ⟨Phi, hPhi, hbound⟩ := exists_age_normalized_pinching.{u}
@@ -171,7 +172,7 @@ theorem curvatureOperator_nonnegative_of_history_slice_limit
   have hpinching (n : ℕ) (z : (X.obj n).M) :
       curvatureOperatorLowerBoundAt (X.obj n).metric z
         (metricAlgebraicCurvatureTensorAt (X.obj n).metric z)
-        (rescalePinchingFunction (lam n) Phi (metricScalarAt (X.obj n).metric z)) :=
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (lam n) Phi (metricScalarAt (X.obj n).metric z)) :=
     hpin (ind n) (s n) (Q n) (hQ n) z
   exact curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
     Mconv hcanonical hPhi lam hlamPos (hlam.comp hσ.tendsto_atTop)

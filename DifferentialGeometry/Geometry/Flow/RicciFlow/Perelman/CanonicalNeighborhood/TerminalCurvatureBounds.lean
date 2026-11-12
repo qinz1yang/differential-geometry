@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.UniformJets
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -23,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta K : ℝ, 0 < delta ∧ 0 < K ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
             ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
@@ -49,8 +50,8 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar 0 y := by
     have h := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) (by simp [ThreeSpace]) hzero y
-    have hres : rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
-      simp only [rescalePinchingFunction, mul_zero]
+    have hres : DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0 = (X.scale i)⁻¹ * Phi 0 := by
+      simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero]
     rw [hres] at h
     have hinv : (X.scale i)⁻¹ * Phi 0 ≤ Phi 0 := by
       have h1 : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale
@@ -116,7 +117,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∃ delta B : ℝ, 0 < delta ∧ 0 < B ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ), StrictMono f →
@@ -166,7 +167,7 @@ theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
 theorem exists_terminal_slab_curvature_bound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X),
           ∃ delta B : ℝ, 0 < delta ∧ 0 < B ∧ delta ≤ 2 * modelDepth eps ∧
             ∀ K : Set L.space.M, IsCompact K → ∀ᶠ i in atTop,
@@ -201,7 +202,7 @@ theorem exists_terminal_slab_curvature_bound
 theorem exists_eventually_curvature_bound_on_compact_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ), StrictMono f →
             ∀ (F : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
@@ -249,7 +250,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_eventually_curvature_jets_on_closed_ball_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
           ∀ P : MetricCompactLimit (X.toFlowSequence.atTime 0),
             (∀ i, P.convergence.metrics.domain i =

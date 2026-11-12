@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedRescaledLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -20,7 +21,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
@@ -33,7 +34,7 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-        (rescalePinchingFunction (scale i) Phi)) →
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
@@ -148,7 +149,7 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
 
 theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ X : FlowSequence.{u}, ∀ depth scale : ℕ → ℝ,
       ∀ H0 S0 : ℝ, 0 < H0 → 0 < S0 →
       (∀ i, H0 ≤ depth i) → (∀ i, S0 ≤ scale i) →
@@ -161,7 +162,7 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
-        (rescalePinchingFunction (scale i) Phi)) →
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
         2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,

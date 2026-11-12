@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowPinching
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -90,7 +91,7 @@ theorem exists_stage_unit_window_jets (θ K : ℝ) (hθ : 0 < θ) (hK : 0 < K) :
 
 theorem exists_prepared_traced_window_pinching_and_jets
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ AdmissiblePinchingFunction Phi ∧
+    ∃ (a₀ : ℝ) (Phi : ℝ → ℝ), 0 < a₀ ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ θ K : ℝ, ∀ hθ : 0 < θ, 0 < K →
       ∃ J : ℕ → ℝ, (∀ m, 1 ≤ J m) ∧
         ∀ {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
@@ -115,7 +116,7 @@ theorem exists_prepared_traced_window_pinching_and_jets
               curvDerivNormSq 0 (B.base.metric s) x ≤ K ^ 2 ∧
               curvatureOperatorLowerBoundAt (B.base.metric s) x
                 (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
-                (rescalePinchingFunction Lambda Phi (metricScalarAt (B.base.metric s) x))) ∧
+                (DifferentialGeometry.Analysis.rescalePinchingFunction Lambda Phi (metricScalarAt (B.base.metric s) x))) ∧
             ∃ pU : U, pU.val = p ∧
               (∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0,
                 ∀ x ∈ riemannianClosedBallOf (B.base.metric 0) pU (1 / 8),

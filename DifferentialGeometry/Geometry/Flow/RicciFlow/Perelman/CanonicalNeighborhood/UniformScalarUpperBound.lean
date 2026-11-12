@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalPropagationOfHarnackCollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarBound
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -92,7 +93,7 @@ theorem exists_curvatureBoundedWithin_of_uniformTerminalScalarUpperBoundShell
   exact ⟨C, fun i y _ => hbd i y⟩
 
 theorem pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) {C : ℝ}
     (hscal : ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
       (X.term i).S.scalar t x ≤ C) (hQ : 1 ≤ X.scale i) :
@@ -116,8 +117,8 @@ theorem pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching
   have hzero := DifferentialGeometry.Analysis.rescalePinchingFunction_le_phi_one_mul_max hPhi hQ (C := C) (u := 0)
     (show (0 : ℝ) ≤ max C 1 from le_trans zero_le_one (le_max_right C 1))
   have hle : 2 * (2 * Real.sqrt 3) *
-      (max C 1 / 4 + rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
-        rescalePinchingFunction (X.scale i) Phi 0) ≤
+      (max C 1 / 4 + DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (4 * (max C 1 / 4)) +
+        DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi 0) ≤
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) := by
     have hsqrt3 : (0 : ℝ) ≤ 2 * Real.sqrt 3 := by positivity
     have hK : (0 : ℝ) ≤ Phi 1 * max C 1 :=
@@ -140,7 +141,7 @@ theorem pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
 
 theorem uniformRmNormSqBound_of_uniformScalarUpperBound_and_pinching
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (X : NormalizedSequence.{u} eps kappa sigma Phi) {C : ℝ}
     (hscal : ∀ i : ℕ, ∀ t ∈ (X.interval i).carrier, ∀ x : (X.term i).M,
       (X.term i).S.scalar t x ≤ C) :
@@ -150,7 +151,7 @@ theorem uniformRmNormSqBound_of_uniformScalarUpperBound_and_pinching
       pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching hPhi X i (hscal i) hi)
 
 theorem uniformRmNormSqBoundShell_of_uniformScalarUpperBoundShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : UniformScalarUpperBoundShell.{u} kappa sigma Phi) :
     UniformRmNormSqBoundShell.{u} kappa sigma Phi := by
   obtain ⟨epsStar, hepsStar, hb⟩ := h
@@ -182,7 +183,7 @@ theorem uniformScalarUpperBoundShell_of_uniformRmNormSqBoundShell
   linarith
 
 theorem uniformScalarUpperBoundShell_iff_uniformRmNormSqBoundShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) :
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     UniformScalarUpperBoundShell.{u} kappa sigma Phi ↔
       UniformRmNormSqBoundShell.{u} kappa sigma Phi :=
   ⟨uniformRmNormSqBoundShell_of_uniformScalarUpperBoundShell hPhi,
@@ -212,7 +213,7 @@ theorem exists_scalarUpperBound_of_source_bound
 
 theorem exists_curvatureBoundedWithin_of_harnackCollapseBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, CurvatureBoundedWithin X r := by
@@ -224,7 +225,7 @@ theorem exists_curvatureBoundedWithin_of_harnackCollapseBound
 
 theorem boundedAtDistanceShell_of_harnackCollapseBound_and_noSubsequenceCurvatureEscapeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa)
     (hesc : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
@@ -233,7 +234,7 @@ theorem boundedAtDistanceShell_of_harnackCollapseBound_and_noSubsequenceCurvatur
 
 theorem noSubsequenceCurvatureEscapeShell_iff_boundedAtDistanceShell_of_harnackCollapseBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
+    (hsigma : 0 < sigma) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (h : KappaSolutions.KLimHarnackCollapseBound.{u, 0, 0} (I := ThreeSpaceModel) kappa) :
     NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi ↔
       BoundedAtDistanceShell.{u} kappa sigma Phi :=

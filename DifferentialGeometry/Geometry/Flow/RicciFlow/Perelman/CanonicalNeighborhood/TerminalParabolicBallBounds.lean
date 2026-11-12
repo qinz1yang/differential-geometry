@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicRmBallWindow
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -165,7 +166,7 @@ theorem terminalScalarBallBoundAtSameTimeShell_iff_eventuallyShell
       (fun i => (normalizedSequence_modelDepth_window X hp i).1) ⟨C, hC, hev⟩
 
 theorem terminalRmBallBoundAtSameTimeShell_iff_terminalScalarBallBoundAtSameTimeShell
-    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) :
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     TerminalRmBallBoundAtSameTimeShell.{u} kappa sigma Phi ↔
       TerminalScalarBallBoundAtSameTimeShell.{u} kappa sigma Phi := by
   constructor
@@ -185,7 +186,7 @@ theorem exists_terminalParabolicRmBallBoundAtSameTime_modelScale
     {kappa K : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) (hK : 0 ≤ K) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             (∀ i, ∀ s ∈ Set.Icc (-(c / 2)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
               0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
@@ -219,7 +220,7 @@ theorem exists_terminalParabolicScalarBallBoundAtSameTime_modelScale
     {kappa K : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) (hK : 0 ≤ K) :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             (∀ i, ∀ s ∈ Set.Icc (-(c / 2)) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace ThreeSpaceModel x,
               0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
@@ -243,7 +244,7 @@ theorem exists_terminalParabolicScalarBallBoundAtSameTime_baseScale
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} ThreeSpaceModel kappa) :
     ∃ epsStar r C : ℝ, 0 < epsStar ∧ 0 < r ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
             TerminalParabolicScalarBallBoundAtSameTime X 0 ρ := by
   obtain ⟨epsStar, r, C, hepsStar, hr, hC, hprop⟩ :=
@@ -335,7 +336,7 @@ theorem terminalScalarBallBoundAtSameTimeShell_of_recentered_and_baseWindow
     le_trans (hC X i t ht (X.term i).basepoint y (hbp i t ht) hy) (le_max_left _ _)⟩
 
 theorem bounded_curvature_at_distance_of_recentered_and_baseWindow_and_ricciTensorBound
-    {kappa sigma K : ℝ} {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
+    {kappa sigma K : ℝ} {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hK : 0 ≤ K)
     (hbase : TerminalScalarBaseWindowBound.{u} kappa sigma Phi)
     (hrec : TerminalParabolicRecenteredScalarBallBound.{u} kappa sigma Phi)
     (hric : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
