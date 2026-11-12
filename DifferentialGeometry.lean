@@ -338,6 +338,7 @@ public import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
 public import DifferentialGeometry.Analysis.Calculus.ExponentialSmallness
 public import DifferentialGeometry.Analysis.Calculus.Extrema
 public import DifferentialGeometry.Analysis.Calculus.ExtremeValue
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
@@ -388,6 +389,7 @@ public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
 public import DifferentialGeometry.Analysis.Calculus.Implicit.SmoothBranch
 public import DifferentialGeometry.Analysis.Calculus.ImplicitCurve
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
+public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 public import DifferentialGeometry.Analysis.Calculus.Inequalities
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
 public import DifferentialGeometry.Analysis.Calculus.Infimum
