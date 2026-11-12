@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.LoopRegular
+public import DifferentialGeometry.Geometry.Geodesic.ClosedLoop
 
 @[expose] public section
 
@@ -30,6 +31,6 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 theorem PrescribedCuspMeridianTop.loop_velocity_ne_zero
     (M : PrescribedCuspMeridianTop cores)
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1 ≠ 0 :=
-  DifferentialGeometry.RicciFlow.LongTime.loop_velocity_ne_zero _ M.loop M.smooth M.geodesic M.embedded s
+  DifferentialGeometry.Geometry.Riemannian.Geodesic.loop_velocity_ne_zero_of_isEmbedding _ M.loop M.smooth M.geodesic M.embedded s
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -18698,6 +18698,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
 public import DifferentialGeometry.Geometry.Geodesic.ChartAcceleration
 public import DifferentialGeometry.Geometry.Geodesic.ChartInitialVelocity
 public import DifferentialGeometry.Geometry.Geodesic.ClosedGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.ClosedLoop
 public import DifferentialGeometry.Geometry.Geodesic.CompactChartUpperSupport
 public import DifferentialGeometry.Geometry.Geodesic.CompactDisplacement
 public import DifferentialGeometry.Geometry.Geodesic.CompleteGeodesic
