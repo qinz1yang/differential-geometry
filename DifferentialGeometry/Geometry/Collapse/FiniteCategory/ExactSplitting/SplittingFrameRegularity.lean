@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameLinear
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateRegularity
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveInverseRegularity
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen

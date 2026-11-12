@@ -139,7 +139,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞} {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
 
-local instance splittingDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
+private local instance splittingDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 private theorem exists_affine_inner_fst_geodesicFlow
