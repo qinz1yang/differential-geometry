@@ -19511,6 +19511,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsom
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoordinatePullback
 public import DifferentialGeometry.Geometry.Metric.Approximation.Correspondence
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.Cylinder
 public import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
