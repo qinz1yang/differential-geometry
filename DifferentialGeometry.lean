@@ -763,6 +763,7 @@ public import DifferentialGeometry.Analysis.Calculus.Rademacher
 public import DifferentialGeometry.Analysis.Calculus.Rademacher.Manifold
 public import DifferentialGeometry.Analysis.Calculus.Radial
 public import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
+public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
 public import DifferentialGeometry.Analysis.Calculus.RadialProjection
 public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization

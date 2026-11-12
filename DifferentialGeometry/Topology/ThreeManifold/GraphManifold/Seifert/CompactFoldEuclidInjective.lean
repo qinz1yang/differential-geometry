@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
+public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
@@ -38,15 +39,6 @@ theorem strictAntiOn_arc {c w : ℂ} {Θ : ℂ → ℝ} {a b : ℝ}
     (fun φ hφ => ?_)
   obtain ⟨D, hD, hd⟩ := hder φ hφ
   exact ⟨D, hD, by simpa only [circ_arc] using hd⟩
-
-theorem strictMonoOn_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ : ℝ} (hab : a < b) (hb : b ≤ 1)
-    (hr₀ : r₀ < 1) : StrictMonoOn (innerRadial p a b r₀) (Ici 0) := by
-  refine strictMonoOn_of_deriv_pos (convex_Ici 0)
-    (EuclidShape.contDiff_innerRadial p a b r₀).continuous.continuousOn (fun x hx => ?_)
-  rw [interior_Ici] at hx
-  obtain ⟨S', hS', h⟩ := exists_hasDerivAt_innerRadial hp hab hb hr₀ hx
-  rw [h.deriv]
-  exact hS'
 
 theorem strictAntiOn_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ : ℝ} (hab : a < b)
     (hb : b ≤ 1 / 5) (hr₀ : r₀ < 1) : StrictAntiOn (outerRadial p a b r₀) (Ici 0) := by
@@ -241,11 +233,13 @@ theorem blendStart_nonneg : 0 ≤ σ.blendStart := by
 
 theorem strictMono_innerOne :
     StrictMonoOn (innerRadial σ.p₁ σ.blendStart σ.blendEnd σ.radOne) (Ici 0) :=
-  strictMonoOn_innerRadial σ.one_le_p₁ σ.params.2.2.1 σ.params.2.2.2.2.2.1 σ.radOne_lt_one
+  DifferentialGeometry.Analysis.strictMonoOn_innerRadial σ.one_le_p₁
+    σ.params.2.2.1 σ.params.2.2.2.2.2.1 σ.radOne_lt_one
 
 theorem strictMono_innerTwo :
     StrictMonoOn (innerRadial σ.p₂ σ.blendStart σ.blendEnd σ.radTwo) (Ici 0) :=
-  strictMonoOn_innerRadial σ.one_le_p₂ σ.params.2.2.1 σ.params.2.2.2.2.2.1 σ.radTwo_lt_one
+  DifferentialGeometry.Analysis.strictMonoOn_innerRadial σ.one_le_p₂
+    σ.params.2.2.1 σ.params.2.2.2.2.2.1 σ.radTwo_lt_one
 
 theorem strictAnti_outer :
     StrictAntiOn (outerRadial σ.p₃ σ.outerBlendStart σ.outerBlendEnd σ.radThree) (Ici 0) :=
