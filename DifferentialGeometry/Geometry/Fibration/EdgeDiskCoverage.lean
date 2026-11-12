@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
 
@@ -47,7 +48,7 @@ theorem EdgeDiskCollarModel.slab_homeomorph (P : EdgeDiskCollarModel g hEnorm Δ
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
   obtain ⟨Θ', hΘs, hΘmem, hΘ0, hΘinj, ⟨r', hr', hrH, U, hU, D, -, hD0, hDadd, hΘD, -, hDH⟩,
     O', -, hO'mem, R, hRs, hRret⟩ := P.trivial a₀ b₀ ha₀ h0 hb₀
-  let T := slabFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)
+  let T := subtypeFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)
     (H := edgeRowHeight Δ F ρ) (c := 4 * Δ)
     (fun y hy => _root_.Metric.ball_subset_ball (by linarith) (P.slabOpen_subset hy))
     (fun y hy hf hH => P.slab_subset y hy (by rw [hf, abs_zero]; positivity) hH)

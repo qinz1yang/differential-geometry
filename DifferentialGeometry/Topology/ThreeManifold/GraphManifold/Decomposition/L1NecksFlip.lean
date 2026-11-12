@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
 public import Mathlib.RingTheory.Etale.Weakly
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -210,13 +211,7 @@ theorem orientation_neg_eq_iff_ne {M : Type*} [AddCommGroup M] [Module ℝ M]
     [FiniteDimensional ℝ M] (hM : Module.finrank ℝ M = 3) {X Y : Orientation ℝ M (Fin 3)} :
     -X = Y ↔ ¬ X = Y := by
   have hc : Fintype.card (Fin 3) = Module.finrank ℝ M := by rw [hM, Fintype.card_fin]
-  constructor
-  · intro h hXY
-    rw [← hXY] at h
-    exact Module.Ray.ne_neg_self X h.symm
-  · intro h
-    rw [(Orientation.ne_iff_eq_neg X Y hc).mp h]
-    exact neg_neg Y
+  exact Orientation.neg_eq_iff_ne hc
 
 theorem neckPreservesAt_flipNeck_iff {W : CompactCarrier.{u}}
     {N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -54,8 +55,8 @@ variable {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddComm
 
 theorem orientationMap_trans {ι : Type*} (e : V₁ ≃ₗ[ℝ] V₂) (f : V₂ ≃ₗ[ℝ] V₃)
     (o : Orientation ℝ V₁ ι) :
-    Orientation.map ι (e.trans f) o = Orientation.map ι f (Orientation.map ι e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
+    Orientation.map ι (e.trans f) o = Orientation.map ι f (Orientation.map ι e o) :=
+  DifferentialGeometry.orientation_map_trans e f o
 
 theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.finrank ℝ V₁ = 3)
     {D : V₁ ≃ₗ[ℝ] V₂} (G : V₂ ≃ₗ[ℝ] V₁) {o : Orientation ℝ V₁ (Fin 3)}

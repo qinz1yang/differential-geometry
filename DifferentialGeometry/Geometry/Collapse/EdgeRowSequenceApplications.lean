@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
 
@@ -31,17 +32,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-def slabFibreHomeomorph {X : Type*} [TopologicalSpace X] (O : TopologicalSpace.Opens X)
-    {B : Set X} {f H : X → ℝ} {c : ℝ} (hOB : (O : Set X) ⊆ B)
-    (hBO : ∀ y ∈ B, f y = 0 → H y ≤ c → y ∈ O) :
-    {y : O // f y = 0 ∧ 0 ≤ c - H y} ≃ₜ {y : X // y ∈ B ∧ f y = 0 ∧ H y ≤ c} where
-  toFun y := ⟨y.1.1, hOB y.1.2, y.2.1, by linarith [y.2.2]⟩
-  invFun y := ⟨⟨y.1, hBO y.1 y.2.1 y.2.2.1 y.2.2.2⟩, y.2.2.1, by linarith [y.2.2.2]⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
 
 theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
@@ -142,7 +132,7 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ
-  let T := slabFibreHomeomorph O (B := ball (j i q) (100 * Δ)) (f := f i)
+  let T := subtypeFibreHomeomorph O (B := ball (j i q) (100 * Δ)) (f := f i)
     (H := edgeRowHeight Δ (F i) (ρ i)) (c := 4 * Δ)
     (fun y hy => _root_.Metric.ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ theorem EdgeDiskCollarModel.fibre_homeomorph_closedCell
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
     P.contMDiff_height_slab P.regular_fibre P.regular_boundary
-  let T := slabFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)
+  let T := subtypeFibreHomeomorph P.slabOpen (B := ball P.center (100 * Δ)) (f := P.coord)
     (H := edgeRowHeight Δ F ρ) (c := 4 * Δ)
     (fun y hy => _root_.Metric.ball_subset_ball (by linarith) (P.slabOpen_subset hy))
     (fun y hy hf hH => P.slab_subset y hy (by rw [hf, abs_zero]; positivity) hH)

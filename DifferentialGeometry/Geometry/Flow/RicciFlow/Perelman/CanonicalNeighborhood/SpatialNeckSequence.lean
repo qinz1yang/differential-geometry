@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Topology.Connected.FrontierChain
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 public import DifferentialGeometry.Topology.Order.Iteration
+public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 @[expose] public section
 
@@ -244,7 +245,8 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s n))) at hh
     linarith only [hh]
   · intro n
-    exact (nk n).exists_graph_in_nearby_neck (nk (n + 1)) hsmall
+    exact DifferentialGeometry.Geometry.SpatialNeck.exists_graph_in_nearby_neck
+      (nk n) (nk (n + 1)) hsmall
       (hcover n (s (n + 1)) (hmono.monotone (Nat.le_succ n)) le_rfl)
       (by have hi := inv_pos.mpr heps; constructor <;> linarith only [hi])
   · intro i j hij

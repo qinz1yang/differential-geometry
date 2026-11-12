@@ -2577,6 +2577,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixKernelLimit
 public import DifferentialGeometry.Analysis.LinearAlgebra.NeumannBound
 public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation.Split
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 public import DifferentialGeometry.Analysis.LinearAlgebra.PositiveCovector
@@ -22196,6 +22197,7 @@ public import DifferentialGeometry.Topology.Algebra.Matrix.SL2Trace
 public import DifferentialGeometry.Topology.Algebra.Module.AffineLimit
 public import DifferentialGeometry.Topology.Algebra.Module.ExactSequenceRankOne
 public import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
+public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveClass
 public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveSlope
 public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
 public import DifferentialGeometry.Topology.Algebra.Module.UnimodularPair
@@ -28991,6 +28993,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.TwoSphereDomain
 public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Topology.StandardModelChartedSpace
 public import DifferentialGeometry.Topology.Sublevel
+public import DifferentialGeometry.Topology.Subtype
 public import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePieces
 public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.Surface.Recognition.CombinatorialSurface

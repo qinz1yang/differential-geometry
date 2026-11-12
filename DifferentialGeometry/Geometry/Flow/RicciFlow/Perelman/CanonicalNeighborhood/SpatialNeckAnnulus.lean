@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckOverlap
+public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 @[expose] public section
 
@@ -82,7 +83,7 @@ theorem SpatialNeck.exists_annulus_in_nearby_neck
           ∀ z, Ψ z = nk₀.map (z.1, height z.1 * z.2) := by
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk₀.eps_pos
   obtain ⟨eta, height, hheight, hmem, hgraph⟩ :=
-    nk₀.exists_graph_in_nearby_neck nk₁ hsmall hy
+    DifferentialGeometry.Geometry.SpatialNeck.exists_graph_in_nearby_neck nk₀ nk₁ hsmall hy
       (by constructor <;> linarith : (0 : ℝ) ∈ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10))
   have hne (p : Sphere 2) : (0 : ℝ) ≠ height p := by
     intro hp
@@ -170,57 +171,13 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
     apply image_mono (s := univ ×ˢ Icc (-r) r) _ hcenter
     intro z hz
     exact ⟨hz.1, (neg_le_neg hfit).trans hz.2.1, hz.2.2.trans hfit⟩
-  obtain ⟨eta, height, hheight_smooth, hheightmem, hgraph⟩ :=
-    nk₀.exists_graph_in_nearby_neck nk₁ hsmall hy
-      (by constructor <;> linarith : (0 : ℝ) ∈ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10))
-  have hne (p : Sphere 2) : (0 : ℝ) ≠ height p := by
-    intro hp
-    apply Set.disjoint_left.mp hdisjoint
-      (show nk₀.map (p, 0) ∈ nk₀.map '' (univ ×ˢ ({0} : Set ℝ)) from
-        ⟨(p, 0), ⟨mem_univ _, rfl⟩, rfl⟩)
-    refine ⟨(eta p, 0), ⟨mem_univ _, rfl⟩, ?_⟩
-    have hh := hgraph p
-    rw [← hp] at hh
-    exact hh.symm
-  have hband : {z : Cylinder | z.2 ∈ uIcc 0 (height z.1)} ⊆
-      univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
-    intro z hz
-    exact ⟨mem_univ _, (lt_min (neg_lt_zero.mpr hi) (hheightmem z.1).1).trans_le hz.1,
-      hz.2.trans_lt (max_lt hi (hheightmem z.1).2)⟩
-  obtain ⟨Ψ, hsource, hval, himage, hcompact, hfront⟩ :=
-    DifferentialGeometry.Topology.exists_graphBand_partialDiffeomorph nk₀.map
-      (fun _ ↦ 0) height contMDiff_const hheight_smooth hne (hband.trans nk₀.domain)
-  have hval' (z : Cylinder) : Ψ z = nk₀.map (z.1, height z.1 * z.2) := by
-    simpa only [zero_add, sub_zero] using hval z
-  have hrange (f : Cylinder → M) :
-      range (fun p : Sphere 2 ↦ f (p, 0)) = f '' (univ ×ˢ ({0} : Set ℝ)) := by
-    ext z
-    constructor
-    · rintro ⟨p, rfl⟩
-      exact ⟨(p, 0), ⟨mem_univ _, rfl⟩, rfl⟩
-    · rintro ⟨⟨p, t⟩, ⟨_, ht⟩, rfl⟩
-      have ht0 : t = 0 := ht
-      subst t
-      exact ⟨p, rfl⟩
-  have hupper : range (fun p ↦ nk₀.map (p, height p)) =
-      range (fun p : Sphere 2 ↦ nk₁.map (p, 0)) := by
-    ext z
-    constructor
-    · rintro ⟨p, rfl⟩
-      exact ⟨eta p, (hgraph p).symm⟩
-    · rintro ⟨p, rfl⟩
-      refine ⟨eta.symm p, ?_⟩
-      simpa only [eta.apply_symm_apply] using hgraph (eta.symm p)
-  have hleft : ∀ p, Ψ (p, 0) = nk₀.map (p, 0) := by
+  obtain ⟨eta, Ψ, hsource, hleft, hright, hcompact, hfront, hwindow, height,
+    hheight_smooth, hheightmem, hval⟩ :=
+    nk₀.exists_annulus_in_nearby_neck nk₁ hsmall hy hdisjoint
+  have hgraph : ∀ p, nk₀.map (p, height p) = nk₁.map (eta p, 0) := by
     intro p
-    simp [hval]
-  have hright : ∀ p, Ψ (p, 1) = nk₁.map (eta p, 0) := by
-    intro p
-    simpa only [hval, zero_add, sub_zero, mul_one] using hgraph p
-  have hwindow : Ψ '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
-      nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
-    rw [himage]
-    exact image_mono hband
+    have h := hval (p, 1)
+    simpa only [mul_one] using h.symm.trans (hright p)
   have hheight (p : Sphere 2) : |height p| ≤ r := by
     have hc : riemannianEDistOf g y (nk₁.map (eta p, 0)) ≤
         ENNReal.ofReal (7 / Real.sqrt (metricScalarAt g y)) :=
@@ -236,11 +193,10 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
     have heq' := nk₀.map.toPartialEquiv.injOn hzsrc hpsrc heq
     have hs : height p ∈ Icc (-r) r := by simpa only [heq'] using hz.2
     exact abs_le.mpr hs
-  refine ⟨eta, Ψ, hsource, hleft, hright, hcompact, ?_, hwindow, ?_⟩
-  · rw [hfront, hupper, hrange, hrange]
+  refine ⟨eta, Ψ, hsource, hleft, hright, hcompact, hfront, hwindow, ?_⟩
   apply Subset.trans _ (nk₀.image_graphBand_subset_closedBalls nk₁ eta height hfit' hheight hgraph)
   rintro y ⟨⟨p, t⟩, ht, rfl⟩
-  refine ⟨(p, height p * t), ?_, (hval' (p, t)).symm⟩
+  refine ⟨(p, height p * t), ?_, (hval (p, t)).symm⟩
   change height p * t ∈ uIcc 0 (height p)
   rcases le_total 0 (height p) with hh | hh
   · rw [uIcc_of_le hh]

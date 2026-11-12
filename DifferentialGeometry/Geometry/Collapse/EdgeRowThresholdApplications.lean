@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
 
@@ -105,7 +106,7 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ
-  let T := slabFibreHomeomorph O (B := ball p (100 * Δ)) (f := f) (H := edgeRowHeight Δ F ρ)
+  let T := subtypeFibreHomeomorph O (B := ball p (100 * Δ)) (f := f) (H := edgeRowHeight Δ F ρ)
     (c := 4 * Δ) (fun y hy => _root_.Metric.ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)
   exact ⟨⟨((Diffeomorph.toHomeomorph φ).trans T).symm⟩, T.compactSpace,
