@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -18,20 +19,20 @@ theorem outerBridge_neg_b (K y η w q : ℝ) :
   have hq : outerCofactor K (-(3 / 2)) y η q = outerCofactor K (3 / 2) y η q := by
     simp [outerCofactor, abs_neg]
   apply Complex.ext
-  · simp only [outerBridge, hq, twoCircle_re, neg_re, conj_re]
+  · simp only [outerBridge, hq, DifferentialGeometry.Geometry.Euclidean.twoCircle_re, neg_re, conj_re]
     ring
-  · simp [outerBridge, hq, twoCircle_im, abs_neg]
+  · simp [outerBridge, hq, DifferentialGeometry.Geometry.Euclidean.twoCircle_im, abs_neg]
 
 theorem twoCircle_congr_im {a b A B w P w' P' : ℝ}
     (h : w * Real.sqrt P = w' * Real.sqrt P') :
-    twoCircle a b A B w P = twoCircle a b A B w' P' := by
-  unfold twoCircle
+    DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w P = DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w' P' := by
+  unfold DifferentialGeometry.Geometry.Euclidean.twoCircle
   rw [h]
 
 theorem twoCircle_neg_ab (a b A B w P : ℝ) :
-    twoCircle (-a) (-b) A B w P = -conj (twoCircle a b A B w P) := by
+    DifferentialGeometry.Geometry.Euclidean.twoCircle (-a) (-b) A B w P = -conj (DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w P) := by
   apply Complex.ext
-  · simp only [twoCircle_re, neg_re, conj_re]
+  · simp only [DifferentialGeometry.Geometry.Euclidean.twoCircle_re, neg_re, conj_re]
     by_cases hb : b - a = 0
     · have : -b - -a = 0 := by linarith
       rw [hb, this]
@@ -39,7 +40,7 @@ theorem twoCircle_neg_ab (a b A B w P : ℝ) :
     · have : -b - -a ≠ 0 := by intro h; apply hb; linarith
       field_simp
       ring
-  · simp only [twoCircle_im, neg_im, conj_im, neg_neg]
+  · simp only [DifferentialGeometry.Geometry.Euclidean.twoCircle_im, neg_im, conj_im, neg_neg]
     rw [show -b - -a = -(b - a) by ring, abs_neg]
 
 namespace ConeShape

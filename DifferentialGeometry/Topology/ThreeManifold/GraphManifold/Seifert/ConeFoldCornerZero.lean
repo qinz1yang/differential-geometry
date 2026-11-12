@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -142,7 +143,7 @@ def angleZeroHole (z : ℂ) : ℝ :=
     (σ.bridgeZero z).im
 
 theorem bridgeZero_eq_twoCircle (z : ℂ) :
-    σ.bridgeZero z = twoCircle (3 / 2) 0 (coneProfile σ.constK (cuspZeroHeight z))
+    σ.bridgeZero z = DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (coneProfile σ.constK (cuspZeroHeight z))
       (3 / 2 + coneProfile σ.constK z.im) z.re
       (outerCofactor σ.constK (3 / 2) z.im (cuspZeroHeight z) (1 / z.im)) := by
   rw [bridgeZero, outerBridge, twoCircle_swap]
@@ -219,11 +220,11 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
       (q := 1 / y t) hsub
     rw [hA₀]
     linear_combination h
-  have hev : ∀ t, σ.bridgeZero (horoCurve z t) = twoCircle (3 / 2) 0 A₀
+  have hev : ∀ t, σ.bridgeZero (horoCurve z t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀
       (3 / 2 + coneProfile K (y t)) (x t) (outerCofactor K (3 / 2) (y t) η₀ (1 / y t)) := by
     intro t
     rw [bridgeZero_eq_twoCircle, cuspZeroHeight_horoCurve hz t]
-  have hpos : 0 < A₀ + ((twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y 0)) (x 0)
+  have hpos : 0 < A₀ + ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y 0)) (x 0)
       (outerCofactor K (3 / 2) (y 0) η₀ (1 / y 0))).re - 3 / 2) := by
     have := σ.three_halves_hole_pos hz
     rw [← hev 0, horoCurve_zero]
@@ -231,9 +232,9 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
   have h := hasDerivAt_halfArg_twoCircle' (a := 3 / 2) (b := 0) (by norm_num) hA₀pos hB hx' hPd
     hP0 hH hpos
   have he : (fun t : ℝ => σ.angleZeroHole (horoCurve z t)) = fun t : ℝ => halfArg A₀
-      ((twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
         (outerCofactor K (3 / 2) (y t) η₀ (1 / y t))).re - 3 / 2)
-      (twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
         (outerCofactor K (3 / 2) (y t) η₀ (1 / y t))).im := by
     funext t
     rw [angleZeroHole, hev t, cuspZeroHeight_horoCurve hz t]
@@ -498,12 +499,12 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     have hd := σ.etaOne_mul_cuspZeroHeight_sub hθ ht
     rw [cuspZeroHeight_horoCurve hz.1 t] at hd
     exact innerBridge_heron hK hd
-  have hbr : ∀ t, σ.bridgeTwo (horoCurve z t) = twoCircle (3 / 2) (-(3 / 2)) A₀
+  have hbr : ∀ t, σ.bridgeTwo (horoCurve z t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀
       (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
       (innerCofactor K η₀ (η t) (σ.cofTwo (horoCurve z t))) := by
     intro t
     rw [bridgeTwo, innerBridge, cuspZeroHeight_horoCurve hz.1 t]
-  have hpos : 0 < A₀ - ((twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η 0))
+  have hpos : 0 < A₀ - ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η 0))
       (σ.wallTwo (horoCurve z 0))
       (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0)))).re - 3 / 2) := by
     rw [← hbr 0, h0]
@@ -511,9 +512,9 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   have h := hasDerivAt_negHalfArg_twoCircle' (a := 3 / 2) (b := -(3 / 2)) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
   have he : (fun t : ℝ => σ.angleTwoHole (horoCurve z t)) = fun t : ℝ => negHalfArg A₀
-      ((twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
         (innerCofactor K η₀ (η t) (σ.cofTwo (horoCurve z t)))).re - 3 / 2)
-      (twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))
         (innerCofactor K η₀ (η t) (σ.cofTwo (horoCurve z t)))).im := by
     funext t
     rw [angleTwoHole, hbr t, cuspZeroHeight_horoCurve hz.1 t]

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -180,7 +181,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
         simpa using this)
     rw [hA₀]
     linarith [h]
-  have hpos : 0 < A₀ + ((twoCircle 0 (3 / 2) A₀ (coneProfile K (η 0)) (z + (0 : ℝ)).re
+  have hpos : 0 < A₀ + ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η 0)) (z + (0 : ℝ)).re
       (outerCofactor K (3 / 2) z.im (η 0) (1 / z.im))).re - 0) := by
     have := σ.bridgeZero_re_pos hz
     simp only [bridgeZero, outerBridge] at this
@@ -189,9 +190,9 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
   have h := hasDerivAt_halfArg_twoCircle' (a := 0) (b := 3 / 2) (by norm_num) hA₀pos hG hw hPd
     hP0 hH hpos
   have he : (fun t : ℝ => σ.angleZeroInf (z + t)) = fun t : ℝ => halfArg A₀
-      ((twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
         (outerCofactor K (3 / 2) z.im (η t) (1 / z.im))).re - 0)
-      (twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
         (outerCofactor K (3 / 2) z.im (η t) (1 / z.im))).im := by
     funext t
     simp only [angleZeroInf, bridgeZero, outerBridge, sub_zero, add_im, ofReal_im, add_zero, hη,
@@ -341,7 +342,7 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     simp only [add_im, ofReal_im, add_zero] at h
     rw [hA₀]
     linarith [h]
-  have hpos : 0 < A₀ - ((twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η 0))
+  have hpos : 0 < A₀ - ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η 0))
       (σ.wallOne (z + ((0 : ℝ) : ℂ)))
       (outerCofactor K (-(3 / 2)) z.im (η 0) (σ.cofOne (z + ((0 : ℝ) : ℂ))))).re - 0) := by
     have := σ.bridgeOne_re_neg hz.1
@@ -351,9 +352,9 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
   have h := hasDerivAt_negHalfArg_twoCircle' (a := 0) (b := -(3 / 2)) (by norm_num) hA₀pos hG
     hw hPd hP0 hH hpos
   have he : (fun t : ℝ => σ.angleOneInf (z + t)) = fun t : ℝ => negHalfArg A₀
-      ((twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
         (outerCofactor K (-(3 / 2)) z.im (η t) (σ.cofOne (z + t)))).re - 0)
-      (twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
         (outerCofactor K (-(3 / 2)) z.im (η t) (σ.cofOne (z + t)))).im := by
     funext t
     simp only [angleOneInf, bridgeOne, outerBridge, sub_zero, add_im, ofReal_im, add_zero, hη,

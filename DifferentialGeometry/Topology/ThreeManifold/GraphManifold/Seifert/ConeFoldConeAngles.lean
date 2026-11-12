@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerZero
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -283,20 +284,20 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
     have h := outerBridge_heron hK (Or.inr rfl) hsub
     rw [hA₀]
     linear_combination h
-  have hbr : ∀ t, σ.bridgeOne (γ t) = twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t))
+  have hbr : ∀ t, σ.bridgeOne (γ t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t))
       (σ.wallOne (γ t)) (outerCofactor K (-(3 / 2)) (y t) η₁ (σ.cofOne (γ t))) := by
     intro t
     rw [bridgeOne, outerBridge, twoCircle_swap, hηc t]
-  have hpos : 0 < A₀ - ((twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y 0))
+  have hpos : 0 < A₀ - ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y 0))
       (σ.wallOne (γ 0)) (outerCofactor K (-(3 / 2)) (y 0) η₁ (σ.cofOne (γ 0)))).re - -(3 / 2)) := by
     rw [← hbr 0, h0]
     exact σ.bridgeOne_cone_pos hz
   have h := hasDerivAt_negHalfArg_twoCircle' (a := -(3 / 2)) (b := 0) (by norm_num) hA₀pos hB hw
     hPd hP0 hH hpos
   have he : (fun t : ℝ => σ.angleOneCone (γ t)) = fun t : ℝ => negHalfArg A₀
-      ((twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t)) (σ.wallOne (γ t))
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t)) (σ.wallOne (γ t))
         (outerCofactor K (-(3 / 2)) (y t) η₁ (σ.cofOne (γ t)))).re - -(3 / 2))
-      (twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t)) (σ.wallOne (γ t))
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t)) (σ.wallOne (γ t))
         (outerCofactor K (-(3 / 2)) (y t) η₁ (σ.cofOne (γ t)))).im := by
     funext t
     rw [angleOneCone, hbr t, hηc t, sub_neg_eq_add]
@@ -464,20 +465,20 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     have h := innerBridge_heron hK hd
     rw [hA₀]
     linear_combination h
-  have hbr : ∀ t, σ.bridgeTwo (γ t) = twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t))
+  have hbr : ∀ t, σ.bridgeTwo (γ t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t))
       (σ.wallTwo (γ t)) (innerCofactor K (e t) η₁ (σ.cofTwo (γ t))) := by
     intro t
     rw [bridgeTwo, innerBridge, twoCircle_swap, hηc t]
-  have hpos : 0 < A₀ + ((twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e 0))
+  have hpos : 0 < A₀ + ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e 0))
       (σ.wallTwo (γ 0)) (innerCofactor K (e 0) η₁ (σ.cofTwo (γ 0)))).re - -(3 / 2)) := by
     rw [← hbr 0, h0]
     exact σ.bridgeTwo_cone_pos hθ hz
   have h := hasDerivAt_halfArg_twoCircle' (a := -(3 / 2)) (b := 3 / 2) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
   have he2 : (fun t : ℝ => σ.angleTwoCone (γ t)) = fun t : ℝ => halfArg A₀
-      ((twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))
         (innerCofactor K (e t) η₁ (σ.cofTwo (γ t)))).re - -(3 / 2))
-      (twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))
         (innerCofactor K (e t) η₁ (σ.cofTwo (γ t)))).im := by
     funext t
     rw [angleTwoCone, hbr t, hηc t, sub_neg_eq_add]

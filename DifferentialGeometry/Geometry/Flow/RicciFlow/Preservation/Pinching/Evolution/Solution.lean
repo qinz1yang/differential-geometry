@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 @[expose] public section
 
@@ -111,10 +112,10 @@ theorem pinch_quotient_evolution_of_solution_sections
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt
         (fun s : Real =>
-          quotField (M := M)
+          DifferentialGeometry.Analysis.Parabolic.quotField (M := M)
             (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
             S.scalar (1 : Real) (2 - epsilon) s x)
-        (quotLap (I := I) (flowG (I := I) S)
+        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) (flowG (I := I) S)
             (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
             S.scalar (1 : Real) (2 - epsilon) (t : Real) x +
           pinchEvolutionRHS (I := I) (flowG (I := I) S)
@@ -845,10 +846,10 @@ theorem pinch_quotient_evolution_of_solution_components
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt
         (fun s : Real =>
-          quotField (M := M)
+          DifferentialGeometry.Analysis.Parabolic.quotField (M := M)
             (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
             S.scalar (1 : Real) (2 - epsilon) s x)
-        (quotLap (I := I) (flowG (I := I) S)
+        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) (flowG (I := I) S)
             (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
             S.scalar (1 : Real) (2 - epsilon) (t : Real) x +
           pinchEvolutionRHS (I := I) (flowG (I := I) S)

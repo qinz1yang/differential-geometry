@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 
 @[expose] public section
 
@@ -153,7 +154,7 @@ local instance actualFibreManifold : IsManifold (𝓡∂ 2) ∞ actualFibre :=
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 theorem actualFibre_disk : Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ actualFibre) := by
-  exact nonempty_diffeomorph_regularSublevel_of_lift
+  exact DifferentialGeometry.Manifold.RegularLevel.nonempty_diffeomorph_regular_sublevel_of_lift
     finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
     diskEmbedding_smoothEmbedding sourceRadialProjection_smooth sourceDiskLift_smooth

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -360,19 +361,19 @@ theorem norm_preFold_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
     abs_of_nonneg (by linarith)]
 
 theorem im_bridgeOne_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.bridgeOne z).im := by
-  rw [bridgeOne, twoCircle_im]
+  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
   have := Real.sqrt_nonneg (σ.cofBridgeOne z)
   have := hz 1
   positivity
 
 theorem im_bridgeZero_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.bridgeZero z).im := by
-  rw [bridgeZero, twoCircle_im]
+  rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
   have := Real.sqrt_nonneg (σ.cofBridgeZero z)
   have := hz 0
   positivity
 
 theorem im_bridgeTwo_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.bridgeTwo z).im := by
-  rw [bridgeTwo, twoCircle_im]
+  rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
   have := Real.sqrt_nonneg (σ.cofBridgeTwo z)
   have := hz 2
   positivity
@@ -876,7 +877,7 @@ theorem re_bridgeOne_pos_of {z : ℂ} (hz : z ∈ σ.domOne) (h : σ.modOne z �
     0 < (σ.bridgeOne z).re := by
   have hA := σ.modThree_pos hz.2.2
   have hB := σ.modOne_pos z
-  rw [bridgeOne, twoCircle_re]
+  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have : 0 < σ.modThree z ^ 2 - σ.modOne z ^ 2 + (3 / 2 - 0) ^ 2 := by
     nlinarith only [h, hA, hB]
   have h2 : (0 : ℝ) < 2 * (3 / 2 - 0) := by norm_num
@@ -887,7 +888,7 @@ theorem re_bridgeZero_neg_of {z : ℂ} (hz : z ∈ σ.domZero) (h : σ.modTwo z 
     (σ.bridgeZero z).re < 0 := by
   have hA := σ.modThree_pos hz.2.2
   have hB := σ.modTwo_pos z
-  rw [bridgeZero, twoCircle_re]
+  rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have : 0 < σ.modThree z ^ 2 - σ.modTwo z ^ 2 + (-(3 / 2) - 0) ^ 2 := by
     nlinarith only [h, hA, hB]
   have h2 : 2 * (-(3 / 2) - 0 : ℝ) < 0 := by norm_num

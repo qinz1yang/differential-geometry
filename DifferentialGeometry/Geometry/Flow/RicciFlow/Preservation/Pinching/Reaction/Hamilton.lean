@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Quotient.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
+public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 @[expose] public section
 
@@ -46,7 +47,7 @@ abbrev PinchEvolutionOn
     (scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q :
       Real -> M -> Real)
     (epsilon : Real) : Prop :=
-  QuotientEvolutionOn (I := I) (D := D) G
+  DifferentialGeometry.Analysis.Parabolic.QuotientEvolutionOn (I := I) (D := D) G
     (traceFreeRicciNormSq scalar ricciNormSq) scalar
     (traceFreeRicciNormSqHeatTerm scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q)
     (scalarHeatTerm ricciNormSq) (1 : Real) (2 - epsilon)
@@ -508,7 +509,7 @@ def pinchDriftTerm
       (G.metric t).inner x
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x)
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t
-          (quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
+          (DifferentialGeometry.Analysis.Parabolic.quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) t) x)
 
 def pinchSquareTerm
@@ -588,11 +589,11 @@ theorem pinchDrift_exp
     exact DifferentialGeometry.Geometry.Curvature.gradientAt_rpow (I := I) G t
       (f := R) (x := x) (-(2 - epsilon)) hscalarDiff hscalar
   have hfield :
-      quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
+      DifferentialGeometry.Analysis.Parabolic.quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
           scalar (1 : Real) (2 - epsilon) t =
         fun y : M => phi y * Rpow y := by
     funext y
-    simp [quotField, phi, R, Rpow]
+    simp [DifferentialGeometry.Analysis.Parabolic.quotField, phi, R, Rpow]
   have hpow3 :
       scalar t x ^ (3 - epsilon) =
         scalar t x * scalar t x ^ (2 - epsilon) := by
@@ -677,7 +678,7 @@ theorem quotient_heat_rhs_eq_pinch_evolution_rhs_of_parts
               (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x) +
                 ((2 : Real) / 3) * scalar t x * gradScalarNormSq t x) +
           gradScalarNormSq t x * ricciNormSq t x) :
-    quotHeatRHS (I := I) G
+    DifferentialGeometry.Analysis.Parabolic.quotHeatRHS (I := I) G
         (traceFreeRicciNormSq scalar ricciNormSq) scalar
         (traceFreeRicciNormSqHeatTerm scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q)
         (scalarHeatTerm ricciNormSq) (1 : Real) (2 - epsilon) t x =
@@ -756,7 +757,7 @@ theorem quotient_heat_rhs_eq_pinch_evolution_rhs
               (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x) +
                 ((2 : Real) / 3) * scalar t x * gradScalarNormSq t x) +
           gradScalarNormSq t x * ricciNormSq t x) :
-    quotHeatRHS (I := I) G
+    DifferentialGeometry.Analysis.Parabolic.quotHeatRHS (I := I) G
         (traceFreeRicciNormSq scalar ricciNormSq) scalar
         (traceFreeRicciNormSqHeatTerm scalar ricciNormSq nablaRicNormSq gradScalarNormSq Q)
         (scalarHeatTerm ricciNormSq) (1 : Real) (2 - epsilon) t x =
@@ -813,9 +814,9 @@ theorem pinch_quotient_evolution_of_coupling_identity
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt
         (fun s : Real =>
-          quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
+          DifferentialGeometry.Analysis.Parabolic.quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) s x)
-        (quotLap (I := I) G (traceFreeRicciNormSq scalar ricciNormSq)
+        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) G (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) (t : Real) x +
           pinchEvolutionRHS (I := I) G scalar ricciNormSq gradScalarNormSq
             coupleSq Q epsilon (t : Real) x)
@@ -904,9 +905,9 @@ theorem pinch_quotient_evolution_of_mixed_term_identity
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt
         (fun s : Real =>
-          quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
+          DifferentialGeometry.Analysis.Parabolic.quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) s x)
-        (quotLap (I := I) G (traceFreeRicciNormSq scalar ricciNormSq)
+        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) G (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) (t : Real) x +
           pinchEvolutionRHS (I := I) G scalar ricciNormSq gradScalarNormSq
             (ricciGradCoupleSq (I := I)
@@ -1012,9 +1013,9 @@ theorem pinch_quotient_evolution_of_tensor_sections
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
       HasDerivWithinAt
         (fun s : Real =>
-          quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
+          DifferentialGeometry.Analysis.Parabolic.quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) s x)
-        (quotLap (I := I) G (traceFreeRicciNormSq scalar ricciNormSq)
+        (DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) G (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) (t : Real) x +
           pinchEvolutionRHS (I := I) G scalar ricciNormSq gradScalarNormSq
             (ricciGradCoupleSq (I := I)

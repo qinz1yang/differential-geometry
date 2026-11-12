@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -64,11 +65,11 @@ theorem hasDerivAt_halfArg_circ {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → �
     {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
     (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
       W u ^ 2 * P u)
-    (hpos : 0 < A z + ((twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
+    (hpos : 0 < A z + ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
     HasDerivAt (fun t => halfArg (A (circ c z t))
-        ((twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t))
           (P (circ c z t))).re - a)
-        (twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t)) (P (circ c z t))).im)
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t)) (P (circ c z t))).im)
       (if W z = 0 then w' * Real.sqrt (P z) / (2 * |b - a| * A z)
         else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
   simp only [hA]
@@ -88,11 +89,11 @@ theorem hasDerivAt_negHalfArg_circ {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ �
     {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
     (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
       W u ^ 2 * P u)
-    (hpos : 0 < A z - ((twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
+    (hpos : 0 < A z - ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
     HasDerivAt (fun t => negHalfArg (A (circ c z t))
-        ((twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t))
           (P (circ c z t))).re - a)
-        (twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t)) (P (circ c z t))).im)
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (circ c z t)) (B (circ c z t)) (W (circ c z t)) (P (circ c z t))).im)
       (if W z = 0 then -(w' * Real.sqrt (P z) / (2 * |b - a| * A z))
         else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
   simp only [hA]
@@ -364,10 +365,10 @@ theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ σ.domOne)
     (by rw [← twoCircle_swap]; exact hpos)
   have e : (fun t => σ.angleOneAtOne (circ σ.vertexOne z t)) = fun t =>
       halfArg (σ.modOne (circ σ.vertexOne z t))
-        ((twoCircle (3 / 2) 0 (σ.modOne (circ σ.vertexOne z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (σ.modOne (circ σ.vertexOne z t))
           (σ.modThree (circ σ.vertexOne z t)) (σ.wallSide 1 (circ σ.vertexOne z t))
           (σ.cofBridgeOne (circ σ.vertexOne z t))).re - 3 / 2)
-        (twoCircle (3 / 2) 0 (σ.modOne (circ σ.vertexOne z t))
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (σ.modOne (circ σ.vertexOne z t))
           (σ.modThree (circ σ.vertexOne z t)) (σ.wallSide 1 (circ σ.vertexOne z t))
           (σ.cofBridgeOne (circ σ.vertexOne z t))).im := by
     funext t
@@ -469,10 +470,10 @@ theorem exists_hasDerivAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ σ.domTwo)
     (by rw [← twoCircle_swap, sub_neg_eq_add]; exact hpos)
   have e : (fun t => σ.angleTwoAtTwo (circ σ.vertexTwo z t)) = fun t =>
       halfArg (σ.modTwo (circ σ.vertexTwo z t))
-        ((twoCircle (-(3 / 2)) (3 / 2) (σ.modTwo (circ σ.vertexTwo z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) (σ.modTwo (circ σ.vertexTwo z t))
           (σ.modOne (circ σ.vertexTwo z t)) (σ.wallSide 2 (circ σ.vertexTwo z t))
           (σ.cofBridgeTwo (circ σ.vertexTwo z t))).re - -(3 / 2))
-        (twoCircle (-(3 / 2)) (3 / 2) (σ.modTwo (circ σ.vertexTwo z t))
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) (σ.modTwo (circ σ.vertexTwo z t))
           (σ.modOne (circ σ.vertexTwo z t)) (σ.wallSide 2 (circ σ.vertexTwo z t))
           (σ.cofBridgeTwo (circ σ.vertexTwo z t))).im := by
     funext t
@@ -514,10 +515,10 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ σ.domZero)
     (by rw [← twoCircle_swap, sub_neg_eq_add]; exact hpos)
   have e : (fun t => σ.angleZeroAtTwo (circ σ.vertexTwo z t)) = fun t =>
       negHalfArg (σ.modTwo (circ σ.vertexTwo z t))
-        ((twoCircle (-(3 / 2)) 0 (σ.modTwo (circ σ.vertexTwo z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 (σ.modTwo (circ σ.vertexTwo z t))
           (σ.modThree (circ σ.vertexTwo z t)) (σ.wallSide 0 (circ σ.vertexTwo z t))
           (σ.cofBridgeZero (circ σ.vertexTwo z t))).re - -(3 / 2))
-        (twoCircle (-(3 / 2)) 0 (σ.modTwo (circ σ.vertexTwo z t))
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 (σ.modTwo (circ σ.vertexTwo z t))
           (σ.modThree (circ σ.vertexTwo z t)) (σ.wallSide 0 (circ σ.vertexTwo z t))
           (σ.cofBridgeZero (circ σ.vertexTwo z t))).im := by
     funext t
@@ -575,9 +576,9 @@ theorem exists_hasDerivAt_angleZeroAtThree {z : ℂ} (hz : z ∈ σ.domZero)
     (by rw [sub_zero]; exact hpos)
   have e : (fun t => σ.angleZeroAtThree (circ 0 z t)) = fun t =>
       negHalfArg (σ.modThree (circ 0 z t))
-        ((twoCircle 0 (-(3 / 2)) (σ.modThree (circ 0 z t)) (σ.modTwo (circ 0 z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) (σ.modThree (circ 0 z t)) (σ.modTwo (circ 0 z t))
           (σ.wallSide 0 (circ 0 z t)) (σ.cofBridgeZero (circ 0 z t))).re - 0)
-        (twoCircle 0 (-(3 / 2)) (σ.modThree (circ 0 z t)) (σ.modTwo (circ 0 z t))
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) (σ.modThree (circ 0 z t)) (σ.modTwo (circ 0 z t))
           (σ.wallSide 0 (circ 0 z t)) (σ.cofBridgeZero (circ 0 z t))).im := by
     funext t
     rw [angleZeroAtThree, bridgeZero, sub_zero]
@@ -625,9 +626,9 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ σ.domOne)
     (by rw [sub_zero]; exact hpos)
   have e : (fun t => σ.angleOneAtThree (circ 0 z t)) = fun t =>
       halfArg (σ.modThree (circ 0 z t))
-        ((twoCircle 0 (3 / 2) (σ.modThree (circ 0 z t)) (σ.modOne (circ 0 z t))
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) (σ.modThree (circ 0 z t)) (σ.modOne (circ 0 z t))
           (σ.wallSide 1 (circ 0 z t)) (σ.cofBridgeOne (circ 0 z t))).re - 0)
-        (twoCircle 0 (3 / 2) (σ.modThree (circ 0 z t)) (σ.modOne (circ 0 z t))
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) (σ.modThree (circ 0 z t)) (σ.modOne (circ 0 z t))
           (σ.wallSide 1 (circ 0 z t)) (σ.cofBridgeOne (circ 0 z t))).im := by
     funext t
     rw [angleOneAtThree, bridgeOne, sub_zero]
@@ -841,11 +842,11 @@ theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.domOne) (hz2 : 
   have hn2 := polar_of_norm_sub (σ.bridgeTwo z) (3 / 2) (by simp) (σ.norm_bridgeTwo hz2).1
   simp only [div_ofNat_re, Complex.re_ofNat] at hn1 hn2
   have hI1 : 0 ≤ (σ.bridgeOne z).im := by
-    rw [bridgeOne, twoCircle_im]
+    rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeOne z)
     positivity
   have hI2 : 0 ≤ (σ.bridgeTwo z).im := by
-    rw [bridgeTwo, twoCircle_im]
+    rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeTwo z)
     positivity
   exact halfArg_le_negHalfArg (σ.modOne_pos z) hpos1 hpos2 hn1 hn2 hI1 hI2 (by linarith)
@@ -864,11 +865,11 @@ theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.domTwo) (hz0 :
   have hn0 := polar_of_norm_sub (σ.bridgeZero z) (-(3 / 2)) (by simp) e0
   simp only [neg_re, div_ofNat_re, Complex.re_ofNat, sub_neg_eq_add] at hn2 hn0
   have hI2 : 0 ≤ (σ.bridgeTwo z).im := by
-    rw [bridgeTwo, twoCircle_im]
+    rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeTwo z)
     positivity
   have hI0 : 0 ≤ (σ.bridgeZero z).im := by
-    rw [bridgeZero, twoCircle_im]
+    rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeZero z)
     positivity
   exact halfArg_le_negHalfArg (σ.modTwo_pos z) hpos2 hpos0 hn2 hn0 hI2 hI0 (by linarith)
@@ -887,11 +888,11 @@ theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.domOne) (h
   have hn0 := polar_of_norm_sub (σ.bridgeZero z) 0 (by simp) e0
   simp only [zero_re, sub_zero] at hn1 hn0
   have hI1 : 0 ≤ (σ.bridgeOne z).im := by
-    rw [bridgeOne, twoCircle_im]
+    rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeOne z)
     positivity
   have hI0 : 0 ≤ (σ.bridgeZero z).im := by
-    rw [bridgeZero, twoCircle_im]
+    rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.cofBridgeZero z)
     positivity
   exact halfArg_le_negHalfArg (σ.modThree_pos hz1.2.2) hpos1 hpos0 hn1 hn0 hI1 hI0 hre

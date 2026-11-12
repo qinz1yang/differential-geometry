@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphLayout
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
 public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -93,7 +94,7 @@ theorem three_halves_lt_re_sphBridgeOne {z : ℂ} (hz : z ∈ σ.triangle)
   have hle : σ.sphModOne z ≤ 3 / 2 := by
     unfold sphModOne compactProfileSlope
     linarith
-  rw [sphBridgeOne, twoCircle_re]
+  rw [sphBridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (0 : ℝ) + (σ.sphModThree z ^ 2 - σ.sphModOne z ^ 2 + (3 / 2 - 0) ^ 2) /
       (2 * (3 / 2 - 0)) = (σ.sphModThree z ^ 2 - σ.sphModOne z ^ 2 + 9 / 4) / 3 := by ring
   rw [e, lt_div_iff₀ (by norm_num)]
@@ -107,7 +108,7 @@ theorem re_sphBridgeZero_lt_sph {z : ℂ} (hz : z ∈ σ.triangle)
   have hle : σ.sphModTwo z ≤ 3 / 2 := by
     unfold sphModTwo compactProfileSlope
     linarith
-  rw [sphBridgeZero, twoCircle_re]
+  rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (0 : ℝ) + (σ.sphModThree z ^ 2 - σ.sphModTwo z ^ 2 + (-(3 / 2) - 0) ^ 2) /
       (2 * (-(3 / 2) - 0)) = -((σ.sphModThree z ^ 2 - σ.sphModTwo z ^ 2 + 9 / 4) / 3) := by
     ring
@@ -118,7 +119,7 @@ theorem re_sphBridgeTwo_mem_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     -(3 / 2) < (σ.sphBridgeTwo z).re ∧ (σ.sphBridgeTwo z).re < 3 / 2 := by
   have hA := sphModOne_mem hs hz
   have hB := sphModTwo_mem hs hz
-  rw [sphBridgeTwo, twoCircle_re]
+  rw [sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (3 / 2 : ℝ) + (σ.sphModOne z ^ 2 - σ.sphModTwo z ^ 2 + (-(3 / 2) - 3 / 2) ^ 2) /
       (2 * (-(3 / 2) - 3 / 2)) = (σ.sphModTwo z ^ 2 - σ.sphModOne z ^ 2) / 6 := by ring
   rw [e]

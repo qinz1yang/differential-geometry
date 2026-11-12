@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -194,10 +195,10 @@ theorem hasDerivAt_halfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → 
     {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
     (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
       W u ^ 2 * P u)
-    (hpos : 0 < A z + ((twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
+    (hpos : 0 < A z + ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
     HasDerivAt (fun t => halfArg (A (γ t))
-        ((twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
-        (twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
       (if W z = 0 then w' * Real.sqrt (P z) / (2 * |b - a| * A z)
         else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
   simp only [hA]
@@ -226,10 +227,10 @@ theorem hasDerivAt_negHalfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ �
     {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
     (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
       W u ^ 2 * P u)
-    (hpos : 0 < A z - ((twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
+    (hpos : 0 < A z - ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
     HasDerivAt (fun t => negHalfArg (A (γ t))
-        ((twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
-        (twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
+        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
+        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
       (if W z = 0 then -(w' * Real.sqrt (P z) / (2 * |b - a| * A z))
         else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
   simp only [hA]

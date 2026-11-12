@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -194,11 +195,11 @@ theorem sphAngleOneAtOne_le_sphAngleTwoAtOne {z : ℂ} (hz1 : z ∈ σ.sphDomOne
     (norm_sphBridgeTwo hs hz2).1
   simp only [div_ofNat_re, Complex.re_ofNat] at hn1 hn2
   have hI1 : 0 ≤ (σ.sphBridgeOne z).im := by
-    rw [sphBridgeOne, twoCircle_im]
+    rw [sphBridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeOne z)
     positivity
   have hI2 : 0 ≤ (σ.sphBridgeTwo z).im := by
-    rw [sphBridgeTwo, twoCircle_im]
+    rw [sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeTwo z)
     positivity
   exact EuclidShape.halfArg_le_negHalfArg (sphModOne_pos hs z) hpos1 hpos2 hn1 hn2 hI1 hI2
@@ -218,11 +219,11 @@ theorem sphAngleTwoAtTwo_le_sphAngleZeroAtTwo {z : ℂ} (hz2 : z ∈ σ.sphDomTw
   have hn0 := EuclidShape.polar_of_norm_sub (σ.sphBridgeZero z) (-(3 / 2)) (by simp) e0
   simp only [neg_re, div_ofNat_re, Complex.re_ofNat, sub_neg_eq_add] at hn2 hn0
   have hI2 : 0 ≤ (σ.sphBridgeTwo z).im := by
-    rw [sphBridgeTwo, twoCircle_im]
+    rw [sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeTwo z)
     positivity
   have hI0 : 0 ≤ (σ.sphBridgeZero z).im := by
-    rw [sphBridgeZero, twoCircle_im]
+    rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeZero z)
     positivity
   exact EuclidShape.halfArg_le_negHalfArg (sphModTwo_pos hs z) hpos2 hpos0 hn2 hn0 hI2 hI0
@@ -242,11 +243,11 @@ theorem sphAngleOneAtThree_le_sphAngleZeroAtThree {z : ℂ} (hz1 : z ∈ σ.sphD
   have hn0 := EuclidShape.polar_of_norm_sub (σ.sphBridgeZero z) 0 (by simp) e0
   simp only [zero_re, sub_zero] at hn1 hn0
   have hI1 : 0 ≤ (σ.sphBridgeOne z).im := by
-    rw [sphBridgeOne, twoCircle_im]
+    rw [sphBridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeOne z)
     positivity
   have hI0 : 0 ≤ (σ.sphBridgeZero z).im := by
-    rw [sphBridgeZero, twoCircle_im]
+    rw [sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
     have := Real.sqrt_nonneg (σ.sphCofBridgeZero z)
     positivity
   exact EuclidShape.halfArg_le_negHalfArg (sphModThree_pos (sphCanon_bounds_one hs hz1).2)

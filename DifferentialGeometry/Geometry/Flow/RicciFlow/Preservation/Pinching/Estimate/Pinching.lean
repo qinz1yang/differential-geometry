@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Estimate.Eigenvalue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Intrinsic
+public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 @[expose] public section
 
@@ -41,7 +42,7 @@ def pinchQuotient
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (epsilon : Real) :
     Real -> M -> Real :=
-  quotField (M := M)
+  DifferentialGeometry.Analysis.Parabolic.quotField (M := M)
     (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
     S.scalar (1 : Real) (2 - epsilon)
 
@@ -63,7 +64,7 @@ theorem pinchDriftTerm_eq_inner_drift
       (G.metric t).inner x
         (pinchDriftVector (I := I) G scalar epsilon t x)
         (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t
-          (quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
+          (DifferentialGeometry.Analysis.Parabolic.quotField (M := M) (traceFreeRicciNormSq scalar ricciNormSq)
             scalar (1 : Real) (2 - epsilon) t) x) := by
   simp [pinchDriftTerm, pinchDriftVector]
 
@@ -73,7 +74,7 @@ theorem pinchEstimateOn_of_pinchQuotient_bound
     {epsilon C : Real} {U : Set Real}
     (hscalar : ∀ t : Real, t ∈ U -> ∀ x : M, 0 < scalar t x)
     (hP : ∀ t : Real, t ∈ U -> ∀ x : M,
-      quotField (M := M) tracefreeRicciNormSq scalar
+      DifferentialGeometry.Analysis.Parabolic.quotField (M := M) tracefreeRicciNormSq scalar
         (1 : Real) (2 - epsilon) t x ≤ C) :
     PinchEstimateOn (M := M) tracefreeRicciNormSq scalar
       (pinchWeight (M := M) scalar epsilon) C U := by
@@ -93,11 +94,11 @@ theorem pinchEstimateOn_of_pinchQuotient_bound
         (scalar t x ^ (2 : Real))⁻¹ := by
     exact Real.rpow_neg hR.le (2 : Real)
   have hquot :
-      quotField (M := M) tracefreeRicciNormSq scalar
+      DifferentialGeometry.Analysis.Parabolic.quotField (M := M) tracefreeRicciNormSq scalar
           (1 : Real) (2 - epsilon) t x *
           scalar t x ^ (-epsilon) =
         tracefreeRicciNormSq t x / scalar t x ^ 2 := by
-    unfold quotField
+    unfold DifferentialGeometry.Analysis.Parabolic.quotField
     rw [Real.rpow_one, mul_assoc, hpow, hneg2]
     simp [div_eq_mul_inv]
   rw [hquot] at hmul
@@ -338,7 +339,7 @@ theorem pinchQuotient_parabolic_nonpos
   have hderiv :
       derivWithin (fun s : Real => pinchQuotient (I := I) S epsilon s x)
           (Set.Icc 0 T) t =
-        quotLap (I := I) (flowG (I := I) S)
+        DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) (flowG (I := I) S)
           (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
           S.scalar (1 : Real) (2 - epsilon) t x +
         pinchEvolutionRHS (I := I) (flowG (I := I) S)
@@ -351,14 +352,14 @@ theorem pinchQuotient_parabolic_nonpos
       DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) (flowG (I := I) S) t
           (pinchDriftVector (I := I) (flowG (I := I) S) S.scalar epsilon t)
           (pinchQuotient (I := I) S epsilon t) x =
-        quotLap (I := I) (flowG (I := I) S)
+        DifferentialGeometry.Analysis.Parabolic.quotLap (I := I) (flowG (I := I) S)
           (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
           S.scalar (1 : Real) (2 - epsilon) t x +
         pinchDriftTerm (I := I) (flowG (I := I) S)
           S.scalar (ricciNorm (I := I) S) epsilon t x := by
     unfold DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift
       DifferentialGeometry.Geometry.Curvature.driftTerm
-      pinchQuotient quotLap
+      pinchQuotient DifferentialGeometry.Analysis.Parabolic.quotLap
     rw [← pinchDriftTerm_eq_inner_drift (I := I) (M := M)
       (flowG (I := I) S) S.scalar (ricciNorm (I := I) S) epsilon t x]
   have hbook :=
@@ -396,7 +397,7 @@ theorem pinchQuotient_initial_continuous
     exact hnorm.sub ((hscalarAt.pow 2).mul continuousAt_const)
   have hpow : ContinuousAt (fun y : M => S.scalar 0 y ^ (-(2 - epsilon))) x :=
     hscalarAt.rpow_const (Or.inl (ne_of_gt (hscalar0 x)))
-  unfold pinchQuotient quotField
+  unfold pinchQuotient DifferentialGeometry.Analysis.Parabolic.quotField
   simp only [Real.rpow_one]
   refine (htf.mul hpow).congr ?_
   exact Filter.Eventually.of_forall fun _ => rfl
@@ -658,7 +659,7 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
   have hquot_cont : ContinuousOn
       (fun p : Real × M => pinchQuotient (I := I) S epsilon p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
-    unfold pinchQuotient quotField
+    unfold pinchQuotient DifferentialGeometry.Analysis.Parabolic.quotField
     simp only [Real.rpow_one]
     refine (htf_cont.mul hpow_cont).congr ?_
     exact fun _ _ => rfl
@@ -697,7 +698,7 @@ theorem pinchQuotient_space_pos
     htf.mul hpow
   convert hprod using 1
   funext y
-  simp [pinchQuotient, quotField, p]
+  simp [pinchQuotient, DifferentialGeometry.Analysis.Parabolic.quotField, p]
 
 omit [Module.Finite ℝ E] in
 theorem pinchQuotient_grad_pos
@@ -763,7 +764,7 @@ theorem pinchQuotient_grad_pos
         pinchQuotient (I := I) S epsilon (t : Real) =
           fun y : M => f y * h y := by
       funext y
-      simp [pinchQuotient, quotField, f, h]
+      simp [pinchQuotient, DifferentialGeometry.Analysis.Parabolic.quotField, f, h]
     funext y
     rw [hfun_eq]
     simpa [f, h] using

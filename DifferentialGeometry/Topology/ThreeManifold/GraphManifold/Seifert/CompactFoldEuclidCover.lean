@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -184,7 +185,7 @@ theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : z ∈ σ.triangle)
   have hA := σ.modThree_mem hz
   have hB := σ.modOne_mem hz
   have hle := σ.modOne_le_of h
-  rw [bridgeOne, twoCircle_re]
+  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (0 : ℝ) + (σ.modThree z ^ 2 - σ.modOne z ^ 2 + (3 / 2 - 0) ^ 2) / (2 * (3 / 2 - 0)) =
       (σ.modThree z ^ 2 - σ.modOne z ^ 2 + 9 / 4) / 3 := by ring
   rw [e, lt_div_iff₀ (by norm_num)]
@@ -195,7 +196,7 @@ theorem re_bridgeZero_lt {z : ℂ} (hz : z ∈ σ.triangle)
   have hA := σ.modThree_mem hz
   have hB := σ.modTwo_mem hz
   have hle := σ.modTwo_le_of h
-  rw [bridgeZero, twoCircle_re]
+  rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (0 : ℝ) + (σ.modThree z ^ 2 - σ.modTwo z ^ 2 + (-(3 / 2) - 0) ^ 2) /
       (2 * (-(3 / 2) - 0)) = -((σ.modThree z ^ 2 - σ.modTwo z ^ 2 + 9 / 4) / 3) := by ring
   rw [e, neg_lt_neg_iff, lt_div_iff₀ (by norm_num)]
@@ -205,7 +206,7 @@ theorem re_bridgeTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     -(3 / 2) < (σ.bridgeTwo z).re ∧ (σ.bridgeTwo z).re < 3 / 2 := by
   have hA := σ.modOne_mem hz
   have hB := σ.modTwo_mem hz
-  rw [bridgeTwo, twoCircle_re]
+  rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have e : (3 / 2 : ℝ) + (σ.modOne z ^ 2 - σ.modTwo z ^ 2 + (-(3 / 2) - 3 / 2) ^ 2) /
       (2 * (-(3 / 2) - 3 / 2)) = (σ.modTwo z ^ 2 - σ.modOne z ^ 2) / 6 := by ring
   rw [e]

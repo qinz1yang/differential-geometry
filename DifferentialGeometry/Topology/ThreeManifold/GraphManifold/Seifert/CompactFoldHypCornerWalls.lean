@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -23,8 +24,8 @@ theorem sq_of_norm_sub {u : ℂ} {c S : ℝ} (hn : ‖u - c‖ = S) :
   ring
 
 theorem im_twoCircle_nonneg {a b A B w P : ℝ} (hw : 0 ≤ w) :
-    0 ≤ (twoCircle a b A B w P).im := by
-  rw [twoCircle_im]
+    0 ≤ (DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w P).im := by
+  rw [DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
   have := Real.sqrt_nonneg P
   have := abs_nonneg (b - a)
   positivity
@@ -251,7 +252,7 @@ theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 < (bridgeOne σ z).re := by
   have hA := modThree_mem h hz
   have hB := modOne_mem h hz
-  rw [bridgeOne, twoCircle_re]
+  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have : 9 / 2 < modThree σ z ^ 2 - modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
   have h2 : (3 / 2 : ℝ) * (2 * (3 / 2 - 0)) <
       modThree σ z ^ 2 - modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
@@ -261,7 +262,7 @@ theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :
 theorem re_bridgeZero_lt {z : ℂ} (hz : ‖z‖ < 1) : (bridgeZero σ z).re < -(3 / 2) := by
   have hA := modThree_mem h hz
   have hB := modTwo_mem h hz
-  rw [bridgeZero, twoCircle_re]
+  rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have h2 : (3 / 2 : ℝ) * 3 < modThree σ z ^ 2 - modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2 := by
     nlinarith
   have e : (modThree σ z ^ 2 - modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2) / (2 * (-(3 / 2) - 0)) =

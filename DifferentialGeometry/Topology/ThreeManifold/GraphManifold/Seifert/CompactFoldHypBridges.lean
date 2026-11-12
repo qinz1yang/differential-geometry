@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -117,13 +118,13 @@ def cofBridgeTwo (z : ℂ) : ℝ :=
     (compactProfileSlope * cofTwo σ z)
 
 def bridgeOne (z : ℂ) : ℂ :=
-  twoCircle 0 (3 / 2) (modThree σ z) (modOne σ z) (σ.wallSide 1 z) (cofBridgeOne σ z)
+  DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) (modThree σ z) (modOne σ z) (σ.wallSide 1 z) (cofBridgeOne σ z)
 
 def bridgeZero (z : ℂ) : ℂ :=
-  twoCircle 0 (-(3 / 2)) (modThree σ z) (modTwo σ z) (σ.wallSide 0 z) (cofBridgeZero σ z)
+  DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) (modThree σ z) (modTwo σ z) (σ.wallSide 0 z) (cofBridgeZero σ z)
 
 def bridgeTwo (z : ℂ) : ℂ :=
-  twoCircle (3 / 2) (-(3 / 2)) (modOne σ z) (modTwo σ z) (sideTwo σ z) (cofBridgeTwo σ z)
+  DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) (modOne σ z) (modTwo σ z) (sideTwo σ z) (cofBridgeTwo σ z)
 
 variable {σ}
 
@@ -323,7 +324,7 @@ theorem im_bridgeTwo_eq_zero {z : ℂ} (hw : sideTwo σ z = 0) : (bridgeTwo σ z
 theorem re_bridgeOne_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < (bridgeOne σ z).re := by
   have hA := modThree_mem h hz
   have hB := modOne_mem h hz
-  rw [bridgeOne, twoCircle_re]
+  rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have : 0 < modThree σ z ^ 2 - modOne σ z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
   have h2 : (0 : ℝ) < 2 * (3 / 2 - 0) := by norm_num
   have := div_pos this h2
@@ -332,7 +333,7 @@ theorem re_bridgeOne_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < (bridgeOne σ z).re 
 theorem re_bridgeZero_neg {z : ℂ} (hz : ‖z‖ < 1) : (bridgeZero σ z).re < 0 := by
   have hA := modThree_mem h hz
   have hB := modTwo_mem h hz
-  rw [bridgeZero, twoCircle_re]
+  rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
   have : 0 < modThree σ z ^ 2 - modTwo σ z ^ 2 + (-(3 / 2) - 0) ^ 2 := by nlinarith
   have h2 : 2 * (-(3 / 2) - 0 : ℝ) < 0 := by norm_num
   have := div_neg_of_pos_of_neg this h2
