@@ -8,8 +8,8 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Analysis.Pinching.Envelope
 
 @[expose] public section
 
@@ -23,6 +23,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open Bundle _root_.DifferentialGeometry.Tensor0SBundle
 open Filter Set
+open DifferentialGeometry.Analysis
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 namespace Perelman
@@ -39,7 +40,7 @@ theorem admissiblePinchingFunction_const {c : Real} (hc : 0 < c) :
     dsimp only
     rw [div_le_div_iff₀ hb' ha']
     nlinarith
-  quotientTendsto := tendsto_const_div_atTop c
+  quotientTendsto := tendsto_const_nhds.div_atTop tendsto_id
 
 theorem AdmissiblePinchingFunction.add_const {Phi : Real → Real} {c : Real}
     (hPhi : AdmissiblePinchingFunction Phi) (hc : 0 ≤ c) :
@@ -66,7 +67,7 @@ theorem AdmissiblePinchingFunction.add_const {Phi : Real → Real} {c : Real}
       funext s
       rw [add_div]
     rw [heq]
-    simpa using hPhi.quotientTendsto.add (tendsto_const_div_atTop c)
+    simpa using hPhi.quotientTendsto.add (tendsto_const_nhds.div_atTop tendsto_id)
 
 theorem eventually_neg_le_div_of_admissiblePinchingFunction {Phi : Real → Real}
     (hPhi : AdmissiblePinchingFunction Phi) {lam scal Q : Nat → Real} {C : Real}
@@ -427,7 +428,7 @@ theorem exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       simpa only [mul_zero, mul_div_assoc] using hlim)
   let C := 2 * K * Real.exp 3
   have hC : 0 ≤ C := by dsimp [C]; positivity
-  refine ⟨fun R => Phi₀ R + C, hPhi₀.add_const hC, ?_⟩
+  refine ⟨fun R => Phi₀ R + C, DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi₀ hC, ?_⟩
   intro a ha R ν h
   have hb := half_neg_le_hamiltonIveyPinchingBound_of_fixedHamiltonIveyRegion ha₀ ha h
   change -ν / 2 ≤ hamiltonIveyPinchingBound K R at hb
@@ -485,7 +486,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOpera
     (fun s _ => hamiltonIveyPinchingBound_nonneg (le_of_lt hK) s)
     (hamiltonIveyPinchingBound_quotient_tendsto (le_of_lt hK))
   have hKexp : (0 : Real) < K * Real.exp 3 := mul_pos hK (Real.exp_pos 3)
-  refine ⟨fun s => Phi0 s + K * Real.exp 3, hPhi0.add_const (le_of_lt hKexp), ?_⟩
+  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi0 (le_of_lt hKexp), ?_⟩
   intro t ht x
   obtain ⟨basis, horth, _⟩ := hprop t ht x
   have hbound := neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
@@ -554,7 +555,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     (fun s _ => hamiltonIveyPinchingBound_nonneg hK.le s)
     (hamiltonIveyPinchingBound_quotient_tendsto hK.le)
   have hKexp : (0 : ℝ) < K * Real.exp 3 := mul_pos hK (Real.exp_pos 3)
-  refine ⟨fun s => Phi0 s + K * Real.exp 3, hPhi0.add_const hKexp.le, ?_⟩
+  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le, ?_⟩
   apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
     S (Ico a b) (fun s => Phi0 s + K * Real.exp 3) hdim).mpr
   intro t ht x
@@ -630,7 +631,7 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis
 
 theorem rescalePinchingFunction_antitone {Φ : ℝ → ℝ} (hΦ : AdmissiblePinchingFunction Φ)
     {A₀ A : ℝ} (hA₀ : 0 < A₀) (hA : A₀ ≤ A) (v : ℝ) :

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Curvature.Convergence.OperatorCone
 
@@ -23,7 +23,7 @@ open scoped Manifold ContDiff _root_.Topology BigOperators
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis
 
 universe u uE uH
 

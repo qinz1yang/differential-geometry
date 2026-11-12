@@ -1,15 +1,14 @@
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -18,13 +17,7 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow
-
-namespace Perelman
-
-theorem tendsto_const_div_atTop (c : Real) :
-    Tendsto (fun s : Real => c / s) atTop (nhds 0) :=
-  tendsto_const_nhds.div_atTop tendsto_id
+namespace DifferentialGeometry.Analysis
 
 private noncomputable def pinchingTailSlope (psi : Real → Real) (s : Real) : Real :=
   sSup ((fun v : Real => psi v / v) '' Set.Ici (max s 1))
@@ -204,7 +197,9 @@ private theorem pinchingEnvelope_quotient_tendsto {psi : Real → Real} (hmono :
     (hlim : Tendsto (fun s : Real => psi s / s) atTop (nhds 0)) :
     Tendsto (fun s : Real => pinchingEnvelope psi s / s) atTop (nhds 0) := by
   have h1 : Tendsto (fun s : Real => pinchingTailSlope psi s + 1 / s) atTop (nhds 0) := by
-    simpa using (pinchingTailSlope_tendsto hmono hnonneg hlim).add (tendsto_const_div_atTop 1)
+    simpa using (pinchingTailSlope_tendsto hmono hnonneg hlim).add
+      (tendsto_const_nhds.div_atTop tendsto_id :
+        Tendsto (fun s : Real => (1 : Real) / s) atTop (nhds 0))
   refine h1.congr' ?_
   filter_upwards [eventually_ge_atTop (1 : Real)] with s hs
   have hspos : (0 : Real) < s := lt_of_lt_of_le zero_lt_one hs
@@ -293,7 +288,9 @@ private theorem unitAverage_quotient_tendsto {f : Real → Real} (hf : Monotone 
       tendsto_atTop_add_const_right atTop 1 tendsto_id
     simpa [Function.comp_def] using hlim.comp hmap
   have hratio : Tendsto (fun s : Real => 1 + 1 / s) atTop (nhds 1) := by
-    simpa using tendsto_const_nhds.add (tendsto_const_div_atTop 1)
+    simpa using (tendsto_const_nhds : Tendsto (fun _ : Real => (1 : Real)) atTop (nhds 1)).add
+      (tendsto_const_nhds.div_atTop tendsto_id :
+        Tendsto (fun s : Real => (1 : Real) / s) atTop (nhds 0))
   have hprod : Tendsto (fun s : Real => f (s + 1) / (s + 1) * (1 + 1 / s)) atTop (nhds 0) := by
     simpa using hshift.mul hratio
   refine squeeze_zero' ?_ ?_ hprod
@@ -391,15 +388,6 @@ private theorem exists_admissiblePinchingFunction_ge_of_monotone {psi : Real →
     have h2 : unitAverage (pinchingEnvelope psi) s ≤
         unitAverage (unitAverage (pinchingEnvelope psi)) s := le_unitAverage haMono s
     linarith
-
-end Perelman
-
-end DifferentialGeometry.RicciFlow
-
-namespace DifferentialGeometry.Analysis
-
-open Filter Set
-open DifferentialGeometry.RicciFlow.Perelman
 
 theorem exists_admissiblePinchingFunction_ge {psi : Real → Real}
     (hmono : MonotoneOn psi (Set.Ici 0)) (hnonneg : ∀ s : Real, 0 ≤ s → 0 ≤ psi s)

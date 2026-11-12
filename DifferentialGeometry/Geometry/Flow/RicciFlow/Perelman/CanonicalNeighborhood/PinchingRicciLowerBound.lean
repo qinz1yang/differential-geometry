@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -13,6 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter
+open DifferentialGeometry.Analysis
 
 theorem exists_forall_rescalePinchingFunction_le_of_tendsto {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop)

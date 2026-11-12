@@ -1,32 +1,12 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.Deriv.Shift
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import Mathlib.Algebra.Order.Field.Pi
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.ContDiff.Bounds
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-public import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Analysis.ODE.Basic
-public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-public import Mathlib.Geometry.Manifold.Riemannian.Basic
-public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-public import Mathlib.MeasureTheory.SpecificCodomains.Pi
-public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -34,15 +14,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open Bundle _root_.DifferentialGeometry.Tensor0SBundle
 open Filter Set
-open scoped Manifold ContDiff _root_.Topology
-
-namespace Perelman
+open scoped Topology
 
 structure AdmissiblePinchingFunction (Phi : Real → Real) : Prop where
   contDiff : ContDiff Real 1 Phi
@@ -143,24 +118,4 @@ theorem exists_forall_rescalePinchingFunction_le {Phi : Real → Real}
   rw [inv_mul_eq_div, div_le_iff₀ hQpos]
   linarith
 
-end Perelman
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
-variable {H : Type*} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-variable [IsManifold I ∞ M]
-variable [SigmaCompactSpace M] [T2Space M]
-
-namespace Perelman
-
-section Rescaling
-
-variable [IsManifold I 1 M]
-
-end Rescaling
-
-end Perelman
-
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis

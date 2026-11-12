@@ -4,15 +4,13 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith.Frontend
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Analysis
-
-open DifferentialGeometry.RicciFlow.Perelman
 
 private theorem rescalePinchingFunction_le_phi_one_mul_max_of_one_le_le
     {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi) {Q C u : ℝ}

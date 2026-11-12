@@ -11,6 +11,7 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -104,6 +105,6 @@ theorem AdmissiblePinchingFunction.two_mul_add {Phi : ℝ → ℝ}
           rw [mul_div_assoc]
         rw [heq]
         simpa using hPhi.quotientTendsto.const_mul 2 }
-  exact h2.add_const (by have := hPhi.pos 0; positivity)
+  exact DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const h2 (by have := hPhi.pos 0; positivity)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

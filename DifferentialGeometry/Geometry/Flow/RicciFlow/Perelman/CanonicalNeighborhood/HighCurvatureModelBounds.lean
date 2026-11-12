@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
+public import DifferentialGeometry.Analysis.Pinching.Envelope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitScalarBound
@@ -22,6 +22,7 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
@@ -280,7 +281,7 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
     (hamiltonIveyPinchingBound_quotient_tendsto hKpos.le)
   have hKexp : 0 < K * Real.exp 3 := mul_pos hKpos (Real.exp_pos 3)
   let Phi : ℝ → ℝ := fun s => Phi0 s + K * Real.exp 3
-  have hPhi : AdmissiblePinchingFunction Phi := hPhi0.add_const hKexp.le
+  have hPhi : AdmissiblePinchingFunction Phi := DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le
   let A : ℝ := 2 / T
   have hA : 0 < A := by dsimp only [A]; exact div_pos (by norm_num) hT
   let Phi' : ℝ → ℝ := rescalePinchingFunction A Phi

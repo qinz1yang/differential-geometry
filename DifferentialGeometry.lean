@@ -730,7 +730,6 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
 public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
@@ -3910,6 +3909,8 @@ public import DifferentialGeometry.Analysis.ParameterSelection.SlowRadius
 public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
 public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
 public import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Analysis.Pinching.Envelope
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
 public import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
@@ -21643,7 +21644,6 @@ public import DifferentialGeometry.Geometry.Neck.Orientation
 public import DifferentialGeometry.Geometry.Neck.Oscillation
 public import DifferentialGeometry.Geometry.Neck.OverlapBand
 public import DifferentialGeometry.Geometry.Neck.OverlapOrientation
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
 public import DifferentialGeometry.Geometry.Neck.PointedNormalizedDetection
 public import DifferentialGeometry.Geometry.Neck.PointwiseChart
 public import DifferentialGeometry.Geometry.Neck.PointwiseMetric
