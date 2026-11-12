@@ -2,11 +2,14 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineGeodesicHessian
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SquaredDistanceCoordinate
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
+public import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.Analysis.Convex.Integral
@@ -29,13 +32,104 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter Metric WithLp
+open Bundle Set Filter _root_.Metric WithLp
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.ExactSplitting
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+section
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  {r : ℕ∞} {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
+
+theorem exists_contDiffOn_inner_fst_chart
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (v : F) (x₀ : M) :
+    ∃ U : Set E, IsOpen U ∧ extChartAt I x₀ x₀ ∈ U ∧ U ⊆ (extChartAt I x₀).target ∧
+      ContDiffOn ℝ 2 (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v) U := by
+  obtain ⟨U₀, hU₀o, hmem, hsub, hQ⟩ := FiniteSoul.exists_contDiffOn_sq_dist_chart g hr hnorm x₀
+  set κ := extChartAt I x₀ with hκ
+  set u₀ : F := (e x₀).fst with hu₀
+  set y₀ : Y := (e x₀).snd with hy₀
+  have hex₀ : toLp 2 (u₀, y₀) = e x₀ := by
+    apply (WithLp.equiv 2 _).injective
+    rfl
+  set aP : ℝ → M := fun s => e.symm (toLp 2 (u₀ + s • v, y₀)) with haP
+  set aM : ℝ → M := fun s => e.symm (toLp 2 (u₀ - s • v, y₀)) with haM
+  have haP0 : aP 0 = x₀ := by simp [haP, hex₀]
+  have haM0 : aM 0 = x₀ := by simp [haM, hex₀]
+  have hcP : Continuous aP := e.symm.continuous.comp
+    ((WithLp.prod_continuous_toLp 2 F Y).comp
+      ((continuous_const.add (continuous_id.smul continuous_const)).prodMk continuous_const))
+  have hcM : Continuous aM := e.symm.continuous.comp
+    ((WithLp.prod_continuous_toLp 2 F Y).comp
+      ((continuous_const.sub (continuous_id.smul continuous_const)).prodMk continuous_const))
+  have hgood : ∀ a : ℝ → M, Continuous a → a 0 = x₀ →
+      ∀ᶠ s in 𝓝 (0 : ℝ), a s ∈ κ.source ∧ ((κ x₀, κ (a s)) : E × E) ∈ U₀ := by
+    intro a ha ha0
+    have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), a s ∈ κ.source :=
+      (ha.tendsto 0).eventually (by rw [ha0]; exact extChartAt_source_mem_nhds x₀)
+    have h2 : Tendsto (fun s => ((κ x₀, κ (a s)) : E × E)) (𝓝 0) (𝓝 (κ x₀, κ x₀)) := by
+      refine tendsto_const_nhds.prodMk_nhds ?_
+      have hκc : ContinuousAt κ (a 0) := by rw [ha0]; exact continuousAt_extChartAt x₀
+      have := hκc.tendsto.comp (ha.tendsto 0)
+      rwa [ha0] at this
+    exact h1.and (h2.eventually (hU₀o.mem_nhds hmem))
+  obtain ⟨s, ⟨⟨hPs, hPU⟩, hMs, hMU⟩, hs0⟩ :=
+    (((hgood aP hcP haP0).and (hgood aM hcM haM0)).filter_mono nhdsWithin_le_nhds).and
+      (self_mem_nhdsWithin (s := {(0 : ℝ)}ᶜ) (a := 0)) |>.exists
+  have hs : s ≠ 0 := hs0
+  set Q : E × E → ℝ := fun z => dist (κ.symm z.1) (κ.symm z.2) ^ 2 with hQdef
+  set U : Set E := {y | ((y, κ (aP s)) : E × E) ∈ U₀} ∩ {y | ((y, κ (aM s)) : E × E) ∈ U₀}
+    with hUdef
+  have hUo : IsOpen U :=
+    (hU₀o.preimage (continuous_id.prodMk continuous_const)).inter
+      (hU₀o.preimage (continuous_id.prodMk continuous_const))
+  refine ⟨U, hUo, ⟨hPU, hMU⟩, fun y hy => (hsub hy.1).1, ?_⟩
+  have hQP : ContDiffOn ℝ 2 (fun y => Q (y, κ (aP s))) U :=
+    hQ.comp (contDiffOn_id.prodMk contDiffOn_const) (fun y hy => hy.1)
+  have hQM : ContDiffOn ℝ 2 (fun y => Q (y, κ (aM s))) U :=
+    hQ.comp (contDiffOn_id.prodMk contDiffOn_const) (fun y hy => hy.2)
+  have hrhs : ContDiffOn ℝ 2
+      (fun y => inner ℝ u₀ v + (Q (y, κ (aM s)) - Q (y, κ (aP s))) / (4 * s)) U :=
+    contDiffOn_const.add ((hQM.sub hQP).div_const _)
+  refine hrhs.congr fun y _ => ?_
+  have hid := DifferentialGeometry.MetricGeometry.inner_fst_sub_eq_sq_dist_sub e (κ.symm y) u₀ y₀ v hs
+  rw [inner_sub_left] at hid
+  have hP : κ.symm (κ (aP s)) = aP s := κ.left_inv hPs
+  have hM : κ.symm (κ (aM s)) = aM s := κ.left_inv hMs
+  simp only [hQdef, hP, hM]
+  change inner ℝ (e (κ.symm y)).fst v =
+    inner ℝ u₀ v + (dist (κ.symm y) (aM s) ^ 2 - dist (κ.symm y) (aP s) ^ 2) / (4 * s)
+  rw [← hid]
+  ring
+
+theorem contMDiff_inner_fst
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (v : F) :
+    ContMDiff I 𝓘(ℝ, ℝ) 2 (fun x => inner ℝ (e x).fst v) := by
+  intro x₀
+  obtain ⟨U, hUo, hx₀U, -, hU⟩ := exists_contDiffOn_inner_fst_chart g hr hnorm e v x₀
+  have h1 : ContMDiffAt I 𝓘(ℝ, ℝ) 2
+      ((fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v) ∘ extChartAt I x₀) x₀ :=
+    ((hU.contDiffAt (hUo.mem_nhds hx₀U)).contMDiffAt).comp x₀ (contMDiffAt_extChartAt)
+  refine h1.congr_of_eventuallyEq ?_
+  filter_upwards [extChartAt_source_mem_nhds (I := I) x₀] with x hx
+  simp only [Function.comp_apply, (extChartAt I x₀).left_inv hx]
+
+end
+
+section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -44,7 +138,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞} {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
 
-local instance splittingDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
+private local instance splittingDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 theorem exists_affine_inner_fst_geodesicFlow
@@ -266,5 +360,106 @@ theorem contMDiff_splitting_fst [FiniteDimensional ℝ F]
   rw [hsum]
   exact contMDiff_finsetSum fun i _ =>
     (contMDiff_inner_splitting_fst g hr hnorm e (b i)).smul contMDiff_const
+
+end
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+  {r : ℕ∞} {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MetricSpace Y]
+
+omit [FiniteDimensional ℝ E] [InnerProductSpace ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M] in
+theorem splitting_line_zero (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) (u : F) :
+    e.symm (toLp 2 ((e x).fst + (0 : ℝ) • u, (e x).snd)) = x := by
+  have h : toLp 2 ((e x).fst, (e x).snd) = e x := by
+    apply (WithLp.equiv 2 _).injective
+    rfl
+  rw [zero_smul, add_zero, h, e.symm_apply_apply]
+
+omit [FiniteDimensional ℝ E] [InnerProductSpace ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M] in
+theorem dist_splitting_line (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) {u : F} (hu : ‖u‖ = 1)
+    (s s' : ℝ) :
+    dist (e.symm (toLp 2 ((e x).fst + s • u, (e x).snd)))
+      (e.symm (toLp 2 ((e x).fst + s' • u, (e x).snd))) = |s - s'| := by
+  rw [e.symm.dist_eq]
+  have h := (WithLp.isometry_prodMk_right (E := F) (e x).snd).dist_eq
+    ((e x).fst + s • u) ((e x).fst + s' • u)
+  rw [h, dist_eq_norm, add_sub_add_left_eq_sub, ← sub_smul, norm_smul, hu, mul_one,
+    Real.norm_eq_abs]
+
+omit [CompleteSpace M] in
+theorem exists_unit_line_expMap [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) {u : F} (hu : ‖u‖ = 1) (L : ℝ) :
+    ∃ w : E, g.inner x w w = 1 ∧ ∀ s ∈ Icc 0 L,
+      g.expMap (⟨x, s • w⟩ : TangentBundle I M) =
+        e.symm (toLp 2 ((e x).fst + s • u, (e x).snd)) := by
+  set c : ℝ → M := fun s => e.symm (toLp 2 ((e x).fst + s • u, (e x).snd)) with hc
+  have hseg : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc 0 L, dist (c s) (c t) = |s - t| :=
+    fun s _ t _ => dist_splitting_line e x hu s t
+  obtain ⟨w, hw, hexp⟩ := g.exists_expMap_eq_of_segment hr hnorm hseg
+  have hc0 : c 0 = x := splitting_line_zero e x u
+  refine ⟨w, ?_, fun s hs => ?_⟩
+  · rw [← hc0]; exact hw
+  · have h := (hexp s hs).2
+    rw [hc0] at h
+    exact h.symm
+
+theorem mvfderiv_splitting_fst_of_line [FiniteDimensional ℝ F]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (x : M) {u : F} {L : ℝ} (hL : 0 < L) {w : E}
+    (hw : ∀ s ∈ Icc 0 L, g.expMap (⟨x, s • w⟩ : TangentBundle I M) =
+      e.symm (toLp 2 ((e x).fst + s • u, (e x).snd))) :
+    mvfderiv I (fun x => (e x).fst) x w = u := by
+  have hr1 : 1 ≤ r := one_le_two.trans hr
+  have hD : ∀ s : ℝ, ((⟨x, w⟩ : TangentBundle I M), s) ∈ g.geodesicFlowDomain := by
+    rw [g.geodesicFlowDomain_eq_univ hr hnorm]
+    exact fun _ => mem_univ _
+  have hγ := g.hasMFDerivAt_geodesicFlow_proj hr1 (hD 0)
+  rw [g.geodesicFlow_zero hr1] at hγ
+  have h0 : (g.geodesicFlow (⟨x, w⟩ : TangentBundle I M) 0).proj = x := by
+    rw [g.geodesicFlow_zero hr1]
+  have htd : MDifferentiableAt I 𝓘(ℝ, F) (fun x => (e x).fst)
+      (g.geodesicFlow (⟨x, w⟩ : TangentBundle I M) 0).proj := by
+    rw [h0]
+    exact ((contMDiff_splitting_fst g hr hnorm e) x).mdifferentiableAt (by simp)
+  have hder0 := TauCeti.Manifold.hasDerivAt_comp_curve htd hγ
+  have hder : HasDerivAt ((fun x => (e x).fst) ∘
+      (fun s => (g.geodesicFlow (⟨x, w⟩ : TangentBundle I M) s).proj))
+      (mvfderiv I (fun x => (e x).fst) x w) 0 := by
+    rw [h0] at hder0
+    exact hder0
+  have heq : ∀ s ∈ Icc 0 L, ((fun x => (e x).fst) ∘
+      (fun s => (g.geodesicFlow (⟨x, w⟩ : TangentBundle I M) s).proj)) s =
+        (e x).fst + s • u := by
+    intro s hs
+    have h1 := (g.expMap_smul_eq_proj_geodesicFlow hr1 x w s (hD s)).symm
+    simp only [Function.comp_apply]
+    rw [h1]
+    erw [hw s hs, e.apply_symm_apply]
+    rfl
+  have hwithin : HasDerivWithinAt ((fun x => (e x).fst) ∘
+      (fun s => (g.geodesicFlow (⟨x, w⟩ : TangentBundle I M) s).proj)) u (Ici 0) 0 := by
+    have h1 : HasDerivWithinAt (fun s : ℝ => (e x).fst + s • u) u (Ici 0) 0 := by
+      have := (((hasDerivAt_id (0 : ℝ)).smul_const u).const_add (e x).fst).hasDerivWithinAt
+        (s := Ici 0)
+      simpa using this
+    refine h1.congr_of_eventuallyEq ?_ (heq 0 ⟨le_rfl, hL.le⟩)
+    filter_upwards [Ico_mem_nhdsGE hL] with s hs using heq s ⟨hs.1, hs.2.le⟩
+  exact (uniqueDiffWithinAt_Ici 0).eq_deriv _ hder.hasDerivWithinAt hwithin
+
+end
 
 end DifferentialGeometry.Geometry.ExactSplitting

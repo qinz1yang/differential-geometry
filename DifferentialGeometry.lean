@@ -6458,7 +6458,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurv
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Applications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirectionsApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateLines
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateRegularity
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvatureApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitProductMetric
@@ -6476,7 +6475,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitti
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRowApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SquaredDistanceCoordinate
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelProductMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplitting
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplittingApplications
@@ -20934,6 +20932,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingCoordinateRegularity
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
 public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
