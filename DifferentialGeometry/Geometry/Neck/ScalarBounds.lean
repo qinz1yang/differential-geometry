@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
 public import DifferentialGeometry.Topology.MetricSpace.MetricSeparatedSubsequence
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckEscapingContradiction
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarSubsequence
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.MetricSpace.PointSelection
 
@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -33,6 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun q : N => TangentSpace I q)]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
+
+namespace RicciFlow.Perelman.KappaSolutions
 
 theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
@@ -114,6 +116,7 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
   rintro _ ⟨n, rfl⟩
   exact hbound n
 
+
 theorem not_tendsto_scalar_spatialNeck_centers
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
@@ -123,6 +126,12 @@ theorem not_tendsto_scalar_spatialNeck_centers
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     ¬ Tendsto (fun i => metricScalarAt (I := I) h (centers i)) atTop atTop := by
   exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
+
+end RicciFlow.Perelman.KappaSolutions
+
+namespace Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem bddAbove_scalar_spatialNeck_centers_of_nonnegative
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
@@ -143,6 +152,10 @@ theorem bddAbove_scalar_spatialNeck_centers_of_nonnegative
   exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     (fun n => W (idx n)) hEnorm hsmall hsec hdiverges
 
+end Geometry.Neck
+
+namespace RicciFlow.Perelman.KappaSolutions
+
 theorem bddAbove_scalar_spatialNeck_centers
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}
     {centers : ℕ → N} {epsilon : ℝ}
@@ -151,6 +164,8 @@ theorem bddAbove_scalar_spatialNeck_centers
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) h) :
     BddAbove (range (fun i => metricScalarAt (I := I) h (centers i))) := by
-  exact bddAbove_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
+  exact DifferentialGeometry.Geometry.Neck.bddAbove_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry

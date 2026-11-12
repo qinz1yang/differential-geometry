@@ -16379,8 +16379,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothSmallBallBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckEscapingContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckHighCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SplitSurfaceAncientGeometry
@@ -21629,6 +21627,7 @@ public import DifferentialGeometry.Geometry.Neck.RetainedVolume
 public import DifferentialGeometry.Geometry.Neck.RicciActionExpression
 public import DifferentialGeometry.Geometry.Neck.RicciRayleigh
 public import DifferentialGeometry.Geometry.Neck.Scalar
+public import DifferentialGeometry.Geometry.Neck.ScalarBounds
 public import DifferentialGeometry.Geometry.Neck.ScalarControl
 public import DifferentialGeometry.Geometry.Neck.ScalarCutCore
 public import DifferentialGeometry.Geometry.Neck.ScalarCutReindex
@@ -21687,6 +21686,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckPositiveTopology
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckReflection
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarSubsequence
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
