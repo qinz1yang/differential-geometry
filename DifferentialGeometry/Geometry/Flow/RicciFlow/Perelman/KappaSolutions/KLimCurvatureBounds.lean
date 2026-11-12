@@ -43,8 +43,10 @@ theorem pointedFlow_rmNormLeScalar_of_nonnegativeOperator
         (I := I) (F.S.base.metric t) x⟩ 0 := by
     intro n c v w
     have h := hop t ht x n c v w
-    simpa [algebraicCurvatureOperatorQuadraticEval,
-      algebraicCurvatureIdentityQuadraticEval, tensor04StandardAt] using h
+    simpa only [curvatureOperatorLowerBoundAt,
+      algebraicCurvatureOperatorQuadraticEval,
+      algebraicCurvatureIdentityQuadraticEval, tensor04StandardAt,
+      zero_mul, add_zero] using h
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
   simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,

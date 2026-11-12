@@ -518,7 +518,7 @@ theorem cc_pair_split
         (covGrad (I := I) (M := M) q 0 0 X).toFun B.toFun -
       tensorL2Inner (I := I) (M := M) q 0 0 X.toFun D.toFun
   rw [← hB]
-  linarith
+  linarith only [hgreen]
 
 theorem cc_principal_pair
     (q h : SmoothRiemannianMetric I M)
@@ -632,7 +632,7 @@ theorem cc_principal_pair
     exact tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
       (I := I) (M := M) q 0 U B
   rw [hgreen, neg_neg] at hneg
-  simpa only [A, B] using hneg
+  exact hneg
 
 theorem cc_comm_pair (q h : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ U : SmoothCcTensor q 0 0,
@@ -703,7 +703,7 @@ theorem cc_comm_pair (q h : SmoothRiemannianMetric I M) (n : ℕ) :
       cc_pair_split (I := I) (M := M) q h
         (oneMinusConnLapSmoothIter (I := I) q 0 0 n U) U
   have hid : P + Htop = -(G - Htop) - D := by
-    linarith
+    linarith only [hsplit]
   change |P + Htop| ≤ (Ct + Cd) * J
   rw [hid]
   calc
@@ -775,7 +775,7 @@ theorem cc_energy_diss
   have hsum : P + Htop ≤ C * J :=
     le_trans (le_abs_self (P + Htop)) hcomm
   change P ≤ (δ / (1 - δ)) * ‖SmoothCcTensor.toL2 A‖ ^ 2 + C * J
-  linarith
+  linarith only [hsum, hlast]
 
 noncomputable def connTraceCoeff
     (q h : SmoothRiemannianMetric I M) : SmoothCcTensor q 1 0 :=
@@ -908,9 +908,9 @@ theorem traceCast_apply
                 W.toSection x)
               (unitZeroSec (I := I) (M := M) x)))
         (fun i => Fin.elim0 i) := by
-  rw [operatorFieldApplication_toSection, traceCast,
-    SmoothCcTensor.retag_toSection, cometricDoubleTraceField_toSection]
-  rfl
+  simp only [operatorFieldApplication_toSection, traceCast,
+    SmoothCcTensor.retag_toSection, cometricDoubleTraceField_toSection,
+    ContinuousLinearMap.comp_apply]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -935,19 +935,7 @@ theorem scalarTrace_apply
                 W.toSection x)
               (unitZeroSec (I := I) (M := M) x)))
           (fun i => Fin.elim0 i) := by
-  rw [scalarTraceCoeff, operatorFieldApplication_sub_left]
-  have h_sec :
-      (operatorFieldApply (I := I) (M := M) q 2 0 (traceCast (I := I) q h) W -
-          operatorFieldApply (I := I) (M := M) q 2 0
-            (cometricDoubleTraceField (I := I) q 0) W).toSection x =
-        (operatorFieldApply (I := I) (M := M) q 2 0 (traceCast (I := I) q h) W).toSection x -
-          (operatorFieldApply (I := I) (M := M) q 2 0
-            (cometricDoubleTraceField (I := I) q 0) W).toSection x := rfl
-  rw [h_sec]
-  rw [sub_apply, Tensor0SSpace.toModel_sub,
-    sub_apply]
-  rw [traceCast_apply (I := I) (M := M) q h W x]
-  rw [operatorFieldApplication_toSection, cometricDoubleTraceField_toSection]
+  simp only [scalarTraceCoeff, operatorFieldApplication_sub_left]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -969,10 +957,10 @@ theorem connTrace_apply
                   W.toSection x)
                 (unitZeroSec (I := I) (M := M) x))))
         (fun i => Fin.elim0 i) := by
-  rw [connTraceCoeff, operatorFieldApplication_toSection, operatorFieldComposition_toSection, traceCast,
+  simp only [connTraceCoeff, operatorFieldApplication_toSection,
+    operatorFieldComposition_toSection, traceCast,
     SmoothCcTensor.retag_toSection, cometricDoubleTraceField_toSection,
-    connectionDifferenceSection_toSection]
-  rfl
+    connectionDifferenceSection_toSection, ContinuousLinearMap.comp_apply]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1003,22 +991,8 @@ theorem scalarLapDiff_apply
                   (iteratedCovGrad (I := I) q 0 0 1 U).toSection x)
                 (unitZeroSec (I := I) (M := M) x))))
           (fun i => Fin.elim0 i) := by
-  rw [scalarLapDiffCc]
-  have h_sec :
-      (operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
-            (iteratedCovGrad (I := I) q 0 0 2 U) -
-          operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
-            (iteratedCovGrad (I := I) q 0 0 1 U)).toSection x =
-        (operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
-            (iteratedCovGrad (I := I) q 0 0 2 U)).toSection x -
-          (operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
-            (iteratedCovGrad (I := I) q 0 0 1 U)).toSection x := rfl
-  rw [h_sec, sub_apply, Tensor0SSpace.toModel_sub,
-    sub_apply]
-  rw [scalarTrace_apply (I := I) (M := M) q h
-      (iteratedCovGrad (I := I) q 0 0 2 U) x,
-    connTrace_apply (I := I) (M := M) q h
-      (iteratedCovGrad (I := I) q 0 0 1 U) x]
+  simp only [scalarLapDiffCc]
+  rfl
 
 end DifferentialGeometry.Analysis.Spectral
 
