@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Norm
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
@@ -1338,7 +1339,8 @@ theorem normalPantsSeamNeg (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillingC
       (unitOf (normalTubeTranslation v y).1, (normalTubeTranslation v y).2) =
         (circleI ^ 2, 1) * linearTorusMap A (unitOf y.1, y.2) := by
     change linearTorusMap A (unitOf ((v.1 : ℂ) * y.1), v.2 * y.2) = _
-    rw [unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
+    rw [show unitOf ((v.1 : ℂ) * y.1) = unitOf (v.1 : ℂ) * unitOf y.1 from
+      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
     change linearTorusMap A (v * (unitOf y.1, y.2)) = _
     rw [normalLinearTorusMap_mul_point, normalPantsTubeNegation_image]
   dsimp only [v] at ht
@@ -2144,7 +2146,9 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
   have hy0 : y.1 ≠ 0 := norm_pos_iff.mp (lt_trans zero_lt_one hy.1)
   have hunit : unitOf z = unitOf y.1 * y.2 ^ (-a) := by
     change unitOf (y.1 * ((y.2 ^ (-a) : Circle) : ℂ)) = _
-    rw [unitOf_mul hy0 (Circle.coe_ne_zero _), unitOf_circle]
+    rw [show unitOf (y.1 * ((y.2 ^ (-a) : Circle) : ℂ)) =
+        unitOf y.1 * unitOf ((y.2 ^ (-a) : Circle) : ℂ) from
+      Complex.unitOf_mul hy0 (Circle.coe_ne_zero _), unitOf_circle]
   have hs : s =
       ((((7 - r) / 2 : ℝ) : ℂ) * (((unitOf z)⁻¹ : Circle) : ℂ),
         unitOf y.1 ^ (-q) * y.2 ^ b) := by

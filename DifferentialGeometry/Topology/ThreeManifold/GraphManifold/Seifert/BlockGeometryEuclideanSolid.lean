@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
@@ -2064,7 +2065,8 @@ theorem solidPantsSeamNeg (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d.k)
       (unitOf (normalTubeTranslation v y).1, (normalTubeTranslation v y).2) =
         (circleI ^ 2, 1) * linearTorusMap A (unitOf y.1, y.2) := by
     change linearTorusMap A (unitOf ((v.1 : ℂ) * y.1), v.2 * y.2) = _
-    rw [unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
+    rw [show unitOf ((v.1 : ℂ) * y.1) = unitOf (v.1 : ℂ) * unitOf y.1 from
+      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
     change linearTorusMap A (v * (unitOf y.1, y.2)) = _
     rw [normalLinearTorusMap_mul_point, normalPantsTubeNegation_image]
   have hjlt : j.val < 3 := hk ▸ j.isLt

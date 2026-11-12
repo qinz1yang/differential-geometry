@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
 @[expose] public section
 
@@ -49,5 +50,23 @@ theorem isLocalDiffeomorphAt_of_invariant
     (hf : IsLocalDiffeomorphAt I K ∞ f (T x)) : IsLocalDiffeomorphAt I K ∞ f x := by
   have h := hT.comp K P hf
   rwa [show f ∘ T = f from funext hfT] at h
+
+end DifferentialGeometry.Topology.Manifold
+
+namespace DifferentialGeometry.Topology.Manifold
+
+theorem bijective_mfderiv_of_comp {E H M F G N E' H' M' : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+    [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
+    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+    {K : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
+    {f : M → N} {g : N → M'} {x : M} (hg : MDifferentiableAt J K g (f x))
+    (hf : MDifferentiableAt I J f x) (hgb : Bijective (mfderiv J K g (f x)))
+    (hb : Bijective (mfderiv I K (g ∘ f) x)) : Bijective (mfderiv I J f x) := by
+  rw [mfderiv_comp x hg hf, ContinuousLinearMap.coe_comp] at hb
+  refine ⟨hb.injective.of_comp, fun y => ?_⟩
+  obtain ⟨v, hv⟩ := hb.surjective (mfderiv J K g (f x) y)
+  exact ⟨v, hgb.injective hv⟩
 
 end DifferentialGeometry.Topology.Manifold

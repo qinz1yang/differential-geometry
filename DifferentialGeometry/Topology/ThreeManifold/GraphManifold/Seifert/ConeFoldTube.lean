@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 public import DifferentialGeometry.Analysis.Complex.LocalPower
@@ -301,8 +302,11 @@ theorem tubeOf_fst_ne_zero {w : ℂ} (hw : w ≠ 0) (s : ℝ) : (c.tubeOf.{u} w 
 
 theorem unitOf_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
     unitOf (c.tubeOf.{u} w s).1.down = unitOf w * Circle.exp (2 * Real.pi * c.a * s) := by
-  rw [tubeOf_fst_down, unitOf_mul (mul_ne_zero three_ne_zero hw) (Circle.coe_ne_zero _),
-    unitOf_mul three_ne_zero hw, unitOf_three, one_mul, unitOf_circle]
+  rw [tubeOf_fst_down, show unitOf (3 * w * (Circle.exp (2 * Real.pi * c.a * s) : ℂ)) =
+        unitOf (3 * w) * unitOf (Circle.exp (2 * Real.pi * c.a * s) : ℂ) from
+      Complex.unitOf_mul (mul_ne_zero three_ne_zero hw) (Circle.coe_ne_zero _),
+    show unitOf (3 * w) = unitOf (3 : ℂ) * unitOf w from
+      Complex.unitOf_mul three_ne_zero hw, unitOf_three, one_mul, unitOf_circle]
 
 theorem coneChart_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
     c.coneChart (c.tubeOf.{u} w s) =

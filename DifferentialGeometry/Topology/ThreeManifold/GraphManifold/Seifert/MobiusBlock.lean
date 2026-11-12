@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
@@ -468,7 +469,7 @@ theorem mfderiv_pantsSection_bijective {y : PlaneLift.{u} × Circle} (hy : pants
 theorem mfderiv_mobiusPantsFold_bijective (x : productSet.{u} 3) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) mobiusPantsFold x) := by
   have hy := pantsGood_of_mem_productSet x
-  refine ConeFilling.bijective_mfderiv_of_comp (g := Subtype.val) (K := 𝓡 3)
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := 𝓡 3)
     (mobiusBundleAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (contMDiff_mobiusPantsFold.mdifferentiableAt (by simp))
     (mobiusBundleAtlas.mfderiv_subtypeVal_bijective _) ?_

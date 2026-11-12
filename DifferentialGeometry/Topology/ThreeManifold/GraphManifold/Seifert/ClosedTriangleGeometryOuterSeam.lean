@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -280,8 +281,14 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
   have hu : unitOf ((Circle.exp (Real.pi / P) : ℂ) * η *
       (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) =
       Circle.exp (Real.pi / P) * unitOf η * Circle.exp (2 * Real.pi * (a * s)) := by
-    rw [unitOf_mul (mul_ne_zero (Circle.coe_ne_zero _) hη) (Circle.coe_ne_zero _),
-      unitOf_mul (Circle.coe_ne_zero _) hη, unitOf_circle, unitOf_circle]
+    rw [show unitOf (((Circle.exp (Real.pi / P) : ℂ) * η) *
+        (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) =
+        unitOf ((Circle.exp (Real.pi / P) : ℂ) * η) *
+          unitOf (Circle.exp (2 * Real.pi * (a * s)) : ℂ) from
+      Complex.unitOf_mul (mul_ne_zero (Circle.coe_ne_zero _) hη) (Circle.coe_ne_zero _),
+    show unitOf ((Circle.exp (Real.pi / P) : ℂ) * η) =
+        unitOf (Circle.exp (Real.pi / P) : ℂ) * unitOf η from
+      Complex.unitOf_mul (Circle.coe_ne_zero _) hη, unitOf_circle, unitOf_circle]
   have hnorm : ‖(Circle.exp (Real.pi / P) : ℂ) * η *
       (Circle.exp (2 * Real.pi * (a * s)) : ℂ)‖ = ‖η‖ := by
     rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]

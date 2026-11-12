@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
@@ -1311,7 +1312,7 @@ theorem mfderiv_kleinSpherePoint_bijective (x₀ : E3) :
     change kleinChartAt x₀ (lensPair (kleinPoint (x 0) (x 1) (kleinSqueeze (x 2)) : E4)) = x
     rw [kleinChartAt_kleinPoint x₀ hx0 hx1, kleinStretch_kleinSqueeze]
     exact euclidean3_ext' (by simp) (by simp) (by simp)
-  exact bijective_mfderiv_of_leftInverse
+  exact DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse
     ((contMDiff_kleinSpherePoint x₀).mdifferentiableAt (by simp)) hg hgf rfl
 
 theorem isLocalDiffeomorph_kleinSpherePoint :

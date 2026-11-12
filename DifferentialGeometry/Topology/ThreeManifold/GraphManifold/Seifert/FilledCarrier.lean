@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -576,20 +577,6 @@ theorem contMDiff_solidFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ c.solidFold.
 theorem contMDiff_filledFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ c.filledFold.{u} :=
   ContMDiff.sumElim c.contMDiff_productFold c.contMDiff_solidFold
 
-theorem bijective_mfderiv_of_comp {E H M F G N E' H' M' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    {K : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
-    {f : M → N} {g : N → M'} {x : M} (hg : MDifferentiableAt J K g (f x))
-    (hf : MDifferentiableAt I J f x) (hgb : Bijective (mfderiv J K g (f x)))
-    (hb : Bijective (mfderiv I K (g ∘ f) x)) : Bijective (mfderiv I J f x) := by
-  rw [mfderiv_comp x hg hf, ContinuousLinearMap.coe_comp] at hb
-  refine ⟨hb.injective.of_comp, fun y => ?_⟩
-  obtain ⟨v, hv⟩ := hb.surjective (mfderiv J K g (f x) y)
-  exact ⟨v, hgb.injective hv⟩
-
 theorem bijective_mfderiv_of_isLocalDiffeomorphAt {E H M F G N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
@@ -602,7 +589,7 @@ theorem bijective_mfderiv_of_isLocalDiffeomorphAt {E H M F G N : Type*} [NormedA
 theorem mfderiv_productFold_bijective (x : productSet.{u} 3) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) c.productFold x) := by
   have hx := ne_three_halves_of_mem_productSet x
-  refine bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
     (c.filledAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (c.contMDiff_productFold.mdifferentiableAt (by simp))
     (c.filledAtlas.mfderiv_subtypeVal_bijective _) ?_
@@ -618,7 +605,7 @@ theorem mfderiv_productFold_bijective (x : productSet.{u} 3) :
 
 theorem mfderiv_solidFold_bijective (x : solidSet.{u}) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) c.solidFold x) :=
-  bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
+  DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
     (c.filledAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (c.contMDiff_solidFold.mdifferentiableAt (by simp))
     (c.filledAtlas.mfderiv_subtypeVal_bijective _) (solidAtlas.mfderiv_subtypeVal_bijective x)

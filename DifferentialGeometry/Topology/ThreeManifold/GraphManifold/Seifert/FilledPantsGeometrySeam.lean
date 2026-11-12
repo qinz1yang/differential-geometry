@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -281,7 +282,9 @@ theorem seamFwd_apex (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (s : ℝ) :
       (c + η ^ P / 2, Circle.exp (2 * Real.pi * s) * unitOf η ^ (-q)) := by
   have hu : unitOf (η * (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) =
       unitOf η * Circle.exp (2 * Real.pi * (a * s)) := by
-    rw [unitOf_mul hη (Circle.coe_ne_zero _), unitOf_circle]
+    rw [show unitOf (η * (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) =
+        unitOf η * unitOf (Circle.exp (2 * Real.pi * (a * s)) : ℂ) from
+      Complex.unitOf_mul hη (Circle.coe_ne_zero _), unitOf_circle]
   have he : ∀ n : ℤ, ∀ t : ℝ, Circle.exp (2 * Real.pi * t) ^ n =
       Circle.exp (2 * Real.pi * (n * t)) := by
     intro n t

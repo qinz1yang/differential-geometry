@@ -1076,6 +1076,7 @@ public import DifferentialGeometry.Analysis.Complex.SmoothImageCircle
 public import DifferentialGeometry.Analysis.Complex.SquareRoot
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.StrictRadius
+public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Analysis.Complex.Univalent
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
@@ -24942,6 +24943,7 @@ public import DifferentialGeometry.Topology.Manifold.SubmersionCompactRestrictio
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
+public import DifferentialGeometry.Topology.Manifold.Sum
 public import DifferentialGeometry.Topology.Manifold.SupportedBallTransport
 public import DifferentialGeometry.Topology.Manifold.SupportedIsotopy
 public import DifferentialGeometry.Topology.Manifold.SupportedPointMotion

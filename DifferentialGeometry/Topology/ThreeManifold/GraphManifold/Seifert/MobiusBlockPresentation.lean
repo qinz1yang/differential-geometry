@@ -1,5 +1,9 @@
 module
 
+import DifferentialGeometry.Analysis.Complex.UnitCircle
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+import DifferentialGeometry.Topology.Manifold.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
@@ -98,24 +102,21 @@ theorem unitOf_one : unitOf (1 : ℂ) = 1 := by
   have h := unitOf_circle 1
   rwa [Circle.coe_one] at h
 
-theorem unitOf_mul {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
-    unitOf (a * b) = unitOf a * unitOf b := by
-  have h : a * b = (‖a‖ * ‖b‖) • ((unitOf a * unitOf b : Circle) : ℂ) := by
-    rw [Circle.coe_mul, ← smul_mul_smul_comm, norm_smul_unitOf, norm_smul_unitOf]
-  rw [h, unitOf_smul (mul_pos (norm_pos_iff.mpr ha) (norm_pos_iff.mpr hb))]
-
 theorem unitOf_pow {a : ℂ} (ha : a ≠ 0) (n : ℕ) : unitOf (a ^ n) = unitOf a ^ n := by
   induction n with
   | zero => rw [pow_zero, pow_zero, unitOf_one]
-  | succ n ih => rw [pow_succ, unitOf_mul (pow_ne_zero n ha) ha, ih, pow_succ]
+  | succ n ih => rw [pow_succ, show unitOf (a ^ n * a) = unitOf (a ^ n) * unitOf a from
+      Complex.unitOf_mul (pow_ne_zero n ha) ha, ih, pow_succ]
 
 theorem unitOf_inv {a : ℂ} (ha : a ≠ 0) : unitOf a⁻¹ = (unitOf a)⁻¹ := by
   refine eq_inv_of_mul_eq_one_left ?_
-  rw [← unitOf_mul (inv_ne_zero ha) ha, inv_mul_cancel₀ ha, unitOf_one]
+  rw [← show unitOf (a⁻¹ * a) = unitOf a⁻¹ * unitOf a from
+      Complex.unitOf_mul (inv_ne_zero ha) ha, inv_mul_cancel₀ ha, unitOf_one]
 
 theorem unitOf_div {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
     unitOf (a / b) = unitOf a * (unitOf b)⁻¹ := by
-  rw [div_eq_mul_inv, unitOf_mul ha (inv_ne_zero hb), unitOf_inv hb]
+  rw [div_eq_mul_inv, show unitOf (a * b⁻¹) = unitOf a * unitOf b⁻¹ from
+      Complex.unitOf_mul ha (inv_ne_zero hb), unitOf_inv hb]
 
 theorem coe_norm_mul_unitOf (z : ℂ) : ((‖z‖ : ℝ) : ℂ) * (unitOf z : ℂ) = z := by
   rw [← Complex.real_smul]
@@ -348,8 +349,12 @@ theorem exists_lensUnit_of_holeChartPoint {p p' : ℂ × ℂ} (hn : ‖p.1‖ ^ 
       rw [holeChartPoint_snd, div_mul_cancel₀ _ hS]
     have e2 : p'.2 ^ 4 = (holeChartPoint p').2 * holeSum p' := by
       rw [holeChartPoint_snd, div_mul_cancel₀ _ hS']
-    rw [e1, e2, unitOf_mul (holeChartPoint_snd_ne_zero h2 hS) hS,
-      unitOf_mul (holeChartPoint_snd_ne_zero h2' hS') hS', hw, hSS]
+    rw [e1, e2, show unitOf ((holeChartPoint p).2 * holeSum p) =
+        unitOf (holeChartPoint p).2 * unitOf (holeSum p) from
+      Complex.unitOf_mul (holeChartPoint_snd_ne_zero h2 hS) hS,
+    show unitOf ((holeChartPoint p').2 * holeSum p') =
+        unitOf (holeChartPoint p').2 * unitOf (holeSum p') from
+      Complex.unitOf_mul (holeChartPoint_snd_ne_zero h2' hS') hS', hw, hSS]
 
 theorem holeChart_projection (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     holeChart (mobiusLensGroup.projection x) = holeChartPoint (lensPair x) :=
@@ -497,7 +502,8 @@ theorem unitOf_neg {c : ℂ} (hc : c ≠ 0) : unitOf (-c) = circleI ^ 2 * unitOf
   have hm : unitOf (-1 : ℂ) = circleI ^ 2 := by
     have h := unitOf_circle (circleI ^ 2)
     rwa [circleI_sq_coe] at h
-  rw [neg_eq_neg_one_mul, unitOf_mul (by norm_num) hc, hm]
+  rw [neg_eq_neg_one_mul, show unitOf ((-1 : ℂ) * c) = unitOf (-1 : ℂ) * unitOf c from
+      Complex.unitOf_mul (by norm_num) hc, hm]
 
 theorem swap_eq_lensUnitAction {p p' : ℂ × ℂ} {ε : Circle}
     (h : p'.swap = lensUnitAction ε p.swap) : p' = lensUnitAction ε⁻¹ p := by
@@ -699,30 +705,6 @@ theorem solidFoldMinus_chart (y : mobiusBundleSet.{u})
   change lensUp (solidNegSection (solidNegChart y.val)) = y.val
   rw [(solidNegSection_solidNegChart hx h1 hab hS).2, lensUp_lensDown]
 
-theorem bijective_mfderiv_of_leftInverse {E H M F G N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N] [FiniteDimensional ℝ E]
-    [FiniteDimensional ℝ F] {f : M → N} {g : N → M} {x : M} (hf : MDifferentiableAt I J f x)
-    (hg : MDifferentiableAt J I g (f x)) (hgf : g ∘ f =ᶠ[𝓝 x] id)
-    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) : Bijective (mfderiv I J f x) := by
-  have hcomp := mfderiv_comp x hg hf
-  rw [hgf.mfderiv_eq, mfderiv_id] at hcomp
-  have hinj : Injective (mfderiv I J f x) := by
-    intro v w hvw
-    have hv := congrArg (fun L => L v) hcomp
-    have hw := congrArg (fun L => L w) hcomp
-    simp only [ContinuousLinearMap.comp_apply] at hv hw
-    change v = _ at hv
-    change w = _ at hw
-    rw [hv, hw, hvw]
-  have hdim' : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ (TangentSpace J (f x)) :=
-    hdim
-  have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : FiniteDimensional ℝ (TangentSpace J (f x)) := inferInstanceAs (FiniteDimensional ℝ F)
-  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim'
-    (f := (mfderiv I J f x : TangentSpace I x →ₗ[ℝ] TangentSpace J (f x)))).mp hinj⟩
-
 theorem finrank_planeCircle_eq :
     Module.finrank ℝ (ℂ × EuclideanSpace ℝ (Fin 1)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
@@ -745,7 +727,7 @@ theorem mfderiv_solidSection_bijective {y : PlaneLift.{u} × Circle} (hy : coneG
   have hg : MDifferentiableAt (𝓡 3) PlaneCircleModel solidChart.{u} (lensUp (solidSection y)) :=
     (contMDiffAt_solidChart (x := sphereDownPoint (solidSectionLift y)) rfl h2
       (solidSectionLift_sq_sub_ne_zero hy) hS).mdifferentiableAt (by simp)
-  refine bijective_mfderiv_of_leftInverse hf hg ?_ finrank_planeCircle_eq
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse hf hg ?_ finrank_planeCircle_eq
   filter_upwards [isOpen_coneGood.mem_nhds hy] with y' hy'
   exact solidChart_solidSection hy'
 
@@ -776,14 +758,14 @@ theorem mfderiv_solidNegSection_bijective {y : PlaneLift.{u} × Circle} (hy : co
       (lensUp (solidNegSection y)) :=
     (contMDiffAt_solidNegChart (x := sphereDownPoint (solidNegSectionLift y)) rfl h1 hab
       hS).mdifferentiableAt (by simp)
-  refine bijective_mfderiv_of_leftInverse hf hg ?_ finrank_planeCircle_eq
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse hf hg ?_ finrank_planeCircle_eq
   filter_upwards [isOpen_coneNegGood.mem_nhds hy] with y' hy'
   exact solidNegChart_solidNegSection hy'
 
 theorem mfderiv_solidFoldPlus_bijective (x : solidSet.{u}) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) solidFoldPlus x) := by
   have hy := coneGood_of_mem_solidSet x
-  refine ConeFilling.bijective_mfderiv_of_comp (g := Subtype.val) (K := 𝓡 3)
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := 𝓡 3)
     (mobiusBundleAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (contMDiff_solidFoldPlus.mdifferentiableAt (by simp))
     (mobiusBundleAtlas.mfderiv_subtypeVal_bijective _) ?_
@@ -801,7 +783,7 @@ theorem mfderiv_solidFoldPlus_bijective (x : solidSet.{u}) :
 theorem mfderiv_solidFoldMinus_bijective (x : solidSet.{u}) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) solidFoldMinus x) := by
   have hy := coneNegGood_of_mem_solidSet x
-  refine ConeFilling.bijective_mfderiv_of_comp (g := Subtype.val) (K := 𝓡 3)
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := 𝓡 3)
     (mobiusBundleAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (contMDiff_solidFoldMinus.mdifferentiableAt (by simp))
     (mobiusBundleAtlas.mfderiv_subtypeVal_bijective _) ?_
@@ -1025,41 +1007,11 @@ theorem contMDiff_mobiusSolidFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ mobius
 theorem contMDiff_mobiusFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ mobiusFold.{u} :=
   ContMDiff.sumElim contMDiff_mobiusPantsFold contMDiff_mobiusSolidFold
 
-theorem bijective_mfderiv_sumElim {M M' N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [TopologicalSpace M']
-    [ChartedSpace (EuclideanHalfSpace 3) M'] [TopologicalSpace N]
-    [ChartedSpace (EuclideanHalfSpace 3) N] {f : M → N} {g : M' → N}
-    (hf : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ f) (hg : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ g)
-    (hfb : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) f x))
-    (hgb : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) g x)) (x : M ⊕ M') :
-    Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (Sum.elim f g) x) := by
-  have hF : MDifferentiableAt (𝓡∂ 3) (𝓡∂ 3) (Sum.elim f g) x :=
-    (ContMDiff.sumElim hf hg).mdifferentiableAt (by simp)
-  rcases x with a | b
-  · have hi : MDifferentiableAt (𝓡∂ 3) (𝓡∂ 3) (Sum.inl : M → M ⊕ M') a :=
-      (ContMDiff.inl : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (Sum.inl : M → M ⊕ M')).mdifferentiableAt
-        (by simp)
-    have h := mfderiv_comp a hF hi
-    rw [hasMFDerivAt_inl.mfderiv] at h
-    have hb := hfb a
-    change Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (Sum.elim f g ∘ (Sum.inl : M → M ⊕ M')) a) at hb
-    rw [h] at hb
-    exact hb
-  · have hi : MDifferentiableAt (𝓡∂ 3) (𝓡∂ 3) (Sum.inr : M' → M ⊕ M') b :=
-      (ContMDiff.inr : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (Sum.inr : M' → M ⊕ M')).mdifferentiableAt
-        (by simp)
-    have h := mfderiv_comp b hF hi
-    rw [hasMFDerivAt_inr.mfderiv] at h
-    have hb := hgb b
-    change Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) (Sum.elim f g ∘ (Sum.inr : M' → M ⊕ M')) b) at hb
-    rw [h] at hb
-    exact hb
-
 theorem mfderiv_mobiusFold_bijective (x : MobiusCut.{u}) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) mobiusFold x) :=
-  bijective_mfderiv_sumElim contMDiff_mobiusPantsFold contMDiff_mobiusSolidFold
+  DifferentialGeometry.Topology.Manifold.ContMDiff.bijective_mfderiv_sumElim contMDiff_mobiusPantsFold contMDiff_mobiusSolidFold
     mfderiv_mobiusPantsFold_bijective
-    (bijective_mfderiv_sumElim contMDiff_solidFoldPlus contMDiff_solidFoldMinus
+    (DifferentialGeometry.Topology.Manifold.ContMDiff.bijective_mfderiv_sumElim contMDiff_solidFoldPlus contMDiff_solidFoldMinus
       mfderiv_solidFoldPlus_bijective mfderiv_solidFoldMinus_bijective) x
 
 def mobiusCutOrientation : ManifoldOrientation (𝓡∂ 3) MobiusCut.{u} 3 :=
