@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -59,11 +60,20 @@ theorem closedManifold_slim_splitting_of_bounded_factor (g : SmoothRiemannianMet
       diam (univ : Set A) < 1000 * Δ ∧
       Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) b) := by
   let m := inducedMetricSpace g
-  have : CompleteSpace M := by let := inducedMetricSpace g; exact complete_of_compact
+  have : CompleteSpace M := by let := m; exact complete_of_compact
   intro f
-  obtain ⟨F, _, _, hbd, hdiam⟩ := exists_slim_splitting_of_bounded_factor_riemannian (M := M) g
-    (inducedMetricSpace_hmetric g) (inv_pos.mpr (hρ p)) hY hD hΔ hη G f
-  exact ⟨_, inferInstance, _, hbd, hdiam, ⟨F⟩⟩
+  let mres : MetricSpace M := (inducedMetricSpace g).rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))
+  have hseg := by
+    letI := inducedMetricSpace g
+    exact rescale_segments (inducedMetricSpace g) (inv_pos.mpr (hρ p))
+      (segments_of_riemannianEDistOf_eq (M := M) g (inducedMetricSpace_hmetric g))
+  obtain ⟨F, _, _, hbd, hdiam⟩ :=
+    @exists_factor_approximation_of_bounded_target M ℝ X Y mres _ _ _
+      (p := p) (u := (0 : ℝ)) (x₀ := x₀) (y₀ := y₀) (b := b) (η := η) (Δ := Δ)
+      f G (fun x y => by
+        obtain ⟨c, _, h0, h1, hd⟩ := hseg x y
+        exact ⟨c, h0, h1, hd⟩) hY hD hΔ hη
+  exact ⟨ball x₀ (600 * Δ), inferInstance, ⟨x₀, mem_ball_self (by linarith)⟩, hbd, hdiam, ⟨F⟩⟩
 
 theorem closedManifold_strong_edge_density {Δ β₂ s : ℝ} (hβ₂ : 0 < β₂) (hβ₂small : β₂ < 1 / 100)
     (hΔ : 100 / β₂ < Δ) (hs : 0 < s) (hssmall : s < 1 / 100) :

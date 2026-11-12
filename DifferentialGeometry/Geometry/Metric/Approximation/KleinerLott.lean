@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import Mathlib.Topology.MetricSpace.Bounded
 
@@ -39,3 +40,57 @@ theorem kleinerLottApprox_punit_of_diam_le {N : Type u} [mN : MetricSpace N] (n 
     exact hε.le
 
 end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.MetricGeometry
+
+theorem exists_recentered_product_approx {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    {p : X} {y₀ : Y} {b δ : ℝ} (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b)
+    (y : X) (hbδ : 3 * b ≤ δ) (hδ : δ < 1) (hdom : dist y p + δ⁻¹ + 2 * b ≤ b⁻¹) :
+    ∃ α' : KleinerLottApprox y (WithLp.toLp 2 ((0 : ℝ), (α.toFun y).snd)) δ,
+      ∀ x, (α'.toFun x).fst = (α.toFun x).fst - (α.toFun y).fst := by
+  have hb := α.error_pos
+  have hδ0 : 0 < δ := by linarith
+  set c : ℝ := (α.toFun y).fst
+  let e : WithLp 2 (ℝ × Y) → WithLp 2 (ℝ × Y) := fun w => WithLp.toLp 2 (w.fst - c, w.snd)
+  have he (w w' : WithLp 2 (ℝ × Y)) : dist (e w) (e w') = dist w w' := by
+    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq, WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    change Real.sqrt (dist (w.fst - c) (w'.fst - c) ^ 2 + dist w.snd w'.snd ^ 2) = _
+    rw [dist_sub_right]
+  have hyp : y ∈ ball p b⁻¹ := mem_ball.mpr (by have := inv_pos.mpr hδ0; linarith)
+  have hin (x : X) (hx : dist x y < δ⁻¹) : x ∈ ball p b⁻¹ := by
+    have ht := dist_triangle x y p
+    exact mem_ball.mpr (by linarith)
+  have hbase : e (α.toFun y) = WithLp.toLp 2 ((0 : ℝ), (α.toFun y).snd) := by
+    change WithLp.toLp 2 ((α.toFun y).fst - c, (α.toFun y).snd) = _
+    rw [sub_self]
+  refine ⟨⟨hδ0, hδ, fun x => e (α.toFun x), hbase, ?_, ?_⟩, fun x => rfl⟩
+  · intro x hx x' hx'
+    rw [he]
+    exact (α.distortion x (hin x hx) x' (hin x' hx')).trans (by linarith)
+  · intro w hw
+    let w₀ : WithLp 2 (ℝ × Y) := WithLp.toLp 2 (w.fst + c, w.snd)
+    have hew : e w₀ = w := by
+      change WithLp.toLp 2 (w.fst + c - c, w.snd) = w
+      rw [add_sub_cancel_right]
+      rfl
+    have hw₀y : dist w₀ (α.toFun y) < δ⁻¹ - δ := by
+      rw [← he, hew, hbase]
+      exact hw
+    have hyrad := (abs_le.mp (α.radial_error y hyp)).2
+    have hw₀p : dist w₀ (WithLp.toLp 2 ((0 : ℝ), y₀)) < b⁻¹ - b := by
+      have ht := dist_triangle w₀ (α.toFun y) (WithLp.toLp 2 ((0 : ℝ), y₀))
+      linarith
+    obtain ⟨x, hx, hxw⟩ := α.coverage_witness w₀ hw₀p
+    have hxy : dist x y < δ⁻¹ := by
+      have h1 := abs_le.mp (α.distortion x hx y hyp)
+      have h2 := dist_triangle (α.toFun x) w₀ (α.toFun y)
+      rw [dist_comm (α.toFun x) w₀] at h2
+      linarith
+    have hmem : e (α.toFun x) ∈ (fun x => e (α.toFun x)) '' ball y δ⁻¹ := ⟨x, hxy, rfl⟩
+    refine (infDist_le_dist_of_mem hmem).trans ?_
+    rw [← hew, he]
+    linarith
+
+end DifferentialGeometry.Geometry.Collapse
