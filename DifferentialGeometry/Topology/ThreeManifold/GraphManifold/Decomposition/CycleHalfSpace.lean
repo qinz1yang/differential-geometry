@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.LocallyConvex.Separation
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundaryImage
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
@@ -285,17 +286,10 @@ theorem exists_isOpen_chart_nhds (hF : Continuous F) (q : M) :
   obtain ⟨V, hV, hqV, hVsub⟩ := mem_nhdsWithin.mp (inter_mem h1 (mem_nhdsWithin_of_mem_nhds h2))
   exact ⟨V, hV, hqV, fun x hx => hVsub hx⟩
 
-theorem map_mem_interior_range_of_isInteriorPoint (hdim : Module.finrank ℝ E = 3)
+theorem map_mem_interior_range_of_isInteriorPoint (_hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
-    (hq : I.IsInteriorPoint q) : F q ∈ interior (range F) := by
-  have hint : W.model.IsInteriorPoint (F q) :=
-    (hF.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv (hbij q).2 hq
-  have hdim' : Module.finrank ℝ E = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-    rw [hdim, finrank_euclideanSpace_fin]
-  have hnhds := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective hF hq hint (hbij q).1 hdim'
-    Filter.univ_mem
-  rw [image_univ] at hnhds
-  exact mem_interior_iff_mem_nhds.mpr hnhds
+    (hq : I.IsInteriorPoint q) : F q ∈ interior (range F) :=
+  DifferentialGeometry.Topology.Manifold.isInteriorPoint_image_of_isInteriorPoint hF hbij hq
 
 theorem symm_writtenInExtChartAt_mem_interior_range (hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}

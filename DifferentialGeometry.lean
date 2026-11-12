@@ -24321,6 +24321,7 @@ public import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
 public import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundaryImage
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.InteriorConnected
 public import DifferentialGeometry.Topology.Manifold.InteriorCoordinates
