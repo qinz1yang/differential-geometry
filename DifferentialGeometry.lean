@@ -7386,7 +7386,6 @@ public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
 public import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
-public import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
 public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
 public import DifferentialGeometry.Geometry.Collapse.RankStrata
@@ -8373,6 +8372,7 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.SegmentSmoothnes
 public import DifferentialGeometry.Geometry.Comparison.Distance.SqrtSupport
 public import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex

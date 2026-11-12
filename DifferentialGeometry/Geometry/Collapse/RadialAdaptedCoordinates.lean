@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-public import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
+public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 
@@ -223,7 +223,7 @@ theorem radial_smoothing_calibrated_gradient_bound
     convert hd using 1
     congr 1
     ring
-  obtain ⟨u, hu, hψu⟩ := exists_minimizingDirection_smoothing_derivative_bound
+  obtain ⟨u, hu, hψu⟩ := DifferentialGeometry.Geometry.Collapse.exists_minimizingDirection_smoothing_derivative_bound
     g hEnorm hε isClosed_singleton (singleton_nonempty p)
       (by simpa only [Metric.infDist_singleton] using hxp)
       (hψx.mdifferentiableAt (by simp)) herror

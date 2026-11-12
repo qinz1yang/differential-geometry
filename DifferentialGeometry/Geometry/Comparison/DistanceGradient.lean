@@ -1,9 +1,12 @@
 module
 
-public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-public import Mathlib.MeasureTheory.Function.L2Space
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 
@@ -13,6 +16,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
+open _root_.Metric
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -33,6 +37,30 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+
+theorem infDist_upper_support_of_isClosed (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (hYne : Y.Nonempty) {q : M}
+    (hq : 0 < Metric.infDist q Y) :
+    ∃ ρ : M → ℝ, ∃ u : TangentSpace I q,
+      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ ρ q ∧ ρ q = Metric.infDist q Y ∧
+      (∀ᶠ y in 𝓝 q, Metric.infDist y Y ≤ ρ y) ∧
+      u ∈ minimizingDirectionsTo g hEnorm Y q ∧ gradientFun g ρ q = -u := by
+  have : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
+  obtain ⟨y₀, hy₀, hd⟩ := hY.exists_infDist_eq_dist hYne q
+  have hsingle : Metric.infDist q {y₀} = Metric.infDist q Y := by
+    rw [Metric.infDist_singleton, hd]
+  obtain ⟨ρ, u, hρ, hval, hupper, hu, hup, hgrad⟩ :=
+    infDist_upper_support g hEnorm isCompact_singleton (singleton_nonempty y₀) q
+      (hsingle ▸ hq)
+  refine ⟨ρ, u, hρ, hval.trans hsingle, ?_, ⟨hu, ?_⟩, hgrad⟩
+  · filter_upwards [hupper] with y hy
+    exact (Metric.infDist_le_infDist_of_subset (singleton_subset_iff.mpr hy₀)
+      (singleton_nonempty y₀)).trans hy
+  · rw [← hsingle]
+    have := mem_singleton_iff.mp hup
+    rw [this]
+    exact hy₀
+
 
 private theorem smoothing_upper_support_derivative_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
@@ -98,7 +126,7 @@ theorem exists_minimizingDirection_smoothing_derivative_bound
       ∀ w : TangentSpace I x, g.inner x w w = 1 →
         |mvfderiv (I := I) F x w + g.inner x u w| ≤ ε := by
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hgrad⟩ :=
-    infDist_upper_support_of_isClosed g hEnorm hY hYne hx
+    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm hY hYne hx
   have hρd := hρ.mdifferentiableAt (by simp)
   have hder (w : TangentSpace I x) : mvfderiv (I := I) ρ x w = -g.inner x u w := by
     rw [← inner_gradientFun, hgrad, map_neg, neg_apply]

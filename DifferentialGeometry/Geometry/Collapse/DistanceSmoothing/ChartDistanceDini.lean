@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 
@@ -30,30 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem infDist_upper_support_of_isClosed (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (hYne : Y.Nonempty) {q : M}
-    (hq : 0 < Metric.infDist q Y) :
-    ∃ ρ : M → ℝ, ∃ u : TangentSpace I q,
-      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ ρ q ∧ ρ q = Metric.infDist q Y ∧
-      (∀ᶠ y in 𝓝 q, Metric.infDist y Y ≤ ρ y) ∧
-      u ∈ minimizingDirectionsTo g hEnorm Y q ∧ gradientFun g ρ q = -u := by
-  have : ProperSpace M := ⟨soul_isCompact_closedBall (I := I) g hEnorm⟩
-  obtain ⟨y₀, hy₀, hd⟩ := hY.exists_infDist_eq_dist hYne q
-  have hsingle : Metric.infDist q {y₀} = Metric.infDist q Y := by
-    rw [Metric.infDist_singleton, hd]
-  obtain ⟨ρ, u, hρ, hval, hupper, hu, hup, hgrad⟩ :=
-    infDist_upper_support g hEnorm isCompact_singleton (singleton_nonempty y₀) q
-      (hsingle ▸ hq)
-  refine ⟨ρ, u, hρ, hval.trans hsingle, ?_, ⟨hu, ?_⟩, hgrad⟩
-  · filter_upwards [hupper] with y hy
-    exact (Metric.infDist_le_infDist_of_subset (singleton_subset_iff.mpr hy₀)
-      (singleton_nonempty y₀)).trans hy
-  · rw [← hsingle]
-    have := mem_singleton_iff.mp hup
-    rw [this]
-    exact hy₀
-
 
 theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (b : M) {u₀ : TangentSpace I b}
@@ -170,7 +147,7 @@ theorem eventually_infDist_chart_increment_le (g : SmoothRiemannianMetric I M)
       Metric.infDist ((extChartAt I b).symm (extChartAt I b z + t • w)) Y -
         Metric.infDist z Y ≤ t * c := by
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hgrad⟩ :=
-    infDist_upper_support_of_isClosed g hEnorm hY hYne hzY
+    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm hY hYne hzY
   set φ := extChartAt I b with hφ
   set y₀ := φ z with hy₀def
   have hzs : z ∈ φ.source := by rw [hφ, extChartAt_source]; exact hz

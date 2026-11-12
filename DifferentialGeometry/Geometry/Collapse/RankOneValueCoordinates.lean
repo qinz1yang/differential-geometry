@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
-public import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
+public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
 
 @[expose] public section
@@ -111,7 +111,7 @@ private theorem scaled_smoothed_anchor_coordinate
     have hFx := (hFO x hxO).contMDiffAt (hO.mem_nhds hxO)
     have hxY : 0 < Metric.infDist x ({a} : Set M) :=
       (isClosed_singleton.notMem_iff_infDist_pos (singleton_nonempty a)).mp (hUY hx2)
-    obtain ⟨u, hu, hFu⟩ := exists_minimizingDirection_smoothing_derivative_bound
+    obtain ⟨u, hu, hFu⟩ := DifferentialGeometry.Geometry.Collapse.exists_minimizingDirection_smoothing_derivative_bound
       g hEnorm hε.le isClosed_singleton (singleton_nonempty a) hxY
       (hFx.mdifferentiableAt (by simp)) hdiff
     have hφder : mvfderiv (I := I) φ x w = -mvfderiv (I := I) F x w := by

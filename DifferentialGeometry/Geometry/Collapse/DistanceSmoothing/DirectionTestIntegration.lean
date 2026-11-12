@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.MeasureTheory.Function.L2Space
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 
 @[expose] public section
 
@@ -47,7 +48,7 @@ private theorem local_direction_test_step (g : SmoothRiemannianMetric I M)
     rw [Metric.infDist_singleton]
     exact dist_pos.mpr hq
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hgrad⟩ :=
-    infDist_upper_support_of_isClosed g hEnorm isClosed_singleton (singleton_nonempty q) hpos
+    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm isClosed_singleton (singleton_nonempty q) hpos
   set V : TangentSpace I (c t) := mfderiv 𝓘(ℝ, ℝ) I c t 1 with hV
   have hηl := hasDerivAt_comp_mfderiv_along I η c t hη hc
   have hρl := hasDerivAt_comp_mfderiv_along I ρ c t (hρ.mdifferentiableAt (by simp)) hc
