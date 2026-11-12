@@ -7734,7 +7734,6 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroM
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedSurfaceSoul

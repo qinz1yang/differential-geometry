@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalInvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
