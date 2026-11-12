@@ -7,10 +7,11 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -19,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-theorem ricci_trace_pinching_scaleMetric_iff
+theorem ricci_trace_pinching_scaleMetric_pullback_iff
     (g : SmoothRiemannianMetric I M) (s : ℝ) (hs : 0 < s) (c : ℝ) :
     (∀ x : M, ∀ v : TangentSpace I x,
       c * metricScalarAt (scaleMetric s hs g) x * (scaleMetric s hs g).inner x v v ≤
@@ -44,4 +45,4 @@ theorem ricci_trace_pinching_scaleMetric_iff
     rw [metricScalarAt_scaleMetric, scaleMetric_inner, hRic, hweight]
     exact h x v
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry
