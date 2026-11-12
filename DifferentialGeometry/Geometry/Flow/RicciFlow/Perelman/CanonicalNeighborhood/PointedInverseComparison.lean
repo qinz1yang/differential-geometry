@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseMetric
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
 public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
 
@@ -188,7 +188,7 @@ theorem eventually_inverse_metricComparisonOn_on_compact
   have htarget : e '' K ⊆ (U : Set (X.obj (subseq k)).M) := by
     rintro y ⟨z, hz, rfl⟩
     exact e.map_source (hsource hz)
-  apply exists_static_metricComparisonOn_of_local_metric h L.metric e.symm U G hG
+  apply DifferentialGeometry.Geometry.Metric.exists_metricComparisonOn_of_pullback_close h L.metric e.symm U G hG
     (e '' K) hcompact htarget order hepsilon.le _ times
   intro y hy a ha
   have hyK : ((F.symm y : V) : L.M) ∈ K := by

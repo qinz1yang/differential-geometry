@@ -15714,7 +15714,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundFiniteDegree
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SphereSeparationDiffeomorphEuclidean
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckCapPlacement
@@ -20081,6 +20080,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.C1Continui
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Closeness
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Comparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.DistanceUpper
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.InverseComposition

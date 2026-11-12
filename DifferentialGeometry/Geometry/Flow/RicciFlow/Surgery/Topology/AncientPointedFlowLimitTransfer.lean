@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Anci
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Topology.Connected.MonotoneCover
 
 @[expose] public section
@@ -303,7 +304,7 @@ theorem nonempty_metricComparisonOn_refl_of_metricDerivNorm_le {M : Type v}
   let U : TopologicalSpace.Opens M := ⊤
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
-  refine exists_static_metricComparisonOn_of_local_metric g g'
+  refine DifferentialGeometry.Geometry.Metric.exists_metricComparisonOn_of_pullback_close g g'
     (PartialDiffeomorph.refl (I := ThreeSpaceModel) M) U (g'.restrictOpen U) ?_ K hK
     (fun x _ => trivial) order hdelta ?_ {0}
   · intro x v w

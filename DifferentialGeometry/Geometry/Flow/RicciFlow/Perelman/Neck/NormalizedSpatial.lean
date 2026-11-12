@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Comparison
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.CompactSide
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
@@ -121,7 +121,7 @@ theorem NormalizedNeck.exists_spatialNeck
     rw [hreference]
     exact (metricDerivNorm_lt_of_sup_lt (isCompact_neckClosedTest δ) (ha.trans hk)
       N.normalizedMetric _ _ N.closeness (hKd z hz)).le.trans heps
-  obtain ⟨cmp⟩ := exists_static_metricComparisonOn_of_local_metric
+  obtain ⟨cmp⟩ := DifferentialGeometry.Geometry.Metric.exists_metricComparisonOn_of_pullback_close
     (cylinderReferenceMetric 0)
     (scaleMetric (metricScalarAt g N.center) hQpos g)
     F (neckBuffer δ) N.normalizedMetric hlocal K hK hKU ⌈eps⁻¹⌉₊ hepspos.le hb {0}

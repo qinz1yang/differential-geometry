@@ -1,8 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpExtension
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -25,13 +29,14 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -46,7 +51,7 @@ private local instance staticComparisonOne {P : Type*} [TopologicalSpace P]
     [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
-theorem exists_static_metricComparisonOn_of_local_metric
+theorem exists_metricComparisonOn_of_pullback_close
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (F : N → M) (U : TopologicalSpace.Opens N)
     (G : SmoothRiemannianMetric I U)
@@ -118,4 +123,4 @@ theorem exists_static_metricComparisonOn_of_local_metric
           MetricFiberData.inner, map_zero, Real.sqrt_zero]
       exact hz.le.trans heps
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric
