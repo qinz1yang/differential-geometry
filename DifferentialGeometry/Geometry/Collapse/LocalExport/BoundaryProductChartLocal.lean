@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 @[expose] public section
 
@@ -284,7 +285,7 @@ theorem smoothProductChartAt_circle_of_localRecord {k : ℕ} (hk : 0 < k)
     · rintro ⟨hpX, hpy⟩
       obtain ⟨x, rfl⟩ := hXι hpX
       exact ⟨x, ⟨hpX, hpy⟩, rfl⟩
-  obtain ⟨ψ, hψ, hψr⟩ := exists_circle_embedding_of_connected_fibre hdimE g hg R₀ hR₀
+  obtain ⟨ψ, hψ, hψr⟩ := DifferentialGeometry.Topology.Manifold.OneManifold.exists_circle_embedding_of_connected_regularFiber hdimE g hg R₀ hR₀
     (κ y) (fun x hx hxg => hreg x hx.1 hx.2.1 hx.2.2) (hS ▸ hcpt) (hS ▸ hconn)
   exact smoothProductChartAt_of_localRecord hk (by omega) (𝓡 1) ι hι hιint f X B κ σ₀ Wb Mk
     O' Pi hD hB hO' hMk hPi ha hb hc hXι himg hXopen hfι hg hreg hprop hy hyM hyP ψ hψ

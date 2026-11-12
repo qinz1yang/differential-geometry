@@ -380,6 +380,7 @@ public import DifferentialGeometry.Analysis.Calculus.HolderProduct
 public import DifferentialGeometry.Analysis.Calculus.HolderTaylor
 public import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
 public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
+public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
 public import DifferentialGeometry.Analysis.Calculus.Implicit.SmoothBranch
 public import DifferentialGeometry.Analysis.Calculus.ImplicitCurve
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
@@ -463,6 +464,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbati
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSections
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
@@ -556,6 +558,7 @@ public import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 public import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
 public import DifferentialGeometry.Analysis.Calculus.LipschitzApproximation

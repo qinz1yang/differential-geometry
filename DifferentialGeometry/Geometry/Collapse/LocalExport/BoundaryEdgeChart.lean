@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
@@ -262,7 +263,7 @@ theorem edge_chart (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
   have hq₀U : q₀.val ∈ C.edgeParentSet_near_four_delta :=
     (C.baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le ▸ hq₀X : q₀.val ∈ C.edgeParentSet_near_four_delta ∩ _).1
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc'⟩ :=
-    exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val hUo
+    DifferentialGeometry.Analysis.exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val hUo
       (C.continuous_native 1) (Zs := O.zeroSet) hZ (S.edgeKappa1 j)
       (fun x => congrArg realToFin1 (C.edgeKappa_later j x))
       (fun p _ => C.toChain.later_contDiffAt 1 p) hembU hq₀U hV hmem hδ hζs

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Topology.Ehresmann.ArcPointDatum
 
 @[expose] public section
@@ -28,47 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-section Rank
-
-variable {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
-  [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
-  [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
-  [TopologicalSpace F] [ChartedSpace HF F] {k : ℕ}
-
-theorem mfderiv_ne_zero_of_comp_fst {φ : EuclideanSpace ℝ (Fin k) × F → M} {G : M → ℝ}
-    {h : EuclideanSpace ℝ (Fin k) → ℝ} {x₀ : EuclideanSpace ℝ (Fin k) × F}
-    (hφ : MDifferentiableAt ((𝓡 k).prod IF) IM φ x₀)
-    (hG : MDifferentiableAt IM 𝓘(ℝ, ℝ) G (φ x₀)) (hcomp : ∀ x, G (φ x) = h x.1)
-    (hh : DifferentiableAt ℝ h x₀.1) (hh0 : fderiv ℝ h x₀.1 ≠ 0) :
-    mfderiv IM 𝓘(ℝ, ℝ) G (φ x₀) ≠ 0 := by
-  intro hG0
-  have hd : MDifferentiableAt (𝓡 k) 𝓘(ℝ, ℝ) h x₀.1 := hh.mdifferentiableAt
-  have e1 : mfderiv ((𝓡 k).prod IF) 𝓘(ℝ, ℝ) (G ∘ φ) x₀ =
-      (mfderiv IM 𝓘(ℝ, ℝ) G (φ x₀)).comp (mfderiv ((𝓡 k).prod IF) IM φ x₀) :=
-    mfderiv_comp x₀ hG hφ
-  have e2 : mfderiv ((𝓡 k).prod IF) 𝓘(ℝ, ℝ) (h ∘ Prod.fst) x₀ =
-      (mfderiv (𝓡 k) 𝓘(ℝ, ℝ) h x₀.1).comp (mfderiv ((𝓡 k).prod IF) (𝓡 k) Prod.fst x₀) :=
-    mfderiv_comp x₀ hd mdifferentiableAt_fst
-  have e3 : G ∘ φ = h ∘ Prod.fst := funext hcomp
-  obtain ⟨v, hv⟩ : ∃ v, fderiv ℝ h x₀.1 v ≠ 0 := by
-    by_contra hcon
-    exact hh0 (ContinuousLinearMap.ext fun v => not_not.mp fun hv => hcon ⟨v, hv⟩)
-  have hfst : mfderiv ((𝓡 k).prod IF) (𝓡 k) Prod.fst x₀ =
-      ContinuousLinearMap.fst ℝ (EuclideanSpace ℝ (Fin k)) EF := mfderiv_fst
-  have hmh : mfderiv (𝓡 k) 𝓘(ℝ, ℝ) h x₀.1 = fderiv ℝ h x₀.1 := mfderiv_eq_fderiv
-  have h2 : mfderiv ((𝓡 k).prod IF) 𝓘(ℝ, ℝ) (h ∘ Prod.fst) x₀
-      ((v, (0 : EF)) : EuclideanSpace ℝ (Fin k) × EF) = fderiv ℝ h x₀.1 v := by
-    rw [e2, hfst, hmh]
-    rfl
-  have h1 : mfderiv ((𝓡 k).prod IF) 𝓘(ℝ, ℝ) (G ∘ φ) x₀
-      ((v, (0 : EF)) : EuclideanSpace ℝ (Fin k) × EF) = 0 := by
-    rw [e1, hG0]
-    rfl
-  rw [e3] at h1
-  exact hv (h2.symm.trans h1)
-
-end Rank
 
 namespace BoundaryStageChainWithBounds
 
@@ -140,7 +100,7 @@ theorem slim_chart_regular {EF HF F : Type*} [NormedAddCommGroup EF]
     have h4 := h1.unique h2
     rw [hz] at h4
     exact (mul_ne_zero hκ' hℓw) (by simpa using h4.symm)
-  exact mfderiv_ne_zero_of_comp_fst (IM := W.model) (IF := IF) (φ := φ)
+  exact DifferentialGeometry.Analysis.mfderiv_ne_zero_of_comp_fst (IM := W.model) (IF := IF) (φ := φ)
     (G := fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (h := fun x => κ' * ℓ (σ x - σ 0))
     hφd hGd (fun x => by
       have h := hf x.1 x.2

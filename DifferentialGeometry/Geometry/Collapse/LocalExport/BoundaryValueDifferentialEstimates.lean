@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleBinding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 
@@ -73,7 +74,7 @@ theorem abs_mvfderiv_le_of_slim_clause {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
     rw [Real.norm_eq_abs] at h
     rw [abs_mul, ha1, one_mul]
     exact h
-  exact abs_le_of_differential_clause _ _ _ (fun v => Real.sqrt_nonneg _) hdiff hh u
+  exact DifferentialGeometry.Analysis.Estimates.abs_le_of_differential_clause _ _ _ (fun v => Real.sqrt_nonneg _) hdiff hh u
 
 theorem abs_mvfderiv_le_of_edge_clause {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
     {U₁ U₂ : Set X} (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
@@ -103,7 +104,7 @@ theorem abs_mvfderiv_le_of_edge_clause {β : ℕ → ℝ} {Δ σc μ b s b' s' �
     rw [Real.norm_eq_abs] at h
     rw [abs_mul, ha1, one_mul]
     exact h
-  exact abs_le_of_differential_clause _ _ _ (fun v => Real.sqrt_nonneg _) hdiff hh u
+  exact DifferentialGeometry.Analysis.Estimates.abs_le_of_differential_clause _ _ _ (fun v => Real.sqrt_nonneg _) hdiff hh u
 
 end ClauseConsumers
 

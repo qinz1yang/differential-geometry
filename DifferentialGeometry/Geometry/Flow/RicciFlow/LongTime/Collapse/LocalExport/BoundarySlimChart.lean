@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimFibreLevel
@@ -75,7 +76,7 @@ theorem slim_chart_of_embedding (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     (((C.slim_adjusted1_contMDiff j) q₀).of_le (by simp))
     (C.slim_submersion_interior j q₀ hq₀piece)
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc⟩ :=
-    exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val
+    DifferentialGeometry.Analysis.exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val
       C.isOpen_slim_source_interior (C.continuous_native 2) (Zs := O.zeroSet)
       (fun p hp => C.toChain.native_scope 2 O hO p (C.baseSource_plateau 2 hp))
       (S.slimKappa1 j) (fun _ => rfl)

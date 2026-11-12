@@ -48,4 +48,16 @@ theorem exists_two_step_contraction_undershoot {δ ρ₀ : ℝ} (hδ0 : 0 < δ) 
   have h := mul_pos hδ0 hρ
   refine ⟨δ * ρ₀, δ * (δ * ρ₀), mul_pos hδ0 h, ?_, ?_, le_rfl, le_rfl, ?_⟩ <;> nlinarith
 
+theorem abs_le_of_differential_clause {V : Type*} (q : V → ℝ) (f h : V → ℝ) {θ C : ℝ}
+    (hq : ∀ u, 0 ≤ q u) (hdiff : ∃ θ' < θ, ∀ u, |f u - h u| ≤ θ' * q u)
+    (hh : ∀ u, |h u| ≤ C * q u) (u : V) : |f u| ≤ (C + θ) * q u := by
+  obtain ⟨θ', hθ', hle⟩ := hdiff
+  have h1 : |f u| ≤ |f u - h u| + |h u| := by
+    have := abs_add_le (f u - h u) (h u)
+    rwa [sub_add_cancel] at this
+  have h2 : θ' * q u ≤ θ * q u := mul_le_mul_of_nonneg_right hθ'.le (hq u)
+  calc |f u| ≤ |f u - h u| + |h u| := h1
+    _ ≤ θ' * q u + C * q u := add_le_add (hle u) (hh u)
+    _ ≤ (C + θ) * q u := by linarith
+
 end DifferentialGeometry.Analysis.Estimates

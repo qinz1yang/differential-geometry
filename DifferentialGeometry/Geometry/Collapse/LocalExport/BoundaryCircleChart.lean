@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
+public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 
@@ -108,7 +109,7 @@ theorem circle_chart (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : 
     rw [hfun, (congrFun (C.circle_kappa_eq j) q₀.val).symm]
     exact hmap₀
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc⟩ :=
-    exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val
+    DifferentialGeometry.Analysis.exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val
       C.isOpen_circle_source_interior (C.continuous_native 0) (Zs := O.zeroSet)
       (fun p hp => C.toChain.native_scope 0 O hO p (C.baseSource_plateau 0 hp))
       (S.circleKappa j) (C.circleKappa_later j)

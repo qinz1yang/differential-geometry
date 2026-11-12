@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSections
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
 public import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
@@ -266,28 +267,6 @@ theorem exists_local_section_of_graph {H E : Type*} [NormedAddCommGroup H] [Inne
   · change G (σ (R • (R⁻¹ • π) w)) = w
     rw [hRR, hσw, hwt]
 
-theorem exists_smooth_inverse_of_local_sections {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (Z O : Set H) (hO : IsOpen O) (κ : H → E)
-    (D : Set E) (hD : IsOpen D) (hbij : BijOn κ (Z ∩ O) D)
-    (hloc : ∀ w ∈ Z ∩ O, ∃ U : Set E, IsOpen U ∧ κ w ∈ U ∧ ∃ γ : E → H, ContDiffOn ℝ ∞ γ U ∧
-      (∀ b ∈ U, γ b ∈ Z ∧ κ (γ b) = b) ∧ γ (κ w) = w) :
-    ∃ φ : E → H, ContDiffOn ℝ ∞ φ D ∧ InvOn φ κ (Z ∩ O) D ∧ MapsTo φ D (Z ∩ O) := by
-  set φ : E → H := invFunOn κ (Z ∩ O) with hφ
-  have hinv : InvOn φ κ (Z ∩ O) D := hbij.invOn_invFunOn
-  have hmaps : MapsTo φ D (Z ∩ O) := fun b hb => invFunOn_mem (hbij.surjOn hb)
-  refine ⟨φ, fun b hb => ?_, hinv, hmaps⟩
-  refine ContDiffAt.contDiffWithinAt ?_
-  obtain ⟨U, hU, hbU, γ, hγ, hγZ, hγw⟩ := hloc (φ b) (hmaps hb)
-  rw [hinv.2 hb] at hbU hγw
-  have hγb : ContDiffAt ℝ ∞ γ b := hγ.contDiffAt (hU.mem_nhds hbU)
-  have hγO : ∀ᶠ b' in 𝓝 b, γ b' ∈ O :=
-    hγb.continuousAt.preimage_mem_nhds (hO.mem_nhds (hγw ▸ (hmaps hb).2))
-  have heq : φ =ᶠ[𝓝 b] γ := by
-    filter_upwards [hU.mem_nhds hbU, hD.mem_nhds hb, hγO] with b' hb'U hb'D hb'O
-    have h1 : γ b' ∈ Z ∩ O := ⟨(hγZ b' hb'U).1, hb'O⟩
-    exact hbij.injOn (hmaps hb'D) h1 ((hinv.2 hb'D).trans (hγZ b' hb'U).2.symm)
-  exact hγb.congr_of_eventuallyEq heq
-
 theorem isCompact_inter_preimage {H E : Type*} [TopologicalSpace H] [TopologicalSpace E]
     (V : Set H) (κ : H → E) (D : Set E) (φ : E → H)
     (hφ : ContinuousOn φ D) (hinv : InvOn φ κ V D) (hmaps : MapsTo φ D V) {K : Set E}
@@ -349,7 +328,7 @@ theorem marked_patch_chart {H E : Type*} [NormedAddCommGroup H] [InnerProductSpa
     exact exists_local_section_of_graph Z L u hu hR hm hsm hdim g hg hDg x hZ
       ⟨hw.1, hball w hw rfl⟩
   rw [hV, markedPatch_eq_inter] at hbij
-  obtain ⟨φ, hφ, hinvφ, hmapsφ⟩ := exists_smooth_inverse_of_local_sections Z _
+  obtain ⟨φ, hφ, hinvφ, hmapsφ⟩ := DifferentialGeometry.Analysis.exists_smooth_inverse_of_local_sections Z _
     (isOpen_markedCondition u v R ℓ) (R⁻¹ • u) _ isOpen_ball hbij hloc
   rw [← markedPatch_eq_inter] at hinvφ hmapsφ hbij
   refine ⟨hbij, hexh, φ, hφ, hinvφ, hmapsφ, fun K hKD hK => ?_⟩
