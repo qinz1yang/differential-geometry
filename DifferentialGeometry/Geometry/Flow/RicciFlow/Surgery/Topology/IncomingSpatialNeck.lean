@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 
 @[expose] public section
 

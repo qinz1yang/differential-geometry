@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
 public import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
 public import DifferentialGeometry.Topology.SphereSeparation.Transport
 import all Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Topology.MetricSpace.BoundedSeparated
 
 @[expose] public section
 
