@@ -54,14 +54,14 @@ theorem exists_quasiInverse_of_comparison_maps
     obtain ⟨hi1, hi2, hi3⟩ := hPi i
     have hm := hm0 i
     have hlt : 1 / (m i + 2) < m i + 1 := by
-      rw [div_lt_iff₀ (by linarith)]
-      nlinarith
+      rw [div_lt_iff₀ (by linarith only [hm])]
+      nlinarith only [hm]
     have hle : 1 / (m i + 2) ≤ 1 := by
-      rw [div_le_one (by linarith)]
-      linarith
+      rw [div_le_one (by linarith only [hm])]
+      linarith only [hm]
     exact DifferentialGeometry.MetricGeometry.PointedBallApprox.exists_of_injOn_of_distortion
-      (hpt (i + T)) (by positivity) hlt (by linarith) hi1 hi2
-      ((closedBall_subset_ball (by linarith)).trans hi3)
+      (hpt (i + T)) (by positivity) hlt (by linarith only [hle]) hi1 hi2
+      ((closedBall_subset_ball (by linarith only [hm])).trans hi3)
   choose h hh using hex
   have hmt : Tendsto m atTop atTop := tendsto_natCast_atTop_atTop.comp hst
   refine ⟨T, fun i => m i + 1, fun i => 1 / (m i + 2), tendsto_atTop_add_const_right _ 1 hmt,
@@ -75,14 +75,14 @@ theorem exists_quasiInverse_of_comparison_maps
     filter_upwards [hmt.eventually_ge_atTop (C + 1)] with i hi x hx
     have hxq : dist x q ≤ C := mem_closedBall.mp (hC hx)
     have hm := hm0 i
-    have hxb : x ∈ ball q (m i + 3) := mem_ball.mpr (by linarith)
-    have hqb : q ∈ ball q (m i + 3) := mem_ball_self (by linarith)
+    have hxb : x ∈ ball q (m i + 3) := mem_ball.mpr (by linarith only [hxq, hm, hi])
+    have hqb : q ∈ ball q (m i + 3) := mem_ball_self (by linarith only [hm])
     refine ⟨hxb, ?_⟩
     have hd := (hPi i).2.1 x hxb q hqb
     rw [hpt (i + T)] at hd
     have hle : 1 / (m i + 2) ≤ 1 := by
-      rw [div_le_one (by linarith)]
-      linarith
+      rw [div_le_one (by linarith only [hm])]
+      linarith only [hm]
     linarith [(abs_lt.mp hd).2]
   refine ⟨fun K hK => (hgood K hK).mono fun i hi x hx => (hi x hx).2, fun K hK => ?_⟩
   filter_upwards [hgood K hK] with i hi x hx

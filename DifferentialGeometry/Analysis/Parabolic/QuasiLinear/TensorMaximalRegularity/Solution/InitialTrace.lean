@@ -142,9 +142,11 @@ private theorem tendstoUniformly_initial_realization_of_compLpL
     TendstoUniformly f (f 0) (𝓝[Icc 0 T] 0) ∧
       TendstoUniformly (fun t => deriv (f t)) (deriv (f 0)) (𝓝[Icc 0 T] 0) := by
   intro P f
-  let Q := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
+  let Q : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
   have hlink : ∀ᵐ t ∂timeMeasure T, Q (v t) = u.toFun t := by
     have ha := Q.coeFn_compLpL (p := 2) (μ := timeMeasure T) v
     have hb := coeFn_ofContinuousOn u.continuousOn_toFun

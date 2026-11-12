@@ -230,7 +230,7 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_kappa
     intro j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw
     exact (hs j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw).toWindowSeed
   · intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
-    have hθσ : 0 < θ₀ - σ₁ := by linarith
+    have hθσ : 0 < θ₀ - σ₁ := by linarith only [hθ₀, h12, hσ₂]
     filter_upwards [hallPB Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
       hφ.tendsto_atTop (hL.eventually_ge_atTop (max 1 (θ₀ - σ₁))),
       hφ.tendsto_atTop hκR, hφ.tendsto_atTop hdistσ] with n hs hLn hκn hdσ
@@ -243,13 +243,13 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_kappa
     have hσR : σ₁ / R n - θ₀ / R n = -((θ₀ - σ₁) / R n) := by ring
     have hσ2R : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
     have hLsq : (θ₀ - σ₁) / R n ≤ L n ^ 2 / R n :=
-      div_le_div_of_nonneg_right (by nlinarith) hRn.le
+      div_le_div_of_nonneg_right (by nlinarith only [hL1, hLσ]) hRn.le
     have hroomn := hroom n
     have hvT : v ≤ (Tn n : ℝ) := by
       have : (σ n : ℝ) ≤ Tn n := hsT n
       linarith
     exact pickedBallKappa_of_regional (K n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn
-      (by linarith) hκn hdσ j' v w (by linarith) hvT h1 h2
+      (by linarith only [hL1]) hκn hdσ j' v w (by linarith) hvT h1 h2
       (hs j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
