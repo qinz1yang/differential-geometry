@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 public import DifferentialGeometry.Geometry.Thurston.Transport
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
+public import DifferentialGeometry.Geometry.Metric.Completeness.OpenSubset
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
@@ -258,84 +260,6 @@ theorem HasThurstonAtlas.restrictOpen {g : SmoothRiemannianMetric I M} {k : Thur
     | exact (coordinateModelAtlas_iff_actualModelAtlas _ _).mpr
         (ModelAtlas.restrictOpen ((coordinateModelAtlas_iff_actualModelAtlas _ _).mp hg) U)
 
-omit [FiniteDimensional ℝ E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem exp_ray_edist_le
-    (g : SmoothRiemannianMetric I M) (c : ℝ → M) (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c)
-    (hspeed : ∀ t, g.inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
-      (mfderiv 𝓘(ℝ, ℝ) I c t 1) ≤ Real.exp t ^ 2) (n : ℕ) :
-    riemannianEDistOf g (c (-((n : ℝ) + 1))) (c (-(n : ℝ))) ≤
-      ENNReal.ofReal (Real.exp (-1)) ^ n := by
-  have hexp : ENNReal.ofReal (Real.exp (-(n : ℝ))) =
-      ENNReal.ofReal (Real.exp (-1)) ^ n := by
-    rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
-    congr 2
-    ring
-  have hab : -((n : ℝ) + 1) ≤ -(n : ℝ) := by linarith
-  have hbound := DifferentialGeometry.Geometry.riemannianEDistOf_le_of_curve_speed_bound
-    g (C := Real.exp (-(n : ℝ))) hab hc.contMDiffOn (by
-      intro t ht
-      calc Real.sqrt _ ≤ Real.sqrt (Real.exp t ^ 2) := Real.sqrt_le_sqrt (hspeed t)
-        _ = Real.exp t := Real.sqrt_sq (Real.exp_pos t).le
-        _ ≤ Real.exp (-(n : ℝ)) := Real.exp_le_exp.mpr ht.2.le)
-  calc
-    _ ≤ ENNReal.ofReal (Real.exp (-(n : ℝ))) *
-        ENNReal.ofReal (-(n : ℝ) - -((n : ℝ) + 1)) := hbound
-    _ = ENNReal.ofReal (Real.exp (-1)) ^ n := by
-      rw [show -(n : ℝ) - -((n : ℝ) + 1) = 1 by ring, ENNReal.ofReal_one, mul_one, hexp]
-
-private theorem ray_limit_mem_of_complete {X Y : Type*} [EMetricSpace X]
-    [CompleteSpace X] [TopologicalSpace Y] [T2Space Y] (f : X → Y) (hf : Continuous f)
-    (c : ℝ → X) {p : Y}
-    (hlim : Filter.Tendsto (fun t => f (c t)) Filter.atBot (𝓝 p))
-    (hdist : ∀ n : ℕ, edist (c (-((n : ℝ) + 1))) (c (-(n : ℝ))) ≤
-      ENNReal.ofReal (Real.exp (-1)) ^ n) : ∃ q, f q = p := by
-  let s : ℕ → X := fun n => c (-(n : ℝ))
-  have hstep (n : ℕ) : edist (s n) (s (n + 1)) ≤ 1 * ENNReal.ofReal (Real.exp (-1)) ^ n := by
-    rw [one_mul, edist_comm]
-    simpa only [s, Nat.cast_add, Nat.cast_one] using hdist n
-  have hcauchy : CauchySeq s :=
-    cauchySeq_of_edist_le_geometric _ 1 (by
-      rw [ENNReal.ofReal_lt_one]
-      exact Real.exp_lt_one_iff.mpr (by norm_num)) ENNReal.one_ne_top hstep
-  obtain ⟨q, hq⟩ := cauchySeq_tendsto_of_complete hcauchy
-  have hval : Filter.Tendsto (fun n : ℕ => f (s n)) Filter.atTop (𝓝 (f q)) :=
-    (hf.tendsto q).comp hq
-  have hlimit : Filter.Tendsto (fun n : ℕ => f (s n)) Filter.atTop (𝓝 p) :=
-    hlim.comp (Filter.tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop)
-  exact ⟨q, tendsto_nhds_unique hval hlimit⟩
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem not_complete_restrictOpen_of_ray (g : SmoothRiemannianMetric I M)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (c : ℝ → U)
-    (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {p : M} (hp : p ∉ U)
-    (hlim : Filter.Tendsto (fun t => (c t : M)) Filter.atBot (𝓝 p))
-    (hspeed : ∀ t, (g.restrictOpen U).inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
-      (mfderiv 𝓘(ℝ, ℝ) I c t 1) ≤ Real.exp t ^ 2) :
-    ¬ RiemannianMetricComplete (g.restrictOpen U) := by
-  intro hcomp
-  let : IsManifold I 1 U := IsManifold.of_le (I := I) (M := U) (n := ∞)
-    (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : TopologicalSpace.MetrizableSpace U := Manifold.metrizableSpace I U
-  let : T3Space U := inferInstance
-  have hdist (n : ℕ) :
-      riemannianEDistOf (g.restrictOpen U) (c (-((n : ℝ) + 1))) (c (-(n : ℝ))) ≤
-        ENNReal.ofReal (Real.exp (-1)) ^ n :=
-    exp_ray_edist_le (g.restrictOpen U) c hc hspeed n
-  let : RiemannianBundle (fun x : U => TangentSpace I x) :=
-    ⟨(g.restrictOpen U).toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : U => TangentSpace I x) :=
-    ⟨⟨(g.restrictOpen U).inner, (g.restrictOpen U).contMDiff.continuous,
-      by intro x v w; rfl⟩⟩
-  let : EMetricSpace U := EMetricSpace.ofRiemannianMetric I U
-  let : CompleteSpace U := hcomp.complete
-  obtain ⟨q, hq⟩ := ray_limit_mem_of_complete (Subtype.val : U → M)
-    continuous_subtype_val c hlim hdist
-  exact hp (hq ▸ q.2)
-
 theorem not_exists_geometricStructure_of_not_complete [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : ¬ RiemannianMetricComplete g) :
     ¬ ∃ G : GeometricStructure I M, G.metric = g :=
@@ -385,8 +309,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem not_complete_restrictOpen_puncturedModel (g : SmoothRiemannianMetric (𝓡 3) E3)
     (hg : ∀ p, g.inner p modelZAxis modelZAxis ≤ 1) :
     ¬ RiemannianMetricComplete (g.restrictOpen puncturedModel) := by
-  refine not_complete_restrictOpen_of_ray g puncturedModel puncturedRay contMDiff_puncturedRay
-    (fun h => h rfl) ?_ fun t => ?_
+  refine not_riemannianMetricComplete_restrictOpen_of_escaping_ray g puncturedModel
+    puncturedRay contMDiff_puncturedRay (fun h => h rfl) ?_ fun t => ?_
   · have h := Real.tendsto_exp_atBot.smul_const modelZAxis
     rw [zero_smul] at h
     exact h
@@ -473,8 +397,8 @@ theorem sphericalProduct_puncture_rejected :
         .sphericalProduct ∧
       ¬ RiemannianMetricComplete (sphericalProductModelMetric.restrictOpen puncturedCylinder) := by
   refine ⟨ModelAtlas.restrictOpen (ModelAtlas.refl _) puncturedCylinder,
-    not_complete_restrictOpen_of_ray _ puncturedCylinder cylinderRay contMDiff_cylinderRay
-      (fun h => h rfl) ?_ fun t => ?_⟩
+    not_riemannianMetricComplete_restrictOpen_of_escaping_ray _ puncturedCylinder
+      cylinderRay contMDiff_cylinderRay (fun h => h rfl) ?_ fun t => ?_⟩
   · exact tendsto_const_nhds.prodMk_nhds (Real.tendsto_exp_atBot)
   · rw [SmoothRiemannianMetric.restrictOpen_inner]
     have key (q : SpatialNeckCylinder) (v : TangentSpace SpatialNeckCylinderModel q)
@@ -601,8 +525,8 @@ theorem sphericalModel_puncture_rejected :
     HasThurstonAtlas (sphericalModelMetric.restrictOpen puncturedSphere) .spherical ∧
       ¬ RiemannianMetricComplete (sphericalModelMetric.restrictOpen puncturedSphere) := by
   refine ⟨ModelAtlas.restrictOpen (ModelAtlas.refl _) puncturedSphere,
-    not_complete_restrictOpen_of_ray _ puncturedSphere sphereRay contMDiff_sphereRay
-      (fun h => h rfl) ?_ fun t => ?_⟩
+    not_riemannianMetricComplete_restrictOpen_of_escaping_ray _ puncturedSphere
+      sphereRay contMDiff_sphereRay (fun h => h rfl) ?_ fun t => ?_⟩
   · have hθ : Filter.Tendsto sphereAngle Filter.atBot (𝓝 0) := by
       have h := (Real.continuous_arctan.tendsto 0).comp Real.tendsto_exp_atBot
       rwa [Real.arctan_zero] at h

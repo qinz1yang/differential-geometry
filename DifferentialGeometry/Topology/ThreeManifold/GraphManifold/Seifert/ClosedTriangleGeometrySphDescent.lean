@@ -137,8 +137,13 @@ def sphMap (G : ModelCoordinates → M) (u : RoundThree) : M := G (hopfLift u)
 theorem sphMap_hopfParam {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),
       G (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = G x)
-    (x : ModelCoordinates) : sphMap G (hopfParam x) = G x :=
-  eq_of_hopfParam_eq hper (hopfParam_hopfLift (ne_zero_hopfParam x)).symm
+    (x : ModelCoordinates) : sphMap G (hopfParam x) = G x := by
+  obtain ⟨g, hg⟩ := DifferentialGeometry.Geometry.exists_descend_hopfParam G hper
+  calc
+    sphMap G (hopfParam x) =
+        g (hopfParam (hopfLift (hopfParam x))) := (congrFun hg _).symm
+    _ = g (hopfParam x) := by rw [hopfParam_hopfLift (ne_zero_hopfParam x)]
+    _ = G x := congrFun hg x
 
 theorem sphMap_eq_of_mem_source {G : ModelCoordinates → M}
     (hper : ∀ (x : ModelCoordinates) (m : ℤ),

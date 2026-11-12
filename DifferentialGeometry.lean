@@ -19865,6 +19865,7 @@ public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
 public import DifferentialGeometry.Geometry.Metric.Completeness.Cylinder
+public import DifferentialGeometry.Geometry.Metric.Completeness.OpenSubset
 public import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
 public import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
 public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
@@ -20523,6 +20524,7 @@ public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Metric.MinimizingLog
 public import DifferentialGeometry.Geometry.Metric.MinimizingSegment
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
 public import DifferentialGeometry.Geometry.Metric.MorseGradientNormalForm
@@ -22052,6 +22054,7 @@ public import DifferentialGeometry.Geometry.Thurston.Regressions
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
 public import DifferentialGeometry.Geometry.Thurston.SixElementDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
+public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfIsometries
 public import DifferentialGeometry.Geometry.Thurston.SphericalInvolutions
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
