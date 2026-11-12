@@ -19979,6 +19979,7 @@ public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpTimeJets
+public import DifferentialGeometry.Geometry.Metric.Construction.Coframe
 public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 public import DifferentialGeometry.Geometry.Metric.Construction.CompleteExtension
 public import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
