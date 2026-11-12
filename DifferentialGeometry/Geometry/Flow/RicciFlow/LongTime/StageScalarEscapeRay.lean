@@ -179,32 +179,27 @@ theorem exists_stage_escape_scalar_ray
     exact hb.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
       (mul_pos hA (hsmall (σ n)).1)).mpr (mul_lt_mul_of_pos_right hfit (hsmall (σ n)).1))
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hupper : ∀ K : Set Pl.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
-      ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
-        (X.obj (σ n)).metric.inner (maps.partialDiffeomorph n x)
-          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) ≤
-            D ^ 2 * Pl.metric.inner x v v := by
-    intro K hK D hD
-    obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
-      M (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
-    filter_upwards [eventually_ge_atTop N] with n hn
-    intro x hx v
-    have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
-    change (X.obj (σ n)).metric.inner (maps.partialDiffeomorph n x)
-      (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
-      (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) -
-        Pl.metric.inner x v v ≤ (D ^ 2 - 1) * Pl.metric.inner x v v at hh
-    calc
-      _ ≤ (D ^ 2 - 1) * Pl.metric.inner x v v + Pl.metric.inner x v v :=
-        sub_le_iff_le_add.mp hh
-      _ = D ^ 2 * Pl.metric.inner x v v := by
-        rw [sub_mul, one_mul, sub_add_cancel]
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨φ, ray, hφ, hray, hbase, hconv, hescape, hmissing⟩ :=
     maps.exists_isometric_segment_subseq_limit_with_missing_endpoint hrho rad ell
       hrad hell hradlim helllim (fun n y hy => htarget n
-        (show riemannianEDistOf _ _ _ ≤ _ from hy.le)) hlower hupper
+        (show riemannianEDistOf _ _ _ ≤ _ from hy.le)) hlower (by
+        intro K hK D hD
+        obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+          M (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
+        filter_upwards [eventually_ge_atTop N] with n hn
+        intro x hx v
+        have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
+        change (X.obj (σ n)).metric.inner (maps.partialDiffeomorph n x)
+          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
+          (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) -
+            Pl.metric.inner x v v ≤ (D ^ 2 - 1) * Pl.metric.inner x v v at hh
+        calc
+          _ ≤ (D ^ 2 - 1) * Pl.metric.inner x v v + Pl.metric.inner x v v :=
+            sub_le_iff_le_add.mp hh
+          _ = D ^ 2 * Pl.metric.inner x v v := by
+            rw [sub_mul, one_mul, sub_add_cancel]
+      )
       hcompact hradial γ (fun n => (hsmooth n).contMDiffOn.of_le (by simp)) hstart hmin
   have hstay (v : Ico (0 : ℝ) rho) : ∀ᶠ n in atTop, γ (φ n) v ∈ maps.target (φ n) := by
     filter_upwards [hφ.tendsto_atTop.eventually

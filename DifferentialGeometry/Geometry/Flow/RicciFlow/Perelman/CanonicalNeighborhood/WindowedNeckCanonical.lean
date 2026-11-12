@@ -51,11 +51,11 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
   have hCgrad : 2 * windowedGoodPointConstant (2 * C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
   have hCtime : windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith [windowedGoodPointConstant_pos (2 * C2)]
-  refine ⟨C, (by linarith), ?_⟩
+    linarith only [hCgrad, windowedGoodPointConstant_pos (2 * C2)]
+  refine ⟨C, (by linarith only [hC2, hC4]), ?_⟩
   intro eps heps hepssmall a b margin ha haC hmargin hreserve
   obtain ⟨d, hd, hneck⟩ := exists_windowed_neck_transfer_threshold.{u}
-    (by linarith : 0 < eps / 2) (by linarith : eps / 2 < 1 / 32)
+    (by linarith only [heps] : 0 < eps / 2) (by linarith only [hepssmall] : eps / 2 < 1 / 32)
   let B := max (2 * C1) b + 1
   have hB : 0 < B := by dsimp only [B]; linarith [le_max_left (2 * C1) b]
   let E := 486 * C2 * (1 + 3 * C2)
@@ -73,18 +73,18 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
   have hdrest'' := hdrest'.trans (min_le_right _ _)
   have hdE : delta ≤ E⁻¹ := hdrest''.trans (min_le_left _ _)
   have hdB : delta ≤ B⁻¹ ^ 2 := hdrest''.trans (min_le_right _ _)
-  have hd4 : delta ≤ 1 / 4 := by linarith
+  have hd4 : delta ≤ 1 / 4 := by linarith only [hd8]
   have hrad : B ≤ modelRadius delta := by
     have hh := modelRadius_anti W.eps_pos hdB
     rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv] at hh
   have hbuffer : 2 * C1 ≤ modelRadius delta := by
     have hmax := le_max_left (2 * C1) b
     dsimp only [B] at hrad
-    linarith
+    linarith only [hmax, hrad]
   have hb : b ≤ modelRadius delta := by
     have hmax := le_max_right (2 * C1) b
     dsimp only [B] at hrad
-    linarith
+    linarith only [hmax, hrad]
   have hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1 := by
     have hh := mul_le_mul_of_nonneg_left hdE hE.le
     rwa [mul_inv_cancel₀ hE.ne'] at hh
@@ -107,22 +107,23 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
       riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2,
         W.model.rmNormSq s y ≤ (2 * C2) ^ 2 := by
     intro s hs y hy
-    have hlim := ancientKappaThree_toKLim W.model W.model_ancient (by simp [ThreeSpace])
+    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hlim := ancientKappaThree_toKLim W.model W.model_ancient hdim
     have hyK := K.closedBall_two_subset_of_scalar_one W.model_scalar_base hy
     have hscalar := (K.scalar_bounds y hyK).2
     rw [show W.model.S.scalar 0 W.model.basepoint = 1 from W.model_scalar_base, mul_one] at hscalar
-    have hh := hlim.rmNormSq_le_of_terminal_scalar_le W.model (by simp [ThreeSpace]) hs.2 y hscalar
-    nlinarith [sq_nonneg C2]
-  have hCpos : 0 < C := by linarith
-  have hC2pos : 0 < C2 := by linarith
+    have hh := hlim.rmNormSq_le_of_terminal_scalar_le W.model hdim hs.2 y hscalar
+    nlinarith only [hh, sq_nonneg C2]
+  have hCpos : 0 < C := by linarith only [hC2, hC4]
+  have hC2pos : 0 < C2 := by linarith only [hC2]
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ :=
-    inv_anti₀ (by positivity) (by linarith)
+    inv_anti₀ (by positivity) (by linarith only [hC2, hC4])
   have hCinv4 : C⁻¹ ≤ (4 * C2)⁻¹ := inv_anti₀ (by positivity) hC4
   refine ⟨{
     Q_pos := W.scalar_pos
     time_mem := W.time_mem
     eps_pos := heps
-    eps_lt_one := by linarith
+    eps_lt_one := by linarith only [hepssmall]
     domain := U
     center_inside := W.mem_interior_canonicalDomainImage K hbuffer
     radius := r
@@ -139,14 +140,14 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
   · rintro y ⟨z, hz, rfl⟩
     have hb := W.scalar_bounds_on_canonical_domain K hd4 hbuffer hsmall hz
     exact ⟨(mul_le_mul_of_nonneg_right hCinv2 W.scalar_pos.le).trans hb.1,
-      hb.2.trans (mul_le_mul_of_nonneg_right (by linarith : 2 * C2 ≤ C) W.scalar_pos.le)⟩
+      hb.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hC2, hC4] : 2 * C2 ≤ C) W.scalar_pos.le)⟩
   · rintro y ⟨z, hz, rfl⟩
     exact (W.curvature_bound_on_canonical_domain K hd4 hbuffer hz).trans
       (mul_le_mul_of_nonneg_right hCcurv W.scalar_pos.le)
   · intro _
     exact (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hCinv4
       (mul_nonneg W.scalar_pos.le (Real.sqrt_nonneg _)))).trans
-        (W.volume_lower_bound_on_canonical_domain_of_le_half K (by linarith) hbuffer hv)
+        (W.volume_lower_bound_on_canonical_domain_of_le_half K (by linarith only [hd4]) hbuffer hv)
   · intro v
     have hb := W.scalar_gradient_bound hS hd4 (by positivity : 0 ≤ 2 * C2) hregular hmodel v
     exact hb.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
