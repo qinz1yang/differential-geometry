@@ -4,6 +4,7 @@ public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowSpatialCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessFrontier
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -26,22 +27,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_slab_of_mem_Icc)
 
 universe u
-
-theorem isPreconnected_frontier_of_forall_ne_neck {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
-    (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ .neck n) :
-    IsPreconnected (frontier W.domain.carrier) := by
-  have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
-  cases hW : W.alternative with
-  | neck n => exact absurd hW (h n)
-  | cap c d => exact W.isPreconnected_frontier_of_alternative_eq_cap hW
-  | positive whole _ _ =>
-    rw [whole, isClopen_connectedComponent.frontier_eq]
-    exact isPreconnected_empty
-  | round whole _ =>
-    rw [whole, isClopen_connectedComponent.frontier_eq]
-    exact isPreconnected_empty
 
 theorem canonicalWitness_toSpatial_ne_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -326,7 +311,7 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       linarith only [mul_le_mul_of_nonneg_left hs hr0, hup, hLdef]
     · by_cases hKn : ∃ data, K.alternative = .neck data
       · exact Or.inl hKn
-      · exact Or.inr (isPreconnected_frontier_of_forall_ne_neck _
+      · exact Or.inr (K.toSpatial.isPreconnected_frontier_of_not_neck
           (canonicalWitness_toSpatial_ne_neck K hKn))
   obtain ⟨W, hW, hWr, hWalt⟩ := key
   rw [hST] at hcpt

@@ -13,6 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open scoped _root_.Manifold ContDiff
 
 variable {M : Type*}
@@ -222,7 +224,7 @@ theorem palpha_over_qbeta_formula
           (fun w : M => psi (t : Real) w ^ (-beta)) z) y) :
     PAlphaOverQBetaFormulaOn (I := I) (D := D) G
       phi psi phiHeat psiHeat alpha beta :=
-  quotHeat (I := I) (D := D) G
+  quotient_heat_equation (I := I) (D := D) G
     phi psi phiLap psiLap phiHeat psiHeat alpha beta
     hphiDt hpsiDt hphiLap hpsiLap hphiDiff hpsiDiff
     hphiPos hpsiPos hgradPhi hgradPsi hgradPhiPow hgradPsiPow

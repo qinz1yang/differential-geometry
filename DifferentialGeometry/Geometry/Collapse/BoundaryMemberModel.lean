@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ParamDensity
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -21,50 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u v
 
-section Generic
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-  {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-  {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-  {X : Type*} [TopologicalSpace X] [ChartedSpace H' X]
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [T2Space M]
-  [IsManifold J ∞ N] in
-theorem mfderiv_apply_symm_comp (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X)
-    (a : TangentSpace I' x) :
-    mfderiv I J ψ ((ψ.symm ∘ f) x) (mfderiv I' I (ψ.symm ∘ f) x a) = mfderiv I' J f x a := by
-  by_cases hd : MDifferentiableAt I' I (ψ.symm ∘ f) x
-  · have hc := mfderiv_comp x (ψ.contMDiff.mdifferentiableAt (by simp)) hd
-    have hfun : (ψ : M → N) ∘ (ψ.symm ∘ f) = f := by
-      funext y
-      simp
-    rw [hfun] at hc
-    rw [hc]
-    rfl
-  · have hf : ¬ MDifferentiableAt I' J f x := fun h =>
-      hd ((ψ.symm.contMDiff.mdifferentiableAt (by simp)).comp x h)
-    rw [mfderiv_zero_of_not_mdifferentiableAt hd, mfderiv_zero_of_not_mdifferentiableAt hf]
-    simp only [zero_apply, map_zero]
-    rfl
-
-omit [FiniteDimensional ℝ F] in
-theorem localPullInner_pullbackMetricCross_symm_comp (g : SmoothRiemannianMetric J N)
-    (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X) :
-    localPullInner (I := I') (J := I) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) x =
-      localPullInner (I := I') (J := J) g f x := by
-  ext a b
-  rw [localPullInner_apply, localPullInner_apply, Diffeomorph.pullbackMetricCross_inner,
-    mfderiv_apply_symm_comp, mfderiv_apply_symm_comp]
-  have hx : ψ ((ψ.symm ∘ f) x) = f x := by simp
-  rw [hx]
-
-end Generic
-
 section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -81,22 +38,6 @@ private local instance measurableSourceBQ3 : MeasurableSpace M₀ := borel M₀
 private local instance borelSourceBQ3 : BorelSpace M₀ := ⟨rfl⟩
 local instance measurableTargetBQ3 : MeasurableSpace M := borel M
 private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
-
-omit [SigmaCompactSpace M₀] [T2Space M] [SigmaCompactSpace M] in
-theorem paramDensity_pullbackMetricCross (g : SmoothRiemannianMetric I M)
-    (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (f : E → M) :
-    paramDensity (I := I₀) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) =
-      paramDensity (I := I) g f := by
-  funext w
-  have hG : paramGramMatrix (I := I₀) (Diffeomorph.pullbackMetricCross g ψ) (ψ.symm ∘ f) w =
-      paramGramMatrix (I := I) g f w := by
-    ext i j
-    have h := congrArg (fun L : TangentSpace 𝓘(ℝ, E) w →L[ℝ] TangentSpace 𝓘(ℝ, E) w →L[ℝ] ℝ =>
-      L (Tensor.Coordinates.chartModelBasis E i) (Tensor.Coordinates.chartModelBasis E j))
-      (localPullInner_pullbackMetricCross_symm_comp (I' := 𝓘(ℝ, E)) g ψ f w)
-    rw [paramGramMatrix_apply, paramGramMatrix_apply]
-    exact h
-  rw [paramDensity_apply, paramDensity_apply, hG]
 
 theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (α : M) {B : Set M} (hB : MeasurableSet B)

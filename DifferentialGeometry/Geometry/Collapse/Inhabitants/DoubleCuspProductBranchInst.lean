@@ -68,7 +68,7 @@ theorem exists_doubleCusp_standing_sequence_product (K : ℕ) :
       (boundaryCounterexampleRatio δ₀ (n + 1)) (haD n), fun _ => rfl,
     fun n => doubleCuspBoundary_components_eq_torus_product _ rfl (fun _ => rfl), fun n => ?_,
     fun n => hctrl (a n) (ha n) (ha1 n) _ (hd n)⟩
-  exact boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{0}
+  exact boundaryVolumeCollapsed_of_curvatureRadius_floor annulusCircleCarrier.{0}
     (doubleCuspMetric.{0} (a n) (ha n)) (hd n) hR (hfloor (a n) (ha n))
     ((hvol (a n) (ha n)).trans (ENNReal.ofReal_le_ofReal (haV n)))
 

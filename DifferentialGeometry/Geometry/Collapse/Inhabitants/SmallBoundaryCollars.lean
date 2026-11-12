@@ -137,7 +137,7 @@ theorem exists_doubleCuspBoundaryExport (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
     smallBoundary_curvature_floor annulusCircleCarrier.{u} g hC
       (fun p hp => doubleCuspMetric_sectional_interior a ha C (hsec a ha) p hp)
   have hvolume : boundaryVolumeCollapsed annulusCircleCarrier.{u} g w₀ :=
-    boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{u} g hw₀ hR hfloor
+    boundaryVolumeCollapsed_of_curvatureRadius_floor annulusCircleCarrier.{u} g hw₀ hR hfloor
       ((hvol a ha).trans (ENNReal.ofReal_le_ofReal haV))
   obtain ⟨A, hA, hderiv⟩ := exists_compact_curvatureDerivativeControl
     annulusCircleCarrier.{u} g K hw₀

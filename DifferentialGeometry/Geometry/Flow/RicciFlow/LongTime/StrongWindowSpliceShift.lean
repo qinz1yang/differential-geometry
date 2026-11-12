@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSplice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCyl
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 import all Mathlib.Algebra.Group.Basic
@@ -154,7 +155,9 @@ theorem exists_strongNeck_of_cyl2_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε
           ((cyl2 (s + e s) (c s)).restrictOpen (spatialNeckBuffer ε))
           ((cyl2 (s + e s) (c s)).restrictOpen (spatialNeckBuffer ε)) x < δ) →
       Nonempty (StrongNeck S ε x₀ t) := by
-  obtain ⟨δb, hδb, pb, hwrap⟩ := exists_strongNeck_of_uniform_close.{u} hε hε11 hμ
+  obtain ⟨δb, hδb, pb, hwrap⟩ :=
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_strongNeck_of_uniform_close.{u}
+      hε hε11 hμ
   obtain ⟨η, hη, hcomb⟩ := exists_background_close_of_cyl2_close ε pb hδb
   refine ⟨η, hη, pb, ?_⟩
   intro M _ _ _ _ _ D S hS t yStar f hf x₀ hx₀ hQ hwin hreg e c hec hclose

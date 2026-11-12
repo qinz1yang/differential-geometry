@@ -2474,6 +2474,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Lipsc
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ParamDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ProductModel
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
@@ -3662,6 +3663,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.TimeSupremumTrace
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.State.TensorSobolevLower
+public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 public import DifferentialGeometry.Analysis.Parabolic.Reaction
 public import DifferentialGeometry.Analysis.Parabolic.RegularityScale
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.Coefficients
@@ -15674,6 +15676,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckScalarTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckSides
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckSourceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SubendRadialLevelSharpness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardMetricLimit
@@ -19277,6 +19280,7 @@ public import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 public import DifferentialGeometry.Geometry.Lorentz.InnerProduct
 public import DifferentialGeometry.Geometry.Lorentz.Isometry
 public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
+public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected

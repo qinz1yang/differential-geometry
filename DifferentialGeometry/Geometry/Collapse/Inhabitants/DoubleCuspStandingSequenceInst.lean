@@ -104,7 +104,7 @@ theorem exists_doubleCuspMetric_curvatureRadius_floor :
     (riemannianBallOf_subset_interior annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) hb
       hq)).mono (neg_le_neg hCI)
 
-theorem boundaryVolumeCollapsed_of_floor (W : CompactCarrier.{u})
+theorem boundaryVolumeCollapsed_of_curvatureRadius_floor (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {w R : ℝ} (hw : 0 < w) (hR : 0 < R)
     (hfloor : ∀ p, ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g p →
       ENNReal.ofReal R ≤ curvatureRadius g p)
@@ -195,7 +195,7 @@ theorem exists_doubleCusp_standing_sequence (K : ℕ) :
   choose a ha ha1 haD haV using hscale
   refine ⟨a, ha, fun n => doubleCuspNearlyCuspidalBoundaryAt.{u} (a n) (ha n) D hD.le hdiam K
     (d n) (haD n), fun _ => rfl, fun n => ?_, fun n => hctrl (a n) (ha n) (ha1 n) (d n) (hd n)⟩
-  exact boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{u}
+  exact boundaryVolumeCollapsed_of_curvatureRadius_floor annulusCircleCarrier.{u}
     (doubleCuspMetric.{u} (a n) (ha n)) (hd n) hR (hfloor (a n) (ha n))
     ((hvol (a n) (ha n)).trans (ENNReal.ofReal_le_ofReal (haV n)))
 

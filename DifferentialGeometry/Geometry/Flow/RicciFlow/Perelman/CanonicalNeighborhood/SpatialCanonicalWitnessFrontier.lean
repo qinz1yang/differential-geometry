@@ -86,6 +86,22 @@ theorem SpatialCanonicalWitness.isPreconnected_frontier_of_alternative_eq_cap
     (_h : W.alternative = .cap c d) : IsPreconnected (frontier W.domain.carrier) :=
   c.isPreconnected_frontier
 
+theorem SpatialCanonicalWitness.isPreconnected_frontier_of_not_neck {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M}
+    (W : SpatialCanonicalWitness g eps C1 C2 x) (h : ∀ n, W.alternative ≠ .neck n) :
+    IsPreconnected (frontier W.domain.carrier) := by
+  have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
+  cases hW : W.alternative with
+  | neck n => exact absurd hW (h n)
+  | cap c d => exact W.isPreconnected_frontier_of_alternative_eq_cap hW
+  | positive whole _ _ =>
+    rw [whole, isClopen_connectedComponent.frontier_eq]
+    exact isPreconnected_empty
+  | round whole _ =>
+    rw [whole, isClopen_connectedComponent.frontier_eq]
+    exact isPreconnected_empty
+
 theorem SpatialCanonicalWitness.domain_scaleMetric (W : SpatialCanonicalWitness g eps C1 C2 x)
     (c : ℝ) (hc : 0 < c) : (W.scaleMetric c hc).domain = W.domain :=
   rfl
