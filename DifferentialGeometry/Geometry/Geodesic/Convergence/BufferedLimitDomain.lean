@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 
 @[expose] public section
 

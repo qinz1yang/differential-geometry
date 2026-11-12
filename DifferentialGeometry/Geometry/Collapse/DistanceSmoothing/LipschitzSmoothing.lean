@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.GlobalSmoothing
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.GlobalSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
 
 @[expose] public section
 

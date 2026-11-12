@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
-public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section
 

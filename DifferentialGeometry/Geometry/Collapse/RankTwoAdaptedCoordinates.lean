@@ -199,7 +199,7 @@ private theorem smoothed_rankTwo_anchors
       intro x hx hxa
       exact haway j ((mem_singleton_iff.mp hxa) ▸ hx)
     obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hdiff, hFl, hgrad⟩ :=
-      exists_distance_smoothing_with_gradient g hEnorm hε hε1 isClosed_singleton
+      DifferentialGeometry.Geometry.Comparison.exists_distance_smoothing_with_gradient g hEnorm hε hε1 isClosed_singleton
         (singleton_nonempty (A j)) Metric.isOpen_ball hUA (hdiam j) hτgrad
         (isCompact_closedBall q 3)
         (fun x hx => Metric.mem_ball.mpr

@@ -105,7 +105,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
       · simpa only [Metric.infDist_singleton, mem_singleton_iff] using hU.2
       · simpa only [Metric.infDist_singleton, mem_singleton_iff] using hV.2
     obtain ⟨D, O, hO, hCO, hDO, hclose, hout, hdiff, hLip, hgrad⟩ :=
-      exists_distance_smoothing_with_gradient g hEnorm hε hε1 isClosed_singleton
+      DifferentialGeometry.Geometry.Comparison.exists_distance_smoothing_with_gradient g hEnorm hε hε1 isClosed_singleton
         (singleton_nonempty (A j)) Metric.isOpen_ball hUA hdiam
         (hθsmall.trans (by dsimp [τ]; nlinarith [sq_pos_of_pos hε]))
         (isCompact_closedBall o b)

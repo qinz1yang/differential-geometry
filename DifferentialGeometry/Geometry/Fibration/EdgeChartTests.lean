@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 
 @[expose] public section
 

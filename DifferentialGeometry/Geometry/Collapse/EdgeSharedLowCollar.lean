@@ -123,7 +123,7 @@ theorem exists_shared_low_collar_smoothing (g : SmoothRiemannianMetric I M)
   have hm : 0 < m := (Finset.lt_inf'_iff hP).mpr fun p _ => hρpos p
   have hmle (p : M) (hp : p ∈ P) : m ≤ ρ p := Finset.inf'_le ρ hp
   obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hdiff, hlip, hgrad⟩ :=
-    exists_distance_smoothing_with_gradient g hEnorm hε (by linarith) hA
+    DifferentialGeometry.Geometry.Comparison.exists_distance_smoothing_with_gradient g hEnorm hε (by linarith) hA
       ⟨_, hpA _ hP.choose_spec⟩ hU hUA hdiam (hsq.trans hθ) hC hCU (mul_pos hμ (mul_pos hΔ hm))
   have hval (p : M) (hp : p ∈ P) (x : M) : |F x - infDist x A| < μ * (Δ * ρ p) :=
     (hclose x).trans_le (mul_le_mul_of_nonneg_left

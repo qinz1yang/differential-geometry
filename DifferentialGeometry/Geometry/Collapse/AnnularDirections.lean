@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 public import DifferentialGeometry.Analysis.InnerProductSpace.Angle
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
 
 @[expose] public section
 
@@ -32,15 +33,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [MetricSpace M]
-  [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem norm_tangent_eq_sqrt_gInner {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-    {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g) {q : M} (z : TangentSpace I q) :
-    ‖z‖ = Real.sqrt (g.inner q z z) := by
-  rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [MetricSpace M]
   [SigmaCompactSpace M] [IsRiemannianManifold I M] [CompleteSpace M]

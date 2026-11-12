@@ -8369,6 +8369,13 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixLimit
 public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDistanceDini
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.GlobalSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescale
@@ -8590,6 +8597,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPointClosure
 public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
 public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
@@ -8606,6 +8614,7 @@ public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalComparison
 public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.GoodAnnulusConeScaleRiemannianApplications
+public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
 public import DifferentialGeometry.Geometry.Comparison.GreatestTangentRank
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
@@ -8827,6 +8836,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.Defs
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradientPerturbation
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
@@ -20917,6 +20927,7 @@ public import DifferentialGeometry.Geometry.Metric.TangentCone
 public import DifferentialGeometry.Geometry.Metric.TangentConeDensity
 public import DifferentialGeometry.Geometry.Metric.TangentGeometry
 public import DifferentialGeometry.Geometry.Metric.TangentLinearDimension
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Metric.TangentPairedNets
 public import DifferentialGeometry.Geometry.Metric.TangentScaling
 public import DifferentialGeometry.Geometry.Metric.TangentTube

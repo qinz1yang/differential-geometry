@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
-public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 
 @[expose] public section
 

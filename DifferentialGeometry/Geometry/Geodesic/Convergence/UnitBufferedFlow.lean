@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup

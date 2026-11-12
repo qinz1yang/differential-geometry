@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section
 
@@ -30,14 +31,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem dist_intrinsicGeodesic_le_mul (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
-    (p : M) (v : TangentSpace I p) {s t : ℝ} (hst : s ≤ t) :
-    dist (intrinsicGeodesic g hEnorm p v s) (intrinsicGeodesic g hEnorm p v t) ≤
-      Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p v hst
-  rw [← IsRiemannianManifold.out (I := I), edist_dist] at h
-  exact (ENNReal.ofReal_le_ofReal_iff
-    (mul_nonneg (Real.sqrt_nonneg _) (sub_nonneg.mpr hst))).mp h
 
 theorem exists_riemannian_metric_segment (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) (a b : M) :

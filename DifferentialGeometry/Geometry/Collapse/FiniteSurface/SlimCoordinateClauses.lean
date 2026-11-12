@@ -8,7 +8,9 @@ public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
 public import Mathlib.Topology.UniformSpace.Dini
-public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
