@@ -365,8 +365,8 @@ theorem isLocalDiffeomorphAt_projection_left {y : S2} {s : ℝ}
     (hs : s ∈ Ioo (-(1 / 4) : ℝ) (1 / 4)) :
     IsLocalDiffeomorphAt CM (𝓡 3) ∞ D.projection (y, s) := by
   let S := smoothConnectedSum X X D.chart D.chart boundaryAttachment
-  letI := S.charts
-  letI := S.smooth
+  let := S.charts
+  let := S.smooth
   have hs' := Icc_subset_dihedralDomain (Ioo_subset_Icc_self hs)
   refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
     S.interiorLeft_localDiffeomorph

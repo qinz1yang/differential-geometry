@@ -83,7 +83,7 @@ def ofOpenPartialHomeomorphs : TopCat.GlueData.{u} :=
   ofTransitionMaps U hUopen near
     (fun a => (c a.val.2).symm ∘ c a.val.1)
     (chartTransition_continuousOn c U hU near hover) hrefl hsymm
-    (fun i x hx => (c i).left_inv (hU i hx))
+    (fun i _x hx => (c i).left_inv (hU i hx))
     (fun i j h x hx _ => chartTransition_inv c U hU near hover i j h x hx)
     (chartTransition_trans c U hU near hfar hover)
 
