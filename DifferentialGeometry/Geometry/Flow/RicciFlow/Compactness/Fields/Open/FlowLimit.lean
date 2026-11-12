@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 
 @[expose] public section
 
@@ -110,7 +111,7 @@ theorem isSolution
       (fun q : Real × P.M => metricScalarAt (I := I) (co.gInf q.1) q.2)
       (X.D.carrier ×ˢ (Set.univ : Set P.M)) := by
     simpa only [hD, RealTimeInterval.openInterval] using
-      (DifferentialGeometry.RicciFlow.scalarCont_interior_of_chartGram
+      (DifferentialGeometry.Geometry.Curvature.scalarCont_interior_of_chartGram
         (I := I) co.gInf a b hgram)
   have hscalarTime : ∀ t ∈ X.D.carrier, ∀ x : P.M,
       DifferentiableWithinAt Real
@@ -124,12 +125,12 @@ theorem isSolution
   have hricciCont : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.carrier
       (fun t x => metricRicciAt (I := I) (co.gInf t) x) := by
     simpa only [hD, RealTimeInterval.openInterval] using
-      (DifferentialGeometry.RicciFlow.ricciCont_interior_of_chartGram
+      (DifferentialGeometry.Geometry.Curvature.ricciCont_interior_of_chartGram
         (I := I) co.gInf a b hgram)
   have hrm04Cont : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 4 X.D.carrier
       (fun t x => metricRm04At (I := I) (co.gInf t) x) := by
     simpa only [hD, RealTimeInterval.openInterval] using
-      (DifferentialGeometry.RicciFlow.rm04Cont_interior_of_chartGram
+      (DifferentialGeometry.Geometry.Curvature.rm04Cont_interior_of_chartGram
         (I := I) co.gInf a b hgram)
   exact DifferentialGeometry.RicciFlow.isSolutionOn_of_reg (I := I)
     co.gInf hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont

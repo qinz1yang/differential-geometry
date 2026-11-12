@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGradientCoefficients
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiTimeChart
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 
 @[expose] public section
 
@@ -114,7 +115,7 @@ private theorem continuousOn_halfLine_hamilton_jacobi_residual
     exact ⟨hlag z hz, hWt hz.2⟩
   have hscalar : ContinuousOn (fun z : ℝ × P.M => metricScalarAt (co.gInf z.1) z.2)
       (Iio (0 : ℝ) ×ˢ univ) :=
-    DifferentialGeometry.RicciFlow.scalarCont_of_joint co.gInf (Iio 0)
+    DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint co.gInf (Iio 0)
         (HalfLineMetricConvergenceData.gramSmooth (I := I) (Φ := Phi) co hYreg)
   have hS : ContinuousOn S Ω := by
     have hchart : ContinuousOn (fun z : ℝ × E => (extChartAt I x).symm z.2) Ω :=

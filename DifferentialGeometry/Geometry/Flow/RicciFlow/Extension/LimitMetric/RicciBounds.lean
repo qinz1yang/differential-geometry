@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Char
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 
 @[expose] public section
 
