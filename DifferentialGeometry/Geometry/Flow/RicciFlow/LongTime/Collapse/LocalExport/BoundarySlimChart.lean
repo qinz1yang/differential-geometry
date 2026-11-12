@@ -13,6 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis

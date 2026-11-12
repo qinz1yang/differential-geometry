@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
+public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 
 @[expose] public section
 
@@ -23,27 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem no_clopen_compact_base_part {X H : Type*} [TopologicalSpace X] [T2Space X]
-    [ConnectedSpace X] [TopologicalSpace H] (f : X → H) (U : Set X) (Bs : Set H) (hU : IsOpen U)
-    (hUne : U ≠ univ) (hcont : ContinuousOn f U) (hmaps : MapsTo f U Bs)
-    (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {Γ : Set H} (hΓB : Γ ⊆ Bs)
-    (hΓc : IsCompact Γ) (hΓo : ∃ O : Set H, IsOpen O ∧ O ∩ Bs = Γ) :
-    U ∩ f ⁻¹' Γ = ∅ := by
-  by_contra hne
-  obtain ⟨O, hO, hOΓ⟩ := hΓo
-  have heq : U ∩ f ⁻¹' Γ = U ∩ f ⁻¹' O := by
-    ext x
-    constructor
-    · rintro ⟨hxU, hxΓ⟩
-      exact ⟨hxU, (hOΓ.symm ▸ hxΓ : f x ∈ O ∩ Bs).1⟩
-    · rintro ⟨hxU, hxO⟩
-      exact ⟨hxU, hOΓ ▸ ⟨hxO, hmaps hxU⟩⟩
-  have hclopen : IsClopen (U ∩ f ⁻¹' Γ) :=
-    ⟨(hproper Γ hΓB hΓc).isClosed, heq ▸ hcont.isOpen_inter_preimage hU hO⟩
-  rcases isClopen_iff.mp hclopen with h | h
-  · exact hne h
-  · exact hUne (eq_univ_of_univ_subset (h ▸ inter_subset_left))
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -74,7 +54,8 @@ theorem BoundaryStageBases.no_closed_base_component (Bs : BoundaryStageBases C)
     (hΓc : IsCompact Γ) (hΓo : ∃ O, IsOpen O ∧ O ∩ Bs.base st = Γ) : Γ = ∅ := by
   have hmaps : MapsTo (C.stageMap st) (Bs.source st) (Bs.base st) :=
     fun p hp => Bs.image_eq st ▸ mem_image_of_mem _ hp
-  have h0 := no_clopen_compact_base_part (C.stageMap st) (Bs.source st) (Bs.base st)
+  have h0 := eq_empty_inter_preimage_of_isCompact_relativelyOpen (C.stageMap st)
+    (Bs.source st) (Bs.base st)
     (Bs.isOpen_source st hst) (Bs.source_ne_univ WF st) (Bs.continuousOn_stageMap st)
     hmaps (Bs.proper st) hΓB hΓc hΓo
   refine eq_empty_of_forall_notMem fun y hy => ?_

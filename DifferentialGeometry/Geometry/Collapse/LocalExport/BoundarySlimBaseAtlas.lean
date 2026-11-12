@@ -56,8 +56,8 @@ theorem WholeFiberSpec.slimBase_graphAtlas {Φ : BoundaryInteriorSlots S}
     Nonempty (GraphAtlas1 (Bs.base 2) (Bs.base 2)) := by
   refine exists_graphAtlas_of_immersions fun y hy => ?_
   rcases WF.slim_chart y hy with h | h
-  · exact h.exists_base_immersion
-  · exact h.exists_base_immersion
+  · exact SmoothProductChartAt.exists_base_immersion h
+  · exact SmoothProductChartAt.exists_base_immersion h
 
 theorem exists_graphAtlas_euclidLine :
     Nonempty (GraphAtlas1 (univ : Set (EuclideanSpace ℝ (Fin 1)))

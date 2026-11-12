@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
+public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 
 @[expose] public section
 
@@ -47,8 +48,8 @@ theorem slimBase_graphAtlas (WF : BoundarySmoothWholeFiberSpec C Bs) :
     Nonempty (GraphAtlas1 (Bs.base 2) (Bs.base 2)) := by
   refine exists_graphAtlas_of_immersions fun y hy => ?_
   rcases WF.slim_chart y hy with h | h
-  · exact h.exists_base_immersion
-  · exact h.exists_base_immersion
+  · exact SmoothProductChartAt.exists_base_immersion h
+  · exact SmoothProductChartAt.exists_base_immersion h
 
 theorem slimStage_relOpen (WF : BoundarySmoothWholeFiberSpec C Bs) :
     ∀ U ⊆ Bs.source 2, IsOpen U → ∃ O : Set (BoundaryAmbient S.IntTag
@@ -59,8 +60,8 @@ theorem slimStage_relOpen (WF : BoundarySmoothWholeFiberSpec C Bs) :
     rintro y ⟨p, hpU, rfl⟩
     have hyB : C.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ (hUX hpU)
     rcases WF.slim_chart _ hyB with h | h
-    · exact h.exists_relOpen_subset_image hUX hU hpU rfl
-    · exact h.exists_relOpen_subset_image hUX hU hpU rfl
+    · exact SmoothProductChartAt.exists_relOpen_subset_image h hUX hU hpU rfl
+    · exact SmoothProductChartAt.exists_relOpen_subset_image h hUX hU hpU rfl
   choose O hO hyO hOU using hloc
   refine ⟨⋃ y, ⋃ hy : y ∈ C.stageMap 2 '' U, O y hy,
     isOpen_iUnion fun y => isOpen_iUnion fun hy => hO y hy, ?_⟩
@@ -99,7 +100,7 @@ theorem no_closed_base_component_of_sourceBufferedFive (WF : BoundarySmoothWhole
     (hΓc : IsCompact Γ) (hΓo : ∃ O, IsOpen O ∧ O ∩ Bs.base st = Γ) : Γ = ∅ := by
   have hmaps : MapsTo (C.stageMap st) (Bs.source st) (Bs.base st) :=
     fun p hp => Bs.image_eq st ▸ mem_image_of_mem _ hp
-  have h0 := no_clopen_compact_base_part (C.stageMap st) (Bs.source st) (Bs.base st)
+  have h0 := eq_empty_inter_preimage_of_isCompact_relativelyOpen (C.stageMap st) (Bs.source st) (Bs.base st)
     (Bs.isOpen_source st hst) (Bs.source_ne_univ_of_sourceBufferedFive WF st) (Bs.continuousOn_stageMap st)
     hmaps (Bs.proper st) hΓB hΓc hΓo
   refine eq_empty_of_forall_notMem fun y hy => ?_

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
 @[expose] public section
 

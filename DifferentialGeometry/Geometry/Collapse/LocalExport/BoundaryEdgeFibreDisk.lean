@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskSlice
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+public import DifferentialGeometry.Topology.Fibration.Slice
 
 @[expose] public section
 

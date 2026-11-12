@@ -84,23 +84,6 @@ def coreTrack (c : ConnectedComponents X.capped.Carrier) (y : M.Carrier)
 
 end Transition
 
-theorem forall_injective_comp_homeomorph_iff {Y : Type*} [TopologicalSpace Y] (f : C(Torus, Y))
-    (ψ : Torus ≃ₜ Torus) :
-    (∀ t₀, Injective (FundamentalGroup.map (f.comp (ψ : C(Torus, Torus))) t₀)) ↔
-      ∀ t₀, Injective (FundamentalGroup.map f t₀) := by
-  constructor
-  · intro h t₁
-    obtain ⟨t₀, rfl⟩ := ψ.surjective t₁
-    have h0 := h t₀
-    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at h0
-    intro a b hab
-    obtain ⟨a', rfl⟩ := (DifferentialGeometry.Topology.bijective_fundamentalGroupMap_homeomorph ψ t₀).2 a
-    obtain ⟨b', rfl⟩ := (DifferentialGeometry.Topology.bijective_fundamentalGroupMap_homeomorph ψ t₀).2 b
-    exact congrArg _ (h0 hab)
-  · intro h t₀
-    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-    exact (h (ψ t₀)).comp (DifferentialGeometry.Topology.bijective_fundamentalGroupMap_homeomorph ψ t₀).1
-
 theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOrientedManifold.{u} 3}
     {P : ClosedOrientedManifold.{u} 3} (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
     (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)

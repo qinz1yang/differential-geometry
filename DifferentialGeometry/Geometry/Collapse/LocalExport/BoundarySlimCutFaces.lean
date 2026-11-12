@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNoClosedBaseComponent
+public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 
 @[expose] public section
 
@@ -72,7 +73,7 @@ theorem no_closed_base_component (WF : WholeFiberSpec C Bs) {st : Fin 3}
     (hΓc : IsCompact Γ) (hΓo : ∃ O, IsOpen O ∧ O ∩ Bs.base st = Γ) : Γ = ∅ := by
   have hmaps : MapsTo (C.stageMap st) (Bs.source st) (Bs.base st) :=
     fun p hp => Bs.image_eq st ▸ mem_image_of_mem _ hp
-  have h0 := no_clopen_compact_base_part (C.stageMap st) (Bs.source st) (Bs.base st)
+  have h0 := eq_empty_inter_preimage_of_isCompact_relativelyOpen (C.stageMap st) (Bs.source st) (Bs.base st)
     (Bs.isOpen_source st hst) (Bs.source_ne_univ WF st) (Bs.continuousOn_stageMap st)
     hmaps (Bs.proper st) hΓB hΓc hΓo
   refine eq_empty_of_forall_notMem fun y hy => ?_

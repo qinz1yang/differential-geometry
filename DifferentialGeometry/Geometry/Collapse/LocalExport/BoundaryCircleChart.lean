@@ -19,6 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometr
 open DifferentialGeometry.Analysis
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 

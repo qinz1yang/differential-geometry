@@ -153,8 +153,8 @@ theorem slimStage_relOpen (WF : WholeFiberSpec C Bs) :
     rintro y ⟨p, hpU, rfl⟩
     have hyB : C.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ (hUX hpU)
     rcases WF.slim_chart _ hyB with h | h
-    · exact h.exists_relOpen_subset_image hUX hU hpU rfl
-    · exact h.exists_relOpen_subset_image hUX hU hpU rfl
+    · exact SmoothProductChartAt.exists_relOpen_subset_image h hUX hU hpU rfl
+    · exact SmoothProductChartAt.exists_relOpen_subset_image h hUX hU hpU rfl
   choose O hO hyO hOU using hloc
   refine ⟨⋃ y, ⋃ hy : y ∈ C.stageMap 2 '' U, O y hy,
     isOpen_iUnion fun y => isOpen_iUnion fun hy => hO y hy, ?_⟩

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
 @[expose] public section
 

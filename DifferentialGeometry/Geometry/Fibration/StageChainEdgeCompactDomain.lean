@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FacePoint
+public import DifferentialGeometry.Topology.Connected.FacePoint
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseProjection
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
@@ -236,7 +237,7 @@ theorem edgeBase_frontier_facePoint (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c
       (cc.1.1 : BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))) :=
     Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
   rw [← hC2eq] at hc₀
-  obtain ⟨y, hyD, hyF⟩ := EdgeDisk.exists_face_point hι hcont2
+  obtain ⟨y, hyD, hyF⟩ := exists_frontier_point_of_compact_family hι hcont2
     Ĉ.continuous_edgeHeightGlobal (L := 4 * Δ) (M₂ := M₂)
     (fun cc => Subtype.val '' {x : Ĉ.edgeSource | Ĉ.edgeProj x = cc ∧
       Ĉ.edgeHeight x ≤ 4 * Δ})

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
 @[expose] public section
 
@@ -47,8 +48,8 @@ theorem slim_stage (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) :
           Circle × Circle) := by
   intro _ hy
   exact (C.slim_chart hc hK hy).elim
-    (fun h => Or.inl (SmoothProductChartAt.nonempty_fibre_homeomorph h))
-    (fun h => Or.inr (SmoothProductChartAt.nonempty_fibre_homeomorph h))
+    (fun h => Or.inl (DifferentialGeometry.Topology.SmoothProductChartAt.nonempty_fibre_homeomorph h))
+    (fun h => Or.inr (DifferentialGeometry.Topology.SmoothProductChartAt.nonempty_fibre_homeomorph h))
 
 end BoundaryStageChainWithBounds
 

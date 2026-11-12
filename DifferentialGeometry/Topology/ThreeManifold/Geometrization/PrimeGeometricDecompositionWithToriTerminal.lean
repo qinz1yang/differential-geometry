@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
 @[expose] public section
 

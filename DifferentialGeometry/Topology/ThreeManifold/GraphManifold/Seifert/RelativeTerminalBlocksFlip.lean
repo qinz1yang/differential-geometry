@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
 @[expose] public section
 

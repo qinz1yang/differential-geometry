@@ -22384,6 +22384,7 @@ public import DifferentialGeometry.Topology.Connected.DiskFaceCount
 public import DifferentialGeometry.Topology.Connected.DiskFaceDegree
 public import DifferentialGeometry.Topology.Connected.DomainEquality
 public import DifferentialGeometry.Topology.Connected.DomainTrichotomy
+public import DifferentialGeometry.Topology.Connected.FacePoint
 public import DifferentialGeometry.Topology.Connected.FibreComponents
 public import DifferentialGeometry.Topology.Connected.FiniteChain
 public import DifferentialGeometry.Topology.Connected.FiniteClosedCover
@@ -22421,6 +22422,7 @@ public import DifferentialGeometry.Topology.Connected.LoopTheoremComp
 public import DifferentialGeometry.Topology.Connected.MarkedExcursion
 public import DifferentialGeometry.Topology.Connected.MaximumPrinciple
 public import DifferentialGeometry.Topology.Connected.MonotoneCover
+public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 public import DifferentialGeometry.Topology.Connected.OpenEmbeddingSides
 public import DifferentialGeometry.Topology.Connected.OpenMap
 public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
@@ -22960,6 +22962,8 @@ public import DifferentialGeometry.Topology.FiberBundle.TotalSpace
 public import DifferentialGeometry.Topology.FiberBundle.Trivialization.Continuity
 public import DifferentialGeometry.Topology.FiberwiseHomeomorph
 public import DifferentialGeometry.Topology.Fibration.Boundary
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
+public import DifferentialGeometry.Topology.Fibration.Slice
 public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Topology.Filter.FiniteTail
 public import DifferentialGeometry.Topology.FiniteAtlasIndexOnCompact
@@ -23010,6 +23014,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionCore
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionMain
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionStep
 public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
 public import DifferentialGeometry.Topology.FundamentalGroup.Level
 public import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
