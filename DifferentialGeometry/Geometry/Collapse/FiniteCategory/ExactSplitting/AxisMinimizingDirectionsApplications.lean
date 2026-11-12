@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AxisDirections
 
 @[expose] public section
 
@@ -10,6 +10,7 @@ noncomputable section
 
 open Bundle Set Filter Metric Manifold
 open scoped Manifold ContDiff Topology ENNReal
+open DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -38,42 +39,5 @@ theorem expMap_axisDirection_of_mem_finiteMinimizingDirectionsTo {N W : Type} [M
   apply e.injective
   rw [e.apply_symm_apply]
   exact congrArg (WithLp.toLp 2) (Prod.ext hfst hsnd)
-
-theorem inner_mfderiv_axisMinimizingDirection {N W S : Type} [MetricSpace N]
-    [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
-    [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
-    [IsRiemannianManifold 𝓘(ℝ, E3) N] [MetricSpace W]
-    [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S] [CompleteSpace S]
-    [RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x)] [IsRiemannianManifold (𝓡 2) S]
-    {r r' : ℕ∞}
-    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((r : ℕ∞ω) + 1) E3
-      (TangentSpace 𝓘(ℝ, E3) : N → Type _)) (hr : 2 ≤ r)
-    (hGnorm : ∀ (x : N) (w : TangentSpace 𝓘(ℝ, E3) x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (κ : ContMDiffRiemannianMetric (𝓡 2) ((r' : ℕ∞ω) + 1) E2
-      (TangentSpace (𝓡 2) : S → Type _)) (hr' : 2 ≤ r')
-    (hκnorm : ∀ (x : S) (w : TangentSpace (𝓡 2) x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (κ.inner x w w)))
-    (e : N ≃ᵢ WithLp 2 (ℝ × W)) (ψ : S ≃ᵢ W)
-    (Θ : ℝ × S → N) (Θinv : N → ℝ × S) (hΘl : ∀ p, Θinv (Θ p) = p) (hΘr : ∀ x, Θ (Θinv x) = x)
-    (hΘ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) 2 Θ)
-    (he : ∀ p : ℝ × S, e (Θ p) = WithLp.toLp 2 (p.1, ψ p.2))
-    (hpull : ∀ (p : ℝ × S) (v w : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p),
-      G.inner (Θ p) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p v)
-        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p w) = v.1 * w.1 + κ.inner p.2 v.2 w.2)
-    (s₀ : S) (t : ℝ) (s : S) (hs : s ≠ s₀) :
-    ∀ v ∈ G.finiteMinimizingDirectionsTo (e ⁻¹' {p | p.snd = ψ s₀}) (Θ (t, s)),
-      ∃ u ∈ κ.finiteMinimizingDirectionsTo ({s₀} : Set S) s,
-        ∀ (a : ℝ) (w : TangentSpace (𝓡 2) s),
-          G.inner (Θ (t, s))
-            (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (t, s)
-              ((a, w) : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) (t, s))) v = κ.inner s w u := by
-  intro v hv
-  obtain ⟨u, hu, rfl⟩ := axisMinimizingDirection_eq_mfderiv_horizontal G hr hGnorm κ hr' hκnorm
-    e ψ Θ Θinv hΘl hΘr hΘ he s₀ t s hs v hv
-  refine ⟨u, hu, fun a w => ?_⟩
-  rw [hpull (t, s) (a, w) ((0 : ℝ), u)]
-  change a * 0 + κ.inner s w u = κ.inner s w u
-  rw [mul_zero, zero_add]
 
 end DifferentialGeometry.Geometry.Collapse

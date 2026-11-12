@@ -6387,7 +6387,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClause
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 public import DifferentialGeometry.Geometry.Collapse.EdgePointRigidity
@@ -6445,7 +6444,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInj
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Applications
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirections
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirectionsApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateLines
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateRegularity
@@ -8929,8 +8927,10 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionS
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCharts
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCompleteness
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelMetric
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AxisDirections
 public import DifferentialGeometry.Geometry.Comparison.Splitting.Busemann
 public import DifferentialGeometry.Geometry.Comparison.Splitting.EdgeCylinderProductChartApplications
+public import DifferentialGeometry.Geometry.Comparison.Splitting.GradientClause
 public import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
 public import DifferentialGeometry.Geometry.Comparison.Splitting.LineRank
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit

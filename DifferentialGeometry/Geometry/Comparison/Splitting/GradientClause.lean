@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirectionsApplications
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AxisDirections
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
@@ -14,13 +14,13 @@ noncomputable section
 open Bundle Set Function Filter Metric Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
+
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem mfderiv_diffeomorph_apply_mfderiv_symm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -39,8 +39,12 @@ theorem mfderiv_diffeomorph_apply_mfderiv_symm
   have happ := congrArg (fun A : TangentSpace I' x →L[ℝ] TangentSpace I' x => A X) hchain.symm
   exact happ
 
+end DifferentialGeometry.Geometry.Comparison
+
 variable {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S]
   {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
+
+namespace DifferentialGeometry.Geometry.Collapse
 
 theorem mvfderiv_snd_comp_symm_mfderiv {m : WithTop ℕ∞} (hm : m ≠ 0)
     (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N m) {F : S → ℝ} (Δ : ℝ)
@@ -65,7 +69,11 @@ theorem mvfderiv_snd_comp_symm_mfderiv {m : WithTop ℕ∞} (hm : m ≠ 0)
   have happ := congrArg (fun A : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p →L[ℝ] ℝ => A Y) hchain
   exact happ.symm
 
-theorem edgeModel_gradient_clause_of_product {N W S : Type} [MetricSpace N]
+end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+theorem gradient_clause_of_product {N W S : Type} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [CompleteSpace N]
     [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [MetricSpace W]
@@ -122,7 +130,7 @@ theorem edgeModel_gradient_clause_of_product {N W S : Type} [MetricSpace N]
     exact h
   have hd : mvfderiv 𝓘(ℝ, E3) (fun y => Δ * F (Θ.symm y).2) (Θ p) X =
       Δ * mvfderiv (𝓡 2) F p.2 Y.2 := by
-    rw [← mvfderiv_snd_comp_symm_mfderiv hm0 Θ Δ p hFd Y, hXY]
+    rw [← DifferentialGeometry.Geometry.Collapse.mvfderiv_snd_comp_symm_mfderiv hm0 Θ Δ p hFd Y, hXY]
   have hi : G.inner (Θ p) v X = κ.inner p.2 u Y.2 := by
     rw [G.symm, ← hXY]
     exact (hinner Y.1 Y.2).trans (κ.symm _ _ _)
@@ -166,4 +174,4 @@ theorem gradient_clause_of_rescaled {S : Type} [mS : MetricSpace S] [ChartedSpac
         mul_le_mul_of_nonneg_left h hΔ.le
     _ = ε * Real.sqrt (κ.inner s w w) := by field_simp
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClause
+public import DifferentialGeometry.Geometry.Comparison.Splitting.GradientClause
 
 @[expose] public section
 
@@ -10,6 +10,7 @@ noncomputable section
 
 open Bundle Set Function Filter Metric Manifold
 open scoped Manifold ContDiff Topology ENNReal
+open DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -79,7 +80,7 @@ theorem edgeModel_gradient_clause_of_rescaled_carrier {N W S : Type} [MetricSpac
     refine ⟨((hFs s hsO).contMDiffAt (hOFo.mem_nhds hsO)).mdifferentiableAt (by simp), ?_⟩
     exact gradient_clause_of_rescaled κ κΔ hΔ hκΔ htrans s₀ s (hgrad s hsO)
   intro x _ h1 h2
-  exact edgeModel_gradient_clause_of_product G hr hGnorm κ hr' hκnorm e ψ hm Θ he hpull s₀ hΔ
+  exact gradient_clause_of_product G hr hGnorm κ hr' hκnorm e ψ hm Θ he hpull s₀ hΔ
     hε hF x h1 h2
 
 end DifferentialGeometry.Geometry.Collapse
