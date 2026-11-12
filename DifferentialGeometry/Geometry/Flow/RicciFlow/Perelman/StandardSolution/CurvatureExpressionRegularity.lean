@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
 
@@ -26,22 +27,32 @@ private theorem product_contDiffOn {ι : Type*} [Finite ι] {s q : ℕ} {x : M}
     let P : ℝ → Tensor0SSpace (s + q) I x :=
       fun r => productFun (F := E) (E := TangentSpace I) (A r) (B r)
     ContDiffOn ℝ ∞ P J := by
-  apply tensor0S_contDiffOn_of_components basis
-  intro m
-  let v := fun a => basis (m a)
-  have ha := (tensor0SEvalCLM (I := I) (v ∘ Fin.castAdd q)).contDiff.comp_contDiffOn hA
-  have hb := (tensor0SEvalCLM (I := I) (v ∘ Fin.natAdd s)).contDiff.comp_contDiffOn hB
-  apply (ha.mul hb).congr
-  intro r _
-  exact product_fun_apply (A r) (B r) v
+  let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + q) x
+  have hmain : ContDiffOn ℝ ∞ (c ∘ fun r =>
+      productFun (F := E) (E := TangentSpace I) (A r) (B r)) J := by
+    apply ContinuousMultilinearMap.contDiffOn_of_basis_eval basis
+    intro m
+    change ContDiffOn ℝ ∞ (fun r =>
+      productFun (F := E) (E := TangentSpace I) (A r) (B r) (fun a => basis (m a))) J
+    let v := fun a => basis (m a)
+    have ha := (tensor0SEvalCLM (I := I) (v ∘ Fin.castAdd q)).contDiff.comp_contDiffOn hA
+    have hb := (tensor0SEvalCLM (I := I) (v ∘ Fin.natAdd s)).contDiff.comp_contDiffOn hB
+    apply (ha.mul hb).congr
+    intro r _
+    exact product_fun_apply (A r) (B r) v
+  exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := c)).mp hmain
 
 private theorem perm_contDiffOn {ι : Type*} [Finite ι] {s s' : ℕ} {x : M}
     (basis : Module.Basis ι ℝ (TangentSpace I x)) (T : ℝ → Tensor0SSpace s I x)
     (e : Fin s ≃ Fin s') (J : Set ℝ) (hT : ContDiffOn ℝ ∞ T J) :
     ContDiffOn ℝ ∞ (fun r => (T r).domDomCongr e) J := by
-  apply tensor0S_contDiffOn_of_components basis
-  intro m
-  exact (tensor0SEvalCLM (I := I) ((fun a => basis (m a)) ∘ e)).contDiff.comp_contDiffOn hT
+  let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s' x
+  have hmain : ContDiffOn ℝ ∞ (c ∘ fun r => (T r).domDomCongr e) J := by
+    apply ContinuousMultilinearMap.contDiffOn_of_basis_eval basis
+    intro m
+    change ContDiffOn ℝ ∞ (fun r => (T r).domDomCongr e (fun a => basis (m a))) J
+    exact (tensor0SEvalCLM (I := I) ((fun a => basis (m a)) ∘ e)).contDiff.comp_contDiffOn hT
+  exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := c)).mp hmain
 
 private theorem trace_contDiffOn {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ℕ} {x : M}
     (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ → Tensor0SSpace (s + 2) I x)
@@ -49,17 +60,22 @@ private theorem trace_contDiffOn {ι : Type*} [Fintype ι] [DecidableEq ι] {s :
     (hB : ∀ t ∈ J, MetricInverseInBasis (g t) x basis (B t))
     (hBs : ∀ i j, ContDiffOn ℝ ∞ (fun t => B t i j) J) (hT : ContDiffOn ℝ ∞ T J) :
     ContDiffOn ℝ ∞ (fun r => metricTraceFirstTwo0STensor (g r) (T r)) J := by
-  apply tensor0S_contDiffOn_of_components basis
-  intro m
-  let v := fun a => basis (m a)
-  have ht (i j : ι) := (tensor0SEvalCLM (I := I)
-    (metricTraceInput (basis i) (basis j) v)).contDiff.comp_contDiffOn hT
-  have hh := ContDiffOn.sum (fun (i : ι) (_ : i ∈ Finset.univ) =>
-    ContDiffOn.sum (fun (j : ι) (_ : j ∈ Finset.univ) => (hBs i j).mul (ht i j)))
-  apply hh.congr
-  intro t htJ
-  rw [component0S_apply, metricTraceFirstTwo0STensor_apply]
-  exact metricTraceFirstTwo0SAt_eq_sum_basis (g t) basis (B t) (hB t htJ) (T t) v
+  let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x
+  have hmain : ContDiffOn ℝ ∞ (c ∘ fun r => metricTraceFirstTwo0STensor (g r) (T r)) J := by
+    apply ContinuousMultilinearMap.contDiffOn_of_basis_eval basis
+    intro m
+    change ContDiffOn ℝ ∞ (fun r =>
+      metricTraceFirstTwo0STensor (g r) (T r) (fun a => basis (m a))) J
+    let v := fun a => basis (m a)
+    have ht (i j : ι) := (tensor0SEvalCLM (I := I)
+      (metricTraceInput (basis i) (basis j) v)).contDiff.comp_contDiffOn hT
+    have hh := ContDiffOn.sum (fun (i : ι) (_ : i ∈ Finset.univ) =>
+      ContDiffOn.sum (fun (j : ι) (_ : j ∈ Finset.univ) => (hBs i j).mul (ht i j)))
+    apply hh.congr
+    intro t htJ
+    rw [metricTraceFirstTwo0STensor_apply]
+    exact metricTraceFirstTwo0SAt_eq_sum_basis (g t) basis (B t) (hB t htJ) (T t) v
+  exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := c)).mp hmain
 
 variable [CompleteSpace E] [T2Space M] [I.Boundaryless]
 section Regularity
@@ -74,22 +90,25 @@ include hJ hgram
 theorem curvature_tensor_contDiffOn (a : ℕ) (x : M) :
     ContDiffOn ℝ ∞ (fun t => nablaKRm04Field S t a x) J := by
   let basis := coordinateFrameAtToBasis (I := I) x
-  apply tensor0S_contDiffOn_of_components basis
-  intro m
-  have hh := covariantRiemannComponents_contMDiffOn S.base.metric J hJ hgram x a m
-  have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
-    (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
-  have he : (fun r => component0S basis (nablaKRm04Field S r a x) m) =
-      (fun r => iterCov (S.base.metric r) 4 (metricRm04 (S.base.metric r)) a x
-        (frameTuple (coordinateFrameAt (I := I) x) x m)) := by
-    funext r
-    unfold component0S
-    rw [nablaKRm_eq_iterCov]
-    apply congrArg (iterCov (S.base.metric r) 4 (metricRm04 (S.base.metric r)) a x)
-    funext q
-    exact coordinateFrameAt_toBasis_apply (I := I) x (m q)
-  rw [he]
-  exact hs.contDiffOn
+  let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) (4 + a) x
+  have hmain : ContDiffOn ℝ ∞ (c ∘ fun t => nablaKRm04Field S t a x) J := by
+    apply ContinuousMultilinearMap.contDiffOn_of_basis_eval basis
+    intro m
+    change ContDiffOn ℝ ∞ (fun r => nablaKRm04Field S r a x (fun q => basis (m q))) J
+    have hh := covariantRiemannComponents_contMDiffOn S.base.metric J hJ hgram x a m
+    have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
+      (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
+    have he : (fun r => nablaKRm04Field S r a x (fun q => basis (m q))) =
+        (fun r => iterCov (S.base.metric r) 4 (metricRm04 (S.base.metric r)) a x
+          (frameTuple (coordinateFrameAt (I := I) x) x m)) := by
+      funext r
+      rw [nablaKRm_eq_iterCov]
+      apply congrArg (iterCov (S.base.metric r) 4 (metricRm04 (S.base.metric r)) a x)
+      funext q
+      exact coordinateFrameAt_toBasis_apply (I := I) x (m q)
+    rw [he]
+    exact hs.contDiffOn
+  exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := c)).mp hmain
 
 theorem CurvatureExpression.eval_contDiffOn {s : ℕ} (A : CurvatureExpression s) (x : M) :
     ContDiffOn ℝ ∞ (fun t => A.eval S t x) J := by

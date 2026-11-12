@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureTimeBounds
 
@@ -29,23 +30,26 @@ theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardS
   have hJ := uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos
   have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric S.domain S.smooth
   have hT : ContDiffOn ℝ ∞ T S.domain := by
-    apply tensor0S_contDiffOn_of_components basis
-    intro m
-    have hh := covariantRiemannComponents_contMDiffOn S.metric S.domain hJ hg x a m
-    have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
-      (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := 𝓡 3) x⟩)
-    have he : (fun r => component0S basis (T r) m) =
-        (fun r => iterCov (S.metric r) 4 (metricRm04 (S.metric r)) a x
-          (frameTuple (coordinateFrameAt (I := 𝓡 3) x) x m)) := by
-      funext r
-      unfold component0S
-      dsimp only [T]
-      rw [nablaKRm_eq_iterCov]
-      apply congrArg (iterCov (S.metric r) 4 (metricRm04 (S.metric r)) a x)
-      funext q
-      exact coordinateFrameAt_toBasis_apply (I := 𝓡 3) x (m q)
-    rw [he]
-    exact hs.contDiffOn
+    let c := tensor0SSpaceFiberContinuousLinearEquiv (I := 𝓡 3) (4 + a) x
+    have hmain : ContDiffOn ℝ ∞ (c ∘ T) S.domain := by
+      apply ContinuousMultilinearMap.contDiffOn_of_basis_eval basis
+      intro m
+      change ContDiffOn ℝ ∞ (fun r => T r (fun q => basis (m q))) S.domain
+      have hh := covariantRiemannComponents_contMDiffOn S.metric S.domain hJ hg x a m
+      have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
+        (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := 𝓡 3) x⟩)
+      have he : (fun r => T r (fun q => basis (m q))) =
+          (fun r => iterCov (S.metric r) 4 (metricRm04 (S.metric r)) a x
+            (frameTuple (coordinateFrameAt (I := 𝓡 3) x) x m)) := by
+        funext r
+        dsimp only [T]
+        rw [nablaKRm_eq_iterCov]
+        apply congrArg (iterCov (S.metric r) 4 (metricRm04 (S.metric r)) a x)
+        funext q
+        exact coordinateFrameAt_toBasis_apply (I := 𝓡 3) x (m q)
+      rw [he]
+      exact hs.contDiffOn
+    exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := c)).mp hmain
   have hB (t : ℝ) (_ : t ∈ S.domain) : MetricInverseInBasis (S.metric t) x basis (B t) :=
     gInvBasisAt (S.metric t) x (coordinateFrameAt_mem (I := 𝓡 3) x)
   have hBs (i j : CoordinateIdx (𝕜 := ℝ) StandardTimeJets.E3) : ContDiffOn ℝ ∞ (fun t => B t i j) S.domain := by

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
 public import Mathlib.Analysis.Calculus.Deriv.Add
@@ -83,6 +84,43 @@ theorem hasDerivAt_of_basis_eval
     HasDerivAt f f' x := by
   rw [← hasDerivWithinAt_univ]
   exact hasDerivWithinAt_of_basis_eval b (fun m => (hf m).hasDerivWithinAt)
+
+theorem contDiffOn_of_basis_eval
+    {𝕜 P F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+    [NormedAddCommGroup P] [NormedSpace 𝕜 P]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    {ι : Type*} [Finite ι] {n : ℕ} (b : Module.Basis ι 𝕜 F)
+    {f : P → ContinuousMultilinearMap 𝕜 (fun _ : Fin n => F) 𝕜} {s : Set P}
+    {m : WithTop ℕ∞}
+    (hf : ∀ σ : Fin n → ι, ContDiffOn 𝕜 m
+      (fun y => f y (fun q => b (σ q))) s) :
+    ContDiffOn 𝕜 m f s := by
+  classical
+  let _ : Fintype ι := Fintype.ofFinite ι
+  let b' : Module.Basis (Fin (Fintype.card ι)) 𝕜 F :=
+    b.reindex (Fintype.equivFin ι)
+  let _ : FiniteDimensional 𝕜 F := b.finiteDimensional_of_finite
+  let _ : FiniteDimensional 𝕜
+      (ContinuousMultilinearMap 𝕜 (fun _ : Fin n => F) 𝕜) :=
+    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_finiteDimensional n
+  let e := (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b' n).equivFun
+    |>.toContinuousLinearEquiv
+  have hf' : ∀ σ : Fin n → Fin (Fintype.card ι), ContDiffOn 𝕜 m
+      (fun y => f y (fun q => b' (σ q))) s := by
+    intro σ
+    simpa only [b', Module.Basis.reindex_apply] using
+      hf (fun q => (Fintype.equivFin ι).symm (σ q))
+  have he : ContDiffOn 𝕜 m (fun y => e (f y)) s := by
+    apply contDiffOn_pi.mpr
+    intro σ
+    change ContDiffOn 𝕜 m
+      (fun y => (DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis b' n).repr
+        (f y) σ) s
+    simpa only [DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+      using hf' σ
+  have h := e.symm.toContinuousLinearMap.contDiff.comp_contDiffOn he
+  simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearEquiv.symm_apply_apply] using h
 
 end ContinuousMultilinearMap
 

@@ -307,7 +307,7 @@ variable [ConnectedSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianBallOf_volume_small_radius_bounds
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_small_radius_bounds
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (p : M) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ →
