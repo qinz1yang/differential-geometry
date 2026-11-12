@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -130,6 +130,10 @@ theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
         ring
   exact (Real.sqrt_le_left (mul_nonneg (sq_nonneg _) hR)).mpr hnorm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

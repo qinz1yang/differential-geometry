@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Geometry.Comparison.Distance.SqrtSupport
 public import DifferentialGeometry.Geometry.Curve.Reparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries

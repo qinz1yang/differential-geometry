@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
 
@@ -90,7 +91,7 @@ theorem pointedFlowRmNormLeScalar_of_nonnegativeCurvatureOperator
     have hquad := h t ht x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using hquad
-  have hbound := KappaSolutions.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
+  have hbound := DifferentialGeometry.Geometry.Curvature.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
     (F.S.base.metric t) x hoperator
   simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
     metricRm04_apply, SolutionOn.scalar, SolutionFamily.scalar] using hbound

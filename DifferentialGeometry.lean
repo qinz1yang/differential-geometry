@@ -4064,6 +4064,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetS
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SmoothCompleteness
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 public import DifferentialGeometry.Analysis.Sobolev.Energy
+public import DifferentialGeometry.Analysis.Sobolev.Entropy.Relaxation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.ChainRuleHigherK
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
@@ -11670,6 +11671,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.F
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Geometric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.LowerBound

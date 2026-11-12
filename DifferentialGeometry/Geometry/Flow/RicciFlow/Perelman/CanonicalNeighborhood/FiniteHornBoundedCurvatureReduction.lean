@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTensorBoundOfNonnegativeCurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTensorBoundReduction
@@ -128,7 +129,7 @@ theorem terminalWindowRmNormSqBound_of_scalarUpperBound_and_curvatureOperatorCon
     ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
       (X.term i).rmNormSq s x ≤ ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * C) ^ 2 := by
   intro i s hs x
-  have hbound := KappaSolutions.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := ThreeSpaceModel)
+  have hbound := DifferentialGeometry.Geometry.Curvature.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := ThreeSpaceModel)
     ((X.term i).S.base.metric s) x (hcone i s hs x)
   have hsqrt : Real.sqrt ((X.term i).rmNormSq s x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (X.term i).S.scalar s x := by
