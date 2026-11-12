@@ -179,6 +179,7 @@ private lemma rs_add_apply' {t : ℕ} {x : M} (A B : TensorRSSpace 0 t I x)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma tensorCov_toFun_sub (g : SmoothRiemannianMetric I M) (k : ℕ)
     {P Q : Π y : M, TensorRSSpace 0 k I y} {x : M}
     (hP : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 k ℝ E)) ∞
@@ -204,6 +205,7 @@ private lemma tensorCov_toFun_sub (g : SmoothRiemannianMetric I M) (k : ℕ)
   exact eq_sub_of_add_eq hadd.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma curry_covGrad_unit_read (g : SmoothRiemannianMetric I M) (k : ℕ)
     (P : SmoothCcTensor g 0 k) (y : M) (w : TangentSpace I y) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) k y

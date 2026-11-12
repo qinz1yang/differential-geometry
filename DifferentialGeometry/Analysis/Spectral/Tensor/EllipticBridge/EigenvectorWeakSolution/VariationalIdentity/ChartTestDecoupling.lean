@@ -137,6 +137,7 @@ private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivAt_sum_smul_dir
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (b : M)

@@ -194,6 +194,7 @@ variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I]
 
+omit [I.Boundaryless] in
 private theorem rawBundleConnLap_pullback_riemann
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)

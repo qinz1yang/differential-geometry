@@ -58,6 +58,7 @@ lemma scalarFn_eq_eval_elim0
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_zero_toModel_apply
     (g : SmoothRiemannianMetric I M)
     (T : Π x : M, Tensor0SSpace 0 I x) (x : M) (v : TangentSpace I x) :
@@ -589,6 +590,7 @@ noncomputable def tensorMetricCompatDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp]
 lemma tensorMetricCompatDiff_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -607,6 +609,7 @@ lemma tensorMetricCompatDiff_apply
 open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
@@ -735,6 +738,7 @@ lemma tensor0SCovariantDerivative_succ_consEval_peel_natural
 open DifferentialGeometry.TensorRSNabla in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_apply_eq_of_vanishing
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -751,6 +755,7 @@ lemma tensor0SCovariantDerivative_apply_eq_of_vanishing
   exact sub_eq_zero.mp hrs.symm
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 private lemma smoothOrthoFrame_connection_skew
     (g : SmoothRiemannianMetric I M) (x : M)
     (a b : Fin (Module.finrank ℝ E)) (v : TangentSpace I x) :

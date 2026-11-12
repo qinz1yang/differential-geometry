@@ -78,6 +78,7 @@ noncomputable abbrev tensorCov (g : SmoothRiemannianMetric I M) (r s : ℕ) :
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorRicciCommutator
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -111,6 +112,7 @@ theorem ricci_identity_tensor_commutator_eq_riemannOp
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorRicciCommutator_swap
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -122,6 +124,7 @@ theorem tensorRicciCommutator_swap
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorRicciCommutator_self
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -139,6 +142,7 @@ noncomputable def tensorSecondCovDeriv
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensorSecondCovDeriv_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :

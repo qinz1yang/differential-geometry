@@ -644,6 +644,7 @@ lemma metricTensor02_mdiff
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem tensor02Cov_metric_zero
     (g : SmoothRiemannianMetric I M) (x : M) (v y z : TangentSpace I x) :
     ((tensor02Cov (leviCivitaConnection (I := I) g)).toFun (metricTensor02 (I := I) g) x v) y z = 0 := by

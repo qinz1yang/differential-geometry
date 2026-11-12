@@ -100,6 +100,7 @@ theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNorm
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNorm_of_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧

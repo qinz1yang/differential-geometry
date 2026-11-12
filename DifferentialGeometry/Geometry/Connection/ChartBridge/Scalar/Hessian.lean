@@ -88,6 +88,7 @@ theorem abstractHessianBilin_isPointwiseSymm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem abstractHessian_eq_inner_cov_gradFun_extend [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) (v w : TangentSpace I x) :

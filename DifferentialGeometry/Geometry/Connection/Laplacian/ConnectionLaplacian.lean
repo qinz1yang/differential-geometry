@@ -279,6 +279,7 @@ theorem connLaplacian_inner_self_of_trace [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 lemma mvfderiv_inner_self
     (g : SmoothRiemannianMetric I M)
     {V : Π b : M, TangentSpace I b}

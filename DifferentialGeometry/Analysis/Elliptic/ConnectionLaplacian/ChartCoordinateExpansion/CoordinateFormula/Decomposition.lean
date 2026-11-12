@@ -109,6 +109,7 @@ noncomputable def chartFrameTraceΓCorrection
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))))
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma chartInvGramPrincipal_plus_LeibnizRemainder_eq_frameWeighted
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

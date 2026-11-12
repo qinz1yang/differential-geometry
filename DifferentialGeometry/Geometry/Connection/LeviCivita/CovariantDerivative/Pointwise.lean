@@ -191,6 +191,7 @@ private lemma pullbackMetric_inner_eval
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma conjCovFun_metric_compatible
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M)
     {Y Z : ∀ x : M, TangentSpace I x} {x : M}

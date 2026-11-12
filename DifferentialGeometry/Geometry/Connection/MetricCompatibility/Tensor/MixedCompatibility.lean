@@ -105,6 +105,7 @@ def loweredCovDerivAt
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp]
 lemma loweredCovDerivAt_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

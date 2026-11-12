@@ -42,6 +42,7 @@ section
 
 variable [BoundarylessManifold I M]
 
+omit [BoundarylessManifold I M] in
 private theorem inner_cov_gradient_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     {f : M → ℝ} {x : U} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f (x : M))

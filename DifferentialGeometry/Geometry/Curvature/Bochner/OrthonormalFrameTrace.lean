@@ -606,6 +606,7 @@ section OrthonormalFrameSkewDerivative
 variable (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem smoothOrthoFrame_cov_skew
     (i j : Fin (Module.finrank ℝ E))
     (v : TangentSpace I x) :

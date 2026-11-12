@@ -77,6 +77,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma genuineCurvTraceFixedFramePureR_smoothOrthoFrame
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π b : M, TangentSpace I b)
@@ -88,6 +89,7 @@ lemma genuineCurvTraceFixedFramePureR_smoothOrthoFrame
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma genuineCurvTraceFixedFrameCovDeriv_smoothOrthoFrame
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π b : M, TangentSpace I b)
@@ -216,6 +218,7 @@ noncomputable def genuineThirdCurvFieldFibCovDeriv
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem genuineThirdCurvFieldFib_eq_pureR_add_covDeriv
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (w : TangentSpace I x)

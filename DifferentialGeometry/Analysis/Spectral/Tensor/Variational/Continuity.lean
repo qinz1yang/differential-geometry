@@ -54,6 +54,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDeriv_chartBasis_contMDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)

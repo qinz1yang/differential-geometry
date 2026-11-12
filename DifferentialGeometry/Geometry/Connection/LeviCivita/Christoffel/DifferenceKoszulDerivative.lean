@@ -173,6 +173,7 @@ private theorem koszul_field
     hbr Q (P x) (R x), hbr P (Q x) (R x), hbr R (Q x) (P x)]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem connectionDifference_koszul_deriv
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]

@@ -29,6 +29,7 @@ variable
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorRSCovariantDerivative_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {σ σ' : Π b : M, TensorRSSpace r s I b}

@@ -80,6 +80,7 @@ theorem inverseMetricDifferenceCoefficientFamily_iteratedCovGrad_singleSum_le
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (covGrad (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x =
@@ -90,6 +91,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eq
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGrad_inverseMetricDifferenceSlotCoefficient_leibniz
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (w : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, (fun x : M => Tensor0SSpace 2 I x)⟯)
@@ -108,6 +110,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_leibniz
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGrad_inverseMetricDifferenceSlotCoefficient_leibniz_value
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x)
     (D : Tensor0SSpace 2 I x) :

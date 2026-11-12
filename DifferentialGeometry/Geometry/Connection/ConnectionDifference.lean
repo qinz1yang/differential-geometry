@@ -27,6 +27,7 @@ noncomputable def connectionDifferenceSlotInsertion {s : ℕ} {x : M}
   -∑ i : Fin s, T (Function.update m i (A (m i) v))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covariantDerivative_eq_add_connectionDifference_slotInsertion
     (g₀ g₁ : SmoothRiemannianMetric I M) {s : ℕ}
     (T : Π x : M, Tensor0SBundle.Tensor0SSpace s I x)

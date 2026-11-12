@@ -822,6 +822,7 @@ private theorem exists_const_eLpNorm_cutoffLeibnizCrossTerm_le_uniform
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private lemma cutoffCovNormSumFun_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) :

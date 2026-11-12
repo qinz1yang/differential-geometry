@@ -238,6 +238,7 @@ theorem connectionDifference_symm (g g' : SmoothRiemannianMetric I M) (x : M) (w
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem connectionDifference_outerCovDeriv_eq (g g_bg : SmoothRiemannianMetric I M)
     {X Y Z : Π b : M, TangentSpace I b}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))

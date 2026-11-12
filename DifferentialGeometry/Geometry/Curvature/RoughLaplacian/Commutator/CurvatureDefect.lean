@@ -78,6 +78,7 @@ noncomputable def covGradRoughLapMovingFrameResidual
     fixedFrameSwapTraceUnit (I := I) (M := M) g T₀ x w
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma covGradRoughLapMovingFrameResidual_def
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -202,6 +203,7 @@ noncomputable def covGradRoughLapMovingFrameResidualCovariantTensor
     fixedFrameSwapTraceUnitCovariantTensor (I := I) (M := M) g s T₀ x w
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma covGradRoughLapMovingFrameResidual_gen_def
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

@@ -66,6 +66,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
     rawTensorConnLap (I := I) g r s
@@ -77,6 +78,7 @@ theorem rawTensorConnLap_zero
 
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T T' : Π b : M, TensorRSSpace r s I b}
@@ -112,6 +114,7 @@ theorem rawTensorConnLap_add
 
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b} (c : ℝ)
@@ -169,6 +172,7 @@ private lemma cov_eq_zero_of_eventually_zero_on_open
   exact congrArg (fun φ => φ y) cov.zero
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_zero_of_eventually_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -231,6 +235,7 @@ private lemma rawTensorConnLap_T_mdiff_at (r s : ℕ)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma rawTensorConnLap_covApply_mdiff_at
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
@@ -334,6 +339,7 @@ theorem rawTensorConnLap_eq_zero_of_not_mem_tsupport
       (smoothOrthoFrame_smooth (I := I) g x i) x
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_support_subset_tsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
@@ -356,6 +362,7 @@ theorem rawTensorConnLap_support_subset_tsupport
 
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
@@ -573,6 +580,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma rawTensorConnLap_fixedFrame_smoothOrthoFrame
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -582,6 +590,7 @@ lemma rawTensorConnLap_fixedFrame_smoothOrthoFrame
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma rawTensorConnLap_fixedFrame_covApply_T_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -668,6 +677,7 @@ private lemma rawTensorConnLap_fixedFrame_firstSummand_contMDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma rawTensorConnLap_fixedFrame_covBB_contMDiff
     (g : SmoothRiemannianMetric I M)
     {B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
@@ -792,6 +802,7 @@ variable [CompleteSpace E]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma covRS_T_mdiff_at
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -910,6 +921,7 @@ theorem rawTensorConnLap_psi_tensorialAt_left
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_psi_tensorialAt_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -1211,6 +1223,7 @@ private theorem rawTensorConnLap_eq_fixedFrame_smoothOrthoFrame_on_neighborhood
 
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 private lemma rawTensorConnLap_eq_rawBundleConnLap_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) :
@@ -1226,6 +1239,7 @@ private lemma rawTensorConnLap_eq_rawBundleConnLap_section
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 private theorem rawBundleConnLap_tensorRSCovariantDerivative_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)

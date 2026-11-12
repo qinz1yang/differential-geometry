@@ -173,6 +173,7 @@ private lemma section_tensorSectionMDiffAt {n : ℕ}
   (w.contMDiff.contMDiffAt).mdifferentiableAt (by simp)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) (x : M) (v0 : E) :
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from

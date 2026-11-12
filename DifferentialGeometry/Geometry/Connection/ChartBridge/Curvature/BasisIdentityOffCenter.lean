@@ -123,6 +123,7 @@ lemma exists_globalSmooth_chartBasisVec_ext_alpha
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma leviCivitaConnection_chartBasisVec_secondCovDeriv_alpha [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
     (a b i : Fin (Module.finrank ℝ E)) {x : M}

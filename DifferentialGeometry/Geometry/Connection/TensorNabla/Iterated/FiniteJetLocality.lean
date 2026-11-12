@@ -260,6 +260,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
       rfl
 
 omit [T2Space M] in
+omit [CompleteSpace E] in
 private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (X : Fin (Module.finrank ℝ E) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))

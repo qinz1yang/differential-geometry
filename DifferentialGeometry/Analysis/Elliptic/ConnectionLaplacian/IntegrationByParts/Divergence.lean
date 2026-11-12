@@ -233,6 +233,7 @@ noncomputable def covDivergenceBilinear
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem codiffPsi_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (y : M)
     {X Y : Π b : M, TangentSpace I b}
@@ -265,6 +266,7 @@ def covDivergenceFixedFrame
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma covDivergenceFixedFrame_eq_sum_section
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     (B : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
@@ -320,6 +322,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactS
       smoothOrthoFrame (I := I) g x₀ i b := rfl
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceRaw_eq_codiffPsi_smoothOrthoFrame_trace
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
     (B : Fin (Module.finrank ℝ E) → TangentSpace I b)
@@ -344,6 +347,7 @@ lemma covDivergenceRaw_eq_codiffPsi_smoothOrthoFrame_trace
   rw [covDivergenceRaw, hcentral_trace, ← hB_trace]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma covDivergenceRaw_eq_fixedFrame_on_neighborhood
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (x₀ : M)
     {b : M} (hb : b ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :

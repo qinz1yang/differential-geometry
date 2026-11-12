@@ -200,6 +200,7 @@ protected lemma sq_sum_le_card_mul_sum_sq
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma normSq_le_card_mul_sum_pou_sq_mul_normSq
     {r s : ℕ} (g : SmoothRiemannianMetric I M)
     (T₀ : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -232,6 +233,7 @@ private lemma normSq_le_card_mul_sum_pou_sq_mul_normSq
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma manifold_lintegral_pou_sq_normSq_eq_chartTarget
     {r s : ℕ} (g : SmoothRiemannianMetric I M)
     (T₀ : Π b : M, TensorRSSpace r s I b)
@@ -289,6 +291,7 @@ private lemma manifold_lintegral_pou_sq_normSq_eq_chartTarget
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma normSq_apply_eq_pushedNormSq
     {r s : ℕ} (g : SmoothRiemannianMetric I M)
     (T₀ : Π b : M, TensorRSSpace r s I b)
@@ -349,6 +352,7 @@ lemma chartDensity_mul_chartAtlasPOU_sq_le
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma manifold_lintegral_pou_sq_normSq_eq_zero_of_empty
     {r s : ℕ} (g : SmoothRiemannianMetric I M)
     (T₀ : Π b : M, TensorRSSpace r s I b)

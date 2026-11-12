@@ -119,6 +119,7 @@ private theorem cotangentCov_parallelTwoTensor_dual_eq_zero
   rw [hupd]
   exact (b x).map_update_zero ![X x, Y x] 0
 
+omit [I.Boundaryless] in
 theorem totalNabla0SFun_metricTensorField_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (u v w : TangentSpace I x) :

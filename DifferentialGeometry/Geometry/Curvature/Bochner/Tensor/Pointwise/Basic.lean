@@ -271,6 +271,7 @@ theorem frame_trace_thirdCovDeriv_defect_eq_genuine_add_bracket
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem riemannianFiberNormSq_tensor3rdCurvGenuine_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M)

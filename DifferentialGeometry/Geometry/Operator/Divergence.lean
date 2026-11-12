@@ -45,6 +45,7 @@ theorem divergence_contMDiffAt_partial [T2Space M]
     ContMDiffAt (IP.prod I) 𝓘(ℝ) m (fun q => divergence cov (X q.1) q.2) p :=
   (hcov.contMDiffAt_partial hX hmn).trace_bundle
 
+omit [CompleteSpace E] in
 theorem leviCivita_divergence_contMDiff
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :

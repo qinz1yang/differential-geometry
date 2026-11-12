@@ -19,6 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
+omit [FiniteDimensional ℝ E] in
 theorem image_ball_subset_ball_of_metric_upper
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
     (F : PartialDiffeomorph I I N M ∞) (p : N) {R L : ℝ} (hL : 0 < L)

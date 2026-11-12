@@ -20,6 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [BoundarylessManifold I M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N] [BoundarylessManifold J N]
 
+omit [BoundarylessManifold I M] [T2Space N] [BoundarylessManifold J N] in
 private theorem inner_cov_gradient_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     {f : N → ℝ} {x : M} (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (Φ x))

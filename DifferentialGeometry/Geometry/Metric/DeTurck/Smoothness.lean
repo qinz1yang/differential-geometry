@@ -29,6 +29,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem connectionDifference_contMDiffOn_local (g g' : SmoothRiemannianMetric I M)
     {U : Set M} (hU : IsOpen U) {σ τ : Π x : M, TangentSpace I x}
     (hσ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (T% σ) U)
@@ -170,6 +171,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem contMDiff_inner_connectionDifferenceCovDeriv
     (g0 g1 g_bg : SmoothRiemannianMetric I M)
     {V0 V1 V2 V3 : (x : M) → TangentSpace I x}

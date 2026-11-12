@@ -25,6 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem isMetricCompatible_pullback_leviCivita
     (g : SmoothRiemannianMetric I M)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)

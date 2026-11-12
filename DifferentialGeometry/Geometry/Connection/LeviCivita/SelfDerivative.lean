@@ -32,6 +32,7 @@ theorem hasCompactSupport_leviCivita_self
 
 variable [I.Boundaryless] [T2Space M]
 
+omit [I.Boundaryless] [T2Space M] in
 theorem contMDiff_leviCivita_self
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞

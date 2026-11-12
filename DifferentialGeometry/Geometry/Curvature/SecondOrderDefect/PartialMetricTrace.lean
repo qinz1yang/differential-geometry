@@ -110,6 +110,7 @@ theorem frame_pairing_locally_const
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem connection_smoothOrthoFrame_inner_add_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) (w : TangentSpace I x) :

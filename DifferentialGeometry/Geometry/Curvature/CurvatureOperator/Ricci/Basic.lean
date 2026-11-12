@@ -309,6 +309,7 @@ variable [CompleteSpace E]
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma covApply_smooth_section
     {Y : Π b : M, TangentSpace I b} {Z : Π b : M, TangentSpace I b}
     (g : SmoothRiemannianMetric I M)
@@ -357,6 +358,7 @@ private lemma inner_mdiffAt_scalar
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma metric_compat_one
     (g : SmoothRiemannianMetric I M)
     {Y Z W : Π b : M, TangentSpace I b} {x : M}

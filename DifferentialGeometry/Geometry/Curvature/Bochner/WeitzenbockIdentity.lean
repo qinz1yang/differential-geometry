@@ -32,6 +32,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem leibniz_inner
     (g : SmoothRiemannianMetric I M)
     {V W : Π b : M, TangentSpace I b}

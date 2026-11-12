@@ -165,6 +165,7 @@ private theorem palSec_eq_rhs
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private theorem palQuad_smooth
     (gB g₀ : SmoothRiemannianMetric I M)
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)

@@ -118,6 +118,7 @@ variable {𝒱 : M → Type*} [∀ x, AddCommGroup (𝒱 x)] [∀ x, Module ℝ 
 
 omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F 𝒱 I] in
+omit [BoundarylessManifold I M] [T2Space M] in
 theorem nablaTensorCurvSec_congr
     (g : SmoothRiemannianMetric I M) (D C : CovariantDerivative I F 𝒱)
     [ContMDiffCovariantDerivative D ∞] [ContMDiffCovariantDerivative C ∞]
@@ -148,6 +149,7 @@ theorem nablaTensorCurvSec_congr
 
 omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F 𝒱 I] in
+omit [BoundarylessManifold I M] [T2Space M] in
 theorem secondOrderChristoffelResidual_congr
     (g : SmoothRiemannianMetric I M) (D C : CovariantDerivative I F 𝒱)
     [ContMDiffCovariantDerivative D ∞]

@@ -20,6 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     [CompleteSpace E] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem endoCovariantDerivative_g0_self_adjoint
     (g₀ : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

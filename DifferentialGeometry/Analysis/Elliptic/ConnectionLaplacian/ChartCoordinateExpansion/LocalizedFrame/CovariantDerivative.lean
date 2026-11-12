@@ -174,6 +174,7 @@ private lemma chartFrameNormGlobalSmoothCoordMatrix_mdiffAt
   exact h_contMDiffAt.mdifferentiableAt (by simp)
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma covApply_frameVec_eq_coord_sum_on_goodSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -242,6 +243,7 @@ lemma chartBasisVecFiber_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma mdifferentiableAt_covApply_chartBasisVecFiber_of_mem_trivialization_baseSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -325,6 +327,7 @@ lemma mdifferentiableAt_finset_sum_smul_section
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma tensorRSCovariantDerivative_finset_sum_smul_section_apply
     {ι : Type*} (s_finset : Finset ι)
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

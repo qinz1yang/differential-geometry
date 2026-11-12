@@ -77,6 +77,7 @@ private lemma exists_smooth_tensor0S_section_eq (t : ℕ) (x : M) (T₀ : Tensor
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma tensorRSCov_toFun_unitEval (g : SmoothRiemannianMetric I M) (t : ℕ)
     (τ : Π y : M, TensorRSSpace 0 t I y) (x : M) (v : TangentSpace I x)
     (hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel 0 t ℝ E))

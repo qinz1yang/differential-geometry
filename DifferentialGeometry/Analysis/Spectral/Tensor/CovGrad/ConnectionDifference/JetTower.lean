@@ -1359,6 +1359,7 @@ private lemma tensor0SDeriv_one_D_eq_dualToCotangent_cotangentCov
   simp only [add_sub_cancel_right, ContinuousLinearMap.coe_coe]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma sharpFlat_tensorCovDerivAt_homSplit
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (Dsec : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞ (fun y : M => Tensor0SSpace 1 I y))

@@ -222,6 +222,7 @@ private lemma chartFrameTraceΓZerothCoeff_contDiffOn
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx I' Jdx J')
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -279,6 +280,7 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclidPartial_add_lowerOrder
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

@@ -105,6 +105,7 @@ private lemma secondCovDeriv_GlobalCorrection0_contDiffOn
           (I := I) (M := M) g r s α Idx Jdx k l))).2.1 I' J'
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma secondCovDeriv_GlobalCorrection_pointwise
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

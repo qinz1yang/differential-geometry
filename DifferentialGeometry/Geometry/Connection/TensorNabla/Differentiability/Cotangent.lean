@@ -410,6 +410,7 @@ lemma metricFlat_mdiff
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem cotangentCov_metricDuality
     (g : SmoothRiemannianMetric I M)
     {X : Π x : M, TangentSpace I x} {x : M} (hX : MDiffAt (T% X) x)

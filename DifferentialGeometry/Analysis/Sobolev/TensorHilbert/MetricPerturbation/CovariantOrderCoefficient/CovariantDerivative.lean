@@ -125,6 +125,7 @@ private theorem add_sub_sub_cancel_right {A : Type*} [AddCommGroup A]
   abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_apply_section (g : SmoothRiemannianMetric I M)
     (r q : ℕ) (S : SmoothCcTensor g r q)
     (W : ∀ y : M, Tensor0SSpace r I y)

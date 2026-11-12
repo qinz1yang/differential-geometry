@@ -521,6 +521,7 @@ theorem rm04Cont_pullback
   exact (metricRm04_pullback_eval (I := I) (S.base.metric t) Φ x slots).symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [CompleteSpace E] in
 theorem smoothConnection_pullback
     [SigmaCompactSpace M] [T2Space M]
     [IsManifold I 1 M]

@@ -116,6 +116,7 @@ private theorem hessian_conformal_pair_algebra
     a - e + (d - f) = p * s := by
   linear_combination hd - ha - hb
 
+omit [BoundarylessManifold I M] in
 private theorem hessian_conformal_pair
     (g : SmoothRiemannianMetric I M)
     (X V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -253,6 +254,7 @@ private theorem derivative_expression
     mul_zero, div_eq_mul_inv]
   ring
 
+omit [T2Space M] [BoundarylessManifold I M] in
 private theorem normal_inner_derivative
     (g : SmoothRiemannianMetric I M)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

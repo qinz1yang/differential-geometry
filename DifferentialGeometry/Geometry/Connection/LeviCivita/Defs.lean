@@ -200,6 +200,7 @@ lemma leviCivitaConnection_section_contMDiffOn_univ (g : SmoothRiemannianMetric 
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem leviCivitaConnection_unique (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (htor : cov.torsion = 0) (hmc : IsMetricCompatible cov g)

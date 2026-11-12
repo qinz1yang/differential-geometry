@@ -38,6 +38,7 @@ private theorem mfderiv_exp_two_mul_apply
   rw [happly]
   ring
 
+omit [T2Space M] [BoundarylessManifold I M] in
 private theorem metricCovDeriv_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :

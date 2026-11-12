@@ -82,6 +82,7 @@ private theorem exists_Ioo_superset_Icc_of_isOpen
   · exact hcv ⟨hx.1, (lt_of_not_ge hax).trans ha.2⟩
 
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] in
+omit [I.Boundaryless] in
 private theorem curvature_pullback_connection_smooth
     (g : SmoothRiemannianMetric I M) (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞

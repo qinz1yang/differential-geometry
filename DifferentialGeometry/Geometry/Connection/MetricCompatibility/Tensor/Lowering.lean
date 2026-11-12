@@ -696,6 +696,7 @@ lemma toModel_prependMetricCLM
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma tensor0SCovDeriv_cast_transport
     {a b : ℕ} (g : SmoothRiemannianMetric I M) (h : a = b)
     (W : Π y : M, Tensor0SSpace b I y) (x : M) (v : TangentSpace I x) :

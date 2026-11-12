@@ -158,6 +158,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ G W]
 
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] in
+omit [BoundarylessManifold I M] in
 private theorem pullback_leviCivita_contMDiff
     (g : SmoothRiemannianMetric I M)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)

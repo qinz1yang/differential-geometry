@@ -160,6 +160,7 @@ lemma curry_covGrad_unit_eval
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma covDeriv_unit_eval_eq_three
     (g : SmoothRiemannianMetric I M)
     (σ : Cₛ^∞⟮I; TensorRSModel 0 3 ℝ E, (fun y : M => TensorRSSpace 0 3 I y)⟯)
@@ -184,6 +185,7 @@ lemma covDeriv_unit_eval_eq_three
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma covDeriv_unit_eval_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (σ : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun y : M => TensorRSSpace 0 s I y)⟯)
@@ -304,6 +306,7 @@ lemma tensorSecondCovDeriv_covGrad_unit_eval_two
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem curry_covDeriv_succ_eq_covDeriv_curriedSection_sub_connCorrection
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π y : M, Tensor0SSpace (s + 1) I y)
@@ -510,6 +513,7 @@ lemma tensorSecondCovDeriv_covGrad_unit_eval
       (covGrad (I := I) (M := M) g 0 s S).toSection x ((leviCivitaConnection (I := I) g).toFun B x (B x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma curry_unitGradFieldCovariantTensor_eq_tensorCov_unit
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (y : M) (v : TangentSpace I y) :

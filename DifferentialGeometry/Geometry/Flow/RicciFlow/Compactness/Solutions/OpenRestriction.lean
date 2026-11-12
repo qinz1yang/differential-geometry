@@ -429,6 +429,7 @@ theorem ricciNormSpace_restrictOpen
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [CompleteSpace E] in
 theorem smoothConnection_restrictOpen
     (S : SolutionOn (I := I) (M := M) D) (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] [IsManifold I 1 U] :

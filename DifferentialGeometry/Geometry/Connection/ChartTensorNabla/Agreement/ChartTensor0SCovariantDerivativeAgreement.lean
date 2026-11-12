@@ -92,6 +92,7 @@ private lemma mfderiv_section_zero_eq_scalarFn
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem chartTensor0SCovariantDerivative_eq_abstract_zero
     (g : SmoothRiemannianMetric I M) (α : M)
     (T : Π b : M, Tensor0SSpace 0 I b) (X : Π b : M, TangentSpace I b)
