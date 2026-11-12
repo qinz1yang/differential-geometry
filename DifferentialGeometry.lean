@@ -661,6 +661,7 @@ public import DifferentialGeometry.Analysis.Calculus.Matrix.Trace
 public import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz
 public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
 public import DifferentialGeometry.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.MeanValue.PathLength
 public import DifferentialGeometry.Analysis.Calculus.MeanValueInequality
 public import DifferentialGeometry.Analysis.Calculus.MeasurableSetUniqueDiff
 public import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
@@ -732,6 +733,7 @@ public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
 public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+public import DifferentialGeometry.Analysis.Calculus.Polynomial.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
 public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
 public import DifferentialGeometry.Analysis.Calculus.PositiveEnvelope

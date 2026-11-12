@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.MeanValue.PathLength
 
 @[expose] public section
 
@@ -19,25 +20,6 @@ open scoped Manifold ENNReal ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
-
-section Curve
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ofReal_abs_sub_le_mul_pathELength (h : SmoothRiemannianMetric I M) {f : M → ℝ}
-    {γ : ℝ → M} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1))
-    (hf : ∀ t ∈ Icc (0 : ℝ) 1, MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t)) {L : ℝ} (hL : 0 < L)
-    (hbound : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace I (γ t),
-      |mvfderiv I f (γ t) v| ≤ L * Real.sqrt (h.inner (γ t) v v)) :
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨h.toRiemannianMetric⟩
-    ENNReal.ofReal |f (γ 1) - f (γ 0)| ≤ ENNReal.ofReal L * pathELength I γ 0 1 := by
-  exact DifferentialGeometry.Geometry.Comparison.ofReal_abs_sub_le_mul_pathELength
-    (I := I) h hγ hf hL hbound
-
-end Curve
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
   {X : Set W.Carrier}
@@ -100,7 +82,7 @@ theorem CuspEmbedding.abs_sub_le_mul_of_mvfderiv_le [ConnectedSpace W.Carrier]
     hlen.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
   have hq8 : |q.2.val 0 - q₀.2.val 0| ≤ 16 * ρ₁ / 2 := by linarith
   obtain ⟨c, -, hcd, hce⟩ := e.exists_slab_lift_of_pathELength_lt hγ hup hq8 hγ0 hlen'
-  have hcurve := ofReal_abs_sub_le_mul_pathELength g hγ (f := f)
+  have hcurve := DifferentialGeometry.Analysis.abs_sub_le_mul_pathELength g hγ (f := f)
     (fun t ht => by rw [← hce t ht]; exact (hf (c t) (hcd t ht).1 (hcd t ht).2).1) hL
     (fun t ht v => by
       have htI : t ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self ht

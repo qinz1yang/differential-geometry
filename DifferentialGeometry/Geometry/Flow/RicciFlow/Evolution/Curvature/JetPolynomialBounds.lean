@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
+public import DifferentialGeometry.Analysis.Calculus.Polynomial.Bounds
 
 @[expose] public section
 
@@ -29,7 +30,10 @@ theorem abs_polynomial_eval_le_arrayBound {ι σ : Type*} [Fintype ι] [Fintype 
     (hC : ∀ i, 0 ≤ C i) (hv : ∀ i, |v i| ≤ C i) (j : ι) :
     |MvPolynomial.eval v (P j)| ≤ polynomialArrayBound P C := by
   classical
-  exact (abs_polynomial_eval_le (P j) hv).trans
+  have hmain : |MvPolynomial.eval v (P j)| ≤ polynomialCoefficientBound (P j) C := by
+    simpa only [polynomialCoefficientBound] using
+      DifferentialGeometry.Analysis.abs_mvPolynomial_eval_le_coefficientBound (P j) hv
+  exact hmain.trans
     (Finset.single_le_sum (fun i _ => polynomialCoefficientBound_nonneg (P i) hC)
       (Finset.mem_univ j))
 
@@ -103,7 +107,16 @@ theorem norm_le_curvatureJetPolynomialNormBound
   have hW : 0 ≤ W := polynomialArrayBound_nonneg P (curvatureJetVariableBound_nonneg n N C)
   have hcomp (slots : Fin r → Fin n) : |component0S (I := I) basis A slots| ≤ W := by
     rw [hP slots]
-    exact abs_polynomial_eval_le_arrayBound P (curvatureJetVariableBound_nonneg n N C) hv slots
+    have hmain : |MvPolynomial.eval (curvatureJetPolynomialValues S N t basis) (P slots)| ≤
+        polynomialCoefficientBound (P slots) (curvatureJetVariableBound n N C) := by
+      simpa only [polynomialCoefficientBound] using
+        DifferentialGeometry.Analysis.abs_mvPolynomial_eval_le_coefficientBound
+          (P slots) hv
+    exact hmain.trans
+      (Finset.single_le_sum
+        (fun i _ => polynomialCoefficientBound_nonneg (P i)
+          (curvatureJetVariableBound_nonneg n N C))
+        (Finset.mem_univ slots))
   have hnorm := Real.sqrt_le_sqrt
     (normSq0S_le_card_of_component_bound (I := I) (S.base.metric t) x r basis hinv A W hW hcomp)
   simpa only [curvatureJetPolynomialNormBound, Fintype.card_fun, Fintype.card_fin,
