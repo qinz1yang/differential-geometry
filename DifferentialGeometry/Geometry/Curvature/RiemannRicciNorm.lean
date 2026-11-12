@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicciNorm
 
@@ -56,13 +56,10 @@ theorem sqrt_normSq_metricRm04_le_ricci_three
     Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤
       63 * Real.sqrt (normSq0S g x 2 (metricRicci g x)) := by
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt g x hdim
-  let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 0 le_rfl) :=
-    { base := { metric := fun _ => g } }
-  have ht := riemann_from_ricci_trace S (t := 0) horth
+  have ht := metricRiemannFromRicci3DTraceDataAt g x basis horth
   have hh := norm_bound_of_three_dimensional_trace g x _ _ _ basis ht
-  change Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤
-    63 * Real.sqrt (normSq0S g x 2 (-(metricRicci g x))) at hh
-  rw [show -(metricRicci g x) = (-1 : ℝ) • metricRicci g x by rw [neg_one_smul],
+  rw [show -(metricRicciAt (I := I) (M := M) g x) =
+      (-1 : ℝ) • metricRicciAt (I := I) (M := M) g x by rw [neg_one_smul],
     sqrt_normSq0S_smul] at hh
-  simpa only [abs_neg, abs_one, one_mul] using hh
+  simpa only [metricRm04_apply, metricRicci_apply, abs_neg, abs_one, one_mul] using hh
 end DifferentialGeometry.Geometry.Curvature

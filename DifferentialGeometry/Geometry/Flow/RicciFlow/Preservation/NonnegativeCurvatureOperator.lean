@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciUpperReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching

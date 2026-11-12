@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import DifferentialGeometry.Geometry.Curvature.UniformActionBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.UniformActionBounds
 
 @[expose] public section
 

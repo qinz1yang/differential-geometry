@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 @[expose] public section
 

@@ -10144,8 +10144,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Na
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNullity
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciReaction
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RiemannInsertion
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
@@ -10541,7 +10539,6 @@ public import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureS
 public import DifferentialGeometry.Geometry.Curvature.SurfaceProductBounds
 public import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
 public import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-public import DifferentialGeometry.Geometry.Curvature.UniformActionBounds
 public import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
 public import DifferentialGeometry.Geometry.Curvature.UniversalCover
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct
@@ -11358,6 +11355,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.So
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.TerminalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.ActionZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.UniformActionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.PalatiniDifference
@@ -17094,6 +17092,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.HarmonicGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
