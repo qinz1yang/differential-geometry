@@ -60,8 +60,19 @@ theorem exists_uniform_window_flow_edist_bound_of_initial_metric_upper (K : ℝ)
       ∀ t ∈ Icc 0 θ, ∀ x y : standardCapWindow D,
         riemannianEDistOf (L.base.metric t) x y ≤
           ENNReal.ofReal (2 * (‖x.val‖ + ‖y.val‖)) := by
-  obtain ⟨τ, hτ, hupper⟩ := exists_uniform_window_flow_metric_upper K
-  refine ⟨τ, hτ, ?_⟩
+  let τ := Real.log 2 / (18 * Real.sqrt K + 1)
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hden : 0 < 18 * Real.sqrt K + 1 := by positivity
+  refine ⟨τ, div_pos hlog hden, ?_⟩
+  have hexponent : 18 * Real.sqrt K * τ ≤ Real.log 2 := by
+    have hτ0 : 0 ≤ τ := (div_pos hlog hden).le
+    have he : (18 * Real.sqrt K + 1) * τ = Real.log 2 := by
+      dsimp only [τ]
+      field_simp
+    nlinarith
+  have hexp : Real.exp (18 * Real.sqrt K * τ) ≤ 2 := by
+    rw [← Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+    exact Real.exp_le_exp.mpr hexponent
   intro D J θ hθτ hcarrier hregular L hL hinit hcurv t ht x y
   have hid : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (@id (standardCapWindow D)) :=
     (Diffeomorph.refl ThreeModel (standardCapWindow D) ∞).isLocalDiffeomorph
@@ -69,8 +80,18 @@ theorem exists_uniform_window_flow_edist_bound_of_initial_metric_upper (K : ℝ)
     id hid injective_id ?_ x y
   intro z v
   rw [mfderiv_id]
-  exact hupper D univ J θ hθτ hcarrier hregular L hL (fun z _ => hinit z)
-    (fun r hr z _ => hcurv r hr z) t ht z (mem_univ z) v
+  have htime := metric_inner_le_reference_of_curvature_bound L hL
+    (metric.restrictOpen (standardCapWindow D)) hθτ hcarrier hregular z
+    (fun r hr => hcurv r hr z) (hinit z) ht v
+  have htime' : (L.base.metric t).inner z v v ≤
+      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * metric.inner z.val v v := by
+    simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat,
+      show (2 : ℝ) * 3 ^ 2 = 18 by norm_num, SmoothRiemannianMetric.restrictOpen_inner] using htime
+  have hfour : ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * metric.inner z.val v v ≤
+      (2 : ℝ) ^ 2 * metric.inner z.val v v := by
+    exact mul_le_mul_of_nonneg_right (by nlinarith [hexp])
+      (metric_inner_self_nonneg metric z.val v)
+  exact htime'.trans hfour
 
 theorem exists_uniform_window_flow_edist_bound_of_local_curvature (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧

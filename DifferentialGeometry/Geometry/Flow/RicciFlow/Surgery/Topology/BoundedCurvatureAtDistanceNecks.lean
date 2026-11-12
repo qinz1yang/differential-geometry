@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialMinimizer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.PointedScalar
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -160,20 +161,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X L f) (M : MetricConvergenceData F)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {rho : ℝ} (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
-      IsCompact (riemannianClosedBallOf L.metric L.basepoint R))
-    {R : ℝ} (hR : 0 < R) (hRrho : R < rho) :
-    ∃ B : ℝ, ∀ᶠ n in atTop, ∀ y : (X.obj (f n)).M,
-      riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint y < ENNReal.ofReal R →
-        metricScalarAt (X.obj (f n)).metric y ≤ B := by
-  exact DifferentialGeometry.CheegerGromovCompactness.exists_eventually_scalar_bound_on_ball_of_pointed_convergence
-    F M hcanonical hR hRrho hcompact
-
 private theorem scalar_comparisons_of_normalized_escape_bounds
     {C q Q R E B : ℝ} (hQ : 0 < Q)
     (hbig : max 2 (C + 1) < R / Q) (hsmallq : q / Q < 1)
@@ -290,7 +277,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR hRrho
+      DifferentialGeometry.PDE.RicciFlow.eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR hRrho
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]
     exact hn y hy

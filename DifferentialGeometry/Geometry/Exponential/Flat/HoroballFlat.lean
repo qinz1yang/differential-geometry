@@ -14,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -80,6 +80,13 @@ theorem exists_flat_cover_metric {n : ℕ} (hn : Module.finrank ℝ E = n)
 
 end Generic
 
+end DifferentialGeometry.Geometry.Riemannian.Exponential
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -132,7 +139,8 @@ theorem exists_flat_cover_torus (C : HyperbolicCusp) :
   let : CompleteSpace TorusSyn := (RiemannianMetricComplete.of_compact h).complete
   have hEg : IsMetricNorm (I := torusModel) (M := TorusSyn) h := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := torusModel) h z v
-  exact exists_flat_cover_metric (I := torusModel) (M := TorusSyn) (n := 2)
+  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_flat_cover_metric
+    (I := torusModel) (M := TorusSyn) (n := 2)
     (by simp) h hEg (torus_riemannOp_eq_zero C)
 
 end DifferentialGeometry.RicciFlow.LongTime

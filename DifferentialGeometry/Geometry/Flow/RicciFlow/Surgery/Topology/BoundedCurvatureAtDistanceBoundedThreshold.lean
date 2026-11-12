@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.PointedScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
@@ -132,7 +133,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR hRrho
+      DifferentialGeometry.PDE.RicciFlow.eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR hRrho
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]
     exact hn y hy

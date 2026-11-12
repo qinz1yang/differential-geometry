@@ -11373,6 +11373,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.LocalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.MovingShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.PointedScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
@@ -11715,6 +11716,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalMetricTimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalPullDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder
@@ -11959,6 +11961,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.SelfSimilar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
@@ -20681,6 +20684,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePatchCurvature
 public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularity
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+public import DifferentialGeometry.Geometry.Metric.Pullback.Flow
 public import DifferentialGeometry.Geometry.Metric.Pullback.Gram
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.Metric.Pullback.ImmersionDistance

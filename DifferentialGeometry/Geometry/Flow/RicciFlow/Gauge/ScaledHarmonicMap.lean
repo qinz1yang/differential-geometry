@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
+public import DifferentialGeometry.Geometry.Metric.Pullback.Flow
 
 @[expose] public section
 
@@ -171,83 +172,6 @@ theorem ricci_pullback_drift
         (mfderiv I I (Φ_fam s : M → M) x w)) := by
     funext s
     exact Diffeomorph.pullbackMetric_inner (I := I) (g_RF s) (Φ_fam s) x v w
-  rwa [hcurve]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem fixed_pullback_drift
-    (q : SmoothRiemannianMetric I M)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (Z : ℝ → VectorField (I := I) (M := M))
-    (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (Diffeomorph.pushforward (Φ_fam t) (Z t)
-            ((Φ_fam t : M → M) x))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun p : ℝ × M => (Φ_fam p.1 : M → M) p.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)) :
-    ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt
-        (fun s : ℝ =>
-          (Diffeomorph.pullbackMetric q (Φ_fam s)).inner x v w)
-        (lieDerivMetric (I := I)
-          (Diffeomorph.pullbackMetric q (Φ_fam t)) (Z t) x v w)
-        (Set.Ici 0) t := by
-  let hPush : ∀ s : ℝ,
-      ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun z : M => TotalSpace.mk' E (E := TangentSpace I) z
-          (Diffeomorph.pushforward (Φ_fam s) (Z s) z)) := fun s =>
-    DifferentialGeometry.Analysis.ODE.flowFamily_pushforward_contMDiff (I := I) Φ_fam s
-      (Z s).contMDiff
-  let Y : ℝ → VectorField (I := I) (M := M) := fun s =>
-    ⟨Diffeomorph.pushforward (Φ_fam s) (Z s), hPush s⟩
-  have hYode : ∀ z : M, ∀ s ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) z)
-        (Set.Ici (0 : ℝ)) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (Y s ((Φ_fam s : M → M) z))) := by
-    intro z s hs
-    change HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
-      (fun u : ℝ => (Φ_fam u : M → M) z) (Set.Ici (0 : ℝ)) s
-      ((1 : ℝ →L[ℝ] ℝ).smulRight
-        (Diffeomorph.pushforward (Φ_fam s) (Z s) ((Φ_fam s : M → M) z)))
-    exact hΦode z s hs
-  intro t ht x v w
-  have h_slot := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt (I := I) q Y T Φ_fam hYode hjoint
-    t ht x v w
-  have h_lie :
-      lieDerivMetric (I := I)
-          (Diffeomorph.pullbackMetric q (Φ_fam t)) (Z t) x v w =
-        lieDerivMetric (I := I) q (Y t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w) := by
-    have h := lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
-      (I := I) q (Φ_fam t) (Z t) (Z t).contMDiff (hPush t) x v w
-    have hZ :
-        ({ toFun := (Z t : ∀ x : M, TangentSpace I x)
-           contMDiff_toFun := (Z t).contMDiff } :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) = Z t :=
-      ContMDiffSection.coe_inj rfl
-    rw [hZ] at h
-    simpa only [Y] using h
-  have h_slot' : HasDerivWithinAt
-      (fun s : ℝ => q.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v)
-        (mfderiv I I (Φ_fam s : M → M) x w))
-      (lieDerivMetric (I := I)
-        (Diffeomorph.pullbackMetric q (Φ_fam t)) (Z t) x v w)
-      (Set.Ici 0) t := by
-    rw [h_lie]
-    exact h_slot
-  have hcurve :
-      (fun s : ℝ =>
-        (Diffeomorph.pullbackMetric q (Φ_fam s)).inner x v w) =
-      (fun s : ℝ => q.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v)
-        (mfderiv I I (Φ_fam s : M → M) x w)) := by
-    funext s
-    exact Diffeomorph.pullbackMetric_inner (I := I) q (Φ_fam s) x v w
   rwa [hcurve]
 
 omit [CompactSpace M]
@@ -447,10 +371,15 @@ theorem scaled_bg_inverse
         (Diffeomorph.pushforward (Ψ_fam t).symm (W t)
           (((Ψ_fam t).symm : M → M) x))) at h
     exact h
-  apply fixed_pullback_drift (I := I) g_bg T (fun s => (Ψ_fam s).symm) W
-  · intro x t ht
-    exact hInvOde x t ht
-  · exact hsymm_joint
+  intro t ht x v w
+  exact (DifferentialGeometry.Geometry.Metric.hasDerivAt_pullbackMetric_eq_lieDerivMetric
+    (I := I) (J := Set.Ioo (0 : ℝ) T) isOpen_Ioo g_bg
+    (fun s => (Ψ_fam s).symm) W
+    (fun t ht x => by
+      have h := (hInvOde x t ht).hasMFDerivAt (Ici_mem_nhds ht.1)
+      rw [Diffeomorph.pushforward_image (I := I)] at h
+      exact h)
+    hsymm_joint ht x v w).hasDerivWithinAt
 
 end DifferentialGeometry.RicciFlow.Pullback
 
