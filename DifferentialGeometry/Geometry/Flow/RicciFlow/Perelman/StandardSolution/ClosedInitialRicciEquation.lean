@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricDerivative
 
@@ -36,7 +37,7 @@ theorem metric_right_derivative_of_closed_gram
     (fun x₀ i j => (hgram x₀ i j).mono (Set.prod_mono_left Ioo_subset_Icc_self))
     (fun x₀ i j => ((hgram x₀ i j).mono
       (Set.prod_mono_left Ico_subset_Icc_self)).continuousOn)
-  have hRicField := ricciCont_of_joint g (Icc a b) hgram
+  have hRicField := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g (Icc a b) hgram
   apply metric_right_derivative_of_interior hab g hmetric.coeff_cont ?_ hRF x v w
   intro y u z
   have hRic : ContinuousOn (fun t => ricciTensor (g t) y u z) (Icc a b) := by

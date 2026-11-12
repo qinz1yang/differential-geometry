@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ScalarConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
@@ -289,7 +290,7 @@ theorem ricciCont_regular
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  exact (ricciCont_of_joint (I := I) co.gInf (Set.Iio 0)
+  exact (DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint (I := I) co.gInf (Set.Iio 0)
     (gramSmooth (I := I) (Φ := Φ) co hreg)).mono
     (regular_subset_Iio (I := I) (X := X) hcarrier)
 
@@ -315,7 +316,7 @@ theorem rm04Cont_regular
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  exact (rm04Cont_of_joint (I := I) co.gInf (Set.Iio 0)
+  exact (DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint (I := I) co.gInf (Set.Iio 0)
     (gramSmooth (I := I) (Φ := Φ) co hreg)).mono
     (regular_subset_Iio (I := I) (X := X) hcarrier)
 
@@ -341,7 +342,7 @@ theorem scalarCont_regular
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  exact (scalarCont_of_joint (I := I) co.gInf (Set.Iio 0)
+  exact (DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint (I := I) co.gInf (Set.Iio 0)
     (gramSmooth (I := I) (Φ := Φ) co hreg)).mono
     (Set.prod_mono (regular_subset_Iio (I := I) (X := X) hcarrier) Set.Subset.rfl)
 

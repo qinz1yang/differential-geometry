@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
@@ -34,10 +35,10 @@ theorem isSolutionOn_of_joint_metric
   apply isSolutionOn_of_reg g (metricFamilySmoothOn_of_contMDiffOn D g hg)
   · intro t ht x v w
     exact (hflow t ht x v w).hasDerivAt (D.regular_mem_nhds ht)
-  · exact scalarCont_of_joint g D.carrier hgram
+  · exact DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint g D.carrier hgram
   · exact scalarTime_of_joint g D.carrier hD hgram
-  · exact ricciCont_of_joint g D.carrier hgram
-  · exact rm04Cont_of_joint g D.carrier hgram
+  · exact DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g D.carrier hgram
+  · exact DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint g D.carrier hgram
 
 end DifferentialGeometry.RicciFlow
 

@@ -10092,6 +10092,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curv
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CurvatureFromJet
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EntryDerivatives
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.JetBounds
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.JointRicciContinuity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.NormalCoordinateSecondJet
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ProductCurvature
@@ -10314,6 +10315,7 @@ public import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingSectional
 public import DifferentialGeometry.Geometry.Curvature.EuclideanQuadratic
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
 public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransferInterior
 public import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer

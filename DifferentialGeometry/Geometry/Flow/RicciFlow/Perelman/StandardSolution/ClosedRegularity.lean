@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
@@ -119,7 +120,7 @@ private theorem equation_closed (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E)
       HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) t) :
     ∀ t ∈ Icc α β, ∀ (x : E) (v w : TangentSpace 𝓘(ℝ, E) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Icc α β) t := by
-  have hRicField := ricciCont_of_joint g (Icc α β) hgram
+  have hRicField := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g (Icc α β) hgram
   intro t ht x v w
   have hg : ContinuousOn (fun s => (g s).inner x v w) (Icc α β) := by
     exact (tensor0SEvalCLM (I := 𝓘(ℝ, E)) (vec2 v w)).continuous.comp_continuousOn

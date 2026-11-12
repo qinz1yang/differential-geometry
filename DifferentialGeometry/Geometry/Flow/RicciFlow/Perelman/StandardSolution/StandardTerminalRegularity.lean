@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
 public import DifferentialGeometry.Geometry.Metric.Distance
@@ -126,7 +127,7 @@ private theorem equation_closed (g : ℝ → SmoothRiemannianMetric (𝓡 3) Sta
     ∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Icc 0 T) t := by
   have hCartesian := cartesian_contDiffOn_of_chartGram g (Icc 0 T) hgram
-  have hRicField := ricciCont_of_joint g (Icc 0 T) hgram
+  have hRicField := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g (Icc 0 T) hgram
   intro t ht x v w
   have hg : ContinuousOn (fun s => (g s).inner x v w) (Icc 0 T) := by
     have hh := hCartesian.continuousOn.comp (continuousOn_id.prodMk continuousOn_const)

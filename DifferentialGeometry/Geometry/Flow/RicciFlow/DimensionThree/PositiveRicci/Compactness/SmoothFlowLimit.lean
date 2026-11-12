@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
@@ -950,7 +951,7 @@ theorem hamilton_limit_is_solution
         ((hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier ×ˢ
           (Set.univ : Set P₀.M)) := by
     simpa only [hcarrier, J] using
-      DifferentialGeometry.RicciFlow.scalarCont_of_joint
+      DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint
         (I := I) co.gInf J hjoint
   have hscalarTime : ∀ t ∈
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier,
@@ -966,9 +967,9 @@ theorem hamilton_limit_is_solution
       DifferentialGeometry.RicciFlow.scalarTime_of_joint
         (I := I) co.gInf J hJ hjoint t htJ x
     simpa only [hcarrier] using htime
-  have hricciCont := DifferentialGeometry.RicciFlow.ricciCont_of_joint
+  have hricciCont := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint
     (I := I) co.gInf J hjoint
-  have hrm04Cont := DifferentialGeometry.RicciFlow.rm04Cont_of_joint
+  have hrm04Cont := DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint
     (I := I) co.gInf J hjoint
   apply DifferentialGeometry.RicciFlow.isSolutionOn_of_reg
     (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime

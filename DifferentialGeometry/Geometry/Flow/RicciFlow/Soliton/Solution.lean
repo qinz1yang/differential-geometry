@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
 
@@ -290,12 +291,12 @@ theorem canonicalSolutionOn_isSolutionOn
   · intro t ht x v w
     exact canonicalMetricFamily_ricciFlow (I := I) g f sigma hcomplete hsol
       (hD (D.regular_subset ht)) x v w
-  · exact (scalarCont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono
+  · exact (DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono
       (prod_mono_left hD)
   · intro t ht x
     exact (scalarTime_of_joint (I := I) G (canonicalTimeDomain sigma) hU hgram
       t (hD ht) x).mono hD
-  · exact (ricciCont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono hD
-  · exact (rm04Cont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono hD
+  · exact (DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono hD
+  · exact (DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono hD
 
 end DifferentialGeometry.RicciFlow.Soliton

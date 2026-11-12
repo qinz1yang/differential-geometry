@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
@@ -54,14 +55,14 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
   have hgram := co.gramSmoothIcc (Φ := Φ) hab hcar hregular hjets
   apply isSolutionOn_of_reg co.gInf (FlowMetricConvergenceData.metricSmooth (Φ := Φ) hcarrier co)
     (fun t ht x v w => FlowMetricConvergenceData.metricPDE_regular (Φ := Φ) hcar co ht x v w)
-  · simpa only [hcarrier] using scalarCont_of_joint co.gInf (Icc a b)
+  · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint co.gInf (Icc a b)
       hgram
   · intro t ht x
     rw [hcarrier] at ht ⊢
     exact scalarTime_of_joint co.gInf (Icc a b) (uniqueDiffOn_Icc hab) hgram t ht x
-  · simpa only [hcarrier] using ricciCont_of_joint co.gInf (Icc a b)
+  · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint co.gInf (Icc a b)
       hgram
-  · simpa only [hcarrier] using rm04Cont_of_joint co.gInf (Icc a b)
+  · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint co.gInf (Icc a b)
       hgram
 
 end DifferentialGeometry.CheegerGromovCompactness
