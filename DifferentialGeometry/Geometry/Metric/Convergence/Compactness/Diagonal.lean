@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFrom
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -15,76 +16,6 @@ noncomputable section
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
-
-theorem exists_diag_subseq
-    (P : ℕ → (ℕ → ℕ) → Prop)
-    (hstep : ∀ n : ℕ, ∀ φ : ℕ → ℕ, StrictMono φ →
-      ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ P n (φ ∘ ψ))
-    (hsub : ∀ n : ℕ, ∀ φ ψ : ℕ → ℕ, StrictMono ψ → P n φ → P n (φ ∘ ψ))
-    (hextend : ∀ n : ℕ, ∀ φ : ℕ → ℕ, ∀ m : ℕ,
-      P n (fun k => φ (k + m)) → P n φ) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n : ℕ, P n φ := by
-  classical
-  let G : ℕ → {φ : ℕ → ℕ // StrictMono φ} := fun n =>
-    Nat.rec ⟨id, strictMono_id⟩
-      (fun m Gm => ⟨Gm.1 ∘ (hstep m Gm.1 Gm.2).choose,
-        Gm.2.comp (hstep m Gm.1 Gm.2).choose_spec.1⟩) n
-  set Gf : ℕ → (ℕ → ℕ) := fun n => (G n).1 with hGfdef
-  have hGmono : ∀ n, StrictMono (Gf n) := fun n => (G n).2
-  set ρ : ℕ → (ℕ → ℕ) := fun n => (hstep n (Gf n) (hGmono n)).choose with hρdef
-  have hρmono : ∀ n, StrictMono (ρ n) := fun n => (hstep n (Gf n) (hGmono n)).choose_spec.1
-  have hGstep : ∀ n, Gf (n + 1) = Gf n ∘ ρ n := fun n => rfl
-  have hGP : ∀ n, P n (Gf (n + 1)) := fun n => by
-    rw [hGstep]; exact (hstep n (Gf n) (hGmono n)).choose_spec.2
-  set φ : ℕ → ℕ := fun n => Gf (n + 1) n with hφdef
-  refine ⟨φ, ?_, ?_⟩
-  · apply strictMono_nat_of_lt_succ
-    intro n
-    have h1 : φ (n + 1) = Gf (n + 1) (ρ (n + 1) (n + 1)) := by
-      change Gf (n + 2) (n + 1) = Gf (n + 1) (ρ (n + 1) (n + 1))
-      rw [hGstep (n + 1)]; rfl
-    change φ n < φ (n + 1)
-    rw [h1]
-    exact hGmono (n + 1) ((Nat.lt_succ_self n).trans_le (hρmono (n + 1)).le_apply)
-  · intro n
-    let Q : ℕ → (ℕ → ℕ) := fun m =>
-      Nat.rec id (fun j Qj => Qj ∘ ρ (n + 1 + j)) m
-    have hQstep : ∀ m, Q (m + 1) = Q m ∘ ρ (n + 1 + m) := fun m => rfl
-    have hQmono : ∀ m, StrictMono (Q m) := by
-      intro m
-      induction m with
-      | zero => exact strictMono_id
-      | succ j ih => exact ih.comp (hρmono (n + 1 + j))
-    have hGcomp : ∀ m, Gf (n + 1 + m) = Gf (n + 1) ∘ Q m := by
-      intro m
-      induction m with
-      | zero => rfl
-      | succ j ih =>
-        change Gf (n + 1 + j) ∘ ρ (n + 1 + j) = Gf (n + 1) ∘ Q (j + 1)
-        rw [ih, hQstep]
-        rfl
-    set τ : ℕ → ℕ := fun m => Q m (n + m) with hτdef
-    have hτmono : StrictMono τ := by
-      apply strictMono_nat_of_lt_succ
-      intro m
-      change Q m (n + m) < Q (m + 1) (n + (m + 1))
-      rw [hQstep]
-      change Q m (n + m) < Q m (ρ (n + 1 + m) (n + (m + 1)))
-      apply hQmono m
-      exact (Nat.lt_succ_self (n + m)).trans_le
-        (by rw [show n + (m + 1) = (n + m) + 1 from by ring]; exact (hρmono (n + 1 + m)).le_apply)
-    have htail : (fun m => φ (n + m)) = Gf (n + 1) ∘ τ := by
-      funext m
-      change φ (n + m) = Gf (n + 1) (Q m (n + m))
-      change Gf (n + m + 1) (n + m) = Gf (n + 1) (Q m (n + m))
-      rw [show n + m + 1 = n + 1 + m from by ring, hGcomp m]
-      rfl
-    have hPtail : P n (fun m => φ (n + m)) := by
-      rw [htail]; exact hsub n (Gf (n + 1)) τ hτmono (hGP n)
-    refine hextend n φ n ?_
-    have hcomm : (fun k => φ (k + n)) = (fun m => φ (n + m)) := by
-      funext k; rw [Nat.add_comm]
-    rw [hcomm]; exact hPtail
 
 section Realization
 
@@ -575,7 +506,7 @@ lemma exists_limit_gm_of_eventual_pointwise_lower (hne : Nonempty M)
     ∃ L : Real, Filter.Tendsto (fun m => (gSeq (ξ m)).inner x
       (Geometry.frameVec (I := I) (c k) i x) (Geometry.frameVec (I := I) (c k) j x))
       Filter.atTop (nhds L) with hPdef
-  obtain ⟨φ, hφmono, hφP⟩ := exists_diag_subseq P
+  obtain ⟨φ, hφmono, hφP⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall P
     (fun k φ' _ => by
       obtain ⟨ψ, hψ, hspec⟩ :=
         exists_refine_allComponents (I := I) gRef gSeq hbdd (c k) (hKc k) (hKchart k) φ'
@@ -646,7 +577,7 @@ lemma exists_limit_refs (hne : Nonempty M)
     ∃ L : Real, Filter.Tendsto (fun m => (gSeq (ξ m)).inner x
       (Geometry.frameVec (I := I) (c k) i x) (Geometry.frameVec (I := I) (c k) j x))
       Filter.atTop (nhds L) with hPdef
-  obtain ⟨φ, hφmono, hφP⟩ := exists_diag_subseq P
+  obtain ⟨φ, hφmono, hφP⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall P
     (fun k φ' _ => by
       obtain ⟨ψ, hψ, hspec⟩ :=
         exists_allcomp_refs (I := I) gBase gRef gSeq hbdd

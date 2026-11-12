@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Estimates
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -174,7 +175,7 @@ theorem exists_compatible_chain_pullback_metric_limits_on [I.Boundaryless]
     refine ⟨k₀ + m, fun k hk => ?_⟩
     have hval := hk₀ (k - m) (by omega)
     simpa only [Nat.sub_add_cancel (show m ≤ k by omega)] using hval
-  obtain ⟨φ, hφ, hPφ⟩ := exists_diag_subseq P
+  obtain ⟨φ, hφ, hPφ⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall P
     (fun n ξ _ => by
       let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
         (Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalTerminalConvergence
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Analysis.Normed.Group.Defs
@@ -50,7 +51,7 @@ theorem exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
               (g t) (R n) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
-  refine exists_diag_subseq
+  refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧
       IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := U n)
         (RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧

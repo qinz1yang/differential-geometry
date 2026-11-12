@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormNonneg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceHeatSubsolutionDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianNormEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianNormRegularity
+public import DifferentialGeometry.Analysis.Parabolic.PowerDecay
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -69,8 +70,9 @@ theorem surfaceFlow_tracelessHess_decay [CompactSpace M]
         C * (flowExtinctionTime S - t) ^ c := by
   have _ := hc
   have hTT : T ≤ flowExtinctionTime S := surfaceFlow_le_extinctionTime hT S hS hdim hscal
-  refine surfaceFlow_le_rpow_of_heat_subsolution S hTT
-    (fun s y => normSq0S (S.family.metric s) y 2 (Mf s y))
+  refine DifferentialGeometry.Analysis.Parabolic.le_rpow_of_heat_subsolution
+    (I := I) (M := M) (DifferentialGeometry.RicciFlow.flowG S) hTT
+    (u := fun s y => normSq0S (S.family.metric s) y 2 (Mf s y))
     (surfaceFlow_tracelessHess_normSq_contMDiffOn hdim S hS f hf hTT hfeq Mf hM)
     (fun t _ x => normSq0S_nonneg_of_basis _ x 2 _) (fun t ht x => ?_)
     (fun t ht x => hlow t (Ioo_subset_Ico_self ht) x) ht₀

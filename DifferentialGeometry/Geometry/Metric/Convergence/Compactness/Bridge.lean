@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ theorem exists_subseq_hconv
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ∀ n : ℕ, ∀ ε : Real, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
         metricDerivNorm (I := I) a (gSeq (φ k) (e n)) (gInf (e n)) gRef x < ε := by
-  refine exists_diag_subseq
+  refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n φ => ∀ ε : Real, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
       metricDerivNorm (I := I) a (gSeq (φ k) (e n)) (gInf (e n)) gRef x < ε)
     hstep ?_ ?_

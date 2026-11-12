@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
+public import DifferentialGeometry.Analysis.Parabolic.Reaction
 
 @[expose] public section
 
@@ -165,8 +166,9 @@ theorem abs_towerReactionMulti_le
       ∑ j ∈ Finset.range (k + 1),
         (2 * (Fintype.card Idx : Real) ^ (6 + k)) *
           Real.sqrt (w j t x) * Real.sqrt (w (k - j) t x) * Real.sqrt (w k t x) := by
-  simpa only [towerReactionMulti] using
-    abs_nablaRmReactionMulti_le (level k t x) (star k t x) (fun j => w j t x)
+  simpa only [towerReactionMulti, nablaRmReactionMulti] using
+    DifferentialGeometry.Analysis.Parabolic.abs_starReaction_le
+      (level k t x) (star k t x) (fun j => w j t x)
       (T.wDef k t x).symm (fun j hj m => T.starBound k t x j hj m)
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in

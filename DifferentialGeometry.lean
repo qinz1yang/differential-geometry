@@ -3024,6 +3024,7 @@ public import DifferentialGeometry.Analysis.Order.CommonProfile
 public import DifferentialGeometry.Analysis.Order.CommonProfileComparison
 public import DifferentialGeometry.Analysis.Order.CommonProfileDecay
 public import DifferentialGeometry.Analysis.Order.CommonProfileFamily
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
 public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
@@ -3546,6 +3547,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Nondivergence.CutoffLp
 public import DifferentialGeometry.Analysis.Parabolic.Operator
 public import DifferentialGeometry.Analysis.Parabolic.Operator.Logarithmic
 public import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
+public import DifferentialGeometry.Analysis.Parabolic.PowerDecay
 public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.DeTurck
 public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
 public import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.MetricOperatorChart

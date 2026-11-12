@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Diagonal
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.LocalCurvatureInjectivity
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -58,7 +59,7 @@ theorem exists_subsequence_bidirectional_pairwise_metric_approximation_on_radii
   let P : ℕ → (ℕ → ℕ) → Prop := fun n phi =>
     ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ p : ℕ,
       ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l → A n ε p (phi k) (phi l)
-  apply exists_diag_subseq P
+  apply DifferentialGeometry.Analysis.Order.exists_strictMono_forall P
   · intro n phi hphi
     obtain ⟨η, hη, hηbound⟩ := hinj n
     have hsubjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Bridge
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -774,7 +775,7 @@ theorem metricCInf_refs (hne : Nonempty M)
     rw [hse] at hw
     obtain ⟨n, rfl⟩ := hw
     exact Set.mem_iUnion.2 ⟨n, hzw⟩
-  obtain ⟨φd, hφd, hPφd⟩ := exists_diag_subseq
+  obtain ⟨φd, hφd, hPφd⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n φ => ∀ (p : ℕ) (ε : Real), 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       ∀ a : ℕ, a ≤ p → ∀ z ∈ C (e n),
         metricDerivNorm (I := I) a (gSeq (φ₀ (φ k))) gInf gBase z < ε)

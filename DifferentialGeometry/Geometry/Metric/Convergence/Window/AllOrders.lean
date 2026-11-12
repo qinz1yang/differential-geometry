@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -269,7 +270,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_compacts_and_time_of_even
       have hval := hk0 (k - m) (by omega) a ha z hz
       simp only [Nat.sub_add_cancel (show m <= k by omega)] at hval
       exact hval
-  obtain ⟨phi, hphi, hPphi⟩ := exists_diag_subseq P hstep hsub hextend
+  obtain ⟨phi, hphi, hPphi⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall P hstep hsub hextend
   choose gNetF hgNetTend hgNetConvergence using hPphi
   have hgNetUniq : forall i j : Nat, gNetF i = gNetF j := by
     intro i j

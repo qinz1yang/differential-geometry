@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem exists_subsequence_pairwise_partialDiffeomorph_metric_approximation_on_r
             Nonempty (PartialDiffeomorphMetricApproximation
               (riemannianClosedBallOf (X.obj (phi k)).metric (X.obj (phi k)).basepoint (radii q))
               ε p Ψ (X.obj (phi k)).metric (X.obj (phi l)).metric) := by
-  exact exists_diag_subseq
+  exact DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun q phi => pairwiseApproximationAtRadius X (radii q) phi)
     hstep
     (fun q phi psi hpsi h => pairwiseApproximationAtRadius_subseq X (radii q) phi psi hpsi h)

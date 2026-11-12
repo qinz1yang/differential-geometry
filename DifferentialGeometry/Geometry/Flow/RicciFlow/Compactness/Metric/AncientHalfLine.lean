@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -64,7 +65,7 @@ theorem exists_ancient_window_subsequence
           ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
             metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε := by
   classical
-  refine exists_diag_subseq
+  refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n φ => ∃ gInf : ℝ → SmoothRiemannianMetric I M,
       ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
         ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →

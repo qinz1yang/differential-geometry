@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -64,7 +65,7 @@ theorem nonempty_halfLineMetricConvergenceData
       letI : IsManifold I ∞ P.M := P.smooth
       Real → SmoothRiemannianMetric I P.M,
       BumpMetricConvergence (I := I) Φ R bf hsrc htgt ρ gN (-(n : Real)) 0
-  obtain ⟨φ, hφ, hPφ⟩ := exists_diag_subseq Pwin
+  obtain ⟨φ, hφ, hPφ⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall Pwin
     (fun n ρ hρ => by
       obtain ⟨τ, hτ, gN, hgN⟩ := hrefine n ρ hρ
       exact ⟨τ, hτ, gN, hgN⟩)

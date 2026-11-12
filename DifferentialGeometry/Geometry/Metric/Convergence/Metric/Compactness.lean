@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -244,7 +245,7 @@ theorem exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
     rw [hse] at hw
     obtain ⟨n, rfl⟩ := hw
     exact Set.mem_iUnion.2 ⟨n, hzw⟩
-  obtain ⟨phid, hphid, hPphid⟩ := exists_diag_subseq
+  obtain ⟨phid, hphid, hPphid⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n phi => forall eps : Real, 0 < eps -> exists k0 : Nat,
       forall k : Nat, k0 <= k -> forall a : Nat, a <= p ->
         forall z, z ∈ C (e n) ->
@@ -338,7 +339,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compact
     rw [hse] at hw
     obtain ⟨n, rfl⟩ := hw
     exact Set.mem_iUnion.2 ⟨n, hzw⟩
-  obtain ⟨phid, hphid, hPphid⟩ := exists_diag_subseq
+  obtain ⟨phid, hphid, hPphid⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n phi => forall eps : Real, 0 < eps -> exists k0 : Nat,
       forall k : Nat, k0 <= k -> forall a : Nat, a <= p ->
         forall z, z ∈ C (e n) ->
@@ -393,7 +394,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_at_countable_times
           forall k : Nat, k0 <= k -> forall a : Nat, a <= p -> forall x, x ∈ K ->
             metricDerivNorm (I := I) a (gSeq (phi k) (e n)) (gNet n) gRef x < eps := by
   classical
-  obtain ⟨phi, hphi, hPphi⟩ := exists_diag_subseq
+  obtain ⟨phi, hphi, hPphi⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => exists gLim : SmoothRiemannianMetric I M,
       forall eps : Real, 0 < eps -> exists k0 : Nat,
         forall k : Nat, k0 <= k -> forall a : Nat, a <= p -> forall x, x ∈ K ->
@@ -449,7 +450,7 @@ theorem exists_metric_subsequence_tendsto_on_countable_times_of_eventual_pointwi
           forall k : Nat, k0 <= k -> forall a : Nat, a <= p -> forall x, x ∈ K ->
             metricDerivNorm (I := I) a (gSeq (phi k) (e n)) (gNet n) gRef x < eps := by
   classical
-  obtain ⟨phi, hphi, hPphi⟩ := exists_diag_subseq
+  obtain ⟨phi, hphi, hPphi⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => exists gLim : SmoothRiemannianMetric I M,
       (forall x : M, Filter.Tendsto (fun k => (gSeq (rho k) (e n)).inner x)
         Filter.atTop (nhds (gLim.inner x))) /\
