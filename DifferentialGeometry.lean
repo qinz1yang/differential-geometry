@@ -6145,7 +6145,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.Applications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryBallVolume
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartMeasure
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelopeApplications
@@ -19740,6 +19739,7 @@ public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceCompar
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Intrinsic
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
+public import DifferentialGeometry.Geometry.Metric.ChartMeasure
 public import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 public import DifferentialGeometry.Geometry.Metric.CkCloseness
 public import DifferentialGeometry.Geometry.Metric.CloudAdjustmentApplications
