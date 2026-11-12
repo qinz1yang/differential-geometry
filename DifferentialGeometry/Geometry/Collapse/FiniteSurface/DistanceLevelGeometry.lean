@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandBinding
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 public import DifferentialGeometry.Topology.LevelSet.FlowBand
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch

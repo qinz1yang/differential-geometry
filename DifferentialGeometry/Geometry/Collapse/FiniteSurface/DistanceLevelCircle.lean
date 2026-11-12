@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevel
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.RegularLevelCircle
 public import DifferentialGeometry.Analysis.ODE.Flow.Growth
 public import DifferentialGeometry.Topology.LevelSet.BandProduct
+public import DifferentialGeometry.Topology.LevelSet.FlowBand
 
 @[expose] public section
 

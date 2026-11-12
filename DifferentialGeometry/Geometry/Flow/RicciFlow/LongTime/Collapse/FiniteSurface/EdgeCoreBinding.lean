@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
+public import DifferentialGeometry.Topology.LevelSet.FlowBand
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
@@ -122,7 +122,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       change infDist (p : Z) ({z₀} : Set Z) ∈ _
       rw [p.2]; norm_num
     have hp' : η (p : Z) ∈ Icc (1 / 2 : ℝ) (37 / 4) := hIcc _ hp
-    have h := strictMonoOn_comp_hittingTime_of_rate hΦadd (by norm_num : (0 : ℝ) < 3 / 4)
+    have h := DifferentialGeometry.Topology.LevelSet.strictMonoOn_comp_hittingTime_of_rate hΦadd (by norm_num : (0 : ℝ) < 3 / 4)
       (by norm_num : (0 : ℝ) < 1 / 2) (U := W ∩ ({z₀} : Set Z)ᶜ)
       (fun x u hu hU => hrate x u hu fun s hs => ⟨(hU s hs).1.2, (hU s hs).2⟩)
       (fun x u hu hU => hFrate x u hu fun s hs => (hU s hs).1) hC₀W hp
