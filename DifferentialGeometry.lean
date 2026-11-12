@@ -31157,6 +31157,7 @@ public import DifferentialGeometry.Topology.VanKampen.HomotopyGrid
 public import DifferentialGeometry.Topology.VanKampen.HomotopyInvariance
 public import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
 public import DifferentialGeometry.Topology.VanKampen.InclusionInjective
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.VanKampen.PairwiseDisjointCoverSeparation
 public import DifferentialGeometry.Topology.VanKampen.ParenthesizedFiniteConnectedSum
 public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum

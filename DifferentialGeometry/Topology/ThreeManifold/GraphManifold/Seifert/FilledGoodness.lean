@@ -3,6 +3,7 @@ module
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
 public import DifferentialGeometry.Topology.VanKampen.PushoutDetection
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.Connected.Union
 public import Mathlib.Algebra.Group.Int.TypeTags
 public import Mathlib.Data.Int.Star
@@ -119,53 +120,6 @@ theorem filledBlockPort_ab_injective {p : ℤ} (hp : p ≠ 0) (q r s : ℤ) :
 
 section OpenCover
 variable {X : Type u} [TopologicalSpace X]
-
-private theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    (f : C(Y, Z)) (y : Y) :
-    FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
-  ext p
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact Path.Homotopic.Quotient.cast_rfl_rfl _
-
-theorem exists_hom_of_openCover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))] {A : Type*} [Monoid A]
-    (fL : FundamentalGroup U (interToLeft U V x) →* A)
-    (fR : FundamentalGroup V (interToRight U V x) →* A)
-    (h : fL.comp (FundamentalGroup.map (interToLeft U V) x) =
-      fR.comp (FundamentalGroup.map (interToRight U V) x)) :
-    ∃ F : FundamentalGroup X x.1 →* A,
-      F.comp (FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x)) = fL ∧
-        F.comp (FundamentalGroup.map (subsetToAmbient V) (interToRight U V x)) = fR := by
-  let f : ∀ i, fundamentalGroupFactor U V x.1 x.2 i →* A := fun i => match i with
-    | false => fL
-    | true => fR
-  have hf : ∀ i, (f i).comp (fundamentalGroupAmalgamation U V x.1 x.2 i) =
-      fL.comp (FundamentalGroup.map (interToLeft U V) x) := by
-    intro i
-    cases i with
-    | false =>
-      change fL.comp (FundamentalGroup.mapOfEq (interToLeft U V)
-        (rfl : interToLeft U V x = interToLeft U V x)) = _
-      rw [mapOfEq_rfl]
-    | true =>
-      change fR.comp (FundamentalGroup.mapOfEq (interToRight U V)
-        (rfl : interToRight U V x = interToRight U V x)) = _
-      rw [mapOfEq_rfl]
-      exact h.symm
-  let e := fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-  refine ⟨(Monoid.PushoutI.lift f _ hf).comp e.symm.toMonoidHom, MonoidHom.ext fun g => ?_,
-    MonoidHom.ext fun g => ?_⟩
-  · change Monoid.PushoutI.lift f _ hf (e.symm (FundamentalGroup.map (subsetToAmbient U)
-      (interToLeft U V x) g)) = fL g
-    rw [← fundamentalGroupEquivAmalgamatedProduct_of_false U V hU hV hcover x g,
-      MulEquiv.symm_apply_apply]
-    exact Monoid.PushoutI.lift_of f _ hf (i := false) g
-  · change Monoid.PushoutI.lift f _ hf (e.symm (FundamentalGroup.map (subsetToAmbient V)
-      (interToRight U V x) g)) = fR g
-    rw [← fundamentalGroupEquivAmalgamatedProduct_of_true U V hU hV hcover x g,
-      MulEquiv.symm_apply_apply]
-    exact Monoid.PushoutI.lift_of f _ hf (i := true) g
 
 theorem injective_map_comp_of_hom {Y T : Type*} [TopologicalSpace Y] [TopologicalSpace T]
     (i : C(Y, X)) (y₀ : Y) {A : Type*} [Monoid A] (F : FundamentalGroup X (i y₀) →* A)
@@ -336,7 +290,7 @@ theorem exists_seamHom [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t : To
   have hinter := G.leftRegion_inter_rightRegion j h
   let x : ↑(G.leftRegion j ∩ G.rightRegion j) := G.seamTorusIn j _ hinter.ge t
   have hsurj := (G.bijective_seamTorusIn j _ hinter t).2
-  refine exists_hom_of_openCover _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
+  refine exists_fundamentalGroup_hom_of_openCover _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
     (G.leftRegion_union_rightRegion j) x fL fR (MonoidHom.ext fun c => ?_)
   obtain ⟨c, rfl⟩ := hsurj c
   have h1 : FundamentalGroup.map (interToLeft (G.leftRegion j) (G.rightRegion j)) x

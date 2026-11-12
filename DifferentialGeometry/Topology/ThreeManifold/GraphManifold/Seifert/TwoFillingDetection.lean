@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 public import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
 public import DifferentialGeometry.Topology.VanKampen.SeamGluing
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 import all DifferentialGeometry.Topology.VanKampen.SeamGluing
 
@@ -748,7 +749,7 @@ theorem exists_pantsPlaneHom (u v : G) :
           (interToLeft pantsLeft pantsRight pantsBase)) = pantsLeftHom v ∧
         κ.comp (FundamentalGroup.map (subsetToAmbient pantsRight)
           (interToRight pantsLeft pantsRight pantsBase)) = pantsRightHom u :=
-  exists_hom_of_openCover pantsLeft pantsRight isOpen_pantsLeft isOpen_pantsRight
+  exists_fundamentalGroup_hom_of_openCover pantsLeft pantsRight isOpen_pantsLeft isOpen_pantsRight
     pantsLeft_union_pantsRight pantsBase _ _ (MonoidHom.ext fun g => by
       rw [Subsingleton.elim g 1, map_one, map_one])
 
