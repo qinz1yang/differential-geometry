@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
-public import DifferentialGeometry.Geometry.Collapse.FixtureC1.ThinPlaneKleinerLott
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 

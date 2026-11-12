@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Analysis.Convex.Measure
-public import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAffineArea
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Area.PiecewiseAffine
 public import DifferentialGeometry.Geometry.Measure.PiecewiseLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz

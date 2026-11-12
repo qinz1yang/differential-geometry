@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 
 @[expose] public section
 

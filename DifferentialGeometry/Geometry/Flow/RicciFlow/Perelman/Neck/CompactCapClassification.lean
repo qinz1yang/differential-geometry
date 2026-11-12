@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoverClassification
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactClassification
 public import DifferentialGeometry.Geometry.Metric.PoincareStandardControl

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomolog
 public import DifferentialGeometry.Topology.Homology.ConvexComplementFirstHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 
 @[expose] public section
 

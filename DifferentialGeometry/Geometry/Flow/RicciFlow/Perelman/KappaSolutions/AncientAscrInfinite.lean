@@ -5,7 +5,10 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteAscrPositiveAvr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerAvr
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 

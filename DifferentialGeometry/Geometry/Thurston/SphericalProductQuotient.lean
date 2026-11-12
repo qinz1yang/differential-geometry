@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DeckGroup
-public import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.GroupTheory.Archimedean
+public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 

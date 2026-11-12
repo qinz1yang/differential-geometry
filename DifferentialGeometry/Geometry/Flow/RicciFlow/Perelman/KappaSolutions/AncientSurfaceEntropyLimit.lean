@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceCompactness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactEntropyConvergence
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegralFunctionals
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.GlobalizedMetricConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs

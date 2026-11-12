@@ -1,6 +1,14 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterRadial
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Diffeomorph.Radial
+public import DifferentialGeometry.Topology.Homeomorph.Ball
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression
 public import DifferentialGeometry.Topology.Manifold.RadialCollarCompression
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 import all Mathlib.Algebra.Group.Basic

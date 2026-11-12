@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.SphereSeparation.LocalSides
-public import DifferentialGeometry.Topology.SphereSeparation.SameDimension
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
 public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
 @[expose] public section

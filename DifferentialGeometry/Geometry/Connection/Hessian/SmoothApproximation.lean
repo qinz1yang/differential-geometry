@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
-public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
-public import DifferentialGeometry.Topology.Compactness.EventualLocality
-public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
-public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
-
-@[expose] public section

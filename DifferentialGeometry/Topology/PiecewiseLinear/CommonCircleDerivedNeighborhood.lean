@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
 
 @[expose] public section

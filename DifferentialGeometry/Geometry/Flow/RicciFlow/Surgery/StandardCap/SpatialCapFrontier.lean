@@ -4,7 +4,13 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-public import DifferentialGeometry.Geometry.Neck.SpatialChart
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.Scalar

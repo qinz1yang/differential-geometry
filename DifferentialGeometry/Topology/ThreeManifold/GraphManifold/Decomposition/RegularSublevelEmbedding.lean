@@ -3,7 +3,9 @@ module
 public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevel
 
 @[expose] public section

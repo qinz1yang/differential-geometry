@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRegularSublevel
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevel
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
 public import DifferentialGeometry.Topology.Embedding.CrossModelLinear

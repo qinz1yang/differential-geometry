@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
-public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ManifoldValued
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
 
 @[expose] public section
 

@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.PlaneFibre
 public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
-public import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

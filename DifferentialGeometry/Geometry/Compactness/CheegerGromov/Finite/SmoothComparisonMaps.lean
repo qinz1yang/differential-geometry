@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.PartialDiffeomorphApproximation
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
 
 @[expose] public section

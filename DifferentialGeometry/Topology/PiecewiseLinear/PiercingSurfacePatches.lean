@@ -5,7 +5,7 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 
 @[expose] public section
 

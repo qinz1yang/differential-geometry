@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckOverlap
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
+public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 @[expose] public section

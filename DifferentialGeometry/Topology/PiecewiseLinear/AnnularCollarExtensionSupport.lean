@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionRelative
-public import DifferentialGeometry.Topology.Compact.Product
+public import DifferentialGeometry.Topology.Compactness.Tube
 
 @[expose] public section
 

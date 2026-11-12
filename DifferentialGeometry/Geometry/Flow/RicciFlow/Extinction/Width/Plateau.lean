@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Approximation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic

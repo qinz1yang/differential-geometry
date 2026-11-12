@@ -3,7 +3,13 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
-public import DifferentialGeometry.Geometry.Neck.SpatialChart
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd

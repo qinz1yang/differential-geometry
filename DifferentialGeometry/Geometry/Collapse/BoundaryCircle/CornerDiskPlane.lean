@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-public import DifferentialGeometry.Topology.Ehresmann.SlicePlaneProperties
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Submanifold.ProductChart
 
 @[expose] public section
 

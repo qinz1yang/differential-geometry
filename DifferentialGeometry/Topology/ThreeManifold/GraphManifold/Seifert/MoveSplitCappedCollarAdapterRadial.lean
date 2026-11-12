@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Topology.Diffeomorph.Radial
-public import DifferentialGeometry.Topology.Homeomorph.Ball
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterScalar
-public import DifferentialGeometry.Topology.Manifold.RadialCollarCompression
-
-@[expose] public section

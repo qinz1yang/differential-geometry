@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
+public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldInjective
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 

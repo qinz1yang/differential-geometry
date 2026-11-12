@@ -130,7 +130,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
-public import DifferentialGeometry.Topology.Manifold.CountableAtlas
+public import Mathlib.Geometry.Manifold.ChartedSpace
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Units
 import all Mathlib.Algebra.Group.Basic

@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelBallFill
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+public import DifferentialGeometry.Topology.Ball.Frontier
 public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
 import all Mathlib.Algebra.CharZero.Defs

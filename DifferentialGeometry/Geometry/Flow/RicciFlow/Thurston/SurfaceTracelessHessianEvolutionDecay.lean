@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormNonnegativity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceHeatSubsolutionDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowDecayEstimates
+public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianNormEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianNormRegularity
 public import DifferentialGeometry.Analysis.Parabolic.PowerDecay

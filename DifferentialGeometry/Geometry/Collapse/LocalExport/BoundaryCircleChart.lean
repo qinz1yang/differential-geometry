@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
-public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 
 @[expose] public section

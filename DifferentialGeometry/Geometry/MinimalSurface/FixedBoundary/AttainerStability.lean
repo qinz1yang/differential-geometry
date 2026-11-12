@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Geometry.Measure.Area.NormalSecondIntegral
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskStationarity
 public import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
-public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.JacobiPotential
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 

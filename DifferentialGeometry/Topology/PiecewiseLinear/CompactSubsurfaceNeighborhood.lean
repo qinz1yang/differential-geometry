@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
-public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 
 @[expose] public section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CometricSlotPairing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.SlotTransport
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphism
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricTraceRetag
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TraceChange
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.IteratedInsertion
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

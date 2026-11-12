@@ -6,7 +6,12 @@ public import Mathlib.Algebra.MvPolynomial.Rename
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameMetricInverse
 public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
-public import DifferentialGeometry.Geometry.Bundle.BasisFamily
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Bundle.FrameBasis
 public import DifferentialGeometry.Geometry.Connection.ParallelFrame
 

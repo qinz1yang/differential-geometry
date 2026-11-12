@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.UniformComparison
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Metric.ReferenceNormComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
 
 @[expose] public section

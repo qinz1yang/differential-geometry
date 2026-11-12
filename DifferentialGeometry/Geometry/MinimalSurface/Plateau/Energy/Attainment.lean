@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Approximation.DiskApproximation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence
 
 @[expose] public section

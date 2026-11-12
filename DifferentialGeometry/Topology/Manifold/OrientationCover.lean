@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Section
 public import DifferentialGeometry.Topology.Covering.Separation
 public import DifferentialGeometry.Topology.Covering.Sheets
-public import DifferentialGeometry.Topology.Manifold.CountableAtlas
+public import Mathlib.Geometry.Manifold.ChartedSpace
 public import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 
 @[expose] public section

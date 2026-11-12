@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-public import DifferentialGeometry.Geometry.Metric.Family.DerivativeBounds
+public import DifferentialGeometry.Geometry.Metric.Compactness.DerivativeBounds
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 public import DifferentialGeometry.Topology.UniformConvergence
 

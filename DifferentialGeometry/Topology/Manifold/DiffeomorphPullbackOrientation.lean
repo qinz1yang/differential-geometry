@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorph
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Orientation
 public import DifferentialGeometry.Topology.Manifold.Orientation
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 import all Mathlib.Algebra.Module.Defs

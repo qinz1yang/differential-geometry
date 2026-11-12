@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Implicit.LocalRecord
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimFibreLevel

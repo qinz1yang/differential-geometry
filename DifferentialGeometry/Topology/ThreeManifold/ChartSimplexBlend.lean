@@ -7,7 +7,9 @@ public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.ThreeManifold.LinearOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
-public import DifferentialGeometry.Analysis.Normed.CompactFamilyScaling
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import DifferentialGeometry.Analysis.Calculus.FDerivLinearIsotopy
 

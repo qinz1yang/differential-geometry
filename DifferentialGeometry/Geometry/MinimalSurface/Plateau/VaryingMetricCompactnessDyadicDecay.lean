@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessCompletionBuffer
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessHoleFilling
+public import DifferentialGeometry.Geometry.MinimalSurface.HoleFilling
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.PartialDiffeomorphApproximation
 import all Mathlib.Algebra.Order.Ring.Defs
 import all Mathlib.Algebra.Order.Ring.Nat
 import all Mathlib.Algebra.Order.ZeroLEOne
