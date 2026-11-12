@@ -123,7 +123,7 @@ private theorem chartRepr_pathIntegralCoeffField_eq
       ∫ t in (0 : ℝ)..1,
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
           (fun y : M => (Φ t).toSection y) b := by
-  set L : TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E :=
+  set L :=
     ((trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b).comp
       (Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) r s b).symm.toContinuousLinearMap
@@ -231,11 +231,11 @@ private theorem hasFDerivAt_chartRepr_pathIntegral
             (I := I) r s α (fun z : M => (Φ t).toSection z) ((extChartAt I α).symm y)) y₀)
       y₀ := by
   classical
-  set Gfn : ℝ → E → TensorRSModel r s ℝ E :=
+  set Gfn :=
     fun t y => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
       (I := I) r s α (fun z : M => (Φ t).toSection z) ((extChartAt I α).symm y) with hGfn
-  set F : E → ℝ → TensorRSModel r s ℝ E := fun y t => Gfn t y with hF
-  set F' : E → ℝ → E →L[ℝ] TensorRSModel r s ℝ E :=
+  set F := fun y t => Gfn t y with hF
+  set F' :=
     fun y t => fderiv ℝ (Gfn t) y with hF'
   have hInt_open : IsOpen (interior ((extChartAt I α).target : Set E)) := isOpen_interior
   have hInt_sub : interior ((extChartAt I α).target : Set E) ⊆ (extChartAt I α).target :=
@@ -391,10 +391,7 @@ private theorem fderiv_chartRepr_pathIntegral_apply_data
         (I := I) r s α (fun z : M => (Φ t).toSection z) ((extChartAt I α).symm y)) y₀ dir)
       volume 0 1 := by
   have hhas := hasFDerivAt_chartRepr_pathIntegral (I := I) g₀ r s Φ S hS hSI hjoint α hy₀
-  have hcont : ContinuousOn (fun t : ℝ => fderiv ℝ (fun y : E =>
-      DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
-        (I := I) r s α (fun z : M => (Φ t).toSection z) ((extChartAt I α).symm y)) y₀)
-      (Set.uIcc (0 : ℝ) 1) := by
+  have hcont := by
     have hjc := fderiv_chartRepr_jointContinuousOn (I := I) g₀ r s Φ S hS α
       (U := interior ((extChartAt I α).target : Set E)) isOpen_interior interior_subset hjoint
     have hmaps : Set.MapsTo (fun t : ℝ => (t, y₀)) (Set.uIcc (0:ℝ) 1)
@@ -421,7 +418,7 @@ private theorem chartE_repr_slice_continuousOn
     ContinuousOn
       (fun t : ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s α (fun z : M => (Φ t).toSection z) x) (Set.uIcc (0:ℝ) 1) := by
-  set L : TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E :=
+  set L :=
     ((trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ x).comp
       (Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) r s x).symm.toContinuousLinearMap
@@ -554,13 +551,14 @@ private theorem inputSlotCorrection_pathIntegral_comm
       (fun t : ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s x (fun z : M => (Φ t).toSection z) x) volume 0 1 :=
     (chartE_repr_slice_continuousOn (I := I) g₀ r s Φ S hjoint x x hSI).intervalIntegrable
-  rw [chartTensorRSInputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ r s x
-    (fun z : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)
-    B.toFun hx_source k,
-    ← DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply (I := I) r s x
+  conv_lhs =>
+    rw [chartTensorRSInputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ r s x
       (fun z : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)
-        x,
-    chartRepr_pathIntegralCoeffField_eq (I := I) g₀ r s Φ S hS hSI hjoint x x]
+      B.toFun hx_source k,
+      ← DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply (I := I) r s x
+        (fun z : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)
+          x,
+      chartRepr_pathIntegralCoeffField_eq (I := I) g₀ r s Φ S hS hSI hjoint x x]
   rw [← ContinuousLinearMap.intervalIntegral_comp_comm
     (DifferentialGeometry.Analysis.Elliptic.inputSlotChartKernel (I := I) g₀ r s x B.toFun k x)
       hIIΦ]
@@ -597,13 +595,14 @@ private theorem outputSlotCorrection_pathIntegral_comm
       (fun t : ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s x (fun z : M => (Φ t).toSection z) x) volume 0 1 :=
     (chartE_repr_slice_continuousOn (I := I) g₀ r s Φ S hjoint x x hSI).intervalIntegrable
-  rw [chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ r s x
-    (fun z : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)
-    B.toFun hx_source l,
-    ← DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply (I := I) r s x
+  conv_lhs =>
+    rw [chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ r s x
       (fun z : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)
-        x,
-    chartRepr_pathIntegralCoeffField_eq (I := I) g₀ r s Φ S hS hSI hjoint x x]
+      B.toFun hx_source l,
+      ← DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply (I := I) r s x
+        (fun z : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection z)
+          x,
+      chartRepr_pathIntegralCoeffField_eq (I := I) g₀ r s Φ S hS hSI hjoint x x]
   rw [← ContinuousLinearMap.intervalIntegral_comp_comm
     (DifferentialGeometry.Analysis.Elliptic.outputSlotChartKernel (I := I) g₀ r s x B.toFun l x)
       hIIΦ]

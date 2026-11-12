@@ -118,19 +118,14 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     have hb : F.map i L.basepoint = (W (phi i)).model.basepoint := F.basepoint_map i
     rw [hb]
     exact (W (phi i)).base_map
-  have hlower : ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R,
-      ∀ v : TangentSpace ThreeSpaceModel y,
-      (L.S.base.metric 0).inner y v v ≤
-        (2 : ℝ) ^ 2 * g.inner (Psi y) (mfderiv ThreeSpaceModel ThreeSpaceModel Psi y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Psi y v) := by
-    intro y hy v
+  have hlower := fun y hy v => by
     have hh := (cmp.equivalence 0 (by norm_num) y hy v).1
     rw [cmp.pullback_eq 0 y hy (fun _ => v)] at hh
     change (1 - (1 / 2 : ℝ)) * (L.S.base.metric 0).inner y v v ≤
       g.inner (Psi y) (mfderiv ThreeSpaceModel ThreeSpaceModel Psi y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Psi y v) at hh
     have hnonneg := HasCurvDerivBound.inner_self_nonneg g (Psi y) (mfderiv ThreeSpaceModel ThreeSpaceModel Psi y v)
     exact hscale _ _ hh hnonneg
-  have hcapture : riemannianClosedBallOf g (x (phi i)) A ⊆
-      Psi '' riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R := by
+  have hcapture := by
     have hh := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower (L.S.base.metric 0) g
       Psi L.basepoint hR (show (0 : ℝ) < 2 by norm_num)
       (show A < R / 2 by dsimp only [R]; linarith only [hA]) hK hsource hlower
@@ -157,7 +152,7 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
       rw [← hya]
       exact Psi.left_inv' (hsource hy)
     exact ⟨htarget, hinverse.symm ▸ hy, Psi.map_target' htarget, Psi.right_inv' htarget⟩
-  have hcont : ContinuousOn (fun v => Psi.symm (a.point v)) (Icc 0 s) :=
+  have hcont :=
     Psi.symm.contMDiffOn_toFun.continuousOn.comp
       (a.continuousOn_point.mono (Icc_subset_Icc le_rfl hs.2))
       (fun v hv => (hcaptured v hv).1)
