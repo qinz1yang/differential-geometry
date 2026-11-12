@@ -44,6 +44,7 @@ public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Differ
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
 public import DifferentialGeometry.Analysis.Calculus.AdapterTrunc
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentProjections
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
@@ -899,6 +900,7 @@ public import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
 public import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
 public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
+public import DifferentialGeometry.Analysis.Calculus.Threshold
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation

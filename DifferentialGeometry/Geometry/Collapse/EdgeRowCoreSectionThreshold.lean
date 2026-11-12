@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSection
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+public import DifferentialGeometry.Analysis.Calculus.Threshold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -99,7 +100,7 @@ theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 2 := ⟨K - 2, by omega⟩
   have hk : 3 ≤ k := by omega
-  refine exists_threshold_of_sequence (c := min (1 / (1000 * Δ)) b₁) (lt_min (by positivity) hb₁)
+  refine DifferentialGeometry.Analysis.exists_threshold_of_sequence (c := min (1 / (1000 * Δ)) b₁) (lt_min (by positivity) hb₁)
     fun β hβ0 hβ hβc hneg => ?_
   obtain ⟨M, hn0⟩ := exists_counterexample_family hneg
   clear hneg

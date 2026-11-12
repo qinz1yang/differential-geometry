@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductMode
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Calculus.Threshold
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 2 := ⟨K - 2, by omega⟩
   have hk : 3 ≤ k := by omega
-  refine exists_threshold_of_sequence (c := 1) one_pos fun bs hb0 hbs _ hneg => ?_
+  refine DifferentialGeometry.Analysis.exists_threshold_of_sequence (c := 1) one_pos fun bs hb0 hbs _ hneg => ?_
   choose M hn0 using fun n => not_forall.mp (hneg n)
   choose iMet hn1 using fun n => not_forall.mp (hn0 n)
   choose iCh hn2 using fun n => not_forall.mp (hn1 n)

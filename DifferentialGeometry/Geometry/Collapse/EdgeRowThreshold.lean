@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LCo
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Calculus.Threshold
 
 @[expose] public section
 
@@ -35,20 +36,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-theorem exists_threshold_of_sequence {P : ℝ → Prop} {c : ℝ} (hc : 0 < c)
-    (h : ∀ β : ℕ → ℝ, (∀ n, 0 < β n) → Tendsto β atTop (𝓝 0) → (∀ n, β n < c) →
-      (∀ n, ¬ P (β n)) → False) :
-    ∃ b₀ : ℝ, 0 < b₀ ∧ ∀ b : ℝ, 0 < b → b < b₀ → P b := by
-  by_contra hcon
-  push Not at hcon
-  have hn : ∀ n : ℕ, ∃ b, 0 < b ∧ b < min (1 / ((n : ℝ) + 1)) c ∧ ¬ P b := fun n =>
-    hcon _ (lt_min (by positivity) hc)
-  choose β hβ0 hβlt hβP using hn
-  refine h β hβ0 ?_ (fun n => (hβlt n).trans_le (min_le_right _ _)) hβP
-  exact squeeze_zero' (Eventually.of_forall fun n => (hβ0 n).le)
-    (Eventually.of_forall fun n => ((hβlt n).trans_le (min_le_left _ _)).le)
-    tendsto_one_div_add_atTop_nhds_zero_nat
 
 theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)
@@ -135,7 +122,7 @@ theorem edgeSourceSlab_disk_bundle_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 2 := ⟨K - 2, by omega⟩
   have hk : 3 ≤ k := by omega
-  refine exists_threshold_of_sequence (c := 1 / (1000 * Δ)) (by positivity)
+  refine DifferentialGeometry.Analysis.exists_threshold_of_sequence (c := 1 / (1000 * Δ)) (by positivity)
     fun β hβ0 hβ hβc hneg => ?_
   choose M hn0 using fun n => not_forall.mp (hneg n)
   choose iMet hn1 using fun n => not_forall.mp (hn0 n)
