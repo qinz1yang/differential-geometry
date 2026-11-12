@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
+public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 @[expose] public section
 
@@ -160,13 +161,13 @@ theorem active_support_comparison_row
     hA1, hA2, fun q hq hη => mem_ball_of_coord_lt P hi hq
       (by linarith)⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hC j hj hmeet
-    refine ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
+    refine ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
     exact (circleCoord_contMDiffOn P hj).mono (hsub.trans hsub')
   · obtain ⟨hcm, -, hd, hsub, hsub', -⟩ := hS j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       hcm.mono (hsub.trans hsub')⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hE j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       (P.edgeB.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
 local instance instMetricNR_C14KA2_BAUGP

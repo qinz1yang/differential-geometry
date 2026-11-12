@@ -24,26 +24,6 @@ private theorem product_eval {s q : ℕ} {x : M}
       A (v ∘ Fin.castAdd q) * B (v ∘ Fin.natAdd s) := by
   exact product_fun_apply A B v
 
-theorem hasDerivWithinAt_tensor0S_product {s q : ℕ} {x : M}
-    (A : ℝ → Tensor0SSpace s I x) (B : ℝ → Tensor0SSpace q I x)
-    (Adot : Tensor0SSpace s I x) (Bdot : Tensor0SSpace q I x) (J : Set ℝ) (t : ℝ)
-    (hA : ∀ v : Fin s → TangentSpace I x, HasDerivWithinAt (fun r => A r v) (Adot v) J t)
-    (hB : ∀ v : Fin q → TangentSpace I x, HasDerivWithinAt (fun r => B r v) (Bdot v) J t) :
-    HasDerivWithinAt (fun r => (productFun (F := E) (E := TangentSpace I) (A r) (B r) :
-      Tensor0SSpace (s + q) I x))
-      (productFun (F := E) (E := TangentSpace I) Adot (B t) +
-        productFun (F := E) (E := TangentSpace I) (A t) Bdot) J t := by
-  apply hasDerivWithinAt_tensor0S_of_eval (I := I)
-  intro v
-  have hh := (hA (v ∘ Fin.castAdd q)).mul (hB (v ∘ Fin.natAdd s))
-  convert hh using 1 <;> try rfl
-  · funext r
-    exact product_eval (A r) (B r) v
-  · exact (add_apply
-      (productFun (F := E) (E := TangentSpace I) Adot (B t))
-      (productFun (F := E) (E := TangentSpace I) (A t) Bdot) v).trans
-        (congrArg₂ (fun z w : ℝ => z + w) (product_eval Adot (B t) v) (product_eval (A t) Bdot v))
-
 variable [T2Space M] [BoundarylessManifold I M]
 
 theorem ricciTimeCorrection_product {s q : ℕ} {x : M}
@@ -100,7 +80,7 @@ theorem covariantTimeDerivWithin_product {s q : ℕ} {x : M}
   let P : ℝ → Tensor0SSpace (s + q) I x := fun r => productFun (F := E) (E := TangentSpace I) (A r) (B r)
   let Pdot : Tensor0SSpace (s + q) I x := productFun (F := E) (E := TangentSpace I) Adot (B t) +
     productFun (F := E) (E := TangentSpace I) (A t) Bdot
-  have hprod : HasDerivWithinAt P Pdot J t := hasDerivWithinAt_tensor0S_product A B Adot Bdot J t hA hB
+  have hprod : HasDerivWithinAt P Pdot J t := HasDerivWithinAt.productFun hA hB
   have hp : derivWithin P J t = Pdot := hprod.derivWithin hJ
   have hca : covariantTimeDerivWithin g A J t = Adot + ricciTimeCorrection (g t) (A t) :=
     congrArg (fun V : Tensor0SSpace s I x => V + ricciTimeCorrection (g t) (A t)) ha

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 
 @[expose] public section
 
@@ -72,11 +73,9 @@ theorem SmoothDiskExtension.area_comp_pullbackMetricCross
     {w : C(closedDisk, A)} {W : ℂ → A} (hw : SmoothDiskExtension (E := E) w W) :
     riemannianDiskArea g ((⟨Ψ, Ψ.contMDiff.continuous⟩ : C(A, Q)).comp w) =
       riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) w := by
-  have hΨw := hw.comp (⟨Ψ, Ψ.contMDiff.continuous⟩ : C(A, Q)) Ψ.contMDiff
-  rw [riemannianDiskArea_eq_of_extension g _ _ hΨw.1,
-    riemannianDiskArea_eq_of_extension (Diffeomorph.pullbackMetricCross g Ψ) w W hw.1]
-  refine setIntegral_congr_fun measurableSet_closedBall fun z _ => ?_
-  exact (riemannianAreaDensity_pullbackMetricCross g Ψ W z).symm
+  exact riemannianDiskArea_comp_of_pairing Ψ Ψ.contMDiff
+    (Diffeomorph.pullbackMetricCross g Ψ) g
+    (fun p v u => Diffeomorph.pullbackMetricCross_inner g Ψ p v u) hw
 
 end Cross
 

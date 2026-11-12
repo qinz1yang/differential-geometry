@@ -89,4 +89,22 @@ theorem dist_le_ten_mul_of_lipschitz_scale_of_ball_inter
     nlinarith [hρc20, hρp_le, hmul]
   nlinarith [hdist, hρp5, hrpos.le]
 
+theorem ratio_mem_Ioo_of_lipschitz {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
+    (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {j p : Y} (hp : 0 < ρ p) {c : ℝ}
+    (hd : dist j p ≤ c * ρ p) (hc : Λ * c < 1 / 100) :
+    ρ j / ρ p ∈ Ioo (99 / 100 : ℝ) (101 / 100) := by
+  have hl := hρL.dist_le_mul j p
+  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hl
+  have h1 : |ρ j - ρ p| ≤ Λ * c * ρ p := by
+    calc |ρ j - ρ p| ≤ Λ * dist j p := hl
+      _ ≤ Λ * (c * ρ p) := mul_le_mul_of_nonneg_left hd hΛ
+      _ = Λ * c * ρ p := by ring
+  have h2 : Λ * c * ρ p < 1 / 100 * ρ p := mul_lt_mul_of_pos_right hc hp
+  obtain ⟨h3, h4⟩ := abs_le.mp h1
+  constructor
+  · rw [lt_div_iff₀ hp]
+    linarith
+  · rw [div_lt_iff₀ hp]
+    linarith
+
 end DifferentialGeometry.Geometry.Metric

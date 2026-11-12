@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
 
 @[expose] public section
 
@@ -22,31 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
 omit [FiniteDimensional ℝ E] [T2Space A] in
-theorem SmoothDiskExtension.area_comp_of_pairing
-    (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
-    (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    (hGι : ∀ (p : A) (v w : TangentSpace 𝓘(ℝ, E) p), G.inner p v w =
-      g.inner (ι p) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι p v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι p w))
-    {w : C(closedDisk, A)} {W : ℂ → A} (hw : SmoothDiskExtension (E := E) w W) :
-    riemannianDiskArea g ((⟨ι, hι.continuous⟩ : C(A, Q)).comp w) = riemannianDiskArea G w := by
-  have hιw := hw.comp (⟨ι, hι.continuous⟩ : C(A, Q)) hι
-  rw [riemannianDiskArea_eq_of_extension g _ _ hιw.1,
-    riemannianDiskArea_eq_of_extension G w W hw.1]
-  refine setIntegral_congr_fun measurableSet_closedBall fun z hz => ?_
-  obtain ⟨_, N, hN, hDN, hW⟩ := hw
-  have hdiff : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) W z :=
-    ((hW z (hDN hz)).contMDiffAt (hN.mem_nhds (hDN hz))).mdifferentiableAt (by simp)
-  have hd : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun x => ι (W x)) z =
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι (W z)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) W z) :=
-    mfderiv_comp z (hι.contMDiffAt.mdifferentiableAt (by simp)) hdiff
-  have hv (c : ℂ) : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι (W z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) W z c) =
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun x => ι (W x)) z c := by
-    rw [hd]
-    rfl
-  simp only [riemannianAreaDensity, tangentTwoJacobian, Function.comp_apply, hGι, hv]
-  rfl
-
-omit [FiniteDimensional ℝ E] [T2Space A] in
 theorem SmoothDiskExtension.area_transport_map
     (ι : A → Q) (hι : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) A) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -64,7 +40,7 @@ theorem SmoothDiskExtension.area_transport_map
     ext z
     exact hv z
   rw [hveq]
-  exact Geometry.SmoothDiskExtension.area_comp_of_pairing ι hι G g hGι hw
+  exact riemannianDiskArea_comp_of_pairing ι hι G g hGι hw
 
 end Pairing
 

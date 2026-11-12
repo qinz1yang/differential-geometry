@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
 public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ theorem buffer_ratio_of_support_meet {Y : Type*} [PseudoMetricSpace Y] {ρ : Y �
   have h10 : Λ * 10 < 1 / 100 := by nlinarith
   have hρi : ρ i ≤ 2 * ρ x := by nlinarith
   have hd2 : dist i x ≤ (10 + 2 * C) * ρ x := by nlinarith
-  have hratio := ratio_mem_Ioo_of_lipschitz hΛ hρL hx hd2 hsmall
+  have hratio := DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ hρL hx hd2 hsmall
   refine ⟨hratio, ?_⟩
   have hρi' : ρ i < 101 / 100 * ρ x := by
     have := hratio.2

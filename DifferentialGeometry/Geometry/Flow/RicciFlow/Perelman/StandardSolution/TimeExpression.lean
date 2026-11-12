@@ -58,10 +58,7 @@ theorem CurvatureExpression.eval_differentiableWithinAt {D : RealTimeInterval}
   | add A B ihA ihB => exact ihA.add ihB
   | smul c A ih => exact ih.const_smul c
   | product A B ihA ihB =>
-      exact (hasDerivWithinAt_tensor0S_product (fun r => A.eval S r x) (fun r => B.eval S r x)
-        (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ))
-        (derivWithin (fun r => B.eval S r x) D.carrier (t : ℝ)) D.carrier (t : ℝ)
-        (jet _ ihA) (jet _ ihB)).differentiableWithinAt
+      exact (HasDerivWithinAt.productFun (jet _ ihA) (jet _ ihB)).differentiableWithinAt
   | perm e A ih =>
       exact (hasDerivWithinAt_tensor0S_domDomCongr (fun r => A.eval S r x)
         (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ)) e D.carrier (t : ℝ)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 @[expose] public section
 
@@ -22,24 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem ratio_mem_Ioo_of_lipschitz {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
-    (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {j p : Y} (hp : 0 < ρ p) {c : ℝ}
-    (hd : dist j p ≤ c * ρ p) (hc : Λ * c < 1 / 100) :
-    ρ j / ρ p ∈ Ioo (99 / 100 : ℝ) (101 / 100) := by
-  have hl := hρL.dist_le_mul j p
-  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hl
-  have h1 : |ρ j - ρ p| ≤ Λ * c * ρ p := by
-    calc |ρ j - ρ p| ≤ Λ * dist j p := hl
-      _ ≤ Λ * (c * ρ p) := mul_le_mul_of_nonneg_left hd hΛ
-      _ = Λ * c * ρ p := by ring
-  have h2 : Λ * c * ρ p < 1 / 100 * ρ p := mul_lt_mul_of_pos_right hc hp
-  obtain ⟨h3, h4⟩ := abs_le.mp h1
-  constructor
-  · rw [lt_div_iff₀ hp]
-    linarith
-  · rw [div_lt_iff₀ hp]
-    linarith
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -170,13 +153,13 @@ theorem exists_comparison_list_of_circle_centre
     hA1, hA2, fun q hq hη => circle_enclosure_physical P.toLocalChartFamily hi hq
       (by linarith)⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hC j hj hmeet
-    refine ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
+    refine ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith), ?_⟩
     exact (cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).mono (hsub.trans hsub')
   · obtain ⟨hcm, -, hd, hsub, hsub', -⟩ := hS j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       hcm.mono (hsub.trans hsub')⟩
   · obtain ⟨-, hd, hsub, hsub', -⟩ := hE j hj hmeet
-    exact ⟨ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
+    exact ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       (P.edge.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
 local instance instMetricNR
