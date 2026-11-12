@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
+public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 
 @[expose] public section
 
@@ -67,7 +68,12 @@ theorem commonSpeedAccuracy {ι : Type*} [Finite ι] {T : ℝ} (hT : 0 < T)
       (eventually_dyadic_speed_margin hT B (η i) (hη i) (half_pos h)).choose
     else T + 1
   let S (ε : ℝ) := max (T + 1) (commonThreshold (limits ε))
-  obtain ⟨s, α, _, hpos, hmono, hdec, hpass⟩ := diagonal_accuracy S
+  obtain ⟨s, α, _, hpos, hmono, htend, hpass⟩ :=
+    DifferentialGeometry.Analysis.exists_antitone_tendsto_zero_le S
+  have hdec : ∀ ε : ℝ, 0 < ε → ∃ S' : ℝ, ∀ t : ℝ, S' ≤ t → α t < ε := by
+    intro ε hε
+    obtain ⟨S', hS'⟩ := eventually_atTop.1 (htend.eventually (eventually_lt_nhds hε))
+    exact ⟨S', hS'⟩
   have hsT : T < s := by
     have hb := (le_max_left (T + 1) _).trans (hpass s le_rfl)
     linarith
@@ -121,7 +127,12 @@ theorem commonAccuracy_physical
   let thresholds (ε : ℝ) (i : ι) : ℝ :=
     if h : 0 < ε then (hfinite i ε h).choose else 1
   let T (ε : ℝ) := max T₀ (max 1 (commonThreshold (thresholds ε)))
-  obtain ⟨s, α, hs, hαpos, hmono, hdec, hpass⟩ := diagonal_accuracy T
+  obtain ⟨s, α, hs, hαpos, hmono, htend, hpass⟩ :=
+    DifferentialGeometry.Analysis.exists_antitone_tendsto_zero_le T
+  have hdec : ∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t : ℝ, T' ≤ t → α t < ε := by
+    intro ε hε
+    obtain ⟨T', hT'⟩ := eventually_atTop.1 (htend.eventually (eventually_lt_nhds hε))
+    exact ⟨T', hT'⟩
   obtain ⟨s1, hs1⟩ := hdec 1 zero_lt_one
   have hbase : T₀ ≤ max s s1 :=
     ((le_max_left T₀ _).trans (hpass s le_rfl)).trans (le_max_left _ _)

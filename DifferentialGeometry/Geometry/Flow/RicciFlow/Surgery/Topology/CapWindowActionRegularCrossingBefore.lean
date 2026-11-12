@@ -46,6 +46,51 @@ namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
 
+private theorem continuousAt_stageScalar (j : Fin (H.eventCount + 1))
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo (H.time j) (H.stageEndTime j)) (y : (H.stage j).Carrier) :
+    ContinuousAt (fun v => metricScalarAt (H.stageMetric j v) y) t₀ ∧
+      ContinuousAt (fun v => derivWithin (fun z => metricScalarAt (H.stageMetric j z) y) (Iic v) v)
+        t₀ := by
+  cases j using Fin.lastCases with
+  | cast i =>
+    have hmetric : H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
+      funext τ
+      simp only [stageMetric, Fin.lastCases_castSucc]
+    rw [hmetric]
+    rw [H.stageEndTime_castSucc] at ht₀
+    have hmem : (t₀, y) ∈
+        (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ)
+          (H.event i).incoming.lt.le).regular ×ˢ (univ : Set (H.stage i.castSucc).Carrier) :=
+      ⟨ht₀, mem_univ y⟩
+    have hnhds := ((RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ)
+      (H.event i).incoming.lt.le).regular_isOpen.prod isOpen_univ).mem_nhds hmem
+    exact ⟨ContinuousAt.comp (f := fun t : ℝ => (t, y))
+        ((scalar_joint (H.event i).incoming.flow (H.event i).incoming.equation).continuousOn.continuousAt
+          hnhds) (by fun_prop),
+      ContinuousAt.comp (f := fun t : ℝ => (t, y))
+        (((H.event i).incoming.flow.scalar_time_derivWithin_Iic_continuousOn
+          (H.event i).incoming.equation).continuousAt hnhds) (by fun_prop)⟩
+  | last =>
+    have hlt : H.time (Fin.last H.eventCount) < H.horizon := by
+      simpa only [H.stageEndTime_last] using ht₀.1.trans ht₀.2
+    have hmetric : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab hlt).flow.base.metric := by
+      funext τ
+      simp only [stageMetric, Fin.lastCases_last, dite_eq_left hlt]
+    rw [hmetric]
+    rw [H.stageEndTime_last] at ht₀
+    have hmem : (t₀, y) ∈
+        (RealTimeInterval.closed (H.time (Fin.last H.eventCount)) H.horizon
+          (H.finalSlab hlt).lt.le).regular ×ˢ (univ : Set (H.stage (Fin.last H.eventCount)).Carrier) :=
+      ⟨ht₀, mem_univ y⟩
+    have hnhds := ((RealTimeInterval.closed (H.time (Fin.last H.eventCount)) H.horizon
+      (H.finalSlab hlt).lt.le).regular_isOpen.prod isOpen_univ).mem_nhds hmem
+    exact ⟨ContinuousAt.comp (f := fun t : ℝ => (t, y))
+        ((scalar_joint (H.finalSlab hlt).flow (H.finalSlab hlt).equation).continuousOn.continuousAt
+          hnhds) (by fun_prop),
+      ContinuousAt.comp (f := fun t : ℝ => (t, y))
+        (((H.finalSlab hlt).flow.scalar_time_derivWithin_Iic_continuousOn
+          (H.finalSlab hlt).equation).continuousAt hnhds) (by fun_prop)⟩
+
 theorem abs_derivWithin_stageScalar_le_of_forall_Ioo {C q t₀ : ℝ}
     (j : Fin (H.eventCount + 1)) (ht₀ : t₀ ∈ Ioo (H.time j) (H.stageEndTime j))
     (y : (H.stage j).Carrier)
@@ -55,23 +100,8 @@ theorem abs_derivWithin_stageScalar_le_of_forall_Ioo {C q t₀ : ℝ}
     (hy : q < metricScalarAt (H.stageMetric j t₀) y) :
     |derivWithin (fun v => metricScalarAt (H.stageMetric j v) y) (Iic t₀) t₀| ≤
       C * metricScalarAt (H.stageMetric j t₀) y ^ 2 := by
-  cases j using Fin.lastCases with
-  | cast i =>
-    have hmetric : H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
-      funext τ
-      simp only [stageMetric, Fin.lastCases_castSucc]
-    rw [hmetric] at h hy ⊢
-    rw [H.stageEndTime_castSucc] at ht₀
-    exact (H.event i).incoming.abs_derivWithin_scalar_le_of_forall_Ioo ht₀ y h hy
-  | last =>
-    have hlt : H.time (Fin.last H.eventCount) < H.horizon := by
-      simpa only [H.stageEndTime_last] using ht₀.1.trans ht₀.2
-    have hmetric : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab hlt).flow.base.metric := by
-      funext τ
-      simp only [stageMetric, Fin.lastCases_last, dite_eq_left hlt]
-    rw [hmetric] at h hy ⊢
-    rw [H.stageEndTime_last] at ht₀
-    exact (H.finalSlab hlt).abs_derivWithin_scalar_le_of_forall_Ioo ht₀ y h hy
+  obtain ⟨hR, hD⟩ := H.continuousAt_stageScalar j ht₀ y
+  exact DifferentialGeometry.Analysis.abs_derivWithin_le_of_forall_Ioo ht₀.1 hR hD hy h
 
 theorem abs_derivWithin_stageScalar_le_of_le_of_forall_lt {C : ℝ≥0} {q t : ℝ}
     (hderiv : ∀ (j : Fin (H.eventCount + 1)) (y : (H.stage j).Carrier),

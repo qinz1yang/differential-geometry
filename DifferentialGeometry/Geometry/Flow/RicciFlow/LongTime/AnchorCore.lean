@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -152,18 +153,35 @@ theorem anchor_of_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hTm : ∀ n, T n ≤ Tm n := fun n =>
     (le_abs_self _).trans (Finset.single_le_sum (f := fun i => |T i|)
       (fun i _ => abs_nonneg _) (Finset.self_mem_range_succ n))
-  let N : ℝ → ℕ := fun t => Nat.findGreatest (fun n => Tm n ≤ t) ⌊t⌋₊
-  have hNspec : ∀ t, Tm 0 ≤ t → Tm (N t) ≤ t := fun t ht =>
-    Nat.findGreatest_spec (P := fun n => Tm n ≤ t) (Nat.zero_le _) ht
-  have hNtend : Tendsto N atTop atTop := by
-    refine Filter.tendsto_atTop_atTop.2 fun n₀ => ⟨max (Tm n₀) n₀, fun t ht => ?_⟩
-    have h1 : Tm n₀ ≤ t := (le_max_left _ _).trans ht
-    have h2 : (n₀ : ℝ) ≤ t := (le_max_right _ _).trans ht
-    exact Nat.le_findGreatest (Nat.le_floor h2) h1
-  refine ⟨fun t => 1 / ((N t : ℝ) + 1), fun t => by positivity,
-    tendsto_one_div_add_atTop_nhds_zero_nat.comp hNtend, ε₁, R₁, k₁, hε₁, hR₁, Tm 0,
+  obtain ⟨start, acc, hstart, haccpos, _haccanti, hacctend, haccpass⟩ :=
+    DifferentialGeometry.Analysis.exists_antitone_tendsto_zero_le (fun w => Tm ⌊1 / w⌋₊)
+  let m : ℝ → ℕ := fun t => ⌊1 / acc t⌋₊
+  let βw : ℝ → ℝ := fun t => 1 / ((m t : ℝ) + 1)
+  have hβpos : ∀ t, 0 < βw t := fun t => by
+    change (0 : ℝ) < 1 / ((m t : ℝ) + 1)
+    positivity
+  have hβle : ∀ t, start ≤ t → βw t ≤ acc t := by
+    intro t ht
+    have ha := haccpos t ht
+    have hlt : 1 / acc t < (m t : ℝ) + 1 := Nat.lt_floor_add_one _
+    change 1 / ((m t : ℝ) + 1) ≤ acc t
+    rw [div_le_iff₀ (by positivity)]
+    rw [div_lt_iff₀ ha] at hlt
+    linarith
+  have hβtend : Filter.Tendsto βw Filter.atTop (nhds 0) := by
+    refine Metric.tendsto_atTop.mpr fun ε hε => ?_
+    obtain ⟨T', hT'⟩ := Metric.tendsto_atTop.1 hacctend ε hε
+    refine ⟨max T' start, fun t ht => ?_⟩
+    have hst : start ≤ t := (le_max_right _ _).trans ht
+    have hle : βw t ≤ acc t := hβle t hst
+    have hlt : acc t < ε := by
+      have hsmall := hT' t ((le_max_left _ _).trans ht)
+      rwa [Real.dist_eq, sub_zero, abs_of_pos (haccpos t hst)] at hsmall
+    rw [Real.dist_eq, sub_zero, abs_of_pos (hβpos t)]
+    exact lt_of_le_of_lt hle hlt
+  refine ⟨βw, hβpos, hβtend, ε₁, R₁, k₁, hε₁, hR₁, start,
     fun t₂ ht₂ q R'' hR hq hinj herr => ?_⟩
-  exact hT (N t₂) t₂ ((hTm _).trans (hNspec t₂ ht₂)) q R'' hR hq hinj herr
+  simpa only [βw] using hT (m t₂) t₂ ((hTm _).trans (haccpass t₂ ht₂)) q R'' hR hq hinj herr
 
 theorem old_case_levels {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u})

@@ -33,3 +33,38 @@ theorem abs_sqrt_sq_add_sq_sub_le_of_abs (A d e : ℝ) :
   exact h'.trans (abs_abs_sub_abs_le_abs_sub d e)
 
 end Real
+
+namespace DifferentialGeometry.MetricGeometry
+
+theorem sqrt_sq_add_sq_le (A B A' B' : ℝ) :
+    √(A ^ 2 + B ^ 2) ≤ √(A' ^ 2 + B' ^ 2) + (|A - A'| + |B - B'|) := by
+  have hQ0 : 0 ≤ √(A' ^ 2 + B' ^ 2) := Real.sqrt_nonneg _
+  have hQ2 : √(A' ^ 2 + B' ^ 2) ^ 2 = A' ^ 2 + B' ^ 2 := Real.sq_sqrt (by positivity)
+  set Q := √(A' ^ 2 + B' ^ 2) with hQ
+  have hA' : |A'| ≤ Q := abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg B']) hQ0 |> fun h =>
+    abs_le.mpr h
+  have hB' : |B'| ≤ Q := abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg A']) hQ0 |> fun h =>
+    abs_le.mpr h
+  have h1 : A' * (A - A') ≤ Q * |A - A'| :=
+    (le_abs_self _).trans ((abs_mul _ _).le.trans (mul_le_mul_of_nonneg_right hA' (abs_nonneg _)))
+  have h2 : B' * (B - B') ≤ Q * |B - B'| :=
+    (le_abs_self _).trans ((abs_mul _ _).le.trans (mul_le_mul_of_nonneg_right hB' (abs_nonneg _)))
+  have h3 : (A - A') ^ 2 = |A - A'| ^ 2 := (sq_abs _).symm
+  have h4 : (B - B') ^ 2 = |B - B'| ^ 2 := (sq_abs _).symm
+  rw [Real.sqrt_le_iff]
+  refine ⟨by positivity, ?_⟩
+  nlinarith [mul_nonneg (abs_nonneg (A - A')) (abs_nonneg (B - B'))]
+
+end DifferentialGeometry.MetricGeometry
+
+namespace Real
+
+theorem abs_sqrt_sq_add_sq_sub_le_l1 (A B A' B' : ℝ) :
+    |√(A ^ 2 + B ^ 2) - √(A' ^ 2 + B' ^ 2)| ≤ |A - A'| + |B - B'| := by
+  rw [abs_le]
+  have h1 := DifferentialGeometry.MetricGeometry.sqrt_sq_add_sq_le A B A' B'
+  have h2 := DifferentialGeometry.MetricGeometry.sqrt_sq_add_sq_le A' B' A B
+  rw [abs_sub_comm A' A, abs_sub_comm B' B] at h2
+  constructor <;> linarith
+
+end Real

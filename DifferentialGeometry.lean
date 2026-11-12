@@ -10,6 +10,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
 public import DifferentialGeometry.Analysis.Asymptotics.Composition
 public import DifferentialGeometry.Analysis.Asymptotics.CoupledEnergyExcess
 public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
+public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
 public import DifferentialGeometry.Analysis.Asymptotics.ENNRealComparison
 public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
@@ -575,6 +576,7 @@ public import DifferentialGeometry.Analysis.Calculus.LocalExtremum
 public import DifferentialGeometry.Analysis.Calculus.LocalHomeomorph
 public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
 public import DifferentialGeometry.Analysis.Calculus.LogGrowth
+public import DifferentialGeometry.Analysis.Calculus.LogLift
 public import DifferentialGeometry.Analysis.Calculus.LogNorm
 public import DifferentialGeometry.Analysis.Calculus.LoopExtension
 public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
@@ -725,6 +727,7 @@ public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
 public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
+public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm

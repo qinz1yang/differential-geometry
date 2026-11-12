@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
+public import DifferentialGeometry.Analysis.Calculus.LogLift
 
 @[expose] public section
 
@@ -19,74 +20,11 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-abbrev ConeFoldDescentLocal.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
-private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 0) :
-    Function.Injective A := by
-  have hu : IsUnit (A : ℂ →ₗ[ℝ] ℂ) :=
-    (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h)
-  exact ((Module.End.isUnit_iff _).1 hu).1
-
-private theorem finrank_complex_prod_real : Module.finrank ℝ (ℂ × ℝ) = 3 := by
-  rw [Module.finrank_prod, Complex.finrank_real_complex, Module.finrank_self]
-
-theorem eq_zero_of_logPointDeriv_eq_zero {q v : ModelCoordinates}
-    (h : logPointDeriv q v = 0) : v 0 = 0 ∧ v 1 = 0 := by
-  rw [logPointDeriv_apply] at h
-  have h0 := congrArg Complex.re h
-  have h1 := congrArg Complex.im h
-  simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, mul_zero, I_im, mul_one, sub_zero,
-    add_zero, zero_re, add_im, mul_im, zero_add, zero_im] at h0 h1
-  refine ⟨by simpa using h0, ?_⟩
-  have he := Real.exp_pos (q 1)
-  have : Real.exp (q 1) * v 1 = 0 := by simpa using h1
-  exact (mul_eq_zero.1 this).resolve_left he.ne'
-
-theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O)
-    (hf : ContDiffOn ℝ ∞ f O) (hθ : ContDiffOn ℝ ∞ θ O) {p₀ : ModelCoordinates}
-    (hp₀ : (logPoint p₀ : ℂ) ∈ O) (hdet : (fderiv ℝ f (logPoint p₀)).det ≠ 0) :
-    IsLocalDiffeomorphAt (𝓡 3) 𝓘(ℝ, ℂ × ℝ) ∞
-      (fun p : ModelCoordinates => (f (logPoint p), p 2 - θ (logPoint p))) p₀ := by
-  set L : ModelCoordinates → ℂ := fun p => (logPoint p : ℂ)
-  have hLc : ContDiff ℝ ∞ L := contDiff_coe_logPoint
-  set S : Set ModelCoordinates := L ⁻¹' O
-  have hS : IsOpen S := hO.preimage hLc.continuous
-  have hK : ContDiffOn ℝ ∞ (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p))) S :=
-    (hf.comp hLc.contDiffOn (mapsTo_preimage L O)).prodMk
-      ((ConeFoldDescentLocal.coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
-  refine isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv hS hp₀
-    (contMDiffOn_iff_contDiffOn.2 hK) ?_
-  have hfd : HasFDerivAt f (fderiv ℝ f (L p₀)) (L p₀) :=
-    ((hf.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt
-  have hθd : HasFDerivAt θ (fderiv ℝ θ (L p₀)) (L p₀) :=
-    ((hθ.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt
-  have hL : HasFDerivAt L (logPointDeriv p₀) p₀ := hasFDerivAt_logPoint p₀
-  have h1 := hfd.comp p₀ hL
-  have h2 := ((ConeFoldDescentLocal.coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
-  have hK' : HasFDerivAt (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p)))
-      ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-        (ConeFoldDescentLocal.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
-  rw [hK'.hasMFDerivAt.mfderiv]
-  apply isInvertible_of_injective_of_finrank_eq
-    (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)
-  refine (injective_iff_map_eq_zero _).2 fun v hv => ?_
-  have hv1 : fderiv ℝ f (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.fst hv
-  have hv2 : v 2 - fderiv ℝ θ (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.snd hv
-  have hdz : logPointDeriv p₀ v = 0 :=
-    injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
-  obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hdz
-  rw [hdz, map_zero, sub_zero] at hv2
-  ext i
-  fin_cases i
-  · exact h0
-  · exact h1'
-  · exact hv2
-
 theorem isLocalDiffeomorphAt_logPair (p₀ : ModelCoordinates) :
     IsLocalDiffeomorphAt (𝓡 3) 𝓘(ℝ, ℂ × ℝ) ∞
       (fun p : ModelCoordinates => ((logPoint p : ℂ), p 2)) p₀ := by
-  have h := isLocalDiffeomorphAt_logLift (f := id) (θ := fun _ => (0 : ℝ)) (p₀ := p₀) isOpen_univ
+  have h := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_logLift (f := id) (θ := fun _ => (0 : ℝ))
+    (p₀ := p₀) isOpen_univ
     contDiffOn_id contDiffOn_const (mem_univ _) (by
       rw [fderiv_id]
       change LinearMap.det (LinearMap.id : ℂ →ₗ[ℝ] ℂ) ≠ 0
@@ -214,7 +152,7 @@ theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     rw [σ.cusp_vertexTwo hσ]
     exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos (logPoint_im_pos p)
   have hdet := (D.det_fderiv_pos _ hU hv hz2).ne'
-  have hK := isLocalDiffeomorphAt_logLift hO hf hθl ⟨hU, logPoint_im_pos p, hs⟩ hdet
+  have hK := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_logLift hO hf hθl ⟨hU, logPoint_im_pos p, hs⟩ hdet
   have hE := isLocalDiffeomorph_planeCircleUp.{u}
     (D.f (logPoint p), p 2 - σ.foldLift c.q (logPoint p))
   refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq

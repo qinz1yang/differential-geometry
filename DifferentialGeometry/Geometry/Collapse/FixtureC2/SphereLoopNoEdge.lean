@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
+public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
 
 @[expose] public section
 
@@ -12,33 +13,6 @@ open Set Metric
 namespace DifferentialGeometry.MetricGeometry
 
 universe u v w
-
-theorem sqrt_sq_add_sq_le (A B A' B' : ℝ) :
-    √(A ^ 2 + B ^ 2) ≤ √(A' ^ 2 + B' ^ 2) + (|A - A'| + |B - B'|) := by
-  have hQ0 : 0 ≤ √(A' ^ 2 + B' ^ 2) := Real.sqrt_nonneg _
-  have hQ2 : √(A' ^ 2 + B' ^ 2) ^ 2 = A' ^ 2 + B' ^ 2 := Real.sq_sqrt (by positivity)
-  set Q := √(A' ^ 2 + B' ^ 2) with hQ
-  have hA' : |A'| ≤ Q := abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg B']) hQ0 |> fun h =>
-    abs_le.mpr h
-  have hB' : |B'| ≤ Q := abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg A']) hQ0 |> fun h =>
-    abs_le.mpr h
-  have h1 : A' * (A - A') ≤ Q * |A - A'| :=
-    (le_abs_self _).trans ((abs_mul _ _).le.trans (mul_le_mul_of_nonneg_right hA' (abs_nonneg _)))
-  have h2 : B' * (B - B') ≤ Q * |B - B'| :=
-    (le_abs_self _).trans ((abs_mul _ _).le.trans (mul_le_mul_of_nonneg_right hB' (abs_nonneg _)))
-  have h3 : (A - A') ^ 2 = |A - A'| ^ 2 := (sq_abs _).symm
-  have h4 : (B - B') ^ 2 = |B - B'| ^ 2 := (sq_abs _).symm
-  rw [Real.sqrt_le_iff]
-  refine ⟨by positivity, ?_⟩
-  nlinarith [mul_nonneg (abs_nonneg (A - A')) (abs_nonneg (B - B'))]
-
-theorem abs_sqrt_sub_le (A B A' B' : ℝ) :
-    |√(A ^ 2 + B ^ 2) - √(A' ^ 2 + B' ^ 2)| ≤ |A - A'| + |B - B'| := by
-  rw [abs_le]
-  have h1 := sqrt_sq_add_sq_le A B A' B'
-  have h2 := sqrt_sq_add_sq_le A' B' A B
-  rw [abs_sub_comm A' A, abs_sub_comm B' B] at h2
-  constructor <;> linarith
 
 theorem not_isEdgePoint_of_thin_line {X : Type u} [mX : MetricSpace X] {p : X}
     {Δ b s δ D : ℝ} (hΔ : 1 ≤ Δ) (hbs : b + s ≤ 1 / 100) (hδD : δ + D ≤ 1 / 100)
@@ -182,7 +156,7 @@ theorem not_isEdgePoint_of_thin_line {X : Type u} [mX : MetricSpace X] {p : X}
       L ^ 2 = (ua₁ - ub₁) ^ 2 + (ua₂ - ub₂) ^ 2 → 0 ≤ L → |dist xa xb - L| ≤ 9 / 100 := by
     intro xa xb ua₁ ua₂ ub₁ ub₂ L hxa hxb h1 h2 h3 h4 hL hL0
     have hQ := hπ xa xb hxa hxb
-    have hsq := abs_sqrt_sub_le ((F.toFun xa).fst - (F.toFun xb).fst) (g xa - g xb)
+    have hsq := Real.abs_sqrt_sq_add_sq_sub_le_l1 ((F.toFun xa).fst - (F.toFun xb).fst) (g xa - g xb)
       (ua₁ - ub₁) (ua₂ - ub₂)
     have hLs : √((ua₁ - ub₁) ^ 2 + (ua₂ - ub₂) ^ 2) = L := by
       rw [← hL, Real.sqrt_sq hL0]

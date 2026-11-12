@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 
 @[expose] public section
 
@@ -13,62 +14,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem diagonal_accuracy (T : ℝ → ℝ) :
-    ∃ (start : ℝ) (acc : ℝ → ℝ), 0 < start ∧ (∀ t, start ≤ t → 0 < acc t) ∧
-      AntitoneOn acc (Ici start) ∧ (∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t, T' ≤ t → acc t < ε) ∧
-      ∀ t, start ≤ t → T (acc t) ≤ t := by
-  classical
-  let S : ℕ → ℝ := fun n => (n : ℝ) + 1 + ∑ k ∈ Finset.range (n + 1), |T (1 / ((k : ℝ) + 1))|
-  have hSge : ∀ n : ℕ, (n : ℝ) + 1 ≤ S n := fun n => by
-    have : 0 ≤ ∑ k ∈ Finset.range (n + 1), |T (1 / ((k : ℝ) + 1))| :=
-      Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-    simp only [S]; linarith
-  have hSmono : Monotone S := by
-    intro a b hab
-    have h1 : (a : ℝ) ≤ b := by exact_mod_cast hab
-    have h2 : ∑ k ∈ Finset.range (a + 1), |T (1 / ((k : ℝ) + 1))| ≤
-        ∑ k ∈ Finset.range (b + 1), |T (1 / ((k : ℝ) + 1))| :=
-      Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
-        (fun _ _ _ => abs_nonneg _)
-    simp only [S]; linarith
-  have hST : ∀ n : ℕ, T (1 / ((n : ℝ) + 1)) ≤ S n := fun n => by
-    have : |T (1 / ((n : ℝ) + 1))| ≤ ∑ k ∈ Finset.range (n + 1), |T (1 / ((k : ℝ) + 1))| :=
-      Finset.single_le_sum (f := fun k : ℕ => |T (1 / ((k : ℝ) + 1))|)
-        (fun _ _ => abs_nonneg _) (Finset.self_mem_range_succ n)
-    have h2 := le_abs_self (T (1 / ((n : ℝ) + 1)))
-    simp only [S]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  let N : ℝ → ℕ := fun t => Nat.findGreatest (fun n => S n ≤ t) ⌊t⌋₊
-  have hN_le : ∀ t, S 0 ≤ t → S (N t) ≤ t := fun t ht =>
-    Nat.findGreatest_spec (P := fun n => S n ≤ t) (Nat.zero_le _) ht
-  have hN_ge : ∀ t m, S m ≤ t → m ≤ N t := fun t m hm => by
-    refine Nat.le_findGreatest ?_ hm
-    have : (m : ℝ) ≤ t := by have := hSge m; linarith
-    exact Nat.le_floor this
-  have hNmono : ∀ s t, s ≤ t → N s ≤ N t := fun s t hst => by
-    by_cases h : S 0 ≤ s
-    · exact hN_ge t _ ((hN_le s h).trans hst)
-    · have : N s = 0 := by
-        by_contra hne
-        have h1 : S (N s) ≤ s := (Nat.findGreatest_eq_iff.mp rfl).2.1 hne
-        exact h (le_trans (hSmono (Nat.zero_le _)) h1)
-      omega
-  refine ⟨S 0, fun t => 1 / ((N t : ℝ) + 1), ?_, ?_, ?_, ?_, ?_⟩
-  · have := hSge 0; simp at this; linarith
-  · intro t _; positivity
-  · intro s _ t _ hst
-    have : (N s : ℝ) ≤ N t := by exact_mod_cast hNmono s t hst
-    exact one_div_le_one_div_of_le (by positivity) (by linarith)
-  · intro ε hε
-    obtain ⟨m, hm⟩ := exists_nat_gt (1 / ε)
-    refine ⟨S m, fun t ht => ?_⟩
-    have h1 : (m : ℝ) ≤ N t := by exact_mod_cast hN_ge t m ht
-    have : 1 / ε < (N t : ℝ) + 1 := by linarith
-    rw [div_lt_iff₀ (by positivity)]
-    rw [div_lt_iff₀ hε] at this
-    linarith
-  · intro t ht
-    exact (hST (N t)).trans (hN_le t ht)
-
 def BufferedPersistentCores.ofEmpty
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hempty : ∀ w : ℝ, 0 < w → ∃ T : ℝ, ∀ (t : ℝ) (ht : 0 < t), T ≤ t →
@@ -80,15 +25,28 @@ def BufferedPersistentCores.ofEmpty
         False) :
     BufferedPersistentCores F K :=
   let T : ℝ → ℝ := fun w => if h : 0 < w then Classical.choose (hempty w h) else 0
-  let hD := diagonal_accuracy T
+  let hD := DifferentialGeometry.Analysis.exists_antitone_tendsto_zero_le T
+  let start := Classical.choose hD
+  let acc := Classical.choose (Classical.choose_spec hD)
+  have hstart : 0 < start := (Classical.choose_spec (Classical.choose_spec hD)).1
+  have hpos : ∀ t, start ≤ t → 0 < acc t := (Classical.choose_spec (Classical.choose_spec hD)).2.1
+  have hanti : AntitoneOn acc (Ici start) := (Classical.choose_spec (Classical.choose_spec hD)).2.2.1
+  have hpass : ∀ t, start ≤ t → T (acc t) ≤ t :=
+    (Classical.choose_spec (Classical.choose_spec hD)).2.2.2.2
+  have hdec : ∀ ε : ℝ, 0 < ε → ∃ T' : ℝ, ∀ t : ℝ, T' ≤ t → acc t < ε := by
+    intro ε hε
+    obtain ⟨T', hT'⟩ := Filter.eventually_atTop.1
+      (((Classical.choose_spec (Classical.choose_spec hD)).2.2.2.1).eventually
+        (eventually_lt_nhds hε))
+    exact ⟨T', hT'⟩
   { count := 0
     model := fun i => i.elim0
-    start := Classical.choose hD
-    start_pos := (Classical.choose_spec (Classical.choose_spec hD)).1
-    accuracy := Classical.choose (Classical.choose_spec hD)
-    accuracy_pos := (Classical.choose_spec (Classical.choose_spec hD)).2.1
-    accuracy_antitone := (Classical.choose_spec (Classical.choose_spec hD)).2.2.1
-    accuracy_decay := (Classical.choose_spec (Classical.choose_spec hD)).2.2.2.1
+    start := start
+    start_pos := hstart
+    accuracy := acc
+    accuracy_pos := hpos
+    accuracy_antitone := hanti
+    accuracy_decay := hdec
     domain := fun i => i.elim0
     map := fun i => i.elim0
     smooth := fun i => i.elim0
@@ -99,13 +57,11 @@ def BufferedPersistentCores.ofEmpty
     metric_error := fun i => i.elim0
     thick_covered := by
       intro t ht p r hr hcr hvol
-      have hst := (Classical.choose_spec (Classical.choose_spec hD)).2.2.2.2 t ht
-      have hpos := (Classical.choose_spec (Classical.choose_spec hD)).2.1 t ht
-      have ht0 : 0 < t := (Classical.choose_spec (Classical.choose_spec hD)).1.trans_le ht
-      have hT : T (Classical.choose (Classical.choose_spec hD) t) =
-          Classical.choose (hempty _ hpos) := by simp [T, hpos]
-      have := Classical.choose_spec (hempty _ hpos) t ht0 (hT ▸ hst) p r hr hcr hvol
-      exact this.elim
+      have hst := hpass t ht
+      have hpt := hpos t ht
+      have ht0 : 0 < t := hstart.trans_le ht
+      have hT : T (acc t) = Classical.choose (hempty _ hpt) := by simp [T, hpt]
+      exact (Classical.choose_spec (hempty _ hpt) t ht0 (hT ▸ hst) p r hr hcr hvol).elim
     static_patches := fun i => i.elim0
     buffer_domain := fun i => i.elim0
     buffer_error := fun i => i.elim0 }

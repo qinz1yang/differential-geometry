@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvatureWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
+public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 
@@ -205,7 +206,7 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_wi
           (riemannianBallOf L.metric x (α / Real.sqrt Q)) ∧
         IsCompact (riemannianClosedBallOf (S.base.metric s) p (α / Real.sqrt Q)) := by
   obtain ⟨α, hα, hα1, hαθ, hchoice⟩ :=
-    Perelman.exists_uniform_pinching_test_radius hPhi hθ
+    DifferentialGeometry.Analysis.exists_uniform_pinching_test_radius hPhi hθ
   refine ⟨α, hα, hα1, hαθ, ?_⟩
   intro H first last hle s G L x r q Q C hQ hinit hr hcompact U hKU hq hqQ
     hbound hfinal hpinch hpinchFinal hscalar htrace hc htime hradius
