@@ -31183,6 +31183,7 @@ public import DifferentialGeometry.Topology.VectorBundle.CircleBase.ZeroSectionO
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Topology.VectorBundle.Compactness
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle
+public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph

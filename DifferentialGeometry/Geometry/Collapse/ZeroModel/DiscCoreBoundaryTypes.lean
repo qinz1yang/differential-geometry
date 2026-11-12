@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
+public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -39,51 +40,6 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {N : Type*} [TopologicalSpace N]
-
-omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V]
-  [VectorBundle ℝ F V] in
-theorem norm_symm_apply_smul_unit (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T)
-    (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
-    ‖(e.symm (e ⟨z.val.proj, T • z.val.2⟩)).2‖ = T := by
-  rw [e.symm_apply_apply]
-  change ‖T • z.val.2‖ = T
-  rw [norm_smul, z.property, mul_one, Real.norm_eq_abs, abs_of_pos hT]
-
-omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiberBundle F V]
-  [VectorBundle ℝ F V] in
-theorem norm_inv_smul_symm_eq_one (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T)
-    (x : {x : N // ‖(e.symm x).2‖ = T}) :
-    ‖((⟨(e.symm x.val).proj, T⁻¹ • (e.symm x.val).2⟩ : TotalSpace F V)).2‖ = 1 := by
-  change ‖T⁻¹ • (e.symm x.val).2‖ = 1
-  rw [norm_smul, x.property, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hT),
-    inv_mul_cancel₀ hT.ne']
-
-def discCoreBoundaryHomeomorph (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T) :
-    {z : TotalSpace F V // ‖z.2‖ = 1} ≃ₜ {x : N // ‖(e.symm x).2‖ = T} where
-  toFun z := ⟨e ⟨z.val.proj, T • z.val.2⟩, norm_symm_apply_smul_unit e hT z⟩
-  invFun x := ⟨⟨(e.symm x.val).proj, T⁻¹ • (e.symm x.val).2⟩, norm_inv_smul_symm_eq_one e hT x⟩
-  left_inv z := by
-    apply Subtype.ext
-    change (⟨(e.symm (e ⟨z.val.proj, T • z.val.2⟩)).proj,
-      T⁻¹ • (e.symm (e ⟨z.val.proj, T • z.val.2⟩)).2⟩ : TotalSpace F V) = z.val
-    rw [e.symm_apply_apply]
-    change (⟨z.val.proj, T⁻¹ • T • z.val.2⟩ : TotalSpace F V) = ⟨z.val.proj, z.val.2⟩
-    rw [smul_smul, inv_mul_cancel₀ hT.ne', one_smul]
-  right_inv x := by
-    apply Subtype.ext
-    change e ⟨(e.symm x.val).proj, T • T⁻¹ • (e.symm x.val).2⟩ = x.val
-    rw [smul_smul, mul_inv_cancel₀ hT.ne', one_smul]
-    exact e.apply_symm_apply x.val
-  continuous_toFun :=
-    (e.continuous.comp ((_root_.VectorBundle.continuous_totalSpace_smul (𝕜 := ℝ) (F := F)
-      (V := V)).comp (continuous_const.prodMk continuous_subtype_val))).subtype_mk _
-  continuous_invFun :=
-    ((_root_.VectorBundle.continuous_totalSpace_smul (𝕜 := ℝ) (F := F) (V := V)).comp
-      (continuous_const.prodMk (e.symm.continuous.comp continuous_subtype_val))).subtype_mk _
-
-@[simp] theorem discCoreBoundaryHomeomorph_apply (e : TotalSpace F V ≃ₜ N) {T : ℝ} (hT : 0 < T)
-    (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
-    (discCoreBoundaryHomeomorph e hT z).val = e ⟨z.val.proj, T • z.val.2⟩ := rfl
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V] in
@@ -237,7 +193,7 @@ theorem discCore_types_with_boundary :
           · simp only [Diffeomorph.symm_apply_apply]
         continuous_toFun := hp
         continuous_invFun := hq }
-    exact ⟨(discCoreBoundaryHomeomorph e.toHomeomorph hT).symm.trans hS⟩
+    exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans hS⟩
   · intro F _ _ _ B _ _ _ V _ _ _ _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ _ hd oN n hn k hK e hLC77 T hT
     let contMetric_LFR54ROW : IsContinuousRiemannianBundle F V :=
       RankOneQuotient.isContinuousRiemannianBundle_of_contMDiff (EB := E2)
@@ -247,11 +203,11 @@ theorem discCore_types_with_boundary :
       refine ⟨exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT, ?_⟩
       obtain ⟨j⟩ := nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
-      exact ⟨(discCoreBoundaryHomeomorph e.toHomeomorph hT).symm.trans j.symm⟩
+      exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans j.symm⟩
     · right
       refine ⟨exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT, ?_⟩
       obtain ⟨j⟩ := nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
-      exact ⟨(discCoreBoundaryHomeomorph e.toHomeomorph hT).symm.trans j.symm⟩
+      exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans j.symm⟩
 
 end DifferentialGeometry.Geometry.Collapse.ZeroModel
