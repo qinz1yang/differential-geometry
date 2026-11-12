@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -93,7 +94,7 @@ def KLimSeedAncientLimit (kappa : ℝ) : Prop :=
   ∀ (X : PointedFlowSeq.{u, uE, uH} (I := I)),
     X.D = ancientTimeInterval → (∀ i, KLim (I := I) kappa (X.term i)) →
     Module.finrank ℝ E = 3 →
-    (∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2) →
+    (∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) →
     ∃ (L : PointedFlowData.{u, uE, uH} (I := I) X.D) (phi : ℕ → ℕ),
       StrictMono phi ∧
       ∃ Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi,
@@ -121,7 +122,7 @@ private theorem seedAncientLimit_not_seed_unit_volume
     (hdim : Module.finrank ℝ E = 3)
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) (hD : X.D = ancientTimeInterval)
     (hK : ∀ i, KLim (I := I) kappa (X.term i))
-    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2)
+    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2)
     (hbase : Tendsto (fun i => (X.term i).S.scalar 0 (X.term i).basepoint)
       atTop (𝓝 0)) : False := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -139,13 +140,13 @@ private theorem seedAncientLimit_not_seed_unit_volume
   obtain ⟨C0, hc0, _hr0⟩ := hconv 0 ht0
   have hg : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) (hcomplete 0 ht0)⟩
-  have hEuclidean : seedTerminalUnitVolume L = euclideanUnitBallVolume 3 := by
+  have hEuclidean : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
     let time0 : X.D.FlowTime := ⟨0, ht0⟩
     let B : FlowMetricBall L.S time0 := ⟨L.basepoint, 1, zero_lt_one⟩
     have h := flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
       (I := I) L.S time0 hg (fun y => hflat 0 ht0 y)
       (hK 0).kappa_pos (hNC time0) B
-    change seedTerminalUnitVolume L = euclideanUnitBallVolume (Module.finrank ℝ E) *
+    change seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal ((1 : ℝ) ^ Module.finrank ℝ E) at h
     simpa only [hdim, one_pow, _root_.ENNReal.ofReal_one, mul_one] using h
   have hsourceComplete : SeqMetricComplete (I := I) (X.atZero (I := I)) :=
@@ -159,16 +160,16 @@ private theorem seedAncientLimit_not_seed_unit_volume
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 ht0 z n c u w
-  have hHalf : seedTerminalUnitVolume L = euclideanUnitBallVolume 3 / 2 := by
+  have hHalf : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 := by
     exact pointed_ball_volume_eq_of_eventually_eq C0 hc0 (hcomplete 0 ht0)
       hsourceComplete (fun i => (hK i).connected) hRic zero_lt_one
-      (euclideanUnitBallVolume 3 / 2) (Eventually.of_forall fun k => hvolume (phi k))
-  have hbad : euclideanUnitBallVolume 3 = euclideanUnitBallVolume 3 / 2 :=
+      (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) (Eventually.of_forall fun k => hvolume (phi k))
+  have hbad : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 :=
     hEuclidean.symm.trans hHalf
   have hreal := congrArg ENNReal.toReal hbad
   rw [ENNReal.toReal_div, ENNReal.toReal_ofNat] at hreal
-  have hpos : 0 < (euclideanUnitBallVolume 3).toReal :=
-    ENNReal.toReal_pos (euclideanUnitBallVolume_pos 3).ne' (euclideanUnitBallVolume_ne_top 3)
+  have hpos : 0 < (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3).toReal :=
+    ENNReal.toReal_pos (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos 3).ne' (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top 3)
   linarith only [hreal, hpos]
 
 theorem kLimNormalizedSeedVolumeBound_of_seedAncientLimit
@@ -270,7 +271,7 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
       convert hz using 1
       rfl
     have hzsource : z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r := by
-      rw [← riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x r]
+      rw [← DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x r]
       change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x z <
         ENNReal.ofReal (Real.sqrt Q * r)
       exact hzscaled.trans_le (ENNReal.ofReal_le_ofReal hAr)
@@ -286,7 +287,7 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
   have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A =
       riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q) := by
     simpa only [mul_div_cancel₀ A hsqrt.ne'] using
-      riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x (A / Real.sqrt Q)
+      DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x (A / Real.sqrt Q)
   change @riemannianVolumeMeasure E _ _ _ H _ I F.M
     F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.base.metric 0)
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -407,7 +408,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
   have hunit_subset : riemannianBallOf (I := I) g p 1 ⊆
       riemannianBallOf (I := I) g w B := by
     intro z hz
-    have hzin := riemannianBallOf_subset_add_distance (I := I) g w p 1 hz
+    have hzin := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_subset_add_distance (I := I) g w p 1 hz
     have hrad : 1 + (riemannianEDistOf (I := I) g w p).toReal ≤ B := by
       rw [hcomm]
       dsimp only [B]
@@ -424,7 +425,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator 0 hzero z n c u w
-  have hbishop := (riemannianBallOf_volume_bishop_nonnegative
+  have hbishop := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
     (I := I) g hcomplete hRic w).1 rho B hrho hrho_B
   simp only [hdim] at hbishop
   have hratio : ENNReal.ofReal (rho ^ 3) * ENNReal.ofReal v ≤

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedFlatLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedFlowCompactness
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -54,7 +55,7 @@ theorem not_seed_unit_volume_with_base_scalar_tendsto_zero
     (hdim : Module.finrank ℝ E = 3)
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) (hD : X.D = ancientTimeInterval)
     {kappa : ℝ} (hK : ∀ i, KLim (I := I) kappa (X.term i))
-    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2)
+    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2)
     (hbase : Tendsto (fun i => (X.term i).S.scalar 0 (X.term i).basepoint)
       atTop (𝓝 0)) : False := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -72,13 +73,13 @@ theorem not_seed_unit_volume_with_base_scalar_tendsto_zero
   obtain ⟨C0, hc0, _hr0⟩ := hconv 0 ht0
   have hg : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) (hcomplete 0 ht0)⟩
-  have hEuclidean : seedTerminalUnitVolume L = euclideanUnitBallVolume 3 := by
+  have hEuclidean : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
     let time0 : X.D.FlowTime := ⟨0, ht0⟩
     let B : FlowMetricBall L.S time0 := ⟨L.basepoint, 1, zero_lt_one⟩
     have h := flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
       (I := I) L.S time0 hg (fun y => hflat 0 ht0 y)
       (hK 0).kappa_pos (hNC time0) B
-    change seedTerminalUnitVolume L = euclideanUnitBallVolume (Module.finrank ℝ E) *
+    change seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal ((1 : ℝ) ^ Module.finrank ℝ E) at h
     simpa only [hdim, one_pow, _root_.ENNReal.ofReal_one, mul_one] using h
   have hsourceComplete : SeqMetricComplete (I := I) (X.atZero (I := I)) :=
@@ -92,16 +93,16 @@ theorem not_seed_unit_volume_with_base_scalar_tendsto_zero
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 ht0 z n c u w
-  have hHalf : seedTerminalUnitVolume L = euclideanUnitBallVolume 3 / 2 := by
+  have hHalf : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 := by
     exact pointed_ball_volume_eq_of_eventually_eq C0 hc0 (hcomplete 0 ht0)
       hsourceComplete (fun i => (hK i).connected) hRic zero_lt_one
-      (euclideanUnitBallVolume 3 / 2) (Eventually.of_forall fun k => hvolume (phi k))
-  have hbad : euclideanUnitBallVolume 3 = euclideanUnitBallVolume 3 / 2 :=
+      (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) (Eventually.of_forall fun k => hvolume (phi k))
+  have hbad : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 :=
     hEuclidean.symm.trans hHalf
   have hreal := congrArg ENNReal.toReal hbad
   rw [ENNReal.toReal_div, ENNReal.toReal_ofNat] at hreal
-  have hpos : 0 < (euclideanUnitBallVolume 3).toReal :=
-    ENNReal.toReal_pos (euclideanUnitBallVolume_pos 3).ne' (euclideanUnitBallVolume_ne_top 3)
+  have hpos : 0 < (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3).toReal :=
+    ENNReal.toReal_pos (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos 3).ne' (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top 3)
   linarith
 
 theorem exists_normalized_klim_seed_volume

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimUniformLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -154,10 +155,10 @@ theorem exists_normalized_klim_three_collapse_radius
   have heps0 : ENNReal.ofReal epsilon ≠ 0 := (ENNReal.ofReal_pos.mpr hepsilon).ne'
   have hzero := ancientKappaThree_terminal_avr_eq_zero L hlimit.1 hdim
     (hnoncompact heps0) L.basepoint
-  change ENNReal.ofReal epsilon / euclideanUnitBallVolume (Module.finrank ℝ E) ≤
-    asymptoticVolumeRatio (I := I) (L.S.base.metric 0) L.basepoint at havr
+  change ENNReal.ofReal epsilon / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (L.S.base.metric 0) L.basepoint at havr
   rw [hzero] at havr
-  exact (ENNReal.div_pos heps0 (euclideanUnitBallVolume_ne_top _)).not_ge havr
+  exact (ENNReal.div_pos heps0 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _)).not_ge havr
 
 theorem exists_almost_ancient_collapse_constants
     (hdim : Module.finrank ℝ E = 3) (kappa epsilon : ℝ) (hepsilon : 0 < epsilon) :
@@ -206,7 +207,7 @@ theorem exists_almost_ancient_collapse_constants
       convert hz using 1
       rfl
     have hzsource : z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r := by
-      rw [← riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x r]
+      rw [← DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x r]
       change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x z <
         ENNReal.ofReal (Real.sqrt Q * r)
       exact hzscaled.trans_le (ENNReal.ofReal_le_ofReal hAr)
@@ -222,7 +223,7 @@ theorem exists_almost_ancient_collapse_constants
   have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A =
       riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q) := by
     simpa only [mul_div_cancel₀ A hsqrt.ne'] using
-      riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x (A / Real.sqrt Q)
+      DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x (A / Real.sqrt Q)
   change @riemannianVolumeMeasure E _ _ _ H _ I F.M
     F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.base.metric 0)
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth

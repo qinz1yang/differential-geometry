@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitSurface
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -52,7 +52,7 @@ theorem ancientKappa_null_plane_asymptoticVolumeRatio_eq_zero {kappa : ℝ}
           ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
     (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∀ t : ℝ, t ≤ 0 → ∀ p : F.M,
-      asymptoticVolumeRatio (I := I) (F.S.base.metric t) p = 0 := by
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric t) p = 0 := by
   obtain ⟨T, hT, Psi, hproduct⟩ := ancientKappa_null_plane_fixed_round_cylinder
     F hF hdim t₀ ht₀ x₀ v₀ w₀ hplane hnull
   let _ : ConnectedSpace F.M := hF.connected

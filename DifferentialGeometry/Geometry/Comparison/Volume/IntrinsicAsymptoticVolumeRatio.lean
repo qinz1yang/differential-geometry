@@ -282,6 +282,14 @@ protected theorem toReal_riemannianEDistOf_triangle (g : SmoothRiemannianMetric 
   simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) p q)
     (riemannianEDist_ne_top (I := I) q x)] using h
 
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [ConnectedSpace M] [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
+protected theorem toReal_riemannianEDistOf_comm (g : SmoothRiemannianMetric I M) (p q : M) :
+    (riemannianEDistOf g p q).toReal = (riemannianEDistOf g q p).toReal := by
+  let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
+  exact congrArg ENNReal.toReal (Manifold.riemannianEDist_comm (I := I) (x := p) (y := q))
+
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 protected theorem riemannianBallOf_subset_add_distance (g : SmoothRiemannianMetric I M)
     (p q : M) (r : ℝ) :
@@ -292,6 +300,19 @@ protected theorem riemannianBallOf_subset_add_distance (g : SmoothRiemannianMetr
   have hxreal := (DifferentialGeometry.Geometry.Comparison.Volume.mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt g q x r).mp hx
   have htriangle := DifferentialGeometry.Geometry.Comparison.Volume.toReal_riemannianEDistOf_triangle g p q x
   linarith
+
+omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
+protected theorem riemannianBallOf_basepoint_sandwich (g : SmoothRiemannianMetric I M)
+    (p q : M) (r : ℝ) :
+    riemannianBallOf g p (r - (riemannianEDistOf g p q).toReal) ⊆
+        riemannianBallOf g q r ∧
+      riemannianBallOf g q r ⊆
+        riemannianBallOf g p (r + (riemannianEDistOf g p q).toReal) := by
+  constructor
+  · have h := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_subset_add_distance g q p
+      (r - (riemannianEDistOf g p q).toReal)
+    simpa only [DifferentialGeometry.Geometry.Comparison.Volume.toReal_riemannianEDistOf_comm g q p, sub_add_cancel] using h
+  · exact DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_subset_add_distance g p q r
 
 end IntrinsicBalls
 

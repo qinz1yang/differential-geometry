@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
 public import DifferentialGeometry.Geometry.Metric.Distance.PointSelection
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -143,7 +144,7 @@ theorem exists_anchored_scalar_bound
   have hunit_subset : riemannianBallOf (I := I) g p 1 ⊆
       riemannianBallOf (I := I) g w B := by
     intro z hz
-    have hzin := riemannianBallOf_subset_add_distance (I := I) g w p 1 hz
+    have hzin := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_subset_add_distance (I := I) g w p 1 hz
     have hrad : 1 + (riemannianEDistOf (I := I) g w p).toReal ≤ B := by
       rw [hcomm]
       dsimp only [B]
@@ -160,7 +161,7 @@ theorem exists_anchored_scalar_bound
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator 0 hzero z n c u w
-  have hbishop := (riemannianBallOf_volume_bishop_nonnegative
+  have hbishop := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
     (I := I) g hcomplete hRic w).1 rho B hrho hrho_B
   simp only [hdim] at hbishop
   have hratio : ENNReal.ofReal (rho ^ 3) * ENNReal.ofReal v ≤

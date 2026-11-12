@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerCover
 
@@ -66,7 +66,7 @@ theorem noncompact_backward_three_shrinker_classification
             2 * (gS).inner y v w + a * b) ∧
         CylinderQuotientModels (I := I)
           (fun p : Cylinder => UniversalCover.proj (Psi p)) ∧
-        ∀ p : L.M, asymptoticVolumeRatio (I := I) L.metric p = 0 := by
+        ∀ p : L.M, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric p = 0 := by
   let _ : ConnectedSpace L.M := hconnected
   have hlimitNoncompact := backwardSliceLimit_noncompact
     F hF.connected hnoncompact tau htau q Phi

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedNormalizedSequence
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -251,7 +252,7 @@ def klimThreeBaseInjBoundOfUnitScalarBound [NeZero (Module.finrank ℝ E)]
 
 def seedFlowBaseInjBound [NeZero (Module.finrank ℝ E)]
     (hK : ∀ i, KLim kappa (X.term i)) (hdim : Module.finrank ℝ E = 3)
-    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2) :
+    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) :
     FlowScaleInjectivityBound (I := I) X := by
   classical
   let hconstants := exists_seed_local_curvature_constants (I := I) hdim kappa
@@ -267,7 +268,7 @@ def seedFlowBaseInjBound [NeZero (Module.finrank ℝ E)]
 theorem exists_seedFlow_ancient_limit
     (hD : X.D = ancientTimeInterval)
     (hK : ∀ i, KLim kappa (X.term i)) (hdim : Module.finrank ℝ E = 3)
-    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2) :
+    (hvolume : ∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) :
     ∃ (L : PointedFlowData.{u, uE, uH} (I := I) X.D) (phi : ℕ → ℕ),
       StrictMono phi ∧
       ∃ Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi,

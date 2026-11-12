@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem exists_standard_high_scalar_small_volume
   have hball : riemannianBallOf (scaleMetric Q hQpos (S.metric t)) x A =
       riemannianBallOf (S.metric t) x (A / Real.sqrt Q) := by
     simpa only [mul_div_cancel₀ A (Real.sqrt_pos.mpr hQpos).ne'] using
-      KappaSolutions.riemannianBallOf_scaleMetric (S.metric t) Q hQpos x (A / Real.sqrt Q)
+      DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (S.metric t) Q hQpos x (A / Real.sqrt Q)
   rw [hmetric, hball, volume_scale_apply] at hnorm
   have hdim : Module.finrank ℝ VolumeCollapse.E3 = 3 := by simp
   rw [hdim] at hnorm

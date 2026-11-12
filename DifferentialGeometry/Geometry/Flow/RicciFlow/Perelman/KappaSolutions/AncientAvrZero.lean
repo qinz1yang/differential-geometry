@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrFlowCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrLimitGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedLine
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -46,7 +47,7 @@ local instance ancientAvrTerminalTangentT2 : T2Space (TangentBundle I F.M) :=
 theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnoncompact : NoncompactSpace F.M) (p : F.M) :
-    asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p = 0 := by
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p = 0 := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let _ : ConnectedSpace F.M := hF.connected
   let hK : KLim kappa F := ancientKappaThree_toKLim F hF hdim
@@ -106,16 +107,16 @@ theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
       (vec4 (I := I) a b b a) = 0
     exact (metricRm04StandardAt_apply (I := I) (L.S.base.metric 0)
       L.basepoint a b b a).symm.trans hnull
-  have hzero : asymptoticVolumeRatio (I := I) (L.S.base.metric 0) L.basepoint = 0 :=
+  have hzero : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (L.S.base.metric 0) L.basepoint = 0 :=
     ancientKappa_null_plane_asymptoticVolumeRatio_eq_zero L hlimit.1 hdim
       0 le_rfl L.basepoint a b hplane hnullFlow 0 le_rfl L.basepoint
-  let v := asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p
+  let v := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p
   have hsource (i : ℕ) : v ≤
-      @asymptoticVolumeRatio E _ _ _ H _ I F.M F.topology F.charted F.smooth
+      @DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio E _ _ _ H _ I F.M F.topology F.charted F.smooth
         F.t2 F.sigmaCompact
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)).obj i).metric
         (x i) := by
-    rw [terminalCurvatureNormalizedFlowSeq_metric, asymptoticVolumeRatio_scaleMetric]
+    rw [terminalCurvatureNormalizedFlowSeq_metric, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_scaleMetric]
     change v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio
       (F.S.base.metric 0) (x i)
     exact (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
@@ -146,7 +147,7 @@ local instance ancientAvrAllTimesSigma : SigmaCompactSpace F.M := F.sigmaCompact
 theorem ancientKappaThree_avr_eq_zero {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnoncompact : NoncompactSpace F.M) (t0 : ℝ) (ht0 : t0 ∈ D.carrier) (p : F.M) :
-    asymptoticVolumeRatio (I := I) (F.S.base.metric t0) p = 0 := by
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric t0) p = 0 := by
   have ht0le : t0 ≤ 0 := by
     simpa only [hF.carrier_eq, Set.mem_Iic] using ht0
   obtain ⟨hQ, hdata⟩ :=
@@ -158,13 +159,13 @@ theorem ancientKappaThree_avr_eq_zero {kappa : ℝ}
     change @NoncompactSpace F.M F.topology
     exact hnoncompact
   have havr :
-      @asymptoticVolumeRatio E _ _ _ H _ I F.M F.topology F.charted F.smooth
+      @DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio E _ _ _ H _ I F.M F.topology F.charted F.smooth
         F.t2 F.sigmaCompact (G.S.base.metric 0) p =
-      asymptoticVolumeRatio (F.S.base.metric t0) p := by
-    change asymptoticVolumeRatio (I := I) (M := F.M)
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.base.metric t0) p := by
+    change DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (M := F.M)
       (scaleMetric (F.S.scalar t0 p) hQ
         (F.S.base.metric (parabolicTime t0 (F.S.scalar t0 p) 0))) p = _
-    rw [parabolicTime_zero, asymptoticVolumeRatio_scaleMetric]
+    rw [parabolicTime_zero, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_scaleMetric]
   exact havr.symm.trans
     (ancientKappaThree_terminal_avr_eq_zero G hG hdim hnoncompactG p)
 
@@ -172,7 +173,7 @@ theorem ancientKappaThree_ascr_eq_top_and_avr_eq_zero {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnoncompact : NoncompactSpace F.M) (t0 : ℝ) (ht0 : t0 ∈ D.carrier) (p : F.M) :
     asymptoticScalarCurvatureRatio (I := I) (F.S.base.metric t0) p = ⊤ ∧
-      asymptoticVolumeRatio (I := I) (F.S.base.metric t0) p = 0 :=
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric t0) p = 0 :=
   ⟨ancientKappaThree_ascr_eq_top F hF hdim hnoncompact t0 ht0 p,
     ancientKappaThree_avr_eq_zero F hF hdim hnoncompact t0 ht0 p⟩
 

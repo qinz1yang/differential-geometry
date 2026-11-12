@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeUpper
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -170,7 +171,7 @@ theorem pointed_ball_volume_lower_of_eventually_at_radius
     have hg : RiemannianMetricComplete (I := I) (X.obj (subseq k)).metric :=
       ⟨MetricComplete.complete (I := I) (X.obj (subseq k))
         (hsourceComplete.complete (subseq k))⟩
-    have hbishop := (riemannianBallOf_volume_bishop_nonnegative
+    have hbishop := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
       (I := I) (M := (X.obj (subseq k)).M) (X.obj (subseq k)).metric hg
       (hRic (subseq k)) (X.obj (subseq k)).basepoint).1 (s j) r hsj hsjr
     calc

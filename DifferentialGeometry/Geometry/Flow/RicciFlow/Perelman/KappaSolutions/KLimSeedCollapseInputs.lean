@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructureReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -92,7 +93,7 @@ def KLimSeedAncientLimitSequence (kappa : ℝ)
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) : Prop :=
   X.D = ancientTimeInterval ∧ (∀ i, KLim (I := I) kappa (X.term i)) ∧
     Module.finrank ℝ E = 3 ∧
-    (∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2)
+    (∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2)
 
 omit [I.Boundaryless] in
 def PointedCGHFlowLimitConvergence (X : PointedFlowSeq.{u, uE, uH} (I := I))
@@ -143,7 +144,7 @@ def KLimAncientKappaSeedSequence (kappa : ℝ)
   X.D = ancientTimeInterval ∧
     (∀ i, IsAncientKappaSolution (I := I) kappa (X.term i)) ∧
     Module.finrank ℝ E = 3 ∧
-    (∀ i, seedTerminalUnitVolume (X.term i) = euclideanUnitBallVolume 3 / 2)
+    (∀ i, seedTerminalUnitVolume (X.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2)
 
 theorem kLimSeedAncientLimitSequence_of_ancientKappaSeedSequence {kappa : ℝ}
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -213,7 +214,7 @@ theorem kLim_iff_kLimExceptFlatness_and_notFlat {D : RealTimeInterval}
     fun h => kLim_of_kLimExceptFlatness_and_notFlat h.1 h.2⟩
 
 theorem euclideanFlatFlow_kLimExceptFlatness {kappa : ℝ} (hkappa : 0 < kappa)
-    (hvolume : ENNReal.ofReal kappa ≤ euclideanUnitBallVolume 3) :
+    (hvolume : ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3) :
     KLimExceptFlatness.{0, 0, 0} (I := ThreeSpaceModel) kappa euclideanFlatFlow := by
   refine ⟨?_, hkappa, rfl, rfl, inferInstance, ?_, ?_, ?_, ?_⟩
   · norm_num [finrank_euclideanSpace, Fintype.card_fin]
@@ -223,7 +224,7 @@ theorem euclideanFlatFlow_kLimExceptFlatness {kappa : ℝ} (hkappa : 0 < kappa)
   · exact fun t ht x V => euclideanFlatFlow_traceHarnack t ht x V
 
 theorem euclideanFlatFlow_seedTerminalUnitVolume :
-    seedTerminalUnitVolume (I := ThreeSpaceModel) euclideanFlatFlow = euclideanUnitBallVolume 3 := by
+    seedTerminalUnitVolume (I := ThreeSpaceModel) euclideanFlatFlow = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
   rw [seedTerminalUnitVolume, euclideanFlatFlow_metric]
   rw [euclideanMetric_ball_volume (0 : ThreeSpace) (r := 1) one_pos]
   simp

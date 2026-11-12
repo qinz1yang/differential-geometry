@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Gluing
 import all Mathlib.Algebra.Algebra.Rat

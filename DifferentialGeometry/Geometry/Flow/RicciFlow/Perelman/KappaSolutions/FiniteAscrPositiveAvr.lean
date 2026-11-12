@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.AsymptoticScalarCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 
 @[expose] public section
@@ -44,14 +44,14 @@ private theorem finiteAscr_alpha_bounds {C B : ℝ} (hC : 0 < C) (hB : 0 < B) :
 private theorem finiteAscr_normalized_lower_identity
     (n : ℕ) (kappa a D : ℝ) (ha : 0 < a) (hD : 0 < D) :
     (ENNReal.ofReal kappa * ENNReal.ofReal (a * D) ^ n) /
-        (euclideanUnitBallVolume n * ENNReal.ofReal (((1 + a) * D) ^ n)) =
-      (ENNReal.ofReal kappa / euclideanUnitBallVolume n) *
+        (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n * ENNReal.ofReal (((1 + a) * D) ^ n)) =
+      (ENNReal.ofReal kappa / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n) *
         ENNReal.ofReal (a / (1 + a)) ^ n := by
   have hb : 0 < 1 + a := by positivity
   rw [← ENNReal.ofReal_pow (mul_pos ha hD).le]
   rw [ENNReal.mul_div_mul_comm
-    (Or.inl (euclideanUnitBallVolume_pos n).ne')
-    (Or.inl (euclideanUnitBallVolume_ne_top n))]
+    (Or.inl (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos n).ne')
+    (Or.inl (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top n))]
   rw [← ENNReal.ofReal_div_of_pos (pow_pos (mul_pos hb hD) n)]
   rw [← div_pow, mul_div_mul_right a (1 + a) hD.ne',
     ENNReal.ofReal_pow (div_pos ha hb).le]
@@ -111,20 +111,20 @@ theorem finite_ascr_positive_avr
     let C := (Module.finrank ℝ E : ℝ) ^ 2
     let alpha := min (1 / 2 : ℝ) (1 / (2 * Real.sqrt (C * (A + 1))))
     0 < alpha ∧
-      (ENNReal.ofReal kappa / euclideanUnitBallVolume (Module.finrank ℝ E)) *
+      (ENNReal.ofReal kappa / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E)) *
           ENNReal.ofReal (alpha / (1 + alpha)) ^ Module.finrank ℝ E ≤
-        asymptoticVolumeRatio g p ∧
-      0 < (ENNReal.ofReal kappa / euclideanUnitBallVolume (Module.finrank ℝ E)) *
+        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p ∧
+      0 < (ENNReal.ofReal kappa / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E)) *
         ENNReal.ofReal (alpha / (1 + alpha)) ^ Module.finrank ℝ E ∧
-      0 < asymptoticVolumeRatio g p := by
+      0 < DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p := by
   let A := (asymptoticScalarCurvatureRatio g p).toReal
   let C := (Module.finrank ℝ E : ℝ) ^ 2
   let alpha := min (1 / 2 : ℝ) (1 / (2 * Real.sqrt (C * (A + 1))))
   let L : ℝ≥0∞ :=
-    (ENNReal.ofReal kappa / euclideanUnitBallVolume (Module.finrank ℝ E)) *
+    (ENNReal.ofReal kappa / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E)) *
       ENNReal.ofReal (alpha / (1 + alpha)) ^ Module.finrank ℝ E
-  change 0 < alpha ∧ L ≤ asymptoticVolumeRatio g p ∧ 0 < L ∧
-    0 < asymptoticVolumeRatio g p
+  change 0 < alpha ∧ L ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p ∧ 0 < L ∧
+    0 < DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p
   have hn : 0 < (Module.finrank ℝ E : ℝ) :=
     Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne _))
   have hC : 0 < C := sq_pos_of_pos hn
@@ -137,14 +137,14 @@ theorem finite_ascr_positive_avr
   have hb : 0 < 1 + alpha := by positivity
   have hL : 0 < L := ENNReal.mul_pos_iff.mpr
     ⟨ENNReal.div_pos_iff.mpr ⟨(ENNReal.ofReal_pos.mpr hkappa).ne',
-      euclideanUnitBallVolume_ne_top _⟩,
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _⟩,
       ENNReal.pow_pos (ENNReal.ofReal_pos.mpr (div_pos ha hb)) _⟩
   have hRic : RicciBoundedBelow (I := I) g 0 := by
     intro x v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative g x (hoperator x) v
   obtain ⟨rho, hrho, htail⟩ := exists_scalar_distance_tail_bound_of_ascr_ne_top g p hfinite
-  have hbound : L ≤ asymptoticVolumeRatio g p := by
+  have hbound : L ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p := by
     refine le_iInf fun r => le_iInf fun hr => ?_
     obtain ⟨x, hx⟩ := finiteAscr_exists_far_point g hcomplete p (2 * rho + r + 1)
     let D := (riemannianEDistOf g p x).toReal
@@ -160,9 +160,9 @@ theorem finite_ascr_positive_avr
       intro y hy
       let d := (riemannianEDistOf g p y).toReal
       have hd : 0 ≤ d := ENNReal.toReal_nonneg
-      have hxy := (mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt g x y (alpha * D)).mp hy
-      have htriangle := toReal_riemannianEDistOf_triangle g p y x
-      rw [toReal_riemannianEDistOf_comm g y x] at htriangle
+      have hxy := (DifferentialGeometry.Geometry.Comparison.Volume.mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt g x y (alpha * D)).mp hy
+      have htriangle := DifferentialGeometry.Geometry.Comparison.Volume.toReal_riemannianEDistOf_triangle g p y x
+      rw [DifferentialGeometry.Geometry.Comparison.Volume.toReal_riemannianEDistOf_comm g y x] at htriangle
       change D ≤ d + (riemannianEDistOf g x y).toReal at htriangle
       have hhalfD : alpha * D ≤ D / 2 := by nlinarith
       have hdlarge : D / 2 ≤ d := by linarith
@@ -204,25 +204,25 @@ theorem finite_ascr_positive_avr
     have hvol := hnoncollapse x (alpha * D) hrad hcurvature
     have hballs : riemannianBallOf g x (alpha * D) ⊆
         riemannianBallOf g p ((1 + alpha) * D) := by
-      have h := riemannianBallOf_subset_add_distance g p x (alpha * D)
+      have h := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_subset_add_distance g p x (alpha * D)
       change riemannianBallOf g x (alpha * D) ⊆ riemannianBallOf g p (alpha * D + D) at h
       have hradius : alpha * D + D = (1 + alpha) * D := by ring
       rw [hradius] at h
       exact h
     have houtervol := hvol.trans (measure_mono hballs)
-    have hnormalized : L ≤ normalizedBallVolumeRatio g p ((1 + alpha) * D) := by
+    have hnormalized : L ≤ DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p ((1 + alpha) * D) := by
       change L ≤ riemannianVolumeMeasure (I := I) (M := M) g
         (riemannianBallOf g p ((1 + alpha) * D)) /
-        (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
           ENNReal.ofReal (((1 + alpha) * D) ^ Module.finrank ℝ E))
       calc
         L = (ENNReal.ofReal kappa * ENNReal.ofReal (alpha * D) ^ Module.finrank ℝ E) /
-            (euclideanUnitBallVolume (Module.finrank ℝ E) *
+            (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
               ENNReal.ofReal (((1 + alpha) * D) ^ Module.finrank ℝ E)) :=
           (finiteAscr_normalized_lower_identity (Module.finrank ℝ E) kappa alpha D ha hD).symm
         _ ≤ _ := mul_le_mul_left houtervol _
     exact hnormalized.trans
-      (normalizedBallVolumeRatio_antitoneOn g hcomplete hRic p hr houter hrout)
+      (DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio_antitoneOn g hcomplete hRic p hr houter hrout)
   exact ⟨ha, hbound, hL, hL.trans_le hbound⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

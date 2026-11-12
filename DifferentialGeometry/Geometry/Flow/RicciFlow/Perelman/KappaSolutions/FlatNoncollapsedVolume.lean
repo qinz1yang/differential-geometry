@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
 
 @[expose] public section
@@ -45,7 +45,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private lemma flat_euclidean_sphere_model (n : ℕ) (hn : 0 < n) (r : ℝ) :
     (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
         ENNReal.ofReal (hyperbolicRadialVolume 0 (n - 1) r) =
-      euclideanUnitBallVolume n * ENNReal.ofReal (r ^ n) := by
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n * ENNReal.ofReal (r ^ n) := by
   have hnreal : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
   have hn0 : (n : ℝ≥0∞) ≠ 0 := by exact_mod_cast hn.ne'
   have hncast : ((n - 1 : ℕ) : ℝ) + 1 = (n : ℝ) := by
@@ -54,24 +54,24 @@ private lemma flat_euclidean_sphere_model (n : ℕ) (hn : 0 < n) (r : ℝ) :
   rw [Measure.toSphere_apply_univ, finrank_euclideanSpace, Fintype.card_fin,
     hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn, hncast,
     ENNReal.ofReal_div_of_pos hnreal, ENNReal.ofReal_natCast]
-  change ((n : ℝ≥0∞) * euclideanUnitBallVolume n) *
+  change ((n : ℝ≥0∞) * DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n) *
     (ENNReal.ofReal (r ^ n) / n) = _
   calc
-    _ = euclideanUnitBallVolume n *
+    _ = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n *
         ((n : ℝ≥0∞) * (ENNReal.ofReal (r ^ n) / n)) := by ac_rfl
     _ = _ := by rw [ENNReal.mul_div_cancel hn0 (by simp)]
 
 private lemma flat_model_ball_volume {r : ℝ} (hr : 0 < r) :
     (volume : Measure E) (Metric.ball (0 : E) r) =
-      euclideanUnitBallVolume (Module.finrank ℝ E) *
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
         ENNReal.ofReal (r ^ Module.finrank ℝ E) := by
   let _ : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   let _ : Nonempty (Fin (Module.finrank ℝ E)) := Fin.pos_iff_nonempty.mp
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   have hunit : (volume : Measure E) (Metric.ball (0 : E) 1) =
-      euclideanUnitBallVolume (Module.finrank ℝ E) := by
-    simp only [euclideanUnitBallVolume, InnerProductSpace.volume_ball,
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) := by
+    simp only [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume, InnerProductSpace.volume_ball,
       finrank_euclideanSpace, Fintype.card_fin]
   rw [Measure.addHaar_ball_of_pos volume (0 : E) hr, hunit, mul_comm]
 
@@ -166,12 +166,12 @@ theorem intrInjRadius_eq_top_of_flat_volume_growth
         {y : M | riemannianEDist I p y < ENNReal.ofReal s}) :
     intrinsicInjRadius (I := I) g hEnorm p = ⊤ := by
   let n : ℕ := Module.finrank ℝ E
-  let omega : ℝ := (euclideanUnitBallVolume n).toReal
+  let omega : ℝ := (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n).toReal
   have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
   have homega : 0 < omega := ENNReal.toReal_pos
-    (euclideanUnitBallVolume_pos n).ne' (euclideanUnitBallVolume_ne_top n)
-  have homegaeq : euclideanUnitBallVolume n = ENNReal.ofReal omega :=
-    (ENNReal.ofReal_toReal (euclideanUnitBallVolume_ne_top n)).symm
+    (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos n).ne' (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top n)
+  have homegaeq : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n = ENNReal.ofReal omega :=
+    (ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top n)).symm
   let c : ℝ := κ / (2 * omega * (1 + 2 ^ n))
   have hc : 0 < c := by dsimp only [c]; positivity
   have hRic : RicciBoundedBelow (I := I) g 0 := by
@@ -330,7 +330,7 @@ private lemma flat_ball_volume_of_infinite_inj
     {r : ℝ} (hr : 0 < r) :
     riemannianVolumeMeasure (I := I) (M := M) g
         {y : M | riemannianEDist I p y < ENNReal.ofReal r} =
-      euclideanUnitBallVolume (Module.finrank ℝ E) *
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
         ENNReal.ofReal (r ^ Module.finrank ℝ E) := by
   erw [← flat_exp_ball_image g hEnorm p hr,
     riemVol_exp_image_eq g hEnorm p (measurableSet_gBall (I := I) g p r)
@@ -359,7 +359,7 @@ theorem riemannianBallOf_volume_eq_euclidean_of_flat_noncollapsed
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r))
     (p : M) {r : ℝ} (hr : 0 < r) :
     riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) =
-      euclideanUnitBallVolume (Module.finrank ℝ E) *
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
         ENNReal.ofReal (r ^ Module.finrank ℝ E) := by
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
@@ -383,7 +383,7 @@ theorem flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
     {κ : ℝ} (hκ : 0 < κ)
     (hNC : ∀ B : FlowMetricBall S time, B.IsSpatiallyKappaNoncollapsed κ)
     (B : FlowMetricBall S time) :
-    B.volume = euclideanUnitBallVolume (Module.finrank ℝ E) *
+    B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal (B.radius ^ Module.finrank ℝ E) := by
   have hflatMetric : ∀ y : M, Tensor0SBundle.normSq0S (I := I)
       (S.base.metric (time : ℝ)) y 4

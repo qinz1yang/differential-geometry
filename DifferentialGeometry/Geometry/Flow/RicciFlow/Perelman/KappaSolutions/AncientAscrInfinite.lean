@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerAvr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -80,14 +81,14 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
       simpa only [ball, time, FlowMetricBall.rmNormSq, SolutionFamily.rm04,
         metricRm04_apply, SolutionOn.family] using hcontrol y hy
     exact (hF.noncollapsed time ball hball).2
-  let v := asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p
+  let v := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p
   have hv : 0 < v :=
     (finite_ascr_positive_avr (F.S.base.metric 0) (hcomplete 0 le_rfl)
       (hoperator 0 le_rfl) kappa hF.kappa_pos hnc p hfinite).2.2.2
   have hdecay := scalar_decay_of_ascr_ne_top (F.S.base.metric 0) p hfinite
   have hK := ancientKappaThree_toKLim F hF hdim
   have htime (t : ℝ) (ht : t < 0) :
-      asymptoticVolumeRatio (I := I) (F.S.base.metric t) p = v := by
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric t) p = v := by
     exact ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay F.S F.isSolution
       (by omega) hcomplete hoperator hK.traceHarnack ht le_rfl p hdecay
   let tau : ℕ → ℝ := fun i => (i : ℝ) + 1
@@ -108,14 +109,14 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   obtain ⟨_, _, hzero⟩ := hgeometry
   have hsource (i : ℕ) :
-      v ≤ asymptoticVolumeRatio (I := I) (M := F.M)
+      v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (M := F.M)
         ((backwardSliceSequence F tau htau q).obj i).metric (q i) := by
-    change v ≤ asymptoticVolumeRatio (I := I)
+    change v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I)
       (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) (q i)
-    rw [asymptoticVolumeRatio_scaleMetric]
-    have hbase : asymptoticVolumeRatio (F.S.base.metric (-tau i)) (q i) =
-        asymptoticVolumeRatio (F.S.base.metric (-tau i)) p := by
-      simpa only [asymptoticVolumeRatio_eq_intrinsic] using
+    rw [DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_scaleMetric]
+    have hbase : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.base.metric (-tau i)) (q i) =
+        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.base.metric (-tau i)) p := by
+      exact
         DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
           (F.S.base.metric (-tau i))
           (hcomplete (-tau i) (neg_nonpos.mpr (htau i).le))
@@ -123,10 +124,10 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
     rw [hbase, htime (-tau i) (neg_lt_zero.mpr (htau i))]
   have hlower := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_pointed_metric_convergence
     C hreference hcompleteLimit v (fun i => by
-      simpa only [asymptoticVolumeRatio_eq_intrinsic] using hsource i)
-  have hlower' : v ≤ asymptoticVolumeRatio (I := I) L.metric L.basepoint := by
-    simpa only [asymptoticVolumeRatio_eq_intrinsic] using hlower
-  rw [hzero L.basepoint] at hlower'
+      exact hsource i)
+  have hlower' : v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric L.basepoint := by
+    exact hlower
+  rw [show DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio L.metric L.basepoint = 0 from hzero L.basepoint] at hlower'
   exact (not_le_of_gt hv) hlower'
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

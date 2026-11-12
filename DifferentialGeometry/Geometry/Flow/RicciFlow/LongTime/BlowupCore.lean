@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -377,11 +378,11 @@ theorem blowup_core
   have hzero := ancientKappaThree_avr_eq_zero
     (flowOfMetric ancientTimeInterval P G hG) hanc (by simp [ThreeSpace]) hnoncompact 0
     (by simp) P.basepoint
-  change asymptoticVolumeRatio (G 0) P.basepoint = 0 at hzero
+  change DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G 0) P.basepoint = 0 at hzero
   rw [hG0] at hzero
   rw [hzero] at havr
-  have hpos : 0 < ENNReal.ofReal v / euclideanUnitBallVolume (Module.finrank ℝ ThreeSpace) :=
-    ENNReal.div_pos hv0 (euclideanUnitBallVolume_ne_top _)
+  have hpos : 0 < ENNReal.ofReal v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ ThreeSpace) :=
+    ENNReal.div_pos hv0 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _)
   exact (not_le.mpr hpos) havr
 
 end DifferentialGeometry.RicciFlow.LongTime

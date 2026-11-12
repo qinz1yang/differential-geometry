@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Comparison.Volume.HalfEuclideanScale
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -48,7 +48,7 @@ theorem exists_halfEuclideanScales_tendsto_zero
     (hunit : ∀ i : ℕ,
       riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric
         (riemannianBallOf (I := I) (X.obj i).metric (X.obj i).basepoint 1) <
-          euclideanUnitBallVolume (Module.finrank ℝ E) / 2)
+          DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) / 2)
     (hcollapse : Tendsto (fun i : ℕ =>
       riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric
         (riemannianBallOf (I := I) (X.obj i).metric (X.obj i).basepoint 1))
@@ -57,14 +57,14 @@ theorem exists_halfEuclideanScales_tendsto_zero
       (∀ i : ℕ, 0 < delta i ∧ delta i < 1 ∧
         riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric
           (riemannianBallOf (I := I) (X.obj i).metric (X.obj i).basepoint (delta i)) =
-            (euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
+            (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
               ENNReal.ofReal ((delta i) ^ Module.finrank ℝ E)) ∧
       Tendsto delta atTop (𝓝 0) := by
   classical
   have hscales : ∀ i : ℕ, ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
       riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric
         (riemannianBallOf (I := I) (X.obj i).metric (X.obj i).basepoint delta) =
-          (euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
+          (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
             ENNReal.ofReal (delta ^ Module.finrank ℝ E) := by
     intro i
     let _ : ConnectedSpace (X.obj i).M := hconnected i
@@ -75,9 +75,9 @@ theorem exists_halfEuclideanScales_tendsto_zero
   choose delta hpositive hsmall hequal using hscales
   refine ⟨delta, fun i => ⟨hpositive i, hsmall i, hequal i⟩, ?_⟩
   let n := Module.finrank ℝ E
-  let a : ℝ≥0∞ := euclideanUnitBallVolume n / 2
+  let a : ℝ≥0∞ := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n / 2
   have ha : 0 < a :=
-    ENNReal.div_pos (euclideanUnitBallVolume_pos n).ne' (by norm_num)
+    ENNReal.div_pos (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos n).ne' (by norm_num)
   have hbound : ∀ i : ℕ, a * ENNReal.ofReal ((delta i) ^ n) ≤
       riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric
         (riemannianBallOf (I := I) (X.obj i).metric (X.obj i).basepoint 1) := by

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaFixedCompactness
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -101,9 +102,9 @@ theorem exists_normalized_ancient_kappa_volume_collapse_radius
   have heps0 : ENNReal.ofReal epsilon ≠ 0 := (ENNReal.ofReal_pos.mpr hepsilon).ne'
   have hzero := ancientKappaThree_terminal_avr_eq_zero L hL hdim
     (hnoncompact heps0) L.basepoint
-  change ENNReal.ofReal epsilon / euclideanUnitBallVolume (Module.finrank ℝ ThreeSpace) ≤
-    asymptoticVolumeRatio (I := ThreeSpaceModel) (L.S.base.metric 0) L.basepoint at havr
+  change ENNReal.ofReal epsilon / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ ThreeSpace) ≤
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := ThreeSpaceModel) (L.S.base.metric 0) L.basepoint at havr
   rw [hzero] at havr
-  exact (ENNReal.div_pos heps0 (euclideanUnitBallVolume_ne_top _)).not_ge havr
+  exact (ENNReal.div_pos heps0 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _)).not_ge havr
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

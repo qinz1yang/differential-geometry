@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CollapsedBallGeometry
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -117,10 +118,10 @@ theorem ancientKappaThree_collapsedBall_reducedVolume_upper
       ENNReal.ofReal ((4 * Real.pi / 3) * ((j : ℝ) + 2) ^ 3 * r ^ 3) := by
     intro j
     rw [hballs]
-    have h := (riemannianBallOf_volume_bishop_nonnegative
+    have h := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
       (F.S.base.metric (-tau)) hcomplete hRic p).2 (r * ((j : ℝ) + 2)) (by positivity)
-    have homega : euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
-      simp only [euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
+    have homega : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
+      simp only [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
         _root_.ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
     rw [hdim, homega, ← ENNReal.ofReal_mul (by positivity)] at h
     convert h using 1

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfEuclideanScale
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -54,7 +55,7 @@ theorem exists_seed_local_curvature_constants [I.Boundaryless]
     ∃ C : ℝ → ℝ, (∀ A, 0 < C A) ∧
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F →
-        seedTerminalUnitVolume F = euclideanUnitBallVolume 3 / 2 →
+        seedTerminalUnitVolume F = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 →
         ∀ (A : ℝ) (x : F.M),
           riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint x ≤
             ENNReal.ofReal A →
@@ -62,18 +63,18 @@ theorem exists_seed_local_curvature_constants [I.Boundaryless]
             (0 ≤ F.S.scalar t x ∧ F.S.scalar t x ≤ C A) ∧
               F.rmNormSq (I := I) t x ≤ 3 * (C A) ^ 2 := by
   classical
-  let v : ℝ := (euclideanUnitBallVolume 3 / 2).toReal
-  have hvtop : euclideanUnitBallVolume 3 / 2 ≠ ⊤ :=
-    ENNReal.div_ne_top (euclideanUnitBallVolume_ne_top 3) (by norm_num)
+  let v : ℝ := (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2).toReal
+  have hvtop : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 ≠ ⊤ :=
+    ENNReal.div_ne_top (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top 3) (by norm_num)
   have hv : 0 < v := ENNReal.toReal_pos
-    (ENNReal.div_pos (euclideanUnitBallVolume_pos 3).ne' (by norm_num)).ne' hvtop
+    (ENNReal.div_pos (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos 3).ne' (by norm_num)).ne' hvtop
   have hbounds := fun A : ℝ => exists_anchored_scalar_bound (I := I) hdim
     kappa v (max A 0 + 1) hv (by positivity : 0 ≤ max A 0 + 1)
   choose C hC hbound using hbounds
   refine ⟨C, hC, ?_⟩
   intro T F hK hvolume A x hx t ht
   have hvol : ENNReal.ofReal v ≤ seedTerminalUnitVolume F := by
-    change ENNReal.ofReal (euclideanUnitBallVolume 3 / 2).toReal ≤ _
+    change ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2).toReal ≤ _
     rw [hvolume, ENNReal.ofReal_toReal hvtop]
   have hball : x ∈ riemannianBallOf (I := I) (F.S.base.metric 0)
       F.basepoint (max A 0 + 1) := by
@@ -141,16 +142,16 @@ theorem seedRescaledFlowSeq_unitVolume
       riemannianVolumeMeasure (I := I) (M := (X.term i).M) ((X.term i).S.base.metric 0)
         (riemannianBallOf (I := I) ((X.term i).S.base.metric 0)
           (X.term i).basepoint (delta i)) =
-        (euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3)) (i : ℕ) :
+        (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3)) (i : ℕ) :
     seedTerminalUnitVolume ((seedRescaledFlowSeq X hK delta hdelta).term i) =
-      euclideanUnitBallVolume 3 / 2 := by
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 := by
   let Q : ℝ := ((delta i) ^ 2)⁻¹
   have hQ : 0 < Q := inv_pos.mpr (pow_pos (hdelta i) 2)
   have hsqrt : Real.sqrt Q * delta i = 1 := by
     dsimp only [Q]
     rw [Real.sqrt_inv, Real.sqrt_sq (hdelta i).le]
     exact inv_mul_cancel₀ (hdelta i).ne'
-  have hball := riemannianBallOf_scaleMetric (I := I)
+  have hball := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (I := I)
     ((X.term i).S.base.metric 0) Q hQ (X.term i).basepoint (delta i)
   rw [hsqrt] at hball
   change riemannianVolumeMeasure (I := I) (M := (X.term i).M)
@@ -164,9 +165,9 @@ theorem seedRescaledFlowSeq_unitVolume
     rw [ENNReal.ofReal_pow (hdelta i).le, ← mul_pow,
       ← ENNReal.ofReal_mul (Real.sqrt_nonneg Q), hsqrt, _root_.ENNReal.ofReal_one, one_pow]
   calc
-    _ = (euclideanUnitBallVolume 3 / 2) *
+    _ = (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) *
       (ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal ((delta i) ^ 3)) := by ac_rfl
-    _ = euclideanUnitBallVolume 3 / 2 := by rw [hcancel, mul_one]
+    _ = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 := by rw [hcancel, mul_one]
 
 theorem exists_seedNormalizedSequence [I.Boundaryless]
     (hdim : Module.finrank ℝ E = 3)
@@ -180,15 +181,15 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
           ((X.term (i + N)).S.base.metric 0)
           (riemannianBallOf (I := I) ((X.term (i + N)).S.base.metric 0)
             (X.term (i + N)).basepoint (delta i)) =
-          (euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3)) ∧
+          (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3)) ∧
       let Y := seedRescaledFlowSeq (seedFlowTail X N) (fun i => hK (i + N)) delta hdelta
       (∀ i, KLim (I := I) kappa (Y.term i)) ∧
       (∀ i, (Y.term i).S.scalar 0 (Y.term i).basepoint = (delta i) ^ 2) ∧
       Tendsto (fun i => (Y.term i).S.scalar 0 (Y.term i).basepoint) atTop (𝓝 0) ∧
-      (∀ i, seedTerminalUnitVolume (Y.term i) = euclideanUnitBallVolume 3 / 2) := by
+      (∀ i, seedTerminalUnitVolume (Y.term i) = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  have hhalfpos : 0 < euclideanUnitBallVolume 3 / 2 :=
-    ENNReal.div_pos (euclideanUnitBallVolume_pos 3).ne' (by norm_num)
+  have hhalfpos : 0 < DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 :=
+    ENNReal.div_pos (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos 3).ne' (by norm_num)
   obtain ⟨N, hN⟩ := eventually_atTop.1
     (hcollapse.eventually (Iio_mem_nhds hhalfpos))
   let Z := seedFlowTail X N
@@ -197,7 +198,7 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
       (by simpa only [(hK (i + N)).carrier_eq, Set.mem_Iic] using
         (le_rfl : (0 : ℝ) ≤ 0))⟩
   have hsmall : ∀ i, seedTerminalUnitVolume (Z.term i) <
-      euclideanUnitBallVolume (Module.finrank ℝ E) / 2 := by
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) / 2 := by
     intro i
     rw [hdim]
     exact hN (i + N) (Nat.le_add_left N i)
@@ -210,14 +211,14 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
       riemannianVolumeMeasure (I := I) (M := (Z.term i).M) ((Z.term i).S.base.metric 0)
         (riemannianBallOf (I := I) ((Z.term i).S.base.metric 0)
           (Z.term i).basepoint (delta i)) =
-        (euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3) := by
+        (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3) := by
     intro i
     have h := (hd i).2.2
     change riemannianVolumeMeasure (I := I) (M := (Z.term i).M)
       ((Z.term i).S.base.metric 0)
       (riemannianBallOf (I := I) ((Z.term i).S.base.metric 0)
         (Z.term i).basepoint (delta i)) =
-      (euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
+      (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
         ENNReal.ofReal ((delta i) ^ Module.finrank ℝ E) at h
     simpa only [hdim] using h
   refine ⟨N, delta, hdelta, fun i => (hd i).2.1, hzero, hhalf, ?_⟩

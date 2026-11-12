@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarDecayControl
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarBoundAdditiveDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
 
@@ -44,8 +44,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
     (hdecay : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
       ∀ x : M, D ≤ (riemannianEDistOf (I := I) (S.base.metric t₂) p x).toReal →
         S.scalar t₂ x ≤ eps) :
-    asymptoticVolumeRatio (S.base.metric t₁) p =
-      asymptoticVolumeRatio (S.base.metric t₂) p := by
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p =
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have ht₁ : t₁ ≤ 0 := ht₁₂.le.trans ht₂
   have hslab : Icc t₁ t₂ ⊆ ancientTimeInterval.carrier := fun _ hs => hs.2.trans ht₂
@@ -73,8 +73,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
     htrace hcurvature (t₁ := t₁) ht₂ (hcomplete t₂ ht₂) p hdecay
   have heps (eps : ℝ) (heps : 0 < eps) :
       ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E)) *
-          asymptoticVolumeRatio (S.base.metric t₁) p ≤
-        asymptoticVolumeRatio (S.base.metric t₂) p := by
+          DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p ≤
+        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p := by
     obtain ⟨D, _, hcompact, hRsmall⟩ := hexception eps heps
     let K := riemannianClosedBallOf (I := I) (S.base.metric t₂) p D
     have hRicSmall : ∀ s ∈ Ioo t₁ t₂, ∀ x ∈ Kᶜ, ∀ v : TangentSpace I x,
@@ -96,8 +96,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
     intro x hx v
     exact metric_inner_lower_bound_of_ricci_upper_interior S hS ht₁₂.le
       hslab hregular hRicSmall hx v
-  have hforward : asymptoticVolumeRatio (S.base.metric t₁) p ≤
-      asymptoticVolumeRatio (S.base.metric t₂) p := by
+  have hforward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p := by
     have hc : Continuous (fun eps : ℝ =>
         ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E))) :=
       ENNReal.continuous_ofReal.comp (Real.continuous_sqrt.comp
@@ -112,8 +112,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
             (nhdsWithin_le_nhds : (𝓝[>] (0 : ℝ)) ≤ 𝓝 (0 : ℝ))
     have hlim : Tendsto (fun eps : ℝ =>
         ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E)) *
-          asymptoticVolumeRatio (S.base.metric t₁) p)
-        (𝓝[>] (0 : ℝ)) (𝓝 (asymptoticVolumeRatio (S.base.metric t₁) p)) := by
+          DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p)
+        (𝓝[>] (0 : ℝ)) (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p)) := by
       simpa only [one_mul] using ENNReal.Tendsto.mul_const hfactor (Or.inl one_ne_zero)
     apply le_of_tendsto hlim
     filter_upwards [self_mem_nhdsWithin] with eps hepspos
@@ -121,8 +121,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
   have hB : 0 ≤ (10 / 3 : ℝ) *
       Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * C) * (t₂ - t₁) :=
     mul_nonneg (by positivity) (sub_nonneg.mpr ht₁₂.le)
-  have hbackward : asymptoticVolumeRatio (S.base.metric t₂) p ≤
-      asymptoticVolumeRatio (S.base.metric t₁) p := by
+  have hbackward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p := by
     apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
       (S.base.metric t₁) (S.base.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hB ?_ hmetric

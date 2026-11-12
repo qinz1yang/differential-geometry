@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -33,17 +34,17 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 theorem le_ballVolume_of_div_le_ratio (g : SmoothRiemannianMetric I M) (x : M)
     {v : ℝ≥0∞} {r : ℝ} (hr : 0 < r)
-    (h : v / euclideanUnitBallVolume (Module.finrank ℝ E) ≤ normalizedBallVolumeRatio g x r) :
+    (h : v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤ DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g x r) :
     v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
       riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g x r) := by
   set n := Module.finrank ℝ E
-  set om := euclideanUnitBallVolume n
-  have hom0 : om ≠ 0 := (euclideanUnitBallVolume_pos n).ne'
-  have homt : om ≠ ⊤ := euclideanUnitBallVolume_ne_top n
+  set om := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n
+  have hom0 : om ≠ 0 := (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos n).ne'
+  have homt : om ≠ ⊤ := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top n
   have hr0 : ENNReal.ofReal (r ^ n) ≠ 0 := (ENNReal.ofReal_pos.mpr (pow_pos hr n)).ne'
   have hd0 : om * ENNReal.ofReal (r ^ n) ≠ 0 := mul_ne_zero hom0 hr0
   have hdt : om * ENNReal.ofReal (r ^ n) ≠ ⊤ := ENNReal.mul_ne_top homt ENNReal.ofReal_ne_top
-  unfold normalizedBallVolumeRatio at h
+  unfold DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio at h
   have h2 := (ENNReal.le_div_iff_mul_le (Or.inl hd0) (Or.inl hdt)).mp h
   calc v * ENNReal.ofReal (r ^ n) = v / om * (om * ENNReal.ofReal (r ^ n)) := by
         rw [← mul_assoc, ENNReal.div_mul_cancel hom0 homt]
@@ -118,18 +119,18 @@ theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E
       (fun s hs z u => metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (G s) z
         (hcone s hs.2.le z) u) y w
     exact hanti ⟨le_rfl, ht⟩ ⟨ht, le_rfl⟩ ht
-  have hcomp : asymptoticVolumeRatio (G 0) p ≤ asymptoticVolumeRatio (G t) p :=
+  have hcomp : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G 0) p ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G t) p :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le (G t) (G 0)
       (hcomplete t ht) (hcomplete 0 le_rfl) (hRicNonneg t ht) (hRicNonneg 0 le_rfl) p hCdist
       hdistAll hmetric
-  have hbase : asymptoticVolumeRatio (G t) p = asymptoticVolumeRatio (G t) x := by
-    simpa only [asymptoticVolumeRatio_eq_intrinsic] using
+  have hbase : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G t) p = DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G t) x := by
+    exact
       DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
         (G t) (hcomplete t ht) (hRicNonneg t ht) p x
-  have hlow : v / euclideanUnitBallVolume n ≤ asymptoticVolumeRatio (G 0) p :=
+  have hlow : v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (G 0) p :=
     asymptoticVolumeRatio_lower_of_ball_volume_lower (G 0) p v hv
-  have hchain : v / euclideanUnitBallVolume n ≤ normalizedBallVolumeRatio (G t) x r :=
-    hlow.trans (hcomp.trans (hbase.le.trans (asymptoticVolumeRatio_le_ratio (G t) x hr)))
+  have hchain : v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n ≤ DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio (G t) x r :=
+    hlow.trans (hcomp.trans (hbase.le.trans (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_le_ratio (G t) x hr)))
   exact le_ballVolume_of_div_le_ratio (G t) x hr hchain
 
 end DifferentialGeometry.RicciFlow.LongTime

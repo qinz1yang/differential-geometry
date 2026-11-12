@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactAsymptoticShrinker
 
 @[expose] public section
@@ -47,7 +47,7 @@ theorem exists_noncompact_backward_three_limit_avr_zero
          let _ : T2Space L.M := L.t2
          let _ : SigmaCompactSpace L.M := L.sigmaCompact
          ConnectedSpace L.M ∧ NoncompactSpace L.M ∧
-           ∀ p : L.M, asymptoticVolumeRatio (I := I) L.metric p = 0) := by
+           ∀ p : L.M, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric p = 0) := by
   obtain ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete, hgeometry⟩ :=
     exists_noncompact_backward_three_shrinker_cover F hF hdim hnoncompact tau htau hescape
   let _ : TopologicalSpace L.M := L.topology

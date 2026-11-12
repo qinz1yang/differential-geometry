@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallGrowth
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -81,11 +82,10 @@ theorem asymptoticVolumeRatio_lower_of_ball_volume_lower
     (hvolume : ∀ r : ℝ, 0 < r →
       v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) :
-    v / euclideanUnitBallVolume (Module.finrank ℝ E) ≤
-      asymptoticVolumeRatio (I := I) g p := by
-  simpa only [euclideanUnitBallVolume_eq_intrinsic, asymptoticVolumeRatio_eq_intrinsic] using
-    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower
-      g p v hvolume
+    v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) g p := by
+  exact DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_lower_of_ball_volume_lower
+    g p v hvolume
 
 end Static
 
@@ -207,8 +207,8 @@ theorem pointed_ball_volume_lower_of_expanding_radii
       v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
         riemannianVolumeMeasure (I := I) (M := L.M) L.metric
           (riemannianBallOf L.metric L.basepoint r)) ∧
-    v / euclideanUnitBallVolume (Module.finrank ℝ E) ≤
-      asymptoticVolumeRatio (I := I) L.metric L.basepoint ∧
+    v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric L.basepoint ∧
     (v ≠ 0 → NoncompactSpace L.M) := by
   have hfixed : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,
       v * ENNReal.ofReal (s ^ Module.finrank ℝ E) ≤
@@ -224,7 +224,7 @@ theorem pointed_ball_volume_lower_of_expanding_radii
       ⟨MetricComplete.complete (I := I) (X.obj (subseq k))
         (hsourceComplete.complete (subseq k))⟩
     have hbig : 0 < R (subseq k) := hs.trans_le hk
-    have hbishop := (riemannianBallOf_volume_bishop_nonnegative
+    have hbishop := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
       (I := I) (M := (X.obj (subseq k)).M)
       (X.obj (subseq k)).metric hg (hRic (subseq k))
       (X.obj (subseq k)).basepoint).1 s (R (subseq k)) hs hk

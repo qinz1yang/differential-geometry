@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundSphereShrinkFlow
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -71,7 +72,7 @@ end KLim
 theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 3)
     {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
     (hK : KLim (I := I) kappa F) :
-    ENNReal.ofReal kappa ≤ euclideanUnitBallVolume 3 := by
+    ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   let _ : ConnectedSpace F.M := hK.connected
@@ -134,7 +135,7 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
     change r ^ 4 * F.rmNormSq (I := I) 0 z ≤ 1
     linarith [hprod, hfinal]
   have hnc := (hK.noncollapsed ⟨0, hzero⟩ B hcontrol).2
-  have hbishop := (riemannianBallOf_volume_bishop_nonnegative (I := I)
+  have hbishop := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative (I := I)
     (g := F.S.base.metric 0) hcomplete hRic w).2 r hr
   have hBvol : B.volume = riemannianVolumeMeasure (I := I) (M := F.M)
       (F.S.base.metric 0) (riemannianBallOf (I := I) (F.S.base.metric 0) w r) := by
@@ -144,33 +145,33 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
   rw [hdim, hBvol] at hnc
   rw [hdim] at hbishop
   have hcn : ENNReal.ofReal r ^ 3 * ENNReal.ofReal kappa ≤
-      ENNReal.ofReal r ^ 3 * euclideanUnitBallVolume 3 := by
+      ENNReal.ofReal r ^ 3 * DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
     have h1 : ENNReal.ofReal (r ^ 3) = ENNReal.ofReal r ^ 3 := ENNReal.ofReal_pow hr.le 3
     calc ENNReal.ofReal r ^ 3 * ENNReal.ofReal kappa
         = ENNReal.ofReal kappa * ENNReal.ofReal r ^ 3 := mul_comm _ _
       _ ≤ riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
             (riemannianBallOf (I := I) (F.S.base.metric 0) w r) := hnc
-      _ ≤ euclideanUnitBallVolume 3 * ENNReal.ofReal (r ^ 3) := hbishop
-      _ = ENNReal.ofReal r ^ 3 * euclideanUnitBallVolume 3 := by rw [h1, mul_comm]
+      _ ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 * ENNReal.ofReal (r ^ 3) := hbishop
+      _ = ENNReal.ofReal r ^ 3 * DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by rw [h1, mul_comm]
   have hr3 : ENNReal.ofReal r ^ 3 ≠ 0 := pow_ne_zero _ (ENNReal.ofReal_pos.mpr hr).ne'
   have hr3top : ENNReal.ofReal r ^ 3 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
   exact (ENNReal.mul_le_mul_iff_right hr3 hr3top).1 hcn
 
 theorem not_kLim_of_euclideanUnitBallVolume_three_lt (hdim : Module.finrank ℝ E = 3)
     {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ}
-    (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
+    (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     ¬ KLim (I := I) kappa F :=
   fun hK => not_le.mpr hvol (le_euclideanUnitBallVolume_three_of_kLim (I := I) hdim hK)
 
 theorem kLimSeedVolumeBound_of_euclideanUnitBallVolume_three_lt (hdim : Module.finrank ℝ E = 3)
-    {kappa : ℝ} (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
+    {kappa : ℝ} (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     KLimSeedVolumeBound.{u, uE, uH} (I := I) kappa :=
   ⟨1, one_pos, fun _D _F hK _ _ =>
     absurd hK (not_kLim_of_euclideanUnitBallVolume_three_lt (I := I) hdim hvol)⟩
 
 theorem kLimAnchoredScalarBound_of_euclideanUnitBallVolume_three_lt
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
-    (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
+    (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     KLimAnchoredScalarBound.{u, uE, uH} (I := I) kappa :=
   fun _ _ _ _ =>
     ⟨1, one_pos, fun _T _F hK _ _ _ _ =>
@@ -178,13 +179,13 @@ theorem kLimAnchoredScalarBound_of_euclideanUnitBallVolume_three_lt
 
 theorem kLimHarnackCollapseBound_of_euclideanUnitBallVolume_three_lt
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
-    (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
+    (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     KLimHarnackCollapseBound.{u, uE, uH} (I := I) kappa :=
   ⟨kLimSeedVolumeBound_of_euclideanUnitBallVolume_three_lt (I := I) hdim hvol,
     kLimAnchoredScalarBound_of_euclideanUnitBallVolume_three_lt (I := I) hdim hvol⟩
 
 def KLimHarnackCollapseInput (kappa : ℝ) : Prop :=
-  (0 < kappa ∧ ENNReal.ofReal kappa ≤ euclideanUnitBallVolume (Module.finrank ℝ E)) →
+  (0 < kappa ∧ ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E)) →
     KLimSeedAncientLimit.{u, uE, uH} (I := I) kappa ∧
       KLimAlmostAncientCollapse.{u, uE, uH} (I := I) kappa
 
@@ -192,11 +193,11 @@ theorem kLimHarnackCollapseBound_of_input (hdim : Module.finrank ℝ E = 3) {kap
     (h : KLimHarnackCollapseInput.{u, uE, uH} (I := I) kappa) :
     KLimHarnackCollapseBound.{u, uE, uH} (I := I) kappa := by
   by_cases hpos : 0 < kappa
-  · by_cases hle : ENNReal.ofReal kappa ≤ euclideanUnitBallVolume (Module.finrank ℝ E)
+  · by_cases hle : ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E)
     · obtain ⟨hseed, hcollapse⟩ := h ⟨hpos, hle⟩
       exact kLimHarnackCollapseBound_of_seedAncientLimit_and_almostAncientCollapse
         (I := I) hdim hseed hcollapse
-    · have hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa := by
+    · have hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa := by
         rw [hdim] at hle
         exact lt_of_not_ge hle
       exact kLimHarnackCollapseBound_of_euclideanUnitBallVolume_three_lt (I := I) hdim hvol
@@ -217,7 +218,7 @@ theorem kLimHarnackCollapseInput_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
 
 omit [I.Boundaryless] in
 theorem kLimHarnackCollapseInput_of_euclideanUnitBallVolume_lt {kappa : ℝ}
-    (hvol : euclideanUnitBallVolume (Module.finrank ℝ E) < ENNReal.ofReal kappa) :
+    (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) < ENNReal.ofReal kappa) :
     KLimHarnackCollapseInput.{u, uE, uH} (I := I) kappa :=
   fun hrange => absurd hrange.2 (not_le.mpr hvol)
 
@@ -272,12 +273,12 @@ theorem roundShrinkingSphereFlow_notFlat :
     norm_num
 
 theorem not_kLim_roundShrinkingSphereFlow_of_euclideanUnitBallVolume_three_lt {kappa : ℝ}
-    (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
+    (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     ¬ KLim (I := 𝓡 3) kappa roundShrinkingSphereFlow :=
   not_kLim_of_euclideanUnitBallVolume_three_lt (I := 𝓡 3) (by simp) hvol
 
 theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_lt {kappa : ℝ}
-    (hvol : euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
+    (hvol : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 < ENNReal.ofReal kappa) :
     ¬ PointedFlowNoncollapsedAllScales (I := ThreeSpaceModel) euclideanFlatFlow kappa := by
   intro hnc
   have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
@@ -295,7 +296,7 @@ theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_lt {kappa : �
     rw [hrm]
     norm_num
   have hle := (hnc ⟨0, hzero⟩ B hctrl).2
-  have hvolB : B.volume = euclideanUnitBallVolume 3 * ENNReal.ofReal (B.radius ^ 3) := by
+  have hvolB : B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 * ENNReal.ofReal (B.radius ^ 3) := by
     simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
       volumeMeasureOn_eq_metric, SolutionOn.family_metric, SolutionOn.const_metric]
     exact euclideanMetric_ball_volume B.center B.radius_pos
