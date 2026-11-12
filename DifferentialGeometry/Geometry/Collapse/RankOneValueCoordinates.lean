@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
 

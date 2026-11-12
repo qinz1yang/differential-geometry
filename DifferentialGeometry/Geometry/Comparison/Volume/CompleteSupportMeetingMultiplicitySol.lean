@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 

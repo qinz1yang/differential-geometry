@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDis
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskComposition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.MeasureTheory.Function.L2Space
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDistanceDini
 public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 
 @[expose] public section

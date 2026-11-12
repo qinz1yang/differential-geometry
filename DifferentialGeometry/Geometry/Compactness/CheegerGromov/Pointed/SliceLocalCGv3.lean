@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Curvature.Convergence.Sectional
 
 @[expose] public section
 
@@ -313,7 +314,7 @@ theorem sliceLocalCGv3 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
         funext hdomain
       have := C.converges K hK 2
       rwa [hD] at this
-    have hlim := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRm04_tendsto_of_canonical_metric_convergence
+    have hlim := DifferentialGeometry.Geometry.Curvature.pointedRm04_tendsto_of_canonical_metric_convergence
       hconv x v w w v
     set d := (riemannianEDistOf L.metric L.basepoint x).toReal with hd_def
     have hfx : riemannianEDistOf L.metric L.basepoint x ≠ ⊤ := ne_top_of_lt (hradial x)

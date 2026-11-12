@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import Mathlib.Topology.UniformSpace.Dini
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section
 

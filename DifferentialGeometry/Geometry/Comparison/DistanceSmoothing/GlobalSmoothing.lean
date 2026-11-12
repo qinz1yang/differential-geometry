@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 
 @[expose] public section
 

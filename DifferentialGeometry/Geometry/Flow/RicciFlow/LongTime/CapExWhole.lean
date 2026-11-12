@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section
 

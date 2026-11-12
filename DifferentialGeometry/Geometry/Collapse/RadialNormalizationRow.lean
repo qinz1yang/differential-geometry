@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
 public import DifferentialGeometry.Geometry.Metric.Distance.RadialNormalization
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
 
 @[expose] public section
 
@@ -14,7 +16,6 @@ open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 

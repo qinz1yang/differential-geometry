@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDistanceDini
+public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ theorem exists_local_distance_approximation (g : SmoothRiemannianMetric I M)
   have hpos : ∀ q ∈ U, 0 < Metric.infDist q Y := fun q hq =>
     (hY.notMem_iff_infDist_pos hYne).1 (Set.disjoint_left.mp hUY hq)
   obtain ⟨-, u₀, -, -, -, hu₀, -⟩ :=
-    infDist_upper_support_of_isClosed g hEnorm hY hYne (hpos b hb)
+    DifferentialGeometry.Geometry.Collapse.infDist_upper_support_of_isClosed g hEnorm hY hYne (hpos b hb)
   have hθpos : 0 < θ := by
     have := hdiam b hb u₀ hu₀ u₀ hu₀
     simpa using this

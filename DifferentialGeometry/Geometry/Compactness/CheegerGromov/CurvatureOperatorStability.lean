@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 public import DifferentialGeometry.Geometry.Neck.PinchingDatum
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Curvature.Convergence.OperatorCone
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ private theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eve
       ((pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (v i) (w j)).mul
         (pointed_metric_inner_tendsto (fun K hK => hconv K hK 0) x (w i) (v j)))).const_mul _
   have hcurvature :=
-    RicciFlow.Perelman.KappaSolutions.pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.Geometry.Curvature.pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_convergence
     (fun K hK => hconv K hK 2) x n c v w
   have hlimit := hcurvature.add (hsmall.mul hidentity)
   simp only [zero_mul, add_zero] at hlimit

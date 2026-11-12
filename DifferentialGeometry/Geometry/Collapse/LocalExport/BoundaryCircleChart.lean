@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterio
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 
 @[expose] public section
 

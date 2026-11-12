@@ -6,6 +6,11 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 public import DifferentialGeometry.Analysis.InnerProductSpace.Angle
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
+public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
 
 @[expose] public section
 
@@ -18,7 +23,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 

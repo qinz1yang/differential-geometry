@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section
 

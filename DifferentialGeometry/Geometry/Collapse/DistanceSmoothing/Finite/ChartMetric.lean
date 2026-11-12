@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 
 @[expose] public section

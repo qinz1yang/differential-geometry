@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Geodesic.CompleteMetricUnitArm
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonTriangleLimit
 
 @[expose] public section
 

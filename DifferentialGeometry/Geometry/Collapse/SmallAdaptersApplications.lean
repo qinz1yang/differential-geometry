@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
 
 @[expose] public section
 
@@ -16,7 +18,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
-open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
