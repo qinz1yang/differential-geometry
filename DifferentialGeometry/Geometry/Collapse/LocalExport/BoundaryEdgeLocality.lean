@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 @[expose] public section
 
@@ -16,31 +17,6 @@ open Set Metric Function
 namespace DifferentialGeometry.MetricGeometry
 
 universe u u' v
-
-section InfDist
-
-variable {X : Type u} {X' : Type u'} [PseudoMetricSpace X] [PseudoMetricSpace X']
-
-theorem infDist_le_of_local_match {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
-    (hS : infDist x S < r) (hne : S.Nonempty)
-    (h : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y) :
-    infDist x' S' ≤ infDist x S := by
-  refine le_of_forall_gt fun c hc => ?_
-  obtain ⟨y, hy, hxy⟩ := (infDist_lt_iff hne).mp (lt_min hc hS)
-  obtain ⟨y', hy', hd⟩ := h y hy (hxy.trans_le (min_le_right _ _))
-  calc infDist x' S' ≤ dist x' y' := infDist_le_dist_of_mem hy'
-    _ = dist x y := hd
-    _ < c := hxy.trans_le (min_le_left _ _)
-
-theorem infDist_eq_of_local_match {x : X} {x' : X'} {S : Set X} {S' : Set X'} {r : ℝ}
-    (hS : infDist x S < r) (hS' : infDist x' S' < r) (hne : S.Nonempty) (hne' : S'.Nonempty)
-    (h₁ : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y)
-    (h₂ : ∀ y' ∈ S', dist x' y' < r → ∃ y ∈ S, dist x y = dist x' y') :
-    infDist x S = infDist x' S' :=
-  le_antisymm (infDist_le_of_local_match hS' hne' h₂)
-    (infDist_le_of_local_match hS hne h₁)
-
-end InfDist
 
 section EdgeLocality
 

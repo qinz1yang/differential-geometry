@@ -18917,6 +18917,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 public import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.CovariantDerivativeErrorEstimates
 public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
@@ -19765,6 +19766,7 @@ public import DifferentialGeometry.Geometry.Metric.BundleSetDistance
 public import DifferentialGeometry.Geometry.Metric.ChainDistance
 public import DifferentialGeometry.Geometry.Metric.ChartConvergence
 public import DifferentialGeometry.Geometry.Metric.ChartDensity
+public import DifferentialGeometry.Geometry.Metric.ChartDistance
 public import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
 public import DifferentialGeometry.Geometry.Metric.ChartDistance.HeightBand
 public import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric

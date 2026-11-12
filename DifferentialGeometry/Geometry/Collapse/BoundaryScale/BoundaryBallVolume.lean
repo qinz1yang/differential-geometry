@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
 public import DifferentialGeometry.Geometry.Metric.ChartDensity
+public import DifferentialGeometry.Geometry.Metric.ChartDistance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -31,44 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-
-theorem exists_boundary_chart_control (g : SmoothRiemannianMetric I M) (p : M)
-    {K a : ℝ} (hK : 1 < K) (ha : a < 1) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ y : E, ‖y - extChartAt I p p‖ < δ → y ∈ range I →
-      y ∈ (extChartAt I p).target ∧
-      a * chartDensity g p p ≤ chartDensity g p ((extChartAt I p).symm y) ∧
-      ∀ v : TangentSpace I p,
-        let e := trivializationAt E (TangentSpace I) p
-        let x := (extChartAt I p).symm y
-        Real.sqrt (g.inner x (e.symmL ℝ x (e.continuousLinearMapAt ℝ p v))
-          (e.symmL ℝ x (e.continuousLinearMapAt ℝ p v))) ≤
-            K * Real.sqrt (g.inner p v v) := by
-  let e := extChartAt I p
-  have hdp : 0 < chartDensity g p p :=
-    chartDensity_pos g p (mem_baseSet_trivializationAt E (TangentSpace I) p)
-  have hdc : ContinuousAt (chartDensity g p) p :=
-    (chartDensity_continuousOn g p).continuousAt
-      (show (trivializationAt E (TangentSpace I) p).baseSet ∈ 𝓝 p from
-        chart_source_mem_nhds H p)
-  have hdnear : ∀ᶠ x in 𝓝 p, a * chartDensity g p p < chartDensity g p x :=
-    hdc.eventually (Ioi_mem_nhds (mul_lt_of_lt_one_left hdp ha))
-  have hp : e p ∈ e.target := e.map_source (mem_extChartAt_source p)
-  have hinv : Tendsto e.symm (𝓝[range I] (e p)) (𝓝 p) := by
-    rw [← nhdsWithin_extChartAt_target_eq (I := I) p]
-    have hh := continuousOn_extChartAt_symm (I := I) p (e p) hp
-    change Tendsto e.symm (𝓝[e.target] (e p)) (𝓝 (e.symm (e p))) at hh
-    rw [e.left_inv (mem_extChartAt_source p)] at hh
-    exact hh
-  have htnear : ∀ᶠ y in 𝓝[range I] (e p), y ∈ e.target := by
-    rw [← nhdsWithin_extChartAt_target_eq (I := I) p]
-    exact self_mem_nhdsWithin
-  have hnear := htnear.and (hinv.eventually (hdnear.and
-    (eventually_tangent_transport_le g p hK)))
-  obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhdsWithin_iff.mp hnear
-  refine ⟨δ, hδ, ?_⟩
-  intro y hy hyr
-  have h := hsub ⟨by simpa only [Metric.mem_ball, dist_eq_norm] using hy, hyr⟩
-  exact ⟨h.1, h.2.1.le, h.2.2.2.2⟩
 
 end DifferentialGeometry.Geometry.Metric
 
@@ -133,7 +96,7 @@ private theorem halfSpace_chart_ratio
   have hKL : K < L := by dsimp only [K]; linarith
   have hL0 : 0 < L := zero_lt_one.trans hL
   have hK0 : 0 < K := zero_lt_one.trans hK
-  obtain ⟨δ, hδ, hcontrol⟩ := exists_boundary_chart_control g p hK ha1
+  obtain ⟨δ, hδ, hcontrol⟩ := exists_chart_control g p hK ha1
   let B := ‖A.symm.toContinuousLinearMap‖
   let ρ := δ / (B + 1)
   have hB : 0 ≤ B := norm_nonneg _

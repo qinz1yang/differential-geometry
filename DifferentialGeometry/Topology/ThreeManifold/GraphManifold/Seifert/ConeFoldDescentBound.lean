@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
+public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentReduce
 
@@ -9,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
@@ -168,7 +169,18 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       change |(fderiv ℝ (mobiusLogMap S 0) p₀ w) 1| ≤ _
       have h := abs_one_le_sqrt_coordinateInner (mobiusLogMap S 0 p₀)
         (fderiv ℝ (mobiusLogMap S 0) p₀ w)
-      rw [mobiusLogMap_coordinateInner hS 0 p₀ w w] at h
+      have hcoord : coordinateInner .hyperbolicProduct (mobiusLogMap S 0 p₀)
+          (fderiv ℝ (mobiusLogMap S 0) p₀ w) (fderiv ℝ (mobiusLogMap S 0) p₀ w) =
+          coordinateInner .hyperbolicProduct p₀ w w := by
+        have hcoord' := mobiusLogMap_isometry hS 0 p₀
+          ((NormedSpace.fromTangentSpace p₀).symm w)
+          ((NormedSpace.fromTangentSpace p₀).symm w)
+        rw [mfderiv_eq_fderiv] at hcoord'
+        change coordinateInner .hyperbolicProduct (mobiusLogMap S 0 p₀)
+          (fderiv ℝ (mobiusLogMap S 0) p₀ w) (fderiv ℝ (mobiusLogMap S 0) p₀ w) =
+          coordinateInner .hyperbolicProduct p₀ w w at hcoord'
+        exact hcoord'
+      rw [hcoord] at h
       exact h.trans (le_mul_of_one_le_left (hQ _ _) (le_max_left _ _))
     · push Not at ha hb
       have him : (logPoint p₀ : ℂ).im = Real.exp (p₀ 1) := by rw [coe_logPoint']

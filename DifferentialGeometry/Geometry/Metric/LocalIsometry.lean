@@ -10,9 +10,9 @@ noncomputable section
 
 open Set Metric Function
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.MetricGeometry
 
-private theorem infDist_le_of_local_match {X : Type*} {X' : Type*}
+theorem infDist_le_of_local_match {X : Type*} {X' : Type*}
     [PseudoMetricSpace X] [PseudoMetricSpace X'] {x : X} {x' : X'} {S : Set X} {S' : Set X'}
     {r : ℝ} (hS : infDist x S < r) (hne : S.Nonempty)
     (h : ∀ y ∈ S, dist x y < r → ∃ y' ∈ S', dist x' y' = dist x y) :
@@ -24,7 +24,7 @@ private theorem infDist_le_of_local_match {X : Type*} {X' : Type*}
     _ = dist x y := hd
     _ < c := hxy.trans_le (min_le_left _ _)
 
-private theorem infDist_eq_of_local_match {X : Type*} {X' : Type*}
+theorem infDist_eq_of_local_match {X : Type*} {X' : Type*}
     [PseudoMetricSpace X] [PseudoMetricSpace X'] {x : X} {x' : X'} {S : Set X} {S' : Set X'}
     {r : ℝ} (hS : infDist x S < r) (hS' : infDist x' S' < r) (hne : S.Nonempty)
     (hne' : S'.Nonempty)
@@ -33,6 +33,10 @@ private theorem infDist_eq_of_local_match {X : Type*} {X' : Type*}
     infDist x S = infDist x' S' :=
   le_antisymm (infDist_le_of_local_match hS' hne' h₂)
     (infDist_le_of_local_match hS hne h₁)
+
+end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem image_ball_eq_of_ball_isometry {M M' : Type*} [MetricSpace M] [MetricSpace M']
     (φ : M' → M) {j' : M'} {R r : ℝ} (hr : 0 ≤ r) (hrR : r ≤ R)
@@ -84,7 +88,7 @@ theorem infDist_eq_of_ball_isometry {M M' : Type*} [MetricSpace M] [MetricSpace 
       _ = 2 * a := by ring
   have hφy0 : φ y0 ∈ S := (htrans y0 hy03).mp hy0S
   have hdxy0 : dist (φ x') (φ y0) = dist x' y0 := hdist x' (h3R x' hx3) y0 (h3R y0 hy03)
-  refine infDist_eq_of_local_match (r := 2 * a)
+  refine DifferentialGeometry.MetricGeometry.infDist_eq_of_local_match (r := 2 * a)
     ((infDist_le_dist_of_mem hy0S).trans_lt hxy0)
     ((infDist_le_dist_of_mem hφy0).trans_lt (hdxy0 ▸ hxy0)) ⟨y0, hy0S⟩ ⟨φ y0, hφy0⟩ ?_ ?_
   · intro y' hy'S hxy'

@@ -1,12 +1,13 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -41,9 +42,8 @@ theorem pullbackMetric_pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (
   intro x v w
   have hfun : ((pairingDiffeo g hg t : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates) :
       ModelCoordinates → ModelCoordinates) = mobiusLogMap g t := rfl
-  rw [Diffeomorph.pullbackMetric_inner, hfun, mfderiv_eq_fderiv]
-  exact (coordinateModelMetric_inner _ _ _ _).trans
-    ((mobiusLogMap_coordinateInner hg t x v w).trans (coordinateModelMetric_inner _ _ _ _).symm)
+  rw [Diffeomorph.pullbackMetric_inner, hfun]
+  exact mobiusLogMap_isometry hg t x v w
 
 def flipLinear : ModelCoordinates →ₗ[ℝ] ModelCoordinates where
   toFun p := !₂[-p 0, p 1, -p 2]
