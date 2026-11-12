@@ -22,7 +22,7 @@ universe u
 
 theorem local_scalar_comparison_with_explicit_guard_of_short_time_lower_bound :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
+      (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
       ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
       Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧
@@ -124,7 +124,7 @@ theorem local_scalar_comparison_with_explicit_guard_of_short_time_lower_bound :
 
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_starG_ev
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (H : ℕ → RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -238,7 +238,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_sta
 
 theorem RetainedCoreHistory.hanchor0_lateW_local_starG_theta_ev
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {D θcap s t ρ T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

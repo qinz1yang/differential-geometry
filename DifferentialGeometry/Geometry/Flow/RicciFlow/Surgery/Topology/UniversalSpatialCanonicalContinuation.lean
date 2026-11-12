@@ -24,7 +24,7 @@ theorem exists_universal_spatialCanonicalContinuation :
   ∃ C1s C2s Cs : ℝ, 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧
   ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ B : ℝ, 0 < B →
-  ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ q₄ : ℝ, 0 < q₄ ∧
   ∀ qcan : ℝ, q₄ ≤ qcan →
   ∃ (qs δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),

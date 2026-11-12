@@ -144,7 +144,7 @@ namespace RetainedCoreHistory
 
 theorem isTracedRegion_of_extendAt_lateHamiltonIvey_ceiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {Cball Qb : ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -237,7 +237,7 @@ theorem isTracedRegion_of_extendAt_lateHamiltonIvey_ceiling
 
 theorem isTracedRegion_of_extendAt_lateHamiltonIvey_sameSlabCeiling
     {Ctime Ctime' : ℝ≥0} {phi : ℝ → ℝ} {eps C1' C2' Cg Cball Qb : ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

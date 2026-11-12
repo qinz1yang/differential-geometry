@@ -108,7 +108,7 @@ private theorem scalar_le_on_backward_window_of_derivativeBoundBefore
       (lt_of_lt_of_le hq (hge' x ⟨hx.1, hx.2.le⟩))
 
 theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) (Ctime : ℝ≥0) :
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (Ctime : ℝ≥0) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
         {qcan t' κ ρ₀ : ℝ},
@@ -241,7 +241,7 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
   exact hk2.trans hvol
 
 theorem exists_spatial_noncollapsing_on_window_of_parabolic_of_derivative_bound
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) (Ctime : ℝ≥0) :
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (Ctime : ℝ≥0) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧
       ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
         {qcan t' κ ρ₀ rho t₀ t₁ : ℝ},

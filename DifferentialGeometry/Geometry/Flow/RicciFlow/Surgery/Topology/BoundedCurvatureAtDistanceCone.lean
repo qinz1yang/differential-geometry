@@ -99,7 +99,7 @@ theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
     hKr).mpr hKc
 
 theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -249,7 +249,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     (htested n)
 
 theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -374,7 +374,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_sla
     (x : ∀ n, ((A n).restrictIncoming le_rfl (A n).lt le_rfl).terminalRegularOpen)
     (Q : ℕ → ℝ) (hQ : ∀ n, 1 ≤ Q n) (hqQ : ∀ n, q n ≤ Q n)
     (hQlim : Tendsto Q atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n j, Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
       (Ico ((H n).time j.castSucc) ((H n).time j.succ)) Phi)
     (hpinchFinal : ∀ n, Perelman.PhiAlmostNonnegative
@@ -558,7 +558,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_sla
       ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
-      (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
     ObservedHistory.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback
       (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
       (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
@@ -571,7 +571,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_sla
   have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
       curvatureOperatorLowerBoundAt ((S j).base.metric t) z
         (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
-        (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi
           (metricScalarAt ((S j).base.metric t) z)) := by
     intro t ht
     exact Eventually.of_forall fun j z => hpa j t ⟨by linarith only [ht.1, hθ], ht.2⟩ z
@@ -707,7 +707,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_slab_
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -901,7 +901,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative

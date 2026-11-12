@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short
     {θ₀ : ℝ} (hK : KappaScalarWindow.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -297,7 +297,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short
 theorem ObservedHistory.shallow_slice_rc_of_kappa_scalar_window
     {θ₀ : ℝ} (hK : KappaScalarWindow.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}

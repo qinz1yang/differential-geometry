@@ -123,7 +123,7 @@ theorem hTRs_of_driver_gate :
               (fun w => q'.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
               (Tf / c k) ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory)∧
       ∃ (Cst : ℝ≥0) (r₀ w κ : ℝ) (Phi : ℝ → ℝ), 0 < r₀ ∧ 0 < w ∧ 0 < κ ∧
-      Perelman.AdmissiblePinchingFunction Phi ∧
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>

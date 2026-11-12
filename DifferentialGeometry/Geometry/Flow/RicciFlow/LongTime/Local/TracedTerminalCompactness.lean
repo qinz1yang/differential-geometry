@@ -45,7 +45,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_P6L
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
     (hθ : 0 < θ) (htime : 6 * C * (A * θ) ≤ 1) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
@@ -134,7 +134,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact
 
 theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces_on_region
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
@@ -204,7 +204,7 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
 
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_on_region
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)

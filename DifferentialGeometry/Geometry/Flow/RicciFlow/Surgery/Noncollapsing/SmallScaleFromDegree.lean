@@ -77,7 +77,7 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime Cgrad : ℝ≥0} {qcan qs M c Dcap Dstar θcap r₀ η ε C1 C2 κ₁ κW κ₀ cBG t₀ : ℝ}
     {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
       (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / 2 ≤

@@ -83,7 +83,7 @@ theorem exists_lateCutFamily_of_model_families_and_cap_windows {P : OrientedThre
         (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         (∀ v : Icc (0 : ℝ) H.horizon, v ≤ top → ∀ x,
           curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)

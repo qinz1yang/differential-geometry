@@ -224,7 +224,7 @@ theorem exists_local_ancient_limit_kappa_noncollapsed_of_kseq
             Geometry.Collapse.ballVolume
               (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
           (D / Real.sqrt (R n)),
@@ -289,7 +289,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
               Geometry.Collapse.ballVolume
                 (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
                 (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ) →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),

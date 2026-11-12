@@ -87,7 +87,7 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_local
         riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
           (zero_lt_one.trans_le (hQ i)) (L i).metric) (x i) y < ENNReal.ofReal R →
         metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-    ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
@@ -291,7 +291,7 @@ theorem exists_local_backward_limit_at_terminal_slab_end_of_trace_chains_local
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -523,7 +523,7 @@ theorem exists_local_backward_limit_at_terminal_slab_end_of_eventual_traces_loca
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -643,7 +643,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_of_trace_chains_local
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -914,7 +914,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_local
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
     (hQlim : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative

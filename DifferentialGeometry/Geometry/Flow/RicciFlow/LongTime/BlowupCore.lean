@@ -112,7 +112,7 @@ theorem blowup_core
     {K : ℝ}
     (htraced : ∀ A T : ℝ, 0 < A → 0 < T → ∀ᶠ n in atTop,
       (H n).isTracedRegion (t n) (y n) (A / Real.sqrt (R n)) (T / R n) (K * R n))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -284,7 +284,7 @@ theorem blowup_core
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hsurv k] with n hn q hq x
     obtain ⟨a, -, ha, fs, hfs, -, -, hp⟩ := hn.2.2.2.2.2
@@ -302,7 +302,7 @@ theorem blowup_core
       (hpinch n w hv.2 (fs j x))
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, Geometry.Curvature.metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete

@@ -618,7 +618,7 @@ private theorem selected_neck_trace_extension_of_threshold_ratio
   (_ : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     q0 i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (_ : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -808,7 +808,7 @@ private theorem selected_neck_trace_extension_growing_of_threshold_ratio
   (_ : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     q0 i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (_ : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -919,7 +919,7 @@ private theorem prospective_neck_convergence_growing_of_threshold_ratio
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     q i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -1068,7 +1068,7 @@ private theorem selected_neck_traces_cylindrical_of_threshold_ratio
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ i < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -1245,7 +1245,7 @@ private theorem selected_neck_traces_at_depth_of_threshold_ratio
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ i < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -1332,7 +1332,7 @@ private theorem prospective_neck_convergence_improving_of_threshold_ratio
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ i < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -1494,7 +1494,7 @@ private theorem exists_subsequence_selected_neck_append_backward_of_threshold_ra
         (E i).incoming.flow.scalar t y →
       |derivWithin (fun v => (E i).incoming.flow.scalar v y) (Iic t) t| ≤ Ctime *
           (E i).incoming.flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -1582,7 +1582,7 @@ private theorem selected_neck_append_backward_uniform_of_threshold_ratio
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ a : ℝ, 0 < a →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ ηstar : ℝ, ∃ mstar : ℕ, ∃ Λ : ℝ,
       0 < ηstar ∧ ηstar ≤ δ ∧ k ≤ mstar ∧ 0 < Λ ∧
     ∀ q₀ : ℝ, 0 < q₀ →
@@ -1703,7 +1703,7 @@ theorem exists_threshold_uniform_selected_neck_append_backward
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ a : ℝ, 0 < a →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (ηstar : ℝ) (mstar : ℕ) (Λ : ℝ)
       (hηδ : ηstar ≤ δ) (hkm : k ≤ mstar),
       0 < ηstar ∧ 0 < Λ ∧
@@ -1786,7 +1786,7 @@ private theorem exists_uniform_selected_neck_append_backward_of_threshold_unifor
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ (a q₀ : ℝ), 0 < a → 0 < q₀ →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (ηstar : ℝ) (mstar : ℕ) (Qmin : ℝ)
       (hηδ : ηstar ≤ δ) (hkm : k ≤ mstar),
       0 < ηstar ∧ 0 < Qmin ∧

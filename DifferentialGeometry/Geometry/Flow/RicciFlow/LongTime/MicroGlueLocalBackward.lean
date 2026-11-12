@@ -147,7 +147,7 @@ theorem exists_local_backward_limit_of_local_volume_test
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -411,7 +411,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_local
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative

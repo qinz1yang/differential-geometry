@@ -25,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
     {θ : ℝ} (hS : ShortSLTGuarded.{u} θ)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧
@@ -113,7 +113,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_guarded
 
 def guardedKappaScalarWindow (θ₀ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
-    0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
+    0 < Cg → ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ A Dd : ℝ, 1 ≤ A → 0 < Dd → ∃ QB Dcap D₂ : ℝ, 0 ≤ QB ∧
     Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) ≤ D₂ ∧
@@ -264,7 +264,7 @@ theorem kswGuarded {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2
 theorem ObservedHistory.slice_scalar_dichotomy_of_guardedKappaScalarWindow
     {θ₀ : ℝ} (hK : guardedKappaScalarWindow.{u} θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}

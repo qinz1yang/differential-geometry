@@ -133,7 +133,7 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
     (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
     (K : Set (H.event i).incoming.terminalRegularOpen)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t x →

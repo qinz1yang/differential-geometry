@@ -235,7 +235,7 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime Cgrad : ℝ≥0} {qcan M c Dcap θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (t : Icc (0 : ℝ) H.toHistory.horizon) (i : Fin H.eventCount)
     (hi : H.toHistory.activeStage t = i.castSucc)
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier)
@@ -305,7 +305,7 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le_of
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime Cgrad : ℝ≥0} {qcan M c Dcap θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (t : Icc (0 : ℝ) H.toHistory.horizon) (h : H.time (Fin.last H.eventCount) < H.horizon)
     (hlastA : H.toHistory.activeStage t = Fin.last H.eventCount)
     (hfinalPinch : Perelman.PhiAlmostNonnegative (H.finalSlab h).flow

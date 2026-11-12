@@ -21,7 +21,7 @@ universe u
 
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backward_traces
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ : ℝ} (hθ : 0 < θ)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ : ℝ} (hθ : 0 < θ)
     (H : ℕ → RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -251,7 +251,7 @@ private theorem backwardTraces_scalar_contradiction {Q k r R W : ℝ}
 
 theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chain_backward_traces
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ : ℝ} (hθ : 0 < θ)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ : ℝ} (hθ : 0 < θ)
     (H : ℕ → RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab

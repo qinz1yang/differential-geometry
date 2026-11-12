@@ -176,7 +176,7 @@ theorem eventSlabsDerivative_rescale {Ctime : ℝ≥0} {Q : ℝ} {k : Fin (K.eve
 end RetainedCoreHistory
 
 theorem KdataRescale :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∀ (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
       (Ctime₀ : ℝ≥0) (Q T₀ : ℕ → ℝ) (p pF : ℕ → CutoffParameters)
       (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →

@@ -60,7 +60,7 @@ theorem sqrt_normSq_le_of_lowerBound
   exact sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le (I := I) g x basis horth A hub
 
 theorem sqrt_normSq_le_of_pinching {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {Mb : ℝ} (hM : 1 ≤ Mb)
     (hlow : curvatureOperatorLowerBoundAt (I := I) g x

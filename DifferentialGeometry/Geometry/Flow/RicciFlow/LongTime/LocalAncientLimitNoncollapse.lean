@@ -64,7 +64,7 @@ theorem exists_local_ancient_limit_kappa_noncollapsed
         ENNReal.ofReal (κ * r'' ^ 3) ≤
           Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'')
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
           (D / Real.sqrt (R n)),
@@ -117,7 +117,7 @@ theorem exists_local_ancient_limit_kappa_noncollapsed
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hblock k, hpinch ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
       (by positivity) (hθ k)] with n hn hpn q hq x
@@ -157,7 +157,7 @@ theorem exists_local_ancient_limit_kappa_noncollapsed
       hpt
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   have hmono : Monotone V := by

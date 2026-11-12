@@ -33,7 +33,7 @@ theorem RetainedCoreHistory.stageMetric_last_restrict (K : RetainedCoreHistory.{
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧
@@ -296,7 +296,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_both (C : ℝ≥0) :
 
 theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) (Cg : ℝ)
-    (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
+    (hCg : 0 < Cg) {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ A Dd : ℝ, 1 ≤ A → 0 < Dd → ∃ QB Dcap D₂ : ℝ, 0 ≤ QB ∧
     Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) ≤ D₂ ∧

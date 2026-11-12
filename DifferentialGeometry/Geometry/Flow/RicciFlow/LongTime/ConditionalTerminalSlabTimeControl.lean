@@ -447,7 +447,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
 
 theorem ObservedHistory.hbcadC_of_guarded2
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     {G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
       ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab

@@ -19,7 +19,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →
@@ -103,7 +103,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →
@@ -210,7 +210,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
     (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →
@@ -298,7 +298,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →
@@ -382,7 +382,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ Qbar : ℝ) (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hQbar : 0 < Qbar) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →
@@ -472,7 +472,7 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
     (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →
@@ -551,7 +551,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
     (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧
       ∀ p₀ : CutoffParameters, p₀.modelRadius = Dbig → p₀.recenterConstant ≤ c →
         2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ε₀ →

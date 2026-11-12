@@ -27,7 +27,7 @@ namespace ObservedHistory
 theorem exists_strictMono_forall_depthExtendable_of_crossingDepth
     {Ctime : ℝ≥0}
     {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ}
     {p pF : ℕ → CutoffParameters}
     {δb : ℕ → ℝ}

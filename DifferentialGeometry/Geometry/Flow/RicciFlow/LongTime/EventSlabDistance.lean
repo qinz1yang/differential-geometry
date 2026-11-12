@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 theorem hdistW_eventSlab_guarded :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
-      (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) → (htj : ∀ n, t n < (K n).time (j n).succ) →
       {D θcap qcan T₀ : ℕ → ℝ} → {p : ℕ → CutoffParameters} → {δb : ℕ → ℝ} →

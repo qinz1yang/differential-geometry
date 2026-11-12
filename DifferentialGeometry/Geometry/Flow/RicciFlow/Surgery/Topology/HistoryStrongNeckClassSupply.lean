@@ -82,7 +82,7 @@ theorem exists_tolerance_hasStrongNeckAt_of_spatialNeck (C1 C2 : ℝ) :
 theorem exists_tolerance_isTracedRegion_of_spatialNecks (C1 C2 : ℝ) :
     ∃ eta : ℝ, 0 < eta ∧
     ∀ (H : RetainedCoreHistory.{u}) {phi : ℝ → ℝ},
-      Perelman.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
     ∀ {ε ε₁ eps qcan : ℝ}, ε ≤ 1 / 1000 → eps ≤ eta → ε₁ ≤ 1 / 30000 →
       H.EventSlabsStronglyCanonical ε ε₁ C1 C2 qcan (Fin.last H.eventCount) →
     ∀ {t : Icc (0 : ℝ) H.toHistory.horizon},

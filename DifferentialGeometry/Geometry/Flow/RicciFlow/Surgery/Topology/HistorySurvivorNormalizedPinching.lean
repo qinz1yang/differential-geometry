@@ -62,7 +62,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
       (M := H.backwardSurvivorFootprintInterior first i hle K) D)
     (hmetric : ∀ s ∈ Icc (-θ) 0,
       S.base.metric s = scaleMetric Q hQ (G (H.time i.succ + s / Q))) :
-    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
+    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
   let U : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorFootprintInterior first i hle K) D :=
     { base.metric := G }
@@ -114,7 +114,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint_localPullback
     (hmetric : ∀ s ∈ Icc (-θ) 0,
       S.base.metric s = localPullMetric
         (scaleMetric Q hQ (G (H.time i.succ + s / Q))) f hf) :
-    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
+    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
   let U : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorFootprintInterior first i hle K) D :=
     { base.metric := fun t => scaleMetric Q hQ (G (H.time i.succ + t / Q)) }
@@ -123,7 +123,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint_localPullback
   intro s hs x
   change curvatureOperatorLowerBoundAt (S.base.metric s) x
     (metricAlgebraicCurvatureTensorAt (S.base.metric s) x)
-    (Perelman.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric s) x))
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric s) x))
   rw [hmetric s hs]
   exact hp s hs x
 

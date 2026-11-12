@@ -284,7 +284,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
         Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -349,7 +349,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n s) x (metricAlgebraicCurvatureTensorAt (h k n s) x)
-          (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x))) ∧
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x))) ∧
       (∀ k : ℕ, ∀ σ ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, σ < 0 →
         ∀ᶠ n in atTop, ∀ z : W k n, ∀ r : ℝ, 0 < r → r ≤ ρ * Real.sqrt (R n) →
           Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
@@ -485,7 +485,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-τ k) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hsurv k] with n hn q hqθ x
     obtain ⟨a, -, ha, f, hf, -, -, -, hp⟩ := hn.2.2.2.2.2
@@ -500,7 +500,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
       (hpinch n v hv.2 (f j x))
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   have hlowW : ∀ k : ℕ, ∀ᶠ n in atTop,
@@ -532,7 +532,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
         field_simp
       change -(1 / c) * (h k n q).inner x u u ≤ metricRicciAt (h k n q) x (vec2 u u)
       have hmono : -(1 / c) * (h k n q).inner x u u ≤
-          -(2 * Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) *
+          -(2 * DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) *
             (h k n q).inner x u u := by
         rw [← hδeq]
         exact mul_le_mul_of_nonneg_right (by linarith only [hle]) hn0

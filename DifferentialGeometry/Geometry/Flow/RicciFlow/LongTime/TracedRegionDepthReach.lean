@@ -71,7 +71,7 @@ theorem family_top (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
 theorem depth_reach {w : ℝ} (hw : 0 < w) :
     ∃ τ' : ℝ, 0 < τ' ∧ τ' ≤ 1 ∧
     ∀ (H : ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
-      Perelman.AdmissiblePinchingFunction Phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ v : Icc (0 : ℝ) H.horizon, v ≤ u → ∀ x,
         curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)

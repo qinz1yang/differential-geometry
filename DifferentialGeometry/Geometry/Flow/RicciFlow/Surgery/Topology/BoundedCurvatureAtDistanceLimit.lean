@@ -40,7 +40,7 @@ private theorem endpoint_normalized_scalar_eq_one {P : OrientedThreeStage.{u}} {
   exact hQ.ne'
 
 private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -223,7 +223,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_slab_
         riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
           (zero_lt_one.trans_le (hQ i)) (L i).metric) (x i) y < ENNReal.ofReal R →
         metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-    ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow

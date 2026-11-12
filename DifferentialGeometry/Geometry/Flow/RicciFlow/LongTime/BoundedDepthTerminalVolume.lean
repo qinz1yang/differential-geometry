@@ -26,7 +26,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open ObservedHistory in
 theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab

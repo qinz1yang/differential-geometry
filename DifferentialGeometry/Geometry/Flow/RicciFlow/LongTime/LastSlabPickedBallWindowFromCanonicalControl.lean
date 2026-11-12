@@ -327,7 +327,7 @@ theorem topAnchorInputs_of_hgood {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, (∀ i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
         Perelman.PhiAlmostNonnegative
           (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).incoming.flow
@@ -423,7 +423,7 @@ theorem hdistW_finalSlab_of_hgood_local :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
-      (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →

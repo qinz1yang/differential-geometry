@@ -383,10 +383,10 @@ theorem exists_uniform_scalar_bound_of_local_flow_limit_on_window
       SolutionOn (I := ThreeSpaceModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))))
     {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-c k) 0, ∀ x : W k n,
       curvatureOperatorLowerBoundAt (h k n t) x (metricAlgebraicCurvatureTensorAt (h k n t) x)
-        (Perelman.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x)))
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x)))
     (hLip : ∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-c k) 0,
       ∀ σ' ∈ Icc (-c k) 0,
         ∀ z : W k n, (z : (X.obj n).M) ∈

@@ -39,7 +39,7 @@ theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_rese
     (hscale : ∀ i b z, ((W.oldNativeRecords i).static b).neck.scale / 2 ≤
       metricScalarAt ((W.oldNativeRecords i).static b).witness.metric
         (((W.oldNativeRecords i).static b).witness.cap z))
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : W.oldNative.EventSlabsPinched phi)
     (hlast : W.oldNative.toHistory.activeStage τ = Fin.last W.oldNative.eventCount →
       ∃ h : W.oldNative.time (Fin.last W.oldNative.eventCount) < W.oldNative.horizon,

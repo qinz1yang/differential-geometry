@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 theorem ObservedHistory.hbcadC_late_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
@@ -163,7 +163,7 @@ theorem ObservedHistory.hbcadC_late_of_slice_data
 
 theorem ObservedHistory.hbcad_late_of_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}

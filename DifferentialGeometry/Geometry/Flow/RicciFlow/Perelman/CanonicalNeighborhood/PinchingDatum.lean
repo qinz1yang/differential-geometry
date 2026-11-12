@@ -428,7 +428,7 @@ theorem exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       simpa only [mul_zero, mul_div_assoc] using hlim)
   let C := 2 * K * Real.exp 3
   have hC : 0 ≤ C := by dsimp [C]; positivity
-  refine ⟨fun R => Phi₀ R + C, DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi₀ hC, ?_⟩
+  refine ⟨fun R => Phi₀ R + C, DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi₀ hC, ?_⟩
   intro a ha R ν h
   have hb := half_neg_le_hamiltonIveyPinchingBound_of_fixedHamiltonIveyRegion ha₀ ha h
   change -ν / 2 ≤ hamiltonIveyPinchingBound K R at hb
@@ -486,7 +486,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOpera
     (fun s _ => hamiltonIveyPinchingBound_nonneg (le_of_lt hK) s)
     (hamiltonIveyPinchingBound_quotient_tendsto (le_of_lt hK))
   have hKexp : (0 : Real) < K * Real.exp 3 := mul_pos hK (Real.exp_pos 3)
-  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi0 (le_of_lt hKexp), ?_⟩
+  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi0 (le_of_lt hKexp), ?_⟩
   intro t ht x
   obtain ⟨basis, horth, _⟩ := hprop t ht x
   have hbound := neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
@@ -555,7 +555,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     (fun s _ => hamiltonIveyPinchingBound_nonneg hK.le s)
     (hamiltonIveyPinchingBound_quotient_tendsto hK.le)
   have hKexp : (0 : ℝ) < K * Real.exp 3 := mul_pos hK (Real.exp_pos 3)
-  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le, ?_⟩
+  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le, ?_⟩
   apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
     S (Ico a b) (fun s => Phi0 s + K * Real.exp 3) hdim).mpr
   intro t ht x

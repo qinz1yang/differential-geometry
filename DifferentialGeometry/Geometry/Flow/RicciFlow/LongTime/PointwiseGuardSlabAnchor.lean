@@ -369,7 +369,7 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
     (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     {ε : ℝ} (hε : ε ≤ coneAccuracy) {κ C1 C2 Cq : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {qthr ρnc : ℕ → ℝ}
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {qthr ρnc : ℕ → ℝ}
     (hpin : ∀ᶠ n in atTop,
       (∀ j : Fin (H n).eventCount,
         Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
@@ -437,7 +437,7 @@ theorem hlocalGuarded {β : ℝ} {s t : ℕ → ℝ}
         |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
           Ctime * (G n).flow.scalar v x ^ 2) :
     ∃ ε : ℝ, ε ≤ coneAccuracy ∧ ∃ κ C1 C2 : ℝ, 0 < κ ∧
-      ∃ (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi ∧ ∃ Cq : ℝ,
+      ∃ (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧ ∃ Cq : ℝ,
       ∀ Λ Rad : ℝ, 1 ≤ Λ → ∀ᶠ n in atTop,
       ∃ q ρ : ℝ, 0 < q ∧ q ≤ Cq * (G n).flow.scalar (t n) (y n) ∧
       ∃ U : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier,
@@ -731,7 +731,7 @@ theorem topAnchorInputsGuarded_of_pickedBall {β : ℝ} (hβ : β ≤ 1 / 2)
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, (∀ i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
         Perelman.PhiAlmostNonnegative
           (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).incoming.flow
@@ -849,7 +849,7 @@ theorem topAnchorInputsGuarded_of_hgood {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, (∀ i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
         Perelman.PhiAlmostNonnegative
           (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).incoming.flow
@@ -959,7 +959,7 @@ section FinalChain
 
 theorem hdistW_finalSlab_guarded :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
-      (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →

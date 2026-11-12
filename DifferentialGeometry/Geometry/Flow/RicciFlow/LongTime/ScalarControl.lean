@@ -20,7 +20,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem eventually_exp_le_two {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+theorem eventually_exp_le_two {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (R : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {K θ : ℝ} (hK : 0 ≤ K) (hθ : 0 < θ) :
     ∀ᶠ n in atTop, Real.exp (3 * Phi (9 * (K * R n)) * (θ / R n)) ≤ 2 := by
   have hRt : Tendsto R atTop atTop :=
@@ -34,7 +34,7 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
       (H.activeStage_mono haT) pT)
     (y : (H.stageAt σ).Carrier) (Rn Ln : ℝ) (hR : 0 < Rn)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
     (aP : ℝ) (haP : 0 ≤ aP)
     (hpin : ∀ (s : Icc (0 : ℝ) H.horizon) (x : (H.stageAt s).Carrier),

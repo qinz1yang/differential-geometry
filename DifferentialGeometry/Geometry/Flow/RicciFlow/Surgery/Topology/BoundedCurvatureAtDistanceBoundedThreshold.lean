@@ -258,7 +258,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_t
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -503,7 +503,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_thresho
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -717,7 +717,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hwindow : ∀ i, (H i).time (Fin.last (H i).eventCount) ≤
       time i - θ₀ / (A i).flow.scalar (time i) (x i).val)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -830,7 +830,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
 
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})

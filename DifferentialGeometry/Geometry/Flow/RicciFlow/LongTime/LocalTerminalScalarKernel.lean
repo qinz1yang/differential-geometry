@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 theorem RetainedCoreHistory.slice_scalar_bound_localDeriv
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧
@@ -122,7 +122,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv
 theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
     (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ)
     (hκ : 0 < κ) (Cder Cgrad : ℝ≥0) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A) (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ 0 < ζ₀ ∧ 0 < Bw ∧
     ∀ (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) {p : CutoffParameters} (T₀ : ℝ)
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →

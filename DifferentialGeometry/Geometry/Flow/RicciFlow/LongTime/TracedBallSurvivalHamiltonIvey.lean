@@ -22,7 +22,7 @@ namespace ObservedHistory
 
 theorem survives_of_traced_ball (H : ObservedHistory.{u})
     (s : Icc (0 : ℝ) H.horizon) (y : (H.stageAt s).Carrier) {ρ θ K r ℓ aP : ℝ}
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
     (hpinJ : ∀ (k : Fin (H.eventCount + 1)) (τ : ℝ), τ ∈ H.stageDomain k → (s : ℝ) - θ ≤ τ →
       τ ≤ s → ∀ q : (H.stage k).Carrier,
@@ -179,7 +179,7 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
 
 theorem scalar_le_of_twoStep_survival (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) (y : (H.stageAt σ).Carrier) {ρ θ K r ℓ₁ ℓ₂ aP : ℝ}
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ a : ℝ, 1 ≤ a → ∀ R ν : ℝ, (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R)
     (hpinJ : ∀ (k : Fin (H.eventCount + 1)) (τ : ℝ), τ ∈ H.stageDomain k → (σ : ℝ) - θ ≤ τ →
       τ ≤ σ → ∀ q : (H.stage k).Carrier,

@@ -29,7 +29,7 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     ((H n).time (Fin.last (H n).eventCount)) (s n)}
   {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
   (hε : 0 < ε) (hεcone : ε ≤ coneAccuracy)
-  (hκ : 0 < κ) (hphi : Perelman.AdmissiblePinchingFunction phi) (hθ : 0 < θ)
+  (hκ : 0 < κ) (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hθ : 0 < θ)
   (hCs : 1 ≤ Cs) (hCt : 0 < Ctime)
   (hH : ∀ n, (H n).InCutoffClass (P₀ := P₀) g₀ B (p₀ n) (δb n) (ρb n))
   (hG : ∀ n, (H n).IsContinuationSlab B (Fin.last (H n).eventCount) (G n))

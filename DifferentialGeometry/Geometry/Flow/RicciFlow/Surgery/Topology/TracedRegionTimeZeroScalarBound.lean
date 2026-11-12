@@ -126,7 +126,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
         Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x

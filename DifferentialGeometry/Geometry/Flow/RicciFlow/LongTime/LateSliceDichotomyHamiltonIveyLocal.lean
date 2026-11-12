@@ -100,7 +100,7 @@ end ObservedHistory
 
 theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivative
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -406,7 +406,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivativ
 
 theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_local_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
     (hη₃ : 0 < η₃) (hLc : 0 < Lc)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
@@ -591,7 +591,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_loc
 
 theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_local_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
@@ -1016,7 +1016,7 @@ theorem ObservedHistory.uniform_volume_control_of_no_canonical_time_control {eps
 
 theorem ObservedHistory.hbcadC_of_hclosC_local
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime' : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}

@@ -71,7 +71,7 @@ theorem
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
     (hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop,
       β ≤ (A i).flow.scalar (time i) (x i).val * (time i - a i))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -306,7 +306,7 @@ theorem
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
     (hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop,
       β ≤ (A i).flow.scalar (time i) (x i).val * (time i - a i))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -486,7 +486,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_trace_chains_ag
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
     (hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop,
       β ≤ (A i).flow.scalar (time i) (x i).val * (time i - a i))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative
@@ -720,7 +720,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_age
       (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
         ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
       (x i) Rad, y.val ∈ U i)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (hpinchFinal : ∀ i, Perelman.PhiAlmostNonnegative

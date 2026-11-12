@@ -45,7 +45,7 @@ theorem exists_parabolic_seed_of_traced_family {w : ℝ} (hw : 0 < w) :
         (r0 K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         (∀ v : Icc (0 : ℝ) H.horizon, v ≤ top → ∀ x,
           curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)

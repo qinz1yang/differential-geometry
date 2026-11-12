@@ -25,7 +25,7 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
     ∃ eta etaC : ℝ, 0 < eta ∧ 0 < etaC ∧
     ∀ {κ ε ε₁ C1 C2 qcan εc a : ℝ} {Ctime Cgrad : ℝ≥0}
       {phi : ℝ → ℝ}, 0 < κ → 0 < qcan → 0 < ε → ε ≤ etaC → 0 < εc → εc < 1 / 2 → 0 < a →
-      Perelman.AdmissiblePinchingFunction phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∀ (H : ℕ → RetainedCoreHistory.{u})
       (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon),
       (∀ n, (H n).EventSlabsDerivative Ctime qcan (Fin.last (H n).eventCount)) →

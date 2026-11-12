@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem KdataRescaleT :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∀ (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
       (Ctime₀ : ℝ≥0) (Q T₀ tK : ℕ → ℝ) (p pF : ℕ → CutoffParameters)
       (recordsK : ∀ n (i : Fin (Ko n).eventCount), T₀ n ≤ (Ko n).time i.succ →

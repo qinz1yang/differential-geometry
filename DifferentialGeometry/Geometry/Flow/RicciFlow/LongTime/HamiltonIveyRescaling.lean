@@ -58,7 +58,7 @@ theorem eventually_threshold_le {T₁ B : ℝ} (hT₁ : T₁ < 1)
     (a := 1) hT₁ (Filter.Eventually.of_forall hσ) hRtop (Filter.Eventually.of_forall hT₀)
 
 theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
     ∀ (H : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
       (pF : ℕ → CutoffParameters)
       (_recordsF : ∀ n i, GeometricCutoffRecord (H n).toHistory i (pF n)) (a₀ : ℕ → ℝ),
@@ -92,7 +92,7 @@ theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
     (fun n x => (H n).rescale_initial_hamilton_ivey (hc n) 0 (ha₀ n) (hHI n) x)
 
 theorem hpinch_rescaled_const {T₁ : ℝ} (hT₁ : 0 < T₁) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
     ∀ (H : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ n, 0 < c n)
       (pF : ℕ → CutoffParameters)
       (_recordsF : ∀ n i, GeometricCutoffRecord (H n).toHistory i (pF n)) (a₀ : ℕ → ℝ),

@@ -60,7 +60,7 @@ theorem ScalarBackwardTimeGuard.mono {M : Type*} {Rt : M → ℝ} {q Ct t v v' :
 
 def ShortSLTGuarded (θ : ℝ) : Prop :=
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
-    Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A → ∀ Cq : ℝ,
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
@@ -193,7 +193,7 @@ def GuardedChainTracesLeaf : Prop :=
         (((records i hi).static b).witness.cap z))
     (_ : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan Dcap Dstar θ : ℝ} {phi : ℝ → ℝ}
-    (_ : Perelman.AdmissiblePinchingFunction phi) (a : ℝ) (_ : T₀ ≤ a)
+    (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (a : ℝ) (_ : T₀ ≤ a)
     (_ : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
     (_ : Perelman.PhiAlmostNonnegative G.flow
@@ -296,7 +296,7 @@ def NormalizedTerminalScalarBound : Prop :=
         ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
       (x i) Rad, y.val ∈ U i)
     (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
-    {Phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (_ : ∀ i, Perelman.PhiAlmostNonnegative
@@ -437,7 +437,7 @@ theorem false_of_terminal_counterexamples_guarded
     (heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
     (Bw : ℕ → ℝ) (hBwθ : ∀ n, θ ≤ Bw n)
     (H : ℕ → RetainedCoreHistory.{u})

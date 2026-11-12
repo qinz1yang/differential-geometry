@@ -29,7 +29,7 @@ def NotKKernelT : Prop :=
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
       {Q T₀ tK : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -244,7 +244,7 @@ def NotKKernelDecT : Prop :=
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
       {Q T₀ tK : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -447,7 +447,7 @@ def KernelT : Prop :=
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
@@ -709,7 +709,7 @@ def KernelDecT : Prop :=
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →

@@ -48,7 +48,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
     (Bw : ℕ → ℝ) (hBw1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ Bw n) (hBwθ : ∀ n, θ ≤ Bw n)
     (H : ℕ → RetainedCoreHistory.{u})
@@ -353,7 +353,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
 theorem
     RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_window
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad Bw : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧

@@ -24,7 +24,7 @@ universe u
 
 theorem tower_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (m : ℕ) (v : Icc (0 : ℝ) (F.tower.history m).toHistory.horizon), ∀ x,
         curvatureOperatorLowerBoundAt
           ((F.tower.history m).toHistory.stageMetric

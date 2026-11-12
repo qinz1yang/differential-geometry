@@ -68,7 +68,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_limit_compactness :
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -126,7 +126,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_limit_compactness :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i))) →
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) → (htj : ∀ n, t n < (K n).time (j n).succ) →
       {Q T₀ : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
@@ -446,7 +446,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_limit_compactness :
 
 theorem false_of_closed_event_slab_no_cap_window_of_scalar_bound_and_limit_compactness
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
+      (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
       ∃ Q Λ Dcap Rrad ζ₀ Rad Bw c : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
       Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧ 0 < c ∧
@@ -545,7 +545,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_scalar_bound_and_limit_compa
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -603,7 +603,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_scalar_bound_and_limit_compa
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i))) →
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) → (htj : ∀ n, t n < (K n).time (j n).succ) →
       {Q T₀ : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
@@ -832,7 +832,7 @@ theorem false_of_closed_event_slab_no_cap_window_of_scalar_bound_and_limit_compa
 
 theorem false_of_event_interior_no_cap_window_of_kappa_only_and_limit_compactness
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
+      (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
       ∃ Q Λ Dcap Rrad ζ₀ Rad Bw c : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
       Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧ 0 < c ∧
@@ -931,7 +931,7 @@ theorem false_of_event_interior_no_cap_window_of_kappa_only_and_limit_compactnes
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -989,7 +989,7 @@ theorem false_of_event_interior_no_cap_window_of_kappa_only_and_limit_compactnes
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i))) →
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
       {Q T₀ : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
@@ -1310,7 +1310,7 @@ theorem false_of_event_interior_no_cap_window_of_kappa_only_and_limit_compactnes
 
 theorem not_hasSpatialCanonicalTimeControl_of_coarseConstants
     (hWBloc : ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
+      (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
       ∃ Q Λ Dcap Rrad ζ₀ Rad Bw c : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
       Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧ 0 < c ∧
@@ -1383,7 +1383,7 @@ theorem not_hasSpatialCanonicalTimeControl_of_coarseConstants
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, LongTime.p6CoarseC.{u} ε ≤ C1' → LongTime.p6CoarseC.{u} ε ≤ C2' →
       (LongTime.p6CoarseC.{u} ε).toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
       {Q T₀ : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →

@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_uniform_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
@@ -168,7 +168,7 @@ theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_unif
 
 theorem ObservedHistory.bounded_curvature_at_distance_late_hamilton_ivey_of_eventual_slice_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}

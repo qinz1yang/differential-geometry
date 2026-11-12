@@ -238,7 +238,7 @@ theorem forall_scalar_ceil_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥
 
 theorem exists_strictMono_forall_depthExtendable_of_scalarCeiling
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

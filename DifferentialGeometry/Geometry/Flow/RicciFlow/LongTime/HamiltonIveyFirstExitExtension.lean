@@ -213,7 +213,7 @@ theorem hceilQ_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : �
 
 theorem exists_subseq_forall_depthExtendable_of_firstExit
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -417,7 +417,7 @@ end ObservedHistory
 open ObservedHistory in
 theorem depthExtendable_add_of_crossing_hamiltonIvey
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -696,7 +696,7 @@ namespace ObservedHistory
 theorem exists_subseq_forall_depthExtendable_of_no_cap_window
     {Ctime : ℝ≥0}
     {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t T₀ : ℕ → ℝ}
     {p pF : ℕ → CutoffParameters}
     {δb : ℕ → ℝ}
@@ -914,7 +914,7 @@ theorem exists_subseq_forall_depthExtendable_of_no_cap_window
 
 theorem exists_controlled_ball_radius
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {D θcap qcan T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -1136,7 +1136,7 @@ theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_full_uniform :
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -1195,7 +1195,7 @@ theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_full_uniform :
       (H (ψ i)).HasSpatialCanonicalTimeControl ε C C C.toNNReal (t (ψ i)) (y (ψ i))) →
     ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
-      (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) → (htj : ∀ n, t n < (K n).time (j n).succ) →
       {D θcap qcan T₀ : ℕ → ℝ} → {p pF : ℕ → CutoffParameters} → {δb : ℕ → ℝ} →
@@ -1276,7 +1276,7 @@ theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_full_uniform :
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) r'') →
-      {Phi : ℝ → ℝ} → (hPhi : Perelman.AdmissiblePinchingFunction Phi) →
+      {Phi : ℝ → ℝ} → (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) →
       (hpinchK : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),

@@ -40,7 +40,7 @@ theorem traced_region_and_depth_extendable_of_center_scalar {K : ℕ → Retaine
     (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
     (hδFK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
       (pF n).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Q a₀K : ℕ → ℝ}
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Q a₀K : ℕ → ℝ}
     (hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
       -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x)
     (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤

@@ -106,7 +106,7 @@ theorem exists_params (Q : ℕ → ℝ) :
     fun _ => le_rfl, fun _ => le_rfl⟩
 
 theorem exists_phi_eventSlabsPinched (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       ∀ (H : RetainedCoreHistory.{u}), Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
       ∀ (p : CutoffParameters), (∀ i, GeometricCutoffRecord H.toHistory i p) →
       H.EventSlabsPinched phi := by
@@ -124,7 +124,7 @@ theorem exists_Kdata {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (hcanon : ∀ n, (K n).hasCanonicalCutoffRecords (p₀ n) (δb n) (ρb n))
     (hΛδ : ∀ n, (p₀ n).recenterConstant * δb n ≤ 1 / 2)
     (hρ : ∀ n : ℕ, 0 < ρb n ∧ ((n : ℝ) + 1) * qcan n * (2 * ρb n ^ 2) ≤ 1) :
-    ∃ (phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction phi) (p : ℕ → CutoffParameters)
+    ∃ (phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (p : ℕ → CutoffParameters)
       (recordsK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (p n)),
       (∀ n, Nonempty (InitialIdentification P₀ g₀ ((K n).prefixAt (j n).castSucc).toHistory)) ∧
       (∀ n, (K n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (recordsK n)) ∧

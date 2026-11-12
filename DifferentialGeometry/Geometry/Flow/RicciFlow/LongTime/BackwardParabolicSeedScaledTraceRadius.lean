@@ -99,7 +99,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
         (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         (∀ v : Icc (0 : ℝ) H.horizon, v ≤ top → ∀ x,
           curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)
@@ -124,7 +124,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
           ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4))
-    (hpinchS : ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    (hpinchS : ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop s →
         ∀ x, curvatureOperatorLowerBoundAt (s.history.stageMetric (s.history.activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt (s.history.stageMetric (s.history.activeStage v) v) x)

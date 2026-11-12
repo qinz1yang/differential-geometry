@@ -183,7 +183,7 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan Dcap Dstar θ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (a : ℝ) (hTa : T₀ ≤ a)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (a : ℝ) (hTa : T₀ ≤ a)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
     (hpinchG : Perelman.PhiAlmostNonnegative G.flow
@@ -310,7 +310,7 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
         ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
       (x i) Rad, y.val ∈ U i)
     (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
-    {Phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (_ : ∀ i, Perelman.PhiAlmostNonnegative
@@ -366,7 +366,7 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
     {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
     (Bw : ℕ → ℝ) (hBw1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ Bw n) (hBwθ : ∀ n, θ ≤ Bw n)
     (H : ℕ → RetainedCoreHistory.{u})
@@ -751,7 +751,7 @@ theorem hWBloc_of_hTPloc
         ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
       (x i) Rad, y.val ∈ U i)
     (_ : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val) atTop atTop)
-    {Phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (_ : ∀ i, Perelman.PhiAlmostNonnegative
@@ -806,7 +806,7 @@ theorem hWBloc_of_hTPloc
             (A i).flow.scalar (time i) (x i).val ≤ B)
     :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
-      (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
+      (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ (A : ℝ), 0 < A →
       ∀ (Cq θ : ℝ), 0 < θ →
       ∃ Q Λ Dcap Rrad ζ₀ Rad Bw c : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
       Dcap ≤ Rrad ∧ 0 < ζ₀ ∧ 0 < Bw ∧ 0 < c ∧

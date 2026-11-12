@@ -33,7 +33,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
     ∃ Cbirth : ℝ, 1 ≤ Cbirth ∧
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
       (κ ρ C1s C2s : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ) (Q : ℝ),
-      0 < κ → 0 < ρ → Perelman.AdmissiblePinchingFunction phi → 1 ≤ Q →
+      0 < κ → 0 < ρ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → 1 ≤ Q →
     ∃ (Qbirth δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       Q ≤ Qbirth ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
     ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),

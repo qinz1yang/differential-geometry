@@ -300,7 +300,7 @@ section TopLocal
 theorem hlocal_of_pickedBall_top_no {β : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     {ε : ℝ} (hε : ε ≤ coneAccuracy) {κ C1 C2 Cq : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {qthr ρnc : ℕ → ℝ}
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {qthr ρnc : ℕ → ℝ}
     (hpinch : ∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsPinched phi ∧
       Perelman.PhiAlmostNonnegative ((K n).toHistory.event (j n)).incoming.flow
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ)) phi)
@@ -342,7 +342,7 @@ theorem hlocal_of_pickedBall_top_no {β : ℝ} {K : ℕ → RetainedCoreHistory.
             (Iic v) v| ≤
           Ctime * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2) :
     ∃ ε' : ℝ, ε' ≤ coneAccuracy ∧ ∃ κ' C1' C2' : ℝ, 0 < κ' ∧
-      ∃ (Ctime' Cgrad' : ℝ≥0) (phi' : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi' ∧
+      ∃ (Ctime' Cgrad' : ℝ≥0) (phi' : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi' ∧
       ∃ Cq' : ℝ, ∀ Λ Rad : ℝ, 1 ≤ Λ → ∀ᶠ n in atTop,
       ∃ q ρ : ℝ, 0 < q ∧
         q ≤ Cq' * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ∧
@@ -446,7 +446,7 @@ theorem topAnchorInputs_of_pickedBall_of_derivative_bound {β : ℝ} (hβ : β �
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsPinched phi ∧
       Perelman.PhiAlmostNonnegative ((K n).toHistory.event (j n)).incoming.flow
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ)) phi)
@@ -534,7 +534,7 @@ theorem topAnchorInputs_of_hgood_local_no {β : ℝ} (hβ0 : 0 < β) (hβ : β �
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsPinched phi ∧
       Perelman.PhiAlmostNonnegative ((K n).toHistory.event (j n)).incoming.flow
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ)) phi)
@@ -631,7 +631,7 @@ section LocalChain
 
 theorem hdistW_eventSlab_of_hgood_local_no :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
-      (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
       (hjt : ∀ n, (K n).time (j n).castSucc < t n) → (htj : ∀ n, t n < (K n).time (j n).succ) →
       {D θcap qcan T₀ : ℕ → ℝ} → {p : ℕ → CutoffParameters} → {δb : ℕ → ℝ} →

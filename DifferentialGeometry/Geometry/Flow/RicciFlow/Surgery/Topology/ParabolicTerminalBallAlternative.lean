@@ -21,7 +21,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) (hθsmall : θ ≤ 1 / 4) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -111,7 +111,7 @@ theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
     exact Or.inr ⟨y, hy, j, hf, hl, A, b, z, hrest⟩
 
 theorem exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm_bound
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) (hθsmall : θ ≤ 1 / 4) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -231,7 +231,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
     (hR₁ : 0 < R₁) (hRmargin : R₁ + 1 < D)
     (hreserve : 2 * StandardCap.transitionEnd + 4 < R₁ / 2) :
     ∃ C₀ η ε₀ δ₀ κ : ℝ, 0 < C₀ ∧ 0 < κ ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-    ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     ∀ (θ : ℝ) (hθ : 0 < θ), θ ≤ 1 / 4 → 4 * θ ≤ η →
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

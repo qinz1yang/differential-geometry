@@ -245,7 +245,7 @@ theorem capWindowContinuation_of_slab_interior (P₀ : OrientedThreeStage.{u}) (
     ∃ (C1₀ C2₀ τ₀ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 1 ≤ C1₀ ∧ 1 ≤ C2₀ ∧ 0 < τ₀ ∧
     ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0),
       C1₀ ≤ C1 → C2₀ ≤ C2 → τ₀ ≤ τmin → Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
-    ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ Dcap θcap : ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi →
+    ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ Dcap θcap : ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
       0 < θ → 0 < Dcap → θcap < 1 →
     ∃ (Rcap q₀ : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧ 0 < q₀ ∧
     ∀ qcan : ℝ, q₀ ≤ qcan →

@@ -92,7 +92,7 @@ def canonicalCutoffFourfoldGapCondition
     GeometricCutoffRecord (K n).toHistory i (p n))
       (a₀ : ℕ → ℝ),
       Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-      (Perelman.AdmissiblePinchingFunction phi) ∧
+      (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
       (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
     -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -357,7 +357,7 @@ def canonicalCutoffFourfoldWeakGapCondition
     GeometricCutoffRecord (K n).toHistory i (p n))
       (a₀ : ℕ → ℝ),
       Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-      (Perelman.AdmissiblePinchingFunction phi) ∧
+      (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
       (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
     -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -608,7 +608,7 @@ def canonicalCutoffEightfoldGapConditionWithSpatialCeilings
       GeometricCutoffRecord (K n).toHistory i (p n))
         (a₀ : ℕ → ℝ),
         Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-        (Perelman.AdmissiblePinchingFunction phi) ∧
+        (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
         (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
         (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -873,7 +873,7 @@ def canonicalCutoffFourfoldCoarseWeakGapCondition
     GeometricCutoffRecord (K n).toHistory i (p n))
       (a₀ : ℕ → ℝ),
       Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-      (Perelman.AdmissiblePinchingFunction phi) ∧
+      (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
       (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
     -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
       (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧

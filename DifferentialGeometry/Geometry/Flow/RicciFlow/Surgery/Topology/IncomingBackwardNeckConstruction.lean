@@ -505,9 +505,9 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
         q (i + offset n) < (S n i).scalar t x →
         |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
           C * (S n i).scalar t x ^ 2)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, ∀ᶠ i in atTop, Perelman.PhiAlmostNonnegative (S n i)
-      (Icc (-2 : ℝ) 0) (Perelman.rescalePinchingFunction (N (i + offset n)).scale phi)) :
+      (Icc (-2 : ℝ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (N (i + offset n)).scale phi)) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ᶠ i in atTop,
       ∃ B : IncomingBackwardNeck (H (rho i)) (event (rho i)) (N (rho i))
           (Real.sqrt (N (rho i)).scale⁻¹),

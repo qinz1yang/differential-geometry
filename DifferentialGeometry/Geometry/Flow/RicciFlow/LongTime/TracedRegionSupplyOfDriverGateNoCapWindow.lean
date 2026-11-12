@@ -184,7 +184,7 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
     (fun n => ⟨pF, ⟨records n⟩⟩)
   let phi : ℝ → ℝ := Classical.choose hpin0
   have hpin := Classical.choose_spec hpin0
-  have hphi : Perelman.AdmissiblePinchingFunction phi := hpin.1
+  have hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi := hpin.1
   have hpinK := hpin.2.1
   have hslot0 := exists_cutoffSlot_of_engine F hC20 q hanti hδq recQ hrecent hfine hTD hphi hpinK
     hnotC

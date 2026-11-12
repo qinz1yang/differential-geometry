@@ -194,7 +194,7 @@ theorem exists_historical_pullback_solution_from_incoming_slab_with_scalar_bound
       (∀ v ∈ Ioo (-θ) 0, ∀ x : neckBuffer δ, q / N.scale < S.scalar v x →
         |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) ∧
       Perelman.PhiAlmostNonnegative S (Icc (-θ) 0)
-        (Perelman.rescalePinchingFunction N.scale phi) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction N.scale phi) := by
   obtain ⟨F, hF, gflow, S, hmap, hS, hzero, hmetric, hslabs, hlast⟩ :=
     H.exists_historical_pullback_solution_from_incoming_slab first last hle G L hinit
       N K htrace hinside hθ hstart

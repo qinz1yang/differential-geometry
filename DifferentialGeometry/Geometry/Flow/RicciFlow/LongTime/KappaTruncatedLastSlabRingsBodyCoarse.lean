@@ -27,7 +27,7 @@ namespace ObservedHistory
 
 def lastSlabRingsCoarseBody {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} : Prop :=
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →

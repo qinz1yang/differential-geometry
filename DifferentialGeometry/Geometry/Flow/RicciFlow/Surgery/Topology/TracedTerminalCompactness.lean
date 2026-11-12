@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
     (hθ : 0 < θ) (htime : 6 * C * (A * θ) ≤ 1) :
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
@@ -98,7 +98,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_backward_traces
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
@@ -157,7 +157,7 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
 
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
@@ -254,7 +254,7 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces
     X hrho hcompact hjets hvolX
 
 theorem exists_normalized_terminal_pointed_convergence_of_backward_traces_and_volume_tests
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
@@ -365,7 +365,7 @@ theorem exists_normalized_terminal_pointed_convergence_of_backward_traces_and_vo
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hbase, hM, hradial, hcompactP, hcapture, hbounds⟩
 
 theorem exists_normalized_terminal_pointed_convergence_at_scalar_escape_radius
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)
@@ -516,7 +516,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_tested_backward_traces
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -656,7 +656,7 @@ private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_
     (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ (htested n)
 
 theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_tested_backward_traces
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab ((H n).time (Fin.last (H n).eventCount)) (s n))
@@ -1192,7 +1192,7 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
-      ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+      ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
       (∀ i, Perelman.PhiAlmostNonnegative (G i).flow (Ico ((H i).time (Fin.last (H i).eventCount)) (time i)) Phi) →
@@ -1561,7 +1561,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
         (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric).inner (F.map i z)
           (mfderiv ThreeModel ThreeModel (F.map i) z v)
           (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P.metric.inner z v v)
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (hderiv : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       ∀ y : ((H n).stage j.castSucc).Carrier,
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
@@ -1938,7 +1938,7 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
     (hradial : ∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho)
     (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
       IsCompact (riemannianClosedBallOf P.metric P.basepoint R))
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (hderiv : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
       ∀ y : ((H n).stage j.castSucc).Carrier,
       ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
@@ -2197,7 +2197,7 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
-      ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+      ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
       (∀ i, Perelman.PhiAlmostNonnegative (G i).flow (Ico ((H i).time (Fin.last (H i).eventCount)) (time i)) Phi) →
@@ -2371,7 +2371,7 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i).val v)|) ∨
         C * (A i).flow.scalar (time i) (x i).val ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i).val) (Iic (time i)) (time i)|) →
-      ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+      ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
       (∀ i, Perelman.PhiAlmostNonnegative (G i).flow (Ico ((H i).time (Fin.last (H i).eventCount)) (time i)) Phi) →

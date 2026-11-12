@@ -225,7 +225,7 @@ theorem b12_of_escape_limit
     (hhigh : Tendsto (fun n => metricScalarAt
       ((A (f n)).endpointTerminalLimitMetric (P (f n))).metric (z n) /
         (A (f n)).flow.scalar (s (f n)) (x (f n)).val) atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ i, Perelman.PhiAlmostNonnegative
       ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow (Ico (a i) (s i)) Phi)
     (hQlim : Tendsto (fun n => (A (f n)).flow.scalar (s (f n)) (x (f n)).val) atTop atTop) :

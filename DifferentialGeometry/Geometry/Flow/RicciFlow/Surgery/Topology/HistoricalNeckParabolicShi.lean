@@ -20,7 +20,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
 theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 : ℝ, 0 < Q0 ∧
       ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount}
         {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc},
@@ -88,14 +88,14 @@ theorem exists_parabolic_historical_footprint_curvature_derivative_bounds
                   Real.sqrt (8 * Real.sqrt 3) /
                     (4 * Real.exp (9 * (8 * Real.sqrt 3) * (θ / 4)))) *
                   (8 * Real.sqrt 3) / Real.sqrt (θ / 4) ^ m := by
-  obtain ⟨Q0,hQ0,hQbound⟩ := Perelman.exists_forall_rescalePinchingFunction_le
+  obtain ⟨Q0,hQ0,hQbound⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le
     (B := 4) hPhi (by norm_num : (0 : ℝ) < 1 / 2)
   refine ⟨Q0,hQ0,?_⟩
   intro H i first hle δ₀ δ eps k N hQlarge hδ hδ1 hprecision hsmall hk a ha hpublic hfit
     q C hq hqQ hbound hpinch htrace θ hθ hc htime
   have hpinch4 := hQbound N.scale hQlarge 4 ⟨by norm_num,le_rfl⟩
   have hpinch0 := hQbound N.scale hQlarge 0 ⟨le_rfl,by norm_num⟩
-  simp only [Perelman.rescalePinchingFunction, mul_zero, inv_mul_eq_div] at hpinch4 hpinch0
+  simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_zero, inv_mul_eq_div] at hpinch4 hpinch0
   rw [div_le_iff₀ N.scale_pos] at hpinch4 hpinch0
   have hp : Phi (4*N.scale) + Phi 0 ≤ N.scale := by
     rw [mul_comm N.scale 4] at hpinch4

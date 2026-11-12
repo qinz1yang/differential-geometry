@@ -63,7 +63,7 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
         (E i).incoming.flow.scalar t y →
       |derivWithin (fun v => (E i).incoming.flow.scalar v y) (Iic t) t| ≤ Ctime *
           (E i).incoming.flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -165,7 +165,7 @@ private theorem selected_neck_append_backwardDeep_uniform_C12X
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ a : ℝ, 0 < a →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ ηstar : ℝ, ∃ mstar : ℕ, ∃ Λ : ℝ,
       0 < ηstar ∧ ηstar ≤ δ ∧ k ≤ mstar ∧ 0 < Λ ∧
     ∀ q₀ : ℝ, 0 < q₀ →
@@ -287,7 +287,7 @@ theorem exists_threshold_uniform_selected_neck_append_backwardDeep
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ a : ℝ, 0 < a →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (ηstar : ℝ) (mstar : ℕ) (Λ : ℝ)
       (hηδ : ηstar ≤ δ) (hkm : k ≤ mstar),
       0 < ηstar ∧ 0 < Λ ∧

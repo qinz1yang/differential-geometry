@@ -20,7 +20,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
 theorem exists_parabolic_historical_footprint_injectivity
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 η : ℝ, 0 < Q0 ∧ 0 < η ∧
       ∀ {H : ObservedHistory.{u}} {i : Fin H.eventCount}
         {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc},

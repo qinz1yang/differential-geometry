@@ -196,7 +196,7 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     qPhysical i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -245,7 +245,7 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
           |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
             C * (S n i).scalar t x ^ 2) ∧
       (∀ n, ∀ᶠ i in atTop, Perelman.PhiAlmostNonnegative (S n i)
-        (Icc (-2 : ℝ) 0) (Perelman.rescalePinchingFunction (N (i + offset n)).scale phi)) := by
+        (Icc (-2 : ℝ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (N (i + offset n)).scale phi)) := by
   classical
   obtain ⟨tail, rfl⟩ : ∃ tail : ℕ → ℕ, offset = fun n => Nat.casesOn n 0 tail := by
     refine ⟨fun n => offset (n + 1), funext ?_⟩
@@ -508,7 +508,7 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     q < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)

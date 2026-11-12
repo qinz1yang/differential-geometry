@@ -29,7 +29,7 @@ theorem derivativeBoundBefore_const_mono {P : OrientedThreeStage.{u}} {a s : ℝ
 
 theorem hanchor0_body {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone : ε ≤ coneAccuracy)
     (hC20 : 0 ≤ C2') (hCt : Ctime ≤ Ctime')
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     (hjt : ∀ n, (K n).time (j n).castSucc < t n) (htj : ∀ n, t n < (K n).time (j n).succ)
     {Q T₀ tK : ℕ → ℝ} {p pF : ℕ → CutoffParameters}

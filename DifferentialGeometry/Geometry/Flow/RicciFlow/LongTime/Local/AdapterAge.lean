@@ -105,6 +105,6 @@ theorem AdmissiblePinchingFunction.two_mul_add {Phi : ℝ → ℝ}
           rw [mul_div_assoc]
         rw [heq]
         simpa using hPhi.quotientTendsto.const_mul 2 }
-  exact DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const h2 (by have := hPhi.pos 0; positivity)
+  exact DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const h2 (by have := hPhi.pos 0; positivity)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

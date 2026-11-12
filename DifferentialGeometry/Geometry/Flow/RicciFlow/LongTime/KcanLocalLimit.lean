@@ -74,7 +74,7 @@ theorem exists_pointed_convergence_at_scalar_escape_kcan
         riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
           (zero_lt_one.trans_le (hQ i)) (L i).metric) (x i) y < ENNReal.ofReal R →
         metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-    ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
@@ -296,7 +296,7 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan
         riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
           (zero_lt_one.trans_le (hQ i)) (L i).metric) (x i) y < ENNReal.ofReal R →
         metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-    ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) Phi) →
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
@@ -529,7 +529,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan
     (x : ∀ n, ((A n).restrictIncoming le_rfl (A n).lt le_rfl).terminalRegularOpen)
     (Q : ℕ → ℝ) (hQ : ∀ n, 1 ≤ Q n) (hqQ : ∀ n, q n ≤ Q n)
     (hQlim : Tendsto Q atTop atTop)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n j, Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
       (Ico ((H n).time j.castSucc) ((H n).time j.succ)) Phi)
     (hpinchFinal : ∀ n, Perelman.PhiAlmostNonnegative
@@ -704,7 +704,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan
       ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
-      (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
     ObservedHistory.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback
       (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
       (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
@@ -717,7 +717,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan
   have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
       curvatureOperatorLowerBoundAt ((S j).base.metric t) z
         (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
-        (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi
           (metricScalarAt ((S j).base.metric t) z)) := by
     intro t ht
     exact Eventually.of_forall fun j z => hpa j t ⟨by linarith only [ht.1, hθ], ht.2⟩ z

@@ -23,7 +23,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x (r / Real.sqrt Q)))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t y →
@@ -121,7 +121,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace
       (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q)))
     (hball : riemannianBallOf L.metric
       (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q) ⊆ interior K)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t y →

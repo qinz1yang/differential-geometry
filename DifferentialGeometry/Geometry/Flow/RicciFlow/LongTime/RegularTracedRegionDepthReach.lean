@@ -64,7 +64,7 @@ theorem depth_reach_R {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
         (x0 : (H.stageAt top).Carrier) (r0 τ : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         (∀ v : Icc (0 : ℝ) H.horizon, v ≤ top → ∀ x,
           curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)
@@ -76,7 +76,7 @@ theorem depth_reach_R {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
           ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4)) :
     ∀ (H : ObservedHistory.{u}) (E : Set ℝ) (Phi : ℝ → ℝ) (u : Icc (0 : ℝ) H.horizon),
-      Perelman.AdmissiblePinchingFunction Phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ v : Icc (0 : ℝ) H.horizon, v ≤ u → ∀ x,
         curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
           (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)

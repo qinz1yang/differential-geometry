@@ -22,7 +22,7 @@ variable (H : RetainedCoreHistory.{u})
 
 theorem rm_norm_sq_le_of_backward_point_trace_of_scalar_derivative_bounds
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,

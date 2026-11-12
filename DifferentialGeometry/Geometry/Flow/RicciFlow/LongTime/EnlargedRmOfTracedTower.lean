@@ -24,7 +24,7 @@ universe u
 theorem pinching_prefix
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) (sliceTowerHistory s).horizon,
         (v : ℝ) ≤ s.time → ∀ x,
         curvatureOperatorLowerBoundAt
@@ -55,7 +55,7 @@ variable (hKL82 : ∀ w : ℝ, 0 < w → ∃ τ₀ K₀ : ℝ, 0 < τ₀ ∧ τ�
         (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
           (H.activeStage_mono hat) x0) {Phi : ℝ → ℝ},
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         (∀ v : Icc (0 : ℝ) H.horizon, v ≤ top → ∀ x,
           curvatureOperatorLowerBoundAt (H.stageMetric (H.activeStage v) v) x
             (metricAlgebraicCurvatureTensorAt (H.stageMetric (H.activeStage v) v) x)

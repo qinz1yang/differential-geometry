@@ -554,7 +554,7 @@ theorem exists_twoLevelCanonicalLateTimeCore_of_crossingEstimates (P : OrientedT
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -818,7 +818,7 @@ theorem exists_twoLevelCanonicalLateTimeCore_of_crossingEstimates (P : OrientedT
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -1090,7 +1090,7 @@ theorem exists_twoLevelCanonicalLateTimeCore_of_crossingEstimates (P : OrientedT
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.firstStandardAdditionalCeiling.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.secondStandardAdditionalCeiling.{u} Γ →
       Ctime = LongTime.p6Ctime.{u} Γ →
-      ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+      ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
         (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let Kh : ℕ → ObservedHistory.{u} := fun k =>
             ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory

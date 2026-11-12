@@ -27,7 +27,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_on_region
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab

@@ -105,7 +105,7 @@ def PointedTerminalCompactness : Prop :=
         riemannianEDistOf (scaleMetric ((A i).flow.scalar (time i) (x i).val)
           (zero_lt_one.trans_le (hQ i)) (L i).metric) (x i) y < ENNReal.ofReal R →
         metricScalarAt (L i).metric y / (A i).flow.scalar (time i) (x i).val ≤ B) →
-    ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi) →
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
@@ -200,7 +200,7 @@ def TerminalConeExclusion : Prop :=
       (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
         ((A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))).metric)
       (x i) Rad, y.val ∈ U i)
-    {Phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (_ : ∀ i j, Perelman.PhiAlmostNonnegative ((H i).toHistory.event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ) ∩ Ici (a i)) Phi)
     (_ : ∀ i, Perelman.PhiAlmostNonnegative

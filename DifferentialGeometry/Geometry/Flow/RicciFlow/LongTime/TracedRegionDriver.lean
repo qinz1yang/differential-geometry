@@ -211,7 +211,7 @@ theorem isTracedRegion_at_event_of_driver :
         ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
         ∀ᶠ k in atTop, 2 < (Tn k : ℝ)) →
       ∀ {Cst : ℝ≥0} {r₀ w κ : ℝ} {Phi : ℝ → ℝ}, 0 < r₀ → 0 < w → 0 < κ →
-      Perelman.AdmissiblePinchingFunction Phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>

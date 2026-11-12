@@ -615,7 +615,7 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     qPhysical i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -669,7 +669,7 @@ private theorem exists_actual_prospective_rows_on_finite_window :
           |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
             C * (S n i).scalar t x ^ 2) ∧
       (∀ n, ∀ᶠ i in atTop, Perelman.PhiAlmostNonnegative (S n i)
-        (Icc (-T) 0) (Perelman.rescalePinchingFunction (O (i + offset n)).scale phi)) := by
+        (Icc (-T) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (O (i + offset n)).scale phi)) := by
   classical
   have hrow (n j : ℕ) := (H (j + offset n)).exists_historical_pullback_solution_from_incoming_slab_with_scalar_bounds
     (first (j + offset n)) (last (j + offset n)) (hle (j + offset n))
@@ -973,7 +973,7 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     qPhysical i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -1554,7 +1554,7 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     qPhysical i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -2000,7 +2000,7 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
   (hfinal : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     qPhysical i < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -2140,7 +2140,7 @@ private theorem exists_selected_neck_trace_extension
   (_ : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     q0 < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (_ : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -2322,7 +2322,7 @@ private theorem exists_selected_neck_trace_extension_of_growing_source_traces
   (_ : ∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (s i),
     q0 < (J i).flow.scalar t x →
     |derivWithin (fun v => (J i).flow.scalar v x) (Iic t) t| ≤ C * (J i).flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (_ : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (_ : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -2583,7 +2583,7 @@ private theorem exists_selected_neck_traces_at_arbitrary_depth_of_cylindrical_re
           Ctime * ((H i).event j).incoming.flow.scalar t y ^ 2) →
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -2808,7 +2808,7 @@ theorem exists_selected_neck_traces_at_arbitrary_depth
           Ctime * ((H i).event j).incoming.flow.scalar t y ^ 2) →
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -2906,7 +2906,7 @@ theorem exists_prospective_neck_convergence_of_improving_necks
           Ctime * ((H i).event j).incoming.flow.scalar t y ^ 2) →
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -3071,7 +3071,7 @@ private theorem exists_subsequence_selected_neck_append_backward
           Ctime * ((H i).event j).incoming.flow.scalar t y ^ 2) →
     (∀ i y, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (s i), q₀ < (E i).incoming.flow.scalar t y →
       |derivWithin (fun v => (E i).incoming.flow.scalar v y) (Iic t) t| ≤ Ctime * (E i).incoming.flow.scalar t y ^ 2) →
-    ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi →
+    ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) →
@@ -3170,7 +3170,7 @@ private theorem exists_selected_neck_append_backward_threshold
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ (a q₀ : ℝ), 0 < a → 0 < q₀ →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ ηstar : ℝ, ∃ mstar : ℕ, ∃ Qmin : ℝ,
       0 < ηstar ∧ ηstar ≤ δ ∧ k ≤ mstar ∧ 0 < Qmin ∧
     ∀ (H : ObservedHistory.{u}) (s : ℝ) (Qstage : OrientedThreeStage.{u})
@@ -3292,7 +3292,7 @@ theorem exists_uniform_selected_neck_append_backward
     ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
     ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
     ∀ (a q₀ : ℝ), 0 < a → 0 < q₀ →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (ηstar : ℝ) (mstar : ℕ) (Qmin : ℝ)
       (hηδ : ηstar ≤ δ) (hkm : k ≤ mstar),
       0 < ηstar ∧ 0 < Qmin ∧

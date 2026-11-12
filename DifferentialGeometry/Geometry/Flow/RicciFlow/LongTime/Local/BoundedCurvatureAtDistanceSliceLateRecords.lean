@@ -31,7 +31,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_l
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hTu : T₀ ≤ (u : ℝ))
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (u : ℝ))
@@ -102,7 +102,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_late
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan Dcap Dstar θ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (a : ℝ) (hTa : T₀ ≤ a)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (a : ℝ) (hTa : T₀ ≤ a)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
     (hpinchG : Perelman.PhiAlmostNonnegative G.flow

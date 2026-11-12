@@ -64,7 +64,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
         ENNReal.ofReal (κ * r'' ^ 3) ≤
           Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
-    ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+    ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
           (D / Real.sqrt (R n)),
@@ -258,7 +258,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hblock k, hpinch ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
       (by positivity) (hθ k)] with n hn hpn q hq x
@@ -302,7 +302,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
       hpt
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   have he2 : Real.exp 1 ^ 2 = Real.exp 2 := by

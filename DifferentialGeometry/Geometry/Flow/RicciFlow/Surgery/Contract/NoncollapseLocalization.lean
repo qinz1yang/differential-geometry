@@ -600,7 +600,7 @@ theorem recenteredSource_inputs_of_isSurgeryNoncollapsingStep
         2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR x u) ∧
       DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (I := I) (M := M) SR
         (Set.Icc (-(B * (Hd + s))) 0)
-        (DifferentialGeometry.RicciFlow.Perelman.rescalePinchingFunction B Phi) ∧
+        (DifferentialGeometry.Analysis.rescalePinchingFunction B Phi) ∧
       DifferentialGeometry.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
         (I := I) SR kappa (Real.sqrt B * rho) :=
   recenteredSource_inputs S' hB hs hwindow hpinch

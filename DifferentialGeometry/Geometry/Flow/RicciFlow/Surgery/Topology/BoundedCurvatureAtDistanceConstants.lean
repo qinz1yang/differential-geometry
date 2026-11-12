@@ -32,7 +32,7 @@ theorem coneAccuracy_pos : 0 < coneAccuracy := by
 
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∀ A : ℝ, 0 < A →
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -148,7 +148,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
 
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})

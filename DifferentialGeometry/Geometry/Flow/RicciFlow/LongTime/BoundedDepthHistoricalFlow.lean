@@ -55,7 +55,7 @@ theorem exists_historical_flow_of_fixed_depth
           (L (phi i)).metric).inner (F.map i z)
           (mfderiv ThreeModel ThreeModel (F.map i) z v)
           (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P.metric.inner z v v)
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (U : ∀ n, Set ((H n).stage (last n)).Carrier) (c : ℕ → ℝ)
     (β : ℝ) (hβ : 0 < β)
     (hQc : ∀ᶠ i in atTop, β ≤ Q (phi i) * (s (phi i) - c (phi i)))

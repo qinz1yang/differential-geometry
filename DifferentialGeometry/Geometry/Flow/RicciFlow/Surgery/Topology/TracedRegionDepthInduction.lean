@@ -75,7 +75,7 @@ private theorem scalar_le_on_ball_extendHorizon_of_final_slab
 
 theorem exists_scalar_le_along_backward_traces_of_slab_window
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})

@@ -181,7 +181,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_wind
     (A : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
     (hQ : 1 ≤ A.flow.scalar T x.val) {Kc lam θ D : ℝ} {Ctime Cgrad : ℝ≥0} {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi) (hlam : 0 ≤ lam) (hθ : 0 < θ)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hlam : 0 ≤ lam) (hθ : 0 < θ)
     (U : Set (H.stage (Fin.last H.eventCount)).Carrier) (a : ℝ) (ha : a < T)
     (htrace : ∀ (N : ℕ) (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ)
       (M τ : ℝ), p 0 = x.val → (∀ k ≤ N, 0 < δ k) →

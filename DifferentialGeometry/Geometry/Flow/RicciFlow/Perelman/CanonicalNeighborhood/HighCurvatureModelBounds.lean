@@ -281,7 +281,7 @@ theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
     (hamiltonIveyPinchingBound_quotient_tendsto hKpos.le)
   have hKexp : 0 < K * Real.exp 3 := mul_pos hKpos (Real.exp_pos 3)
   let Phi : ℝ → ℝ := fun s => Phi0 s + K * Real.exp 3
-  have hPhi : AdmissiblePinchingFunction Phi := DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le
+  have hPhi : AdmissiblePinchingFunction Phi := DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le
   let A : ℝ := 2 / T
   have hA : 0 < A := by dsimp only [A]; exact div_pos (by norm_num) hT
   let Phi' : ℝ → ℝ := rescalePinchingFunction A Phi

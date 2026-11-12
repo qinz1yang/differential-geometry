@@ -170,7 +170,7 @@ theorem hpin_of_initial {K : ℕ → RetainedCoreHistory.{u}} {pF : ℕ → Cuto
       (hHI n)))
 
 theorem hpinch_of_initial {A : ℝ} (hA : 0 < A) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (pF : ℕ → CutoffParameters)
       (_recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) (a₀ T₀ : ℕ → ℝ),
       (∀ n, 0 < a₀ n) → (∀ n, A ≤ a₀ n + T₀ n) →
@@ -201,7 +201,7 @@ theorem hpinch_of_initial {A : ℝ} (hA : 0 < A) :
         (hG n) t ht.1 x)
 
 theorem hpinch_anchor_of_initial {a₀ : ℝ} (ha₀ : 0 < a₀) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (j : ∀ n, Fin (K n).eventCount)
       (pF : ℕ → CutoffParameters)
       (_recordsF : ∀ n i, GeometricCutoffRecord ((K n).prefixAt (j n).castSucc).toHistory i (pF n)),
@@ -239,7 +239,7 @@ theorem hpinch_anchor_of_initial {a₀ : ℝ} (ha₀ : 0 < a₀) :
         (add_pos_of_pos_of_nonneg ha₀ ((K n).toHistory.time_nonneg _)) h0 t ht x)
 
 theorem exists_admissiblePinchingFunction_of_initialMetric_finalSlab {A : ℝ} (hA : 0 < A) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}) (pF : ℕ → CutoffParameters)
       (_recordsF : ∀ n i,
         GeometricCutoffRecord ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory i (pF n))

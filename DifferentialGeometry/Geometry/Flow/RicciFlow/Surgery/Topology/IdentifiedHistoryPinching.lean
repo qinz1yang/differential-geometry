@@ -16,7 +16,7 @@ universe u
 
 theorem exists_pinching_certificates_for_identified_histories
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       ∀ (V : RetainedCoreHistory.{u})
         (_IV : InitialIdentification P g V.toHistory)
         (p : CutoffParameters)

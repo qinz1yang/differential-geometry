@@ -57,7 +57,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_local
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {c : ℝ} {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Rt : (H.stage last).Carrier → ℝ) {cg : ℝ}
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
@@ -113,7 +113,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_local
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x (r / Real.sqrt Q)))
     (U : Set (H.stage last).Carrier)
     (hKU : ∀ y ∈ riemannianClosedBallOf L.metric x (r / Real.sqrt Q), y.val ∈ U)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Rt : (H.stage last).Carrier → ℝ) {cg : ℝ}
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
@@ -162,7 +162,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)))
     (U : Set (H.stage last).Carrier)
     (hKU : ∀ y ∈ riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q), y.val ∈ U)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Rt : (H.stage last).Carrier → ℝ) {cg : ℝ}
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
@@ -212,7 +212,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_local
     (U : Set (H.stage last).Carrier)
     (hKU : ∀ y ∈ riemannianClosedBallOf L.metric x r, y.val ∈ U)
     {c : ℝ} {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Rt : (H.stage last).Carrier → ℝ) {cg : ℝ}
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
@@ -276,7 +276,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_local
     hfinal hpinch hpinchFinal hscalar htrace hc hcs htime hρ hρr hwindow hscale
 
 theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_local
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -384,7 +384,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_l
     (hball : riemannianBallOf L.metric
       (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q) ⊆
         interior K)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (U : Set (H.stage last).Carrier) (hKU : ∀ y ∈ K, y.val ∈ U)
     (Rt : (H.stage last).Carrier → ℝ) {cg : ℝ}
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,

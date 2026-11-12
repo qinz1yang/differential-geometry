@@ -346,7 +346,7 @@ private theorem exists_ancient_pointed_flow_limit_of_isTracedRegion_of_admissibl
         Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -668,7 +668,7 @@ private theorem exists_ancient_pointed_flow_limit_of_isTracedRegion_of_admissibl
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hsurv k] with n hn q hqθ x
     obtain ⟨a, -, ha, f, hf, -, -, -, hp⟩ := hn.2.2.2.2.2
@@ -683,7 +683,7 @@ private theorem exists_ancient_pointed_flow_limit_of_isTracedRegion_of_admissibl
       (hpinch n v hv.2 (f j x))
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   have hlowW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ (x : W k n)
@@ -716,7 +716,7 @@ private theorem exists_ancient_pointed_flow_limit_of_isTracedRegion_of_admissibl
       change -(1 / ((k + 1 : ℕ) : ℝ)) * (h k n q).inner x u u ≤
         metricRicciAt (h k n q) x (vec2 u u)
       have hmono : -(1 / ((k + 1 : ℕ) : ℝ)) * (h k n q).inner x u u ≤
-          -(2 * Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) *
+          -(2 * DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) *
             (h k n q).inner x u u := by
         rw [← hδeq]
         exact mul_le_mul_of_nonneg_right (by linarith) hn0
@@ -782,7 +782,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
         Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -900,7 +900,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_i
         Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x

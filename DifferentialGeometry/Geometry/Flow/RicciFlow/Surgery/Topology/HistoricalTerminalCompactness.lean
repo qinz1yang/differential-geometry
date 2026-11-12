@@ -393,13 +393,13 @@ theorem tested_incomingFootprint_flow_rescaled_cone_exclusion
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) →
     (∀ n, metricScalarAt ((S n).base.metric 0) (p n) = 1) →
-    ∀ {Phi : ℝ → ℝ}, (Perelman.AdmissiblePinchingFunction Phi) →
+    ∀ {Phi : ℝ → ℝ}, (DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) →
     (Tendsto Q atTop atTop) →
     (∀ t ∈ Icc (-θ) 0, ∀ᶠ n in atTop,
       ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (p n) R,
         curvatureOperatorLowerBoundAt ((S n).base.metric t) z
           (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (Perelman.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z))) →
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z))) →
     ∀ (Bmap : ∀ n, PartialDiffeomorph ThreeModel ThreeModel End (W n) ∞),
     (∀ n, riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) Rcmp ⊆ (Bmap n).source) →
     (∀ n, Bmap n (x n) = (p n)) →

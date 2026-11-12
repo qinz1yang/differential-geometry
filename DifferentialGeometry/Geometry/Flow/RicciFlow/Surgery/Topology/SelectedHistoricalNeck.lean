@@ -137,7 +137,7 @@ variable (H : ℕ → ObservedHistory.{u}) (event : ∀ i, Fin (H i).eventCount)
       qPhysical i < ((H i).event j).incoming.flow.scalar t x →
       |derivWithin (fun v => ((H i).event j).incoming.flow.scalar v x) (Iic t) t| ≤
         C * ((H i).event j).incoming.flow.scalar t x ^ 2)
-  {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+  {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.castSucc ≤ (event i).castSucc →
     Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
       (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi)
@@ -185,7 +185,7 @@ private theorem exists_same_chart_historical_rows_from_survivor_footprints :
           |derivWithin (fun s => (S n i).scalar s x) (Iic t) t| ≤
             C * (S n i).scalar t x ^ 2) ∧
       (∀ n, ∀ᶠ i in atTop, Perelman.PhiAlmostNonnegative (S n i)
-        (Icc (-2 : ℝ) 0) (Perelman.rescalePinchingFunction (N (i + offset n)).scale phi)) := by
+        (Icc (-2 : ℝ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction (N (i + offset n)).scale phi)) := by
   classical
   have : ∀ (n : ℕ), IsManifold NeckCylinderModel ∞ (neckBuffer (δ n)) := fun n => inferInstance
   have : ∀ (n : ℕ), T2Space (neckBuffer (δ n)) := fun n => inferInstance
@@ -376,7 +376,7 @@ private theorem selected_backward_neck_of_growing_source_traces_and_buffers
         q < ((H i).event j).incoming.flow.scalar t x →
         |derivWithin (fun v => ((H i).event j).incoming.flow.scalar v x) (Iic t) t| ≤
           C * ((H i).event j).incoming.flow.scalar t x ^ 2)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.castSucc ≤ (event i).castSucc →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) :
@@ -446,7 +446,7 @@ theorem exists_subsequence_selected_backward_neck_of_growing_source_traces
         q < ((H i).event j).incoming.flow.scalar t x →
         |derivWithin (fun v => ((H i).event j).incoming.flow.scalar v x) (Iic t) t| ≤
           C * ((H i).event j).incoming.flow.scalar t x ^ 2)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinching : ∀ i (j : Fin (H i).eventCount), first i ≤ j.castSucc → j.castSucc ≤ (event i).castSucc →
       Perelman.PhiAlmostNonnegative ((H i).event j).incoming.flow
         (Ico ((H i).time j.castSucc) ((H i).time j.succ)) phi) :

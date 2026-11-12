@@ -45,7 +45,7 @@ theorem exists_point_selected_historical_flows
       ∀ n, ∀ (first : Fin (H n).eventCount) (hle : first.castSucc ≤ (i n).castSucc),
         let Q := metricScalarAt ((H n).toHistory.event (i n)).terminal.metric (x n)
     ∀ {q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin (H n).eventCount, first.castSucc ≤ j.castSucc → j.castSucc ≤ (i n).castSucc →
       ∀ y : ((H n).stage j.castSucc).Carrier, ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
       q < ((H n).toHistory.event j).incoming.flow.scalar t y →

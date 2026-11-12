@@ -31,7 +31,7 @@ theorem false_of_jointPrefix_no :
     (∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
@@ -323,7 +323,7 @@ theorem false_of_jointPrefix_no :
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -623,7 +623,7 @@ theorem false_of_jointPrefixV_finalRerun8_no
     {C1' C2' : ℝ}
     {Ctime' : ℝ≥0}
     (_ : 0 ≤ C2'),
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
@@ -919,7 +919,7 @@ theorem false_of_jointPrefixV_finalRerun8_no
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -1201,7 +1201,7 @@ theorem false_of_jointPrefix_exp_no :
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∀ C : ℝ, 1 ≤ C →
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
@@ -1491,7 +1491,7 @@ theorem false_of_jointPrefix_exp_no :
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧

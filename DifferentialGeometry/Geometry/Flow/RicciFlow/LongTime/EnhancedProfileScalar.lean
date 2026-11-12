@@ -30,7 +30,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_scalar_bound_at_distance_explicit
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∀ ε : ℝ, ε ≤ coneTolerance → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -217,7 +217,7 @@ def scalarBoundAtDistance {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Diffe
 theorem scalar_bound_at_distance_of_explicit_cone_tolerance {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : hasExplicitConeToleranceBound Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     scalarBoundAtDistance Hp κ Ctime Cgrad phi :=
   exists_scalar_bound_at_distance_explicit.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi
     Hp.epsilon hP4

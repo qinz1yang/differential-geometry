@@ -35,7 +35,7 @@ theorem hcloseF_plus_kappaOnly_dec {η₁ : ℝ}
     {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁)
     (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁) (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2' : 0 ≤ C2') :
-      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : Perelman.AdmissiblePinchingFunction phi) →
+      ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
@@ -504,7 +504,7 @@ theorem false_of_jointPrefixV_terminalGap {η₁ : ℝ}
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
@@ -888,7 +888,7 @@ theorem false_of_jointPrefix_terminalGap {ε : ℝ} (hε : 0 < ε) (hsmall : ε 
         GeometricCutoffRecord (K n).toHistory i (p n))
           (a₀ : ℕ → ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
         -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
           (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧

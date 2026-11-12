@@ -198,7 +198,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
         Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
           ((H n).stageMetric ((H n).activeStage v) v)
           (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
       ∀ x : ((H n).stageAt v).Carrier,
         curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -263,7 +263,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
         (h k n 0).inner x u u ≤ Real.exp 2 * (h k n s).inner x u u) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-T) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n s) x (metricAlgebraicCurvatureTensorAt (h k n s) x)
-          (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x))) ∧
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x))) ∧
       ∃ (f : ℕ → ℕ), StrictMono f ∧
         ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
           (F : PointedRiemannianConvergenceMaps X P f),
@@ -342,7 +342,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
   have hpinchc : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * T)) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n s) x (metricAlgebraicCurvatureTensorAt (h k n s) x)
-          (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x)) := by
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x)) := by
     intro k
     filter_upwards [hpinchW k] with n hn s hs x
     exact hn s ⟨(neg_le_neg (hcT k).le).trans hs.1, hs.2⟩ x

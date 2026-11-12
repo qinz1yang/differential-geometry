@@ -72,7 +72,7 @@ theorem eventBranch_late :
         GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
           (a₀ : ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           0 < a₀ ∧
           (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history (ind n)).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((F.tower.history (ind n)).initialMetric 0) x) ∧
@@ -244,7 +244,7 @@ theorem canonicalLateCore_of_lateForm :
         GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
           (a₀ : ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           0 < a₀ ∧
           (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history (ind n)).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((F.tower.history (ind n)).initialMetric 0) x) ∧
@@ -419,7 +419,7 @@ theorem hband_of_lateClosure :
         GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (p n))
           (a₀ : ℝ),
           Nonempty (∀ n i, GeometricCutoffRecord (F.tower.history (ind n)).toHistory i (pF n)) ∧
-          (Perelman.AdmissiblePinchingFunction phi) ∧
+          (DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) ∧
           0 < a₀ ∧
           (∀ n x, InFixedHamiltonIveyRegion ((F.tower.history (ind n)).initialMetric 0) a₀ x ∧
         -3 / a₀ ≤ metricScalarAt ((F.tower.history (ind n)).initialMetric 0) x) ∧

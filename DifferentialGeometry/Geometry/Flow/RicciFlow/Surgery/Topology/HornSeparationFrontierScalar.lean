@@ -232,7 +232,7 @@ open OrientedThreeStage.IncomingSlab in
 theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt :
     ∃ eta : ℝ, 0 < eta ∧
     ∀ {delta : ℝ}, 0 < delta → delta < 1 / 11 → ∀ {kappa : ℝ}, 0 < kappa →
-    ∀ {rho : ℝ}, 0 < rho → ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+    ∀ {rho : ℝ}, 0 < rho → ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     ∃ A Q₀ theta : ℝ, 0 < A ∧ 0 < Q₀ ∧ 0 < theta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →

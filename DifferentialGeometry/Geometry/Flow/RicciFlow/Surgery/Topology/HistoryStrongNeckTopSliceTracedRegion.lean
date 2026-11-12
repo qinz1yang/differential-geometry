@@ -21,7 +21,7 @@ theorem exists_eventually_isTracedRegion_of_forall_neckAlternative_at_top
     (t : ∀ n, Icc (0 : ℝ) (H n).toHistory.horizon)
     (y : ∀ n, ((H n).toHistory.stageAt (t n)).Carrier) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, (H n).EventSlabsPinched phi)
     (hlast : ∀ n, (H n).toHistory.activeStage (t n) = Fin.last (H n).eventCount →
       ∃ h : (H n).time (Fin.last (H n).eventCount) < (H n).horizon,

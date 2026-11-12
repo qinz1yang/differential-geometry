@@ -90,7 +90,7 @@ theorem normSq_le_sq_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
     _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
 
 theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (v : Icc (0 : ℝ) H.toHistory.horizon)
     (hv : H.toHistory.activeStage v = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -168,7 +168,7 @@ private theorem isRmControlled_of_pointwise_normSq_le
 
 theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
     {Ctime : ℝ≥0} {qcan M r : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -303,7 +303,7 @@ theorem nonempty_backwardPointTrace_of_not_capWindowPoint {p : CutoffParameters}
 
 theorem isParabolicallyRmControlledBall_of_forall_nonempty_backwardPointTrace
     {Ctime : ℝ≥0} {qcan M r : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hr : 0 < r)
     (hu : (u : ℝ) = t - r ^ 2)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
@@ -365,7 +365,7 @@ theorem scalar_le_four_mul_max_on_ball_of_gradient_bound (t : Icc (0 : ℝ) H.to
 
 theorem isParabolicallyRmControlledBall_of_forall_nonempty_backwardPointTrace_of_gradient_bound
     {Ctime Cgrad : ℝ≥0} {qcan c : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (t : Icc (0 : ℝ) H.toHistory.horizon) (i : Fin H.eventCount)
     (hi : H.toHistory.activeStage t = i.castSucc)
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier)

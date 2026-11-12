@@ -95,7 +95,7 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
 theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     (L : G.TerminalLimitMetric) {Ctime : ℝ≥0} {q : ℝ} (hq : 0 < q)
     (hderiv : G.DerivativeBoundBefore Ctime q s) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) phi)
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x) {εc : ℝ} (hεc : 0 < εc)
     (hεc2 : εc < 1 / 2)
@@ -132,7 +132,7 @@ universe u
 
 theorem exists_terminal_scalar_bound_on_ball_of_slab :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
-      Perelman.AdmissiblePinchingFunction phi → ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -322,7 +322,7 @@ private theorem long_slab_window_bounds {Λb θB R T : ℝ} (hΛb : 1 ≤ Λb) (
 theorem exists_fineCutNecks_of_long_terminal_slab :
     ∃ eta εcone : ℝ, 0 < eta ∧ 0 < εcone ∧
     ∀ {κ ρ : ℝ}, 0 < κ → 0 < ρ → ∀ (C1 C2 : ℝ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
-      Perelman.AdmissiblePinchingFunction phi → ∀ εbar : ℝ, εbar ≤ εcone →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ εbar : ℝ, εbar ≤ εcone →
     ∀ {εc : ℝ}, 0 < εc → εc < 1 / 2 →
     ∃ K θ : ℝ, 1 ≤ K ∧ 0 < θ ∧
     ∀ (H : RetainedCoreHistory.{u})

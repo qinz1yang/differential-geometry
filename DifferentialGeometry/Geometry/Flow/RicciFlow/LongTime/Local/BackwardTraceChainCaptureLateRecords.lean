@@ -55,7 +55,7 @@ private theorem lt_time_succ_of_activeStage_eq_late_P6N (t : Icc (0 : ℝ) H.toH
   exact h
 
 theorem sqrt_rmNormSq_stageMetric_le_of_pinched_window {phi : ℝ → ℝ} {a : ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
     (v : Icc (0 : ℝ) H.toHistory.horizon) (hav : a ≤ (v : ℝ))
@@ -194,7 +194,7 @@ theorem exists_window_point_of_edist_le_record {p : CutoffParameters} {j : Fin H
 
 private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final_late_P6N
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (u : ℝ))
@@ -275,7 +275,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_la
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hTu : T₀ ≤ (u : ℝ))
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (u : ℝ))
@@ -588,7 +588,7 @@ theorem capWindowPoint_of_chain_point_without_trace_late {p : CutoffParameters}
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hTu : T₀ ≤ (u : ℝ))
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (u : ℝ))
@@ -666,7 +666,7 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_late
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hTu : T₀ ≤ (u : ℝ))
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (u : ℝ))

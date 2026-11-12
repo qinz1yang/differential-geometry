@@ -49,7 +49,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
       (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q)))
     (hball : riemannianBallOf L.metric
       (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q) ⊆ interior K)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (U : Set (H.stage last).Carrier) (hKU : ∀ y ∈ K, y.val ∈ U)
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,

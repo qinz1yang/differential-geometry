@@ -129,7 +129,7 @@ theorem exists_uniform_canonicalOn_of_parabolically_noncollapsed {eps : ℝ} (he
     (hsmall : eps < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ kappa : ℝ, 0 < kappa → ∀ rho : ℝ, 0 < rho → ∀ Phi : ℝ → ℝ,
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
           ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
             (qcan τmin t₀ η : ℝ), Q₀ ≤ qcan →
@@ -156,7 +156,7 @@ theorem exists_uniform_canonicalOn_of_parabolically_noncollapsed_of_le_age {eps 
     (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ kappa : ℝ, 0 < kappa → ∀ rho : ℝ, 0 < rho → ∀ Phi : ℝ → ℝ,
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
           ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
             (qcan τmin t₀ η : ℝ), Q₀ ≤ qcan → theta ≤ τmin →

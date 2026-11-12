@@ -25,7 +25,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {δ : ℝ → ℝ}
 
 theorem pinch_on_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (U : TopologicalSpace.Opens s.stage.Carrier)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
@@ -46,7 +46,7 @@ theorem pinch_on_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
   rw [curvatureOperatorLowerBoundAt_localPullMetric_iff, metricScalarAt_localPull]
   exact hpin s v (by change (v : ℝ) ≤ s.time; exact v.2.2) _
 
-theorem eta_of_pinching {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+theorem eta_of_pinching {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {Λ : ℝ} (hΛ : 0 < Λ) : Tendsto (fun R : ℝ => Phi (Λ * R) / R) atTop (𝓝 0) := by
   have h1 : Tendsto (fun R : ℝ => Phi (Λ * R) / (Λ * R)) atTop (𝓝 0) :=
     hPhi.quotientTendsto.comp (tendsto_id.const_mul_atTop hΛ)
@@ -57,14 +57,14 @@ theorem eta_of_pinching {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingF
   filter_upwards [eventually_gt_atTop 0] with R hR
   field_simp
 
-theorem neg_eta_le {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+theorem neg_eta_le {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {Λ R R' : ℝ} (hR : 0 < R) (hle : R' ≤ Λ * R) :
     -(Phi (Λ * R) / R * R) ≤ -Phi R' := by
   rw [div_mul_cancel₀ _ hR.ne']
   exact neg_le_neg (hPhi.mono hle)
 
 theorem C1_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ Λ : ℝ, 0 < Λ →
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,

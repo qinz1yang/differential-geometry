@@ -232,14 +232,14 @@ theorem blowup_core_local
     exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball hsol hzero
       hjets hcompat
   have hinstP : IsManifold ThreeModel 1 P.M := inferInstance
-  have hPhi1 : Perelman.AdmissiblePinchingFunction (fun _ : ℝ => (1 : ℝ)) :=
+  have hPhi1 : DifferentialGeometry.Analysis.AdmissiblePinchingFunction (fun _ : ℝ => (1 : ℝ)) :=
     Perelman.admissiblePinchingFunction_const one_pos
   have hQ' : Tendsto (fun n => (ε n)⁻¹) atTop atTop :=
     tendsto_inv_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.mpr ⟨hεlim, Eventually.of_forall hε⟩)
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (ε n)⁻¹ (fun _ : ℝ => (1 : ℝ))
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (ε n)⁻¹ (fun _ : ℝ => (1 : ℝ))
           (metricScalarAt (h k n q) x)) := by
       intro k
       filter_upwards [hsurv k, hsec ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ)) (by positivity)
@@ -271,7 +271,7 @@ theorem blowup_core_local
       have hpull := (curvatureOperatorLowerBoundAt_localPullMetric_iff _ (fs j) (hfs j) x _).mpr hop
       rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff]
       convert hpull using 1
-      simp only [Perelman.rescalePinchingFunction, inv_inv, mul_one]
+      simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, inv_inv, mul_one]
       ring
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hQ' hPhi1 hpinchW

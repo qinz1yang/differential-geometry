@@ -239,7 +239,7 @@ theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale)
     (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinK : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ)
       (i' : Fin ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.eventCount),
       Perelman.PhiAlmostNonnegative

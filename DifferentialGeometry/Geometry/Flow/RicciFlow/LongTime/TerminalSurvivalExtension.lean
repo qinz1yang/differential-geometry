@@ -55,7 +55,7 @@ theorem finalSurvExt_of_engine
     (recordsFK : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
     (hδFK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
       (pF n).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Q a₀K : ℕ → ℝ}
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Q a₀K : ℕ → ℝ}
     (ha₀pos : ∀ n, 0 < a₀K n)
     (hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
       -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x)

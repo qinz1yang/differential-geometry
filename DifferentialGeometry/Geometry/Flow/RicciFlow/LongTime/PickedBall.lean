@@ -158,7 +158,7 @@ theorem RetainedCoreHistory.pickedBall_survivalOrCap :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale) →
       (∀ i hi b, 1 ≤ a₀ * ((records i hi).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici T₀) phi) →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t → T₀ ≤ (u : ℝ) →
@@ -369,7 +369,7 @@ theorem RetainedCoreHistory.pickedBall_survivalOrCap_slice :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale) →
       (∀ i hi b, 1 ≤ a₀ * ((records i hi).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici T₀) phi) →
     ∀ (j : Fin H.eventCount) (v : ℝ), H.time j.castSucc < v → v < H.time j.succ →
@@ -586,7 +586,7 @@ section Consumers
 theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
     {θ β : ℝ} (hS : ShortTimeScalarBound.{u} θ) (hθβ : θ ≤ β)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq : ℝ) :
     ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     Dcap ≤ Rrad ∧ 0 < ζ₀ ∧
@@ -671,7 +671,7 @@ theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedB
 
 theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaScalarWindow.{u} θ₀) :
   ∀ {ε : ℝ}, ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0) (Cg : ℝ),
-    0 < Cg → ∀ {phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
+    0 < Cg → ∀ {phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → ∀ {η₃ Lc : ℝ},
     0 < η₃ → 0 < Lc →
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ A Dd : ℝ, 1 ≤ A → 0 < Dd → ∃ QB Dcap D₂ : ℝ, 0 ≤ QB ∧
     Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) ≤ D₂ ∧

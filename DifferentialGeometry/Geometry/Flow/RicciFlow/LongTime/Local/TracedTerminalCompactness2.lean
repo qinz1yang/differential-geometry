@@ -57,7 +57,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
         (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric).inner (F.map i z)
           (mfderiv ThreeModel ThreeModel (F.map i) z v)
           (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P.metric.inner z v v)
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (U : ∀ n, Set ((H n).stage (last n)).Carrier)
     (hU : ∀ n, ∀ y ∈ riemannianBallOf
       (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) rho, y.val ∈ U n)

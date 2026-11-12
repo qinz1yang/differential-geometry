@@ -403,7 +403,7 @@ theorem riemannNorm_le_of_terminal_scalar_le
         (A.point j.castSucc hf hl)) (Iic t) t| ≤
         C * (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ^ 2)
     (hscalar : metricScalarAt (H.event i).terminal.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
@@ -439,7 +439,7 @@ theorem riemannNorm_terminal_le_of_terminal_scalar_le
         (A.point j.castSucc hf hl)) (Iic t) t| ≤
         C * (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ^ 2)
     (hscalar : metricScalarAt (H.event i).terminal.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.RicciFlow.Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)

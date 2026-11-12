@@ -139,7 +139,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {δ : ℝ → ℝ}
 
 theorem slice_pinch (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
         curvatureOperatorLowerBoundAt s.metric x (metricAlgebraicCurvatureTensorAt s.metric x)
           (Phi (metricScalarAt s.metric x)) := by

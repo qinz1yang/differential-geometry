@@ -212,7 +212,7 @@ theorem a12EnhancedFull_v11p
             2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) <
               (((records (ind k) e).rescale (c k) (hc k)).static b).neck.scale)∧
       ∃ (Cst : ℝ≥0) (r₀ w κ : ℝ) (Phi : ℝ → ℝ), 0 < r₀ ∧ 0 < w ∧ 0 < κ ∧
-      Perelman.AdmissiblePinchingFunction Phi ∧
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       (
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>

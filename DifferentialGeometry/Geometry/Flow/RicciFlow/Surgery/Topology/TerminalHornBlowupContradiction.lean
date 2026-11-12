@@ -44,7 +44,7 @@ theorem exists_tolerance_false_of_deep_horn_sequence :
       Tendsto R atTop atTop → Tendsto (fun n => R n * τ n) atTop atTop →
     ∀ {κ ε ε₁ C1 C2 qcan Cq : ℝ} {Ctime : ℝ≥0} {phi : ℝ → ℝ}, 0 < κ → 0 < ε → ε ≤ epsW →
       ε ≤ crossingNeckAccuracy.{u} → ε₁ ≤ 1 / 30000 → (∀ n, qcan ≤ Cq * R n) →
-      Perelman.AdmissiblePinchingFunction phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
       (∀ n, (H n).EventSlabsPinched phi) →
       (∀ n, Perelman.PhiAlmostNonnegative (G n).flow
         (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi) →

@@ -95,7 +95,7 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
 
 private theorem eventually_slab_scalar_le_at_normalized_distance
     (hε : 0 < ε) (hεcone : ε ≤ coneAccuracy) (hκ : 0 < κ)
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hH : ∀ n, (H n).InCutoffClass (P₀ := P₀) g₀ B (p₀ n) (δb n) (ρb n))
     (hG : ∀ n, (H n).IsContinuationSlab B (Fin.last (H n).eventCount) (G n))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
@@ -312,7 +312,7 @@ private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ
 
 theorem eventually_scalar_le_at_normalized_distance_of_anchor
     (hε : 0 < ε) (hεcone : ε ≤ coneAccuracy) (hκ : 0 < κ)
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hH : ∀ n, (H n).InCutoffClass (P₀ := P₀) g₀ B (p₀ n) (δb n) (ρb n))
     (hG : ∀ n, (H n).IsContinuationSlab B (Fin.last (H n).eventCount) (G n))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))

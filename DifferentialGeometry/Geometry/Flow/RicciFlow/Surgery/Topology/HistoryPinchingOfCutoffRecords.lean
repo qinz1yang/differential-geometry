@@ -18,7 +18,7 @@ universe u
 
 theorem exists_admissiblePinchingFunction_of_hasCanonicalCutoffRecords
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
       ∀ {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}, H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀ →
         H.EventSlabsPinched phi ∧

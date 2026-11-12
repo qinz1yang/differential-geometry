@@ -365,7 +365,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {M r Dcap Dstar : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -587,7 +587,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i b, qcan ≤ Cbirth * ((records i).static b).neck.scale) →
       (∀ i b, 1 ≤ a₀ * ((records i).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t →
       (H.toHistory.activeStage t = Fin.last H.eventCount →
         ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -706,7 +706,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i b, qcan ≤ Cbirth * ((records i).static b).neck.scale) →
       (∀ i b, 1 ≤ a₀ * ((records i).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t →
       (H.toHistory.activeStage t = Fin.last H.eventCount →
         ∃ h : H.time (Fin.last H.eventCount) < H.horizon,

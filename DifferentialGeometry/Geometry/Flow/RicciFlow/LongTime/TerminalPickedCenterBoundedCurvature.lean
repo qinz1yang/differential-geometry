@@ -28,7 +28,7 @@ section T0
 theorem ObservedHistory.hbcadC_of_pickedCenter
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     {K : ℕ → RetainedCoreHistory.{u}}
     (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
@@ -119,7 +119,7 @@ theorem hdistW_finalSlab_of_pickedCenter :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
       (hεN : ε ≤ crossingNeckAccuracy.{u}) →
-      (hphi : Perelman.AdmissiblePinchingFunction phi) →
+      (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
       (htl : ∀ n, (K n).time (Fin.last (K n).eventCount) < t n) →
       (htK : ∀ n, t n < (K n).horizon) →
@@ -272,7 +272,7 @@ theorem hdistW_finalSlab_of_pickedCenter :
             (a₁ + τ') x) →
       {θ₀ : ℝ} → (hθ₀ : 0 < θ₀) →
       {εK : ℝ} → (hεK : εK ≤ coneAccuracy) → {C1K C2K : ℝ} → {CtimeK CgradK : ℝ≥0} →
-      {phiK : ℝ → ℝ} → (hphiK : Perelman.AdmissiblePinchingFunction phiK) →
+      {phiK : ℝ → ℝ} → (hphiK : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phiK) →
       {CgK : ℝ} → (hCgK : 1 ≤ CgK) →
       {QK T₀K : ℕ → ℝ} → {pK pFK : ℕ → CutoffParameters} →
       {recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →

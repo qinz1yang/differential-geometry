@@ -50,7 +50,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
     ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (B : ℝ), 0 < B →
     ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
       1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
-      Perelman.AdmissiblePinchingFunction phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ (qh δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
       qcan ≤ qh ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
     ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),

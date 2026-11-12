@@ -71,7 +71,7 @@ theorem ObservedHistory.phiAlmostNonnegative_rescale {Phi : ℝ → ℝ}
     exact h
 
 theorem exists_admissible_pinching_function_rescale :
-    ∃ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (K : RetainedCoreHistory.{u}) (c : ℝ) (hc : 0 < c) (pF : CutoffParameters),
         (∀ i, GeometricCutoffRecord K.toHistory i pF) →
       ∀ (a₀ : ℝ), 0 < a₀ →

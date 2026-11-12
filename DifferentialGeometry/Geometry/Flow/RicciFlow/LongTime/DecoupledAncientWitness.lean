@@ -76,7 +76,7 @@ theorem ancientWitness_decoupled :
           ENNReal.ofReal (κ * r'' ^ 3) ≤
             Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
         ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
             (D / Real.sqrt (R n)),
@@ -204,7 +204,7 @@ theorem ancientWitness_decoupled :
         hpt
       rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
         metricScalarAt_localPull]
-      unfold Perelman.rescalePinchingFunction
+      unfold DifferentialGeometry.Analysis.rescalePinchingFunction
       simp only [mul_inv_cancel_left₀ (hR n).ne']
       exact hpull)
   have hbaseP := metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv

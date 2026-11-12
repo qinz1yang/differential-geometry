@@ -23,7 +23,7 @@ universe u
 theorem seedStrip_gen (ε K κ τ₁ τ₂ : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hK : 0 < K)
     (hκ : 0 < κ) (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂) :
     ∃ σ ℓ wst : ℝ, 0 < σ ∧ σ ≤ 1 ∧ 0 < ℓ ∧ ℓ ≤ τ₁ ∧ 0 < wst ∧
-      ∀ (N : ObservedHistory.{u}) {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ (N : ObservedHistory.{u}) {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ (v : Icc (0 : ℝ) N.horizon),
         (∀ v' : Icc (0 : ℝ) N.horizon, v' ≤ v → ∀ x,
           curvatureOperatorLowerBoundAt (N.stageMetric (N.activeStage v') v') x

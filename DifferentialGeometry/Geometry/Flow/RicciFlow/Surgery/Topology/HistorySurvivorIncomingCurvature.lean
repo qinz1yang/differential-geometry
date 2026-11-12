@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem incoming_riemannNorm_le_of_scalar_le
     {P : OrientedThreeStage} {a s : ℝ} (G : P.IncomingSlab a s)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {Q t : ℝ} (hQ : 0 < Q) (ht : t ∈ Ico a s) (x : P.Carrier)
     (hscalar : G.flow.scalar t x ≤ 4 * Q) :
@@ -68,7 +68,7 @@ theorem inv_max_scalar_sub_incoming_terminal_le_at_time
 include hinit hq hqQ hderiv hfinal in
 theorem riemannNorm_le_of_incoming_terminal_scalar_le
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
@@ -85,7 +85,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le
 include hinit hq hqQ hderiv hfinal in
 theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
@@ -119,7 +119,7 @@ theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le
     (hfinal : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
       |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2)
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {t : ℝ} (ht : t ∈ Icc a s) (htime : 4 * C * (s - t) * Q ≤ 1) :
     Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) ≤
@@ -169,7 +169,7 @@ private theorem exists_old_stage_at_time
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t y →
@@ -271,7 +271,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window
     (hfinal : ∀ t ∈ Ioo (H.time last) s, c ≤ t → q < G.flow.scalar t x.val →
       |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2)
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
@@ -301,7 +301,7 @@ theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window
     (hfinal : ∀ t ∈ Ioo (H.time last) s, c ≤ t → q < G.flow.scalar t x.val →
       |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2)
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
@@ -336,7 +336,7 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_on_time_w
     (hfinal : ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x.val →
       |derivWithin (fun v => G.flow.scalar v x.val) (Iic t) t| ≤ C * G.flow.scalar t x.val ^ 2)
     (hscalar : metricScalarAt L.metric x ≤ 2 * Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {t : ℝ} (ht : t ∈ Icc a s) (hct : c ≤ t) (htime : 4 * C * (s - t) * Q ≤ 1) :
     Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) ≤
@@ -406,7 +406,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_on_time_window
     (K : Set G.terminalRegularOpen) {c : ℝ} (hcs : c < s)
     (hcrossTime : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ), c ≤ t →
       q < (H.event j).incoming.flow.scalar t y →

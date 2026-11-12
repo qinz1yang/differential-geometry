@@ -40,7 +40,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_on_traced_footpri
     (U : Set (H.stage last).Carrier)
     (hKU : ∀ y ∈ riemannianClosedBallOf L.metric x r, y.val ∈ U)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
       ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
       ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -143,7 +143,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_on_traced_footpri
     B, rfl, rfl, htest, rfl, himage, hvolume, hcompact' ρ hρr⟩
 
 theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_on_traced_footprint
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

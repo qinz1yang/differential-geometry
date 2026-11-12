@@ -104,7 +104,7 @@ theorem isParabolicallyRmControlledBall_of_recent_cap_scale_separation
     (hscale : ∀ i b z, ((records i).static b).neck.scale / 2 ≤
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     {Ctime : ℝ≥0} {qcan M r : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hr : 0 < r)
     (hu : (u : ℝ) = t - r ^ 2)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →

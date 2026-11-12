@@ -28,7 +28,7 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} 
   {records : ∀ n i, GeometricCutoffRecord (H n).toHistory i (p n)}
   {t : ∀ n, Icc (0 : ℝ) (H n).toHistory.horizon}
   {y : ∀ n, ((H n).toHistory.stageAt (t n)).Carrier}
-  (hphi : Perelman.AdmissiblePinchingFunction phi)
+  (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
   (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
   (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
   (hq : ∀ n : ℕ, (n : ℝ) + 1 ≤ q n ∧ q n < R n)

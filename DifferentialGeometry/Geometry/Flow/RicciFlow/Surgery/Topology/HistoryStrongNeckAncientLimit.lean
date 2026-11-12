@@ -49,7 +49,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_extendAt_of_forall_neckAlterna
     ∀ (y : ∀ n, ((Hext n).toHistory.stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n),
       Tendsto R atTop atTop → Tendsto (fun n => R n * τ n) atTop atTop →
     ∀ {κ ε ε₁ C1 C2 qcan : ℝ} {Ctime : ℝ≥0} {phi : ℝ → ℝ}, 0 < κ → 0 < ε → ε ≤ epsW →
-      ε₁ ≤ 1 / 30000 → (∀ n, qcan ≤ R n) → Perelman.AdmissiblePinchingFunction phi →
+      ε₁ ≤ 1 / 30000 → (∀ n, qcan ≤ R n) → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
       (∀ n, (H n).EventSlabsPinched phi) →
       (∀ n, Perelman.PhiAlmostNonnegative (G n).flow
         (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi) →

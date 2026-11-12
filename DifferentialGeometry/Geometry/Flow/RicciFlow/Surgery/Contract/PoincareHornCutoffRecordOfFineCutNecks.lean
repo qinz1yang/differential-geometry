@@ -40,7 +40,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     ∀ m : ℕ, ∀ accuracy : ℝ, 0 < accuracy →
     ∀ ηrecord : ℝ, 0 < ηrecord →
     ∀ a : ℝ, 0 < a →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∃ δ ε₀ Λq : ℝ, 0 < δ ∧ δ < 1 ∧ δ ≤ ηrecord ∧ 0 < ε₀ ∧ 0 < Λq ∧
     ∀ q0 : ℝ, 0 < q0 →
     ∀ {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}

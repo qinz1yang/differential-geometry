@@ -159,7 +159,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
       H.time first ≤ s - θ / Q → 0 < θ →
-      ∀ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
           (Ico (H.time j.castSucc) (H.time j.succ)) Phi) →
@@ -297,7 +297,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_wind
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
       H.time first ≤ s - θ / Q → 0 < θ →
-      ∀ Phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
           (Ico (H.time j.castSucc) (H.time j.succ)) Phi) →

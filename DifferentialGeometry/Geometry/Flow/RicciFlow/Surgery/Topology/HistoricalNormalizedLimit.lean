@@ -20,7 +20,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
 theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q0 : ℝ, 0 < Q0 ∧
       ∀ (A : ℕ → ObservedHistory.{u}) (i : ∀ n, Fin (A n).eventCount)
         (first : ∀ n, Fin ((A n).eventCount + 1)) (hle : ∀ n, first n ≤ (i n).castSucc)
@@ -82,7 +82,7 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
         (∀ s ∈ Icc (-θ) 0, ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (p n) (2*a),
           curvDerivNormSq 0 ((S n).base.metric s) x ≤ (8 * Real.sqrt 3) ^ 2)) ∧
             (∀ n, Perelman.PhiAlmostNonnegative (S n) (Icc (-θ) 0)
-              (Perelman.rescalePinchingFunction (N n).scale Phi)) ∧
+              (DifferentialGeometry.Analysis.rescalePinchingFunction (N n).scale Phi)) ∧
             ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
               (∀ n m, ∀ s ∈ Icc (-(θ/2)) 0,
                 ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (p n) (a/2),

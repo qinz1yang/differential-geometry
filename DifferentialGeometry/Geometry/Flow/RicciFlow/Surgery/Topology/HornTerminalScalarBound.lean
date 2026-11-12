@@ -22,7 +22,7 @@ theorem exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange
     ∃ eta : ℝ, 0 < eta ∧
     ∀ {ε ε₁ κ C1 C2 qcan ρ : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ},
       0 < ε → ε ≤ eta → 0 < κ → 0 < qcan → 0 < ρ →
-      Perelman.AdmissiblePinchingFunction phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∀ (H : ℕ → RetainedCoreHistory.{u})
       (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
       (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab

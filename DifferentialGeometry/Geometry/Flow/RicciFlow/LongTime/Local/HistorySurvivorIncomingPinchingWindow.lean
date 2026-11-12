@@ -164,12 +164,12 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hmetric : ∀ v ∈ Icc (-θ) 0,
       S.base.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
-    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
+    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
   let U : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) D :=
     { base.metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
-      (Perelman.rescalePinchingFunction Q Phi) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
     intro v hv x
     have hlo : -(θ / Q) ≤ v / Q := by
       simpa only [neg_div] using div_le_div_of_nonneg_right hv.1 hQ.le
@@ -179,16 +179,16 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
       first last hle G L K gflow hslabs hlast hPhi hc hcs hpinch hpinchFinal ht x
     change curvatureOperatorLowerBoundAt (scaleMetric Q hQ (gflow (s + v / Q))) x
       (metricAlgebraicCurvatureTensorAt (scaleMetric Q hQ (gflow (s + v / Q))) x)
-      (Perelman.rescalePinchingFunction Q Phi
+      (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi
         (metricScalarAt (scaleMetric Q hQ (gflow (s + v / Q))) x))
     rw [curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
-      Perelman.rescalePinchingFunction]
+      DifferentialGeometry.Analysis.rescalePinchingFunction]
     simpa only [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul] using hp
   have hp := hU.localPullback f hf
   intro v hv x
   change curvatureOperatorLowerBoundAt (S.base.metric v) x
     (metricAlgebraicCurvatureTensorAt (S.base.metric v) x)
-    (Perelman.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric v) x))
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric v) x))
   rw [hmetric v hv]
   exact hp v hv x
 

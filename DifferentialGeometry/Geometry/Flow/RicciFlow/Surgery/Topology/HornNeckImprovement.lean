@@ -38,11 +38,11 @@ private theorem hornCurvatureOperatorLowerBoundAt_mono {M : Type u} [Topological
   linarith
 
 private theorem hornRescalePinchingFunction_antitone {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
     (hA : A₀ ≤ A) (v : ℝ) :
-    Perelman.rescalePinchingFunction A Phi v ≤ Perelman.rescalePinchingFunction A₀ Phi v := by
+    DifferentialGeometry.Analysis.rescalePinchingFunction A Phi v ≤ DifferentialGeometry.Analysis.rescalePinchingFunction A₀ Phi v := by
   have hApos : 0 < A := hA₀.trans_le hA
-  unfold Perelman.rescalePinchingFunction
+  unfold DifferentialGeometry.Analysis.rescalePinchingFunction
   rcases le_or_gt v 0 with hv | hv
   · have h1 : Phi (A * v) ≤ Phi (A₀ * v) := hPhi.mono (by nlinarith)
     have h2 : A⁻¹ ≤ A₀⁻¹ := inv_anti₀ hA₀ hA
@@ -60,7 +60,7 @@ private theorem hornRescalePinchingFunction_antitone {Phi : ℝ → ℝ}
 
 theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
     {delta : ℝ} (hd : 0 < delta) (hd1 : delta < 1) {kappa : ℝ} (hkappa : 0 < kappa)
-    {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
+    {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
         (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →
@@ -77,7 +77,7 @@ theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
   have hkeq : modelNoncollapseFactor * kappa' = kappa :=
     mul_div_cancel₀ _ modelNoncollapseFactor_pos.ne'
   obtain ⟨r, hr, -, hmodel⟩ := abstract_model_theorem.{u} (eps := delta) (kappa := kappa')
-    (sigma := 1) (Phi := Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) hd hd1 hkappa'
+    (sigma := 1) (Phi := DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) hd hd1 hkappa'
     one_pos (hPhi.rescale hA₀)
   refine ⟨(rho ^ 2)⁻¹ * (r ^ 2)⁻¹, (r ^ 2)⁻¹, by positivity, by positivity, ?_⟩
   intro P a s G x t hts hQ hwin hpinch hnc
@@ -160,7 +160,7 @@ theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
     exact hG
   have hpin2 := Perelman.phiAlmostNonnegative_paraSolution Sw hA hτW hpinW
   have hpin3 : Perelman.PhiAlmostNonnegative S3 D3.carrier
-      (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
     intro v hv y
     exact hornCurvatureOperatorLowerBoundAt_mono _ _ _ (hpin2 v (h3car hv) y)
       (hornRescalePinchingFunction_antitone hPhi hA₀ hA0A _)
@@ -215,7 +215,7 @@ theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
     simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
       SolutionOn.family_metric] using h
   have hhyp : ClosedModelHypotheses S3 kappa' 1
-      (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
     { isSolution := hS3
       complete := fun v _ => RiemannianMetricComplete.of_compact (I := ThreeSpaceModel) (M := U)
         (S3.base.metric v)
@@ -252,7 +252,7 @@ theorem exists_uniform_orientedWitness_of_parabolically_noncollapsed
 theorem exists_strongNeck_threshold_of_minimizing_arms
     {delta : ℝ} (hdelta : 0 < delta) (hdelta1 : delta < 1 / 11) {angle : ℝ} (hangle : 0 < angle)
     {kappa : ℝ} (hkappa : 0 < kappa) {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ D Q₀ theta : ℝ, 0 < D ∧ 0 < Q₀ ∧ 0 < theta ∧
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
         (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →

@@ -256,7 +256,7 @@ theorem exists_uniform_capWindowContinuation :
   ∀ B : ℝ, 0 < B →
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0),
     C1₀ ≤ C1 → C2₀ ≤ C2 → τ₀ ≤ τmin → Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
-  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ Dcap θcap : ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ Dcap θcap : ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     0 < θ → 0 < Dcap → θcap < 1 →
   ∃ (Rcap q₀ : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧ 0 < q₀ ∧
   ∀ qcan : ℝ, q₀ ≤ qcan →

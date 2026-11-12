@@ -31,9 +31,9 @@ private theorem curvatureOperatorLowerBoundAt_mono_three {M : Type u} [Topologic
       (I := ThreeSpaceModel) g basis horth).mp h).trans hK)
 
 private theorem rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
     (hA : A₀ ≤ A) (v : ℝ) :
-    Perelman.rescalePinchingFunction A Phi v ≤ Perelman.rescalePinchingFunction A₀ Phi v := by
+    DifferentialGeometry.Analysis.rescalePinchingFunction A Phi v ≤ DifferentialGeometry.Analysis.rescalePinchingFunction A₀ Phi v := by
   exact DifferentialGeometry.PDE.RicciFlow.Perelman.rescalePinchingFunction_antitone
     hPhi hA₀ hA v
 
@@ -44,7 +44,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
         ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s → Q ≤ G.flow.scalar t x →
           ∃ K : CanonicalWitness G.flow eps C C x t, K.capTubeHasNeckChart eps) ∧
       ∀ kappa : ℝ, 0 < kappa → ∀ rho : ℝ, 0 < rho → ∀ Phi : ℝ → ℝ,
-        Perelman.AdmissiblePinchingFunction Phi →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∃ Q₀ theta : ℝ, 0 < Q₀ ∧ 0 < theta ∧
           ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
             (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →
@@ -80,7 +80,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     ⟨kappa / modelNoncollapseFactor, div_pos hkappa modelNoncollapseFactor_pos,
       mul_div_cancel₀ _ modelNoncollapseFactor_pos.ne'⟩
   obtain ⟨r, hr, -, hmodel⟩ := abstract_model_theorem.{u} (eps := delta) (kappa := kappa')
-    (sigma := 1) (Phi := Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) hd hd1 hkappa'
+    (sigma := 1) (Phi := DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) hd hd1 hkappa'
     one_pos (hPhi.rescale hA₀)
   refine ⟨(rho ^ 2)⁻¹ * (r ^ 2)⁻¹, (r ^ 2)⁻¹, by positivity, by positivity, ?_⟩
   intro P a s G x t hts hQ hwin hpinch hnc
@@ -167,7 +167,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     exact hG
   have hpin2 := Perelman.phiAlmostNonnegative_paraSolution Sw hA hτW hpinW
   have hpin3 : Perelman.PhiAlmostNonnegative S3 D3.carrier
-      (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
     intro v hv y
     exact curvatureOperatorLowerBoundAt_mono_three _ _ _ (hpin2 v (h3car hv) y)
       (rescalePinchingFunction_antitone_scale hPhi hA₀ hA0A _)
@@ -223,7 +223,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
       SolutionOn.family_metric] using h
   have hhyp : ClosedModelHypotheses S3 kappa' 1
-      (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) :=
     { isSolution := hS3
       complete := fun v _ => RiemannianMetricComplete.of_compact (I := ThreeSpaceModel) (M := U)
         (S3.base.metric v)

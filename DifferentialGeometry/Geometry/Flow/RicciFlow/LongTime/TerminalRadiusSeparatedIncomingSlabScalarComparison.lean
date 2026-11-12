@@ -57,7 +57,7 @@ theorem hsepT_hsep4_ev_of_sepRhoF {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
 
 theorem incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_terminalSlab_eventually
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     {K : ℕ → RetainedCoreHistory.{u}} {t : ℕ → ℝ} (htl : ∀ n, (K n).time (Fin.last (K n).eventCount)
         < t n)
     (htK : ∀ n, t n < (K n).horizon)

@@ -28,7 +28,7 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
     (hscale : ∀ i b z, ((W.oldNativeRecords i).static b).neck.scale / 2 ≤
       metricScalarAt ((W.oldNativeRecords i).static b).witness.metric
         (((W.oldNativeRecords i).static b).witness.cap z))
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : W.oldNative.EventSlabsPinched phi)
     (t : Icc (0 : ℝ) W.oldNative.horizon) (htop : (t : ℝ) < W.oldNative.horizon)
     (hlast : W.oldNative.toHistory.activeStage t = Fin.last W.oldNative.eventCount →

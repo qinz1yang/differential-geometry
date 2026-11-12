@@ -34,7 +34,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
     ∃ etaD : ℝ, 0 < etaD ∧
     ∀ {κ ε C1 C2 Cq qcan : ℝ} {Ctime : ℝ≥0} {phi : ℝ → ℝ}, 0 < κ → 0 < ε → ε ≤ etaD →
-      Perelman.AdmissiblePinchingFunction phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∀ (K : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (K n).horizon)
       (y : ∀ n, ((K n).stageAt (t n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
       (∀ n, metricScalarAt ((K n).stageMetric ((K n).activeStage (t n)) (t n)) (y n) = R n) →
@@ -192,7 +192,7 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
 theorem exists_tolerance_eventually_neckAlternative_of_isTracedRegion_uniform :
     ∃ etaD : ℝ, 0 < etaD ∧
     ∀ {κ ε C1 C2 Cq qcan : ℝ} {Ctime : ℝ≥0} {phi : ℝ → ℝ}, 0 < κ → 0 < ε → ε ≤ etaD →
-      Perelman.AdmissiblePinchingFunction phi →
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     ∀ (K : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (K n).horizon)
       (y : ∀ n, ((K n).stageAt (t n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
       (∀ n, metricScalarAt ((K n).stageMetric ((K n).activeStage (t n)) (t n)) (y n) = R n) →

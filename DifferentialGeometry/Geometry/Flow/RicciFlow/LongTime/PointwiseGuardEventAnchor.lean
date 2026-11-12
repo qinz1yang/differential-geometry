@@ -100,7 +100,7 @@ def TopAnchorInputsGuarded (β : ℝ) (H : ℕ → RetainedCoreHistory.{u})
       (H n).initialMetric (Fin.last (H n).eventCount))
     (t : ℕ → ℝ) (y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier) : Prop :=
   ∃ ε : ℝ, ε ≤ coneAccuracy ∧ ∃ κ C1 C2 : ℝ, 0 < κ ∧ ∃ (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-  Perelman.AdmissiblePinchingFunction phi ∧ ∃ Cq : ℝ,
+  DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧ ∃ Cq : ℝ,
   ∀ A : ℝ, 0 < A → ∀ Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Λ → StandardCap.transitionEnd < Dcap →
   Dcap ≤ Rrad → 0 < ζ₀ → ∃ Qcap : ℝ, ∀ᶠ n in atTop,
   ∃ q ρ : ℝ, 0 < q ∧ q ≤ Cq * (G n).flow.scalar (t n) (y n) ∧
@@ -877,7 +877,7 @@ theorem topAnchorInputsGuarded_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ 
       B.point j.succ le_rfl hl = ((records n j hT).static b).window x ∧ ‖x.val‖ < Dsel n + 1 ∧
         t n - (H n).time j.succ ≤ θsel n * (((records n j hT).static b).neck.scale)⁻¹)
     (hlocal : ∃ ε : ℝ, ε ≤ coneAccuracy ∧ ∃ κ C1 C2 : ℝ, 0 < κ ∧
-      ∃ (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi ∧ ∃ Cq : ℝ,
+      ∃ (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧ ∃ Cq : ℝ,
       ∀ Λ Rad : ℝ, 1 ≤ Λ → ∀ᶠ n in atTop,
       ∃ q ρ : ℝ, 0 < q ∧ q ≤ Cq * (G n).flow.scalar (t n) (y n) ∧
       ∃ U : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier,
@@ -948,7 +948,7 @@ theorem topAnchorInputsGuarded_of_local {β : ℝ} {s t : ℕ → ℝ} {H : ℕ 
 theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     {ε : ℝ} (hε : ε ≤ coneAccuracy) {κ C1 C2 Cq : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {qthr ρnc : ℕ → ℝ}
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {qthr ρnc : ℕ → ℝ}
     (hpinch : ∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsPinched phi ∧
       Perelman.PhiAlmostNonnegative ((K n).toHistory.event (j n)).incoming.flow
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ)) phi)
@@ -993,7 +993,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
             (Iic v) v| ≤
           Ctime * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2) :
     ∃ ε' : ℝ, ε' ≤ coneAccuracy ∧ ∃ κ' C1' C2' : ℝ, 0 < κ' ∧
-      ∃ (Ctime' Cgrad' : ℝ≥0) (phi' : ℝ → ℝ), Perelman.AdmissiblePinchingFunction phi' ∧
+      ∃ (Ctime' Cgrad' : ℝ≥0) (phi' : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi' ∧
       ∃ Cq' : ℝ, ∀ Λ Rad : ℝ, 1 ≤ Λ → ∀ᶠ n in atTop,
       ∃ q ρ : ℝ, 0 < q ∧
         q ≤ Cq' * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ∧
@@ -1109,7 +1109,7 @@ theorem topAnchorInputsGuarded_of_pickedBall_atEvent {β : ℝ} (hβ : β ≤ 1 
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsPinched phi ∧
       Perelman.PhiAlmostNonnegative ((K n).toHistory.event (j n)).incoming.flow
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ)) phi)
@@ -1200,7 +1200,7 @@ theorem topAnchorInputs_guarded {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
     (hscale : ∀ (n : ℕ) i hi b,
       ((n : ℝ) + 1) * qcan n ≤ ((records n i hi).static b).neck.scale)
     (hθcap : ∀ n : ℕ, 1 - 1 / ((n : ℝ) + 2) ≤ θcap n)
-    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, ((K n).prefixAt (j n).castSucc).EventSlabsPinched phi ∧
       Perelman.PhiAlmostNonnegative ((K n).toHistory.event (j n)).incoming.flow
         (Ico ((K n).time (j n).castSucc) ((K n).time (j n).succ)) phi)

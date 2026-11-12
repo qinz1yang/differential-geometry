@@ -48,7 +48,7 @@ private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
 
 def GuardedConeLeaf : Prop :=
   ∀
-    (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
@@ -127,7 +127,7 @@ def GuardedConeLeaf : Prop :=
 
 def TerminalTraceCompactness : Prop :=
   ∀
-    (Phi : ℝ → ℝ) (_ : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → ObservedHistory.{u})
     (last : ∀ n, Fin ((H n).eventCount + 1))
     (s : ℕ → ℝ)

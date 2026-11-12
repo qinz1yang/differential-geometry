@@ -91,7 +91,7 @@ theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : OrientedThreeStage.{u}} (g : P.M
         nlinarith only [hm]
 
 theorem sqrt_rmNormSq_stage_le_of_pinched (H : ObservedHistory.{u}) {phi : ℝ → ℝ} {a : ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici a) phi)
     (k : Fin (H.eventCount + 1)) {t : ℝ} (hk : H.time k ≤ t)

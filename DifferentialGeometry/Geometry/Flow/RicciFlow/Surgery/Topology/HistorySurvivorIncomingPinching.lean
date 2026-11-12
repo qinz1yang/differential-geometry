@@ -126,7 +126,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hmetric : ∀ v ∈ Icc (-θ) 0,
       S.base.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
-    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
+    Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
   let U0 : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) D :=
     { base.metric := gflow }
@@ -138,14 +138,14 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) D :=
     { base.metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
-      (Perelman.rescalePinchingFunction Q Phi) :=
+      (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) :=
     DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U0) (S' := U) hQ hU0 hstart
       (fun _ _ => rfl)
   have hp := hU.localPullback f hf
   intro v hv x
   change curvatureOperatorLowerBoundAt (S.base.metric v) x
     (metricAlgebraicCurvatureTensorAt (S.base.metric v) x)
-    (Perelman.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric v) x))
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric v) x))
   rw [hmetric v hv]
   exact hp v hv x
 

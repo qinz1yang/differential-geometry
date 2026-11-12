@@ -30,7 +30,7 @@ variable (H : RetainedCoreHistory.{u})
 
 theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window
     {M : ℝ} {phi : ℝ → ℝ} {w : ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici w) phi)
     {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t) (hwa : w ≤ (a : ℝ))
@@ -165,7 +165,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win
         (((records i hi).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {M r Dcap Dstar : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici T₀) phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hT₀u : T₀ ≤ (u : ℝ))
@@ -355,7 +355,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces_win :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale) →
       (∀ i hi b, 1 ≤ a₀ * ((records i hi).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici T₀) phi) →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t → T₀ ≤ (u : ℝ) →
@@ -460,7 +460,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale_win :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale) →
       (∀ i hi b, 1 ≤ a₀ * ((records i hi).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
       (H.toHistory.event j).incoming.flow (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici T₀) phi) →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t → T₀ ≤ (u : ℝ) →

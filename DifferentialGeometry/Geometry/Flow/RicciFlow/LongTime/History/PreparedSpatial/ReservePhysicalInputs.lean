@@ -82,7 +82,7 @@ theorem PreparedSpatialState.exists_pinching_for_old_native_extensions
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {E B : ℝ}
     (L : PreparedSpatialState pBase C P g E B) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∀ {Bnext d eta εcut Dcut : ℝ} {mcut : ℕ}
       {R : PreparedSpatialState pBase C P g B Bnext}
       (W : PreparedSpatialStepRetention L R d eta εcut Dcut mcut),

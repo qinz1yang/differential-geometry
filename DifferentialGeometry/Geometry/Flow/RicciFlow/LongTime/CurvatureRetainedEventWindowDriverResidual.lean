@@ -108,7 +108,7 @@ def DriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindow {P : Ori
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
-          ∃ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+          ∃ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
@@ -121,7 +121,7 @@ def DriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindow {P : Ori
                     (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
                   (Phi (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                     (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))))) ∧
-          ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ Perelman.AdmissiblePinchingFunction phi ∧
+          ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (Q a₀K : ℕ → ℝ),
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
@@ -289,7 +289,7 @@ def TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventW
                   ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                     (r₀ / Real.sqrt (R n)))) ∧
-          ∃ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+          ∃ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
           (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
               ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
                   (D / Real.sqrt (R n)),
@@ -302,7 +302,7 @@ def TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventW
                     (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
                   (Phi (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
                     (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))))) ∧
-          ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ Perelman.AdmissiblePinchingFunction phi ∧
+          ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
           ∃ (a₀K : ℕ → ℝ),
           (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
             -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧

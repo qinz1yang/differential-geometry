@@ -426,7 +426,7 @@ variable (H : RetainedCoreHistory.{u})
 
 theorem isRmBoundedBy_of_backwardPointTrace_of_derivative_bounds
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -466,7 +466,7 @@ theorem isRmBoundedBy_of_backwardPointTrace_of_derivative_bounds
 
 theorem isTracedRegion_of_forall_nonempty_backwardPointTrace
     {Ctime : ℝ≥0} {qcan M ρ τ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (hρ : 0 < ρ) (hτ : 0 < τ)
     (hu : (u : ℝ) = t - τ)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →

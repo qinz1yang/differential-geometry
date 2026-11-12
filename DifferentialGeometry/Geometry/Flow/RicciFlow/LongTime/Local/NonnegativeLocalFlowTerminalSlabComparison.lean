@@ -58,7 +58,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
     (hU : ∀ n, ∀ y ∈ riemannianBallOf (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n))
       ((A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))).metric)
       (x n) 1, y.val ∈ U n)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : ∀ n j, Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
       (Ico ((H n).time j.castSucc) ((H n).time j.succ)) Phi)
     (hpinchFinal : ∀ n, Perelman.PhiAlmostNonnegative
@@ -239,7 +239,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
         ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
       fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
     have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
-        (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
       ObservedHistory.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback
         (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
         (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
@@ -252,7 +252,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
     have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
         curvatureOperatorLowerBoundAt ((S j).base.metric t) z
           (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
-          (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi
             (metricScalarAt ((S j).base.metric t) z)) := by
       intro t ht
       exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z

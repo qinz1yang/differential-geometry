@@ -22,7 +22,7 @@ def StrongNecksOfCutoffClass (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε ≤ εbar →
   ∀ (C1 C2 C1s C2s qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (κ : ℝ) (phi : ℝ → ℝ),
     1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < κ →
-    Perelman.AdmissiblePinchingFunction phi →
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ (C1h C2h qh δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
     1 ≤ C1h ∧ 1 ≤ C2h ∧ qcan ≤ qh ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
   ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),

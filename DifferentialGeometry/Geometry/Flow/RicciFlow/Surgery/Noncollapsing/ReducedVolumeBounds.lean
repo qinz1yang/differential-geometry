@@ -126,7 +126,7 @@ def HistoryReducedVolumeInitialLowerBound (P₀ : OrientedThreeStage.{u}) (g₀ 
     Prop :=
   ∀ (B ε C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ),
     0 < B → 0 < ε → ε < 1 / 11 → 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
-    Perelman.AdmissiblePinchingFunction phi →
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ c : ℝ, 0 < c ∧
   ∀ qcan r₀ : ℝ, 0 < qcan → 0 < r₀ →
   ∃ (δmax ρmax εcap Dcap : ℝ) (mcap : ℕ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
@@ -160,7 +160,7 @@ def SmallScaleNoncollapsingThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ 
     Prop :=
   ∀ (B ε C1 C2 C1s C2s τmin : ℝ) (Ctime Cgrad : ℝ≥0) (phi : ℝ → ℝ) (κ₁ : ℝ),
     0 < B → 0 < ε → ε < 1 / 11 → 1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < τmin →
-    Perelman.AdmissiblePinchingFunction phi → 0 < κ₁ →
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → 0 < κ₁ →
   ∃ κ : ℝ, 0 < κ ∧
   ∀ qcan qs : ℝ, 0 < qcan → qcan ≤ qs →
   ∃ (r₀ δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),

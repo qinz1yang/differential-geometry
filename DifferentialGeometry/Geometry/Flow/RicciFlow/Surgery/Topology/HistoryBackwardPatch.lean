@@ -46,7 +46,7 @@ theorem exists_uniform_ordinary_backward_ball_flow
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
     (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r rtest : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r rtest : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧ 0 < rtest ∧ rtest < r ∧
       rtest ^ 2 ≤ Δ ∧
       rtest ^ 4 * (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 ≤ 1 ∧
@@ -214,7 +214,7 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
     (Dbig c ρ q Qbar tau κ epsTest : ℝ) (C Cgrad : ℝ≥0)
     (hDbig : StandardCap.transitionEnd < Dbig)
     (hc : 0 < c) (hρ : 0 < ρ) (hq : 0 < q) (hqQ : q ≤ Qbar) (htau : 0 < tau) (hκ : 0 < κ) (hepsTest : 0 < epsTest) :
-    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r rtest rpatch : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (ε₀ δ₀ Δ r rtest rpatch : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       0 < ε₀ ∧ 0 < δ₀ ∧ 0 < Δ ∧ Δ ≤ tau ∧ 0 < r ∧ 0 < rtest ∧ rtest < r ∧
       0 < rpatch ∧ rpatch < rtest ∧ rpatch ≤ epsTest ∧ rpatch ^ 2 ≤ Δ ∧
       rtest ^ 2 ≤ Δ ∧

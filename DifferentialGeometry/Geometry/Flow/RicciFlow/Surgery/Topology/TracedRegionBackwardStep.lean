@@ -184,7 +184,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_above
 
 theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
     {M : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -257,7 +257,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
 
 theorem isRmControlled_of_backwardPointTrace_of_scalar_le_two_mul
     {M r : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -282,7 +282,7 @@ theorem isRmControlled_of_backwardPointTrace_of_scalar_le_two_mul
 
 theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step
     {Ctime : ℝ≥0} {qcan Q R₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u' u t : Icc (0 : ℝ) H.toHistory.horizon} (hu'u : u' ≤ u) (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -354,7 +354,7 @@ private theorem eight_mul_depth_le_one_of_eq {Ctime : ℝ≥0} {M u u' : ℝ} (h
 
 theorem exists_backwardPointTrace_scalar_le_two_mul_of_depth_eq
     {Ctime : ℝ≥0} {qcan Q R₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u' u t : Icc (0 : ℝ) H.toHistory.horizon} (hu'u : u' ≤ u) (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -404,7 +404,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_depth_eq
 
 theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
     {Ctime : ℝ≥0} {qcan Q R₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u' u t : Icc (0 : ℝ) H.toHistory.horizon} (hu'u : u' ≤ u) (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,

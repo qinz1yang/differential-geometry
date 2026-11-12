@@ -30,7 +30,7 @@ theorem parabolicRescale {S S' : SolutionOn (I := I) (M := M) D} {Phi : ℝ → 
     (hmetric : ∀ t ∈ Icc (-θ) 0,
       S'.base.metric t = scaleMetric Q hQ (S.base.metric (s + t / Q))) :
     DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative S' (Icc (-θ) 0)
-      (DifferentialGeometry.RicciFlow.Perelman.rescalePinchingFunction Q Phi) := by
+      (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
   intro t ht x
   have ht' : s + t / Q ∈ Icc a s := by
     constructor

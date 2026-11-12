@@ -25,7 +25,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
     (ha : 0 ≤ a) (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t y →
@@ -68,7 +68,7 @@ theorem curvDerivNorm_localPullMetric_terminal_le_on_set_of_backwardPointTrace
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
     (ha : 0 ≤ a) (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t y →
@@ -126,7 +126,7 @@ theorem curvature_derivative_bound_on_closedBall_or_recent_static_cap
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
     (ha : 0 ≤ a) (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)))
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t y →
@@ -302,7 +302,7 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound
       6 * C * θ ≤ 1 → 4 * θ ≤ η →
       2 * StandardCap.transitionEnd + (2 * a + r) * 2 < rcap / 2 →
       IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)) →
-      ∀ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi →
+      ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
         ∀ y : (H.stage k.castSucc).Carrier, ∀ t ∈ Ioo (H.time k.castSucc) (H.time k.succ),
           q < (H.event k).incoming.flow.scalar t y →
@@ -387,7 +387,7 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound_of_initial
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
     (hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap)
     (hfit : 64 * (rcap + eps⁻¹) < D) :
-    ∃ (Phi : ℝ → ℝ) (η ε₀ δ₀ Bcap : ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+    ∃ (Phi : ℝ → ℝ) (η ε₀ δ₀ Bcap : ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       1 ≤ Bcap ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
       ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
       ∀ (first last : Fin (H.eventCount + 1)), first ≤ last →

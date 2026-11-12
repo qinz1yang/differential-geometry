@@ -23,7 +23,7 @@ theorem exists_same_native_reserve_ball_control_of_retained_class_quality
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
     ∃ εcap : ℝ, 0 < εcap ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (C : ClosedBirthConstants),
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∃ cMax : ℝ, 0 < cMax ∧
     ∀ {pBase : CutoffParameters}
       {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}

@@ -63,7 +63,7 @@ theorem scalar_le_on_backward_cylinder_of_canonicalWitness
 theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {eps C1 C2 Q t' : ℝ} {x' : P.Carrier} {Phi : ℝ → ℝ} (hC2 : 0 ≤ C2) (hQ : 0 < Q)
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (hx' : G.flow.scalar t' x' ≤ Q) (ht' : t' < s)
     (ha : a < t' - 2 * localPropagationRadius C2 / Q)

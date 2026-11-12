@@ -55,7 +55,7 @@ theorem
         (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric).inner (F.map i z)
           (mfderiv ThreeModel ThreeModel (F.map i) z v)
           (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P.metric.inner z v v)
-    (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (U : ∀ n, Set ((H n).stage (last n)).Carrier) (c : ℕ → ℝ)
     (hQc : Tendsto (fun i => Q (phi i) * (s (phi i) - c (phi i))) atTop atTop)
     (hU : ∀ n, ∀ y ∈ riemannianBallOf

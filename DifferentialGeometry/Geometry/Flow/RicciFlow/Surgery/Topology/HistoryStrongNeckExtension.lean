@@ -259,7 +259,7 @@ universe u
 variable (H : RetainedCoreHistory.{u})
 
 theorem isTracedRegion_of_hasStrongNeckAt {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {t : Icc (0 : ℝ) H.toHistory.horizon}
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,

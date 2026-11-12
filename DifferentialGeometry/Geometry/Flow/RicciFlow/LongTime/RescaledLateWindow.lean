@@ -29,7 +29,7 @@ theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : OrientedThreeStag
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hrecT : ∀ n, ∃ pF : CutoffParameters,
       Nonempty (∀ i, GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ)
         (i' : Fin ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory.eventCount),
         Perelman.PhiAlmostNonnegative
@@ -69,7 +69,7 @@ theorem exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamilton
         -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hrecT : ∀ n, ∃ pF : CutoffParameters,
       Nonempty (∀ i, GeometricCutoffRecord (F.tower.history n).toHistory i pF)) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
       (∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory

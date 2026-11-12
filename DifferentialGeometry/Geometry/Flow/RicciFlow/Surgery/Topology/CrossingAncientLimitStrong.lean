@@ -60,7 +60,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
           Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
             ((H n).stageMetric ((H n).activeStage v) v)
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
         ∀ x : ((H n).stageAt v).Carrier,
           curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -126,7 +126,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hblock k] with n hn q hq x
     obtain ⟨-, -, -, ⟨a, -, ha, fs, hfs, -, -, -, hp⟩, -⟩ := hn
@@ -143,7 +143,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
       (hpinch n v hv.2 (fs j x))
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete

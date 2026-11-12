@@ -24,7 +24,7 @@ namespace RetainedCoreHistory
 
 theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∀ A : ℝ, 0 < A →
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -125,7 +125,7 @@ theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
 
 theorem eventually_scalar_bounds_at_distance_extendAt_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 ρ qcan : ℝ} (hκ : 0 < κ) (hρ : 0 < ρ)
-    {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (H Hext : ℕ → RetainedCoreHistory.{u})
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) {s τ : ℕ → ℝ}
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab

@@ -35,7 +35,7 @@ theorem hW1_of_enhanced_K (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
     (hW3 : MacroWholeBall Hp)
     (hMicroK : hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        Perelman.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi) →
+        DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi) →
       (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBallK Hp K) :
     ∃ (b T : ℝ → ℝ) (A : ℝ → ℕ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧
       ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation,
@@ -49,7 +49,7 @@ theorem hW1_of_enhanced_K (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
           curvatureDerivativeNorm s.metric k q ≤ A w k * (ρ ^ (k + 2))⁻¹ := by
   classical
   have hW4 : ∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-      Perelman.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi :=
+      DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi :=
     fun κ hκ Cgrad _ hphi => scalar_bound_at_distance_of_explicit_cone_tolerance Hp hP4 κ hκ Ctime Cgrad hphi
   have hW5 : ∀ N : ℕ, capWindowJets Hp N := fun N => late_cap_window_jets Hp hdec hP1 hP3 N
   have hmicro := hMicroK hP2 hW4 hW5

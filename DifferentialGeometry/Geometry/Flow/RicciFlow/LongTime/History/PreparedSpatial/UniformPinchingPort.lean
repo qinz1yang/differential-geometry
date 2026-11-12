@@ -35,7 +35,7 @@ private theorem pinching_bound_of_metric_heq
 
 theorem exists_uniform_pinching_for_same_full_native_steps
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi ∧
+    ∃ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi ∧
     ∀ {pBase : CutoffParameters} {C : ClosedBirthConstants}
       {E B Bnext activation eta d εcut Dcut : ℝ} {mcut : ℕ}
       {L : PreparedSpatialState pBase C P g E B}
