@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
 @[expose] public section
 
 set_option autoImplicit false
@@ -200,7 +201,7 @@ theorem PartialStandardSolution.scalar_time_mul_le_of_complete_terminal_limit
     exact canonicalSourceData_referenceMetric_eq_limitMetric maps k
   let r := (riemannianEDistOf StandardCap.metric p x).toReal
   have hr : 0 ≤ r := ENNReal.toReal_nonneg
-  obtain ⟨hcompact, n₀, hcapture⟩ := Perelman.KappaSolutions.exists_pointed_inverse_capture_at
+  obtain ⟨hcompact, n₀, hcapture⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_inverse_capture_at
     C href P.limit_complete L.basepoint hr (by norm_num : (0 : ℝ) < 1)
   obtain ⟨n₁, happrox⟩ := Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical (riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * r)) hcompact 1 zero_lt_one

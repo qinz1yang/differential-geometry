@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
+public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
@@ -19,6 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -30,6 +32,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
+
 
 def modelNoncollapseFactor : ℝ := 250 * 30 ^ 3
 
@@ -72,31 +75,6 @@ def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
       curvDerivNorm (I := ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
 
-theorem metricSourceCapture_of_metricConvergenceData
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps X P f}
-    (C : MetricConvergenceData F)
-    (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
-    (hcomplete : MetricComplete P) : MetricSourceCapture F := by
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  intro r hr
-  obtain ⟨_, k₀, hk₀⟩ := KappaSolutions.exists_pointed_inverse_capture_at
-    C hreference hcomplete P.basepoint hr.le (show (0 : ℝ) < 1 by norm_num)
-  filter_upwards [Filter.eventually_ge_atTop k₀] with k hk
-  intro y hy
-  have hclosed : y ∈ riemannianClosedBallOf (X.obj (f k)).metric
-      (F.map k P.basepoint) r := by
-    have hbase : F.map k P.basepoint = (X.obj (f k)).basepoint := F.basepoint_map k
-    rw [hbase]
-    change riemannianEDistOf (X.obj (f k)).metric (X.obj (f k)).basepoint y ≤ ENNReal.ofReal r
-    change riemannianEDistOf (X.obj (f k)).metric (X.obj (f k)).basepoint y < ENNReal.ofReal r at hy
-    exact hy.le
-  have ht := (hk₀ k hk y hclosed).1
-  exact ⟨(F.partialDiffeomorph k).symm y,
-    (F.partialDiffeomorph k).symm.map_source ht,
-    (F.partialDiffeomorph k).right_inv ht⟩
-
 def subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) (k : ℕ → ℕ) (hk : StrictMono k) :
@@ -105,105 +83,6 @@ def subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
   source_exhausts := F.source_exhausts.comp_subseq hk
   base_mem i := F.base_mem (k i)
   basepoint_map i := F.basepoint_map (k i)
-
-def MetricNoncollapsed (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
-    (kappa : ℝ) (scales : Set ℝ) : Prop :=
-  ∀ x : P.M, ∀ r ∈ scales, 0 < r →
-    (∀ y ∈ riemannianBallOf (I := ThreeSpaceModel) P.metric x r,
-      r ^ 4 * Tensor0SBundle.normSq0S (I := ThreeSpaceModel) P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
-    ENNReal.ofReal (kappa * r ^ 3) ≤
-      riemannianVolumeMeasure ThreeSpaceModel P.M P.metric (riemannianBallOf (I := ThreeSpaceModel) P.metric x r)
-
-theorem noncollapse_passes_to_limit (X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel)
-    (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) (f : ℕ → ℕ) (hf : StrictMono f)
-    (F : PointedRiemannianConvergenceMaps X P f) (conv : MetricConvergenceData F)
-    (canonical_domains : ∀ k,
-      conv.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
-    (capture : MetricSourceCapture F) (complete : MetricComplete P)
-    {kappa : ℝ} (hkappa : 0 < kappa) (radii : ℕ → ℝ)
-    (hradii : Filter.Tendsto radii Filter.atTop Filter.atTop)
-    (hsource : ∀ i, MetricNoncollapsed (X.obj i) kappa (Set.Ioc 0 (radii i))) :
-    MetricNoncollapsed P kappa Set.univ := by
-  intro z r _ hr hcurvature
-  let _ := capture
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hn : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hconv : ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ ThreeSpace =
-      ENNReal.ofReal (kappa * r ^ 3) := by
-    rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_mul hkappa.le, hn]
-  have hreference (k : ℕ) : (conv.domain k).referenceMetric = (conv.domain k).limitMetric := by
-    rw [canonical_domains k]
-    rfl
-  let epsilon : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
-  let s : ℕ → ℝ := fun j => r / (1 + epsilon j) ^ 2
-  have hepsilon : Filter.Tendsto epsilon Filter.atTop (𝓝 (0 : ℝ)) :=
-    tendsto_one_div_add_atTop_nhds_zero_nat
-  have hone : Filter.Tendsto (fun j => 1 + epsilon j) Filter.atTop (𝓝 (1 : ℝ)) := by
-    simpa only [add_zero] using
-      (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (𝓝 1)).add hepsilon
-  have hs : Filter.Tendsto s Filter.atTop (𝓝 r) := by
-    simpa only [s, Pi.div_def, one_pow, div_one] using
-      (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ => r) Filter.atTop (𝓝 r)).div
-        (hone.pow 2) (by norm_num : (1 : ℝ) ^ 2 ≠ 0)
-  have hreal : Filter.Tendsto (fun j => ENNReal.ofReal (s j)) Filter.atTop
-      (𝓝 (ENNReal.ofReal r)) := by
-    simpa only [Function.comp_def] using
-      ENNReal.continuous_ofReal.continuousAt.tendsto.comp hs
-  have hleft := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal kappa)
-    (ENNReal.Tendsto.pow (n := Module.finrank ℝ ThreeSpace) hreal)
-    (Or.inr ENNReal.ofReal_ne_top)
-  have hsqrt : Filter.Tendsto
-      (fun j => Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace))
-      Filter.atTop (𝓝 (1 : ℝ)) := by
-    simpa only [one_pow, Real.sqrt_one, Function.comp_def] using
-      Real.continuous_sqrt.continuousAt.tendsto.comp
-        (hone.pow (Module.finrank ℝ ThreeSpace))
-  have hcoef : Filter.Tendsto (fun j => ENNReal.ofReal
-      (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace)))
-      Filter.atTop (𝓝 (1 : ℝ≥0∞)) := by
-    simpa only [_root_.ENNReal.ofReal_one, Function.comp_def] using
-      ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
-  have hright : Filter.Tendsto (fun j =>
-      ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ Module.finrank ℝ ThreeSpace)) *
-        riemannianVolumeMeasure ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))
-      Filter.atTop
-      (𝓝 (riemannianVolumeMeasure ThreeSpaceModel P.M P.metric (riemannianBallOf P.metric z r))) := by
-    simpa only [one_mul] using ENNReal.Tendsto.mul_const hcoef (Or.inl one_ne_zero)
-  rw [← hconv]
-  refine le_of_tendsto_of_tendsto' hleft hright fun j => ?_
-  have he : 0 < epsilon j := by dsimp only [epsilon]; positivity
-  have h1 : 0 < 1 + epsilon j := by linarith
-  have hsj : 0 < s j := div_pos hr (sq_pos_of_pos h1)
-  have hbuffer : (1 + epsilon j) * s j < r := by
-    calc
-      (1 + epsilon j) * s j = r / (1 + epsilon j) := by
-        dsimp only [s]
-        field_simp [ne_of_gt h1]
-      _ < r := (div_lt_self hr (by linarith))
-  obtain ⟨kv, hkv⟩ :=
-    KappaSolutions.exists_pointed_buffered_ball_volume_le_at
-      (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv hreference complete z
-      hsj he hbuffer he
-  obtain ⟨kc, hkc⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_ball_curvature_control
-      (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Φ := F) conv canonical_domains complete z
-      hsj he hbuffer hcurvature
-  obtain ⟨krad, hkrad⟩ := Filter.eventually_atTop.mp
-    ((hradii.comp hf.tendsto_atTop).eventually (Filter.eventually_ge_atTop (s j)))
-  have hnc := hsource (f (max kv (max kc krad))) (F.map (max kv (max kc krad)) z) (s j)
-    ⟨hsj, hkrad (max kv (max kc krad))
-      (le_trans (le_max_right _ _) (le_max_right _ _))⟩
-    hsj
-    (hkc (max kv (max kc krad))
-      (le_trans (le_max_left _ _) (le_max_right _ _)))
-  have hnc' : ENNReal.ofReal kappa * ENNReal.ofReal (s j) ^ Module.finrank ℝ ThreeSpace ≤
-      riemannianVolumeMeasure ThreeSpaceModel (X.obj (f (max kv (max kc krad)))).M
-        (X.obj (f (max kv (max kc krad)))).metric
-        (riemannianBallOf (X.obj (f (max kv (max kc krad)))).metric
-          (F.map (max kv (max kc krad)) z) (s j)) := by
-    rw [← ENNReal.ofReal_pow hsj.le, ← ENNReal.ofReal_mul hkappa.le, hn]
-    exact hnc
-  exact hnc'.trans (hkv (max kv (max kc krad)) (le_max_left _ _))
 
 theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (hPhi : AdmissiblePinchingFunction Phi)
@@ -301,6 +180,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 

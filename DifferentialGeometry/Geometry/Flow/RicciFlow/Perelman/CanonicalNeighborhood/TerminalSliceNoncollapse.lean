@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicBallOfCylinder
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 @[expose] public section
 
 set_option autoImplicit false
@@ -10,6 +11,7 @@ open Filter Set
 open scoped ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure

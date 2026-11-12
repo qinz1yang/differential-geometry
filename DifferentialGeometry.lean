@@ -8656,6 +8656,7 @@ public import DifferentialGeometry.Geometry.Comparison.HoroballHadamard
 public import DifferentialGeometry.Geometry.Comparison.HoroballMain
 public import DifferentialGeometry.Geometry.Comparison.HyperbolicInterpolation
 public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Volume
@@ -15296,7 +15297,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardDiagonalCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardDiagonalChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardFiniteHorizon
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardInjectivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardScalarExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardSpatialNeck
@@ -20109,17 +20109,20 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Metric.Convergence.NormalChartRealization
 public import DifferentialGeometry.Geometry.Metric.Convergence.OpenCover
 public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Path
 public import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
+public import DifferentialGeometry.Geometry.Metric.Convergence.PointedEstimates
 public import DifferentialGeometry.Geometry.Metric.Convergence.PointedExtensionJetControl
 public import DifferentialGeometry.Geometry.Metric.Convergence.Pushforward
 public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
 public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm

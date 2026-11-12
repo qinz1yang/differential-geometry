@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
 import all Mathlib.Algebra.MonoidAlgebra.Defs
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 @[expose] public section
 
 set_option autoImplicit false
@@ -13,6 +14,7 @@ noncomputable section
 
 open Filter Set
 open scoped Topology Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -52,6 +54,7 @@ noncomputable section
 
 open Filter Set
 open scoped Topology Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -128,6 +131,7 @@ end
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.Convergence
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -209,6 +213,7 @@ end
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.Convergence
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -271,6 +276,7 @@ end
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

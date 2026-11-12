@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedInverseComparison
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
 @[expose] public section
 
 set_option autoImplicit false
@@ -175,7 +176,7 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
     intro k
     rw [hcanonical k]
     exact canonicalSourceData_referenceMetric_eq_limitMetric Phi k
-  obtain ⟨hAcompact, k0, hk0⟩ := KappaSolutions.exists_pointed_inverse_capture_at
+  obtain ⟨hAcompact, k0, hk0⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_inverse_capture_at
     C hreference hcomplete L.basepoint (s := rho + R) (add_nonneg hrho hR.le)
     (show (0 : ℝ) < 1 by norm_num)
   let A := riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * (rho + R))

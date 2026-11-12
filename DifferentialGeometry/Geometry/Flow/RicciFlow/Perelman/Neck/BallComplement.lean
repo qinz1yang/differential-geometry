@@ -1,10 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardInjectivity
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 public import DifferentialGeometry.Topology.Manifold.BallComplement
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 @[expose] public section
 
 set_option autoImplicit false
@@ -13,6 +14,7 @@ open Set Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
@@ -49,7 +51,7 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
   let _ : LocallyPathConnectedSpace P.M := ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
   let hEnorm : IsMetricNorm P.metric := fun x v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm P.metric x v
-  obtain ⟨eta, heta, hinj⟩ := exists_uniform_injectivity_of_metricNoncollapsed_curvature_bound.{u}
+  obtain ⟨eta, heta, hinj⟩ := DifferentialGeometry.Geometry.Comparison.exists_uniform_injectivity_of_metricNoncollapsed_curvature_bound.{u}
     hkappa hK
   obtain ⟨rc, hrc, hrc1, herr⟩ := Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale
     (Module.finrank ℝ ThreeSpace) (R := 1) (K := Real.sqrt K) one_pos (Real.sqrt_nonneg _)

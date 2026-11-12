@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
 @[expose] public section
 
 set_option autoImplicit false
@@ -56,7 +57,7 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
     intro k
     rw [hcanonical k]
     exact canonicalSourceData_referenceMetric_eq_limitMetric Phi k
-  obtain ⟨hK, k0, hk0⟩ := KappaSolutions.exists_pointed_inverse_capture_at C hreference
+  obtain ⟨hK, k0, hk0⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_inverse_capture_at C hreference
     hcomplete L.basepoint hrho (show (0 : ℝ) < 1 by norm_num)
   let K := riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * rho)
   obtain ⟨k1, hk1⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
