@@ -5965,6 +5965,7 @@ public import DifferentialGeometry.Geometry.Bundle.Fiberwise
 public import DifferentialGeometry.Geometry.Bundle.FibreConstant
 public import DifferentialGeometry.Geometry.Bundle.FinitePatch
 public import DifferentialGeometry.Geometry.Bundle.Frame
+public import DifferentialGeometry.Geometry.Bundle.FrameBasis
 public import DifferentialGeometry.Geometry.Bundle.Hom
 public import DifferentialGeometry.Geometry.Bundle.Hom.InjectiveRegularity
 public import DifferentialGeometry.Geometry.Bundle.Hom.LocalValues
@@ -7727,6 +7728,7 @@ public import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
 public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 public import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
+public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
 public import DifferentialGeometry.Geometry.Collapse.VolumeTriggerBounds
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore

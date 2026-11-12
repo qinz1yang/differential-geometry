@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.P
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameMetricInverse
 public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
 public import DifferentialGeometry.Geometry.Bundle.BasisFamily
+public import DifferentialGeometry.Geometry.Bundle.FrameBasis
 public import DifferentialGeometry.Geometry.Connection.ParallelFrame
 
 @[expose] public section
