@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarH
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 
 @[expose] public section
 
@@ -38,29 +39,7 @@ theorem cusp_eq_halfZero_of_height_eq_zero {p : CuspHalfSpace} (hp : p.2.val 0 =
   fin_cases i
   simp [halfSpaceOneLift_val_zero, halfZero, halfSpacePoint]
 
-def innerCollarCutoff (τ₁ τ₂ t : ℝ) : ℝ := Real.smoothTransition ((τ₂ - t) / (τ₂ - τ₁))
-
 def innerCollarTopCutoff (t : ℝ) : ℝ := Real.smoothTransition (t - 96)
-
-theorem innerCollarCutoff_of_le {τ₁ τ₂ t : ℝ} (h : τ₁ < τ₂) (ht : t ≤ τ₁) :
-    innerCollarCutoff τ₁ τ₂ t = 1 :=
-  Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (sub_pos.mpr h)]; linarith)
-
-theorem innerCollarCutoff_of_ge {τ₁ τ₂ t : ℝ} (h : τ₁ < τ₂) (ht : τ₂ ≤ t) :
-    innerCollarCutoff τ₁ τ₂ t = 0 :=
-  Real.smoothTransition.zero_of_nonpos
-    (div_nonpos_of_nonpos_of_nonneg (by linarith) (sub_pos.mpr h).le)
-
-theorem innerCollarCutoff_mem (τ₁ τ₂ t : ℝ) :
-    0 ≤ innerCollarCutoff τ₁ τ₂ t ∧ innerCollarCutoff τ₁ τ₂ t ≤ 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-
-theorem antitone_innerCollarCutoff {τ₁ τ₂ : ℝ} (h : τ₁ < τ₂) :
-    Antitone (innerCollarCutoff τ₁ τ₂) := fun a b hab =>
-  Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (sub_pos.mpr h).le)
-
-theorem contDiff_innerCollarCutoff (τ₁ τ₂ : ℝ) : ContDiff ℝ ∞ (innerCollarCutoff τ₁ τ₂) :=
-  Real.smoothTransition.contDiff.comp ((contDiff_const.sub contDiff_id).div_const _)
 
 theorem innerCollarTopCutoff_of_le {t : ℝ} (ht : t ≤ 96) : innerCollarTopCutoff t = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)

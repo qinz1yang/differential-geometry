@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundaryProduct
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -54,59 +55,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialG
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
-
-section Blend
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem exists_regular_blend {g₁ g₂ : M → ℝ} {c₁ c₂ : ℝ} (hc : c₁ < c₂)
-    (hg₁ : ContMDiff I 𝓘(ℝ, ℝ) ∞ g₁) (hg₂ : ContMDiff I 𝓘(ℝ, ℝ) ∞ g₂)
-    (hreg₁ : ∀ x, g₁ x < c₁ → mfderiv I 𝓘(ℝ, ℝ) g₁ x ≠ 0)
-    (hreg₂ : ∀ x, c₂ < g₁ x → mfderiv I 𝓘(ℝ, ℝ) g₂ x ≠ 0)
-    (hle : ∀ x, c₁ ≤ g₁ x → g₁ x ≤ c₂ → g₁ x ≤ g₂ x)
-    (htr : ∀ x, c₁ ≤ g₁ x → g₁ x ≤ c₂ → ∃ v : TangentSpace I x,
-      0 < (show ℝ from mfderiv I 𝓘(ℝ, ℝ) g₁ x v) ∧
-        0 < (show ℝ from mfderiv I 𝓘(ℝ, ℝ) g₂ x v)) :
-    ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ v ∧ (∀ x, mfderiv I 𝓘(ℝ, ℝ) v x ≠ 0) ∧
-      (∀ x, g₁ x ≤ c₁ → v x = g₁ x) ∧ ∀ x, c₂ ≤ g₁ x → v x = g₂ x := by
-  set χ : ℝ → ℝ := innerCollarCutoff c₁ c₂ with hχ
-  have hχs : ContDiff ℝ ∞ χ := contDiff_innerCollarCutoff c₁ c₂
-  refine ⟨fun y => g₂ y + χ (g₁ y) * (g₁ y - 0 - g₂ y), ?_, ?_, ?_, ?_⟩
-  · exact hg₂.add ((hχs.contMDiff.comp hg₁).mul ((hg₁.sub contMDiff_const).sub hg₂))
-  · intro x h0
-    rcases lt_or_ge (g₁ x) c₁ with hx | hx
-    · have hloc : (fun y => g₂ y + χ (g₁ y) * (g₁ y - 0 - g₂ y)) =ᶠ[𝓝 x] g₁ := by
-        filter_upwards [(isOpen_lt hg₁.continuous continuous_const).mem_nhds hx] with y hy
-        rw [hχ, innerCollarCutoff_of_le hc (le_of_lt hy)]
-        ring
-      rw [hloc.mfderiv_eq] at h0
-      exact hreg₁ x hx h0
-    rcases lt_or_ge c₂ (g₁ x) with hx' | hx'
-    · have hloc : (fun y => g₂ y + χ (g₁ y) * (g₁ y - 0 - g₂ y)) =ᶠ[𝓝 x] g₂ := by
-        filter_upwards [(isOpen_lt continuous_const hg₁.continuous).mem_nhds hx'] with y hy
-        rw [hχ, innerCollarCutoff_of_ge hc (le_of_lt hy)]
-        ring
-      rw [hloc.mfderiv_eq] at h0
-      exact hreg₂ x hx' h0
-    obtain ⟨w, hw₁, hw₂⟩ := htr x hx hx'
-    have hpos := mfderiv_cutoffBlend_pos (I := I) (h := g₂) (ρ := g₁) (φ := χ) (c := 0)
-      (y := x) (v := w) ((hg₂ x).mdifferentiableAt (by simp))
-      ((hg₁ x).mdifferentiableAt (by simp)) ((hχs.differentiable (by simp)).differentiableAt)
-      (innerCollarCutoff_mem _ _ _).1 (innerCollarCutoff_mem _ _ _).2
-      ((antitone_innerCollarCutoff hc).deriv_nonpos) (by linarith [hle x hx hx']) hw₂ hw₁
-    rw [h0] at hpos
-    exact lt_irrefl _ hpos
-  · intro x hx
-    change g₂ x + χ (g₁ x) * (g₁ x - 0 - g₂ x) = g₁ x
-    rw [hχ, innerCollarCutoff_of_le hc hx]
-    ring
-  · intro x hx
-    change g₂ x + χ (g₁ x) * (g₁ x - 0 - g₂ x) = g₂ x
-    rw [hχ, innerCollarCutoff_of_ge hc hx]
-    ring
-
-end Blend
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
 

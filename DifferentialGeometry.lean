@@ -24659,6 +24659,7 @@ public import DifferentialGeometry.Topology.Manifold.RectangleFieldDeformation
 public import DifferentialGeometry.Topology.Manifold.RegularDomain
 public import DifferentialGeometry.Topology.Manifold.RegularExhaustion
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.AtlasCompatibility
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundaryProduct
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProduct

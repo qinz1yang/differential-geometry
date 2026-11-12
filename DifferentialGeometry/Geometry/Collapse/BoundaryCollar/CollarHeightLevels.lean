@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 
 @[expose] public section
 

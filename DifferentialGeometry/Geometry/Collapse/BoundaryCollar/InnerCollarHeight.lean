@@ -20,61 +20,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-section Blend
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem mfderiv_cutoffBlend_pos {h ρ : M → ℝ} {φ : ℝ → ℝ} {c : ℝ} {y : M}
-    {v : TangentSpace I y}
-    (hh : MDifferentiableAt I 𝓘(ℝ, ℝ) h y) (hρ : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ y)
-    (hφ : DifferentiableAt ℝ φ (ρ y)) (hφ0 : 0 ≤ φ (ρ y)) (hφ1 : φ (ρ y) ≤ 1)
-    (hφ' : deriv φ (ρ y) ≤ 0) (hD : ρ y - c - h y ≤ 0)
-    (hhv : 0 < (show ℝ from mfderiv I 𝓘(ℝ, ℝ) h y v))
-    (hρv : 0 < (show ℝ from mfderiv I 𝓘(ℝ, ℝ) ρ y v)) :
-    0 < (show ℝ from
-      mfderiv I 𝓘(ℝ, ℝ) (fun y => h y + φ (ρ y) * (ρ y - c - h y)) y v) := by
-  set Lh : E →L[ℝ] ℝ := mfderiv I 𝓘(ℝ, ℝ) h y with hLh
-  set Lρ : E →L[ℝ] ℝ := mfderiv I 𝓘(ℝ, ℝ) ρ y with hLρ
-  have hh' : HasMFDerivAt I 𝓘(ℝ, ℝ) h y Lh := hh.hasMFDerivAt
-  have hρ' : HasMFDerivAt I 𝓘(ℝ, ℝ) ρ y Lρ := hρ.hasMFDerivAt
-  have hcst : ∀ k : ℝ, HasMFDerivAt I 𝓘(ℝ, ℝ) (fun _ : M => k) y (0 : E →L[ℝ] ℝ) :=
-    fun k => hasMFDerivAt_const k y
-  set Lφ : E →L[ℝ] ℝ :=
-    (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (deriv φ (ρ y))).comp Lρ with hLφ
-  have hφρ : HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => φ (ρ y)) y Lφ :=
-    hφ.hasDerivAt.hasFDerivAt.hasMFDerivAt.comp y hρ'
-  have hD' : HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => ρ y - c - h y) y ((Lρ - 0 - Lh : E →L[ℝ] ℝ)) :=
-    (hρ'.sub (hcst c)).sub hh'
-  have hall : HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => h y + φ (ρ y) * (ρ y - c - h y)) y
-      ((Lh + (φ (ρ y) • (Lρ - 0 - Lh) + (ρ y - c - h y) • Lφ) : E →L[ℝ] ℝ)) :=
-    hh'.add (hφρ.mul hD')
-  change 0 < (show ℝ from mfderiv I 𝓘(ℝ, ℝ)
-    (fun y => h y + φ (ρ y) * (ρ y - c - h y)) y v)
-  rw [hall.mfderiv]
-  change 0 < Lh v at hhv
-  change 0 < Lρ v at hρv
-  have hval : ∀ w : E,
-      ((Lh + (φ (ρ y) • (Lρ - 0 - Lh) + (ρ y - c - h y) • Lφ)) : E →L[ℝ] ℝ) w =
-      Lh w + (φ (ρ y) * (Lρ w - Lh w) + (ρ y - c - h y) * (deriv φ (ρ y) * Lρ w)) := by
-    intro w
-    simp only [sub_zero, hLφ, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
-      Pi.add_apply, Pi.smul_apply, Pi.sub_apply, ContinuousLinearMap.coe_comp, comp_apply,
-      ContinuousLinearMap.smulRight_apply, smul_eq_mul, one_apply_eq_self]
-    ring
-  change 0 < ((Lh + (φ (ρ y) • (Lρ - 0 - Lh) + (ρ y - c - h y) • Lφ)) : E →L[ℝ] ℝ) v
-  rw [hval v]
-  have hcross : 0 ≤ (ρ y - c - h y) * (deriv φ (ρ y) * Lρ v) :=
-    mul_nonneg_of_nonpos_of_nonpos hD (mul_nonpos_of_nonpos_of_nonneg hφ' hρv.le)
-  set m : ℝ := min (Lh v) (Lρ v) with hm
-  have hm0 : 0 < m := lt_min hhv hρv
-  have hm1 : m ≤ Lh v := min_le_left _ _
-  have hm2 : m ≤ Lρ v := min_le_right _ _
-  nlinarith [mul_nonneg (sub_nonneg.mpr hφ1) (sub_nonneg.mpr hm1),
-    mul_nonneg hφ0 (sub_nonneg.mpr hm2)]
-
-end Blend
-
 theorem CompactCarrier.exists_boundary_definingFunction (W : CompactCarrier.{u})
     (hb : ∃ y : W.Carrier, W.model.IsBoundaryPoint y) :
     ∃ (ρ : W.Carrier → ℝ) (O : Set W.Carrier), IsOpen O ∧ ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧

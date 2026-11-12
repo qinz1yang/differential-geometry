@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 
