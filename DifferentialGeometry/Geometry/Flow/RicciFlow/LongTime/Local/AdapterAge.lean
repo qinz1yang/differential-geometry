@@ -106,28 +106,4 @@ theorem AdmissiblePinchingFunction.two_mul_add {Phi : ℝ → ℝ}
         simpa using hPhi.quotientTendsto.const_mul 2 }
   exact h2.add_const (by have := hPhi.pos 0; positivity)
 
-theorem rescalePinchingFunction_le_of_half_le {Phi : ℝ → ℝ}
-    (hPhi : AdmissiblePinchingFunction Phi) {lam : ℝ} (hlam : 1 / 2 ≤ lam) (u : ℝ) :
-    rescalePinchingFunction lam Phi u ≤ 2 * Phi u + 2 * Phi 0 := by
-  have hp0 := hPhi.pos 0
-  have hpu := hPhi.pos u
-  rcases le_or_gt 1 lam with h1 | h1
-  · have := hPhi.rescale_le h1 u
-    linarith
-  · have hlam0 : 0 < lam := by linarith
-    have hinv : lam⁻¹ ≤ 2 := by
-      rw [inv_le_comm₀ hlam0 (by norm_num)]
-      linarith
-    have hpl := hPhi.pos (lam * u)
-    have hbound : Phi (lam * u) ≤ Phi u + Phi 0 := by
-      rcases le_or_gt 0 u with hu | hu
-      · have := hPhi.mono (show lam * u ≤ u by nlinarith)
-        linarith
-      · have := hPhi.mono (show lam * u ≤ 0 by nlinarith)
-        linarith
-    change lam⁻¹ * Phi (lam * u) ≤ _
-    calc lam⁻¹ * Phi (lam * u) ≤ 2 * Phi (lam * u) :=
-          mul_le_mul_of_nonneg_right hinv hpl.le
-      _ ≤ 2 * Phi u + 2 * Phi 0 := by linarith
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology
