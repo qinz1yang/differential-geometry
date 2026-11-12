@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldDirection
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
@@ -127,7 +128,7 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
   · exact ContMDiff.smul_section (f := fun x => χ x) (s := V) χ.contMDiff hVs
   · change g.inner q (χ q • V q) (χ q • V q) < 4
     rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self]
-    have h0 := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g q (V q)
+    have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g q (V q)
     have hR := hVR q
     obtain ⟨hc0, hc1⟩ := hχI q
     have hsq : χ q ^ 2 ≤ 1 := by nlinarith

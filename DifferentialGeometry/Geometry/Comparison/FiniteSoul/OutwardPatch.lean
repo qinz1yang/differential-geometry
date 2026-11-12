@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
@@ -192,7 +193,7 @@ theorem exists_contMDiff_outward_field [SigmaCompactSpace M]
         FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
       ring
     have hsym : g.inner x w₂ w₁ = g.inner x w₁ w₂ := g.symm x w₂ w₁
-    have hdiff : 0 ≤ g.inner x (w₁ - w₂) (w₁ - w₂) := Collapse.finite_inner_self_nonneg g x _
+    have hdiff : 0 ≤ g.inner x (w₁ - w₂) (w₁ - w₂) := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x _
     have hdexp : g.inner x (w₁ - w₂) (w₁ - w₂) =
         g.inner x w₁ w₁ - g.inner x w₁ w₂ - g.inner x w₂ w₁ + g.inner x w₂ w₂ := by
       simp only [map_sub, sub_apply]

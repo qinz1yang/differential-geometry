@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralSteps
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -78,7 +79,7 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow_of_shift [NeZero (Mod
   have hvv : g.inner (g.geodesicFlow p s).proj v v = σ ^ 2 := by
     subst hvdef
     rw [g.inner_geodesicFlow_eq hr1 p s (by rw [hD]; exact mem_univ _), hσ,
-      Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g _ _)]
+      Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _)]
   have hσne : σ ≠ 0 := ne_of_gt hσpos
   obtain ⟨e, hedef⟩ : ∃ e : E, e = σ⁻¹ • v := ⟨_, rfl⟩
   have he : g.inner (g.geodesicFlow p s).proj e e = 1 := by

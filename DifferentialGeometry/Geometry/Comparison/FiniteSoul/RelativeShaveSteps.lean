@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveBall
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -124,7 +125,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_nonpos [NeZero (Module.finrank 
       shaveInner_smul_right, he, hu, heu, ← hcdef]
     ring
   have hnn : 0 ≤ g.inner x (e - c • u) (e - c • u) :=
-    DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g x _
+    DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x _
   rw [hw2] at hnn
   set n : ℝ := Real.sqrt (1 - c ^ 2) with hndef
   have hn0 : 0 ≤ n := Real.sqrt_nonneg _
@@ -477,7 +478,7 @@ theorem exists_upper_support_infDist_relBoundaryOfOrder_of_shift [NeZero (Module
   have hvv : g.inner (g.geodesicFlow p s).proj v v = σ ^ 2 := by
     subst hvdef
     rw [g.inner_geodesicFlow_eq hr1 p s (by rw [hD]; exact mem_univ _), hσ,
-      Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g _ _)]
+      Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _)]
   have hσne : σ ≠ 0 := ne_of_gt hσpos
   obtain ⟨e, hedef⟩ : ∃ e : E, e = σ⁻¹ • v := ⟨_, rfl⟩
   have he : g.inner (g.geodesicFlow p s).proj e e = 1 := by

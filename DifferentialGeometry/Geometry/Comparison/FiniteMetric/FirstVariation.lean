@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import Mathlib.Topology.MetricSpace.Sequences
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
@@ -51,9 +52,9 @@ theorem finiteMetricSeminormAt_add_smul_le {n : ℕ∞ω}
     simp only [map_add, map_smul, add_apply, smul_apply,
       smul_eq_mul, hs]
     ring
-  have hXX : 0 ≤ g.inner x X X := finite_inner_self_nonneg g x X
+  have hXX : 0 ≤ g.inner x X X := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x X
   have hpos : 0 ≤ finiteMetricFormAt g x (w + δ • X) (w + δ • X) :=
-    finite_inner_self_nonneg g x _
+    DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x _
   change Real.sqrt (finiteMetricFormAt g x (w + δ • X) (w + δ • X)) ≤ _
   have hw' : finiteMetricFormAt g x w w ≤ 1 + η := hw
   have hwX' : finiteMetricFormAt g x w X ≤ b := hwX
@@ -179,7 +180,7 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
   set m := c + a with hm
   have hmpos : 0 < m := by rw [hm]; linarith
   set NX := g.inner x X X with hNX
-  have hNX0 : 0 ≤ NX := finite_inner_self_nonneg g x X
+  have hNX0 : 0 ≤ NX := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x X
   set φ := extChartAt I x with hφ
   set N := finiteMetricSeminormAt g x with hN
   set CN := Real.sqrt ‖finiteMetricFormAt g x‖ with hCN
@@ -408,7 +409,7 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   set m := -a - c with hm
   have hmpos : 0 < m := sub_pos.mpr (hc uInf huInf)
   set NX := g.inner x X X with hNX
-  have hNX0 : 0 ≤ NX := finite_inner_self_nonneg g x X
+  have hNX0 : 0 ≤ NX := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x X
   set δ : ℝ := m / (4 * (NX + 1)) with hδ
   have hδpos : 0 < δ := by positivity
   have hδNX : δ * NX ≤ m / 4 := by

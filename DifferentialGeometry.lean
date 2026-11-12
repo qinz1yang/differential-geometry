@@ -19594,6 +19594,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.Maps
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedIntervalTargetRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedModelHeight
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+public import DifferentialGeometry.Geometry.Metric.Approximation.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.MovingPointedLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.MultipleEndsBlowdown
@@ -20432,6 +20433,7 @@ public import DifferentialGeometry.Geometry.Metric.HomModelNorm
 public import DifferentialGeometry.Geometry.Metric.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 public import DifferentialGeometry.Geometry.Metric.IntermediateValueDistance
 public import DifferentialGeometry.Geometry.Metric.InterpolationBounds

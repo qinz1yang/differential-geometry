@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
@@ -76,7 +77,7 @@ theorem exists_uniform_normal_partialDiffeomorph
     have hsm' : g.inner x (t • v) (t • v) = t ^ 2 * g.inner x v v :=
       DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g x t v
     rw [hsm']
-    have hnn := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g x v
+    have hnn := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x v
     have ht2 : t ^ 2 ≤ 1 := by nlinarith [ht.1, ht.2]
     have hv' : g.inner x v v < ρ ^ 2 := hv
     nlinarith

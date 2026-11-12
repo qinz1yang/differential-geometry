@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -126,6 +127,6 @@ theorem eventually_inverse_nearest_directions_pairwise_close [∀ i, CompleteSpa
     exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg _) (Real.sqrt_nonneg _)).mp h
   have hc0 : 0 ≤ c := le_trans (by positivity) hc.le
   exact pairwise_inner_le_of_norm_bounds (fun a b => G.inner x a b) hnorm
-    (fun a => DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G x a) hc0 h1 h2
+    (fun a => DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x a) hc0 h1 h2
 
 end DifferentialGeometry.Geometry.Riemannian.Geodesic

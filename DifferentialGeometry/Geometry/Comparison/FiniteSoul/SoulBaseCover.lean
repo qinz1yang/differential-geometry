@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
 
@@ -147,7 +148,7 @@ theorem isCompact_unitNormalSet [NeZero (Module.finrank ℝ E)]
       refine ⟨smul_mem_normalSetFinite g hn ε₀⁻¹, ?_⟩
       change g.inner (ψ x).proj (ε₀⁻¹ • (ψ x).snd) (ε₀⁻¹ • (ψ x).snd) = 1
       rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self]
-      have h0 := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g (ψ x).proj
+      have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g (ψ x).proj
         (ψ x).snd
       have hsq : g.inner (ψ x).proj (ψ x).snd (ψ x).snd = ε₀ ^ 2 := by
         rw [← Real.sq_sqrt h0, hlen, show infDist x S = ε₀ from hx]

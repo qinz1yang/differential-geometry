@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 
 @[expose] public section
 
@@ -25,12 +26,6 @@ section Algebra
 variable {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
 
 omit [FiniteDimensional ℝ E] in
-theorem finite_inner_self_nonneg (x : M) (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · simp [hv]
-  · exact (g.pos x v hv).le
-
-omit [FiniteDimensional ℝ E] in
 theorem abs_finite_inner_le (x : M) (v w : TangentSpace I x) :
     |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -51,8 +46,8 @@ theorem sqrt_finite_inner_add_le (x : M) (v w : TangentSpace I x) :
   rw [Real.sqrt_le_iff]
   refine ⟨by positivity, ?_⟩
   have hcs := abs_finite_inner_le g x v w
-  have hv := Real.sq_sqrt (finite_inner_self_nonneg g x v)
-  have hw := Real.sq_sqrt (finite_inner_self_nonneg g x w)
+  have hv := Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x v)
+  have hw := Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x w)
   have hsym := g.symm x w v
   simp only [map_add, add_apply, hsym]
   nlinarith [le_abs_self (g.inner x v w)]
@@ -71,7 +66,7 @@ theorem finiteMetricSeminormAt_apply (b : M) (w : E) :
 omit [FiniteDimensional ℝ E] in
 theorem finiteMetricSeminormAt_sq (b : M) (w : E) :
     finiteMetricSeminormAt g b w ^ 2 = g.inner b w w :=
-  Real.sq_sqrt (finite_inner_self_nonneg g b w)
+  Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g b w)
 
 omit [FiniteDimensional ℝ E] in
 theorem abs_inner_le_finiteMetricSeminormAt (b : M) (v w : E) :
@@ -207,7 +202,7 @@ theorem eventually_finite_chart_metric_comparison {n : ℕ∞ω}
     exact (hΦ.continuousAt hmem).eventually (Ioo_mem_nhds hlt hgt)
   filter_upwards [htube, (chartAt H b).open_source.mem_nhds (mem_chart_source H b)] with z hz hsrc
   refine ⟨hsrc, fun w => ?_⟩
-  have hΦnn : 0 ≤ Φ (z, w) := finite_inner_self_nonneg g z _
+  have hΦnn : 0 ≤ Φ (z, w) := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g z _
   by_cases hq : g.inner b w w = 0
   · have hw0 : w = 0 := by
       by_contra hw
@@ -217,7 +212,7 @@ theorem eventually_finite_chart_metric_comparison {n : ℕ∞ω}
     simp only [map_zero]
     exact ⟨by rw [hq, mul_zero], by rw [hq, mul_zero]⟩
   · have hqpos : 0 < g.inner b w w :=
-      lt_of_le_of_ne (finite_inner_self_nonneg g b w) (Ne.symm hq)
+      lt_of_le_of_ne (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g b w) (Ne.symm hq)
     set s := Real.sqrt (g.inner b w w) with hs
     have hspos : 0 < s := Real.sqrt_pos.mpr hqpos
     have hs2 : s ^ 2 = g.inner b w w := Real.sq_sqrt hqpos.le

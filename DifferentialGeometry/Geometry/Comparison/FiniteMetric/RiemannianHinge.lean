@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.GlobalComparison
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -91,7 +92,7 @@ theorem germComparisonAngle_expMap_le_arccos
     rw [hu, hv] at h
     exact h.trans (by ring)
   have hnn : 0 ≤ g.inner o (u - v) (u - v) :=
-    DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g o (u - v)
+    DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g o (u - v)
   rw [Real.sqrt_le_sqrt_iff hnn, hexp] at hle
   have hcos : g.inner o u v ≤ Real.cos α := by nlinarith
   calc α = Real.arccos (Real.cos α) := (Real.arccos_cos hα.1 hα.2).symm

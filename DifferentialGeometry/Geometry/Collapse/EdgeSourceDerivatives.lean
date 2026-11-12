@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -82,7 +83,7 @@ theorem eventually_abs_pullback_inner_sub_le_of_isCompact {r : ℕ∞} (hr : 1 �
   simp only [not_forall, not_le, exists_prop] at hψbad
   choose x hxC a b hab using hψbad
   have hpos : ∀ k (z : TangentSpace I (x k)), 0 ≤ G.inner (x k) z z := fun k z =>
-    DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G (x k) z
+    DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G (x k) z
   have hnz : ∀ k (z : TangentSpace I (x k)), G.inner (x k) z z = 0 → z = 0 := fun k z hz => by
     by_contra hne
     exact (G.pos (x k) z hne).ne' hz
@@ -316,8 +317,8 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
   rw [hdu, hvi.1] at e2u
   have e3 := hGgrad x ht hr1x hr2x v hv X
   have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le G x (u - v) X
-  have hGX := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G x X
-  have hGu := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G x u
+  have hGX := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x X
+  have hGu := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x u
   set s := Real.sqrt (G.inner x X X) with hs
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
   have hu2 : Real.sqrt (G.inner x u u) ≤ 2 := sqrt_le_two_of_abs_one_sub_le hGu hρ1 e2u

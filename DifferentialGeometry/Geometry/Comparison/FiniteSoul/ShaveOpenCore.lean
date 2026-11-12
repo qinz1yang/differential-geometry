@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 public import DifferentialGeometry.Topology.MetricSpace.InfDist
@@ -57,7 +58,7 @@ theorem exists_expMap_smul_mem_interior
     have hsm : g.inner y (a • w) (a • w) = a ^ 2 * g.inner y w w :=
       DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g y a w
     rw [hsm]
-    have h0 := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g y w
+    have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g y w
     have ha2 : a ^ 2 ≤ 1 := by nlinarith [ha.1, ha.2]
     nlinarith
   have hWsrc : a • V ⊆ e.source := by
@@ -128,7 +129,7 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     have hspeed : g.inner (g.geodesicFlow p s₂).proj (g.geodesicFlow p s₂).snd
         (g.geodesicFlow p s₂).snd = σ ^ 2 := by
       rw [g.inner_geodesicFlow_eq hr1 p s₂ (by rw [hD]; exact mem_univ _), hσ,
-        Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g _ _)]
+        Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _)]
     have hv : g.inner (g.geodesicFlow p s₂).proj ((s₁ - s₂) • (g.geodesicFlow p s₂).snd)
         ((s₁ - s₂) • (g.geodesicFlow p s₂).snd) < ρ ^ 2 := by
       rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, hspeed]

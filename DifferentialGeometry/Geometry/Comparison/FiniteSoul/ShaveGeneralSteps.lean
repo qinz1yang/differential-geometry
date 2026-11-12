@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -66,7 +67,7 @@ theorem infDist_frontier_step_of_inner_nonpos_of_shift [NeZero (Module.finrank �
       shaveInner_smul_right, he, hu, heu, ← hcdef]
     ring
   have hnn : 0 ≤ g.inner x (e - c • u) (e - c • u) :=
-    DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g x _
+    DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x _
   rw [hw2] at hnn
   set n : ℝ := Real.sqrt (1 - c ^ 2) with hndef
   have hn0 : 0 ≤ n := Real.sqrt_nonneg _

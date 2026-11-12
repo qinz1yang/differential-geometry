@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeFoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 
@@ -82,7 +83,7 @@ theorem exists_normalTube_finite [NeZero (Module.finrank ℝ E)]
       g.inner v.proj v.snd v.snd < δ ^ 2 := by
     intro v δ hδ hv
     have h0 : 0 ≤ g.inner v.proj v.snd v.snd :=
-      DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g v.proj v.snd
+      DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g v.proj v.snd
     calc g.inner v.proj v.snd v.snd = nrm v ^ 2 := (Real.sq_sqrt h0).symm
       _ < δ ^ 2 := pow_lt_pow_left₀ hv (Real.sqrt_nonneg _) two_ne_zero
   have hdist : ∀ v : TangentBundle I M, dist v.proj (g.expMap v) ≤ nrm v :=
@@ -201,7 +202,7 @@ theorem exists_normalTube_finite [NeZero (Module.finrank ℝ E)]
     have hqpos : 0 < g.inner (ψ x).proj (ψ x).snd (ψ x).snd := by
       have h := (hψspec x).2.2
       have h0 : 0 ≤ g.inner (ψ x).proj (ψ x).snd (ψ x).snd :=
-        DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g _ _
+        DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _
       rcases h0.lt_or_eq with h0 | h0
       · exact h0
       · exfalso

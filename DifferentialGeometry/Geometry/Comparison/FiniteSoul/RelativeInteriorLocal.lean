@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
@@ -123,7 +124,7 @@ theorem exists_slice_succ_finite
   set B : E →L[ℝ] E →L[ℝ] ℝ := (g.inner q : E →L[ℝ] E →L[ℝ] ℝ) with hBdef
   have hradial (x : L) (hx : x ∈ U) : dist q (e (f x)) ^ 2 = B (f x) (f x) := by
     rw [hdist (f x) (hfsrc x hx),
-      Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g q (f x))]
+      Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g q (f x))]
     rfl
   have hDfa : e (f 0) = z := by
     rw [hf0]

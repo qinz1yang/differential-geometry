@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
@@ -133,8 +134,8 @@ theorem abs_inner_le_one_of_unit_finite {n : ℕ∞ω}
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _)) (x : N)
     {a b : TangentSpace I x} (ha : G.inner x a a = 1) (hb : G.inner x b b = 1) :
     |G.inner x a b| ≤ 1 := by
-  have h1 := finite_inner_self_nonneg G x (a + b)
-  have h2 := finite_inner_self_nonneg G x (a - b)
+  have h1 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x (a + b)
+  have h2 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G x (a - b)
   rw [inner_add_self_eq_finite] at h1
   rw [inner_sub_self_eq_finite] at h2
   rw [abs_le]
@@ -647,7 +648,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   have hlt2 : G.inner xw (uI - vI) (uI - vI) < c ^ 2 := by
     have h1 := hnorm (uI - vI)
     have h2 : G.inner xw (uI - vI) (uI - vI) = ‖uI - vI‖ ^ 2 := by
-      rw [h1, Real.sq_sqrt (finite_inner_self_nonneg G xw _)]
+      rw [h1, Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg G xw _)]
     rw [h2]
     exact pow_lt_pow_left₀ hlt (norm_nonneg _) two_ne_zero
   exact (not_le_of_gt hlt2) hge
