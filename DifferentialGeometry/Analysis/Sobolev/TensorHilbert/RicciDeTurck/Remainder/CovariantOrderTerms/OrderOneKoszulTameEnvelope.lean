@@ -53,7 +53,8 @@ theorem cometricDoubleTraceCast_jetL2_tameEnvelope_of_uniform_jet_bound
             K l * (1 + ∑ j ∈ Finset.range (l + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
-  set Φ : SmoothCcTensor g₀ 3 1 := cometricDoubleTraceField (I := I) g₀ 1 with hΦ_def
+  let Φ : SmoothCcTensor g₀ 3 1 := cometricDoubleTraceField (I := I) g₀ 1
+  have hΦ_def : Φ = cometricDoubleTraceField (I := I) g₀ 1 := rfl
   obtain ⟨C_base, hC_base_nn, hC_base⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) g₀ hδ₀
@@ -64,21 +65,31 @@ theorem cometricDoubleTraceCast_jetL2_tameEnvelope_of_uniform_jet_bound
         ((iteratedCovGrad (I := I) g₀ 3 1 i Φ).toSection x) ≤ K :=
     fun i => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (1 + i)
       (iteratedCovGrad (I := I) g₀ 3 1 i Φ)
-  choose SΦ hSΦ_nn hSΦ using hSΦ_ex
-  set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
-  set KW : ℕ → ℝ := fun q => fr ^ 2 * C_base q * K_t q with hKW_def
+  let SΦ : ℕ → ℝ := fun i => Classical.choose (hSΦ_ex i)
+  have hSΦ_nn : ∀ i, 0 ≤ SΦ i := fun i => (Classical.choose_spec (hSΦ_ex i)).1
+  have hSΦ : ∀ i (x : M),
+      riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
+        ((iteratedCovGrad (I := I) g₀ 3 1 i Φ).toSection x) ≤ SΦ i :=
+    fun i x => (Classical.choose_spec (hSΦ_ex i)).2 x
+  let fr : ℝ := (Module.finrank ℝ E : ℝ)
+  have hfr_def : fr = (Module.finrank ℝ E : ℝ) := rfl
+  let KW : ℕ → ℝ := fun q => fr ^ 2 * C_base q * K_t q
+  have hKW_def : KW = fun q => fr ^ 2 * C_base q * K_t q := rfl
   have hKW_nn : ∀ q, 0 ≤ KW q := by
     intro q
     simp only [hKW_def]
     exact mul_nonneg (mul_nonneg (by positivity) (hC_base_nn q)) (hK_t_nn q)
-  set KD : ℕ → ℝ := fun l => diagonalGridGrowthFactor (E := E) l *
-    (∑ i' ∈ Finset.range (l + 1), SΦ i') * (∑ q ∈ Finset.range (l + 1), KW q) with hKD_def
+  let KD : ℕ → ℝ := fun l => diagonalGridGrowthFactor (E := E) l *
+    (∑ i' ∈ Finset.range (l + 1), SΦ i') * (∑ q ∈ Finset.range (l + 1), KW q)
+  have hKD_def : KD = fun l => diagonalGridGrowthFactor (E := E) l *
+    (∑ i' ∈ Finset.range (l + 1), SΦ i') * (∑ q ∈ Finset.range (l + 1), KW q) := rfl
   have hKD_nn : ∀ l, 0 ≤ KD l := by
     intro l
     simp only [hKD_def]
     exact mul_nonneg (mul_nonneg (operatorFieldApplicationGdiag_nonneg _)
       (Finset.sum_nonneg (fun i' _ => hSΦ_nn i'))) (Finset.sum_nonneg (fun q _ => hKW_nn q))
-  set aL : ℕ → ℝ := fun l => ‖iteratedCovGrad (I := I) g₀ 3 1 l Φ‖ ^ 2 with haL_def
+  let aL : ℕ → ℝ := fun l => ‖iteratedCovGrad (I := I) g₀ 3 1 l Φ‖ ^ 2
+  have haL_def : aL = fun l => ‖iteratedCovGrad (I := I) g₀ 3 1 l Φ‖ ^ 2 := rfl
   have haL_nn : ∀ l, 0 ≤ aL l := by
     intro l; simp only [haL_def]; positivity
   refine ⟨fun l => 2 * aL l + 2 * KD l,
@@ -107,9 +118,10 @@ theorem cometricDoubleTraceCast_jetL2_tameEnvelope_of_uniform_jet_bound
         have h1 : δ * Real.sqrt (g₀.inner x₀ v v) < 0 := mul_neg_of_neg_of_pos hδc' hsqrt_pos
         exact mul_neg_of_neg_of_pos h1 hsqrt_pos
       linarith [le_trans habs_nn hbound]
-    set W : SmoothCcTensor g₀ 3 3 :=
+    let W : SmoothCcTensor g₀ 3 3 :=
       endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
-      with hW_def
+    have hW_def : W =
+      endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) := rfl
     have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
         Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
       have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
