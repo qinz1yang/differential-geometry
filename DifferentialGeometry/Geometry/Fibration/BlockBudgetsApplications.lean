@@ -67,7 +67,10 @@ theorem edgeMarker_budget_le {P Δ σ γ Λ n : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤
       P * n * ((1 + 100 * Δ * Λ) * (P * ((1 + σ) + 100 / 99 * (1 + γ)) / Δ)) + Λ) ≤
       500 * (n + 1) * P ^ 2 := by
   have hΔ0 : 0 < Δ := by linarith
-  have hK : P * ((1 + σ) + 100 / 99 * (1 + γ)) ≤ 5 * P := by nlinarith
+  have h1 : P * (1 + γ) ≤ 2 * P := by nlinarith only [hP, hγ0, hγ1]
+  have h1' : 1 + γ ≤ 2 * P := by nlinarith only [h1, hP, hγ0]
+  have hK : P * ((1 + σ) + 100 / 99 * (1 + γ)) ≤ 5 * P := by
+    nlinarith only [hP, hσ0, hσ1, hγ0, hγ1]
   have hK0 : 0 ≤ P * ((1 + σ) + 100 / 99 * (1 + γ)) := by positivity
   set Kn := P * ((1 + σ) + 100 / 99 * (1 + γ)) with hKn
   have hinner : P * (1 + γ) / Δ + P * n * ((1 + 100 * Δ * Λ) * (Kn / Δ)) + Λ =
@@ -75,12 +78,11 @@ theorem edgeMarker_budget_le {P Δ σ γ Λ n : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤
     field_simp
   rw [hinner, mul_add]
   have hY : P * (1 + γ) + P * n * ((1 + 100 * Δ * Λ) * Kn) ≤ 2 * P + 6 * n * P ^ 2 := by
-    have h1 : P * (1 + γ) ≤ 2 * P := by nlinarith
-    have h2 : (1 + 100 * Δ * Λ) * Kn ≤ 6 * P := by nlinarith
+    have h2 : (1 + 100 * Δ * Λ) * Kn ≤ 6 * P := by
+      nlinarith only [hK, hK0, hΔ0, hΛ, hΔΛ, hP]
     have hPn : 0 ≤ P * n := by positivity
-    have h3 : P * n * ((1 + 100 * Δ * Λ) * Kn) ≤ P * n * (6 * P) :=
-      mul_le_mul_of_nonneg_left h2 hPn
-    nlinarith
+    have h3 := mul_le_mul_of_nonneg_left h2 hPn
+    linarith only [h1, h3]
   have hY0 : 0 ≤ P * (1 + γ) + P * n * ((1 + 100 * Δ * Λ) * Kn) := by positivity
   have hA : (10 * Δ + 1) * ((P * (1 + γ) + P * n * ((1 + 100 * Δ * Λ) * Kn)) / Δ) ≤
       11 * (2 * P + 6 * n * P ^ 2) := by
@@ -88,9 +90,18 @@ theorem edgeMarker_budget_le {P Δ σ γ Λ n : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤
     calc (10 * Δ + 1) * (P * (1 + γ) + P * n * ((1 + 100 * Δ * Λ) * Kn)) ≤
           11 * Δ * (2 * P + 6 * n * P ^ 2) := mul_le_mul (by linarith) hY hY0 (by positivity)
       _ = 11 * (2 * P + 6 * n * P ^ 2) * Δ := by ring
-  have hB : (10 * Δ + 1) * Λ ≤ 1 := by nlinarith
-  have hP2 : P ≤ P ^ 2 := by nlinarith
-  nlinarith
+  have hB : (10 * Δ + 1) * Λ ≤ 1 := by
+    have hΔΛ' : Λ ≤ Δ * Λ := by nlinarith [mul_nonneg (sub_nonneg.mpr hΔ) hΛ]
+    nlinarith only [hΔ0, hΛ, hΔΛ, hΔΛ']
+  have hP2 : P ≤ P ^ 2 := by nlinarith only [hP]
+  calc
+    (1 + γ) + ((10 * Δ + 1) * ((P * (1 + γ) + P * n * ((1 + 100 * Δ * Λ) * Kn)) / Δ)
+        + (10 * Δ + 1) * Λ)
+        = (1 + γ) + (10 * Δ + 1) * ((P * (1 + γ) + P * n * ((1 + 100 * Δ * Λ) * Kn)) / Δ)
+            + (10 * Δ + 1) * Λ := by ring
+    _ ≤ (1 + γ) + 11 * (2 * P + 6 * n * P ^ 2) + 1 := by linarith [hA, hB]
+    _ ≤ 2 * P + 22 * P + 66 * n * P ^ 2 + 1 := by nlinarith only [h1']
+    _ ≤ 500 * (n + 1) * P ^ 2 := by nlinarith only [hP, hP2, hn]
 
 end Arithmetic
 

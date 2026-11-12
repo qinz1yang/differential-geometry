@@ -113,7 +113,7 @@ theorem localKappaLateAt_of_le_quarter {P : OrientedThreeStage.{u}} {g : P.Metri
   have hr : 0 < r := hsmall.1
   have hρ' : 0 < ρ' := hball.1
   have hx4 : x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (r / 4) :=
-    DifferentialGeometry.riemannianBallOf_mono _ p (by nlinarith) hx
+    DifferentialGeometry.riemannianBallOf_mono _ p (by nlinarith only [hA4, hr]) hx
   set c : ℝ := A⁻¹ * Real.exp (-3) / 512 with hc
   have hc0 : 0 ≤ c := by positivity
   have hnear := fun (s : ℝ) (hs : 0 < s) (hsr : s ≤ r / 2) =>
@@ -123,7 +123,7 @@ theorem localKappaLateAt_of_le_quarter {P : OrientedThreeStage.{u}} {g : P.Metri
   rcases le_or_gt ρ' (r / 2) with hρr | hρr
   · refine (ENNReal.ofReal_le_ofReal ?_).trans (hnear ρ' hρ' hρr)
     have h3 : 0 ≤ ρ' ^ 3 := by positivity
-    nlinarith
+    nlinarith only [hc0, h3, hc]
   · have hhalf := hnear (r / 2) (by positivity) le_rfl
     refine (ENNReal.ofReal_le_ofReal ?_).trans (hhalf.trans
       (MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ hρr.le)))
@@ -148,7 +148,7 @@ theorem localKappaWindow_of_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     hasSmallParabolicCurvature_at_half_depth haT p r A hr hclock hsmall hvol seedTrace v hav hvt hv
   set O := seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)
   have hexp : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)
-  have hTv : T' ≤ (v : ℝ) := by nlinarith
+  have hTv : T' ≤ (v : ℝ) := by nlinarith only [hTt, hv, hr, sq_nonneg r]
   have hinv : A'⁻¹ ≤ A⁻¹ * Real.exp (-57) / 512 := by
     rw [hA', Real.exp_neg]
     have he : 0 < Real.exp 57 := Real.exp_pos 57
@@ -162,10 +162,12 @@ theorem localKappaWindow_of_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hinv (by positivity))).trans hvolV
   have hball' : A * r ≤ A' * (r / 100) := by
     rw [hA']
-    have : A * r ≤ 512 * Real.exp 57 * A * r := by
-      have h1 : 1 ≤ 512 * Real.exp 57 := by nlinarith
-      nlinarith [mul_pos hA hr0]
-    nlinarith
+    ring_nf
+    have hexp1 : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)
+    have hcoef : (1 : ℝ) ≤ 512 * Real.exp 57 := by nlinarith only [hexp1]
+    have hAr : 0 ≤ A * r := (mul_pos hA hr0).le
+    have h := mul_le_mul_of_nonneg_right hcoef hAr
+    nlinarith only [h]
   have hx' := DifferentialGeometry.riemannianBallOf_mono _ O hball' hx
   exact hK n v O (r / 100) hTv htimeV hseedV hvolA' x hx' ρ' hlow hup.le hball
 
