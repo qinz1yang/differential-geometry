@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -161,12 +162,6 @@ theorem hasPositiveSecLowerBound_roundMetricSphereThree :
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ :=
   ⟨1, one_pos, secLower_roundMetricSphereThree⟩
 
-noncomputable def positiveComponentOfDiffeomorphSphereThree
-    (e : Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞) :
-    PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.sphere e.toPartialDiffeomorph
-    (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
-
 noncomputable def realProjectiveThreePresentation :
     ProjectivePresentation RealProjectiveThreeSpace :=
   let D := realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 4))
@@ -177,14 +172,6 @@ noncomputable def realProjectiveThreePresentation :
     local_diffeo := fun a => by
       rw [← D.mfderivToContinuousLinearEquiv_coe (by simp) a]
       exact (D.mfderivToContinuousLinearEquiv (by simp) a).bijective }
-
-noncomputable def positiveComponentOfDiffeomorphProjective
-    (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
-    [T2Space Z] [CompactSpace Z] (P : ProjectivePresentation Z)
-    (e : Diffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞) :
-    PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.projective Z P e.toPartialDiffeomorph
-    (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]

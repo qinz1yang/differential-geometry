@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.OrientedCylinderExclusion
+public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceSmoothModels
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedCompactDiagonalProjective

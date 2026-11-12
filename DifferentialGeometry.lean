@@ -21616,6 +21616,7 @@ public import DifferentialGeometry.Geometry.Neck.PointedNormalizedDetection
 public import DifferentialGeometry.Geometry.Neck.PointwiseChart
 public import DifferentialGeometry.Geometry.Neck.PointwiseMetric
 public import DifferentialGeometry.Geometry.Neck.PointwiseRecentering
+public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 public import DifferentialGeometry.Geometry.Neck.PrecisionMonotonicity
 public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 public import DifferentialGeometry.Geometry.Neck.ProductChart
@@ -29012,6 +29013,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorp
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CapShell
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing

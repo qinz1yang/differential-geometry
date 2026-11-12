@@ -51,6 +51,6 @@ theorem exists_compact_spatial_poincareStandard_tolerance :
     hall | ⟨K, L, _, _, _, hcK, hcL, _, _, hinter, _, htotal⟩
   · exact isPoincareStandard_of_standard_factor M
       (hneck eps (heps.trans (min_le_right _ _)) M g hall)
-  · exact isPoincareStandard_of_capCore_cover hcK.some hcL.some hinter htotal
+  · exact DifferentialGeometry.Topology.ThreeManifold.isPoincareStandard_of_capCore_cover hcK.some hcL.some hinter htotal
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

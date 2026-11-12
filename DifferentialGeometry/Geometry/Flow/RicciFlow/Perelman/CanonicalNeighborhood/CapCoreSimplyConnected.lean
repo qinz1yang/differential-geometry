@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
 public import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
 public import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar

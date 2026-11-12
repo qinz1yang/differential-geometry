@@ -26,14 +26,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem capCore_isConnected_image_closedBall
-    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
-    (h : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source) :
-    IsConnected (F '' Metric.closedBall (0 : ThreeSpace) 1) :=
-  ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩).image (F : ThreeSpace → M)
-    (F.contMDiffOn_toFun.continuousOn.mono h)
-
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem capCore_closedBall_self :
     Nonempty (CapCore (M := ThreeSpace) (Metric.closedBall (0 : ThreeSpace) 1)) :=
   ⟨CapCore.ball (PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace)
@@ -272,25 +264,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-
-theorem CapCore.isConnected_carrier {K : Set M} (cap : CapCore K) : IsConnected K := by
-  cases cap with
-  | ball F h hK =>
-    rw [← hK]
-    exact capCore_isConnected_image_closedBall F h
-  | projective Z pr b hb F hF hK =>
-    let _ : ConnectedSpace (Sphere 3) := isConnected_iff_connectedSpace.mp
-      (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4))
-        (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 zero_le_one)
-    let _ : ConnectedSpace Z := pr.onto.connectedSpace pr.smooth.continuous
-    let _ : LocallyPathConnectedSpace Z := ChartedSpace.locallyPathConnectedSpace ThreeSpace Z
-    have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
-      (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
-    have hconn := DifferentialGeometry.Topology.isPathConnected_compl_image_ball
-      b.toOpenPartialHomeomorph
-        (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace])) hb1
-    rw [← hK]
-    exact hconn.isConnected.image F (F.contMDiffOn_toFun.continuousOn.mono hF)
 
 section
 
