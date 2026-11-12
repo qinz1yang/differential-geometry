@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
+public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -654,8 +655,8 @@ theorem contMDiffOn_psiC : ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 1) ∞ K.psiC (mainS
     (hθ.comp z (contDiffAt_id.prodMk hf)).neg
   exact (contMDiff_circleExp.contMDiffAt.comp z hc.contMDiffAt).contMDiffWithinAt
 
-theorem det_fderiv_comp_hypDisc {f : ℂ → ℂ} {p : ℂ} (hf : DifferentiableAt ℝ f (hypDisc p)) :
-    (fderiv ℝ (f ∘ hypDisc) p).det = (fderiv ℝ f (hypDisc p)).det * (fderiv ℝ hypDisc p).det := by
+theorem det_fderiv_comp_hypDisc {f : ℂ → ℂ} {p : ℂ} (hf : DifferentiableAt ℝ f (Complex.poincareDisk p)) :
+    (fderiv ℝ (f ∘ Complex.poincareDisk) p).det = (fderiv ℝ f (Complex.poincareDisk p)).det * (fderiv ℝ Complex.poincareDisk p).det := by
   rw [fderiv_comp p hf ((contDiff_hypDisc.differentiable (by simp)) p)]
   exact LinearMap.det_comp _ _
 
@@ -663,19 +664,19 @@ theorem isLocalDiffeomorphAt_liftP {x : ModelCoordinates} (hm : hb x ∈ mainSet
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.liftP x := by
   obtain ⟨hne1, hne2⟩ := mainSet_ne_vertex K.hσ hm
   have hU := mainSet_subset_U K.D hm
-  set O := hypDisc ⁻¹' mainSet K.D with hO
+  set O := Complex.poincareDisk ⁻¹' mainSet K.D with hO
   have hOo : IsOpen O := (isOpen_mainSet K.hσ).preimage contDiff_hypDisc.continuous
-  have hmaps : MapsTo hypDisc O (mainSet K.D) := fun p hp => hp
-  have hfO : ContDiffOn ℝ ∞ (K.D.f ∘ hypDisc) O :=
+  have hmaps : MapsTo Complex.poincareDisk O (mainSet K.D) := fun p hp => hp
+  have hfO : ContDiffOn ℝ ∞ (K.D.f ∘ Complex.poincareDisk) O :=
     (K.D.contDiffOn_f.mono (mainSet_subset_U K.D)).comp contDiff_hypDisc.contDiffOn hmaps
-  have hΨ : ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 1) ∞ (K.psiC ∘ hypDisc) O :=
+  have hΨ : ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 1) ∞ (K.psiC ∘ Complex.poincareDisk) O :=
     K.contMDiffOn_psiC.comp contDiff_hypDisc.contMDiff.contMDiffOn hmaps
-  have hfd : DifferentiableAt ℝ K.D.f (hypDisc (planeOf x)) :=
+  have hfd : DifferentiableAt ℝ K.D.f (Complex.poincareDisk (planeOf x)) :=
     (K.D.contDiffOn_f.contDiffAt (K.D.isOpen_U.mem_nhds hU)).differentiableAt (by simp)
-  have hdet : (fderiv ℝ (K.D.f ∘ hypDisc) (planeOf x)).det ≠ 0 := by
+  have hdet : (fderiv ℝ (K.D.f ∘ Complex.poincareDisk) (planeOf x)).det ≠ 0 := by
     rw [det_fderiv_comp_hypDisc hfd]
     exact mul_ne_zero (K.D.det_fderiv_pos _ hU hne1 hne2).ne' (det_fderiv_hypDisc_ne_zero _)
-  exact isLocalDiffeomorphAt_flatBaseLift hOo hfO hΨ K.ℓ_ne hm hdet
+  exact DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatBaseLift hOo hfO hΨ K.ℓ_ne hm hdet
 
 theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
     (hm : conj (hb x) ∈ mainSet K.D) :
@@ -767,19 +768,19 @@ theorem contDiffOn_betaTwo : ContDiffOn ℝ ∞ K.betaTwo (discTwo K.D) := by
     ((contDiffAt_const.mul h).div_const _)).contDiffWithinAt
 
 theorem injective_fderiv_comp_hypDisc {g : ℂ → ℂ} {p : ℂ} {d : ℂ} (hd : d ≠ 0)
-    (hg : HasDerivAt g d (hypDisc p)) : Function.Injective (fderiv ℝ (g ∘ hypDisc) p) := by
+    (hg : HasDerivAt g d (Complex.poincareDisk p)) : Function.Injective (fderiv ℝ (g ∘ Complex.poincareDisk) p) := by
   rw [fderiv_comp p (hg.hasFDerivAt.restrictScalars ℝ).differentiableAt
     ((contDiff_hypDisc.differentiable (by simp)) p)]
   exact (injective_fderiv_of_hasDerivAt hg hd).comp (fderiv_hypDisc_injective p)
 
 theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeOne x := by
-  set O := hypDisc ⁻¹' discOne K.D with hO
+  set O := Complex.poincareDisk ⁻¹' discOne K.D with hO
   have hOo : IsOpen O := (isOpen_discOne K.hσ).preimage contDiff_hypDisc.continuous
-  have hmaps : MapsTo hypDisc O (Metric.ball 0 1) := fun p hp => mem_ball_zero_iff.2 hp.1
-  have hg : ContDiffOn ℝ ∞ (K.σ.rotOne ∘ hypDisc) O :=
+  have hmaps : MapsTo Complex.poincareDisk O (Metric.ball 0 1) := fun p hp => mem_ball_zero_iff.2 hp.1
+  have hg : ContDiffOn ℝ ∞ (K.σ.rotOne ∘ Complex.poincareDisk) O :=
     K.contDiffOn_rotOne.comp contDiff_hypDisc.contDiffOn hmaps
-  have hβ : ContDiffOn ℝ ∞ (K.betaOne ∘ hypDisc) O :=
+  have hβ : ContDiffOn ℝ ∞ (K.betaOne ∘ Complex.poincareDisk) O :=
     K.contDiffOn_betaOne.comp contDiff_hypDisc.contDiffOn (fun p hp => hp)
   obtain ⟨d, hd0, hdd⟩ := K.hasDerivAt_rotOne hd.1
   exact isLocalDiffeomorphAt_hypTubeLift hOo hg K.a₁ K.p₁_pos.ne' K.ℓ_ne hβ hd
@@ -787,12 +788,12 @@ theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discO
 
 theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeTwo x := by
-  set O := hypDisc ⁻¹' discTwo K.D with hO
+  set O := Complex.poincareDisk ⁻¹' discTwo K.D with hO
   have hOo : IsOpen O := (isOpen_discTwo K.hσ).preimage contDiff_hypDisc.continuous
-  have hmaps : MapsTo hypDisc O (Metric.ball 0 1) := fun p hp => mem_ball_zero_iff.2 hp.1
-  have hg : ContDiffOn ℝ ∞ (K.σ.rotTwo ∘ hypDisc) O :=
+  have hmaps : MapsTo Complex.poincareDisk O (Metric.ball 0 1) := fun p hp => mem_ball_zero_iff.2 hp.1
+  have hg : ContDiffOn ℝ ∞ (K.σ.rotTwo ∘ Complex.poincareDisk) O :=
     K.contDiffOn_rotTwo.comp contDiff_hypDisc.contDiffOn hmaps
-  have hβ : ContDiffOn ℝ ∞ (K.betaTwo ∘ hypDisc) O :=
+  have hβ : ContDiffOn ℝ ∞ (K.betaTwo ∘ Complex.poincareDisk) O :=
     K.contDiffOn_betaTwo.comp contDiff_hypDisc.contDiffOn (fun p hp => hp)
   obtain ⟨d, hd0, hdd⟩ := K.hasDerivAt_rotTwo hd.1
   exact isLocalDiffeomorphAt_hypTubeLift hOo hg K.a₂ K.p₂_pos.ne' K.ℓ_ne hβ hd
@@ -800,11 +801,11 @@ theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discT
 
 theorem isLocalDiffeomorphAt_tubeThree (x : ModelCoordinates) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeThree x := by
-  have hg : ContDiffOn ℝ ∞ ((fun w => (Circle.exp (Real.pi / K.σ.p₃) : ℂ) * w) ∘ hypDisc)
+  have hg : ContDiffOn ℝ ∞ ((fun w => (Circle.exp (Real.pi / K.σ.p₃) : ℂ) * w) ∘ Complex.poincareDisk)
       univ := (contDiff_const.mul contDiff_id).comp contDiff_hypDisc |>.contDiffOn
   have hdd : HasDerivAt (fun w => (Circle.exp (Real.pi / K.σ.p₃) : ℂ) * w)
-      (Circle.exp (Real.pi / K.σ.p₃) : ℂ) (hypDisc (planeOf x)) := by
-    simpa using (hasDerivAt_id (hypDisc (planeOf x))).const_mul
+      (Circle.exp (Real.pi / K.σ.p₃) : ℂ) (Complex.poincareDisk (planeOf x)) := by
+    simpa using (hasDerivAt_id (Complex.poincareDisk (planeOf x))).const_mul
       ((Circle.exp (Real.pi / K.σ.p₃) : ℂ))
   have h := isLocalDiffeomorphAt_hypTubeLift isOpen_univ hg K.a₃ K.p₃_pos.ne' K.ℓ_ne
     (β := fun _ => K.betaThree) contDiffOn_const (mem_univ (planeOf x))

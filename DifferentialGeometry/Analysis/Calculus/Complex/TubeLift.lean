@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
 public import Mathlib.Tactic
 
@@ -18,31 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace ClosedTriangle
 
 open TwoConeFold
-
-def planeOfL : ModelCoordinates →L[ℝ] ℂ :=
-  Complex.ofRealCLM ∘L (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)) +
-    (Complex.ofRealCLM ∘L (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3))).smulRight I
-
-theorem planeOfL_apply (v : ModelCoordinates) : planeOfL v = planeOf v := by
-  simp [planeOfL, planeOf, ContinuousLinearMap.smulRight_apply]
-
-theorem hasFDerivAt_planeOf (p : ModelCoordinates) : HasFDerivAt planeOf planeOfL p := by
-  have : (planeOf : ModelCoordinates → ℂ) = planeOfL := funext fun v => (planeOfL_apply v).symm
-  rw [this]
-  exact planeOfL.hasFDerivAt
-
-theorem planeOf_eq_zero {v : ModelCoordinates} (h : planeOf v = 0) : v 0 = 0 ∧ v 1 = 0 := by
-  constructor
-  · simpa using congrArg Complex.re h
-  · simpa using congrArg Complex.im h
-
-theorem hasFDerivAt_div_two {ℓ : ℝ} (p : ModelCoordinates) :
-    HasFDerivAt (fun x : ModelCoordinates => x 2 / ℓ)
-      (ℓ⁻¹ • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3))) p := by
-  have h := ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt (x := p)).const_smul ℓ⁻¹
-  convert h using 1
-  funext x
-  simp [div_eq_inv_mul]
 
 end ClosedTriangle
 

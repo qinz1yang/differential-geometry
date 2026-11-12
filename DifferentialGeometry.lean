@@ -130,6 +130,7 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.ArctanDerivative
 public import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
 public import DifferentialGeometry.Analysis.Calculus.Complex.ChordLength
 public import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
+public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Analysis.Calculus.Composition.SecondOrder
@@ -1030,6 +1031,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStrai
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity

@@ -269,7 +269,11 @@ theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
   have h1 := one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) (norm_vertexOne_lt_one h)
   have h2 := one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
   have h3 := one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz
-  have hm := mob_mob_mob (normSq_vertexTwo_ne_one h) h1 h2 h3
+  have hm : mob (mob σ.vertexTwo σ.vertexOne) (mob σ.vertexTwo z) =
+      mob σ.vertexOne z *
+        ((1 - σ.vertexTwo * conj σ.vertexOne) / (1 - conj σ.vertexTwo * σ.vertexOne)) := by
+    simpa only [mob, Complex.diskMoebius] using
+      Complex.diskMoebius_cocycle (normSq_vertexTwo_ne_one h) h1 h2 h3
   rw [rotTwo_eq_mul_mob h, ← ht, mob_mul_mul (norm_neg_exp σ.θ₂), hm, rotOne_eq_mul_mob h,
     (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   have hk := one_sub_mul_vertex_eq h

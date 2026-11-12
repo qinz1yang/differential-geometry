@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
+public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
@@ -695,7 +696,7 @@ theorem isLocalDiffeomorphAt_liftP {x : ModelCoordinates} (hm : planeOf x ∈ ma
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.liftP x := by
   obtain ⟨hne1, hne2⟩ := mainSet_ne_vertex hm
   have hU := mainSet_subset_U K.D hm
-  exact isLocalDiffeomorphAt_flatBaseLift (isOpen_mainSet K.D)
+  exact DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatBaseLift (isOpen_mainSet K.D)
     (K.D.contDiffOn_f.mono (mainSet_subset_U K.D)) K.contMDiffOn_psiC K.ℓ_ne hm
     (det_fderiv_pos' K.D hU hne1 hne2).ne'
 

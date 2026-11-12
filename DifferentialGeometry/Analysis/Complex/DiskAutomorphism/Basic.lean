@@ -137,6 +137,72 @@ theorem diskMoebius_sub {a z w : ℂ} (hz : 1 - conj a * z ≠ 0) (hw : 1 - conj
   field_simp [hz, hw, hz', hw']
   ring
 
+private theorem conj_one_sub_conj_mul (v a : ℂ) : conj (1 - conj v * a) = 1 - v * conj a := by
+  simp [map_sub, map_mul]
+
+private theorem norm_one_sub_mul_conj {v a : ℂ} :
+    ‖1 - v * conj a‖ = ‖1 - conj v * a‖ := by
+  rw [← Complex.norm_conj]
+  simp [map_sub, map_mul]
+
+theorem one_sub_conj_diskMoebius_mul_diskMoebius {v a z : ℂ}
+    (ha : 1 - conj v * a ≠ 0) (hz : 1 - conj v * z ≠ 0) :
+    1 - conj (diskMoebius v a) * diskMoebius v z =
+      (1 - normSq v) * (1 - conj a * z) / ((1 - v * conj a) * (1 - conj v * z)) := by
+  have ha' : 1 - v * conj a ≠ 0 := by
+    rw [← conj_one_sub_conj_mul]
+    exact (map_ne_zero (starRingEnd ℂ)).2 ha
+  rw [diskMoebius, diskMoebius, map_div₀, conj_one_sub_conj_mul, eq_div_iff (mul_ne_zero ha' hz),
+    normSq_eq_conj_mul_self, sub_mul, one_mul, div_mul_div_comm,
+    div_mul_cancel₀ _ (mul_ne_zero ha' hz)]
+  simp only [map_sub]
+  ring
+
+theorem diskMoebius_cocycle {v a z : ℂ} (hv : normSq v ≠ 1)
+    (ha : 1 - conj v * a ≠ 0) (hz : 1 - conj v * z ≠ 0) (haz : 1 - conj a * z ≠ 0) :
+    diskMoebius (diskMoebius v a) (diskMoebius v z) =
+      diskMoebius a z * ((1 - v * conj a) / (1 - conj v * a)) := by
+  have hv' : (1 : ℂ) - (normSq v : ℂ) ≠ 0 := by
+    intro h
+    apply hv
+    exact_mod_cast (sub_eq_zero.1 h).symm
+  have ha' : 1 - v * conj a ≠ 0 := by
+    rw [← conj_one_sub_conj_mul]
+    exact (map_ne_zero (starRingEnd ℂ)).2 ha
+  rw [show diskMoebius (diskMoebius v a) (diskMoebius v z) =
+      (diskMoebius v z - diskMoebius v a) / (1 - conj (diskMoebius v a) * diskMoebius v z) from rfl,
+    diskMoebius_sub hz ha, one_sub_conj_diskMoebius_mul_diskMoebius ha hz, diskMoebius,
+    div_div_div_eq, div_mul_div_comm,
+    div_eq_div_iff (mul_ne_zero (mul_ne_zero hz ha) (mul_ne_zero hv' haz))
+      (mul_ne_zero haz ha)]
+  ring
+
+theorem norm_diskMoebius_cocycle {v a z : ℂ} (hv : normSq v ≠ 1)
+    (ha : 1 - conj v * a ≠ 0) (hz : 1 - conj v * z ≠ 0) (haz : 1 - conj a * z ≠ 0) :
+    ‖diskMoebius (diskMoebius v a) (diskMoebius v z)‖ = ‖diskMoebius a z‖ := by
+  rw [diskMoebius_cocycle hv ha hz haz, norm_mul, norm_div, norm_one_sub_mul_conj,
+    div_self (norm_ne_zero_iff.2 ha), mul_one]
+
+theorem diskMoebius_mul_mul {u : ℂ} (hu : ‖u‖ = 1) (a z : ℂ) :
+    diskMoebius (u * a) (u * z) = u * diskMoebius a z := by
+  have hcu : conj u * u = 1 := by
+    rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hu]
+    norm_num
+  have e : 1 - conj (u * a) * (u * z) = 1 - conj a * z := by
+    rw [map_mul]
+    linear_combination (-(conj a * z)) * hcu
+  rw [diskMoebius, diskMoebius, e, ← mul_sub, mul_div_assoc]
+
+theorem diskMoebius_conj_conj (a z : ℂ) :
+    diskMoebius (conj a) (conj z) = conj (diskMoebius a z) := by
+  simp [diskMoebius, map_div₀, map_sub, map_mul]
+
+theorem norm_diskMoebius_comm (a z : ℂ) : ‖diskMoebius a z‖ = ‖diskMoebius z a‖ := by
+  rw [diskMoebius, diskMoebius, norm_div, norm_div, ← norm_neg (z - a), neg_sub]
+  congr 1
+  rw [← Complex.norm_conj (1 - conj z * a)]
+  simp [map_sub, map_mul, mul_comm]
+
 theorem one_sub_norm_le_norm_diskMoebius_denominator {a z : ℂ} (hz : ‖z‖ ≤ 1) :
     1 - ‖a‖ ≤ ‖1 - conj a * z‖ := by
   have h := norm_sub_norm_le (1 : ℂ) (conj a * z)

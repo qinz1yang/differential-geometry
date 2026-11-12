@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
+public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -610,7 +611,7 @@ theorem isLocalDiffeomorphAt_liftP {O : Set ℂ} (hO : IsOpen O) (hOU : O ⊆ K.
     (h2 : ∀ z ∈ O, 1 + conj K.σ.vertexTwo * z ∈ slitPlane)
     (hv : ∀ z ∈ O, z ≠ K.σ.vertexOne ∧ z ≠ K.σ.vertexTwo) {x : ModelCoordinates}
     (hx : planeOf x ∈ O) : IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.liftP x :=
-  isLocalDiffeomorphAt_flatBaseLift hO (K.D.contDiffOn_f.mono hOU)
+  DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatBaseLift hO (K.D.contDiffOn_f.mono hOU)
     (K.contMDiffOn_psiC hOU hph h1 h2) K.ℓ_ne hx
     (K.D.det_fderiv_pos _ (hOU hx) (hv _ hx).1 (hv _ hx).2).ne'
 

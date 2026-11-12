@@ -134,22 +134,6 @@ theorem one_sub_conj_mob_mul_mob {v a z : ℂ} (ha : 1 - conj v * a ≠ 0)
   simp only [map_sub]
   ring
 
-theorem mob_mob_mob {v a z : ℂ} (hv : normSq v ≠ 1) (ha : 1 - conj v * a ≠ 0)
-    (hz : 1 - conj v * z ≠ 0) (haz : 1 - conj a * z ≠ 0) :
-    mob (mob v a) (mob v z) = mob a z * ((1 - v * conj a) / (1 - conj v * a)) := by
-  have hv' : (1 : ℂ) - (normSq v : ℂ) ≠ 0 := by
-    intro h
-    apply hv
-    exact_mod_cast (sub_eq_zero.1 h).symm
-  have ha' : 1 - v * conj a ≠ 0 := by
-    rw [← conj_one_sub_conj_mul]
-    exact (map_ne_zero (starRingEnd ℂ)).2 ha
-  rw [show mob (mob v a) (mob v z) = (mob v z - mob v a) / (1 - conj (mob v a) * mob v z) from rfl,
-    mob_sub_mob ha hz, one_sub_conj_mob_mul_mob ha hz, mob, div_div_div_eq,
-    div_mul_div_comm, div_eq_div_iff (mul_ne_zero (mul_ne_zero hz ha) (mul_ne_zero hv' haz))
-      (mul_ne_zero haz ha)]
-  ring
-
 theorem norm_one_sub_mul_conj {v a : ℂ} :
     ‖1 - v * conj a‖ = ‖1 - conj v * a‖ := by
   rw [← Complex.norm_conj]
@@ -158,26 +142,16 @@ theorem norm_one_sub_mul_conj {v a : ℂ} :
 theorem norm_mob_mob_mob {v a z : ℂ} (hv : normSq v ≠ 1) (ha : 1 - conj v * a ≠ 0)
     (hz : 1 - conj v * z ≠ 0) (haz : 1 - conj a * z ≠ 0) :
     ‖mob (mob v a) (mob v z)‖ = ‖mob a z‖ := by
-  rw [mob_mob_mob hv ha hz haz, norm_mul, norm_div, norm_one_sub_mul_conj,
-    div_self (norm_ne_zero_iff.2 ha), mul_one]
+  simpa [mob, Complex.diskMoebius] using Complex.norm_diskMoebius_cocycle hv ha hz haz
 
 theorem mob_mul_mul {u : ℂ} (hu : ‖u‖ = 1) (a z : ℂ) : mob (u * a) (u * z) = u * mob a z := by
-  have hcu : conj u * u = 1 := by
-    rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hu]
-    norm_num
-  have e : 1 - conj (u * a) * (u * z) = 1 - conj a * z := by
-    rw [map_mul]
-    linear_combination (-(conj a * z)) * hcu
-  rw [mob, mob, e, ← mul_sub, mul_div_assoc]
+  exact Complex.diskMoebius_mul_mul hu a z
 
 theorem mob_conj_conj (a z : ℂ) : mob (conj a) (conj z) = conj (mob a z) := by
-  simp [mob, map_div₀, map_sub, map_mul]
+  exact Complex.diskMoebius_conj_conj a z
 
 theorem norm_mob_comm (a z : ℂ) : ‖mob a z‖ = ‖mob z a‖ := by
-  rw [mob, mob, norm_div, norm_div, ← norm_neg (z - a), neg_sub]
-  congr 1
-  rw [← Complex.norm_conj (1 - conj z * a)]
-  simp [map_sub, map_mul, mul_comm]
+  exact Complex.norm_diskMoebius_comm a z
 
 theorem mob_mul_normSq {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     mob a z * (normSq (1 - conj a * z) : ℂ) = (z - a) * conj (1 - conj a * z) := by

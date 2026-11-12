@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Cayley
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
@@ -24,9 +25,7 @@ namespace Hyp
 
 open DifferentialGeometry.Geometry
 
-def hypDisc (p : ℂ) : ℂ := p / ((1 + Real.sqrt (1 + normSq p) : ℝ) : ℂ)
-
-def hb (x : ModelCoordinates) : ℂ := hypDisc (planeOf x)
+def hb (x : ModelCoordinates) : ℂ := Complex.poincareDisk (planeOf x)
 
 theorem normSq_planeOf (x : ModelCoordinates) : normSq (planeOf x) = x 0 ^ 2 + x 1 ^ 2 := by
   rw [normSq_apply, planeOf_re, planeOf_im]
@@ -57,7 +56,7 @@ theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
     rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have hE := Real.exp_pos (g 1)
   have hE' := Real.exp_pos (-g 1)
-  unfold hb hypDisc cay
+  unfold hb Complex.poincareDisk cay
   rw [hsq]
   have hden : (g 0 : ℂ) + I * (Real.exp (g 1) : ℂ) + I ≠ 0 := by
     intro h
@@ -156,10 +155,9 @@ theorem mob_hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   exact mob_cay_affine _ (Real.exp_pos _) (uhp_im_pos x)
 
 theorem hypDisc_mul_circle (θ : ℝ) (p : ℂ) :
-    hypDisc ((Circle.exp θ : ℂ) * p) = (Circle.exp θ : ℂ) * hypDisc p := by
-  unfold hypDisc
-  rw [normSq_mul, Complex.normSq_eq_norm_sq (Circle.exp θ : ℂ), Circle.norm_coe]
-  rw [one_pow, one_mul, mul_div_assoc]
+    Complex.poincareDisk ((Circle.exp θ : ℂ) * p) =
+      (Circle.exp θ : ℂ) * Complex.poincareDisk p := by
+  exact Complex.poincareDisk_mul_circle θ p
 
 theorem hb_screwDiffeomorph (θ s : ℝ) (y : ModelCoordinates) :
     hb (screwDiffeomorph θ s y) = (Circle.exp θ : ℂ) * hb y := by
@@ -191,31 +189,9 @@ theorem screwAt_hyperbolicProduct_two (hm : ConnectionModel.hyperbolicProduct.ba
 
 def hypDiscInv (w : ℂ) : ℂ := 2 * w / ((1 - normSq w : ℝ) : ℂ)
 
-theorem hypDisc_hypDiscInv {w : ℂ} (hw : ‖w‖ < 1) : hypDisc (hypDiscInv w) = w := by
-  have hn : normSq w < 1 := by
-    rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg w]
-  have h1 : 0 < 1 - normSq w := by linarith
-  have h0 := normSq_nonneg w
-  have hs : Real.sqrt (1 + normSq (hypDiscInv w)) = (1 + normSq w) / (1 - normSq w) := by
-    rw [Real.sqrt_eq_iff_mul_self_eq (by linarith [normSq_nonneg (hypDiscInv w)])
-      (div_nonneg (by linarith) h1.le)]
-    unfold hypDiscInv
-    rw [normSq_div, normSq_mul, normSq_ofReal]
-    have : normSq (2 : ℂ) = 4 := by norm_num [normSq_apply]
-    rw [this]
-    field_simp
-    ring
-  have e : (1 + (1 + normSq w) / (1 - normSq w) : ℝ) = 2 / (1 - normSq w) := by
-    field_simp
-    ring
-  unfold hypDisc
-  rw [hs, e]
-  unfold hypDiscInv
-  have hne : (1 : ℂ) - (normSq w : ℂ) ≠ 0 := by
-    have : ((1 - normSq w : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr h1.ne'
-    simpa using this
-  push_cast
-  field_simp
+theorem hypDisc_hypDiscInv {w : ℂ} (hw : ‖w‖ < 1) :
+    Complex.poincareDisk (hypDiscInv w) = w := by
+  simpa [hypDiscInv, Complex.poincareDiskInv] using Complex.poincareDisk_poincareDiskInv hw
 
 def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (hypDiscInv w) 0
 
@@ -224,38 +200,24 @@ theorem hb_hypVertex {w : ℂ} (hw : ‖w‖ < 1) : hb (hypVertex w) = w := by
 
 theorem one_add_sqrt_pos (p : ℂ) : 0 < 1 + Real.sqrt (1 + normSq p) := by positivity
 
-theorem hypDisc_eq_smul (p : ℂ) : hypDisc p = (1 + Real.sqrt (1 + normSq p))⁻¹ • p := by
-  rw [hypDisc, Complex.real_smul, div_eq_inv_mul, ofReal_inv]
+theorem hypDisc_eq_smul (p : ℂ) :
+    Complex.poincareDisk p = (1 + Real.sqrt (1 + normSq p))⁻¹ • p := by
+  exact Complex.poincareDisk_eq_smul p
 
-theorem norm_hypDisc_lt_one (p : ℂ) : ‖hypDisc p‖ < 1 := by
-  have hs : ‖p‖ < Real.sqrt (1 + normSq p) := by
-    rw [normSq_eq_norm_sq]
-    exact Real.lt_sqrt_of_sq_lt (by linarith)
-  rw [hypDisc, norm_div, norm_real, Real.norm_of_nonneg (one_add_sqrt_pos p).le,
-    div_lt_one (one_add_sqrt_pos p)]
-  linarith
+theorem norm_hypDisc_lt_one (p : ℂ) : ‖Complex.poincareDisk p‖ < 1 := by
+  exact Complex.norm_poincareDisk_lt_one p
 
-theorem hypDisc_conj (p : ℂ) : hypDisc (conj p) = conj (hypDisc p) := by
-  rw [hypDisc, hypDisc, map_div₀, conj_ofReal, normSq_conj]
+theorem hypDisc_conj (p : ℂ) :
+    Complex.poincareDisk (conj p) = conj (Complex.poincareDisk p) := by
+  exact Complex.poincareDisk_conj p
 
 theorem normSq_hypDisc (p : ℂ) :
-    normSq (hypDisc p) = normSq p / (1 + Real.sqrt (1 + normSq p)) ^ 2 := by
-  rw [hypDisc, normSq_div, normSq_ofReal, sq]
+    normSq (Complex.poincareDisk p) =
+      normSq p / (1 + Real.sqrt (1 + normSq p)) ^ 2 := by
+  exact Complex.normSq_poincareDisk p
 
-theorem hypDiscInv_hypDisc (p : ℂ) : hypDiscInv (hypDisc p) = p := by
-  have hd := one_add_sqrt_pos p
-  have hn := normSq_nonneg p
-  have hs := Real.sq_sqrt (show 0 ≤ 1 + normSq p by linarith)
-  have e : 1 - normSq (hypDisc p) = 2 / (1 + Real.sqrt (1 + normSq p)) := by
-    rw [normSq_hypDisc]
-    field_simp
-    nlinarith [hs]
-  unfold hypDiscInv
-  rw [e, hypDisc]
-  have hd' : ((1 + Real.sqrt (1 + normSq p) : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hd.ne'
-  push_cast
-  push_cast at hd'
-  field_simp
+theorem hypDiscInv_hypDisc (p : ℂ) : hypDiscInv (Complex.poincareDisk p) = p := by
+  simpa [hypDiscInv, Complex.poincareDiskInv] using Complex.poincareDiskInv_poincareDisk p
 
 theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
   have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
@@ -263,20 +225,12 @@ theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
   rw [this]
   exact (reCLM.contDiff.mul reCLM.contDiff).add (imCLM.contDiff.mul imCLM.contDiff)
 
-theorem contDiff_hypDisc : ContDiff ℝ ∞ hypDisc := by
-  have hf : ContDiff ℝ ∞ (fun p : ℂ => (1 + Real.sqrt (1 + normSq p))⁻¹) := by
-    refine ContDiff.inv (contDiff_const.add (ContDiff.sqrt (contDiff_const.add contDiff_normSq)
-      fun p => ?_)) fun p => (one_add_sqrt_pos p).ne'
-    have := normSq_nonneg p
-    positivity
-  have : hypDisc = fun p => (1 + Real.sqrt (1 + normSq p))⁻¹ • p := funext hypDisc_eq_smul
-  rw [this]
-  exact hf.smul contDiff_id
+theorem contDiff_hypDisc : ContDiff ℝ ∞ Complex.poincareDisk := by
+  exact Complex.contDiff_poincareDisk
 
-theorem hypDiscInv_eq_smul (w : ℂ) : hypDiscInv w = (2 / (1 - normSq w)) • w := by
-  rw [hypDiscInv, Complex.real_smul]
-  push_cast
-  ring
+theorem hypDiscInv_eq_smul (w : ℂ) :
+    hypDiscInv w = (2 / (1 - normSq w)) • w := by
+  simpa [hypDiscInv, Complex.poincareDiskInv] using Complex.poincareDiskInv_eq_smul w
 
 theorem contDiffAt_hypDiscInv {w : ℂ} (hw : normSq w ≠ 1) :
     ContDiffAt ℝ ∞ hypDiscInv w := by
@@ -285,33 +239,16 @@ theorem contDiffAt_hypDiscInv {w : ℂ} (hw : normSq w ≠ 1) :
   exact (contDiffAt_const.div (contDiffAt_const.sub contDiff_normSq.contDiffAt)
     (sub_ne_zero.mpr (Ne.symm hw))).smul contDiffAt_id
 
-theorem normSq_hypDisc_lt_one (p : ℂ) : normSq (hypDisc p) < 1 := by
-  rw [normSq_eq_norm_sq]
-  have := norm_hypDisc_lt_one p
-  nlinarith [norm_nonneg (hypDisc p)]
+theorem normSq_hypDisc_lt_one (p : ℂ) : normSq (Complex.poincareDisk p) < 1 := by
+  exact Complex.normSq_poincareDisk_lt_one p
 
-theorem fderiv_hypDisc_injective (p : ℂ) : Function.Injective (fderiv ℝ hypDisc p) := by
-  have h1 : HasFDerivAt hypDisc (fderiv ℝ hypDisc p) p :=
-    (contDiff_hypDisc.differentiable (by simp)).differentiableAt.hasFDerivAt
-  have h2 : HasFDerivAt hypDiscInv (fderiv ℝ hypDiscInv (hypDisc p)) (hypDisc p) :=
-    ((contDiffAt_hypDiscInv (normSq_hypDisc_lt_one p).ne).differentiableAt
-      (by simp)).hasFDerivAt
-  have hc := h2.comp p h1
-  have hid : (hypDiscInv ∘ hypDisc) = id := funext hypDiscInv_hypDisc
-  rw [hid] at hc
-  have heq := hc.unique (hasFDerivAt_id p)
-  intro u v huv
-  have := congrArg (fun L : ℂ →L[ℝ] ℂ => L u) heq
-  have h' := congrArg (fun L : ℂ →L[ℝ] ℂ => L v) heq
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at this h'
-  rw [← this, ← h', huv]
+theorem fderiv_hypDisc_injective (p : ℂ) :
+    Function.Injective (fderiv ℝ Complex.poincareDisk p) := by
+  exact Complex.fderiv_poincareDisk_injective p
 
-theorem det_fderiv_hypDisc_ne_zero (p : ℂ) : (fderiv ℝ hypDisc p).det ≠ 0 := by
-  have hk : LinearMap.ker (fderiv ℝ hypDisc p : ℂ →ₗ[ℝ] ℂ) = ⊥ :=
-    LinearMap.ker_eq_bot.2 (fderiv_hypDisc_injective p)
-  have hu := (LinearMap.isUnit_iff_ker_eq_bot _).2 hk
-  exact ((LinearMap.isUnit_iff_isUnit_det _).1 hu).ne_zero
-
+theorem det_fderiv_hypDisc_ne_zero (p : ℂ) :
+    (fderiv ℝ Complex.poincareDisk p).det ≠ 0 := by
+  exact Complex.det_fderiv_poincareDisk_ne_zero p
 end Hyp
 
 end ClosedTriangle
