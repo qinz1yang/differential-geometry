@@ -49,8 +49,8 @@ theorem surjective_of_rank_le {V H E : Type*} [AddCommGroup V] [Module ℝ V] [A
 theorem orthogonalProjectionOnto_add_orthogonal {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] (t : L) (n : Lᗮ) :
     L.orthogonalProjectionOnto ((t : H) + (n : H)) = t := by
-  rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
-    Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal n.2, add_zero]
+  simpa only [zero_add, sub_zero, orthogonalCoordinateSum, ContinuousLinearMap.coprod_apply,
+    Submodule.subtypeL_apply] using orthogonalProjectionOnto_graph L 0 t n
 
 theorem StageOutput.ambient_tangent_coframe {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
