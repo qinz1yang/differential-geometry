@@ -212,16 +212,18 @@ theorem trace_free_ricci_norm_sq_heat_equation
       (traceFreeRicciNormSq scalar ricciNormSq)
       (traceFreeRicciNormSqLaplacian scalar scalarLap gradScalarNormSq ricciNormLap)
       nablaRicNormSq gradScalarNormSq scalar ricciNormSq Q := by
-  exact trace_free_ricci_norm_sq_heat_equation_of_reaction_relation
-    (D := D)
-    scalar ricciNormSq ricciNormLap
-    (scalarCurvatureSqLaplacian scalar scalarLap gradScalarNormSq)
-    (traceFreeRicciNormSqLaplacian scalar scalarLap gradScalarNormSq ricciNormLap)
-    nablaRicNormSq gradScalarNormSq Q reaction
-    hRic
-    (scalar_curvature_sq_heat_equation
-      (D := D) scalar scalarLap gradScalarNormSq ricciNormSq hscalar)
-    (by intro t x; rfl)
-    hRel
+  intro t x hR
+  simpa only [traceFreeRicciNormSq, traceFreeRicciNormSqOf, traceFreeRicciNormSqAtOf] using
+    DifferentialGeometry.Analysis.Parabolic.traceFreeRicciNormSq_heatEquation_of_reactionRelation
+      (D := D)
+      scalar ricciNormSq ricciNormLap
+      (scalarCurvatureSqLaplacian scalar scalarLap gradScalarNormSq)
+      (traceFreeRicciNormSqLaplacian scalar scalarLap gradScalarNormSq ricciNormLap)
+      nablaRicNormSq gradScalarNormSq Q reaction
+      hRic
+      (scalar_curvature_sq_heat_equation
+        (D := D) scalar scalarLap gradScalarNormSq ricciNormSq hscalar)
+      (by intro t x; rfl)
+      hRel t x hR
 
 end DifferentialGeometry.RicciFlow

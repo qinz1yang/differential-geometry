@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.Pus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
 
 @[expose] public section
 
@@ -40,53 +41,6 @@ omit [FiniteDimensional ℝ E]
   [SigmaCompactSpace M]
   [T2Space M]
   [BoundarylessManifold I M] in
-private theorem contMDiffAt_inverseFamily
-    (Φ : ℝ → (M ≃ₘ⟮I, I⟯ M)) (p : ℝ × M)
-    (hlocal : IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod I)
-      (𝓘(ℝ, ℝ).prod I) ∞
-      (fun q : ℝ × M => (q.1, (Φ q.1 : M → M) q.2)) p) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => ((Φ q.1).symm : M → M) q.2)
-      ((p.1, (Φ p.1 : M → M) p.2)) := by
-  let F : ℝ × M → ℝ × M := fun q =>
-    (q.1, (Φ q.1 : M → M) q.2)
-  let G : ℝ × M → ℝ × M := fun q =>
-    (q.1, ((Φ q.1).symm : M → M) q.2)
-  have hF_inj : Function.Injective F := by
-    rintro ⟨s, x⟩ ⟨t, y⟩ hxy
-    have hst : s = t := congrArg Prod.fst hxy
-    subst t
-    have hxy' : (Φ s : M → M) x = (Φ s : M → M) y :=
-      congrArg Prod.snd hxy
-    have : x = y := (Φ s).injective hxy'
-    subst y
-    rfl
-  have hFG : ∀ q : ℝ × M, F (G q) = q := by
-    rintro ⟨t, x⟩
-    simp only [F, G, Diffeomorph.apply_symm_apply]
-  have hp_source : F p ∈ hlocal.localInverse.source :=
-    hlocal.localInverse_mem_source
-  have hG_event : G =ᶠ[𝓝 (F p)] hlocal.localInverse := by
-    filter_upwards [hlocal.localInverse_open_source.mem_nhds hp_source] with r hr
-    exact hF_inj ((hFG r).trans (hlocal.localInverse_right_inv hr).symm)
-  have hlocal_smooth : ContMDiffAt (𝓘(ℝ, ℝ).prod I)
-      (𝓘(ℝ, ℝ).prod I) ∞ hlocal.localInverse (F p) :=
-    hlocal.contMDiffOn_localInverse.contMDiffAt
-      (hlocal.localInverse_open_source.mem_nhds hlocal.localInverse_mem_source)
-  have hG_at : ContMDiffAt (𝓘(ℝ, ℝ).prod I)
-      (𝓘(ℝ, ℝ).prod I) ∞ G (F p) :=
-    hlocal_smooth.congr_of_eventuallyEq hG_event
-  have hsnd : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ (Prod.snd ∘ G) (F p) :=
-    contMDiffAt_snd.comp (F p) hG_at
-  exact hsnd.congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun _ => rfl)
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M]
-  [SigmaCompactSpace M]
-  [T2Space M]
-  [BoundarylessManifold I M] in
 theorem joint_symm_smooth
     (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hlocal : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod I)
@@ -94,11 +48,14 @@ theorem joint_symm_smooth
       (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2) := by
+  have hlocalOn : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
+      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))
+      (Set.univ ×ˢ (Set.univ : Set M)) := by
+    simpa only [Set.univ_prod_univ] using hlocal.isLocalDiffeomorphOn Set.univ
   intro q
-  simpa only [Diffeomorph.apply_symm_apply] using
-    contMDiffAt_inverseFamily Ψ_fam
-      (q.1, ((Ψ_fam q.1).symm : M → M) q.2)
-      (hlocal (q.1, ((Ψ_fam q.1).symm : M → M) q.2))
+  have hOn := DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
+    (Φ := Ψ_fam) (U := Set.univ) hlocalOn q ⟨Set.mem_univ _, Set.mem_univ _⟩
+  exact hOn.contMDiffAt (by simpa only [Set.univ_prod_univ] using Filter.univ_mem)
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -115,12 +72,8 @@ theorem joint_symm_smoothOn
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2)
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-  intro q hq
-  let p : ℝ × M := (q.1, ((Ψ_fam q.1).symm : M → M) q.2)
-  have hp : p ∈ Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) :=
-    ⟨hq.1, Set.mem_univ _⟩
-  have h := contMDiffAt_inverseFamily Ψ_fam p (hlocal ⟨p, hp⟩)
-  simpa only [p, Diffeomorph.apply_symm_apply] using h.contMDiffWithinAt
+  exact DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
+    (Φ := Ψ_fam) (U := Set.Ioo (0 : ℝ) T) hlocal
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]

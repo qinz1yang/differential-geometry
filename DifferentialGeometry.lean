@@ -2981,6 +2981,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Co
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelInvariance
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Existence

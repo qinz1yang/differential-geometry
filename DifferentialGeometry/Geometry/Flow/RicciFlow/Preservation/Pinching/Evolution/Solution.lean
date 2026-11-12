@@ -521,7 +521,7 @@ theorem exists_trace_free_ricci_norm_sq_heat_equation
   exact ⟨ricciNormLap (I := I) S, reaction, hRic, hLap, hRel⟩
 
 omit [Module.Finite ℝ E] in
-theorem trace_free_ricci_norm_sq_heat_equation_of_smooth_solution
+private theorem exists_trace_free_ricci_heat_data_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
@@ -529,15 +529,21 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_smooth_solution
     (hS : IsSmoothSolutionOn (I := I) (M := M) S)
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
-    TraceFreeRicciNormSqHeatEquationOn
-      (D := D)
-      (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
-      (traceFreeRicciNormLaplacian (I := I) S)
-      (ricciGradSq (I := I) S)
-      (scalarGradientNormSq (I := I) S)
-      S.scalar
-      (ricciNorm (I := I) S)
-      (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S)) := by
+    ∃ (scalarLap ricciNormLap reaction : Real -> M -> Real),
+      ScalarEvolutionEquationOn (D := D) S.scalar scalarLap
+        (ricciNorm (I := I) S) ∧
+      RicciNormHeatEquationOn
+        (D := D) (ricciNorm (I := I) S) ricciNormLap
+        (ricciGradSq (I := I) S) reaction ∧
+      (∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
+        traceFreeRicciNormLaplacian (I := I) S (t : Real) x =
+          traceFreeRicciNormSqLaplacian S.scalar scalarLap
+            (scalarGradientNormSq (I := I) S) ricciNormLap (t : Real) x) ∧
+      TraceFreeRicciReactionRelation
+        S.scalar (ricciNorm (I := I) S)
+        (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
+        (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S))
+        reaction := by
   let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real :=
     flowG (I := I) S
   let scalarLap : Real -> M -> Real :=
@@ -557,45 +563,47 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_smooth_solution
     simpa [scalarLap, normSq0S, SolutionOn.ricci] using
       (scalar_evolution_of_smooth_solution
         (I := I) (M := M) S hS G hmetric hconnection)
-  have hbridge :
-      ∃ (ricciNormLap reaction : Real -> M -> Real),
-        RicciNormHeatEquationOn
-          (D := D) (ricciNorm (I := I) S) ricciNormLap
-          (ricciGradSq (I := I) S) reaction ∧
-        (∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
-          traceFreeRicciNormLaplacian (I := I) S (t : Real) x =
-            traceFreeRicciNormSqLaplacian S.scalar scalarLap (scalarGradientNormSq (I := I) S) ricciNormLap
-              (t : Real) x) ∧
-        TraceFreeRicciReactionRelation
-          S.scalar (ricciNorm (I := I) S)
-          (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
-          (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S))
-          reaction := by
-    simpa [scalarLap, G] using exists_trace_free_ricci_norm_sq_heat_equation (I := I) S hS hdim
-  rcases hbridge with ⟨ricciNormLap, reaction, hRic, hLap, hRel⟩
-  have hcore :
-      TraceFreeRicciNormSqHeatEquationOn
-        (D := D)
-        (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
-        (traceFreeRicciNormSqLaplacian S.scalar scalarLap (scalarGradientNormSq (I := I) S) ricciNormLap)
-        (ricciGradSq (I := I) S)
-        (scalarGradientNormSq (I := I) S)
-        S.scalar
-        (ricciNorm (I := I) S)
-        (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S)) :=
-    trace_free_ricci_norm_sq_heat_equation
+  obtain ⟨ricciNormLap, reaction, hRic, hLap, hRel⟩ :=
+    exists_trace_free_ricci_norm_sq_heat_equation (I := I) S hS hdim
+  exact ⟨scalarLap, ricciNormLap, reaction, hscalar, hRic,
+    by simpa [scalarLap, G] using hLap, hRel⟩
+
+omit [Module.Finite ℝ E] in
+theorem trace_free_ricci_norm_sq_heat_equation_of_smooth_solution
+    [FiniteDimensional Real E]
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (hdim : ∀ (_t : Real) (x : M),
+      Module.finrank Real (TangentSpace I x) = 3) :
+    TraceFreeRicciNormSqHeatEquationOn
       (D := D)
-      S.scalar scalarLap
-      (ricciNorm (I := I) S)
-      ricciNormLap
+      (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
+      (traceFreeRicciNormLaplacian (I := I) S)
       (ricciGradSq (I := I) S)
       (scalarGradientNormSq (I := I) S)
-      (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S))
-      reaction
-      hscalar hRic hRel
+      S.scalar
+      (ricciNorm (I := I) S)
+      (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S)) := by
+  obtain ⟨scalarLap, ricciNormLap, reaction, hscalar, hRic, hLap, hRel⟩ :=
+    exists_trace_free_ricci_heat_data_of_smooth_solution (I := I) S hS hdim
   intro t x hR
-  have hcore' := hcore t x hR
-  simpa [hLap t x] using hcore'
+  have hcore :=
+    DifferentialGeometry.Analysis.Parabolic.traceFreeRicciNormSq_heatEquation_of_reactionRelation
+      (D := D)
+      S.scalar (ricciNorm (I := I) S) ricciNormLap
+      (scalarCurvatureSqLaplacian S.scalar scalarLap (scalarGradientNormSq (I := I) S))
+      (traceFreeRicciNormSqLaplacian S.scalar scalarLap (scalarGradientNormSq (I := I) S) ricciNormLap)
+      (ricciGradSq (I := I) S) (scalarGradientNormSq (I := I) S)
+      (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S)) reaction
+      hRic
+      (scalar_curvature_sq_heat_equation (D := D) S.scalar scalarLap
+        (scalarGradientNormSq (I := I) S) (ricciNorm (I := I) S) hscalar)
+      (by intro t x; rfl)
+      hRel t x hR
+  simpa [traceFreeRicciNormSq, traceFreeRicciNormSqOf, traceFreeRicciNormSqAtOf, hLap t x]
+    using hcore
 
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_solution
@@ -616,7 +624,25 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_solution
       S.scalar
       (ricciNorm (I := I) S)
       (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S)) := by
-  exact trace_free_ricci_norm_sq_heat_equation_of_smooth_solution (I := I) S (smoothOfSolution (I := I) S hS) hdim
+  obtain ⟨scalarLap, ricciNormLap, reaction, hscalar, hRic, hLap, hRel⟩ :=
+    exists_trace_free_ricci_heat_data_of_smooth_solution (I := I) S
+      (smoothOfSolution (I := I) S hS) hdim
+  intro t x hR
+  have hcore :=
+    DifferentialGeometry.Analysis.Parabolic.traceFreeRicciNormSq_heatEquation_of_reactionRelation
+      (D := D)
+      S.scalar (ricciNorm (I := I) S) ricciNormLap
+      (scalarCurvatureSqLaplacian S.scalar scalarLap (scalarGradientNormSq (I := I) S))
+      (traceFreeRicciNormSqLaplacian S.scalar scalarLap (scalarGradientNormSq (I := I) S) ricciNormLap)
+      (ricciGradSq (I := I) S) (scalarGradientNormSq (I := I) S)
+      (cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S)) reaction
+      hRic
+      (scalar_curvature_sq_heat_equation (D := D) S.scalar scalarLap
+        (scalarGradientNormSq (I := I) S) (ricciNorm (I := I) S) hscalar)
+      (by intro t x; rfl)
+      hRel t x hR
+  simpa [traceFreeRicciNormSq, traceFreeRicciNormSqOf, traceFreeRicciNormSqAtOf, hLap t x]
+    using hcore
 
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_nonneg
