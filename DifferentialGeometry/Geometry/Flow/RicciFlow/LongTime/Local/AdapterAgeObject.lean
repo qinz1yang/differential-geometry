@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.SelectionScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 public import DifferentialGeometry.Topology.SigmaCompactOpen
@@ -261,7 +262,7 @@ theorem eventually_rescaled_scalar_ge {P : ℕ → OrientedThreeStage.{u}} {a s 
     ∀ᶠ n in atTop, Λ ≤ ((G n).rescale (a₀ + σ n) (hμ n)).flow.scalar (σ n / (a₀ + σ n)) (y n) ∧
       ((G n).rescale (a₀ + σ n) (hμ n)).flow.scalar (σ n / (a₀ + σ n)) (y n) *
           (σ n / (a₀ + σ n)) = (G n).flow.scalar (σ n) (y n) * σ n := by
-  have hage := tendsto_age_mul_of_selection ha₀ hQ hσ hr htQ
+  have hage := DifferentialGeometry.Analysis.tendsto_age_mul_of_selection ha₀ hQ hσ hr htQ
   filter_upwards [hage.eventually_ge_atTop Λ] with n hn
   refine ⟨?_, rescale_scalar_mul_time (G n) _ (hμ n) (σ n) (y n)⟩
   rw [rescale_scalar, mul_div_cancel₀ _ (hμ n).ne']

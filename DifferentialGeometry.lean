@@ -32,6 +32,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
 public import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleCover
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleSeparation
+public import DifferentialGeometry.Analysis.Asymptotics.SelectionScaling
 public import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
@@ -549,6 +550,7 @@ public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 public import DifferentialGeometry.Analysis.Calculus.LimitInequalities
 public import DifferentialGeometry.Analysis.Calculus.LineDeriv
+public import DifferentialGeometry.Analysis.Calculus.LinearBlend
 public import DifferentialGeometry.Analysis.Calculus.LinearCeiling
 public import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
@@ -715,6 +717,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 public import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
+public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
 public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope

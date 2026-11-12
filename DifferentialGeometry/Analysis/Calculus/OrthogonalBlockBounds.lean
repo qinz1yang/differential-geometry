@@ -9,6 +9,38 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
 
+section ActiveBlocks
+
+variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
+
+theorem norm_le_of_active_blocks (v : PiLp 2 V) (s : Finset κ) {b : ℝ} (hb : 0 ≤ b)
+    (hs : ∀ t ∈ s, ‖v t‖ ≤ b) (hz : ∀ t, t ∉ s → v t = 0) :
+    ‖v‖ ≤ Real.sqrt (s.card : ℝ) * b := by
+  classical
+  have hsq : ‖v‖ ^ 2 ≤ (s.card : ℝ) * b ^ 2 := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    calc ∑ t, ‖v t‖ ^ 2 = ∑ t, if t ∈ s then ‖v t‖ ^ 2 else 0 := by
+          refine Finset.sum_congr rfl fun t _ => ?_
+          by_cases ht : t ∈ s
+          · rw [ite_eq_left ht]
+          · rw [ite_eq_right ht, hz t ht, norm_zero]
+            norm_num
+      _ ≤ ∑ t, if t ∈ s then b ^ 2 else 0 := by
+          refine Finset.sum_le_sum fun t _ => ?_
+          by_cases ht : t ∈ s
+          · rw [ite_eq_left ht, ite_eq_left ht]
+            exact pow_le_pow_left₀ (norm_nonneg _) (hs t ht) 2
+          · rw [ite_eq_right ht, ite_eq_right ht]
+      _ = (s.card : ℝ) * b ^ 2 := by
+          rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
+  have h0 : 0 ≤ Real.sqrt (s.card : ℝ) * b := by positivity
+  rw [← Real.sqrt_sq (norm_nonneg v), ← Real.sqrt_sq h0]
+  refine Real.sqrt_le_sqrt ?_
+  rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+  exact hsq
+
+end ActiveBlocks
+
 variable {ι : Type*} [Fintype ι] {B : ι → Type*} [∀ j, NormedAddCommGroup (B j)]
   [∀ j, NormedSpace ℝ (B j)]
 

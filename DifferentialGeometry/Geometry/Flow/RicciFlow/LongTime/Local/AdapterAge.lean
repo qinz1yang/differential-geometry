@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.SelectionScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
 @[expose] public section
@@ -15,18 +16,23 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem tendsto_age_mul_of_tendsto_time_mul {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t Q : ℕ → ℝ}
     (hQ : ∀ n, 0 < Q n) (h : Tendsto (fun n => t n * Q n) atTop atTop) :
-    Tendsto (fun n => (a₀ + t n) * Q n) atTop atTop :=
-  tendsto_atTop_mono (fun n => by nlinarith [hQ n]) h
-
-theorem tendsto_age_mul_of_selection {a₀ : ℝ} (ha₀ : 0 ≤ a₀) {t s r Q : ℕ → ℝ}
-    (hQ : ∀ n, 0 < Q n) (hs : ∀ n, t n - r n ^ 2 / 2 ≤ s n) (hr : ∀ n, r n ^ 2 ≤ t n)
-    (h : Tendsto (fun n => t n * Q n) atTop atTop) :
-    Tendsto (fun n => (a₀ + s n) * Q n) atTop atTop := by
-  have h2 : Tendsto (fun n => (1 / 2 : ℝ) * (t n * Q n)) atTop atTop :=
-    h.const_mul_atTop (by norm_num)
-  refine tendsto_atTop_mono (fun n => ?_) h2
-  have h1 : 0 ≤ a₀ + s n - t n / 2 := by linarith [hs n, hr n]
-  nlinarith [mul_nonneg h1 (hQ n).le]
+    Tendsto (fun n => (a₀ + t n) * Q n) atTop atTop := by
+  have hpos : ∀ᶠ n in atTop, 0 ≤ t n := by
+    filter_upwards [h.eventually_ge_atTop 0] with n hn
+    by_contra hneg
+    push Not at hneg
+    nlinarith [hQ n]
+  have ht : Tendsto (fun n => max (t n) 0 * Q n) atTop atTop :=
+    h.congr' (hpos.mono fun n hn => by
+      change t n * Q n = max (t n) 0 * Q n
+      rw [max_eq_left hn])
+  have hg := DifferentialGeometry.Analysis.tendsto_age_mul_of_selection (a₀ := a₀) ha₀
+    (t := fun n => max (t n) 0) (s := fun n => max (t n) 0) (r := fun _ => 0) (Q := Q)
+    hQ (fun n => by rw [show (0 : ℝ) ^ 2 = 0 by norm_num]; linarith)
+    (fun n => by rw [show (0 : ℝ) ^ 2 = 0 by norm_num]; exact le_max_right _ _) ht
+  exact hg.congr' (hpos.mono fun n hn => by
+    change (a₀ + max (t n) 0) * Q n = (a₀ + t n) * Q n
+    rw [max_eq_left hn])
 
 theorem tendsto_selection_time_margin {T s r Q L : ℕ → ℝ} (hQ : ∀ n, 0 < Q n)
     (hsel : ∀ n, T n - r n ^ 2 / 2 ≤ s n - L n ^ 2 / Q n) (hL : Tendsto L atTop atTop) :

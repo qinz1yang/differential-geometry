@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
@@ -35,30 +36,6 @@ theorem clm_mvfderiv_eq_of_eventuallyEq (A : F →L[ℝ] F) {f : M → F} {x : M
     (h : (fun y => A (f y)) =ᶠ[𝓝 x] f) (v : TangentSpace I x) :
     A (mvfderiv I f x v) = mvfderiv I f x v :=
   DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq A h v
-
-theorem clm_comp_bounds {G K : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    [NormedAddCommGroup K] [NormedSpace ℝ K] (A : G →L[ℝ] K) (hA : ‖A‖ ≤ 1) {h : E → G}
-    (hh : ContDiff ℝ 2 h) {B : ℝ} (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B)
-    (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : E) :
-    ‖fderiv ℝ (A ∘ h) a‖ ≤ B ∧ ‖fderiv ℝ (fderiv ℝ (A ∘ h)) a‖ ≤ B := by
-  have hhd : Differentiable ℝ h := hh.differentiable (by norm_num)
-  have hDh : Differentiable ℝ (fderiv ℝ h) :=
-    ((contDiff_succ_iff_fderiv (n := 1)).mp hh).2.2.differentiable (by norm_num)
-  have hDA : fderiv ℝ A = fun _ => A := funext fun y => A.fderiv
-  have hDDA : fderiv ℝ (fderiv ℝ A) (h a) = 0 := by
-    rw [hDA]
-    exact fderiv_const_apply A
-  have hB : 0 ≤ B := (norm_nonneg _).trans (h1 a)
-  constructor
-  · rw [fderiv_comp a A.differentiableAt (hhd a), A.fderiv]
-    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      ((mul_le_mul hA (h1 a) (norm_nonneg _) zero_le_one).trans (by linarith))
-  · have hDAd : DifferentiableAt ℝ (fderiv ℝ A) (h a) := by
-      rw [hDA]
-      exact differentiableAt_const A
-    refine (norm_second_fderiv_comp_le A.differentiable hhd hDAd (hDh a)).trans ?_
-    rw [hDDA, norm_zero, zero_mul, zero_add, A.fderiv]
-    exact (mul_le_mul hA (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
 
 end Generic
 

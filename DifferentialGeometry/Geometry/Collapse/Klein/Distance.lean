@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Geometry.Collapse.Klein.Examples
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
@@ -21,112 +22,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] kleinMetricSpace
 
-def perDist (c u : ℝ) : ℝ := |u - c * round (u / c)|
-
-theorem perDist_nonneg (c u : ℝ) : 0 ≤ perDist c u := abs_nonneg _
-
-theorem perDist_le {c : ℝ} (hc : 0 < c) (u : ℝ) (n : ℤ) :
-    perDist c u ≤ |u - (n : ℝ) * c| := by
-  have h := round_le (u / c) n
-  have e1 : u - c * (round (u / c) : ℝ) = c * (u / c - (round (u / c) : ℝ)) := by
-    field_simp
-  have e2 : u - (n : ℝ) * c = c * (u / c - (n : ℝ)) := by
-    field_simp
-  rw [perDist, e1, e2, abs_mul, abs_mul, abs_of_pos hc]
-  exact mul_le_mul_of_nonneg_left h hc.le
-
-theorem perDist_le_half {c : ℝ} (hc : 0 < c) (u : ℝ) : perDist c u ≤ c / 2 := by
-  have h := abs_sub_round (u / c)
-  have e1 : u - c * (round (u / c) : ℝ) = c * (u / c - (round (u / c) : ℝ)) := by
-    field_simp
-  rw [perDist, e1, abs_mul, abs_of_pos hc]
-  have hmul := mul_le_mul_of_nonneg_left h hc.le
-  linarith only [hmul]
-
-theorem perDist_lipschitz {c : ℝ} (hc : 0 < c) (u v : ℝ) :
-    |perDist c u - perDist c v| ≤ |u - v| := by
-  have h1 : perDist c u ≤ |u - v| + perDist c v := by
-    have := perDist_le hc u (round (v / c))
-    have h' : |u - (round (v / c) : ℝ) * c| ≤ |u - v| + |v - c * (round (v / c) : ℝ)| := by
-      have e : (round (v / c) : ℝ) * c = c * (round (v / c) : ℝ) := mul_comm _ _
-      have := abs_sub_le u v ((round (v / c) : ℝ) * c)
-      rw [e] at this
-      rw [e]
-      exact this
-    unfold perDist at this ⊢
-    linarith only [this, h']
-  have h2 : perDist c v ≤ |u - v| + perDist c u := by
-    have := perDist_le hc v (round (u / c))
-    have h' : |v - (round (u / c) : ℝ) * c| ≤ |v - u| + |u - c * (round (u / c) : ℝ)| := by
-      have e : (round (u / c) : ℝ) * c = c * (round (u / c) : ℝ) := mul_comm _ _
-      have := abs_sub_le v u ((round (u / c) : ℝ) * c)
-      rw [e] at this
-      rw [e]
-      exact this
-    rw [abs_sub_comm v u] at h'
-    unfold perDist at this ⊢
-    linarith only [this, h']
-  rw [abs_sub_le_iff]
-  constructor <;> linarith only [h1, h2]
-
-theorem perDist_shift {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s = 1)
-    (hs' : s = 1 ∨ s = -1) (n : ℤ) : perDist c (s * u + (n : ℝ) * c) = perDist c u := by
-  have hsabs : |s| = 1 := by rcases hs' with h | h <;> simp [h]
-  apply le_antisymm
-  · rcases hs' with h | h
-    · have := perDist_le hc (s * u + (n : ℝ) * c) (round (u / c) + n)
-      rw [h] at this ⊢
-      push_cast at this
-      unfold perDist
-      calc |1 * u + (n : ℝ) * c - c * (round ((1 * u + (n : ℝ) * c) / c) : ℝ)|
-          ≤ |1 * u + (n : ℝ) * c - ((round (u / c) : ℝ) + n) * c| := by
-            have := perDist_le hc (1 * u + (n : ℝ) * c) (round (u / c) + n)
-            push_cast at this
-            exact this
-        _ = |u - c * (round (u / c) : ℝ)| := by
-            rw [show 1 * u + (n : ℝ) * c - ((round (u / c) : ℝ) + n) * c =
-              u - c * (round (u / c) : ℝ) by ring]
-    · unfold perDist
-      calc |s * u + (n : ℝ) * c - c * (round ((s * u + (n : ℝ) * c) / c) : ℝ)|
-          ≤ |s * u + (n : ℝ) * c - ((-round (u / c) + n : ℤ) : ℝ) * c| :=
-            perDist_le hc (s * u + (n : ℝ) * c) (-round (u / c) + n)
-        _ = |u - c * (round (u / c) : ℝ)| := by
-            rw [h]
-            push_cast
-            rw [show -1 * u + (n : ℝ) * c - (-(round (u / c) : ℝ) + n) * c =
-              -(u - c * (round (u / c) : ℝ)) by ring, abs_neg]
-  · set w := s * u + (n : ℝ) * c with hw
-    have hu : u = s * w + ((-(s * n) : ℝ)) * c := by
-      rw [hw]
-      linear_combination (-u) * hs
-    have hint : ∃ m : ℤ, (m : ℝ) = -(s * n) := by
-      rcases hs' with h | h
-      · exact ⟨-n, by rw [h]; push_cast; ring⟩
-      · exact ⟨n, by rw [h]; ring⟩
-    obtain ⟨m, hm⟩ := hint
-    have key : ∀ (z : ℝ) (k : ℤ), perDist c (s * z + (k : ℝ) * c) ≤ perDist c z := by
-      intro z k
-      rcases hs' with h | h
-      · calc perDist c (s * z + (k : ℝ) * c)
-            ≤ |s * z + (k : ℝ) * c - ((round (z / c) + k : ℤ) : ℝ) * c| :=
-              perDist_le hc _ _
-          _ = perDist c z := by
-              rw [h, perDist]
-              push_cast
-              rw [show 1 * z + (k : ℝ) * c - ((round (z / c) : ℝ) + k) * c =
-                z - c * (round (z / c) : ℝ) by ring]
-      · calc perDist c (s * z + (k : ℝ) * c)
-            ≤ |s * z + (k : ℝ) * c - ((-round (z / c) + k : ℤ) : ℝ) * c| :=
-              perDist_le hc _ _
-          _ = perDist c z := by
-              rw [h, perDist]
-              push_cast
-              rw [show -1 * z + (k : ℝ) * c - (-(round (z / c) : ℝ) + k) * c =
-                -(z - c * (round (z / c) : ℝ)) by ring, abs_neg]
-    have := key w m
-    rw [hm, ← hu] at this
-    exact this
-
 theorem kSign_one : kSign 1 = -1 := by simp [kSign]
 
 theorem kSign_two_mul (j : ℤ) : kSign (2 * j) = 1 := by
@@ -142,46 +37,46 @@ theorem kSign_cases (k : ℤ) : (kSign k : ℝ) = 1 ∨ (kSign k : ℝ) = -1 := 
     norm_num
 
 theorem collapsed_le_norm_sub_smul (P : KleinPeriods) (u v : E3) (g : KleinGroup P) :
-    Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
-      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2) ≤ ‖u - g • v‖ := by
+    Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2) ≤ ‖u - g • v‖ := by
   rw [← Real.sqrt_sq (norm_nonneg (u - g • v)), Topology.Surface.norm_sq_three]
   apply Real.sqrt_le_sqrt
   simp only [PiLp.sub_apply, kleinSmul_zero, kleinSmul_one, kleinSmul_two]
-  have h0 : perDist P.a (u 0 - v 0) ≤ |u 0 - (v 0 + (g.m : ℝ) * P.a)| := by
-    have := perDist_le P.a_pos (u 0 - v 0) g.m
+  have h0 : Real.periodicDist P.a (u 0 - v 0) ≤ |u 0 - (v 0 + (g.m : ℝ) * P.a)| := by
+    have := Real.periodicDist_le P.a_pos (u 0 - v 0) g.m
     rwa [show u 0 - v 0 - (g.m : ℝ) * P.a = u 0 - (v 0 + (g.m : ℝ) * P.a) by ring] at this
-  have hY : perDist P.b ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b) =
-      perDist P.b (v 1) :=
-    perDist_shift P.b_pos (v 1) _ (kSign_real_mul_self g.k) (kSign_cases g.k) g.n
-  have h1 := perDist_lipschitz P.b_pos (u 1)
+  have hY : Real.periodicDist P.b ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b) =
+      Real.periodicDist P.b (v 1) :=
+    Real.periodicDist_shift P.b_pos (v 1) _ (kSign_real_mul_self g.k) (kSign_cases g.k) g.n
+  have h1 := Real.periodicDist_lipschitz P.b_pos (u 1)
     ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)
   rw [hY] at h1
-  have hp0 := perDist_nonneg P.a (u 0 - v 0)
-  have s0 : perDist P.a (u 0 - v 0) ^ 2 ≤ (u 0 - (v 0 + (g.m : ℝ) * P.a)) ^ 2 := by
+  have hp0 := Real.periodicDist_nonneg P.a (u 0 - v 0)
+  have s0 : Real.periodicDist P.a (u 0 - v 0) ^ 2 ≤ (u 0 - (v 0 + (g.m : ℝ) * P.a)) ^ 2 := by
     rw [← sq_abs (u 0 - (v 0 + (g.m : ℝ) * P.a))]
     exact pow_le_pow_left₀ hp0 h0 2
-  have s1 : (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 ≤
+  have s1 : (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2 ≤
       (u 1 - ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)) ^ 2 := by
-    rw [← sq_abs (perDist P.b (u 1) - perDist P.b (v 1)),
+    rw [← sq_abs (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)),
       ← sq_abs (u 1 - ((kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b))]
     exact pow_le_pow_left₀ (abs_nonneg _) h1 2
   have hC : (0 : ℝ) ≤ (u 2 - (v 2 + (g.k : ℝ) * (P.L / 2))) ^ 2 := sq_nonneg _
   linarith only [s0, s1, hC]
 
 theorem le_dist_kleinPi_collapsed (P : KleinPeriods) (u v : E3) :
-    Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
-      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2) ≤
+    Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2) ≤
       dist (kleinPi P u) (kleinPi P v) :=
   le_dist_kleinPi P u v _ (collapsed_le_norm_sub_smul P u v)
 
 theorem exists_strip_match (c u v : ℝ) :
     ∃ k₀ : ℤ, (k₀ = 0 ∨ k₀ = 1) ∧ ∃ n : ℤ,
-      |u - ((kSign k₀ : ℝ) * v + (n : ℝ) * c)| = |perDist c u - perDist c v| := by
+      |u - ((kSign k₀ : ℝ) * v + (n : ℝ) * c)| = |Real.periodicDist c u - Real.periodicDist c v| := by
   set ru := round (u / c)
   set rv := round (v / c)
   have h0 : (kSign 0 : ℝ) = 1 := by rw [kSign_zero]; norm_num
   have h1 : (kSign 1 : ℝ) = -1 := by rw [kSign_one]; norm_num
-  unfold perDist
+  unfold Real.periodicDist
   rcases le_or_gt 0 (u - c * ru) with hu | hu <;> rcases le_or_gt 0 (v - c * rv) with hv | hv
   · refine ⟨0, Or.inl rfl, ru - rv, ?_⟩
     rw [h0, abs_of_nonneg hu, abs_of_nonneg hv]
@@ -203,8 +98,8 @@ theorem exists_strip_match (c u v : ℝ) :
       abs_neg]
 
 theorem exists_smul_norm_le_collapsed (P : KleinPeriods) (u v : E3) :
-    ∃ g : KleinGroup P, ‖u - g • v‖ ≤ Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
-      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
+    ∃ g : KleinGroup P, ‖u - g • v‖ ≤ Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
   obtain ⟨k₀, hk₀, n, hn⟩ := exists_strip_match P.b (u 1) (v 1)
   have hL := P.L_pos
   set j : ℤ := round ((u 2 - v 2 - (k₀ : ℝ) * (P.L / 2)) / P.L)
@@ -229,10 +124,10 @@ theorem exists_smul_norm_le_collapsed (P : KleinPeriods) (u v : E3) :
     ring
   rw [e0, hks]
   have s0 : ((u 0 - v 0) - P.a * (round ((u 0 - v 0) / P.a) : ℝ)) ^ 2 =
-      perDist P.a (u 0 - v 0) ^ 2 := by
-    rw [perDist, sq_abs]
+      Real.periodicDist P.a (u 0 - v 0) ^ 2 := by
+    rw [Real.periodicDist, sq_abs]
   have s1 : (u 1 - ((kSign k₀ : ℝ) * v 1 + (n : ℝ) * P.b)) ^ 2 =
-      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 := by
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2 := by
     rw [← sq_abs, hn, sq_abs]
   have s2 : (u 2 - (v 2 + ((k₀ + 2 * j : ℤ) : ℝ) * (P.L / 2))) ^ 2 ≤ (P.L / 2) ^ 2 := by
     rw [← sq_abs]
@@ -240,18 +135,18 @@ theorem exists_smul_norm_le_collapsed (P : KleinPeriods) (u v : E3) :
   linarith only [s0, s1, s2]
 
 theorem dist_kleinPi_le_collapsed (P : KleinPeriods) (u v : E3) :
-    dist (kleinPi P u) (kleinPi P v) ≤ Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
-      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
+    dist (kleinPi P u) (kleinPi P v) ≤ Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
   obtain ⟨g, hg⟩ := exists_smul_norm_le_collapsed P u v
   exact (dist_kleinPi_le_smul P u v g).trans hg
 
 theorem abs_dist_kleinPi_sub_collapsed_le (P : KleinPeriods) (u v : E3) :
-    |dist (kleinPi P u) (kleinPi P v) - Real.sqrt (perDist P.a (u 0 - v 0) ^ 2 +
-      (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2)| ≤ P.L / 2 := by
+    |dist (kleinPi P u) (kleinPi P v) - Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2)| ≤ P.L / 2 := by
   have hlo := le_dist_kleinPi_collapsed P u v
   have hup := dist_kleinPi_le_collapsed P u v
   have hL := half_pos P.L_pos
-  set A := perDist P.a (u 0 - v 0) ^ 2 + (perDist P.b (u 1) - perDist P.b (v 1)) ^ 2
+  set A := Real.periodicDist P.a (u 0 - v 0) ^ 2 + (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2
   have hA : 0 ≤ A := add_nonneg (sq_nonneg _) (sq_nonneg _)
   have hsq : Real.sqrt (A + (P.L / 2) ^ 2) ≤ Real.sqrt A + P.L / 2 := by
     rw [Real.sqrt_le_left (add_nonneg (Real.sqrt_nonneg A) hL.le)]
@@ -262,11 +157,11 @@ theorem abs_dist_kleinPi_sub_collapsed_le (P : KleinPeriods) (u v : E3) :
   constructor <;> linarith
 
 theorem abs_perDist_sub_le_dist (P : KleinPeriods) (u v : E3) :
-    |perDist P.b (u 1) - perDist P.b (v 1)| ≤ dist (kleinPi P u) (kleinPi P v) := by
+    |Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)| ≤ dist (kleinPi P u) (kleinPi P v) := by
   refine le_trans ?_ (le_dist_kleinPi_collapsed P u v)
   rw [← Real.sqrt_sq_eq_abs]
   apply Real.sqrt_le_sqrt
-  have hp : (0 : ℝ) ≤ perDist P.a (u 0 - v 0) ^ 2 := sq_nonneg _
+  have hp : (0 : ℝ) ≤ Real.periodicDist P.a (u 0 - v 0) ^ 2 := sq_nonneg _
   linarith only [hp]
 
 theorem kleinUnit_strip_dist :
@@ -278,11 +173,11 @@ theorem kleinUnit_strip_dist :
   have hr : round ((1 / 4 : ℝ) / 1) = 0 := by
     rw [round_eq_zero_iff]
     norm_num
-  have hY0 : perDist 1 0 = 0 := by simp [perDist]
-  have hY1 : perDist 1 (1 / 4) = 1 / 4 := by
-    rw [perDist, hr]
+  have hY0 : Real.periodicDist 1 0 = 0 := by simp [Real.periodicDist]
+  have hY1 : Real.periodicDist 1 (1 / 4) = 1 / 4 := by
+    rw [Real.periodicDist, hr]
     norm_num
-  have hx : perDist 1 (0 - 0) = 0 := by simp [perDist]
+  have hx : Real.periodicDist 1 (0 - 0) = 0 := by simp [Real.periodicDist]
   have hlo := le_dist_kleinPi_collapsed kleinUnit (WithLp.toLp 2 ![0, 0, 0])
     (WithLp.toLp 2 ![0, 1 / 4, 0])
   have hup := dist_kleinPi_le_collapsed kleinUnit (WithLp.toLp 2 ![0, 0, 0])

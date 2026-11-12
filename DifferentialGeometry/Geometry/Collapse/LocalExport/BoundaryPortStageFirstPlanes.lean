@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTable
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstTest

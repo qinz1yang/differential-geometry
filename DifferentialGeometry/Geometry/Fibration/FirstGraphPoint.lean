@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 

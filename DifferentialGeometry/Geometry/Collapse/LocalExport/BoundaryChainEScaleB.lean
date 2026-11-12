@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+public import DifferentialGeometry.Analysis.Calculus.LinearBlend
 
 @[expose] public section
 
@@ -53,25 +54,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-theorem scaleBlend_hasFDerivAt {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (ℓ : H →L[ℝ] ℝ) (a : H → H) (ψ : H → ℝ) {y : H} (ha : DifferentiableAt ℝ a y)
-    (hψ : DifferentiableAt ℝ ψ y) :
-    DifferentiableAt ℝ (fun z => ℓ z + ψ z * (ℓ (a z) - ℓ z)) y ∧
-      ∀ w, fderiv ℝ (fun z => ℓ z + ψ z * (ℓ (a z) - ℓ z)) y w =
-        (1 - ψ y) * ℓ w + ψ y * ℓ (fderiv ℝ a y w) + fderiv ℝ ψ y w * (ℓ (a y) - ℓ y) := by
-  have h1 : HasFDerivAt (fun z => ℓ (a z)) (ℓ.comp (fderiv ℝ a y)) y :=
-    ℓ.hasFDerivAt.comp y ha.hasFDerivAt
-  have h2 : HasFDerivAt (fun z => ℓ (a z) - ℓ z) (ℓ.comp (fderiv ℝ a y) - ℓ) y :=
-    h1.sub ℓ.hasFDerivAt
-  have h4 : HasFDerivAt (fun z => ℓ z + ψ z * (ℓ (a z) - ℓ z))
-      (ℓ + (ψ y • (ℓ.comp (fderiv ℝ a y) - ℓ) + (ℓ (a y) - ℓ y) • fderiv ℝ ψ y)) y :=
-    ℓ.hasFDerivAt.add (hψ.hasFDerivAt.mul h2)
-  refine ⟨h4.differentiableAt, fun w => ?_⟩
-  rw [h4.fderiv]
-  simp only [add_apply, smul_apply, sub_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
-    smul_eq_mul]
-  ring
 
 theorem scaleBlend_deriv_le {ψy Lw La Dψ dℓ Aw M N bψ β₀ : ℝ}
     (hψ : ψy ∈ Icc (0 : ℝ) 1) (hLw : |Lw| ≤ Aw) (hLa : |La| ≤ M * N)

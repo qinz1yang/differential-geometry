@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphScale
 
