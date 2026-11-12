@@ -48,7 +48,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
@@ -163,7 +162,7 @@ theorem exists_eventually_curvDerivNorm_le_on_compact
             = curvDerivNorm 0 (Diffeomorph.pullbackMetricCross
               ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
               (metricSourceTargetDiffeomorph Phi k)) xu := by rw [e]
-          _ = _ := curvDerivNorm_pullbackMetricCross _ _ 0 xu
+          _ = _ := curvatureDerivativeNorm_pullbackMetricCross _ _ 0 xu
       _ = _ := by
         have hr := curvDerivNorm_restrictOpen (X.obj (subseq k)).metric
           (metricTargetOpenSubset Phi k) 0 (metricSourceTargetDiffeomorph Phi k xu)

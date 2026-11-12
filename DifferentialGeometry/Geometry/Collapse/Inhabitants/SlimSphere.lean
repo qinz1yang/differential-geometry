@@ -77,10 +77,12 @@ theorem slimSphereMetric_sectional_nonneg (x : M) :
   rw [zero_mul]
   let g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
   have hnum : Curvature.metricRm04StandardAt slimSphereMetric x v w w v =
-      Curvature.metricRm04StandardAt g x.1 v.1 w.1 w.1 v.1 :=
-    (eq_inner_riem slimSphereMetric x v w w v).trans
-      ((Curvature.inner_riemannOp_cylinderMetric g x v v w w).trans
-        (eq_inner_riem g x.1 v.1 w.1 w.1 v.1).symm)
+      Curvature.metricRm04StandardAt g x.1 v.1 w.1 w.1 v.1 := by
+    rw [Curvature.metricRm04StandardAt_apply]
+    rw [Curvature.metricRm04StandardAt_apply g x.1 v.1 w.1 w.1 v.1]
+    rw [slimSphereMetric]
+    exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRm04At_prod_real_apply
+      g (euclideanMetric (E := ℝ)) x.1 x.2 (Curvature.vec4 v w w v)
   have hval := roundMetric_sec_value x.1 v.1 w.1
   have hden := sectionalCurvatureDenominator_nonneg g x.1 v.1 w.1
   change 0 ≤ g.inner x.1 v.1 v.1 * g.inner x.1 w.1 w.1 - (g.inner x.1 v.1 w.1) ^ 2 at hden
@@ -96,7 +98,7 @@ theorem exists_slimSphere_curvature_bounds (K : ℕ) :
     (isCompact_univ : IsCompact (univ : Set S2))
   refine ⟨A, fun k hk x => ?_⟩
   rw [slimSphereMetric,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_prod_real]
   exact hA k hk x.1 (mem_univ x.1)
 
 def slimSpherePole : S2 :=

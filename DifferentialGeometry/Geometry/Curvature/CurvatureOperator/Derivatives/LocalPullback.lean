@@ -50,7 +50,7 @@ theorem curvDerivNorm_eq_of_local_pullback
     exact (hmet y y.property v w).trans
       (congrArg₂ (fun v' w' => h.inner (Phi (y : M)) v' w') hv hw).symm
   rw [← curvDerivNorm_restrictOpen g U q x, heq,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross,
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross,
     curvDerivNorm_restrictOpen]
   rfl
 
@@ -99,7 +99,7 @@ theorem curvDerivNorm_localPullMetric
       (PartialDiffeomorph.mfderiv_toOpensDiffeo Φ Subset.rfl y v).symm
       (PartialDiffeomorph.mfderiv_toOpensDiffeo Φ Subset.rfl y w).symm
   rw [← curvDerivNorm_restrictOpen (localPullMetric g f hf) U m xu, hmetric,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross,
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross,
     curvDerivNorm_restrictOpen]
   exact congrArg (fun z => curvDerivNorm (I := J) m g z) (hEq hxΦ).symm
 

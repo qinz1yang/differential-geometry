@@ -193,7 +193,7 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
         curvDerivNorm (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) m gP (y, 0) :=
       curvDerivNorm_le_product_real_of_inner_eq h gP c hQ hgP m y 0
     _ = curvDerivNorm (I := I) m gU (P.Phi (y, 0)) :=
-      curvDerivNorm_pullbackMetricCross gU P.Phi m (y, 0)
+      curvatureDerivativeNorm_pullbackMetricCross gU P.Phi m (y, 0)
     _ = curvDerivNorm (I := I) m g
         (UniversalCover.proj (P.Phi (y, 0))) :=
       curvDerivNorm_liftedMetric g m (P.Phi (y, 0))

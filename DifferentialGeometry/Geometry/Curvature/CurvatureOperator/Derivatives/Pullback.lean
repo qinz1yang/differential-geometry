@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -100,7 +100,7 @@ private theorem normSq0S_pullbackMetricCross_eval
     DifferentialGeometry.Tensor0SBundle.component0S_apply, hT]
   exact congrArg T (funext fun q => (hbasis'_apply (slots q)).symm)
 
-theorem curvDerivNorm_pullbackMetricCross
+theorem curvatureDerivativeNorm_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (m : ℕ) (x : M) :
     curvDerivNorm (I := I) m (Diffeomorph.pullbackMetricCross g Phi) x =
       curvDerivNorm (I := J) m g (Phi x) := by
@@ -117,6 +117,6 @@ theorem curvDerivNorm_pullbackMetricCross
 
 end CrossDiffeomorphism
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

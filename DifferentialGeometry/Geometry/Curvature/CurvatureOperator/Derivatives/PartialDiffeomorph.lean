@@ -40,7 +40,7 @@ theorem curvDerivNorm_eq_of_partialDiffeomorph_restriction
         (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v)
         (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w)).symm
   rw [heq,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross,
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross,
     curvDerivNorm_restrictOpen]
   rfl
 

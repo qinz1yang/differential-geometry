@@ -104,6 +104,6 @@ theorem smallModel_curvDerivNorm (g : SmoothRiemannianMetric I3 M)
     (k : ℕ) (p : S.Carrier) :
     CheegerGromovCompactness.curvDerivNorm k (S.metric g) p =
       CheegerGromovCompactness.curvDerivNorm k g (S.diffeo p) :=
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross g S.diffeo k p
+  DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross g S.diffeo k p
 
 end DifferentialGeometry.Geometry.Collapse

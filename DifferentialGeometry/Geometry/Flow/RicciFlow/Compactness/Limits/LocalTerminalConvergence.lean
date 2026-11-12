@@ -105,7 +105,7 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
     obtain ⟨C, hC, hb⟩ := hcurv (Φ.symm '' K) (hK.image Φ.symm.continuous) q
     refine ⟨C, hC, hb.mono fun i hi t ht x hx => ?_⟩
     change curvDerivNorm q (Diffeomorph.pullbackMetricCross ((S i).base.metric t) Φ.symm) x ≤ C
-    rw [Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross]
+    rw [DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross]
     exact hi t ht (Φ.symm x) (mem_image_of_mem _ hx)
   obtain ⟨rho, hrho, g, hgb, hconv⟩ :=
     exists_metric_subsequence_on_closed_interval_of_terminal_convergence

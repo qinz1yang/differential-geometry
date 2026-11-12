@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
 public import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
+public import DifferentialGeometry.Geometry.Curvature.Convergence.Sectional
 public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
 
@@ -173,7 +174,7 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
   have hsec : ∀ q : L.M, metricRm04At (I := I) L.metric q ∈
       tensor04SectionalNonnegativeCone (I := I) (M := L.M) := by
-    apply sectional_nonnegative_of_pointed_canonical_convergence hconv
+    apply DifferentialGeometry.Geometry.Curvature.sectional_nonnegative_of_pointed_canonical_convergence hconv
     exact Filter.Eventually.of_forall (fun k y _ => hsecSeq (psi k) (Phi.map k y))
   exact exists_null_plane_of_nonnegative_sectional_intrinsic_line L.metric
     ⟨MetricComplete.complete L hcomplete⟩ hdim hsec hline q

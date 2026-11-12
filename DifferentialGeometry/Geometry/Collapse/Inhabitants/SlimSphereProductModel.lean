@@ -94,7 +94,7 @@ theorem exists_slimSphereThree_curvature_bounds (K : ℕ) :
       CheegerGromovCompactness.curvDerivNorm k slimSphereThreeMetric x ≤ A := by
   obtain ⟨A, hA⟩ := exists_slimSphere_curvature_bounds K
   refine ⟨A, fun k hk x => ?_⟩
-  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross
+  exact (DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross
     slimSphereMetric sphereCylinderRechartDiffeomorph.symm k x).trans_le
       (hA k hk (sphereCylinderRechartDiffeomorph.symm x))
 

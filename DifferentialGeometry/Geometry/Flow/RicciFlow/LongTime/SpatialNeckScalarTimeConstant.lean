@@ -122,7 +122,7 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
   have hpull (j : ℕ) : curvDerivNorm j P z = curvDerivNorm j g x := by
     calc
       curvDerivNorm j P z = curvDerivNorm j (g.restrictOpen V) (Phi z) := by
-        apply KappaSolutions.curvDerivNorm_pullbackMetricCross
+        apply DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross
       _ = curvDerivNorm j g (Phi z) := by
         apply curvDerivNorm_restrictOpen
       _ = curvDerivNorm j g x := congrArg (curvDerivNorm j g) hzmap

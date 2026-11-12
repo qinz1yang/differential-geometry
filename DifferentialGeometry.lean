@@ -10069,8 +10069,11 @@ public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
 public import DifferentialGeometry.Geometry.Curvature.ContractionBounds
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
+public import DifferentialGeometry.Geometry.Curvature.Convergence.OperatorCone
 public import DifferentialGeometry.Geometry.Curvature.Convergence.Ricci
 public import DifferentialGeometry.Geometry.Curvature.Convergence.RicciDefect
+public import DifferentialGeometry.Geometry.Curvature.Convergence.Sectional
+public import DifferentialGeometry.Geometry.Curvature.Convergence.Stability
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartGramRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelTrace

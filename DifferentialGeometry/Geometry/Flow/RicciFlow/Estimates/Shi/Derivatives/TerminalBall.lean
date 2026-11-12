@@ -462,7 +462,7 @@ theorem shi_curvDerivNorm_on_terminal_ball
     rfl
   have hnorm (m : ℕ) (t : ℝ) (x : M) :
       curvDerivNorm m (U.base.metric t) x = curvDerivNorm m (S.base.metric t) x :=
-    Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross (S.base.metric t) f.symm m x
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross (S.base.metric t) f.symm m x
   have hbound : ∀ t ∈ Icc a b, ∀ y ∈ riemannianClosedBallOf (U.base.metric b) p R,
       curvDerivNormSq 0 (U.base.metric t) y ≤ K ^ 2 := by
     intro t ht y hy

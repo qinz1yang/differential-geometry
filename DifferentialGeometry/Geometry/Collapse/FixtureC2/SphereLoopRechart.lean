@@ -77,7 +77,7 @@ theorem exists_loopMetric3_curvature_bounds (K : ℕ) :
       curvDerivNorm k (loopMetric3 ℓ) x ≤ A := by
   obtain ⟨A, hA⟩ := exists_loop_curvature_bounds K
   refine ⟨A, fun ℓ k hk x => ?_⟩
-  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross
+  exact (DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross
     (loopMetric ℓ.1 ℓ.2) (loopDiffeo ℓ).symm k x).trans_le
       (hA ℓ.1 ℓ.2 k hk ((loopDiffeo ℓ).symm x))
 

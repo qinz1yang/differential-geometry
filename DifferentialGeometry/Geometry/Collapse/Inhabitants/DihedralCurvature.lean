@@ -131,12 +131,12 @@ theorem exists_dihedralCurvatureDerivative_bound (ε : ℝ) (hε : 0 < ε) (K : 
     (dihedralMetric ε L hε hL) dihedralProjection dihedralProjection_localDiffeomorph k z
   rw [dihedralMetric_pullback] at hquot
   rw [← hquot, dihedralRechartedMetric,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross]
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross]
   change CheegerGromovCompactness.curvDerivNorm k
     (gS.prod (scaleMetric ((2 * L) ^ 2) (pow_pos (mul_pos (by norm_num) hL) 2)
       (DifferentialGeometry.euclideanMetric (E := ℝ))))
     (sphereCylinderRechartDiffeomorph.symm z) ≤ max B 1
-  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
+  rw [DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_prod_real]
   exact (hB k hk _ (Set.mem_univ _)).trans (le_max_left B 1)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -8,6 +8,50 @@ set_option autoImplicit false
 
 noncomputable section
 
+namespace DifferentialGeometry.Geometry.Curvature
+
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.VectorField
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff
+
+section RealProduct
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem curvCovDeriv_prod_horizontal
+    (h : SmoothRiemannianMetric I M) (gR : SmoothRiemannianMetric 𝓘(ℝ, ℝ) ℝ)
+    (m : ℕ) (y : M) (s : ℝ)
+    (u : Fin (m + 4) → TangentSpace (I.prod 𝓘(ℝ, ℝ)) (y, s)) :
+    curvCovDeriv (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (h.prod gR) m (y, s) u =
+      curvCovDeriv (I := I) (M := M) h m y (fun i => (u i).1) := by
+  have hflat : ∀ (t : ℝ) (w : Fin 4 → TangentSpace 𝓘(ℝ, ℝ) t),
+      metricRm04At gR t w = 0 := by
+    intro t w
+    rw [metricRm04At_eq_zero_of_finrank_le_one gR (by simp) t]
+    rfl
+  exact curvCovDeriv_prod_fst h gR hflat m y s u
+
+theorem curvatureDerivativeNorm_prod_real
+    (h : SmoothRiemannianMetric I M) (gR : SmoothRiemannianMetric 𝓘(ℝ, ℝ) ℝ)
+    (m : ℕ) (y : M) (s : ℝ) :
+    curvDerivNorm (I := I.prod 𝓘(ℝ, ℝ)) m (h.prod gR) (y, s) =
+      curvDerivNorm (I := I) m h y := by
+  unfold curvDerivNorm curvDerivNormSq
+  congr 1
+  exact normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ)) h gR (y, s) (m + 4)
+    ((curvCovDeriv (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (h.prod gR) m) (y, s))
+    ((curvCovDeriv (I := I) (M := M) h m) y)
+    (fun slots => curvCovDeriv_prod_horizontal (I := I) h gR m y s slots)
+
+end RealProduct
+
+end DifferentialGeometry.Geometry.Curvature
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -56,31 +100,6 @@ theorem metricRm04At_prod_real_apply
   change metricRm04At (h.prod gR) (y, s) u =
     metricRm04At h y (fun i => (u i).1)
   exact hcurv
-
-theorem curvCovDeriv_prod_horizontal
-    (h : SmoothRiemannianMetric I M) (gR : SmoothRiemannianMetric 𝓘(ℝ, ℝ) ℝ)
-    (m : ℕ) (y : M) (s : ℝ)
-    (u : Fin (m + 4) → TangentSpace (I.prod 𝓘(ℝ, ℝ)) (y, s)) :
-    curvCovDeriv (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (h.prod gR) m (y, s) u =
-      curvCovDeriv (I := I) (M := M) h m y (fun i => (u i).1) := by
-  have hflat : ∀ (t : ℝ) (w : Fin 4 → TangentSpace 𝓘(ℝ, ℝ) t),
-      metricRm04At gR t w = 0 := by
-    intro t w
-    rw [metricRm04At_eq_zero_of_finrank_le_one gR (by simp) t]
-    rfl
-  exact curvCovDeriv_prod_fst h gR hflat m y s u
-
-theorem curvDerivNorm_prod_real
-    (h : SmoothRiemannianMetric I M) (gR : SmoothRiemannianMetric 𝓘(ℝ, ℝ) ℝ)
-    (m : ℕ) (y : M) (s : ℝ) :
-    curvDerivNorm (I := I.prod 𝓘(ℝ, ℝ)) m (h.prod gR) (y, s) =
-      curvDerivNorm (I := I) m h y := by
-  unfold curvDerivNorm curvDerivNormSq
-  congr 1
-  exact normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ)) h gR (y, s) (m + 4)
-    ((curvCovDeriv (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) (h.prod gR) m) (y, s))
-    ((curvCovDeriv (I := I) (M := M) h m) y)
-    (fun slots => curvCovDeriv_prod_horizontal (I := I) h gR m y s slots)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem curvDerivNorm_le_product_real_of_inner_eq
