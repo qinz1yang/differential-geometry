@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeUpper
+import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -161,7 +162,7 @@ theorem pointed_ball_volume_lower_of_eventually_at_radius
       have hstep : s j ≤ (1 + epsilon j) * s j := by
         nlinarith [mul_nonneg he.le hsj.le]
       exact hstep.trans hbuffer.le
-    obtain ⟨k0, hk0⟩ := exists_pointed_buffered_ball_volume_le
+    obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Comparison.Volume.exists_pointed_buffered_ball_volume_le
       C hreference hcomplete hsj he hbuffer he
     obtain ⟨k1, hk1⟩ := eventually_atTop.mp hsource
     let k := max k0 k1
