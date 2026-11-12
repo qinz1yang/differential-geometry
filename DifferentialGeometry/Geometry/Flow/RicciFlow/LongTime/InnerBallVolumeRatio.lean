@@ -56,7 +56,7 @@ theorem exists_inner_ball_volume_ratio {S δ q : ℝ}
   have hvol := ball_volume_lower_of_chain g (RiemannianMetricComplete.of_compact g)
     points N hq hδ hstep hlocal
   simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.reduceSub,
-    Nat.cast_ofNat, hstart, hend, c₀, ballVolume] using hvol
+    Nat.cast_ofNat, hstart, hend, c₀, DifferentialGeometry.Geometry.Collapse.ballVolume] using hvol
 
 theorem exists_inner_ball_volume_of_canonical_base (ε C1 C2 : ℝ) {S δ q : ℝ}
     (hS : 0 ≤ S) (hδ : 0 < δ) (hq : 0 ≤ q) :
