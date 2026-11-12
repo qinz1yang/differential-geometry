@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactRankReduction
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 
 @[expose] public section
@@ -23,6 +24,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator (normGradSqFun gradientFun normGradSqFun_def
   normGradSqFun_transContinuousLinearEquiv)
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff _root_.Topology
 

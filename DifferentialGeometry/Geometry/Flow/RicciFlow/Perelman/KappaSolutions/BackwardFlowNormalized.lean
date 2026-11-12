@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNonflat
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 
@@ -16,6 +17,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 universe u uH
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H} [I.Boundaryless]

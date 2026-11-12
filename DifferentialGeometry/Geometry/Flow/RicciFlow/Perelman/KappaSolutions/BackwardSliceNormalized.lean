@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNaturality
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 
@@ -16,6 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 universe u uE uH
 section EuclideanModel
 variable {n : ℕ} {H : Type uH} [TopologicalSpace H]

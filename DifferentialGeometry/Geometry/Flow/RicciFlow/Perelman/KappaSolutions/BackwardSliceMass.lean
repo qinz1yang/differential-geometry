@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -65,6 +66,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open MeasureTheory
@@ -76,13 +78,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-theorem normalizedShrinkerMass_scaleMetric (g : SmoothRiemannianMetric I M)
-    (f : M → ℝ) {c : ℝ} (hc : 0 < c) :
-    normalizedShrinkerMass (scaleMetric c hc g) f =
-      ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E * normalizedShrinkerMass g f := by
-  unfold normalizedShrinkerMass
-  rw [volume_scaleMetric, lintegral_smul_measure, smul_eq_mul]
 
 theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

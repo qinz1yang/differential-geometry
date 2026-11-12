@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Asymptotic
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
@@ -17,6 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

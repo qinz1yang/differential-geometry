@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 
@@ -14,6 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.MeasureTheory
 open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
@@ -37,11 +39,6 @@ def intrinsicReducedVolume {D : RealTimeInterval}
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
     ∂riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
-
-def normalizedShrinkerMass (g : SmoothRiemannianMetric I M) (f : M → ℝ) : ENNReal :=
-  ∫⁻ x, ENNReal.ofReal (Real.exp
-    (-f x - ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
-    ∂riemannianVolumeMeasure (I := I) (M := M) g
 
 def IsHamiltonNormalizedPotential (g : SmoothRiemannianMetric I M) (f : M → ℝ) : Prop :=
   ∀ x : M, metricScalarAt g x +

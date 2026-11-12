@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticReducedVolumeCovering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientSphericalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryCylinderMass
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -19,6 +20,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 universe u
 

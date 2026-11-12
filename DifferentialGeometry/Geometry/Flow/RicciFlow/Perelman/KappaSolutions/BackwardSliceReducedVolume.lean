@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAsymptoticReducedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeTightness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceReducedLength
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section
@@ -17,6 +18,7 @@ open Filter Set MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -126,6 +128,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH

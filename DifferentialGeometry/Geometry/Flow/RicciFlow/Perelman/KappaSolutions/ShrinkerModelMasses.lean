@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 public import DifferentialGeometry.Geometry.Measure.Product
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -69,6 +70,7 @@ open MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 local notation "CylI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1

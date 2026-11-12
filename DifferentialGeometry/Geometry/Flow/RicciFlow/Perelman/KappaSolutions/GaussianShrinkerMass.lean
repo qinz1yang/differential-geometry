@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Eucli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianHamiltonNormalization
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 
@@ -19,6 +20,7 @@ open MeasureTheory
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

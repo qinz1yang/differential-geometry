@@ -20795,6 +20795,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.RankReduction
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SublevelFlux
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceClassification
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceCompactness
