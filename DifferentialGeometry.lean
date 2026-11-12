@@ -1918,6 +1918,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuad
 public import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 public import DifferentialGeometry.Analysis.InnerProductSpace.MetricComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.MetricTraceComparison
+public import DifferentialGeometry.Analysis.InnerProductSpace.NearBasis
 public import DifferentialGeometry.Analysis.InnerProductSpace.NearOneSquareRoot
 public import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
 public import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationJets
@@ -1962,6 +1963,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefini
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveTrace
 public import DifferentialGeometry.Analysis.InnerProductSpace.PrismEstimate
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
