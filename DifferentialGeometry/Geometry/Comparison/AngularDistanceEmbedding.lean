@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Set Metric
+open Set _root_.Metric
 open scoped NNReal
 
 universe u v

@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Set Metric Filter
+open Set _root_.Metric Filter
 open scoped Topology
 
 theorem exists_common_shortening_strut_neighborhood

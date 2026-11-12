@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry
 
-open Metric
+open _root_.Metric
 
 theorem half_le_three_mul_of_equilateral {X : Type*} [PseudoMetricSpace X]
     {y₁ y₂ y₃ : X} {q : X → ℝ} {s δ : ℝ}

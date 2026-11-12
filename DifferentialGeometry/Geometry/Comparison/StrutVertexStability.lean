@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Set Metric Filter
+open Set _root_.Metric Filter
 open scoped Topology
 
 variable {X : Type*} {ι : Type*} [MetricSpace X] [Finite ι]

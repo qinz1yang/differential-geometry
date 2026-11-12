@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Set Metric Filter
+open Set _root_.Metric Filter
 open scoped Topology NNReal
 
 noncomputable def strutChartDistortion (n : ℕ) : ℝ :=

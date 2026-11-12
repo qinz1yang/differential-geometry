@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Set Metric Filter
+open Set _root_.Metric Filter
 open scoped _root_.Topology NNReal
 
 theorem exists_uniform_strut_chart_of_intrinsic_8_buffer

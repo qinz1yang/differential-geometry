@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open Set Metric
+open Set _root_.Metric
 
 theorem comparison_angle_lower_bound_at_fixed_time_of_long_radial_isometries
     {X : Type*} [MetricSpace X] [CompleteSpace X]
