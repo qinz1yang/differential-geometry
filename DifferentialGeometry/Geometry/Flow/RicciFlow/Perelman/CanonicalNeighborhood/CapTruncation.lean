@@ -9,10 +9,11 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighb
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.CompactDomain
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_compactDomain_of_cylinder_slab)
+open DifferentialGeometry.Geometry.Neck (exists_compactDomain_of_cylinder_slab)
 
 set_option autoImplicit false
 noncomputable section

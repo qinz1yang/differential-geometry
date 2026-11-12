@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.QuarterBandPacking
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierRecentering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticQuarterBand
+public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 
 @[expose] public section
 
@@ -126,7 +127,7 @@ theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
       (hsmall.trans (by norm_num) : eps ≤ 1 / 8646) T.neck.center T.bound rfl hball
     have hlevel : |T.level| < eps⁻¹ := T.bound.trans_lt
       ((lt_inv_comm₀ (by norm_num) T.neck.eps_pos).mpr (by linarith [T.neck.eps_small]))
-    have hfill := hcU.some.exists_capCore_side_of_sphere_embedding
+    have hfill := DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding hcU.some
       (fun q : Sphere 2 => T.neck.map (q, T.level)) (T.neck.isSmoothEmbedding_level hlevel)
       (by
         rintro z ⟨q, rfl⟩
