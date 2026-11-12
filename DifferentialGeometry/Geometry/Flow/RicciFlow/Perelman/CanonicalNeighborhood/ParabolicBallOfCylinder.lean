@@ -78,8 +78,6 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
     rw [hdimx] at habs
-    change |(X.term i).S.scalar time z| ≤ ((3 : ℕ) : ℝ) ^ 2 *
-      Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S time z) at habs
     rw [htime] at habs
     have h9 : ((3 : ℕ) : ℝ) ^ 2 = 9 := by norm_num
     rw [h9] at habs

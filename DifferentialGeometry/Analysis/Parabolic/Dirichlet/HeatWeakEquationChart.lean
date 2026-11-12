@@ -260,16 +260,23 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
   have hρ : MemLp ρ ∞ ν := by
     have h := densityOnEuclid_family_memLp_top (G := G) hG isCompact_Icc hreg α
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
-    simpa only [ν, timeMeasure, ← Measure.prod_restrict] using h
+    change MemLp ρ ∞ ((volume.restrict (Icc (0 : ℝ) T)).prod (volume.restrict Ω))
+    rw [Measure.prod_restrict]
+    exact h
   have hA (i j) : MemLp (A i j) ∞ ν := by
     have h := weightedInvGramOnEuclid_family_memLp_top (G := G) hG isCompact_Icc hreg α
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i j (volume.prod volume)
-    simpa only [ν, timeMeasure, ← Measure.prod_restrict] using h
+    change MemLp (A i j) ∞ ((volume.restrict (Icc (0 : ℝ) T)).prod (volume.restrict Ω))
+    rw [Measure.prod_restrict]
+    exact h
   let τ := fun p : ℝ × EuStd => (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1 (x p.2)
   have hτ : MemLp τ ∞ ν := by
     have h := traceTimeDerivMetric_comp_chartInverse_memLp_top (G := G) hG isCompact_Icc hreg α
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
-    simpa only [τ, ν, timeMeasure, ← Measure.prod_restrict] using h.const_mul (1 / 2 : ℝ)
+    change MemLp (fun p : ℝ × EuStd => (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1 (x p.2)) ∞
+      ((volume.restrict (Icc (0 : ℝ) T)).prod (volume.restrict Ω))
+    rw [Measure.prod_restrict]
+    exact h.const_mul (1 / 2 : ℝ)
   have hφp : MemLp φ ∞ ν := hφ.continuous.memLp_top_of_hasCompactSupport hφc ν
   have hd (v : ℝ × EuStd) : MemLp (fun p => fderiv ℝ φ p v) ∞ ν :=
     ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
@@ -333,24 +340,36 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
       have hsumt : Integrable (fun z => ∑ i, ∑ j, Q i j (t, z)) (volume.restrict Ω) :=
         integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hqt i j
       change (∫ z in Ω, -(∑ i, ∑ j, Q i j (t, z)) + S (t, z)) = _
-      rw [integral_add (f := fun z => -(∑ i, ∑ j, Q i j (t, z))) hsumt.neg hst, integral_neg,
-        integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ => hqt i j)]
-      apply congrArg₂ (fun a b : ℝ => a + b)
-      · congr 1
-        apply Finset.sum_congr rfl
-        intro i _
-        apply integral_congr_ae
-        filter_upwards [hvt i] with z hz
-        simp only [Q, A, hz, weightedInvGramOnEuclid, densityOnEuclid, invGramOnEuclid,
-          hsp, Finset.mul_sum, Finset.sum_mul]
-        apply Finset.sum_congr rfl
-        intro j _
-        ac_rfl
-      · apply integral_congr_ae
-        filter_upwards [hft] with z hz
-        dsimp only [S]
-        rw [hz]
-        rfl
+      have h1 : (∫ z in Ω, -(∑ i, ∑ j, Q i j (t, z)) + S (t, z)) =
+          (∫ z in Ω, -(∑ i, ∑ j, Q i j (t, z))) + ∫ z in Ω, S (t, z) :=
+        integral_add hsumt.neg hst
+      have h2 : (∫ z in Ω, -(∑ i, ∑ j, Q i j (t, z))) =
+          -(∫ z in Ω, ∑ i, ∑ j, Q i j (t, z)) := integral_neg _
+      have h3 : (∫ z in Ω, ∑ i, ∑ j, Q i j (t, z)) =
+          ∑ i, ∫ z in Ω, ∑ j, Q i j (t, z) :=
+        integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ => hqt i j)
+      calc
+        (∫ z in Ω, -(∑ i, ∑ j, Q i j (t, z)) + S (t, z)) =
+            (∫ z in Ω, -(∑ i, ∑ j, Q i j (t, z))) + ∫ z in Ω, S (t, z) := h1
+        _ = -(∫ z in Ω, ∑ i, ∑ j, Q i j (t, z)) + ∫ z in Ω, S (t, z) := by rw [h2]
+        _ = -(∑ i, ∫ z in Ω, ∑ j, Q i j (t, z)) + ∫ z in Ω, S (t, z) := by rw [h3]
+        _ = _ := by
+          apply congrArg₂ (fun a b : ℝ => a + b)
+          · congr 1
+            apply Finset.sum_congr rfl
+            intro i _
+            apply integral_congr_ae
+            filter_upwards [hvt i] with z hz
+            simp only [Q, A, hz, weightedInvGramOnEuclid, densityOnEuclid, invGramOnEuclid,
+              hsp, Finset.mul_sum, Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro j _
+            ac_rfl
+          · apply integral_congr_ae
+            filter_upwards [hft] with z hz
+            dsimp only [S]
+            rw [hz]
+            rfl
   have htime : Integrable (fun p => ρ p * U p * fderiv ℝ φ p (1, 0)) ν :=
     ((hρ.fun_mul (r := 2) (Lp.memLp U)).fun_mul (r := 2)
       (hd (1, 0))).integrable (by norm_num)

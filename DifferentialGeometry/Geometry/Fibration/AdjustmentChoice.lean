@@ -186,7 +186,7 @@ theorem exists_three_stage_adjustment_choice (K : ℕ) :
   have hpos : ∀ st Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ := fun st Γ hΓ hθΓ => by
     obtain ⟨m, hm⟩ := ((hΞ st).2 Γ hΓ hθΓ).1
     rw [hm]
-    positivity
+    exact pow_pos (by norm_num) _
   refine ⟨θ, Ξ, fun st => ⟨hθ st, hΞ st⟩, fun C hC cadj hcadj => ?_⟩
   have hΩ : (1 : ℝ) ≤ max 1 (max (C 0) (max (C 1) (C 2))) := le_max_left _ _
   obtain ⟨c, Γ, S, e, h⟩ := exists_three_stage_adjustment_choice_below Ξ θ hθ hpos
@@ -196,7 +196,7 @@ theorem exists_three_stage_adjustment_choice (K : ℕ) :
   refine ⟨c, Γ, S, e, h2, h1, h0, fun j => ?_⟩
   obtain ⟨hfacts, hbud⟩ := hstage j
   obtain ⟨hθj, -, -, hΓ, -, -, -, hΞΩ, hS, -, -, -, -, -, -, -, he, h2e⟩ := id hfacts
-  refine ⟨hfacts, hbud, fun ν hν => by linarith, fun R rx hR hrx => ?_⟩
+  refine ⟨hfacts, hbud, fun ν hν => by linarith only [hν, h2e], fun R rx hR hrx => ?_⟩
   exact one_sheet_proximity_budget hΩ hS hR he.le (hpos j (Γ j) hΓ hθj).le hΞΩ.le hrx
 
 end Choice

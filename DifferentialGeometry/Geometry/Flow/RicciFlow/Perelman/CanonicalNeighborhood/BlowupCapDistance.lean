@@ -49,13 +49,13 @@ theorem BlowupLimit.eventually_deep_image
       (continuous_riemannianEDist g p).continuousAt
   obtain ⟨B, hB⟩ := hK.bddAbove_image hcont.continuousOn
   let rho := max B 0 + 1
-  have hrho : 0 < rho := by dsimp [rho]; linarith [le_max_right B 0]
+  have hrho : 0 < rho := by dsimp [rho]; linarith only [le_max_right B 0]
   have hKrho : K ⊆ riemannianClosedBallOf g p rho := by
     intro y hy
     have hyB : metricDistance g p y ≤ B := hB ⟨y, hy, rfl⟩
     have hyrho : metricDistance g p y ≤ rho := by
       dsimp [rho]
-      linarith [le_max_left B 0]
+      linarith only [hyB, le_max_left B 0]
     change riemannianEDistOf g p y ≤ ENNReal.ofReal rho
     rw [← ENNReal.ofReal_toReal (hfinite y)]
     exact ENNReal.ofReal_le_ofReal hyrho
@@ -77,7 +77,7 @@ theorem BlowupLimit.eventually_deep_image
       rw [Real.sqrt_lt' (by norm_num)]
       norm_num
     dsimp [R]
-    nlinarith
+    nlinarith only [hsqrtstrong, hsqrtupper', hrho]
   have hp : p ∈ riemannianClosedBallOf g p rho := by
     change riemannianEDistOf g p p ≤ ENNReal.ofReal rho
     rw [riemannianEDistOf_self]
@@ -103,7 +103,7 @@ theorem BlowupLimit.eventually_deep_image
   have hdpos : 0 ≤ metricDistance g p z := ENNReal.toReal_nonneg
   have htwo : 2 * H ≤ metricDistance g p z := hdeep z hz
   have hnormalized : H ≤ metricDistance gi (L.map i p) (L.map i z) := by
-    nlinarith
+    nlinarith only [hd, hdpos, htwo, hsqrt]
   have hscale : metricDistance gi (L.map i p) (L.map i z) =
       Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) *
         metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
@@ -111,7 +111,7 @@ theorem BlowupLimit.eventually_deep_image
     simp only [rescaledMetric, parabolicTime_zero, metricDistance_scaleMetric, p, L.base_eq]
   rw [hscale] at hnormalized
   exact (div_le_iff₀ (Real.sqrt_pos.mpr (L.scale_pos i))).2 (by
-    simpa [mul_comm] using hnormalized)
+    simpa only [mul_comm] using hnormalized)
 
 omit [SigmaCompactSpace M] in
 theorem BlowupLimit.eventually_canonicalAlternative_cap
