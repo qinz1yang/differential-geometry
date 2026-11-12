@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 import all Mathlib.Algebra.CharZero.Defs
@@ -89,6 +90,7 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Topology.SmoothBoundaryAtlas
 
 universe u
 
@@ -101,20 +103,6 @@ section Shift
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-def shiftAtlas' {K : Set M} (C : SmoothBoundaryAtlas I 2 K) : SmoothBoundaryAtlas I 2 K where
-  ambientChart y := (C.ambientChart y).trans (SmoothBoundaryAtlas.affineDiffeomorph
-    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2)))
-    ((1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1)).toPartialDiffeomorph
-  mem_source y := by
-    rw [PartialDiffeomorph.trans_source]
-    exact ⟨C.mem_source y, mem_univ _⟩
-  mem_iff y z hz := by
-    rw [C.mem_iff y z hz.1]
-    change 0 ≤ C.ambientChart y z 0 ↔
-      0 ≤ (C.ambientChart y z + (1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1 :
-        EuclideanSpace ℝ (Fin 2)) 0
-    simp
-
 theorem shiftAtlas'_apply_self {K : Set M} (C : SmoothBoundaryAtlas I 2 K) (y : K) :
     (shiftAtlas' C).ambientChart y y.val 1 = 1 := by
   rw [show (shiftAtlas' C).ambientChart y =
@@ -124,19 +112,6 @@ theorem shiftAtlas'_apply_self {K : Set M} (C : SmoothBoundaryAtlas I 2 K) (y : 
   rw [PartialDiffeomorph.trans_apply]
   change (C.ambientChart y y.val + (1 - C.ambientChart y y.val 1) •
     EuclideanSpace.single 1 1 : EuclideanSpace ℝ (Fin 2)) 1 = 1
-  simp
-
-theorem shiftAtlas'_isBoundaryPoint_iff {K : Set M} (C : SmoothBoundaryAtlas I 2 K) (x : K) :
-    @ModelWithCorners.IsBoundaryPoint ℝ _ (EuclideanSpace ℝ (Fin 2)) _ _ (EuclideanHalfSpace 2) _
-      (𝓡∂ 2) K _ (shiftAtlas' C).toChartedSpace x ↔ C.ambientChart x x.val 0 = 0 := by
-  rw [(shiftAtlas' C).isBoundaryPoint_iff]
-  rw [show (shiftAtlas' C).ambientChart x =
-    (C.ambientChart x).trans (SmoothBoundaryAtlas.affineDiffeomorph
-      (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2)))
-      ((1 - C.ambientChart x x.val 1) • EuclideanSpace.single 1 1)).toPartialDiffeomorph from rfl]
-  rw [PartialDiffeomorph.trans_apply]
-  change (C.ambientChart x x.val + (1 - C.ambientChart x x.val 1) •
-    EuclideanSpace.single 1 1 : EuclideanSpace ℝ (Fin 2)) 0 = 0 ↔ _
   simp
 
 end Shift
@@ -382,7 +357,7 @@ instance : IsManifold (𝓡∂ 2) ∞ mobiusSet.{u} := mobiusAtlas.isManifold
 
 theorem mobiusSet_isBoundaryPoint_iff (x : mobiusSet.{u}) :
     (𝓡∂ 2).IsBoundaryPoint x ↔ mobiusWidth x.val.down = 1 :=
-  (shiftAtlas'_isBoundaryPoint_iff mobiusSublevelAtlas x).trans
+  (isBoundaryPoint_shift_iff mobiusSublevelAtlas x).trans
     (SmoothBoundaryAtlas.regularSublevel_ambientChart_eq_zero_iff 𝓘(ℝ, ℝ × ℝ) (n := 1)
       (by simp) contMDiff_mobiusWidth_down 1 mobiusWidth_down_regular x)
 

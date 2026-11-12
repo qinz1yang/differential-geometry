@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeWholeDisk
+public import DifferentialGeometry.Topology.Connected.LocallyConstant
 
 @[expose] public section
 
@@ -99,7 +100,7 @@ theorem edge_native_const (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
   obtain ⟨-, hΔ0, -⟩ := C.std
   have hh : ContinuousOn (fun q : W.pieceInterior ⊤ => C.toChain.nativeStageMap 1 q.val) L :=
     ((C.continuous_native 1).comp continuous_subtype_val).continuousOn
-  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.zeroSet) ?_ (S.edgeKappa j)
+  refine isConstant_of_isPreconnected_of_locallyInjOn hL hh (Zs := O.zeroSet) ?_ (S.edgeKappa j)
     (c := a) ?_ ?_
   · intro q hq
     obtain ⟨hd, hη, ht⟩ := hLY hq

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimLevelAdjusted
+public import DifferentialGeometry.Topology.Connected.LocallyConstant
 
 @[expose] public section
 
@@ -15,6 +16,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -76,7 +78,7 @@ theorem slim_native_const (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
     ((C.continuous_native 2).comp continuous_subtype_val).continuousOn
   have h56 : ∀ y ∈ S.slimY j, |S.slimEta j.1 y| < 6 * (10 ^ 5 * Δ) := fun y hy => by
     linarith only [hy.2, hΔ]
-  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.zeroSet) ?_ (S.slimKappa1 j)
+  refine isConstant_of_isPreconnected_of_locallyInjOn hL hh (Zs := O.zeroSet) ?_ (S.slimKappa1 j)
     (c := realToFin1 a) ?_ ?_
   · rintro q ⟨hq, -⟩
     exact C.toChain.native_scope 2 O hO q.val

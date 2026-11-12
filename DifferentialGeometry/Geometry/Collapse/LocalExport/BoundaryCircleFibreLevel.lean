@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
+public import DifferentialGeometry.Topology.Connected.LocallyConstant
 
 @[expose] public section
 
@@ -17,6 +18,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -127,7 +129,7 @@ theorem circle_native_const (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
   have hh : ContinuousOn (fun q : W.pieceInterior ⊤ => C.toChain.nativeStageMap 0 q.val)
       {q | q ∈ S.circleY j ∧ S.circleKappa j (C.toChain.stageMap 0 q.val) = a} :=
     ((C.continuous_native 0).comp continuous_subtype_val).continuousOn
-  refine eqOn_of_isPreconnected_of_locInjOn hL hh (Zs := O.zeroSet) ?_ (S.circleKappa j)
+  refine isConstant_of_isPreconnected_of_locallyInjOn hL hh (Zs := O.zeroSet) ?_ (S.circleKappa j)
     (c := a) ?_ ?_
   · rintro q ⟨hq, -⟩
     exact C.toChain.native_scope 0 O hO q.val

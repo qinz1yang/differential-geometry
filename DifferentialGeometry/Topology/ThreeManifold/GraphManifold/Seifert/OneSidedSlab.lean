@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -82,6 +83,7 @@ noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.SmoothBoundaryAtlas
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -1010,7 +1012,7 @@ theorem exists_ospPants_shift :
 
 theorem slab_isBoundaryPoint_iff' (z : slabSet ospFun 0 1) :
     (𝓡∂ 2).IsBoundaryPoint z ↔ ospFun z.val = 0 ∨ ospFun z.val = 1 := by
-  rw [shiftAtlas'_isBoundaryPoint_iff, ← ospSlabAtlas.isBoundaryPoint_iff]
+  rw [isBoundaryPoint_shift_iff, ← ospSlabAtlas.isBoundaryPoint_iff]
   exact slab_isBoundaryPoint z
 
 theorem exists_collar_of_boundary (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)

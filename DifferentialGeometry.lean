@@ -22467,6 +22467,7 @@ public import DifferentialGeometry.Topology.Connected.LimitSeparation
 public import DifferentialGeometry.Topology.Connected.LocalContinuation
 public import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponents
 public import DifferentialGeometry.Topology.Connected.LocalSeparation
+public import DifferentialGeometry.Topology.Connected.LocallyConstant
 public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 public import DifferentialGeometry.Topology.Connected.LocallyReachable
 public import DifferentialGeometry.Topology.Connected.Loop
@@ -24828,6 +24829,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.OrientationTransport
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Pullback
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas

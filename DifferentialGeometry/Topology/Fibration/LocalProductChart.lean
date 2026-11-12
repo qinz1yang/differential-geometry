@@ -5,6 +5,8 @@ public import Mathlib.Topology.Defs.Induced
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Fibration.Slice
 
 @[expose] public section
@@ -13,6 +15,8 @@ noncomputable section
 
 open Set Function Filter Topology Manifold
 open scoped ContDiff Manifold Topology ENNReal
+
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
 
 namespace DifferentialGeometry.Topology
 
@@ -28,6 +32,15 @@ def SmoothProductChartAt (k : ℕ) (f : M → H) (X : Set M) (B : Set H) (y : H)
     IsOpen O ∧ range σ = B ∩ O ∧ IsSmoothEmbedding ((𝓡 k).prod IF) IM ∞ φ ∧
     range φ = X ∩ f ⁻¹' range σ ∧ ∀ x z, f (φ (x, z)) = σ x
 
+def SmoothDiskChartAt (k : ℕ) (f : M → H) (T : M → ℝ) (a : ℝ) (X : Set M) (B : Set H)
+    (y : H) : Prop :=
+  ∃ (σ : EuclideanSpace ℝ (Fin k) → H) (φ : EuclideanSpace ℝ (Fin k) × ClosedCell 2 → M)
+    (O : Set H),
+    σ 0 = y ∧ ContDiff ℝ ∞ σ ∧ IsEmbedding σ ∧ (∀ x, Injective (fderiv ℝ σ x)) ∧
+    IsOpen O ∧ range σ = B ∩ O ∧ IsSmoothEmbedding ((𝓡 k).prod (𝓡∂ 2)) IM ∞ φ ∧
+    range φ = X ∩ f ⁻¹' range σ ∧ (∀ x w, f (φ (x, w)) = σ x) ∧
+    ∀ x w, T (φ (x, w)) = a ↔ ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1
+
 variable {IM IF}
 
 theorem SmoothProductChartAt.fibre_eq_range {k : ℕ} {f : M → H} {X : Set M} {B : Set H}
@@ -42,5 +55,39 @@ theorem SmoothProductChartAt.nonempty_fibre_homeomorph {k : ℕ} {f : M → H} {
     Nonempty ((X ∩ f ⁻¹' {y} : Set M) ≃ₜ F) := by
   obtain ⟨φ₀, hφ₀, hr⟩ := h.fibre_eq_range
   exact ⟨((hφ₀.toHomeomorph).trans (Homeomorph.setCongr hr)).symm⟩
+
+theorem SmoothDiskChartAt.fibre_disk_rim {k : ℕ} {f : M → H} {T : M → ℝ} {a : ℝ}
+    {X : Set M} {B : Set H} {y : H} (h : SmoothDiskChartAt IM k f T a X B y) :
+    ∃ ed : (X ∩ f ⁻¹' {y} : Set M) ≃ₜ ClosedCell 2,
+      Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) = X ∩ f ⁻¹' {y} ∩ {p | T p = a} := by
+  obtain ⟨σ, φ, O, h0, -, hσ, -, -, -, hφ, hr, hf, hT⟩ := h
+  have hφ₀ : IsEmbedding fun w : ClosedCell 2 => φ (0, w) :=
+    hφ.isEmbedding.comp (isEmbedding_prodMkRight _)
+  have hrange : range (fun w : ClosedCell 2 => φ (0, w)) = X ∩ f ⁻¹' {y} :=
+    range_slice_eq_fibre h0 hσ.injective hr hf
+  refine ⟨((hφ₀.toHomeomorph).trans (Homeomorph.setCongr hrange)).symm, ?_⟩
+  ext p
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    refine ⟨q.2, ?_⟩
+    set w := ((hφ₀.toHomeomorph).trans (Homeomorph.setCongr hrange)).symm q with hw
+    have hq' : (q : M) = φ (0, w) := by
+      have := congrArg Subtype.val
+        (((hφ₀.toHomeomorph).trans (Homeomorph.setCongr hrange)).apply_symm_apply q)
+      rw [← this]
+      rfl
+    change T q = a
+    rw [hq', hT]
+    exact hq
+  · rintro ⟨hp, hTa⟩
+    refine ⟨⟨p, hp⟩, ?_, rfl⟩
+    obtain ⟨w, hw⟩ : (p : M) ∈ range (fun w : ClosedCell 2 => φ (0, w)) := by rw [hrange]; exact hp
+    have hsymm : ((hφ₀.toHomeomorph).trans (Homeomorph.setCongr hrange)).symm ⟨p, hp⟩ = w := by
+      rw [Homeomorph.symm_apply_eq]
+      exact Subtype.ext hw.symm
+    change ‖(((hφ₀.toHomeomorph).trans (Homeomorph.setCongr hrange)).symm ⟨p, hp⟩).1‖ = 1
+    rw [hsymm, ← hT 0 w]
+    rw [show φ (0, w) = p from hw]
+    exact hTa
 
 end DifferentialGeometry.Topology

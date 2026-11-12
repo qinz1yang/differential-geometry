@@ -206,15 +206,6 @@ theorem locallyLipschitz_positiveSideQuotientCollapseMap (d : normalizedDatum g 
     (d.positiveSideInsertionMetric hA hAB) (d.positiveSideQuotientCollapseMap hA hAB)).mpr
       (d.positiveSideQuotientCollapseMap_local_intrinsic_bound hA hAB)
 
-private theorem eVariationOn_eq_of_pairwise_edist_eq {X Y : Type*}
-    [TopologicalSpace X] [WeakPseudoEMetricSpace X]
-    [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
-    (f : ℝ → X) (g : ℝ → Y) (s : Set ℝ)
-    (h : ∀ x y, edist (f x) (f y) = edist (g x) (g y)) :
-    eVariationOn f s = eVariationOn g s := by
-  simpa using (DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist
-    (f := f) (g := g) (s := s) (c := 1) (fun x y => by simpa using h x y))
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k)
@@ -252,15 +243,18 @@ theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x
     letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       ⟨v.inner, v.contMDiff.continuous, fun _ _ _ => rfl⟩
     exact .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
-  have he := @eVariationOn_eq_of_pairwise_edist_eq
+  have he := @DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist
     (InsertionQuotient hB) (insertionBall δ⁻¹)
     mq.toUniformSpace.toTopologicalSpace
     (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (InsertionQuotient hB) mq)
     mb.toUniformSpace.toTopologicalSpace
     (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mb)
     (d.positiveSideQuotientCollapseMap hA hAB ∘ γ)
-    (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b)
-    (fun x y => d.positiveSideQuotientCollapseMap_edist hA hAB (γ x) (γ y))
+    (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) 1
+    (fun x y => by
+      rw [one_mul]
+      exact d.positiveSideQuotientCollapseMap_edist hA hAB (γ x) (γ y))
+  rw [one_mul] at he
   exact he.trans_le (d.positiveSideCollapseMap_eVariationOn_le hA hAB γ a b hγ)
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum
