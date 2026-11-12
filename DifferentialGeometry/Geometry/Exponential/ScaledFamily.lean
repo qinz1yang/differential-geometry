@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem contMDiffAt_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ) {
       (fun p : N => (⟨(V p).proj, a p • (V p).snd⟩ : TangentBundle I M)) p₀ := by
   have hpair : ContMDiffAt J (𝓘(ℝ, ℝ).prod I.tangent) ∞ (fun p : N => (a p, V p)) p₀ :=
     ha.prodMk hV
-  exact (DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul
+  exact (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
     (IB := I) (F := E) (V := TangentSpace I) (a p₀, V p₀)).comp p₀ hpair
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in

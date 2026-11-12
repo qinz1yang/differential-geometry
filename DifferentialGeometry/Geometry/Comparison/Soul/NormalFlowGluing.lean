@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
 @[expose] public section
 
@@ -386,7 +387,7 @@ theorem exists_normalFlow_diffeomorph
   have hLs (z : NB) (hz : 0 < L z) : ContMDiffAt IN 𝓘(ℝ, ℝ) ∞ L z :=
     (Real.contDiffAt_sqrt (Real.sqrt_pos.mp hz).ne').contMDiffAt.comp z (hQ z)
   have hscale : ContMDiff (𝓘(ℝ, ℝ).prod IN) IN ∞ (fun z : ℝ × NB => scale z.1 z.2) :=
-    Collapse.contMDiff_totalSpace_smul
+    DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
   have hone (z : NB) : scale 1 z = z := by
     cases z
     simp only [scale, one_smul]

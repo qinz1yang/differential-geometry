@@ -6,6 +6,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
@@ -419,7 +420,7 @@ theorem contMDiffAt_projInvMap (ν : S2 → TotalSpace F V)
   have hm : ContMDiffAt (𝓡 3) (IB.prod 𝓘(ℝ, F)) ∞
       (fun x : S3 => rankOneParam ν (unitS2 (e4Head (x : E4)), (x : E4) 3 / ‖e4Head (x : E4)‖))
       x :=
-    (DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul _).comp x
+    (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul _).comp x
       (ht.prodMk ((hν _).comp x hu))
   have hcont : Continuous fun x : S3 => e4Head (x : E4) := hhead.continuous
   have hs : ContMDiffAt (𝓡 3) (IB.prod 𝓘(ℝ, F)) ∞ (projSphereMap ν) x := by

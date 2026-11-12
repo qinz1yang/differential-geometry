@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowInverse
@@ -166,7 +167,7 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
   set scale : ℝ → TotalSpace F V → TotalSpace F V := fun a z => ⟨z.proj, a • z.2⟩ with hscaledef
   have hscale : ContMDiff (𝓘(ℝ, ℝ).prod (𝓘(ℝ, EB).prod 𝓘(ℝ, F))) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) n2
       (fun z : ℝ × TotalSpace F V => scale z.1 z.2) :=
-    DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul.of_le
+    DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul.of_le
       (WithTop.coe_le_coe.mpr le_top)
   have hone : ∀ z, scale 1 z = z := fun z => by simp only [hscaledef, one_smul]
   have hmul : ∀ a c z, scale a (scale c z) = scale (a * c) z := fun a c z => by

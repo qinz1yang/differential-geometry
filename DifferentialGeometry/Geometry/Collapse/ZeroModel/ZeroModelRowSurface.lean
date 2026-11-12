@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Topology.Morse.Defs
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
@@ -94,7 +95,7 @@ theorem rankOneParam_package (h1 : finrank ℝ F = 1)
   · rintro (rfl | rfl)
     · rfl
     · rw [hνneg p]
-  · have hs := DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul (IB := IB) (F := F)
+  · have hs := DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F)
       (V := V)
     exact hs.comp (contMDiff_snd.prodMk (hν.comp contMDiff_fst))
   · rintro (rfl | rfl)

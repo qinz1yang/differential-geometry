@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 
 @[expose] public section
@@ -25,26 +26,11 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-theorem contMDiff_totalSpace_smul :
-    ContMDiff (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) ∞
-      (fun z : ℝ × TotalSpace F V => (⟨z.2.proj, z.1 • z.2.snd⟩ : TotalSpace F V)) := by
-  intro z
-  have hs : ContMDiffAt (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) ∞
-      (Prod.snd : ℝ × TotalSpace F V → TotalSpace F V) z := contMDiffAt_snd
-  obtain ⟨hb, hv⟩ := Bundle.contMDiffAt_totalSpace.mp hs
-  apply Bundle.contMDiffAt_totalSpace.mpr
-  refine ⟨hb, (contMDiffAt_fst.smul hv).congr_of_eventuallyEq ?_⟩
-  let e := trivializationAt F V z.2.proj
-  have he : ∀ᶠ y : ℝ × TotalSpace F V in 𝓝 z, y.2.proj ∈ e.baseSet :=
-    hb.continuousAt (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V z.2.proj))
-  filter_upwards [he] with y hy
-  exact (e.linear ℝ hy).map_smul y.1 y.2.snd
-
 theorem contMDiffOn_totalSpace_smul_of_contMDiffOn {f : TotalSpace F V → ℝ}
     {s : Set (TotalSpace F V)} (hf : ContMDiffOn (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞ f s) :
     ContMDiffOn (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) ∞
       (fun z : TotalSpace F V => (⟨z.proj, f z • z.snd⟩ : TotalSpace F V)) s :=
-  (contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).comp_contMDiffOn
+  (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).comp_contMDiffOn
     (hf.prodMk contMDiffOn_id)
 
 theorem exists_openDisk_partialDiffeomorph (Q : TotalSpace F V → ℝ)

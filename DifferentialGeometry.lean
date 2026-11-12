@@ -6014,6 +6014,7 @@ public import DifferentialGeometry.Geometry.Bundle.TangentMap
 public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Bundle.TangentSectionPullback
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Bundle.Trivialization
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Basic
 public import DifferentialGeometry.Geometry.Bundle.VectorField.ConstrainedSection

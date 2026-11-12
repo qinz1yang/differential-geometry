@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
@@ -321,7 +322,7 @@ theorem contMDiffAt_kleinCoordMap (ν : T2 → TotalSpace F V)
   have hνm : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (IB.prod 𝓘(ℝ, F)) ∞
       (fun m : ℂ × ℂ => ν (Complex.circleArg m.1, Complex.circleArg m.2)) m :=
     (hν _).comp m (ha1.prodMk ha2)
-  exact (DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul _).comp m (hT.prodMk hνm)
+  exact (DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul _).comp m (hT.prodMk hνm)
 
 theorem contMDiffAt_kleinSphereMap (ν : T2 → TotalSpace F V)
     (hν : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (IB.prod 𝓘(ℝ, F)) ∞ ν) {x : S3}

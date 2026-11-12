@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
@@ -96,7 +97,7 @@ theorem mfderiv_fiberRadiusSquared_level_ne_zero {R : ℝ} (hR : 0 < R)
     mfderiv (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 := by
   let γ : ℝ → TotalSpace F V := fun s => ⟨z.proj, (1 + s) • z.2⟩
   have hγ : ContMDiff 𝓘(ℝ, ℝ) (IB.prod 𝓘(ℝ, F)) ∞ γ :=
-    DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul.comp
+    DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul.comp
       ((contMDiff_const.add contMDiff_id).prodMk (contMDiff_const (c := z)))
   have heq : (fun s => fiberRadiusSquared (γ s)) = fun s => (1 + s) ^ 2 * R ^ 2 := by
     funext s
@@ -195,7 +196,7 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
 theorem fiberScale_smooth (c : ℝ) :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) ∞
       (fun z : TotalSpace F V => (⟨z.proj, c • z.2⟩ : TotalSpace F V)) :=
-  DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul.comp
+  DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul.comp
     (contMDiff_const.prodMk contMDiff_id)
 
 def discRadiusDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)

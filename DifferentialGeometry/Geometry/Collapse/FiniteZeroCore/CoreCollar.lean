@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
 @[expose] public section
 
@@ -70,7 +71,7 @@ theorem core_radial_collar (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace
   refine ⟨?_, hAimg, ?_, ?_, ?_⟩
   · have hs : ContMDiff (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) I ∞
         (fun p : ℝ × TotalSpace F V => D ⟨p.2.proj, p.1 • p.2.2⟩) :=
-      D.contMDiff.comp contMDiff_totalSpace_smul
+      D.contMDiff.comp DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
     exact Ψ.symm.contMDiffOn.comp hs.contMDiffOn fun p hp => hp
   · intro t₁ ht₁ t₂ ht₂ z₁ z₂ hz₁ hz₂ heq
     have h1 := hΨκ t₁ ht₁ z₁ hz₁

@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
 @[expose] public section
 
@@ -34,7 +35,7 @@ def carrierFiberScale (p : ℝ × TotalSpace F V) : TotalSpace F V :=
 omit [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem contMDiff_carrierFiberScale :
     ContMDiff (𝓘(ℝ, ℝ).prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) ∞ (carrierFiberScale F V) :=
-  DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul
+  DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul
 
 omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace (TotalSpace F V)] [∀ s, TopologicalSpace (V s)] [ChartedSpace HB B]
