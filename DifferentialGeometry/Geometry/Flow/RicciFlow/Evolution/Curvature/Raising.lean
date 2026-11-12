@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
+public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 
 @[expose] public section
 
@@ -43,30 +44,6 @@ theorem solution_rm04LowersRm13At
       (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
       x
   simpa [SolutionFamily.rm13, SolutionFamily.rm04] using h
-
-omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem riemannCurvature13_apply_eq_riemannCurvature04_raise
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (Rm13 : Tensor13At (I := I) (M := M) x)
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x Rm13 Rm04)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
-    (X Y Z : TangentSpace I x) :
-    Rm13 β (vec3 (I := I) X Y Z) =
-      Rm04 (vec4 (I := I) X Y Z (cotangentSharp (I := I) g x β)) := by
-  have hL := hLower X Y Z (cotangentSharp (I := I) g x β)
-  rw [hL]
-  have hβ :
-      dualToCotangent (I := I)
-          ((tangentFlatLinear (I := I) g x) (cotangentSharp (I := I) g x β)) = β := by
-    refine cotangentToDualLinear_injective (I := I) (x := x) ?_
-    rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply,
-      cotangentToDual_dualToCotangent]
-    ext X
-    rw [tangentFlatLinear_apply, cotangentToDual_apply,
-      cotangentSharp_inner_eval]
-  rw [hβ]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in

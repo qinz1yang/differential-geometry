@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
+public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 
 @[expose] public section
 

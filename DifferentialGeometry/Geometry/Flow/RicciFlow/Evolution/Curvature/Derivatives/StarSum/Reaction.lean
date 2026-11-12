@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
+public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.RoughLaplacian
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
 
@@ -893,11 +894,23 @@ theorem abs_spatialBracket_nablaKRm_ortho_le
     funext p; refine Fin.cases ?_ (fun q => ?_) p <;> rfl
   rw [hslot]
   have hC :=
-    abs_curvatureAction0SAt_orthoBasis_le (I := I) (S.base.metric (t : Real))
+    abs_curvatureAction0SAt_le (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
       (solution_rm04LowersRm13At (I := I) S (t : Real) x₀) basis horth
       (nablaKRm04Field (I := I) S (t : Real) (k + 1) x₀) i c'
       (Fin.cons j m')
+  have hsq :
+      DifferentialGeometry.Geometry.Curvature.compNormSq4
+          (fun i j k l : Fin n =>
+            S.base.rm04 (t : Real) x₀
+              (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) =
+        DifferentialGeometry.RicciFlow.compNormSq4
+          (fun i j k l : Fin n =>
+            S.base.rm04 (t : Real) x₀
+              (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) := by
+    simp only [DifferentialGeometry.Geometry.Curvature.compNormSq4,
+      DifferentialGeometry.RicciFlow.compNormSq4]
+  rw [hsq] at hC
   rw [← compNormSqMulti_eq_compNormSq4_basis (I := I) (S.base.rm04 (t : Real) x₀) basis] at hC
   exact hC
 

@@ -10043,6 +10043,7 @@ public import DifferentialGeometry.Geometry.Curvature.ConnectionDifferenceBounds
 public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
 public import DifferentialGeometry.Geometry.Curvature.ContractionBounds
+public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
 public import DifferentialGeometry.Geometry.Curvature.Convergence.RicciDefect
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartGramRegularity
