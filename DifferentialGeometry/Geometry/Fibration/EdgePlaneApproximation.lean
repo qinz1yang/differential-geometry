@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 
 @[expose] public section
 
@@ -238,7 +239,7 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
         (P.edge.coord j.1 p) : ℝ →ₗ[ℝ]
           BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,
       ⟨j.1, hj, ?_⟩, edge_pp_point P.toLocalChartFamily P.zero hΔ hΛ hLΛ j sgn c hp hηp htp⟩
-    · exact finrank_range_fderiv_eq_one _ _ (hlow _)
+    · exact DifferentialGeometry.Analysis.finrank_range_fderiv_eq_one_of_norm_le _ _ (hlow _)
     · classical
       exact range_fderiv_le_range_blockRestrict _ _ hQ2 _
     · intro sel hsel

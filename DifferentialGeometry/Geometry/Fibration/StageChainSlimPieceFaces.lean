@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
+public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
 
 @[expose] public section
 
@@ -99,7 +100,8 @@ theorem slim_boundary_eq
         (C.toChain.slimChartCoord i q) ≠ 0 := by
       rw [deriv.fun_neg]
       exact neg_ne_zero.mpr hne
-    obtain ⟨t, ht, hpos⟩ := exists_pos_near hh' hne' (by simp only [h0, neg_zero]) hT
+    obtain ⟨t, ht, hpos⟩ :=
+      DifferentialGeometry.Analysis.exists_pos_near_of_simple_zero hh' hne' (by simp only [h0, neg_zero]) hT
     exact ⟨t, ht, by linarith⟩
   obtain ⟨t, ⟨htd, htO, htG⟩, htneg⟩ := hneg
   have htB : C.slimParam i t ∈ C.slimBs := C.slimAtlas.param_mem htd

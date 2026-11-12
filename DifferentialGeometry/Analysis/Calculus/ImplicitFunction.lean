@@ -86,4 +86,37 @@ theorem exists_coordinates_of_surjective_fderiv
     change Classical.choose hker (a - a) = 0
     simp
 
+theorem exists_continuousOn_section_of_surjective_fderiv
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {g : E → F} {x : E} (hg : ContDiffAt ℝ 1 g x) (hs : Surjective (fderiv ℝ g x))
+    {N : Set E} (hN : N ∈ 𝓝 x) :
+    ∃ V : Set F, IsOpen V ∧ g x ∈ V ∧ ∃ s : F → E, ContinuousOn s V ∧
+      ∀ y ∈ V, s y ∈ N ∧ g (s y) = y := by
+  obtain ⟨O, hON, hOo, hxO⟩ := mem_nhds_iff.mp hN
+  have hstrict : HasStrictFDerivAt g (fderiv ℝ g x) x := hg.hasStrictFDerivAt one_ne_zero
+  have hrange : (fderiv ℝ g x).range = ⊤ := LinearMap.range_eq_top.mpr hs
+  let e := hstrict.implicitToOpenPartialHomeomorph g (fderiv ℝ g x) hrange
+  have hxe : x ∈ e.source := hstrict.mem_implicitToOpenPartialHomeomorph_source hrange
+  have hea : e x = (g x, 0) := hstrict.implicitToOpenPartialHomeomorph_self hrange
+  have hsx : e.symm (g x, 0) = x := by
+    rw [← hea]
+    exact e.left_inv hxe
+  have hxt : (g x, (0 : (fderiv ℝ g x).ker)) ∈ e.target := by
+    rw [← hea]
+    exact e.map_source hxe
+  have hc : Continuous fun y : F => (y, (0 : (fderiv ℝ g x).ker)) :=
+    continuous_id.prodMk continuous_const
+  refine ⟨(fun y : F => (y, (0 : (fderiv ℝ g x).ker))) ⁻¹' (e.target ∩ e.symm ⁻¹' O),
+    (e.isOpen_inter_preimage_symm hOo).preimage hc, ⟨hxt, ?_⟩, fun y => e.symm (y, 0), ?_, ?_⟩
+  · change e.symm (g x, 0) ∈ O
+    rw [hsx]
+    exact hxO
+  · exact e.continuousOn_symm.comp hc.continuousOn fun y hy => hy.1
+  · intro y hy
+    refine ⟨hON hy.2, ?_⟩
+    have h1 := congrArg Prod.fst (e.right_inv hy.1)
+    rw [hstrict.implicitToOpenPartialHomeomorph_fst hrange] at h1
+    exact h1
+
 end DifferentialGeometry.Analysis

@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
+public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
 public import DifferentialGeometry.Topology.Maps.SaturatedImage
 
 @[expose] public section
@@ -59,28 +60,6 @@ theorem exists_isolated_zero {h : ℝ → ℝ} {t₀ : ℝ} (hh : Differentiable
   refine ⟨O, hO, ho, fun t ht hht => ?_⟩
   by_contra hne'
   exact hsub ⟨ht, hne'⟩ hht
-
-theorem exists_pos_near {h : ℝ → ℝ} {t₀ : ℝ} (hh : DifferentiableAt ℝ h t₀)
-    (hne : deriv h t₀ ≠ 0) (h0 : h t₀ = 0) {T : Set ℝ} (hT : T ∈ 𝓝 t₀) :
-    ∃ t ∈ T, 0 < h t := by
-  have hs := hh.hasDerivAt.tendsto_slope
-  rcases lt_or_gt_of_ne hne with hneg | hpos
-  · have hev : ∀ᶠ t in 𝓝[≠] t₀, slope h t₀ t < 0 := hs (gt_mem_nhds hneg)
-    have hev2 : ∀ᶠ t in 𝓝[<] t₀, slope h t₀ t < 0 ∧ t ∈ T :=
-      (hev.filter_mono (nhdsLT_le_nhdsNE t₀)).and (nhdsWithin_le_nhds hT)
-    obtain ⟨t, ⟨hsl, htT⟩, htlt⟩ := (hev2.and self_mem_nhdsWithin).exists
-    refine ⟨t, htT, ?_⟩
-    rw [slope_def_field, h0, sub_zero] at hsl
-    have hd : t - t₀ < 0 := by linarith [show t < t₀ from htlt]
-    exact (div_neg_iff.mp hsl).elim (fun h1 => h1.1) (fun h1 => absurd h1.2 (not_lt.mpr hd.le))
-  · have hev : ∀ᶠ t in 𝓝[≠] t₀, 0 < slope h t₀ t := hs (lt_mem_nhds hpos)
-    have hev2 : ∀ᶠ t in 𝓝[>] t₀, 0 < slope h t₀ t ∧ t ∈ T :=
-      (hev.filter_mono (nhdsGT_le_nhdsNE t₀)).and (nhdsWithin_le_nhds hT)
-    obtain ⟨t, ⟨hsl, htT⟩, htgt⟩ := (hev2.and self_mem_nhdsWithin).exists
-    refine ⟨t, htT, ?_⟩
-    rw [slope_def_field, h0, sub_zero] at hsl
-    have hd : 0 < t - t₀ := by linarith [show t₀ < t from htgt]
-    exact (div_pos_iff.mp hsl).elim (fun h1 => h1.1) (fun h1 => absurd h1.2 (not_lt.mpr hd.le))
 
 end Generic
 
@@ -408,7 +387,8 @@ theorem slim_regular
       (hψc.preimage_mem_nhds ?_)
     rw [(hloc q hY).2]
     exact (hN.inter hGc.isOpen_compl).mem_nhds ⟨hqN, hqG⟩
-  obtain ⟨t, ⟨htd, htN, htG⟩, hpos⟩ := exists_pos_near hh hne h0 hT
+  obtain ⟨t, ⟨htd, htN, htG⟩, hpos⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_near_of_simple_zero hh hne h0 hT
   have htB : C.slimParam i t ∈ C.slimBs := C.slimAtlas.param_mem htd
   refine ⟨C.slimParam i t, htN, hrel ⟨htB, ?_⟩⟩
   rintro ⟨y, hyZ, hyt⟩

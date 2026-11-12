@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverageApplications
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 
 @[expose] public section
 
@@ -48,19 +49,6 @@ local instance instMetricCC14_GAF3e {X : Type} [MetricSpace X] [ChartedSpace E3 
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem finrank_range_fderiv_eq_one {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    (φ : ℝ → H) (a : ℝ) (hlow : ∀ v : ℝ, ‖v‖ ≤ ‖fderiv ℝ φ a v‖) :
-    Module.finrank ℝ (LinearMap.range (fderiv ℝ φ a : ℝ →ₗ[ℝ] H)) = 1 := by
-  have hinj : Function.Injective (fderiv ℝ φ a : ℝ →ₗ[ℝ] H) := by
-    intro z w hzw
-    have h := hlow (z - w)
-    have hzw' : fderiv ℝ φ a z = fderiv ℝ φ a w := hzw
-    rw [map_sub, hzw', sub_self, norm_zero] at h
-    exact sub_eq_zero.mp (norm_le_zero_iff.mp h)
-  have h := LinearMap.finrank_range_of_inj hinj
-  rw [Module.finrank_self] at h
-  exact h
 
 theorem edge_test {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
@@ -161,7 +149,7 @@ theorem edge_test {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   · intro x hx
     rw [hplane x hx]
     have hm := hmod (jx x hx).1 (hmem (jx x hx))
-    exact ⟨finrank_range_fderiv_eq_one _ _ (hm.2.2.2.1 _),
+    exact ⟨DifferentialGeometry.Analysis.finrank_range_fderiv_eq_one_of_norm_le _ _ (hm.2.2.2.1 _),
       range_fderiv_le_range_blockRestrict _ _ (hm.2.2.2.2.1) _⟩
   · intro sel hsel x hx
     have hq := hjq x hx

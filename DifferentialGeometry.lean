@@ -224,6 +224,7 @@ public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
 public import DifferentialGeometry.Analysis.Calculus.CutoffIntegral
 public import DifferentialGeometry.Analysis.Calculus.CutoffPerturbation
 public import DifferentialGeometry.Analysis.Calculus.DefiningFunction
+public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
 public import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
 public import DifferentialGeometry.Analysis.Calculus.Deriv.SecantDerivative
 public import DifferentialGeometry.Analysis.Calculus.DerivRight
@@ -337,6 +338,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
@@ -24360,6 +24362,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 public import DifferentialGeometry.Topology.Manifold.LocalImmersionFactor
 public import DifferentialGeometry.Topology.Manifold.LocalInverse
 public import DifferentialGeometry.Topology.Manifold.LocalModification
+public import DifferentialGeometry.Topology.Manifold.LocalSection
 public import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
 public import DifferentialGeometry.Topology.Manifold.LocalSubmersionSlices
 public import DifferentialGeometry.Topology.Manifold.LocalZeroSetManifold

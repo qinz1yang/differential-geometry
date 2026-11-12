@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 
 @[expose] public section
 
@@ -194,7 +195,7 @@ theorem edgeStagePlanes_of_row
               have hlow := (hspec (ref ⟨x, hx⟩)).2.2.2.1
                 (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩))
               have hmem := (hspec (ref ⟨x, hx⟩)).2.2.2.2.1
-              exact ⟨finrank_range_fderiv_eq_one
+              exact ⟨DifferentialGeometry.Analysis.finrank_range_fderiv_eq_one_of_norm_le
                   (egpModelGraph P.toLocalChartFamily P.zero (ref ⟨x, hx⟩).1
                     (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)))
                   (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) hlow,
