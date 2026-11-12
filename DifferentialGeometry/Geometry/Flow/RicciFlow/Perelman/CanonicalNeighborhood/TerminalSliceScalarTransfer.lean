@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 
 @[expose] public section
 
@@ -117,8 +118,36 @@ theorem ricci_quadratic_form_bound_of_slice_rm_bound
         (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C *
           (S.base.metric t).inner y v v := by
   intro y v
-  exact ricci_quadratic_form_bound_of_solution_curvature_bound (I := ThreeSpaceModel) S y v
-    (by simpa only [FlowMetricBall.rmNormSq] using hC y)
+  have hN : Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
+      (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y) ≤ C := by
+    simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using hC y
+  have hbase := abs_ricciTensor_apply_le_finrank_mul_norm
+    (I := ThreeSpaceModel) (M := N) (g := S.base.metric t) y v
+  have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
+      (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y)) ≤ Real.sqrt C :=
+    Real.sqrt_le_sqrt hN
+  by_cases hn : Module.finrank ℝ ThreeSpace = 0
+  · simpa [hn] using hbase
+  · have hn0 : (0 : ℝ) ≤ (Module.finrank ℝ ThreeSpace : ℝ) := Nat.cast_nonneg _
+    have hn1 : (1 : ℝ) ≤ (Module.finrank ℝ ThreeSpace : ℝ) := by
+      exact_mod_cast Nat.succ_le_of_lt (Nat.pos_of_ne_zero hn)
+    have hn2 : (Module.finrank ℝ ThreeSpace : ℝ) ≤
+        (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 := by
+      nlinarith [sq_nonneg ((Module.finrank ℝ ThreeSpace : ℝ) - 1)]
+    have hcoef : (Module.finrank ℝ ThreeSpace : ℝ) *
+        Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
+          (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y)) ≤
+        (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C := by
+      calc
+        (Module.finrank ℝ ThreeSpace : ℝ) *
+            Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeSpaceModel) (S.base.metric t) y 4
+              (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y))
+            ≤ (Module.finrank ℝ ThreeSpace : ℝ) * Real.sqrt C :=
+          mul_le_mul_of_nonneg_left hsqrt hn0
+        _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C :=
+          mul_le_mul_of_nonneg_right hn2 (Real.sqrt_nonneg _)
+    exact hbase.trans (mul_le_mul_of_nonneg_right hcoef
+      (DifferentialGeometry.metric_inner_self_nonneg (S.base.metric t) y v))
 
 theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     TerminalSliceScalarTransfer.{u} kappa sigma Phi := by

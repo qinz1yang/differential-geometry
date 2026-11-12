@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Curvature.Cylinder
+public import DifferentialGeometry.Geometry.Curvature.ScalarStability
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
@@ -31,42 +32,6 @@ theorem CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReferen
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   rw [C.inner_eq s hs, cylinderReferenceMetric_inner s hs]
-
-theorem ricciSharp_cylinderReferenceMetric {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
-    (v : TangentSpace CylinderModel y) :
-    ricciSharp (cylinderReferenceMetric s) y v = ((2 * (1 - s))⁻¹ • v.1, (0 : ℝ)) := by
-  have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith)
-  have hc : 0 < 2 * (1 - s) := by linarith
-  have hpos : (0 : ℝ) < max (2 * (1 - s)) 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
-  let h := scaleMetric (I := SphereModel) (max (2 * (1 - s)) 1) hpos
-    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  let g := cylinderReferenceMetric s
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
-  intro w
-  rw [inner_ricciSharp]
-  have hric : ricciTensor g y v w = (((2 : ℕ) : ℝ) - 1) *
-      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 v.1 w.1 :=
-    (ricciTensor_cylinderMetric h y v w).trans
-      ((ricciTensor_scaleMetric _ hpos _ y.1 v.1 w.1).trans
-        (roundMetric_ricciTensor y.1 v.1 w.1))
-  rw [hric]
-  have hi := cylinderMetric_inner h y (((2 * (1 - s))⁻¹ • v.1, (0 : ℝ))) w
-  change _ = (cylinderMetric h).inner y (((2 * (1 - s))⁻¹ • v.1, (0 : ℝ))) w
-  rw [hi]
-  change (((2 : ℕ) : ℝ) - 1) *
-      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 v.1 w.1 =
-    max (2 * (1 - s)) 1 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1
-      ((2 * (1 - s))⁻¹ • v.1) w.1 + 0 * w.2
-  have hsmul := congrArg (fun L : TangentSpace SphereModel y.1 →L[ℝ] ℝ => L w.1)
-    (((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1).map_smul
-      (2 * (1 - s))⁻¹ v.1)
-  change (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1
-      ((2 * (1 - s))⁻¹ • v.1) w.1 =
-    (2 * (1 - s))⁻¹ * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 v.1 w.1
-    at hsmul
-  rw [hsmul, hmax, ← mul_assoc, mul_inv_cancel₀ hc.ne']
-  push_cast
-  ring
 
 theorem sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
     (v : TangentSpace CylinderModel y) :
@@ -98,57 +63,6 @@ theorem sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0
       DifferentialGeometry.Geometry.Riemannian.sqrt_inner_smul g y _ u
     _ ≤ (1 / 2) * Real.sqrt (g.inner y v v) :=
       mul_le_mul hcoef hn (Real.sqrt_nonneg _) (by norm_num)
-
-theorem abs_trace_le_of_sqrt_inner_bound
-    {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    (g : SmoothRiemannianMetric I N) (x : N)
-    (A : TangentSpace I x →ₗ[ℝ] TangentSpace I x) (c : ℝ)
-    (hA : ∀ v, Real.sqrt (g.inner x (A v) (A v)) ≤ c * Real.sqrt (g.inner x v v)) :
-    |LinearMap.trace ℝ (TangentSpace I x) A| ≤ (Module.finrank ℝ E : ℝ) * c := by
-  exact SmoothRiemannianMetric.abs_trace_le_of_sqrt_metric_bound g x A c hA
-
-private theorem abs_metricScalar_sub_le_of_small_metric_derivatives
-    {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    [T2Space N] [BoundarylessManifold I N]
-    (G gRef : SmoothRiemannianMetric I N) (y : N) {eps : ℝ}
-    (heps0 : 0 < eps) (heps1 : eps < 1 / 11)
-    (hdim : Module.finrank ℝ E = 3)
-    (hclose : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k G gRef gRef y ≤ eps)
-    (href : ∀ v : TangentSpace I y,
-      Real.sqrt (gRef.inner y (ricciSharp gRef y v) (ricciSharp gRef y v)) ≤
-        (1 / 2) * Real.sqrt (gRef.inner y v v)) :
-    |metricScalarAt G y - metricScalarAt gRef y| ≤ 2400 * eps := by
-  have hbound (v : TangentSpace I y) :
-      Real.sqrt (gRef.inner y (ricciSharp G y v - ricciSharp gRef y v)
-          (ricciSharp G y v - ricciSharp gRef y v)) ≤
-        (800 * eps) * Real.sqrt (gRef.inner y v v) := by
-    have h := ricciSharp_difference_bound_of_small_metric_derivatives G gRef y eps
-      (by linarith only [heps0, heps1]) hclose v
-    dsimp only at h
-    rw [hdim] at h
-    push_cast at h
-    have hb := href v
-    have hs0 : 0 ≤ Real.sqrt (gRef.inner y v v) := Real.sqrt_nonneg _
-    have hden : 0 < 1 - eps := by linarith only [heps1]
-    apply h.trans
-    rw [div_le_iff₀ hden]
-    have hb' := mul_le_mul_of_nonneg_left hb heps0.le
-    have h2 : eps * (eps * Real.sqrt (gRef.inner y v v)) ≤
-        (1 / 11) * (eps * Real.sqrt (gRef.inner y v v)) :=
-      mul_le_mul_of_nonneg_right heps1.le (mul_nonneg heps0.le hs0)
-    have h3 : 0 ≤ eps * Real.sqrt (gRef.inner y v v) := mul_nonneg heps0.le hs0
-    linarith only [hb', h2, h3]
-  have htrace := abs_trace_le_of_sqrt_inner_bound gRef y
-    ((ricciSharp G y).toLinearMap - (ricciSharp gRef y).toLinearMap) (800 * eps)
-    (fun v => by simpa only [LinearMap.sub_apply, ContinuousLinearMap.coe_coe] using hbound v)
-  rw [map_sub, ← metricScalar_eq_trace_ricciSharp, ← metricScalar_eq_trace_ricciSharp] at htrace
-  rw [hdim] at htrace
-  push_cast at htrace
-  linarith only [htrace]
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}

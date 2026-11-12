@@ -109,14 +109,8 @@ theorem metricCurvatureOperatorNonnegative_pullbackCross
     metricAlgebraicCurvatureTensorAt (I := I)
         (Diffeomorph.pullbackMetricCross g Phi) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) := by
-  rw [metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff]
-  intro n c v w
-  have hR' :=
-    (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := J) (M := N) g (Phi x)).mp hR n c
-        (fun i => mfderiv I J (Phi : M → N) x (v i))
-        (fun i => mfderiv I J (Phi : M → N) x (w i))
-  simpa only [metricRm04Standard_pullbackCross] using hR'
+  exact (metricAlgebraicCurvatureTensorAt_pullbackMetricCross_mem_nonnegativeCone_iff
+    (I := I) (J := J) g Phi x).mpr hR
 
 end CurvatureOperator
 

@@ -10515,6 +10515,7 @@ public import DifferentialGeometry.Geometry.Curvature.ScalarPointPicking
 public import DifferentialGeometry.Geometry.Curvature.ScalarPullback
 public import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Geometry.Curvature.ScalarStability
 public import DifferentialGeometry.Geometry.Curvature.ScalarThreshold
 public import DifferentialGeometry.Geometry.Curvature.ScalarTrace
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound

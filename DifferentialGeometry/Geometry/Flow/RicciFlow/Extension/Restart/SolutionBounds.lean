@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
 @[expose] public section
 
@@ -237,28 +238,6 @@ private theorem chartJet0_le_of_equiv
   rw [hred]
   exact chartGramEntry_le_of_equiv gRef g hC0 hM0 α₀ hequiv hgRef i j hx
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private theorem ric_quad_le_of_rm04
-    (g : SmoothRiemannianMetric I M) (x : M) {n : ℕ}
-    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0)
-    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Fin n)))
-    (Rm04 : Tensor04At (I := I) (M := M) x) {C : ℝ}
-    (htrace : ∀ i j, metricRicciAt g x (vec2 (I := I) (basis i) (basis j))
-        = ∑ a, Rm04 (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)))
-    (hnorm : Tensor0SBundle.normSq0S (I := I) g x 4 Rm04 ≤ C)
-    (v : TangentSpace I x) :
-    |ricciTensor (I := I) g x v v| ≤ ((n : ℝ) ^ 2 * Real.sqrt C) * g.inner x v v := by
-  have hunit : ∀ u : TangentSpace I x, g.inner x u u = 1 →
-      |metricRicciAt g x (vec2 (I := I) u u)| ≤ (n : ℝ) ^ 2 * Real.sqrt C := by
-    intro u hu
-    have h := ricci_unitQuad_le_of_trace g basis hON hinv (metricRicciAt g x) Rm04 htrace u hu
-    exact h.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hnorm) (by positivity))
-  have hquad := tensor02_quadForm_abs_le_of_unit_bound g (metricRicciAt g x) hunit v
-  rw [← metricRicciAt_apply_eq_ricciTensor g x v v]
-  exact hquad
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ric_quad_le_of_realizes
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -269,33 +248,43 @@ theorem ric_quad_le_of_realizes
     |ricciTensor (I := I) g x v v|
       ≤ ((Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 * Real.sqrt C) * g.inner x v v := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) g basis hON
-  set Rm13 := CovariantDerivative.rm13Section (I := I) (M := M)
-    (metricCov (I := I) (M := M) g) (metricCov_smooth (I := I) (M := M) g) with hRm13def
-  have hLower := rm04LowersRm13At_of_realizes (I := I) g
-    (metricCov (I := I) (M := M) g) Rm13 Rm04sec
-    (rm13Section_realizes (I := I) (metricCov (I := I) (M := M) g)
-      (metricCov_smooth (I := I) (M := M) g)) hreal x
-  have hmr : metricRicciAt g x = ricciFromRm13At (I := I) (Rm13 x) := by
-    rw [hRm13def, CovariantDerivative.rm13Section_apply]
-    rfl
-  have htrace : ∀ i j, metricRicciAt g x (vec2 (I := I) (basis i) (basis j))
-      = ∑ a, Rm04sec x (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) := by
-    intro i j
-    have hcomp := ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace (I := I) g basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv
-      (Rm13 x) (Rm04sec x) hLower i j
-    have hlhs : metricRicciAt g x (vec2 (I := I) (basis i) (basis j))
-        = ricciCompAt (I := I) basis (ricciFromRm13At (I := I) (Rm13 x)) i j := by
-      rw [ricciCompAt_apply, hmr]
-    rw [hlhs, hcomp]
-    simp only [identityInvMetric, diagonalInvMetric, rm04CompAt_apply, ite_mul, one_mul,
-      zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  exact ric_quad_le_of_rm04 (I := I) g x basis hON hinv (Rm04sec x) htrace hnorm v
+  have hB : rm04RealizesConnection (I := I) g (metricCov (I := I) (M := M) g)
+      (metricRm04 (I := I) (M := M) g) := by
+    simpa [metricRm04, metricCov] using
+      rm04Section_realizes (I := I) (M := M) g
+        (metricCov (I := I) (M := M) g) (metricCov_smooth (I := I) (M := M) g)
+  have hRm : Rm04sec x = metricRm04At (I := I) (M := M) g x := by
+    rw [← metricRm04_apply]
+    exact eq_of_realizes (I := I) g (metricCov (I := I) (M := M) g) hreal hB x
+  have hnorm' : Tensor0SBundle.normSq0S (I := I) g x 4
+      (metricRm04At (I := I) (M := M) g x) ≤ C := by
+    simpa only [hRm] using hnorm
+  have hbase := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
+    (I := I) (M := M) (g := g) x v
+  have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+      (metricRm04At (I := I) (M := M) g x)) ≤ Real.sqrt C :=
+    Real.sqrt_le_sqrt hnorm'
+  have hcoef : (Module.finrank ℝ E : ℝ) *
+      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+        (metricRm04At (I := I) (M := M) g x)) ≤
+      (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C := by
+    by_cases hn0 : Module.finrank ℝ E = 0
+    · simp [hn0]
+    · have hn1 : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
+        exact_mod_cast Nat.succ_le_of_lt (Nat.pos_of_ne_zero hn0)
+      have hn2 : (Module.finrank ℝ E : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by
+        nlinarith [hn1, sq_nonneg ((Module.finrank ℝ E : ℝ) - 1)]
+      calc
+        (Module.finrank ℝ E : ℝ) *
+            Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+              (metricRm04At (I := I) (M := M) g x))
+            ≤ (Module.finrank ℝ E : ℝ) * Real.sqrt C :=
+          mul_le_mul_of_nonneg_left hsqrt (Nat.cast_nonneg _)
+        _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C :=
+          mul_le_mul_of_nonneg_right hn2 (Real.sqrt_nonneg _)
+  rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
+  exact hbase.trans (mul_le_mul_of_nonneg_right hcoef
+    (DifferentialGeometry.metric_inner_self_nonneg g x v))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [SigmaCompactSpace M] in
