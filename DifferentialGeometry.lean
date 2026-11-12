@@ -9287,6 +9287,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRowApplications
+public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
 public import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterControl
@@ -15384,7 +15385,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayLocality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBoundsDoubling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EscapeFiniteHornLimitRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EscapeReindexingReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EuclideanSphereSeparation

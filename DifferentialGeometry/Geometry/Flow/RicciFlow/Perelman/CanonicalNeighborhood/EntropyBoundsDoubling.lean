@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalDoubling
+public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
 
 @[expose] public section
@@ -163,7 +164,7 @@ theorem local_entropy_volume_of_doubling [I.Boundaryless]
   refine ⟨cutoffEntropyConstant (Module.finrank ℝ E)
     (localDoublingFactor (Module.finrank ℝ E) a) b, ?_⟩
   intro M _ _ _ _ _ g x r hr hRic hscalar
-  exact cutoff_entropy_doubling (I := I) (M := M) g hdim x hr
+  exact muSobolev_le_log_volume_add_of_doubling (I := I) (M := M) g hdim x hr
     (one_le_localDoublingFactor (Module.finrank ℝ E) a) hb
     (hdoubling M g x r hr hRic) hscalar
 
