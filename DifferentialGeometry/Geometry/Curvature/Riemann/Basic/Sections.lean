@@ -15,6 +15,7 @@ noncomputable section
 set_option autoImplicit false
 
 open Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature

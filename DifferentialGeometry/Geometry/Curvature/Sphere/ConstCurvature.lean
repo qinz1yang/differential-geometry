@@ -102,8 +102,8 @@ theorem roundMetric_sec_value (x : sphere (0 : E) 1) (X Y : TangentSpace (𝓡 n
             (metricCov_smooth (roundMetric (E := E) (n := n))) x from rfl,
     riemannCurvature04At_apply_const,
     show DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (metricCov (roundMetric (E := E) (n := n)))
-          (CovariantDerivative.tangentConstAt x X) (CovariantDerivative.tangentConstAt x Y)
-          (CovariantDerivative.tangentConstAt x Y) x
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt x X) (DifferentialGeometry.Geometry.Connection.tangentConstAt x Y)
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt x Y) x
         = DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (metricCov (roundMetric (E := E) (n := n)))
             (⇑Xc) (⇑Yc) (⇑Yc) x from by
         exact connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst

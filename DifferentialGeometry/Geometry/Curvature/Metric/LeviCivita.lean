@@ -78,9 +78,9 @@ theorem connectionRiemannCurvatureField_tangentConst_eq_riemannOp
     [ContMDiffCovariantDerivative cov ∞]
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞)
     (x : M) (X Y Z : TangentSpace I x) :
-    connectionRiemannCurvatureField cov (CovariantDerivative.tangentConstAt (I := I) x X)
-        (CovariantDerivative.tangentConstAt (I := I) x Y)
-        (CovariantDerivative.tangentConstAt (I := I) x Z) x
+    connectionRiemannCurvatureField cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
+        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y)
+        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z) x
       = riemannOp cov x X Y Z := by
   obtain ⟨Xc, hXc, hXcx⟩ :=
     exists_contMDiffSection_eventuallyEq_tangentConstAt (I := I) x X

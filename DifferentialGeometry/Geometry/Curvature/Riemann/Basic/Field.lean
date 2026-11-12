@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
@@ -20,6 +21,7 @@ noncomputable section
 set_option autoImplicit false
 
 open Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
 open scoped BigOperators Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -31,45 +33,6 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M : Type _} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 namespace CovariantDerivative
-
-noncomputable def tangentConstAt (x : M) (v : TangentSpace I x) (p : M) :
-    TangentSpace I p :=
-  TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
-    ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-@[simp] theorem tangentConstAt_self (x : M) (v : TangentSpace I x) :
-    tangentConstAt (I := I) x v x = v := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt
-    (𝕜 := Real) (I := I) x v
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem mdifferentiableAt_tangentConstAt_self
-    (x : M) (v : TangentSpace I x) :
-    MDiffAt (T% (tangentConstAt (I := I) x v : (p : M) → TangentSpace I p)) x := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
-    (𝕜 := Real) (I := I) (x₀ := x) (p := x)
-    ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
-    (mem_baseSet_trivializationAt E (TangentSpace I) x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-@[simp] theorem tangentConstAt_add (x : M) (v w : TangentSpace I x) :
-    (tangentConstAt (I := I) x (v + w) : (p : M) → TangentSpace I p) =
-      (tangentConstAt (I := I) x v : (p : M) → TangentSpace I p) +
-        tangentConstAt (I := I) x w := by
-  unfold tangentConstAt
-  rw [map_add]
-  exact TensorLieDeriv.tangentConstInChart_add (𝕜 := Real) (I := I) x _ _
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-@[simp] theorem tangentConstAt_smul (x : M) (a : Real) (v : TangentSpace I x) :
-    (tangentConstAt (I := I) x (a • v) : (p : M) → TangentSpace I p) =
-      a • (tangentConstAt (I := I) x v : (p : M) → TangentSpace I p) := by
-  unfold tangentConstAt
-  rw [map_smul]
-  exact TensorLieDeriv.tangentConstInChart_smul (𝕜 := Real) (I := I) x a _
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem cov_tangentConst_apply_mdiffAt_self

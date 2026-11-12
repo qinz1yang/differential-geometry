@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
@@ -24,6 +25,7 @@ namespace DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Bundle
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,28 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private noncomputable def tangentConstAt (x : M) (v : TangentSpace I x) (p : M) :
-    TangentSpace I p :=
-  TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
-    ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p
-
-omit [FiniteDimensional ℝ E] in
-@[simp] private theorem tangentConstAt_self (x : M) (v : TangentSpace I x) :
-    tangentConstAt (I := I) x v x = v := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt
-    (𝕜 := Real) (I := I) x v
-
-omit [FiniteDimensional ℝ E] in
-private theorem mdifferentiableAt_tangentConstAt_self
-    (x : M) (v : TangentSpace I x) :
-    MDiffAt (T% (tangentConstAt (I := I) x v : (p : M) -> TangentSpace I p)) x := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
-    (𝕜 := Real) (I := I) (x₀ := x) (p := x)
-    ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
-    (mem_baseSet_trivializationAt E (TangentSpace I) x)
 
 omit [FiniteDimensional ℝ E] in
 private theorem tangent_continuousLinearMapAt_self (x : M) :
@@ -506,7 +486,7 @@ theorem cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
     change mvfderiv (I := I) (fun y : M => g.inner y (G y) (V y)) x v =
       g.inner x ((cov G x) v) v
     have hVx : V x = v := by
-      simp [V, tangentConstAt_self]
+      simpa only [V] using tangentConstAt_self (I := I) x v
     rw [hVx] at hmetric
     have hzero :
         g.inner x (G x) ((cov V x) v) = 0 := by

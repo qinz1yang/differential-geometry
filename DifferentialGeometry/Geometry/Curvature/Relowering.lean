@@ -49,8 +49,8 @@ private theorem lower_product_eval (G g : SmoothRiemannianMetric I M)
         (metricTensorField g)) x (metricTraceInput a b w) =
       G.inner x a
         (connectionRiemannCurvatureField (metricCov g)
-          (CovariantDerivative.tangentConstAt (I := I) x (w 0)) (CovariantDerivative.tangentConstAt (I := I) x (w 1))
-          (CovariantDerivative.tangentConstAt (I := I) x (w 2)) x) * g.inner x b (w 3) := by
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 0)) (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 1))
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 2)) x) * g.inner x b (w 3) := by
   change tensor0SFieldProduct ∞
       (CovariantDerivative.rm04Section G (metricCov g) (metricCov_smooth g))
       (metricTensorField g) x (fun i => metricTraceInput a b w (lowerPerm i)) = _
@@ -62,9 +62,9 @@ private theorem lower_product_eval (G g : SmoothRiemannianMetric I M)
   have hs : S x (V ∘ Fin.castAdd 2) =
       G.inner x a
         (connectionRiemannCurvatureField (metricCov g)
-          (CovariantDerivative.tangentConstAt (I := I) x (w 0))
-          (CovariantDerivative.tangentConstAt (I := I) x (w 1))
-          (CovariantDerivative.tangentConstAt (I := I) x (w 2)) x) := by
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 0))
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 1))
+          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 2)) x) := by
     rw [he]
     exact CovariantDerivative.rm04Section_apply_const G (metricCov g) (metricCov_smooth g) _ _ _ _
   have hm : metricTensorField g x (V ∘ Fin.natAdd 4) = g.inner x b (w 3) :=
@@ -92,8 +92,8 @@ theorem exists_metricRm04_relowering :
   erw [metricTraceFirstTwoField_eq_sum_orthonormalBasis G _ x b hi w]
   simp_rw [lower_product_eval]
   let R := connectionRiemannCurvatureField (metricCov g)
-    (CovariantDerivative.tangentConstAt (I := I) x (w 0)) (CovariantDerivative.tangentConstAt (I := I) x (w 1))
-    (CovariantDerivative.tangentConstAt (I := I) x (w 2)) x
+    (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 0)) (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 1))
+    (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (w 2)) x
   have hw : w = vec4 (w 0) (w 1) (w 2) (w 3) := by
     funext i
     fin_cases i <;> rfl
