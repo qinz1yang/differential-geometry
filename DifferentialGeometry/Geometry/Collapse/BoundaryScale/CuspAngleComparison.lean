@@ -158,18 +158,74 @@ theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ 
     rfl
   have hmain : ∀ x : E₃, (1 - δ) * B x x ≤ Bpull x x ∧ Bpull x x ≤ (1 + δ) * B x x := by
     intro x
-    refine DifferentialGeometry.Analysis.smul_le_of_abs_sub_le_of_nonneg
-      (H := B) (B := Bpull) hpos ?_ x
-    intro y z
-    have h := e.abs_pullback_inner_sub_le hp
-      (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v y)
-      (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v z)
-    rw [← hchain y, ← hchain z] at h
-    simpa only [hBpull y z, hBpull y y, hBpull z z,
-      metric_inner_mfderiv_cuspAngleParam e.cusp hv0 y z,
-      metric_inner_mfderiv_cuspAngleParam e.cusp hv0 y y,
-      metric_inner_mfderiv_cuspAngleParam e.cusp hv0 z z,
-      hBapp y z, hBapp y y, hBapp z z] using h
+    have hxx : |Bpull x x - B x x| ≤ δ * B x x := by
+      have h := e.abs_pullback_inner_sub_le hp
+        (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x)
+        (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x)
+      rw [← hchain x] at h
+      rw [← hBpull x x, metric_inner_mfderiv_cuspAngleParam e.cusp hv0 x x, ← hBapp x x,
+        mul_assoc, Real.mul_self_sqrt (hpos x)] at h
+      exact h
+    by_cases hx : B x x = 0
+    · rw [hx] at hxx ⊢
+      simp only [mul_zero, sub_zero] at hxx ⊢
+      constructor <;> nlinarith [abs_le.mp hxx]
+    · have hxpos : 0 < B x x := lt_of_le_of_ne (hpos x) (Ne.symm hx)
+      let L : Submodule ℝ E₃ := Submodule.span ℝ {x}
+      let H : LinearMap.BilinForm ℝ L := B.compl₁₂ L.subtype L.subtype
+      let B' : LinearMap.BilinForm ℝ L := Bpull.compl₁₂ L.subtype L.subtype
+      have hH : ∀ y : L, y ≠ 0 → 0 < H y y := by
+        intro y hy
+        obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp y.2
+        have hyx : (y : E₃) = a • x := ha.symm
+        have ha0 : a ≠ 0 := by
+          rintro rfl
+          exact hy (Subtype.ext (by simpa using hyx))
+        have hHyy : H y y = a ^ 2 * B x x := by
+          simp only [H, LinearMap.compl₁₂_apply, Submodule.subtype_apply, hyx, map_smul, LinearMap.smul_apply,
+            smul_eq_mul]
+          ring
+        rw [hHyy]
+        nlinarith [sq_pos_of_ne_zero ha0, hxpos]
+      have hbound : ∀ y z : L,
+          |B' y z - H y z| ≤ δ * Real.sqrt (H y y) * Real.sqrt (H z z) := by
+        intro y z
+        obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp y.2
+        obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.mp z.2
+        have hyx : (y : E₃) = a • x := ha.symm
+        have hzx : (z : E₃) = b • x := hb.symm
+        have hHyy : H y y = a ^ 2 * B x x := by
+          simp only [H, LinearMap.compl₁₂_apply, Submodule.subtype_apply, hyx, map_smul, LinearMap.smul_apply,
+            smul_eq_mul]
+          ring
+        have hHzz : H z z = b ^ 2 * B x x := by
+          simp only [H, LinearMap.compl₁₂_apply, Submodule.subtype_apply, hzx, map_smul, LinearMap.smul_apply,
+            smul_eq_mul]
+          ring
+        have hByz : B' y z = a * b * Bpull x x := by
+          simp only [B', LinearMap.compl₁₂_apply, Submodule.subtype_apply, hyx, hzx, map_smul, LinearMap.smul_apply,
+            smul_eq_mul]
+          ring
+        have hHyz : H y z = a * b * B x x := by
+          simp only [H, LinearMap.compl₁₂_apply, Submodule.subtype_apply, hyx, hzx, map_smul, LinearMap.smul_apply,
+            smul_eq_mul]
+          ring
+        rw [hByz, hHyz, hHyy, hHzz]
+        have habs : |a * b * Bpull x x - a * b * B x x| =
+            |a * b| * |Bpull x x - B x x| := by
+          rw [← mul_sub, abs_mul]
+        rw [habs]
+        calc
+          |a * b| * |Bpull x x - B x x| ≤ |a * b| * (δ * B x x) :=
+            mul_le_mul_of_nonneg_left hxx (abs_nonneg _)
+          _ = δ * Real.sqrt (a ^ 2 * B x x) * Real.sqrt (b ^ 2 * B x x) := by
+            rw [Real.sqrt_mul (sq_nonneg a), Real.sqrt_mul (sq_nonneg b),
+              Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs]
+            conv_lhs => rw [abs_mul, ← Real.mul_self_sqrt (hpos x)]
+            ring
+      have h := DifferentialGeometry.Analysis.smul_le_of_abs_sub_le
+        (H := H) (B := B') hH hbound ⟨x, Submodule.mem_span_singleton_self x⟩
+      simpa only [H, B', LinearMap.compl₁₂_apply, Submodule.subtype_apply, Subtype.coe_mk] using h
   constructor
   · have h := rpow_mul_sqrt_det_le_paramDensity g (e.toFun ∘ cuspAngleParam) v hsymm hpos
       (sub_nonneg.mpr hδ.le) (fun x => (hmain x).1)
