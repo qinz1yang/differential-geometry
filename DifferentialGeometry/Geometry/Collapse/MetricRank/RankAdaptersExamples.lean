@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
 
 @[expose] public section
@@ -7,22 +8,6 @@ public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBind
 set_option autoImplicit false
 
 namespace DifferentialGeometry.MetricGeometry
-
-theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [MetricSpace T]
-    {c : ℝ} (hc : 0 < c) (e : M → T) (he : ∀ x y, dist (e x) (e y) = c * dist x y)
-    (hs : Function.Surjective e) {p : M} {q : T} (hp : e p = q) {δ : ℝ} (hδ : 0 < δ)
-    (hδ1 : δ < 1) : Nonempty (@KleinerLottApprox M T (m.rescale c hc) _ p q δ) := by
-  let _ : MetricSpace M := m.rescale c hc
-  have hd : ∀ x y : M, dist x y = c * @dist M m.toDist x y := fun x y => rfl
-  refine ⟨⟨hδ, hδ1, e, hp, fun x _ x' _ => ?_, fun y hy => ?_⟩⟩
-  · rw [he, hd, sub_self, abs_zero]
-    exact hδ.le
-  · obtain ⟨x', rfl⟩ := hs y
-    have hm : x' ∈ Metric.ball p δ⁻¹ := by
-      rw [Metric.mem_ball, hd, ← he, hp]
-      linarith
-    have hi : e x' ∈ e '' Metric.ball p δ⁻¹ := ⟨x', hm, rfl⟩
-    exact (Metric.infDist_le_dist_of_mem hi).trans (by simpa only [dist_self] using hδ.le)
 
 theorem dist_sq_euclideanOne (a b : ℝ) :
     dist (!₂[a] : EuclideanSpace ℝ (Fin 1)) (!₂[b] : EuclideanSpace ℝ (Fin 1)) ^ 2 =

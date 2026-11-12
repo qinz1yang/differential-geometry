@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignmentApplications
@@ -113,7 +114,7 @@ theorem exists_kleinerLottApprox_reference_tests (F : EdgeFamilyOn X g hmetric �
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
   obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_edgeGraphCoordinate F hi
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X Y
+  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.distortion_and_coverage_on_ball X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
       x ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace i r := by

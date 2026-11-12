@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
@@ -92,7 +93,7 @@ theorem reference_comparison (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U�
         ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (splitMap (S.centre i hi) x) < δ := by
   let _ := (S.centre i hi).instZ
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X (S.centre i hi).Z
+  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.distortion_and_coverage_on_ball X (S.centre i hi).Z
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i (S.centre i hi).z (β 1) δ (1000000 * Δ)
     (by linarith) (S.centre i hi).split hβ
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔

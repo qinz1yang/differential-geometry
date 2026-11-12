@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 
@@ -39,7 +40,7 @@ theorem EdgeFamilyOn.lift (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s 
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
   obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_edgeGraphCoordinate F hj
-  obtain ⟨f', hf'⟩ := exists_finOne_split f
+  obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith

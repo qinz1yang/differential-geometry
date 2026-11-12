@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 
@@ -25,38 +26,10 @@ section RealLine
 
 variable (Y : Type*) [MetricSpace Y]
 
-def realProdFinOneIsometry : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y) where
-  toFun z := WithLp.toLp 2 (EuclideanSpace.single 0 z.fst, z.snd)
-  invFun z := WithLp.toLp 2 (z.fst 0, z.snd)
-  left_inv z := by simp; rfl
-  right_inv z := by
-    have h : EuclideanSpace.single (0 : Fin 1) (z.fst 0) = z.fst := by
-      ext i
-      fin_cases i
-      simp
-    simp [h]; rfl
-  isometry_toFun := Isometry.of_dist_eq fun a b => by
-    rw [WithLp.prod_dist_eq_add (by norm_num), WithLp.prod_dist_eq_add (by norm_num)]
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd]
-    rw [PiLp.dist_single_same]
-
 theorem realProdFinOneIsometry_apply_fst (z : WithLp 2 (ℝ × Y)) :
     (realProdFinOneIsometry Y z).fst = EuclideanSpace.single 0 z.fst := rfl
 
 end RealLine
-
-theorem exists_finOne_split {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p : X}
-    {q : Y} {δ : ℝ} (f : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) m _ p (WithLp.toLp 2 (0, q)) δ) :
-    ∃ f' : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y)) m _ p
-        (WithLp.toLp 2 (0, q)) δ,
-      ∀ x, (@KleinerLottApprox.toFun X _ m _ _ _ _ f' x).fst =
-        EuclideanSpace.single 0 (@KleinerLottApprox.toFun X _ m _ _ _ _ f x).fst := by
-  have he : realProdFinOneIsometry Y (WithLp.toLp 2 ((0 : ℝ), q)) =
-      WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), q) := by
-    change WithLp.toLp 2 (EuclideanSpace.single 0 (0 : ℝ), q) = _
-    simp
-  exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (realProdFinOneIsometry Y)
-    _ he, fun x => rfl⟩
 
 theorem exists_kla_transport {X Y : Type*} [MetricSpace Y] {m₁ m₂ : MetricSpace X}
     (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (φ : @KleinerLottApprox X Y m₁ _ p q δ) :
@@ -378,7 +351,7 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
   · obtain ⟨-, hratio, hdist, -⟩ := hslim j hj hmeet
     let Sj := P.slim.centre j hj
     let _ := Sj.instZ
-    obtain ⟨f, hf⟩ := exists_finOne_split Sj.split
+    obtain ⟨f, hf⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Sj.split
     obtain ⟨Λ', hΛ', hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
       hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Sj.Z Ai.Y Sj.instZ
       Ai.instY Sj.z Ai.a (β 1) (β 2) hβ1 hψ3 f Ai.split
@@ -390,7 +363,7 @@ theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0
     exact h
   · obtain ⟨hratio, hdist, -⟩ := hedge j hj hmeet
     obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split P.toLocalChartFamily hj
-    obtain ⟨f', hf'⟩ := exists_finOne_split f
+    obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split f
     obtain ⟨Λ', hΛ', hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j)
       hratio.1 hratio.2 (by rw [dist_comm]; nlinarith [hρ i]) hsec₁ hno Y Ai.Y mY Ai.instY
       q Ai.a b (β 2) hb hψ3 f' Ai.split

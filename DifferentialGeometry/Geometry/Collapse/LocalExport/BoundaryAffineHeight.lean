@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 
@@ -210,7 +211,7 @@ theorem circle_value_of_split {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 
   have hjU : j ∈ U₁ := (F.circle.centres_subset hj).1
   let Ad := F.circleAdapted j hj
   let _ := Ad.instY
-  obtain ⟨φ', hφ'⟩ := exists_finOne_split φ
+  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split φ
   have hsec := F.sectional hσ (by linarith) hσL hjU
   have hno := F.circle.no_three hj hν3 hβ3
   have hr1 : ρ j / ρ j = 1 := div_self hρj.ne'

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawAlignment
@@ -402,7 +403,7 @@ private theorem sgp03_zero_saturation_bound_BAUGP
   have hhw : 1 - ε ≤ h ((q / d) • v) := by
     rw [happ, map_smul, smul_eq_mul, hcr]
     exact hHw
-  have key := abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
+  have key := DifferentialGeometry.Analysis.abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
   have key' : |R / q * F w - a * H w| ≤
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt (q⁻¹ ^ 2 * G w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))

@@ -26,6 +26,22 @@ structure KleinerLottApprox (p : X) (q : Y) (δ : ℝ) where
   coverage : ∀ y : Y, dist y q < δ⁻¹ - δ →
     Metric.infDist y (toFun '' Metric.ball p δ⁻¹) ≤ δ
 
+theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [MetricSpace T]
+    {c : ℝ} (hc : 0 < c) (e : M → T) (he : ∀ x y, dist (e x) (e y) = c * dist x y)
+    (hs : Function.Surjective e) {p : M} {q : T} (hp : e p = q) {δ : ℝ} (hδ : 0 < δ)
+    (hδ1 : δ < 1) : Nonempty (@KleinerLottApprox M T (m.rescale c hc) _ p q δ) := by
+  let _ : MetricSpace M := m.rescale c hc
+  have hd : ∀ x y : M, dist x y = c * @dist M m.toDist x y := fun x y => rfl
+  refine ⟨⟨hδ, hδ1, e, hp, fun x _ x' _ => ?_, fun y hy => ?_⟩⟩
+  · rw [he, hd, sub_self, abs_zero]
+    exact hδ.le
+  · obtain ⟨x', rfl⟩ := hs y
+    have hm : x' ∈ Metric.ball p δ⁻¹ := by
+      rw [Metric.mem_ball, hd, ← he, hp]
+      linarith
+    have hi : e x' ∈ e '' Metric.ball p δ⁻¹ := ⟨x', hm, rfl⟩
+    exact (Metric.infDist_le_dist_of_mem hi).trans (by simpa only [dist_self] using hδ.le)
+
 namespace KleinerLottApprox
 
 variable {p : X} {q : Y} {δ R : ℝ}
@@ -74,6 +90,41 @@ theorem witness_error (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
     rw [dist_comm (f.toFun (x i)) (y i)] at h2
     rw [abs_le] at hr
     linarith [hr.1, hr.2]
+
+theorem distortion_and_coverage_on_ball {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p : X} {z : Z}
+    {β δ L : ℝ} (hL : 1 ≤ L) (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β)
+    (hβ : β ≤ min (1 / (1000 * L)) (δ / 100)) :
+    100 * L ≤ β⁻¹ ∧
+      (∀ x ∈ ball p (100 * L), ∀ x' ∈ ball p (100 * L),
+        |dist (f.toFun x) (f.toFun x') - dist x x'| ≤ δ) ∧
+      ∀ y, dist y (f.toFun p) < 20 * L → ∃ x ∈ ball p (21 * L), dist y (f.toFun x) < δ := by
+  have hb0 : 0 < β := f.error_pos
+  have hb1 : β ≤ 1 / (1000 * L) := hβ.trans (min_le_left _ _)
+  have hbδ : β ≤ δ / 100 := hβ.trans (min_le_right _ _)
+  have hinv : 1000 * L ≤ β⁻¹ := by
+    rw [le_inv_comm₀ (by positivity) hb0]
+    simpa only [one_div] using hb1
+  have hbL : β * (1000 * L) ≤ 1 := by
+    rw [le_div_iff₀ (by positivity)] at hb1
+    linarith
+  have hball : ∀ x ∈ ball p (100 * L), x ∈ ball p β⁻¹ := fun x hx =>
+    _root_.Metric.ball_subset_ball (by linarith) hx
+  refine ⟨by linarith, fun x hx x' hx' => (f.distortion x (hball x hx) x' (hball x' hx')).trans
+    (by linarith), fun y hy => ?_⟩
+  have hβ1 : β ≤ 1 / 1000 := by
+    have := mul_le_mul_of_nonneg_left hL hb0.le
+    nlinarith
+  have hy' : dist y (WithLp.toLp 2 ((0 : ℝ), z)) < β⁻¹ - β := by
+    rw [← f.basepoint]
+    linarith
+  obtain ⟨x, hxB, hxy⟩ := f.coverage_witness y hy'
+  have hd := f.distortion x hxB p (mem_ball_self (inv_pos.mpr hb0))
+  have htri := dist_triangle (f.toFun x) y (f.toFun p)
+  rw [dist_comm (f.toFun x) y] at htri
+  refine ⟨x, ?_, hxy.trans_le (by linarith)⟩
+  rw [mem_ball]
+  have := (abs_le.mp hd).1
+  nlinarith
 
 theorem projection_distortion {A Z : Type*} [MetricSpace A] [MetricSpace Z]
     {a : A} {z : Z} {D : ℝ} (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ)

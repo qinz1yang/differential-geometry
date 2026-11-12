@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
@@ -262,7 +263,7 @@ theorem reference_tests (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
   obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_fst_eq_egpRaw F hi
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X Y
+  obtain ⟨h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.distortion_and_coverage_on_ball X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔
       x ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace i r := by

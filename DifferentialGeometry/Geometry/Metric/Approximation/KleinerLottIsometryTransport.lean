@@ -1,10 +1,38 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
 set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.MetricGeometry
+
+section RealLine
+
+variable (Y : Type*) [MetricSpace Y]
+
+def realProdFinOneIsometry : WithLp 2 (ℝ × Y) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y) where
+  toFun z := WithLp.toLp 2 (EuclideanSpace.single 0 z.fst, z.snd)
+  invFun z := WithLp.toLp 2 (z.fst 0, z.snd)
+  left_inv z := by simp; rfl
+  right_inv z := by
+    have h : EuclideanSpace.single (0 : Fin 1) (z.fst 0) = z.fst := by
+      ext i
+      fin_cases i
+      simp
+    simp [h]; rfl
+  isometry_toFun := Isometry.of_dist_eq fun a b => by
+    rw [WithLp.prod_dist_eq_add (by norm_num), WithLp.prod_dist_eq_add (by norm_num)]
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd]
+    rw [PiLp.dist_single_same]
+
+end RealLine
+
+end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
 
@@ -71,5 +99,18 @@ def comapSourceIsometry (f : KleinerLottApprox p q δ) (e : Z ≃ᵢ X) :
 
 theorem comapSourceIsometry_apply (f : KleinerLottApprox p q δ) (e : Z ≃ᵢ X) (x : Z) :
     (f.comapSourceIsometry e).toFun x = f.toFun (e x) := rfl
+
+theorem exists_finOne_split {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p : X}
+    {q : Y} {δ : ℝ} (f : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) m _ p (WithLp.toLp 2 (0, q)) δ) :
+    ∃ f' : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Y)) m _ p
+        (WithLp.toLp 2 (0, q)) δ,
+      ∀ x, (@KleinerLottApprox.toFun X _ m _ _ _ _ f' x).fst =
+        EuclideanSpace.single 0 (@KleinerLottApprox.toFun X _ m _ _ _ _ f x).fst := by
+  have he : DifferentialGeometry.MetricGeometry.realProdFinOneIsometry Y (WithLp.toLp 2 ((0 : ℝ), q)) =
+      WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), q) := by
+    change WithLp.toLp 2 (EuclideanSpace.single 0 (0 : ℝ), q) = _
+    simp
+  exact ⟨@KleinerLottApprox.mapTargetIsometryAt X _ _ m _ _ _ _ _ f (DifferentialGeometry.MetricGeometry.realProdFinOneIsometry Y)
+    _ he, fun x => rfl⟩
 
 end DifferentialGeometry.MetricGeometry.KleinerLottApprox

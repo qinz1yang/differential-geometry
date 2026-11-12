@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
@@ -450,7 +451,7 @@ theorem zero_derivative_comparison
     rw [hεdef]
     have := le_max_left σs ζ
     linarith only [hl, this]
-  have key := abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
+  have key := DifferentialGeometry.Analysis.abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
   have key' : |(P.zero.zero k hk).radius / ρ i *
       mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
       a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| ≤

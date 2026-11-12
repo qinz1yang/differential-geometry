@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
@@ -445,7 +446,7 @@ theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U
     have hV : 10 * (1000000 * Δ) - 2 * δ + δ < a * (uiy - uix) := by linarith only [hay]
     rw [hεdef]
     exact lower_i ha hD hr1 hr2 hE Ti hV
-  have key := abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
+  have key := DifferentialGeometry.Analysis.abs_sub_le_of_form_saturation B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
   have key' : |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x w -
       a * mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x w| ≤
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key

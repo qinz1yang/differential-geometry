@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
@@ -95,41 +96,6 @@ theorem kleinerLott_reference_parameters {Δ E H τ : ℝ} (hΔ : 1 ≤ Δ) (hE 
   · push_cast
     linarith
 
-theorem kl_reference_tests {X Z : Type*} [MetricSpace X] [MetricSpace Z] {p : X} {z : Z}
-    {β δ L : ℝ} (hL : 1 ≤ L) (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β)
-    (hβ : β ≤ min (1 / (1000 * L)) (δ / 100)) :
-    100 * L ≤ β⁻¹ ∧
-      (∀ x ∈ ball p (100 * L), ∀ x' ∈ ball p (100 * L),
-        |dist (f.toFun x) (f.toFun x') - dist x x'| ≤ δ) ∧
-      ∀ y, dist y (f.toFun p) < 20 * L → ∃ x ∈ ball p (21 * L), dist y (f.toFun x) < δ := by
-  have hb0 : 0 < β := f.error_pos
-  have hb1 : β ≤ 1 / (1000 * L) := hβ.trans (min_le_left _ _)
-  have hbδ : β ≤ δ / 100 := hβ.trans (min_le_right _ _)
-  have hinv : 1000 * L ≤ β⁻¹ := by
-    rw [le_inv_comm₀ (by positivity) hb0]
-    simpa only [one_div] using hb1
-  have hbL : β * (1000 * L) ≤ 1 := by
-    rw [le_div_iff₀ (by positivity)] at hb1
-    linarith
-  have hball : ∀ x ∈ ball p (100 * L), x ∈ ball p β⁻¹ := fun x hx =>
-    _root_.Metric.ball_subset_ball (by linarith) hx
-  refine ⟨by linarith, fun x hx x' hx' => (f.distortion x (hball x hx) x' (hball x' hx')).trans
-    (by linarith), fun y hy => ?_⟩
-  have hβ1 : β ≤ 1 / 1000 := by
-    have := mul_le_mul_of_nonneg_left hL hb0.le
-    nlinarith
-  have hy' : dist y (WithLp.toLp 2 ((0 : ℝ), z)) < β⁻¹ - β := by
-    rw [← f.basepoint]
-    linarith
-  obtain ⟨x, hxB, hxy⟩ := f.coverage_witness y hy'
-  have hd := f.distortion x hxB p (mem_ball_self (inv_pos.mpr hb0))
-  have htri := dist_triangle (f.toFun x) y (f.toFun p)
-  rw [dist_comm (f.toFun x) y] at htri
-  refine ⟨x, ?_, hxy.trans_le (by linarith)⟩
-  rw [mem_ball]
-  have := (abs_le.mp hd).1
-  nlinarith
-
 end Kernels
 
 section Actual
@@ -220,7 +186,8 @@ theorem sgpSplitMap_reference_tests (S : SlimFamily X g hmetric ρ hρ β Δ σs
         ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (sgpSplitMap (S.centre i hi) x) < δ := by
   let _ := (S.centre i hi).instZ
   have hri := hρ i
-  obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X (S.centre i hi).Z
+  obtain ⟨h1, h2, h3⟩ :=
+    @DifferentialGeometry.MetricGeometry.KleinerLottApprox.distortion_and_coverage_on_ball X (S.centre i hi).Z
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i (S.centre i hi).z (β 1) δ (1000000 * Δ)
     (by linarith) (S.centre i hi).split hβ
   have hball : ∀ r : ℝ, ∀ x, x ∈ ball i (r * ρ i) ↔

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
 
@@ -74,7 +75,7 @@ theorem differential_normalized_sign (g : SmoothRiemannianMetric I M)
     (x : M) (hx : x ∈ ball p r) :
     ∃ θ' < θ, ∀ u : TangentSpace I x,
       |mvfderiv I U x u - a * mvfderiv I φc x u| ≤ θ' * Real.sqrt (g.inner x u u) := by
-  obtain ⟨ψ', hψ'⟩ := exists_finOne_split ψ
+  obtain ⟨ψ', hψ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split ψ
   set A : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) with hAdef
   have hA := sign_row_comp_adjoint ha

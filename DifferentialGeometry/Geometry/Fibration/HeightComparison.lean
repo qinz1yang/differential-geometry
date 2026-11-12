@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
@@ -147,7 +148,7 @@ theorem EdgeFamily.collar_height
     · let Φs := @KleinerLottApprox.mapTargetIsometryAt X _ _
         ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
         _ _ _ _ _ Φ planeSwap (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
-      obtain ⟨φ', hφ'⟩ := exists_finOne_split Φs
+      obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Φs
       obtain ⟨φ'', hφ''⟩ := exists_kla_transport hmetq φ'
       refine ⟨φ'', fun z => ?_⟩
       rw [hφ'' z, hφ' z]

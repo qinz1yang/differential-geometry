@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
@@ -118,7 +119,7 @@ theorem slim_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
   have hrj := hρ j
   let Sj := L.slim.centre j hj
   let _ := Sj.instZ
-  obtain ⟨f', hf'⟩ := exists_finOne_split Sj.split
+  obtain ⟨f', hf'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Sj.split
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
@@ -619,7 +620,7 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   let Ai := P'.circleAdapted i hi
   let Sj := P'.slim.centre j hj
   let _ := Sj.instZ
-  obtain ⟨f, hf⟩ := exists_finOne_split Sj.split
+  obtain ⟨f, hf⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Sj.split
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
     hratio.2 (by rw [dist_comm]; exact hdist) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
     (β 2) hbη hβ2σ f Ai.split
