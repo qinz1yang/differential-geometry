@@ -5,6 +5,8 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeLipschitz
+public import DifferentialGeometry.Geometry.Metric.Family.UniformComparison
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -92,7 +94,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
     hV hVc (S.base.metric c) C₀
     (fun m t ht x hx => hcurv m t ⟨hdc.trans_le ht.1, ht.2⟩ x hx) hK₁ hK₁V
   choose C _hC0 hC using hbound
-  obtain ⟨B, hB, hmet⟩ := metricFamily_uniform_comparison_on_compact_carrier
+  obtain ⟨B, hB, hmet⟩ := DifferentialGeometry.Geometry.Metric.metricFamily_uniform_comparison_on_compact_carrier
     (fun t => S.base.metric t) hS.smoothMetric isCompact_Icc hcbslab (S.base.metric c) hK₁
   have hB2 : 1 ≤ B ^ 2 := by nlinarith
   have heq (t : ℝ) (ht : t ∈ Set.Ico c b) :
@@ -124,7 +126,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
       ∀ x ∈ K₂, metricDerivNorm (I := I) q (S.base.metric s) (S.base.metric t)
         (S.base.metric c) x ≤ L * |s - t| := by
     let KShi := ∑ r ∈ Finset.range (q + 1), A r
-    apply metric_time_lipschitz_of_local_bounds S hS hcbreg isOpen_interior hK₂ hK₂₁
+    apply DifferentialGeometry.PDE.RicciFlow.Estimates.metric_time_lipschitz_of_local_bounds S hS hcbreg isOpen_interior hK₂ hK₂₁
       (S.base.metric c) hB2 heq q C
       (fun r _ t ht x hx => hC r t ht x (interior_subset hx))
       (KShi := KShi) (Finset.sum_nonneg fun r _ => hA0 r) ?_ q le_rfl

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TerminalLocalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
+public import DifferentialGeometry.Geometry.Metric.Family.UniformComparison
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -72,7 +73,7 @@ theorem metric_covariant_bounds_of_local_curvature_bounds
     ∀ r : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Set.Ico a b, ∀ x ∈ K,
       metricCovDerivNorm (I := I) r (S.base.metric t) gRef x ≤ B := by
   classical
-  obtain ⟨L, hL, hmet⟩ := metricFamily_uniform_comparison_on_compact_carrier
+  obtain ⟨L, hL, hmet⟩ := DifferentialGeometry.Geometry.Metric.metricFamily_uniform_comparison_on_compact_carrier
     (fun t => S.base.metric t) hS.smoothMetric isCompact_Icc hslab gRef hUc
   have hL2 : 1 ≤ L ^ 2 := by nlinarith
   have heq (t : ℝ) (ht : t ∈ Set.Ico a b) :

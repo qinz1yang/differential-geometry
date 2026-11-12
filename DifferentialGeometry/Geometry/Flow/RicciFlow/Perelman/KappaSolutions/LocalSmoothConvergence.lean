@@ -48,7 +48,7 @@ theorem solution_chartGram_mapCInf_of_carrier_time_sequence {D : RealTimeInterva
       (fun n => chartGramOnE (I := I) (S.base.metric (τ n)) p i j)
       (chartGramOnE (I := I) (S.base.metric t) p i j) := by
   let : ProperSpace E := FiniteDimensional.proper ℝ E
-  apply mapCInfConvOnCompacts_of_locally
+  apply DifferentialGeometry.Analysis.mapCInfConvergenceOnCompacts_of_locally
   intro y hy
   obtain ⟨W, hW, hxW, _hWt, hconv⟩ := solution_chartGram_mapCInf_of_time_tendsto
     S hS hcarrier hregular ht p ((extChartAt I p).symm y) ((extChartAt I p).map_target hy)
@@ -76,7 +76,7 @@ theorem solution_chartGram_mapCInf_of_closedWindow_time_sequence {D : RealTimeIn
       (hregular ⟨hac.trans_le ht.1, htb⟩) p hK hKt r i j).seq_tendstoUniformlyOn τ hτt
   · subst t
     let : ProperSpace E := FiniteDimensional.proper ℝ E
-    apply mapCInfConvOnCompacts_of_locally
+    apply DifferentialGeometry.Analysis.mapCInfConvergenceOnCompacts_of_locally
     intro y hy
     obtain ⟨W, hW, hyW, hWt, htime⟩ := solution_chartGram_jets_tendsto_terminal_at_chart_point
       S hS (hac.trans hcb) hslab hregular p ((extChartAt I p).symm y)

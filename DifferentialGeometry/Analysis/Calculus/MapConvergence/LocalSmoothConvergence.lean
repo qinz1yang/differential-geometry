@@ -59,18 +59,18 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness
+
+namespace DifferentialGeometry.Analysis
 
 section Calculus
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem mapCInfConvOnCompacts_of_locally {U : Set E} {f : ℕ → E → F} {f₀ : E → F}
+theorem mapCInfConvergenceOnCompacts_of_locally {U : Set E} {f : ℕ → E → F} {f₀ : E → F}
     (hloc : ∀ x ∈ U, ∃ W : Set E, IsOpen W ∧ x ∈ W ∧ MapCInfConvergenceOnCompacts W f f₀) :
     MapCInfConvergenceOnCompacts U f f₀ := by
   classical
@@ -88,6 +88,10 @@ theorem mapCInfConvOnCompacts_of_locally {U : Set E} {f : ℕ → E → F} {f₀
   exact hN x n ((Finset.le_sup hxT).trans hn) r hr y (interior_subset hyL)
 
 end Calculus
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section Geometry
 

@@ -11727,6 +11727,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalMetricTimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalPullDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder
