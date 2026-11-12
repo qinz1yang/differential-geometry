@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCompact
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
+public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 
 @[expose] public section
 
@@ -56,13 +57,21 @@ theorem wallSide_mobInv_smul_nonneg (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1)
   have hD : 1 + conj p * Z ≠ 0 := one_add_conj_mul_ne_zero hp hZ1
   have hDs : 1 + conj p * ((s : ℂ) * Z) ≠ 0 := one_add_conj_mul_ne_zero hp hsZ
   have hzz : mobInv p Z = z := mobInv_mob_of_norm hp hz
-  have e0 := hpForm_mobInv α u hD
+  have e0' := DifferentialGeometry.Geometry.Hyperbolic.halfPlaneForm_mobInv
+    (α := α) (u := u) (p := p) (Z := Z) hD
+  have e0 : hpForm α u (mobInv p Z) * normSq (1 + conj p * Z) =
+      hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) Z := by
+    simpa [mobInv] using e0'
   rw [hzz, ← hw] at e0
   have hA : 0 ≤ hpForm α u p := by rw [← hw]; exact hpi
   have hnn : 0 ≤ hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) Z := by
     rw [← e0]
     exact mul_nonneg hzi (normSq_nonneg _)
-  have es := hpForm_mobInv α u hDs
+  have es' := DifferentialGeometry.Geometry.Hyperbolic.halfPlaneForm_mobInv
+    (α := α) (u := u) (p := p) (Z := (s : ℂ) * Z) hDs
+  have es : hpForm α u (mobInv p ((s : ℂ) * Z)) * normSq (1 + conj p * ((s : ℂ) * Z)) =
+      hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) ((s : ℂ) * Z) := by
+    simpa [mobInv] using es'
   rw [← hw] at es
   have hge := hpForm_smul_ge hnn hs0
   have hN : 0 < normSq (1 + conj p * ((s : ℂ) * Z)) := normSq_pos.2 hDs

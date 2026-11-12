@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 
 @[expose] public section
 
@@ -10,21 +11,14 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter Set Metric
+open DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-def discInv (a w : ℂ) : ℂ := (a - conj a * w) / (1 - w)
-
 theorem discInv_im (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
     (discInv a w).im = a.im * (1 - normSq w) / normSq (1 - w) := by
-  have h1 := one_sub_ne_of_norm_lt hw
-  have hn : normSq (1 - w) ≠ 0 := normSq_eq_zero.not.2 h1
-  rw [discInv, div_im]
-  simp only [sub_im, sub_re, mul_im, mul_re, conj_re, conj_im, one_re, one_im]
-  rw [normSq_apply, normSq_apply] at *
-  field_simp
-  ring
+  exact cayleyTransformInv_im a hw
 
 theorem discInv_im_pos {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) : 0 < (discInv a w).im := by
   rw [discInv_im a hw]
@@ -33,18 +27,6 @@ theorem discInv_im_pos {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) : 0 < (dis
   have h2 : 0 < normSq (1 - w) := normSq_pos.2 (one_sub_ne_of_norm_lt hw)
   apply div_pos _ h2
   nlinarith
-
-theorem coneDisc_discInv {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) :
-    coneDisc a (discInv a w) = w := by
-  have h1 := one_sub_ne_of_norm_lt hw
-  have h2 : a - conj a ≠ 0 := sub_conj_self_ne ha
-  unfold coneDisc discInv
-  have e1 : (a - conj a * w) / (1 - w) - a = w * (a - conj a) / (1 - w) := by
-    field_simp; ring
-  have e2 : (a - conj a * w) / (1 - w) - conj a = (a - conj a) / (1 - w) := by
-    field_simp; ring
-  rw [e1, e2]
-  field_simp
 
 theorem discInv_coneDisc {a ζ : ℂ} (ha : 0 < a.im) (hζ : 0 < ζ.im) :
     discInv a (coneDisc a ζ) = ζ := by
@@ -235,7 +217,7 @@ theorem coreInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (σ.coreInv w).im :=
 
 theorem coreMap_coreInv {w : ℂ} (hw : ‖w‖ < 1) : σ.coreMap (σ.coreInv w) = w := by
   rw [coreMap, coreInv, σ.fermiChart_chartInv (discInv_im_pos coreHyp_im_pos hw),
-    coneDisc_discInv coreHyp_im_pos hw]
+    cayleyTransform_circleMap coreHyp_im_pos hw]
 
 theorem coreInv_coreMap {z : ℂ} (hz : 0 < z.im) : σ.coreInv (σ.coreMap z) = z := by
   rw [coreMap, coreInv, discInv_coneDisc coreHyp_im_pos (σ.fermiChart_im_pos hz),

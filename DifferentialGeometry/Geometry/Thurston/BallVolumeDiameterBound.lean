@@ -69,8 +69,7 @@ open Bundle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem riemannianEDistOf_toReal_lt_of_ball_volume_aux
-    (g : SmoothRiemannianMetric I M) {r v : ℝ}
+theorem riemannianEDistOf_toReal_lt_of_ball_volume (g : SmoothRiemannianMetric I M) {r v : ℝ}
     (hr : 0 < r) (hv : 0 < v)
     (hball : ∀ z, ENNReal.ofReal v ≤
       riemannianVolumeMeasure I M g {w | riemannianEDistOf g z w < ENNReal.ofReal r})
@@ -105,12 +104,5 @@ private theorem riemannianEDistOf_toReal_lt_of_ball_volume_aux
     exact hball z
 
 end
-
-theorem riemannianEDistOf_toReal_lt_of_ball_volume (g : SmoothRiemannianMetric I M) {r v : ℝ}
-    (hr : 0 < r) (hv : 0 < v)
-    (hball : ∀ z, ENNReal.ofReal v ≤
-      riemannianVolumeMeasure I M g {w | riemannianEDistOf g z w < ENNReal.ofReal r})
-    (x y : M) : (riemannianEDistOf g x y).toReal < 2 * r * (surfaceArea g / v) := by
-  exact riemannianEDistOf_toReal_lt_of_ball_volume_aux g hr hv hball x y
 
 end DifferentialGeometry.Geometry

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
+public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 
 @[expose] public section
 
@@ -19,28 +20,6 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-def hpForm (α : ℝ) (u z : ℂ) : ℝ := α * (1 + normSq z) + (u * z).re
-
-theorem hpForm_mobInv (α : ℝ) (u : ℂ) {p Z : ℂ} (hD : 1 + conj p * Z ≠ 0) :
-    hpForm α u (mobInv p Z) * normSq (1 + conj p * Z) =
-      hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) Z := by
-  set D := 1 + conj p * Z with hDdef
-  have hz : mobInv p Z * D = Z + p := by
-    rw [mobInv, div_mul_cancel₀ _ hD]
-  have e1 : normSq (mobInv p Z) * normSq D = normSq (Z + p) := by
-    rw [← normSq_mul, hz]
-  have e2 : (u * mobInv p Z).re * normSq D = (u * (Z + p) * conj D).re := by
-    rw [← re_mul_ofReal, ← Complex.mul_conj, ← hz]
-    ring_nf
-  have e3 : hpForm α u (mobInv p Z) * normSq D =
-      α * (normSq D + normSq (Z + p)) + (u * (Z + p) * conj D).re := by
-    rw [hpForm, add_mul, ← e2, ← e1]
-    ring
-  rw [e3, hDdef, hpForm, hpForm]
-  simp only [normSq_apply, mul_re, mul_im, add_re, add_im, conj_re, conj_im, one_re, one_im,
-    pow_two, re_ofNat, im_ofNat, ofReal_re, ofReal_im]
-  ring
 
 theorem hpForm_smul_ge {A : ℝ} {u Z : ℂ} (h1 : 0 ≤ hpForm A u Z) {s : ℝ} (hs0 : 0 ≤ s) :
     A * (1 - s) * (1 - s * normSq Z) ≤ hpForm A u ((s : ℂ) * Z) := by
@@ -90,13 +69,21 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
   have hDs : 1 + conj p * ((s : ℂ) * Z) ≠ 0 := one_add_conj_mul_ne_zero hp hsZ
   have hzz : mobInv p Z = z := mobInv_mob (normSq_lt_one_of_norm_lt hp).ne
     (one_sub_conj_mul_ne_zero hp hz)
-  have e0 := hpForm_mobInv α u hD
+  have e0' := DifferentialGeometry.Geometry.Hyperbolic.halfPlaneForm_mobInv
+    (α := α) (u := u) (p := p) (Z := Z) hD
+  have e0 : hpForm α u (mobInv p Z) * normSq (1 + conj p * Z) =
+      hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) Z := by
+    simpa [mobInv] using e0'
   rw [hzz, ← hw] at e0
   have hA : 0 < hpForm α u p := by rw [← hw]; exact hpi
   have hnn : 0 ≤ hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) Z := by
     rw [← e0]
     exact mul_nonneg hzi (normSq_nonneg _)
-  have es := hpForm_mobInv α u hDs
+  have es' := DifferentialGeometry.Geometry.Hyperbolic.halfPlaneForm_mobInv
+    (α := α) (u := u) (p := p) (Z := (s : ℂ) * Z) hDs
+  have es : hpForm α u (mobInv p ((s : ℂ) * Z)) * normSq (1 + conj p * ((s : ℂ) * Z)) =
+      hpForm (hpForm α u p) (4 * α * conj p + u + conj u * conj p ^ 2) ((s : ℂ) * Z) := by
+    simpa [mobInv] using es'
   rw [← hw] at es
   have hge := hpForm_smul_ge hnn hs0
   have hN : 0 < normSq (1 + conj p * ((s : ℂ) * Z)) := normSq_pos.2 hDs

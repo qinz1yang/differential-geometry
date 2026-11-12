@@ -106,6 +106,8 @@ theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
       (∫ y, 4 * r ^ 2 * g.inner y (G y) (G y) + r ^ 2 * R y * w y ^ 2 -
         w y ^ 2 * Real.log (w y ^ 2) ∂riemannianVolumeMeasure I M g) ≤
         36 * D + b + Real.log (riemannianVolumeMeasure I M g (riemannianBallOf g x r)).toReal := by
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let : T3Space M := inferInstance
   let μ := riemannianVolumeMeasure I M g
   let : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure g
@@ -122,8 +124,14 @@ theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (half_pos hr)
     · exact measure_ne_top μ A
-  obtain ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad, hηzero⟩ :=
-    exists_entropy_cutoff g x hr
+  have hg : RiemannianMetricComplete g := RiemannianMetricComplete.of_compact g
+  obtain ⟨η, hηcont, hηrange, hηone, hηsupp, hηweak, hηgrad2, hηgrad⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_lipschitz_cutoff g hg x hr
+  have hηzero (y : M) (hy : y ∉ U) : gradFun g η y = 0 := by
+    have hz : η y = 0 := by
+      by_contra h
+      exact hy (hηsupp h)
+    exact gradFun_eq_zero_of_nonneg_of_eq_zero g (fun z => (hηrange z).1) hz
   have hη2 : MemLp η 2 μ := hηcont.memLp_of_hasCompactSupport (isClosed_tsupport _).isCompact
   have hηsq := hη2.integrable_sq
   let m : ℝ := ∫ y, η y ^ 2 ∂μ

@@ -18978,6 +18978,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Elementary
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.FixedPoint
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Nilpotent
 public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
+public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 public import DifferentialGeometry.Geometry.Hyperbolic.HomotopyIsometryLift
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballCusp
@@ -19316,6 +19317,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
 public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Geometry.LieDerivative.Tensor
 public import DifferentialGeometry.Geometry.LieGroup.Orthogonal
 public import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
