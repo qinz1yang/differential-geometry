@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothSmallBallBounds
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -19,7 +19,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 private theorem tendsto_one_of_eventual_real_bounds
@@ -65,19 +64,19 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 theorem tendsto_normalizedBallVolumeRatio_nhdsGT_zero
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g) (p : M) :
-    Tendsto (normalizedBallVolumeRatio g p) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+    Tendsto (DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
   apply tendsto_one_of_eventual_real_bounds
   intro ε hε hε1
   obtain ⟨ρ, hρ, hbounds⟩ := riemannianBallOf_volume_small_radius_bounds
     g hcomplete p hε hε1
   filter_upwards [Ioo_mem_nhdsGT hρ] with r hr
-  have hden0 : euclideanUnitBallVolume (Module.finrank ℝ E) *
+  have hden0 : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal (r ^ Module.finrank ℝ E) ≠ 0 :=
-    mul_ne_zero (euclideanUnitBallVolume_pos _).ne'
+    mul_ne_zero (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos _).ne'
       (ENNReal.ofReal_pos.mpr (pow_pos hr.1 _)).ne'
-  have hdent : euclideanUnitBallVolume (Module.finrank ℝ E) *
+  have hdent : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal (r ^ Module.finrank ℝ E) ≠ ⊤ :=
-    ENNReal.mul_ne_top (euclideanUnitBallVolume_ne_top _) ENNReal.ofReal_ne_top
+    ENNReal.mul_ne_top (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _) ENNReal.ofReal_ne_top
   obtain ⟨hlo, hhi⟩ := hbounds r hr.1 hr.2
   constructor
   · exact (ENNReal.le_div_iff_mul_le (Or.inl hden0) (Or.inl hdent)).mpr hlo
@@ -88,28 +87,28 @@ theorem tendsto_riemannianBallOf_volume_div_pow_nhdsGT_zero
     Tendsto (fun r : ℝ =>
       riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) /
         ENNReal.ofReal (r ^ Module.finrank ℝ E))
-      (𝓝[>] (0 : ℝ)) (𝓝 (euclideanUnitBallVolume (Module.finrank ℝ E))) := by
+      (𝓝[>] (0 : ℝ)) (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E))) := by
   have hlim := ENNReal.Tendsto.const_mul
-    (a := euclideanUnitBallVolume (Module.finrank ℝ E))
+    (a := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E))
     (tendsto_normalizedBallVolumeRatio_nhdsGT_zero g hcomplete p) (Or.inl one_ne_zero)
   rw [mul_one] at hlim
   apply hlim.congr'
   apply Eventually.of_forall
   intro r
-  unfold normalizedBallVolumeRatio
+  unfold DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio
   simpa only [mul_div_assoc] using
     (ENNReal.mul_div_mul_left
       (riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r))
       (ENNReal.ofReal (r ^ Module.finrank ℝ E))
-      (euclideanUnitBallVolume_pos _).ne' (euclideanUnitBallVolume_ne_top _))
+      (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos _).ne' (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _))
 
 theorem tendsto_riemannianBallOf_realVolume_div_pow_nhdsGT_zero
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g) (p : M) :
     Tendsto (fun r : ℝ =>
       (riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)).toReal /
         r ^ Module.finrank ℝ E)
-      (𝓝[>] (0 : ℝ)) (𝓝 (euclideanUnitBallVolume (Module.finrank ℝ E)).toReal) := by
-  have hlim := (ENNReal.tendsto_toReal (euclideanUnitBallVolume_ne_top _)).comp
+      (𝓝[>] (0 : ℝ)) (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E)).toReal) := by
+  have hlim := (ENNReal.tendsto_toReal (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _)).comp
     (tendsto_riemannianBallOf_volume_div_pow_nhdsGT_zero g hcomplete p)
   apply hlim.congr'
   filter_upwards [self_mem_nhdsWithin] with r hr
@@ -161,6 +160,6 @@ theorem continuousAt_riemannianBallOf_realVolume_div_pow
       riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) hvol).div
     (continuousAt_id.pow _) (pow_ne_zero _ hR.ne')
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

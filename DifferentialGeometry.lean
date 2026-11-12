@@ -6457,7 +6457,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitti
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductRegularity
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactorDistance
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameLinear
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameRegularity
@@ -9293,6 +9292,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterCo
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstScaleStrictAnti
+public import DifferentialGeometry.Geometry.Comparison.Volume.HalfEuclideanScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
 public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
@@ -9381,6 +9381,8 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigi
 public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentBallIntegral
 public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentRadialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallBounds
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
@@ -16010,7 +16012,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticCylinderNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticReducedVolumeCovering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticReducedVolumeStrictBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticScalarRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
@@ -16018,8 +16019,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerNormalizationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardComparisonTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardCylinderNecks
@@ -16375,8 +16374,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerSplittingFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderTimeChange
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmallBallEuclideanRatio
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothSmallBallBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckNoncollapse

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
 
@@ -14,11 +14,10 @@ noncomputable section
 open Metric Set Bundle Manifold Filter MeasureTheory
 open scoped ENNReal Manifold _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open CanonicalNeighborhood
 open scoped ContDiff
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -296,12 +295,12 @@ private theorem smoothExistsEuclidRatio
 
 private theorem model_unitBall_volume_eq :
     (volume : Measure E) (Metric.ball (0 : E) 1) =
-      euclideanUnitBallVolume (Module.finrank ℝ E) := by
+      DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) := by
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   let : Nonempty (Fin (Module.finrank ℝ E)) :=
     Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
-  simp only [euclideanUnitBallVolume, InnerProductSpace.volume_ball,
+  simp only [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume, InnerProductSpace.volume_ball,
     finrank_euclideanSpace, Fintype.card_fin]
 
 variable [ConnectedSpace M]
@@ -313,12 +312,12 @@ theorem riemannianBallOf_volume_small_radius_bounds
     (p : M) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ →
       ENNReal.ofReal (1 - ε) *
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
             ENNReal.ofReal (r ^ Module.finrank ℝ E)) ≤
         riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) ∧
       riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) ≤
         ENNReal.ofReal (1 + ε) *
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
             ENNReal.ofReal (r ^ Module.finrank ℝ E)) := by
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -347,6 +346,6 @@ theorem riemannianBallOf_volume_small_radius_bounds
   intro r hr hrρ
   simpa only [hvolume, model_unitBall_volume_eq, mul_comm] using hbounds hr hrρ
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end
