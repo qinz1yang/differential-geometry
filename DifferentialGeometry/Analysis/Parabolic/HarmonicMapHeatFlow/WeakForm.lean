@@ -159,6 +159,7 @@ noncomputable def harmonicMapFlowFlux
   covGrad (I := I) (M := M) q 0 1 S + harmonicMapFlowDiff (I := I) (M := M) q h S
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem harmonicMapFlowFlux_apply
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1)
     (x : M) (m : Fin 2 → E) :
@@ -230,6 +231,7 @@ private theorem harmonicMapFlowSlot_self_app
     Function.update_eq_self]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem harmonicMapFlowFlux_eq_operatorFieldApply
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     harmonicMapFlowFlux (I := I) (M := M) q h S =
@@ -455,6 +457,7 @@ theorem harmonicMapFlowWeak_smul_left
     MeasureTheory.integral_const_mul]
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem harmonicMapFlowDiff_pair_symm
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) (x : M) :
     tensorInnerPointwise (I := I) (M := M) q 0 2 x
@@ -521,6 +524,7 @@ theorem harmonicMapFlowWeak_smul_right
   rw [harmonicMapFlowWeak_symm, harmonicMapFlowWeak_smul_left, harmonicMapFlowWeak_symm q h T S]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem harmonicMapFlowWeakForm_eq
     (q h : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) :
     harmonicMapFlowWeakForm (I := I) (M := M) q h S T =
@@ -589,6 +593,7 @@ private lemma hmf_integral_le
       rw [MeasureTheory.integral_smul_measure, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem harmonicMapFlowDiff_self_le
     (q h : SmoothRiemannianMetric I M)
     (k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -619,6 +624,7 @@ private theorem harmonicMapFlowDiff_self_le
       ((covGrad (I := I) (M := M) q 0 1 S).toSection x))
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem harmonicMapFlowNegDiff_self_le
     (q h : SmoothRiemannianMetric I M)
     (k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)

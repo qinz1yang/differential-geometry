@@ -914,6 +914,7 @@ def deTurckLieTopOrderPairingAdjoint (g : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem deTurckLieTopOrderPairing_apply
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
@@ -1024,6 +1025,7 @@ def riemannTopOrderPairingFamilyAdjoint (g : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem riemannTopOrderPairingFamily_apply
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
@@ -1098,6 +1100,7 @@ theorem ricciDeTurckTopOrderPairingCoefficient_apply
     deTurckLieTopOrderPairing_apply (I := I) (M := M) g T hdelta hdeltaZ q epsilon s]
 
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderPairing_inner
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}

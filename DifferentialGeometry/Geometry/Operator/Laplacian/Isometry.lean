@@ -18,6 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
+omit [BoundarylessManifold I M] in
 theorem laplacian_eq_zero_of_isometry_antisymmetry
     (g : SmoothRiemannianMetric I M) (Phi : M ≃ₘ⟮I, I⟯ M)
     (hmetric : Diffeomorph.pullbackMetricCross g Phi = g)

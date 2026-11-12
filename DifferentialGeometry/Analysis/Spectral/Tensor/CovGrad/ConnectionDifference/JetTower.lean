@@ -438,6 +438,7 @@ def ccTensor02SymmCovGrad3 (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTens
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 @[simp] lemma ccTensor02SymmCovGrad3_def (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) :
     ccTensor02SymmCovGrad3 (I := I) (M := M) g₀ T =
       covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T) := rfl
@@ -1426,6 +1427,7 @@ private lemma clm_sub_add_cancel {V : Type*} [NormedAddCommGroup V] [NormedSpace
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma cotangentToCLM_tensorCovDerivAt_sharpFlatEndoCc_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SSpace 1 I x) (v0 w : TangentSpace I x) :

@@ -252,6 +252,7 @@ def ricTraceSection (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTens
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma ricTraceSection_toSection (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) (x : M) :
     (ricTraceSection (I := I) (M := M) g s S).toSection x =
@@ -264,6 +265,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
       (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S) x]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem exists_ricTraceSection_fiberNormSq_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ s, 0 ≤ C s) ∧

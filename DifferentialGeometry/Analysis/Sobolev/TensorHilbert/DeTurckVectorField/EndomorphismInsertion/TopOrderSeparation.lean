@@ -732,6 +732,7 @@ private lemma wOmega_mul_bound {α u β v c : ℝ}
   simpa only [mul_add, mul_assoc] using mul_le_mul_of_nonneg_left hu hα
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem wOmega_integrated_fiber_bound
     (g₀ : SmoothRiemannianMetric I M)
     (U : SmoothCcTensor g₀ 0 1) (V : SmoothCcTensor g₀ 0 3)

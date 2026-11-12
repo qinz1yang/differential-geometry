@@ -60,6 +60,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem norm_iterCovGrad_comp_three
     (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 2) :

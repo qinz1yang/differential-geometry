@@ -1674,6 +1674,7 @@ private lemma lieCorrectionZero_committed_value (hδ_lt : δ < 1)
     exact lieCorrectionZero_iteratedCovGradZero_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i p
   rw [hW1, hW2]
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma lieCorrectionZero_phi0b_value_split (_hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (_hδ'_lt : δ' < 1)

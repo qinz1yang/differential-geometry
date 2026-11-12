@@ -160,6 +160,7 @@ lemma covDerivAlongVFSectionRS_lowered_eq
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma toModel_liftedTensorSection_covDerivAlongVFSectionRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
@@ -252,6 +253,7 @@ lemma inner_dirichletVFMixed
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma dirichletFormRS_chartBasis_component_contMDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (α : M)
     (j : Fin (Module.finrank ℝ E)) :

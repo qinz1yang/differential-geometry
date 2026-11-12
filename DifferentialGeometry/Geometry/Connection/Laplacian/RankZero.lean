@@ -160,6 +160,7 @@ private theorem orthoBasis_apply
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (A : Tensor0SField ∞ s (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M))

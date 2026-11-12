@@ -82,6 +82,7 @@ private lemma chartInvGramMatrix_entry_contMDiffOn_source
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : M) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (deTurckChartLocal (I := I) g g' α x))

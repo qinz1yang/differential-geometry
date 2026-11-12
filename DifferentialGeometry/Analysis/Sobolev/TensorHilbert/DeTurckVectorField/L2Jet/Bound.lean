@@ -389,6 +389,7 @@ private theorem raisedKoszul_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothRie
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma window_grid_le (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (n : ℕ) {Λw : ℝ}
     (hwin : ∀ j : ℕ, j ≤ n → ∀ x : M,

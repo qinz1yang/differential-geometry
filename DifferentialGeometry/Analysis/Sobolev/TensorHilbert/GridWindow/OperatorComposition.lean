@@ -42,6 +42,7 @@ def covariantJetFiberNormSqGrid (g₀ : SmoothRiemannianMetric I M) {rb sb : ℕ
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 lemma covariantJetFiberNormSqGrid_nonneg (g₀ : SmoothRiemannianMetric I M) {rb sb : ℕ}
     (P : SmoothCcTensor g₀ rb sb)
     (x : M) (j : ℕ) : 0 ≤ covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x j :=

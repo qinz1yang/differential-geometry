@@ -487,6 +487,7 @@ private theorem ricciGoodMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} 
     (hasMarkedGridWindow_add (I := I) (M := M) g₀ P hLow happ)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M] in
+omit [I.Boundaryless] in
 private lemma covariantJetNormSq_le_of_perOrder_bound (g : SmoothRiemannianMetric I M) {r c : ℕ}
     (X : SmoothCcTensor g r c) (i : ℕ) (A B : ℕ → ℝ) {u v : ℝ}
     (hstep : ∀ q ∈ Finset.range (i + 1),

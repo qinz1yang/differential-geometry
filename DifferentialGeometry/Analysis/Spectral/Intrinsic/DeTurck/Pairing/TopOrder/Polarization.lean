@@ -550,6 +550,7 @@ def ricciDeTurckTopOrderBilinearPairingCoefficient (g : SmoothRiemannianMetric I
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderBilinearPairingCoefficient_eq_coefficientForJet (g : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2) {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -637,6 +638,7 @@ def ricciDeTurckTopOrderBilinearPairingAdjoint (g : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderBilinearPairing_pointwise
     (g : SmoothRiemannianMetric I M) (T P U V : SmoothCcTensor g 0 2)
     {delta : Real}
@@ -684,6 +686,7 @@ theorem ricciDeTurckTopOrderBilinearPairing_pointwise
   simp_rw [topOrderBilinearPairing_pointwise (I := I) (M := M) g]
 
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciDeTurckTopOrderBilinearPairing_inner
     (g : SmoothRiemannianMetric I M) (T P U V : SmoothCcTensor g 0 2)
     {delta : Real}

@@ -340,6 +340,7 @@ private lemma chartTensor0SCovariantDerivative_partialEval_parallel_apply
     rw [h_slot_sum]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : Π b' : M, TensorRSSpace r s I b')

@@ -161,6 +161,7 @@ theorem swap_deTurckRHSTerm (g₀ g_bg : SmoothRiemannianMetric I M)
     (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x (v 1) (v 0)
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem smoothRem_eq_term_sub (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :

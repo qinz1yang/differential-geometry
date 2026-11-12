@@ -218,6 +218,7 @@ noncomputable def pureRGenuineDiffOp
           (pureRGenuineDiffOp g p (r + 1) (covGrad (I := I) (M := M) g 0 r W))
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem covGrad_pureRGenuineDiffOp_eq
     (g : SmoothRiemannianMetric I M) (p r : ℕ) (W : SmoothCcTensor g 0 r) :
     covGrad (I := I) (M := M) g 0 (r + p) (pureRGenuineDiffOp (I := I) (M := M) g p r W) =
@@ -280,6 +281,7 @@ private lemma pureRGenuineEndoFib_local
   rw [hx]
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem pureRGenuineDiffOp_isOrderZeroCurvFactor (g : SmoothRiemannianMetric I M) :
     IsPointwiseLinearLocalOperator (I := I) (M := M) g
       (pureRGenuineDiffOp (I := I) (M := M) g) where

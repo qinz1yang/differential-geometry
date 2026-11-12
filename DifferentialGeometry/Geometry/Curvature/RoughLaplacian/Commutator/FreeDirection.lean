@@ -46,6 +46,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma covGrad_rawConnLap_unit_eval_curry
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -76,6 +77,7 @@ lemma rawConnLapSection_eq_frame_trace_secondCovDeriv_section
     (fun y : M => T₀.toSection y) x
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma frame_trace_third_eq_swap_unit
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :

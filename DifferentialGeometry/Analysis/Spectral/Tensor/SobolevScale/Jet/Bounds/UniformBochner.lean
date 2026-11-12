@@ -682,6 +682,7 @@ private theorem rawIter_lap_reindex
       rawTensorConnLapIter_succ (I := I) g₀ 0 s (n + 1) S]
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private theorem lap_shift_le
     (g₀ : SmoothRiemannianMetric I M) (s m n : ℕ) (hmn : m + 1 ≤ n)
     (S : SmoothCcTensor g₀ 0 s) :

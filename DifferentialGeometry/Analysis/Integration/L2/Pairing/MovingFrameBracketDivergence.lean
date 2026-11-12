@@ -50,6 +50,7 @@ theorem tensorL2Inner_eq_zero_of_pointwise_inner_eq_divergence
     (HasCompactSupport.of_compactSpace _)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Inner_movingFrameRemainder_eq_zero_of_bracketFreePairing
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Gcurv GcurvDeriv : SmoothCcTensor g 0 (s + 1))

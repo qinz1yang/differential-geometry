@@ -165,6 +165,7 @@ omit [I.Boundaryless] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma loweredCovDerivAlongVFraw_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -193,6 +194,7 @@ def loweredCovDerivAlongVF
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma loweredCovDerivAlongVF_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -211,6 +213,7 @@ lemma tensorInnerScalar_contMDiff
     (I := I) (M := M) g r s W S
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem integral_tensorInner_covDeriv_combined_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -233,6 +236,7 @@ theorem integral_tensorInner_covDeriv_combined_eq_zero
     (tensorInnerScalar_contMDiff (I := I) (M := M) g r s W S)
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem integral_tensorInner_covDeriv_split_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)

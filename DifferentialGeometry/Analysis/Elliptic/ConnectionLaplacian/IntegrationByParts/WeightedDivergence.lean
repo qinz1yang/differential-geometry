@@ -32,6 +32,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
+omit [BoundarylessManifold I M] in
 private theorem covariant_derivative_lift_unit (g : SmoothRiemannianMetric I M)
     {s : ℕ} (T : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)
     (x : M) (v : TangentSpace I x) (slots : Fin s → TangentSpace I x) :

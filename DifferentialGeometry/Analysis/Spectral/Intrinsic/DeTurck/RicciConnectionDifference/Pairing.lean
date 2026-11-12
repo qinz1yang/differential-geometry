@@ -510,6 +510,7 @@ theorem ricciPart_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceCovariantDerivativeTensor_unitModel (g gm : SmoothRiemannianMetric I M)
     (x : M) (v : Fin 4 → E) :
     unitModel (I := I) (M := M) g 4
@@ -1355,6 +1356,7 @@ theorem ricciCovariantDerivativeConnectionDifference_reduced_expansion (g gm : S
   ring
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma ricMove2 (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2)
     (hWsymm : ∀ (x : M) (u v : TangentSpace I x),
@@ -1425,6 +1427,7 @@ private lemma ricMove2 (g gm : SmoothRiemannianMetric I M)
       rw [hw]
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma ricMove4 (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2)
     (hWsymm : ∀ (x : M) (u v : TangentSpace I x),

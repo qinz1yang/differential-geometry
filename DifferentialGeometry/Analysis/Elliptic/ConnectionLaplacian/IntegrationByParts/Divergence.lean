@@ -280,6 +280,7 @@ lemma covDivergenceFixedFrame_eq_sum_section
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceFixedFrame_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     (B : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -373,6 +374,7 @@ lemma covDivergenceRaw_eq_fixedFrame_on_neighborhood
   rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem covDivergenceRaw_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E)) ∞
@@ -427,6 +429,7 @@ lemma covDivergenceRaw_eq_zero_off_tsupport
   exact ContinuousLinearMap.map_zero _
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceRaw_toModel_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) :
     HasCompactSupport
@@ -815,6 +818,7 @@ private lemma tensor0SAsRS_add (s : ℕ) (x : M) (C D : Tensor0SSpace s I x) :
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma contract_covariant_leibniz
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     {W X : Π b:M, TangentSpace I b}

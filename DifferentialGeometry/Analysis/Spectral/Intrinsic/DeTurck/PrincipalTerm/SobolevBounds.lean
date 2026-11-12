@@ -561,6 +561,7 @@ lemma term_l2_le (g₀ g₁ : SmoothRiemannianMetric I M)
   exact hsq1
 
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma term_covGrad_slotExtend_l2_le (g₀ g₁ : SmoothRiemannianMetric I M)
     {κ : ℝ} (hκ_nn : 0 ≤ κ)
     (hC : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x

@@ -161,6 +161,7 @@ theorem trace_riemannianFiberNormSq_le
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem jetL2_of_riemannianFiberNormSq
     (g : SmoothRiemannianMetric I M) (A : SmoothCcTensor g 4 2)
     (B : SmoothCcTensor g 2 2) (C : ℝ) (i : ℕ)

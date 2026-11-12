@@ -174,6 +174,7 @@ private noncomputable def chartFrameTraceΓ_Coeff_0
       (chartFrameTraceΓCorrection_eq_T₀_linear
         (I := I) (M := M) g r s α Idx Jdx)) I' J'
 
+omit [BoundarylessManifold I M] in
 private lemma chartFrameTraceΓ_Coeff_1_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -189,6 +190,7 @@ private lemma chartFrameTraceΓ_Coeff_1_contDiffOn
         (chartFrameTraceΓCorrection_eq_T₀_linear
           (I := I) (M := M) g r s α Idx Jdx))).1 I' J' m
 
+omit [BoundarylessManifold I M] in
 private lemma chartFrameTraceΓ_Coeff_0_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -203,6 +205,7 @@ private lemma chartFrameTraceΓ_Coeff_0_contDiffOn
         (chartFrameTraceΓCorrection_eq_T₀_linear
           (I := I) (M := M) g r s α Idx Jdx))).2.1 I' J'
 
+omit [BoundarylessManifold I M] in
 private lemma chartFrameTraceΓCorrection_pointwise
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

@@ -433,6 +433,7 @@ def lowJetGrid (g : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem grid_h1_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
     (K C : ℕ → ℝ)
@@ -535,6 +536,7 @@ theorem h1_of_grid
 
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem grid_h2_low
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
     (K C : ℕ → ℝ)
@@ -637,6 +639,7 @@ theorem h2_of_grid_low
 
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem grid_h2_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
     (K C : ℕ → ℝ)

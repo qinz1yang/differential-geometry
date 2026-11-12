@@ -462,6 +462,7 @@ lemma separableFormAt_succ_cons_apply
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma toModel_covDeriv_metricFormSection (g : SmoothRiemannianMetric I M) :
     ∀ (r : ℕ) (Y : Fin r → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
       (x : M) (v : TangentSpace I x),

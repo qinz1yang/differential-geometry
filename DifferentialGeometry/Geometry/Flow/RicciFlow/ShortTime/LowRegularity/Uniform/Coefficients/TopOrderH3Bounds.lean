@@ -1467,6 +1467,7 @@ theorem lie_second_order_expansion_h3_uniform
     _ = (Real.sqrt Ksum * N) ^ 2 := by rw [mul_pow, Real.sq_sqrt hKsum]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceDerivativeMetricWeight_h3_of_metricComparison
     (g : SmoothRiemannianMetric I M)
     (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -1749,6 +1750,7 @@ theorem ricciConnectionDifferenceDerivativeTransposedCoefficient_h3_of_metricWei
       _ = (4 * Km) * N ^ 2 := by ring
 
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceTopOrderCoefficient_h3_of_transposed_and_principal
     (g : SmoothRiemannianMetric I M)
     (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)

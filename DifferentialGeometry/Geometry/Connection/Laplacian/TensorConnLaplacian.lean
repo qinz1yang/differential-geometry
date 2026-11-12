@@ -423,6 +423,7 @@ omit [BoundarylessManifold I M] in
       rawTensorConnLap (I := I) g r s (fun z : M => T.toSection z) x := rfl
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem tensorConnLaplacian_of_contMDiff_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T T' : SmoothCcTensor g r s)
@@ -468,6 +469,7 @@ theorem tensorConnLaplacian_of_contMDiff_add
       (smoothOrthoFrame_smooth (I := I) g y i) y
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem tensorConnLaplacian_of_contMDiff_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (T : SmoothCcTensor g r s)
@@ -757,6 +759,7 @@ private lemma rawTensorConnLap_fixedFrame_secondSummand_contMDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_fixedFrame_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -869,6 +872,7 @@ private lemma covApply_covRS_X_T_mdiff_at
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_psi_tensorialAt_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)

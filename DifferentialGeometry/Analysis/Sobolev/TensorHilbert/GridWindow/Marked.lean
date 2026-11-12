@@ -174,6 +174,7 @@ theorem hasMarkedGridWindow_of_pointwise_bound (g₀ : SmoothRiemannianMetric I 
 omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c : ℕ} (X : SmoothCcTensor g₀ r c) {K : ℕ → ℝ}
     (hX : ∀ (i : ℕ) (x : M),
@@ -312,6 +313,7 @@ theorem hasMarkedGridWindow_mono (g₀ : SmoothRiemannianMetric I M) (P : Smooth
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem hasMarkedGridWindow_congr (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X Y : SmoothCcTensor g₀ r c} {K : ℕ → ℝ} (hXY : Y = X)
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :
@@ -737,6 +739,7 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private lemma contGB (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (j : ℕ) : Continuous (fun x : M => covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x j) := by
   have hc : Continuous (fun x : M =>

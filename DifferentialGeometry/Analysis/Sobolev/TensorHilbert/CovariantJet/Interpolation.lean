@@ -161,6 +161,7 @@ theorem ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_le_sq_sum_norm
     (g : SmoothRiemannianMetric I M) {s : ℕ} (n : ℕ)
     (S : SmoothCcTensor g 0 s) :
@@ -172,6 +173,7 @@ theorem covariantJetNormSq_le_sq_sum_norm
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem sq_sum_norm_le_mul_covariantJetNormSq
     (g : SmoothRiemannianMetric I M) {s : ℕ} (n : ℕ)
     (S : SmoothCcTensor g 0 s) :

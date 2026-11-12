@@ -51,6 +51,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_toSection_eq_sub
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x =
@@ -63,6 +64,7 @@ theorem covGradRoughLapCurv_toSection_eq_sub
   rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (rawTensorConnLapSmooth (I := I) g 0 3
@@ -94,6 +96,7 @@ theorem secondCovDeriv_gradTensor_antisymm_eq_riemannOp
 end DifferentialIdentities
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem riemannOp_gradTensor_offDiag_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     ∃ Cx : ℝ, 0 ≤ Cx ∧

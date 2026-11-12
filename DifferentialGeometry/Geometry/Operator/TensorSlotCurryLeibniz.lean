@@ -205,6 +205,7 @@ theorem tensor0S_curry_covApply_slot0_leibniz_fib
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem tensor0S_curry_covApply_slot0_leibniz
     (g : SmoothRiemannianMetric I M) (s : ℕ) (Z : SmoothCcTensor g 0 (s + 1))
     {V X : Π b : M, TangentSpace I b}

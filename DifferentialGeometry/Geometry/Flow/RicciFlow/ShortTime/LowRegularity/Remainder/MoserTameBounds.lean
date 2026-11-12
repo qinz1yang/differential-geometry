@@ -198,6 +198,7 @@ private theorem norm_sq_le_of_riemannianFiberNormSq_le
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le
     (g : SmoothRiemannianMetric I M) {a b a' b' : ℕ}
     (X : SmoothCcTensor g a b) (Y : SmoothCcTensor g a' b') {K : ℝ}

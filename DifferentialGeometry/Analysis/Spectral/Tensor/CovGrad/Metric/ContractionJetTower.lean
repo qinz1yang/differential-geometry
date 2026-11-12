@@ -43,6 +43,7 @@ def fixedCoeffTowerOp (g : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem fixedCoeffTower_covGrad_op (g : SmoothRiemannianMetric I M)
     (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0))
     (p r : ℕ) (W : SmoothCcTensor g 0 r) :
@@ -61,6 +62,7 @@ theorem fixedCoeffTower_covGrad_op (g : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem fixedCoeffTower_base_operatorFieldApply (g : SmoothRiemannianMetric I M)
     (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0))
     (r : ℕ) (W : SmoothCcTensor g 0 r) :

@@ -1605,6 +1605,7 @@ private lemma rawConnLapSumIntegrals_eq_integral_sum
           ENNReal.ofReal_sum_of_nonneg (fun bIdx _ => mul_nonneg hρ_nn (sq_nonneg _))]
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma rawConnLap_pointwise_integrand_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (T : Integral.L2.SmoothCcTensor g r s)
     (α : M) (B : ℝ) (hB_nn : 0 ≤ B)
@@ -2010,6 +2011,7 @@ open DifferentialGeometry.Tensor0SBundle
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma rawConnLap_smooth_witness (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (T : Integral.L2.SmoothCcTensor g r s) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞

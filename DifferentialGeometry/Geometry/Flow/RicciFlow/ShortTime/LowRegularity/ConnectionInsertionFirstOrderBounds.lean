@@ -111,6 +111,7 @@ private theorem jet_sub
     _ ≤ 2 * (a ^ 2 + b ^ 2) := by gcongr
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem grid_h1_low
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
     (K C : ℕ → ℝ)

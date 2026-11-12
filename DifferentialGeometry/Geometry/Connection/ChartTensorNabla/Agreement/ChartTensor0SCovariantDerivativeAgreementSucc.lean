@@ -439,6 +439,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem chartTensor0SCovariantDerivative_eq_abstract_succ
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M)
     (T :

@@ -586,6 +586,7 @@ def NormalFormRS (g : SmoothRiemannianMetric I M) (r : ℕ)
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 lemma normalFormRS_zero_iff (g : SmoothRiemannianMetric I M)
     (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
     (p r : ℕ) :
@@ -606,6 +607,7 @@ lemma normalFormRS_zero_iff (g : SmoothRiemannianMetric I M)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGrad_normalFormRS_sum (g : SmoothRiemannianMetric I M) (r p rr : ℕ)
     (Ψ : (k : ℕ) → SmoothCcTensor g (rr + k) (rr + p)) (W : SmoothCcTensor g r rr) :
     covGrad (I := I) (M := M) g r (rr + p)
@@ -749,6 +751,7 @@ theorem normalFormRS_succ (g : SmoothRiemannianMetric I M) (r : ℕ)
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem normalForm_zeroRS (g : SmoothRiemannianMetric I M) (r : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
     (rr : ℕ) (Φ₀ : SmoothCcTensor g (rr + 0) (rr + 0))
@@ -884,6 +887,7 @@ abbrev IsOperatorNormalForm (g : SmoothRiemannianMetric I M) (r : ℕ)
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem exists_jet_bound_of_isOperatorNormalForm (g : SmoothRiemannianMetric I M) (r : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
     (p rr : ℕ) (hNF : IsOperatorNormalForm (I := I) (M := M) g r op p rr) :

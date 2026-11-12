@@ -75,6 +75,7 @@ lemma metricJetComparisonConstant_nonneg {Λ P : ℝ} (hP : 0 ≤ P) (n m : ℕ)
   mul_nonneg (Real.sqrt_nonneg _) hP
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem metric_iteratedCovGrad_norm_le_sum
     (g g₀ : SmoothRiemannianMetric I M) {Λ P : ℝ}
     (hEq : CheegerGromovCompactness.MetricUniformEquivalentOn (I := I) Set.univ g g₀ Λ)

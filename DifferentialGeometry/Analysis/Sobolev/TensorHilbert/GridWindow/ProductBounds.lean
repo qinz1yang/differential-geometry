@@ -189,6 +189,7 @@ private lemma gridIntGrad_high_tail (Λ₁ Rtop K : ℝ)
   nlinarith only [mul_le_mul_of_nonneg_right hKmax hpos]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private lemma gridIntGrad_low
     (g₀ : SmoothRiemannianMetric I M)
     (K2 : ℕ → ℝ)

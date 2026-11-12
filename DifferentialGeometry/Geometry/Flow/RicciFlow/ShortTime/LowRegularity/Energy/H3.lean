@@ -116,6 +116,7 @@ theorem galerkinRepresentation_lowOrder_iteratedCovGrad_sum_le (g₀ : SmoothRie
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) (m : ℕ)
     (T : SmoothCcTensor g 0 2) :
     Real.sqrt (∑ j ∈ Finset.range m,

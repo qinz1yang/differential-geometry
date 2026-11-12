@@ -57,6 +57,7 @@ noncomputable def unitGradAbstractRoughLap
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma unitGradAbstractRoughLap_def
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     unitGradAbstractRoughLap (I := I) (M := M) g T₀ x =

@@ -1036,6 +1036,7 @@ private theorem orthoFrame_skew_correction_cancel (g₀ : SmoothRiemannianMetric
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem orthoFrame_corrections_sum_eq_zero (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
     (v : TangentSpace I x) (W : Tensor0SBundle.Tensor0SSpace (p + 2) I x) :
     (∑ i : Fin (Module.finrank ℝ E),

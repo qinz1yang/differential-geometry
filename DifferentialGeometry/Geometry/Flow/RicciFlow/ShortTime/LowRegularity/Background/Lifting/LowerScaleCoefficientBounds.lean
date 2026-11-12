@@ -85,6 +85,7 @@ private theorem h2Jet_smul
     norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem lowJetSq_nonneg
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (W : SmoothCcTensor g r s) :
@@ -200,6 +201,7 @@ private theorem h2Jet_sum4
       ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem topNorm_le
     (g : SmoothRiemannianMetric I M) {P : SmoothCcTensor g 0 2} {A : ℝ}
     (hA : 0 ≤ A)
@@ -1198,6 +1200,7 @@ theorem exists_lowOrderPathIntegral_backgroundDifference_covariantJetNormSq_two_
   exact hfam T hδ_le hδ_nonneg hδ hδZ A hA hT s hs
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem fixedBackground_h2
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ B : ℝ, 0 ≤ B ∧

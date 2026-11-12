@@ -103,6 +103,7 @@ theorem tensorH1Inner_add_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem tensorH1Inner_smul_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (S T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s (c • S) T =

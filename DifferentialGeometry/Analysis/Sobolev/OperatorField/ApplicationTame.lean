@@ -63,6 +63,7 @@ private theorem grad_iteratedCovGrad2_norm
     norm_nonneg (iteratedCovGrad (I := I) g 0 s 3 U)]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem grad_of_grid_aux
     (g : SmoothRiemannianMetric I M) (s c : ℕ) (Cg : ℝ) (hCg : 0 ≤ Cg)
     (Φ : SmoothCcTensor g (s + 2) c) (V : SmoothCcTensor g 0 (s + 1))

@@ -259,6 +259,7 @@ private lemma sharp_second_eq
         (map_sub (inverseMetricSharpFib (I := I) g x) _ _).symm
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem mixed01_connLap
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 1) (x : M) :
     cotangentToCLM (I := I)
@@ -293,6 +294,7 @@ theorem mixed01_connLap
   exact h
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem sharp_connLap
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 1) (x : M) :
     connLaplacianVector (I := I) g

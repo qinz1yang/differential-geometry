@@ -539,6 +539,7 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem aa_pair_point
     (g : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) (F : SmoothCcTensor g 2 2)

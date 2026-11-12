@@ -54,6 +54,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma jetEnvelope_covGrad_one_le (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (x : M) (B : ℝ)
     (henv : (∑ j ∈ Finset.range 3,
@@ -413,6 +414,7 @@ theorem correctionFieldTameJetBound_nonneg (g₀ : SmoothRiemannianMetric I M)
   next => exact le_refl 0
 
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     {R : ℝ}

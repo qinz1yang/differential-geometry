@@ -580,6 +580,7 @@ lemma tensorCovDerivPointwiseInner_eq_frameGram_sum
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) (b : M)

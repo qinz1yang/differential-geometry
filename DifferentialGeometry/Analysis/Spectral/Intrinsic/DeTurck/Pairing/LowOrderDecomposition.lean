@@ -137,6 +137,7 @@ theorem principalCoefficientAction_decomposition
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem edgeLower_add
     (g : SmoothRiemannianMetric I M)
     (C0 D0 : SmoothCcTensor g 2 2) (C1 D1 : SmoothCcTensor g 3 2)
@@ -251,6 +252,7 @@ theorem ricciDeTurckRhsSlope_decomposition
   rw [hsmooth]
 
 omit [NeZero (Module.finrank Real E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem firstOrderCoefficientAction_pairing_bound
     (g : SmoothRiemannianMetric I M)
     (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2)

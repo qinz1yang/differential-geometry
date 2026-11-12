@@ -28,6 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_zero_of_eventually_zero_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)

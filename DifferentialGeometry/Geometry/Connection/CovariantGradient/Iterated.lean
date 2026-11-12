@@ -41,6 +41,7 @@ noncomputable def iteratedCovGrad
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma iteratedCovGrad_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     iteratedCovGrad g r s 0 T = T := rfl
@@ -48,6 +49,7 @@ omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma iteratedCovGrad_succ
     (g : SmoothRiemannianMetric I M) (r s j : ℕ) (T : SmoothCcTensor g r s) :
     iteratedCovGrad g r s (j + 1) T =

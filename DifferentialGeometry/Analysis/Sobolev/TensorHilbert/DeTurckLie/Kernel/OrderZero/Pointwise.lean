@@ -572,6 +572,7 @@ private theorem tensorRSRiemannianNorm_nonneg
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem firstCovGrad_fiberNorm_le_pointwiseC2Sum
     (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (x : M) {B : ℝ}

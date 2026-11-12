@@ -43,6 +43,7 @@ theorem abstractHessian_eq_inner_cov_gradientFun_of_contMDiffAt_two
   rw [hflat] at hdual
   exact hdual
 
+omit [I.Boundaryless] [T2Space M] in
 theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}

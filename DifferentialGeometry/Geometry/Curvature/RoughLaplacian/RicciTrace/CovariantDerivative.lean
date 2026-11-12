@@ -313,6 +313,7 @@ def nablaRicTraceSection (g : SmoothRiemannianMetric I M)
     (nablaRicSlotOpField (I := I) (M := M) g X s) (covGrad (I := I) (M := M) g 0 s S)
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma nablaRicTraceSection_toSection (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ)
     (S : SmoothCcTensor g 0 s) (x : M) :
@@ -433,6 +434,7 @@ theorem leviCivita_covDeriv_ricEndoRaisedFib (g : SmoothRiemannianMetric I M)
   linarith [hcomp', hnabla', hcorr, hraise]
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (D : Tensor0SSpace (s + 1) I x) (v0 : TangentSpace I x) :

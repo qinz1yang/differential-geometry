@@ -162,6 +162,7 @@ private lemma tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivAt_eq_zero_off_tsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) {x : M} (hx : x ∉ tsupport S.toFun) (v : E) :
@@ -358,6 +359,7 @@ noncomputable def covGrad (g : SmoothRiemannianMetric I M) (r s : ℕ) :
         covGradSmoothSection_hasCompactSupport (I := I) (M := M) g r s w }
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma covGrad_toSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) :

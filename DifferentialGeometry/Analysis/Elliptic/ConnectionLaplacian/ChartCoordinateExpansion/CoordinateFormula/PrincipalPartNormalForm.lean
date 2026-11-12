@@ -594,6 +594,7 @@ end CentredFrameCoordExpansion
 section B4Bridge
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma centredFrame_proj_summand_expand
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T₀ : Integral.L2.SmoothCcTensor g r s) (α : M)

@@ -245,6 +245,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CLM_field_contMDiff
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrder0CLM_field_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (Z : ∀ x : M, Tensor0SBundle.Tensor0SSpace 2 I x)
@@ -373,6 +374,7 @@ noncomputable def linearizedRicciConnectionDifferenceOrder0CometricTracedCLM
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 @[simp] theorem linearizedRicciConnectionDifferenceOrder0CometricTracedCLM_apply
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (D : Tensor0SBundle.Tensor0SSpace 2 I x) :
     linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀ g₁ x D =

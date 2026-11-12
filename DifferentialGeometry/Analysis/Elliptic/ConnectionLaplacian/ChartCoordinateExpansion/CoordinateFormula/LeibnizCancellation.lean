@@ -76,6 +76,7 @@ private theorem chartLeibnizRemainder_sum_cancel
   exact add_sub_cancel_left _ _
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem chartLeibnizRemainder_eq_firstDerivOnly
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

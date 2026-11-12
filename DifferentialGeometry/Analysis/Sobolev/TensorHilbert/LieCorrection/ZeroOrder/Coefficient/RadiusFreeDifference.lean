@@ -562,6 +562,7 @@ private noncomputable def b4Jet2
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 private theorem b4_jet2_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

@@ -329,6 +329,7 @@ private lemma frameSum_secondCovDeriv_pair_eq_riemannSec
   rw [hsumT6, hkey]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma covGradBundleEquiv_secondCovDeriv_eq_covGrad_secondCovDerivCc
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V : Π b : M, TangentSpace I b}
@@ -804,6 +805,7 @@ private lemma riemannSecRS_contMDiff
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma nablaTensorCurvSec_tensorRSCov_unitEval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -1018,6 +1020,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
     hreprS hreprSucc ((covGrad (I := I) (M := M) g 0 s S).toSection x) j
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma riemannianFiberNormSq_tensorCovDerivAt_direction_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (w : TangentSpace I x) :

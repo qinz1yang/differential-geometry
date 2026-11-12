@@ -139,6 +139,7 @@ private lemma tensorPouSobolevNormSqAgg_eq_finset_sum
     funext y; exact h_integrand_zero y
   rw [heq]; simp
 
+omit [BoundarylessManifold I M] in
 private lemma wtwokTwoNorm_zero_rawTensorConnLap_collapsed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     wtwokTwoNorm (I := I) (M := M) g 0

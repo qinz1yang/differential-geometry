@@ -64,11 +64,13 @@ noncomputable def oneMinusConnLapSmoothIter
                   (oneMinusConnLapSmoothIter g r s k T)
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] theorem oneMinusConnLapSmoothIter_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     oneMinusConnLapSmoothIter (I := I) g r s 0 T = T := rfl
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] theorem oneMinusConnLapSmoothIter_succ
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (T : SmoothCcTensor g r s) :
     oneMinusConnLapSmoothIter (I := I) g r s (k + 1) T =

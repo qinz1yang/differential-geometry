@@ -60,6 +60,7 @@ private local instance selfAdjointFiberBundle :
       (fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiberBundle
 
+omit [BoundarylessManifold I M] in
 private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞

@@ -59,6 +59,7 @@ theorem metricFlat_inverseMetricSharpField_eq (g : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem inverseMetricSharpField_covGrad_eq_zero (g : SmoothRiemannianMetric I M)
     (β : Π b : M, Tensor0SSpace 1 I b) {x : M}
     (hβ : MDifferentiableAt I (I.prod 𝓘(ℝ, E))

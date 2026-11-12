@@ -62,6 +62,7 @@ lemma tensorCovDerivAt_unitEval
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_one_cotangentToCLM
     (g : SmoothRiemannianMetric I M)
     (α : Π b : M, Tensor0SSpace 1 I b) {x : M}

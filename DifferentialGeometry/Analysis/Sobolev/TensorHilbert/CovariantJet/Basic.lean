@@ -33,6 +33,7 @@ noncomputable abbrev covariantJetNormSq
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_nonneg
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -123,6 +124,7 @@ theorem covariantJetNormSq_neg
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_mono
     (g : SmoothRiemannianMetric I M) {r s m n : ℕ}
     (hmn : m ≤ n) (S : SmoothCcTensor g r s) :

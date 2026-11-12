@@ -425,6 +425,7 @@ private theorem rs_l6_l3_l2
   rw [← fiber_rs_lp2 (I := I) (M := M) g p c Y]
   exact hreal
 
+omit [BoundarylessManifold I M] in
 theorem exists_sobolev_norm_comp_le_of_h1_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -597,6 +598,7 @@ theorem exists_sobolev_norm_comp_le_of_h1_h2
     _ ≤ Cpt * A * B + (Cpt + Ks) * A * B := add_le_add hY0 hY1
     _ = K * A * B := by dsimp [K]; ring
 
+omit [BoundarylessManifold I M] in
 private theorem composition_h2_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Cpt CG CW : ℝ) (hCpt : 0 ≤ Cpt) (hCG : 0 ≤ CG) (hCW : 0 ≤ CW)

@@ -145,6 +145,7 @@ theorem hessFun_restrictOpen_of_contMDiff (g : SmoothRiemannianMetric I M)
   exact congrArg (fun a : TangentSpace I (x : M) => g.inner (x : M) a w)
     (metricCov_restrictOpen_globalSection g U Y x v)
 
+omit [I.Boundaryless] in
 theorem laplacian_restrictOpen (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F) (x : U) :
     laplacian (leviCivitaConnection (g.restrictOpen U)) (g.restrictOpen U)

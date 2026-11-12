@@ -99,6 +99,7 @@ theorem smoothCompactTensor_ext_unitField (g : SmoothRiemannianMetric I M) {s : 
   exact congrArg _ (h x)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem iterCovGrad_smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s j : ℕ)
     (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
     iteratedCovGrad (I := I) g 0 s j (smoothCompactTensorOfField (I := I) g s A) =

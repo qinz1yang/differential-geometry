@@ -360,6 +360,7 @@ variable {g : SmoothRiemannianMetric I M} {ι : Type*} [Fintype ι]
 
 omit [SigmaCompactSpace M] in
 open scoped Classical in
+omit [BoundarylessManifold I M] in
 private theorem covGrad_scalarCompOn_eval
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)

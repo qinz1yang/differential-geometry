@@ -194,6 +194,7 @@ theorem cc_flux_slot (q h : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem cc_top_pair
     (q h : SmoothRiemannianMetric I M)
     (k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -287,6 +288,7 @@ theorem cc_top_pair
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem cc_last_pair
     (q h : SmoothRiemannianMetric I M)
     (k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -964,6 +966,7 @@ theorem connTrace_apply
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem scalarLapDiff_apply
     (q h : SmoothRiemannianMetric I M) (U : SmoothCcTensor q 0 0) (x : M) :
     Tensor0SSpace.toModel

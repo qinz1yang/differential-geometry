@@ -46,6 +46,7 @@ noncomputable def covGradRoughLapCurv
     covGrad (I := I) (M := M) g 0 2 (rawTensorConnLapSmooth (I := I) g 0 2 T₀)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradRoughLap_commutator_eq
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) :
     rawTensorConnLapSmooth (I := I) g 0 3 (covGrad (I := I) (M := M) g 0 2 T₀) =
@@ -79,6 +80,7 @@ noncomputable def covGradRoughLapMovingFrameResidual
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma covGradRoughLapMovingFrameResidual_def
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -166,6 +168,7 @@ noncomputable def covGradRoughLapCurvCovariantTensor
     covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s T₀)
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma covGrad_rawConnLap_unit_eval_curry_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :
@@ -205,6 +208,7 @@ noncomputable def covGradRoughLapMovingFrameResidualCovariantTensor
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma covGradRoughLapMovingFrameResidual_gen_def
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :
@@ -245,6 +249,7 @@ theorem covGrad_rawConnLap_curry_eq_swap_add_residual_covariantTensor
   exact rhs_curry_eq_swap_add_residual_covariantTensor (I := I) (M := M) g s T₀ x w
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma frame_trace_third_eq_swap_unit_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

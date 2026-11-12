@@ -369,6 +369,7 @@ section TopOrderSeparatedResidualIntegrator
 namespace CurvatureCoefficientDifferenceJetTower
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem productTerm_integral_tame_le_ordS
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (u : SmoothCcTensor g₀ 0 s)

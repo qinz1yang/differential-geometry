@@ -105,6 +105,7 @@ lemma curriedSection_covApply_unitGradField_eq
   exact curry_abstract_covDeriv_unitGrad_unfold_of_contMDiff (I := I) (M := M) g T₀ hX hY
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma curry_abstract_covDeriv_covApply_unitGrad_unfold
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Vfield Y : Π b : M, TangentSpace I b} {x : M}

@@ -286,6 +286,7 @@ private lemma smul_const_tensorCovDerivPointwiseInner
   rw [Finset.mul_sum]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem tensorCovDerivPointwiseInner_scalarSmul_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :

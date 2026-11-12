@@ -109,6 +109,7 @@ lemma exists_sup_bound_of_contDiffOn_on_compact_subset
   exact (hB ⟨y, hy, rfl⟩).trans (le_max_left _ _)
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (idx : Fin r → Fin (Module.finrank ℝ E))

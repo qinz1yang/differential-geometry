@@ -948,6 +948,7 @@ private theorem jet3_sub_c2
   simpa only [secondOrderCoefficientJetNormSq, sub_eq_add_neg, iteratedCovGrad_neg, norm_neg] using h
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 private theorem jet3_nonneg_c2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A : SmoothCcTensor g r s) :

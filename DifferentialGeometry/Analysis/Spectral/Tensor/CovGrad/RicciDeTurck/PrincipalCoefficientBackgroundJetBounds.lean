@@ -46,6 +46,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem exists_cometricDoubleTraceCoefficient_self_fibre_jetL2_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ Λ Γ : ℝ, 0 ≤ Λ ∧ 0 ≤ Γ ∧

@@ -334,6 +334,7 @@ private theorem productGridTerm_scalar_rpow_bound
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem productGridTerm_integral_le_topOrderJetSq
     (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)

@@ -134,6 +134,7 @@ private lemma unitModel_covGrad_eq_totalNabla
   simp
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma unitModel_covGrad_eq_totalNabla_model
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (x : M)
     (m : Fin 3 → E) :
@@ -152,6 +153,7 @@ private lemma unitModel_covGrad_eq_totalNabla_model
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private lemma palatiniKRaw_unitModel (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (a b c : E) :
     unitModel (I := I) (M := M) g₀ 3 (koszulCovGradRaw (I := I) (M := M) g₀ S) x ![c, a, b] =
@@ -255,6 +257,7 @@ private lemma palatiniKRaw_unitModel_eq_linearizedKoszul (g₀ : SmoothRiemannia
 
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private lemma palatiniInner_sharpKoszul_left (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (a b z : TangentSpace I x) :
     g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x a b) z =
@@ -265,6 +268,7 @@ private lemma palatiniInner_sharpKoszul_left (g₀ g₁ : SmoothRiemannianMetric
 
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private lemma palatiniInner_sharpKoszul_right (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (a b z : TangentSpace I x) :
     g₁.inner x z (sharpRaisedKoszulVec (I := I) g₀ g₁ S x a b) =
@@ -309,6 +313,7 @@ def sharpGradKoszulPermutationFour : Equiv.Perm (Fin 6) :=
    by decide, by decide⟩
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma palatiniSGKMvWeight_unitModel_gen (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 6)) (P S : SmoothCcTensor g₀ 0 2) (x : M) (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4
@@ -1112,6 +1117,7 @@ private lemma palatiniSection_smul_apply (g₀ : SmoothRiemannianMetric I M)
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma palatiniSGKWeightedTerm_unitEval (g₀ g₁ : SmoothRiemannianMetric I M)
     (τ : Equiv.Perm (Fin 6)) (P S : SmoothCcTensor g₀ 0 2) (x : M) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from

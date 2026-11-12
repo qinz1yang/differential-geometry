@@ -94,6 +94,7 @@ lemma tangentSectionAction_smoothSmul
       ((mfderiv I 𝓘(ℝ) f x) (B x))
   rw [(mfderiv I 𝓘(ℝ) f x).map_smul, map_smul, smul_eq_mul]
 
+omit [BoundarylessManifold I M] in
 theorem integral_weighted_secondOrder_combined_eq_neg_weightDeriv
     (g : SmoothRiemannianMetric I M)
     (T v : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)

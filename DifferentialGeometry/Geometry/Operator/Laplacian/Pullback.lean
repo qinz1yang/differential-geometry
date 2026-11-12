@@ -109,6 +109,7 @@ theorem laplacian_pullbackCross
   change LinearMap.trace ℝ (TangentSpace I x) A = LinearMap.trace ℝ (TangentSpace J (Φ x)) B
   rw [hconj, LinearMap.trace_conj']
 
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
 theorem laplacian_eq_of_partialDiffeomorph_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞) {x : M} (hx : x ∈ Φ.source)

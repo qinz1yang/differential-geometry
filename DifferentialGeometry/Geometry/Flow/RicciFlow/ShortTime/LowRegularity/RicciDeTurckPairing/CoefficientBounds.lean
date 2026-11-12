@@ -1636,6 +1636,7 @@ theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_smul
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciConnectionDerivativeTransposedCoefficient_smul
     (g gm : SmoothRiemannianMetric I M) (a : ℝ)
     (W : SmoothCcTensor g 0 2) :

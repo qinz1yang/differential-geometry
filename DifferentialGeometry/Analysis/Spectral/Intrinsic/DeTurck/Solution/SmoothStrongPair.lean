@@ -266,6 +266,7 @@ theorem metricDifference_pde
   simpa only [metricDifference_unit] using hder
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rhsBase_eq_lap_rem (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀

@@ -293,6 +293,7 @@ noncomputable def LowerScaleActionCoefficients.firstOrderCoefficientDifference
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem LowerScaleActionCoefficients.firstOrderCoefficientDifference_firstOrderAction
     {g : SmoothRiemannianMetric I M}
     (A B : LowerScaleActionCoefficients g) (W : SmoothCcTensor g 0 2) :

@@ -1064,6 +1064,7 @@ private lemma covDerivUnitModel_prodUnitEval_frame_gen (g : SmoothRiemannianMetr
     toModel_tensor0SCovariantDerivative_factorUnitEval_frame_gen (I := I) g T Xf x hX_at]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma unitModel_covGrad_eq_tensor0SCovariantDerivative (g : SmoothRiemannianMetric I M)
     {s : ℕ} (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → E) :
     unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s W) x v =

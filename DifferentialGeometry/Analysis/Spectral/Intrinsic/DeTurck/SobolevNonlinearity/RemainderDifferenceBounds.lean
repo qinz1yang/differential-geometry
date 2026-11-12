@@ -246,6 +246,7 @@ private lemma three_term_sqrt_bound {b s t d : ℝ}
     mul_nonneg hb (mul_nonneg hd ht)]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem deTurckRemainderDiff_lowTerm_bound
     (g₀ : SmoothRiemannianMetric I M) (a q m : ℕ) (hq : q ≤ a)
     (T T' : SmoothCcTensor g₀ 0 2) (Cm : SmoothCcTensor g₀ (2 + m) 2)
@@ -472,6 +473,7 @@ private lemma mixed_two_term_norm_bound
         sqrt_weighted_sq_sum_le hbase_nn hs_nn ht_nn hd_nn
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem deTurckRemainderDiff_topTerm_bound
     (g₀ : SmoothRiemannianMetric I M) (q : ℕ)
     (T : SmoothCcTensor g₀ 0 2) (C₂ : SmoothCcTensor g₀ 4 2)

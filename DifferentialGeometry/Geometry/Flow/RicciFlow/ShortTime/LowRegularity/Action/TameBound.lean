@@ -37,6 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_l2_window_mono
     (g : SmoothRiemannianMetric I M) {m n : ℕ} (hmn : m ≤ n)
     (T : SmoothCcTensor g 0 2) :

@@ -405,6 +405,7 @@ private lemma riemannSec_tensor0SCov_zero_raw_eq_zero
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_zero_eq_zero
     (g : SmoothRiemannianMetric I M)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

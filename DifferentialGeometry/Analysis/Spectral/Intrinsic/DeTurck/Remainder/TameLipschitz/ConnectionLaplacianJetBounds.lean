@@ -577,6 +577,7 @@ theorem deTurckRHSTerm_symmetrization_eq
   rw [tensorSectionRealizeMetric_ccTensor02Symm_eq (I := I) g₀ T hδ_lt hδ hδ₁_lt hδ₁]
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem deTurckSmoothRemainder_eq_term_sub_connLap
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2)

@@ -65,6 +65,7 @@ private noncomputable def zeroData
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem zeroData_a1
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     (zeroData (I := I) (M := M) g).firstOrderAction (I := I) (M := M) W = 0 := by

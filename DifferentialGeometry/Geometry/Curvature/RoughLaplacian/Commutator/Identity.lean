@@ -179,6 +179,7 @@ lemma contMDiff_curried_unitGradField (g : SmoothRiemannianMetric I M)
     (contMDiff_unitGradField (I := I) (M := M) g T₀)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma curry_abstract_covDeriv_unitGrad_unfold_of_contMDiff
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b} {x : M}

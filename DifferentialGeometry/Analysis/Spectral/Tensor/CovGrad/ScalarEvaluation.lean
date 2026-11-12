@@ -92,6 +92,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGrad_scalar0_apply
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0)
     (x : M) (X : TangentSpace I x) :

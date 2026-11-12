@@ -468,6 +468,7 @@ private lemma pureRGenuineEndoFib_local_of_perturbation
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hx]
 
+omit [I.Boundaryless] in
 private theorem pureRGenuineDiffOp_pointwise_linear_local
     (g : SmoothRiemannianMetric I M) :
     (∀ (r : ℕ) (c₁ c₂ : ℝ) (W₁ W₂ : SmoothCcTensor g 0 r) (x : M),

@@ -104,6 +104,7 @@ def covGradCurvatureContraction
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma covGradCurvatureContraction_toSection
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : SmoothCcTensor g 0 s)
@@ -115,6 +116,7 @@ lemma covGradCurvatureContraction_toSection
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem exists_uniform_riemannianFiberNormSq_covGrad_riemannOp_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : SmoothCcTensor g 0 s)

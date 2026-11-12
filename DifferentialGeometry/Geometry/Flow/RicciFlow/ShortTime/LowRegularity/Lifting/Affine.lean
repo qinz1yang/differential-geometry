@@ -77,6 +77,7 @@ theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
 
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem deTurckSmoothRem_congr (g₀ g_bg : SmoothRiemannianMetric I M)
     {S U : SmoothCcTensor g₀ 0 2} (h : S = U) {δ : ℝ} (hδ_lt : δ < 1)
     (hS : gFibreOpBound (I := I) (M := M) g₀

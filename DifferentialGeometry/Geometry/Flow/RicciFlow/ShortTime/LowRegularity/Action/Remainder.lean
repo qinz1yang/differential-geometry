@@ -86,6 +86,7 @@ def koszulOp
       permCoeff (I := I) (M := M) g (Equiv.swap (1 : Fin 3) 2))
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit sigmaCompactSpace in
+omit [I.Boundaryless] in
 private theorem koszulOp_app
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -2900,6 +2901,7 @@ private theorem top_sub_lap
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 private theorem jet_term_le
     (g : SmoothRiemannianMetric I M) {r s q m : ℕ}
     (hqm : q ≤ m) (S : SmoothCcTensor g r s) :
@@ -3542,6 +3544,7 @@ noncomputable def ricciConnectionDerivativeTransposedCoefficient
 
 omit [BoundarylessManifold I M] in
 omit sigmaCompactSpace in
+omit [I.Boundaryless] in
 theorem ricciCovariantDerivativeConnectionDifferenceLowOrder_apply
     (g gm : SmoothRiemannianMetric I M) (P W : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 2
@@ -10507,6 +10510,7 @@ private theorem lcvR4_h2_tame
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit sigmaCompactSpace in
+omit [I.Boundaryless] in
 theorem deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}

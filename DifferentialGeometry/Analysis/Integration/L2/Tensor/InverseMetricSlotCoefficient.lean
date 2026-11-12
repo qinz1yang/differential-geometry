@@ -576,6 +576,7 @@ end HilbertFirstDerivativeEnvelope
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_covGrad_slotInsertEndoCc
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) =

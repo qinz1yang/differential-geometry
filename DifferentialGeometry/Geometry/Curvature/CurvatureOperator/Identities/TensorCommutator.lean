@@ -204,6 +204,7 @@ theorem tensorSecondCovDeriv_antisymm_eq_riemannOp
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_frame_trace_secondCovDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :

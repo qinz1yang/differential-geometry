@@ -57,6 +57,7 @@ noncomputable def covGradRoughLapTraceDiscrepancy
       (unitZeroSec (I := I) (M := M) x)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma covGradRoughLapTraceDiscrepancy_def
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -118,6 +119,7 @@ noncomputable def covGradRoughLapTraceDiscrepancyCovariantTensor
       (unitZeroSec (I := I) (M := M) x)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma covGradRoughLapTraceDiscrepancy_gen_def
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

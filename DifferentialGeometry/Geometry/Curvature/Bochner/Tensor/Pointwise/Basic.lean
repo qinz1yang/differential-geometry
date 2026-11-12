@@ -45,6 +45,7 @@ noncomputable def pointwiseTensorCurv
     covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_commutator_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) =
@@ -58,6 +59,7 @@ theorem pointwiseTensorCurv_commutator_eq
   abel
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_toSection_eq_sub
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x =
@@ -72,6 +74,7 @@ theorem pointwiseTensorCurv_toSection_eq_sub
   rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
@@ -134,6 +137,7 @@ noncomputable def pointwiseTensorCurvPairing
       ((covGrad (I := I) (M := M) g 0 s S).toSection x))
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma pointwiseTensorCurvPairing_eq_toFun
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     pointwiseTensorCurvPairing (I := I) (M := M) g s S x =
@@ -143,6 +147,7 @@ lemma pointwiseTensorCurvPairing_eq_toFun
   rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem abs_pointwiseTensorCurvPairing_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     |pointwiseTensorCurvPairing (I := I) (M := M) g s S x| ≤
@@ -247,6 +252,7 @@ theorem Tensor3rdCurv_eq_genuine_add_bracket
   abel
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem frame_trace_thirdCovDeriv_defect_eq_genuine_add_bracket
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {W : Π b : M, TangentSpace I b} {T : Π b : M, TensorRSSpace r s I b} {x : M}

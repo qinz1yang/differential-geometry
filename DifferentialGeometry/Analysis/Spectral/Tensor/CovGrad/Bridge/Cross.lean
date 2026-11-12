@@ -50,6 +50,7 @@ noncomputable def prependCovGradSlot (g : SmoothRiemannianMetric I M) (r s : ℕ
       (covGrad (I := I) (M := M) g r s S)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma prependCovGradSlot_toSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) :

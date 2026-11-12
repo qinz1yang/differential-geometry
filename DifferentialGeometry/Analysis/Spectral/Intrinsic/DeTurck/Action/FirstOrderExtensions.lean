@@ -327,6 +327,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
       ring
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem firstOrderCoefficientAction_sub
     (g : SmoothRiemannianMetric I M)
     (C₀ D₀ : SmoothCcTensor g 2 2) (C₁ D₁ : SmoothCcTensor g 3 2)

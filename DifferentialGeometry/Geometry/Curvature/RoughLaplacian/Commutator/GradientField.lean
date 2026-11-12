@@ -47,6 +47,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma covGrad_contMDiff_totalSpaceMk
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 3 ℝ E)) ∞
@@ -56,6 +57,7 @@ lemma covGrad_contMDiff_totalSpaceMk
   (covGrad (I := I) (M := M) g 0 2 T₀).toSection.contMDiff
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma rawTensorConnLap_covGrad_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     rawTensorConnLap (I := I) g 0 3
@@ -259,6 +261,7 @@ noncomputable def unitGradField
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma unitGradField_apply
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (y : M) :
     unitGradField (I := I) (M := M) g T₀ y =
@@ -267,6 +270,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
         (unitZeroSec (I := I) (M := M) y) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma tensorSecondCovDeriv_covGrad_unit_eval_two
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {B : Π b : M, TangentSpace I b}
@@ -367,6 +371,7 @@ noncomputable def unitGradFieldCovariantTensor
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma unitGradFieldCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (y : M) :
     unitGradFieldCovariantTensor (I := I) (M := M) g s S y =
@@ -376,6 +381,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma contMDiff_unitGradFieldCovariantTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ∞
@@ -424,6 +430,7 @@ lemma curry_unitGradFieldCovariantTensor_eq (g : SmoothRiemannianMetric I M) (s 
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma covGrad_contMDiff_totalSpaceMk_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 (s + 1) ℝ E)) ∞
@@ -480,6 +487,7 @@ lemma covApply_unit_eval_eq
   exact covDeriv_unit_eval_eq (I := I) (M := M) g t σ y (X y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma tensorSecondCovDeriv_covGrad_unit_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B : Π b : M, TangentSpace I b}
@@ -563,6 +571,7 @@ private lemma covDeriv_curried_unitGradFieldCovariantTensor_eq_tensorCov_unit
     hField).trans (covDeriv_unit_eval_eq (I := I) (M := M) g s σ x v).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {X Y : Π b : M, TangentSpace I b}

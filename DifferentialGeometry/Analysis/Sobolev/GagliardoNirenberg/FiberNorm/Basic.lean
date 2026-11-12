@@ -1151,6 +1151,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem weightedCovIBP_lpFiberJet_fin_regularityLimit
     (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g 0 m) :
