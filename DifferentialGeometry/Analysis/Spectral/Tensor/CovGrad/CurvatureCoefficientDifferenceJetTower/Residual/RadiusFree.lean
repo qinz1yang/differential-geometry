@@ -110,12 +110,22 @@ theorem ricciOrderZeroBaseCoeff_perOrder_l2_radiusFree
   obtain ⟨Klg, hKlg_nn, Ktg, hKtg_nn, hgate⟩ :=
     boundedFactorGridWindow_integral_radiusFree_topOrderSeparated (I := I) (M := M) g₀ hΛ₀0
   refine ⟨fun i => 5 * KcCr i * Ktg i + 5 * KtCr + 5 * KcCu i * Ktg i + 5 * KtCu,
-    fun i => by have := hKcCr_nn i; have := hKcCu_nn i; have := hKtg_nn i; positivity, ?_⟩
+    fun i => add_nonneg
+      (add_nonneg
+        (add_nonneg
+          (mul_nonneg (mul_nonneg (by norm_num) (hKcCr_nn i)) (hKtg_nn i))
+          (mul_nonneg (by norm_num) hKtCr_nn))
+        (mul_nonneg (mul_nonneg (by norm_num) (hKcCu_nn i)) (hKtg_nn i)))
+      (mul_nonneg (by norm_num) hKtCu_nn), ?_⟩
   refine ⟨fun i => 5 * KcCr i * Klg i + 5 * KcCu i * Klg i +
       5 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀ -
           ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2,
-    fun i => by have := hKcCr_nn i; have := hKcCu_nn i; have := hKlg_nn i; positivity, ?_⟩
+    fun i => add_nonneg
+      (add_nonneg
+        (mul_nonneg (mul_nonneg (by norm_num) (hKcCr_nn i)) (hKlg_nn i))
+        (mul_nonneg (mul_nonneg (by norm_num) (hKcCu_nn i)) (hKlg_nn i)))
+      (mul_nonneg (by norm_num) (sq_nonneg _)), ?_⟩
   intro g₁ T δ hδ_le hδ0 hδ htie hsup i
   have htie_s : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w +
@@ -131,16 +141,24 @@ theorem ricciOrderZeroBaseCoeff_perOrder_l2_radiusFree
   obtain ⟨HdCu, hCu_head, hCu_res⟩ :=
     hCu g₁ (ccTensor02Symm (I := I) (M := M) g₀ T) htie_s hδ_le hδ0 hbound_s i
   obtain ⟨hgate_int, hgate_bd⟩ := hgate (ccTensor02Symm (I := I) (M := M) g₀ T) hsup i
-  set W : ℝ := ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2)
-    (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2 with hW
-  set low : ℝ := ∑ j ∈ Finset.range (i + 2),
-    ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2 with hlow
-  set RieDiff : SmoothCcTensor g₀ 2 (2 + i) := iteratedCovGrad (I := I) g₀ 2 2 i
+  let W : ℝ := ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2)
+    (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2
+  have hW : W = ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2)
+    (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2 := rfl
+  let low : ℝ := ∑ j ∈ Finset.range (i + 2),
+    ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2
+  let RieDiff : SmoothCcTensor g₀ 2 (2 + i) := iteratedCovGrad (I := I) g₀ 2 2 i
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ -
-      ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) with hRieDiff
-  set CuDiff : SmoothCcTensor g₀ 2 (2 + i) := iteratedCovGrad (I := I) g₀ 2 2 i
+      ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)
+  have hRieDiff : RieDiff = iteratedCovGrad (I := I) g₀ 2 2 i
+    (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ -
+      ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) := rfl
+  let CuDiff : SmoothCcTensor g₀ 2 (2 + i) := iteratedCovGrad (I := I) g₀ 2 2 i
     (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁ -
-      ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀) with hCuDiff
+      ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀)
+  have hCuDiff : CuDiff = iteratedCovGrad (I := I) g₀ 2 2 i
+    (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁ -
+      ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₀) := rfl
   have hlow_nn : 0 ≤ low := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hC5 : iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ -
@@ -319,8 +337,8 @@ theorem ricciOrderZeroBaseCoeff_summed_l2_radiusFree
           Alow i * (1 + ∑ j ∈ Finset.range (i + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2) :=
       fun i _ => hper g₁ T hδ_le hδ0 hδ htie hsup i
-    set w : ℕ → ℝ := fun j =>
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2 with hw
+    let w : ℕ → ℝ := fun j =>
+      ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2
     have hw_nn : ∀ j, 0 ≤ w j := fun j => sq_nonneg _
     have hAtop_sum_nn : 0 ≤ ∑ i ∈ Finset.range (a + 1), Atop i :=
       Finset.sum_nonneg (fun i _ => hAtop_nn i)

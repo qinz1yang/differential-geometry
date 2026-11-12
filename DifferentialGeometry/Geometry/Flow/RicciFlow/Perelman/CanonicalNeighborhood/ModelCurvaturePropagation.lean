@@ -84,7 +84,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
       (by simpa only [one_mul] using hmem.1)
       (by simpa only [one_mul] using hmem.2)
     simpa only [one_mul] using hh
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
   have hPhi' := hPhi.rescale (X.scale_pos i)
   have hpinch : PhiAlmostNonnegative S (X.interval i).carrier
       (rescalePinchingFunction (X.scale i) Phi) := X.pinching i
@@ -93,7 +93,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
     fun t w basis horth a ha =>
       sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le S t w basis horth ha
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := ThreeSpaceModel)
-    (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi' hpinch hdim hv y hL hscalar
+    (mul_nonneg (by norm_num) (Real.sqrt_nonneg 3)) hbridge hPhi' hpinch hdim hv y hL hscalar
   have hrhs : 2 * (2 * Real.sqrt 3) *
       (L + rescalePinchingFunction (X.scale i) Phi (4 * L) +
         rescalePinchingFunction (X.scale i) Phi 0) =
@@ -181,7 +181,8 @@ theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < k
   have hr : 0 < c / Real.sqrt (1 + A) := div_pos hc (Real.sqrt_pos.mpr (by linarith))
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X, hs, hA,
     hd.eventually (eventually_lt_nhds (ENNReal.ofReal_pos.mpr hr))] with i hi hsi hAi hdi
-  have hL : 0 < 1 + |(X.term i).S.scalar (s i) (z i)| := by positivity
+  have hL : 0 < 1 + |(X.term i).S.scalar (s i) (z i)| :=
+    add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg _)
   have hradius : c / Real.sqrt (1 + A) ≤
       c / Real.sqrt (1 + |(X.term i).S.scalar (s i) (z i)|) :=
     div_le_div_of_nonneg_left hc.le (Real.sqrt_pos.mpr hL)

@@ -64,7 +64,9 @@ theorem exists_tested_kappa_of_smallParabolicCurvature_and_scalar_gap (ε C1 C2 
       metricScalarAt (H.stageMetric (H.activeStage t) t) x := by
     have hle := (inv_le_inv₀ (sq_pos_of_pos (q.neckRadius_pos t t.2.1))
       (sq_pos_of_pos hr)).mpr (pow_le_pow_left₀ hr.le hradius 2)
-    exact hle.trans_lt (lt_of_lt_of_le (by nlinarith) hR)
+    have h4M : 1 < 4 * max C2 1 := by nlinarith [hm]
+    exact hle.trans_lt
+      (lt_of_lt_of_le (by simpa only [one_mul] using mul_lt_mul_of_pos_right h4M hi) hR)
   obtain ⟨W, -⟩ := hcan n t x hnative
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hpball : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
@@ -78,9 +80,16 @@ theorem exists_tested_kappa_of_smallParabolicCurvature_and_scalar_gap (ε C1 C2 
     calc
       _ ≤ C2 * (3 * (r ^ 2)⁻¹) := mul_le_mul_of_nonneg_left hpR hC2.le
       _ ≤ 3 * max C2 1 * (r ^ 2)⁻¹ := by
-        nlinarith [mul_le_mul_of_nonneg_right (le_max_left C2 1) hi.le]
+        calc C2 * (3 * (r ^ 2)⁻¹) = 3 * (C2 * (r ^ 2)⁻¹) := by ring
+          _ ≤ 3 * (max C2 1 * (r ^ 2)⁻¹) :=
+            mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_right (le_max_left C2 1) hi.le) (by norm_num)
+          _ = 3 * max C2 1 * (r ^ 2)⁻¹ := by ring
       _ < 4 * max C2 1 * (r ^ 2)⁻¹ := by
-        nlinarith [mul_pos (zero_lt_one.trans_le hm) hi]
+        have hMpos : 0 < max C2 1 := zero_lt_one.trans_le hm
+        have h3M : 3 * max C2 1 < 4 * max C2 1 :=
+          mul_lt_mul_of_pos_right (by norm_num) hMpos
+        exact mul_lt_mul_of_pos_right h3M hi
       _ ≤ _ := hR
   have hp : p ∈ connectedComponent x := by
     rw [← connectedComponent_eq hx]
