@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
 @[expose] public section
 
@@ -26,41 +27,6 @@ theorem hasDerivAt_sphCanonF {τ : ℝ} {f : ℝ → ℝ} {f' t : ℝ} (hf : Has
   refine (h1.div h2 h).congr_deriv ?_
   field_simp
   ring
-
-theorem hasDerivAt_halfArg_curve_sph {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ} {γ : ℝ → ℂ}
-    {z V : ℂ} {κ w' : ℝ} (hγ : HasDerivAt γ V 0) (hγ0 : γ 0 = z) (hA0 : 0 < A z)
-    (hA : ∀ᶠ t in 𝓝 (0 : ℝ), A (γ t) = A z)
-    (hB : HasDerivAt (fun t => B (γ t)) (W z * κ) 0)
-    (hW : HasDerivAt (fun t => W (γ t)) w' 0) (hP : ContDiffAt ℝ ∞ P z)
-    {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
-    (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
-      W u ^ 2 * P u)
-    (hpos : 0 < A z + ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
-    HasDerivAt (fun t => halfArg (A (γ t))
-        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
-        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
-      (if W z = 0 then w' * Real.sqrt (P z) / (2 * |b - a| * A z)
-        else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
-  have hc : ContinuousAt γ 0 := hγ.continuousAt
-  have hev : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ s := by
-    rw [ContinuousAt, hγ0] at hc
-    exact hc (hs.mem_nhds hz)
-  have hPd : DifferentiableAt ℝ (fun t => P (γ t)) 0 := by
-    have hP' : DifferentiableAt ℝ P (γ 0) := by
-      rw [hγ0]
-      exact hP.differentiableAt (by simp)
-    exact hP'.comp 0 hγ.differentiableAt
-  have hB' : HasDerivAt (fun t => B (γ t)) ((fun t => W (γ t)) 0 * κ) 0 := by
-    simpa only [hγ0] using hB
-  have h := hasDerivAt_halfArg_twoCircle' (a := a) (b := b) (A₀ := A z)
-    (B := fun t => B (γ t)) (w := fun t => W (γ t)) (P := fun t => P (γ t))
-    hab hA0 hB' hW hPd (hev.mono fun t ht => hPs _ ht)
-    (by filter_upwards [hev, hA] with t ht ht'; rw [← ht']; exact hH _ ht)
-    (by simpa only [hγ0] using hpos)
-  simp only [hγ0] at h
-  refine h.congr_of_eventuallyEq ?_
-  filter_upwards [hA] with t ht
-  rw [ht]
 
 theorem hasDerivAt_negHalfArg_curve_sph {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ}
     {γ : ℝ → ℂ} {z V : ℂ} {κ w' : ℝ} (hγ : HasDerivAt γ V 0) (hγ0 : γ 0 = z) (hA0 : 0 < A z)
@@ -344,7 +310,7 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
     rw [sphMoeb_zero, sphMoeb_zero, im_conj_vertexOne_mul]
     ring
   have hW := hasDerivAt_wallSide_one_curve_sph (σ := σ) hγ
-  have h := hasDerivAt_halfArg_curve_sph (a := 0) (b := 3 / 2) (by norm_num) (A := σ.sphModThree)
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve (a := 0) (b := 3 / 2) (by norm_num) (A := σ.sphModThree)
     (B := σ.sphModOne) (W := σ.wallSide 1) (P := σ.sphCofBridgeOne) hγ hγ0 hA0 hA hB hW
     (contDiffAt_sphCofBridgeOne hs hz) isOpen_sphDomOne hz
     (fun u hu => sphCofBridgeOne_pos hs hu) (fun u hu => heron_sphBridgeOne hs hu)
@@ -523,7 +489,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     rw [conj_sphMoeb_vertexTwo_vertexOne_mul hs, Complex.im_ofReal_mul, sphSideTwo]
     ring
   have hW := hasDerivAt_sphSideTwo_sphCirc hs hz.1
-  have h := hasDerivAt_halfArg_curve_sph (a := -(3 / 2)) (b := 3 / 2) (by norm_num)
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve (a := -(3 / 2)) (b := 3 / 2) (by norm_num)
     (A := σ.sphModTwo) (B := σ.sphModOne) (W := σ.sphSideTwo) (P := σ.sphCofBridgeTwo) hγ hγ0
     hA0 hA hB hW (contDiffAt_sphCofBridgeTwo hs hz) (isOpen_sphDomTwo hs) hz
     (fun u hu => sphCofBridgeTwo_pos hs hu)
@@ -715,7 +681,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     field_simp
     linear_combination (compactProfileSlope * σ.sphTOneThree) * key
   have hW := hasDerivAt_wallSide_one_curve_sph (σ := σ) hγ
-  have h := hasDerivAt_halfArg_curve_sph (a := 3 / 2) (b := 0) (by norm_num)
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve (a := 3 / 2) (b := 0) (by norm_num)
     (A := σ.sphModOne) (B := σ.sphModThree) (W := σ.wallSide 1) (P := σ.sphCofBridgeOne) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeOne hs hz) isOpen_sphDomOne hz
     (fun u hu => sphCofBridgeOne_pos hs hu)

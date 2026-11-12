@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionApply
 
 @[expose] public section
 
@@ -87,11 +88,8 @@ theorem slot_starProjection (Q : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ =>
   have hker : ∀ w ∈ Qᗮ, J w = 0 := by
     intro w hw
     exact slot_eq_zero_of_mem_orthogonal (Submodule.orthogonal_le hQ hw) b
-  have h : J (Q.starProjection v) = J v := by
-    have horth : v - Q.starProjection v ∈ Qᗮ := Q.sub_starProjection_mem_orthogonal v
-    have hzero : J (v - Q.starProjection v) = 0 := hker _ horth
-    rw [map_sub, sub_eq_zero] at hzero
-    exact hzero.symm
+  have h : J (Q.starProjection v) = J v :=
+    ContinuousLinearMap.apply_starProjection_eq_self Q J hker v
   simpa only [J, PiLp.proj_apply] using h
 
 theorem augmentedBoundaryCoord_starProjection

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
@@ -120,7 +122,7 @@ theorem sphBridgeOne_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomOne)
     exact (norm_sphBridgeOne hs hz).2
   have hsq := EuclidShape.polar_of_norm_sub (σ.sphBridgeOne z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact EuclidShape.eq_of_polar (halfArg_polar (sphModOne_pos hs z) hpos hsq)
+  exact EuclidShape.eq_of_polar (DifferentialGeometry.Analysis.halfArg_polar (sphModOne_pos hs z) hpos hsq)
 
 theorem sphBridgeTwo_eq_polar_one {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2)) :
@@ -143,7 +145,7 @@ theorem sphBridgeTwo_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     exact (norm_sphBridgeTwo hs hz).2
   have hsq := EuclidShape.polar_of_norm_sub (σ.sphBridgeTwo z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact EuclidShape.eq_of_polar_add (halfArg_polar (sphModTwo_pos hs z) hpos hsq)
+  exact EuclidShape.eq_of_polar_add (DifferentialGeometry.Analysis.halfArg_polar (sphModTwo_pos hs z) hpos hsq)
 
 theorem sphBridgeZero_eq_polar_two {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (hpos : 0 < σ.sphModTwo z - ((σ.sphBridgeZero z).re + 3 / 2)) :
@@ -168,7 +170,7 @@ theorem sphBridgeOne_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomOne)
   have hsq := EuclidShape.polar_of_norm_sub (σ.sphBridgeOne z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
   exact EuclidShape.eq_of_polar_zero
-    (halfArg_polar (sphModThree_pos (sphCanon_bounds_one hs hz).2) hpos hsq)
+    (DifferentialGeometry.Analysis.halfArg_polar (sphModThree_pos (sphCanon_bounds_one hs hz).2) hpos hsq)
 
 theorem sphBridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (hpos : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re) :

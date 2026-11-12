@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
@@ -741,7 +743,7 @@ theorem bridgeOne_eq_polar_one {z : ℂ} (hz : z ∈ σ.domOne)
     exact (σ.norm_bridgeOne hz).2
   have hsq := polar_of_norm_sub (σ.bridgeOne z) ((3 / 2 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re] at hsq
-  exact eq_of_polar (halfArg_polar (σ.modOne_pos z) hpos hsq)
+  exact eq_of_polar (DifferentialGeometry.Analysis.halfArg_polar (σ.modOne_pos z) hpos hsq)
 
 theorem bridgeTwo_eq_polar_one {z : ℂ} (hz : z ∈ σ.domTwo)
     (hpos : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
@@ -763,7 +765,7 @@ theorem bridgeTwo_eq_polar_two {z : ℂ} (hz : z ∈ σ.domTwo)
     exact (σ.norm_bridgeTwo hz).2
   have hsq := polar_of_norm_sub (σ.bridgeTwo z) ((-(3 / 2) : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_neg_eq_add] at hsq
-  exact eq_of_polar_add (halfArg_polar (σ.modTwo_pos z) hpos hsq)
+  exact eq_of_polar_add (DifferentialGeometry.Analysis.halfArg_polar (σ.modTwo_pos z) hpos hsq)
 
 theorem bridgeZero_eq_polar_two {z : ℂ} (hz : z ∈ σ.domZero)
     (hpos : 0 < σ.modTwo z - ((σ.bridgeZero z).re + 3 / 2)) :
@@ -786,7 +788,7 @@ theorem bridgeOne_eq_polar_three {z : ℂ} (hz : z ∈ σ.domOne)
     exact (σ.norm_bridgeOne hz).1
   have hsq := polar_of_norm_sub (σ.bridgeOne z) ((0 : ℝ) : ℂ) (by simp) hn
   rw [ofReal_re, sub_zero] at hsq
-  exact eq_of_polar_zero (halfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
+  exact eq_of_polar_zero (DifferentialGeometry.Analysis.halfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
 
 theorem bridgeZero_eq_polar_three {z : ℂ} (hz : z ∈ σ.domZero)
     (hpos : 0 < σ.modThree z - (σ.bridgeZero z).re) :

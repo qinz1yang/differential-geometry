@@ -930,6 +930,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 public import DifferentialGeometry.Analysis.Calculus.Trace
 public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
 public import DifferentialGeometry.Analysis.Calculus.Transversality
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergenceRatio
 public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
@@ -1064,6 +1065,7 @@ public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.PolarCoordinates
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.PowerConjugation
 public import DifferentialGeometry.Analysis.Complex.PrimitiveCurveJordanPlane
 public import DifferentialGeometry.Analysis.Complex.RadialMoments
@@ -1966,6 +1968,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionApply
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwinerApplications

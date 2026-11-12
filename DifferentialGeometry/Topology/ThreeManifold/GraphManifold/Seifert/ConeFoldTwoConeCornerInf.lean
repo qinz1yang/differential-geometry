@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
 
 @[expose] public section
@@ -58,7 +60,7 @@ theorem bridgeZeroC_sq {z : ℂ} (hz : z ∈ σ.domZeroC) :
 theorem bridgeZeroC_polar {z : ℂ} (hz : z ∈ σ.domZeroC) :
     σ.bridgeZeroC z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *
       exp ((σ.angleZeroInfC z : ℂ) * I) := by
-  have h := halfArg_polar (σ.outerModulus_pos z)
+  have h := DifferentialGeometry.Analysis.halfArg_polar (σ.outerModulus_pos z)
     (by linarith [σ.outerModulus_pos z, σ.bridgeZeroC_re_pos hz.1]) (σ.bridgeZeroC_sq hθ hz)
   rw [angleZeroInfC, ← h]
 

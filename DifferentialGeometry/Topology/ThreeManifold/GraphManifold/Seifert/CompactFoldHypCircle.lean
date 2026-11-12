@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
 @[expose] public section
 
@@ -201,23 +202,10 @@ theorem hasDerivAt_halfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → 
         (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
       (if W z = 0 then w' * Real.sqrt (P z) / (2 * |b - a| * A z)
         else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
-  simp only [hA]
-  have hc : ContinuousAt γ 0 := hγ.continuousAt
-  have hev : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ s := by
-    rw [ContinuousAt, hγ0] at hc
-    exact hc (hs.mem_nhds hz)
-  have hB' : HasDerivAt (fun t => B (γ t)) ((fun t => W (γ t)) 0 * κ) 0 := by
-    simpa only [hγ0] using hB
-  have hPd : DifferentiableAt ℝ (fun t => P (γ t)) 0 := by
-    have hP' : DifferentiableAt ℝ P (γ 0) := by
-      rw [hγ0]
-      exact hP.differentiableAt (by simp)
-    exact hP'.comp 0 hγ
-  have h := hasDerivAt_halfArg_twoCircle' (a := a) (b := b) (A₀ := A z)
-    (B := fun t => B (γ t)) (w := fun t => W (γ t)) (P := fun t => P (γ t))
-    hab hA0 hB' hW hPd (hev.mono fun t ht => hPs _ ht)
-    (hev.mono fun t ht => by rw [← hA t]; exact hH _ ht) (by simpa only [hγ0] using hpos)
-  simpa only [hγ0] using h
+  have hγ' : HasDerivAt γ (fderiv ℝ γ 0 1) 0 := hγ.hasDerivAt
+  simpa only [hA] using
+    DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve
+      hab hγ' hγ0 hA0 (Filter.Eventually.of_forall hA) hB hW hP hs hz hPs hH hpos
 
 theorem hasDerivAt_negHalfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ} {z : ℂ}
     {γ : ℝ → ℂ} (hγ0 : γ 0 = z) (hγ : DifferentiableAt ℝ γ 0)
@@ -233,23 +221,10 @@ theorem hasDerivAt_negHalfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ �
         (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
       (if W z = 0 then -(w' * Real.sqrt (P z) / (2 * |b - a| * A z))
         else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
-  simp only [hA]
-  have hc : ContinuousAt γ 0 := hγ.continuousAt
-  have hev : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ s := by
-    rw [ContinuousAt, hγ0] at hc
-    exact hc (hs.mem_nhds hz)
-  have hB' : HasDerivAt (fun t => B (γ t)) ((fun t => W (γ t)) 0 * κ) 0 := by
-    simpa only [hγ0] using hB
-  have hPd : DifferentiableAt ℝ (fun t => P (γ t)) 0 := by
-    have hP' : DifferentiableAt ℝ P (γ 0) := by
-      rw [hγ0]
-      exact hP.differentiableAt (by simp)
-    exact hP'.comp 0 hγ
-  have h := hasDerivAt_negHalfArg_twoCircle' (a := a) (b := b) (A₀ := A z)
-    (B := fun t => B (γ t)) (w := fun t => W (γ t)) (P := fun t => P (γ t))
-    hab hA0 hB' hW hPd (hev.mono fun t ht => hPs _ ht)
-    (hev.mono fun t ht => by rw [← hA t]; exact hH _ ht) (by simpa only [hγ0] using hpos)
-  simpa only [hγ0] using h
+  have hγ' : HasDerivAt γ (fderiv ℝ γ 0 1) 0 := hγ.hasDerivAt
+  simpa only [hA] using
+    DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_curve
+      hab hγ' hγ0 hA0 (Filter.Eventually.of_forall hA) hB hW hP hs hz hPs hH hpos
 
 end HypFold
 
