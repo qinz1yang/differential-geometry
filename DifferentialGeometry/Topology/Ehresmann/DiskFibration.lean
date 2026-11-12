@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.ProperMap.SigmaCompact
 
 @[expose] public section
 
@@ -96,12 +97,6 @@ theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η 
   exact hK.of_isClosed_subset ((hη.mono hKW).preimage_isClosed_of_isClosed hK.isClosed
     hC'.isClosed) inter_subset_left
 
-theorem sigmaCompactSpace_of_isProperMap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [SigmaCompactSpace Y] {f : X → Y} (hf : IsProperMap f) : SigmaCompactSpace X :=
-  ⟨⟨fun n => f ⁻¹' compactCovering Y n,
-    fun n => hf.isCompact_preimage (isCompact_compactCovering Y n), by
-      rw [← preimage_iUnion, iUnion_compactCovering, preimage_univ]⟩⟩
-
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
 
@@ -143,7 +138,6 @@ theorem surjective_mfderiv_diskPreimageMap {W : Set M}
   rw [mfderiv_diskPreimageMap hW hη r x]
   exact hreg x.1 x.2.1
 
-
 theorem exists_trivialization_of_proper_submersion {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [I.Boundaryless]
@@ -181,7 +175,7 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
   have hsigmaBall : SigmaCompactSpace (planeBallOpens r) := inferInstance
   have hsigmaNormed : SigmaCompactSpace (normedBallOpens (F := ℝ²) r) := hsigmaBall
   have : SigmaCompactSpace (diskPreimageOpens W hW η hη.continuousOn r) :=
-    sigmaCompactSpace_of_isProperMap hprop
+    DifferentialGeometry.Topology.sigmaCompactSpace_of_isProperMap hprop
   have htriv : ∀ R (hR : 0 < R) (hRr : R < r),
       let y₀ : planeBallOpens r := ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
       let _ := regularFiberChartedSpace f y₀ hf (fun x _ ↦ hsub x)

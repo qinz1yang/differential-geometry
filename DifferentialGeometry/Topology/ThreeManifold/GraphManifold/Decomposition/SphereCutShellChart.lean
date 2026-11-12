@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelBallFill
+public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -389,7 +390,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       change h / 2 + h / 8 * (‖x‖ - 1) ≤ h / 2 at this
       linarith
   obtain ⟨G, hGU, hGcl, V, hVo, hSV, hVF, hGF⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.exists_ballFill_of_shell F hS hUo hUb hUc hfront hin hout
+    DifferentialGeometry.Topology.exists_diffeomorph_ball_eq_of_frontier F hS hUo hUb hUc hfront hin hout
   let Hm : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) :=
     fun x => if ‖x‖ < 1 then G x else F x
   have hHm (x : EuclideanSpace ℝ (Fin 3)) : Hm x = if ‖x‖ < 1 then G x else F x := rfl

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
+public import DifferentialGeometry.Topology.ProjectiveSpace.AffineChart
 public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 import all Mathlib.Algebra.CharZero.Defs
@@ -61,6 +62,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
 
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceForm
+open DifferentialGeometry.Topology.ProjectiveSpace
 
 universe u
 
@@ -84,6 +86,93 @@ def chartSphere (v : E3) : S3 := ⟨_, chartSphere_mem v⟩
 def bandChartMap (v : E3) : projectiveThreeSpaceLift.{u}.Carrier :=
   rpUp (rpGroup.projection (chartSphere v))
 
+def rpOrbitToRealProjective (q : rpGroup.Orbit) :
+    DifferentialGeometry.RealProjectiveSpace E4 :=
+  Quotient.lift (fun x : S3 => DifferentialGeometry.realProjectiveSpaceQuotientMap x) (by
+    intro x y hxy
+    have hq : rpGroup.projection x = rpGroup.projection y := Quotient.sound hxy
+    rcases eq_or_eq_neg_of_rp_projection_eq hq with h | h
+    · rw [h]
+    · rw [h]
+      exact (DifferentialGeometry.realProjectiveSpaceQuotientMap_eq_iff
+        (x := x) (y := -x)).mpr (Or.inr (by simp))) q
+
+def realProjectiveToRpOrbit (q : DifferentialGeometry.RealProjectiveSpace E4) :
+    rpGroup.Orbit :=
+  Quotient.lift (fun x : S3 => rpGroup.projection x) (by
+    intro x y hxy
+    have hq : DifferentialGeometry.realProjectiveSpaceQuotientMap x =
+        DifferentialGeometry.realProjectiveSpaceQuotientMap y := Quotient.sound hxy
+    rcases DifferentialGeometry.realProjectiveSpaceQuotientMap_eq_iff.mp hq with h | h
+    · rw [h]
+    · have hxy' : x = -y := Subtype.ext h
+      rw [hxy']
+      exact rp_projection_neg y) q
+
+def rpOrbitEquivRealProjective : rpGroup.Orbit ≃
+    DifferentialGeometry.RealProjectiveSpace E4 where
+  toFun := rpOrbitToRealProjective
+  invFun := realProjectiveToRpOrbit
+  left_inv q := by
+    refine Quotient.inductionOn q ?_
+    intro x
+    rfl
+  right_inv q := by
+    refine Quotient.inductionOn q ?_
+    intro x
+    rfl
+
+def realProjectiveToProjectiveThreeSpace
+    (y : DifferentialGeometry.RealProjectiveSpace E4) : projectiveThreeSpaceLift.{u}.Carrier :=
+  rpUp (rpOrbitEquivRealProjective.symm y)
+
+theorem projectiveLift_eq_e4Join (v : E3) : projectiveLift v = e4Join v 1 := by
+  ext i
+  fin_cases i <;> rfl
+
+theorem chartSphere_eq_normalize_projectiveLift (v : E3) :
+    chartSphere v = ⟨NormedSpace.normalize (projectiveLift v), by
+      rw [mem_sphere_zero_iff_norm, NormedSpace.norm_normalize]
+      exact DifferentialGeometry.Topology.ProjectiveSpace.projectiveLift_ne_zero v⟩ := by
+  apply Subtype.ext
+  change (√(1 + ‖v‖ ^ 2))⁻¹ • e4Join v 1 = NormedSpace.normalize (projectiveLift v)
+  rw [projectiveLift_eq_e4Join, NormedSpace.normalize]
+  have hnorm : ‖e4Join v 1‖ = √(1 + ‖v‖ ^ 2) := by
+    rw [← Real.sqrt_sq (norm_nonneg (e4Join v 1)), norm_sq_e4Join]
+    congr 1
+    ring
+  rw [hnorm]
+
+theorem bandFn_realProjectiveToProjectiveThreeSpace
+    (y : DifferentialGeometry.RealProjectiveSpace E4) :
+    bandFn (realProjectiveToProjectiveThreeSpace y) =
+      DifferentialGeometry.Topology.ProjectiveSpace.bandFunction y := by
+  obtain ⟨x, rfl⟩ := DifferentialGeometry.realProjectiveSpaceQuotientMap_surjective y
+  change bandFn (rpUp (rpOrbitEquivRealProjective.symm
+    (DifferentialGeometry.realProjectiveSpaceQuotientMap x))) = _
+  change bandFn (rpUp (rpGroup.projection x)) = _
+  rw [bandFn_rpUp]
+  rfl
+
+theorem bandChartMap_eq_realProjectiveToProjectiveThreeSpace_projectiveChart (v : E3) :
+    bandChartMap v = realProjectiveToProjectiveThreeSpace
+      (DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart v) := by
+  rw [bandChartMap, realProjectiveToProjectiveThreeSpace]
+  have hchart : DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart v =
+      DifferentialGeometry.realProjectiveSpaceQuotientMap (chartSphere v) := by
+    change DifferentialGeometry.realProjectiveSpaceQuotientMap
+      ⟨NormedSpace.normalize (projectiveLift v), _⟩ =
+      DifferentialGeometry.realProjectiveSpaceQuotientMap (chartSphere v)
+    congr 1
+    apply Subtype.ext
+    exact (congrArg Subtype.val (chartSphere_eq_normalize_projectiveLift v)).symm
+  have h : rpOrbitEquivRealProjective.symm
+      (DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart v) =
+      rpGroup.projection (chartSphere v) := by
+    rw [hchart]
+    rfl
+  rw [h]
+
 def chartInvSphere (x : S3) : E3 := ((x : E4) 3)⁻¹ • e4Head (x : E4)
 
 theorem chartInvSphere_invariant (x y : S3) (h : rpGroup.projection x = rpGroup.projection y) :
@@ -102,10 +191,9 @@ theorem bandChartInv_rpUp (x : S3) :
   rfl
 
 theorem bandFn_bandChartMap (v : E3) : bandFn.{u} (bandChartMap v) = (1 + ‖v‖ ^ 2)⁻¹ := by
-  rw [bandChartMap, bandFn_rpUp]
-  change ((√(1 + ‖v‖ ^ 2))⁻¹ • e4Join v 1) 3 ^ 2 = _
-  rw [PiLp.smul_apply, e4Join_last, smul_eq_mul, mul_one, inv_pow,
-    Real.sq_sqrt (by positivity)]
+  rw [bandChartMap_eq_realProjectiveToProjectiveThreeSpace_projectiveChart,
+    bandFn_realProjectiveToProjectiveThreeSpace]
+  exact DifferentialGeometry.Topology.ProjectiveSpace.bandFunction_projectiveChart v
 
 theorem bandChartInv_bandChartMap (v : E3) : bandChartInv.{u} (bandChartMap v) = v := by
   rw [bandChartMap, bandChartInv_rpUp]
@@ -207,6 +295,16 @@ def bandBallChart : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{u}.Carrier wh
   chart := bandChart
   closedBall_subset_source := fun _ _ => trivial
 
+def projectiveThreeSpaceToRealProjective
+    (y : projectiveThreeSpaceLift.{u}.Carrier) : DifferentialGeometry.RealProjectiveSpace E4 :=
+  rpOrbitEquivRealProjective (rpDown y)
+
+theorem projectiveThreeSpaceToRealProjective_lift
+    (y : projectiveThreeSpaceLift.{u}.Carrier) :
+    realProjectiveToProjectiveThreeSpace (projectiveThreeSpaceToRealProjective y) = y := by
+  rw [realProjectiveToProjectiveThreeSpace, projectiveThreeSpaceToRealProjective]
+  rw [rpOrbitEquivRealProjective.symm_apply_apply, rpUp_rpDown]
+
 theorem bandChart_image_ball :
     (bandChart.{u} : E3 → projectiveThreeSpaceLift.{u}.Carrier) '' ball 0 1 =
       {y | 1 / 2 < bandFn y} := by
@@ -220,15 +318,21 @@ theorem bandChart_image_ball :
     rw [lt_inv_comm₀ (by norm_num) (by positivity)]
     linarith
   · intro hy
-    change 1 / 2 < bandFn y at hy
-    have hpos : 0 < bandFn y := by linarith
-    refine ⟨bandChartInv y, ?_, bandChartMap_bandChartInv hpos⟩
-    rw [mem_ball_zero_iff]
-    have h := norm_sq_bandChartInv hpos
-    have h2 : ‖bandChartInv y‖ ^ 2 < 1 := by
-      rw [h, div_lt_one hpos]
-      linarith
-    nlinarith [norm_nonneg (bandChartInv y)]
+    let z := projectiveThreeSpaceToRealProjective y
+    have hz : realProjectiveToProjectiveThreeSpace z = y :=
+      projectiveThreeSpaceToRealProjective_lift y
+    have hzband : 1 / 2 <
+        DifferentialGeometry.Topology.ProjectiveSpace.bandFunction z := by
+      rw [← bandFn_realProjectiveToProjectiveThreeSpace z, hz]
+      exact hy
+    have hmem : z ∈ DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart
+        '' Metric.ball (0 : E3) 1 := by
+      rw [DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart_image_ball (n := 3)]
+      exact hzband
+    obtain ⟨v, hv, hvy⟩ := hmem
+    refine ⟨v, hv, ?_⟩
+    change bandChartMap v = y
+    rw [← hz, ← hvy, bandChartMap_eq_realProjectiveToProjectiveThreeSpace_projectiveChart]
 
 theorem bandChart_image_sphere :
     (bandChart.{u} : E3 → projectiveThreeSpaceLift.{u}.Carrier) '' sphere 0 1 =
@@ -240,14 +344,20 @@ theorem bandChart_image_sphere :
     rw [bandFn_bandChartMap, mem_sphere_zero_iff_norm.mp hv]
     norm_num
   · intro hy
-    change bandFn y = 1 / 2 at hy
-    have hpos : 0 < bandFn y := by rw [hy]; norm_num
-    refine ⟨bandChartInv y, ?_, bandChartMap_bandChartInv hpos⟩
-    rw [mem_sphere_zero_iff_norm]
-    have h := norm_sq_bandChartInv hpos
-    rw [hy] at h
-    have h1 : ‖bandChartInv y‖ ^ 2 = 1 := by rw [h]; norm_num
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h1
+    let z := projectiveThreeSpaceToRealProjective y
+    have hz : realProjectiveToProjectiveThreeSpace z = y :=
+      projectiveThreeSpaceToRealProjective_lift y
+    have hzband : DifferentialGeometry.Topology.ProjectiveSpace.bandFunction z = 1 / 2 := by
+      rw [← bandFn_realProjectiveToProjectiveThreeSpace z, hz]
+      exact hy
+    have hmem : z ∈ DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart
+        '' Metric.sphere (0 : E3) 1 := by
+      rw [DifferentialGeometry.Topology.ProjectiveSpace.projectiveChart_image_sphere (n := 3)]
+      exact hzband
+    obtain ⟨v, hv, hvy⟩ := hmem
+    refine ⟨v, hv, ?_⟩
+    change bandChartMap v = y
+    rw [← hz, ← hvy, bandChartMap_eq_realProjectiveToProjectiveThreeSpace_projectiveChart]
 
 theorem exists_orientedBallChart_bandChartMap :
     ∃ c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold,

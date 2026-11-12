@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataTube
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
+public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -201,7 +202,7 @@ theorem exists_capFill (t : Bool) :
         have := hinj q ⟨hq.1.le, by rw [hlev, hxn]; norm_num⟩ q' hq'.1 he.symm
         rw [this, hxn] at hlev
         linarith [hq'.2]
-  obtain ⟨G, -, hGcb, V, hV, hSV, hVs, hGV⟩ := exists_ballFill_of_shell F
+  obtain ⟨G, -, hGcb, V, hV, hSV, hVs, hGV⟩ := DifferentialGeometry.Topology.exists_diffeomorph_ball_eq_of_frontier F
     (by rw [hFs]; exact sphere_subset_shellSet) hUo hUb hUc hfront hin hout
   refine ⟨G, ?_, ?_, V, hV, hSV, by rwa [hFs] at hVs, fun x hx => (hGV hx).trans (hF x)⟩
   · intro q hq3 hq2

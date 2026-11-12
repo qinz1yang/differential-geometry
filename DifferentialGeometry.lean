@@ -28588,6 +28588,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.VertexNeighborhood
 public import DifferentialGeometry.Topology.PlanarJordan.VertexStraightening
 public import DifferentialGeometry.Topology.Plane.Jordan
 public import DifferentialGeometry.Topology.ProjectiveSpace.Affine
+public import DifferentialGeometry.Topology.ProjectiveSpace.AffineChart
 public import DifferentialGeometry.Topology.ProjectiveSpace.AffineThree
 public import DifferentialGeometry.Topology.ProjectiveSpace.AffineThreeBall
 public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
@@ -28623,6 +28624,7 @@ public import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinderTruncation
 public import DifferentialGeometry.Topology.ProperMap.Minimum
 public import DifferentialGeometry.Topology.ProperMap.Shrinking
+public import DifferentialGeometry.Topology.ProperMap.SigmaCompact
 public import DifferentialGeometry.Topology.ProperMap.Slab
 public import DifferentialGeometry.Topology.ProperlyDiscontinuousAction
 public import DifferentialGeometry.Topology.PuncturedConnected
@@ -28640,6 +28642,7 @@ public import DifferentialGeometry.Topology.RegularClosed
 public import DifferentialGeometry.Topology.RelativeInterior
 public import DifferentialGeometry.Topology.RelativeOpenInterior
 public import DifferentialGeometry.Topology.Retraction.FiniteComposition
+public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 public import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
 public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
 public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiberTransport
