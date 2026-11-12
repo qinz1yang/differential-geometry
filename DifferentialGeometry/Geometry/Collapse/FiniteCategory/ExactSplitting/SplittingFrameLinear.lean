@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

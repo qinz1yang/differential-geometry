@@ -20900,6 +20900,9 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 public import DifferentialGeometry.Geometry.Metric.Sphere.SlimCases
 public import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
+public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
+public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
 public import DifferentialGeometry.Geometry.Metric.StageMarkersUnrolled
 public import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear

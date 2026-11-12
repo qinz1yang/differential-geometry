@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
+public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
@@ -96,18 +97,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
-
-omit [CompleteSpace N] in
-theorem dist_splitting_shift (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (x : N) {ℓ : ℝ} (hℓ : 0 ≤ ℓ) :
-    dist x (Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))) = ℓ := by
-  rw [← Φ.dist_eq, Φ.apply_symm_apply]
-  have h := WithLp.prod_dist_sq_eq_add_sq (Φ x) (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))
-  simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_self, Real.dist_eq] at h
-  have h2 : |(Φ x).fst - ((Φ x).fst + ℓ)| = ℓ := by
-    rw [show (Φ x).fst - ((Φ x).fst + ℓ) = -ℓ by ring, abs_neg, abs_of_nonneg hℓ]
-  rw [h2] at h
-  have := dist_nonneg (x := Φ x) (y := toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))
-  nlinarith
 
 theorem hasDerivAt_comp_splitting_line
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
