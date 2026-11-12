@@ -107,19 +107,21 @@ theorem boundedFactorGrid_cappedTopLayer_integral_flat
     fun i => Finset.sum_nonneg (fun k _ => hCgn_nn k)
   have hMB1 : ∀ i, 1 ≤ MB i := by
     intro i; rw [hMBdef]
-    have := hsumCgn_nn i; linarith
+    linarith only [hvol_nn, hLam_nn, hsumCgn_nn i]
   have hMB_nn : ∀ i, 0 ≤ MB i := fun i => le_trans zero_le_one (hMB1 i)
   have hMB_Lam : ∀ i, Lam ≤ MB i := by
-    intro i; rw [hMBdef]; have := hsumCgn_nn i; linarith
+    intro i; rw [hMBdef]
+    linarith only [hvol_nn, hsumCgn_nn i]
   have hMB_vol : ∀ i, vol ≤ MB i := by
-    intro i; rw [hMBdef]; have := hsumCgn_nn i; linarith
+    intro i; rw [hMBdef]
+    linarith only [hLam_nn, hsumCgn_nn i]
   have hMB_Cgn : ∀ i k, k ≤ i → Cgn k ≤ MB i := by
     intro i k hk
     rw [hMBdef]
     have hmem : k ∈ Finset.range (i + 1) := Finset.mem_range.mpr (by omega)
     have hle : Cgn k ≤ ∑ k' ∈ Finset.range (i + 1), Cgn k' :=
       Finset.single_le_sum (fun k' _ => hCgn_nn k') hmem
-    linarith
+    linarith only [hvol_nn, hLam_nn, hle, hsumCgn_nn i]
   set gcount : ℕ → ℝ := fun i =>
     ∑ n ∈ Finset.range (i + 2 + 1), ((Finset.Nat.antidiagonalTuple n (i + 2)).card : ℝ)
     with hgcount
@@ -129,6 +131,8 @@ theorem boundedFactorGrid_cappedTopLayer_integral_flat
     fun i => mul_nonneg (hgcount_nn i)
       (mul_nonneg (by positivity) (pow_nonneg (hMB_nn i) _)), ?_⟩
   intro P hPball i
+  let W : ℝ := 1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2
+  let Kc : ℝ := ((i : ℝ) + 2) * MB i ^ (9 * (i + 2))
   have hΛsup_low := fun (m : ℕ) (hm : m ≤ 2) (x : M) =>
     jetSupLow (I := I) (M := M) g₀ hR hCemb hLam P hPball m hm x
   have hΛsup_v2 : ∀ x : M,
@@ -153,8 +157,8 @@ theorem boundedFactorGrid_cappedTopLayer_integral_flat
   have hPT : ∀ n ∈ Finset.range (i + 2 + 1),
       ∀ e ∈ (Finset.Nat.antidiagonalTuple n (i + 2)).filter (fun e => ∀ m, e m ≤ i + 1),
       (∫ x, ∏ m : Fin n, b x (e m) ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
-        (((i : ℝ) + 2) * MB i ^ (9 * (i + 2))) *
-          (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
+        Kc *
+          W := by
     intro n hn e he
     have hnle : n ≤ i + 2 := by have := Finset.mem_range.mp hn; omega
     have he_sum : ∑ m, e m = i + 2 :=
@@ -177,28 +181,28 @@ theorem boundedFactorGrid_cappedTopLayer_integral_flat
           ∫ x, ∏ m : Fin n, b x (e m) ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)
       ≤ ∑ n ∈ Finset.range (i + 2 + 1),
           ∑ e ∈ (Finset.Nat.antidiagonalTuple n (i + 2)).filter (fun e => ∀ m, e m ≤ i + 1),
-            (((i : ℝ) + 2) * MB i ^ (9 * (i + 2))) *
-              (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
+            Kc *
+              W := by
         apply Finset.sum_le_sum; intro n hn
         apply Finset.sum_le_sum; intro e he
         exact hPT n hn e he
     _ = (∑ n ∈ Finset.range (i + 2 + 1),
           (((Finset.Nat.antidiagonalTuple n (i + 2)).filter (fun e => ∀ m, e m ≤ i + 1)).card : ℝ)) *
-          ((((i : ℝ) + 2) * MB i ^ (9 * (i + 2))) *
-            (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by
+          (Kc *
+            W) := by
         rw [Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro n _; rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ gcount i *
-          ((((i : ℝ) + 2) * MB i ^ (9 * (i + 2))) *
-            (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by
+          (Kc *
+            W) := by
         apply mul_le_mul_of_nonneg_right _ (mul_nonneg hKcell_nn hWsum_nn)
         rw [hgcount]
         apply Finset.sum_le_sum
         intro n _
         exact_mod_cast Finset.card_filter_le _ _
-    _ = gcount i * (((i : ℝ) + 2) * MB i ^ (9 * (i + 2))) *
-          (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) :=
+    _ = gcount i * Kc *
+          W :=
         (mul_assoc _ _ _).symm
 
 end TopOrderSeparatedResidualIntegrator

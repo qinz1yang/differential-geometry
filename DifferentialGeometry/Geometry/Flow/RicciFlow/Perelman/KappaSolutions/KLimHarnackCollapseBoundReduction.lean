@@ -169,7 +169,7 @@ private theorem seedAncientLimit_not_seed_unit_volume
   rw [ENNReal.toReal_div, ENNReal.toReal_ofNat] at hreal
   have hpos : 0 < (euclideanUnitBallVolume 3).toReal :=
     ENNReal.toReal_pos (euclideanUnitBallVolume_pos 3).ne' (euclideanUnitBallVolume_ne_top 3)
-  linarith
+  linarith only [hreal, hpos]
 
 theorem kLimNormalizedSeedVolumeBound_of_seedAncientLimit
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
@@ -259,7 +259,7 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
   have hAr : A ≤ Real.sqrt Q * r := by
     apply (sq_le_sq₀ hApos.le (mul_pos hsqrt hr).le).1
     rw [mul_pow, Real.sq_sqrt hQ.le]
-    nlinarith
+    simpa only [mul_comm] using hscale
   have hnormalized : ∀ z : G.M,
       z ∈ riemannianBallOf (I := I) (G.S.base.metric 0) G.basepoint A →
         G.S.scalar 0 z ≤ 2 := by
@@ -350,7 +350,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
   have hL : 0 ≤ L := (sq_nonneg A).trans hAL
   have hproduct : 0 ≤ A ^ 2 * b ^ 2 := mul_nonneg (sq_nonneg A) (sq_nonneg b)
   let C : ℝ := (L + A ^ 2 * b ^ 2 + 1) / eta ^ 2
-  have hC : 0 < C := div_pos (by linarith) (sq_pos_of_pos heta)
+  have hC : 0 < C := div_pos (by linarith only [hL, hproduct]) (sq_pos_of_pos heta)
   refine ⟨C, hC, ?_⟩
   intro T F hK p hanchor q hq
   by_contra hqbound
@@ -368,18 +368,13 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
   let sigma : ℝ := D + 1 - (riemannianEDistOf (I := I) g p w).toReal
   let s : ℝ := eta * sigma
   let Q : ℝ := F.S.scalar 0 w
-  change 0 < sigma at hsigma
-  change 0 < s at hs
-  change 0 < Q at hQ
-  change eta ^ 2 * F.S.scalar 0 q ≤ Q * s ^ 2 at hweight
-  change ∀ z : F.M, riemannianEDistOf (I := I) g w z < ENNReal.ofReal s →
-    F.S.scalar 0 z ≤ 2 * Q at hlocal
+  dsimp only [sigma, s, Q] at hsigma hs hQ hweight hlocal
   have hthreshold : L + A ^ 2 * b ^ 2 + 1 < eta ^ 2 * F.S.scalar 0 q := by
     have h := (div_lt_iff₀ (sq_pos_of_pos heta)).1 hqC
     simpa only [mul_comm] using h
   have hlarge : L + A ^ 2 * b ^ 2 + 1 < Q * s ^ 2 :=
     hthreshold.trans_le hweight
-  have hscale : L ≤ s ^ 2 * Q := by nlinarith only [hlarge, hproduct]
+  have hscale : L ≤ s ^ 2 * Q := by linarith only [hlarge, hproduct]
   have hsigma_b : sigma ≤ b := by
     have hd : 0 ≤ (riemannianEDistOf (I := I) g p w).toReal := ENNReal.toReal_nonneg
     dsimp only [sigma, b]
@@ -405,9 +400,6 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
     intro t ht z hz
     exact (hK.scalar_le_terminal ht z).trans (hlocal z hz)
   have hsmall := hcollapse T F hK w Q s hQ rfl hs hpast hscale
-  change riemannianVolumeMeasure (I := I) (M := F.M) g
-      (riemannianBallOf (I := I) g w rho) ≤
-    ENNReal.ofReal epsilon * ENNReal.ofReal (rho ^ 3) at hsmall
   let _ : RiemannianBundle (fun z : F.M => TangentSpace I z) :=
     ⟨g.toRiemannianMetric⟩
   have hcomm : riemannianEDistOf (I := I) g w p =
