@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductDerivative
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 

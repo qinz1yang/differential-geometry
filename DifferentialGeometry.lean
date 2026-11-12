@@ -22034,6 +22034,7 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductDerivative
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductSection
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
