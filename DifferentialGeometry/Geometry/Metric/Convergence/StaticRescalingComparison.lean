@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor

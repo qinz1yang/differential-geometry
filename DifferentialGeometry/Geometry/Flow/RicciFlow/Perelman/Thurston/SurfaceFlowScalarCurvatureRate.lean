@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceScalarDerivativeDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarDerivativeDecay
 
 @[expose] public section
 
