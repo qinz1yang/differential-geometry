@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldInjective
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
 
@@ -325,7 +326,7 @@ theorem exists_foldCore :
     have h2 := norm_foldMap_sphere_le hq
     linarith
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 250) (by norm_num) hE hdet hinj hout
+    DifferentialGeometry.Topology.exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 250) (by norm_num) hE hdet hinj hout
   classical
   set F : ℂ → ℂ := fun z => if ‖z - foldCenter‖ < 1 / 10 then Q z else foldMap z with hFdef
   have hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter‖ → F z = foldMap z := fun z hz => by

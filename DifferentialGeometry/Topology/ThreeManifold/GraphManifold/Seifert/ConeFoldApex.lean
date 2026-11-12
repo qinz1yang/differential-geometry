@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
@@ -16,16 +17,6 @@ open Complex
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem det_fderiv_of_hasDerivAt {f : ℂ → ℂ} {z d : ℂ} (h : HasDerivAt f d z) :
-    (fderiv ℝ f z).det = normSq d := by
-  have hF : HasFDerivAt f ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ)
-      z := h.hasFDerivAt.restrictScalars ℝ
-  rw [hF.fderiv, ContinuousLinearMap.det, Geometry.complex_linearMap_det]
-  simp only [ContinuousLinearMap.coe_restrictScalars',
-    ContinuousLinearMap.coe_coe, ContinuousLinearMap.smulRight_apply,
-    one_apply_eq_self, smul_eq_mul, one_mul, mul_re, mul_im, I_re, I_im, normSq_apply]
-  ring
 
 theorem hasDerivAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     HasDerivAt (coneDisc v) ((v - conj v) / (z - conj v) ^ 2) z := by

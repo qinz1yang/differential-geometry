@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 import all DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
@@ -258,41 +259,6 @@ theorem hasDerivAt_re_conj_mul_circle (p W : ℂ) :
   have hre := (Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 h)
   refine hre.congr_deriv ?_
   simp [mul_re, I_re, I_im]
-
-theorem hasDerivAt_normSq_mob_circle {p W : ℂ} (h : 1 - conj p * W ≠ 0) :
-    HasDerivAt (fun t : ℝ => normSq (mob p (W * exp ((t : ℂ) * I))))
-      (2 * (conj p * W).im * (1 - normSq p) * (1 - normSq W) /
-        normSq (1 - conj p * W) ^ 2) 0 := by
-  have hq : (fun t : ℝ => normSq (mob p (W * exp ((t : ℂ) * I)))) = fun t : ℝ =>
-      (normSq W - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p) /
-        (1 - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p * normSq W) := by
-    funext t
-    rw [normSq_mob_eq, normSq_sub_circle, normSq_one_sub_circle]
-  rw [hq]
-  have hr := hasDerivAt_re_conj_mul_circle p W
-  have hN := ((hr.const_mul 2).const_sub (normSq W)).add_const (normSq p)
-  have hD := ((hr.const_mul 2).const_sub 1).add_const (normSq p * normSq W)
-  have hD0 : 1 - 2 * (conj p * (W * exp (((0 : ℝ) : ℂ) * I))).re + normSq p * normSq W ≠ 0 := by
-    rw [← normSq_one_sub_circle]
-    simpa using normSq_eq_zero.not.2 h
-  have hdiv := hN.div hD hD0
-  refine hdiv.congr_deriv ?_
-  have e1 : 1 - 2 * (conj p * (W * exp (((0 : ℝ) : ℂ) * I))).re + normSq p * normSq W =
-      normSq (1 - conj p * W) := by
-    rw [← normSq_one_sub_circle]
-    simp
-  have e2 : normSq W - 2 * (conj p * (W * exp (((0 : ℝ) : ℂ) * I))).re + normSq p =
-      normSq (W - p) := by
-    rw [← normSq_sub_circle]
-    simp
-  rw [e1, e2]
-  have hp : normSq (1 - conj p * W) ≠ 0 := normSq_eq_zero.not.2 h
-  rw [div_eq_div_iff (pow_ne_zero 2 hp) (pow_ne_zero 2 hp)]
-  have := Complex.normSq_diskMoebius_identity p W
-  simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im, one_re,
-    one_im] at this ⊢
-  linear_combination (-(2 * (p.re * W.im - p.im * W.re)) *
-    ((1 - (p.re * W.re + p.im * W.im)) ^ 2 + (-(p.re * W.im - p.im * W.re)) ^ 2)) * this
 
 end HypFold
 

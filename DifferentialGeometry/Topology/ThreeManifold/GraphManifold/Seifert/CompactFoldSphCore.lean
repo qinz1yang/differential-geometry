@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphInjective
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
 
@@ -1180,7 +1182,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
       Or.inl ⟨z₀, hnear z₀ (by rw [hz₀n]) (by rw [hz₀n]; linarith only [hδ]), rfl⟩,
       hSd, hSb⟩
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement hδ hδr hE' hdet hinjA hout
+    DifferentialGeometry.Topology.exists_core_replacement hδ hδr hE' hdet hinjA hout
   have hQE : Q =ᶠ[𝓝 qmax] E' := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
   have hQpos : ∀ u, 0 < (fderiv ℝ Q u).det := by
     have hq := (hsph qmax hqmax).1

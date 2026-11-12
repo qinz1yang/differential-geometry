@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
+public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 
 @[expose] public section
 
@@ -137,7 +138,12 @@ theorem hasDerivAt_norm_mob_circle {q m : ℂ} (h : 1 - conj q * m ≠ 0) (hne :
     HasDerivAt (fun t : ℝ => ‖mob q (m * exp ((t : ℂ) * I))‖)
       ((conj q * m).im * (1 - normSq q) * (1 - normSq m) /
         (normSq (1 - conj q * m) ^ 2 * ‖mob q m‖)) 0 := by
-  have hn := hasDerivAt_normSq_mob_circle h
+  have hn : HasDerivAt (fun t : ℝ => normSq (mob q (m * exp ((t : ℂ) * I))))
+      (2 * (conj q * m).im * (1 - normSq q) * (1 - normSq m) /
+        normSq (1 - conj q * m) ^ 2) 0 := by
+    simpa only [mob, Complex.diskMoebius] using
+      DifferentialGeometry.Geometry.Hyperbolic.Complex.diskMoebius_hasDerivAt_norm_circle
+        (p := q) (W := m) h
   have h0 : normSq (mob q (m * exp (((0 : ℝ) : ℂ) * I))) ≠ 0 := by
     simpa using normSq_eq_zero.not.2 hne
   have hs := hn.sqrt h0

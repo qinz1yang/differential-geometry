@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeInjective
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
 
@@ -237,7 +238,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
     refine Or.inl ⟨σ.coreInv ((88 / 1000 : ℝ) : ℂ), ⟨hT, ?_⟩, rfl⟩
     rw [hm, Complex.norm_real, Real.norm_eq_abs]; norm_num
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 500) (by norm_num) hE hdet hinj hout
+    DifferentialGeometry.Topology.exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 500) (by norm_num) hE hdet hinj hout
   have hQball : Q '' ball (0 : ℂ) (87 / 1000) ⊆ openTargetTwo := by
     rintro _ ⟨w, hw, rfl⟩
     by_contra hc

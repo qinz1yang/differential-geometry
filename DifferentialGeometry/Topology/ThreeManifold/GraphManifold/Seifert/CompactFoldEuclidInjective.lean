@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
 
 @[expose] public section
 
@@ -27,35 +28,15 @@ theorem circ_arc (c w : ℂ) (φ t : ℝ) :
   push_cast
   ring_nf
 
-theorem strictMonoOn_arc {c w : ℂ} {Θ : ℂ → ℝ} {a b : ℝ}
-    (hcont : ∀ φ ∈ Icc a b, ContinuousAt Θ (c + w * exp ((φ : ℂ) * I)))
-    (hder : ∀ φ ∈ Ioo a b, ∃ D, 0 < D ∧
-      HasDerivAt (fun t => Θ (circ c (c + w * exp ((φ : ℂ) * I)) t)) D 0) :
-    StrictMonoOn (fun φ : ℝ => Θ (c + w * exp ((φ : ℂ) * I))) (Icc a b) := by
-  have hγ : Continuous fun φ : ℝ => c + w * exp ((φ : ℂ) * I) := by fun_prop
-  refine strictMonoOn_of_deriv_pos (convex_Icc a b)
-    (fun φ hφ => ((hcont φ hφ).comp (f := fun φ : ℝ => c + w * exp ((φ : ℂ) * I))
-      hγ.continuousAt).continuousWithinAt) (fun φ hφ => ?_)
-  rw [interior_Icc] at hφ
-  obtain ⟨D, hD, h⟩ := hder φ hφ
-  simp only [circ_arc] at h
-  rw [(hasDerivAt_of_shift' h).deriv]
-  exact hD
-
 theorem strictAntiOn_arc {c w : ℂ} {Θ : ℂ → ℝ} {a b : ℝ}
     (hcont : ∀ φ ∈ Icc a b, ContinuousAt Θ (c + w * exp ((φ : ℂ) * I)))
     (hder : ∀ φ ∈ Ioo a b, ∃ D, D < 0 ∧
       HasDerivAt (fun t => Θ (circ c (c + w * exp ((φ : ℂ) * I)) t)) D 0) :
     StrictAntiOn (fun φ : ℝ => Θ (c + w * exp ((φ : ℂ) * I))) (Icc a b) := by
-  have hγ : Continuous fun φ : ℝ => c + w * exp ((φ : ℂ) * I) := by fun_prop
-  refine strictAntiOn_of_deriv_neg (convex_Icc a b)
-    (fun φ hφ => ((hcont φ hφ).comp (f := fun φ : ℝ => c + w * exp ((φ : ℂ) * I))
-      hγ.continuousAt).continuousWithinAt) (fun φ hφ => ?_)
-  rw [interior_Icc] at hφ
-  obtain ⟨D, hD, h⟩ := hder φ hφ
-  simp only [circ_arc] at h
-  rw [(hasDerivAt_of_shift' h).deriv]
-  exact hD
+  refine DifferentialGeometry.Analysis.strictAntiOn_angle (c := c) (w := w) hcont
+    (fun φ hφ => ?_)
+  obtain ⟨D, hD, hd⟩ := hder φ hφ
+  exact ⟨D, hD, by simpa only [circ_arc] using hd⟩
 
 theorem strictMonoOn_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ : ℝ} (hab : a < b) (hb : b ≤ 1)
     (hr₀ : r₀ < 1) : StrictMonoOn (innerRadial p a b r₀) (Ici 0) := by
@@ -741,16 +722,23 @@ theorem strictMono_arcOne {d : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radOne) :
   have hn : ∀ φ : ℝ, ‖σ.arcOne d φ - σ.vertexOne‖ ≤ σ.radOne := fun φ => by
     rw [σ.norm_arcOne hd0.le]
     exact hd
-  refine strictMonoOn_arc (c := σ.vertexOne) (w := -((d : ℂ) * exp ((σ.θ₃ : ℂ) * I)))
-    (fun φ hφ => ?_) (fun φ hφ => ?_)
-  · obtain ⟨hT, h0, h1, h2⟩ := σ.arcOne_mem hd0 hd hφ.1 hφ.2
-    obtain ⟨d1, d2, hψ, hp1, hp2, -⟩ := σ.validOne_of hT h0 h1 h2 (hn φ)
-    exact (σ.contDiffAt_angleCornerOne _ _ _ _ d1 d2 hψ hp1 hp2).continuousAt
-  · obtain ⟨hT, h0, h1, h2⟩ := σ.arcOne_mem hd0 hd hφ.1.le hφ.2.le
-    obtain ⟨d1, d2, hψ, hp1, hp2, hord⟩ := σ.validOne_of hT h0 h1 h2 (hn φ)
-    exact σ.exists_hasDerivAt_angleCornerOne_circ hβ d1 d2 hψ hp1 hp2 hord
-      (Or.inl (show (σ.rotTwo (σ.arcOne d φ)).re - Real.sin σ.θ₃ ≤ 0 by
-        linarith [σ.proj_one_nonneg hT]))
+  have hmain : StrictMonoOn
+      (fun φ : ℝ => σ.angleCornerOne σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop
+        (σ.vertexOne + -((d : ℂ) * exp ((σ.θ₃ : ℂ) * I)) * exp ((φ : ℂ) * I)))
+      (Icc 0 σ.θ₁) := by
+    refine DifferentialGeometry.Analysis.strictMonoOn_angle (c := σ.vertexOne)
+      (w := -((d : ℂ) * exp ((σ.θ₃ : ℂ) * I))) (a := 0) (b := σ.θ₁)
+      (fun φ hφ => ?_) (fun φ hφ => ?_)
+    · obtain ⟨hT, h0, h1, h2⟩ := σ.arcOne_mem hd0 hd hφ.1 hφ.2
+      obtain ⟨d1, d2, hψ, hp1, hp2, -⟩ := σ.validOne_of hT h0 h1 h2 (hn φ)
+      exact (σ.contDiffAt_angleCornerOne _ _ _ _ d1 d2 hψ hp1 hp2).continuousAt
+    · obtain ⟨hT, h0, h1, h2⟩ := σ.arcOne_mem hd0 hd hφ.1.le hφ.2.le
+      obtain ⟨d1, d2, hψ, hp1, hp2, hord⟩ := σ.validOne_of hT h0 h1 h2 (hn φ)
+      simpa only [arcOne, circ_arc] using
+        σ.exists_hasDerivAt_angleCornerOne_circ (z := σ.arcOne d φ) hβ d1 d2 hψ hp1 hp2 hord
+          (Or.inl (show (σ.rotTwo (σ.arcOne d φ)).re - Real.sin σ.θ₃ ≤ 0 by
+            linarith [σ.proj_one_nonneg hT]))
+  simpa only [arcOne] using hmain
 
 theorem strictMono_arcTwo {d : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radTwo) :
     StrictMonoOn (fun φ => σ.angleCornerTwo σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop
@@ -759,15 +747,22 @@ theorem strictMono_arcTwo {d : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radTwo) :
   have hn : ∀ φ : ℝ, ‖σ.arcTwo d φ - σ.vertexTwo‖ ≤ σ.radTwo := fun φ => by
     rw [σ.norm_arcTwo hd0.le]
     exact hd
-  refine strictMonoOn_arc (c := σ.vertexTwo) (w := -((d : ℂ) * exp (-((σ.θ₂ : ℂ) * I))))
-    (fun φ hφ => ?_) (fun φ hφ => ?_)
-  · obtain ⟨hT, h0, h1, h2⟩ := σ.arcTwo_mem hd0 hd hφ.1 hφ.2
-    obtain ⟨d2, d0, hψ, hp2, hp0, -⟩ := σ.validTwo_of hT h0 h1 h2 (hn φ)
-    exact (σ.contDiffAt_angleCornerTwo _ _ _ _ d2 d0 hψ hp2 hp0).continuousAt
-  · obtain ⟨hT, h0, h1, h2⟩ := σ.arcTwo_mem hd0 hd hφ.1.le hφ.2.le
-    obtain ⟨d2, d0, hψ, hp2, hp0, hord⟩ := σ.validTwo_of hT h0 h1 h2 (hn φ)
-    exact σ.exists_hasDerivAt_angleCornerTwo_circ hβ d2 d0 hψ hp2 hp0 hord
-      (Or.inl (σ.proj_two_nonneg hT))
+  have hmain : StrictMonoOn
+      (fun φ : ℝ => σ.angleCornerTwo σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop
+        (σ.vertexTwo + -((d : ℂ) * exp (-((σ.θ₂ : ℂ) * I))) * exp ((φ : ℂ) * I)))
+      (Icc 0 σ.θ₂) := by
+    refine DifferentialGeometry.Analysis.strictMonoOn_angle (c := σ.vertexTwo)
+      (w := -((d : ℂ) * exp (-((σ.θ₂ : ℂ) * I)))) (a := 0) (b := σ.θ₂)
+      (fun φ hφ => ?_) (fun φ hφ => ?_)
+    · obtain ⟨hT, h0, h1, h2⟩ := σ.arcTwo_mem hd0 hd hφ.1 hφ.2
+      obtain ⟨d2, d0, hψ, hp2, hp0, -⟩ := σ.validTwo_of hT h0 h1 h2 (hn φ)
+      exact (σ.contDiffAt_angleCornerTwo _ _ _ _ d2 d0 hψ hp2 hp0).continuousAt
+    · obtain ⟨hT, h0, h1, h2⟩ := σ.arcTwo_mem hd0 hd hφ.1.le hφ.2.le
+      obtain ⟨d2, d0, hψ, hp2, hp0, hord⟩ := σ.validTwo_of hT h0 h1 h2 (hn φ)
+      simpa only [arcTwo, circ_arc] using
+        σ.exists_hasDerivAt_angleCornerTwo_circ (z := σ.arcTwo d φ) hβ d2 d0 hψ hp2 hp0 hord
+          (Or.inl (σ.proj_two_nonneg hT))
+  simpa only [arcTwo] using hmain
 
 theorem ne_vertexTwo_of_regionOne {z : ℂ} (hz : z ∈ σ.regionOne) : z ≠ σ.vertexTwo := by
   intro hzv

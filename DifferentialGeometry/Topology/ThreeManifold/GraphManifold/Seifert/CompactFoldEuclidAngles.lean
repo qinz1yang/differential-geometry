@@ -209,8 +209,10 @@ theorem inner_circThree_one (z : ℂ) :
 theorem hasDerivAt_norm_circ_sub (c z q : ℂ) (h : z ≠ q) :
     HasDerivAt (fun t => ‖circ c z t - q‖)
       (((z - q).re * ((z - c) * I).re + (z - q).im * ((z - c) * I).im) / ‖z - q‖) 0 := by
-  have h' := hasDerivAt_norm_curve (hasDerivAt_circ c z) q (by rwa [circ_zero])
-  simpa only [circ_zero] using h'
+  have h' := HasDerivAt.norm_sub (hasDerivAt_circ c z) (by rwa [circ_zero])
+  refine h'.congr_deriv ?_
+  simp only [circ_zero, Complex.inner, mul_re, conj_re, conj_im, sub_re, sub_im]
+  ring
 
 theorem hasDerivAt_modOne_circ (c : ℂ) {z : ℂ} (h : z ≠ σ.vertexOne) :
     HasDerivAt (fun t => σ.modOne (circ c z t)) (profileSlope *

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
 
@@ -758,7 +759,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       by rw [sub_zero, hZ₀n]; exact hmidhi, S, hSc,
       Or.inl ⟨mobInv p Z₀, ⟨hT, h0, by rw [hm', hZ₀n]; exact hmidlo⟩, rfl⟩, hSd, hSb⟩
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement hm hmt hE'c hE'det hE'inj hout'
+    DifferentialGeometry.Topology.exists_core_replacement hm hmt hE'c hE'det hE'inj hout'
   have hQE : Q =ᶠ[𝓝 qmax] E' := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
   have hQpos : ∀ u, 0 < (fderiv ℝ Q u).det := by
     have hq := (hsph qmax hqmax).1

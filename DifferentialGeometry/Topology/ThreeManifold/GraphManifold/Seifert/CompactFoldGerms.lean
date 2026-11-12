@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 
 @[expose] public section
 

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 public import DifferentialGeometry.Topology.Order.LiminfSum
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
 
@@ -26,7 +27,6 @@ theorem det_fderiv_comp {f g : ℂ → ℂ} {x : ℂ} (hf : DifferentiableAt ℝ
   rw [fderiv_comp x hf hg]
   change LinearMap.det ((fderiv ℝ f (g x) : ℂ →ₗ[ℝ] ℂ) ∘ₗ (fderiv ℝ g x : ℂ →ₗ[ℝ] ℂ)) = _
   rw [LinearMap.det_comp]
-
 
 def openTargetBefore : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ 1 / 2 < ‖u - 3 / 2‖}
 
@@ -319,7 +319,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
     refine Or.inl ⟨σ.coreInv ((88 / 1000 : ℝ) : ℂ), ⟨hT, ?_⟩, rfl⟩
     rw [hm, Complex.norm_real, Real.norm_eq_abs]; norm_num
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 500) (by norm_num) hE hdet hinj hout
+    DifferentialGeometry.Topology.exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 500) (by norm_num) hE hdet hinj hout
   have hQball : Q '' ball (0 : ℂ) (87 / 1000) ⊆ openTargetBefore := by
     rintro _ ⟨w, hw, rfl⟩
     by_contra hc

@@ -89,6 +89,7 @@ public import DifferentialGeometry.Analysis.Calculus.ChartEquation
 public import DifferentialGeometry.Analysis.Calculus.ChartPushforward
 public import DifferentialGeometry.Analysis.Calculus.ChartRegularity
 public import DifferentialGeometry.Analysis.Calculus.CircleResolvent
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Analysis.Calculus.CompactBounds
 public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.CompactFamily
@@ -1013,6 +1014,7 @@ public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.ConformalBoundary
 public import DifferentialGeometry.Analysis.Complex.ConformalDiskMapStrictRadius
 public import DifferentialGeometry.Analysis.Complex.ConformalGradientHolder
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Analysis.Complex.ConformalStrictRadius
 public import DifferentialGeometry.Analysis.Complex.DirectionalRegularity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
@@ -18873,6 +18875,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
 public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
+public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.CovariantDerivativeErrorEstimates
@@ -22427,6 +22430,7 @@ public import DifferentialGeometry.Topology.Connected.OpenEmbeddingSides
 public import DifferentialGeometry.Topology.Connected.OpenMap
 public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
 public import DifferentialGeometry.Topology.Connected.OpenPartition
+public import DifferentialGeometry.Topology.Connected.Order
 public import DifferentialGeometry.Topology.Connected.PathConnectedExhaustion
 public import DifferentialGeometry.Topology.Connected.PathCrossing
 public import DifferentialGeometry.Topology.Connected.PhragmenBrouwer
@@ -28457,6 +28461,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.BoundaryFan
 public import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
 public import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
 public import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
 public import DifferentialGeometry.Topology.PlanarJordan.CrosscutFamily

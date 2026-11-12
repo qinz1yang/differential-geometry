@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 
 @[expose] public section
 

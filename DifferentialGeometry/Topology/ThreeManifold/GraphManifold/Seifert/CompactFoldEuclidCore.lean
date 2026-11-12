@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 public import DifferentialGeometry.Topology.Order.LiminfSum
+public import DifferentialGeometry.Topology.Connected.Order
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
 
@@ -58,8 +60,8 @@ theorem det_pos_of_ne_zero {Q : ℂ → ℂ} (hQ : ContDiff ℝ ∞ Q)
     0 < (fderiv ℝ Q u).det := by
   have hc : Continuous fun v => (fderiv ℝ Q v).det :=
     ContinuousLinearMap.continuous_det.comp (hQ.continuous_fderiv (by simp))
-  exact isPreconnected_univ.lt_of_ne hc.continuousOn (fun x _ => hne x)
-    ⟨u₀, mem_univ u₀, h0⟩ (x := u) (mem_univ u)
+  exact IsPreconnected.pos_of_ne_zero isPreconnected_univ hc.continuousOn
+    (fun x _ => hne x) (mem_univ u₀) h0 u (mem_univ u)
 
 theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^ p ≤ 7) :
     ‖compactOuterGerm p z‖ = 7 / 2 - ‖z‖ ^ p / 2 := by
@@ -331,7 +333,7 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
       by rw [hz₀n]; linarith only [hδ], S, hSc,
       Or.inl ⟨z₀, ⟨hT, h0, by rw [hz₀n]; linarith only [hδ]⟩, rfl⟩, hSd, hSb⟩
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement hδ hδr hE' hdet hinj hout
+    DifferentialGeometry.Topology.exists_core_replacement hδ hδr hE' hdet hinj hout
   have hQE : Q =ᶠ[𝓝 qmax] E := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
   have hQpos : ∀ u, 0 < (fderiv ℝ Q u).det := by
     have hq := (hsph qmax hqmax).1
