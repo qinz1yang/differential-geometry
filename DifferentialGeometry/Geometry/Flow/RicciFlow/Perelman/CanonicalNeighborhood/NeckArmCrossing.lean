@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckHeightDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingPath
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 
 @[expose] public section
 
@@ -33,7 +34,7 @@ theorem StrongNeck.exists_arm_slice_crossing
   have hgamma : ContinuousOn (fun v => (neck.map.symm (a.point v)).2) (Icc 0 s) :=
     continuous_snd.continuousOn.comp
       (neck.map.symm.contMDiffOn_toFun.continuousOn.comp
-        (a.continuousOn_point.mono (Icc_subset_Icc le_rfl hs.2)) himage)
+        ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) himage)
       (mapsTo_univ _ _)
   have hzero : (neck.map.symm (a.point 0)).2 = 0 := by
     have hcenter : (neck.center, (0 : ℝ)) ∈ neck.map.source :=

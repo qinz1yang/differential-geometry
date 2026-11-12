@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointNeckArmFrontier
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
 public import DifferentialGeometry.Topology.SphereSeparation.ProductLevels
 import all Mathlib.Algebra.Group.Basic
@@ -74,7 +75,7 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
     exact hya ▸ W.embedding.map_source' hy
   have hcont : ContinuousOn (fun v => W.embedding.symm (a.point v)) (Icc 0 s) :=
     W.embedding.symm.contMDiffOn_toFun.continuousOn.comp
-      (a.continuousOn_point.mono (Icc_subset_Icc le_rfl hs.2)) htarget
+      ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) htarget
   have hp : W.model.basepoint ∈ W.embedding.source :=
     W.buffered_ball (by
       change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _

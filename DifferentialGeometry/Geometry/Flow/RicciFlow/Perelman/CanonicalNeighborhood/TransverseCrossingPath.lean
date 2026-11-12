@@ -21,23 +21,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
-    (a : MinimizingArm g x) : ContinuousOn a.point (Icc 0 a.length) := by
-  let : RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
-  let : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric ThreeSpaceModel M
-  have hlip : LipschitzOnWith 1 a.point (Icc 0 a.length) := by
-    intro y hy z hz
-    rw [IsRiemannianManifold.out (I := ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
-      one_mul, edist_dist, Real.dist_eq]
-    exact le_of_eq (DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hy hz)
-  exact hlip.continuousOn
-
 theorem exists_spherePath (p q : Sphere 2) :
     ∃ γ : ℝ → Sphere 2, Continuous γ ∧ γ (1 / 3) = p ∧ γ (2 / 3) = q := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) := by
@@ -153,12 +136,12 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     ring
   have hcontA : ContinuousOn
       (fun τ : ℝ => a.point (a.length - 3 * τ * (a.length - s))) (Icc 0 (1 / 3)) := by
-    refine a.continuousOn_point.comp (by fun_prop) ?_
+    refine (DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).comp (by fun_prop) ?_
     intro τ hτ
     exact ⟨le_trans hs.1 (hmapsA τ hτ).1, (hmapsA τ hτ).2⟩
   have hcontB : ContinuousOn
       (fun τ : ℝ => b.point (v + (3 * τ - 2) * (b.length - v))) (Icc (2 / 3) 1) := by
-    refine b.continuousOn_point.comp (by fun_prop) ?_
+    refine (DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point b).comp (by fun_prop) ?_
     intro τ hτ
     exact ⟨le_trans hv.1 (hmapsB τ hτ).1, (hmapsB τ hτ).2⟩
   have hcontM : ContinuousOn

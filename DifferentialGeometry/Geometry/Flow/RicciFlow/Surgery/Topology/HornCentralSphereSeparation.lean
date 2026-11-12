@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
 public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
 @[expose] public section
@@ -98,7 +99,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
       have h7 : 7 / sQ < ell := div_lt_div_of_pos_right hD hsQ
       linarith [hs.1]
   have hpre : IsPreconnected (a.point '' Icc ell a.length) :=
-    isPreconnected_Icc.image _ (a.continuousOn_point.mono (Icc_subset_Icc_left hellpos.le))
+    isPreconnected_Icc.image _ ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hellpos.le))
   have hyT : y ∈ a.point '' Icc ell a.length := ⟨a.length, ⟨hla, le_rfl⟩, hend⟩
   have hpT : a.point ell ∈ a.point '' Icc ell a.length := ⟨ell, ⟨le_rfl, hla⟩, rfl⟩
   rcases hpre.subset_or_subset hW hW' hWW' hsub with hT | hT

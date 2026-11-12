@@ -67,7 +67,7 @@ private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
     have h7 : 7 / sQ < ell := div_lt_div_of_pos_right hD hsQ
     linarith [hs.1]
   have hpre : IsPreconnected (a.point '' Icc ell a.length) :=
-    isPreconnected_Icc.image _ (a.continuousOn_point.mono (Icc_subset_Icc_left hell0))
+    isPreconnected_Icc.image _ ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hell0))
   have hyT : y ∈ a.point '' Icc ell a.length := ⟨a.length, ⟨hellLen, le_rfl⟩, hend⟩
   have hpT : a.point ell ∈ a.point '' Icc ell a.length := ⟨ell, ⟨le_rfl, hellLen⟩, rfl⟩
   have hT := hpre.subset_connectedComponentIn hyT hsub

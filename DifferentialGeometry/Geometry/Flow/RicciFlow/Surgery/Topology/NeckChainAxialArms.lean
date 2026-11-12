@@ -71,7 +71,7 @@ private theorem exists_slice_point_on_minimizer {g : SmoothRiemannianMetric Thre
       rintro _ ⟨s, hs, rfl⟩
       exact hno s hs
     have hpre : IsPreconnected (a.point '' Icc 0 a.length) :=
-      isPreconnected_Icc.image _ a.continuousOn_point
+      isPreconnected_Icc.image _ (DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a)
     have h0 : p ∈ a.point '' Icc 0 a.length := ⟨0, ⟨le_rfl, a.length_pos.le⟩, a.start⟩
     have hL : y ∈ a.point '' Icc 0 a.length := ⟨a.length, ⟨a.length_pos.le, le_rfl⟩, hend⟩
     exact hsep (hpre.subset_connectedComponentIn h0 hsub hL)

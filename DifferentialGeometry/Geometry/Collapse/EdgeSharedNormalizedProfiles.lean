@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -50,7 +51,7 @@ theorem radialScaled_profile_collar_subset {X : Type*} [m : MetricSpace X] {A O 
   intro y hy
   obtain ⟨hy1, hy2, hy3⟩ := hy
   have hd : R⁻¹ * dist y p ≤ 20 * Δ := hy1
-  rw [infDist_rescale] at hy2 hy3
+  rw [Metric.infDist_rescale] at hy2 hy3
   apply hCO
   refine ⟨?_, ?_, ?_⟩
   · change dist y p ≤ 20 * (Δ * R)
@@ -205,7 +206,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
   intro gR hnR C
   have hdR : ∀ x y : M, dist x y = (ρ p)⁻¹ * @dist M m.toDist x y := fun _ _ => rfl
   have hinfR : ∀ x : M, infDist x A = (ρ p)⁻¹ * @infDist M m.toPseudoMetricSpace x A :=
-    fun x => infDist_rescale m (ρ p)⁻¹ hri x A
+    fun x => Metric.infDist_rescale m (ρ p)⁻¹ hri x A
   have hball : ∀ x r, x ∈ ball p r → @dist M m.toDist x p < r * ρ p := by
     intro x r hx
     have h : (ρ p)⁻¹ * @dist M m.toDist x p < r := hx

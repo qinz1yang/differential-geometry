@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeDiskCoverage
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
 
@@ -20,14 +21,6 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 universe u w
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-theorem infDist_rescale {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (x : X)
-    (s : Set X) :
-    @infDist X (m.rescale c hc).toPseudoMetricSpace x s =
-      c * @infDist X m.toPseudoMetricSpace x s := by
-  rw [@infDist_eq_iInf X (m.rescale c hc).toPseudoMetricSpace,
-    @infDist_eq_iInf X m.toPseudoMetricSpace, Real.mul_iInf_of_nonneg hc.le]
-  rfl
 
 theorem exists_physical_coarse_border_chart {X : Type u} [mX : MetricSpace X]
     {Δ τ b s b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
@@ -207,7 +200,7 @@ theorem exists_shared_smoothing_strong_edge_disk_cover (g : SmoothRiemannianMetr
       (100 * Δ), |F x / ρ p - @infDist M (m.rescale (ρ p)⁻¹
         (inv_pos.mpr (hρpos p))).toPseudoMetricSpace x A| ≤ μ * Δ := by
     intro x _
-    rw [infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr (hρpos p))]
+    rw [Metric.infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr (hρpos p))]
     have h := hval x
     rw [← div_eq_inv_mul, div_le_iff₀ (hρpos p)]
     linarith

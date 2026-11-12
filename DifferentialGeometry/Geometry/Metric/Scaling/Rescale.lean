@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Tactic.Linarith
 
@@ -132,6 +133,18 @@ theorem properSpace_rescale_iff (m : MetricSpace X) (c : ℝ) (hc : 0 < c) :
     exact h1
 
 end MetricSpace
+
+namespace Metric
+
+theorem infDist_rescale {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (x : X)
+    (s : Set X) :
+    @infDist X (m.rescale c hc).toPseudoMetricSpace x s =
+      c * @infDist X m.toPseudoMetricSpace x s := by
+  rw [@infDist_eq_iInf X (m.rescale c hc).toPseudoMetricSpace,
+    @infDist_eq_iInf X m.toPseudoMetricSpace, Real.mul_iInf_of_nonneg hc.le]
+  rfl
+
+end Metric
 
 namespace DifferentialGeometry.MetricGeometry
 

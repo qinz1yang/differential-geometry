@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
 
@@ -96,7 +97,7 @@ theorem normalized_low_collar_clauses (g : SmoothRiemannianMetric I M)
   intro gR
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
   have hinfR : ∀ x : M, infDist x A = (ρ p)⁻¹ * @infDist M m.toPseudoMetricSpace x A :=
-    fun x => infDist_rescale m (ρ p)⁻¹ hri x A
+    fun x => Metric.infDist_rescale m (ρ p)⁻¹ hri x A
   have hdR : ∀ x y : M, dist x y = (ρ p)⁻¹ * @dist M m.toDist x y := fun _ _ => rfl
   have hband : ∀ y ∈ closedBall p (20 * Δ) ∩ {y | 3 / 4 * Δ ≤ infDist y A ∧
       infDist y A ≤ 21 / 2 * Δ}, y ∈ closedBall p (20 * Δ) ∩ {y | Δ / 25 ≤ infDist y A ∧

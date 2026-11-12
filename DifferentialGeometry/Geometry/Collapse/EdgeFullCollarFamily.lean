@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedLowCollar
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -95,7 +96,7 @@ theorem radialScaled_low_collar_gradient (g : SmoothRiemannianMetric I M)
     rw [scaleMetric_inner, map_smul, map_smul, smul_apply, smul_eq_mul, smul_eq_mul]
     ring
   have hinf : @infDist M (m.rescale R⁻¹ hRi).toPseudoMetricSpace y A = R⁻¹ * infDist y A :=
-    infDist_rescale m R⁻¹ hRi y A
+    Metric.infDist_rescale m R⁻¹ hRi y A
   have hv' : R⁻¹ • v ∈ minimizingDirectionsTo g hEnorm A y := by
     obtain ⟨hv1, hvA⟩ := hv
     refine ⟨by rw [hinner]; exact hv1, ?_⟩
@@ -133,7 +134,7 @@ theorem radialScaled_value_clause {X : Type*} [m : MetricSpace X] {F : X → ℝ
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     ∀ x, |F x / R - infDist x A| ≤ μ * Δ := by
   intro x
-  rw [infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hR)]
+  rw [Metric.infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hR)]
   have h := hval x
   rw [← div_eq_inv_mul, div_le_iff₀ hR]
   linarith
@@ -148,7 +149,7 @@ theorem radialScaled_collar_subset {X : Type*} [m : MetricSpace X] {A O : Set X}
   obtain ⟨hy1, hy2, hy3⟩ := hy
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hd : R⁻¹ * dist y p ≤ 20 * Δ := hy1
-  rw [infDist_rescale] at hy2 hy3
+  rw [Metric.infDist_rescale] at hy2 hy3
   apply hCO
   refine ⟨?_, ?_, ?_⟩
   · change dist y p ≤ 20 * (Δ * R)

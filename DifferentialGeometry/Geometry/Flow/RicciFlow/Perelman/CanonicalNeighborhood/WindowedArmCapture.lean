@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckArmNoReturn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelConvergence
+public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -154,7 +155,7 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     exact ⟨htarget, hinverse.symm ▸ hy, Psi.map_target' htarget, Psi.right_inv' htarget⟩
   have hcont :=
     Psi.symm.contMDiffOn_toFun.continuousOn.comp
-      (a.continuousOn_point.mono (Icc_subset_Icc le_rfl hs.2))
+      ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2))
       (fun v hv => (hcaptured v hv).1)
   have hp : L.basepoint ∈ Psi.source := hsource (by
     change riemannianEDistOf (L.S.base.metric 0) L.basepoint L.basepoint ≤ _

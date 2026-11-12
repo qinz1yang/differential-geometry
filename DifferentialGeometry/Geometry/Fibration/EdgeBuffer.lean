@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
 
@@ -167,7 +168,7 @@ theorem LocalChartFamilyE.edge_enclosure
   rw [dite_eq_left hj] at hcoord
   have hFn : |L.edge.smoothing x / ρ j -
       @infDist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toPseudoMetricSpace x A| ≤ μ * Δ := by
-    rw [infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hrj)]
+    rw [Metric.infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hrj)]
     have h := hval x
     rw [← div_eq_inv_mul, div_le_iff₀ hrj]
     linarith
