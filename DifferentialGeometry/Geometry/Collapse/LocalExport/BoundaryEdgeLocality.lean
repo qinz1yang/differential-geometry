@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 
 @[expose] public section

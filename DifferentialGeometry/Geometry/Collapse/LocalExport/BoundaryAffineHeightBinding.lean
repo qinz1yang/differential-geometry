@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsC
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
 

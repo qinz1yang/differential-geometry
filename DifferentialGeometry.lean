@@ -19530,6 +19530,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetR
 public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
 public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
@@ -19658,6 +19659,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientA
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatibilityTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 public import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
@@ -22167,6 +22169,7 @@ public import DifferentialGeometry.Topology.Attachment.TransitionGluing.Collisio
 public import DifferentialGeometry.Topology.Attachment.TransitionGluing.Overlap
 public import DifferentialGeometry.Topology.Attachment.TwoEndedCylinder.ClosedCover
 public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.Ball.Frontier
 public import DifferentialGeometry.Topology.Ball.Preservation
 public import DifferentialGeometry.Topology.Bicollar.Components
 public import DifferentialGeometry.Topology.BicollarLocalSide
@@ -22248,6 +22251,7 @@ public import DifferentialGeometry.Topology.Combinatorics.FiniteLocalPerturbatio
 public import DifferentialGeometry.Topology.Combinatorics.GraphCoboundary
 public import DifferentialGeometry.Topology.Combinatorics.GraphCoboundaryCycles
 public import DifferentialGeometry.Topology.Combinatorics.HeightConnectivity
+public import DifferentialGeometry.Topology.Combinatorics.IncidenceGraph
 public import DifferentialGeometry.Topology.Combinatorics.IntersectionChain
 public import DifferentialGeometry.Topology.Combinatorics.LineMultiplicity
 public import DifferentialGeometry.Topology.Combinatorics.OrderedSpanningTree
@@ -22285,6 +22289,7 @@ public import DifferentialGeometry.Topology.Compactness.FiniteReplacement
 public import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 public import DifferentialGeometry.Topology.Compactness.FiniteSubcover
 public import DifferentialGeometry.Topology.Compactness.FiniteSubsequence
+public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 public import DifferentialGeometry.Topology.Compactness.FrontierSurvival
 public import DifferentialGeometry.Topology.Compactness.GuardWindow
 public import DifferentialGeometry.Topology.Compactness.ImageConvergence

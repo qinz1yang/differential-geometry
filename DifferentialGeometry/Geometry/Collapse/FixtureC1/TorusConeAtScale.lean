@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallChart
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
 public import DifferentialGeometry.Geometry.Metric.Regularity
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -55,28 +56,6 @@ theorem isRiemannianManifold_weak {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
   exact DifferentialGeometry.Geometry.Riemannian.isRiemannianManifold_weaken
     (I := I3) (X := Y) g n hn hmetric
 
-theorem klPoint {N : Type*} [mN : MetricSpace N] (n : N)
-    (hb : Bornology.IsBounded (univ : Set N)) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (R : ℝ)
-    (hR : 0 < R) (hRε : Metric.diam (univ : Set N) ≤ ε * R) :
-    Nonempty (@KleinerLottApprox N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit
-      ε) := by
-  refine ⟨@KleinerLottApprox.mk N PUnit.{1} (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n PUnit.unit ε
-    hε hε1 (fun _ => PUnit.unit) rfl ?_ ?_⟩
-  · intro x _ x' _
-    rw [dist_self, zero_sub, abs_neg, MetricSpace.rescale_dist,
-      abs_of_nonneg (mul_nonneg (inv_pos.mpr hR).le dist_nonneg)]
-    have hd : dist x x' ≤ Metric.diam (univ : Set N) :=
-      Metric.dist_le_diam_of_mem hb (mem_univ x) (mem_univ x')
-    rw [inv_mul_le_iff₀ hR]
-    linarith
-  · intro y _
-    have hmem : y ∈ (fun _ : N => PUnit.unit) ''
-        @Metric.ball N (mN.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace n ε⁻¹ :=
-      ⟨n, @Metric.mem_ball_self N (mN.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace _ _
-        (inv_pos.mpr hε), Subsingleton.elim _ _⟩
-    rw [Metric.infDist_zero_of_mem hmem]
-    exact hε.le
-
 theorem torAtBig (Λ : TorusPeriods) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ) (hδ2 : δ < radialSmoothingConeError (ε / 4))
     (p : Tor Λ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
@@ -87,7 +66,7 @@ theorem torAtBig (Λ : TorusPeriods) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (h
   have hsr : 0 < s * r := mul_pos hs hr
   have hsec : ∀ y, SectionalBoundedBelowAt (torMetric Λ) y 0 := fun y =>
     torMetric_sectional Λ y le_rfl
-  obtain ⟨φ⟩ := klPoint p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
+  obtain ⟨φ⟩ := kleinerLottApprox_punit_of_diam_le p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
   have hF := exists_buffered_radial_cutoff_at_scale (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr φ RadialConeData.punit
     (fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 
 @[expose] public section
 
@@ -343,7 +344,7 @@ theorem isCompact (C : StageChain P Kj Ξ Γ S eg c cw) {M₂ Sx : Set X}
         C.scale p ≤ 4 * Δ}), ∀ j ∈ P.edge.centres, x ∈ ball j (100 * Δ * ρ j) →
       |P.edge.coord j x| ≤ 401 / 100 * Δ → P.edge.smoothing x / ρ x ≤ 401 / 100 * Δ → x ∈ Sx) :
     IsCompact Sx := by
-  refine EdgeDisk.isCompact_of_weak_limit_replacement (ι := P.edge.finite_centres.toFinset)
+  refine DifferentialGeometry.Topology.isCompact_of_finite_strict_witness (ι := P.edge.finite_centres.toFinset)
     (hM₂.inter C.isClosed_vertical) hSK
     (fun j x => blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E x))

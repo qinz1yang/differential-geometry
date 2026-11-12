@@ -2,13 +2,14 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationEngine
+public import DifferentialGeometry.Topology.Combinatorics.IncidenceGraph
 
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Combinatorics
 
 universe u v w
 
@@ -18,26 +19,6 @@ local macro "OIso " A:term:max ppSpace B:term:max : term =>
   `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
     (ConnectedClosedOrientedManifold.toClosedOrientedManifold $A)
     (ConnectedClosedOrientedManifold.toClosedOrientedManifold $B)))
-
-def incidenceGraph {V : Type v} {I : Type w} (ends : I → Sym2 V) : _root_.SimpleGraph V :=
-  _root_.SimpleGraph.fromRel fun a b => ∃ i, ends i = s(a, b)
-
-def cycleRank (V : Type v) (I : Type w) : ℕ := Nat.card I + 1 - Nat.card V
-
-theorem card_le_card_add_one {V : Type v} {I : Type w} [Finite I] (ends : I → Sym2 V)
-    (hconn : (incidenceGraph ends).Connected) : Nat.card V ≤ Nat.card I + 1 := by
-  have := Fintype.ofFinite I
-  obtain ⟨b, hb⟩ :=
-    DifferentialGeometry.Topology.SimpleGraph.exists_nat_add_card_eq_card_add_one_of_ends ends hconn
-  rw [Nat.card_eq_fintype_card (α := I)]
-  omega
-
-theorem cycleRank_add_card {V : Type v} {I : Type w} [Finite I] (ends : I → Sym2 V)
-    (hconn : (incidenceGraph ends).Connected) :
-    cycleRank V I + Nat.card V = Nat.card I + 1 := by
-  have := card_le_card_add_one ends hconn
-  rw [cycleRank]
-  omega
 
 theorem eq_cycleRank_of_add_card {V : Type v} {I : Type w} [Finite I] (ends : I → Sym2 V)
     (hconn : (incidenceGraph ends).Connected) {b : ℕ} (hb : b + Nat.card V = Nat.card I + 1) :

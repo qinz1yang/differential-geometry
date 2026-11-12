@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-open Set
+open Set Metric
 
 namespace MetricSpace
 
@@ -132,3 +132,18 @@ theorem properSpace_rescale_iff (m : MetricSpace X) (c : ℝ) (hc : 0 < c) :
     exact h1
 
 end MetricSpace
+
+namespace DifferentialGeometry.MetricGeometry
+
+universe u
+
+variable {M : Type u}
+
+theorem rescale_inv_ball (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
+    @ball M (m.rescale c⁻¹ (inv_pos.mpr hc)).toPseudoMetricSpace p R =
+      @ball M m.toPseudoMetricSpace p (R * c) := by
+  ext x
+  change c⁻¹ * @dist M m.toDist x p < R ↔ @dist M m.toDist x p < R * c
+  rw [inv_mul_lt_iff₀ hc, mul_comm]
+
+end DifferentialGeometry.MetricGeometry

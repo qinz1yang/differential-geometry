@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.ProperRestriction
 public import Mathlib.RingTheory.Finiteness.Prod
 public import DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 
 @[expose] public section
 
@@ -81,7 +82,7 @@ theorem circle_surjective_of_injective {c : Circle → Circle} (hc : Continuous 
 
 theorem circle_axis_points_isCompact :
     IsCompact {z : Circle | (z : ℂ).re = 0 ∧ |(z : ℂ).im| < 2} := by
-  apply isCompact_of_weak_limit_replacement (M := Circle) (ι := Unit) isClosed_univ (subset_univ _)
+  apply DifferentialGeometry.Topology.isCompact_of_finite_strict_witness (M := Circle) (ι := Unit) isClosed_univ (subset_univ _)
     (fun _ (z : Circle) => (z : ℂ).re) (fun _ (z : Circle) => (z : ℂ).im)
     (fun _ => Complex.continuous_re.comp continuous_circle_coe)
     (fun _ => Complex.continuous_im.comp continuous_circle_coe) (fun _ => 0) (fun _ => 2)
