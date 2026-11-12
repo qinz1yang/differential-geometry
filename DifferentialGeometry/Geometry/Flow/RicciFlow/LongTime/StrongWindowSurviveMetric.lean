@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpliceSurvivorExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -57,7 +58,7 @@ private theorem s16i_isLocalDiffeomorph {δ : ℝ}
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
     {c : neckBuffer δ → Y} (hc : Manifold.IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
     IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ c := fun y =>
-  Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
+  DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
     (by simp [ThreeSpace, Module.finrank_prod]) (hc.isImmersion.isImmersionAt y)
 
 private theorem s16i_pull_congr {δ : ℝ} {U : Opens (neckBuffer δ)}

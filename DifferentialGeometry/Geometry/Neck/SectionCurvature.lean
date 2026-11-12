@@ -80,7 +80,7 @@ theorem NormalizedNeck.metricRm04_chart_horizontal_pos
       (u, 0) (v, 0) (v, 0) (u, 0) := by
     nlinarith [hlower, hgram]
   have hlocal : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart := fun y =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
       (by simp [ThreeSpace, Module.finrank_prod]) (N.chart_smooth.isImmersion.isImmersionAt y)
   have heq : N.normalizedMetric = localPullMetric (scaleMetric N.scale N.scale_pos g) N.chart hlocal := by
     apply SmoothRiemannianMetric.ext_inner
@@ -169,7 +169,7 @@ theorem NormalizedNeck.metricRm04_chart_lower_bound_of_normalized
         (mfderiv NeckCylinderModel ThreeModel N.chart x v)
         (mfderiv NeckCylinderModel ThreeModel N.chart x u) := by
   have hlocal : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart := fun y =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
       (by simp [ThreeSpace, Module.finrank_prod]) (N.chart_smooth.isImmersion.isImmersionAt y)
   have heq : N.normalizedMetric =
       localPullMetric (scaleMetric N.scale N.scale_pos g) N.chart hlocal := by

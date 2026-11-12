@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRicciBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -536,7 +537,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
       first last hle J hJ next hnext hsurvived (mul_pos hC₀ hq) le_rfl hτ hscalarTrace W hW htube
       (fun j hj hl x hx t ht hs => hderiv j hj hl x hx t ht (hrQ.trans_lt hs)) htime' hnot
   have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun x =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
       (hΞs.isImmersion.isImmersionAt x)
   obtain ⟨gflow, hslabs, hlast, S, hS, hSzero, hmetric, hgram⟩ :=
     H.exists_normalized_backwardSurvivor_chart_solution first i hf Ξ hΞ J hbirth q hq g₀ hzero
@@ -685,7 +686,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube
       H.exists_first_event_incoming_chart_of_initial_scalar_bound_tube
         first last hle J hJ hq₀ hq₀Q hscalar W hW htube hderiv htime8 hnot
     have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun x =>
-      Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+      DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
         (hΞs.isImmersion.isImmersionAt x)
     let θ := q * (H.time i.succ - H.time first)
     have hθ : 0 < θ := mul_pos hq (sub_pos.mpr (H.time_strictMono (hf.trans_lt i.castSucc_lt_succ)))
@@ -1230,7 +1231,7 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tub
     S₀ hmetric₀ hpast hscalar W hW htube hderiv hpinch hfull hremain Q s₀ hs₀ tip htipzero hclose
     parameters records hdelta z endpoint.val Atrace hanchor
   have hΥ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Υ := fun x =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
       (hΥs.isImmersion.isImmersionAt x)
   have hscalarΥ (x : standardCapWindow D) :
       (H.event next).incoming.flow.scalar τ

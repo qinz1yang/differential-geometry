@@ -123,7 +123,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
       J hJ next hnext hsurvived (mul_pos hC₀ hq) le_rfl hτ hscalarTrace
       (fun j hj hl x t ht hs => hderiv j hj hl x t ht (hrQ.trans_lt hs)) htime' hnot
   have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun x =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
       (hΞs.isImmersion.isImmersionAt x)
   obtain ⟨gflow, hslabs, hlast, S, hS, hSzero, hmetric, hgram⟩ :=
     H.exists_normalized_backwardSurvivor_chart_solution first i hf Ξ hΞ J hbirth q hq g₀ hzero

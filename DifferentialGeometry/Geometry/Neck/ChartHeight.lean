@@ -36,7 +36,7 @@ omit [IsManifold ThreeModel ∞ M] [T2Space M] in
 theorem isLocalDiffeomorph_of_embedding {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) :
     IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ c := fun y =>
-  Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
+  DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
     (by simp [ThreeSpace, Module.finrank_prod]) (hc.isImmersion.isImmersionAt y)
 
 omit [T2Space M] in

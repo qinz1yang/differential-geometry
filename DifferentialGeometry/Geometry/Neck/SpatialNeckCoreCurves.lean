@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedNeckNumerics
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckExitLength
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinder
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ theorem lift_core_curve {γ : ℝ → N} {a b : ℝ}
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = Module.finrank ℝ E := by
     simpa [Module.finrank_prod] using W.dimension_three.symm
   have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
-    immersionAt_isLocalDiffeomorphAt_of_finrank_eq hdim
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim
       (W.smooth_embedding.isImmersion.isImmersionAt x)
   let F := partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
     W.smooth_embedding.isEmbedding.injective

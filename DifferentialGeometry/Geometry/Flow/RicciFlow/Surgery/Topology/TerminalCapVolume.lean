@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -97,7 +98,7 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
   let Φ := H.backwardSurvivorIncomingMap j.succ last hle G ∘ Ξ
   have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
     isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph j.succ last hle G)
-      (fun p => Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+      (fun p => DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
         (hΞ.isImmersion.isImmersionAt p))
   have hinj : Function.Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective j.succ last hle G).comp hΞ.isEmbedding.injective

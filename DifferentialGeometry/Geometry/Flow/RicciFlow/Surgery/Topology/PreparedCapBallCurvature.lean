@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -123,7 +124,7 @@ theorem exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bou
   let Φ := H.backwardSurvivorIncomingMap first last hle G ∘ Ξ
   have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
     isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G)
-      (fun p => Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+      (fun p => DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
         (hΞ.isImmersion.isImmersionAt p))
   have hinj : Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective first last hle G).comp hΞ.isEmbedding.injective

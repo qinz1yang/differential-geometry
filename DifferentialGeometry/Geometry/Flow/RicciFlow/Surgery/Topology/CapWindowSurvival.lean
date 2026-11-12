@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.W
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLossIncoming
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorInitialCurvature
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -174,7 +175,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
       H.exists_first_event_incoming_chart_of_initial_scalar_bound first last hle J hJ
         hq₀ hq₀Q hscalar hderiv htime8 hnot
     have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun x =>
-      Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+      DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
         (hΞs.isImmersion.isImmersionAt x)
     let θ := q * (H.time i.succ - H.time first)
     have hθ : 0 < θ := mul_pos hq (sub_pos.mpr (H.time_strictMono (hf.trans_lt i.castSucc_lt_succ)))

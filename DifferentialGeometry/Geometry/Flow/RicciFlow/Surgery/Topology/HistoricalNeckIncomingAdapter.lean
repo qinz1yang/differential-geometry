@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -105,7 +106,7 @@ theorem exists_historical_pullback_solution_from_incoming_slab
   have hΦs : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Φ := by
     exact incoming_footprint_point_smoothEmbedding htrace N hinside
   have hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ := fun x =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
       (by simp [ThreeSpace, Module.finrank_prod]) (hΦs.isImmersion.isImmersionAt x)
   have hmap : H.backwardSurvivorIncomingFootprintMap first last hle G K ∘ Φ = N.chart := by
     funext x

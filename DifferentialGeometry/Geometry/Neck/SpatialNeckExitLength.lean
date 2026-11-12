@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.LocalDiffe
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurveLength
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 
 @[expose] public section
 
@@ -61,7 +62,7 @@ theorem length_gt_of_leaves_core (hsmall : epsilon ≤ spatialNeckControlEpsilon
   have hdim : Module.finrank ℝ ((EuclideanSpace ℝ (Fin 2)) × ℝ) =
       Module.finrank ℝ E := by simpa [Module.finrank_prod] using W.dimension_three.symm
   have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
-    immersionAt_isLocalDiffeomorphAt_of_finrank_eq hdim
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim
       (W.smooth_embedding.isImmersion.isImmersionAt x)
   let F := partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
     W.smooth_embedding.isEmbedding.injective

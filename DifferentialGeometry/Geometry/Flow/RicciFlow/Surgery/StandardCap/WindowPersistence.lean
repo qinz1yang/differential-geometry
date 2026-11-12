@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.W
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 public import DifferentialGeometry.Analysis.Calculus.RealInduction
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -196,7 +197,7 @@ private theorem exists_uniform_incoming_window_curvature_bound
     q q₀ a₀ hq hq₀ hq₀Q haq hzero hscalar parameters records hfixed hlower hδ hderiv hfinal
     (htime.trans (min_le_left _ _)) z x.val Atrace hanchor
   have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun y =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
       (hΞs.isImmersion.isImmersionAt y)
   have htime2 : 2 * C * C₀ * (q * (s - H.time first)) ≤ 1 := by
     have hh := htime.trans (min_le_right _ _)

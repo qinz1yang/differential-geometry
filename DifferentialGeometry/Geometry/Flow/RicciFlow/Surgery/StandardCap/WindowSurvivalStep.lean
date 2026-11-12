@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRicciBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLossFlow
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -323,7 +324,7 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
     S₀ hmetric₀ hpast hscalar hderiv hpinch hfull hremain Q s₀ hs₀ tip htipzero hclose
     parameters records hdelta z endpoint.val Atrace hanchor
   have hΥ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Υ := fun x =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
       (hΥs.isImmersion.isImmersionAt x)
   have hscalarΥ (x : standardCapWindow D) :
       (H.event next).incoming.flow.scalar τ

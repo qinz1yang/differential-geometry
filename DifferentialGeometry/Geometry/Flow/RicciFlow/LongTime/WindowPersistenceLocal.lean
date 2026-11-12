@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowTube
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -153,7 +154,7 @@ theorem exists_uniform_incoming_window_curvature_bound_tube
         hfinal
     (htime.trans (min_le_left _ _)) z x.val Atrace hanchor
   have hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ := fun y =>
-    Perelman.KappaSolutions.immersionAt_isLocalDiffeomorphAt_of_finrank_eq rfl
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq rfl
       (hΞs.isImmersion.isImmersionAt y)
   have htime2 : 2 * C * C₀ * (q * (s - H.time first)) ≤ 1 := by
     have hh := htime.trans (min_le_right _ _)

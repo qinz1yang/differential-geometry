@@ -27,14 +27,14 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {H G : Type*} [TopologicalSpace H] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace G N]
+
+namespace DifferentialGeometry.Geometry
 
 private def smoothChartPartialDiffeomorph [I.Boundaryless]
     (φ : OpenPartialHomeomorph M H) (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M) :
@@ -49,7 +49,7 @@ private def smoothChartPartialDiffeomorph [I.Boundaryless]
     rw [← hsymm]
     simpa only [OpenPartialHomeomorph.extend_target'] using contMDiffOn_extend_symm hφ
 
-theorem immersionAt_isLocalDiffeomorphAt_of_finrank_eq
+theorem isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
     {f : M → N} {x : M} (hf : IsImmersionAt I J ∞ f x) :
@@ -102,13 +102,17 @@ theorem immersionAt_isLocalDiffeomorphAt_of_finrank_eq
       rw [hcsource]
       exact h.source_subset_preimage_source hy')).symm
 
+end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 theorem smoothEmbedding_isOpenEmbedding_of_finrank_eq
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
     {f : M → N} (hf : IsSmoothEmbedding I J ∞ f) :
     Topology.IsOpenEmbedding f := by
   have hlocal : IsLocalDiffeomorph I J ∞ f := fun x =>
-    immersionAt_isLocalDiffeomorphAt_of_finrank_eq hdim (hf.isImmersion.isImmersionAt x)
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim (hf.isImmersion.isImmersionAt x)
   exact hlocal.isLocalHomeomorph.isOpenEmbedding_of_injective hf.isEmbedding.injective
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
