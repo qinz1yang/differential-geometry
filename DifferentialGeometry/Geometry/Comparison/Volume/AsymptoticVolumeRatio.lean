@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+public import DifferentialGeometry.Geometry.Metric.Completeness
 
 @[expose] public section
 
@@ -326,5 +328,198 @@ theorem asymptoticVolumeRatio_basepoint_eq
     (intrinsic_asymptoticVolumeRatio_basepoint_le g hcomplete hRic p q)
 
 end IntrinsicBasepoint
+
+section AsymptoticComparison
+
+variable [ConnectedSpace M]
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [T2Space (TangentBundle I M)]
+  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+  [ConnectedSpace M] in
+private theorem avrComparison_denominator_tendsto_top (n : ℕ) (hn : n ≠ 0) :
+    Tendsto (fun r : ℝ => DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n * ENNReal.ofReal (r ^ n))
+      atTop (𝓝 (⊤ : ℝ≥0∞)) := by
+  have hpow : Tendsto (fun r : ℝ => ENNReal.ofReal (r ^ n))
+      atTop (𝓝 (⊤ : ℝ≥0∞)) := by
+    simpa only [Function.comp_def] using
+      ENNReal.tendsto_ofReal_atTop.comp (tendsto_pow_atTop hn)
+  have hmul := ENNReal.Tendsto.const_mul (a := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n)
+    hpow (Or.inl ENNReal.top_ne_zero)
+  simpa only [ENNReal.mul_top (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos n).ne'] using hmul
+
+private local instance avrComparisonMeasurable : MeasurableSpace M := borel M
+private local instance avrComparisonBorel : BorelSpace M := ⟨rfl⟩
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [T2Space (TangentBundle I M)]
+  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+  [ConnectedSpace M] in
+private theorem avrComparison_ballVolume_le_add
+    (g h : SmoothRiemannianMetric I M) (p : M) {K : Set M} (hK : MeasurableSet K)
+    {Q : ℝ} (hQ : 0 < Q)
+    (hdist : ∀ x : M, riemannianEDistOf (I := I) h p x ≤
+      riemannianEDistOf (I := I) g p x)
+    (hmetric : ∀ x : M, x ∉ K → ∀ v : TangentSpace I x,
+      Q * g.inner x v v ≤ h.inner x v v) (r : ℝ) :
+    ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
+        riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) ≤
+      riemannianVolumeMeasure (I := I) (M := M) h (riemannianBallOf h p r) +
+        ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
+          riemannianVolumeMeasure (I := I) (M := M) g K := by
+  let k : ℝ≥0∞ := ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E))
+  let A : Set M := riemannianBallOf g p r \ K
+  have hball : MeasurableSet (riemannianBallOf g p r) := by
+    have hcont : Continuous (fun x : M => riemannianEDistOf (I := I) g p x) :=
+      continuous_riemannianEDist (I := I) g p
+    exact (isOpen_lt hcont continuous_const).measurableSet
+  have hA : MeasurableSet A := hball.diff hK
+  have hlocal := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on h (scaleMetric Q hQ g) hA
+    (Q := 1) one_pos (fun x hx v => by
+      simpa only [scaleMetric_inner, one_mul] using hmetric x hx.2 v)
+  have hscale : riemannianVolumeMeasure (I := I) (M := M) (scaleMetric Q hQ g) A =
+      k * riemannianVolumeMeasure (I := I) (M := M) g A := by
+    rw [volume_scale_apply]
+    dsimp only [k]
+    rw [sqrt_pow_eq_pow_sqrt Q hQ.le, ENNReal.ofReal_pow (Real.sqrt_nonneg Q)]
+  rw [hscale] at hlocal
+  simp only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hlocal
+  have hAsubset : A ⊆ riemannianBallOf h p r := by
+    intro x hx
+    exact lt_of_le_of_lt (hdist x) hx.1
+  have houtside : k * riemannianVolumeMeasure (I := I) (M := M) g A ≤
+      riemannianVolumeMeasure (I := I) (M := M) h (riemannianBallOf h p r) :=
+    hlocal.trans (measure_mono hAsubset)
+  have hinside : k * riemannianVolumeMeasure (I := I) (M := M) g
+      (riemannianBallOf g p r ∩ K) ≤ k * riemannianVolumeMeasure (I := I) (M := M) g K :=
+    mul_le_mul_right (measure_mono inter_subset_right) k
+  change k * riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) ≤ _
+  rw [← measure_sdiff_add_inter (riemannianBallOf g p r) hK, mul_add]
+  exact add_le_add houtside hinside
+
+omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
+theorem asymptoticVolumeRatio_mul_le_of_metric_lower_off_compact
+    (g h : SmoothRiemannianMetric I M)
+    (hgcomplete : RiemannianMetricComplete g) (hhcomplete : RiemannianMetricComplete h)
+    (hgRic : RicciBoundedBelow (I := I) g 0) (hhRic : RicciBoundedBelow (I := I) h 0)
+    (p : M) {K : Set M} (hK : IsCompact K) {Q : ℝ} (hQ : 0 < Q)
+    (hdist : ∀ x : M, riemannianEDistOf (I := I) h p x ≤
+      riemannianEDistOf (I := I) g p x)
+    (hmetric : ∀ x : M, x ∉ K → ∀ v : TangentSpace I x,
+      Q * g.inner x v v ≤ h.inner x v v) :
+    ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) * DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio h p := by
+  let k : ℝ≥0∞ := ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E))
+  let den : ℝ → ℝ≥0∞ := fun r => DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
+    ENNReal.ofReal (r ^ Module.finrank ℝ E)
+  let C : ℝ≥0∞ := k * riemannianVolumeMeasure (I := I) (M := M) g K
+  let _ : IsLocallyFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    riemannianVolumeMeasure_isLocallyFiniteMeasure (I := I) g
+  have hKfinite : riemannianVolumeMeasure (I := I) (M := M) g K ≠ ⊤ := hK.measure_lt_top.ne
+  have hkfinite : k ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hCfinite : C ≠ ⊤ := ENNReal.mul_ne_top hkfinite hKfinite
+  have hden : Tendsto den atTop (𝓝 (⊤ : ℝ≥0∞)) :=
+    avrComparison_denominator_tendsto_top _ (NeZero.ne (Module.finrank ℝ E))
+  have herror : Tendsto (fun r : ℝ => C / den r) atTop (𝓝 (0 : ℝ≥0∞)) := by
+    simpa only [ENNReal.div_top] using
+      ENNReal.Tendsto.const_div (a := C) hden (Or.inr hCfinite)
+  have hleft : Tendsto (fun r : ℝ => k * DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p r)
+      atTop (𝓝 (k * DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p)) :=
+    ENNReal.Tendsto.const_mul (DifferentialGeometry.Geometry.Comparison.Volume.tendsto_normalizedBallVolumeRatio_atTop g hgcomplete hgRic p)
+      (Or.inr hkfinite)
+  have hright : Tendsto (fun r : ℝ => DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio h p r + C / den r)
+      atTop (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio h p)) := by
+    simpa only [add_zero] using
+      (DifferentialGeometry.Geometry.Comparison.Volume.tendsto_normalizedBallVolumeRatio_atTop h hhcomplete hhRic p).add herror
+  apply le_of_tendsto_of_tendsto' hleft hright
+  intro r
+  have hraw := avrComparison_ballVolume_le_add g h p hK.isClosed.measurableSet
+    hQ hdist hmetric r
+  change k * (riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) / den r) ≤
+    riemannianVolumeMeasure (I := I) (M := M) h (riemannianBallOf h p r) / den r + C / den r
+  simpa only [div_eq_mul_inv, add_mul, mul_assoc, C, k] using
+    mul_le_mul_left hraw (den r)⁻¹
+
+omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
+theorem asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
+    (g h : SmoothRiemannianMetric I M)
+    (hgcomplete : RiemannianMetricComplete g) (hhcomplete : RiemannianMetricComplete h)
+    (hgRic : RicciBoundedBelow (I := I) g 0) (hhRic : RicciBoundedBelow (I := I) h 0)
+    (p : M) {C : ℝ} (hC : 0 ≤ C)
+    (hdist : ∀ x : M, (riemannianEDistOf (I := I) g p x).toReal - C ≤
+      (riemannianEDistOf (I := I) h p x).toReal)
+    (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
+      h.inner x v v ≤ g.inner x v v) :
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio h p ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p := by
+  have hvolume : riemannianVolumeMeasure (I := I) (M := M) h ≤
+      riemannianVolumeMeasure (I := I) (M := M) g := by
+    simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using
+      volumeMeasure_le g h (Q := 1) one_pos (fun x v => by
+        simpa only [one_mul] using hmetric x v)
+  have hballs (r : ℝ) : riemannianBallOf h p r ⊆ riemannianBallOf g p (r + C) := by
+    intro x hx
+    apply (DifferentialGeometry.Geometry.Comparison.Volume.mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt g p x (r + C)).mpr
+    have hxreal := (DifferentialGeometry.Geometry.Comparison.Volume.mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt h p x r).mp hx
+    have hd := hdist x
+    linarith
+  have hfiniteRadius (r : ℝ) (hr : 0 < r) :
+      DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio h p r ≤
+        ENNReal.ofReal ((1 + C / r) ^ Module.finrank ℝ E) *
+          DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p (r + C) := by
+    have ha : 0 < 1 + C / r := by
+      have hdiv := div_nonneg hC hr.le
+      linarith
+    have hscale : (1 + C / r) * r = r + C := by
+      rw [add_mul, one_mul, div_mul_cancel₀ _ hr.ne']
+    have hmeasure : riemannianVolumeMeasure (I := I) (M := M) h (riemannianBallOf h p r) ≤
+        riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p (r + C)) :=
+      (hvolume (riemannianBallOf h p r)).trans (measure_mono (hballs r))
+    calc
+      DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio h p r ≤
+          riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p (r + C)) /
+            (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
+              ENNReal.ofReal (r ^ Module.finrank ℝ E)) :=
+        mul_le_mul_left hmeasure _
+      _ = ENNReal.ofReal ((1 + C / r) ^ Module.finrank ℝ E) *
+          DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p (r + C) := by
+        simpa only [hscale] using DifferentialGeometry.Geometry.Comparison.Volume.riemannianVolumeMeasure_ball_div_eq_pow_mul_normalizedBallVolumeRatio g p r (1 + C / r) ha
+  have hfraction : Tendsto (fun r : ℝ => C / r) atTop (𝓝 (0 : ℝ)) :=
+    tendsto_id.const_div_atTop C
+  have hsum : Tendsto (fun r : ℝ => 1 + C / r) atTop (𝓝 (1 : ℝ)) := by
+    simpa only [add_zero] using tendsto_const_nhds.add hfraction
+  have hpower : Tendsto (fun r : ℝ => (1 + C / r) ^ Module.finrank ℝ E)
+      atTop (𝓝 (1 : ℝ)) := by
+    simpa only [one_pow] using hsum.pow (Module.finrank ℝ E)
+  have hfactor : Tendsto
+      (fun r : ℝ => ENNReal.ofReal ((1 + C / r) ^ Module.finrank ℝ E))
+      atTop (𝓝 (1 : ℝ≥0∞)) := by
+    simpa only [Function.comp_def, _root_.ENNReal.ofReal_one] using
+      (ENNReal.continuous_ofReal.tendsto 1).comp hpower
+  have hshift : Tendsto (fun r : ℝ => r + C) atTop atTop :=
+    tendsto_atTop_add_const_right atTop C tendsto_id
+  have hratio : Tendsto (fun r : ℝ => DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p (r + C))
+      atTop (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p)) := by
+    simpa only [Function.comp_def] using
+      (DifferentialGeometry.Geometry.Comparison.Volume.tendsto_normalizedBallVolumeRatio_atTop g hgcomplete hgRic p).comp hshift
+  have hright : Tendsto
+      (fun r : ℝ => ENNReal.ofReal ((1 + C / r) ^ Module.finrank ℝ E) *
+        DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p (r + C))
+      atTop (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p)) := by
+    simpa only [one_mul] using ENNReal.Tendsto.mul hfactor (Or.inl one_ne_zero)
+      hratio (Or.inr ENNReal.one_ne_top)
+  apply le_of_tendsto_of_tendsto
+    (DifferentialGeometry.Geometry.Comparison.Volume.tendsto_normalizedBallVolumeRatio_atTop h hhcomplete hhRic p) hright
+  filter_upwards [eventually_ge_atTop (1 : ℝ)] with r hr
+  exact hfiniteRadius r (one_pos.trans_le hr)
+
+end AsymptoticComparison
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

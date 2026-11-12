@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedBallVolumeLower
 
 @[expose] public section
@@ -120,7 +119,7 @@ theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E
         (hcone s hs.2.le z) u) y w
     exact hanti ⟨le_rfl, ht⟩ ⟨ht, le_rfl⟩ ht
   have hcomp : asymptoticVolumeRatio (G 0) p ≤ asymptoticVolumeRatio (G t) p :=
-    asymptoticVolumeRatio_le_of_additive_distance_and_metric_le (G t) (G 0)
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le (G t) (G 0)
       (hcomplete t ht) (hcomplete 0 le_rfl) (hRicNonneg t ht) (hRicNonneg 0 le_rfl) p hCdist
       hdistAll hmetric
   have hbase : asymptoticVolumeRatio (G t) p = asymptoticVolumeRatio (G t) x := by

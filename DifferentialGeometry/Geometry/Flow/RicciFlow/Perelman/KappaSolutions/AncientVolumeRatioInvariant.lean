@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarDecayControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeComparisonReverse
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarBoundAdditiveDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
 
@@ -90,7 +90,7 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
       have hupper := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
         (S.base.metric s) x (hcurvature s (hs.2.le.trans ht₂) x) v
       exact hupper.trans (mul_le_mul_of_nonneg_right hhalf hv)
-    apply asymptoticVolumeRatio_mul_le_of_metric_lower_off_compact
+    apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_mul_le_of_metric_lower_off_compact
       (S.base.metric t₁) (S.base.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hcompact (Real.exp_pos _) hdist
     intro x hx v
@@ -123,7 +123,7 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
     mul_nonneg (by positivity) (sub_nonneg.mpr ht₁₂.le)
   have hbackward : asymptoticVolumeRatio (S.base.metric t₂) p ≤
       asymptoticVolumeRatio (S.base.metric t₁) p := by
-    apply asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
+    apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
       (S.base.metric t₁) (S.base.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hB ?_ hmetric
     intro x
