@@ -30808,6 +30808,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.RadialTube
 public import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.RelativeBallShell
 public import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
+public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.SeamPairing
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.AngularTransport
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar

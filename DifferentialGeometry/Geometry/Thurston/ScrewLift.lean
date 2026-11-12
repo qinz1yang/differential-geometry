@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
 public import DifferentialGeometry.Topology.Algebra.Group.Bezout
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
@@ -511,7 +512,7 @@ instance screwLiftStep_ne_zero (p : ℕ+) (ℓ : ℝ) [Fact (0 < ℓ)] :
 def scaledScrewTubeDiffeomorph (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)] :
     ScrewQuotient (2 * Real.pi * (-a) / p) (ℓ / p)
       ≃ₘ⟮𝓡 3, 𝓘(ℝ, ℂ).prod (𝓡 1)⟯ openUnitDisc × Circle :=
-  (ScrewGroup.untwistDiffeo _ _).trans
+  (_root_.DifferentialGeometry.Topology.ScrewQuotient.untwistDiffeo _ _).trans
     (discDiffeo.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))
 
 theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
