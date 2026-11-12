@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 
 @[expose] public section
 
@@ -315,7 +316,7 @@ theorem im_rot_mob_neg (θ τ : ℝ) (Z : ℂ) :
     have : (exp (-((θ : ℂ) * I)) * mob (-(τ : ℂ)) Z).im * normSq (1 + (τ : ℂ) * Z) =
         (exp (-((θ : ℂ) * I)) * (mob (-(τ : ℂ)) Z * (normSq (1 + (τ : ℂ) * Z) : ℂ))).im := by
       rw [← mul_assoc, Complex.im_mul_ofReal]
-    rw [this, e, exp_neg_ofReal_mul_I_eq]
+    rw [this, e, DifferentialGeometry.Geometry.Hyperbolic.exp_neg_ofReal_mul_I_eq]
     simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im, map_add,
       map_one, map_mul, Complex.conj_ofReal, conj_re, conj_im, add_re, add_im, one_re, one_im,
       sub_neg_eq_add]

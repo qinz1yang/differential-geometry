@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 
 @[expose] public section
 
@@ -48,7 +49,7 @@ theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 
     linarith
   refine ⟨hφ0, ?_⟩
   have h2' : (exp (-((θ : ℂ) * I)) * w).im = ‖w‖ * Real.sin (φ - θ) := by
-    rw [exp_neg_ofReal_mul_I_eq]
+    rw [DifferentialGeometry.Geometry.Hyperbolic.exp_neg_ofReal_mul_I_eq]
     simp only [mul_im, sub_re, sub_im, ofReal_re, ofReal_im, mul_re, I_re, I_im]
     rw [hwim, hwre, Real.sin_sub]
     ring

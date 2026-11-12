@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ theorem norm_add_re_pos_of_re {w : ℂ} (hw : w ≠ 0) (hre : 0 ≤ w.re) : 0 < 
 
 theorem re_rot_nonneg {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ} (h1 : 0 ≤ w.im)
     (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re := by
-  rw [exp_neg_ofReal_mul_I_eq] at h2 ⊢
+  rw [DifferentialGeometry.Geometry.Hyperbolic.exp_neg_ofReal_mul_I_eq] at h2 ⊢
   simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im] at h2 ⊢
   have hs := EuclidShape.sin_pos_aux hθ hθ'
   have hc := EuclidShape.cos_nonneg_aux hθ hθ'
