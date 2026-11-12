@@ -169,13 +169,13 @@ theorem edgeGraph_tags
     intro w hw
     refine (P.edge.abs_deriv_le_max hi hx w hw).trans ?_
     exact max_le (by linarith only [hσc]) (by norm_num)
-  obtain ⟨sgn, hsgn⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagSign P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
-  obtain ⟨c, hcdef⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagShift P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
+  let sgn : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ :=
+    egpTagSign P.toLocalChartFamily P.zero aS aE aZ
+  let c : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ :=
+    egpTagShift P.toLocalChartFamily P.zero i
   have hsignBound : ∀ tag, |sgn tag| ≤ 1 := by
     intro tag
-    rw [hsgn]
+    dsimp only [sgn]
     exact abs_egpTagSign_le P.toLocalChartFamily P.zero aS aE aZ tag
   have hzero : ∀ (D E : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ) (r a : ℝ),
       |r * D 0 - a * E 0| < θ := by
@@ -185,7 +185,6 @@ theorem edgeGraph_tags
     intro D
     rw [map_zero, abs_zero]
     norm_num
-  rw [← hsgn, ← hcdef]
   rcases t with j | j | j | k | q
   · exact ⟨fun hl => hl.elim, fun _ => Or.inr fun h =>
       Bool.false_ne_true (Finset.mem_filter.mp h).2⟩
@@ -210,11 +209,12 @@ theorem edgeGraph_tags
     have ha := hcomparison.1
     have hEC := hcomparison.2
     have hsg : sgn (.inr (.inl j)) = aS j.1 := by
-      rw [hsgn]; exact signClamp_of_sign ha
+      dsimp only [sgn, egpTagSign]
+      exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inl j))| ≤ 1 := hsignBound _
     have hblock (w : TangentSpace 𝓘(ℝ, E3) x) :=
       slim_tag P.toLocalChartFamilyQ P.zero hΔ sgn c j hjl hs hθ1 hσ
-        (hball hxD) w (by rw [hsg, hcdef]; exact (hEC x hxD).1)
+        (hball hxD) w (by rw [hsg]; dsimp only [c, egpTagShift]; exact (hEC x hxD).1)
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
@@ -247,11 +247,12 @@ theorem edgeGraph_tags
     have ha := hcomparison.1
     have hEC := hcomparison.2
     have hsg : sgn (.inr (.inr (.inl j))) = aE j.1 := by
-      rw [hsgn]; exact signClamp_of_sign ha
+      dsimp only [sgn, egpTagSign]
+      exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inr (.inl j)))| ≤ 1 := hsignBound _
     have hblock (w : TangentSpace 𝓘(ℝ, E3) x) :=
       edge_tag P.toLocalChartFamily P.zero hΔ hmargin sgn c j hji hjl'
-        hs1.le hθ1 hσ hxj ht w (by rw [hsg, hcdef]; exact (hEC x hxD).1)
+        hs1.le hθ1 hσ hxj ht w (by rw [hsg]; dsimp only [c, egpTagShift]; exact (hEC x hxD).1)
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
@@ -283,11 +284,12 @@ theorem edgeGraph_tags
     have ha := hcomparison.1
     have hEC := hcomparison.2
     have hsg : sgn (.inr (.inr (.inr (.inl k)))) = aZ k.1 := by
-      rw [hsgn]; exact signClamp_of_sign ha
+      dsimp only [sgn, egpTagSign]
+      exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inr (.inr (.inl k))))| ≤ 1 := hsignBound _
     have hblock (w : TangentSpace 𝓘(ℝ, E3) x) :=
       zero_tag P.toLocalChartFamily P.zero sgn c k hl hs hθ1 hσ hrad w
-        (by rw [hsg, hcdef]; exact (hEC x hxD).1)
+        (by rw [hsg]; dsimp only [c, egpTagShift]; exact (hEC x hxD).1)
     have hval := (hblock 0 (hzero _ _ _ _) (hzero_le _)).1
     refine ⟨hval, fun w hw => ?_⟩
     exact (hblock w (by rw [hsg]; exact (hEC x hxD).2 w hw) (hda w hw)).2
@@ -351,11 +353,10 @@ theorem edgeGraph_point
       x).mdifferentiableAt (by simp)
   have htag := fun t => edgeGraph_tags P hΛ hΔ hLΛ hμ hτ he hT hσc hθ0 hθ1 hi aS aE aZ hEe hEs
     hEz hx hη ht t
-  obtain ⟨sgn, hsgn⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagSign P.toLocalChartFamily P.zero aS aE aZ := ⟨_, rfl⟩
-  obtain ⟨c, hcdef⟩ : ∃ f : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ,
-      f = egpTagShift P.toLocalChartFamily P.zero i := ⟨_, rfl⟩
-  rw [← hsgn, ← hcdef] at htag ⊢
+  let sgn : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ :=
+    egpTagSign P.toLocalChartFamily P.zero aS aE aZ
+  let c : GlobalBlockIndex P.toLocalChartFamily P.zero → ℝ :=
+    egpTagShift P.toLocalChartFamily P.zero i
   obtain ⟨hB0, -, -, -⟩ := block_bounds
   have hδ : 0 ≤ 4 * (50 * (egpProfileConst + 1)) * θ := by positivity
   have hcard := egpModelListed_card_le P hΛ hΔ hLΛ he hT i
@@ -383,9 +384,7 @@ theorem edgeGraph_point
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change ‖(ρ i)⁻¹ • blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
-          (cgpGlobalMap P.toLocalChartFamily P.zero x) t -
-        egpModelComponent P.toLocalChartFamily P.zero i sgn c t (P.edge.coord i x)‖ ≤ _
+      dsimp only [cgpProjMap]
       rw [blockRestrict_apply]
       simp only [hQ t hl, ↓reduceIte]
       exact ((htag t).1 hl).1
@@ -393,17 +392,15 @@ theorem edgeGraph_point
       have hl : ¬ egpModelListed P.toLocalChartFamily P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change (ρ i)⁻¹ • blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
-          (cgpGlobalMap P.toLocalChartFamily P.zero x) t -
-        egpModelComponent P.toLocalChartFamily P.zero i sgn c t (P.edge.coord i x) = 0
+      dsimp only [cgpProjMap, egpModelGraph, blockGraph]
       rw [blockRestrict_apply]
       by_cases hQt : t ∈ cgpEdgeProjectionTags P.toLocalChartFamily P.zero
       · simp only [hQt, ↓reduceIte]
         rcases (htag t).2 hl with hxs | hQ'
         · exact (unlisted_tag P.toLocalChartFamily P.zero i sgn c t hl hxs 0).1
         · exact absurd hQt hQ'
-      · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl]
-        simp
+      · simp only [hQt, ↓reduceIte, smul_zero, zero_sub, neg_eq_zero]
+        simpa only [sgn, c, Pi.zero_apply] using congrFun (hcomp0 t hl) (P.edge.coord i x)
   · intro w hw
     have hfun : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) =
         fun y => blockRestrict (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)

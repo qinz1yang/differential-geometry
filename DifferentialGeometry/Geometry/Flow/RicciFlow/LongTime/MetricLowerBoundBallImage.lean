@@ -78,18 +78,18 @@ theorem mem_image_ball_of_lower_metric_bound {P : OrientedThreeStage.{u}} {g : P
     intro p hp w
     have h0 := hck r hr 0 (Nat.zero_le _) p hp
     have := pullback_inner_ge_of_ckErr Hold (postMetric F.observation r) r⁻¹ (mold r hr) p h0 w
-    simpa using this
+    simpa only [scaleMetric_inner] using this
   have hsq : 1 / 2 < Real.sqrt (1 - α r) := by
     rw [Real.lt_sqrt (by norm_num)]
-    nlinarith
+    linarith only [hαhalf]
   obtain ⟨q, hq, hd⟩ := hy
-  have hsqrt : 0 < Real.sqrt (1 - α r) := Real.sqrt_pos.mpr (by linarith)
+  have hsqrt : 0 < Real.sqrt (1 - α r) := Real.sqrt_pos.mpr (by linarith only [hαhalf])
   have hhalf : (L / 2) / Real.sqrt (1 - α r) < L := by
     rw [div_lt_iff₀ hsqrt]
     nlinarith [hL, hsq]
   have hRL : 0 < Rold - L := ENNReal.ofReal_pos.mp (lt_of_le_of_lt (by simp) hq)
   have hsum : (L / 2) / Real.sqrt (1 - α r) + (Rold - L) < Rold := by
-    linarith
+    linarith only [hhalf]
   let R' : ℝ := ((L / 2) / Real.sqrt (1 - α r) + (Rold - L) + Rold) / 2
   have hR1 : (L / 2) / Real.sqrt (1 - α r) + (Rold - L) < R' := by
     dsimp [R']

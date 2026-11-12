@@ -244,7 +244,9 @@ theorem graphCurveShorteningN_continuous
     (D := d1) hd1 (Q := q) hq (t := fun p : P => (p.1 : ℝ))
       (continuous_subtype_val.comp continuous_fst)
     (u := fun p : P => p.2.1) (continuous_subtype_val.comp continuous_snd)
-  simpa only [graphCurveShorteningN, P, d1, q, hmul_apply] using hcont
+  change Continuous (fun p : P =>
+    mul (graphDiffusionCoefficientContinuous g (d1 p)) (q p) + reaction p.1 p.2.1 (d1 p))
+  exact hcont
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

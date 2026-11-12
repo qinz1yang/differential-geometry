@@ -38,7 +38,7 @@ private theorem backwardNeck_normalizedMetric_inner
       g.inner (f x) (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x v)
         (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x w))
     (backwardForwardNeck_metric_eq F.S tau (F.S.scalar (-tau) q) htau hQ s)
-  simpa only [rescaledMetric, scaleMetric_inner, parabolicTime, div_eq_mul_inv, mul_comm] using hmetric
+  simpa only [rescaledMetric, scaleMetric_inner, parabolicTime, div_eq_mul_inv] using hmetric
 
 theorem backwardComparison_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
@@ -91,8 +91,7 @@ theorem backwardComparison_strongNeckWitness
       have hjet := backwardForwardErrorJet_zero epsilon (tau * F.S.scalar (-tau) q)
         hfactor G J hG s hs x v
       have hmetric := backwardNeck_normalizedMetric_inner F tau htau q hQ hf s x (v 0) (v 1)
-      exact hjet.trans (congrArg (fun r : ℝ =>
-        r - (strongNeckBackgroundMetric epsilon s).inner x (v 0) (v 1)) hmetric.symm)
+      rw [hjet, ← hmetric]
     jet_succ := backwardForwardErrorJet_hasDerivWithinAt epsilon
       (tau * F.S.scalar (-tau) q) hfactor J hderiv
     closeness := hclose }
