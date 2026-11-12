@@ -58,7 +58,7 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
   obtain ⟨a, b, margin, ha, haC, hm, hreserve, hinner, houter⟩ :=
     K.exists_normalized_radial_reserve hscalar
   let eta := min (1 / 8 : ℝ) (margin / 8)
-  have heta : 0 < eta := lt_min (by norm_num) (by positivity)
+  have heta : 0 < eta := lt_min (by norm_num) (div_pos hm (by norm_num))
   have heta8 : eta ≤ 1 / 8 := min_le_left _ _
   have hetam : eta ≤ margin / 8 := min_le_right _ _
   have ha0 : 0 < a := by linarith only [ha, hm]
@@ -136,7 +136,9 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
   · rw [show 2 * (a * (1 - eta) /
         Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))) =
         (2 * (a * (1 - eta))) /
-          Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) by ring, hscale]
+          Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) by
+      exact (mul_div_assoc 2 (a * (1 - eta))
+        (Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))).symm, hscale]
     exact hout'
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

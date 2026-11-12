@@ -159,8 +159,11 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube {P : OrientedThreeStage.{u}} {
             40 * (θ' * ρ) * Real.sqrt ((records j hj).static b).neck.scale ≤ 1 := by
   intro ε₀' c₀ hε₀' hc₀ hscaleR w hw Λ hΛ θ Dcap C0 hθ hC0 hD K hK
   obtain ⟨Cb, bH, TH, θH, εH, hCb, hb, hθH, hεH, h⟩ := hbirth hε₀' hc₀ hscaleR w hw Λ hΛ θ Dcap C0 hθ hC0 hD K hK
-  have hpos : 0 < 40 * Real.sqrt Cb + 1 := by positivity
-  refine ⟨bH, TH, min θH (1 / (40 * Real.sqrt Cb + 1)), εH, hb, lt_min hθH (by positivity), hεH, ?_⟩
+  have hsqrtCb : 0 ≤ Real.sqrt Cb := Real.sqrt_nonneg Cb
+  have hpos : 0 < 40 * Real.sqrt Cb + 1 := by linarith only [hsqrtCb]
+  have hnonneg : 0 ≤ 40 * Real.sqrt Cb := by linarith only [hsqrtCb]
+  refine ⟨bH, TH, min θH (1 / (40 * Real.sqrt Cb + 1)), εH, hb,
+    lt_min hθH (div_pos zero_lt_one hpos), hεH, ?_⟩
   intro s hs T₀ hT₀ hT₀s pp records e1 e2 e3 e4 hmr hacc hord hlink p ρ hρ hρb h2 h3 h4 h5 h6 q hq hno
     θ' hθ' hθ'H τ hτ hτK hτθ j hj B htube b x hx hmem hsc hage
   have hle : θ' ≤ 1 / (40 * Real.sqrt Cb + 1) := hθ'H.trans (min_le_right _ _)
@@ -168,9 +171,9 @@ theorem cap_scale_shift_of_birth_bound_sixty_tube {P : OrientedThreeStage.{u}} {
     θ' hθ' (hθ'H.trans (min_le_left _ _)) τ hτ hτK hτθ j hj B htube b x hx hmem hsc hage
   refine shift_le_of_Cb hρ hCb.le hsc' rfl hθ'.le ?_
   calc θ' * (40 * Real.sqrt Cb) ≤ 1 / (40 * Real.sqrt Cb + 1) * (40 * Real.sqrt Cb) :=
-        mul_le_mul_of_nonneg_right hle (by positivity)
+        mul_le_mul_of_nonneg_right hle hnonneg
     _ ≤ 1 := by
         rw [div_mul_eq_mul_div, one_mul, div_le_one hpos]
-        linarith
+        exact le_add_of_nonneg_right zero_le_one
 
 end DifferentialGeometry.RicciFlow.LongTime

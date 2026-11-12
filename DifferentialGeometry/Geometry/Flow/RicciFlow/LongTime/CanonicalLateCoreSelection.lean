@@ -55,16 +55,16 @@ theorem hdistσ_of_retained {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ} (hA
     rw [div_le_iff₀ hs, hLn]
     have hsr : Real.sqrt (R0 n) * r n ≤ Real.sqrt (R n) * r n :=
       mul_le_mul_of_nonneg_right hss hrn.le
-    nlinarith
+    nlinarith only [h1, hsr]
   have hd : riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
       ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
         ((Kh n).activeStage_mono (hsT n))) (y n) < ENNReal.ofReal ((A + 1) * r n) := hball n
-  have hA1 : 0 ≤ (A + 1) * r n := mul_nonneg (by linarith) hrn.le
+  have hA1 : 0 ≤ (A + 1) * r n := mul_nonneg (by linarith only [hA]) hrn.le
   calc _ ≤ ENNReal.ofReal ((A + 1) * r n) + ENNReal.ofReal (5 / 4 * r n) :=
         add_le_add hd.le (ENNReal.ofReal_le_ofReal hbound)
     _ = ENNReal.ofReal ((A + 1) * r n + 5 / 4 * r n) :=
-        (ENNReal.ofReal_add hA1 (by linarith)).symm
-    _ ≤ ENNReal.ofReal (Aκ * r n) := ENNReal.ofReal_le_ofReal (by nlinarith)
+        (ENNReal.ofReal_add hA1 (by linarith only [hrn])).symm
+    _ ≤ ENNReal.ofReal (Aκ * r n) := ENNReal.ofReal_le_ofReal (by nlinarith only [hAκ, hrn.le])
 
 end ObservedHistory
 
@@ -181,19 +181,20 @@ theorem lateCoreAt_of_selected_retained {P : OrientedThreeStage.{u}} {g : P.Metr
   have hRx : ∀ k : ℕ, (k : ℝ) + 1 ≤ metricScalarAt ((F.tower.history (ind k)).toHistory.stageMetric
       ((F.tower.history (ind k)).toHistory.activeStage (Tn k)) (Tn k)) (x k) * r k ^ 2 := by
     intro k
-    have h2 : 0 < r k ^ 2 := by have := hr k; positivity
+    have h2 : 0 < r k ^ 2 := pow_pos (hr k) 2
     have := mul_le_mul_of_nonneg_right (hK k) h2.le
     rwa [mul_assoc, inv_mul_cancel₀ h2.ne', mul_one] at this
   have hRpos0 : ∀ k, 0 < metricScalarAt ((F.tower.history (ind k)).toHistory.stageMetric
       ((F.tower.history (ind k)).toHistory.activeStage (Tn k)) (Tn k)) (x k) := by
     intro k
-    have h2 : 0 < r k ^ 2 := by have := hr k; positivity
-    have : 0 < ((k : ℝ) + 1) * (r k ^ 2)⁻¹ := by positivity
+    have h2 : 0 < r k ^ 2 := pow_pos (hr k) 2
+    have : 0 < ((k : ℝ) + 1) * (r k ^ 2)⁻¹ :=
+      mul_pos (by positivity) (inv_pos.mpr h2)
     exact this.trans_le (hK k)
   have hdiv : Tendsto (fun k => metricScalarAt ((F.tower.history (ind k)).toHistory.stageMetric
       ((F.tower.history (ind k)).toHistory.activeStage (Tn k)) (Tn k)) (x k) * r k ^ 2)
       atTop atTop :=
-    tendsto_atTop_mono (fun k : ℕ => (by linarith [hRx k] : (k : ℝ) ≤ _))
+    tendsto_atTop_mono (fun k : ℕ => (by linarith only [hRx k] : (k : ℝ) ≤ _))
       tendsto_natCast_atTop_atTop
   have hA0 : 0 < A := zero_lt_one.trans hA
   have hsel := ObservedHistory.selection_of_bad_sequence_retained
@@ -208,7 +209,7 @@ theorem lateCoreAt_of_selected_retained {P : OrientedThreeStage.{u}} {g : P.Metr
   have hRr : ∀ k : ℕ, (k : ℝ) + 1 ≤ R k * r k ^ 2 := fun k => by
     have h2 : 0 ≤ r k ^ 2 := sq_nonneg _
     have := mul_le_mul_of_nonneg_right (hRle k) h2
-    linarith [hRx k]
+    linarith only [this, hRx k]
   have hdistσ := ObservedHistory.hdistσ_of_retained (Aκ := A + 3) (haT := haT) (hsT := hsT)
     (has := has) hA0 le_rfl hr hRpos0 hRle hLdef hdiv hball
   exact hP6R ind Tn pT r hr hlate htime hsmall hvol aSeed haT hclock (fun k => (hst k).some) σ y R

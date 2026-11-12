@@ -55,7 +55,7 @@ theorem hmetric_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro q hq u
     have := pullback_inner_le_of_ckErr H (postMetric F.observation t) (t : ℝ)⁻¹ (w t ht) q
       (hck t ht q hq) u
-    simpa [one_add_one_eq_two] using this
+    simpa only [one_add_one_eq_two] using this
   exact physical_metric_of_heq H hpd.1.symm _ _ hpd.2.symm _ (w t ht) A hA
     (fun q hq => hraw t ht q hq) htpos hf p hp v
 
