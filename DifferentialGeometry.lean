@@ -2345,6 +2345,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 public import DifferentialGeometry.Analysis.Integration.Measure.ComplexSlitPlane
 public import DifferentialGeometry.Analysis.Integration.Measure.Conformal
 public import DifferentialGeometry.Analysis.Integration.Measure.ConformalCurvature
+public import DifferentialGeometry.Analysis.Integration.Measure.ConstantJacobian
 public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvergenceInMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvexNullFrontier
@@ -9985,6 +9986,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateF
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Surface
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
@@ -19445,6 +19447,7 @@ public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphBalls
 public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
 public import DifferentialGeometry.Geometry.Measure.PiecewiseLipschitz
 public import DifferentialGeometry.Geometry.Measure.Product
+public import DifferentialGeometry.Geometry.Measure.ProductFubini
 public import DifferentialGeometry.Geometry.Measure.ProductLevel
 public import DifferentialGeometry.Geometry.Measure.ProductMetric
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen
@@ -19970,6 +19973,7 @@ public import DifferentialGeometry.Geometry.Metric.Contraction.InteriorProduct
 public import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
 public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.ChartCurvature
 public import DifferentialGeometry.Geometry.Metric.Convergence.CkErr
 public import DifferentialGeometry.Geometry.Metric.Convergence.CoefficientBridge
@@ -21108,6 +21112,7 @@ public import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
 public import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformBallVolume
 public import DifferentialGeometry.Geometry.Metric.VolumeComparison.DyadicSelection
+public import DifferentialGeometry.Geometry.Metric.VolumeDensity
 public import DifferentialGeometry.Geometry.Metric.VolumeGrowth
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Cusp

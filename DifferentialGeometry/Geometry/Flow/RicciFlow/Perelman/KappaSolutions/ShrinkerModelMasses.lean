@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import DifferentialGeometry.Analysis.Integration.Measure.ConstantJacobian
+public import DifferentialGeometry.Geometry.Measure.ProductFubini
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 public import DifferentialGeometry.Geometry.Measure.Product
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
@@ -95,35 +97,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance modelMassMeasurableM : MeasurableSpace M := borel M
 private local instance modelMassBorelM : BorelSpace M := ⟨rfl⟩
 
-private theorem lintegral_cast_measurableSpace {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (f : X → ℝ≥0∞) :
-    ∫⁻ x, f x ∂(cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) =
-      ∫⁻ x, f x ∂μ := by
-  cases hm
-  rfl
-
-set_option backward.isDefEq.respectTransparency false in
-theorem lintegral_riemannianVolumeMeasure_prod_real
-    (h : SmoothRiemannianMetric I M) {A : M → ℝ≥0∞} {B : ℝ → ℝ≥0∞}
-    (hA : Measurable A) (hB : Measurable B) :
-    ∫⁻ z, A z.1 * B z.2 ∂(riemannianVolumeMeasure (I := I.prod 𝓘(ℝ, ℝ))
-        (M := M × ℝ) (h.prod (euclideanMetric (E := ℝ)))) =
-      (∫⁻ x, A x ∂riemannianVolumeMeasure (I := I) (M := M) h) *
-        ∫⁻ t, B t ∂(volume : Measure ℝ) := by
-  have hproduct (y : M) (s : ℝ) (v w : TangentSpace I y) (a c : ℝ) :
-      (h.prod (euclideanMetric (E := ℝ))).inner (y, s) (v, a) (w, c) =
-        h.inner y v w + a * c := by
-    rw [SmoothRiemannianMetric.prod_inner, euclideanMetric_inner]
-    rw [show inner ℝ a c = c * a from rfl]
-    ring_nf
-  rw [riemannianVolumeMeasure_product_real_of_inner_eq (I := I) (M := M) h _
-    hproduct]
-  rw [lintegral_cast_measurableSpace (BorelSpace.measurable_eq (α := M × ℝ))]
-  rw [lintegral_prod]
-  · rw [lintegral_congr (fun x => lintegral_const_mul'' (A x) hB.aemeasurable)]
-    rw [lintegral_mul_const'' _ hA.aemeasurable]
-  · exact ((hA.comp measurable_fst).mul (hB.comp measurable_snd)).aemeasurable
-
 theorem normalizedShrinkerMass_prod_real
     (h : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Measurable f)
     {φ : ℝ → ℝ} (hφ : Measurable φ) :
@@ -140,38 +113,11 @@ theorem normalizedShrinkerMass_prod_real
     rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
     congr 1
     ring_nf
-  rw [hsplit, lintegral_riemannianVolumeMeasure_prod_real (h := h)
+  rw [hsplit, DifferentialGeometry.Geometry.lintegral_riemannianVolumeMeasure_prod_real (h := h)
       (A := fun x => ENNReal.ofReal (Real.exp (-f x)))
       (B := fun t => ENNReal.ofReal (Real.exp (-φ t)))
       (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hf.neg))
       (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hφ.neg))]
-
-theorem lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
-    {N M' : Type*} [MeasurableSpace N] [MeasurableSpace M']
-    (ν : Measure N) (μ : Measure M') (φ : N → M') (hφ : Measurable φ)
-    {f : N → ℝ} {g : M' → ℝ}
-    (hg : Measurable fun y => ENNReal.ofReal (Real.exp (-g y)))
-    (hmap : Measure.map φ ν = (2 : ENNReal) • μ)
-    (hgf : ∀ x, g (φ x) = f x) :
-    ∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ =
-      (2 : ENNReal)⁻¹ * ∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂ν := by
-  have h2 : (2 : ENNReal) * (∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ)
-      = ∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂ν := by
-    calc (2 : ENNReal) * (∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ)
-        = ∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂((2 : ENNReal) • μ) :=
-          (lintegral_smul_measure (2 : ENNReal) _).symm
-      _ = ∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂(Measure.map φ ν) := by rw [← hmap]
-      _ = ∫⁻ x, ENNReal.ofReal (Real.exp (-g (φ x))) ∂ν := lintegral_map hg hφ
-      _ = ∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂ν :=
-          lintegral_congr (fun x => by rw [hgf x])
-  calc ∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ
-      = 1 * (∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ) := (one_mul _).symm
-    _ = ((2 : ENNReal)⁻¹ * 2) * (∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ) := by
-          rw [ENNReal.inv_mul_cancel (by norm_num) (by norm_num)]
-    _ = (2 : ENNReal)⁻¹ *
-          ((2 : ENNReal) * (∫⁻ y, ENNReal.ofReal (Real.exp (-g y)) ∂μ)) := by
-          rw [mul_assoc]
-    _ = (2 : ENNReal)⁻¹ * ∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂ν := by rw [h2]
 
 theorem riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq :
     riemannianVolumeMeasure (I := 𝓡 2) (M := S2) roundTwoSphereShrinkerMetric Set.univ =
@@ -407,7 +353,8 @@ theorem normalizedShrinkerMass_cylinderDiagonalQuotient :
       ENNReal.ofReal (Real.exp (-cylinderDiagonalQuotientPotential y))) :=
     ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp
       cylinderDiagonalQuotientPotential_continuous.measurable.neg)
-  have hintegral := lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
+  have hintegral :=
+    DifferentialGeometry.Analysis.Integral.lintegral_exp_eq_inv_two_mul_of_map_eq_two_smul
     (riemannianVolumeMeasure (I := CylI) (M := S2 × ℝ) roundThreeCylinderShrinkerMetric)
     (riemannianVolumeMeasure (I := CylI) (M := CylinderDiagonalQuotient)
       cylinderDiagonalQuotientMetric)

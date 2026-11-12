@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.PoissonStability
+public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Surface
+public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
@@ -132,180 +135,6 @@ theorem scalar_eq_two_of_tracelessHess_eq_zero (hdim : Module.finrank ℝ E = 2)
   exact (complete_surface_shrinker_compact_constant_scalar k (-f) two_pos hdim
     (RiemannianMetricComplete.of_compact k) hsol hpos).2
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [ConnectedSpace M] in
-theorem quadClose_of_metricDerivNorm_zero (h k kInf : SmoothRiemannianMetric I M)
-    {lam : ℝ} (hlam : 0 < lam) (hlowInf : ∀ x (v : TangentSpace I x),
-      lam * h.inner x v v ≤ kInf.inner x v v) (x : M) (v : TangentSpace I x) :
-    |k.inner x v v - kInf.inner x v v| ≤
-      (Module.finrank ℝ E : ℝ) * metricDerivNorm (I := I) 0 k kInf h x / lam *
-        kInf.inner x v v := by
-  have h1 := metricQuadFormDiff_le_metricDerivNorm (I := I) k kInf h x v
-  have hfr : (Module.finrank ℝ (TangentSpace I x) : ℝ) = (Module.finrank ℝ E : ℝ) := rfl
-  rw [hfr] at h1
-  have hm : 0 ≤ (Module.finrank ℝ E : ℝ) * metricDerivNorm (I := I) 0 k kInf h x :=
-    mul_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)
-  have hh : h.inner x v v ≤ kInf.inner x v v / lam := by
-    rw [le_div_iff₀ hlam, mul_comm]; exact hlowInf x v
-  calc |k.inner x v v - kInf.inner x v v|
-      ≤ (Module.finrank ℝ E : ℝ) * metricDerivNorm (I := I) 0 k kInf h x * h.inner x v v := h1
-    _ ≤ (Module.finrank ℝ E : ℝ) * metricDerivNorm (I := I) 0 k kInf h x *
-        (kInf.inner x v v / lam) := mul_le_mul_of_nonneg_left hh hm
-    _ = _ := by ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
-theorem riemannianVolumeDensity_close (gInf : SmoothRiemannianMetric I M) (η : ℝ)
-    (hη : 0 < η) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ ∀ g' : SmoothRiemannianMetric I M,
-      (∀ x : M, ∀ v : TangentSpace I x,
-        |g'.inner x v v - gInf.inner x v v| ≤ δ * gInf.inner x v v) →
-      ∀ x : M, |riemannianVolumeDensity gInf g' x - 1| ≤ η := by
-  set φ : ℝ → ℝ := fun t => Real.sqrt ((1 + 2 * t) ^ Module.finrank ℝ E) with hφ
-  have hφc : Continuous φ := by
-    rw [hφ]; fun_prop
-  have hφ0 : φ 0 = 1 := by simp [hφ]
-  obtain ⟨δ₁, hδ₁, hδ₁φ⟩ := Metric.continuous_iff.1 hφc 0 η hη
-  refine ⟨min (δ₁ / 2) (1 / 2), lt_min (by positivity) (by norm_num), min_le_right _ _,
-    fun g' hg' x => ?_⟩
-  set δ := min (δ₁ / 2) (1 / 2) with hδ
-  have hδ0 : 0 < δ := lt_min (by positivity) (by norm_num)
-  have hδ12 : δ ≤ 1 / 2 := min_le_right _ _
-  have hφδ : φ δ < 1 + η := by
-    have hd : dist δ 0 < δ₁ := by
-      rw [Real.dist_eq, sub_zero, abs_of_pos hδ0]
-      exact (min_le_left _ _).trans_lt (by linarith)
-    have := hδ₁φ δ hd
-    rw [hφ0, Real.dist_eq] at this
-    linarith [le_abs_self (φ δ - 1)]
-  have hnn : ∀ (q : SmoothRiemannianMetric I M) (v : TangentSpace I x), 0 ≤ q.inner x v v := by
-    intro q v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (q.pos x v hv).le
-  have hQ : 0 < 1 + 2 * δ := by linarith
-  have hup : ∀ v : TangentSpace I x, g'.inner x v v ≤ (1 + 2 * δ) * gInf.inner x v v := by
-    intro v
-    have := (abs_le.1 (hg' x v)).2
-    nlinarith only [this, hnn gInf v, hδ0]
-  have hdown : ∀ v : TangentSpace I x, gInf.inner x v v ≤ (1 + 2 * δ) * g'.inner x v v := by
-    intro v
-    have := (abs_le.1 (hg' x v)).1
-    have h0 := hnn gInf v
-    nlinarith only [this, h0, hδ0, hδ12,
-      mul_nonneg (mul_nonneg hδ0.le (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
-  have hd1 := riemannianVolumeDensity_le_of_inner_le (I := I) gInf g' hQ x hup
-  have hd2 := riemannianVolumeDensity_le_of_inner_le (I := I) g' gInf hQ x hdown
-  have hmul := riemannianVolumeDensity_mul (I := I) gInf g' gInf x
-  rw [riemannianVolumeDensity_self] at hmul
-  have hp1 := riemannianVolumeDensity_pos (I := I) gInf g' x
-  change riemannianVolumeDensity gInf g' x ≤ φ δ at hd1
-  change riemannianVolumeDensity g' gInf x ≤ φ δ at hd2
-  rw [abs_le]
-  constructor
-  · have : 1 ≤ riemannianVolumeDensity gInf g' x * (1 + η) := by
-      calc (1 : ℝ) = riemannianVolumeDensity gInf g' x * riemannianVolumeDensity g' gInf x :=
-            hmul.symm
-        _ ≤ riemannianVolumeDensity gInf g' x * (1 + η) :=
-            mul_le_mul_of_nonneg_left (hd2.trans hφδ.le) hp1.le
-    nlinarith only [this, hη]
-  · linarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
-theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
-    (kInf : SmoothRiemannianMetric I M)
-    (hclose : ∀ δ : ℝ, 0 < δ → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x (v : TangentSpace I x),
-      |(k j).inner x v v - kInf.inner x v v| ≤ δ * kInf.inner x v v)
-    (φ : ℕ → M → ℝ) (φInf : M → ℝ) (hφc : ∀ j, Continuous (φ j)) (hφInf : Continuous φInf)
-    (hφ : ∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x, |φ j x - φInf x| ≤ ε) :
-    Tendsto (fun j => ∫ x, φ j x ∂riemannianVolumeMeasure I M (k j)) atTop
-      (𝓝 (∫ x, φInf x ∂riemannianVolumeMeasure I M kInf)) := by
-  classical
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  set μI := riemannianVolumeMeasure I M kInf with hμI
-  have hfmc : ∀ r : SmoothRiemannianMetric I M,
-      IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M r) :=
-    fun r => riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) r
-  have hint : ∀ (r : SmoothRiemannianMetric I M) {G : M → ℝ}, Continuous G →
-      Integrable G (riemannianVolumeMeasure I M r) :=
-    fun r G hG => hG.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  set V := μI.real Set.univ with hV
-  have hV0 : 0 ≤ V := measureReal_nonneg
-  set A := ∫ x, |φInf x| ∂μI with hA
-  have hA0 : 0 ≤ A := integral_nonneg fun x => abs_nonneg _
-  refine Metric.tendsto_atTop.2 fun ε hε => ?_
-  set η₁ : ℝ := ε / (4 * (V + 1)) with hη₁
-  have hη₁0 : 0 < η₁ := by positivity
-  set η₂ : ℝ := min (1 / 2) (ε / (4 * (A + 1))) with hη₂
-  have hη₂0 : 0 < η₂ := lt_min (by norm_num) (by positivity)
-  obtain ⟨δ, hδ0, -, hδρ⟩ := riemannianVolumeDensity_close (I := I) kInf η₂ hη₂0
-  obtain ⟨j₁, hj₁⟩ := hclose δ hδ0
-  obtain ⟨j₂, hj₂⟩ := hφ η₁ hη₁0
-  refine ⟨max j₁ j₂, fun j hj => ?_⟩
-  have hρ := hδρ (k j) (hj₁ j ((le_max_left _ _).trans hj))
-  have hφj := hj₂ j ((le_max_right _ _).trans hj)
-  have hρcont : Continuous fun x => riemannianVolumeDensity kInf (k j) x :=
-    (riemannianVolumeDensity_contMDiff (I := I) kInf (k j)).continuous
-  have hvolj : (riemannianVolumeMeasure I M (k j)).real Set.univ ≤ 2 * V := by
-    have h1 := integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) kInf
-      (k j) (fun _ : M => (1 : ℝ))
-    simp only [integral_const, smul_eq_mul, mul_one] at h1
-    rw [h1]
-    calc (∫ x, riemannianVolumeDensity kInf (k j) x ∂μI) ≤ ∫ _x, (2 : ℝ) ∂μI :=
-          integral_mono (hint kInf hρcont) (integrable_const _) fun x => by
-            have hρx := (abs_le.1 (hρ x)).2
-            have hη₂12 : η₂ ≤ 1 / 2 := min_le_left _ _
-            linarith only [hρx, hη₂12]
-      _ = 2 * V := by rw [integral_const, smul_eq_mul, mul_comm]
-  have hfirst : |∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)| ≤ η₁ * (2 * V) := by
-    refine (abs_integral_le_integral_abs).trans ?_
-    calc (∫ x, |φ j x - φInf x| ∂riemannianVolumeMeasure I M (k j)) ≤
-        ∫ _x, η₁ ∂riemannianVolumeMeasure I M (k j) :=
-          integral_mono (hint (k j) ((hφc j).sub hφInf).abs) (integrable_const _) hφj
-      _ = η₁ * (riemannianVolumeMeasure I M (k j)).real Set.univ := by
-          rw [integral_const, smul_eq_mul, mul_comm]
-      _ ≤ η₁ * (2 * V) := mul_le_mul_of_nonneg_left hvolj hη₁0.le
-  have hsecond : |(∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI| ≤
-      η₂ * A := by
-    have h1 : (∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI =
-        ∫ x, (riemannianVolumeDensity kInf (k j) x - 1) * φInf x ∂μI := by
-      have hI1 : Integrable (fun x => riemannianVolumeDensity kInf (k j) x * φInf x) μI :=
-        hint kInf (hρcont.mul hφInf)
-      have heq : (fun x => (riemannianVolumeDensity kInf (k j) x - 1) * φInf x) =
-          fun x => riemannianVolumeDensity kInf (k j) x * φInf x - φInf x := by
-        funext x; ring
-      rw [heq, integral_sub hI1 (hint kInf hφInf),
-        integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) kInf (k j)]
-      simp only [smul_eq_mul]
-      rfl
-    rw [h1]
-    refine (abs_integral_le_integral_abs).trans ?_
-    calc (∫ x, |(riemannianVolumeDensity kInf (k j) x - 1) * φInf x| ∂μI) ≤
-        ∫ x, η₂ * |φInf x| ∂μI := by
-          refine integral_mono (hint kInf ((hρcont.sub continuous_const).mul hφInf).abs)
-            (hint kInf (continuous_const.mul hφInf.abs)) fun x => ?_
-          rw [abs_mul]
-          exact mul_le_mul_of_nonneg_right (hρ x) (abs_nonneg _)
-      _ = η₂ * A := by rw [integral_const_mul]
-  have hsplit : (∫ x, φ j x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI =
-      (∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)) +
-        ((∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI) := by
-    rw [integral_sub (hint (k j) (hφc j)) (hint (k j) hφInf)]; ring
-  rw [Real.dist_eq, hsplit]
-  have h3 : η₁ * (2 * V) < ε / 2 := by
-    rw [hη₁, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-    nlinarith only [hε, hV0]
-  have h4 : η₂ * A ≤ ε / 4 := by
-    have : η₂ ≤ ε / (4 * (A + 1)) := min_le_right _ _
-    calc η₂ * A ≤ ε / (4 * (A + 1)) * A := mul_le_mul_of_nonneg_right this hA0
-      _ ≤ ε / 4 := by
-          rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-          nlinarith only [hε, hA0]
-  calc |(∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)) +
-        ((∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI)|
-      ≤ |∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)| +
-        |(∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI| := abs_add_le _ _
-    _ < ε := by linarith only [hfirst, hsecond, h3, h4, hε]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M] in
 theorem tracelessHess_normSq_eq (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) :
@@ -368,7 +197,7 @@ theorem integral_tracelessHess_normSq (hdim : Module.finrank ℝ E = 2)
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   have hint : ∀ {G : M → ℝ}, Continuous G → Integrable G (riemannianVolumeMeasure I M g) :=
     fun hG => hG.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hB := surfaceEntropy_integrated_bochner g hdim f
+  have hB := integral_laplacian_sq_eq_integral_hessian_sq_add_half_scalar_grad_sq g hdim f
   simp only at hB
   have hΔ : Continuous (fun x : M => ΔG (I := I) g f x) := (Δ_g_contMDiff g f).continuous
   simp_rw [tracelessHess_normSq_eq hdim g f]
@@ -406,105 +235,6 @@ theorem gradSq_close (g g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ0 : 0 
   have hG := hnn g (gradFun (I := I) g u x)
   rw [abs_le]
   constructor <;> nlinarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
-theorem eventually_derivNorm_lt_of_iSup (k : ℕ → SmoothRiemannianMetric I M)
-    (kInf h : SmoothRiemannianMetric I M) (q : ℕ)
-    (hconv : Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0)) :
-    ∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x, metricDerivNorm q (k j) kInf h x < ε := by
-  intro ε hε
-  obtain ⟨j₀, hj₀⟩ := Metric.tendsto_atTop.1 hconv ε hε
-  refine ⟨j₀, fun j hj x => ?_⟩
-  have hb : BddAbove (Set.range fun x => metricDerivNorm q (k j) kInf h x) :=
-    (isCompact_range (metricDerivNorm_cont (I := I) q (k j) kInf h)).bddAbove
-  have h1 := le_ciSup hb x
-  have h2 := hj₀ j hj
-  rw [Real.dist_eq, sub_zero] at h2
-  exact h1.trans_lt ((le_abs_self _).trans_lt h2)
-
-omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
-theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRiemannianMetric I M)
-    (kInf : SmoothRiemannianMetric I M) {lam B : ℝ} (hlam : 0 < lam)
-    (hlow : ∀ j x (v : TangentSpace I x), lam * h.inner x v v ≤ (k j).inner x v v)
-    (hbdd : ∀ j x, ∀ q ≤ 2, metricCovDerivNorm q (k j) h x ≤ B)
-    (hconv : ∀ q ≤ 2, Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0)) :
-    (∀ x (v : TangentSpace I x), lam * h.inner x v v ≤ kInf.inner x v v) ∧
-    (∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf h x ≤ B + 1) ∧
-    (∀ δ : ℝ, 0 < δ → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x (v : TangentSpace I x),
-      |(k j).inner x v v - kInf.inner x v v| ≤ δ * kInf.inner x v v) ∧
-    (∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x,
-      |metricScalarAt (k j) x - metricScalarAt kInf x| ≤ ε) := by
-  classical
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  have hpt := fun q (hq : q ≤ 2) => eventually_derivNorm_lt_of_iSup (I := I) k kInf h q (hconv q hq)
-  set n : ℝ := (Module.finrank ℝ E : ℝ) with hn
-  have hn0 : 0 ≤ n := Nat.cast_nonneg _
-  have hhnn : ∀ x (v : TangentSpace I x), 0 ≤ h.inner x v v := by
-    intro x v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (h.pos x v hv).le
-  have hlowInf : ∀ x (v : TangentSpace I x), lam * h.inner x v v ≤ kInf.inner x v v := by
-    intro x v
-    refine le_of_forall_pos_lt_add fun ε hε => ?_
-    obtain ⟨j₀, hj₀⟩ := hpt 0 (by norm_num) (ε / ((n + 1) * (h.inner x v v + 1)))
-      (by have := hhnn x v; positivity)
-    have h1 := metricQuadFormDiff_le_metricDerivNorm (I := I) (k j₀) kInf h x v
-    have hfr : (Module.finrank ℝ (TangentSpace I x) : ℝ) = n := rfl
-    rw [hfr] at h1
-    have h2 := hj₀ j₀ le_rfl x
-    have hv := hhnn x v
-    have h3 : n * metricDerivNorm (I := I) 0 (k j₀) kInf h x * h.inner x v v < ε := by
-      have hm0 : 0 ≤ metricDerivNorm (I := I) 0 (k j₀) kInf h x := Real.sqrt_nonneg _
-      calc n * metricDerivNorm (I := I) 0 (k j₀) kInf h x * h.inner x v v
-          ≤ (n + 1) * metricDerivNorm (I := I) 0 (k j₀) kInf h x * (h.inner x v v + 1) := by
-            nlinarith only [hm0, hv, hn0]
-        _ < (n + 1) * (ε / ((n + 1) * (h.inner x v v + 1))) * (h.inner x v v + 1) :=
-            mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left h2 (by positivity)) (by positivity)
-        _ = ε := by field_simp
-    have h4 := (abs_le.1 h1).2
-    have h5 := hlow j₀ x v
-    linarith only [h5, h4, h3]
-  have hbddInf : ∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf h x ≤ B + 1 := by
-    intro x q hq
-    obtain ⟨j₀, hj₀⟩ := hpt q hq 1 one_pos
-    have h1 := covNorm_le_add (I := I) q kInf (k j₀) h x
-    rw [metricDerivNorm_symm] at h1
-    linarith [hbdd j₀ x q hq, hj₀ j₀ le_rfl x]
-  refine ⟨hlowInf, hbddInf, fun δ hδ => ?_, fun ε hε => ?_⟩
-  · obtain ⟨j₀, hj₀⟩ := hpt 0 (by norm_num) (δ * lam / (n + 1)) (by positivity)
-    refine ⟨j₀, fun j hj x v => ?_⟩
-    have h1 := quadClose_of_metricDerivNorm_zero (I := I) h (k j) kInf hlam hlowInf x v
-    have h2 := hj₀ j hj x
-    have hk0 : 0 ≤ kInf.inner x v v := (mul_nonneg hlam.le (hhnn x v)).trans (hlowInf x v)
-    refine h1.trans (mul_le_mul_of_nonneg_right ?_ hk0)
-    rw [div_le_iff₀ hlam]
-    have hm0 : 0 ≤ metricDerivNorm (I := I) 0 (k j) kInf h x := Real.sqrt_nonneg _
-    calc n * metricDerivNorm (I := I) 0 (k j) kInf h x
-        ≤ (n + 1) * metricDerivNorm (I := I) 0 (k j) kInf h x := by nlinarith only [hn0, hm0]
-      _ ≤ (n + 1) * (δ * lam / (n + 1)) := mul_le_mul_of_nonneg_left h2.le (by positivity)
-      _ = δ * lam := by field_simp
-  · obtain ⟨C, hC0, hC⟩ := exists_abs_metricScalarAt_sub_le (I := I) h isCompact_univ lam
-      (B + 1) hlam
-    have hex : ∀ q ∈ Finset.range 3, ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x,
-        metricDerivNorm q (k j) kInf h x < ε / (3 * C) := fun q hq =>
-      hpt q (by simp at hq; omega) _ (by positivity)
-    choose j₀ hj₀ using hex
-    refine ⟨(Finset.range 3).attach.sup fun q => j₀ q.1 q.2, fun j hj x => ?_⟩
-    have h1 := hC (k j) kInf (fun y _ ξ => hlow j y ξ) (fun y _ ξ => hlowInf y ξ)
-      (fun y _ a ha => (hbdd j y a ha).trans (by linarith)) (fun y _ a ha => hbddInf y a ha)
-      x (Set.mem_univ x)
-    have h2 : ∑ q ∈ Finset.range 3, metricDerivNorm q (k j) kInf h x ≤
-        ∑ _q ∈ Finset.range 3, ε / (3 * C) := by
-      refine Finset.sum_le_sum fun q hq => (hj₀ q hq j ?_ x).le
-      exact le_trans (Finset.le_sup (f := fun q : {q // q ∈ Finset.range 3} => j₀ q.1 q.2)
-        (Finset.mem_attach _ ⟨q, hq⟩)) hj
-    rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at h2
-    calc |metricScalarAt (k j) x - metricScalarAt kInf x|
-        ≤ C * ∑ q ∈ Finset.range 3, metricDerivNorm q (k j) kInf h x := h1
-      _ ≤ C * ((3 : ℕ) * (ε / (3 * C))) := mul_le_mul_of_nonneg_left h2 hC0.le
-      _ = ε := by field_simp; ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M]
   [ConnectedSpace M] in
@@ -689,7 +419,7 @@ theorem tendsto_integral_scalar_gradSq_fixed (k : ℕ → SmoothRiemannianMetric
     ((hRc kInf).add (continuous_const : Continuous fun _ : M => w)).continuousOn
   have hKG0 : 0 ≤ KG := (norm_nonneg _).trans (hKG (Classical.arbitrary M) (Set.mem_univ _))
   have hKR0 : 0 ≤ KR := (norm_nonneg _).trans (hKR (Classical.arbitrary M) (Set.mem_univ _))
-  refine tendsto_integral_of_quadClose (I := I) k kInf hclose _ _
+  refine DifferentialGeometry.Analysis.Integration.Measure.tendsto_integral_of_quadratic_close (I := I) k kInf hclose _ _
     (fun j => ((hRc (k j)).add continuous_const).mul (hGc (k j) fInf))
     (((hRc kInf).add continuous_const).mul (hGc kInf fInf)) fun ε hε => ?_
   obtain ⟨j₁, hj₁⟩ := hR (ε / (4 * KG + 1)) (by positivity)
@@ -764,7 +494,7 @@ theorem tendsto_integral_gradSq (k : ℕ → SmoothRiemannianMetric I M)
     fun r u => normGradSqFun_continuous r u.contMDiff
   obtain ⟨KG, hKG⟩ := isCompact_univ.exists_bound_of_continuousOn (hGc kInf fInf).continuousOn
   have hKG0 : 0 ≤ KG := (norm_nonneg _).trans (hKG (Classical.arbitrary M) (Set.mem_univ _))
-  refine tendsto_integral_of_quadClose (I := I) k kInf hclose _ _ (fun j => hGc (k j) fInf)
+  refine DifferentialGeometry.Analysis.Integration.Measure.tendsto_integral_of_quadratic_close (I := I) k kInf hclose _ _ (fun j => hGc (k j) fInf)
     (hGc kInf fInf) fun ε hε => ?_
   obtain ⟨j₀, hj₀⟩ := hclose (min (1 / 2) (ε / (2 * KG + 1))) (lt_min (by norm_num)
     (by positivity))
@@ -803,7 +533,7 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
   classical
   rcases isEmpty_or_nonempty M with hM0 | hM0
   · intro x; exact isEmptyElim x
-  obtain ⟨hlowInf, hbddInf, hclose, hR⟩ := limit_metric_data (I := I) h k kInf hlam hlow hbdd hconv
+  obtain ⟨hlowInf, hbddInf, hclose, hR⟩ := DifferentialGeometry.Geometry.Metric.limit_metric_data (I := I) h k kInf hlam hlow hbdd hconv
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hRc : ∀ r : SmoothRiemannianMetric I M, Continuous fun x => metricScalarAt r x :=
@@ -812,8 +542,8 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     ⟨fun x => metricScalarAt (k j) x - 2, (metricScalar_smooth (k j)).sub contMDiff_const⟩
   let qInf : C^∞⟮I, M; ℝ⟯ :=
     ⟨fun x => metricScalarAt kInf x - 2, (metricScalar_smooth kInf).sub contMDiff_const⟩
-  have hpt0 := eventually_derivNorm_lt_of_iSup (I := I) k kInf h 0 (hconv 0 (by norm_num))
-  have hpt1 := eventually_derivNorm_lt_of_iSup (I := I) k kInf h 1 (hconv 1 (by norm_num))
+  have hpt0 := DifferentialGeometry.Geometry.Metric.eventually_derivNorm_lt_of_iSup (I := I) k kInf h 0 (hconv 0 (by norm_num))
+  have hpt1 := DifferentialGeometry.Geometry.Metric.eventually_derivNorm_lt_of_iSup (I := I) k kInf h 1 (hconv 1 (by norm_num))
   have hg : ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j → ∀ a : ℕ, a ≤ 1 → ∀ x : M,
       metricDerivNorm (I := I) a (k j) kInf h x < ε := by
     intro ε hε
@@ -854,7 +584,7 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
   have hA : Tendsto (fun j => ∫ x, (metricScalarAt (k j) x - 2) ^ 2
       ∂riemannianVolumeMeasure I M (k j)) atTop
       (𝓝 (∫ x, (metricScalarAt kInf x - 2) ^ 2 ∂riemannianVolumeMeasure I M kInf)) := by
-    refine tendsto_integral_of_quadClose (I := I) k kInf hclose _ _
+    refine DifferentialGeometry.Analysis.Integration.Measure.tendsto_integral_of_quadratic_close (I := I) k kInf hclose _ _
       (fun j => ((hRc (k j)).sub continuous_const).pow 2) (((hRc kInf).sub continuous_const).pow 2)
       fun ε hε => ?_
     obtain ⟨j₀, hj₀⟩ := hR (min 1 (ε / (2 * KR + 5))) (lt_min one_pos (by positivity))
@@ -1287,12 +1017,12 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
       ∀ x, ΔG (k j) (fb j) x = metricScalarAt (k j) x - 2 := fun j =>
     gauge_potential_poisson S (f (tj j)) (ψ (tj j)) (htjlt j)
       (hfeq (tj j) ⟨ht₀.1.le.trans (htjmem j).1, (htjmem j).2⟩)
-  obtain ⟨-, -, hclose, hR⟩ := limit_metric_data (I := I) h k kInf hlam
+  obtain ⟨-, -, hclose, hR⟩ := DifferentialGeometry.Geometry.Metric.limit_metric_data (I := I) h k kInf hlam
     (fun j x v => hlo (tj j) (htjmem j) x v) hbddk hconv
   have hRc : ∀ r : SmoothRiemannianMetric I M, Continuous fun x => metricScalarAt r x :=
     fun r => (metricScalar_smooth r).continuous
   have hmeanInf : (∫ x, (metricScalarAt kInf x - 2) ∂riemannianVolumeMeasure I M kInf) = 0 := by
-    have hlimI := tendsto_integral_of_quadClose (I := I) k kInf hclose
+    have hlimI := DifferentialGeometry.Analysis.Integration.Measure.tendsto_integral_of_quadratic_close (I := I) k kInf hclose
       (fun j x => metricScalarAt (k j) x - 2) (fun x => metricScalarAt kInf x - 2)
       (fun j => (hRc (k j)).sub continuous_const) ((hRc kInf).sub continuous_const)
       (fun ε hε => by
