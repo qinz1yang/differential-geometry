@@ -70,7 +70,7 @@ theorem remainder_saturated (WF : BoundarySmoothWholeFiberSpec C Bs)
     intro V hV hVU p hp
     have hb : C.stageMap 0 p ∈ Bs.base 0 := Bs.image_eq 0 ▸ mem_image_of_mem _ (hVU hp)
     obtain ⟨O, hOo, hpO, hOsub⟩ :=
-      (WF.circle_chart _ hb).exists_relOpen_subset_image hVU hV hp rfl
+      SmoothProductChartAt.exists_relOpen_subset_image (WF.circle_chart _ hb) hVU hV hp rfl
     exact ⟨O, hOo, hpO, by rw [Bs.image_eq 0]; exact hOsub⟩
   have hnest : ∀ {x y : W.Carrier}, C.stageMap 0 y = C.stageMap 0 x →
       (∀ st : Fin 3, C.stageMap st y = C.stageMap st x) ∧ C.heightRatio y = C.heightRatio x :=
