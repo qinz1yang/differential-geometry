@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+public import DifferentialGeometry.Topology.Separation.FiniteCompact
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -56,7 +57,8 @@ local instance diskChartsBallHandleCycle : ChartedSpace (EuclideanHalfSpace 2) (
 theorem BallHandleCycle.exists_rimSlice_nhds {W : CompactCarrier.{u}} (C : BallHandleCycle W) :
     ∃ O : Fin C.len × Bool → Set W.Carrier, (∀ p, IsOpen (O p)) ∧
       (∀ p, C.rimSlice p.1 p.2 ⊆ O p) ∧ Pairwise (Disjoint on O) :=
-  exists_pairwise_disjoint_open_nhds (K := fun p : Fin C.len × Bool => C.rimSlice p.1 p.2)
+  DifferentialGeometry.Topology.exists_pairwise_disjoint_open_nhds
+    (K := fun p : Fin C.len × Bool => C.rimSlice p.1 p.2)
     (fun p => C.isCompact_rimSlice p.1 p.2) (fun _ _ hpp' => C.disjoint_rimSlice hpp')
 
 theorem BallHandleCycle.rimHeight_lt_one {W : CompactCarrier.{u}} (C : BallHandleCycle W)

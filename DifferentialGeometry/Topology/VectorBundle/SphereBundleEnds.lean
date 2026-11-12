@@ -344,4 +344,28 @@ theorem isConnected_sphereBundle_of_one_lt_finrank [ConnectedSpace B]
   have : ConnectedSpace S := connectedSpace_iff_connectedComponent.mpr ⟨z, hcc⟩
   exact isConnected_iff_connectedSpace.mpr this
 
+omit [CompactSpace B] [FiniteDimensional ℝ F] in
+theorem exists_unbounded_component_of_nonempty_sphereBundle
+    (e : TotalSpace F V ≃ₜ N) (hne : {z : TotalSpace F V | ‖z.2‖ = 1}.Nonempty) (K : Set N) (hK : IsCompact K) :
+    ∃ a : N, ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) := by
+  obtain ⟨u, hu⟩ := hne
+  have hr : Continuous (fun x : N => ‖(e.symm x).2‖) :=
+    continuous_fiberRadius.comp e.symm.continuous
+  obtain ⟨T₀, hT₀⟩ := (hK.image hr).bddAbove
+  set T := max T₀ 0 with hTdef
+  have hT : 0 ≤ T := le_max_right _ _
+  obtain ⟨hpre, hunb⟩ := isPreconnected_and_not_isBounded_ray e hu T
+  let R : Set N := (fun t : ℝ => e ⟨u.proj, t • u.2⟩) '' Ioi T
+  have hRK : R ⊆ Kᶜ := by
+    rintro _ ⟨t, ht, rfl⟩ hK'
+    have h1 : ‖(e.symm (e ⟨u.proj, t • u.2⟩)).2‖ ≤ T₀ := hT₀ ⟨_, hK', rfl⟩
+    rw [Homeomorph.symm_apply_apply] at h1
+    change ‖t • u.2‖ ≤ T₀ at h1
+    have ht' : T < t := ht
+    rw [norm_smul, hu, mul_one, Real.norm_eq_abs, abs_of_pos (hT.trans_lt ht')] at h1
+    exact (lt_irrefl T) (ht'.trans_le (h1.trans (le_max_left _ _)))
+  have ha : e ⟨u.proj, (T + 1) • u.2⟩ ∈ R := ⟨T + 1, by simp [Set.mem_Ioi], rfl⟩
+  refine ⟨e ⟨u.proj, (T + 1) • u.2⟩, fun hb => hunb (hb.subset ?_)⟩
+  exact hpre.subset_connectedComponentIn ha hRK
+
 end DifferentialGeometry.Topology.VectorBundle

@@ -28645,6 +28645,7 @@ public import DifferentialGeometry.Topology.Semicontinuity
 public import DifferentialGeometry.Topology.Semicontinuity.Infimum
 public import DifferentialGeometry.Topology.Semicontinuity.Sequential
 public import DifferentialGeometry.Topology.Separation.ComplementPair
+public import DifferentialGeometry.Topology.Separation.FiniteCompact
 public import DifferentialGeometry.Topology.Separation.Sides
 public import DifferentialGeometry.Topology.Separation.TwoSided
 public import DifferentialGeometry.Topology.Sequences.Diagonal
@@ -28659,6 +28660,7 @@ public import DifferentialGeometry.Topology.Sequences.RescalingFactor
 public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
+public import DifferentialGeometry.Topology.Sets.RegularClosed
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Simplex
 public import DifferentialGeometry.Topology.Simplex.Attachment
@@ -29002,6 +29004,7 @@ public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Topology.StandardModelChartedSpace
 public import DifferentialGeometry.Topology.Sublevel
 public import DifferentialGeometry.Topology.Subtype
+public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePieces
 public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.Surface.Recognition.CombinatorialSurface
@@ -29259,6 +29262,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Clifford
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.GraphManifoldLayers
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRims
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.L1NecksApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusBundleRaw
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CycleUnionSetApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted

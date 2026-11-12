@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientationHandle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksRim
+public import DifferentialGeometry.Topology.Separation.FiniteCompact
 
 @[expose] public section
 
@@ -67,7 +68,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
   classical
   have hprod' : ∀ k b, RimProductAt (C.rimChart k b) (C.handle k) b := hprod
   choose a ha ha' A ρ σ hρ hσ hρ0 hσ0 hρd hσd heq using hprod'
-  obtain ⟨O, hO, hKO, hOd⟩ := exists_pairwise_disjoint_open_nhds
+  obtain ⟨O, hO, hKO, hOd⟩ := DifferentialGeometry.Topology.exists_pairwise_disjoint_open_nhds
     (K := fun p : Fin C.len × Bool => C.rimSlice p.1 p.2)
     (fun p => C.isCompact_rimSlice p.1 p.2) (fun p p' hpp' => C.disjoint_rimSlice hpp')
   have hsep : ∀ k, ∀ y ∈ Ico 0 (a k false), ∀ y' ∈ Ico 0 (a k true),

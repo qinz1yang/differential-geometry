@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereOuterZeroDomains
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel
 
 @[expose] public section
 
@@ -60,7 +61,8 @@ theorem zeroLink_oneCore (Q : SelectedSmoothCore.{0, 0} A)
     (hle : {x | F x ≤ 0} = A) (hfr : {x | F x = 0} = frontier A) :
     ZeroLink e.toEquiv (oneCoreZero Q e hW F hFs hFr hle hfr) (fun _ : Unit => A)
       (fun _ => interior A) (fun _ => A) (fun _ => F) := by
-  refine zeroLink_of_exits74 e.toEquiv (oneCoreZero Q e hW F hFs hFr hle hfr)
+  refine DifferentialGeometry.Topology.GraphManifold.zero_link_of_exits e.toEquiv
+    (oneCoreZero Q e hW F hFs hFr hle hfr)
     (fun _ : Unit => A) (fun _ => interior A) (fun _ => A) (fun _ => F) (finEquivOfFintype Unit)
     (fun _ => F) (fun _ => univ) ?_ ?_ ?_ ?_ (fun _ _ => rfl) (fun _ => rfl)
     (fun _ => isOpen_univ) (fun _ => subset_univ _) (fun _ _ _ => rfl)

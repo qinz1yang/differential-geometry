@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+public import DifferentialGeometry.Topology.Support.Invariant
 
 @[expose] public section
 
@@ -38,22 +39,6 @@ theorem blockRestrict_of_subset {κ : Type*} {V : κ → Type*} [∀ i, NormedAd
   · have h := congrArg (fun L => L y) (blockRestrict_comp (V := V) s t)
     simp only [ContinuousLinearMap.comp_apply] at h
     rw [h, Finset.inter_eq_left.mpr hst]
-
-theorem notMem_tsupport_of_invariant {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    (P : H →L[ℝ] H) (hP : ∀ y, P (P y) = P y) (f : H → ℝ) (hf : ∀ y, f (P y) = f y) {z : H}
-    (hz : z ∉ tsupport f) : P z ∉ tsupport f := by
-  rw [notMem_tsupport_iff_eventuallyEq] at hz ⊢
-  have hcont : Continuous fun w : H => w + (z - P z) := continuous_id.add continuous_const
-  have hmap : Tendsto (fun w : H => w + (z - P z)) (𝓝 (P z)) (𝓝 z) := by
-    have h := hcont.tendsto (P z)
-    simp only [add_sub_cancel] at h
-    exact h
-  filter_upwards [hmap.eventually hz] with w hw
-  have hd : P (z - P z) = 0 := by rw [map_sub, hP, sub_self]
-  have h1 : f w = f (w + (z - P z)) := by
-    rw [← hf w, ← hf (w + (z - P z)), map_add, hd, add_zero]
-  rw [h1]
-  exact hw
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -301,8 +286,8 @@ theorem Ψ_two_contDiffAt_proj (p : W.Carrier) :
       exact lt_of_le_of_lt htube (half_lt_self hrpos)
     exact adjust_contDiffAt (C.slot 2) hx rfl hz' C.cutoff_bindings.2.2.1.contDiffAt
   · have hinv := cutoff_two_invariant S
-    have hz2 := notMem_tsupport_of_invariant ((actualSlots S).stageProj 1) hinv.2
-      ((actualSlots S).cutoff 2) hinv.1 hz
+    have hz2 := DifferentialGeometry.Topology.notMem_tsupport_of_invariant
+      ((actualSlots S).stageProj 1) hinv.2 ((actualSlots S).cutoff 2) hinv.1 hz
     exact adjust_contDiffAt_of_notMem 2 _ hz2
 
 theorem later_contDiffAt_zero (p : W.Carrier) :

@@ -41,30 +41,6 @@ theorem exists_mem_component_radius_gt (e : TotalSpace F V ≃ₜ N) (K : Set N)
   by_contra hle
   exact hxD ⟨e.symm x, not_lt.mp hle, e.apply_symm_apply x⟩
 
-omit [CompactSpace B] [FiniteDimensional ℝ F] in
-theorem exists_unbounded_component_of_nonempty_sphereBundle [ProperSpace N]
-    (e : TotalSpace F V ≃ₜ N) (hne : {z : TotalSpace F V | ‖z.2‖ = 1}.Nonempty) (K : Set N) (hK : IsCompact K) :
-    ∃ a : N, ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) := by
-  obtain ⟨u, hu⟩ := hne
-  have hr : Continuous (fun x : N => ‖(e.symm x).2‖) :=
-    continuous_fiberRadius.comp e.symm.continuous
-  obtain ⟨T₀, hT₀⟩ := (hK.image hr).bddAbove
-  set T := max T₀ 0 with hTdef
-  have hT : 0 ≤ T := le_max_right _ _
-  obtain ⟨hpre, hunb⟩ := isPreconnected_and_not_isBounded_ray e hu T
-  let R : Set N := (fun t : ℝ => e ⟨u.proj, t • u.2⟩) '' Ioi T
-  have hRK : R ⊆ Kᶜ := by
-    rintro _ ⟨t, ht, rfl⟩ hK'
-    have h1 : ‖(e.symm (e ⟨u.proj, t • u.2⟩)).2‖ ≤ T₀ := hT₀ ⟨_, hK', rfl⟩
-    rw [Homeomorph.symm_apply_apply] at h1
-    change ‖t • u.2‖ ≤ T₀ at h1
-    have ht' : T < t := ht
-    rw [norm_smul, hu, mul_one, Real.norm_eq_abs, abs_of_pos (hT.trans_lt ht')] at h1
-    exact (lt_irrefl T) (ht'.trans_le (h1.trans (le_max_left _ _)))
-  have ha : e ⟨u.proj, (T + 1) • u.2⟩ ∈ R := ⟨T + 1, by simp [Set.mem_Ioi], rfl⟩
-  refine ⟨e ⟨u.proj, (T + 1) • u.2⟩, fun hb => hunb (hb.subset ?_)⟩
-  exact hpre.subset_connectedComponentIn ha hRK
-
 theorem unbounded_components_two_of_sphereBundle_subset_union (e : TotalSpace F V ≃ₜ N)
     {P Q : Set (TotalSpace F V)} (hP : IsPreconnected P) (hQ : IsPreconnected Q)
     (hPS : P ⊆ {z : TotalSpace F V | ‖z.2‖ = 1}) (hQS : Q ⊆ {z : TotalSpace F V | ‖z.2‖ = 1})
@@ -136,7 +112,8 @@ theorem exactly_one_end_of_isConnected_sphereBundle (e : TotalSpace F V ≃ₜ N
       ∀ a b : N, ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) →
         ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
         connectedComponentIn Kᶜ a = connectedComponentIn Kᶜ b :=
-  fun K hK => ⟨exists_unbounded_component_of_nonempty_sphereBundle e hS.nonempty K hK,
+  fun K hK => ⟨DifferentialGeometry.Topology.VectorBundle.exists_unbounded_component_of_nonempty_sphereBundle
+    e hS.nonempty K hK,
     fun a b ha hb => unbounded_components_eq_of_isPreconnected_sphereBundle e hS.isPreconnected K hK
       a b ha hb⟩
 

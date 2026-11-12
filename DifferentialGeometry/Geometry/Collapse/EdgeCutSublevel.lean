@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
+public import DifferentialGeometry.Topology.Sets.RegularClosed
 
 @[expose] public section
 
@@ -24,30 +25,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-
 theorem relInt_subset {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K : Set Y) :
     Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ⊆ K := by
   rintro _ ⟨b, hb, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' K) hb
-
-private theorem regular_image_from_frontier_OCL {X Y : Type*}
-    [TopologicalSpace X] [TopologicalSpace Y] {Bs : Set Y} {D : Set Y}
-    {P : Set X} {f : X → Y} (hf : Continuous f) (hP : P = f ⁻¹' D)
-    (hcl : closure (interior P) = P) (himg : f '' P = D)
-    (hfr : frontier P = f ⁻¹' (D \ Subtype.val '' interior
-      (Subtype.val ⁻¹' D : Set Bs))) :
-    D ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' D : Set Bs)) := by
-  intro y hy
-  rw [← himg] at hy
-  obtain ⟨p, hp, rfl⟩ := hy
-  rw [← hcl] at hp
-  refine closure_mono ?_ (image_closure_subset_closure_image hf (mem_image_of_mem _ hp))
-  rintro _ ⟨q, hq, rfl⟩
-  have hqP := interior_subset hq
-  rw [hP] at hqP
-  by_contra hn
-  have hqf : q ∈ frontier P := hfr.symm ▸ ⟨hqP, hn⟩
-  exact disjoint_left.mp disjoint_interior_frontier hq hqf
 
 private theorem relInt_inter_boundary_OCL {Y : Type*} [TopologicalSpace Y]
     {Bs K C F : Set Y} (hFC : F ⊆ C)
@@ -118,8 +99,8 @@ theorem goodCut_D₃_reg :
     (S.goodCut B hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
       (Subtype.val ⁻¹' (S.goodCut B hT hεr).D₃.carrier : Set S.chain.slimBs)) := by
   have h := (S.chain.exists_slim_piece_decomposition hεr).choose_spec.choose_spec
-  exact regular_image_from_frontier_OCL S.continuous_slimMap
-    h.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2.1
+  exact DifferentialGeometry.Topology.subset_closure_relative_interior_of_regular_closed_image
+    S.continuous_slimMap h.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2.1
 
 theorem goodCut_D₃_bdry :
     (S.goodCut B hT hεr).D₃.carrier \ Subtype.val '' interior
