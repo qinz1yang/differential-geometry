@@ -46,6 +46,7 @@ def rawTensorConnLap
           (smoothOrthoFrame (I := I) g x i x)))
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma rawTensorConnLap_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -562,6 +563,7 @@ noncomputable def rawTensorConnLapFixedFrame
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma rawTensorConnLap_fixedFrame_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)

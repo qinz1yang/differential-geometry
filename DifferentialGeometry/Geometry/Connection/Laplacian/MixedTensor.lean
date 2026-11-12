@@ -40,6 +40,7 @@ def connLaplacianMixed (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma connLaplacianMixed_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel r s ℝ E,

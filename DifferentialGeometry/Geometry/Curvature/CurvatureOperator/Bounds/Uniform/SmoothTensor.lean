@@ -49,6 +49,7 @@ def curvatureContraction
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma curvatureContraction_toSection_eq_riemannSec
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : SmoothCcTensor g 0 s)

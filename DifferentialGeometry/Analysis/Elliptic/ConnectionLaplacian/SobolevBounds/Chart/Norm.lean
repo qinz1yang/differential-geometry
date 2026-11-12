@@ -58,6 +58,7 @@ noncomputable def chartSobolevRawNorm
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma chartSobolevRawNorm_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     chartSobolevRawNorm (I := I) (M := M) g r s T =
