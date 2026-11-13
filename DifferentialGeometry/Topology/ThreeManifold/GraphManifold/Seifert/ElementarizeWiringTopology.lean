@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 public import DifferentialGeometry.Topology.Connected.Sublevel
 public import DifferentialGeometry.Topology.Manifold.MaximumPrinciple
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

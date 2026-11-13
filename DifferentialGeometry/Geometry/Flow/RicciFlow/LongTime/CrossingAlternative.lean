@@ -150,7 +150,7 @@ theorem canonicalCutoffResolution_of_fineWindows {P : OrientedThreeStage.{u}} {g
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : canonicalCutoffResolution F q ε C1 C2 Ctime T₀ Qt a₀) :
-    HgwResJF8D_J6R F q ε C1 C2 Ctime T₀ Qt a₀ := by
+    eightfoldDepthCrossingResidualWithRescaledSeedTime F q ε C1 C2 Ctime T₀ Qt a₀ := by
   have hb := forall_subseq_depthExtendable_of_driverResidualOnTerminalSlabWithTimeDerivativeAndCurvatureLowerBound (by norm_num : (4 : ℝ) ≤ 8) hε hεX hεN hεle hC2 hanti
     hder hfresh records hfine (h.1 records hfine)
   refine ⟨hb, ?_⟩

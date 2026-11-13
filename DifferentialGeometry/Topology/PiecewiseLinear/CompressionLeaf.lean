@@ -46,8 +46,8 @@ theorem exists_compression_of_disjoint
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount (vertexBallImage src f₁) fblBd' s + 1 ≤
         traceCount (vertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
-        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
+      faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
+        faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   classical
   obtain ⟨-, -, hfV, -, -, -, -, -, -, hext⟩ := id hinv
   obtain ⟨t₀, hst₀, c, hc, hHc, hfsc, hTc, hTcomp, O₀, hO₀def, hO₀, hfO₀, hSgO₀⟩ :=
@@ -79,7 +79,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem exists_section34Compression (hU : IsOpen U)
+theorem exists_compression_of_faceBallInvariants (hU : IsOpen U)
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
@@ -96,8 +96,8 @@ theorem exists_section34Compression (hU : IsOpen U)
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount (vertexBallImage src f₁) fblBd' s + 1 ≤
         traceCount (vertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
-        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
+      faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
+        faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   let _ := hU
   classical
   obtain ⟨w, Dj, Jd, hDcell, hDw, hJdb, hDJ, hDE, hDo⟩ := hop

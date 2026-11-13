@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesWithUniformScaleThresholds
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem eventually_nonempty_localChartFamilyE
   classical
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
   obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_local_cover_with_edge_coordinates_reordered.{0, 0, u, 0}
+    eventually_simultaneous_local_cover_with_edge_coordinates_and_uniform_scale_thresholds.{0, 0, u, 0}
       (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1

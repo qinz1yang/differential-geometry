@@ -315,7 +315,7 @@ theorem isPLCellOn_graphEdgeArc_proper_faces
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (a : EdgeArcIndex 𝒦 𝒦') :
     IsPLCellOn 1 (graphCutFamily 𝒦 𝒦' (.edgeArc a))
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
         graphCutFamily 𝒦 𝒦' m) := by
   classical
   have hA := isPLCellOn_graphEdgeArc_with_rim_boundary hsub hmap hK hK'
@@ -326,7 +326,7 @@ theorem isPLCellOn_graphEdgeArc_proper_faces
     simpa only [graphCutFamily, inter_comm] using hA
   suffices ((graphSplitCell 𝒦 𝒦' a.1.2 ∩
       graphResidualCell 𝒦 𝒦' a.1.1.1) ∩ simplexRim 𝒦 a.1.1.1) =
-      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
+      ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
         graphCutFamily 𝒦 𝒦' m by rw [← this]; exact hcell
   apply Subset.antisymm
   · rintro x ⟨⟨hxE, hxR⟩, hxrim⟩

@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeletonReordered
-
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverWithUniformScaleThresholds
 @[expose] public section
 
 set_option autoImplicit false
@@ -59,7 +58,7 @@ theorem exists_zeroModelFamily_with_lipschitz_radius :
           ∃ (N C : X i → Type) (_ : ∀ b, MetricSpace (N b)) (_ : ∀ b, ChartedSpace E3 (N b))
             (_ : ∀ b, MetricSpace (C b)) (o : ∀ b, C b),
             Nonempty (ZeroModelFamily I3 (X i) (g i) ρ hρpos β N C o δ ε e T V) := by
-  obtain ⟨a₂, ha₂, hS⟩ := eventually_simultaneous_local_cover_reordered.{0, 0, 0, 0}
+  obtain ⟨a₂, ha₂, hS⟩ := eventually_simultaneous_local_cover_with_uniform_scale_thresholds.{0, 0, 0, 0}
     (E := E3) (H := E3) (I := I3) (finrank_euclideanSpace_fin)
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hS⟩ := hS γ hγ hγ1

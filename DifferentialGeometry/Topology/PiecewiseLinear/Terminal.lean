@@ -41,9 +41,9 @@ theorem cellDiagram : CellDiagram.{u} := by
       exists_residualBalls hdata hdisk
     have hface := sourceFace_iff_cutLe hdata
     set tc : CutLabelOf 𝒦 𝒦' → Set M₂ :=
-      section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP with htcdef
+      labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP with htcdef
     set tcBd : CutLabelOf 𝒦 𝒦' → Set M₂ :=
-      section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) with htcbddef
+      labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) with htcbddef
     obtain ⟨-, -, -, -, -, -, -, hVcell₀, -, -, -, -, -, -, -, -, -⟩ := id hdata
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hVfr, hEtile⟩ := id hres
     have hVtile : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w ⊆
@@ -105,7 +105,7 @@ theorem cellDiagram : CellDiagram.{u} := by
       hHdiam _ (hsimplexface m hm) x (hsupport m hm hx) y hy z hz
     have htgtsub : ∀ l, tc l ⊆ tc (par l) := by
       intro l y hy
-      have hmem : y ∈ ⋃ k ∈ section34Face src l ∩ section34Face src (par l), tc k :=
+      have hmem : y ∈ ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src (par l), tc k :=
         mem_iUnion₂.mpr ⟨l, ⟨Subset.rfl, hparsub l⟩, hy⟩
       rw [← htinter l (par l)] at hmem
       exact hmem.2
@@ -123,7 +123,7 @@ theorem cellDiagram : CellDiagram.{u} := by
       carrier_subset_and_dist_lt_of_parent src tc (fun m => H (labelSimplex cr m)) par
         h η hparsub htgtsub (fun l => union_subset (hcarS (par l) (hpar3 l)) (hcarTop l))
         (fun l => hsmall (par l) (hpar3 l))
-    have hfacefin : ∀ m, (section34Face src m).Finite := fun m =>
+    have hfacefin : ∀ m, (faceCellsInCarrier src m).Finite := fun m =>
       finite_face_of_locallyFinite U src m hne (hcpt m) hsubU hsLF
     have hfib : ∀ m, {l | par l = m}.Finite := fun m =>
       (hfacefin m).subset fun l hl => hl ▸ hparsub l
@@ -148,12 +148,12 @@ theorem cellDiagram : CellDiagram.{u} := by
       rintro ⟨m⟩ ⟨l⟩ hml
       exact congrArg ULift.up hml
     have hfaceU : ∀ l m : ULift.{u} (CutLabelOf 𝒦 𝒦'),
-        m ∈ section34Face (fun k : ULift.{u} (CutLabelOf 𝒦 𝒦') => src k.down) l \ {l} ↔
-          m.down ∈ section34Face src l.down \ {l.down} :=
+        m ∈ faceCellsInCarrier (fun k : ULift.{u} (CutLabelOf 𝒦 𝒦') => src k.down) l \ {l} ↔
+          m.down ∈ faceCellsInCarrier src l.down \ {l.down} :=
       fun l m => ⟨fun hm => ⟨hm.1, fun hd => hm.2 (hdown m l hd)⟩,
         fun hm => ⟨hm.1, fun he => hm.2 (congrArg ULift.down he)⟩⟩
     refine ⟨ULift.{u} (CutLabelOf 𝒦 𝒦'), fun l => dim l.down,
-      section34Face (fun l : ULift.{u} (CutLabelOf 𝒦 𝒦') => src l.down),
+      faceCellsInCarrier (fun l : ULift.{u} (CutLabelOf 𝒦 𝒦') => src l.down),
       fun l => Pp l.down, fun l => Qq l.down, fun l => rr l.down, fun l => ss l.down,
       fun l => uu l.down, fun l => vv l.down, fun l => src l.down, fun l => tc l.down,
       fun l => H (labelSimplex cr (par l.down)), ?_, fun l => hrr l.down,

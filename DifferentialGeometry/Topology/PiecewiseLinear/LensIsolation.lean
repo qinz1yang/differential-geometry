@@ -90,7 +90,7 @@ theorem exists_vertex_scales_with_isolated_overlaps
   obtain ⟨O, δ, -, -, -, -, hOd, hδ, hδO⟩ :=
     exists_locallyFinite_disjoint_cthickening_intersections
       (fun w => h '' Cp w) ends hA hΩ hAΩ hlf hdisj
-  obtain ⟨ε, hε, hεcap, hεsum⟩ := exists_section34_vertex_scales_with_sum_margins
+  obtain ⟨ε, hε, hεcap, hεsum⟩ := exists_vertex_scales_of_edge_carrier_eq_endpoints
     hends cap hcap (fun e => min (margin e) (δ e))
     (fun e => lt_min (hmargin e) (hδ e))
   have hthick (w : VertexIndex 𝒦 𝒦') (r : ℝ) (hr : ε w ≤ r) :

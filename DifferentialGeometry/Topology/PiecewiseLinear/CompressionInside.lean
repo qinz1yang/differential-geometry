@@ -45,8 +45,8 @@ theorem exists_compression_of_subset (hh : Topology.IsEmbedding (U.domRestrict h
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount (vertexBallImage src f₁) fblBd' s + 1 ≤
         traceCount (vertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
-        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
+      faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
+        faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   classical
   obtain ⟨hfcell, hfrim, hfV, -, hf5, -, hf7, -, -, hext⟩ := id hinv
   obtain ⟨-, hsubdiv, -, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
@@ -482,7 +482,7 @@ theorem exists_compression_of_subset (hh : Topology.IsEmbedding (U.domRestrict h
     fun s' hs' => ⟨Function.update_of_ne hs' _ _, Function.update_of_ne hs' _ _⟩, ?_, ?_⟩
   · simp only [traceCount, traceComponents, Function.update_self]
     exact hcount
-  · simp only [section34CrossingCount, Function.update_self]
+  · simp only [faceBallBoundaryCrossingCount, Function.update_self]
     exact hpcount
 
 end Compression

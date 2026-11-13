@@ -104,7 +104,7 @@ theorem normalFamily (hP0 : ControlStatement.{u})
     exists_terminalFaceBalls hinv₀
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
-          exists_section34Compression hU hh hcut hctrl hgraph hg s hop
+          exists_compression_of_faceBallInvariants hU hh hcut hctrl hgraph hg s hop
         exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_compression hc hp⟩)
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
@@ -141,7 +141,7 @@ theorem normalFamily (hP0 : ControlStatement.{u})
     rw [hbd (Label.vertexBall w)]
     exact subset_biUnion_of_mem (u := src)
       (show Label.splitDisk e ∈
-        section34Face src (Label.vertexBall w) \ {Label.vertexBall w} from
+        faceCellsInCarrier src (Label.vertexBall w) \ {Label.vertexBall w} from
         ⟨hsube, by simp⟩)
   have hVV : ∀ w w' : VertexIndex 𝒦 𝒦', w ≠ w' →
       vertexBallImage src f₁ w ∩ vertexBallImage src f₁ w' ⊆

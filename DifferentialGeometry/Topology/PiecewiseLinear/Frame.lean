@@ -84,7 +84,7 @@ def dim {Vx Tt Ed Fc Pa Ar Eg Mk : Type v} :
   | .edgeArc _ => 1
   | .markedPoint _ => 0
 
-def section34Cell {M : Type*} {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
+def labelCarrier {M : Type*} {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
     (cV : Vx → Set M) (cT : Tt → Set M) (cE : Ed → Set M) (cF : Fc → Set M)
     (cP : Pa → Set M) (cA : Ar → Set M) (cG : Eg → Set M) (cM : Mk → Set M) :
     Label Vx Tt Ed Fc Pa Ar Eg Mk → Set M
@@ -97,7 +97,7 @@ def section34Cell {M : Type*} {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
   | .edgeArc i => cG i
   | .markedPoint p => cM p
 
-def section34Face {Λ : Type*} {M : Type*} (c : Λ → Set M) (l : Λ) : Set Λ :=
+def faceCellsInCarrier {Λ : Type*} {M : Type*} (c : Λ → Set M) (l : Λ) : Set Λ :=
   {m | c m ⊆ c l}
 
 theorem dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
@@ -156,7 +156,7 @@ theorem finite_face_of_locallyFinite {Λ : Type*} {M : Type*} [TopologicalSpace 
     (U : Set M) (sc : Λ → Set M) (m : Λ) (hne : ∀ l, (sc l).Nonempty)
     (hcpt : IsCompact (sc m)) (hsub : ∀ l, sc l ⊆ U)
     (hLF : ∀ x ∈ U, ∃ W ∈ 𝓝 x, {l | (sc l ∩ W).Nonempty}.Finite) :
-    (section34Face sc m).Finite := by
+    (faceCellsInCarrier sc m).Finite := by
   classical
   have key : ∀ x : M, ∃ W : Set M, x ∈ sc m →
       W ∈ 𝓝 x ∧ {l | (sc l ∩ W).Nonempty}.Finite := by
@@ -393,8 +393,8 @@ def CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
   IsSubdivision 𝒦'.complex 𝒦.complex ∧
   𝒦'.map = 𝒦.map ∧
   (∀ l, IsPLCellOn (dim l) (src l) (srcBd l)) ∧
-  (∀ l, srcBd l = ⋃ m ∈ section34Face src l \ {l}, src m) ∧
-  (∀ l m, src l ∩ src m = ⋃ k ∈ section34Face src l ∩ section34Face src m, src k) ∧
+  (∀ l, srcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, src m) ∧
+  (∀ l m, src l ∩ src m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, src k) ∧
   (∀ l m, src m ⊆ src l → m = l ∨ dim m < dim l) ∧
   (∀ x ∈ U, ∃ V ∈ 𝓝 x, {l | (src l ∩ V).Nonempty}.Finite) ∧
   (⋃ l, src l) = U ∧

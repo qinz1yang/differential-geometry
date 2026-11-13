@@ -60,7 +60,7 @@ theorem enhanced_surgery_full_existence_of_extended_ceiling_estimates
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       SurgeryParamCompat q 2 →
-      HgwResE8_V11 F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀
+      driverResidualFromSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀
         a₀)
     (_hresJ8 :
       ∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -112,7 +112,7 @@ theorem enhanced_surgery_full_existence_of_extended_ceiling_estimates
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      HgwResJFE_DT_J6R F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
+      uniformDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (_hresJF8 :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →

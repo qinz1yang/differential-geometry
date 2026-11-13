@@ -115,19 +115,19 @@ variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 theorem exists_compactApproximation_of_cellDiagram (hK : K.faces.Finite)
     (hK' : K'.faces.Finite)
     (hsc : ∀ l, IsPLCellOn (boundedDim l) (src l) (srcBd l))
-    (hsbd : ∀ l, srcBd l = ⋃ m ∈ section34Face src l \ {l}, src m)
-    (hsinter : ∀ l m, src l ∩ src m = ⋃ k ∈ section34Face src l ∩ section34Face src m, src k)
+    (hsbd : ∀ l, srcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, src m)
+    (hsinter : ∀ l m, src l ∩ src m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, src k)
     (hsdim : ∀ l m, src m ⊆ src l → m = l ∨ boundedDim m < boundedDim l)
     {tc tcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
     (htcell : ∀ l, IsPLCellOn (boundedDim l) (tc l) (tcBd l))
-    (htbd : ∀ l, tcBd l = ⋃ m ∈ section34Face src l \ {l}, tc m)
-    (htinter : ∀ l m, tc l ∩ tc m = ⋃ k ∈ section34Face src l ∩ section34Face src m, tc k) :
+    (htbd : ∀ l, tcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, tc m)
+    (htinter : ∀ l m, tc l ∩ tc m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, tc k) :
     ∃ F : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       IsPLHomeomorphInto 3 F (⋃ l, src l) ∧ ∀ l, F '' src l = tc l := by
   have hfin := finite_compactLabelOf hK hK'
   choose Pp rr uu hrr huu hsceq hsbdeq using hsc
   choose Qq ss vv hss hvv htceq htbdeq using htcell
-  refine exists_isPLHomeomorphInto_of_labelledCells boundedDim (section34Face src) Pp Qq
+  refine exists_isPLHomeomorphInto_of_labelledCells boundedDim (faceCellsInCarrier src) Pp Qq
     rr ss uu vv src tc boundedDim_le_three hrr hss huu hvv hsceq htceq
     (fun l m hm => hsdim l m hm) ?_ ?_ hsinter htinter ?_ ?_
   · intro l
@@ -254,7 +254,7 @@ theorem pl_ball_embedding_approximation_of_tube_extension (h331 : PLTubeApproxim
       have h1 : F x ∈ tc l := hFim l ▸ mem_image_of_mem F hl
       have h2 : tc l ⊆ tc m := by
         intro y hy
-        have hmem : y ∈ ⋃ k ∈ section34Face src l ∩ section34Face src m, tc k :=
+        have hmem : y ∈ ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, tc k :=
           mem_iUnion₂.mpr ⟨l, ⟨Subset.rfl, hlm⟩, hy⟩
         rw [← htinter l m] at hmem
         exact hmem.2

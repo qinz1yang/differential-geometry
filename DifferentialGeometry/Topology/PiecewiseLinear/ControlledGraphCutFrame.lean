@@ -73,7 +73,7 @@ theorem exists_cutFrame [T2Space M₁] [SecondCountableTopology M₁]
     exists_controlled_graph_neighborhood_with_outer_tori hU hh 𝒦 h𝒦 hH
       (hW.inter hU) (fun x hx => ⟨hΓW hx, hWU (hΓW hx)⟩) ψ hψc hψpos
   let src := graphCutFamily 𝒦 𝒦'
-  let srcBd := fun l => ⋃ m ∈ section34Face src l \ {l}, src m
+  let srcBd := fun l => ⋃ m ∈ faceCellsInCarrier src l \ {l}, src m
   have hcut : CutFrame U 𝒦 𝒦' src srcBd :=
     graphCutFamily_isCutFrame hU h𝒦 hsub hmap hman
   have hNeq : cutNeighborhood src = ⋃ w, graphVertexCell 𝒦 𝒦' w := rfl

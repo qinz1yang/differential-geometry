@@ -281,8 +281,8 @@ def CompactCutFrame (C : Set (EuclideanSpace ℝ (Fin 3)))
   IsSubdivision K' K ∧
   CompactLinkCondition K ∧
   (∀ l, IsPLCellOn (boundedDim l) (src l) (srcBd l)) ∧
-  (∀ l, srcBd l = ⋃ m ∈ section34Face src l \ {l}, src m) ∧
-  (∀ l m, src l ∩ src m = ⋃ k ∈ section34Face src l ∩ section34Face src m, src k) ∧
+  (∀ l, srcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, src m) ∧
+  (∀ l m, src l ∩ src m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, src k) ∧
   (∀ l m, src m ⊆ src l → m = l ∨ boundedDim m < boundedDim l) ∧
   (⋃ l, src l) = C ∪ compactCutNeighborhood src ∧
   (∀ a : CompactArcIndex K K',

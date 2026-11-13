@@ -109,7 +109,7 @@ theorem exists_separation_margins
     min (cap w) (min (r (iCp w)) (min (r (iBd w)) (min (r (iK w)) (r (iP w)))))
   have hc : ∀ w, 0 < c w := fun w =>
     lt_min (hcap w) (lt_min (hr _) (lt_min (hr _) (lt_min (hr _) (hr _))))
-  obtain ⟨ε, hε, hεc, hsum⟩ := exists_section34_vertex_scales_with_sum_margins hends c hc
+  obtain ⟨ε, hε, hεc, hsum⟩ := exists_vertex_scales_of_edge_carrier_eq_endpoints hends c hc
     (fun e => min (margin e) (r (iSn e))) (fun e => lt_min (hmargin e) (hr _))
   have hεcap (w) : ε w < cap w := (hεc w).trans_le (min_le_left _ _)
   have hεCp (w) : ε w ≤ r (iCp w) :=

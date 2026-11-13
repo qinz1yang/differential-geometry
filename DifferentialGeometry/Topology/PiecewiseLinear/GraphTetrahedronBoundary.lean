@@ -83,7 +83,7 @@ theorem graphResidualTetrahedron_frontier_eq_iUnion_proper_faces
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (t : SimplexIndex 𝒦 4) :
     frontier (graphResidualCell 𝒦 𝒦' t.1) =
-      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.tetraBall t) \ {.tetraBall t},
+      ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.tetraBall t) \ {.tetraBall t},
         graphCutFamily 𝒦 𝒦' m := by
   classical
   let C := graphVertexCell 𝒦 𝒦'
@@ -176,7 +176,7 @@ theorem isPLCellOn_graphResidualTetrahedron_proper_faces
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (t : SimplexIndex 𝒦 4) :
     IsPLCellOn 3 (graphResidualCell 𝒦 𝒦' t.1)
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.tetraBall t) \ {.tetraBall t},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.tetraBall t) \ {.tetraBall t},
         graphCutFamily 𝒦 𝒦' m) := by
   obtain ⟨B, hB⟩ := exists_isPLCellOn_graphResidualTetrahedron hsub hmap t
   rwa [hB.boundary_eq_frontier,

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusMetric
 public import DifferentialGeometry.Geometry.Collapse.Klein.Defs
 
 @[expose] public section

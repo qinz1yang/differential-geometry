@@ -74,7 +74,7 @@ noncomputable def traceCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
   (traceComponents tgtV fblBd s).ncard
 
-noncomputable def section34CrossingCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+noncomputable def faceBallBoundaryCrossingCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
   (fblBd s ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).ncard
@@ -83,7 +83,7 @@ noncomputable def faceBallRank {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
-  traceCount tgtV fblBd s + section34CrossingCount tgtEBd fblBd s
+  traceCount tgtV fblBd s + faceBallBoundaryCrossingCount tgtEBd fblBd s
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem faceBallRank_congr {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
@@ -92,7 +92,7 @@ theorem faceBallRank_congr {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hs : fblBd s = fblBd' s) :
     faceBallRank tgtV tgtEBd fblBd s = faceBallRank tgtV tgtEBd fblBd' s := by
-  simp only [faceBallRank, traceCount, section34CrossingCount,
+  simp only [faceBallRank, traceCount, faceBallBoundaryCrossingCount,
     traceComponents, hs]
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
@@ -101,7 +101,7 @@ theorem faceBallRank_lt_of_compression {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hc : traceCount tgtV fblBd' s + 1 ≤ traceCount tgtV fblBd s)
-    (hp : section34CrossingCount tgtEBd fblBd' s ≤ section34CrossingCount tgtEBd fblBd s) :
+    (hp : faceBallBoundaryCrossingCount tgtEBd fblBd' s ≤ faceBallBoundaryCrossingCount tgtEBd fblBd s) :
     faceBallRank tgtV tgtEBd fblBd' s < faceBallRank tgtV tgtEBd fblBd s := by
   simp only [faceBallRank]
   omega
@@ -112,7 +112,7 @@ theorem faceBallRank_lt_of_bigonSlide {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hc : traceCount tgtV fblBd' s = traceCount tgtV fblBd s)
-    (hp : section34CrossingCount tgtEBd fblBd' s + 2 = section34CrossingCount tgtEBd fblBd s) :
+    (hp : faceBallBoundaryCrossingCount tgtEBd fblBd' s + 2 = faceBallBoundaryCrossingCount tgtEBd fblBd s) :
     faceBallRank tgtV tgtEBd fblBd' s < faceBallRank tgtV tgtEBd fblBd s := by
   simp only [faceBallRank]
   omega

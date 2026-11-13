@@ -100,7 +100,7 @@ theorem graphVertexBoundary_eq_iUnion_proper_faces
     (hmap : 𝒦'.map = 𝒦.map) (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (w : VertexIndex 𝒦 𝒦') :
     graphVertexBoundary 𝒦 𝒦' w =
-      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.vertexBall w) \ {.vertexBall w},
+      ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.vertexBall w) \ {.vertexBall w},
         graphCutFamily 𝒦 𝒦' m := by
   classical
   have hC := isPLCellOn_graphVertexCell hsub hmap

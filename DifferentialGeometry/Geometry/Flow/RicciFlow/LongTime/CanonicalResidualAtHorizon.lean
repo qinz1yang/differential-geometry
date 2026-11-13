@@ -27,7 +27,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-def hgwResFCV11_pre
+def canonicalResidualAtHorizonWithSpatialWitnessCeiling
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (εH C1H C2H : ℝ) (CtimeH : ℝ≥0) (εC C1C C2C : ℝ) (CtimeC : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) (coef : ℝ)
@@ -111,7 +111,7 @@ def hgwResFCV11_pre
           (∀ n i hi b, 1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale) →
           region q T₀ a₀ Ho c hc σ y R hRpos Qs p recordsK)
 
-def hgwResFCV11_regionSpatial
+def spatialWitnessBallVolumeLowerBound
     (T₀ : ℕ → ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
@@ -149,7 +149,7 @@ def hgwResFCV11_regionSpatial
               (tr.point av le_rfl
                 am) ϱ))
 
-def hgwResFCV11_regionRecords
+def spatialWitnessRecordConditions
     (T₀ : ℕ → ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
@@ -183,22 +183,22 @@ def hgwResFCV11_regionRecords
 def canonicalDepthCrossingResidualAtHorizonWithFourfoldCurvatureLowerBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
-  hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
+  canonicalResidualAtHorizonWithSpatialWitnessCeiling F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
     (fun _ T₀' _ Ho c hc σ y R hRpos Qs p recordsK =>
-      hgwResFCV11_regionSpatial T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
-  hgwResFCV11_pre F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
+      spatialWitnessBallVolumeLowerBound T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
+  canonicalResidualAtHorizonWithSpatialWitnessCeiling F q ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt a₀ (4 : ℝ)
     (fun _ T₀' _ Ho c hc σ y R _ Qs p recordsK =>
-      hgwResFCV11_regionRecords T₀' Ho c hc σ y R Qs p recordsK)
+      spatialWitnessRecordConditions T₀' Ho c hc σ y R Qs p recordsK)
 
 def HgwRes
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
-  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
+  canonicalResidualAtHorizonWithSpatialWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
     (fun _ T₀' _ Ho c hc σ y R hRpos Qs p recordsK =>
-      hgwResFCV11_regionSpatial T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
-  hgwResFCV11_pre F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
+      spatialWitnessBallVolumeLowerBound T₀' Ho c hc σ y R hRpos Qs p recordsK) ∧
+  canonicalResidualAtHorizonWithSpatialWitnessCeiling F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) ((LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal) ε C1 C2 Ctime T₀ Qt a₀ (8 : ℝ)
     (fun _ T₀' _ Ho c hc σ y R _ Qs p recordsK =>
-      hgwResFCV11_regionRecords T₀' Ho c hc σ y R Qs p recordsK)
+      spatialWitnessRecordConditions T₀' Ho c hc σ y R Qs p recordsK)
 
 end ObservedHistory
 

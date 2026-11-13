@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 
 @[expose] public section

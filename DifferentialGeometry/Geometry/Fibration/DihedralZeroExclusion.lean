@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
-public import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowDihedralInhabitant
 public import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
 public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
 

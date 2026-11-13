@@ -164,8 +164,8 @@ theorem ResidualPlus.cell_step_subset_of_tiling
     (hVcell : ∀ w, IsPLCellOn 3 (tgtV w) (tgtVBd w))
     (hEcell : ∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e)) (m l : CutLabelOf 𝒦 𝒦')
     (h : CutStep m l) :
-    section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m ⊆
-      section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l := by
+    labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m ⊆
+      labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l := by
   obtain ⟨-, -, -, -, -, -, hAeq, -, -, hPeq, -, hABd⟩ := hdisk
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hIsub, hRBd, hIBd, hXBd, -, -⟩ := hres
   have hEVB : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
@@ -244,9 +244,9 @@ theorem ResidualPlus.cell_boundary_subset_of_tiling
     (hEint : ∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       Incident e.1 s.1 → tgtE e \ tgtEBd e ⊆ interior (⋃ w, tgtV w))
     (l : CutLabelOf 𝒦 𝒦') :
-    section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l ⊆
+    labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l ⊆
       ⋃ m, ⋃ (_ : CutStep m l),
-        section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m := by
+        labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m := by
   obtain ⟨hDcell, -, hDU, -, -, -, hAeq, -, -, -, -, hABd⟩ := id hdisk
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hRBd, hIBd, hXBd, -, -⟩ := hres
   intro y hy
@@ -326,24 +326,24 @@ theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     (hst : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
       Incident s.1 t.1) :
     (∀ (w : VertexIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .vertexBall w → tgtV w ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtVBd w ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .vertexBall w → tgtV w ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtVBd w ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
     (∀ (t : SimplexIndex 𝒦 4) (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .tetraBall t → tgtR t ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtRBd t ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .tetraBall t → tgtR t ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtRBd t ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
     (∀ (s : SimplexIndex 𝒦 3) (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .faceDisk s → tgtD s ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtDBd s ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .faceDisk s → tgtD s ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtDBd s ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
     (∀ (e : EdgeIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .splitDisk e → tgtE e ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtEBd e ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .splitDisk e → tgtE e ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtEBd e ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k) ∧
     ∀ (x : PatchIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .patch x → tgtX x ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtXBd x ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .patch x → tgtX x ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtXBd x ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
   obtain ⟨hDcell, -, hDU, -, hDD, -, hAeq, -, -, hPeq, -, hABd⟩ := id hdisk
   obtain ⟨-, hXcell, -, hXeq, -, -, -, hRR, hIeq, -, hIsub, hRBd, -, hXBd, -, -⟩ := id hres
@@ -470,8 +470,8 @@ theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
   have hswap : ∀ {A B Ab Bb : Set M₂}, B ∩ A ⊆ Bb ∪ Ab → A ∩ B ⊆ Ab ∪ Bb :=
     fun h y hy => Or.symm (h ⟨hy.2, hy.1⟩)
   have rowV : ∀ (w : VertexIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .vertexBall w → tgtV w ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtVBd w ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .vertexBall w → tgtV w ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtVBd w ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro w k hk y hy
     refine Or.inl ?_
@@ -500,8 +500,8 @@ theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | edgeArc i => exact hVEB w i.1.2 y hyw (hIE i hyk)
     | markedPoint p => exact hVEB w p.1.2 y hyw (hPE p hyk)
   have rowR : ∀ (t : SimplexIndex 𝒦 4) (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .tetraBall t → tgtR t ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtRBd t ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .tetraBall t → tgtR t ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtRBd t ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro t k hk y hy
     refine Or.inl ?_
@@ -518,8 +518,8 @@ theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | edgeArc i => exact hREB t i.1.2 y hyt (hIE i hyk)
     | markedPoint p => exact hREB t p.1.2 y hyt (hPE p hyk)
   have rowD : ∀ (s : SimplexIndex 𝒦 3) (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .faceDisk s → tgtD s ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtDBd s ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .faceDisk s → tgtD s ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtDBd s ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro s k hk
     cases k with
@@ -534,8 +534,8 @@ theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | edgeArc i => exact fun y hy => Or.inl (hDEV s i.1.2 y hy.1 (hIE i hy.2))
     | markedPoint p => exact fun y hy => Or.inl (hDEV s p.1.2 y hy.1 (hPE p hy.2))
   have rowE : ∀ (e : EdgeIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .splitDisk e → tgtE e ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtEBd e ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .splitDisk e → tgtE e ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtEBd e ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro e k hk
     cases k with
@@ -555,8 +555,8 @@ theorem ResidualPlus.cell_inter_subset_ball_disk_patch_of_tiling
     | edgeArc i => exact fun y hy => Or.inl (hEsame e i.1.2 _ (hIsub i) y hy.1 hy.2)
     | markedPoint p => exact fun y hy => Or.inl (hEsame e p.1.2 _ (hPEB p) y hy.1 hy.2)
   have rowX : ∀ (x : PatchIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .patch x → tgtX x ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtXBd x ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .patch x → tgtX x ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtXBd x ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro x k hk
     cases k with
@@ -599,10 +599,10 @@ theorem ResidualPlus.cell_inter_subset_of_tiling
     (hst : ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
       Incident s.1 t.1)
     (k k' : CutLabelOf 𝒦 𝒦') (hkk : k ≠ k') :
-    section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ∩
-        section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k' ⊆
-      section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) k ∪
-        section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) k' := by
+    labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ∩
+        labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k' ⊆
+      labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) k ∪
+        labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) k' := by
   obtain ⟨rowV, rowR, rowD, rowE, rowX⟩ :=
     hres.cell_inter_subset_ball_disk_patch_of_tiling hdisk hVtile hEcell hVV hEV hEE hEends hst
   obtain ⟨hDcell, -, -, -, hDD, -, hAeq, -, -, hPeq, -, hABd⟩ := id hdisk
@@ -654,8 +654,8 @@ theorem ResidualPlus.cell_inter_subset_of_tiling
   have hswap : ∀ {A B Ab Bb : Set M₂}, B ∩ A ⊆ Bb ∪ Ab → A ∩ B ⊆ Ab ∪ Bb :=
     fun h y hy => Or.symm (h ⟨hy.2, hy.1⟩)
   have rowA : ∀ (a : ArcIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .faceArc a → tgtA a ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtABd a ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .faceArc a → tgtA a ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtABd a ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro a k hk
     cases k with
@@ -678,8 +678,8 @@ theorem ResidualPlus.cell_inter_subset_of_tiling
     | edgeArc i => exact fun y hy => Or.inl (hAE a i.1.2 y hy.1 (hIE i hy.2))
     | markedPoint p => exact fun y hy => Or.inl (hAE a p.1.2 y hy.1 (hPE p hy.2))
   have rowI : ∀ (i : EdgeArcIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .edgeArc i → tgtI i ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        tgtIBd i ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .edgeArc i → tgtI i ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        tgtIBd i ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro i k hk
     cases k with
@@ -702,8 +702,8 @@ theorem ResidualPlus.cell_inter_subset_of_tiling
       · exact absurd (hIE i' hy.2) (Set.disjoint_left.mp (hEE i.1.2 i'.1.2 h₂) (hIE i hy.1))
     | markedPoint p => exact fun y hy => Or.inl (hID i p.1.1 y hy.1 (hPD p hy.2))
   have rowP : ∀ (p : MarkIndex 𝒦 𝒦') (k : CutLabelOf 𝒦 𝒦'),
-      k ≠ .markedPoint p → tgtP p ∩ section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
-        ∅ ∪ section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+      k ≠ .markedPoint p → tgtP p ∩ labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k ⊆
+        ∅ ∪ labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
           (fun _ => ∅) k := by
     intro p k hk
     cases k with
@@ -755,11 +755,11 @@ theorem ResidualPlus.cell_recognition_of_tiling
       Incident s.1 t.1)
     {F : CutLabelOf 𝒦 𝒦' → Set (CutLabelOf 𝒦 𝒦')}
     (hF : ∀ l m, m ∈ F l ↔ CutLe m l) :
-    (∀ l, section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l =
-      ⋃ m ∈ F l \ {l}, section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m) ∧
-    ∀ l m, section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP l ∩
-        section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m =
-      ⋃ k ∈ F l ∩ F m, section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k := by
+    (∀ l, labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅) l =
+      ⋃ m ∈ F l \ {l}, labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m) ∧
+    ∀ l m, labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP l ∩
+        labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP m =
+      ⋃ k ∈ F l ∩ F m, labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP k := by
   refine boundary_eq_and_inter_eq_of_step (step := CutStep) hF
     (fun m l h => CutStep.dim_lt h)
     (hres.cell_step_subset_of_tiling hdisk hVtile hVcell hEcell)
@@ -813,11 +813,11 @@ theorem targetRecognition_of_tiling
       ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i)
     (hface : ∀ l m : CutLabelOf 𝒦 𝒦', src m ⊆ src l ↔ CutLe m l)
     (tc tcBd : CutLabelOf 𝒦 𝒦' → Set M₂)
-    (htc : tc = section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP)
-    (htcBd : tcBd = section34Cell tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
+    (htc : tc = labelCarrier tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP)
+    (htcBd : tcBd = labelCarrier tgtVBd tgtRBd tgtEBd tgtDBd tgtXBd tgtABd tgtIBd
       fun _ => ∅) :
-    (∀ l, tcBd l = ⋃ m ∈ section34Face src l \ {l}, tc m) ∧
-      ∀ l m, tc l ∩ tc m = ⋃ k ∈ section34Face src l ∩ section34Face src m, tc k := by
+    (∀ l, tcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, tc m) ∧
+      ∀ l m, tc l ∩ tc m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, tc k := by
   obtain ⟨hcut, hctrl, hgraph, hext, -, htgtV, htgtE, hVcell, hEcell, hEVBd, hVVE, -, -, -,
     -, -, -⟩ := hdata
   obtain ⟨-, -, hf₁, -⟩ := id hgraph
@@ -877,7 +877,7 @@ theorem targetRecognition_of_tiling
     (fun w w' hww y hy hy' => mem_iUnion.mp (hVVE w w' hww ⟨hy, hy'⟩))
     (fun e w y hye hyw => hcut.subset_of_mem_splitDiskImage hinj hye hyw)
     (fun e e' hee => hcut.disjoint_splitDiskImage hinj hee) (fun e => ?_) (fun e s hes => ?_)
-    hst (F := section34Face src) hface
+    hst (F := faceCellsInCarrier src) hface
   · obtain ⟨w, w', -, hew, heq⟩ := hcut.splitDiskImage_eq_inter hinj e
     exact ⟨w, w', hew, heq⟩
   · obtain ⟨t, hst'⟩ := hst s

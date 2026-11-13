@@ -131,7 +131,7 @@ theorem isPLCellOn_graphResidualTriangle_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (s : SimplexIndex 𝒦 3) :
     IsPLCellOn 2 (graphResidualCell 𝒦 𝒦' s.1)
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.faceDisk s) \ {.faceDisk s},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.faceDisk s) \ {.faceDisk s},
         graphCutFamily 𝒦 𝒦' m) := by
   classical
   obtain ⟨B, hB, hBeq⟩ := exists_isPLCellOn_graphResidualTriangle_boundary hsub hmap s
@@ -141,7 +141,7 @@ theorem isPLCellOn_graphResidualTriangle_proper_faces
     obtain ⟨w, z, -, -, heq⟩ := exists_graphSplitCell_endpoints hsub hmap e
     exact (heq.subset.trans inter_subset_left).trans
       (subset_iUnion (graphVertexCell 𝒦 𝒦') w)
-  suffices B = ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.faceDisk s) \ {.faceDisk s},
+  suffices B = ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.faceDisk s) \ {.faceDisk s},
       graphCutFamily 𝒦 𝒦' m by rw [← this]; exact hB
   rw [hBeq]
   apply Subset.antisymm

@@ -29,7 +29,7 @@ theorem graphCutFamily_isCutFrame
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) :
     CutFrame U 𝒦 𝒦' (graphCutFamily 𝒦 𝒦')
-      (fun l => ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') l \ {l},
+      (fun l => ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') l \ {l},
         graphCutFamily 𝒦 𝒦' m) := by
   refine ⟨hK, hsub, hmap, ?_, fun _ => rfl,
     graphCutFamily_inter_eq_iUnion_common_faces hsub hmap,

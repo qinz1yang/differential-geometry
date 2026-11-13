@@ -695,7 +695,7 @@ def HgwResJFE_DT_J6R_C2
             (1 - 1 / ((n : ℝ) + 2)) *
               ((((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale)⁻¹))) )
 
-theorem hgwResJFD_J6R_of_JFE_DW_C2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem fourfoldDepthCrossingResidual_of_terminalSlabDriverResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -728,7 +728,7 @@ theorem hgwResJFD_J6R_of_JFE_DW_C2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hevF hlt⟩
 
-theorem hgwResJFD_J6R_of_JFE_DT_C2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem fourfoldDepthCrossingResidual_of_uniformDriverResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})

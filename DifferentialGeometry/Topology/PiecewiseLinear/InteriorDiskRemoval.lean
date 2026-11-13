@@ -58,7 +58,7 @@ theorem exists_removal_step_of_interior_disk_filling
         ∀ e, e ≠ e₀ → G' (ends e).1 '' Aa e = G (ends e).1 '' Aa e ∧
           G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
   obtain ⟨I, -, hcard, hsubtrace, -, hclosed⟩ :=
-    exists_section34_strict_trace_subfamily_after_disk hprep hpack e₀ hi hF hFA
+    exists_strict_trace_subfamily_of_piercingData hprep hpack e₀ hi hF hFA
   have hTS := inner_tube_subset_interior_outer hprep hpack e₀
   obtain ⟨-, hCc, hCpCc, -, hCp, -, -, -, -, -, -, -, hSnCc, -⟩ := id hprep
   obtain ⟨hG, -, -, htube, -, -, -, -, -, -, hGCp, -⟩ := id hpack

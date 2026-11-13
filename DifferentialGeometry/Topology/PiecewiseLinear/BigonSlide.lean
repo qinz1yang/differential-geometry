@@ -43,8 +43,8 @@ theorem exists_bigonSlide (hU : IsOpen U)
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount (vertexBallImage src f₁) fblBd' s =
         traceCount (vertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s + 2 =
-        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
+      faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s + 2 =
+        faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   let _ := hU
   classical
   obtain ⟨w, v, e, B, B', Bb, Dj, Jd, c, O, k, hB, hBf, hBw, hBbe, hBsplit,

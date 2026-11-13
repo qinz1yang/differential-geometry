@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesWithUniformScaleThresholds
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 
 @[expose] public section
@@ -151,7 +151,7 @@ theorem eventually_simultaneous_slim_cover_with_edge_coordinates_of_fixed_deriva
                   edgeHeightProfile (F x.val / ρ p / (Δ * (ρ x.val / ρ p)))) 0) 1
                 (ball p (3 * Δ))) := by
   obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_local_cover_with_edge_coordinates_reordered.{uE, uH, u, 0}
+    eventually_simultaneous_local_cover_with_edge_coordinates_and_uniform_scale_thresholds.{uE, uH, u, 0}
     (E := E) (H := H) (I := I) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1

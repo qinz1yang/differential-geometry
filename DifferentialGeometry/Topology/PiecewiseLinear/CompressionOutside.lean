@@ -297,8 +297,8 @@ theorem exists_compression_of_disjoint_of_cleanPocket
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount (vertexBallImage src f₁) fblBd' s + 1 ≤
         traceCount (vertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
-        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
+      faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
+        faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   classical
   obtain ⟨hfcell, hfrim, hfV, hf4, hf5, -, hf7, -, -, hext⟩ := id hinv
   obtain ⟨-, hsubdiv, hmap, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,

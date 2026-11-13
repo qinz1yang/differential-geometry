@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
-
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 @[expose] public section
 
 set_option autoImplicit false

@@ -23,7 +23,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ends : EdgeIndex 𝒦 𝒦' →
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
-theorem exists_section34_vertex_scales_with_sum_margins
+theorem exists_vertex_scales_of_edge_carrier_eq_endpoints
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (cap : VertexIndex 𝒦 𝒦' → ℝ) (hcap : ∀ w, 0 < cap w)

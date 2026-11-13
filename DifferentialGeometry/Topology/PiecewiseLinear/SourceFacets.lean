@@ -34,9 +34,9 @@ theorem CutFrame.exists_facet_above_of_source_subset
   obtain ⟨_, _, _, hcell, hboundary, hinter, hdim, hLF, hcover, _⟩ := hcut
   have hsrcU (i : CutLabelOf 𝒦 𝒦') : src i ⊆ U :=
     (subset_iUnion src i).trans hcover.subset
-  have hfin : (section34Face src l).Finite := finite_face_of_locallyFinite U src l
+  have hfin : (faceCellsInCarrier src l).Finite := finite_face_of_locallyFinite U src l
     (fun i => (hcell i).nonempty) (hcell l).isCompact hsrcU hLF
-  let F := section34Face src l \ {l}
+  let F := faceCellsInCarrier src l \ {l}
   let _ : Finite F := (hfin.sdiff (t := {l})).to_subtype
   have hmlt := (hdim l m hml).resolve_left hne
   obtain ⟨n, hln⟩ : ∃ n, dim l = n + 1 := ⟨dim l - 1, by omega⟩

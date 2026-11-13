@@ -261,7 +261,7 @@ theorem isPLCellOn_graphPatch_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (p : PatchIndex 𝒦 𝒦') :
     IsPLCellOn 2 (graphCutFamily 𝒦 𝒦' (.patch p))
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.patch p) \ {.patch p},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.patch p) \ {.patch p},
         graphCutFamily 𝒦 𝒦' m) := by
   classical
   let C := graphVertexCell 𝒦 𝒦'
@@ -295,7 +295,7 @@ theorem isPLCellOn_graphPatch_proper_faces
       omega⟩
     exact mem_iUnion₂.mpr ⟨s.1, hproper,
       graphResidualCell_subset_simplexBody s.2.1 hx⟩
-  suffices B = ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.patch p) \ {.patch p},
+  suffices B = ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.patch p) \ {.patch p},
       graphCutFamily 𝒦 𝒦' m by rw [← this]; exact hcell
   rw [hBeq]
   apply Subset.antisymm

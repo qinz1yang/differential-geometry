@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
-public import DifferentialGeometry.Geometry.Fibration.StageChainRowReorderedInhabitant
-
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowDihedralInhabitant
 @[expose] public section
 
 set_option autoImplicit false

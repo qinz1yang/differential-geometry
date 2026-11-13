@@ -48,7 +48,7 @@ theorem exists_piercing_disk_cancellation_motion
   obtain ⟨F, C, hF, hFA, hC, hCT, hmeet, -, -⟩ :=
     exists_filling_with_exact_first_trace hprep hpack e hi hD hDT htrace
   obtain ⟨I, hne, hcard, hsubtrace, -, hclosed⟩ :=
-    exists_section34_strict_trace_subfamily_after_disk hprep hpack e hi hF hFA
+    exists_strict_trace_subfamily_of_piercingData hprep hpack e hi hF hFA
   have hFrim := piercing_disk_disjoint_first_rims hprep hpack e hi hF hFA
   have hArimclosed : IsClosed (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) := by
     rw [image_union]

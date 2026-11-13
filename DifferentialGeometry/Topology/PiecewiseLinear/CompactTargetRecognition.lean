@@ -1075,8 +1075,8 @@ theorem compactTargetRecognition (hcut : CompactCutFrame C K K' src srcBd)
     (htcBd : tcBd = boundedCell (compactVertexBallImage srcBd f₁) tgtRBd
       (compactSplitDiskImage srcBd f₁) tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅)
       tgtOBd tgtQBd) :
-    (∀ l, tcBd l = ⋃ m ∈ section34Face src l \ {l}, tc m) ∧
-      ∀ l m, tc l ∩ tc m = ⋃ k ∈ section34Face src l ∩ section34Face src m, tc k := by
+    (∀ l, tcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, tc m) ∧
+      ∀ l m, tc l ∩ tc m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, tc k := by
   obtain ⟨-, hf₁, -⟩ := id hgraph
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hst⟩ := id hcut
@@ -1087,7 +1087,7 @@ theorem compactTargetRecognition (hcut : CompactCutFrame C K K' src srcBd)
     (fun e w y hye hyw => hcut.subset_of_mem_splitDiskImage hf₁ hye hyw)
     (fun e e' hee => hcut.disjoint_splitDiskImage hf₁ hee)
     (hcut.splitDiskImage_sdiff_subset_interior hf₁) (fun e => ?_) hst
-    (F := section34Face src) hface
+    (F := faceCellsInCarrier src) hface
   obtain ⟨w, w', -, -, he⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   refine ⟨w, ?_⟩
   rw [he]

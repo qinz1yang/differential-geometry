@@ -226,7 +226,7 @@ theorem graphSplitBoundary_eq_iUnion_proper_faces
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
     graphSplitBoundary 𝒦 𝒦' e =
-      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
+      ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
         graphCutFamily 𝒦 𝒦' m := by
   classical
   have hE := isPLCellOn_graphSplitCell hK' e
@@ -265,7 +265,7 @@ theorem isPLCellOn_graphSplitCell_proper_faces
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
     IsPLCellOn 2 (graphSplitCell 𝒦 𝒦' e)
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
         graphCutFamily 𝒦 𝒦' m) := by
   rw [← graphSplitBoundary_eq_iUnion_proper_faces hsub hmap hK hK']
   exact isPLCellOn_graphSplitCell hK' e

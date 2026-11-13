@@ -25,11 +25,11 @@ theorem compactDualCutCell_flag_incidence
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hint : K.space ⊆ interior M.space) :
     (∀ l, compactDualCutBoundary M K hKM l =
-      ⋃ m ∈ section34Face (compactDualCutCell M K hKM) l \ {l},
+      ⋃ m ∈ faceCellsInCarrier (compactDualCutCell M K hKM) l \ {l},
         compactDualCutCell M K hKM m) ∧
     (∀ l m, compactDualCutCell M K hKM l ∩ compactDualCutCell M K hKM m =
-      ⋃ k ∈ section34Face (compactDualCutCell M K hKM) l ∩
-        section34Face (compactDualCutCell M K hKM) m, compactDualCutCell M K hKM k) ∧
+      ⋃ k ∈ faceCellsInCarrier (compactDualCutCell M K hKM) l ∩
+        faceCellsInCarrier (compactDualCutCell M K hKM) m, compactDualCutCell M K hKM k) ∧
     ∀ l m, compactDualCutCell M K hKM m ⊆ compactDualCutCell M K hKM l →
       m = l ∨ boundedDim m < boundedDim l := by
   have hbd := compactDualCutBoundary_eq_iUnion_step M K hKM hM hK hint

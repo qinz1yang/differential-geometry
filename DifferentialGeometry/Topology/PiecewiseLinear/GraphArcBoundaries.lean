@@ -193,14 +193,14 @@ theorem isPLCellOn_graphFaceArc_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifold 3 𝒦'.complex) (a : ArcIndex 𝒦 𝒦') :
     IsPLCellOn 1 (graphCutFamily 𝒦 𝒦' (.faceArc a))
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.faceArc a) \ {.faceArc a},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.faceArc a) \ {.faceArc a},
         graphCutFamily 𝒦 𝒦' m) := by
   classical
   have hA := isPLCellOn_graphFaceArc_with_marked_boundary hsub hmap a.1.1 a.1.2 a.2
   suffices (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : Incident e.1 a.1.1.1)
       (_ : a.1.2.1 ⊆ e.1), graphSplitCell 𝒦 𝒦' e ∩
         graphResidualCell 𝒦 𝒦' a.1.1.1) =
-      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.faceArc a) \ {.faceArc a},
+      ⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.faceArc a) \ {.faceArc a},
         graphCutFamily 𝒦 𝒦' m by
     rw [← this]
     exact hA

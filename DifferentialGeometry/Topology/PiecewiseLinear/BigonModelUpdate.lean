@@ -64,8 +64,8 @@ theorem exists_bigonSlide_of_model_move
       FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount tgtV fblBd' s = traceCount tgtV fblBd s ∧
-      section34CrossingCount tgtEBd fblBd' s + 2 =
-        section34CrossingCount tgtEBd fblBd s := by
+      faceBallBoundaryCrossingCount tgtEBd fblBd' s + 2 =
+        faceBallBoundaryCrossingCount tgtEBd fblBd s := by
   classical
   obtain ⟨hf1, -, -, -, hf5, hf6, hf7, hf8, hf9, -⟩ := id hinv
   have hKc : K ⊆ c.target := hKO.trans (by
@@ -177,6 +177,6 @@ theorem exists_bigonSlide_of_model_move
   · simpa only [traceComponents, Function.update_self] using h9
   · intro s' hs'
     simp only [Function.update_of_ne hs', and_self]
-  · simpa only [section34CrossingCount, Function.update_self] using hcount
+  · simpa only [faceBallBoundaryCrossingCount, Function.update_self] using hcount
 
 end DifferentialGeometry.Topology.PiecewiseLinear

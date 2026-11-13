@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
 public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic

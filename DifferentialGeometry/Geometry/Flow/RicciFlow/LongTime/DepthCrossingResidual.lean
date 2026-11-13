@@ -181,7 +181,7 @@ def HgwResJFD
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T))
 
-def HgwResJF8D_J6R
+def eightfoldDepthCrossingResidualWithRescaledSeedTime
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -497,7 +497,7 @@ def depthCrossingResidualAtHorizonWithSpatialWitnessCeiling
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T))
 
-def HgwResJFE_DW_J6R
+def terminalSlabDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
@@ -596,7 +596,7 @@ def HgwResJFE_DW_J6R
             (1 - 1 / ((n : ℝ) + 2)) *
               ((((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale)⁻¹))) )
 
-def HgwResJFE_DT_J6R
+def uniformDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
@@ -713,7 +713,7 @@ theorem depthCrossingResidualAtHorizon_of_driverResidualOnTerminalSlab {P : Orie
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : HgwResJFE_DW_J6R F q ε C1 C2 Ctime T₀ Qt a₀) :
+    (h : terminalSlabDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResJFD F q ε C1 C2 Ctime T₀ Qt a₀ := by
   rcases h with ⟨hdriver, hcross⟩
   have hb := forall_subseq_depthExtendable_of_driverResidualOnTerminalSlab (P := P) (g := g) (F := F) (q := q)
@@ -748,7 +748,7 @@ theorem depthCrossingResidualAtHorizon_of_driverResidual {P : OrientedThreeStage
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : HgwResJFE_DT_J6R F q ε C1 C2 Ctime T₀ Qt a₀) :
+    (h : uniformDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResJFD F q ε C1 C2 Ctime T₀ Qt a₀ := by
   rcases h with ⟨hdriver, hcross⟩
   have hb := exists_subseq_forall_depthExtendable_of_driverResidual (P := P) (g := g) (F := F) (q := q)

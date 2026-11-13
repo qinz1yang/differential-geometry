@@ -32,7 +32,7 @@ theorem faceDisk_inter_interior_cutNeighborhood_eq_empty
   have harc := hcut.2.2.2.2.2.2.2.2.2.1
   have hfar := hcut.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hsubU : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
-  have hface : (section34Face src (Label.faceDisk s)).Finite :=
+  have hface : (faceCellsInCarrier src (Label.faceDisk s)).Finite :=
     finite_face_of_locallyFinite U src (Label.faceDisk s)
       (fun l => (hcell l).nonempty) (hcell _).isCompact hsubU hLF
   have hAfin : {a : ArcIndex 𝒦 𝒦' | a.1.1 = s}.Finite := by

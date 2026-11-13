@@ -89,10 +89,10 @@ theorem isPLCellOn_graphMarkedPoint_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (p : MarkIndex 𝒦 𝒦') :
     IsPLCellOn 0 (graphCutFamily 𝒦 𝒦' (.markedPoint p))
-      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.markedPoint p) \ {.markedPoint p},
+      (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') (.markedPoint p) \ {.markedPoint p},
         graphCutFamily 𝒦 𝒦' m) := by
   obtain ⟨B, hB⟩ := exists_graphCutFamily_cell_boundaries hsub hmap hK'
-  have hem : (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦')
+  have hem : (⋃ m ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦')
       (.markedPoint p) \ {.markedPoint p}, graphCutFamily 𝒦 𝒦' m) = ∅ := by
     apply iUnion_eq_empty.mpr
     intro m

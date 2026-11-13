@@ -116,7 +116,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
   classical
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
   obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_local_cover_with_edge_coordinates_reordered.{0, 0, 0, 0}
+    eventually_simultaneous_local_cover_with_edge_coordinates_and_uniform_scale_thresholds.{0, 0, 0, 0}
       (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim
   obtain ⟨a₂k, ha₂k, hK2⟩ := exists_circleChart_with_tests_residual_at_scale.{0}
   refine ⟨min a₂ a₂k, lt_min ha₂ ha₂k, fun γ hγ hγ1 => ?_⟩

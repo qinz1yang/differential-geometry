@@ -264,8 +264,8 @@ theorem graphCutFamily_inter_eq_iUnion_common_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (l m : CutLabelOf 𝒦 𝒦') :
     graphCutFamily 𝒦 𝒦' l ∩ graphCutFamily 𝒦 𝒦' m =
-      ⋃ k ∈ section34Face (graphCutFamily 𝒦 𝒦') l ∩
-        section34Face (graphCutFamily 𝒦 𝒦') m, graphCutFamily 𝒦 𝒦' k := by
+      ⋃ k ∈ faceCellsInCarrier (graphCutFamily 𝒦 𝒦') l ∩
+        faceCellsInCarrier (graphCutFamily 𝒦 𝒦') m, graphCutFamily 𝒦 𝒦' k := by
   apply Subset.antisymm
   · intro x hx
     obtain ⟨k, hk⟩ := exists_graphCutFamily_inter_eq_of_nonempty hsub hmap l m ⟨x, hx⟩

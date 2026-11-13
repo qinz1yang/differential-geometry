@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import DifferentialGeometry.Topology.Manifold.InteriorBoundaryImage
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
 

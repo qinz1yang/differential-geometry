@@ -375,8 +375,8 @@ theorem exists_compression_of_disjoint_of_uncleanPocket
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
       traceCount (vertexBallImage src f₁) fblBd' s + 1 ≤
         traceCount (vertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
-        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
+      faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd' s ≤
+        faceBallBoundaryCrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   classical
   have hdim : Module.finrank ℝ E3 = 2 + 1 := by
     simp only [finrank_euclideanSpace, Fintype.card_fin]

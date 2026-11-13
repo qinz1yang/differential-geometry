@@ -40,7 +40,7 @@ theorem exists_facet_above_of_source_subset
   have hlsphere : IsPLSphere n (srcBd l) := by
     rw [hqboundary]
     exact hq.isPLSphere_image_stdSimplexBoundary
-  let F := section34Face src l \ {l}
+  let F := faceCellsInCarrier src l \ {l}
   have hcover : srcBd l = ⋃ i : F, src i.1 := by
     simpa only [F, iUnion_subtype] using hboundary l
   have hFball : ∀ i : F, IsPLBall (boundedDim i.1) (src i.1) := by

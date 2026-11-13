@@ -77,7 +77,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_extended_ceilings
       C2 = secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ →
       Ctime = extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       SurgeryParamCompat q 2 →
-      HgwResE8_V11 F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀
+      driverResidualFromSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀
         a₀)
     (hresJ8 :
       ∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),
@@ -129,7 +129,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_extended_ceilings
       C1 = firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ →
       C2 = secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ →
       Ctime = extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      HgwResJFE_DT_J6R F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
+      uniformDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (hresJF8 :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →
@@ -422,7 +422,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_extended_ceilings
   have hderC := DifferentialGeometry.RicciFlow.LongTime.timeDerivativeSupply_congr_mono hTD (fun _ _ => rfl) hCtt
   have hΘw4 := fun {T₀' : ℕ → ℝ} (h : ∀ n, Θw n ≤ T₀' n)
       (hδ' : ∀ (n : ℕ) (s : ℝ), T₀' n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1)) =>
-    hgwResE4_of_E8_V11 Γ.epsilon_pos hεX hεN hεc hC2pos hanti hderC hfresh records hfineR ha₀ hHI
+    driverResidual_of_spatialWitnessCeiling Γ.epsilon_pos hεX hεN hεc hC2pos hanti hderC hfresh records hfineR ha₀ hHI
       hδ' (hΘw0 rfl rfl rfl rfl rfl h hpc)
   have hΘr4 := fun {T₀' : ℕ → ℝ} (h : ∀ n, Θr n ≤ T₀' n)
       (hδ' : ∀ (n : ℕ) (s : ℝ), T₀' n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1)) =>

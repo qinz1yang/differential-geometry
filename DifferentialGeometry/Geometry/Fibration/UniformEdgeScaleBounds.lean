@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
-public import DifferentialGeometry.Geometry.Fibration.StageChainRowReordered
-
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowIndependentOfBeta
 @[expose] public section
 
 set_option autoImplicit false
@@ -49,7 +48,7 @@ local instance instMetricCC14_CHIE {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem scale_bounds_row_reordered (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
+theorem exists_stageScaleBounds_independent_of_beta (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1)
     (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ 0 < Ξ j (Γ j) ∧
@@ -97,7 +96,7 @@ theorem scale_bounds_row_reordered (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (h�
                 Real.sqrt (g.inner p v v)) ∧
             0 < C.scale p := by
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, σ, η₂, γ₀, ηc, θt, hσ, hσ1, hη₂, hγ₀, hγ₀1,
-    hηc, hθt, hθt1, hrow⟩ := chain_row_reordered Kj hν hν1 hcadj
+    hηc, hθt, hθt1, hrow⟩ := exists_stageChain_independent_of_beta Kj hν hν1 hcadj
   refine ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, σ, η₂, γ₀, ηc, θt, hσ, hσ1, hη₂, hγ₀, hγ₀1,
     hηc, hθt, hθt1, fun β₂ hβ₂ hβ₂1 Δ hΔ => ?_⟩
   obtain ⟨η₁, Lc₁, η₀₁, θs, Lc₂, η₀₂, k1, k2, k3, k4, k5, k6, k7, hrow'⟩ :=
