@@ -6035,6 +6035,14 @@ public import DifferentialGeometry.Geometry.Collapse.AnnularCutoffs
 public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
 public import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Completion
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
+public import DifferentialGeometry.Geometry.Collapse.Boundary.FromSupply
+public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Scale
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistenceFromCirclePlane
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
