@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
+public import DifferentialGeometry.Geometry.Metric.Radial
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroAdaptedPhysicalTest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
@@ -252,34 +253,28 @@ theorem zero_comparison_value
   have hR := (P.zero.zero k hk).radius_pos
   have hc := P.zero.zero_center k hk
   obtain ⟨-, -, -, -, h5, -⟩ := (P.zero.zero k hk).radial_spec
-  have h := h5 x y
-  rw [@Metric.infDist_singleton X
-      (mX.rescale (P.zero.zero k hk).radius⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace,
-    @Metric.infDist_singleton X
-      (mX.rescale (P.zero.zero k hk).radius⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace] at h
-  change |((P.zero.zero k hk).radial x -
-      (P.zero.zero k hk).radius⁻¹ * dist x (P.zero.zero k hk).center) -
-    ((P.zero.zero k hk).radial y -
-      (P.zero.zero k hk).radius⁻¹ * dist y (P.zero.zero k hk).center)| ≤
-    εr * ((P.zero.zero k hk).radius⁻¹ * dist x y) at h
-  rw [hc] at h
-  have hlam : 0 < (P.zero.zero k hk).radius / r := div_pos hR hr
-  have he : (P.zero.zero k hk).radius / r *
-        ((P.zero.zero k hk).radial x - (P.zero.zero k hk).radial y) -
-      r⁻¹ * (dist k x - dist k y) =
-      (P.zero.zero k hk).radius / r * (((P.zero.zero k hk).radial x -
-        (P.zero.zero k hk).radius⁻¹ * dist x k) - ((P.zero.zero k hk).radial y -
-        (P.zero.zero k hk).radius⁻¹ * dist y k)) := by
-    rw [dist_comm k x, dist_comm k y]
-    field_simp
-    ring
-  rw [he, abs_mul, abs_of_pos hlam]
-  calc (P.zero.zero k hk).radius / r * |((P.zero.zero k hk).radial x -
-        (P.zero.zero k hk).radius⁻¹ * dist x k) - ((P.zero.zero k hk).radial y -
-        (P.zero.zero k hk).radius⁻¹ * dist y k)|
-      ≤ (P.zero.zero k hk).radius / r * (εr * ((P.zero.zero k hk).radius⁻¹ * dist x y)) :=
-        mul_le_mul_of_nonneg_left h hlam.le
-    _ = εr * (r⁻¹ * dist x y) := by field_simp
+  have hη : ∀ x y : X,
+      |((P.zero.zero k hk).radial x -
+          (P.zero.zero k hk).radius⁻¹ * dist k x) -
+        ((P.zero.zero k hk).radial y -
+          (P.zero.zero k hk).radius⁻¹ * dist k y)| ≤
+        εr * ((P.zero.zero k hk).radius⁻¹ * dist x y) := by
+    intro x y
+    have h := h5 x y
+    rw [@Metric.infDist_singleton X
+        (mX.rescale (P.zero.zero k hk).radius⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace,
+      @Metric.infDist_singleton X
+        (mX.rescale (P.zero.zero k hk).radius⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace] at h
+    change |((P.zero.zero k hk).radial x -
+        (P.zero.zero k hk).radius⁻¹ * dist x (P.zero.zero k hk).center) -
+      ((P.zero.zero k hk).radial y -
+        (P.zero.zero k hk).radius⁻¹ * dist y (P.zero.zero k hk).center)| ≤
+      εr * ((P.zero.zero k hk).radius⁻¹ * dist x y) at h
+    rw [hc, dist_comm x k, dist_comm y k] at h
+    exact h
+  exact _root_.DifferentialGeometry.Geometry.Metric.abs_radial_diff_sub_dist_le
+    (η := fun z => (P.zero.zero k hk).radial z) (k := k)
+    (R := (P.zero.zero k hk).radius) (r := r) (ε := εr) hR hr hη x y
 
 theorem norm_zero_radial_value_sub_circleCoord_lt
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

@@ -2,12 +2,40 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
 
 noncomputable section
 
 open scoped InnerProductSpace ContDiff
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open _root_.Metric
+
+theorem abs_radial_diff_sub_dist_le
+    {X : Type*} [MetricSpace X] {η : X → ℝ} {k : X} {R r ε : ℝ}
+    (hR : 0 < R) (hr : 0 < r)
+    (hη : ∀ x y, |(η x - R⁻¹ * dist k x) - (η y - R⁻¹ * dist k y)| ≤
+      ε * (R⁻¹ * dist x y)) (x y : X) :
+    |R / r * (η x - η y) - r⁻¹ * (dist k x - dist k y)| ≤
+      ε * (r⁻¹ * dist x y) := by
+  have hR0 : R ≠ 0 := hR.ne'
+  have hr0 : r ≠ 0 := hr.ne'
+  have hmain : R / r * (η x - η y) - r⁻¹ * (dist k x - dist k y) =
+      R / r * ((η x - R⁻¹ * dist k x) - (η y - R⁻¹ * dist k y)) := by
+    field_simp
+    ring
+  rw [hmain, abs_mul, abs_of_pos (div_pos hR hr)]
+  calc
+    R / r * |(η x - R⁻¹ * dist k x) - (η y - R⁻¹ * dist k y)| ≤
+        R / r * (ε * (R⁻¹ * dist x y)) :=
+      mul_le_mul_of_nonneg_left (hη x y) (div_pos hR hr).le
+    _ = ε * (r⁻¹ * dist x y) := by
+      field_simp
+
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Riemannian
 
