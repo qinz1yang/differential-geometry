@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
 
 @[expose] public section

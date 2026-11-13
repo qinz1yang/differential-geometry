@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionSphereAndTorus
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 
 @[expose] public section
 

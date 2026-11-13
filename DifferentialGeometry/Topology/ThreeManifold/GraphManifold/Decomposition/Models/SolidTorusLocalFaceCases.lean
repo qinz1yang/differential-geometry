@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MFDerivSurjectivity
+public import DifferentialGeometry.Geometry.Metric.Rank.PlanarObstruction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFaceLabels
 
 @[expose] public section

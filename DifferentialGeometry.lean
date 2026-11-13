@@ -7348,15 +7348,12 @@ public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxDistortion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneNested
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottErrorBounds
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottRelaxation
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarBallExclusion
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarCone
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
@@ -19552,6 +19549,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomi
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
@@ -19617,6 +19615,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
 public import DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.PhysicalStrongEdgeDensity
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlanarExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
@@ -20737,7 +20736,11 @@ public import DifferentialGeometry.Geometry.Metric.RadialField
 public import DifferentialGeometry.Geometry.Metric.RadialFrame
 public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
 public import DifferentialGeometry.Geometry.Metric.RadialTranslation
+public import DifferentialGeometry.Geometry.Metric.Rank.LineExclusion
 public import DifferentialGeometry.Geometry.Metric.Rank.LineThreePoints
+public import DifferentialGeometry.Geometry.Metric.Rank.PlanarCone
+public import DifferentialGeometry.Geometry.Metric.Rank.PlanarFourPoints
+public import DifferentialGeometry.Geometry.Metric.Rank.PlanarObstruction
 public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 public import DifferentialGeometry.Geometry.Metric.Ray
 public import DifferentialGeometry.Geometry.Metric.RayCone

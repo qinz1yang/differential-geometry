@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ theorem exists_halfPlane_map_of_isEdgePoint {X : Type u} [MetricSpace X] {p : X}
           ((G.toFun (F.toFun y).snd : Icc (0 : ℝ) C) : ℝ)] := by
       ext i
       fin_cases i <;> simp [π]
-    rw [this, norm_sq_mk]
+    rw [this, DifferentialGeometry.MetricGeometry.norm_sq_mk]
   have hd1 : dist (F.toFun x).fst (F.toFun y).fst ^ 2 =
       ((F.toFun x).fst - (F.toFun y).fst) ^ 2 := by
     rw [Real.dist_eq, sq_abs]
@@ -83,7 +84,7 @@ theorem exists_halfPlane_map_of_isEdgePoint {X : Type u} [MetricSpace X] {p : X}
 
 theorem normSq_sub_le_of_halfPlane (z w : EuclideanSpace ℝ (Fin 2)) (h0 : 0 ≤ z 0 * w 0)
     (hz : 0 ≤ z 1) (hw : 0 ≤ w 1) : ‖z - w‖ ^ 2 ≤ ‖z‖ ^ 2 + ‖w‖ ^ 2 := by
-  rw [norm_sq_fin_two, norm_sq_fin_two, norm_sq_fin_two]
+  rw [DifferentialGeometry.MetricGeometry.norm_sq_fin_two, DifferentialGeometry.MetricGeometry.norm_sq_fin_two, DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
   simp only [PiLp.sub_apply]
   nlinarith [mul_nonneg hz hw]
 

@@ -3,8 +3,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Module
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottErrorBounds
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 
@@ -13,115 +11,6 @@ public import DifferentialGeometry.Geometry.Metric.Rank.VertexConfigurations
 set_option autoImplicit false
 
 namespace DifferentialGeometry.MetricGeometry
-
-section Frames
-
-variable {n : ℕ}
-
-theorem exists_orthonormal_two (hn : 2 ≤ n) :
-    ∃ u₀ u₁ : EuclideanSpace ℝ (Fin n), ‖u₀‖ = 1 ∧ ‖u₁‖ = 1 ∧ inner ℝ u₀ u₁ = 0 := by
-  refine ⟨EuclideanSpace.single ⟨0, by omega⟩ 1, EuclideanSpace.single ⟨1, by omega⟩ 1,
-    by simp, by simp, ?_⟩
-  simp [EuclideanSpace.inner_single_left]
-
-theorem exists_orthonormal_three (hn : 3 ≤ n) :
-    ∃ u₀ u₁ u₂ : EuclideanSpace ℝ (Fin n), ‖u₀‖ = 1 ∧ ‖u₁‖ = 1 ∧ ‖u₂‖ = 1 ∧
-      inner ℝ u₀ u₁ = 0 ∧ inner ℝ u₀ u₂ = 0 ∧ inner ℝ u₁ u₂ = 0 := by
-  refine ⟨EuclideanSpace.single ⟨0, by omega⟩ 1, EuclideanSpace.single ⟨1, by omega⟩ 1,
-    EuclideanSpace.single ⟨2, by omega⟩ 1, by simp, by simp, by simp, ?_, ?_, ?_⟩ <;>
-    simp [EuclideanSpace.inner_single_left]
-
-theorem norm_sq_comb2 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u₀ u₁ : V}
-    (h₀ : ‖u₀‖ = 1) (h₁ : ‖u₁‖ = 1) (h₀₁ : inner ℝ u₀ u₁ = 0) (a b : ℝ) :
-    ‖a • u₀ + b • u₁‖ ^ 2 = a ^ 2 + b ^ 2 := by
-  rw [← real_inner_self_eq_norm_sq]
-  simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
-    real_inner_self_eq_norm_sq, h₀, h₁, h₀₁, real_inner_comm u₀ u₁]
-  simp only [RCLike.conj_to_real]
-  ring
-
-theorem norm_sq_comb3 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {u₀ u₁ u₂ : V} (h₀ : ‖u₀‖ = 1) (h₁ : ‖u₁‖ = 1) (h₂ : ‖u₂‖ = 1)
-    (h₀₁ : inner ℝ u₀ u₁ = 0) (h₀₂ : inner ℝ u₀ u₂ = 0) (h₁₂ : inner ℝ u₁ u₂ = 0) (a b c : ℝ) :
-    ‖a • u₀ + b • u₁ + c • u₂‖ ^ 2 = a ^ 2 + b ^ 2 + c ^ 2 := by
-  rw [← real_inner_self_eq_norm_sq]
-  simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
-    real_inner_self_eq_norm_sq, h₀, h₁, h₂, h₀₁, h₀₂, h₁₂, real_inner_comm u₀ u₁,
-    real_inner_comm u₀ u₂, real_inner_comm u₁ u₂]
-  simp only [RCLike.conj_to_real]
-  ring
-
-theorem exists_regular_triangle_named (hn : 2 ≤ n) (r : ℝ) :
-    ∃ a b c : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = r ^ 2 ∧ ‖b‖ ^ 2 = r ^ 2 ∧ ‖c‖ ^ 2 = r ^ 2 ∧
-      ‖a - b‖ ^ 2 = 3 * r ^ 2 ∧ ‖a - c‖ ^ 2 = 3 * r ^ 2 ∧ ‖b - c‖ ^ 2 = 3 * r ^ 2 := by
-  obtain ⟨u₀, u₁, h₀, h₁, h₀₁⟩ := exists_orthonormal_two hn
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have key := norm_sq_comb2 h₀ h₁ h₀₁
-  have hsub : ∀ a b a' b' : ℝ, a • u₀ + b • u₁ - (a' • u₀ + b' • u₁) =
-      (a - a') • u₀ + (b - b') • u₁ := fun a b a' b' => by module
-  refine ⟨r • u₀ + (0 : ℝ) • u₁, (-r / 2) • u₀ + (Real.sqrt 3 * r / 2) • u₁,
-    (-r / 2) • u₀ + (-(Real.sqrt 3 * r) / 2) • u₁, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [key]; ring
-  · rw [key]; nlinarith [hs]
-  · rw [key]; nlinarith [hs]
-  · rw [hsub, key]; nlinarith [hs]
-  · rw [hsub, key]; nlinarith [hs]
-  · rw [hsub, key]; nlinarith [hs]
-
-theorem exists_regular_triangle (hn : 2 ≤ n) (r : ℝ) :
-    ∃ v : Fin 3 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = r ^ 2) ∧
-      ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 3 * r ^ 2 := by
-  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := exists_regular_triangle_named hn r
-  refine ⟨![a, b, c], fun i => ?_, fun i j hij => ?_⟩
-  · fin_cases i
-    · simpa using ha
-    · simpa using hb
-    · simpa using hc
-  · fin_cases i <;> fin_cases j
-    · exact absurd rfl hij
-    · simpa using hab
-    · simpa using hac
-    · rw [norm_sub_rev]; simpa using hab
-    · exact absurd rfl hij
-    · simpa using hbc
-    · rw [norm_sub_rev]; simpa using hac
-    · rw [norm_sub_rev]; simpa using hbc
-    · exact absurd rfl hij
-
-theorem exists_regular_tetrahedron_named (hn : 3 ≤ n) (t : ℝ) :
-    ∃ a b c d : EuclideanSpace ℝ (Fin n), ‖a‖ ^ 2 = 3 * t ^ 2 ∧ ‖b‖ ^ 2 = 3 * t ^ 2 ∧
-      ‖c‖ ^ 2 = 3 * t ^ 2 ∧ ‖d‖ ^ 2 = 3 * t ^ 2 ∧ ‖a - b‖ ^ 2 = 8 * t ^ 2 ∧
-      ‖a - c‖ ^ 2 = 8 * t ^ 2 ∧ ‖a - d‖ ^ 2 = 8 * t ^ 2 ∧ ‖b - c‖ ^ 2 = 8 * t ^ 2 ∧
-      ‖b - d‖ ^ 2 = 8 * t ^ 2 ∧ ‖c - d‖ ^ 2 = 8 * t ^ 2 := by
-  obtain ⟨u₀, u₁, u₂, h₀, h₁, h₂, h₀₁, h₀₂, h₁₂⟩ := exists_orthonormal_three hn
-  have key := norm_sq_comb3 h₀ h₁ h₂ h₀₁ h₀₂ h₁₂
-  have hsub : ∀ a b c a' b' c' : ℝ,
-      a • u₀ + b • u₁ + c • u₂ - (a' • u₀ + b' • u₁ + c' • u₂) =
-        (a - a') • u₀ + (b - b') • u₁ + (c - c') • u₂ := fun a b c a' b' c' => by module
-  refine ⟨t • u₀ + t • u₁ + t • u₂, t • u₀ + (-t) • u₁ + (-t) • u₂,
-    (-t) • u₀ + t • u₁ + (-t) • u₂, (-t) • u₀ + (-t) • u₁ + t • u₂,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | (rw [key]; ring) | (rw [hsub, key]; ring)
-
-theorem exists_regular_tetrahedron (hn : 3 ≤ n) (t : ℝ) :
-    ∃ v : Fin 4 → EuclideanSpace ℝ (Fin n), (∀ i, ‖v i‖ ^ 2 = 3 * t ^ 2) ∧
-      ∀ i j, i ≠ j → ‖v i - v j‖ ^ 2 = 8 * t ^ 2 := by
-  obtain ⟨a, b, c, d, ha, hb, hc, hd, hab, hac, had, hbc, hbd, hcd⟩ :=
-    exists_regular_tetrahedron_named hn t
-  refine ⟨![a, b, c, d], fun i => ?_, fun i j hij => ?_⟩
-  · fin_cases i
-    · simpa using ha
-    · simpa using hb
-    · simpa using hc
-    · simpa using hd
-  · fin_cases i <;> fin_cases j <;> first
-      | exact absurd rfl hij
-      | simpa using hab | simpa using hac | simpa using had | simpa using hbc
-      | simpa using hbd | simpa using hcd
-      | (rw [norm_sub_rev]; simpa using hab) | (rw [norm_sub_rev]; simpa using hac)
-      | (rw [norm_sub_rev]; simpa using had) | (rw [norm_sub_rev]; simpa using hbc)
-      | (rw [norm_sub_rev]; simpa using hbd) | (rw [norm_sub_rev]; simpa using hcd)
-
-end Frames
 
 section Images
 

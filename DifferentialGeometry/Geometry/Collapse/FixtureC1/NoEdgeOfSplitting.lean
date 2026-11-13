@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
 
@@ -72,7 +73,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X
             ((G.toFun (F.toFun y).snd : Icc (0 : ℝ) C) : ℝ)] := by
         ext i
         fin_cases i <;> simp [π]
-      rw [this, norm_sq_mk]
+      rw [this, DifferentialGeometry.MetricGeometry.norm_sq_mk]
     have hd1 : dist (F.toFun x).fst (F.toFun y).fst ^ 2 =
         ((F.toFun x).fst - (F.toFun y).fst) ^ 2 := by
       rw [Real.dist_eq, sq_abs]
@@ -99,7 +100,7 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X
       fin_cases i <;> simp [π, hFp, hGq]
     rw [this, norm_zero]
     norm_num
-  exact not_splitting_ge_two_at_halfplane_boundary_of_norm_le hβ (by linarith) π hπ hH hp0
+  exact DifferentialGeometry.MetricGeometry.not_splitting_ge_two_at_halfplane_boundary_of_norm_le hβ (by linarith) π hπ hH hp0
     (n := 2) le_rfl q' ⟨f⟩
 
 end DifferentialGeometry.MetricGeometry

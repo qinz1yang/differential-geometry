@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFibreResiduals
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
+public import DifferentialGeometry.Geometry.Metric.Rank.PlanarObstruction
 
 @[expose] public section
 
