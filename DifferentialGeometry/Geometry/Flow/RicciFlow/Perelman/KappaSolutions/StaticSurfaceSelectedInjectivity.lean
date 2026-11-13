@@ -146,7 +146,7 @@ theorem staticScalarNormalized_smallBall_volume
   have hau : a * u = s := by dsimp [u]; field_simp
   have hball : riemannianBallOf (I := I) (scaleMetric (a ^ 2) (sq_pos_of_pos ha) g)
       (x i) s = riemannianBallOf (I := I) g (x i) u := by
-    have h := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric g (a ^ 2) (sq_pos_of_pos ha) (x i) u
+    have h := DifferentialGeometry.riemannianBallOf_scaleMetric (a ^ 2) (sq_pos_of_pos ha) g (x i) u
     rw [Real.sqrt_sq ha.le, hau] at h
     exact h
   change ENNReal.ofReal kappa * ENNReal.ofReal s ^ Module.finrank ℝ E ≤

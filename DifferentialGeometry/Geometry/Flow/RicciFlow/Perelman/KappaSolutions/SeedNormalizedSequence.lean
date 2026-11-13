@@ -151,8 +151,8 @@ theorem seedRescaledFlowSeq_unitVolume
     dsimp only [Q]
     rw [Real.sqrt_inv, Real.sqrt_sq (hdelta i).le]
     exact inv_mul_cancel₀ (hdelta i).ne'
-  have hball := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (I := I)
-    ((X.term i).S.base.metric 0) Q hQ (X.term i).basepoint (delta i)
+  have hball := DifferentialGeometry.riemannianBallOf_scaleMetric (I := I)
+    Q hQ ((X.term i).S.base.metric 0) (X.term i).basepoint (delta i)
   rw [hsqrt] at hball
   change riemannianVolumeMeasure (I := I) (M := (X.term i).M)
     (scaleMetric Q hQ ((X.term i).S.base.metric (parabolicTime 0 Q 0)))

@@ -70,19 +70,6 @@ protected theorem asymptoticVolumeRatio_le_ratio (g : SmoothRiemannianMetric I M
     DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio g p ≤ DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p r :=
   iInf_le_of_le r (iInf_le _ hr)
 
-omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-protected theorem riemannianBallOf_scaleMetric (g : SmoothRiemannianMetric I M)
-    (c : ℝ) (hc : 0 < c) (p : M) (r : ℝ) :
-    riemannianBallOf (scaleMetric c hc g) p (Real.sqrt c * r) =
-      riemannianBallOf g p r := by
-  have hs0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
-  ext x
-  change riemannianEDistOf (scaleMetric c hc g) p x <
-      ENNReal.ofReal (Real.sqrt c * r) ↔ riemannianEDistOf g p x < ENNReal.ofReal r
-  rw [edistOf_scale, ENNReal.ofReal_mul (Real.sqrt_nonneg c),
-    ENNReal.mul_lt_mul_iff_right hs0 ENNReal.ofReal_ne_top]
-
 protected theorem normalizedBallVolumeRatio_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (p : M) (r : ℝ) :
     DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio (scaleMetric c hc g) p (Real.sqrt c * r) =
@@ -92,7 +79,7 @@ protected theorem normalizedBallVolumeRatio_scaleMetric (g : SmoothRiemannianMet
     (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
   have hat : a ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
   unfold DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio
-  rw [DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric, volume_scale_apply, mul_pow,
+  rw [DifferentialGeometry.riemannianBallOf_scaleMetric, volume_scale_apply, mul_pow,
     ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg c) _),
     ENNReal.ofReal_pow (Real.sqrt_nonneg c)]
   have hden : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *

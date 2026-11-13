@@ -271,7 +271,7 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
       convert hz using 1
       rfl
     have hzsource : z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r := by
-      rw [← DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x r]
+      rw [← DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.base.metric 0) x r]
       change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x z <
         ENNReal.ofReal (Real.sqrt Q * r)
       exact hzscaled.trans_le (ENNReal.ofReal_le_ofReal hAr)
@@ -287,7 +287,7 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
   have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A =
       riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q) := by
     simpa only [mul_div_cancel₀ A hsqrt.ne'] using
-      DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric (F.S.base.metric 0) Q hQ x (A / Real.sqrt Q)
+      DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.base.metric 0) x (A / Real.sqrt Q)
   change @riemannianVolumeMeasure E _ _ _ H _ I F.M
     F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.base.metric 0)
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
