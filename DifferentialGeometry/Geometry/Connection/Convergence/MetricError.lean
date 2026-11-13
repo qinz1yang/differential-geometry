@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.MetricComparison
+public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
 @[expose] public section
@@ -13,7 +17,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.CheegerGromovCompactness
 open Bundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -66,7 +70,8 @@ theorem metricCovariantDerivative_metricError_eq [T2Space M]
     metricCovariantDerivative h 2 (fun p : M =>
       ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
         |>.comp (ĝ.inner p - h.inner p)).uncurryLeft) x = metricCovDeriv ĝ h 1 x := by
-  rw [metricErrorTensor_eq, metricCovariantDerivative_eq_covStep, covStep_sub]
+  rw [DifferentialGeometry.Geometry.Connection.metricErrorTensor_eq,
+    DifferentialGeometry.Geometry.Connection.metricCovariantDerivative_eq_covStep, covStep_sub]
   have hz : covStep h 2 (metricTensorField h) = 0 := iterCov_metric_zero h 0
   rw [hz, sub_zero]
   rfl
@@ -87,7 +92,8 @@ theorem connection_difference_le_of_metric_error [T2Space M]
   have hacc0 : 0 < acc := lt_of_le_of_lt (Real.sqrt_nonneg _) h0
   have hk0 : ∀ v : TangentSpace I x, |ĝ.inner x v v - h.inner x v v| ≤ acc * h.inner x v v := by
     intro v
-    have hb := abs_apply_le_of_tensor0SFiberNorm_lt h x (ĝ.inner x - h.inner x) acc h0 v v
+    have hb := _root_.DifferentialGeometry.Tensor0SBundle.abs_apply_le_of_tensor0SFiberNorm_lt
+      h x (ĝ.inner x - h.inner x) acc h0 v v
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at hb
     exact hb
   have hEq : MetricUniformEquivalentOn (I := I) {x} h ĝ (1 + 2 * acc) := by
@@ -108,9 +114,9 @@ theorem connection_difference_le_of_metric_error [T2Space M]
     change tensor0SFiberNorm h y 3 (metricCovariantDerivative h 2 (fun p : M =>
       ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
         |>.comp (ĝ.inner p - h.inner p)).uncurryLeft) y) < acc at h1'
-    rw [metricCovariantDerivative_metricError_eq] at h1'
+    rw [DifferentialGeometry.Geometry.Connection.metricCovariantDerivative_metricError_eq] at h1'
     exact h1'.le
   refine (connectionDifference_gJet_le hEq hJ (Set.mem_singleton x) w u).trans_eq ?_
   ring
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Connection

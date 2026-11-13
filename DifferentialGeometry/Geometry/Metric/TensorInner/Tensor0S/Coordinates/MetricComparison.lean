@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
 @[expose] public section
 
@@ -15,6 +16,7 @@ namespace Tensor0SBundle
 noncomputable section
 
 open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -860,6 +862,25 @@ theorem abs_apply_le_sqrt_normSq0S [Finite Idx]
     Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   refine Finset.prod_congr rfl fun a _ => ?_
   rw [hPar a]
+
+theorem abs_apply_le_of_tensor0SFiberNorm_lt (h : SmoothRiemannianMetric I M) (p : M)
+    (A : TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ) (δ : ℝ)
+    (hδ : tensor0SFiberNorm h p 2
+      ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
+        A).uncurryLeft < δ) (v w : TangentSpace I p) :
+    |A v w| ≤ δ * Real.sqrt (h.inner p v v) * Real.sqrt (h.inner p w w) := by
+  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) h p
+  have hb := abs_apply_le_sqrt_normSq0S (I := I) h p 2 basis hON
+    (((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
+      A).uncurryLeft : Tensor0SSpace 2 I p) (vec2 v w)
+  have hev : (((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
+      |>.comp A).uncurryLeft : Tensor0SSpace 2 I p) (vec2 v w) = A v w := rfl
+  erw [hev, Fin.prod_univ_two] at hb
+  simp only [vec2, Fin.isValue, ↓reduceIte, one_ne_zero] at hb
+  refine hb.trans ?_
+  rw [mul_assoc]
+  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  exact hδ.le
 
 theorem abs_apply_le_norm0S
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)

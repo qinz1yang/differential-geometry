@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 @[expose] public section
 
@@ -14,32 +15,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-section Algebra
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem abs_apply_le_of_tensor0SFiberNorm_lt (h : SmoothRiemannianMetric I M) (p : M)
-    (A : TangentSpace I p →L[ℝ] TangentSpace I p →L[ℝ] ℝ) (δ : ℝ)
-    (hδ : tensor0SFiberNorm h p 2
-      ((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
-        A).uncurryLeft < δ) (v w : TangentSpace I p) :
-    |A v w| ≤ δ * Real.sqrt (h.inner p v v) * Real.sqrt (h.inner p w w) := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) h p
-  have hb := abs_apply_le_sqrt_normSq0S (I := I) h p 2 basis hON
-    (((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap.comp
-      A).uncurryLeft : Tensor0SSpace 2 I p) (vec2 v w)
-  have hev : (((continuousMultilinearCurryFin1 ℝ (TangentSpace I p) ℝ).symm.toContinuousLinearMap
-      |>.comp A).uncurryLeft : Tensor0SSpace 2 I p) (vec2 v w) = A v w := rfl
-  erw [hev, Fin.prod_univ_two] at hb
-  simp only [vec2, Fin.isValue, ↓reduceIte, one_ne_zero] at hb
-  refine hb.trans ?_
-  rw [mul_assoc]
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  exact hδ.le
-
-end Algebra
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
 
@@ -55,7 +30,7 @@ theorem PersistentHyperbolicCores.abs_pullback_inner_sub_le
       cores.accuracy t * Real.sqrt ((cores.model i).metric.inner p v v) *
         Real.sqrt ((cores.model i).metric.inner p w w) := by
   have h0 := cores.metric_error i t ht 0 (Nat.zero_le _) p hp
-  have hA := abs_apply_le_of_tensor0SFiberNorm_lt (I := 𝓡 3) (cores.model i).metric p
+  have hA := _root_.DifferentialGeometry.Tensor0SBundle.abs_apply_le_of_tensor0SFiberNorm_lt (I := 𝓡 3) (cores.model i).metric p
     ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (cores.map i t ht) p -
       (cores.model i).metric.inner p) (cores.accuracy t) h0 v w
   simpa [localPullInner_apply] using hA

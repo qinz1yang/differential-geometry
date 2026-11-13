@@ -9500,6 +9500,7 @@ public import DifferentialGeometry.Geometry.Connection.Convergence.CovariantDeri
 public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceBounds
 public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 public import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
+public import DifferentialGeometry.Geometry.Connection.Convergence.MetricError
 public import DifferentialGeometry.Geometry.Connection.Convergence.PointwiseBound
 public import DifferentialGeometry.Geometry.Connection.Convergence.ReferenceBounds
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
@@ -13192,7 +13193,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.VelocityPost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCollarTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionErrorBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillBoundaryFlux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillBoundaryFluxEstimate

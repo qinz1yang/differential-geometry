@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionError
+public import DifferentialGeometry.Geometry.Connection.Convergence.MetricError
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
 @[expose] public section
@@ -75,7 +75,7 @@ theorem PersistentHyperbolicCores.connection_difference_ball
     rw [← hrestr] at hme
     rw [cores.ballError_eq i t ht hacc]
     exact hme
-  exact connection_difference_le_of_metric_error _ _ x hacc2 (hk 0 (Nat.zero_le _))
+  exact _root_.DifferentialGeometry.Geometry.Connection.connection_difference_le_of_metric_error _ _ x hacc2 (hk 0 (Nat.zero_le _))
     (hk 1 le_rfl) u w
 
 end DifferentialGeometry.RicciFlow.LongTime
