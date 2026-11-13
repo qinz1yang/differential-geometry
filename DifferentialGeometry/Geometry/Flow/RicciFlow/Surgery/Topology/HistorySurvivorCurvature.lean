@@ -64,7 +64,7 @@ private theorem rmNorm_footprint_slab
         (H.backwardSurvivorTerminalMap first i.castSucc hle j hf hl x.val.val) 4
         (metricRm04At ((H.event j).terminal.extendedMetric t)
           (H.backwardSurvivorTerminalMap first i.castSucc hle j hf hl x.val.val))) := by
-  rw [rmNormSq_restrictOpen, rmNormSq_restrictOpen]
+  rw [FiniteHorn.rmNormSq_restrictOpen, FiniteHorn.rmNormSq_restrictOpen]
   change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4 (metricRm04At (localPullMetric _ _ _) _)) = _
   rw [normSq0S_metricRm04At_localPullMetric]
 
@@ -80,7 +80,7 @@ private theorem rmNorm_footprint_last
         (H.backwardSurvivorFootprintMap first i hle K x) 4
         (metricRm04At ((H.event i).terminal.extendedMetric t)
           (H.backwardSurvivorFootprintMap first i hle K x))) := by
-  rw [rmNormSq_restrictOpen]
+  rw [FiniteHorn.rmNormSq_restrictOpen]
   change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4 (metricRm04At (localPullMetric _ _ _) _)) = _
   rw [normSq0S_metricRm04At_localPullMetric]
   rfl
@@ -186,7 +186,7 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
       rcases lt_or_eq_of_le hu.2 with hus | rfl
       · have hh := A.riemannNorm_le_of_terminal_scalar_le x hq hqQ hA (hscalar x hx)
           hPhi hpinch j hf hl ⟨hu.1,hus⟩ (by linarith only [htime'])
-        rw [(H.event j).terminal.extendedMetric_before hus,rmNormSq_restrictOpen,hy]
+        rw [(H.event j).terminal.extendedMetric_before hus,FiniteHorn.rmNormSq_restrictOpen,hy]
         exact hh
       · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
         exact A.riemannNorm_terminal_le_of_terminal_scalar_le x hq hqQ hA (hscalar x hx)

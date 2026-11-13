@@ -56,8 +56,8 @@ theorem RegularCrossing.rmNormSq_eq
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have hn :=
     CheegerGromovCompactness.riemannNormSq_cross (E.outputMetric.restrictOpen V) e ⟨p, hp⟩
-  rw [hmet, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen,
-    Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen] at hn
+  rw [hmet, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
+    Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen] at hn
   subst heq
   exact hn
 

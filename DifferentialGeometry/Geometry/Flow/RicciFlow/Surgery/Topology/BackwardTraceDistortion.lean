@@ -145,7 +145,8 @@ private theorem backwardSurvivorInitialMetric_inner_le_exp
           hav (hav ▸ hfi) (hav ▸ hcl) hfi hcl
         rw [hslabs i hfi hil r hri, backwardSurvivorSlabMetric,
           normSq0S_metricRm04At_localPullMetric, (K.event i).terminal.extendedMetric_before hrlt,
-          Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen, ← K.stageMetric_castSucc_apply]
+          Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
+          ← K.stageMetric_castSucc_apply]
         exact heq.symm.le.trans hb
     have hcomp := (metric_inner_exp_bounds_of_curvature_bound
       ({ base := { metric := F } } : SolutionOn (I := ThreeModel)

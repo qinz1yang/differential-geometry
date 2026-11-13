@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
 public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
+public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
 public import DifferentialGeometry.Geometry.Comparison.MetricStability
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
@@ -235,17 +236,6 @@ variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [IsManifold I 1 N] [T2Space N] [SigmaCompactSpace N]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem rmNormSq_restrictOpen (g : SmoothRiemannianMetric I M)
-    (U : TopologicalSpace.Opens M) [T2Space U] [IsManifold I 1 U]
-    (y : U) :
-    normSq0S (I := I) (M := U) (g.restrictOpen (I := I) U) y 4
-        (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y) =
-      normSq0S (I := I) (M := M) g (y : M) 4 (metricRm04At (I := I) (M := M) g (y : M)) := by
-  rw [normSq0S_restrictOpen_apply (I := I) g U 4 y
-    (metricRm04At (I := I) (M := U) (g.restrictOpen (I := I) U) y),
-    metricRm04At_restrictOpen (I := I) g U y]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 1 N]
   [SigmaCompactSpace N] in
 theorem rmNormSq_openPullbackMetric
@@ -293,7 +283,7 @@ theorem rmNormSq_openPullbackMetric
       (g.restrictOpen (I := I) W') Phi y 4 basis hON
       (metricRm04At (I := I) (M := U) (openPullbackMetric (I := I) F U hU g) y)
       (metricRm04At (I := I) (M := W') (g.restrictOpen (I := I) W') (Phi y)) hT
-  rw [h1, rmNormSq_restrictOpen (I := I) g W' (Phi y), hval]
+  rw [h1, FiniteHorn.rmNormSq_restrictOpen (I := I) g W' (Phi y), hval]
 
 end Naturality
 
@@ -484,7 +474,8 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
     exact hs
   have hmodelnorm : normSq0S (I := I) (witnessModelMetric (I := I) F h s) y' 4
       (metricRm04At (I := I) (witnessModelMetric (I := I) F h s) y') ≤ K ^ 2 := by
-    rw [witnessModelMetric, rmNormSq_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y']
+    rw [witnessModelMetric,
+      FiniteHorn.rmNormSq_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y']
     exact hmodel s hs y hyball
   have hEqWin := modelComparison_metricUniformEquivalentOn (I := I)
     (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num : (1 / 4 : ℝ) < 1) hC hs'

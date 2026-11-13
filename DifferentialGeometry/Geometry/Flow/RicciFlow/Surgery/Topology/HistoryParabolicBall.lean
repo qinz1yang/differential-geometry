@@ -308,8 +308,8 @@ private theorem rmNormSq_incomingFootprint_slab
       (H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val) 4
       (metricRm04At ((H.event j).terminal.extendedMetric v)
         (H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val)) := by
-  rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen,
-    Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+  rw [Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
+    Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
   exact normSq0S_metricRm04At_localPullMetric _ _ _ _
 
 private theorem rmNormSq_incomingFootprint_last
@@ -322,7 +322,7 @@ private theorem rmNormSq_incomingFootprint_last
       (H.backwardSurvivorIncomingFootprintMap first last hle G K z) 4
       (metricRm04At (L.extendedMetric v)
         (H.backwardSurvivorIncomingFootprintMap first last hle G K z)) := by
-  rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+  rw [Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
   exact normSq0S_metricRm04At_localPullMetric _ _ _ _
 
 private theorem rmNormSq_incomingFootprint_slab_before
@@ -341,7 +341,8 @@ private theorem rmNormSq_incomingFootprint_slab_before
         (metricRm04At (H.stageMetric j.castSucc v)
           (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) := by
   rw [hg, H.rmNormSq_incomingFootprint_slab, (H.event j).terminal.extendedMetric_before hv,
-    Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen, H.backwardSurvivorTerminalMap_val,
+    Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
+    H.backwardSurvivorTerminalMap_val,
     H.backwardSurvivorMap_eq_point first last hle j.castSucc hf (j.castSucc_lt_succ.le.trans hl)
       z.val.val A]
   simp only [stageMetric, Fin.lastCases_castSucc]
@@ -412,7 +413,7 @@ theorem isParabolicallyRmControlledBall_of_incomingFootprint_on_ball
         rw [← hsame]
         exact H.activeStage_time_le v
       rw [hlast v ⟨hvlast, hvt⟩, H.rmNormSq_incomingFootprint_last, hmatch v ⟨hvlast, hvt⟩,
-        Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen] at hb
+        Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen] at hb
       change r ^ 4 * normSq0S (H.stageMetric (H.activeStage v) v)
         (A.point (H.activeStage v) hfv hvl) 4
         (metricRm04At (H.stageMetric (H.activeStage v) v) (A.point (H.activeStage v) hfv hvl)) ≤ 1

@@ -57,7 +57,7 @@ private theorem incoming_extended_riemannNorm_le_of_initial_scalar_bound
     exact hr
   intro t ht
   rcases lt_or_eq_of_le ht.2 with hlt | rfl
-  · rw [L.extendedMetric_before hlt, rmNormSq_restrictOpen]
+  · rw [L.extendedMetric_before hlt, FiniteHorn.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto (L.tendsto_riemannNorm x)
@@ -162,7 +162,7 @@ theorem riemannNorm_backwardSurvivorTerminal_le_of_scalar_bound_at_time
       have hji : j.val ≤ i.val := hl
       have hne : j.val ≠ i.val := fun h => he (Fin.ext h)
       omega
-    rw [hslabs j hf hjnext t htj, rmNormSq_restrictOpen,
+    rw [hslabs j hf hjnext t htj, FiniteHorn.rmNormSq_restrictOpen,
       backwardSurvivorSlabMetric, normSq0S_metricRm04At_localPullMetric]
     apply A.extended_riemannNorm_le_of_earlier_scalar_bound_at_time hq hqQ ha₀
       j₀ j hfirst hj hl hboundA hτ hscalarA
@@ -543,7 +543,7 @@ theorem riemannNorm_backwardSurvivorIncoming_le_of_initial_scalar_bound
     have htj : t ∈ Icc (H.time j.castSucc) (H.time j.succ) :=
       ⟨H.activeStage_time_le tH,
         (H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le⟩
-    rw [hslabs j hf hl t htj, rmNormSq_restrictOpen,
+    rw [hslabs j hf hl t htj, FiniteHorn.rmNormSq_restrictOpen,
       backwardSurvivorSlabMetric, normSq0S_metricRm04At_localPullMetric]
     apply A.extended_riemannNorm_le_of_initial_scalar_bound hq hqQ ha₀ hboundA hscalarA
       j hf hl (H.backwardSurvivorTerminalMap first last hle j hf hl z.val)
@@ -865,7 +865,7 @@ theorem riemannNorm_backwardSurvivorIncoming_le_of_scalar_bound_at_time
   by_cases hlasttime : H.time last ≤ t
   · rw [hlast t ⟨hlasttime,ht.2⟩,backwardSurvivorIncomingMetric,normSq0S_metricRm04At_localPullMetric]
     rcases lt_or_eq_of_le ht.2 with hlt | rfl
-    · rw [L.extendedMetric_before hlt,rmNormSq_restrictOpen]
+    · rw [L.extendedMetric_before hlt,FiniteHorn.rmNormSq_restrictOpen]
       exact hlate t ⟨hlasttime,hlt⟩
     · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
       apply le_of_tendsto (L.tendsto_riemannNorm (H.backwardSurvivorIncomingMap first last hle G z))
@@ -884,7 +884,7 @@ theorem riemannNorm_backwardSurvivorIncoming_le_of_scalar_bound_at_time
     have hl : j.succ ≤ last := hk
     have htj : t ∈ Icc (H.time j.castSucc) (H.time j.succ) :=
       ⟨H.activeStage_time_le tH,(H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le⟩
-    rw [hslabs j hf hl t htj,rmNormSq_restrictOpen,
+    rw [hslabs j hf hl t htj,FiniteHorn.rmNormSq_restrictOpen,
       backwardSurvivorSlabMetric,normSq0S_metricRm04At_localPullMetric]
     apply A.extended_riemannNorm_le_of_earlier_scalar_bound_at_time hQ le_rfl ha₀
       j₀ j hfirst (Fin.castSucc_le_castSucc_iff.mp hf₀) (j.castSucc_lt_succ.le.trans hl)

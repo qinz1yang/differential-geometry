@@ -95,7 +95,8 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window_P6
     exact incoming_riemannNorm_le_of_scalar_le_window_P6WA G hPhi hpinch hQ hu hcu x.val
       (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htimeu)
   rcases lt_or_eq_of_le ht.2 with hts | hts
-  · rw [L.extendedMetric_before hts, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+  · rw [L.extendedMetric_before hts,
+      Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hts⟩ hct htime
   · subst t
     rw [L.extendedMetric_terminal]
@@ -193,7 +194,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
     have hb : Real.sqrt (normSq0S (gflow t) z 4 (metricRm04At (gflow t) z)) ≤
         4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
       by_cases hlastt : H.time last ≤ t
-      · rw [hlast t ⟨hlastt, ht.2⟩, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+      · rw [hlast t ⟨hlastt, ht.2⟩, Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
@@ -202,8 +203,8 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
       · obtain ⟨j, hf, hl, htj⟩ :=
           H.exists_old_stage_at_time_window_P6WA first last (hc.trans ht.1) (lt_of_not_ge hlastt)
         rw [hslabs j hf hl t (Ico_subset_Icc_self htj),
-          Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen,
-          Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+          Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen,
+          Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
@@ -214,7 +215,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
             (j.castSucc_lt_succ.le.trans hl) z.val.val A
         have hA := fun j hf hl => hbound j hf hl x.val (hKU x hx) A
         rw [(H.event j).terminal.extendedMetric_before htj.2,
-          Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+          Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
         rw [hy]
         exact A.riemannNorm_le_of_incoming_terminal_scalar_le_window G L hinit x hq hqQ hA
           (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl htj ht.1 htime4

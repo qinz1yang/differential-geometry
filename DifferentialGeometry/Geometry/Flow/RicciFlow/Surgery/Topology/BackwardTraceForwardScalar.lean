@@ -274,7 +274,7 @@ theorem extended_riemannNorm_le_of_earlier_scalar_bound_at_time
   intro t ht hτt
   rcases lt_or_eq_of_le ht.2 with hlt | rfl
   · rw [(H.event k).terminal.extendedMetric_before hlt,
-      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩ hτt
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto ((H.event k).terminal.tendsto_riemannNorm y)
@@ -321,7 +321,7 @@ theorem extended_riemannNorm_le_of_initial_scalar_bound
   intro t ht
   rcases lt_or_eq_of_le ht.2 with hlt | rfl
   · rw [(H.event j).terminal.extendedMetric_before hlt,
-      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
     exact hpast t ⟨ht.1, hlt⟩
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     apply le_of_tendsto ((H.event j).terminal.tendsto_riemannNorm y)

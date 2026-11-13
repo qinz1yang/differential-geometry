@@ -27,13 +27,13 @@ private theorem TerminalLimitMetric.closedSolution_riemannNorm
       ((L.closedSolution ⊤ hcs).base.rm04 t ⟨x, mem_univ x⟩)) =
       Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) := by
   simp only [SolutionFamily.rm04, metricRm04_apply, L.closedSolution_metric]
-  rw [rmNormSq_restrictOpen]
+  rw [FiniteHorn.rmNormSq_restrictOpen]
 
 private theorem TerminalLimitMetric.extendedMetric_riemannNorm_before
     (L : G.TerminalLimitMetric) {t : ℝ} (ht : t < s) (x : G.terminalRegularOpen) :
     Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) =
       G.riemannNorm t x.val := by
-  rw [L.extendedMetric_before ht, rmNormSq_restrictOpen]
+  rw [L.extendedMetric_before ht, FiniteHorn.rmNormSq_restrictOpen]
   rfl
 
 theorem TerminalLimitMetric.tendsto_riemannNorm

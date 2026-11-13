@@ -104,7 +104,7 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
       exact hz
     have h := hRm ⟨z, hzU⟩ hzR
     rw [scaled_endpoint_restrict_CXSP,
-      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+      Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen]
       at h
     exact h
   · change riemannianEDistOf _ p x ≤ ENNReal.ofReal S at hx

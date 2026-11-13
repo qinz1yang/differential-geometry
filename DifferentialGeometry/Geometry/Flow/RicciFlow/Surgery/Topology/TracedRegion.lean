@@ -415,7 +415,8 @@ theorem isTerminalTracedRegion.normSq_le {ρ τ K : ℝ}
   have hb := hRm T ⟨hat, le_rfl⟩ ⟨x, hxU⟩
   change normSq0S (S.base.metric T) ⟨x, hxU⟩ 4 (metricRm04At (S.base.metric T) ⟨x, hxU⟩) ≤
     K ^ 2 at hb
-  rw [hcur T ⟨hat, le_rfl⟩ hT.le, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen] at hb
+  rw [hcur T ⟨hat, le_rfl⟩ hT.le,
+    Perelman.CanonicalNeighborhood.FiniteHorn.rmNormSq_restrictOpen] at hb
   exact hb
 
 end RetainedCoreHistory
