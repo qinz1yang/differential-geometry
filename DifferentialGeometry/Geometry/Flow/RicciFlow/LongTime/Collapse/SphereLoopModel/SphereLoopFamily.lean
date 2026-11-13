@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopSlimCentre
+
 @[expose] public section
 
 set_option autoImplicit false

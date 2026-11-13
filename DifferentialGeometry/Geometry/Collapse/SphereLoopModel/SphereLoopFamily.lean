@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopC
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopRank
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopSlimCentre
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusEmptyFamilies
+
 @[expose] public section
 
 set_option autoImplicit false

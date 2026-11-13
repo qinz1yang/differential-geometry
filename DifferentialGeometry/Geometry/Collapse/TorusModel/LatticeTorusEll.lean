@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleCentres
+
 @[expose] public section
 
 set_option autoImplicit false

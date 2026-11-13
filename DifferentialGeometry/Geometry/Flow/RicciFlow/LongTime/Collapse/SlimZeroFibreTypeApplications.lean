@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreType
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeApplications
+
 @[expose] public section
 
 set_option autoImplicit false

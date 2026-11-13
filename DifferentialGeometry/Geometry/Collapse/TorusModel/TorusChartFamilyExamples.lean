@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamilyExamples
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamily
+
 @[expose] public section
 
 set_option autoImplicit false

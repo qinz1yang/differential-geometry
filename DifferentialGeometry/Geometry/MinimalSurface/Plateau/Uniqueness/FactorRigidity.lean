@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyBoundaryArc
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphism
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuation
+
 @[expose] public section
 
 set_option autoImplicit false

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparison
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonApplications
+
 @[expose] public section
 
 set_option autoImplicit false

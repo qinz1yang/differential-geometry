@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularWindow
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusClosedModel
+
 @[expose] public section
 
 set_option autoImplicit false

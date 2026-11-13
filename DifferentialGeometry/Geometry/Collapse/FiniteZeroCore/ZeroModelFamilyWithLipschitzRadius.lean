@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverWithUniformScaleThresholds
+
 @[expose] public section
 
 set_option autoImplicit false

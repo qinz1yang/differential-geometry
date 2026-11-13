@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedPhysicalMapWindow
+
 @[expose] public section
 
 set_option autoImplicit false

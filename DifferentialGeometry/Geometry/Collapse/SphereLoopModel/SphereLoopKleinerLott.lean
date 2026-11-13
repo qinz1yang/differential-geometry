@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.ToIntervalMod
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopRechart
+
 @[expose] public section
 
 set_option autoImplicit false

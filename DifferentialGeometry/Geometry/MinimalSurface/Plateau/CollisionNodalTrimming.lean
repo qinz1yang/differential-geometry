@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeed
+
 @[expose] public section
 
 set_option autoImplicit false

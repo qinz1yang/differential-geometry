@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverWithUniformScaleThresholds
+
 @[expose] public section
 
 set_option autoImplicit false

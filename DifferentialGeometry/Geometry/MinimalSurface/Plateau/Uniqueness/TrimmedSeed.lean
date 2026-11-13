@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.F
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskSplice
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniqueness
+
 @[expose] public section
 
 set_option autoImplicit false

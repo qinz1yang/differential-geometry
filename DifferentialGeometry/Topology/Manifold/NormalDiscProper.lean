@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.NormalDiscProjectionProper
+
 @[expose] public section
 
 set_option autoImplicit false

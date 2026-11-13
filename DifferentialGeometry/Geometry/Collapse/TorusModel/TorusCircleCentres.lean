@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusPlaneChart
+
 @[expose] public section
 
 set_option autoImplicit false
