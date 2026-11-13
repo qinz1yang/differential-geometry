@@ -15,7 +15,7 @@ noncomputable section
 open Set Function Filter Metric
 open scoped ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -227,4 +227,4 @@ theorem exists_graph_jet_bound [FiniteDimensional ℝ F]
   dsimp [C]
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

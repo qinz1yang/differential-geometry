@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 open Set Filter MeasureTheory
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.Calculus
 
 def UpperRightDiniLE (f : ℝ → ℝ) (x d : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ y in 𝓝[>] x, slope f x y ≤ d + ε
@@ -286,11 +286,11 @@ theorem upperRightDiniLE_add
 
 end
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Analysis.Calculus
 
 theorem upperRightDiniLE_of_sub_le_integral {f G : ℝ → ℝ} {t : ℝ}
     (hG : ContinuousWithinAt G (Ici t) t)
@@ -358,7 +358,7 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Analysis.Calculus
 
 theorem upperRightDiniLE_const_iff {A x d : ℝ} :
     UpperRightDiniLE (fun _ : ℝ => A) x d ↔ 0 ≤ d := by
@@ -419,7 +419,7 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Analysis.Calculus
 
 theorem upperRightDiniLE_of_incrementBound {V W : ℝ → ℝ} {t m c : ℝ} (hc : 0 < c) (ht0 : 0 ≤ t)
     (hVW : V =ᶠ[𝓝[>] t] W) (hVt : V t = W t) (hWt : 0 ≤ W t)
@@ -478,7 +478,7 @@ end DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Analysis.Calculus
 
 private theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
     (hx : x ∈ Icc a b) (hxb : x < b) {ε : ℝ} (hε : 0 < ε) :

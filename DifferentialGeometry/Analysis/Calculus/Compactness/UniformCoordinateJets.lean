@@ -32,7 +32,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Calculus
 
 open Filter Set Topology
 open DifferentialGeometry.CheegerGromovCompactness
@@ -157,6 +157,6 @@ theorem uniform_spatial_jets_on_compact_time_of_local_bounds
       _ = ε := by ring
   exact (not_lt_of_ge hclose.le) (hbad (σ n))
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Calculus
 
 end

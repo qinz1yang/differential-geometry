@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Filter
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem tendsto_sub_depth {s Q : ℕ → ℝ} {B : ℝ} (hQ : ∀ n, 0 < Q n)
     (hs : Tendsto s atTop atTop) (hsQ : Tendsto (fun n => s n * Q n) atTop atTop) :
@@ -40,4 +40,4 @@ theorem eventually_window_records {s Q : ℕ → ℝ} {B T : ℝ}
     ∀ᶠ n in atTop, ∀ τ : ℝ, s n - B / Q n ≤ τ → R τ :=
   (eventually_window_events_late hQ hs hsQ T).mono fun _ h τ hτ => hrec τ (h τ hτ)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Analysis.Calculus

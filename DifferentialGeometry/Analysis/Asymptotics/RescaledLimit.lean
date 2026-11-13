@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open Filter Topology
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Asymptotics
 
 theorem false_of_hamiltonIvey_lower_bound_for_all_ages
     (scalar q : Real)
@@ -81,4 +81,4 @@ theorem nonnegative_of_hamilton_ivey_rescaled_limit
   intro ε hε
   exact hleast (Iio_mem_nhds (lt_add_of_pos_right _ hε))
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Asymptotics

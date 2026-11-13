@@ -10,9 +10,10 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Analysis.Calculus
 
 private theorem coefficient_tendsto :
     Tendsto terminalGermCoefficient (𝓝[>] 0)
@@ -95,4 +96,4 @@ theorem tendsto_deriv_deriv_terminalAngleDeficit_div_exp :
   rw [hg]
   field_simp
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Analysis.Calculus

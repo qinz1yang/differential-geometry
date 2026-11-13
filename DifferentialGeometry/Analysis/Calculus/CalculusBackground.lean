@@ -22,7 +22,7 @@ noncomputable section
 open Set Filter MeasureTheory Topology
 open scoped Topology Convolution NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Analysis.Calculus
 
 section DerivativeConvolution
 
@@ -325,4 +325,4 @@ theorem biLipschitz_integral_image
       filter_upwards [ae_imp_of_ae_restrict hdet] with x hx hxs
       rw [← hx hxs, ← hfg hxs]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Analysis.Calculus

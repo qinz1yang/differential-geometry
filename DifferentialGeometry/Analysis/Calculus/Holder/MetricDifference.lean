@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff NNReal ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Calculus
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.CheegerGromovCompactness
@@ -64,7 +64,8 @@ theorem metricDifference_c2_holder_half_uniform_bound
                 α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx)) := by
   classical
   obtain ⟨Cjet, hCjet, hjet⟩ :=
-    metricDifference_chart_derivative_uniform_bound (I := I) (M := M) gBase gSeq B hbdd
+    DifferentialGeometry.RicciFlow.metricDifference_chart_derivative_uniform_bound
+      (I := I) (M := M) gBase gSeq B hbdd
   let Cα : ℝ≥0 := max (2 * ⟨Cjet, hCjet⟩) ⟨Cjet, hCjet⟩
   refine ⟨Cjet, hCjet, Cα, ?_⟩
   intro α k Jdx
@@ -94,4 +95,4 @@ theorem metricDifference_c2_holder_half_uniform_bound
     simpa only [u] using hjet α k Jdx j (hj.trans (by omega)) y
   · simpa only [Cα, u] using hholder
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Calculus

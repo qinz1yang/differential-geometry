@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.Exponential
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem exp_neg_le {a L : ℝ} (ha : 0 < a) (hL : a⁻¹ / 2 ≤ L) :
     Real.exp (-L / 2) ≤ 4 * a := by
@@ -36,4 +36,4 @@ theorem small_size {Dm : ℝ} (hDm : 0 ≤ Dm) {w : ℝ} (hw : 0 < w) :
     mul_le_mul hs (mul_le_mul_of_nonneg_right hE hDm) (by positivity) (by norm_num)
   nlinarith [mul_nonneg ha.le hDm]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

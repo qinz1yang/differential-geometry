@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Calculus
 
 open Filter MeasureTheory Set
 open scoped _root_.Topology Interval
@@ -107,7 +107,7 @@ theorem short_diagonal_average_tendsto
   apply (div_le_iff₀ hh.1).2
   simpa only [sub_sub_cancel, abs_of_pos hh.1] using hbound
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis
 

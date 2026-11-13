@@ -11,8 +11,9 @@ set_option autoImplicit false
 open Set
 open scoped ContDiff
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -107,4 +108,4 @@ theorem fderiv_chartPair_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
   rw [chartODE_apply_snd]
   exact secondDeriv_eq hP hΨ2 hsym hA a b
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Geodesic

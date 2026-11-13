@@ -8,8 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology
+open DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Asymptotics
 
 theorem dyadicIndex_mono {T : ℝ} (hT : 0 < T) {s t : ℝ} (hs : T ≤ s) (hst : s ≤ t) :
     dyadicIndex T s ≤ dyadicIndex T t :=
@@ -66,4 +67,4 @@ theorem exists_diagonal_alpha {T : ℝ} (hT : 0 < T) (P : ℕ → ℕ → Prop)
     refine ⟨M (dyadicIndex T t), h1, ?_, hJ _ _ ((hJJ _).trans (hMspec _ h1))⟩
     simp only [α, max_eq_right h1]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Asymptotics

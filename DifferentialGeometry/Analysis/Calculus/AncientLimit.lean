@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem hamilton_finite_origin_matrix_limit
     {q c t : Real} (ht : 0 < t)
@@ -271,4 +271,4 @@ theorem hamilton_ancient_backward_time_trace_of_forward
     0 ≤ -(-timeDeriv) - 2 * (-gradientPair) + 2 * ricciPair := by
   linarith
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Calculus

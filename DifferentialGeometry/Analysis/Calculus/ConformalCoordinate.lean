@@ -13,8 +13,9 @@ public import DifferentialGeometry.Analysis.Calculus.InverseAntiderivative
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory Filter
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Coordinates
 
 def conformalCoordinate (r : ℝ) : ℝ :=
   Real.sqrt 2 * ∫ t in transitionEnd..r, (warpingFunction t)⁻¹
@@ -275,4 +276,4 @@ theorem deriv_conformalRadius (z : ℝ) :
     deriv conformalRadius z = warpingFunction (conformalRadius z) / Real.sqrt 2 :=
   (hasDerivAt_conformalRadius z).deriv
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Coordinates

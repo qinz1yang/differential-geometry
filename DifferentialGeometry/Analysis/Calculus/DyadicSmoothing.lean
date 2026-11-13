@@ -8,9 +8,10 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {M N : Type*}
 
@@ -90,4 +91,4 @@ theorem contMDiffOn_exhaustionSmoothing {T : ℝ} (hT : 0 < T)
     exact isOpen_Ioi.prod (U n).isOpen
 
 end Smooth
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

@@ -9,9 +9,10 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology DifferentialGeometry
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -177,4 +178,4 @@ theorem energy_eq_of_eventuallyEq (g : SmoothRiemannianMetric J N)
   exact congrArg₂ (fun (y : N) (w : W) => g.inner y w w) heq.eq_of_nhds hv
 
 end Metric
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

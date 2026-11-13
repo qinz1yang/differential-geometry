@@ -12,7 +12,7 @@ open Set
 open scoped ContDiff
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -127,4 +127,4 @@ theorem secondDeriv_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[�
     fderiv ℝ (fderiv ℝ Ψ) y a b) (fun c => by simp [key c])
   exact (sub_eq_zero.1 h).symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Connection

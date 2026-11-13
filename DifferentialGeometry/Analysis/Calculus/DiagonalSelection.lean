@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Filter
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem exists_diag_pick {Bad : ℕ → ℕ → Prop} {E Fd : ℕ → ℝ → ℕ → Prop}
     (hB : ∀ m, ∃ᶠ k in atTop, Bad m k) (hE : ∀ m (T : ℝ), 0 < T → ∀ᶠ k in atTop, E m T k)
@@ -38,4 +38,4 @@ theorem tendsto_of_diag {L : ℕ → ℕ → ℝ} {κ : ℕ → ℕ}
   refine tendsto_atTop_mono hdiag ?_
   exact tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

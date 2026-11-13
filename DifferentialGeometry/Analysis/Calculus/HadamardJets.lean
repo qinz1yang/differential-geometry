@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 section HadamardJets
 
@@ -222,4 +222,4 @@ theorem hadamard_jets (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
 
 end HadamardJets
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

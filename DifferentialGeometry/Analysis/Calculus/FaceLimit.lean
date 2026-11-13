@@ -10,11 +10,11 @@ public import DifferentialGeometry.Topology.Order.MonotoneEndpoint
 noncomputable section
 open Set MeasureTheory Filter
 open scoped Topology
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem antitoneOn_Ioo_le_endpoints {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
     (hf : ContinuousOn f (Icc a b)) (ha : AntitoneOn f (Ioo a b)) :
     f b ≤ f a :=
   DifferentialGeometry.Topology.antitoneOn_Ioo_le_right hab hf ha
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Analysis.Calculus
