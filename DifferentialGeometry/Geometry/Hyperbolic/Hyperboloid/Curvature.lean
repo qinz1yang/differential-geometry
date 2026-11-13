@@ -163,13 +163,13 @@ theorem metricRm04StandardAt_riemannianMetric (x : Hyperboloid E)
     Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const]
   change riemannianMetric.inner x W
     (Geometry.Curvature.connectionRiemannCurvatureField metricConnection
-      (Geometry.Connection.tangentConstAt x X) (Geometry.Connection.tangentConstAt x Y)
-      (Geometry.Connection.tangentConstAt x Z) x) = _
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Y))
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Z)) x) = _
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
   have hvec (V : TangentSpace 𝓘(ℝ, E) x) : spaceVectorField (e V) x = V :=
     e.symm_apply_apply V
   have hconst (V : TangentSpace 𝓘(ℝ, E) x) :
-      Geometry.Connection.tangentConstAt x V = spaceVectorField (e V) := by
+      DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x V) = spaceVectorField (e V) := by
     have h := tangentConstAt_spaceVectorField x (e V)
     rw [hvec] at h
     exact h

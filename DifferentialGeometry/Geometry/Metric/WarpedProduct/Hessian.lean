@@ -214,7 +214,7 @@ private theorem koszul_axis (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ)
       rfl
     rw [hb, hz] at hm
     simpa only [mul_zero, add_zero] using hm
-  unfold koszulScalar directionalDerivAlong
+  unfold koszulScalar
   rw [hfirst, hsecond, hthird, hlast₁, hlast₂, hlast₃]
   simp only [mvfderiv_const, zero_apply, zero_add, sub_zero, add_zero]
   change mvfderiv (I.prod 𝓘(ℝ))

@@ -166,14 +166,10 @@ theorem directionalDeriv_restrictOpen_inner
     (U : TopologicalSpace.Opens M) [T2Space U]
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : U) :
-    directionalDerivAlong (I := I)
-        (restrictOpenTangentField (I := I) U (fun y : M => X y))
-        (fun y : U => (g.restrictOpen (I := I) U).inner y
+    mvfderiv (I := I) ((fun y : U => (g.restrictOpen (I := I) U).inner y
           (restrictOpenTangentField (I := I) U (fun z : M => Y z) y)
-          (restrictOpenTangentField (I := I) U (fun z : M => Z z) y)) x =
-      directionalDerivAlong (I := I)
-        (fun y : M => X y)
-        (fun y : M => g.inner y (Y y) (Z y)) (x : M) := by
+          (restrictOpenTangentField (I := I) U (fun z : M => Z z) y))) (x) (((restrictOpenTangentField (I := I) U (fun y : M => X y))) (x)) =
+      mvfderiv (I := I) ((fun y : M => g.inner y (Y y) (Z y))) ((x : M)) (((fun y : M => X y)) ((x : M))) := by
   have hf :
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => g.inner y (Y y) (Z y)) (x : M) :=
@@ -189,8 +185,7 @@ theorem directionalDeriv_restrictOpen_inner
     funext y
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       restrictOpenTangentField_apply, restrictOpenTangentField_apply]
-  unfold directionalDerivAlong
-  rw [restrictOpenTangentField_apply, hfun]
+  rw [hfun, restrictOpenTangentField_apply]
   exact mvfderiv_restrictOpen (I := I) U
     (fun y : M => g.inner y (Y y) (Z y)) x (X (x : M)) hf
 

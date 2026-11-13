@@ -73,7 +73,7 @@ private theorem koszulScalar_warpedProduct
     (contMDiff_metric_inner g A B).mdifferentiable (by simp) p.1
   have hn (A B : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) :=
     (contMDiff_metric_inner h A B).mdifferentiable (by simp) p.2
-  simp only [koszulScalar, directionalDerivAlong]
+  simp only [koszulScalar]
   simp only [SmoothRiemannianMetric.warpedProduct_inner]
   simp only [mlieBracket_productVectorField, productVectorField_apply]
   linear_combination (norm := ring!)

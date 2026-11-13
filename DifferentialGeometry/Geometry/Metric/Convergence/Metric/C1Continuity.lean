@@ -452,7 +452,7 @@ private theorem metric1_pair_cont
       christoffelSymbolInFrame
           (leviCivitaConnection (I := I) (g_fam p.1.1))
           frame hframe1 p.2 a b c = gamma p a b c := by
-    simpa [gamma, db, frame, Gm, mb, basis, directionalDerivAlong] using
+    simpa [gamma, db, frame, Gm, mb, basis] using
       coordinateFrame_christoffel_formula_point_of_isLeviCivita
         (I := I) (g := g_fam p.1.1)
         (leviCivitaConnection_isLeviCivita (I := I) (g_fam p.1.1))

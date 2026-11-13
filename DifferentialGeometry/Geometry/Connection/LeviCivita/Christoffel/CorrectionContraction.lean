@@ -102,11 +102,10 @@ theorem const_cov_eq_contr
       extChartAt_source, chartAt_self_eq]
     exact Set.mem_univ z
   have hfield :
-      tangentConstAt (I := 𝓘(Real, E)) z
-          ((tangentSpaceModelContinuousLinearEquiv
-            (I := 𝓘(Real, E)) z).symm w) = W := by
+      DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm w)) = W := by
     funext p
-    unfold tangentConstAt TensorLieDeriv.tangentConstInChart
+    unfold TensorLieDeriv.tangentConstInChart
     rw [TangentBundle.symmL_trivializationAt_eq_core
       (I := 𝓘(Real, E)) (b₀ := z) (b := p) (by
         rw [chartAt_self_eq]
@@ -131,7 +130,7 @@ theorem const_cov_eq_contr
         (I := 𝓘(Real, E)) z).symm v)) = _
   rw [← hfield]
   rw [leviCivitaConnection_chart_apply (I := 𝓘(Real, E)) g a hzgood
-    (mdifferentiableAt_tangentConstAt_self (I := 𝓘(Real, E)) z
+    (DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := 𝓘(Real, E)) z
       ((tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(Real, E)) z).symm w))
     ((tangentSpaceModelContinuousLinearEquiv

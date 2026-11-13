@@ -52,11 +52,10 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaComp
 private theorem directionalDeriv_const_mul_ne
     (X : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M)
     {c : Real} (hc : c ≠ 0) :
-    directionalDerivAlong (I := I) X (fun y : M => c * f y) x =
-      c * directionalDerivAlong (I := I) X f x := by
-  change directionalDerivAlong (I := I) X (c • f) x =
-    c * directionalDerivAlong (I := I) X f x
-  unfold directionalDerivAlong
+    mvfderiv (I := I) ((fun y : M => c * f y)) (x) ((X) (x)) =
+      c * mvfderiv (I := I) (f) (x) ((X) (x)) := by
+  change mvfderiv (I := I) ((c • f)) (x) ((X) (x)) =
+    c * mvfderiv (I := I) (f) (x) ((X) (x))
   rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv I (c • f) x (X x),
     DifferentialGeometry.mvfderiv_real_eq_mfderiv I f x (X x)]
   rw [mfderiv_const_smul_ne (I := I) (f := f) (x := x) hc]
@@ -70,24 +69,18 @@ private theorem koszulScalar_scaleMetric
       c * koszulScalar (I := I) g X Y Z x := by
   have hcne : c ≠ 0 := ne_of_gt hc
   have hYZ :
-      directionalDerivAlong (I := I) X
-          (fun y : M => c * g.inner y (Y y) (Z y)) x =
-        c * directionalDerivAlong (I := I) X
-          (fun y : M => g.inner y (Y y) (Z y)) x :=
+      mvfderiv (I := I) ((fun y : M => c * g.inner y (Y y) (Z y))) (x) ((X) (x)) =
+        c * mvfderiv (I := I) ((fun y : M => g.inner y (Y y) (Z y))) (x) ((X) (x)) :=
     directionalDeriv_const_mul_ne (I := I) X
       (fun y : M => g.inner y (Y y) (Z y)) x hcne
   have hZX :
-      directionalDerivAlong (I := I) Y
-          (fun y : M => c * g.inner y (Z y) (X y)) x =
-        c * directionalDerivAlong (I := I) Y
-          (fun y : M => g.inner y (Z y) (X y)) x :=
+      mvfderiv (I := I) ((fun y : M => c * g.inner y (Z y) (X y))) (x) ((Y) (x)) =
+        c * mvfderiv (I := I) ((fun y : M => g.inner y (Z y) (X y))) (x) ((Y) (x)) :=
     directionalDeriv_const_mul_ne (I := I) Y
       (fun y : M => g.inner y (Z y) (X y)) x hcne
   have hXY :
-      directionalDerivAlong (I := I) Z
-          (fun y : M => c * g.inner y (X y) (Y y)) x =
-        c * directionalDerivAlong (I := I) Z
-          (fun y : M => g.inner y (X y) (Y y)) x :=
+      mvfderiv (I := I) ((fun y : M => c * g.inner y (X y) (Y y))) (x) ((Z) (x)) =
+        c * mvfderiv (I := I) ((fun y : M => g.inner y (X y) (Y y))) (x) ((Z) (x)) :=
     directionalDeriv_const_mul_ne (I := I) Z
       (fun y : M => g.inner y (X y) (Y y)) x hcne
   unfold koszulScalar
@@ -134,12 +127,12 @@ theorem lcConn_scaleMetric_apply
   apply metricFlatLinear_injective g x
   ext w
   simp only [metricFlatLinear_apply]
-  let X := tangentConstAt (I := I) x v
-  have hX := mdifferentiableAt_tangentConstAt_self (I := I) x v
+  let X := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
+  have hX := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x v
   have hleft := leviCivitaConnection_inner_eq_koszulScalar_tangent
     (scaleMetric c hc g) X Y x hX hY w
   have hright := leviCivitaConnection_inner_eq_koszulScalar_tangent g X Y x hX hY w
-  simp only [X, tangentConstAt_self, scaleMetric_inner,
+  simp only [X, TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt, scaleMetric_inner,
     koszulScalar_scaleMetric] at hleft hright
   apply mul_left_cancel₀ (ne_of_gt hc)
   rw [hleft, hright]

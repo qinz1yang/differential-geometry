@@ -94,7 +94,7 @@ theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)
         - g₁.inner x (VectorField.mlieBracket I X Z x) (Y x)
         - g₁.inner x (VectorField.mlieBracket I Y Z x) (X x) := by
     have h := leviCivitaConnection_inner_eq_koszulScalar g₁ X Y Z x hX hY hZ
-    unfold koszulScalar directionalDerivAlong at h
+    unfold koszulScalar at h
     rw [show (fun b => g₁.inner b (Z b) (X b)) =
         (fun b => g₁.inner b (X b) (Z b)) by
           funext b; exact g₁.symm b _ _] at h

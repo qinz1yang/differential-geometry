@@ -442,8 +442,8 @@ theorem riemannVector_eq_riemannOp (G : SolutionFamily (I := I) (M := M))
       (leviCivitaConnection (G.metric t)) ∞ :=
     leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (G.metric t)
   change connectionRiemannCurvatureField (G.connection t)
-      (tangentConstAt (I := I) p A) (tangentConstAt (I := I) p V)
-      (tangentConstAt (I := I) p W) p = _
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p A)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V))
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p W)) p = _
   exact connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := I)
     (cov := leviCivitaConnection (G.metric t)) hcov p A V W
 

@@ -27,8 +27,8 @@ namespace DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle
-open scoped Bundle Manifold ContDiff
+open Bundle Filter
+open scoped Bundle Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -37,82 +37,75 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-def tangentConstAt (x : M) (v : TangentSpace I x) (p : M) :
-    TangentSpace I p :=
-  TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
-    ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem tangentConstInChart_eq_extend_of_mem
+    (x : M) (v : TangentSpace I x) {p : M}
+    (hp : p ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
+    TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
+        ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p =
+      (FiberBundle.extend (E := TangentSpace I) E v : (p : M) → TangentSpace I p) p := by
+  unfold FiberBundle.extend
+  rw [TensorLieDeriv.tangentConstInChart_apply,
+    ← Trivialization.symmL_apply (R := Real) (F := E) (E := TangentSpace I)
+      (e := trivializationAt E (TangentSpace I) x) hp]
+  congr 1
+  exact (Trivialization.continuousLinearMapAt_apply_of_mem
+    (R := Real) (F := E) (E := TangentSpace I)
+    (e := trivializationAt E (TangentSpace I) x)
+    (mem_baseSet_trivializationAt E (TangentSpace I) x) v)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem tangentConstAt_apply (x : M) (v : TangentSpace I x) (p : M) :
-    tangentConstAt (I := I) x v p =
-      TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
-        ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := by
-  rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tangentConstAt_self (x : M) (v : TangentSpace I x) :
-    tangentConstAt (I := I) x v x = v := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt
-    (𝕜 := Real) (I := I) x v
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem tangentConstAt_add (x : M) (v w : TangentSpace I x) :
-    (tangentConstAt (I := I) x (v + w) : (p : M) -> TangentSpace I p) =
-      (tangentConstAt (I := I) x v : (p : M) -> TangentSpace I p) +
-        tangentConstAt (I := I) x w := by
-  unfold tangentConstAt
-  rw [map_add]
-  exact TensorLieDeriv.tangentConstInChart_add (𝕜 := Real) (I := I) x _ _
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem tangentConstAt_smul (x : M) (a : Real) (v : TangentSpace I x) :
-    (tangentConstAt (I := I) x (a • v) : (p : M) -> TangentSpace I p) =
-      a • (tangentConstAt (I := I) x v : (p : M) -> TangentSpace I p) := by
-  unfold tangentConstAt
-  rw [map_smul]
-  exact TensorLieDeriv.tangentConstInChart_smul (𝕜 := Real) (I := I) x a _
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem mdifferentiableAt_tangentConstAt_self
+theorem tangentConstInChart_eventuallyEq_extend
     (x : M) (v : TangentSpace I x) :
-    MDiffAt (T% (tangentConstAt (I := I) x v : (p : M) -> TangentSpace I p)) x := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
-    (𝕜 := Real) (I := I) (x₀ := x) (p := x)
-    ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
-    (mem_baseSet_trivializationAt E (TangentSpace I) x)
+    (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
+          ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) :
+        (p : M) → TangentSpace I p) =ᶠ[𝓝 x]
+      (FiberBundle.extend (E := TangentSpace I) E v : (p : M) → TangentSpace I p) := by
+  filter_upwards [(trivializationAt E (TangentSpace I) x).open_baseSet.mem_nhds
+    (mem_baseSet_trivializationAt E (TangentSpace I) x)] with p hp
+  exact tangentConstInChart_eq_extend_of_mem x v hp
 
-def directionalDerivAlong
-    (X : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M) : Real :=
-  mvfderiv (I := I) f x (X x)
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem extend_tangent_add_of_mem
+    (x : M) (v w : TangentSpace I x) {p : M}
+    (hp : p ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
+    (FiberBundle.extend (E := TangentSpace I) E (v + w) : (p : M) → TangentSpace I p) p =
+      (FiberBundle.extend (E := TangentSpace I) E v : (p : M) → TangentSpace I p) p +
+        (FiberBundle.extend (E := TangentSpace I) E w : (p : M) → TangentSpace I p) p := by
+  rw [← tangentConstInChart_eq_extend_of_mem x (v + w) hp,
+    ← tangentConstInChart_eq_extend_of_mem x v hp,
+    ← tangentConstInChart_eq_extend_of_mem x w hp]
+  rw [map_add]
+  exact congrFun (TensorLieDeriv.tangentConstInChart_add (𝕜 := Real) (I := I) x _ _) p
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-@[simp] theorem directionalDerivAlong_add_left
-    (X X' : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M) :
-  directionalDerivAlong (I := I) (X + X') f x =
-      directionalDerivAlong (I := I) X f x +
-        directionalDerivAlong (I := I) X' f x := by
-  unfold directionalDerivAlong
-  rw [Pi.add_apply, map_add]
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem extend_tangent_smul_of_mem
+    (x : M) (a : Real) (v : TangentSpace I x) {p : M}
+    (hp : p ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
+    (FiberBundle.extend (E := TangentSpace I) E (a • v) : (p : M) → TangentSpace I p) p =
+      a • (FiberBundle.extend (E := TangentSpace I) E v : (p : M) → TangentSpace I p) p := by
+  rw [← tangentConstInChart_eq_extend_of_mem x (a • v) hp,
+    ← tangentConstInChart_eq_extend_of_mem x v hp]
+  rw [map_smul]
+  exact congrFun (TensorLieDeriv.tangentConstInChart_smul (𝕜 := Real) (I := I) x a _) p
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-@[simp] theorem directionalDerivAlong_smul_left
-    (a : Real) (X : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M) :
-  directionalDerivAlong (I := I) (a • X) f x =
-      a * directionalDerivAlong (I := I) X f x := by
-  unfold directionalDerivAlong
-  rw [Pi.smul_apply, map_smul]
-  rfl
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem mdifferentiableAt_tangentConstInChart_self
+    (x : M) (v : TangentSpace I x) :
+    MDiffAt (T% (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x
+        ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) :
+      (p : M) → TangentSpace I p)) x := by
+  have h := FiberBundle.mdifferentiableAt_extend (I := I) (F := E) (V := TangentSpace I) v
+  refine h.congr_of_eventuallyEq ?_
+  filter_upwards [tangentConstInChart_eventuallyEq_extend x v] with p hp
+  exact congrArg (fun z => (⟨p, z⟩ : TotalSpace E (TangentSpace I))) hp
 
 def koszulScalar
     (g : SmoothRiemannianMetric I M)
     (X Y Z : (p : M) -> TangentSpace I p) (x : M) : Real :=
-  directionalDerivAlong (I := I) X (fun y : M => g.inner y (Y y) (Z y)) x +
-    directionalDerivAlong (I := I) Y (fun y : M => g.inner y (Z y) (X y)) x -
-    directionalDerivAlong (I := I) Z (fun y : M => g.inner y (X y) (Y y)) x -
+  mvfderiv (I := I) (fun y : M => g.inner y (Y y) (Z y)) x (X x) +
+    mvfderiv (I := I) (fun y : M => g.inner y (Z y) (X y)) x (Y x) -
+    mvfderiv (I := I) (fun y : M => g.inner y (X y) (Y y)) x (Z x) -
     g.inner x (X x) (VectorField.mlieBracket I Y Z x) +
     g.inner x (Y x) (VectorField.mlieBracket I Z X x) +
     g.inner x (Z x) (VectorField.mlieBracket I X Y x)
@@ -123,7 +116,7 @@ theorem koszulScalar_pair_sum
     (X Y Z : (p : M) -> TangentSpace I p) (x : M) :
     (1 / 2 : Real) * koszulScalar (I := I) g X Y Z x +
       (1 / 2 : Real) * koszulScalar (I := I) g X Z Y x =
-        directionalDerivAlong (I := I) X (fun y : M => g.inner y (Y y) (Z y)) x := by
+        mvfderiv (I := I) (fun y : M => g.inner y (Y y) (Z y)) x (X x) := by
   unfold koszulScalar
   rw [show (fun y : M => g.inner y (Z y) (Y y)) =
       (fun y : M => g.inner y (Y y) (Z y)) by

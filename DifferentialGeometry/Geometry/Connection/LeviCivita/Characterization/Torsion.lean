@@ -154,18 +154,15 @@ theorem koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
         (coordinateFrameAt (I := I) x0 i)
         (coordinateFrameAt (I := I) x0 j)
         (coordinateFrameAt (I := I) x0 l) x =
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-        (fun y : M =>
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x0 j y)
-            (coordinateFrameAt (I := I) x0 l y)) x +
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-        (fun y : M =>
+            (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 i)) (x)) +
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x0 i y)
-            (coordinateFrameAt (I := I) x0 l y)) x -
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-        (fun y : M =>
+            (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 j)) (x)) -
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x0 i y)
-            (coordinateFrameAt (I := I) x0 j y)) x := by
+            (coordinateFrameAt (I := I) x0 j y))) (x) (((coordinateFrameAt (I := I) x0 l)) (x)) := by
   unfold koszulScalar
   rw [show
       (fun y : M =>
@@ -189,18 +186,15 @@ private theorem koszulScalar_coordinateFrame_eq_metric_derivs
         (coordinateFrameAt (I := I) x0 i)
         (coordinateFrameAt (I := I) x0 j)
         (coordinateFrameAt (I := I) x0 l) x0 =
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-        (fun y : M =>
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x0 j y)
-            (coordinateFrameAt (I := I) x0 l y)) x0 +
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-        (fun y : M =>
+            (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 i)) (x0)) +
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x0 i y)
-            (coordinateFrameAt (I := I) x0 l y)) x0 -
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-        (fun y : M =>
+            (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 j)) (x0)) -
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x0 i y)
-            (coordinateFrameAt (I := I) x0 j y)) x0 :=
+            (coordinateFrameAt (I := I) x0 j y))) (x0) (((coordinateFrameAt (I := I) x0 l)) (x0)) :=
   koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
     (I := I) g x0 (coordinateFrameAt_mem (I := I) x0) i j l
 
@@ -284,7 +278,7 @@ theorem leviCivitaConnection_coordinateFrame_apply_symm
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 j)
     (coordinateFrameAt_mdifferentiableAt (I := I) x0 i) v
   have hK := koszulScalar_coordinateFrame_symm (I := I) g x0 i j
-    (tangentConstAt (I := I) x0 v)
+    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x0 ((trivializationAt E (TangentSpace I) x0).continuousLinearMapAt Real x0 v))
   simpa [metricFlatLinear_apply] using hleft.trans (hK.trans hright.symm)
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -314,18 +308,15 @@ theorem leviCivitaConnection_coordinate_christoffel_formula
       (1 / 2 : Real) *
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           gInv k l *
-            (directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-                (fun y : M =>
+            (mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 j y)
-                    (coordinateFrameAt (I := I) x0 l y)) x0 +
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 i)) (x0)) +
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 l y)) x0 -
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 j)) (x0)) -
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 j y)) x0) := by
+                    (coordinateFrameAt (I := I) x0 j y))) (x0) (((coordinateFrameAt (I := I) x0 l)) (x0))) := by
   classical
   let frame := coordinateFrameAt (I := I) x0
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x0
@@ -376,18 +367,15 @@ theorem leviCivitaConnection_coordinate_christoffel_formula
     _ = (1 / 2 : Real) *
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           gInv k l *
-            (directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-                (fun y : M =>
+            (mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 j y)
-                    (coordinateFrameAt (I := I) x0 l y)) x0 +
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 i)) (x0)) +
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 l y)) x0 -
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 j)) (x0)) -
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 j y)) x0) := by
+                    (coordinateFrameAt (I := I) x0 j y))) (x0) (((coordinateFrameAt (I := I) x0 l)) (x0))) := by
           congr 1
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [koszulScalar_coordinateFrame_eq_metric_derivs (I := I) g x0 i j l]

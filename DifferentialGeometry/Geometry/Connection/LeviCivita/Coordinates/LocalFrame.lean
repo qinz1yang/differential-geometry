@@ -164,7 +164,7 @@ private theorem koszulScalar_localFrame_contMDiffAt
   have h6 := localMetricBracket_contMDiffAt (I := I) e b g hx k i j
   have hsum := (((h1.add h2).sub h3).sub h4).add h5 |>.add h6
   simp only [localMetricCoeff] at hsum
-  unfold koszulScalar directionalDerivAlong
+  unfold koszulScalar
   refine hsum.congr_of_eventuallyEq ?_
   exact Filter.Eventually.of_forall fun _ => rfl
 

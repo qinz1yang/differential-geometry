@@ -252,7 +252,7 @@ theorem inner_leviCivitaConnection_eq_koszul_of_commuting {E H M : Type*} [Norme
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have h := leviCivitaConnection_inner_eq_koszulScalar G X Y Z x hX hY hZ
   rw [h]
-  simp only [koszulScalar, directionalDerivAlong, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
+  simp only [koszulScalar, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
 
 theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)

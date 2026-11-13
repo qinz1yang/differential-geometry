@@ -157,7 +157,7 @@ private theorem koszulScalar_warped_real
       koszulScalar g X Y Z p.1 +
         2 * f p.1 * (mvfderiv I f p.1 (X p.1) * b * c +
           mvfderiv I f p.1 (Y p.1) * a * c - mvfderiv I f p.1 (Z p.1) * a * b) := by
-  simp only [koszulScalar, directionalDerivAlong]
+  simp only [koszulScalar]
   rw [warped_inner_deriv, warped_inner_deriv, warped_inner_deriv]
   simp only [mlieBracket_realProductField, realProductField_apply,
     warped_real_inner, mul_zero, zero_mul, add_zero]

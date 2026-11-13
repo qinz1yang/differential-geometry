@@ -84,14 +84,13 @@ private theorem metric_spaceVectorField (x : Hyperboloid E) (v w : E) :
   rfl
 
 private theorem directional_spatialInner (x : Hyperboloid E) (u v w : E) :
-    Geometry.Connection.directionalDerivAlong (spaceVectorField u)
-      (fun y : Hyperboloid E => riemannianMetric.inner y (spaceVectorField v y) (spaceVectorField w y)) x =
+    mvfderiv (I := 𝓘(ℝ, E)) ((fun y : Hyperboloid E => riemannianMetric.inner y (spaceVectorField v y) (spaceVectorField w y))) (x) (((spaceVectorField u)) (x)) =
         fderiv ℝ (fun y : E => spatialInner y v w) x.space u := by
   have heq : (fun y : Hyperboloid E =>
       riemannianMetric.inner y (spaceVectorField v y) (spaceVectorField w y)) =
       fun y : Hyperboloid E => spatialInner (spaceDiffeomorph y) v w :=
     funext fun y => metric_spaceVectorField y v w
-  rw [heq, Geometry.Connection.directionalDerivAlong]
+  rw [heq]
   rw [mvfderiv_comp_diffeomorph (fun y : E => spatialInner y v w) spaceDiffeomorph x
     (spaceVectorField u x) ((differentiable_spatialInner v w x.space).mdifferentiableAt)]
   rw [mvfderiv_model_apply_eq_fderiv, mfderiv_spaceDiffeomorph]
@@ -173,7 +172,7 @@ theorem leviCivita_tangentConstAt (x : Hyperboloid E) (v w : TangentSpace 𝓘(�
     NormedSpace.fromTangentSpace (𝕜 := ℝ) x.space
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) spaceDiffeomorph x
         (Geometry.Connection.leviCivitaConnection riemannianMetric
-          (Geometry.Connection.tangentConstAt x w) x v)) =
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x w)) x v)) =
       -(riemannianMetric.inner x v w) • x.space := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
   have hv : spaceVectorField (e v) x = v := e.symm_apply_apply v

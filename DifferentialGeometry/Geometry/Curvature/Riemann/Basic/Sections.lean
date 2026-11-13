@@ -32,7 +32,7 @@ omit [CompleteSpace E] in
 theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
     [T2Space M] (x : M) (v : TangentSpace I x) :
     ∃ V : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
-      (fun p : M => V p) =ᶠ[𝓝 x] tangentConstAt (I := I) x v ∧ V x = v := by
+      (fun p : M => V p) =ᶠ[𝓝 x] DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) ∧ V x = v := by
   classical
   let e := trivializationAt E (TangentSpace I) x
   let b := Module.finBasis Real E
@@ -43,11 +43,11 @@ theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
   obtain ⟨s', hs'⟩ := hframe.exists_contMDiffSection_eqOn_nhd e.open_baseSet he
   let V : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
     ∑ i, (b.repr vModel i) • s' i
-  have hV : (fun p : M => V p) =ᶠ[𝓝 x] tangentConstAt (I := I) x v := by
+  have hV : (fun p : M => V p) =ᶠ[𝓝 x] DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) := by
     filter_upwards [hs', e.open_baseSet.mem_nhds he] with p hs'p hp
     have hbasis :
         (∑ i, (b.repr vModel i) • e.localFrame b i p) =
-          tangentConstAt (I := I) x v p := by
+          DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := by
       have hx_source : p ∈ (chartAt H x).source := by
         simpa [e, TangentBundle.trivializationAt_baseSet] using hp
       have hframe_apply (i) :
@@ -61,7 +61,7 @@ theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
         _ = e.symmL Real p (∑ i, (b.repr vModel i) • b i) := by
               rw [map_sum]
               simp
-        _ = tangentConstAt (I := I) x v p := by
+        _ = DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := by
               rw [b.sum_repr]
               rfl
     calc
@@ -71,9 +71,9 @@ theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
         apply Finset.sum_congr rfl
         intro i hi
         rw [hs'p i]
-      _ = tangentConstAt (I := I) x v p := hbasis
+      _ = DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := hbasis
   refine ⟨V, hV, ?_⟩
-  exact hV.self_of_nhds.trans (tangentConstAt_self (I := I) x v)
+  exact hV.self_of_nhds.trans (TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt (I := I) x v)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
@@ -82,18 +82,18 @@ theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
     {x : M} (X Y Z : TangentSpace I x)
     (Xs Ys Zs :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (hX : (fun p : M => Xs p) =ᶠ[𝓝 x] tangentConstAt (I := I) x X)
-    (hY : (fun p : M => Ys p) =ᶠ[𝓝 x] tangentConstAt (I := I) x Y)
-    (hZ : (fun p : M => Zs p) =ᶠ[𝓝 x] tangentConstAt (I := I) x Z) :
+    (hX : (fun p : M => Xs p) =ᶠ[𝓝 x] DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+    (hY : (fun p : M => Ys p) =ᶠ[𝓝 x] DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+    (hZ : (fun p : M => Zs p) =ᶠ[𝓝 x] DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) :
     connectionRiemannCurvatureField cov
-        (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
-        (tangentConstAt (I := I) x Z) x =
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x =
       connectionRiemannCurvatureField cov
         (fun p : M => Xs p) (fun p : M => Ys p) (fun p : M => Zs p) x := by
   classical
-  let Xc : (p : M) → TangentSpace I p := tangentConstAt (I := I) x X
-  let Yc : (p : M) → TangentSpace I p := tangentConstAt (I := I) x Y
-  let Zc : (p : M) → TangentSpace I p := tangentConstAt (I := I) x Z
+  let Xc : (p : M) → TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)
+  let Yc : (p : M) → TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y)
+  let Zc : (p : M) → TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
   have hX' : Xc =ᶠ[𝓝 x] fun p : M => Xs p := by
     simpa [Xc] using hX.symm
   have hY' : Yc =ᶠ[𝓝 x] fun p : M => Ys p := by
@@ -109,7 +109,7 @@ theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
   have hZ_at :
       cov Zc x = cov (fun p : M => Zs p) x := by
     exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-      (by simpa [Zc] using mdifferentiableAt_tangentConstAt_self (I := I) x Z)
+      (by simpa [Zc] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x Z)
       (Zs.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
       (by simp) hZ'
   let e := trivializationAt E (TangentSpace I) x
@@ -125,7 +125,7 @@ theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
     have hZp : Zc =ᶠ[𝓝 p] fun q : M => Zs q :=
       Filter.eventuallyEq_of_mem (hUopen.mem_nhds hpU) fun q hq => hUsub hq
     have hZc_md : MDiffAt (T% Zc) p := by
-      unfold Zc tangentConstAt
+      unfold Zc
       exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
         (𝕜 := Real) (I := I) (x₀ := x) (p := p)
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
@@ -146,7 +146,7 @@ theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
     have hZp : Zc =ᶠ[𝓝 p] fun q : M => Zs q :=
       Filter.eventuallyEq_of_mem (hUopen.mem_nhds hpU) fun q hq => hUsub hq
     have hZc_md : MDiffAt (T% Zc) p := by
-      unfold Zc tangentConstAt
+      unfold Zc
       exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
         (𝕜 := Real) (I := I) (x₀ := x) (p := p)
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
@@ -175,9 +175,9 @@ theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
           cov_tangentConst_apply_mdiffAt_self (I := I) cov hcov x Z X)
       (cov_smooth_apply_mdiffAt (I := I) cov hcov Xs Zs x)
       (by simp) hinnerX
-  have hXval : tangentConstAt (I := I) x X x = Xs x := by
+  have hXval : DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X) x = Xs x := by
     simpa [Xc] using hXx
-  have hYval : tangentConstAt (I := I) x Y x = Ys x := by
+  have hYval : DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y) x = Ys x := by
     simpa [Yc] using hYx
   simp only [DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField]
   rw [hcovZY, hcovZX, hZ_at, hbr]
@@ -203,8 +203,8 @@ theorem riemannCurvatureAt_apply_smooth
     exists_contMDiffSection_eventuallyEq_tangentConstAt (I := I) x (Z x)
   have hraw :
       connectionRiemannCurvatureField cov
-          (tangentConstAt (I := I) x (X x)) (tangentConstAt (I := I) x (Y x))
-          (tangentConstAt (I := I) x (Z x)) x =
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (X x))) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (Y x)))
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (Z x))) x =
         connectionRiemannCurvatureField cov
           (fun p : M => Xc p) (fun p : M => Yc p) (fun p : M => Zc p) x :=
     connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
@@ -396,8 +396,8 @@ theorem rm13Section_apply_const
     rm13Section (I := I) (M := M) cov hcov x α (vec3 X Y Z) =
       cotangentToDual α
         (connectionRiemannCurvatureField cov
-          (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x Z) x) := by
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
   rw [rm13Section_apply, riemannCurvatureAt_apply_const]
 
 theorem rm13Section_apply_smooth
@@ -539,8 +539,8 @@ theorem rm04Section_apply_const
     rm04Section (I := I) (M := M) g cov hcov x (vec4 X Y Z W) =
       g.inner x W
         (connectionRiemannCurvatureField cov
-          (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x Z) x) := by
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := by
   rw [rm04Section_apply, riemannCurvature04At_apply_const]
 
 theorem rm04Section_apply_smooth

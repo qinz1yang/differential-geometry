@@ -45,7 +45,7 @@ private theorem leviCivita_realConst (a r v : ℝ) :
     (euclideanMetric (E := ℝ)) (realConst v) (realConst a) (realConst 1) r
     (realConst v).mdifferentiableAt (realConst a).mdifferentiableAt
     (realConst 1).mdifferentiableAt
-  simp only [koszulScalar, directionalDerivAlong, mlieBracket_realConst,
+  simp only [koszulScalar, mlieBracket_realConst,
     map_zero, sub_zero, add_zero] at hk
   change (1 : ℝ) * (show ℝ from (leviCivitaConnection (euclideanMetric (E := ℝ))) (realConst a) r v) =
     (1 / 2 : ℝ) *
@@ -161,7 +161,7 @@ private theorem koszulScalar_exponential (a b c : ℝ)
   let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
   let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
   let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
-  simp only [koszulScalar, directionalDerivAlong]
+  simp only [koszulScalar]
   rw [exponential_inner_deriv G h hG, exponential_inner_deriv G h hG,
     exponential_inner_deriv G h hG]
   simp only [mlieBracket_realBaseField, realBaseField_apply, hG,

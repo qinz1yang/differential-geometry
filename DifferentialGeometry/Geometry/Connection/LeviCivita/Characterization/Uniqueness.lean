@@ -56,16 +56,13 @@ theorem leviCivita_inner_eq_half_koszul
   have htYZ := torsion_free_apply (I := I) htf (X := Y) (Y := Z) hY hZ
   have htZX := torsion_free_apply (I := I) htf (X := Z) (Y := X) hZ hX
   have htXY := torsion_free_apply (I := I) htf (X := X) (Y := Y) hX hY
-  change directionalDerivAlong (I := I) X
-      (fun y : M => g.inner y (Y y) (Z y)) x =
+  change mvfderiv (I := I) ((fun y : M => g.inner y (Y y) (Z y))) (x) ((X) (x)) =
     g.inner x (cov Y x (X x)) (Z x) +
       g.inner x (Y x) (cov Z x (X x)) at hXYZ
-  change directionalDerivAlong (I := I) Y
-      (fun y : M => g.inner y (Z y) (X y)) x =
+  change mvfderiv (I := I) ((fun y : M => g.inner y (Z y) (X y))) (x) ((Y) (x)) =
     g.inner x (cov Z x (Y x)) (X x) +
       g.inner x (Z x) (cov X x (Y x)) at hYZX
-  change directionalDerivAlong (I := I) Z
-      (fun y : M => g.inner y (X y) (Y y)) x =
+  change mvfderiv (I := I) ((fun y : M => g.inner y (X y) (Y y))) (x) ((Z) (x)) =
     g.inner x (cov X x (Z x)) (Y x) +
       g.inner x (X x) (cov Y x (Z x)) at hZXY
   unfold koszulScalar
@@ -95,18 +92,15 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
       (1 / 2 : Real) *
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           gInv k l *
-            (directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-                (fun y : M =>
+            (mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 j y)
-                    (coordinateFrameAt (I := I) x0 l y)) x +
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 i)) (x)) +
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 l y)) x -
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 j)) (x)) -
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 j y)) x) := by
+                    (coordinateFrameAt (I := I) x0 j y))) (x) (((coordinateFrameAt (I := I) x0 l)) (x))) := by
   classical
   let frame := coordinateFrameAt (I := I) x0
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x0
@@ -166,18 +160,15 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
     _ = (1 / 2 : Real) *
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           gInv k l *
-            (directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-                (fun y : M =>
+            (mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 j y)
-                    (coordinateFrameAt (I := I) x0 l y)) x +
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 i)) (x)) +
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 l y)) x -
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 j)) (x)) -
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 j y)) x) := by
+                    (coordinateFrameAt (I := I) x0 j y))) (x) (((coordinateFrameAt (I := I) x0 l)) (x))) := by
           congr 1
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
@@ -195,9 +186,9 @@ theorem leviCivita_apply_eq_of_smooth
   apply metricFlatLinear_injective (I := I) g x
   ext v
   simp only [metricFlatLinear_apply]
-  let Z : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x v
+  let Z : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
   have hZ : MDiffAt (T% Z) x :=
-    mdifferentiableAt_tangentConstAt_self (I := I) x v
+    DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x v
   have hleft := leviCivita_inner_eq_half_koszul
     (I := I) (cov := cov) (g := g) hcov
     (X := X) (Y := Y) (Z := Z) hX hY hZ
@@ -205,8 +196,8 @@ theorem leviCivita_apply_eq_of_smooth
     (I := I) (cov := cov') (g := g) hcov'
     (X := X) (Y := Y) (Z := Z) hX hY hZ
   have hZx : Z x = v := by
-    change tangentConstAt (I := I) x v x = v
-    rw [tangentConstAt_self]
+    change DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) x = v
+    rw [TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt]
   rw [hZx] at hleft hright
   exact hleft.trans hright.symm
 
@@ -219,15 +210,15 @@ theorem leviCivita_apply_eq_of_smooth_direction
     {x : M} (Y : (p : M) -> TangentSpace I p)
     (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
     cov Y x v = cov' Y x v := by
-  let X : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x v
+  let X : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
   have hX : MDiffAt (T% X) x :=
-    mdifferentiableAt_tangentConstAt_self (I := I) x v
+    DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x v
   have h := leviCivita_apply_eq_of_smooth
     (I := I) (cov := cov) (cov' := cov') (g := g)
     hcov hcov' (X := X) (Y := Y) hX hY
   have hXx : X x = v := by
-    change tangentConstAt (I := I) x v x = v
-    rw [tangentConstAt_self]
+    change DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) x = v
+    rw [TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt]
   rw [hXx] at h
   exact h
 

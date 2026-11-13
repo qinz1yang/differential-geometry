@@ -126,14 +126,11 @@ theorem directionalDeriv_pullbackCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (A P Q : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
-    DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := I) (fun p : M => A p)
-        (fun y : M =>
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y)) x =
-      DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := J)
-        (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi A q)
-        (fun q : N =>
+    mvfderiv (I := I) ((fun y : M =>
+          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y))) (x) (((fun p : M => A p)) (x)) =
+      mvfderiv (I := J) ((fun q : N =>
           g.inner q (pushFwdSectionCross (I := I) (J := J) Phi P q)
-            (pushFwdSectionCross (I := I) (J := J) Phi Q q)) (Phi x) := by
+            (pushFwdSectionCross (I := I) (J := J) Phi Q q))) ((Phi x)) (((fun q : N => pushFwdSectionCross (I := I) (J := J) Phi A q)) ((Phi x))) := by
   have hfun :
       (fun y : M =>
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y)) =
@@ -145,7 +142,6 @@ theorem directionalDeriv_pullbackCross
     rw [Diffeomorph.pullbackMetricCross_inner]
     simp only [pushFwdSectionCross_apply_at_image]
   rw [hfun]
-  unfold DifferentialGeometry.Geometry.Connection.directionalDerivAlong
   dsimp only
   rw [pushFwdSectionCross_apply_at_image]
   rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]

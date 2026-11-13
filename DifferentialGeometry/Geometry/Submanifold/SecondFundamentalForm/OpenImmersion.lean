@@ -234,13 +234,12 @@ private theorem mdifferentiableAt_const_section (x : U) (Y : EuclideanSpace ℝ 
     MDifferentiableAt (𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
       (𝓘(ℝ, EuclideanSpace ℝ (Fin m))).tangent
       (fun p : U => (⟨p, Y⟩ : TangentBundle (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) U)) x := by
-  have h := mdifferentiableAt_tangentConstAt_self (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
+  have h := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
     (M := U) x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)
   refine h.congr_of_eventuallyEq ?_
   filter_upwards with p
-  have hpt : tangentConstAt (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x
-      (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x) p = Y := by
-    rw [tangentConstAt_apply, TensorLieDeriv.tangentConstInChart_apply,
+  have hpt : DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x ((trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x).continuousLinearMapAt Real x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)) p = Y := by
+    rw [TensorLieDeriv.tangentConstInChart_apply,
       trivToE_opens U x x Y, trivFromE_opens U x p Y]
   rw [hpt]
 

@@ -66,7 +66,7 @@ theorem leviCivitaConnection_inner_eq_koszulScalar
   simp only [hi] at h
   change g.inner x (CovariantDerivative.leviCivitaConnection I M Y x (X x)) (Z x) = _
   rw [h]
-  unfold koszulScalar directionalDerivAlong
+  unfold koszulScalar
   rw [VectorField.mlieBracket_swap (V := Y) (W := X),
     VectorField.mlieBracket_swap (V := X) (W := Z),
     VectorField.mlieBracket_swap (V := Z) (W := Y)]
@@ -79,9 +79,9 @@ theorem leviCivitaConnection_inner_eq_koszulScalar_tangent
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
     (v : TangentSpace I x) :
     g.inner x (leviCivitaConnection g Y x (X x)) v =
-      (1 / 2 : ℝ) * koszulScalar g X Y (tangentConstAt x v) x := by
-  have h := leviCivitaConnection_inner_eq_koszulScalar g X Y (tangentConstAt x v) x
-    hX hY (mdifferentiableAt_tangentConstAt_self x v)
-  simpa only [tangentConstAt_self] using h
+      (1 / 2 : ℝ) * koszulScalar g X Y (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) x := by
+  have h := leviCivitaConnection_inner_eq_koszulScalar g X Y (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)) x
+    hX hY (DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self x v)
+  simpa only [TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt] using h
 
 end DifferentialGeometry.Geometry.Connection

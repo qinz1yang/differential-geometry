@@ -54,10 +54,8 @@ omit [FiniteDimensional Real E] in
 private theorem dir_const_eval2
     {B : E → E →L[Real] E →L[Real] Real} {z : E}
     (hB : DifferentiableAt Real B z) (u v w : E) :
-    directionalDerivAlong (I := 𝓘(Real, E)) (constantModelVectorField v)
-        (fun y ↦ B y w u) z =
+    mvfderiv (I := 𝓘(Real, E)) ((fun y ↦ B y w u)) (z) (((constantModelVectorField v)) (z)) =
       fderiv Real B z v w u := by
-  unfold directionalDerivAlong
   rw [mvfderiv_model_apply_eq_fderiv]
   change fderiv ℝ (fun y ↦ B y w u) z
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) z)
@@ -79,10 +77,10 @@ private theorem bracket_const_eq_zero (z v w : E) :
 
 omit [FiniteDimensional Real E] in
 private theorem tangentConst_model (z v : E) :
-    tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField v z) =
+    DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField v z)) =
       constantModelVectorField v := by
   funext y
-  unfold tangentConstAt TensorLieDeriv.tangentConstInChart
+  unfold TensorLieDeriv.tangentConstInChart
   rw [TangentBundle.symmL_trivializationAt_eq_core
     (I := 𝓘(Real, E)) (b₀ := z) (b := y) (by
       rw [chartAt_self_eq]
@@ -106,17 +104,17 @@ theorem const_flat_eq_koszul
       MetricKoszul.koszulCov (fderiv Real B z) v w := by
   apply ContinuousLinearMap.ext
   intro u
-  have hv := mdifferentiableAt_tangentConstAt_self
+  have hv := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self
     (I := 𝓘(Real, E)) z (constantModelVectorField v z)
-  have hw := mdifferentiableAt_tangentConstAt_self
+  have hw := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self
     (I := 𝓘(Real, E)) z (constantModelVectorField w z)
-  have hu := mdifferentiableAt_tangentConstAt_self
+  have hu := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self
     (I := 𝓘(Real, E)) z (constantModelVectorField u z)
   have hKos := leviCivitaConnection_inner_eq_koszulScalar
     (I := 𝓘(Real, E)) g
-      (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField v z))
-      (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField w z))
-      (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField u z)) z hv hw hu
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField v z)))
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField w z)))
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := 𝓘(Real, E)) z ((trivializationAt E (TangentSpace 𝓘(Real, E)) z).continuousLinearMapAt Real z (constantModelVectorField u z))) z hv hw hu
   rw [tangentConst_model z v, tangentConst_model z w,
     tangentConst_model z u] at hKos
   have hwu :

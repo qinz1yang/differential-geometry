@@ -101,14 +101,9 @@ theorem roundMetric_sec_value (x : sphere (0 : E) 1) (X Y : TangentSpace (𝓡 n
             (metricCov (roundMetric (E := E) (n := n)))
             (metricCov_smooth (roundMetric (E := E) (n := n))) x from rfl,
     riemannCurvature04At_apply_const,
-    show DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (metricCov (roundMetric (E := E) (n := n)))
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt x X) (DifferentialGeometry.Geometry.Connection.tangentConstAt x Y)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt x Y) x
-        = DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (metricCov (roundMetric (E := E) (n := n)))
-            (⇑Xc) (⇑Yc) (⇑Yc) x from by
-        exact connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
-          (metricCov (roundMetric (E := E) (n := n)))
-          (metricCov_smooth (roundMetric (E := E) (n := n))) X Y Y Xc Yc Yc hXc hYc hYc,
+    connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
+      (metricCov (roundMetric (E := E) (n := n)))
+      (metricCov_smooth (roundMetric (E := E) (n := n))) X Y Y Xc Yc Yc hXc hYc hYc,
     roundMetric_inner, real_inner_comm,
     dIncl_curv_inner Yc Xc Yc x X
       (ambDeriv_section_mdiffAt Yc Yc x) (ambDeriv_section_mdiffAt Yc Xc x),

@@ -123,14 +123,11 @@ theorem directionalDeriv_pullback
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (A P Q : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
-    DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := I) (fun p : M => A p)
-        (fun y : M =>
-          (Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y)) x =
-      DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := I)
-        (fun q : N => pushFwdSection (I := I) Phi A q)
-        (fun q : N =>
+    mvfderiv (I := I) ((fun y : M =>
+          (Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y))) (x) (((fun p : M => A p)) (x)) =
+      mvfderiv (I := I) ((fun q : N =>
           g.inner q (pushFwdSection (I := I) Phi P q)
-            (pushFwdSection (I := I) Phi Q q)) (Phi x) := by
+            (pushFwdSection (I := I) Phi Q q))) ((Phi x)) (((fun q : N => pushFwdSection (I := I) Phi A q)) ((Phi x))) := by
   have hfun :
       (fun y : M =>
           (Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y)) =
@@ -142,7 +139,6 @@ theorem directionalDeriv_pullback
     rw [Diffeomorph.pullbackMetric_inner]
     simp only [pushFwdSection_apply_at_image]
   rw [hfun]
-  unfold DifferentialGeometry.Geometry.Connection.directionalDerivAlong
   dsimp only
   rw [pushFwdSection_apply_at_image]
   rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]

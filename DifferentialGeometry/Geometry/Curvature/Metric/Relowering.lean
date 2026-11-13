@@ -38,9 +38,9 @@ theorem riemannCurvature04At_eq_sum_metricRm04At
         g₁.inner x (basis j) (v (Fin.last 3))) := by
   classical
   let R := connectionRiemannCurvatureField (metricCov (I := I) g₂)
-    (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (v 0))
-    (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (v 1))
-    (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x (v 2)) x
+    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 0)))
+    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 1)))
+    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 2))) x
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v (Fin.last 3)) := by
     funext k
     fin_cases k <;> rfl

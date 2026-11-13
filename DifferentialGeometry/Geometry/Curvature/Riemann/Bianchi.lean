@@ -27,9 +27,8 @@ private theorem mdifferentiableAt_tangentConstAt_of_mem
     (x₀ : M) (v : TangentSpace I x₀) {p : M}
     (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     MDiffAt
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (q : M) -> TangentSpace I q)) p := by
-  unfold DifferentialGeometry.Geometry.Connection.tangentConstAt
   exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
     (𝕜 := Real) (I := I) (x₀ := x₀) (p := p)
     ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) hp
@@ -38,7 +37,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem contMDiffAt_tangentConstAt_self_minTwo
     (x₀ : M) (v : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) x₀ := by
   let e := trivializationAt E (TangentSpace I) x₀
   have hx : x₀ ∈ e.baseSet :=
@@ -52,9 +51,9 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
     exact (inferInstance : IsManifold I 3 M)
   have h_on :
       ContMDiffOn I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-        (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+        (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
           (p : M) -> TangentSpace I p)) e.baseSet := by
-    simpa [e, DifferentialGeometry.Geometry.Connection.tangentConstAt] using
+    simpa [e] using
       (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := (2 : ℕ∞)) x₀

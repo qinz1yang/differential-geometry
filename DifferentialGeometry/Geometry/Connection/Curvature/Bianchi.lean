@@ -27,9 +27,8 @@ private theorem mdifferentiableAt_tangentConstAt_of_mem
     (x₀ : M) (v : TangentSpace I x₀) {p : M}
     (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     MDiffAt
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (q : M) -> TangentSpace I q)) p := by
-  unfold DifferentialGeometry.Geometry.Connection.tangentConstAt
   exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
     (𝕜 := Real) (I := I) (x₀ := x₀) (p := p)
     ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) hp
@@ -38,7 +37,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem contMDiffAt_tangentConstAt_self_minTwo
     (x₀ : M) (v : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) x₀ := by
   let e := trivializationAt E (TangentSpace I) x₀
   have hx : x₀ ∈ e.baseSet :=
@@ -52,9 +51,9 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
     exact (inferInstance : IsManifold I 3 M)
   have h_on :
       ContMDiffOn I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-        (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+        (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
           (p : M) -> TangentSpace I p)) e.baseSet := by
-    simpa [e, DifferentialGeometry.Geometry.Connection.tangentConstAt] using
+    simpa [e] using
       (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := (2 : ℕ∞)) x₀
@@ -65,14 +64,14 @@ theorem contMDiffAt_tangentConstAt_mlieBracket_self_one
     (x₀ : M) (v w : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : ℕ∞)
       (T% (VectorField.mlieBracket I
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ w))) x₀ := by
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w)))) x₀ := by
   have hv : ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) x₀ :=
     contMDiffAt_tangentConstAt_self_minTwo (I := I) x₀ v
   have hw : ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ w :
+      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w) :
         (p : M) -> TangentSpace I p)) x₀ :=
     contMDiffAt_tangentConstAt_self_minTwo (I := I) x₀ w
   have : IsManifold I (minSmoothness Real 2) M := by
@@ -90,8 +89,8 @@ theorem contMDiffAt_tangentConstAt_mlieBracket_self_one
 theorem mdifferentiableAt_tangentConstAt_mlieBracket_self
     (x₀ : M) (v w : TangentSpace I x₀) :
     MDiffAt (T% (VectorField.mlieBracket I
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v)
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ w))) x₀ :=
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w)))) x₀ :=
   (contMDiffAt_tangentConstAt_mlieBracket_self_one (I := I) x₀ v w).mdifferentiableAt
     (by norm_num : ((1 : ℕ∞) : WithTop ℕ∞) ≠ 0)
 
@@ -102,23 +101,20 @@ theorem tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsion
     (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
     (x : M) (A B C : TangentSpace I x) :
     (cov (fun p : M =>
-        (cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B) p)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A p)) x)
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) =
+        (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B)) p)
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A) p)) x)
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C) x) =
       (cov (fun p : M =>
-          (cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A) p)
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B p)) x)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) +
+          (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A)) p)
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B) p)) x)
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C) x) +
         (cov (VectorField.mlieBracket I
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) := by
-  let Ac : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x A
-  let Bc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x B
-  let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x C
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A))
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B))) x)
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C) x) := by
+  let Ac : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A)
+  let Bc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B)
+  let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C)
   let ABc : (p : M) -> TangentSpace I p := fun p => (cov Bc p) (Ac p)
   let BAc : (p : M) -> TangentSpace I p := fun p => (cov Ac p) (Bc p)
   let BrAB : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Ac Bc
@@ -173,24 +169,21 @@ theorem tangentConst_torsion_bracket_eq_add
     (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
     (x : M) (A B C : TangentSpace I x) :
     (cov (VectorField.mlieBracket I
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x)
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) =
-      (cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C) x)
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B))) x)
+      (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C) x) =
+      (cov (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C)) x)
         ((VectorField.mlieBracket I
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x) +
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A))
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B))) x) +
         VectorField.mlieBracket I
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C)
+          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C))
           (VectorField.mlieBracket I
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x := by
-  let Ac : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x A
-  let Bc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x B
-  let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x C
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A))
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B))) x := by
+  let Ac : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A)
+  let Bc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B)
+  let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C)
   let BrAB : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Ac Bc
   have hC : MDiffAt (T% Cc) x := by
     simpa [Cc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x C
@@ -209,28 +202,23 @@ theorem tangentConst_torsion_bracket_eq_add
       (cov BrAB x) (Cc x) - (cov Cc x) (BrAB x) =
         VectorField.mlieBracket I Cc BrAB x := by
     exact sub_eq_zero.mp hzero
-  simpa [Ac, Bc, Cc, BrAB] using (sub_eq_iff_eq_add.mp ht).trans (by abel)
+  rw [← ht]
+  abel
 
 theorem tangentConst_mlieBracket_jacobi_cyclic
     (x : M) (X Y Z : TangentSpace I x) :
-    let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-      (I := I) x X
-    let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-      (I := I) x Y
-    let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-      (I := I) x Z
+    let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)
+    let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y)
+    let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
     let BrYZ : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Yc Zc
     let BrZX : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Zc Xc
     let BrXY : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Xc Yc
     VectorField.mlieBracket I Xc BrYZ x +
       VectorField.mlieBracket I Yc BrZX x +
         VectorField.mlieBracket I Zc BrXY x = 0 := by
-  let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x X
-  let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x Y
-  let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x Z
+  let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)
+  let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y)
+  let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
   let BrYZ : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Yc Zc
   let BrZX : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Zc Xc
   let BrXY : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Xc Yc
@@ -278,17 +266,17 @@ theorem first_bianchi_of_torsionFree
     (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
     (x : M) (X Y Z : TangentSpace I x) :
     DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (I := I) cov
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z) x +
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x +
       DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (I := I) cov
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X) x +
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) x +
       DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField (I := I) cov
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y) x = 0 := by
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y)) x = 0 := by
   unfold DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
   rw [tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsionFree (I := I) cov hcov htf x Y Z X]
   rw [tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsionFree (I := I) cov hcov htf x Z X Y]

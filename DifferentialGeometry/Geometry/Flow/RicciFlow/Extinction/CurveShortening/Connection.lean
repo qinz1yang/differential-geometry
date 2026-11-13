@@ -298,7 +298,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 def connectionVariation (G : SolutionFamily (I := I) (M := M)) (J : Set ℝ)
     (t : ℝ) (p : M) (A B : TangentSpace I p) : TangentSpace I p :=
-  derivWithin (fun s => G.connection s (tangentConstAt (I := I) p B) p A) J t
+  derivWithin (fun s => G.connection s (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p B)) p A) J t
 
 def nablaRicci (G : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     (A B Z : TangentSpace I p) : ℝ :=
@@ -307,8 +307,8 @@ def nablaRicci (G : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
 def riemannVector (G : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     (A B Z : TangentSpace I p) : TangentSpace I p :=
   connectionRiemannCurvatureField (G.connection t)
-    (tangentConstAt (I := I) p A) (tangentConstAt (I := I) p B)
-    (tangentConstAt (I := I) p Z) p
+    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p A)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p B))
+    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p Z)) p
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hasDerivWithinAt_of_metric_pairings
@@ -337,7 +337,7 @@ private theorem hasDerivWithinAt_spatialConnection {D : RealTimeInterval} {a b :
     (B : RicciBackground (I := I) (M := M) D a b) (t : ℝ) (ht : t ∈ Icc a b)
     (p : M) (A V : TangentSpace I p) :
     HasDerivWithinAt
-      (fun r => B.family.connection r (tangentConstAt (I := I) p V) p A)
+      (fun r => B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A)
       (connectionVariationSpeed (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩)
         t p V A) (Icc a b) t := by
   let S : SolutionOn (I := I) (M := M) D := ⟨B.family⟩
@@ -349,17 +349,17 @@ private theorem hasDerivWithinAt_spatialConnection {D : RealTimeInterval} {a b :
     hasDerivWithinAt_of_metric_pairings (S.base.metric 0) p delta Z
       (fun w => hasDerivWithinAt_connectionDifference_pairing S B.equation
         (B.regular.trans D.regular_subset) (B.regular ht) p V A w)
-  let fixed := B.family.connection 0 (tangentConstAt (I := I) p V) p A
+  let fixed := B.family.connection 0 (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A
   have hdelta (r : ℝ) : delta r =
-      B.family.connection r (tangentConstAt (I := I) p V) p A - fixed := by
+      B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A - fixed := by
     have h := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
       (S.base.metric r) (S.base.metric 0)
-      (mdifferentiableAt_tangentConstAt_self (I := I) p V) A
+      (DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) p V) A
     simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      tangentConstAt_self, delta, fixed, S, SolutionFamily.connection] using h
+      TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt, delta, fixed, S, SolutionFamily.connection] using h
   have hsum := hvec.add_const fixed
   have hf : (fun r => delta r + fixed) =
-      (fun r => B.family.connection r (tangentConstAt (I := I) p V) p A) := by
+      (fun r => B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A) := by
     funext r
     rw [hdelta, sub_add_cancel]
   rw [hf] at hsum
@@ -1159,14 +1159,14 @@ private theorem trivToE_connection_apply_chart
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
     (β : M) (r : ℝ) (A W : TangentSpace I β) :
-    trivToE (I := I) β β (B.family.connection r (tangentConstAt (I := I) β W) β A) =
+    trivToE (I := I) β β (B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β W)) β A) =
       ∑ k, (∑ i, ∑ j,
         chartChristoffel (I := I) (B.family.metric r) β i j k (extChartAt I β β)
         * chartCoord (E := E) i (trivToE (I := I) β β A)
         * chartCoord (E := E) j (trivToE (I := I) β β W))
       • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
   classical
-  set σ : (p : M) → TangentSpace I p := tangentConstAt (I := I) β W with hσ
+  set σ : (p : M) → TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β W) with hσ
   have hbase : β ∈ (trivializationAt E (TangentSpace I) β).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) β
   have hgood : β ∈ chartLeviCivitaGoodSet (I := I) β := by
@@ -1174,13 +1174,13 @@ private theorem trivToE_connection_apply_chart
     exact mem_extChartAt_source (I := I) β
   have hmd : MDiffAt (T% σ) β := by
     rw [hσ]
-    exact mdifferentiableAt_tangentConstAt_self (I := I) β W
+    exact DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) β W
   have hrep : chartESectionRepr (I := I) β σ β = (trivToE (I := I) β β) W := by
-    rw [chartE_section_repr_eq_trivToE, hσ, tangentConstAt_self]
+    rw [chartE_section_repr_eq_trivToE, hσ, TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt]
   have hconst : ∀ y ∈ (extChartAt I β).target,
       chartESectionRepr (I := I) β σ ((extChartAt I β).symm y) = (trivToE (I := I) β β) W := by
     intro y hy
-    rw [chartE_section_repr_eq_trivToE, hσ, tangentConstAt_apply]
+    rw [chartE_section_repr_eq_trivToE, hσ, TensorLieDeriv.tangentConstInChart_apply]
     exact TensorLieDeriv.tangentFieldModelInChart_tangentConstInChart_apply_of_mem
       (I := I) β hy ((trivToE (I := I) β β) W)
   have hfderiv : fderiv ℝ (chartESectionRepr (I := I) β σ ∘ ((extChartAt I β).symm : E → M))
@@ -1313,18 +1313,18 @@ theorem trivToE_connectionVariation
         * chartCoord (E := E) j (trivToE (I := I) β β W))
         • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) (Icc s u) t :=
     (trivFromE (I := I) β β).hasFDerivAt.comp_hasDerivWithinAt t hsum
-  have hpoint (r : ℝ) : B.family.connection r (tangentConstAt (I := I) β W) β A
+  have hpoint (r : ℝ) : B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β W)) β A
       = trivFromE (I := I) β β (∑ k, (∑ i, ∑ j,
         chartChristoffel (I := I) (B.family.metric r) β i j k (extChartAt I β β)
         * chartCoord (E := E) i (trivToE (I := I) β β A)
         * chartCoord (E := E) j (trivToE (I := I) β β W))
         • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) := by
     rw [← (trivializationAt E (TangentSpace (I)) (β)).symmL_continuousLinearMapAt (R := ℝ) hbase
-      (B.family.connection r (tangentConstAt (I := I) β W) β A)]
+      (B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β W)) β A)]
     exact congrArg (trivFromE (I := I) β β)
       (trivToE_connection_apply_chart B β r A W)
   have hderiv : HasDerivWithinAt
-      (fun r => B.family.connection r (tangentConstAt (I := I) β W) β A)
+      (fun r => B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β W)) β A)
       (trivFromE (I := I) β β (∑ k, (∑ i, ∑ j,
         (derivWithin (fun r => chartChristoffel (I := I) (B.family.metric r) β i j k
           (extChartAt I β β)) (Icc s u) t)
@@ -1990,9 +1990,9 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
         = riemannOp (leviCivitaConnection (I := I) (B.family.metric t)) β
             (c.velocity J x t) (c.X x t) (V x t) := by
       change connectionRiemannCurvatureField (B.family.connection t)
-        (tangentConstAt (I := I) β (c.velocity J x t))
-        (tangentConstAt (I := I) β (c.X x t))
-        (tangentConstAt (I := I) β (V x t)) β = _
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β (c.velocity J x t)))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β (c.X x t)))
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) β ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real β (V x t))) β = _
       exact connectionRiemannCurvatureField_tangentConst_eq_riemannOp (I := I)
         (cov := leviCivitaConnection (I := I) (B.family.metric t)) hcov β (c.velocity J x t) (c.X x t) (V x t)
     have hbasis := DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
@@ -2615,9 +2615,9 @@ theorem connectionVariation_congr_set
     connectionVariation B.family (Icc s u) t p A V =
       connectionVariation B.family (Icc a b) t p A V := by
   have hderiv : derivWithin
-      (fun r : ℝ => B.family.connection r (tangentConstAt (I := I) p V) p A)
+      (fun r : ℝ => B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A)
       (Icc s u) t = derivWithin
-      (fun r : ℝ => B.family.connection r (tangentConstAt (I := I) p V) p A)
+      (fun r : ℝ => B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A)
       (Icc a b) t := by
     rw [(hasDerivWithinAt_spatialConnection B t (hwindow ht) p A V).mono hwindow |>.derivWithin
         (uniqueDiffOn_Icc hsu t ht),

@@ -67,7 +67,6 @@ theorem metricCovDeriv_one_pullback_sections
   rw [hleft, hright]
   have hdir := directionalDeriv_pullback (I := I) h Phi X (V 0) (V 1) x
   have hdir' := hdir
-  simp only [directionalDerivAlong] at hdir'
   rw [hdir']
   congr 1
   apply Finset.sum_congr rfl

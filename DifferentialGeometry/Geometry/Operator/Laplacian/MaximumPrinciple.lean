@@ -179,7 +179,7 @@ private theorem mvfderiv_tangentConstAt_eq_fderiv_writtenInExtChartAt
     (hp_interior : I.IsInteriorPoint p)
     (hf : MDifferentiableAt I 𝓘(Real, Real) f p)
     (v : TangentSpace I x) :
-    mvfderiv (I := I) f p (tangentConstAt (I := I) x v p) =
+    mvfderiv (I := I) f p (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p) =
       fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x f) (extChartAt I x p)
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) := by
   let z : E := extChartAt I x p
@@ -236,7 +236,7 @@ private theorem mvfderiv_tangentConstAt_eq_fderiv_writtenInExtChartAt
     simpa only [Function.comp_def, vChart, tangentSpaceModelContinuousLinearEquiv_apply,
       ContinuousLinearEquiv.apply_symm_apply] using happ
   have hfield :
-      tangentConstAt (I := I) x v p =
+      DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p =
         (mfderivWithin 𝓘(Real, E) I (extChartAt I x).symm
           (Set.range I) z) vChart := by
     have hvChart : vChart = vModel := by
@@ -245,7 +245,6 @@ private theorem mvfderiv_tangentConstAt_eq_fderiv_writtenInExtChartAt
     have hlin := TangentBundle.symmL_trivializationAt
       (𝕜 := Real) (I := I) (x₀ := x) (x := p) hp
     have happ := congrArg (fun L => L vModel) hlin
-    unfold tangentConstAt
     rw [TensorLieDeriv.tangentConstInChart_apply]
     exact happ
   have hwithin_to_fderiv :
@@ -254,7 +253,7 @@ private theorem mvfderiv_tangentConstAt_eq_fderiv_writtenInExtChartAt
         fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x f) z vModel := by
     rw [fderivWithin_of_mem_nhds hrange]
   calc
-    mvfderiv (I := I) f p (tangentConstAt (I := I) x v p) =
+    mvfderiv (I := I) f p (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p) =
         mvfderiv (I := I) f p
           ((mfderivWithin 𝓘(Real, E) I (extChartAt I x).symm
             (Set.range I) z) vChart) := by rw [hfield]
@@ -332,7 +331,7 @@ private theorem fderiv_fderiv_self_nonneg_of_isLocalMin
       mvfderiv (I := I)
         (fun y : M =>
           mvfderiv (I := I) f y
-            (tangentConstAt (I := I) x v y)) x v := by
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) y)) x v := by
   let F : E -> Real := writtenInExtChartAt I 𝓘(Real, Real) x f
   let z₀ : E := extChartAt I x x
   let vModel : E :=
@@ -390,7 +389,7 @@ private theorem fderiv_fderiv_self_nonneg_of_isLocalMin
   let u : M -> Real :=
     fun y : M =>
       mvfderiv (I := I) f y
-        (tangentConstAt (I := I) x v y)
+        (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) y)
   have hwrite_eq :
       writtenInExtChartAt I 𝓘(Real, Real) x u =ᶠ[nhds z₀]
         fun z : E => fderiv Real F z vModel := by
@@ -459,10 +458,10 @@ theorem cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
     0 <=
       g.inner x
         ((cov (fun y : M => gradientFun (I := I) g f y) x) v) v := by
-  let V : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x v
+  let V : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
   let G : (p : M) -> TangentSpace I p := fun y : M => gradientFun (I := I) g f y
   have hV : MDiffAt (T% V) x := by
-    simpa [V] using mdifferentiableAt_tangentConstAt_self (I := I) x v
+    simpa [V] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x v
   have hcritical : G x = 0 := by
     simpa [G] using
       gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint (I := I) g hmin hx hf
@@ -472,21 +471,21 @@ theorem cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
       (fun y : M => g.inner y (G y) (V y)) =
         fun y : M =>
           mvfderiv (I := I) f y
-            (tangentConstAt (I := I) x v y) := by
+            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) y) := by
     funext y
     simpa [G, V] using inner_gradientFun (I := I) g f y (V y)
   have hmetric' :
       mvfderiv (I := I)
           (fun y : M =>
             mvfderiv (I := I) f y
-              (tangentConstAt (I := I) x v y)) x v =
+              (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) y)) x v =
         g.inner x
           ((cov (fun y : M => gradientFun (I := I) g f y) x) v) v := by
     rw [← hfun]
     change mvfderiv (I := I) (fun y : M => g.inner y (G y) (V y)) x v =
       g.inner x ((cov G x) v) v
     have hVx : V x = v := by
-      simpa only [V] using tangentConstAt_self (I := I) x v
+      simpa only [V] using TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt (I := I) x v
     rw [hVx] at hmetric
     have hzero :
         g.inner x (G x) ((cov V x) v) = 0 := by

@@ -1212,7 +1212,7 @@ private theorem coordDgSmAt
       DifferentialGeometry.Geometry.Connection.metricFlatModelInChart_component_deriv_of_mem
         (I := I) (g := S.family.metric p.1) x₀ hp a i j
     simpa [F, X, frame, metricCompInFrame,
-      DifferentialGeometry.Geometry.Connection.directionalDerivAlong] using hflat
+      ] using hflat
   exact hD.congr_of_eventuallyEq heq
 
 omit [SigmaCompactSpace M] in
