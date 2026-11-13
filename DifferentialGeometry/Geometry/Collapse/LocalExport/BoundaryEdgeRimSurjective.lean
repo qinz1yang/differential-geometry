@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCol
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
+public import DifferentialGeometry.Geometry.Metric.Rank.PlanarObstruction
 
 @[expose] public section
 
@@ -107,7 +107,7 @@ theorem edge_conorm (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 
   intro ξ hξ
   obtain ⟨u, hu, h9⟩ := hco ξ hξ
   refine ⟨u, hu, ?_⟩
-  rw [inner_fin_two, edgeReferenceCoordinates_derivative hFc u 0,
+  rw [DifferentialGeometry.MetricGeometry.inner_fin_two, edgeReferenceCoordinates_derivative hFc u 0,
     edgeReferenceCoordinates_derivative hFc u 1] at h9
   rw [hηfun]
   exact h9
