@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 @[expose] public section
@@ -15,6 +14,19 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem tensor0S_contDiffOn_of_components {ι : Type*} [Finite ι] {s : ℕ} {x : M}
+    (basis : Module.Basis ι ℝ (TangentSpace I x)) (T : ℝ → Tensor0SSpace s I x) (J : Set ℝ)
+    (hT : ∀ m : Fin s → ι, ContDiffOn ℝ ∞ (fun t => component0S basis (T t) m) J) :
+    ContDiffOn ℝ ∞ T J := by
+  classical
+  let _ := Fintype.ofFinite ι
+  let b := tensor0SBasis (I := I) basis s
+  have hh := ContDiffOn.sum (fun (m : Fin s → ι) (_ : m ∈ Finset.univ) => (hT m).smul (contDiffOn_const (c := b m)))
+  have he : (fun t => ∑ m : Fin s → ι, component0S basis (T t) m • b m) = T := by
+    funext t
+    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I) basis s).sum_repr (T t)
+  exact he ▸ hh
 
 variable [T2Space M] [BoundarylessManifold I M]
 
@@ -65,20 +77,17 @@ theorem ricciTimeCorrection_contDiffOn {ι : Type*} [Fintype ι] [DecidableEq ι
     (hT : ContDiffOn ℝ ∞ T J) :
     ContDiffOn ℝ ∞ (fun t => ricciTimeCorrection (g t) (T t)) J := by
   classical
-  let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x
-  have hmain : ContDiffOn ℝ ∞ (e ∘ fun t => ricciTimeCorrection (g t) (T t)) J := by
-    apply ContinuousMultilinearMap.contDiffOn_of_basis_eval basis
-    intro m
-    have hc (n : Fin s → ι) : ContDiffOn ℝ ∞ (fun t => component0S basis (T t) n) J :=
-      (tensor0SEvalCLM (I := I) (fun a => basis (n a))).contDiff.comp_contDiffOn hT
-    have hh := ContDiffOn.sum (fun (q : Fin s) (_ : q ∈ Finset.univ) =>
-      ContDiffOn.sum (fun (i : ι) (_ : i ∈ Finset.univ) =>
-        (ContDiffOn.sum (fun (j : ι) (_ : j ∈ Finset.univ) => (hBs i j).mul (hR (m q) j))).mul
-          (hc (Function.update m q i))))
-    apply hh.congr
-    intro t ht
-    exact ricciTimeCorrection_component_in_basis (g t) (T t) basis (B t) (hB t ht) m
-  exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := e)).mp hmain
+  apply tensor0S_contDiffOn_of_components basis
+  intro m
+  have hc (n : Fin s → ι) : ContDiffOn ℝ ∞ (fun t => component0S basis (T t) n) J :=
+    (tensor0SEvalCLM (I := I) (fun a => basis (n a))).contDiff.comp_contDiffOn hT
+  have hh := ContDiffOn.sum (fun (q : Fin s) (_ : q ∈ Finset.univ) =>
+    ContDiffOn.sum (fun (i : ι) (_ : i ∈ Finset.univ) =>
+      (ContDiffOn.sum (fun (j : ι) (_ : j ∈ Finset.univ) => (hBs i j).mul (hR (m q) j))).mul
+        (hc (Function.update m q i))))
+  apply hh.congr
+  intro t ht
+  exact ricciTimeCorrection_component_in_basis (g t) (T t) basis (B t) (hB t ht) m
 
 theorem covariantTimeDerivWithin_contDiffOn {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ℕ} {x : M}
     (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ → Tensor0SSpace s I x)
