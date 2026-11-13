@@ -15,7 +15,7 @@ open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 theorem blowup_volume_of_local {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -59,4 +59,4 @@ theorem blowup_volume_of_local {M : Type*} [TopologicalSpace M]
   rw [hsσ] at h'
   exact h'
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

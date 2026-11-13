@@ -11,7 +11,7 @@ open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,4 +68,4 @@ theorem exists_intrinsicGeodesic_eq_metric_segment
       (f zero) (f s) u hu hr (sub_pos.mpr hrs) hfull hremaining
     simpa only [show r + ((s : ℝ) - r) = s by ring] using hcontinue.symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison.Toponogov

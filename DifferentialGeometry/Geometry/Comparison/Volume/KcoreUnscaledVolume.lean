@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian Set Filter
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 universe u
 
@@ -50,4 +50,4 @@ theorem unscaled_centre_volume {M : Type u} [TopologicalSpace M] [ChartedSpace T
   have hnt : ENNReal.ofReal (Real.sqrt c) ^ 3 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
   exact (ENNReal.mul_le_mul_iff_right hne hnt).mp h1
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

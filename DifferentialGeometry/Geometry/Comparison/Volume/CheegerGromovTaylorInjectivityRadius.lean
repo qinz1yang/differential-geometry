@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open Bundle Filter _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -105,4 +105,4 @@ theorem selectedCGTInjRadius_le_quotient {kappa R : ℝ}
     ENNReal.ofReal_pow (by positivity : 0 ≤ R / 8)]
   exact ENNReal.div_le_div le_rfl hden
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

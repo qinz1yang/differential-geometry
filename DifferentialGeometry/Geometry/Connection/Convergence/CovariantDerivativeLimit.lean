@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.LeftRightNhds
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology
@@ -51,4 +51,4 @@ theorem covariantDerivative_preserves_at_left_endpoint
     (hcont U hU σ hσ hK x hx Y)
     (fun t ht => hparallel t ht U hU σ hσ hK x hx Y)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Connection

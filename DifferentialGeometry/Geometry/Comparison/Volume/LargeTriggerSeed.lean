@@ -13,7 +13,8 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 universe u
 
 theorem seed_scale_down :
@@ -56,7 +57,7 @@ theorem seed_scale_down :
     have hkey : ENNReal.ofReal (r ^ 3 * V1) * ENNReal.ofReal (euclideanUnitBallVolume 3 / V1 * w * a ^ 3) ≤
         ENNReal.ofReal (r ^ 3 * V1) * Va := by
       have hmul : ENNReal.ofReal (w * r ^ 3) * ENNReal.ofReal (euclideanUnitBallVolume 3 * a ^ 3) ≤
-          ballVolume g p r * ENNReal.ofReal (modelVolume (-(r ^ 2)⁻¹) 3 a) := by
+          DifferentialGeometry.Geometry.Collapse.ballVolume g p r * ENNReal.ofReal (modelVolume (-(r ^ 2)⁻¹) 3 a) := by
         gcongr
         exact hvol
       have heq : r ^ 3 * V1 * (euclideanUnitBallVolume 3 / V1 * w * a ^ 3) =
@@ -67,4 +68,4 @@ theorem seed_scale_down :
     exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr (by positivity)).ne'
       ENNReal.ofReal_ne_top).mp hkey
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

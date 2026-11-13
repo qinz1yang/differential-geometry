@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -115,4 +115,4 @@ theorem ballVolume_through_centre (g : SmoothRiemannianMetric I M) (x : M) {q h 
         riemannianVolumeMeasure I M g (riemannianBallOf g x h) := mul_le_mul' le_rfl h1
     _ ≤ _ := h2
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

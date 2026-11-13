@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -247,4 +247,4 @@ theorem ballVolume_chain (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
           riemannianVolumeMeasure I M g (riemannianBallOf g z h) := mul_le_mul' le_rfl h1
       _ ≤ _ := h2
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

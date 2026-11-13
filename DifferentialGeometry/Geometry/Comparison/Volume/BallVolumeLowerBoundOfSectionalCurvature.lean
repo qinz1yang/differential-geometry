@@ -35,7 +35,7 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riem
 open DifferentialGeometry.Geometry.Collapse
 open scoped ENNReal Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -46,8 +46,8 @@ theorem ballVolume_small_of_sec (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ z ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g z (-(q ^ 2)))
-    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ ballVolume g p R) :
-    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ ballVolume g p s := by
+    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p R) :
+    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
   rcases le_or_gt w 0 with hw | hw
   · have hle : w * s ^ 3 / Real.exp (2 * q * R) ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hw (by positivity))
@@ -70,15 +70,15 @@ theorem ballVolume_small_of_sec (g : SmoothRiemannianMetric I M)
     rw [hA]
     field_simp
   have hchain : ENNReal.ofReal A * ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤
-      ENNReal.ofReal A * ballVolume g p s := by
+      ENNReal.ofReal A * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
     rw [mul_comm, heq]
     calc ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (euclideanUnitBallVolume 3 * s ^ 3)
-        ≤ ballVolume g p R * ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 s) :=
+        ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p R * ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 s) :=
           mul_le_mul' hvol (ENNReal.ofReal_le_ofReal heu)
-      _ ≤ ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 R) * ballVolume g p s := hcross
-      _ ≤ ENNReal.ofReal A * ballVolume g p s :=
+      _ ≤ ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 R) * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := hcross
+      _ ≤ ENNReal.ofReal A * DifferentialGeometry.Geometry.Collapse.ballVolume g p s :=
           mul_le_mul' (ENNReal.ofReal_le_ofReal hup) le_rfl
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hApos).ne' ENNReal.ofReal_ne_top).mp
     hchain
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

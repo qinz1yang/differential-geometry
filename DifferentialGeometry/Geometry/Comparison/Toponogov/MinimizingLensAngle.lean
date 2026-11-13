@@ -13,8 +13,9 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
@@ -75,4 +76,4 @@ theorem comparisonAngle_le_of_equal_radius_minimizing_lenses
     (by rw [hup, hd]) (by rw [hvz, hd])
   simpa only [hup, hvz, huq, hvw, hd] using hh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.Toponogov

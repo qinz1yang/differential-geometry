@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -715,4 +715,4 @@ theorem aN_component {r₀ rg : ℕ} {u : Set M} (hu : IsOpen u)
     aNConst_snd_nonneg hB0 hCtop0 hKShi0,
     aN_component_bound hu frame chrH hframe hchrH N hN B hB0 Ctop KShi hKShi0⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

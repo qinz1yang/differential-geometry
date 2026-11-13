@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -75,7 +75,7 @@ theorem bufferedNeck_comparisonAngle_lt_pi_div_six {a r₁ r₂ w : ℝ} (ha : 0
   rw [Real.arccos_cos hpi0 hpile] at hangle
   exact (Real.arccos_le_arccos hq).trans_lt hangle
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -85,7 +85,7 @@ theorem metricComparisonAngle_lt_pi_div_six_of_dist_bounds
     (h₂ : (11 / 12 : ℝ) * (5 * Real.pi) * a ≤ dist y z₂)
     (hw : dist z₁ z₂ ≤ (13 / 12 : ℝ) * Real.pi * a) :
     metricComparisonAngle z₁ y z₂ < Real.pi / 6 :=
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.bufferedNeck_comparisonAngle_lt_pi_div_six
+  DifferentialGeometry.Geometry.Comparison.Toponogov.bufferedNeck_comparisonAngle_lt_pi_div_six
     ha h₁ h₂ dist_nonneg hw
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

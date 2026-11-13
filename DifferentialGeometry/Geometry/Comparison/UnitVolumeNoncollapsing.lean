@@ -14,13 +14,14 @@ open Set Metric Filter
 open scoped Manifold ContDiff ENNReal NNReal Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-  (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos)
+  (modelVolume euclideanUnitBallVolume euclideanUnitBallVolume_pos noncollapse_rescale)
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -145,4 +146,4 @@ theorem unit_core (w : ℝ) (hw : 0 < w) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 
   choose X mX cX sX kX g hmetric p hsec hvol hbad using hcounter
   exact no_bad_unit_sequence (mX := mX) g hmetric p hw hε hε1 hsec hvol hbad
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

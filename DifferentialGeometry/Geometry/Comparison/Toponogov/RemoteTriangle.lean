@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u uE uH
 
@@ -212,6 +212,6 @@ theorem remotePointTriangle : RemotePointTriangle I := by
     simpa only [riemannianEDistOf] using
       remote_point_triangle_of_compatible_metric (I := I) g hEnorm hcone p
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 end

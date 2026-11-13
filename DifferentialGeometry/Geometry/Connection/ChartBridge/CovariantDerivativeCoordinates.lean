@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold _root_.Topology ContDiff BigOperators
@@ -23,6 +23,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [InnerProductSpace Real E]
@@ -261,4 +262,4 @@ theorem nablaRicChartComp
   rw [show Fin.succ (1 : Fin 2) = (2 : Fin 3) by decide]
   ring
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

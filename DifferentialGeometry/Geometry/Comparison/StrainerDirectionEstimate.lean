@@ -15,8 +15,9 @@ open scoped Manifold ContDiff ENNReal InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.RicciFlow.LongTime
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem ne_a_of_mem {M : Type*} [MetricSpace M] {W : Set M} {a b : Fin 3 → M} {a₀ A₀ : ℝ}
     (hbounds : ∀ z ∈ W, ∀ j, dist z (a j) ∈ Icc a₀ A₀ ∧ dist z (b j) ∈ Icc a₀ A₀)
@@ -197,4 +198,4 @@ theorem abs_dist_sub_dist_add_mul_inner_le
 
 end Packet
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

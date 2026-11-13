@@ -11,7 +11,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -43,4 +43,4 @@ theorem normalized_ball_volume_of_centre
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_ballVolume_lower_bound_of_centre_volume_of_pow
     (k := 3) G x hκ ha₀ hvx hgeo
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
