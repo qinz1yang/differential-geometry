@@ -7,10 +7,11 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Cu
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
 open scoped Manifold ContDiff BigOperators
@@ -73,4 +74,4 @@ theorem isHeatPotSubsolutionOn_timeShift_flowG
     exact hgoal
 
 end Geometry
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

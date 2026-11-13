@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Analysis.ParameterSelection
 
 end DifferentialGeometry.Analysis.ParameterSelection
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.ParameterSelection
 
 theorem greedy_select {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) → Prop)
     (Done : ∀ n : ℕ, (Fin n → Y) → Prop) (N : ℕ)
@@ -51,13 +51,13 @@ theorem greedy_select_card_le {Y : Type*} (good : ∀ n : ℕ, (Fin n → Y) →
   have hcard : ∀ n (fam : Fin n → Y), good n fam → (n : ℝ) ≤ 2 * V / v := by
     intro n fam hg
     obtain ⟨X, _, μ, A, hA, hdisj, hv, hV⟩ := hvol n fam hg
-    have h := card_le μ (Finset.univ : Finset (Fin n)) A hv0 hV0
+    have h := DifferentialGeometry.RicciFlow.LongTime.card_le μ (Finset.univ : Finset (Fin n)) A hv0 hV0
       (fun i _ => hA i) (by rw [Finset.coe_univ]; exact Set.pairwise_univ.mpr hdisj)
       (fun i _ => hv i) hV
     simpa using h
   obtain ⟨n, fam, hg, hD⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.greedy_select good Done ⌊2 * V / v⌋₊
+    DifferentialGeometry.Analysis.ParameterSelection.greedy_select good Done ⌊2 * V / v⌋₊
       (fun n fam hg => Nat.le_floor (hcard n fam hg)) h0 hstep
   exact ⟨n, fam, hg, hD, hcard n fam hg⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.ParameterSelection

@@ -6,14 +6,14 @@ public import DifferentialGeometry.Geometry.Operator.TensorQuadraticForm
 @[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
@@ -474,4 +474,4 @@ theorem firstNullLocalMin
 
 end
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

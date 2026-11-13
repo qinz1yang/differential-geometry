@@ -19,7 +19,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -399,7 +399,7 @@ theorem metricDifference_chart_sobolev_uniform_bound
           α (![] : Fin 0 → Fin (Module.finrank ℝ E)) w.2)
     C hC (fun w j hj y => hjet α w.1 w.2 j hj y)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Sobolev
 
 end
 
@@ -414,7 +414,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -551,7 +551,7 @@ theorem metric_difference_weak_sobolev_three_uniform_bound
       exact (hA α (k, Jdx)).2
     _ = ENNReal.ofReal R.toReal := (ENNReal.ofReal_toReal hR_ne).symm
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Sobolev
 
 end
 

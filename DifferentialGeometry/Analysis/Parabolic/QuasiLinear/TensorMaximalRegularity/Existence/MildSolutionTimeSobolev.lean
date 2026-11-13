@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Lipschi
 
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
@@ -86,4 +86,4 @@ theorem exists_tensor_mild_solution_of_l2_coeff_bound
     hsol (lt_min hT₀_pos one_pos) (min_le_left _ _)
   exact ⟨u, gforce, timeH1.continuousOn_toFun u, htrace, hduh, hforce⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

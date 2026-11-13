@@ -12,12 +12,13 @@ noncomputable section
 open MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.RicciFlow.Entropy
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -55,4 +56,4 @@ theorem exists_pos_wform_of_weak
     refine ⟨w, hw, hwpos, hwmass, ?_⟩
     linarith
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Analysis.Sobolev

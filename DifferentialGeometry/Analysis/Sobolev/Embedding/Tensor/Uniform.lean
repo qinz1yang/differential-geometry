@@ -21,9 +21,10 @@ open Bundle Manifold MeasureTheory Set Filter Topology Metric
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
@@ -355,6 +356,6 @@ theorem fibreMorrey_uniform_class
     (fun S j hj =>
       kjet_of_class (I := I) gBase g₀ hEq hjet hJet1 hJet2 hΛ' hΛ'' hdim s S j hj) T x
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Sobolev
 
 end

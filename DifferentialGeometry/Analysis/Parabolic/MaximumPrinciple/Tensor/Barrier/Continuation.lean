@@ -7,12 +7,12 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedCompon
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
@@ -176,4 +176,4 @@ theorem tensor_nonnegative_on_of_barrier_continuation
 
 end
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

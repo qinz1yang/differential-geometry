@@ -4,12 +4,12 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Re
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
@@ -386,4 +386,4 @@ theorem certSlab_of_sectionRegularity
 
 end
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

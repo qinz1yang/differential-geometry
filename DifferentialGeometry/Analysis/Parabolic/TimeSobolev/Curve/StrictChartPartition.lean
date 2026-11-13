@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Set
 
@@ -75,6 +75,6 @@ theorem exists_strict_chart_partition
   exact ⟨k, s, q, p', u', hs, hq, hfirst, hlast, hseg,
     fun i ↦ rfl, hsrc', hrep'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Analysis.Parabolic
 
 end

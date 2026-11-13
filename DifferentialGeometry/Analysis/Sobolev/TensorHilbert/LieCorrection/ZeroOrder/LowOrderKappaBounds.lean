@@ -13,7 +13,7 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
@@ -25,6 +25,7 @@ open DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -436,4 +437,4 @@ theorem pbLow_riemannianFiberNormSq (g₀ gB : SmoothRiemannianMetric I M)
                 (ccTensor02Symm (I := I) (M := M) g₀ P)))).toSection x) := by
         rw [pbLow_raise (I := I) (M := M) g₀ gB P]
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Sobolev

@@ -5,13 +5,13 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Ba
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
@@ -146,7 +146,7 @@ theorem shortSlab_cert
       G S epsilon delta t0 :=
     hreg.firstNullCompactness epsilon delta t0 hepsilon.1 hdelta hsub
   obtain ⟨d⟩ :=
-    DifferentialGeometry.RicciFlow.TensorFirstNullCompactnessOn.firstNull_of_failure (I := I) (M := M)
+    DifferentialGeometry.Analysis.Parabolic.TensorFirstNullCompactnessOn.firstNull_of_failure (I := I) (M := M)
       (G := G) (S := S) (epsilon := epsilon) (delta := delta) (t0 := t0)
       hcompact hinit_pos hfail
   have hnull_slab : TensorNullEigenvectorCondition (I := I) (M := M) G
@@ -353,4 +353,4 @@ theorem hamilton_tensor_weak_maximum_principle_section
 
 end
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

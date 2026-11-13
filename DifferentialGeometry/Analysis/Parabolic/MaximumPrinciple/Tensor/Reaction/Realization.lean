@@ -5,12 +5,12 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Ba
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
@@ -284,4 +284,4 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
   · constructor <;> simp [Tensor02ReactionAt.toRawSymm, hA]
 
 end
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

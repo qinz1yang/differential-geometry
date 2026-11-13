@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.Extremum
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -314,4 +314,4 @@ theorem local_cubic_barrier_positive_at_terminal
     exact hbefore t ⟨le_of_lt ht, htT⟩ x
   exact ⟨hbound, lt_of_lt_of_le (by positivity) hbound⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Parabolic
