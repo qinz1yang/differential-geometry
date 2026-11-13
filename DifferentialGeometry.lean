@@ -19698,6 +19698,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPresc
 public import DifferentialGeometry.Geometry.Metric.Approximation.ShortTestAnchorCosines
 public import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoffSupport
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
+public import DifferentialGeometry.Geometry.Metric.Approximation.SmallFactorExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatibilityTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure

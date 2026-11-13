@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
+public import DifferentialGeometry.Geometry.Metric.Approximation.SmallFactorExclusion
 public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
 
 @[expose] public section
