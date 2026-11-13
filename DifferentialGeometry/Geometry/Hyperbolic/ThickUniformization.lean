@@ -20,7 +20,7 @@ open DifferentialGeometry.LatticeCompactness (thickPart)
 open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
-namespace DifferentialGeometry.RicciFlow.LongTime.External
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -152,4 +152,4 @@ theorem exists_thick_uniformization :
   exact ⟨σ.range, inferInstance, inferInstance, e, he, hmetric, x,
     mglA_mem_thickPart_of_mem_finiteLocus σ.range htf hx⟩
 
-end DifferentialGeometry.RicciFlow.LongTime.External
+end DifferentialGeometry.Geometry.Hyperbolic

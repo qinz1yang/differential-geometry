@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u
 
 theorem mem_iff_of_fixed {X : Type*} (e : X → X) (he : Function.Injective e) {S : Set X}
@@ -38,4 +38,4 @@ theorem exists_exhaustionIndex {ρ : ℕ → ℝ} (hlim : Tendsto ρ atTop atTop
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (eventually_ge_atTop (m : ℝ)))
   exact ⟨N, hN⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

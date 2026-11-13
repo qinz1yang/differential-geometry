@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Topology TopologicalSpace DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def cuspDomainOpens : Opens CuspHalfSpace := ⟨cuspDomain, DifferentialGeometry.Geometry.Collapse.isOpen_cuspDomain⟩
 
@@ -62,4 +62,4 @@ theorem dense_interior_cuspDomain (x : cuspDomainOpens) :
   change 0 < (c r).2.val 0
   rw [hz]; exact h1
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

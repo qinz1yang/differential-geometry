@@ -14,7 +14,7 @@ open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable {H : FiniteVolumeHyperbolicModel.{u}}
 
@@ -155,4 +155,4 @@ theorem outer_thin_static (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : ℝ
   rw [h3] at h2
   exact le_of_lt (show riemannianEDistOf H.metric x y < ENNReal.ofReal (n / 2) from h2)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

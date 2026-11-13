@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Mani
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Real
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 local notation "E₂" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -159,4 +159,4 @@ theorem cusp_window_volume_le : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a 
         rw [ENNReal.ofReal_mul (mul_nonneg ENNReal.toReal_nonneg (Real.exp_pos _).le),
           ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hfin]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

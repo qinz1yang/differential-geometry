@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -53,4 +53,4 @@ theorem exists_isCoveringMap_finiteVolumeModel (H : FiniteVolumeHyperbolicModel.
     DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_surjective g hEg H.basepoint,
     DifferentialGeometry.Geometry.Riemannian.Exponential.framedExpMap_isLocalDiffeomorph_of_nonpos g hEg H.basepoint hR⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

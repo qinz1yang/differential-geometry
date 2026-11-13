@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 open DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -120,4 +120,4 @@ theorem cuspChart_metric (C : HyperbolicCusp) (Hm : FiniteVolumeHyperbolicModel.
   rw [h1, h2, h3, h4, warpCoeff_apply]
   simp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Horospherical

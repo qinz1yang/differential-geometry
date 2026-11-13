@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Thre
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -280,4 +280,4 @@ theorem riemannianBallOf_subset_cuspMap_height_window (q : CuspHalfSpace) {r : �
   refine ⟨c 1, ?_, (hce 1 ⟨zero_le_one, le_rfl⟩).trans hγ1⟩
   exact (ENNReal.ofReal_lt_ofReal_iff hr).mp (lt_of_le_of_lt hlen' hlen)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

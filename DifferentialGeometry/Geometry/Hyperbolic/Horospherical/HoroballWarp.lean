@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.MetricKoszul
 open DifferentialGeometry.Geometry.Riemannian.Geodesic (hasGeodesicEquationAt_comp_of_pullback)
@@ -257,4 +257,4 @@ theorem exists_semicircle {s ℓ : ℝ} (_ : 0 < s) (hℓ : 0 < ℓ) :
     rw [Real.log_mul hz0pos.ne' hcosh.ne', hz0, Real.log_exp] at *
     nlinarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Horospherical

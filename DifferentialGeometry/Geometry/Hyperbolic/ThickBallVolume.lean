@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime.External
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -45,4 +45,4 @@ theorem exists_thick_ball_volume_lower :
   refine ⟨e (Quotient.mk _ x), fun y hy => (hB H Γ e he hmetric x hx).trans ?_⟩
   exact MeasureTheory.measure_mono (mglB_ball_one_subset_ball_two H hy)
 
-end DifferentialGeometry.RicciFlow.LongTime.External
+end DifferentialGeometry.Geometry.Hyperbolic

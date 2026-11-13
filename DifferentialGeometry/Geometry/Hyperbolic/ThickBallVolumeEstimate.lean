@@ -27,7 +27,7 @@ open DifferentialGeometry.LatticeCompactness (thickPart)
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure
   riemannianVolumeMeasure_image_of_partialIsometry riemannianVolumeMeasure_isOpenPosMeasure)
 
-namespace DifferentialGeometry.RicciFlow.LongTime.External
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -287,4 +287,4 @@ theorem exists_ballVolume_lower_of_thick {ε : ℝ} (hε : 0 < ε) :
     _ ≤ ballVolume H.metric (e (π[Γ] x)) 1 :=
       measure_mono (mglB_image_ball_subset hρ0 hρε hρ1 H Γ e he hmetric hx)
 
-end DifferentialGeometry.RicciFlow.LongTime.External
+end DifferentialGeometry.Geometry.Hyperbolic

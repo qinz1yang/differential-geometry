@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 
@@ -188,4 +188,4 @@ theorem scCurve_geodesic {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicC
     simpa using unit_coords (x1 - x0) hv0
   exact isGeodesicOn_warp_curve Hm.metric hU (hF.of_le (by norm_num)) hmet _ _ rfl rfl hev R hR _ hJ
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic.Horospherical

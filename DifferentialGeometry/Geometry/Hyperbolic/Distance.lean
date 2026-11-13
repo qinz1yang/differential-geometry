@@ -15,7 +15,7 @@ open Set Function Manifold Filter DifferentialGeometry DifferentialGeometry.Geom
   DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -118,4 +118,4 @@ theorem exists_edist_cusp_le (x : H.Carrier) (i : Fin T.count) :
     _ ≤ ENNReal.ofReal (max D 0) + ENNReal.ofReal (q.2.val 0) := by gcongr; exact le_max_left _ _
     _ = _ := (ENNReal.ofReal_add (le_max_right _ _) hz).symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
