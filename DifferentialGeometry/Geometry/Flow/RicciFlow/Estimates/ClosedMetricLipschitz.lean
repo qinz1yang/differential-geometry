@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
-public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricCovDerivNormRegularity
 public import Mathlib.RingTheory.Etale.Weakly
@@ -78,27 +77,21 @@ theorem metricCovDeriv_contDiffOn_time
     (gRef : SmoothRiemannianMetric I M) (a : ℕ) (x : M) :
     ContDiffOn ℝ ∞ (fun t => metricCovDeriv (g t) gRef a x) J := by
   have hx := chartLeviCivitaGoodSet_mem_baseSet (self_mem_chartLeviCivitaGoodSet (I := I) x)
-  let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) (a + 2) x
-  have hmain : ContDiffOn ℝ ∞
-      (e ∘ fun t => metricCovDeriv (g t) gRef a x) J := by
-    apply ContinuousMultilinearMap.contDiffOn_of_basis_eval (coordinateFrameAtBasis (I := I) x hx)
-    intro slots
-    change ContDiffOn ℝ ∞ (fun t => metricCovDeriv (g t) gRef a x
-      (fun q => coordinateFrameAtBasis (I := I) x hx (slots q))) J
-    have hh := referenceCovariantMetricComponents_contMDiffOn g J hgram gRef x a
-      (fun q => slots (acEquiv a q))
-    have ht := hh.comp (contMDiffOn_id.prodMk contMDiffOn_const)
-      (fun t ht => ⟨ht, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
-    apply ht.contDiffOn.congr
-    intro t _
-    rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
-      Tensor0SField.domDomCongr_apply]
-    change iterCov gRef 2 (metricTensorField (g t)) a x
-      (fun q => coordinateFrameAtBasis (I := I) x hx (slots (acEquiv a q))) = _
-    congr 1
-    funext q
-    exact coordinateFrameAt_basis_apply (I := I) x hx (slots (acEquiv a q))
-  exact (ContinuousLinearEquiv.comp_contDiffOn_iff (e := e)).mp hmain
+  apply tensor0S_contDiffOn_of_components (coordinateFrameAtBasis (I := I) x hx)
+  intro slots
+  have hh := referenceCovariantMetricComponents_contMDiffOn g J hgram gRef x a
+    (fun q => slots (acEquiv a q))
+  have ht := hh.comp (contMDiffOn_id.prodMk contMDiffOn_const)
+    (fun t ht => ⟨ht, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
+  apply ht.contDiffOn.congr
+  intro t _
+  rw [component0S_apply, metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
+    Tensor0SField.domDomCongr_apply]
+  change iterCov gRef 2 (metricTensorField (g t)) a x
+    (fun q => coordinateFrameAtBasis (I := I) x hx (slots (acEquiv a q))) = _
+  congr 1
+  funext q
+  exact coordinateFrameAt_basis_apply (I := I) x hx (slots (acEquiv a q))
 
 theorem metricDerivNorm_le_of_closed_evolution
     (g : ℝ → SmoothRiemannianMetric I M) (β ψ : ℝ)
