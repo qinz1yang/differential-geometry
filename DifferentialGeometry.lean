@@ -13385,7 +13385,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSupplies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSuppliesFromAstra
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryLateSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryLateSequenceFromEnhanced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromEventSlabEstimates
@@ -14589,6 +14588,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmBoundOfSca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundPositive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SampleChainParameters
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarAnchorSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardDoubling

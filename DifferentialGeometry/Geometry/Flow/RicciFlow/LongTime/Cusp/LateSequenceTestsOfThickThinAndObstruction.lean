@@ -48,7 +48,7 @@ theorem exists_admissible_surgery_with_late_sequence_tests_from_enhanced_surgery
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ ∧ hasLateSequenceTests F K := by
-  obtain ⟨δ, F, ha, hd, hprofile⟩ := ObservedHistory.enhanced_surgery_full_existence_of_recent_spine P g
+  obtain ⟨δ, F, ha, hd, hprofile⟩ := ObservedHistory.a12EnhancedFull_v11fin0 P g
   exact ⟨δ, F, ha, hd, LongTime.hasAnalyticAdmissibility_of_full hprofile,
     hasLateSequenceTests_of_thick_thin_and_obstruction F K hK δ hprofile hd⟩
 
