@@ -73,7 +73,7 @@ theorem FaceDiskFamily.interior_residual_inter_residual_eq_empty
         (Finset.ne_of_mem_erase hz).symm, hyz, rfl⟩⟩
   have hs' : Incident s.1 t'.1 := fun q hq => subset_convexHull ℝ _ (hxyz hq)
   have hs : ¬ Incident s.1 t.1 :=
-    SimplicialComplex.not_section34Incident_of_notMem_left t.2.1
+    SimplicialComplex.not_incident_of_notMem_left t.2.1
       (𝒦.complex.down_closed t'.2.1 (Finset.singleton_subset_iff.mpr hxt')
         (Finset.singleton_nonempty x))
       (Finset.mem_insert_self x _) hxt

@@ -145,7 +145,7 @@ theorem CompactCutFrame.exists_outerEnum_of_vertex
         rw [← h, add_sub_cancel_right]
   · have hus : u ∈ s.1 := by
       by_contra hus
-      exact not_section34Incident_of_notMem_left s.2.1 huK (by rw [hwu]; simp) hus hws
+      exact not_incident_of_notMem_left s.2.1 huK (by rw [hwu]; simp) hus hws
     obtain ⟨k, hv1s, hvs⟩ := htricomp s.1 s.2.1 hs s.2.2 hus
     refine ⟨k, Subtype.ext (Finset.eq_of_subset_of_card_le ?_ ?_).symm⟩
     · exact Finset.insert_subset hus (Finset.insert_subset hv1s
@@ -312,16 +312,16 @@ theorem CompactCutFrame.exists_outerEnum_of_edge
       a ∈ s.1 ∧ b ∈ s.1 := fun s hws => by
     refine ⟨?_, ?_⟩
     · by_contra has
-      exact not_section34Incident_of_notMem_right s.2.1 hbaK hpw
+      exact not_incident_of_notMem_right s.2.1 hbaK hpw
         (by rw [segment_symm]; exact hp) hpb has hws
     · by_contra hbs
-      exact not_section34Incident_of_notMem_right s.2.1 habK hpw hp hpa hbs hws
+      exact not_incident_of_notMem_right s.2.1 habK hpw hp hpa hbs hws
   have hws_of : ∀ s : CompactSimplexIndex K 3, Incident e₀.1 s.1 →
       Incident w.1 s.1 := fun s h z hz => h (hwe0 hz)
   have hinc_all : ∀ s : CompactSimplexIndex K 3, Incident w.1 s.1 →
       ∀ e : CompactEdgeIndex K K', convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ a b →
         Incident e.1 s.1 := fun s hws e hes =>
-    section34Incident_of_subset_segment hes (hab_s s hws).1 (hab_s s hws).2
+    incident_of_subset_segment hes (hab_s s hws).1 (hab_s s hws).2
   refine ⟨![s₁, s₂], ![e₀, e₁], fun k => ?_, fun k => ?_, fun k => ?_, fun i j hij => ?_,
     fun i j hij => ?_, fun k l => ?_, fun s hs hws => ?_, fun e he hwe => ?_⟩
   · fin_cases k

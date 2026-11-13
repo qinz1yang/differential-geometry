@@ -22,10 +22,10 @@ theorem incident_iff_mem_of_subset_segment {e s : Finset E3} (hs : s ∈ K.faces
     {u v : E3} (huv : ({u, v} : Finset E3) ∈ K.faces) (he2 : 1 < e.card)
     (he : convexHull ℝ (e : Set E3) ⊆ segment ℝ u v) (hus : u ∈ s) :
     Incident e s ↔ v ∈ s := by
-  refine ⟨fun h => ?_, fun hvs => section34Incident_of_subset_segment he hus hvs⟩
+  refine ⟨fun h => ?_, fun hvs => incident_of_subset_segment he hus hvs⟩
   by_contra hvs
   obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_ne he2 u
-  exact not_section34Incident_of_notMem_right hs huv hx (he (subset_convexHull ℝ _ hx)) hxu hvs h
+  exact not_incident_of_notMem_right hs huv hx (he (subset_convexHull ℝ _ hx)) hxu hvs h
 
 theorem CompactCutFrame.exists_patchEnum_of_vertex
     (hcut : CompactCutFrame C K K' src srcBd) {t : CompactSimplexIndex K 4}
@@ -185,7 +185,7 @@ theorem CompactCutFrame.exists_patchEnum_of_vertex
       h | h | h | h
     · exact ⟨2, Subtype.ext h⟩
     · exact ⟨1, Subtype.ext h⟩
-    · refine absurd hws (not_section34Incident_of_notMem_left s.2.1 hvert
+    · refine absurd hws (not_incident_of_notMem_left s.2.1 hvert
         (by rw [hwa]; exact Finset.mem_singleton_self a) ?_)
       rw [h]
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
@@ -345,7 +345,7 @@ theorem CompactCutFrame.exists_patchEnum_of_edge
     · exact hbc h'.symm
     · exact hcd h'
   have hinc_all : ∀ i < n, ∀ s : Finset E3, a ∈ s → b ∈ s → Incident (ev i).1 s :=
-    fun i hi s has hbs => section34Incident_of_subset_segment (hevseg i hi) has hbs
+    fun i hi s has hbs => incident_of_subset_segment (hevseg i hi) has hbs
   refine ⟨![sabc, sabd], ![ev j, ev (j + 1)], fun k => ?_, fun k => ?_, fun k => ?_,
     fun i' j' hij => ?_, fun i' j' hij => ?_, fun k l => ?_, fun s hs hws => ?_,
     fun e he hwe => ?_⟩
@@ -377,12 +377,12 @@ theorem CompactCutFrame.exists_patchEnum_of_edge
         (by decide)
   · rcases compactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
-    · refine absurd hws (not_section34Incident_of_notMem_right s.2.1 (hpair ha hb) hpw hp hpa ?_)
+    · refine absurd hws (not_incident_of_notMem_right s.2.1 (hpair ha hb) hpw hp hpa ?_)
       rw [h]
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
       exact ⟨hab.symm, hbc, hbd⟩
     · exact ⟨0, Subtype.ext h⟩
-    · refine absurd hws (not_section34Incident_of_notMem_right s.2.1 (hpair hb ha) hpw
+    · refine absurd hws (not_incident_of_notMem_right s.2.1 (hpair hb ha) hpw
         (by rw [segment_symm]; exact hp) hpb ?_)
       rw [h]
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or]

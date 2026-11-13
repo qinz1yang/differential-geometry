@@ -44,14 +44,14 @@ theorem mem_convexHull_inter_of_mem_segment {s : Finset Ea} (hs : s ∈ K.faces)
   rwa [← Finset.coe_inter] at h
 
 open Classical in
-theorem section34Incident_of_subset_segment {e s : Finset Ea} {u v : Ea}
+theorem incident_of_subset_segment {e s : Finset Ea} {u v : Ea}
     (he : convexHull ℝ (e : Set Ea) ⊆ segment ℝ u v) (hu : u ∈ s) (hv : v ∈ s) :
     Incident e s := fun _ hz =>
   (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ hu) (subset_convexHull ℝ _ hv)
     (he (subset_convexHull ℝ _ hz))
 
 open Classical in
-theorem not_section34Incident_of_notMem_left {e s : Finset Ea} (hs : s ∈ K.faces) {u : Ea}
+theorem not_incident_of_notMem_left {e s : Finset Ea} (hs : s ∈ K.faces) {u : Ea}
     (huK : ({u} : Finset Ea) ∈ K.faces) (hue : u ∈ e) (hus : u ∉ s) :
     ¬ Incident e s := by
   classical
@@ -64,7 +64,7 @@ theorem not_section34Incident_of_notMem_left {e s : Finset Ea} (hs : s ∈ K.fac
   exact h'
 
 open Classical in
-theorem not_section34Incident_of_notMem_right {e s : Finset Ea} (hs : s ∈ K.faces)
+theorem not_incident_of_notMem_right {e s : Finset Ea} (hs : s ∈ K.faces)
     {u v x : Ea} (huv : ({u, v} : Finset Ea) ∈ K.faces) (hx : x ∈ e) (hxseg : x ∈ segment ℝ u v)
     (hxu : x ≠ u) (hvs : v ∉ s) : ¬ Incident e s := by
   classical

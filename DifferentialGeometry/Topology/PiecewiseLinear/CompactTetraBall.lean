@@ -24,13 +24,13 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {tgtA tgtABd : CompactArcIndex K K' → Set E3}
   {tgtP : CompactMarkIndex K K' → Set E3}
 
-theorem section34Incident_of_subset_segment {e s : Finset E3} {u v : E3}
+theorem incident_of_subset_segment {e s : Finset E3} {u v : E3}
     (he : convexHull ℝ (e : Set E3) ⊆ segment ℝ u v) (hu : u ∈ s) (hv : v ∈ s) :
     Incident e s := fun _ hz =>
   (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ hu) (subset_convexHull ℝ _ hv)
     (he (subset_convexHull ℝ _ hz))
 
-theorem not_section34Incident_of_notMem_left {e s : Finset E3} (hs : s ∈ K.faces) {u : E3}
+theorem not_incident_of_notMem_left {e s : Finset E3} (hs : s ∈ K.faces) {u : E3}
     (huK : ({u} : Finset E3) ∈ K.faces) (hue : u ∈ e) (hus : u ∉ s) :
     ¬ Incident e s := by
   classical
@@ -42,7 +42,7 @@ theorem not_section34Incident_of_notMem_left {e s : Finset E3} (hs : s ∈ K.fac
     convexHull_empty] at h'
   exact h'
 
-theorem not_section34Incident_of_notMem_right {e s : Finset E3} (hs : s ∈ K.faces)
+theorem not_incident_of_notMem_right {e s : Finset E3} (hs : s ∈ K.faces)
     {u v x : E3} (huv : ({u, v} : Finset E3) ∈ K.faces) (hx : x ∈ e) (hxseg : x ∈ segment ℝ u v)
     (hxu : x ≠ u) (hvs : v ∉ s) : ¬ Incident e s := by
   classical
@@ -375,16 +375,16 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     · obtain ⟨p, q, hp, hq, hDi, hDj, hDo, hDb, hint, ⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ :=
         hdisk.exists_runs_of_face hcut hf₁ hB₁c hB₂c hsub h12 sacd
           (hst (hsubt hsacd ha hc hd)) (i := 3) (j := 0) (hinj 3 0 (by decide))
-          (section34Incident_of_subset_segment hea₂ (hmem hsacd (Or.inl rfl))
+          (incident_of_subset_segment hea₂ (hmem hsacd (Or.inl rfl))
             (hmem hsacd (Or.inr (Or.inr rfl))))
-          (section34Incident_of_subset_segment hec₂ (hmem hsacd (Or.inr (Or.inl rfl)))
+          (incident_of_subset_segment hec₂ (hmem hsacd (Or.inr (Or.inl rfl)))
             (hmem hsacd (Or.inl rfl)))
           (fun l h1 h2 => by
             fin_cases l
             · exact absurd rfl h2
-            · exact not_section34Incident_of_notMem_left sacd.2.1 (hvK hb) heb₁
+            · exact not_incident_of_notMem_left sacd.2.1 (hvK hb) heb₁
                 (hnmem hsacd hab.symm hbc hbd)
-            · exact not_section34Incident_of_notMem_right sacd.2.1 (hpK hd hb) hpde
+            · exact not_incident_of_notMem_right sacd.2.1 (hpK hd hb) hpde
                 (hseg hed₂ hpde) hpdd (hnmem hsacd hab.symm hbc hbd)
             · exact absurd rfl h1)
           (hwinc hwa (hmem hsacd (Or.inl rfl))) (hwinc hwd (hmem hsacd (Or.inr (Or.inr rfl))))
@@ -393,17 +393,17 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     · obtain ⟨p, q, hp, hq, hDi, hDj, hDo, hDb, hint, ⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ :=
         hdisk.exists_runs_of_face hcut hf₁ hB₁c hB₂c hsub h12 sabc
           (hst (hsubt hsabc ha hb hc)) (i := 0) (j := 1) (hinj 0 1 (by decide))
-          (section34Incident_of_subset_segment hec₂ (hmem hsabc (Or.inr (Or.inr rfl)))
+          (incident_of_subset_segment hec₂ (hmem hsabc (Or.inr (Or.inr rfl)))
             (hmem hsabc (Or.inl rfl)))
-          (section34Incident_of_subset_segment heb₂ (hmem hsabc (Or.inr (Or.inl rfl)))
+          (incident_of_subset_segment heb₂ (hmem hsabc (Or.inr (Or.inl rfl)))
             (hmem hsabc (Or.inr (Or.inr rfl))))
           (fun l h1 h2 => by
             fin_cases l
             · exact absurd rfl h1
             · exact absurd rfl h2
-            · exact not_section34Incident_of_notMem_left sabc.2.1 (hvK hd) hed₁
+            · exact not_incident_of_notMem_left sabc.2.1 (hvK hd) hed₁
                 (hnmem hsabc had.symm hbd.symm hcd.symm)
-            · exact not_section34Incident_of_notMem_right sabc.2.1 (hpK ha hd) hpae
+            · exact not_incident_of_notMem_right sabc.2.1 (hpK ha hd) hpae
                 (hseg hea₂ hpae) hpaa (hnmem hsabc had.symm hbd.symm hcd.symm))
           (hwinc hwa (hmem hsabc (Or.inl rfl))) (hwinc hwc (hmem hsabc (Or.inr (Or.inr rfl))))
           hVa hVc
@@ -411,17 +411,17 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     · obtain ⟨p, q, hp, hq, hDi, hDj, hDo, hDb, hint, ⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ :=
         hdisk.exists_runs_of_face hcut hf₁ hB₁c hB₂c hsub h12 sbcd
           (hst (hsubt hsbcd hb hc hd)) (i := 1) (j := 2) (hinj 1 2 (by decide))
-          (section34Incident_of_subset_segment heb₂ (hmem hsbcd (Or.inl rfl))
+          (incident_of_subset_segment heb₂ (hmem hsbcd (Or.inl rfl))
             (hmem hsbcd (Or.inr (Or.inl rfl))))
-          (section34Incident_of_subset_segment hed₂ (hmem hsbcd (Or.inr (Or.inr rfl)))
+          (incident_of_subset_segment hed₂ (hmem hsbcd (Or.inr (Or.inr rfl)))
             (hmem hsbcd (Or.inl rfl)))
           (fun l h1 h2 => by
             fin_cases l
-            · exact not_section34Incident_of_notMem_right sbcd.2.1 (hpK hc ha) hpce
+            · exact not_incident_of_notMem_right sbcd.2.1 (hpK hc ha) hpce
                 (hseg hec₂ hpce) hpcc (hnmem hsbcd hab hac had)
             · exact absurd rfl h1
             · exact absurd rfl h2
-            · exact not_section34Incident_of_notMem_left sbcd.2.1 (hvK ha) hea₁
+            · exact not_incident_of_notMem_left sbcd.2.1 (hvK ha) hea₁
                 (hnmem hsbcd hab hac had))
           (hwinc hwb (hmem hsbcd (Or.inl rfl))) (hwinc hwc (hmem hsbcd (Or.inr (Or.inl rfl))))
           hVb hVc
@@ -429,15 +429,15 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     · obtain ⟨p, q, hp, hq, hDi, hDj, hDo, hDb, hint, ⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ :=
         hdisk.exists_runs_of_face hcut hf₁ hB₁c hB₂c hsub h12 sabd
           (hst (hsubt hsabd ha hb hd)) (i := 2) (j := 3) (hinj 2 3 (by decide))
-          (section34Incident_of_subset_segment hed₂ (hmem hsabd (Or.inr (Or.inr rfl)))
+          (incident_of_subset_segment hed₂ (hmem hsabd (Or.inr (Or.inr rfl)))
             (hmem hsabd (Or.inr (Or.inl rfl))))
-          (section34Incident_of_subset_segment hea₂ (hmem hsabd (Or.inl rfl))
+          (incident_of_subset_segment hea₂ (hmem hsabd (Or.inl rfl))
             (hmem hsabd (Or.inr (Or.inr rfl))))
           (fun l h1 h2 => by
             fin_cases l
-            · exact not_section34Incident_of_notMem_left sabd.2.1 (hvK hc) hec₁
+            · exact not_incident_of_notMem_left sabd.2.1 (hvK hc) hec₁
                 (hnmem hsabd hac.symm hbc.symm hcd)
-            · exact not_section34Incident_of_notMem_right sabd.2.1 (hpK hb hc) hpbe
+            · exact not_incident_of_notMem_right sabd.2.1 (hpK hb hc) hpbe
                 (hseg heb₂ hpbe) hpbb (hnmem hsabd hac.symm hbc.symm hcd)
             · exact absurd rfl h1
             · exact absurd rfl h2)
