@@ -50,18 +50,18 @@ theorem sqrt_gInner_sub_lt_of_angle_gt {M : Type*} [TopologicalSpace M] [Charted
     (h : π - τ < Real.arccos (g.inner q v w)) (h' : π - τ < Real.arccos (g.inner q v' w)) :
     Real.sqrt (g.inner q (v - v') (v - v')) < 4 * Real.sin (τ / 2) := by
   have hvnorm : ‖v‖ = 1 := by
-    rw [norm_tangent_eq_sqrt_gInner hEnorm, hv, Real.sqrt_one]
+    rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hv, Real.sqrt_one]
   have hv'norm : ‖v'‖ = 1 := by
-    rw [norm_tangent_eq_sqrt_gInner hEnorm, hv', Real.sqrt_one]
+    rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hv', Real.sqrt_one]
   have hwnorm : ‖w‖ = 1 := by
-    rw [norm_tangent_eq_sqrt_gInner hEnorm, hw, Real.sqrt_one]
+    rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hw, Real.sqrt_one]
   have hh : Real.pi - τ < Real.arccos ⟪v, w⟫_ℝ := by
     simpa only [hEnorm.inner_eq] using h
   have hh' : Real.pi - τ < Real.arccos ⟪v', w⟫_ℝ := by
     simpa only [hEnorm.inner_eq] using h'
   have hmain := DifferentialGeometry.Analysis.InnerProductSpace.norm_sub_lt_four_mul_sin_half_of_arccos_inner_gt
     hvnorm hv'norm hwnorm hτ hτπ hh hh'
-  rw [← norm_tangent_eq_sqrt_gInner hEnorm (v - v')]
+  rw [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm (v - v')]
   exact hmain
 
 theorem exists_outward_unit_direction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)

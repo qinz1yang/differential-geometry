@@ -144,7 +144,7 @@ private theorem pairedCoordinates_lipschitz
   have hb : ∀ t ∈ Ico (0 : ℝ) (dist x y), ‖d t‖ ≤ L := by
     intro t ht
     have hs : ‖mfderiv 𝓘(ℝ, ℝ) I c t (realTangentOne t)‖ = 1 := by
-      rw [norm_tangent_eq_sqrt_gInner hEnorm]
+      rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
       change Real.sqrt (g.inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
         (mfderiv 𝓘(ℝ, ℝ) I c t 1)) = 1
       rw [intrinsicGeodesic_speedSq_eq g hEnorm x u t, hu, Real.sqrt_one]
@@ -207,7 +207,7 @@ private theorem smoothed_rankTwo_anchors
         (e := 1) zero_lt_one
     refine ⟨F, O, hO, hCO, hFO, by simpa only [Metric.infDist_singleton] using hdiff, ?_⟩
     intro x hx v hv
-    simpa only [norm_tangent_eq_sqrt_gInner hEnorm] using hgrad x hx v hv
+    simpa only [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] using hgrad x hx v hv
   choose F O hO hCO hFO hdiff hgrad using hsmooth
   let f : Fin 2 → M → ℝ := fun j x => F j q - F j x
   have hf : ∀ j, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (f j) (Metric.ball q 3) := by
@@ -247,8 +247,8 @@ private theorem smoothed_rankTwo_anchors
       have he : -gradFun g (F j) x - u = -(gradFun g (F j) x + u) := by abel
       rw [he, norm_neg]
       exact (hgrad j x (Metric.mem_closedBall.mpr (Metric.mem_ball.mp hx).le) u hu).le
-    have hu0 : ‖u₀‖ = 1 := by rw [norm_tangent_eq_sqrt_gInner hEnorm, hu₀.1, Real.sqrt_one]
-    have hu1 : ‖u₁‖ = 1 := by rw [norm_tangent_eq_sqrt_gInner hEnorm, hu₁.1, Real.sqrt_one]
+    have hu0 : ‖u₀‖ = 1 := by rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hu₀.1, Real.sqrt_one]
+    have hu1 : ‖u₁‖ = 1 := by rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hu₁.1, Real.sqrt_one]
     have hgr : |inner ℝ u₀ u₁| ≤ τ := by
       rw [hEnorm.inner_eq]
       exact hgram x (_root_.Metric.ball_subset_ball (by norm_num) hx) u₀ hu₀ u₁ hu₁
@@ -293,7 +293,7 @@ private theorem smoothed_rankTwo_anchors
         simp only [map_add, add_apply, map_neg, neg_apply]
         ring
       rw [he, abs_neg]
-      exact hcs.trans_lt (by simpa only [norm_tangent_eq_sqrt_gInner hEnorm] using hn)
+      exact hcs.trans_lt (by simpa only [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] using hn)
     have he : (dist x z)⁻¹ * (Φ z j - Φ x j) = (Φ z j - Φ x j) / dist x z := by ring
     rw [he]
     exact ((abs_sub_le _ (g.inner x u w) _).trans_lt (add_lt_add hnear ht)).le

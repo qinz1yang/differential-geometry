@@ -133,7 +133,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
       ‖gradFun g (f j) x - v‖ < ε := by
     rw [hgf j x hx, show -gradFun g (D j) x - v = -(gradFun g (D j) x + v) by abel,
       norm_neg]
-    simpa only [norm_tangent_eq_sqrt_gInner hEnorm] using hgrad j x (hball x hx) v hv
+    simpa only [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] using hgrad j x (hball x hx) v hv
   have hdir (j : Fin 2) (x : M) (hx : x ∈ Metric.ball o b) :
       ∃ v, v ∈ minimizingDirectionsTo g hEnorm {A j} x := by
     have hx4 := _root_.Metric.ball_subset_ball hbρ.le hx
@@ -143,14 +143,14 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
     obtain ⟨v, hv, hend⟩ := soul_unit_minimizing_initial g hEnorm x (A j) hpos
     exact ⟨v, hv, by simpa only [Metric.infDist_singleton, mem_singleton_iff] using hend⟩
   have hn {x : M} (v : TangentSpace I x) (hv : g.inner x v v = 1) : ‖v‖ = 1 := by
-    rw [norm_tangent_eq_sqrt_gInner hEnorm, hv, Real.sqrt_one]
+    rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hv, Real.sqrt_one]
   refine ⟨f, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro j
     exact (contMDiffOn_const.sub (hDO j)).mono (fun x hx => hCO j (hball x hx))
   · intro j
     simp only [f, sub_self]
   · intro j x hx v hv
-    simpa only [norm_tangent_eq_sqrt_gInner hEnorm] using hfgrad j x hx v hv
+    simpa only [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] using hfgrad j x hx v hv
   · intro j x hx
     have hh := hdiff j o x
     have ht := (hper j).1 x hx

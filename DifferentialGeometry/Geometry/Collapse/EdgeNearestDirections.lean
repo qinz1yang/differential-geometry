@@ -204,8 +204,8 @@ theorem sqrt_gInner_sub_le_of_sum_bounds {M : Type*} [TopologicalSpace M] [Chart
     have hsplit : v - v' = (v + w) - (v' + w) := by abel
     rw [hsplit]
     exact norm_sub_le _ _
-  rw [norm_tangent_eq_sqrt_gInner hEnorm, norm_tangent_eq_sqrt_gInner hEnorm,
-    norm_tangent_eq_sqrt_gInner hEnorm] at htri
+  rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm,
+    DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] at htri
   have h1 := Real.sqrt_le_sqrt hv
   have h2 := Real.sqrt_le_sqrt hv'
   rw [Real.sqrt_sq hr] at h1 h2

@@ -152,7 +152,7 @@ private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : Is
       field_simp
       ring
     nlinarith only [hhinge, hb, he']
-  rw [norm_tangent_eq_sqrt_gInner hEnorm]
+  rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
   exact Real.sqrt_le_sqrt hpair
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M] in
@@ -180,7 +180,7 @@ theorem edgeQuotient_gradient_error (g : SmoothRiemannianMetric I M) (hEnorm : I
     constructor <;> nlinarith [infDist_nonneg (x := y) (s := A)]
   have hquot := sqrt_gInner_gradFun_div_sub_le g hEnorm hFs hρs hFg hρg hρclose
     (by nlinarith) hFb
-  rw [norm_tangent_eq_sqrt_gInner hEnorm]
+  rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
   refine hquot.trans ?_
   have hΔΛ : 0 ≤ Δ * Λ := by positivity
   nlinarith [mul_le_mul_of_nonneg_left hε1.le hΔΛ]
@@ -271,13 +271,13 @@ theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : Is
   have hquot' := edgeQuotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
     (hval y) hFdiff hρ hρp hρdiff hlam (by linarith only [hypdist, hΔpos]) hyA'
   have hFG : ‖gradFun g F y + v‖ < ε := by
-    rw [norm_tangent_eq_sqrt_gInner hEnorm]
+    rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
     exact hFgrad y hyC v hv
-  have hnV : ‖v‖ = 1 := by rw [norm_tangent_eq_sqrt_gInner hEnorm, hv1, Real.sqrt_one]
+  have hnV : ‖v‖ = 1 := by rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, hv1, Real.sqrt_one]
   have he : ρ x • gradFun g (fun z => F z / ρ z) y - w =
       ρ x • (gradFun g (fun z => F z / ρ z) y - gradFun g F y) +
       ρ x • (gradFun g F y + v) + (1 - ρ x) • v - (v + w) := by module
-  rw [← norm_tangent_eq_sqrt_gInner hEnorm, he]
+  rw [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm, he]
   have hnorm := norm_sub_le
     (ρ x • (gradFun g (fun z => F z / ρ z) y - gradFun g F y) +
       ρ x • (gradFun g F y + v) + (1 - ρ x) • v) (v + w)

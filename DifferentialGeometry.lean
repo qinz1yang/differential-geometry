@@ -19665,6 +19665,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RadialEndpointL
 public import DifferentialGeometry.Geometry.Metric.Approximation.RadialPrefixOrthogonality
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
+public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoStability
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityComplete

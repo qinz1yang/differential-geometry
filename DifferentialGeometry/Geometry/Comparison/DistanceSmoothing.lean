@@ -53,7 +53,7 @@ theorem gInner_self_nonneg_of_isMetricNorm {M : Type*} [TopologicalSpace M] [Cha
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g) {x : M} (z : TangentSpace I x) :
     0 ≤ g.inner x z z := by
-  have h := norm_tangent_eq_sqrt_gInner hEnorm z
+  have h := DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm z
   by_contra hneg
   push Not at hneg
   have hcs := abs_inner_le_sqrt_mul_sqrt g x z z

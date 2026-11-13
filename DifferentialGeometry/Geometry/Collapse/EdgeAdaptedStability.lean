@@ -108,7 +108,7 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
   have hder (y : M) (hy : y ∈ ball x 300) :
       ‖mvfderiv I J y - mvfderiv I χ y‖ ≤ γ / 100 := by
     refine opNorm_le_bound _ (div_nonneg hγ.le (by norm_num)) fun w => ?_
-    rw [sub_apply, norm_tangent_eq_sqrt_gInner hEnorm]
+    rw [sub_apply, DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
     exact hDJ y hy w
   have hJd (y : M) (hy : y ∈ ball x 300) :
       MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) J y :=
@@ -160,7 +160,7 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
       · rw [← h0]
         exact div_nonneg hγ.le (by norm_num)
       · exact le_of_mul_le_mul_right h2 hpos
-    simpa only [← norm_tangent_eq_sqrt_gInner hEnorm] using hg
+    simpa only [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] using hg
   have hmetric := vector_adapted_metric_clauses_riemannian g hEnorm hχx hχL hχI hχI' hD hgrad
   refine ⟨?_, hmetric.1, hmetric.2.1, hmetric.2.2, ?_⟩
   · intro y hy

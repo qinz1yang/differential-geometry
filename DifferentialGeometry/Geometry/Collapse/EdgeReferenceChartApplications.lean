@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
 public import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
 
 @[expose] public section
@@ -297,12 +298,12 @@ theorem edgeReferenceCoordinates_lipschitz
   have hχ := edgeReferenceCoordinates_smooth hf
   have hfAt (y : M) (hy : y ∈ ball x (3 * a)) (j : Fin 2) :=
     ((hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy))
-  apply norm_sub_le_of_gradFun_inner_le_on_ball g hEnorm ?_ ?_ hy hz
+  apply DifferentialGeometry.Geometry.Metric.norm_sub_le_of_gradFun_inner_le_on_ball g hEnorm ?_ ?_ hy hz
   · intro e he y hy
     exact ((innerSL ℝ e).contDiff.contMDiff.comp_contMDiffOn hχ).contMDiffAt
       (Metric.isOpen_ball.mem_nhds hy) |>.mdifferentiableAt (by simp)
   · intro e he y hy
-    rw [← norm_tangent_eq_sqrt_gInner hEnorm,
+    rw [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm,
       edgeReferenceCoordinates_covector_gradient g hEnorm (hfAt y hy)]
     calc
       _ ≤ ‖(mvfderiv (I := I) (edgeReferenceCoordinates f) y).adjoint‖ * ‖e‖ :=

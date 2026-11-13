@@ -137,7 +137,7 @@ theorem exists_shared_edge_smoothing_with_profiles (g : SmoothRiemannianMetric I
     rw [← heq] at hgr
     change gradFun g (fun y => F y / (ρ y / r)) x =
       r • gradFun g (fun y => F y / ρ y) x at hgr
-    rw [hgr, norm_tangent_eq_sqrt_gInner hEnorm] at herr
+    rw [hgr, DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] at herr
     have he : 100 * (Δ * r) * (L : ℝ) = 100 * Δ * Λ := by
       change 100 * (Δ * r) * ((Λ : ℝ) / r) = _
       field_simp
