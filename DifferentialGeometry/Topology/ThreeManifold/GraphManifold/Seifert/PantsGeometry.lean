@@ -36,11 +36,8 @@ theorem mobiusLog_inner (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (p : ModelCoor
       coordinateInner .hyperbolicProduct p v w := by
   have h : (mobiusLog g hg : ModelCoordinates → ModelCoordinates) = mobiusLogMap g 0 := rfl
   rw [h]
-  change (coordinateModelMetric .hyperbolicProduct).inner (mobiusLogMap g 0 p)
-      (mfderiv (𝓡 3) (𝓡 3) (mobiusLogMap g 0) p v)
-      (mfderiv (𝓡 3) (𝓡 3) (mobiusLogMap g 0) p w) =
-    (coordinateModelMetric .hyperbolicProduct).inner p v w
-  exact mobiusLogMap_isometry hg 0 p v w
+  exact (coordinateModelMetric_inner _ _ _ _).symm.trans
+    ((mobiusLogMap_isometry hg 0 p v w).trans (coordinateModelMetric_inner _ _ _ _))
 
 def pantsU₄ : SL(2, ℤ) :=
   ⟨!![1, 0; 4, 1], by simp [Matrix.det_fin_two_of]⟩
