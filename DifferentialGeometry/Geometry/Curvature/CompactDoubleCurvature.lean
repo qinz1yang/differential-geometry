@@ -12,8 +12,9 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 abbrev CompactDoubleCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoubleCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoubleCurvature.S3 := Metric.sphere (0 : CompactDoubleCurvature.E4) 1
@@ -62,4 +63,4 @@ theorem exists_pos_bounds_iterCov_compactDoubleMetric :
   · have hh := congrArg Real.sqrt (normSq_iterCov_compactDoubleMetric_antipodal_capMap north R hR k x hx)
     rw [he] at hh
     exact hh.le.trans (hbound k x)
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck

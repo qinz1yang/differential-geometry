@@ -49,12 +49,13 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -943,4 +944,4 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
 
 end
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Geometry.Curvature

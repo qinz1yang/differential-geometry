@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
 open scoped Topology ContDiff Bundle Manifold Real
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -115,4 +115,4 @@ theorem abs_integral_diskMapTraceBoundaryDensity_le (g : SmoothRiemannianMetric 
           (hbound.intervalIntegrable _ _) (fun θ _ => hpt θ)
     _ = K * ∫ x in (0 : ℝ)..1, riemannianCurveSpeed g γ x := by rw [hsub, hcirc]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 open scoped Manifold ContDiff BigOperators
@@ -67,4 +67,4 @@ theorem metricScalar_chartTrace_eq
   exact metricRicciAt_apply_eq_ricciTensor (I := I) g x
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

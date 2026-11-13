@@ -64,7 +64,7 @@ theorem metricRmNormSq_pullbackCross [SigmaCompactSpace M]
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -82,7 +82,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N]
 
-private local instance crossModelCurvatureSourceC1 : IsManifold I 1 M :=
+private local instance crossModelCurvatureSourceIsManifoldOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 section CurvatureOperator
@@ -114,6 +114,6 @@ theorem metricCurvatureOperatorNonnegative_pullbackCross
 
 end CurvatureOperator
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

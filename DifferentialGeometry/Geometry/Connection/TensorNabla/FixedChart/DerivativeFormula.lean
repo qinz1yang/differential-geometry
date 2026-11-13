@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeomet
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -119,4 +119,4 @@ theorem fderiv_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
   rw [hf]
   exact eq_curry_totalCov_add _ _ _ _
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Connection

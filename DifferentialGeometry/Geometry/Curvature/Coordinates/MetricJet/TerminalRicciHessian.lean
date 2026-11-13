@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Curvature
 open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
@@ -57,4 +57,4 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 end Flow
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Curvature

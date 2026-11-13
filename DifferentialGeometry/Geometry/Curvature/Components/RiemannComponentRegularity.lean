@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordi
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -58,4 +58,4 @@ theorem covariantRiemannNormSq_contMDiffOn (a : ℕ) :
         (iterCov (g p.1) 4 (metricRm04 (g p.1)) a p.2)) (J ×ˢ (univ : Set M)) := by
   exact (DifferentialGeometry.Geometry.Metric.contDiffOn_riemannCovDerivNorm g J hJ hgram a).2.2.2
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

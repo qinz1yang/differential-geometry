@@ -14,10 +14,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness
 
 open scoped Manifold ContDiff BigOperators
@@ -166,4 +167,4 @@ theorem aN_intrinsic_point
   exact ⟨Cpp, Cppp, hpp0, hppp0,
     tower_bound_to_intrinsic gRef ricSec (metricTensorField (I := I) g) frame hframe hu hy hinvON N Cpp Cppp (hcomp y hy)⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

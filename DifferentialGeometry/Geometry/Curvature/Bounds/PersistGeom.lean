@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -160,4 +160,4 @@ theorem exists_eps_not_sectionalBoundedBelow (G : SmoothRiemannianMetric I M) (x
     simp at huv
 
 end Curv
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

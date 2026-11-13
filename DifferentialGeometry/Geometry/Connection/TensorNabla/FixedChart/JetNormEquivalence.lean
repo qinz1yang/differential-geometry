@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeomet
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -338,4 +338,4 @@ theorem chartCovModelRev (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
   rw [iteratedFDerivWithin_of_isOpen i (isOpen_chartSet c hW) (hKW hy)]
   rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Connection

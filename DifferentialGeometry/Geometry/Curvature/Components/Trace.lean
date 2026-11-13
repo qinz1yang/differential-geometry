@@ -9,12 +9,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
 
@@ -250,6 +251,6 @@ theorem normSq_ricciTraceRep (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
 
 end TraceNorm
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 end

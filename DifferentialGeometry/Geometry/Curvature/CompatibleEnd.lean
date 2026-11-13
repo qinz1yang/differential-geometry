@@ -10,9 +10,10 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 
 abbrev CompatibleEnd.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompatibleEnd.S2 := Metric.sphere (0 : CompatibleEnd.E3) 1
@@ -44,4 +45,4 @@ theorem exists_compatible_end_collar {ε : ℝ} (hε : 0 < ε) :
   exact ⟨A, hA, hsmall, fun q hq u v hp =>
     sectionalCurvature_conformalChart_pos q hq.2 u v hp, hsigns, hnorm⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck

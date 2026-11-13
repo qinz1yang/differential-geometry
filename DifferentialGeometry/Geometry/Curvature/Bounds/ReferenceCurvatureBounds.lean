@@ -16,9 +16,10 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Tensor DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Curvature
 abbrev ReferenceCurvatureBounds.E3 := EuclideanSpace ℝ (Fin 3)
 private local instance (U : Opens ReferenceCurvatureBounds.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -163,4 +164,4 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens
   have hn := sqrt_normSq0S_le_of_metric_equiv G g q (4 + j) hD hequiv (iterCov g 4 (metricRm04 g) j q)
   have hm := mul_le_mul_of_nonneg_left ht (Real.sqrt_nonneg (D ^ (4 + j)))
   linarith only [hn, hm]
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Curvature

@@ -14,7 +14,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connectio
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 theorem riemann_difference_bound
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -169,4 +169,4 @@ theorem metricRm04_lower_bound
     nlinarith [(abs_le.mp h).2]
   · nlinarith [mul_le_mul_of_nonneg_left heps heps0]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

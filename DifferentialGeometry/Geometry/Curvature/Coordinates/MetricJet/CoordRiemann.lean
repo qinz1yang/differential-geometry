@@ -15,7 +15,7 @@ noncomputable section
 
 open scoped _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 
@@ -52,4 +52,4 @@ theorem coord_eq
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [map_smul, smul_eq_mul, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

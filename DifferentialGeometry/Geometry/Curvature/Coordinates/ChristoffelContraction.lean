@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Set
@@ -237,4 +237,4 @@ theorem chartRiemannCLM_model_eq_contractions [I.Boundaryless]
     (fun a i j k => partialDeriv a (chartChristoffel g x i j k) y)
     (fun i => chartCoord i u) (fun j => chartCoord j v) (fun k => chartCoord k w) l
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

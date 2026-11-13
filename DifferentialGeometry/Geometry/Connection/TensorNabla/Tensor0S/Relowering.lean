@@ -8,12 +8,13 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.TensorMetric (reLower reLowerPair reLower_eval reLowerPair_eval
@@ -307,4 +308,4 @@ theorem reLowerPair_self (g : SmoothRiemannianMetric I M) {s : ℕ}
     rfl
   simp [hz]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

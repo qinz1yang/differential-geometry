@@ -9,8 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold InnerProductSpace
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
 abbrev CurvatureOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem metric_curvatureOperator_nonnegative (x : CurvatureOperator.E3) :
@@ -33,4 +34,4 @@ theorem metric_curvatureOperator_nonnegative (x : CurvatureOperator.E3) :
       (warpingFunction_pos (norm_pos_iff.mpr hx))
       (deriv_deriv_warpingFunction_nonpos (norm_nonneg x)) hslope
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck

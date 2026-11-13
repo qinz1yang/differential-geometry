@@ -8,13 +8,14 @@ public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExten
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -222,4 +223,4 @@ theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end Flux
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

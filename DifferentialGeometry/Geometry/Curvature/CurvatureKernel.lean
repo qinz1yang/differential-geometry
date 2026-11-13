@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -165,4 +165,4 @@ theorem sqrt_curvature_scaled_perturbation [FiniteDimensional ℝ E] [T2Space M]
     (sqrt_curvature_perturbation g ĝ hγ hi t hΛ hA hmetric hconnection hvelocity hderivative)
     (inv_nonneg.mpr (Real.sqrt_nonneg _))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature
