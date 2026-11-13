@@ -22,7 +22,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBund
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
@@ -67,7 +67,7 @@ theorem contMDiff_cuspInteriorMap :
 theorem mfderiv_cuspInteriorMap (x : cuspInterior) (v : TangentSpace halfCollarModel x) :
     mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap T i) x v =
       mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (x : CuspHalfSpace) v :=
-  mfderiv_comp_val (T.cuspMap i) cuspInterior (T.cuspEmbedding i).contMDiff.contMDiffOn x v
+  DifferentialGeometry.RicciFlow.LongTime.mfderiv_comp_val (T.cuspMap i) cuspInterior (T.cuspEmbedding i).contMDiff.contMDiffOn x v
 
 theorem cuspInteriorMap_immersion (x : cuspInterior) :
     Function.Injective (mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap T i) x) := by
@@ -119,10 +119,10 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
     (x : cuspInterior) :
     tensor0SFiberNorm (T.cusp i).metric (x : CuspHalfSpace) (2 + k)
         (iteratedMetricCovariantDerivative (T.cusp i).metric 2
-          (rawPullbackError g (T.cusp i).metric (f ∘ T.cuspMap i)) k (x : CuspHalfSpace)) =
+          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g (T.cusp i).metric (f ∘ T.cuspMap i)) k (x : CuspHalfSpace)) =
       tensor0SFiberNorm H.metric (T.cuspMap i x) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (rawPullbackError g H.metric f) k (T.cuspMap i x)) := by
+          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g H.metric f) k (T.cuspMap i x)) := by
   classical
   let D := cuspInteriorDiffeo T i
   let hl := isLocalDiffeomorph_cuspInterior T i
@@ -145,12 +145,12 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
       (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     rw [mfderiv_comp y hfd hφd] at h
     exact cuspMap_immersion T i y (himm _ hyU h)
-  rw [rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) cuspInterior hfe
+  rw [DifferentialGeometry.RicciFlow.LongTime.rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) cuspInterior hfe
     himme k x]
   have hfV : ContMDiffOn (𝓡 3) W.model ∞ f V := hf.mono hVU
   have himmV : ∀ y ∈ (V : Set H.Carrier), Function.Injective (mfderiv (𝓡 3) W.model f y) :=
     fun y hy => himm y (hVU hy)
-  have hH := rawNorm_eq_metricDerivNorm g H.metric f V hfV himmV k (D x)
+  have hH := DifferentialGeometry.RicciFlow.LongTime.rawNorm_eq_metricDerivNorm g H.metric f V hfV himmV k (D x)
   have hpt : T.cuspMap i x = ((D x : V) : H.Carrier) := rfl
   rw [hpt, hH]
   have : IsManifold halfCollarModel 1 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
@@ -181,7 +181,7 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
     exact metricDerivNorm_pullbackCross qv hV hV D k x
   refine main _ _ _ _ ?_ ?_
   · intro y v w
-    have hF2 : ContMDiff (𝓡 3) W.model ∞ (fun z : V => f z) := contMDiff_restrict f V hfV
+    have hF2 : ContMDiff (𝓡 3) W.model ∞ (fun z : V => f z) := DifferentialGeometry.RicciFlow.LongTime.contMDiff_restrict f V hfV
     have hDd : MDifferentiableAt halfCollarModel (𝓡 3) D y := D.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     have hc : mfderiv halfCollarModel W.model (fun z : cuspInterior => (f ∘ T.cuspMap i) z) y =
         (mfderiv (𝓡 3) W.model (fun z : V => f z) (D y)).comp
@@ -201,4 +201,4 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
 
 end Interior
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Collapse

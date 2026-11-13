@@ -10,7 +10,7 @@ open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectra
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -184,4 +184,4 @@ theorem lower_jet_h1
 
 end GeneralJetModel
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Spectral

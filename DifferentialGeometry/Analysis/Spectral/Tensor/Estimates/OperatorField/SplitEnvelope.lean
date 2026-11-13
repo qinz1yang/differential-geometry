@@ -8,7 +8,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -322,6 +322,6 @@ theorem operatorFieldApplication_split_hs
           B * ‖ccTensorToHs (I := I) (M := M) g s ((k + 4 : ℕ) : ℝ) U‖) := by
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral
 
 end

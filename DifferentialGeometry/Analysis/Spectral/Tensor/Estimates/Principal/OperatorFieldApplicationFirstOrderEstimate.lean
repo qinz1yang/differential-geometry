@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Integral.L2
@@ -130,4 +130,4 @@ theorem operatorFieldApplication_h2_h3_h2
       dsimp only [C, Q, B]
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorFi
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -155,4 +155,4 @@ theorem operatorFieldApplication_h2_h4_h2
       dsimp only [C, Q, B]
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral

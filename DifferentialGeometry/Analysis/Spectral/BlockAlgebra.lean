@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators
 open DifferentialGeometry.Analysis.Spectral
@@ -75,7 +75,7 @@ theorem hamiltonBlockPolarized_comm
     calc
       (∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * V c d) =
           ∑ c, ∑ d, ∑ a, ∑ b, K a b c d * U a b * V c d :=
-        sum_four_swap _
+        DifferentialGeometry.RicciFlow.sum_four_swap _
       _ = ∑ c, ∑ d, ∑ a, ∑ b, K c d a b * V c d * U a b := by
         refine Finset.sum_congr rfl fun c _ => ?_
         refine Finset.sum_congr rfl fun d _ => ?_
@@ -84,7 +84,7 @@ theorem hamiltonBlockPolarized_comm
         rw [hK c d a b]
         ring
       _ = ∑ a, ∑ b, ∑ c, ∑ d, K a b c d * V a b * U c d := by
-        rw [sum_four_swap]
+        rw [DifferentialGeometry.RicciFlow.sum_four_swap]
   have hMsum :
       (∑ a, ∑ b, M a b * W a * Z b) =
         ∑ a, ∑ b, M a b * Z a * W b := by
@@ -157,4 +157,4 @@ theorem hamiltonBlockSigma_eq_zero_of_gram_quadratic_eq_zero
     Y X U W] at hblock
   exact hblock
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Spectral

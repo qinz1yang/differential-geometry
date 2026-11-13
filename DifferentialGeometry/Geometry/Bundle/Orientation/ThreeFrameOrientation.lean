@@ -9,11 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.VectorBundle
 
-open Bundle Manifold Set Module
+open Bundle _root_.Manifold Set Module
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
@@ -63,6 +63,6 @@ theorem three_orientation_frame_orientation_eq_of_loop
     apply neg_injective
     exact hna.symm.trans (ho.trans hnz)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.VectorBundle
 
 end

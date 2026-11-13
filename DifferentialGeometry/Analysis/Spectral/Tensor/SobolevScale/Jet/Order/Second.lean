@@ -48,7 +48,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -258,7 +258,7 @@ theorem hs_two_le_jet
         ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 s j S‖) ^ 2 := by rfl
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral
 
 namespace DifferentialGeometry.Analysis.Spectral
 
@@ -279,9 +279,9 @@ theorem hs_two_norm_le_of_covariantJetNormSq_le (g : SmoothRiemannianMetric I M)
     (Y : SmoothCcTensor g 0 2) {A : ℝ} (hA : 0 ≤ A)
     (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ A ^ 2) :
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-      3 * DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC (Module.finrank ℝ E) * A := by
-  let C : ℝ := DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC (Module.finrank ℝ E)
-  have hC : 0 ≤ C := DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC_nonneg _
+      3 * DifferentialGeometry.Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * A := by
+  let C : ℝ := DifferentialGeometry.Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E)
+  have hC : 0 ≤ C := DifferentialGeometry.Analysis.Spectral.hsTwoJetC_nonneg _
   have hterm : ∀ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ A := by
     intro j hj
@@ -306,9 +306,9 @@ theorem hs_two_norm_le_of_covariantJetNormSq_le (g : SmoothRiemannianMetric I M)
         C * ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 2 j Y‖ := by
       simpa only [C] using
-        DifferentialGeometry.RicciFlow.IntrinsicSpectral.hs_two_le_jet (I := I) (M := M) g 2 Y
+        DifferentialGeometry.Analysis.Spectral.hs_two_le_jet (I := I) (M := M) g 2 Y
     _ ≤ C * (3 * A) := mul_le_mul_of_nonneg_left hsum hC
-    _ = 3 * DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC (Module.finrank ℝ E) * A := by
+    _ = 3 * DifferentialGeometry.Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * A := by
       simp only [C]
       ring
 

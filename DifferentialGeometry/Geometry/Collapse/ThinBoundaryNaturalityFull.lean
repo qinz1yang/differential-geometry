@@ -14,7 +14,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBund
   DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
@@ -29,15 +29,15 @@ theorem rawNorm_eq_all (g : SmoothRiemannianMetric W.model W.Carrier)
     (p : CuspHalfSpace) (hp : p ∈ cuspDomain) :
     tensor0SFiberNorm (T.cusp i).metric p (2 + k)
         (iteratedMetricCovariantDerivative (T.cusp i).metric 2
-          (rawPullbackError g (T.cusp i).metric (f ∘ T.cuspMap i)) k p) =
+          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g (T.cusp i).metric (f ∘ T.cuspMap i)) k p) =
       tensor0SFiberNorm H.metric (T.cuspMap i p) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (rawPullbackError g H.metric f) k (T.cuspMap i p)) := by
+          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g H.metric f) k (T.cuspMap i p)) := by
   classical
-  have hrangeD : ∀ y ∈ (cuspDomainOpens : Set CuspHalfSpace), T.cuspMap i y ∈ Uo := hrange
-  have hfe : ContMDiffOn halfCollarModel W.model ∞ (f ∘ T.cuspMap i) cuspDomainOpens :=
+  have hrangeD : ∀ y ∈ (DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens : Set CuspHalfSpace), T.cuspMap i y ∈ Uo := hrange
+  have hfe : ContMDiffOn halfCollarModel W.model ∞ (f ∘ T.cuspMap i) DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens :=
     hf.comp (T.cuspEmbedding i).contMDiff.contMDiffOn hrangeD
-  have himme : ∀ y ∈ (cuspDomainOpens : Set CuspHalfSpace),
+  have himme : ∀ y ∈ (DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens : Set CuspHalfSpace),
       Function.Injective (mfderiv halfCollarModel W.model (f ∘ T.cuspMap i) y) := by
     intro y hy v w h
     have hyU : T.cuspMap i y ∈ Uo := hrangeD y hy
@@ -47,40 +47,40 @@ theorem rawNorm_eq_all (g : SmoothRiemannianMetric W.model W.Carrier)
       (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     rw [mfderiv_comp y hfd hφd] at h
     exact cuspMap_immersion T i y (himm _ hyU h)
-  have hcusp := fun x : cuspDomainOpens =>
-    rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) cuspDomainOpens hfe
+  have hcusp := fun x : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens =>
+    DifferentialGeometry.RicciFlow.LongTime.rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens hfe
       himme k x
   have hH := fun y : Uo =>
-    rawNorm_eq_metricDerivNorm g H.metric f Uo hf himm k y
-  let A : cuspDomainOpens → ℝ := fun x => metricDerivNorm k
-    (g.pullbackOfImmersion (I := halfCollarModel) (fun z : cuspDomainOpens => (f ∘ T.cuspMap i) z)
-      (contMDiff_restrict _ _ hfe) (fun z => by
+    DifferentialGeometry.RicciFlow.LongTime.rawNorm_eq_metricDerivNorm g H.metric f Uo hf himm k y
+  let A : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens → ℝ := fun x => metricDerivNorm k
+    (g.pullbackOfImmersion (I := halfCollarModel) (fun z : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens => (f ∘ T.cuspMap i) z)
+      (DifferentialGeometry.RicciFlow.LongTime.contMDiff_restrict _ _ hfe) (fun z => by
         intro v w hvw
         exact himme z z.property
-          ((mfderiv_comp_val _ _ hfe z v).symm.trans
-            (hvw.trans (mfderiv_comp_val _ _ hfe z w)))))
-    ((T.cusp i).metric.restrictOpen cuspDomainOpens)
-    ((T.cusp i).metric.restrictOpen cuspDomainOpens) x
+          ((DifferentialGeometry.RicciFlow.LongTime.mfderiv_comp_val _ _ hfe z v).symm.trans
+            (hvw.trans (DifferentialGeometry.RicciFlow.LongTime.mfderiv_comp_val _ _ hfe z w)))))
+    ((T.cusp i).metric.restrictOpen DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens)
+    ((T.cusp i).metric.restrictOpen DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens) x
   let B : Uo → ℝ := fun y => metricDerivNorm k
-    (g.pullbackOfImmersion (I := 𝓡 3) (fun z : Uo => f z) (contMDiff_restrict _ _ hf)
+    (g.pullbackOfImmersion (I := 𝓡 3) (fun z : Uo => f z) (DifferentialGeometry.RicciFlow.LongTime.contMDiff_restrict _ _ hf)
       (fun z => by
         intro v w hvw
         exact himm z z.property
-          ((mfderiv_comp_val _ _ hf z v).symm.trans
-            (hvw.trans (mfderiv_comp_val _ _ hf z w)))))
+          ((DifferentialGeometry.RicciFlow.LongTime.mfderiv_comp_val _ _ hf z v).symm.trans
+            (hvw.trans (DifferentialGeometry.RicciFlow.LongTime.mfderiv_comp_val _ _ hf z w)))))
     (H.metric.restrictOpen Uo) (H.metric.restrictOpen Uo) y
-  have hA : Continuous A := continuous_metricDerivNorm _ _ _ k
-  have hB : Continuous B := continuous_metricDerivNorm _ _ _ k
-  let ι : cuspDomainOpens → Uo := fun x => ⟨T.cuspMap i x, hrangeD _ x.2⟩
+  have hA : Continuous A := DifferentialGeometry.RicciFlow.LongTime.continuous_metricDerivNorm _ _ _ k
+  have hB : Continuous B := DifferentialGeometry.RicciFlow.LongTime.continuous_metricDerivNorm _ _ _ k
+  let ι : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens → Uo := fun x => ⟨T.cuspMap i x, hrangeD _ x.2⟩
   have hι : Continuous ι :=
     Continuous.subtype_mk ((T.cuspEmbedding i).contMDiff.continuous.comp continuous_subtype_val) _
   have hAB : A = B ∘ ι := by
-    have hcl : closure {y : cuspDomainOpens | 0 < (y : CuspHalfSpace).2.val 0} = univ :=
-      eq_univ_of_forall dense_interior_cuspDomain
-    have hclosed : IsClosed {x : cuspDomainOpens | A x = (B ∘ ι) x} :=
+    have hcl : closure {y : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens | 0 < (y : CuspHalfSpace).2.val 0} = univ :=
+      eq_univ_of_forall DifferentialGeometry.RicciFlow.LongTime.dense_interior_cuspDomain
+    have hclosed : IsClosed {x : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens | A x = (B ∘ ι) x} :=
       isClosed_eq hA (hB.comp hι)
-    have hsub : {y : cuspDomainOpens | 0 < (y : CuspHalfSpace).2.val 0} ⊆
-        {x : cuspDomainOpens | A x = (B ∘ ι) x} := by
+    have hsub : {y : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens | 0 < (y : CuspHalfSpace).2.val 0} ⊆
+        {x : DifferentialGeometry.RicciFlow.LongTime.cuspDomainOpens | A x = (B ∘ ι) x} := by
       intro y hy
       have hyI : (y : CuspHalfSpace) ∈ cuspInterior :=
         ⟨hy, y.2⟩
@@ -105,8 +105,8 @@ theorem cuspMetricErrorBound_of_H (g : SmoothRiemannianMetric W.model W.Carrier)
     (herr : ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
       tensor0SFiberNorm H.metric (T.cuspMap i p) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ) :
+          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ) :
     cuspMetricErrorBound g K δ (T.cusp i) (f ∘ T.cuspMap i) := fun k hk p hp =>
   (rawNorm_eq_all T i g f Uo hrange hf himm k p hp).trans_le (herr k hk p hp)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Collapse

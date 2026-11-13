@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators
 open DifferentialGeometry.Analysis.Spectral
@@ -81,4 +81,4 @@ theorem hamilton_trace_from_block_nonneg
     _ = (∑ a, M a a) + ∑ a, dR a * v a +
         ∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b := by ring
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Spectral

@@ -15,7 +15,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Tensor0SBund
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
@@ -29,13 +29,13 @@ def CuspEmbedding.ofTruncation {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbo
     (herr : ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
       tensor0SFiberNorm H.metric (T.cuspMap i p) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ)
+          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ)
     (X : Set W.Carrier)
     (hemb : _root_.Topology.IsEmbedding (fun p : cuspDomain => (f ∘ T.cuspMap i) p))
     (hslice : Set.range (fun t : Topology.Torus => (f ∘ T.cuspMap i) (t, halfZero)) = X)
     (hX : X ⊆ W.model.boundary W.Carrier) :
     CuspEmbedding W g K δ X :=
-  LongTime.CuspEmbedding.ofSlice (T.cusp i) (f ∘ T.cuspMap i)
+  CuspEmbedding.ofSlice (T.cusp i) (f ∘ T.cuspMap i)
     ((hf.comp (T.cuspEmbedding i).contMDiff.contMDiffOn hrange).of_le
       (by exact_mod_cast le_top))
     hemb
@@ -50,4 +50,4 @@ def CuspEmbedding.ofTruncation {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbo
       exact cuspMap_immersion T i p (himm _ hyU h))
     hslice hX (cuspMetricErrorBound_of_H T i g K δ f Uo hrange hf himm herr)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Collapse
