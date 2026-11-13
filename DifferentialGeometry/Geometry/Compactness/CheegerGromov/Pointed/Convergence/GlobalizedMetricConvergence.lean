@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle
 open DifferentialGeometry.CheegerGromovCompactness
@@ -193,6 +193,6 @@ theorem compactLimit_global_pullback_metric_convergence
       ((canonicalSource_sup_eq_global_pullback Phi (k0 + k) (e k) (he k).1 K p hc.1).symm.trans
         hnorm.symm) hc.2
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

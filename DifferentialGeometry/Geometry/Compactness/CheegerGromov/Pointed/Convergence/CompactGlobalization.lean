@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globaliz
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 noncomputable section
 
@@ -72,9 +72,9 @@ theorem compactLimit_eventually_globalizes
     rw [hsource]
     exact isCompact_univ
   have htarget : (Φ.partialDiffeomorph k).target = Set.univ :=
-    partialDiffeomorph_target_eq_univ_of_compact_source (Φ.partialDiffeomorph k)
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.partialDiffeomorph_target_eq_univ_of_compact_source (Φ.partialDiffeomorph k)
       hsourceCompact ⟨L.basepoint, Φ.base_mem k⟩
-  let e := globalDiffeomorphOfUniv (Φ.partialDiffeomorph k) hsource htarget
+  let e := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv (Φ.partialDiffeomorph k) hsource htarget
   refine ⟨hsource, htarget, e, ?_, ?_, ?_, e.toHomeomorph.compactSpace⟩
   · intro x
     rfl
@@ -84,4 +84,4 @@ theorem compactLimit_eventually_globalizes
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -55,6 +55,6 @@ theorem exists_local_pointed_metric_compactness_of_staircaseMetricCompactSeedFro
     hcomplete hconnected hinj hjets
     (staircaseApproximateIsometryFrontier_of_metricCompactSeedFrontier (I := I) hseed)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Function _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -50,7 +50,7 @@ theorem pointedMaps_restrict_isSmoothEmbedding
       ((Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ (hU ⟨x, x.2, rfl⟩))
   have hrestricted : IsLocalDiffeomorph J I ∞ (fun x : U => Phi.map k (e x)) :=
     DifferentialGeometry.isLocalDiffeomorph_restrict_open U hlocal
-  apply localDiffeomorph_isSmoothEmbedding_of_injective hrestricted
+  apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hrestricted
   intro x y hxy
   apply Subtype.ext
   apply e.injective
@@ -82,6 +82,6 @@ theorem pointedMaps_eventually_fixedDomainEmbedding
   exact ⟨pointedDomainEmbedding Phi e U k hU,
     pointedMaps_restrict_isSmoothEmbedding Phi e U k hU, fun _ => rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

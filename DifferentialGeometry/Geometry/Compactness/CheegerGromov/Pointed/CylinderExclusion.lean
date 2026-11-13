@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
@@ -50,14 +50,14 @@ include Phi
 
 theorem pointedLimit_not_projectiveSmoothEmbedding
     (hEuclidean : ∀ k : ℕ, (X.obj k).M ≃ₘ⟮I, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3)) :
-    ∀ e : SphereAntipodalQuotient → L.M, ¬ IsSmoothEmbedding (𝓡 2) I ∞ e := by
+    ∀ e : DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient → L.M, ¬ IsSmoothEmbedding (𝓡 2) I ∞ e := by
   intro e he
   obtain ⟨k0, hk0⟩ := pointedMaps_eventually_compactSmoothEmbedding Phi e he
   obtain ⟨f, hf, _, hfeq⟩ := hk0 k0 le_rfl
   let d := hEuclidean (subseq k0)
   have hcomp : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (d ∘ f) :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel hf d (by decide)
-  apply SphereAntipodalQuotient.not_isSmoothEmbedding_euclideanThree
+  apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.not_isSmoothEmbedding_euclideanThree
     (fun x => d (Phi.map k0 (e x)))
   have hmaps : (fun x => d (Phi.map k0 (e x))) = d ∘ f := by
     funext x
@@ -67,17 +67,17 @@ theorem pointedLimit_not_projectiveSmoothEmbedding
 theorem pointedLimit_not_nontrivialCylinderQuotient_diffeomorph
     [FiniteDimensional ℝ E] [I.Boundaryless]
     (hEuclidean : ∀ k : ℕ, (X.obj k).M ≃ₘ⟮I, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3)) :
-    ¬ Nonempty ((SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ L.M) ∧
-      ¬ Nonempty (CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ L.M) := by
+    ¬ Nonempty ((DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ L.M) ∧
+      ¬ Nonempty (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ L.M) := by
   have hlimit := pointedLimit_not_projectiveSmoothEmbedding Phi hEuclidean
   constructor
   · rintro ⟨d⟩
-    apply hlimit (d ∘ SphereAntipodalQuotient.zeroSlice)
+    apply hlimit (d ∘ DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.zeroSlice)
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel
-      SphereAntipodalQuotient.isSmoothEmbedding_zeroSlice d (by decide)
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SphereAntipodalQuotient.isSmoothEmbedding_zeroSlice d (by decide)
   · rintro ⟨d⟩
-    apply hlimit (d ∘ CylinderDiagonalQuotient.projectiveSlice)
+    apply hlimit (d ∘ DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.projectiveSlice)
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel
-      CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice d (by decide)
+      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice d (by decide)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness

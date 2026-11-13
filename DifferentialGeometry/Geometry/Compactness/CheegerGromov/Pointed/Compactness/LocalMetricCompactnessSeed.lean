@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -168,4 +168,4 @@ theorem exists_subseq_seqBallGeometry_and_uniform_injectivityRadius_of_local_jet
       hcomplete' hconnected' hinj' (Classical.choice hball) A hA
   exact ⟨φ, hφ, hball, ρ, hρ, hρev⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness

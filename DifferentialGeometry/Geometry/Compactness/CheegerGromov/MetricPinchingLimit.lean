@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -20,7 +20,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (G : ℕ → SmoothRiemannianMetric I M) (g r : SmoothRiemannianMetric I M)
     (hconv : MetricCInfConvergenceOnCompacts G g r)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -34,4 +34,4 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
   exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
     G g (hconv.change_reference g) hPhi hQ hpinching
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness

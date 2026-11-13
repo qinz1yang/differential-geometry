@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -61,4 +61,4 @@ theorem tendsto_pointed_map_distance [PreconnectedSpace L.M]
   simpa only [sub_sub_cancel, sub_zero] using
     (tendsto_const_nhds (x := (riemannianEDistOf (I := I) L.metric p q).toReal)).sub hconstant
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness

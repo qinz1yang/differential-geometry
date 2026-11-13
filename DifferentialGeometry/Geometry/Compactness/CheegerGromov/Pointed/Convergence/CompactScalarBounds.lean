@@ -14,7 +14,7 @@ noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 
@@ -85,14 +85,14 @@ theorem not_compact_space_of_positive_scalar_limit_of_source_scalar_tendsto_zero
   obtain ⟨i, hi, hsmalli⟩ := (hbound.and hsmall).exists
   exact not_lt_of_ge (hi (x i)) hsmalli
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 
@@ -155,4 +155,4 @@ theorem exists_eventually_scalar_bounds_and_bounded_radius_of_compact_positive_l
   · rw [← hxy]
     exact (le_abs_self _).trans (hu.2 y (mem_univ y))
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness

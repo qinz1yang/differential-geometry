@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -121,6 +121,6 @@ theorem hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry
       (Classical.choice hd) hcomplete hconnected
   exact ⟨psi, hpsi, hpair⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

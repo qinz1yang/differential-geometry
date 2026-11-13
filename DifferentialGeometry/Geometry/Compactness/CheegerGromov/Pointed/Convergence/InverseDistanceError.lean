@@ -34,12 +34,11 @@ import all Mathlib.Tactic.Ring.Common
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -136,4 +135,4 @@ theorem tendsto_pointed_inverse_distance_sub_source
   have heb := mul_le_mul_of_nonneg_left hb hepsilon.le
   constructor <;> nlinarith [mul_nonneg hepsilon.le hrho]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
