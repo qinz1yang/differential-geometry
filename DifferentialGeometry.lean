@@ -823,6 +823,7 @@ public import DifferentialGeometry.Analysis.Calculus.SeedSurvivalBudget
 public import DifferentialGeometry.Analysis.Calculus.SeedTimeArithmetic
 public import DifferentialGeometry.Analysis.Calculus.SeedWindowConstants
 public import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
+public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Analysis.Calculus.Semicontinuity
 public import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 public import DifferentialGeometry.Analysis.Calculus.SeparationConstants
@@ -21654,6 +21655,7 @@ public import DifferentialGeometry.Geometry.Neck.Orientation
 public import DifferentialGeometry.Geometry.Neck.Oscillation
 public import DifferentialGeometry.Geometry.Neck.OverlapBand
 public import DifferentialGeometry.Geometry.Neck.OverlapOrientation
+public import DifferentialGeometry.Geometry.Neck.PinchingDatum
 public import DifferentialGeometry.Geometry.Neck.PointedNormalizedDetection
 public import DifferentialGeometry.Geometry.Neck.PointwiseChart
 public import DifferentialGeometry.Geometry.Neck.PointwiseMetric
