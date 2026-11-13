@@ -364,12 +364,9 @@ theorem eventually_snd_mem {y : S2} {s : ℝ} {U : Set ℝ} (hU : IsOpen U) (hs 
 theorem isLocalDiffeomorphAt_projection_left {y : S2} {s : ℝ}
     (hs : s ∈ Ioo (-(1 / 4) : ℝ) (1 / 4)) :
     IsLocalDiffeomorphAt CM (𝓡 3) ∞ D.projection (y, s) := by
-  let S := smoothConnectedSum X X D.chart D.chart boundaryAttachment
-  let := S.charts
-  let := S.smooth
   have hs' := Icc_subset_dihedralDomain (Ioo_subset_Icc_self hs)
-  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
-    S.interiorLeft_localDiffeomorph
+  refine isLocalDiffeomorphAt_of_eventually_factor
+    (smoothConnectedSum X X D.chart D.chart boundaryAttachment).interiorLeft_localDiffeomorph
     (D.isLocalDiffeomorphAt_core hs') (V := D.chart.toBallChart.interior) ?_ ?_
   · filter_upwards [eventually_snd_mem isOpen_Ioo hs] with p hp
     exact D.core_not_mem_closedBall hp
@@ -382,9 +379,6 @@ theorem isLocalDiffeomorphAt_projection_left {y : S2} {s : ℝ}
 theorem isLocalDiffeomorphAt_projection_right {y : S2} {s : ℝ}
     (hs : s ∈ Ioo (1 / 4 : ℝ) (3 / 4)) :
     IsLocalDiffeomorphAt CM (𝓡 3) ∞ D.projection (y, s) := by
-  let S := smoothConnectedSum X X D.chart D.chart boundaryAttachment
-  letI := S.charts
-  letI := S.smooth
   have hs₀ : s - 1 / 2 ∈ Ioo (-(1 / 4) : ℝ) (1 / 4) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hd := Icc_subset_dihedralDomain (Ioo_subset_Icc_self hs₀)
   have hshift : IsLocalDiffeomorphAt CM CM ∞ (Prod.map id (fun t : ℝ => 1 * t + -(1 / 2)))
@@ -403,8 +397,9 @@ theorem isLocalDiffeomorphAt_projection_right {y : S2} {s : ℝ}
       (Eventually.of_forall fun p => ?_) h
     change D.core p.1 (p.2 - 1 / 2) = D.core p.1 (1 * p.2 + -(1 / 2))
     rw [one_mul, sub_eq_add_neg]
-  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
-    S.interiorRight_localDiffeomorph hg (V := D.chart.toBallChart.interior) ?_ ?_
+  refine isLocalDiffeomorphAt_of_eventually_factor
+    (smoothConnectedSum X X D.chart D.chart boundaryAttachment).interiorRight_localDiffeomorph
+    hg (V := D.chart.toBallChart.interior) ?_ ?_
   · filter_upwards [eventually_snd_mem isOpen_Ioo hs] with p hp
     exact D.core_not_mem_closedBall ⟨by linarith [hp.1], by linarith [hp.2]⟩
   · filter_upwards [eventually_snd_mem isOpen_Ioo hs] with p hp hmem
@@ -452,7 +447,7 @@ theorem isLocalDiffeomorphAt_projection_seam (y : S2) :
       (show seamParam (1 / 4) ∈ Ioo (-(1 / 2) : ℝ) (3 / 2) by
         rw [seamParam_quarter]; constructor <;> norm_num))
     exact (continuous_snd.continuousAt (x := (y, (1 / 4 : ℝ)))).preimage_mem_nhds h
-  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
+  refine isLocalDiffeomorphAt_of_eventually_factor
     (ConnectedSumQuotient.isLocalDiffeomorph_connectingCylinderOpen D.chart D.chart
       boundaryAttachment) hg (V := ConnectedSumQuotient.connectingCylinderDomain) ?_ ?_
   · filter_upwards [hV] with p hp
