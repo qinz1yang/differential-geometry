@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphKernel
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
+public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 
 @[expose] public section
 

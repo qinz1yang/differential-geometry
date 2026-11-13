@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
 public import DifferentialGeometry.Geometry.Metric.Regularity
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 
 @[expose] public section
 

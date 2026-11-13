@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsWithCu
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 
 @[expose] public section
 

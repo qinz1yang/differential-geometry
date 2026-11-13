@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
 public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import all DifferentialGeometry.Geometry.Metric.DistancePullback
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 
 @[expose] public section
 

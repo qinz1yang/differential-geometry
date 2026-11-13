@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 import all Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 
 @[expose] public section
 

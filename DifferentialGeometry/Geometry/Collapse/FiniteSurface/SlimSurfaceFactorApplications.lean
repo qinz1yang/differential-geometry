@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFa
 import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 
 @[expose] public section
 

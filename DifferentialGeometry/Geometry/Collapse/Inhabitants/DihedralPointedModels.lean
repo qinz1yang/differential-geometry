@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinde
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
 public import DifferentialGeometry.Topology.Order.NonnegativeSubsequence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 
 @[expose] public section
 
