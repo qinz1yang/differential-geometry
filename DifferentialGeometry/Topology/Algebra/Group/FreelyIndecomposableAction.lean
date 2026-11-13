@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.LocallyFinite
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
 public import DifferentialGeometry.Topology.Connected.BallComplement
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupWords
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FirstLetter
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open Set Metric Filter Topology Monoid.CoprodI DifferentialGeometry.GroupTheory.
 open GraphCoveringTheory.Kurosh
 open scoped Pointwise
 
-namespace DifferentialGeometry.Geometry.HyperbolicPiece
+namespace DifferentialGeometry.GroupTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -328,4 +328,4 @@ theorem freelyIndecomposable_of_cuspedAction (hd : 1 < Module.rank ℝ E) [Infin
   obtain ⟨x, hx⟩ := hmem
   exact ⟨x, hx.symm⟩
 
-end DifferentialGeometry.Geometry.HyperbolicPiece
+end DifferentialGeometry.GroupTheory

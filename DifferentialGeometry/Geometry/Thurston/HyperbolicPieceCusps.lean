@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Homotopy.Product
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
-public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
+public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 public import DifferentialGeometry.Topology.Covering.CompactLift
 public import DifferentialGeometry.Topology.Covering.DeckMonodromy
@@ -345,7 +345,7 @@ theorem cuspPiece_type [T2Space N] (k : κ) (hclosed : IsClosed (φ k '' collarH
   have hJ : IsCompact (φ k '' collarHalf ∩ p '' F) := (hF.image hp.continuous).inter_left hclosed
   obtain ⟨Q, hQ, hQs, hJQ⟩ := exists_compact_cuspPiece hp hsurj φ hφ s₀ t₀ k hclosed hJ
     inter_subset_left
-  refine ⟨{η | (η • F ∩ Q).Nonempty}, finite_setOf_smul_inter_nonempty hF hQ, ?_⟩
+  refine ⟨{η | (η • F ∩ Q).Nonempty}, DifferentialGeometry.GroupTheory.finite_setOf_smul_inter_nonempty hF hQ, ?_⟩
   rintro g ⟨z, ⟨f, hf, rfl⟩, hz⟩
   have hzJ : p (g • f) ∈ φ k '' collarHalf ∩ p '' F :=
     ⟨hz.2, f, hf, (coveringDeckGroup_map (p := p) g f).symm⟩
@@ -411,7 +411,7 @@ theorem freelyIndecomposable_of_cuspCollars [T2Space N] (hp : IsCoveringMap p)
     exact Infinite.of_injective (fun x : MulAction.stabilizer (coveringDeckGroup p)
       (collarComponent hsurj φ s₀ (1, 1) k₀) => (x : coveringDeckGroup p)) Subtype.val_injective
   have hΓ : DifferentialGeometry.GroupTheory.FreelyIndecomposable (coveringDeckGroup p) :=
-    freelyIndecomposable_of_cuspedAction one_lt_rank_euclideanSpace_three hF hFne
+    DifferentialGeometry.GroupTheory.freelyIndecomposable_of_cuspedAction one_lt_rank_euclideanSpace_three hF hFne
       (cuspPiece hsurj φ s₀ (1, 1))
       (fun k => isClosed_cuspPiece hp hsurj φ hφ s₀ (1, 1) k (hclosed k))
       (fun k => MulAction.stabilizer (coveringDeckGroup p) (collarComponent hsurj φ s₀ (1, 1) k))

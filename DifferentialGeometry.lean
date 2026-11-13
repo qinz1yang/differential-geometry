@@ -22057,7 +22057,6 @@ public import DifferentialGeometry.Geometry.Thurston.GeometricStructureTransport
 public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
-public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 public import DifferentialGeometry.Geometry.Thurston.InvariantAxisRecognition
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
@@ -22178,6 +22177,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFree
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteProductPresentation
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FirstLetter
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FixedFactorComparison
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
@@ -22185,6 +22185,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedF
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
+public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
 public import DifferentialGeometry.Topology.Algebra.Group.GluingAlgebra
 public import DifferentialGeometry.Topology.Algebra.Group.IndexBound
@@ -29226,7 +29227,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Connect
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupWords
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
