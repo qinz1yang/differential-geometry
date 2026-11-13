@@ -4,9 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorNormalizedPinching
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

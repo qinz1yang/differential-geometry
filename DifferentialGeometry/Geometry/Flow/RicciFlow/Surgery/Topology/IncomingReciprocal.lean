@@ -3,9 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 

@@ -7310,7 +7310,6 @@ public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneNested
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottErrorBounds
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottRelaxation
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
