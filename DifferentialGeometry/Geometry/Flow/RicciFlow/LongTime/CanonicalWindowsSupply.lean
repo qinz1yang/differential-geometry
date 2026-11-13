@@ -1,7 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordSplicing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCutoffRecordSplicing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 
 @[expose] public section
@@ -73,10 +75,10 @@ theorem canonicalWindowsSupply_restrictModelWindow {P : OrientedThreeStage.{u}}
     (hε : q.modelAccuracy ≤ ε)
     (hcap : DifferentialGeometry.RicciFlow.StandardCap.transitionEnd < D + 1) :
     CanonicalWindowsSupply (F := F)
-      (q := q.withModelWindow_C11RB D m ε hD (q.modelAccuracy_pos.trans_le hε))
-      (fun n i => (records n i).restrictModelWindow_C11RB (hwin n i) hD hDq hm hε) :=
+      (q := q.withModelWindow D m ε hD (q.modelAccuracy_pos.trans_le hε))
+      (fun n i => (records n i).restrictModelWindow (hwin n i) hD hDq hm hε) :=
   fun n i b =>
-    (records n i).hasCanonicalWindow_restrictModelWindow_C11RB (hwin n i) hD hDq hm hε hcap b
+    (records n i).hasCanonicalWindow_restrictModelWindow (hwin n i) hD hDq hm hε hcap b
 
 end DifferentialGeometry.RicciFlow.LongTime
 
@@ -104,7 +106,7 @@ theorem RetainedCoreHistory.hasCanonicalCutoffRecords_appendEvent_spliceAfter
   obtain ⟨p, old, hold⟩ :=
     (H.hasCanonicalCutoffRecords_iff_exists_isCanonicalCutoffRecordFamily p₀ δ₀ ρ₀).1 hH
   obtain ⟨R, hR, -⟩ :=
-    H.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter_C11RB hs E hinit hfuture
+    H.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter hs E hinit hfuture
       old hold new hstatic hnew hδnew hρnew
   exact ((H.appendEvent hs E hinit
     ).hasCanonicalCutoffRecords_iff_exists_isCanonicalCutoffRecordFamily p₀ δ₀ ρ₀).2 ⟨_, R, hR⟩

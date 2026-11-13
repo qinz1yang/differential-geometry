@@ -298,7 +298,7 @@ theorem hcww_of_uniformCapWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 
     rw [hσ n]
     exact htj n
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) hjt'.le htj'
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) hjt'.le htj'
   have hW := h4 n (K n) (recordsK n) (hcanK n) (hrad n) (hord n) (hacc n) (recordsF n) (δ₀ n)
     (hδF n) le_rfl (Q n) a₀ (θ n) (hQ n) (le_max_left _ _) (fun x => (hHI n x).1)
     (fun x => (hHI n x).2)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ def NormalizedVolumeVanishes {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ T : ℝ,
     ∀ s : RegularSlice F.observation, T ≤ s.time →
-      normalizedTotalVolume_S13 s < ENNReal.ofReal η
+      normalizedTotalVolume s < ENNReal.ofReal η
 
 def NoFixedNormalizedSeedSequence {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) : Prop :=
@@ -95,7 +96,7 @@ theorem noFixedNormalizedSeedSequence_of_normalizedVolumeVanishes
   obtain ⟨T, hT⟩ := hvol (v * a ^ 3) (mul_pos hv (pow_pos ha _))
   obtain ⟨j, hj⟩ := ((tendsto_atTop.mp S.times_tendsto) T).exists
   have hball : ballVolume (S.slices j).normalizedMetric (S.point j) a ≤
-      normalizedTotalVolume_S13 (S.slices j) := measure_mono (subset_univ _)
+      normalizedTotalVolume (S.slices j) := measure_mono (subset_univ _)
   exact (not_lt_of_ge ((hseed j).2.trans hball)) (hT (S.slices j) hj)
 
 end DifferentialGeometry.RicciFlow.LongTime

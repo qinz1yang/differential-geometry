@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 
 @[expose] public section
@@ -102,7 +103,7 @@ theorem markerCutoffW_eq_one_of_core7 (hΔ : 0 < Δ) (m : S.MarkerIdx)
     rw [S.slimCutoffW_val]
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
-    refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ ?_
+    refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ ?_
     · rw [mem_ball]
       convert hd using 2
       norm_num

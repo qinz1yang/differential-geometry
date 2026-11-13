@@ -211,7 +211,7 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     have h := hk hq
     rw [Z.face_eq k] at h
     exact h
-  have hratio : ∀ q ∈ OW, zeroRatio_G6C S k (C.toChain.stageMap 0 q) = Z.defFn k q :=
+  have hratio : ∀ q ∈ OW, zeroRatio S k (C.toChain.stageMap 0 q) = Z.defFn k q :=
     fun q hq => by rw [C.zeroRatio_comp]; exact (hOWr q hq).2.symm
   have hcomp : ∀ z, 4 * Δ - circleHeight S (C.toChain.stageMap 0 z) =
       4 * Δ - C.toChain.heightRatio z := fun z => by rw [C.circleHeight_comp]
@@ -230,7 +230,7 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     fun q hqX hqU => remainder_inter_eq_corner WF Z hrd hrd4 hrdc hprem hθ Kc er k hUo
       (fun x hx => hx.2) (Set.disjoint_left.mpr fun x hx => hx.1.2) hUM hqX hqU
   let φ : CircleFaceLabel Kc → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ :=
-    fun f => Sum.elim (fun _ x => -zeroRatio_G6C S k x) (fun _ x => 4 * Δ - circleHeight S x) f
+    fun f => Sum.elim (fun _ x => -zeroRatio S k x) (fun _ x => 4 * Δ - circleHeight S x) f
   refine ⟨U, {x | blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
       (Sum.inl (S.zeroTag k)) x ≠ 0} ∩ {x | S.scaleMarker x ≠ 0}, φ, hUo,
     fun q hq => ⟨⟨⟨hfOW (hk hq), hfUk (hk hq)⟩, hfS q hq⟩, hfU₂ q hq⟩,
@@ -249,8 +249,8 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     exact (C.scale_pos p₀).2.2.ne'
   · intro f hf
     rcases hL f hf with rfl | rfl
-    · refine ⟨((contDiffOn_zeroRatio_G6C k).neg).mono inter_subset_left, ?_⟩
-      change -zeroRatio_G6C S k y = 0
+    · refine ⟨((contDiffOn_zeroRatio S k).neg).mono inter_subset_left, ?_⟩
+      change -zeroRatio S k y = 0
       rw [← hp₀y, hratio p₀ (hfOW (hk hp₀)), hdef p₀ hp₀, neg_zero]
     · refine ⟨(contDiffOn_const.sub contDiffOn_circleHeight).mono inter_subset_right, ?_⟩
       change 4 * Δ - circleHeight S y = 0
@@ -261,14 +261,14 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     constructor
     · rintro ⟨h0, hT⟩ f hf
       rcases hL f hf with rfl | rfl
-      · change -zeroRatio_G6C S k (C.toChain.stageMap 0 q) ≤ 0
+      · change -zeroRatio S k (C.toChain.stageMap 0 q) ≤ 0
         rw [hratio q hqOW]
         linarith
       · change 4 * Δ - circleHeight S (C.toChain.stageMap 0 q) ≤ 0
         rw [hcomp]
         linarith
     · intro h
-      have h1 : -zeroRatio_G6C S k (C.toChain.stageMap 0 q) ≤ 0 := h _ hkL
+      have h1 : -zeroRatio S k (C.toChain.stageMap 0 q) ≤ 0 := h _ hkL
       have h2 : 4 * Δ - circleHeight S (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
       rw [hratio q hqOW] at h1
       rw [hcomp] at h2
@@ -276,7 +276,7 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
   · rintro f hf q ⟨hqR, hqU⟩
     rcases hL f hf with rfl | rfl
     · change q ∈ C.toChain.actualZeroFace k ↔
-        -zeroRatio_G6C S k (C.toChain.stageMap 0 q) = 0
+        -zeroRatio S k (C.toChain.stageMap 0 q) = 0
       rw [Z.face_eq k, hratio q hqU.1.1.1, neg_eq_zero]
       rfl
     · change q ∈ Kc.verticalFace ↔ 4 * Δ - circleHeight S (C.toChain.stageMap 0 q) = 0
@@ -293,17 +293,17 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     have hsurj := C.surjective_zeroDefFn_height_at_corner WF Z hrd hrd4 hrdc hprem hθ Kc er k
       hqX₂ (hfibM hq) (hk hq) (hFT q hq)
     have hqOW : q ∈ OW := hfOW (hk hq)
-    have heq : (fun z => -zeroRatio_G6C S k (C.toChain.stageMap 0 z)) =ᶠ[𝓝 q]
+    have heq : (fun z => -zeroRatio S k (C.toChain.stageMap 0 z)) =ᶠ[𝓝 q]
         fun z => -Z.defFn k z :=
       Filter.eventually_of_mem (hOW.mem_nhds hqOW) fun z hz => by
-        change -zeroRatio_G6C S k (C.toChain.stageMap 0 z) = -Z.defFn k z
+        change -zeroRatio S k (C.toChain.stageMap 0 z) = -Z.defFn k z
         rw [hratio z hz]
     have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio q :=
       (C.heightRatio_contMDiff q).mdifferentiableAt (by simp)
-    have hd1 : ∀ v, mvfderiv W.model (fun z => -zeroRatio_G6C S k (C.toChain.stageMap 0 z)) q v =
+    have hd1 : ∀ v, mvfderiv W.model (fun z => -zeroRatio S k (C.toChain.stageMap 0 z)) q v =
         -mvfderiv W.model (Z.defFn k) q v := by
       intro v
-      change mfderiv W.model 𝓘(ℝ, ℝ) (fun z => -zeroRatio_G6C S k (C.toChain.stageMap 0 z)) q v =
+      change mfderiv W.model 𝓘(ℝ, ℝ) (fun z => -zeroRatio S k (C.toChain.stageMap 0 z)) q v =
         -(mfderiv W.model 𝓘(ℝ, ℝ) (Z.defFn k) q v)
       rw [heq.mfderiv_eq, show (fun z => -Z.defFn k z) = -Z.defFn k from rfl, mfderiv_neg]
       rfl
@@ -322,7 +322,7 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     refine ⟨v, funext fun f => ?_⟩
     obtain ⟨f, hf⟩ := f
     rcases hL f hf with rfl | rfl
-    · change mvfderiv W.model (fun z => -zeroRatio_G6C S k (C.toChain.stageMap 0 z)) q v = _
+    · change mvfderiv W.model (fun z => -zeroRatio S k (C.toChain.stageMap 0 z)) q v = _
       rw [hd1, hv1, neg_neg]
     · change mvfderiv W.model
         (fun z => 4 * Δ - circleHeight S (C.toChain.stageMap 0 z)) q v = _

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ReserveByPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HamiltonIveyComparison
 
@@ -23,8 +23,8 @@ def coarsenRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {D : ℝ} {m : ℕ} (hD : 0 < D)
     (hDq : D ≤ q.modelRadius) (hm : m ≤ q.modelOrder) (records : CutoffRecords F q)
     (hwin : ∀ n i b, ((records n i).static b).hasCanonicalWindow) :
-    CutoffRecords F (q.withModelWindow_C11RB D m q.modelAccuracy hD q.modelAccuracy_pos) :=
-  fun n i => (records n i).restrictModelWindow_C11RB (hwin n i) hD hDq hm le_rfl
+    CutoffRecords F (q.withModelWindow D m q.modelAccuracy hD q.modelAccuracy_pos) :=
+  fun n i => (records n i).restrictModelWindow (hwin n i) hD hDq hm le_rfl
 
 theorem coarsenRecords_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {D : ℝ} {m : ℕ} (hD : 0 < D)
@@ -32,7 +32,7 @@ theorem coarsenRecords_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hwin : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
     (hcap : StandardCap.transitionEnd < D + 1) :
     ∀ n i b, ((coarsenRecords hD hDq hm records hwin n i).static b).hasCanonicalWindow :=
-  fun n i b => (records n i).hasCanonicalWindow_restrictModelWindow_C11RB (hwin n i) hD hDq hm
+  fun n i b => (records n i).hasCanonicalWindow_restrictModelWindow (hwin n i) hD hDq hm
     le_rfl hcap b
 
 theorem exists_uniform_stageDegreeBound (P : OrientedThreeStage.{u}) :
@@ -62,7 +62,7 @@ theorem localKappaWindow_zero_of_narrowTuple_records_ge (D : ℝ)
   have hte := StandardCap.transitionEnd_pos
   have hDpos : 0 < D := by linarith
   have hcap : StandardCap.transitionEnd < D + 1 := by linarith
-  exact hE (q := q.withModelWindow_C11RB D 2 q.modelAccuracy hDpos q.modelAccuracy_pos) hA rfl
+  exact hE (q := q.withModelWindow D 2 q.modelAccuracy hDpos q.modelAccuracy_pos) hA rfl
     hacc le_rfl (coarsenRecords hDpos hDq hord records hwin)
     (coarsenRecords_window hDpos hDq hord records hwin hcap) hanti hcanon hdeg hS7 hwide
 

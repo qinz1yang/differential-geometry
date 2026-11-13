@@ -95,8 +95,8 @@ theorem hanchor0_driver_of_kernel_comparable (Hs : ℕ → ObservedHistory.{u})
   refine hanchor0_rescale (H := fun n => (K n).toHistory) hR hRc hC ?_ h'
   filter_upwards [hle] with n hn
   have hact : (K n).toHistory.activeStage (ts n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6SB (j n) (ts n) (hjt n).le (htj n)
-  rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hn
+    (K n).activeStage_eq_of_mem_slab (j n) (ts n) (hjt n).le (htj n)
+  rw [(K n).scalar_of_incoming (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hn
   exact hn
 
 theorem exists_badTime_comparable (H : ObservedHistory.{u}) (i : Fin H.eventCount)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCrossingRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PairDistanceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
@@ -18,13 +19,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem lt_time_succ_of_activeStage_le_C11SP {H : ObservedHistory.{u}}
-    (w : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (hf : H.activeStage w ≤ e.castSucc) :
-    (w : ℝ) < H.time e.succ := by
-  by_contra h
-  have he := H.le_activeStage w e.succ (le_of_not_gt h)
-  exact (not_le_of_gt e.castSucc_lt_succ) (he.trans hf)
 
 theorem exists_right_sameStage {H : ObservedHistory.{u}}
     (v t : Icc (0 : ℝ) H.horizon) (hvt : v < t) :
@@ -390,7 +384,7 @@ theorem exists_pair_firstExit_native :
         (hgoodA v hav hvt hstay) hscalarA (htimeV v hav) e
         ((H.activeStage_mono hav').trans hf) hl
         ((show (v : ℝ) ≤ v' from hvv'.le).trans
-          (lt_time_succ_of_activeStage_le_C11SP v' e hf).le)
+          (lt_time_succ_of_activeStage_le H v' e hf).le)
     have hclassB : ∀ (e : Fin H.eventCount) (hf : H.activeStage v' ≤ e.castSucc)
         (hl : e.succ ≤ H.activeStage t),
         (∀ b, B'.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∉
@@ -404,7 +398,7 @@ theorem exists_pair_firstExit_native :
         (hgoodB v hav hvt hstay) hscalarB (htimeV v hav) e
         ((H.activeStage_mono hav').trans hf) hl
         ((show (v : ℝ) ≤ v' from hvv'.le).trans
-          (lt_time_succ_of_activeStage_le_C11SP v' e hf).le)
+          (lt_time_succ_of_activeStage_le H v' e hf).le)
     have hstay' : ∀ (s : Icc (0 : ℝ) H.horizon) (has : v' ≤ s) (hst : s ≤ t), v' < s →
         A'.pairEDist (hat := hv't.le) B' s has hst < X := by
       intro s has hst hvs

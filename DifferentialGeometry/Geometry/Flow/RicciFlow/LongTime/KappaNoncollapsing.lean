@@ -120,7 +120,7 @@ theorem exists_volume_lower_bound_on_slabs_of_fresh {P : OrientedThreeStage.{u}}
       intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
       exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
         (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-        ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
+        ((K n).activeStage_eq_of_mem_slab j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
         (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
   · exact hprep.mono fun n hn => by
       intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
@@ -128,7 +128,6 @@ theorem exists_volume_lower_bound_on_slabs_of_fresh {P : OrientedThreeStage.{u}}
         (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
         ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
         (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-
 
 end ObservedHistory
 

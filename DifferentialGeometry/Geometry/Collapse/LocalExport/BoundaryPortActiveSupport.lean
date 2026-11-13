@@ -31,19 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ} {U₁ U₂ : Set X}
 
-def zeroMeetingList_BAUGP (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (p : X)
-    (ℓ : ℝ) : Set X :=
-  {k | ∃ hk : k ∈ Z.centres, (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-    ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty}
-
-theorem ncard_zeroMeetingList_le_one_BAUGP
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {Λ : NNReal}
-    (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
-    (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
-    (zeroMeetingList_BAUGP Z p ℓ).ncard ≤ 1 := by
-  simpa only [zeroMeetingList_BAUGP, zeroMeetingListOn] using
-    ncard_zeroMeetingListOn_le_one Z hρL he hT p hℓ hsmall
-
 end ZeroList
 
 section Packet
@@ -85,7 +72,7 @@ theorem active_support_ncard_sum_le_and_local_geometry
         (tsupport (P.slim.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
       {j | j ∈ P.edgeB.centres ∧
         (tsupport (P.edgeB.cutoff j) ∩ ball p (10 * ρ p)).Nonempty}.ncard +
-      (zeroMeetingList_BAUGP P.zero p 10).ncard ≤ activeSupportBound ∧
+      (zeroMeetingListOn P.zero p 10).ncard ≤ activeSupportBound ∧
     (∀ j ∈ P.circle.centres, (tsupport (P.circle.cutoff j) ∩ ball p (10 * ρ p)).Nonempty →
       ρ j / ρ p ∈ Icc (1 / 2) 2 ∧ dist j p ≤ (10 + 2 * 102) * ρ p ∧
         ball p (10 * ρ p) ⊆ ball j ((102 + 4 * 10) * ρ j) ∧
@@ -107,7 +94,7 @@ theorem active_support_ncard_sum_le_and_local_geometry
         ball j ((14 * Δ + 4 * 10) * ρ j) ⊆ ball j (100 * Δ * ρ j) ∧
         ∀ x ∈ ball p (10 * ρ p), (ball j (100 * Δ * ρ j))ᶜ.Nonempty →
           (100 * Δ - 14 * Δ - 4 * 10) * ρ j ≤ infDist x (ball j (100 * Δ * ρ j))ᶜ) ∧
-    (∀ k ∈ zeroMeetingList_BAUGP P.zero p 10, ∀ k' ∈ zeroMeetingList_BAUGP P.zero p 10, k = k') ∧
+    (∀ k ∈ zeroMeetingListOn P.zero p 10, ∀ k' ∈ zeroMeetingListOn P.zero p 10, k = k') ∧
     ∀ k (hk : k ∈ P.zero.centres),
       (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((P.zero.zero k hk).radial y)) ∩ ball p (10 * ρ p)).Nonempty →
@@ -135,8 +122,8 @@ theorem active_support_ncard_sum_le_and_local_geometry
   have hslim := P.slim_count hΔ hΛ (by linarith only [hLΛ]) hLmax p
   have hedge := P.edgeB_count hΔ hΛ
     (by nlinarith only [hLΛ, hΛΔ, hΔΛ0]) (by linarith only [hΔ, hLmax]) p
-  have hz := ncard_zeroMeetingList_le_one_BAUGP P.zero hρL he hT0 p (ℓ := 10) (by norm_num) hsmall
-  have hz' : ((zeroMeetingList_BAUGP P.zero p 10).ncard : ℝ) ≤ 1 := by exact_mod_cast hz
+  have hz := ncard_zeroMeetingListOn_le_one P.zero hρL he hT0 p (ℓ := 10) (by norm_num) hsmall
+  have hz' : ((zeroMeetingListOn P.zero p 10).ncard : ℝ) ≤ 1 := by exact_mod_cast hz
   unfold bdCircleList at hcirc
   unfold bdSlimList at hslim
   unfold bdEdgeBList at hedge

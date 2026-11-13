@@ -879,7 +879,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing_of_separationCeiling 
   let scal : ℕ → ℝ := fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)
   have hRc : ∀ n, 0 < scal n := fun n => by
     dsimp only [scal]
-    have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
+    have h := (K n).scalar_of_incoming (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     exact lt_trans (div_pos (hRpos n) two_pos) (hcmpL n)
   have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK

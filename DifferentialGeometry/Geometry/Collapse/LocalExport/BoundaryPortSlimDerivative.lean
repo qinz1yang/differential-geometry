@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
@@ -131,28 +132,6 @@ theorem exists_rescaled_minimizing_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ
     rw [h2, hct]
     exact h3
 
-theorem SlimCentreOn.abs_coord_sub_le_SGP2_BAUGP {β₁ : ℝ} {j : X}
-    (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) (y z : X) :
-    |S.coord y - S.coord z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
-  have hr := hρ j
-  have hK : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) = 1 + σs := Real.coe_toNNReal _ (by linarith)
-  suffices h' : |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) by
-    calc |S.coord y - S.coord z| ≤ (1 + σs) * ((ρ j)⁻¹ * dist y z) := h'
-      _ = (1 + σs) * (ρ j)⁻¹ * dist y z := by ring
-  let P := S.zeroLevelChart
-  let iZ := S.instZ
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hr)
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hr)
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
-  have h := P.lipschitz.dist_le_mul y z
-  rw [hK, Real.dist_eq] at h
-  exact h
-
 theorem SlimCentreOn.abs_mvfderiv_le {β₁ : ℝ} {j : X}
     (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) {x : X}
     (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (z : TangentSpace 𝓘(ℝ, E3) x) :
@@ -161,7 +140,7 @@ theorem SlimCentreOn.abs_mvfderiv_le {β₁ : ℝ} {j : X}
     (S.contMDiffOn_coord.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have hM : CompleteSpace X := ‹CompleteSpace X›
   exact abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hdiff
-    (fun y _ z _ => S.abs_coord_sub_le_SGP2_BAUGP hσs y z) z
+    (fun y _ z _ => S.abs_coord_sub_le hσs y z) z
 
 theorem SlimCentreOn.test_phys {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x y : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hy : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j))

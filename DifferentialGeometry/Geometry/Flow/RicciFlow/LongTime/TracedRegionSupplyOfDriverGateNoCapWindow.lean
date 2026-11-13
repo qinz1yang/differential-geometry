@@ -254,7 +254,7 @@ theorem exists_eventually_isTracedRegion_of_driver_gate_of_no_cap_window_supply 
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K n) (i n) (t n) (hslab n)
   have hRcK : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
-    have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
+    have h := (K n).scalar_of_incoming (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     exact lt_trans (half_pos (hRpos n)) (hcmpL n)
   have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK

@@ -416,7 +416,7 @@ theorem exists_epsilon_isTracedRegion_near_regularCrossing_of_centerNormalizedDr
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K n) (i n) (t n) (hslab n)
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
-    have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
+    have h := (K n).scalar_of_incoming (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     exact (half_pos (hRpos n)).trans (hcmpL n)
   have hhK := exists_anchored_scalar_bound_of_cutoff_records F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK

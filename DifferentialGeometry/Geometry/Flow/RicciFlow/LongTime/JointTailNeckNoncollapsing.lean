@@ -106,7 +106,7 @@ theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
     · rw [hjo m h]
       exact htjc m
   have hact : ∀ m, (K m).toHistory.activeStage (σ m) = (j m).castSucc := fun m =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab_P6X (K m) (j m) (σ m) (hjt' m).le (htj' m)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab (K m) (j m) (σ m) (hjt' m).le (htj' m)
   let yG' : ∀ m, ((K m).stage (j m).castSucc).Carrier := fun m =>
     cast (congrArg (fun s => ((K m).stage s).Carrier) (hact m)) (yK m)
   have hyG' : ∀ m, HEq (yK m) (yG' m) := fun m => (cast_heq _ _).symm

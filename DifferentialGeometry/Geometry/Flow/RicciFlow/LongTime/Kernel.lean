@@ -135,8 +135,8 @@ theorem hanchor0_driver_of_kernel_traced (Hs : ℕ → ObservedHistory.{u})
   have hKR : 0 ≤ K₀ * R n := mul_nonneg hK₀ (hR n).le
   have hc := centerScalar_le_of_isTracedRegion hn hKR
   have hact : (K n).toHistory.activeStage (ts n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6SB (j n) (ts n) (hjt n).le (htj n)
-  rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hc
+    (K n).activeStage_eq_of_mem_slab (j n) (ts n) (hjt n).le (htj n)
+  rw [(K n).scalar_of_incoming (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hc
   nlinarith [hR n]
 
 theorem exists_subseq_forall_depthExtendable_ofKernel

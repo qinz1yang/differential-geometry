@@ -97,7 +97,7 @@ theorem hnotK_seq_a0 {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ((K n).toHistory.event (j n)).incoming ((K n).event_initial (j n)) (hder n) (σ n) (hjt n)
     (htj n) (hcur n) i hi hl (yG n) A b x hx hage hxn hbd (hbirthA n i hi b hl hage)).1
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) (hjt n).le (htj n)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (hjt n).le (htj n)
   apply hsel n
   refine ⟨(K n).spatialWitness_stage_of_incoming (j n) hact.symm (σ n) (y n) (yG n) (hyG n)
     hW, fun _ _ => ?_⟩

@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 
 @[expose] public section
 
@@ -36,22 +37,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 namespace SlimCentreOn
 
 variable {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
-
-theorem cutoff_eq_one_of_abs_coord_le_BAUGP2 (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
-    {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) (hc : |c.coord x| ≤ 8 * 10 ^ 5 * Δ) :
-    c.cutoff x = 1 := by
-  have hd : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
-  let P := c.zeroLevelChart
-  let iZ := c.instZ
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  exact P.cutoff_eq_one x hd hc
 
 theorem abs_coord_le_of_mem_tsupport (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
     {x : X} (hx : x ∈ tsupport c.cutoff) : |c.coord x| ≤ 89 * 10 ^ 4 * Δ := by
@@ -282,7 +267,7 @@ theorem slimCutoffW_eq_one (hΔ : 0 < Δ) (j : S.SlimIdx) (p : W.Carrier)
   rw [S.slimCutoffW_val]
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
-  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ (by linarith)
+  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ (by linarith)
   convert hq using 2
   norm_num
 

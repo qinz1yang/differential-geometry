@@ -117,7 +117,7 @@ theorem ObservedHistory.hdistWStar_of_firstExit {eps C1' C2' : ℝ} {Ctime' : �
     ((le_max_left _ _).trans (le_max_left _ _)).trans hLn
   have hL6 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hLn
   have hσact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6SB (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   have hσlast : (K n).toHistory.activeStage (σ n) < Fin.last (K n).toHistory.eventCount := by
     rw [hσact]
@@ -509,9 +509,9 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
   intro τ haτ hτt hjτ _ z hz hg zz hzz b hb hbρ hball
   have hσact : K.toHistory.activeStage σ = j.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6SB j σ (by rw [hσ]; exact hjt.le) (by rw [hσ]; exact htj)
+    K.activeStage_eq_of_mem_slab j σ (by rw [hσ]; exact hjt.le) (by rw [hσ]; exact htj)
   have hτact : K.toHistory.activeStage τ = j.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6SB j τ hjτ.le (hτt.trans_lt htj)
+    K.activeStage_eq_of_mem_slab j τ hjτ.le (hτt.trans_lt htj)
   have hvt : τ ≤ σ := show (τ : ℝ) ≤ σ by rw [hσ]; exact hτt
   let x : (K.toHistory.stageAt σ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hσact.symm) z

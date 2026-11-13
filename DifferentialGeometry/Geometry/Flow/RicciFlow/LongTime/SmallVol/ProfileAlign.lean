@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PresentedStaticCapRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HamiltonIveyComparison
 
 @[expose] public section
@@ -36,9 +36,9 @@ theorem hcapS_restrict_of_records {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hD' : 0 < 4 * StandardCap.transitionEnd + 6 := by positivity
   intro n H i b
   exact ⟨q.fixed, 2, ε₀,
-    ((records n i).static b).restrictCanonicalWindow_C11RB (hwin n i b) hD' hD hord hacc, le_rfl,
+    ((records n i).static b).restrictCanonicalWindow (hwin n i b) hD' hD hord hacc, le_rfl,
     le_rfl,
-    ((records n i).static b).hasCanonicalWindow_restrict (hwin n i b) hD' hD
+    ((records n i).static b).hasCanonicalWindow_restrictCanonicalWindow (hwin n i b) hD' hD
       hord hacc (by linarith)⟩
 
 theorem smallVolWindow_of_hext (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :

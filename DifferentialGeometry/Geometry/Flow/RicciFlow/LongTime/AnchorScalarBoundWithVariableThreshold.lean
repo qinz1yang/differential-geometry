@@ -135,7 +135,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_globalCanonicalWindows {Cg :
     rw [hc2 n] at h4
     linarith
   have hact : ∀ n, (Kh n).activeStage (σ n) = (j n).castSucc := fun n =>
-    (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) (hjt n).le (htj n)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (hjt n).le (htj n)
   obtain ⟨yG, hyG⟩ : ∃ yG : ∀ n, ((K n).stage (j n).castSucc).Carrier,
       ∀ n, HEq (y n) (yG n) :=
     ⟨fun n => cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n),
@@ -143,7 +143,7 @@ theorem eventually_metricScalarAt_le_mul_on_ball_of_globalCanonicalWindows {Cg :
   have hRn : ∀ n, R n =
       ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) := fun n => by
     rw [hRdef n]
-    exact (K n).scalar_of_incoming_P6X (j n) (hact n).symm (σ n) (yG n) (y n) (hyG n)
+    exact (K n).scalar_of_incoming (j n) (hact n).symm (σ n) (yG n) (y n) (hyG n)
   obtain ⟨hpre1, hpre2⟩ := hpre_Tn hder hanti ind hc (j := j) (t := fun n => (σ n : ℝ))
     hjt htj (fun n => (Tn n : ℝ)) (fun n => Subtype.coe_le_coe.mpr (hsT n))
   obtain ⟨κ, hκ, Tf, hsup⟩ := hsupA A hA

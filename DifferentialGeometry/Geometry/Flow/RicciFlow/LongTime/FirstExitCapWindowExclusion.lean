@@ -325,7 +325,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep
   have hact_a : (K n).toHistory.activeStage a = i.succ :=
     (K n).activeStage_eq_succ i (j n) hl a haval
   have hact_σ : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6SB (j n) (σ n) hjσ.le (by rw [hσt]; exact htj n)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) hjσ.le (by rw [hσt]; exact htj n)
   have hσlast : (K n).toHistory.activeStage (σ n) < Fin.last (K n).eventCount := by
     rw [hact_σ]
     exact Fin.castSucc_lt_last (j n)
@@ -335,7 +335,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep
   have hA' := htr.choose_spec
   have hz : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
       (y n) ≤ 1 * R n := by
-    rw [(K n).scalar_of_incoming_P6X (j n) hact_σ.symm (σ n) (yG n) (y n) (hyG n), hσt, ← hRn n,
+    rw [(K n).scalar_of_incoming (j n) hact_σ.symm (σ n) (yG n) (y n) (hyG n), hσt, ← hRn n,
       one_mul]
   have hzy : y n ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (1 / Real.sqrt (R n)) := by

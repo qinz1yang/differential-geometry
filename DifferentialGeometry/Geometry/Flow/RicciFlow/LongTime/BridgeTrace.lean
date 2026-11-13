@@ -1,8 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ theorem top_scalar {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Differential
     rw [hact]; exact HEq.rfl
   have hmetric := h1.trans
     ((sliceTowerHistory s).restrict_sliceMetric (sliceTowerTime s) (sliceTop s))
-  exact DifferentialGeometry.RicciFlow.LongTime.metricScalarAt_heq_S89 hstage _ _ hmetric q _
+  exact DifferentialGeometry.RicciFlow.LongTime.metricScalarAt_heq hstage hmetric (x := q) (y := _)
     (hq.symm.trans (restrictPoint_heq _ _ _ q').symm)
 
 theorem toRestriction_point_heq (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
@@ -74,7 +75,7 @@ theorem toRestriction_scalar (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.ho
       (A.point (H.activeStage (restrictTime H cut v))
         (H.activeStage_mono (show restrictTime H cut a ≤ restrictTime H cut v from hav))
         (H.activeStage_mono (show restrictTime H cut v ≤ restrictTime H cut t from hvt))) :=
-  DifferentialGeometry.RicciFlow.LongTime.metricScalarAt_heq_S89 (H.restrict_stageAt cut v) _ _ (H.restrict_sliceMetric cut v) _ _
+  DifferentialGeometry.RicciFlow.LongTime.metricScalarAt_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
     (toRestriction_point_heq H cut A v hav hvt)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
 
 @[expose] public section
@@ -35,47 +36,6 @@ private theorem le_two_mul_of_abs_inv_max_sub_le_P6N {M R Rt Δ : ℝ} {C : ℝ�
 namespace BackwardPointTrace
 
 variable {K : ObservedHistory.{u}}
-
-theorem inv_max_scalar_sub_endpoint_le_on_time_window_P6N
-    {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
-    {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint)
-    {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
-    (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
-    {v : ℝ} (hv : v ∈ Ico (H.time i.castSucc) (H.time i.succ))
-    (hbound : ∀ j : Fin H.eventCount, ∀ hfj : i.castSucc ≤ j.castSucc,
-      ∀ hjl : j.succ ≤ last, ∀ s ∈ Ioo (H.time j.castSucc) (H.time j.succ), v ≤ s →
-      q < (H.event j).incoming.flow.scalar s
-        (A.point j.castSucc (hf.trans hfj) (j.castSucc_lt_succ.le.trans hjl)) →
-      |derivWithin (fun w => (H.event j).incoming.flow.scalar w
-        (A.point j.castSucc (hf.trans hfj) (j.castSucc_lt_succ.le.trans hjl))) (Iic s) s| ≤
-        C * (H.event j).incoming.flow.scalar s
-          (A.point j.castSucc (hf.trans hfj) (j.castSucc_lt_succ.le.trans hjl)) ^ 2) :
-    |(max q ((H.event i).incoming.flow.scalar v
-        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹ -
-      (max q (metricScalarAt (H.initialMetric last) endpoint))⁻¹| ≤
-        C * (H.time last - v) := by
-  let B := A.restrictFirst (hf.trans i.castSucc_lt_succ.le) hl
-  have htail := inv_max_scalar_sub_endpoint_le last i.succ hl endpoint B hq
-    (fun j hj hjl s hs => hbound j (i.castSucc_lt_succ.le.trans hj) hjl s hs
-      ((hv.2.le.trans (H.time_strictMono.monotone hj)).trans hs.1.le))
-  have hcross := A.crossing i hf hl
-  let p : (H.event i).incoming.terminalRegularOpen :=
-    ⟨A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
-      hcross.mem_terminalRegularRegion (H.event i)⟩
-  have hstep := (H.event i).terminal.inv_max_scalar_sub_terminal_le_on_time_window
-    (H.event i).incoming hq p hv.1 hv.2
-    (fun s hs => hbound i le_rfl hl s ⟨hv.1.trans_lt hs.1, hs.2⟩ hs.1.le)
-    (show v ∈ Ico v (H.time i.succ) from ⟨le_rfl, hv.2⟩)
-  have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
-  rw [H.event_output i] at heq
-  rw [heq] at hstep
-  have htri := abs_sub_le
-    ((max q ((H.event i).incoming.flow.scalar v p.val))⁻¹)
-    ((max q (metricScalarAt (H.initialMetric i.succ)
-      (A.point i.succ (hf.trans i.castSucc_lt_succ.le) hl)))⁻¹)
-    ((max q (metricScalarAt (H.initialMetric last) endpoint))⁻¹)
-  dsimp only [B, restrictFirst] at htail
-  nlinarith
 
 private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
     (k : Fin (K.eventCount + 1)) (x : (K.stage k).Carrier) {Ctime : ℝ≥0} {qcan q t a c : ℝ}
@@ -148,7 +108,7 @@ theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window
     have hsucc : j'.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp hlt
     have hvk : v < K.time k :=
       (hvnext j' rfl).trans_le (K.time_strictMono.monotone hsucc)
-    have hstep := A.inv_max_scalar_sub_endpoint_le_on_time_window_P6N hq j' hfj hsucc
+    have hstep := A.inv_max_scalar_sub_endpoint_le_on_time_window hq j' hfj hsucc
       ⟨hjv, hvnext j' rfl⟩
       (fun i hfi hil w hw hvw hR => hslabs i (hfj.trans hfi) hil w hw (hav.trans hvw)
         (hqcan.trans_lt hR))

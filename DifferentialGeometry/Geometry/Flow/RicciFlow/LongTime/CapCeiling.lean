@@ -48,7 +48,7 @@ theorem RetainedCoreHistory.activeStage_eq_succ (K : RetainedCoreHistory.{u})
   have h2 : (a : ℝ) < K.time e.succ := by
     rw [ha, ← he]
     exact K.time_strictMono e.castSucc_lt_succ
-  rw [K.activeStage_eq_of_mem_slab_P6SB e a h1 h2, he]
+  rw [K.activeStage_eq_of_mem_slab e a h1 h2, he]
 
 theorem scalar_output_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.succ) (z : (H.stage m).Carrier)
@@ -222,7 +222,7 @@ theorem ObservedHistory.capCeiling_of_firstExit
   have hact_a : (K n).toHistory.activeStage a = i.succ :=
     (K n).activeStage_eq_succ i (j n) hl a haval
   have hact_σ : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6SB (j n) (σ n) hjσ.le (by rw [hσt]; exact htj n)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) hjσ.le (by rw [hσt]; exact htj n)
   have hσlast : (K n).toHistory.activeStage (σ n) < Fin.last (K n).eventCount := by
     rw [hact_σ]
     exact Fin.castSucc_lt_last (j n)
@@ -230,7 +230,7 @@ theorem ObservedHistory.capCeiling_of_firstExit
     hact_a.symm hact_σ.symm (hyG n).symm A
   have hz : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
       (y n) ≤ 1 * R n := by
-    rw [(K n).scalar_of_incoming_P6X (j n) hact_σ.symm (σ n) (yG n) (y n) (hyG n), hσt, ← hRn n,
+    rw [(K n).scalar_of_incoming (j n) hact_σ.symm (σ n) (yG n) (y n) (hyG n), hσt, ← hRn n,
       one_mul]
   have hzy : y n ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (1 / Real.sqrt (R n)) := by

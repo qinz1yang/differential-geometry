@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 
 @[expose] public section
 
@@ -19,12 +20,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem metricScalarAt_heq_S89 {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric)
-    (gB : B.Metric) (hg : HEq gA gB) (x : A.Carrier) (y : B.Carrier) (hxy : HEq x y) :
-    metricScalarAt gA x = metricScalarAt gB y := by
-  subst h
-  rw [eq_of_heq hg, eq_of_heq hxy]
 
 theorem hlift_Ioo_of_Ico {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
@@ -83,10 +78,8 @@ theorem hlift_Ioo_of_Ico {P : OrientedThreeStage.{u}} {g : P.Metric}
       have h2 := (F.tower.history n).toHistory.activeStage_time_le T0
       rw [htime] at h1
       exact absurd h2 (not_le.mpr h1)
-    have hsc := metricScalarAt_heq_S89 (postStage_eq_stage_active F.observation n T0)
-      (postMetric F.observation s)
-      ((F.tower.history n).toHistory.stageMetric ((F.tower.history n).toHistory.activeStage T0) s)
-      (postMetric_heq_stageMetric F.observation n T0) _ _
+    have hsc := metricScalarAt_heq (postStage_eq_stage_active F.observation n T0)
+      (postMetric_heq_stageMetric F.observation n T0)
       (hheq T0 ⟨hat, htb⟩ hs p hp).symm
     have hini := (F.tower.history n).toHistory.stageMetric_initial
       ((F.tower.history n).toHistory.activeStage T0)

@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
 
 @[expose] public section
 
@@ -367,14 +368,14 @@ theorem exists_trace_window_of_cap_count_control_and_radial_trace_sup_norm (P : 
       H.exists_cap_capture (records n) (hcan n) (H.activeStage_mono hat) x hempty
     let u := H.stageTime j.succ
     have hact : H.activeStage u = j.succ := H.activeStage_stageTime _
-    have hau : a ≤ u := (lt_time_succ_of_activeStage_le_C11SP a j hf).le
+    have hau : a ≤ u := (lt_time_succ_of_activeStage_le H a j hf).le
     have hut : u ≤ t :=
       (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)
     let B' := Bj.restrictFirst (le_of_eq hact.symm) (H.activeStage_mono hut)
     have hwinU := hwin u hau hut B'
     refine Or.inr ⟨u, haa.trans hau, hut, ?_, j, rfl, hact.symm, B', ?_, b, z,
       hnorm.trans (le_add_of_nonneg_right (by norm_num)), ?_, ?_⟩
-    · have h1 := lt_time_succ_of_activeStage_le_C11SP a j hf
+    · have h1 := lt_time_succ_of_activeStage_le H a j hf
       change (t : ℝ) - β / Q < H.time j.succ
       have h2 : (a : ℝ) = (t : ℝ) - β / Q := rfl
       linarith only [h1, h2]

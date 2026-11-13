@@ -95,7 +95,7 @@ theorem card_listedBlockTags_add_card_listedEdgeTags_le
           (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ L.edgeB.centres ∧
           (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList_BAUGP Z i 10).ncard ≤ activeSupportBound) :
+        (zeroMeetingListOn Z i 10).ncard ≤ activeSupportBound) :
     ((listedBlockTags L Z i).card : ℝ) + (listedEdgeTags L i).card ≤ activeSupportBound + 1 ∧
       ((listedEdgeTags L i).card : ℝ) ≤ activeSupportBound := by
   set Sown : Finset L.circle.finite_centres.toFinset := Finset.univ.filter (fun j => j.1 = i)
@@ -122,7 +122,7 @@ theorem card_listedBlockTags_add_card_listedEdgeTags_le
       (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
     rw [listedEdgeTags, card_filter_toFinset_eq_ncard' L.edgeB.finite_centres
       (fun j => (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
-  have hcSz : (Sz.card : ℝ) = (zeroMeetingList_BAUGP Z i 10).ncard := by
+  have hcSz : (Sz.card : ℝ) = (zeroMeetingListOn Z i 10).ncard := by
     rw [hSz, card_filter_toFinset_eq_ncard Z.finite_centres
       (fun k hk => (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty)]
@@ -163,7 +163,7 @@ theorem card_listedBlockTags_add_card_listedEdgeTags_le
   have htot : (listedBlockTags L Z i).card ≤ 1 + Sc.card + Ss.card + Sz.card := by omega
   have htotR : ((listedBlockTags L Z i).card : ℝ) ≤ 1 + Sc.card + Ss.card + Sz.card := by
     exact_mod_cast htot
-  have h0 : (0 : ℝ) ≤ (zeroMeetingList_BAUGP Z i 10).ncard := Nat.cast_nonneg _
+  have h0 : (0 : ℝ) ≤ (zeroMeetingListOn Z i 10).ncard := Nat.cast_nonneg _
   have h0c : (0 : ℝ) ≤ {j | j ∈ L.circle.centres ∧
       (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := Nat.cast_nonneg _
   have h0s : (0 : ℝ) ≤ {j | j ∈ L.slim.centres ∧

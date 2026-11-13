@@ -7247,6 +7247,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFam
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroLocal
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRank
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRatio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSeparation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
@@ -12597,7 +12598,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScala
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapMargins
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarJet0
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
@@ -13226,7 +13226,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescalingTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordCapWindowAvoidance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordKappaLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordModelRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordSplicing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecordTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecords
@@ -13687,7 +13686,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryNoncollapsePrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathInduction
@@ -14494,7 +14492,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTraceSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedUniformTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrescribedAccuracyJoin
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PresentedStaticCapRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreviousDerivativeCases
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ProfileEventTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU

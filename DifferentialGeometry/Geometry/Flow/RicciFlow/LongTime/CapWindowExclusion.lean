@@ -129,10 +129,10 @@ theorem hnotK_of_capWindowWitness {ε C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0}
     rw [hσ n]
     exact htj n
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) hjt'.le htj'
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) hjt'.le htj'
   have hQ : Q n < metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) := by
-    rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (σ n) (yG n) (y n) (hyG n), hσ n]
+    rw [(K n).scalar_of_incoming (j n) hact.symm (σ n) (yG n) (y n) (hyG n), hσ n]
     exact lt_of_le_of_lt (le_max_right _ _) (hqR n)
   have h1 : ∀ (z : ((K n).stage (j n).castSucc).Carrier) (s : ℝ),
       s ∈ Ioo ((K n).time (j n).castSucc) ((K n).time (j n).succ) →

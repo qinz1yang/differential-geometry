@@ -664,7 +664,7 @@ theorem isTracedRegion_of_driver_le :
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K n) (i n) (t n) (hslab n)
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
-    have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
+    have h := (K n).scalar_of_incoming (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
     linarith only [hcmpL n, hRpos n]
   have hanchor0 := ObservedHistory.hanchor0_driver_of_kernel_comparable Kh (K := K) rfl t y'

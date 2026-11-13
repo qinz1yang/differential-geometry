@@ -109,7 +109,7 @@ theorem hnotK_of_capWindowWitness_theta :
     rw [hσ n]
     exact htj n
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) hjt'.le htj'
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) hjt'.le htj'
   have hDt := (h4 n (K n) (recordsK n) (hcanK n) (hrad n) (hord n) (hacc n) (recordsF n) (δ₀ n)
     (hδF n) le_rfl (Q n) a₀ (hQ n) (fun x => (hHI n x).1) (fun x => (hHI n x).2)
     (j n).castSucc ((K n).time (j n).succ) ((K n).toHistory.event (j n)).incoming
@@ -264,7 +264,7 @@ theorem hnotK_of_ceilcap :
     rw [hσ n]
     exact htj n
   have hact : (F.tower.history n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (F.tower.history n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) hjt'.le htj'
+    (F.tower.history n).activeStage_eq_of_mem_slab (j n) (σ n) hjt'.le htj'
   have hDt := (h4 n (F.tower.history n) (recordsK n) (hcanK n) (hrad n) (hord n) (hacc n)
     (recordsF n) (δ₀ n) (hδF n) le_rfl _ a₀ (inv_pos.mpr (pow_pos hρ0 2))
     (fun x => (hHI n x).1) (fun x => (hHI n x).2) (j n).castSucc

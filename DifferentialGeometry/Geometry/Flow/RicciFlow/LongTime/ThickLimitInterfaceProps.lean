@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 
 @[expose] public section
 
@@ -85,7 +86,7 @@ def UnscathedParabolicLimit.empty {P : OrientedThreeStage.{u}} {g : P.Metric}
 def NormalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ) : Prop :=
   ∃ V : ℝ, 0 < V ∧ ∀ s : RegularSlice F.observation, 1 ≤ s.time →
-    normalizedTotalVolume_S13 s ≤ ENNReal.ofReal V
+    normalizedTotalVolume s ≤ ENNReal.ofReal V
 
 def VolumeDeficitHyperbolicLimit {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ)

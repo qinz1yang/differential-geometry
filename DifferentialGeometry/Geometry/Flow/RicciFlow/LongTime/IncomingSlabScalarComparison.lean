@@ -281,7 +281,7 @@ theorem hanchor0_obs_of_kernel {K : ℕ → RetainedCoreHistory.{u}}
   filter_upwards [hev] with n hn
   intro z hz
   have hact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6SB (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   let zG : ((K n).stage (j n).castSucc).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hact) z
@@ -290,7 +290,7 @@ theorem hanchor0_obs_of_kernel {K : ℕ → RetainedCoreHistory.{u}}
   have hz' := (K n).mem_ball_incoming_rev (j n) hact.symm (t n) _ zG (yG n) z (y n) hzG
     (hyG n) hz
   have h1 := hn zG hz'
-  rw [(K n).scalar_of_incoming_P6X (j n) hact.symm (σ n) zG z hzG, hσ n, hRn n]
+  rw [(K n).scalar_of_incoming (j n) hact.symm (σ n) zG z hzG, hσ n, hRn n]
   exact h1
 
 end ObservedHistory

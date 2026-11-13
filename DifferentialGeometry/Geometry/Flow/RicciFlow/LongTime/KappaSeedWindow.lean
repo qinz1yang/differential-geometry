@@ -133,7 +133,7 @@ theorem eventually_kappa_volume_lower_bound_of_fresh_window
   · intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
     exact volume_lower_bound_of_seed_window_footprint (hsup n) (Tn n) (pT n) hTle h2 (hsm n) hvol hnr
       (aSeed n) (haT n) (hck n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
+      ((K n).activeStage_eq_of_mem_slab j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
       (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
 
 theorem eventually_kappa_volume_lower_bound_of_fresh_window_at_last_stage

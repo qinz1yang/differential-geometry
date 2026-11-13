@@ -16,10 +16,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def normalizedTotalVolume_S13 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {T : ObservationTower P g} (s : RegularSlice T) : ℝ≥0∞ :=
-  Integral.Measure.riemannianVolumeMeasure ThreeModel s.stage.Carrier s.normalizedMetric univ
-
 def RicciEqualsMetricMultiple {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (c : ℝ) : Prop :=

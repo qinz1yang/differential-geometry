@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceOpenSeparation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRatio
 
 @[expose] public section
 
@@ -50,35 +51,12 @@ theorem surjective_const_of_ne_zero {ι V : Type*} [AddCommGroup V] [Module ℝ 
     rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
   · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
 
-section ZeroRatio
-
-variable (S) in
-def zeroRatio_G6C (k : S.ZeroIdx)
-    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) : ℝ :=
-  EuclideanSpace.proj (0 : Fin 2) (blockVectorCLM
-      (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
-      (Sum.inl (S.zeroTag k)) x) /
-    blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
-      (Sum.inl (S.zeroTag k)) x - 2 / 5
-
-theorem contDiffOn_zeroRatio_G6C (k : S.ZeroIdx) :
-    ContDiffOn ℝ ∞ (zeroRatio_G6C S k) {x | blockMarkerCLM
-      (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
-      (Sum.inl (S.zeroTag k)) x ≠ 0} :=
-  ((((EuclideanSpace.proj (0 : Fin 2)).comp (blockVectorCLM
-      (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
-      (Sum.inl (S.zeroTag k)))).contDiff.contDiffOn.div
-    (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
-      (Sum.inl (S.zeroTag k))).contDiff.contDiffOn fun _ hx => hx).sub contDiffOn_const)
-
-end ZeroRatio
-
 namespace BoundaryStageChainWithBounds
 
 variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem zeroRatio_comp (k : S.ZeroIdx) (p : W.Carrier) :
-    zeroRatio_G6C S k (C.toChain.stageMap 0 p) =
+    zeroRatio S k (C.toChain.stageMap 0 p) =
       C.toChain.zeroCoord k p / C.toChain.zeroMarker k p - 2 / 5 := by
   rw [C.toChain.stageMap_zero_eq_E]
   rfl
@@ -162,11 +140,11 @@ theorem zeroOnly_localData {Bs : Bases C.toChain}
     have h := hk hq
     rw [Z.face_eq k] at h
     exact h
-  have hratio : ∀ q ∈ OW, zeroRatio_G6C S k (C.toChain.stageMap 0 q) = Z.defFn k q :=
+  have hratio : ∀ q ∈ OW, zeroRatio S k (C.toChain.stageMap 0 q) = Z.defFn k q :=
     fun q hq => by rw [C.zeroRatio_comp]; exact (hOWr q hq).2.symm
   refine ⟨OW ∩ Uk ∩ Kc.pieceᶜ ∩ Kc.edgePieceᶜ, {x | blockMarkerCLM
       (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
-      (Sum.inl (S.zeroTag k)) x ≠ 0}, fun _ x => -zeroRatio_G6C S k x,
+      (Sum.inl (S.zeroTag k)) x ≠ 0}, fun _ x => -zeroRatio S k x,
     ((hOW.inter hUk).inter hSc.isOpen_compl).inter hPe.isOpen_compl,
     fun q hq => ⟨⟨⟨hfOW (hk hq), hfUk (hk hq)⟩, hfS q hq⟩, hfP q hq⟩,
     isOpen_ne_fun (blockMarkerCLM _).continuous continuous_const, ?_, ?_, ?_, ?_, ?_⟩
@@ -178,11 +156,11 @@ theorem zeroOnly_localData {Bs : Bases C.toChain}
     rw [hdef p₀ hp₀, h0, div_zero] at hr
     norm_num at hr
   · intro f _
-    refine ⟨(contDiffOn_zeroRatio_G6C k).neg, ?_⟩
-    change -zeroRatio_G6C S k y = 0
+    refine ⟨(contDiffOn_zeroRatio S k).neg, ?_⟩
+    change -zeroRatio S k y = 0
     rw [← hp₀y, hratio p₀ (hfOW (hk hp₀)), hdef p₀ hp₀, neg_zero]
   · rintro p ⟨hpX, ⟨⟨⟨hpOW, hpUk⟩, hpS⟩, hpP⟩⟩
-    have hval : -zeroRatio_G6C S k (C.toChain.stageMap 0 p) ≤ 0 ↔ 0 ≤ Z.defFn k p := by
+    have hval : -zeroRatio S k (C.toChain.stageMap 0 p) ≤ 0 ↔ 0 ≤ Z.defFn k p := by
       rw [hratio p hpOW]
       exact neg_nonpos
     constructor
@@ -194,31 +172,31 @@ theorem zeroOnly_localData {Bs : Bases C.toChain}
       exact ⟨hpM2, fun hrel => hpP (relInterior_subset_right _ _ hrel)⟩
   · rintro f hf p ⟨-, ⟨⟨⟨hpOW, -⟩, -⟩, -⟩⟩
     rw [hL f hf]
-    change p ∈ C.toChain.actualZeroFace k ↔ -zeroRatio_G6C S k (C.toChain.stageMap 0 p) = 0
+    change p ∈ C.toChain.actualZeroFace k ↔ -zeroRatio S k (C.toChain.stageMap 0 p) = 0
     rw [Z.face_eq k, hratio p hpOW, neg_eq_zero]
     rfl
   · intro p hp
     have : Subsingleton (circleLabelsAt Kc y) :=
       ⟨fun a b => Subtype.ext ((hL a.1 a.2).trans (hL b.1 b.2).symm)⟩
     have hpOW : p ∈ OW := hfOW (hk hp)
-    have heq : (fun q => -zeroRatio_G6C S k (C.toChain.stageMap 0 q)) =ᶠ[𝓝 p]
+    have heq : (fun q => -zeroRatio S k (C.toChain.stageMap 0 q)) =ᶠ[𝓝 p]
         fun q => -Z.defFn k q :=
       Filter.eventually_of_mem (hOW.mem_nhds hpOW) fun q hq => by
-        change -zeroRatio_G6C S k (C.toChain.stageMap 0 q) = -Z.defFn k q
+        change -zeroRatio S k (C.toChain.stageMap 0 q) = -Z.defFn k q
         rw [hratio q hq]
-    have hne : (mvfderiv W.model (fun q => -zeroRatio_G6C S k (C.toChain.stageMap 0 q)) p :
+    have hne : (mvfderiv W.model (fun q => -zeroRatio S k (C.toChain.stageMap 0 q)) p :
         TangentSpace W.model p →ₗ[ℝ] ℝ) ≠ 0 := by
       intro h0
       apply Z.defFn_regular k p (hdef p hp)
       ext v
       have h1 := congrArg (fun L => L v) h0
-      have h2 : mvfderiv W.model (fun q => -zeroRatio_G6C S k (C.toChain.stageMap 0 q)) p v =
+      have h2 : mvfderiv W.model (fun q => -zeroRatio S k (C.toChain.stageMap 0 q)) p v =
           mfderiv W.model 𝓘(ℝ, ℝ) (fun q => -Z.defFn k q) p v := by
         change mfderiv W.model 𝓘(ℝ, ℝ) _ p v = _
         rw [heq.mfderiv_eq]
         rfl
       simp only [LinearMap.zero_apply] at h1
-      change mvfderiv W.model (fun q => -zeroRatio_G6C S k (C.toChain.stageMap 0 q)) p v = 0
+      change mvfderiv W.model (fun q => -zeroRatio S k (C.toChain.stageMap 0 q)) p v = 0
         at h1
       rw [h2, show (fun q => -Z.defFn k q) = -Z.defFn k from rfl, mfderiv_neg] at h1
       exact neg_eq_zero.mp h1

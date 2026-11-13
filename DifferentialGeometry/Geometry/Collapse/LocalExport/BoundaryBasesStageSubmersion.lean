@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 
 @[expose] public section
@@ -311,7 +312,7 @@ theorem slim_cutoff_eq_one (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.slimCutoffW_val, S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
-  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ ?_
+  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ ?_
   · rw [mem_ball]
     convert hq using 2
     norm_num

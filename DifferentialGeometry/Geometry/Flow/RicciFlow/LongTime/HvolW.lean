@@ -35,7 +35,7 @@ theorem post_vol_univ_eq {P : OrientedThreeStage.{u}} {g : P.Metric} (O : Observ
     (s : RegularSlice O) :
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (postStage O s.time).Carrier
       (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) (postMetric O s.time)) univ =
-    normalizedTotalVolume_S13 s :=
+    normalizedTotalVolume s :=
   vol_univ_transport (postStage_regularSlice O s) (postMetric_regularSlice O s) _ _
 
 theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}

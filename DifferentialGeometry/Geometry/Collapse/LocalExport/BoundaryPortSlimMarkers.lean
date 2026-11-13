@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Metric.LipschitzScale
 
 @[expose] public section
@@ -99,7 +100,7 @@ theorem slim_cutoff_eq_one (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.family.slim.cutoff_eq_centre_cutoff_of_mem hj]
   rw [S.slimEta_eq_coord] at hη
-  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_
+  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_
     (by linarith only [hη])
   rw [mem_ball]
   have h : (10 : ℝ) ^ 6 * Δ * S.rho j.1 = 1000000 * Δ * S.rho j.1 := by norm_num

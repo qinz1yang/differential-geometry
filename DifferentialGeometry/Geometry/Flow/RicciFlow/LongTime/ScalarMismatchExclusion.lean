@@ -95,8 +95,8 @@ theorem r4HnotC_core (Ctime : ℝ≥0) :
     ((K n).event_initial jn) hEv (t n) hjt htj hcur i hi hl yG A b x hx hage hxn hbirth'
     (hbirthA n i hi b)).1
   have hact : (K n).toHistory.activeStage (t n) = jn.castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6X jn (t n) hjt.le htj
-  have hsc := (K n).scalar_of_incoming_P6X jn hact.symm (t n : ℝ) yG (y' n) hyG
+    (K n).activeStage_eq_of_mem_slab jn (t n) hjt.le htj
+  have hsc := (K n).scalar_of_incoming jn hact.symm (t n : ℝ) yG (y' n) hyG
   refine scalarMismatch (hc n) hNf2 (hQ n) (hbirth n i hi b) hlow ?_
   rw [← hsc]
   exact hscal n

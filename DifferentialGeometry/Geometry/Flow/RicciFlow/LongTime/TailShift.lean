@@ -229,7 +229,7 @@ theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.
     depthExtensionBlock K σ y R := by
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab_P6X (K n) (j n) (σ n) (hjt n).le (htj n)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab (K n) (j n) (σ n) (hjt n).le (htj n)
   let yG : ∀ n, ((K n).stage (j n).castSucc).Carrier := fun n =>
     cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n)
   have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm

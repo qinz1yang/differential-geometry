@@ -17,7 +17,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem normalizedTotalVolume_eq_self {P : OrientedThreeStage.{u}} {g : P.Metric}
     {T : ObservationTower P g} (s : RegularSlice T) :
-    normalizedTotalVolume s = normalizedTotalVolume_S13 s := rfl
+    normalizedTotalVolume s = normalizedTotalVolume s := rfl
 
 theorem normalizedVolumeBounded_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)

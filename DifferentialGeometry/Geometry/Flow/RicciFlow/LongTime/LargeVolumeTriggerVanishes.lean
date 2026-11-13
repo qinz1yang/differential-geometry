@@ -52,12 +52,12 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_volumeVanishes
       (Nat.ceil T : ℝ) ≤ (j : ℝ)).trans (htimes j).le)
   have hsmall := hT (slices j) htime
   have hball : ballVolume (slices j).normalizedMetric
-      (cutPieceMap (L.decomposition j c) i p).val r ≤ normalizedTotalVolume_S13 (slices j) :=
+      (cutPieceMap (L.decomposition j c) i p).val r ≤ normalizedTotalVolume (slices j) :=
     measure_mono (subset_univ _)
   by_contra hnot
   have hbr : b ≤ r := not_lt.mp hnot
   have hpoly : w * b ^ 3 ≤ w * r ^ 3 := by gcongr
-  have hle : ENNReal.ofReal (w * b ^ 3) ≤ normalizedTotalVolume_S13 (slices j) := by
+  have hle : ENNReal.ofReal (w * b ^ 3) ≤ normalizedTotalVolume (slices j) := by
     calc _ ≤ ENNReal.ofReal (w * r ^ 3) := ENNReal.ofReal_le_ofReal hpoly
       _ ≤ ballVolume (L.metric j c i) p r := hvol
       _ = _ := htransfer

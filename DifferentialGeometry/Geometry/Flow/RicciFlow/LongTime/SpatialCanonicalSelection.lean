@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section
@@ -212,22 +213,6 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-theorem activeStage_eq_of_mem_slab_P6X (K : RetainedCoreHistory.{u})
-    (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
-    (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
-    K.toHistory.activeStage τ = j.castSucc :=
-  K.toHistory.activeStage_eq_of_mem_slab j τ h1 h2
-
-theorem scalar_of_incoming_P6X (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
-    {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
-    (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
-    metricScalarAt (K.toHistory.stageMetric m v) x =
-      (K.toHistory.event j).incoming.flow.scalar v z := by
-  subst hm
-  obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_castSucc_apply]
-  rfl
-
 theorem eventInterior_data {K : ℕ → RetainedCoreHistory.{u}}
     (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier)
@@ -242,10 +227,10 @@ theorem eventInterior_data {K : ℕ → RetainedCoreHistory.{u}}
         ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) := by
   choose j hj1 hj2 using hpos
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
-    (K n).activeStage_eq_of_mem_slab_P6X (j n) (σ n) (hj1 n).le (hj2 n)
+    (K n).activeStage_eq_of_mem_slab (j n) (σ n) (hj1 n).le (hj2 n)
   refine ⟨j, fun n => cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n),
     hj1, hj2, fun n => (cast_heq _ _).symm, fun n => ?_⟩
-  exact (K n).scalar_of_incoming_P6X (j n) (hact n).symm (σ n) _ (y n) (cast_heq _ _).symm
+  exact (K n).scalar_of_incoming (j n) (hact n).symm (σ n) _ (y n) (cast_heq _ _).symm
 
 end RetainedCoreHistory
 

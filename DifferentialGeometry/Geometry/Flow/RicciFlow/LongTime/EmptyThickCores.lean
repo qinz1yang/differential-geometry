@@ -45,7 +45,7 @@ theorem no_thick_slice_points_of_not_negative {P : OrientedThreeStage.{u}} {g : 
   have htot := hT2 s ((le_max_right _ _).trans hs)
   have h1 : ENNReal.ofReal (w * a ^ 3) ≤ ballVolume s.normalizedMetric p ρ :=
     (ENNReal.ofReal_le_ofReal (by gcongr)).trans hvol
-  have h2 : ballVolume s.normalizedMetric p ρ ≤ normalizedTotalVolume_S13 s :=
+  have h2 : ballVolume s.normalizedMetric p ρ ≤ normalizedTotalVolume s :=
     MeasureTheory.measure_mono (Set.subset_univ _)
   exact absurd (h1.trans h2) (not_le.mpr htot)
 

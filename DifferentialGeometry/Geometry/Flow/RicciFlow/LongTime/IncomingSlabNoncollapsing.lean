@@ -20,12 +20,6 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem activeStage_eq_of_mem_slab_P6SB (K : RetainedCoreHistory.{u})
-    (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
-    (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
-    K.toHistory.activeStage τ = j.castSucc :=
-  K.toHistory.activeStage_eq_of_mem_slab j τ h1 h2
-
 theorem tested_kappa_window_sameStage (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {t : ℝ} (hjt : K.time j.castSucc < t) (htj : t < K.time j.succ)
     (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = t)
@@ -53,9 +47,9 @@ theorem tested_kappa_window_sameStage (K : RetainedCoreHistory.{u})
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
   intro τ haτ hτt hjτ _ z hz zz hzz b hb hbρ hball
   have hσact : K.toHistory.activeStage σ = j.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6SB j σ (by rw [hσ]; exact hjt.le) (by rw [hσ]; exact htj)
+    K.activeStage_eq_of_mem_slab j σ (by rw [hσ]; exact hjt.le) (by rw [hσ]; exact htj)
   have hτact : K.toHistory.activeStage τ = j.castSucc :=
-    K.activeStage_eq_of_mem_slab_P6SB j τ hjτ.le (hτt.trans_lt htj)
+    K.activeStage_eq_of_mem_slab j τ hjτ.le (hτt.trans_lt htj)
   have hvt : τ ≤ σ := show (τ : ℝ) ≤ σ by rw [hσ]; exact hτt
   let x : (K.toHistory.stageAt σ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hσact.symm) z

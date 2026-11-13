@@ -126,7 +126,7 @@ theorem active_support_comparison_row
           (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
         {j | j ∈ P.edgeB.centres ∧
           (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard +
-        (zeroMeetingList_BAUGP P.zero i 10).ncard ≤ activeSupportBound) ∧
+        (zeroMeetingListOn P.zero i 10).ncard ≤ activeSupportBound) ∧
     (∀ j (hj : j ∈ P.circle.centres), (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (circleCoord P j hj)
@@ -137,7 +137,7 @@ theorem active_support_comparison_row
     (∀ j ∈ P.edgeB.centres, (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.edgeB.coord j) (ball i (10 * ρ i))) ∧
-    (∀ k ∈ zeroMeetingList_BAUGP P.zero i 10, ∀ k' ∈ zeroMeetingList_BAUGP P.zero i 10, k = k') ∧
+    (∀ k ∈ zeroMeetingListOn P.zero i 10, ∀ k' ∈ zeroMeetingListOn P.zero i 10, k = k') ∧
     (∀ k (hk : k ∈ P.zero.centres),
       (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((P.zero.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty →
